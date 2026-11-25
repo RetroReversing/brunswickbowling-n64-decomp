@@ -21,7 +21,7 @@ extern M2C_UNK D_80089258;
 extern M2C_UNK D_80089264;
 extern M2C_UNK D_80089294;
 
-void func_800229B8(void *arg0) {
+void * func_800229B8(void *arg0) {
     void *temp_a0;
     void *temp_a0_2;
     void *temp_a0_3;
@@ -31,8 +31,10 @@ void func_800229B8(void *arg0) {
     void *temp_v1_2;
     void *temp_v1_3;
     void *temp_v1_4;
+    void *temp;
 
-    temp_a0 = arg0 + 8;
+    temp = arg0 + 8;
+    temp_a0 = temp;
     M2C_FIELD(arg0, M2C_UNK **, 4) = &D_80075B70;
     M2C_FIELD(arg0, M2C_UNK **, 8) = &D_80073F18;
     M2C_FIELD(temp_a0, s32 *, 8) = 1;
@@ -87,4 +89,5 @@ void func_800229B8(void *arg0) {
     M2C_FIELD(temp_a0_5, s32 *, 4) = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0x88) = &D_80075B88;
     M2C_FIELD(temp_a0_5, M2C_UNK **, 0xC) = &D_80089258;
+    return arg0;
 }
