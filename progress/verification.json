@@ -81781,6 +81781,91 @@
    "vram": 2147916372,
    "unit": "local_source_184683595298",
    "mode": "rom"
+  },
+  "func_8002E870": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1795641974.536212,
+   "attempt_id": 184683613558,
+   "source_sha256": "36f360b1abac29adc022990b1b28faa59e438b8f3aefb69ea796eea597a032c2",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 240,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "88c2189001d497b967c624f875d87a8b73e6f8f4102e30c6d35dabdc6f0e8303",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594350",
+    "scoring_revision": "9835c8773906c8725fcef722842f7ddd24a6a79e80a28cb23ae8c66e5967d6e4",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "7652c7859d4d84390e1bbfacb4a97a57db2f4028c7838364dd2831ec1b606f0b",
+   "relocations_sha256": "2737859fdb4863611c296726b8f6a1a4d0dd087b29ba0700097a7be5b06313fb",
+   "vram": 2147674224,
+   "unit": "local_source_184683594350",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -82694,7 +82779,8 @@
   "b222610d28cb832043ce535d32f6513e0bb00380ca748c3117c83653fbd65687": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8001DAD8(void *);                      /* extern */\nM2C_UNK func_80023B50(void *);                      /* extern */\ns32 func_80023DC0();                                /* extern */\nM2C_UNK func_80037900(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */\nM2C_UNK func_80037908(M2C_UNK *, M2C_UNK);          /* extern */\nM2C_UNK func_8003E740(M2C_UNK *);                   /* extern */\nM2C_UNK func_8003EB8C(M2C_UNK *, s32);              /* extern */\nM2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */\nextern s32 D_800835DC;\nextern s32 D_800835E0;\nextern M2C_UNK D_80083AF0;\nextern M2C_UNK D_8008C8F4;\nextern M2C_UNK D_8008ED80;\n\nvoid func_8001DDFC(void *arg0) {\n    s16 temp_v1;\n    s32 temp_s2;\n\n    temp_s2 = func_80023DC0();\n    if (D_800835E0 >= 0) {\n        func_8003E740(&D_80083AF0);\n        func_80037900(&D_8008C8F4, 0x19, 0x4E2);\n        func_80045278(&D_8008ED80, 0);\n        func_80037908(&D_8008C8F4, 0x4E2);\n        D_800835E0 = -1;\n    }\n    if (D_800835DC != temp_s2) {\n        func_8003EB8C(&D_80083AF0, temp_s2);\n        D_800835DC = temp_s2;\n        goto block_6;\n    }\n    temp_v1 = M2C_FIELD(arg0, s16 *, 0x4C);\n    if (M2C_FIELD(arg0, s32 *, 0x50) != temp_v1) {\n        M2C_FIELD(arg0, s32 *, 0x50) = (s32) temp_v1;\nblock_6:\n        func_8001DAD8(arg0);\n    }\n    do { do { func_80023B50(arg0); } while (0); } while (0);\n}\n",
   "17836a95cfeb5e53c695e307bb5b8651973c611dd1848c541ff9bdf0d98d10ad": "/* identical to __rmonGetFRegisters in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\nextern void func_80068FF0(void* dst, void* src, s32 n);\ntypedef struct {\n    s32 length;\n    s8 code;\n    s8 type;\n    s16 error;\n    u8 rev;\n    u8 method;\n    s16 notused;\n} KKHeader;\ntypedef struct {\n    KKHeader header;\n    s32 object;\n} KKObjectRequest;\ntypedef struct {\n    KKHeader header;\n    s32 tid;\n    struct {\n        struct { u32 regs[32]; } fpregs;\n        u32 fpcsr;\n        u32 fppad;\n    } registers;\n} KKFPregEvent;\n\ns32 __rmonGetFRegisters(RmonMsg91FC *req0) {\n    register KKObjectRequest *request = (KKObjectRequest *)req0;\n    KKFPregEvent reply;\n    OSThread *tptr;\n    volatile float f;\n\n    if (((KKHeader *)req0)->method != 0) {\n        return -2;\n    }\n\n    f = 0.0f;\n\n    tptr = (OSThread *)__rmonGetTCB(request->object);\n    if (tptr == NULL) {\n        return -2;\n    }\n\n    func_80068FF0((u32 *)reply.registers.fpregs.regs, (u32 *)&tptr->context.fp0, 32);\n\n    reply.registers.fpcsr = tptr->context.fpcsr;\n    reply.header.code = request->header.code;\n    reply.header.error = 0;\n    reply.tid = request->object;\n\n    __rmonSendReply(&reply.header, sizeof(reply), 1);\n    return 0;\n}\n\n",
   "68e2cca015cd1d0bb0d9a48a50782e8341238d5abb8132623f4a44cef3c74efc": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80023CB4();                            /* extern */\nM2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */\nM2C_UNK func_80045050(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */\nM2C_UNK func_8005978C(M2C_UNK *, M2C_UNK *);        /* extern */\nextern M2C_UNK D_80078764;\nextern M2C_UNK D_8008CF28;\nextern s32 D_8008D8E8;\nextern M2C_UNK D_8008ED80;\n\nvoid func_8003C46C(void) {\n    char sp30[0x20];\n    s32 temp_s1;\n\n    temp_s1 = D_8008D8E8;\n    func_80023CB4();\n    func_80045050(&D_8008ED80, 0x140, 0xCE, 0, 0x140, 0x16, 0x20, 0x20, 0x40, 0, 0);\n    func_8005978C(sp30, &D_80078764);\n    D_8008D8E8 = 0;\n    func_80039738(&D_8008CF28, 0, 2, 0x253, 0xD4, sp30);\n    D_8008D8E8 = temp_s1;\n}\n",
-  "3bf006a38e20f8ff0d4808e3a93570bdac97a35f9459d7a33fbed81d5ec05b8d": "/* identical to __rmonSetFRegisters in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\nextern void func_80068FF0(void* dst, void* src, s32 n);\ntypedef struct {\n    s32 length;\n    s8 code;\n    s8 type;\n    s16 error;\n    u8 rev;\n    u8 method;\n    s16 notused;\n} KKHeader;\ntypedef struct {\n    KKHeader header;\n    s32 object;\n} KKObjectRequest;\ntypedef struct {\n    KKHeader header;\n    s32 tid;\n    struct {\n        struct { u32 regs[32]; } fpregs;\n        u32 fpcsr;\n        u32 fppad;\n    } registers;\n} KKFPRegsetRequest;\ntypedef struct {\n    KKHeader header;\n    s32 object;\n} KKObjectEvent;\n\ns32 __rmonSetFRegisters(RmonMsg91FC *req0) {\n    register KKFPRegsetRequest *request = (KKFPRegsetRequest *)req0;\n    OSThread *tptr;\n    KKObjectEvent reply;\n    volatile float f;\n\n    if (((KKHeader *)req0)->method != 0) {\n        return -2;\n    }\n\n    f = 0.0f;\n\n    tptr = (OSThread *)__rmonGetTCB(request->tid);\n    if (tptr == NULL) {\n        return -2;\n    }\n\n    func_80068FF0((u32 *)&tptr->context.fp0, (u32 *)request->registers.fpregs.regs, 32);\n    tptr->context.fpcsr = request->registers.fpcsr;\n\n    reply.object = request->tid;\n    reply.header.code = request->header.code;\n    reply.header.error = 0;\n\n    __rmonSendReply(&reply.header, sizeof(reply), 1);\n    return 0;\n}\n\n"
+  "3bf006a38e20f8ff0d4808e3a93570bdac97a35f9459d7a33fbed81d5ec05b8d": "/* identical to __rmonSetFRegisters in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\nextern void func_80068FF0(void* dst, void* src, s32 n);\ntypedef struct {\n    s32 length;\n    s8 code;\n    s8 type;\n    s16 error;\n    u8 rev;\n    u8 method;\n    s16 notused;\n} KKHeader;\ntypedef struct {\n    KKHeader header;\n    s32 object;\n} KKObjectRequest;\ntypedef struct {\n    KKHeader header;\n    s32 tid;\n    struct {\n        struct { u32 regs[32]; } fpregs;\n        u32 fpcsr;\n        u32 fppad;\n    } registers;\n} KKFPRegsetRequest;\ntypedef struct {\n    KKHeader header;\n    s32 object;\n} KKObjectEvent;\n\ns32 __rmonSetFRegisters(RmonMsg91FC *req0) {\n    register KKFPRegsetRequest *request = (KKFPRegsetRequest *)req0;\n    OSThread *tptr;\n    KKObjectEvent reply;\n    volatile float f;\n\n    if (((KKHeader *)req0)->method != 0) {\n        return -2;\n    }\n\n    f = 0.0f;\n\n    tptr = (OSThread *)__rmonGetTCB(request->tid);\n    if (tptr == NULL) {\n        return -2;\n    }\n\n    func_80068FF0((u32 *)&tptr->context.fp0, (u32 *)request->registers.fpregs.regs, 32);\n    tptr->context.fpcsr = request->registers.fpcsr;\n\n    reply.object = request->tid;\n    reply.header.code = request->header.code;\n    reply.header.error = 0;\n\n    __rmonSendReply(&reply.header, sizeof(reply), 1);\n    return 0;\n}\n\n",
+  "36f360b1abac29adc022990b1b28faa59e438b8f3aefb69ea796eea597a032c2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8002E870(void *arg0, s32 arg1, s32 arg2) {\n  s32 wide_sum;\n    u16 var_v0;\n    u8 temp_v1;\n\n    M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + arg2);\n    temp_v1 = M2C_FIELD(arg0, u8 *, 0x28);\n    if (temp_v1 == arg1) {\n        var_v0 = M2C_FIELD(arg0, u16 *, 0x26) + 1;\n        goto block_5;\n    }\n    if ((temp_v1 == 0) || (arg1 < (s32) temp_v1)) {\n        var_v0 = 1;\n        M2C_FIELD(arg0, u8 *, 0x28) = (u8) arg1;\nblock_5:\n        M2C_FIELD(arg0, u16 *, 0x26) = var_v0;\n    }\n    wide_sum = M2C_FIELD(arg0, u16 *, 0xA) + 1;\n    M2C_FIELD(arg0, u16 *, 0xA) = (u16) wide_sum;\n    if (arg1 == 1) {\n        do { M2C_FIELD(arg0, u16 *, 0xC) = (u16) (M2C_FIELD(arg0, u16 *, 0xC) + 1); } while (0);\n    }\n    if ((arg1 < 6) != 0) {\n        M2C_FIELD(arg0, u16 *, 0xE) = (u16) (M2C_FIELD(arg0, u16 *, 0xE) + 1);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
