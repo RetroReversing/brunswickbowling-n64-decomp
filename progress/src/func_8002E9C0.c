@@ -17,7 +17,9 @@ extern s32 D_8007DA40;
 extern char D_8008B0F0[];
 
 void func_8002E9C0(void *arg0) {
-    s16 var_a0;
+int __repair_literal;
+
+    s32 var_a0;
     s32 temp_v1;
     s32 var_a1;
     s32 var_v1;
@@ -36,7 +38,9 @@ loop_3:
         if ((temp_v1 ^ 4) == 0) {
             var_a1 = 3;
         }
-        M2C_FIELD((arg0 + (((var_a0 & 1) * 2) + ((var_a1 + (var_a0 / 2)) * 4))), s16 *, 0x3C) = var_a0;
+__repair_literal = 2;
+
+        M2C_FIELD((arg0 + (((var_a0 & 1) * __repair_literal) + ((var_a1 + (var_a0 / 2)) + ((var_a1 + (var_a0 / 2)) * 3)))), s16 *, 0x3C) = var_a0;
         var_a0 += 1;
         goto loop_3;
     }
