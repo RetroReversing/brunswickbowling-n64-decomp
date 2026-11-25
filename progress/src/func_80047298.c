@@ -20,21 +20,22 @@ extern M2C_UNK D_80079AB8;
 extern s32 D_80095B10;
 extern s32 D_8009C898;
 
+typedef struct { u8 pad_0[0xC4]; s32 fC4; void * fC8; } PtrRec_arg0;
 void func_80047298(void *arg0) {
     void *temp_a0;
 
-    if (M2C_FIELD(arg0, void **, 0xC8) != NULL) {
+    if (((PtrRec_arg0 *) arg0)->fC8 != NULL) {
         func_80046F10();
-        temp_a0 = M2C_FIELD(arg0, void **, 0xC8);
+        temp_a0 = ((PtrRec_arg0 *) arg0)->fC8;
         if (M2C_FIELD(temp_a0, s32 *, 0x3C) != 0) {
             func_80038B78(temp_a0);
             if (D_80095B10 != 0) {
                 func_8004CBA0(D_8009C898, D_80095B10);
             }
             D_80095B10 = 0;
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), s32 *, 0x20) = (s32) M2C_FIELD(arg0, s32 *, 0xC4);
+            M2C_FIELD(((PtrRec_arg0 *) arg0)->fC8, s32 *, 0x20) = (s32) ((PtrRec_arg0 *) arg0)->fC4;
         }
         func_80050DE8(arg0 + 4, &D_80079AB8);
-        M2C_FIELD(arg0, void **, 0xC8) = NULL;
+        ((PtrRec_arg0 *) arg0)->fC8 = NULL;
     }
 }
