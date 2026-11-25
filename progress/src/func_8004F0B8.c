@@ -21,30 +21,41 @@ extern s32 D_8009C898;
 extern s32 D_8009CFC8;
 
 void *func_8004F0B8(s32 arg0, void *arg1, s16 arg2) {
+    s32 *__base_D_8009CFC8;
     s32 *temp_v0_2;
     void *temp_v0;
+    u16 temp_copy;
 
-    temp_v0_2 = func_8004C9A8(D_8009C898, 0x1F40, 0x10);
+    loop_goto_1:
+    {
+ temp_v0_2 = func_8004C9A8(D_8009C898, 0x1F40, 0x10);
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     if (temp_v0_2 != NULL) {
-        temp_v0 = func_80071668(D_8009CFC8);
+        __base_D_8009CFC8 = &D_8009CFC8;
+        temp_v0 = func_80071668((*__base_D_8009CFC8));
         if (temp_v0 != NULL) {
-            func_800716D8(D_8009CFC8, temp_v0);
+            do { func_800716D8((*__base_D_8009CFC8), temp_v0); } while (0);
             M2C_FIELD(temp_v0, s32 **, 0x20) = temp_v0_2;
-            M2C_FIELD(temp_v0, s32 *, 0) = 1;
             M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) *temp_v0_2;
+            M2C_FIELD(temp_v0, s32 *, 0) = 1;
             M2C_FIELD(temp_v0, u16 *, 0xC) = (u16) M2C_FIELD(arg1, u16 *, 0);
-            M2C_FIELD(temp_v0, u16 *, 0xE) = (u16) M2C_FIELD(arg1, u16 *, 2);
+            do { M2C_FIELD(temp_v0, u16 *, 0xE) = (u16) M2C_FIELD(arg1, u16 *, 2); } while (0);
             M2C_FIELD(temp_v0, u16 *, 0x10) = (u16) M2C_FIELD(arg1, u16 *, 4);
+            temp_copy = (u16) M2C_FIELD(arg1, u16 *, 6);
             M2C_FIELD(temp_v0, s16 *, 0x14) = arg2;
+            M2C_FIELD(temp_v0, u16 *, 0x12) = temp_copy;
             M2C_FIELD(temp_v0, s32 *, 0x28) = arg0;
             M2C_FIELD(temp_v0, s16 *, 0x38) = 1;
             M2C_FIELD(temp_v0, s16 *, 0x3A) = 0;
             M2C_FIELD(temp_v0, s32 *, 0x3C) = 1;
-            M2C_FIELD(temp_v0, u16 *, 0x12) = (u16) M2C_FIELD(arg1, u16 *, 6);
             func_8004F088(temp_v0);
             return temp_v0;
         }
-        func_8004CBD8(temp_v0_2);
+        do { do { do { func_8004CBD8(temp_v0_2); } while (0); } while (0); } while (0);
         goto block_4;
     }
 block_4:
