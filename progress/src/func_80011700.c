@@ -28,7 +28,7 @@ extern M2C_UNK D_8007F1F8;
 extern M2C_UNK D_8007F204;
 extern M2C_UNK D_8007F210;
 
-void func_80011700(void *arg0) {
+void * func_80011700(void *arg0) {
     void *temp_a0;
     void *temp_a0_10;
     void *temp_a0_2;
@@ -104,4 +104,5 @@ void func_80011700(void *arg0) {
     M2C_FIELD(temp_a0_10, M2C_UNK **, 0xC) = &D_8007F210;
     M2C_FIELD(arg0, s8 *, 0x1B8) = 1;
     M2C_FIELD(arg0, s8 *, 0x1BD) = -1;
+    return arg0;
 }
