@@ -21,7 +21,8 @@ s32 func_80031780(void *arg0) {
     void *temp_a1;
 
     var_a2 = 0;
-loop_1:
+for (;;)
+{
     if (var_a2 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
         temp_a1 = (*(var_a2 + D_80081A08) * 0x5C) + D_8007F618;
         var_v1 = 0;
@@ -32,7 +33,9 @@ loop_1:
         if (var_v1 != 0) {
             return 1;
         }
-        goto loop_1;
+        continue;
     }
+break;
+}
     return 0;
 }
