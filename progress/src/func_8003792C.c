@@ -16,12 +16,14 @@ s32 func_8005B9F0();
 extern char D_8008C9CC[];
 
 void func_8003792C(void *arg0, s16 arg1) {
+    char *__base_D_8008C9CC;
     s16 temp_a0;
 
     M2C_FIELD(arg0, s16 *, 0xC) = arg1;
     M2C_FIELD(arg0, s16 *, 0xA) = arg1;
     temp_a0 = M2C_FIELD(arg0, s16 *, 0xE);
     if (temp_a0 != -1) {
-        func_8005B9F0(M2C_FIELD(((temp_a0 * 4) + D_8008C9CC), s32 *, 0x140));
+        __base_D_8008C9CC = D_8008C9CC;
+        func_8005B9F0(M2C_FIELD(((temp_a0 * 4) + __base_D_8008C9CC), s32 *, 0x140));
     }
 }
