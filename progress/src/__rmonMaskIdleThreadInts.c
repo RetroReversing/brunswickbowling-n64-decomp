@@ -15,23 +15,23 @@ typedef s32 M2C_UNK32;
 void *func_8006C950();                              /* extern */
 
 void __rmonMaskIdleThreadInts(void) {
-    s32 var_v0;
     void *var_a0;
 
     var_a0 = func_8006C950();
     if (M2C_FIELD(var_a0, s32 *, 4) != -1) {
-        var_v0 = M2C_FIELD(var_a0, s32 *, 4);
-loop_2:
-        if (var_v0 == 0) {
+for (;;)
+{
+        if (M2C_FIELD(var_a0, s32 *, 4) == 0) {
             M2C_FIELD(var_a0, s32 *, 0x118) = (s32) ((M2C_FIELD(var_a0, s32 *, 0x118) & 0xFFFF00FE) | 0x6C01);
             return;
         }
         var_a0 = M2C_FIELD(var_a0, void **, 0xC);
-        var_v0 = M2C_FIELD(var_a0, s32 *, 4);
-        if (var_v0 == -1) {
+        if (M2C_FIELD(var_a0, s32 *, 4) == -1) {
 
         } else {
-            goto loop_2;
+            continue;
         }
+break;
+}
     }
 }
