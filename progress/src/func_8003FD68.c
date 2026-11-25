@@ -19,9 +19,10 @@ s32 func_8003FD68(void *arg0, s32 arg1, s32 arg2) {
     s32 temp;
 
     temp = *(s32 *)((s8 *)arg0 + 0x24);
-    __base_D_8009C220 = D_8009C220;
-    if (temp == 0) {
-        return ((*(u8 *)((s8 *)(arg2 + __base_D_8009C220) + (-0x200))) & arg1) != 0;
+    if (temp != 0) {
+        return 0;
     }
+    __base_D_8009C220 = D_8009C220;
+    return ((*(u8 *)((s8 *)(arg2 + __base_D_8009C220) + (-0x200))) & arg1) != 0;
     return 0;
 }
