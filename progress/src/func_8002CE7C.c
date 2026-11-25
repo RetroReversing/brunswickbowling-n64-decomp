@@ -34,9 +34,9 @@ void func_8002CE7C(void *arg0, s16 arg1, s16 arg2) {
             M2C_FIELD(arg0, u16 *, 0x12) = (u16) (M2C_FIELD(arg0, u16 *, 0x12) + 1);
         }
     }
-    if (func_8002C4E0(&D_8008AA64) == 0) {
+    if (func_8002C4E0(&D_8008AA64) != 0) {
+        func_8002CE14(arg0);
+    } else {
         M2C_FIELD(arg0, s16 *, 0x14) = arg2;
-        return;
     }
-    func_8002CE14(arg0);
 }

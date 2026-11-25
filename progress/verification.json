@@ -73182,6 +73182,91 @@
    "vram": 2147921048,
    "unit": "local_source_184683595318",
    "mode": "rom"
+  },
+  "func_8002CE7C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1795634251.716631,
+   "attempt_id": 184683609259,
+   "source_sha256": "3489bda737fb23c227e2f332e405643e7d6693680c652c9f575788e272b76f88",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "88c2189001d497b967c624f875d87a8b73e6f8f4102e30c6d35dabdc6f0e8303",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "9835c8773906c8725fcef722842f7ddd24a6a79e80a28cb23ae8c66e5967d6e4",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "3d4b75c9be971b6f4be95bfbc8f4af6eaab0282fb326c99f9823b46f340a7a0f",
+   "relocations_sha256": "cf22c62e62f950fed1255862ded0082f211e91b777c93bff97e704c8b3584653",
+   "vram": 2147667580,
+   "unit": "code_8000EBB0_02CE7C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -74007,7 +74092,8 @@
   "4eb09690d5016f3acc72601c25034bfd1d6be29944232d98838f70ef218eb881": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern char D_8007F618[];\nextern char D_80081A08[];\n\ns32 func_800316AC(void *arg0) {\n    s32 __index_D_8007F618;\n    s32 var_a0;\n    s32 var_a1;\n    void *temp_v1;\n\n\n    var_a1 = 0;\nfor (;;)\n{\n    if (var_a1 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {\n        __index_D_8007F618 = *(var_a1 + D_80081A08) * 0x5C;\n        loop_goto_1:\n        {\n temp_v1 = D_8007F618 + __index_D_8007F618;\n        }\n        if (0)\n        {\n            goto loop_goto_1;\n        }\n        var_a0 = 0;\n        if ((M2C_FIELD(temp_v1, u8 *, 0x18) != 2) || (M2C_FIELD(temp_v1, s32 *, 0x28) != 0)) {\n            var_a0 = 1;\n        }\n        var_a1 += 1;\n        if (var_a0 != 0) {\n            return 0;\n        }\n        continue;\n    }\nbreak;\n}\n    return 1;\n}\n",
   "423655b553e7ba094b0098bd417b88a5a95d9ddbe818f6818f2e4efc02f95eb1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n\n\n\n#define M2C_CARRY 0\n\n#endif\n\nM2C_UNK func_800231E0(M2C_UNK *, M2C_UNK);          /* extern */\nextern M2C_UNK D_800892F0;\nextern M2C_UNK D_8008AAA0;\nextern s32 D_800926BC;\n\nvoid func_80018370(void) {\n    s8 *temp;\n    D_800926BC = 1;\n    temp = (s8 *)(&D_8008AAA0);\n    (*(s16 *)(temp + (0x24))) = 0xF0;\n    (*(s32 *)((s8 *)(&D_8008AAA0) + (0x14))) = 0;\n    func_800231E0(&D_800892F0, -0xA0);\n    (*(s32 *)((s8 *)(&D_800892F0) + (0x18))) = 0;\n}\n",
   "e0a4bc5105e4bb516d4183ce19e912fbe7b5878477f3df67e5f41769dec150f7": "/* Same-name source lead: __rmonSendHeader in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */\n/* Same-name source lead: __rmonSendHeader in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */\nvoid __rmonSendHeader(KKHeader* block, s32 size, s32 type) {\n    s32 totalSent;\n    s32 sent;\n    char* p = (char*)block;\n\n    block->rev = KK_REV;\n    block->type = type;\n    for (totalSent = 0; (u32)totalSent < (u32)size; totalSent += sent) {\n        sent = __osRdbSend(p + totalSent, size - totalSent, 8);\n    }\n}\n",
-  "18e99c8eda13d83980e766065e9686d4cf3f6d169e9a4daf603a8afda5b2e2c7": "/* adapted from similar verified C in __rmonSendReply in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\nvoid __rmonSendReply(KKHeader* reply, s32 size, s32 type) {\n    s32 sent = 0;\n    s32 len;\n    reply->length = size;\n    while (sent < 4) {\n        sent += func_8005FEB0((u8*)&size + sent, 4 - sent, 8);\n    }\n    sent = 0;\n    len = size;\n    reply->rev = 2;\n    reply->type = type;\n    while ((u32)sent < (u32)len) {\n        sent += func_8005FEB0((u8*)reply + sent, len - sent, 8);\n    }\n    __rmonIOflush();\n}\n"
+  "18e99c8eda13d83980e766065e9686d4cf3f6d169e9a4daf603a8afda5b2e2c7": "/* adapted from similar verified C in __rmonSendReply in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\nvoid __rmonSendReply(KKHeader* reply, s32 size, s32 type) {\n    s32 sent = 0;\n    s32 len;\n    reply->length = size;\n    while (sent < 4) {\n        sent += func_8005FEB0((u8*)&size + sent, 4 - sent, 8);\n    }\n    sent = 0;\n    len = size;\n    reply->rev = 2;\n    reply->type = type;\n    while ((u32)sent < (u32)len) {\n        sent += func_8005FEB0((u8*)reply + sent, len - sent, 8);\n    }\n    __rmonIOflush();\n}\n",
+  "3489bda737fb23c227e2f332e405643e7d6693680c652c9f575788e272b76f88": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8002C0DC(M2C_UNK *, s16, s16);         /* extern */\ns32 func_8002C4E0(M2C_UNK *);                       /* extern */\nM2C_UNK func_8002CE14(void *);                      /* extern */\nextern M2C_UNK D_8008AA64;\n\nvoid func_8002CE7C(void *arg0, s16 arg1, s16 arg2) {\n    func_8002C0DC(&D_8008AA64, arg1, arg2);\n    if (arg1 == 0x7FE0) {\n        M2C_FIELD(arg0, u16 *, 4) = (u16) (M2C_FIELD(arg0, u16 *, 4) + 1);\n        M2C_FIELD(arg0, u16 *, 0xC) = (u16) (M2C_FIELD(arg0, u16 *, 0xC) + 1);\n        if (arg2 == 0) {\n            M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) + 1);\n            M2C_FIELD(arg0, u16 *, 0xE) = (u16) (M2C_FIELD(arg0, u16 *, 0xE) + 1);\n        }\n    } else {\n        M2C_FIELD(arg0, u16 *, 8) = (u16) (M2C_FIELD(arg0, u16 *, 8) + 1);\n        M2C_FIELD(arg0, u16 *, 0x10) = (u16) (M2C_FIELD(arg0, u16 *, 0x10) + 1);\n        if (arg2 == 0) {\n            M2C_FIELD(arg0, u16 *, 0xA) = (u16) (M2C_FIELD(arg0, u16 *, 0xA) + 1);\n            M2C_FIELD(arg0, u16 *, 0x12) = (u16) (M2C_FIELD(arg0, u16 *, 0x12) + 1);\n        }\n    }\n    if (func_8002C4E0(&D_8008AA64) != 0) {\n        func_8002CE14(arg0);\n    } else {\n        M2C_FIELD(arg0, s16 *, 0x14) = arg2;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
