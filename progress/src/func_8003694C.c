@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8004CDEC(M2C_UNK, M2C_UNK);                /* extern */
-extern s32 D_8007C3F4;
+extern u32 D_8007C3F4;
 
 void func_8003694C(void) {
     D_8007C3F4 = func_8004CDEC(0x28380, 0x10);
