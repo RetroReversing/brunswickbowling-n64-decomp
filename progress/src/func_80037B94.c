@@ -14,15 +14,16 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8008E9E0;
 
+typedef struct { u8 pad_0[0x4]; void * f4; u8 pad_8[0x6C]; void * f74; u8 pad_78[0x3C]; s32 fB4; u8 pad_B8[0x3C]; s32 fF4; } PtrRec_temp_a0;
 s32 func_80037B94(s32 arg0, void *arg1, s16 arg2) {
     void *temp_a0;
 
     temp_a0 = arg0 + (arg2 * 4);
-    M2C_FIELD(temp_a0, void **, 4) = arg1;
-    M2C_FIELD(temp_a0, s32 *, 0xB4) = (s32) D_8008E9E0;
+    ((PtrRec_temp_a0 *) temp_a0)->f4 = arg1;
+    ((PtrRec_temp_a0 *) temp_a0)->fB4 = (s32) D_8008E9E0;
     M2C_FIELD(arg1, s16 *, 0xE) = arg2;
     M2C_FIELD(arg1, s16 *, 0x14) = 0;
-    M2C_FIELD(temp_a0, void **, 0x74) = arg1;
-    M2C_FIELD(temp_a0, s32 *, 0xF4) = (s32) D_8008E9E0;
+    ((PtrRec_temp_a0 *) temp_a0)->f74 = arg1;
+    ((PtrRec_temp_a0 *) temp_a0)->fF4 = (s32) D_8008E9E0;
     return (s32) arg2;
 }
