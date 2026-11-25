@@ -12609,6 +12609,19 @@
    "timeout": 20,
    "function": "func_80036CB0",
    "vram": 2147708080
+  },
+  "431792:2147915440": {
+   "vram": 2147915440,
+   "function": "__rmonSetFault",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -12869,7 +12882,8 @@
   "code_8000EBB0_037A10": "common_code_8000EBB0_037A10.h",
   "local_source_184683594697": "common_local_source_184683594697.h",
   "code_8000EBB0_036CB0": "common_code_8000EBB0_036CB0.h",
-  "local_source_184683594809": "common_local_source_184683594809.h"
+  "local_source_184683594809": "common_local_source_184683594809.h",
+  "local_source_184683595292": "common_local_source_184683595292.h"
  },
  "functions": {
   "func_80003390": {
@@ -20359,8 +20373,8 @@
   },
   "__rmonSetFault": {
    "vram": 2147915440,
-   "best_score": 474,
-   "best_by": "permuter-184683595292"
+   "matched_by": "permuter-184683595292",
+   "readable": false
   },
   "__rmonInit": {
    "vram": 2147915500,
