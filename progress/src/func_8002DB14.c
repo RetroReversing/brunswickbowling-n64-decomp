@@ -15,25 +15,25 @@ typedef s32 M2C_UNK32;
 s32 func_8002DB9C();
 extern s32 D_8007DA44;
 
+typedef struct { u8 pad_0[0x4]; s32 f4; s32 f8; s32 fC; u8 pad_10[0x8]; s32 f18; s32 f1C; u8 pad_20[0x8]; s32 f28; s32 f2C; s32 f30; } PtrRec_arg0;
 void func_8002DB14(void *arg0) {
     s32 var_a1;
     void *var_a0;
 
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) D_8007DA44;
+    ((PtrRec_arg0 *) arg0)->f4 = 0;
+    ((PtrRec_arg0 *) arg0)->f8 = 0;
+    ((PtrRec_arg0 *) arg0)->f2C = 0;
+    ((PtrRec_arg0 *) arg0)->fC = 0;
+    ((PtrRec_arg0 *) arg0)->f30 = 0;
+    ((PtrRec_arg0 *) arg0)->f18 = 1;
+    ((PtrRec_arg0 *) arg0)->f28 = (s32) D_8007DA44;
+    ((PtrRec_arg0 *) arg0)->f1C = func_8002DB9C(arg0, 0);
     var_a1 = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = func_8002DB9C(arg0, 0);
-    if (D_8007DA44 > 0) {
+    if (var_a1 < D_8007DA44) {
         var_a0 = arg0;
         do {
-            M2C_FIELD(var_a0, s8 *, 0x34) = 0;
+            M2C_FIELD(var_a0, s8 *, var_a1 * 0x18 + 0x34) = 0;
             var_a1 += 1;
-            var_a0 += 0x18;
         } while (var_a1 < D_8007DA44);
     }
 }
