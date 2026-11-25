@@ -5,11 +5,11 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
+
+
+
 #define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
+
 #endif
 
 M2C_UNK func_8002AAC0(M2C_UNK);                     /* extern */
@@ -21,12 +21,14 @@ extern M2C_UNK D_8008BA90;
 extern M2C_UNK D_8008ED80;
 
 void func_80036C08(void) {
+    s8 *temp;
     func_8002AAC0(-1);
     func_800341B0(&D_8008BA90);
-    M2C_FIELD(&D_80083AF0, s32 *, 0x9C) = 0;
-    M2C_FIELD(&D_80083AF0, s32 *, 0xA0) = 0;
+    temp = (s8 *)(&D_80083AF0);
+    (*(s32 *)(temp + (0x9C))) = 0;
+    (*(s32 *)((s8 *)(&D_80083AF0) + (0xA0))) = 0;
     func_800432AC(&D_8008ED80);
     func_8003F328(&D_80083AF0, 0x10A, 0x3C, 0, 0, 0, 0);
-    M2C_FIELD(&D_80083AF0, s32 *, 0xA0) = 1;
-    M2C_FIELD(&D_80083AF0, s32 *, 0x9C) = 1;
+    (*(s32 *)((s8 *)(&D_80083AF0) + (0xA0))) = 1;
+    (*(s32 *)((s8 *)(&D_80083AF0) + (0x9C))) = 1;
 }
