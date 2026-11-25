@@ -27,23 +27,35 @@ s32 func_8001B680(void *arg0, s32 arg1, s32 arg2) {
         if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
             func_8001BDE4(arg0, 0);
             var_a0 = D_8008C894;
-block_8:
+
             func_800375C0(var_a0, 1);
             return 0;
         }
         return 1;
     case 0x211:
         var_a0 = D_8008C8C4;
-        goto block_8;
+        {
+func_800375C0(var_a0, 1);
+return 0;
+}
     case 0x212:
         var_a0 = D_8008C87C;
-        goto block_8;
+        {
+func_800375C0(var_a0, 1);
+return 0;
+}
     case 0x213:
         var_a0 = D_8008C894;
-        goto block_8;
+        {
+func_800375C0(var_a0, 1);
+return 0;
+}
     case 0x214:
         var_a0 = D_8008C8DC;
-        goto block_8;
+        {
+func_800375C0(var_a0, 1);
+return 0;
+}
     default:
         /* Duplicate return node #10. Try simplifying control flow for better match */
         return 1;
