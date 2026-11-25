@@ -23,11 +23,12 @@ void func_8002D1A8(void *arg0, s16 arg1, s16 arg2, M2C_UNK arg3) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x108);
     if (temp_v1 < 0xC) {
         var_a0 = arg0 + ((temp_v1 * 0x14) + 4);
+      func_8002C0DC(var_a0, arg1, arg2, arg3);
     } else {
         temp_s0 = arg0 + 0xF4;
         func_8002BE68(temp_s0);
         var_a0 = temp_s0;
+      func_8002C0DC(var_a0, arg1, arg2, arg3);
     }
-    func_8002C0DC(var_a0, arg1, arg2, arg3);
     M2C_FIELD(arg0, s32 *, 0x118) = (s32) ((arg2 << 0x10) == 0);
 }
