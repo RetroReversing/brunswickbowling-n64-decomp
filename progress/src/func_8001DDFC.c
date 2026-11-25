@@ -49,5 +49,5 @@ void func_8001DDFC(void *arg0) {
 block_6:
         func_8001DAD8(arg0);
     }
-    func_80023B50(arg0);
+    do { do { func_80023B50(arg0); } while (0); } while (0);
 }
