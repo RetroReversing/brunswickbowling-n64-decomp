@@ -17,20 +17,20 @@ extern s32 D_8009C0A0;
 
 void func_80037A10(void *arg0, s32 arg1) {
     s32 var_v1;
-    void *var_a2;
 
-    var_v1 = 0;
+    do { var_v1 = 0; } while (0);
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+      void *var_a2;
         var_a2 = arg0;
 loop_2:
         var_a2 += 4;
         if (var_v1 < 0xC) {
-            var_v1 += 1;
+            do { var_v1 += 1; } while (0);
             if (M2C_FIELD(var_a2, s32 *, 0x44) != 0) {
                 goto loop_2;
             }
         }
     }
-    M2C_FIELD((arg0 + (var_v1 * 4)), s32 *, 0x44) = arg1;
+    M2C_FIELD((arg0 + ((var_v1 << 2))), s32 *, 0x44) = arg1;
     D_8009C0A0 = D_8008E9E0;
 }
