@@ -79282,6 +79282,100 @@
    "vram": 2147915440,
    "unit": "local_source_184683595292",
    "mode": "rom"
+  },
+  "func_800527A0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1795641159.132523,
+   "attempt_id": 184683613349,
+   "source_sha256": "63ce0745fa22fc681642da9184842853e4c7ec0eae597d1bf9904d56993b6398",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 224,
+   "compiler": {
+    "toolchain": "sn-n64-272-0004",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0004",
+    "registry_sha256": "1c9038fd9da36fa982d61717604ab01085cdae3dd2da812c13e8d5efeceb97b1",
+    "install_sha256": "97bb205038eb6a286f4b50756cccd75e5802e31e3cc30fed15977c5c7a8e1535",
+    "executables": {
+     "cc1n64.exe": "17b0d9dc6a80b2aaec90f912bb442321ec8bc5cecaf7071f5bd187e1d6525d49"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0004",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594872",
+    "scoring_revision": "9835c8773906c8725fcef722842f7ddd24a6a79e80a28cb23ae8c66e5967d6e4",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "be9ba85b8e5b11c16c1bd963b928a273eac549e5ffb746088b19f509d61668b6",
+   "relocations_sha256": "7358fcf2919970e0f80a8ce407f07d9e5c37a2eb8000e3d8bb81de63c1f4c0df",
+   "vram": 2147821472,
+   "unit": "local_source_184683594872",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -80169,7 +80263,8 @@
   "e6fdce5ceabebd72a5c799a76e6efbc5c72a1802cccf20419306a4e6c65d6a5e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800474F0();                            /* extern */\n\nvoid func_80047328(void *arg0, void *arg1, s32 arg2) {\n  f32 lit_0p0;\n    M2C_FIELD(arg0, s32 *, 0xA4) = arg2;\n    do { M2C_FIELD(arg0, s32 *, 0xC8) = (s32) M2C_FIELD(arg1, s32 *, 0xC8); } while (0);\n    M2C_FIELD(arg0, s32 *, 0x44) = (s32) M2C_FIELD(arg1, s32 *, 0x44);\n    func_800474F0();\n    lit_0p0 = 0.0f;\n    M2C_FIELD(arg0, f32 *, 0x84) = lit_0p0;\n    M2C_FIELD(arg0, f32 *, 0x80) = lit_0p0;\n    M2C_FIELD(arg0, f32 *, 0x7C) = lit_0p0;\n}\n",
   "4e1aa208451e2ea7a2d84ea3eb13d47b1119ade4457cfebabaffe9b9ade7b783": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\ns32 func_80036DA4();\nextern s32 D_80075A20;\nextern u8 D_8008BA90[];\nextern s32 D_8008BAA8;\nextern s32 D_8008BAE8;\n\nvoid func_80036CB0(void) {\n    u8 *base_D_8008BA90 = D_8008BA90;\n    void *temp_v0;\n    s32 *__base_D_80075A20;\n    s32 **temp;\n\n    temp = (s32 **)(base_D_8008BA90 + 0x10);\n    __base_D_80075A20 = &D_80075A20;\n\n    temp_v0 = base_D_8008BA90 + 8;\n    (*temp) = __base_D_80075A20;\n    (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;\n    (*(void **)(base_D_8008BA90 + 8)) = temp_v0;\n    (*(s32 **)(base_D_8008BA90 + 0x10)) = __base_D_80075A20;\n    func_80036DA4(&D_8008BAA8);\n    func_80036DA4(&D_8008BAE8);\n}\n",
   "515949f3ae21d2dd61fdec14f4831688b40753abb6634ed843c7a0c239beff07": "void func_8004F1F4(void *arg0, char arg1, s32 arg2, u32 arg3, s32 arg4)\n{\n  *((s16 *) (((char *) arg0) + 0x38)) = (s16) ((arg4 & 1) | (((arg3 >> 2) & 0x3E) | ((((s16) (arg1 << 8)) & (~0x7FF)) | ((arg2 * 8) & 0x7C0))));\n}\n\n",
-  "f455407ccb97e1e65d221b7329be1c3911e22a78aca8c69794caaf5647d29375": "/* Same-name source lead: __rmonSetFault in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */\ns32 __rmonSetFault(RmonMsg* msg) {\n    RmonMsg* p = msg;\n    RmonHdr16 hdr;\n    hdr.type = p->type;\n    hdr.flags = 0;\n    hdr.id = p->id;\n    __rmonSendReply(&hdr, 0x10, 1);\n    return 0;\n}\n"
+  "f455407ccb97e1e65d221b7329be1c3911e22a78aca8c69794caaf5647d29375": "/* Same-name source lead: __rmonSetFault in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */\ns32 __rmonSetFault(RmonMsg* msg) {\n    RmonMsg* p = msg;\n    RmonHdr16 hdr;\n    hdr.type = p->type;\n    hdr.flags = 0;\n    hdr.id = p->id;\n    __rmonSendReply(&hdr, 0x10, 1);\n    return 0;\n}\n",
+  "63ce0745fa22fc681642da9184842853e4c7ec0eae597d1bf9904d56993b6398": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\nextern volatile s32 D_80097030;\nextern u32 D_8009DB68;\nextern volatile u32 D_8009DE10;\n\nvoid func_800527A0(void) {\n    do {\n\n    } while (D_80097030 != 0);\n    do {\n\n    } while ((u32) D_8009DE10 < (u32) D_8009DB68);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
