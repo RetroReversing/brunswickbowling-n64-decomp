@@ -17,16 +17,12 @@ void func_80049BE8(void *arg0, s8 arg1, s8 arg2, s8 arg3) {
     s32 var_t1;
     u32 var_t0;
 
-    var_t0 = 0;
-    if (M2C_FIELD(arg0, u32 *, 8) != 0) {
-        var_t1 = 0;
-        do {
-            temp_v1 = M2C_FIELD((var_t1 + M2C_FIELD(arg0, s32 *, 0x28)), u16 *, 6) * 0x14;
+    
+    for (var_t0 = 0; var_t0 < (u32) M2C_FIELD(arg0, u32 *, 8); var_t0 += 1) {
+
+            temp_v1 = M2C_FIELD(((var_t0 * 0xC) + M2C_FIELD(arg0, s32 *, 0x28)), u16 *, 6) * 0x14;
             M2C_FIELD((temp_v1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xC) = arg1;
             M2C_FIELD((temp_v1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xD) = arg2;
-            var_t0 += 1;
             M2C_FIELD((temp_v1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xE) = arg3;
-            var_t1 += 0xC;
-        } while (var_t0 < (u32) M2C_FIELD(arg0, u32 *, 8));
-    }
+}
 }
