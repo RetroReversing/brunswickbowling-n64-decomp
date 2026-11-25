@@ -26,7 +26,6 @@ extern s32 D_8008E9B0;
 void func_800391F4(void *arg0) {
     int arg0_flag;
     char sp18[0x40];
-    s32 *var_a3;
     s32 temp_a2;
 
     func_80029704(0x190, 0x28, 0, 0);
@@ -38,13 +37,9 @@ void func_800391F4(void *arg0) {
     {
         goto loop_goto_1;
     }
-    do { arg0_flag = *(s32 *)((s8 *)arg0 + 0x20); } while (0);
-    if (arg0_flag != 0) {
-        var_a3 = &D_8007808C;
-    } else {
-        var_a3 = &D_80078098;
-    }
-    func_8005978C(sp18, &D_80078074, temp_a2, var_a3);
+    __repair_rows: { arg0_flag = *(s32 *)((s8 *)arg0 + 0x20); }
+if (0) goto __repair_rows;
+    func_8005978C(sp18, &D_80078074, temp_a2, (arg0_flag != 0) ? (s32 *) (&D_8007808C) : (s32 *) (&D_80078098));
     func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x6A, sp18);
     func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x7A, &D_800780A0);
 }
