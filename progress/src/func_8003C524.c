@@ -24,8 +24,8 @@ void func_8003C524(void) {
     void *temp_v0_2;
     s32 **temp;
 
-    do { __base_D_8008E450 = D_8008E450;
- temp_v0 = __base_D_8008E450 + 8; } while (0);
+    __base_D_8008E450 = D_8008E450;
+    temp_v0 = __base_D_8008E450 + 8;
     (*(s32 **)((s8 *)__base_D_8008E450 + 0x10)) = D_80075A20;
     (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;
     (*(void **)((s8 *)__base_D_8008E450 + 8)) = temp_v0;
