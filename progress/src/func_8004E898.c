@@ -19,6 +19,6 @@ extern s32 D_8009CDD8;
 
 void func_8004E898(void *arg0) {
     D_8009CD90 &= ~M2C_FIELD(arg0, u16 *, 0x72);
-    func_80071700();
+    func_80071700(arg0);
     func_8007169C(D_8009CDD8, arg0);
 }
