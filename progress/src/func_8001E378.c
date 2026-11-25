@@ -23,8 +23,8 @@ void func_8001E378(void) {
     void *temp_v0;
     void *temp_v0_2;
 
-    do { __base_D_800835F0 = D_800835F0;
- temp_v0 = __base_D_800835F0 + 8; } while (0);
+    { __base_D_800835F0 = D_800835F0;
+ { { { temp_v0 = __base_D_800835F0 + 8; } } } }
     M2C_FIELD(__base_D_800835F0, s32 **, 0x10) = D_80075A20;
     M2C_FIELD(temp_v0, void **, 4) = temp_v0;
     M2C_FIELD(__base_D_800835F0, void **, 8) = temp_v0;
