@@ -1500,14 +1500,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
  },
  {
-  "function": "__rmonSetGRegisters",
-  "text": "Profile probe: this saved C scores 1766 under gcc-2.7.2-kmc -G0 -mips3 -O2 -mgp32 -mfp32 (it is library code, and libultra was built with KMC GCC 2.7.2), 1976 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-184683595296",
-  "created_at": 1795629814.422409,
-  "score_before": 1976,
-  "score_after": 1766
- },
- {
   "function": "__rmonSendHeader",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 104-byte function fingerprint 762a358be778dd231ba12f813d9a494adbfeae97; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -1600,5 +1592,13 @@
   "created_at": 1795622962.116008,
   "score_before": 285,
   "score_after": 30
+ },
+ {
+  "function": "__rmonSetGRegisters",
+  "text": "Profile probe: this saved C scores 1766 under gcc-2.7.2-kmc -G0 -mips3 -O2 -mgp32 -mfp32 (it is library code, and libultra was built with KMC GCC 2.7.2), 1976 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-184683595296",
+  "created_at": 1795629814.422409,
+  "score_before": 1976,
+  "score_after": 1766
  }
 ]
