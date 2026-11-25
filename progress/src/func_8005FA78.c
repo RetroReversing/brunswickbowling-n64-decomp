@@ -26,8 +26,9 @@ u32 func_8005FA78(s32 arg0) {
     temp2 = arg0 - 0x10;
     temp = ((D_800A5D60 + D_800A5D6C) - temp2) & ~0xF;
     temp_a1 = temp;
-    if (temp_a1 >= var_v0) {
-        var_v0 = temp_a1;
+    if (temp_a1 < var_v0) {
+        return var_v0;
     }
-    return var_v0;
+    
+    return (temp_a1);
 }
