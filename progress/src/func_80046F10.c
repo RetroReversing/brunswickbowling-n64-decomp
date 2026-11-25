@@ -17,12 +17,11 @@ extern M2C_UNK D_80079AB0;
 
 void func_80046F10(void *arg0) {
     u32 var_s0;
+    s32 pad[16];
 
-    var_s0 = 0;
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), u32 *, 0x10) != 0) {
-        do {
+    
+    for (var_s0 = 0; var_s0 < (u32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), u32 *, 0x10); var_s0 += 1) {
+
             func_80050DE8(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), s32 *, 0x30) + (var_s0 << 5), &D_80079AB0);
-            var_s0 += 1;
-        } while (var_s0 < (u32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), u32 *, 0x10));
-    }
+}
 }
