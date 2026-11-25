@@ -17,15 +17,14 @@ M2C_UNK func_8005B798(M2C_UNK, M2C_UNK);            /* extern */
 extern s32 D_8008E9E0;
 
 void func_80037C78(void *arg0) {
-    s16 var_s0;
+    s32 var_s0;
     s32 var_v1;
     void *var_s1;
     void *var_v0;
-
-    var_s0 = 0;
     M2C_FIELD(arg0, s32 *, 0x134) = (s32) D_8008E9E0;
     func_8005B798(3, 1);
     var_s1 = arg0;
+    var_s0 = 0;
     do {
         func_80037C2C(arg0, var_s0);
         M2C_FIELD(var_s1, s32 *, 0xB4) = 0;
