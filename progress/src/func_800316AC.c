@@ -16,14 +16,25 @@ extern char D_8007F618[];
 extern char D_80081A08[];
 
 s32 func_800316AC(void *arg0) {
+    s32 __index_D_8007F618;
     s32 var_a0;
     s32 var_a1;
     void *temp_v1;
 
+
     var_a1 = 0;
-loop_1:
+for (;;)
+{
     if (var_a1 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-        temp_v1 = (*(var_a1 + D_80081A08) * 0x5C) + D_8007F618;
+        __index_D_8007F618 = *(var_a1 + D_80081A08) * 0x5C;
+        loop_goto_1:
+        {
+ temp_v1 = D_8007F618 + __index_D_8007F618;
+        }
+        if (0)
+        {
+            goto loop_goto_1;
+        }
         var_a0 = 0;
         if ((M2C_FIELD(temp_v1, u8 *, 0x18) != 2) || (M2C_FIELD(temp_v1, s32 *, 0x28) != 0)) {
             var_a0 = 1;
@@ -32,7 +43,9 @@ loop_1:
         if (var_a0 != 0) {
             return 0;
         }
-        goto loop_1;
+        continue;
     }
+break;
+}
     return 1;
 }
