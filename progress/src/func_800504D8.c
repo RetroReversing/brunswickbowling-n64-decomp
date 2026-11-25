@@ -46,11 +46,15 @@ void func_800504D8(s32 arg0, s32 arg1, u32 arg2) {
     if (var_s1 != 0) {
         if (var_s1 & 1) {
             var_a2 = var_s1 + 1;
-            goto block_13;
+            {
+func_8005061C(var_s2, D_8009D8E0, var_a2);
+func_80057FA0(var_s3, D_8009D8E0, var_s1);
+return;
+}
         }
         if (var_s3 & 7) {
             var_a2 = var_s1;
-block_13:
+
             func_8005061C(var_s2, D_8009D8E0, var_a2);
             func_80057FA0(var_s3, D_8009D8E0, var_s1);
             return;
