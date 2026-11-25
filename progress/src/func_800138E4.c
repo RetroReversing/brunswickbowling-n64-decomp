@@ -46,17 +46,18 @@ s32 func_800138E4(void *arg0, s32 arg1, s32 arg2) {
                     temp_v1 = M2C_FIELD(arg0, void **, 0x34);
                     if ((temp_v1 == NULL) || (temp_v0_2 = M2C_FIELD(temp_v1, void **, 0x10), (M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x44)(temp_v1 + M2C_FIELD(temp_v0_2, s16 *, 0x40)) == 0))) {
                         func_8001BDE4(D_80082F78, M2C_FIELD(arg0, void **, 0x34));
-                        return 0;
+                        goto __shared_return_0;
                     }
                     func_8001BE7C(D_80082F78, M2C_FIELD(arg0, void **, 0x34));
                     func_8001C08C(D_80082F78, arg0);
-                    return 0;
+                    goto __shared_return_0;
                 }
                 goto block_13;
             }
             func_800375C0(D_8008C8AC, 1);
 block_13:
-            return 0;
+            __shared_return_0:
+    return 0;
         }
         /* Duplicate return node #15. Try simplifying control flow for better match */
         return 1;
