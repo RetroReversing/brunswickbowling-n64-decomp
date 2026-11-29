@@ -12,14 +12,16 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-extern s16 D_800827A4;
-extern s32 D_80082E90;
+extern u8 D_800827A4[];
+extern u8 D_80082E90[];
 
 void func_80019090(void) {
-    s16 __repair_narrow_0;
-    s16 __repair_narrow_1;
-    __repair_narrow_0 = (s16) (*(s16 *)((s8 *)D_80082E90 + 0x24));
-    (*(s16 *)((s8 *)D_800827A4 + 0x20)) = __repair_narrow_0;
-    __repair_narrow_1 = (s16) (*(s16 *)((s8 *)D_80082E90 + 0x26));
-    (*(s16 *)((s8 *)D_800827A4 + 0x22)) = __repair_narrow_1;
+    u8 *base_D_80082E90 = D_80082E90;
+    u8 *base_D_800827A4 = D_800827A4;
+    s32 __repair_narrow_0;
+    s32 __repair_narrow_1;
+    __repair_narrow_0 = (s16) (*(s16 *)(base_D_80082E90 + 0x24));
+    (*(s16 *)(base_D_800827A4 + 0x20)) = __repair_narrow_0;
+    __repair_narrow_1 = (s16) (*(s16 *)(base_D_80082E90 + 0x26));
+    (*(s16 *)(base_D_800827A4 + 0x22)) = __repair_narrow_1;
 }
