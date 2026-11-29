@@ -5728,16 +5728,17 @@
    ]
   },
   "425304:2147908952": {
-   "vram": 2147908952,
    "function": "kdebugserver",
+   "vram": 2147908952,
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
     "-mips3",
+    "-O3",
     "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-mfp32"
+   ],
+   "timeout": 20
   },
   "256908:2147740556": {
    "vram": 2147740556,
@@ -13217,7 +13218,8 @@
   "code_80044808_069AE0": "common_code_80044808_069AE0.h",
   "code_80044808_068490": "common_code_80044808_068490.h",
   "code_80044808_06AD50": "common_code_80044808_06AD50.h",
-  "code_80044808_06A42C": "common_code_80044808_06A42C.h"
+  "code_80044808_06A42C": "common_code_80044808_06A42C.h",
+  "code_80044808_067D58": "common_code_80044808_067D58.h"
  },
  "functions": {
   "func_80003390": {
@@ -20542,8 +20544,8 @@
   },
   "kdebugserver": {
    "vram": 2147908952,
-   "best_score": 1611,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "osInitRdb": {
    "vram": 2147909232,
