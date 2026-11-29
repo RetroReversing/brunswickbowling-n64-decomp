@@ -1,4 +1,4 @@
-/* identical to __rmonGetSRegs in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in __rmonGetSRegs in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 length;
     u8 code;
@@ -33,11 +33,11 @@ void __rmonWriteWordTo(u32 *addr, u32 val);
 int func_8006A2C0(void);
 void func_8006A328(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
-extern u32 D_80185400;
-extern u32 D_80185404;
-extern u32 D_80185408;
+extern u32 D_800AC6C0;
+extern u32 D_800AC6C4;
+extern u32 D_800AC6C8;
 
-s32 __rmonGetSRegs(KKHeader *req) {
+/* Debug monitor request: reads all 32 RSP scalar registers (by storing each via a temporary SW instruction in IMEM) and the SP control registers, then sends them as a reply. Fails with -4 if the RSP is running. */ s32 __rmonGetSRegs(KKHeader *req) {
     register KKObjectRequest *request = (KKObjectRequest *)req;
     KKCpSregEvent reply;
     int regno;
@@ -51,9 +51,9 @@ s32 __rmonGetSRegs(KKHeader *req) {
     reply.header.code = request->header.code;
     reply.header.error = 0;
 
-    D_80185400 = __rmonReadWordAt((u32 *)0x04080000);
-    D_80185404 = __rmonReadWordAt((u32 *)0x04001000);
-    D_80185408 = __rmonReadWordAt((u32 *)0x04000000);
+    D_800AC6C0 = __rmonReadWordAt((u32 *)0x04080000);
+    D_800AC6C4 = __rmonReadWordAt((u32 *)0x04001000);
+    D_800AC6C8 = __rmonReadWordAt((u32 *)0x04000000);
     for (regno = 0; regno < 32; regno++) {
         inst = 0xAC000000;
         inst |= (regno & 0x1F) << 16;
@@ -62,9 +62,9 @@ s32 __rmonGetSRegs(KKHeader *req) {
         func_8006A328();
         reply.registers.sregs[regno] = __rmonReadWordAt((u32 *)0x04000000);
     }
-    __rmonWriteWordTo((u32 *)0x04000000, D_80185408);
-    __rmonWriteWordTo((u32 *)0x04001000, D_80185404);
-    __rmonWriteWordTo((u32 *)0x04080000, D_80185400);
+    __rmonWriteWordTo((u32 *)0x04000000, D_800AC6C8);
+    __rmonWriteWordTo((u32 *)0x04001000, D_800AC6C4);
+    __rmonWriteWordTo((u32 *)0x04080000, D_800AC6C0);
 
     reply.registers.sp_dram_addr = __rmonReadWordAt((u32 *)0x04040004);
     reply.registers.sp_mem_addr = __rmonReadWordAt((u32 *)0x04040000);
