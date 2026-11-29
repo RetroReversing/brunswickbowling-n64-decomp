@@ -1,4 +1,4 @@
-/* identical to __rmonSetBreak in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in rmonSetBreakpoint in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef s32 TVid;
 typedef struct KKHeader {
     s32 length;
@@ -30,28 +30,32 @@ typedef struct BreakInfo {
     u32 oldInstruction;
 } BreakInfo;
 extern void __rmonSendReply(KKHeader*, s32, s32);
-extern BreakInfo D_80180FB0[];
-extern BreakInfo D_80181038[];
+extern BreakInfo D_800A8270[];
+extern BreakInfo D_800A82F8[];
 extern u32 __rmonReadWordAt(u32*);
 extern void __rmonWriteWordTo(u32*, u32);
 extern void osWritebackDCache(void*, s32);
 extern void osInvalICache(void*, s32);
 
-s32 __rmonSetBreak(KKHeader* req) {
-    register KKSetBkptRequest* request = (KKSetBkptRequest*)req;
+/* Handles a remote-debugger request to set a software breakpoint at request->addr.
+ * Uses a free slot in the break table (method 1 selects the safe table, which
+ * writes through __rmonWriteWordTo), patches the instruction with a BREAK code
+ * encoding the slot index, and replies with the slot number and saved instruction. */
+s32 __rmonSetBreak(KKHeader* header) {
+    register KKSetBkptRequest* request = (KKSetBkptRequest*)header;
     register BreakInfo* breakBase;
     register BreakInfo* whichBreak;
     register BreakInfo* lastBreak;
-    KKBkptEvent reply;
+    KKBkptEvent event;
 
-    if (req->method == 1) {
-        breakBase = D_80181038;
-        whichBreak = &D_80181038[1];
-        lastBreak = &D_80181038[16];
+    if (header->method == 1) {
+        breakBase = D_800A82F8;
+        whichBreak = &D_800A82F8[1];
+        lastBreak = &D_800A82F8[16];
     } else {
-        breakBase = D_80180FB0;
-        whichBreak = &D_80180FB0[1];
-        lastBreak = &D_80180FB0[16];
+        breakBase = D_800A8270;
+        whichBreak = &D_800A8270[1];
+        lastBreak = &D_800A8270[16];
     }
 
     for (; whichBreak < lastBreak; whichBreak++) {
@@ -68,7 +72,7 @@ s32 __rmonSetBreak(KKHeader* req) {
     }
 
     if (whichBreak->breakAddress == NULL) {
-        if (req->method == 1) {
+        if (header->method == 1) {
             whichBreak->oldInstruction = __rmonReadWordAt(request->addr);
             __rmonWriteWordTo(request->addr, ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD);
         } else {
@@ -80,12 +84,11 @@ s32 __rmonSetBreak(KKHeader* req) {
         whichBreak->breakAddress = request->addr;
     }
 
-    reply.header.code = request->header.code;
-    reply.header.error = 0;
-    reply.object = request->object;
-    reply.bp = whichBreak - breakBase;
-    reply.instruction = whichBreak->oldInstruction;
-    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    event.header.code = request->header.code;
+    event.header.error = 0;
+    event.object = request->object;
+    event.bp = whichBreak - breakBase;
+    event.instruction = whichBreak->oldInstruction;
+    __rmonSendReply(&event.header, sizeof(event), 1);
     return 0;
 }
-
