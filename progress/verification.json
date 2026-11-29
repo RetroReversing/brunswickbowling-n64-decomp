@@ -84252,6 +84252,91 @@
    "vram": 2147863440,
    "unit": "code_80044808_05CB90",
    "mode": "rom"
+  },
+  "func_8005BE0C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1795922725.419211,
+   "attempt_id": 184683614294,
+   "source_sha256": "5a3a87b27cff33afb087a1bc2717769e6ba9fc907e2f027b66ee92b485bbeb77",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "b90ff4ea358adc3554c90e725ef857ab7277114cf288ae668260c765b8f4430c",
+   "relocations_sha256": "a039ad350dc33af6d4cab967e08ff5a1715f574d3ab228bff0bb35ebab4d2311",
+   "vram": 2147859980,
+   "unit": "code_80044808_05BE0C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -85194,7 +85279,8 @@
   "204a855d305b863c0d012eb395c5970f092192800a7a094844dd233f82e3c5c1": "/* adapted from similar verified C in __rmonListThreads in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef s32 TVid;\ntypedef struct KKHeader {\n    s32 length;\n    u8 code;\n    u8 type;\n    s16 error;\n    u8 rev;\n    u8 method;\n    s16 notused2;\n} KKHeader;\ntypedef struct KKObjectRequest {\n    KKHeader header;\n    TVid object;\n} KKObjectRequest;\ntypedef struct KKSetBkptRequest {\n    KKHeader header;\n    TVid object;\n    u32* addr;\n    u32 nbytes;\n} KKSetBkptRequest;\ntypedef struct KKBkptEvent {\n    KKHeader header;\n    TVid object;\n    s32 bp;\n    u32 instruction;\n} KKBkptEvent;\ntypedef struct BreakInfo {\n    u32* breakAddress;\n    u32 oldInstruction;\n} BreakInfo;\nextern void __rmonSendReply(KKHeader*, s32, s32);\ntypedef struct KKObjs {\n    u16 number;\n    TVid objects[1];\n} KKObjs;\ntypedef struct KKObjsEvent {\n    KKHeader header;\n    TVid object;\n    KKObjs objs;\n} KKObjsEvent;\ntypedef struct OSThread {\n    struct OSThread* next;\n    s32 priority;\n    struct OSThread** queue;\n    struct OSThread* tlnext;\n    u16 state;\n    u16 flags;\n    s32 id;\n} OSThread;\nextern char D_800A8390[];\nextern OSThread* func_8006C950(void);\n\n/* Answers a remote-monitor request with the list of thread ids (or a single id for method 1) and sends the reply. */ s32 __rmonListThreads(KKObjectRequest* request) {\n    KKObjsEvent* reply = (KKObjsEvent*)D_800A8390;\n    OSThread* thread;\n\n    reply->object = (request->object == -1) ? 0x3EA : request->object;\n    if (request->header.method == 1) {\n        reply->objs.number = 1;\n        reply->objs.objects[0] = 0x3E8;\n    } else {\n        thread = func_8006C950();\n        reply->objs.number = 0;\n        while (thread->priority != -1) {\n            if (thread->id != 0) {\n                reply->objs.objects[reply->objs.number] = thread->id;\n                reply->objs.number++;\n            }\n            thread = thread->tlnext;\n        }\n    }\n    reply->header.code = request->header.code;\n    reply->header.error = 0;\n    __rmonSendReply(&reply->header, reply->objs.number * 4 + 0x14, 1);\n    return 0;\n}\n",
   "de6036dfbc7f6d8bbb7820331d47853bcb7762086d2024e2d1ace9376193b3d4": "/* adapted from similar verified C in rmonMain in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef void *OSMesg;\ntypedef struct OSMesgQueue_s OSMesgQueue;\ns32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);\nvoid __rmonInit(void);\nvoid __rmonHitBreak(void);\nvoid __rmonHitSpBreak(void);\nvoid __rmonHitCpuFault(void);\n\nextern s32 D_80097D90;\nextern OSMesgQueue D_800AC6A0;\nextern volatile u32 D_800AC6E0;\nextern u32 D_800AC6F0[];\nextern u8 D_800ACB50;\nextern u8 D_800ACB51;\nextern s32 D_800ACB54;\nextern void *D_800ACB58;\n\n/* Debug-monitor thread loop: waits for event messages, sets the pending flags, and dispatches break, SP break and CPU fault handling. */ /* Debug-monitor thread loop: waits for event messages, sets the pending flags, and dispatches break, SP break and CPU fault handling. */ void rmonMain(void *arg) {\n    OSMesg msg;\n\n    D_800ACB50 = D_800ACB51 = D_800AC6E0 = 0;\n\n    __rmonInit();\n    D_80097D90 = 1;\n\n    for (D_800ACB54 = 0, D_800ACB58 = (void *)D_800AC6F0;;) {\n        osRecvMesg(&D_800AC6A0, &msg, 1);\n\n        D_800AC6E0 |= (u32)msg;\n\n        if (D_800AC6E0 & 2) {\n            D_800AC6E0 &= ~2;\n            __rmonHitBreak();\n        }\n        if (D_800AC6E0 & 4) {\n            D_800AC6E0 &= ~4;\n            __rmonHitSpBreak();\n        }\n        if (D_800AC6E0 & 8) {\n            D_800AC6E0 &= ~8;\n            __rmonHitCpuFault();\n        }\n        if (D_800AC6E0 & 0x10) {\n            D_800AC6E0;\n            D_800AC6E0 &= (u8)~0x10;\n        }\n        if (D_800AC6E0 & 0x20) {\n            D_800AC6E0;\n            D_800AC6E0 &= (u8)~0x20;\n        }\n    }\n}\n",
   "02a9e4dc3f29c0eb397b6c08ffde717b87893ff63734ca40fd0ae6d48b33aabd": "/* adapted from similar verified C in kdebugserver in HARVESTMOON64 (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in kdebugserver in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct {\n    unsigned type : 6;\n    unsigned length : 2;\n    char buf[3];\n} rdbPacket;\nextern u8 D_800A7770[12];\nextern u32 D_80097C80;\nextern u8 *D_80097DD0;\nvoid send(u8 *s, u32 n);\n\nstatic u32 string_to_u32(u8 *s) {\n    u32 k;\n\n    k = ((s[0] & 0xFF) << 0x18);\n    k |= ((s[1] & 0xFF) << 0x10);\n    k |= ((s[2] & 0xFF) << 0x8);\n    k |= (s[3] & 0xFF);\n\n    return k;\n}\n\n/* Remote debug server: appends the 3 payload bytes of each packet to the command\n * buffer. Command 2 sends the running thread's register block. Command 1 sends\n * a memory range given by a 4-byte address and a 4-byte length (big-endian). */\nvoid kdebugserver(rdbPacket packet) {\n    u32 i;\n    u32 length;\n    u8 *addr;\n\n    for (i = 0; i < 3; i++) {\n        D_800A7770[D_80097C80++] = packet.buf[i];\n    }\n\n    if (D_800A7770[0] == 2) {\n        send(D_80097DD0 + 0x20, 0x190);\n        D_80097C80 = 0;\n    } else if (D_80097C80 >= 9 && D_800A7770[0] == 1) {\n        addr = (u8 *)string_to_u32(&D_800A7770[1]);\n        length = string_to_u32(&D_800A7770[5]);\n        send(addr, length);\n        D_80097C80 = 0;\n    }\n}",
-  "51a45fdc642b9276d13cd5ca777bca7a93b82ace27e2d8d6aad0a424d76552cf": "/* adapted from similar verified C in func_80073928 in SNOWBOARD KIDS2 (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_80066CCC in RAINBOW SIX (matched), with its names changed by decompdecomp */\n/* identical to func_8002CCE0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019CE40 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to updateVoicePitch in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid alSynSetPitch(void *, void *, f32); /* matched callee */\nf32 func_8005D258(f32); /* matched callee */\nextern f64 D_8007A1B0;\nextern f64 D_8007A1B8;\nextern s32 D_800A5A58;\nextern M2C_UNK D_800A5D10;\n\n/* Advances a voice's pitch, gliding toward its target over the glide length, then sets the synth voice pitch from the exponential of the result. */ void func_8005CB90(void *voice, s32 voiceIndex, f32 pitchDelta) {\n    f32 glideStart;\n    f32 pitch;\n    s32 glideTicks;\n    f64 expArg;\n    u16 glideLength;\n    u8 glideTimer;\n\n    glideTimer = M2C_FIELD(voice, u8 *, 0xB8);\n    pitch = M2C_FIELD(voice, f32 *, 0x2C);\n    glideTicks = glideTimer & 0xFF;\n    if (glideTicks != 0) {\n        glideLength = M2C_FIELD(voice, u16 *, 0xAA);\n        if (glideTimer >= glideLength) {\n            glideStart = M2C_FIELD(voice, f32 *, 0x4C);\n            pitch = glideStart + (((pitch - glideStart) / (f32) glideTicks) * (f32) glideLength);\n        }\n        M2C_FIELD(voice, f32 *, 0x50) = pitch;\n    }\n    pitch += (pitchDelta + M2C_FIELD(voice, f32 *, 0x24));\n    if (pitch != M2C_FIELD(voice, f32 *, 0x28)) {\n        expArg = (f64) pitch * D_8007A1B0;\n        M2C_FIELD(voice, f32 *, 0x28) = pitch;\n        pitch = func_8005D258((f32) expArg);\n        if (D_8007A1B8 < (f64) pitch) {\n            pitch = 2.0f;\n            M2C_FIELD(voice, s8 *, 0xBB) = 0;\n        }\n        alSynSetPitch(&D_800A5D10, D_800A5A58 + (voiceIndex * 0x1C), pitch);\n    }\n}\n"
+  "51a45fdc642b9276d13cd5ca777bca7a93b82ace27e2d8d6aad0a424d76552cf": "/* adapted from similar verified C in func_80073928 in SNOWBOARD KIDS2 (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_80066CCC in RAINBOW SIX (matched), with its names changed by decompdecomp */\n/* identical to func_8002CCE0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019CE40 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to updateVoicePitch in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid alSynSetPitch(void *, void *, f32); /* matched callee */\nf32 func_8005D258(f32); /* matched callee */\nextern f64 D_8007A1B0;\nextern f64 D_8007A1B8;\nextern s32 D_800A5A58;\nextern M2C_UNK D_800A5D10;\n\n/* Advances a voice's pitch, gliding toward its target over the glide length, then sets the synth voice pitch from the exponential of the result. */ void func_8005CB90(void *voice, s32 voiceIndex, f32 pitchDelta) {\n    f32 glideStart;\n    f32 pitch;\n    s32 glideTicks;\n    f64 expArg;\n    u16 glideLength;\n    u8 glideTimer;\n\n    glideTimer = M2C_FIELD(voice, u8 *, 0xB8);\n    pitch = M2C_FIELD(voice, f32 *, 0x2C);\n    glideTicks = glideTimer & 0xFF;\n    if (glideTicks != 0) {\n        glideLength = M2C_FIELD(voice, u16 *, 0xAA);\n        if (glideTimer >= glideLength) {\n            glideStart = M2C_FIELD(voice, f32 *, 0x4C);\n            pitch = glideStart + (((pitch - glideStart) / (f32) glideTicks) * (f32) glideLength);\n        }\n        M2C_FIELD(voice, f32 *, 0x50) = pitch;\n    }\n    pitch += (pitchDelta + M2C_FIELD(voice, f32 *, 0x24));\n    if (pitch != M2C_FIELD(voice, f32 *, 0x28)) {\n        expArg = (f64) pitch * D_8007A1B0;\n        M2C_FIELD(voice, f32 *, 0x28) = pitch;\n        pitch = func_8005D258((f32) expArg);\n        if (D_8007A1B8 < (f64) pitch) {\n            pitch = 2.0f;\n            M2C_FIELD(voice, s8 *, 0xBB) = 0;\n        }\n        alSynSetPitch(&D_800A5D10, D_800A5A58 + (voiceIndex * 0x1C), pitch);\n    }\n}\n",
+  "5a3a87b27cff33afb087a1bc2717769e6ba9fc907e2f027b66ee92b485bbeb77": "/* identical to func_80097C1C in CyberTiger (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800815A4 in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007AD60 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80064FEC in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008BF74 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003C13C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80012B0C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800FBCFC in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80080BDC in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80027D30 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800E4F8C in WIN BACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80023600 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008BDFC in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80029DDC in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80072124 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */\n/* identical to __scHandleRetrace in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80091BFC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008B25C in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800BD8AC in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8009A47C in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003C4AC in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800878BC in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8006A61C in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008835C in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80065F4C in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8006DB94 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008E080_code_8006BD80 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002BF4C in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019C0BC in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to relocateBankHeader in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008E674 in HERCULES (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80065C1C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80087C0C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D96C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800963CC in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8005BE0C in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct { s32 offset; s32 unk4; } BankEntry;\ntypedef struct {\n    s32 count;\n    s32 unk4;\n    s32 unk8;\n    s32 flags;\n    s32 unk10;\n    s32 unk14;\n    BankEntry entries[1];\n} BankHeader;\nextern BankHeader *D_800A5A88;\n\n/* Converts a sound bank's offsets to absolute addresses once, at the given base.\n * Bit 0 of flags marks the bank as already relocated. */\nvoid func_8005BE0C(s32 base) {\n    s32 i;\n    BankHeader *header;\n\n    header = (BankHeader *)base;\n    if (!(header->flags & 1)) {\n        if (D_800A5A88 == NULL) {\n            D_800A5A88 = header;\n        }\n        header->flags = 1;\n        header->unk10 = 0;\n        header->unk14 = base + header->unk14;\n        for (i = 0; i < header->count; i++) {\n            header->entries[i].offset = base + header->entries[i].offset;\n        }\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
