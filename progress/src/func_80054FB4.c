@@ -1,4 +1,5 @@
-/* Partial candidate from function #137438953701 in project #32; rechecked locally. */
+/* adapted from similar verified C in func_8000C230 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
+/* identical to piWriteByte in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,10 +18,9 @@ M2C_UNK func_800549B0(s32, s32);                    /* extern */
 s32 func_800549E4(s32);                             /* extern */
 
 void func_80054FB4(s32 arg0, u8 arg1) {
-    s32 temp_s0;
-    s32 temp_s2;
+    s32 sh;
 
-    temp_s0 = arg0 & ~3;
-    temp_s2 = (~arg0 & 3) * 8;
-    func_800549B0(temp_s0, (func_800549E4(temp_s0) & ~(0xFF << temp_s2)) | ((arg1 & 0xFF) << temp_s2));
+    sh = (~arg0 & 3) * 8;
+    arg0 &= ~3;
+    func_800549B0(arg0, (func_800549E4(arg0) & ~(0xFF << sh)) | (arg1 << sh));
 }
