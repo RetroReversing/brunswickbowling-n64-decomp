@@ -82892,6 +82892,91 @@
    "vram": 2147865176,
    "unit": "code_80044808_05D258",
    "mode": "rom"
+  },
+  "func_8005F380": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1795774612.6078532,
+   "attempt_id": 184683614276,
+   "source_sha256": "3c90be19589299665f9cd72f50cd090868edc2fd8d2688b99c41709e8c6fd641",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "0b33460719cba79ef43fc54ddb41943042257ddd0f85fa9b2ef1f01671dfdf47",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "e250b80008d134095dc17b20c7d1fde4eb9016459e1e533deea433ae1f8dcb14",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "d8c5a7e1611f7031855d95bb0d1c6096cb78cd095bc450bae9e10dc1c18f1db5",
+   "relocations_sha256": "bb2400cf099610a2c18aeeee467a70af35de3f13750ac8e24841a7c297f675c0",
+   "vram": 2147873664,
+   "unit": "code_80044808_05F2A4",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -83818,7 +83903,8 @@
   "d37f4bec06967f2267b96a65a1948cb375e4cca5e0ca74b627d1edb70b07a14f": "/* adapted from similar verified C in func_80099C30 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in initAudioDriver in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct Cfg908D0 {\n    s32 f0;\n    s32 f4;\n    s32 f8;\n    s32 fC;\n    u8 pad10[0x28 - 0x10];\n    s32 f28;\n    s32 f2C;\n    s32 f30;\n    s32 f34;\n    s32 f38;\n    s32 f3C;\n} Cfg908D0;\ntypedef struct A908D0 {\n    s32 a;\n    s32 b;\n    s32 c;\n} A908D0;\ntypedef struct B908D0 {\n    s32 a;\n    s32 b;\n    s32 c;\n    s8 d;\n    s32 e;\n    s32 f;\n} B908D0;\ntypedef struct C908D0 {\n    s32 p;\n    s32 q;\n} C908D0;\n\ns32 func_8005E850(void *, A908D0 *);\ns32 func_8005F130(s32, s32);\ns32 func_8005FA00(s32, s32, s32, s32);\ns32 func_8005FB0C(s32);\ns32 func_8005FB54(void);\ns32 osAiSetFrequency(s32);\nvoid osCreateThread(void *, s32, void (*)(void *), void *, void *, s32);\nvoid osStartThread(void *);\nvoid func_8005F878(void *);\nextern char D_800A5B50[];\nextern s32 D_800A5D00;\nextern C908D0 *D_800A5D04;\nextern s32 D_800A5D08;\nextern char D_800A5D10[];\n\n/* Sets up the audio driver from its config: allocates the synth memory pools and sample buffers, sets the AI frequency, then creates and starts the audio thread. */ void func_8005F740(Cfg908D0 *cfg, s32 arg1, s8 arg2) {\n    A908D0 a;\n    B908D0 b;\n    s32 bufLen;\n    u32 poolIdx;\n\n    a.a = a.b = cfg->f4;\n    a.c = cfg->f28;\n    b.a = func_8005F130(cfg->f38, cfg->f3C);\n    b.d = arg2;\n    b.c = osAiSetFrequency(cfg->f2C);\n    b.b = func_8005FB54();\n    func_8005E850(D_800A5D10, &a);\n    bufLen = func_8005FA00(cfg->f34, b.c, arg1, 30);\n    D_800A5D08 = func_8005FB0C(cfg->f30 * 8);\n    D_800A5D04 = (C908D0 *)func_8005FB0C(0x18);\n    for (poolIdx = 0; poolIdx < 3; poolIdx++) {\n        D_800A5D04[poolIdx].p = func_8005FB0C(bufLen * 4);\n    }\n    D_800A5D00 = func_8005FB0C(0x2000);\n    osCreateThread(D_800A5B50, 3, func_8005F878, 0, (void *)(D_800A5D00 + 0x2000), cfg->fC);\n    osStartThread(D_800A5B50);\n}\n",
   "787f1b5740013529f5c017ec2e6fea12068786c8a2ef1bb39e0656a0a8ca5dfc": "/* adapted from similar verified C in func_80080F08 in CARMAGEDDON64 (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8007D2F8 in Army Men Sarge (matched), with its names changed by decompdecomp */\n/* identical to func_800655A8 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to fadeVoiceChannels in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct VoiceChannel {\n    s32 flags;\n    s32 active;\n    u8 pad8[8];\n    s32 pendingFade;\n    u8 pad14[8];\n    s32 fadeTime;\n    u8 pad20[0x58];\n    s32 loops;\n    u8 pad7C[316 - 0x7C];\n} VoiceChannel;\nextern s32 D_800A5A54;\nextern VoiceChannel *D_800A5A5C;\n\n/* Starts a fade on every active voice channel whose type matches typeMask: looping channels use bit 0, one-shot channels use bit 1. A channel that is already playing is stopped instead of fading. */\nvoid func_8005B798(s32 typeMask, s32 fadeFrames) {\n    VoiceChannel *channel;\n    s32 i;\n    s32 time;\n\n    time = fadeFrames;\n    if (fadeFrames == 0) {\n        time = 1;\n    }\n    channel = D_800A5A5C;\n    for (i = 0; i < D_800A5A54; i++, channel++) {\n        if (channel->loops != 0 ? (typeMask & 1) == 0 : (typeMask & 2) == 0) {\n            continue;\n        }\n        if (channel->active != 0 && channel->pendingFade == -1) {\n            if (channel->flags & 1) {\n                channel->fadeTime = 1;\n                channel->pendingFade = 0;\n                channel->flags &= ~1;\n            } else {\n                channel->fadeTime = time;\n                channel->pendingFade = fadeFrames;\n            }\n        }\n    }\n}\n",
   "0a78791a406d31663107cc5da53b1ee7216f0c353b2d8abbd16a60b780a0a112": "/* adapted from similar verified C in func_800AD61C in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8007D4F8 in Army Men Sarge (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_80065ECC in DESTRUCT DERBY (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_80095F58 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in countVoiceChannels in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 D_800A5A54;\nextern u8 *D_800A5A5C;\n\n/* Counts the voice channels whose +0x44 field equals soundId; returns 0 for soundId 0. */ s32 func_8005B998(s32 soundId) {\n    u8 *channel;\n    s32 count;\n    s32 i;\n\n    if (soundId == 0) {\n        return 0;\n    }\n    i = 0;\n    channel = D_800A5A5C;\n    count = 0;\n    for (; i < D_800A5A54; i++) {\n        if (*(s32 *)(channel + 68) == soundId) {\n            count++;\n        }\n        channel += 316;\n    }\n    return count;\n}\n",
-  "4e07b607d7f3b180670cd96dd714b43a6fcc38bd944beeb31fc3b7c12a3fa121": "/* adapted from similar verified C in approxSpecialFunc in V-RALLY-PAL (matched), with its names changed by decompdecomp */\nextern f64 D_8007A1C8;\nextern f64 D_8007A1D0;\nextern f64 D_8007A1D8;\nextern f64 D_8007A1E0;\nextern f64 D_8007A1E8;\nextern f64 D_8007A1F0;\nextern f64 D_8007A1F8;\nextern f64 D_8007A200;\nextern f64 D_8007A208;\nextern f64 D_8007A210;\nextern f64 D_8007A218;\nextern f64 D_8007A220;\nextern f64 D_8007A228;\nextern f64 D_8007A230;\n/* Approximates a special function of x with polynomials: returns 1 at x == 0, a degree-6 polynomial\n * in x for x > 0, and 1 / (degree-6 polynomial in |x|) for x < 0. */\n/* Polynomial approximation of a special function: 1 at x == 0, a degree-6 polynomial for x > 0, and 1 / polynomial(|x|) for x < 0. */ f32 func_8005D258(f32 x)\n{\n  f32 xQuad;\n  f32 xSq;\n  if (x == 0.0f)\n  {\n    return 1.0f;\n  }\n  if (x > 0.0f)\n  {\n    xSq = x * x;\n    return x * D_8007A200 + D_8007A220 + xSq * D_8007A208 + (xSq * x) * D_8007A210\n         + (xSq * xSq) * D_8007A218 + ((xSq * xSq) * x) * D_8007A228 + ((xSq * xSq) * xSq) * D_8007A230;\n  }\n  x = -x;\n  xSq = x * x;\n  xQuad = xSq * xSq;\n  return D_8007A1E8 / (x * D_8007A1C8 + D_8007A1E8 + xSq * D_8007A1D0 + (xSq * x) * D_8007A1D8\n         + xQuad * D_8007A1E0 + (xQuad * x) * D_8007A1F0 + (xQuad * xSq) * D_8007A1F8);\n}\n"
+  "4e07b607d7f3b180670cd96dd714b43a6fcc38bd944beeb31fc3b7c12a3fa121": "/* adapted from similar verified C in approxSpecialFunc in V-RALLY-PAL (matched), with its names changed by decompdecomp */\nextern f64 D_8007A1C8;\nextern f64 D_8007A1D0;\nextern f64 D_8007A1D8;\nextern f64 D_8007A1E0;\nextern f64 D_8007A1E8;\nextern f64 D_8007A1F0;\nextern f64 D_8007A1F8;\nextern f64 D_8007A200;\nextern f64 D_8007A208;\nextern f64 D_8007A210;\nextern f64 D_8007A218;\nextern f64 D_8007A220;\nextern f64 D_8007A228;\nextern f64 D_8007A230;\n/* Approximates a special function of x with polynomials: returns 1 at x == 0, a degree-6 polynomial\n * in x for x > 0, and 1 / (degree-6 polynomial in |x|) for x < 0. */\n/* Polynomial approximation of a special function: 1 at x == 0, a degree-6 polynomial for x > 0, and 1 / polynomial(|x|) for x < 0. */ f32 func_8005D258(f32 x)\n{\n  f32 xQuad;\n  f32 xSq;\n  if (x == 0.0f)\n  {\n    return 1.0f;\n  }\n  if (x > 0.0f)\n  {\n    xSq = x * x;\n    return x * D_8007A200 + D_8007A220 + xSq * D_8007A208 + (xSq * x) * D_8007A210\n         + (xSq * xSq) * D_8007A218 + ((xSq * xSq) * x) * D_8007A228 + ((xSq * xSq) * xSq) * D_8007A230;\n  }\n  x = -x;\n  xSq = x * x;\n  xQuad = xSq * xSq;\n  return D_8007A1E8 / (x * D_8007A1C8 + D_8007A1E8 + xSq * D_8007A1D0 + (xSq * x) * D_8007A1D8\n         + xQuad * D_8007A1E0 + (xQuad * x) * D_8007A1F0 + (xQuad * xSq) * D_8007A1F8);\n}\n",
+  "3c90be19589299665f9cd72f50cd090868edc2fd8d2688b99c41709e8c6fd641": "/* adapted from similar verified C in func_80091010 in HERCULES (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in romAddrToRam in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *func_8005F3EC();                              /* extern */\nM2C_UNK osVirtualToPhysical(s32, void *);           /* extern */\n\n/* Translates a ROM address to a RAM address through the DMA cache; falls back to the raw address when the cache is off. */ void func_8005F380(s32 romAddr) {\n    s32 ramAddr;\n    s32 addr;\n    void *block;\n\n    addr = romAddr;\n    block = func_8005F3EC();\n    if (block == NULL) {\n        ramAddr = addr;\n    } else {\n        if ((addr & 0xFF000000) == 0xFF000000) {\n            addr = (addr & 0xFFFFFF); addr += 0x140000;\n        }\n        ramAddr = M2C_FIELD(block, s32 *, 0x10);\n        ramAddr += addr;\n        ramAddr -= M2C_FIELD(block, s32 *, 0xC);\n    }\n    osVirtualToPhysical(ramAddr, block);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
