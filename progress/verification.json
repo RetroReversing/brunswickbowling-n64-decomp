@@ -87333,6 +87333,106 @@
    "vram": 2147830300,
    "unit": "code_80044808_054A1C",
    "mode": "rom"
+  },
+  "func_8005E7D4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1795922823.258084,
+   "attempt_id": 184683614449,
+   "source_sha256": "58d52e396b7b9a411adfd7780bc9db1611fc6cb77d119e88f89ca7c334a147ef",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "1fe93f00cd3d01db1997154c1b2d78b0ef7b4b0e5ef03228d9195d68213d9956",
+   "relocations_sha256": "2eb38ae7786c352df8168f28ecc89c3264f4e4408a602dd9a3a63b3e59b3c9e2",
+   "vram": 2147870676,
+   "unit": "code_80044808_05DE18",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -88311,7 +88411,8 @@
   "e6371ec043f852188a213982f4ff425a2b5f1503fd452787b604eacd5df47fb6": "/* identical to func_80096ECC in CyberTiger (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8006429C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002908C in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80090EAC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800BCB5C in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002B1FC in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019B36C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to initAudioDriver in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* Partial candidate from function #184683594999 in project #43; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8005B354(M2C_UNK, M2C_UNK);            /* extern */\nM2C_UNK func_8005BC44(s32, s32);                    /* extern */\nM2C_UNK func_8005BE0C(s32);                         /* extern */\nM2C_UNK func_8005BFC0(s32);                         /* extern */\nM2C_UNK func_8005D618(s32);                         /* extern */\nM2C_UNK func_8005F590(s32);                         /* extern */\nM2C_UNK func_8005F740(void *, s32, M2C_UNK);        /* extern */\nM2C_UNK func_8005FAC0(s32, s32);                    /* extern */\ns32 func_8005FB0C(s32);                             /* extern */\nM2C_UNK func_8005FB3C();                            /* extern */\nM2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */\nM2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);       /* extern */\nextern s32 D_80000300;\nextern s32 D_800A5A40;\nextern s32 *D_800A5A44;\nextern M2C_UNK *D_800A5A48;\nextern s32 D_800A5A54;\nextern s32 D_800A5A58;\nextern s32 D_800A5A5C;\nextern s32 D_800A5A60;\nextern s32 D_800A5A64;\nextern s32 D_800A5A68;\nextern s32 D_800A5A70;\nextern s32 D_800A5A74;\nextern s32 D_800A5A78;\nextern s32 D_800A5A7C;\nextern s32 D_800A5A84;\nextern s32 D_800A5A88;\nextern s32 D_800A5A8C;\nextern s32 D_800A5A90;\nextern s32 D_800A5AB0;\nextern s32 D_800A5B30;\nextern M2C_UNK D_800A5D10;\nextern M2C_UNK func_8005C13C;\n\n/* Sets up the audio driver from a config block: voice pools, master volume, and the synth player. */\nvoid func_8005B0BC(void *config) {\n    struct {\n        s16 f10;\n        s16 f12;\n        s8 f14;\n    } __repair_frame;\n    s32 *playerHandle;\n    s32 tableA;\n    s32 tableB;\n    s32 tableC;\n    s32 voiceBlock;\n    s32 voiceIndex;\n    s32 voiceOffset;\n    s32 synVoiceOffset;\n\n    D_800A5B30 = M2C_FIELD(config, const s32 *, 0x40);\n    D_800A5AB0 = M2C_FIELD(config, const s32 *, 0);\n    D_800A5A54 = M2C_FIELD(config, const s32 *, 4) + 4;\n    if (D_80000300 == 0) {\n        D_800A5A64 = 0x32;\n    } else {\n        D_800A5A64 = 0x3C;\n    }\n    D_800A5A68 = 0xF4240 / (s32) D_800A5A64;\n    func_8005FAC0(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));\n    func_8005F590(M2C_FIELD(config, const s32 *, 8));\n    D_800A5A58 = func_8005FB0C((D_800A5A54 - 4) * 0x1C);\n    voiceBlock = func_8005FB0C(D_800A5A54 * 0x13C);\n    D_800A5A5C = voiceBlock;\n    D_800A5A60 = voiceBlock + 0x4F0;\n    func_8005BFC0(M2C_FIELD(config, const s32 *, 0x24));\n    tableA = M2C_FIELD(config, const s32 *, 0x18);\n    D_800A5A78 = 0;\n    D_800A5A7C = 0;\n    if (tableA != 0) {\n        tableB = M2C_FIELD(config, const s32 *, 0x1C);\n        if (tableB != 0) {\n            func_8005BC44(tableA, tableB);\n        }\n    }\n    tableC = M2C_FIELD(config, const s32 *, 0x20);\n    D_800A5A8C = 0;\n    D_800A5A88 = 0;\n    if (tableC != 0) {\n        func_8005BE0C(tableC);\n    }\n    D_800A5A90 = 0;\n    D_800A5A84 = 2;\n    func_8005F740(config, D_800A5A64, 2);\n    func_8005B354(3, 0x7FFF);\n    D_800A5A70 = 1;\n    D_800A5A74 = 0x12345678;\n    playerHandle = &D_800A5A40;\n    (*playerHandle) = 0;\n    D_800A5A48 = &func_8005C13C;\n    D_800A5A44 = playerHandle;\n    voiceIndex = 0;\n    alSynAddPlayer(&D_800A5D10, playerHandle);\n    if (voiceIndex < D_800A5A54) {\n        synVoiceOffset = -0x70;\n        voiceOffset = 0;\n        do {\n            M2C_FIELD((voiceOffset + D_800A5A5C), s8 *, 0xC9) = 0;\n            func_8005D618(D_800A5A5C + voiceOffset);\n            __repair_frame.f14 = 0;\n            __repair_frame.f10 = (s16) M2C_FIELD(config, const s32 *, 0xC);\n            __repair_frame.f12 = 0;\n            if (voiceIndex >= 4) {\n                alSynAllocVoice(&D_800A5D10, D_800A5A58 + synVoiceOffset, &__repair_frame);\n            }\n            synVoiceOffset += 0x1C;\n            voiceIndex += 1;\n            voiceOffset += 0x13C;\n        } while (voiceIndex < D_800A5A54);\n    }\n    func_8005FB3C();\n}",
   "2c8a9ff7e6bf8c0b1b4fa9237833c5bc36d352df5f412758d81c59adea312c78": "/* identical to func_80098838 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80065C08 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002A9F8 in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8009281C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800BE4C8 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019CCDC in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to updateVoiceVolumePan in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in updateChannelVolumePan in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\nvoid alSynSetPan(void *synth, void *voice, s32 pan);\nvoid alSynSetVol(void *synth, void *voice, s16 vol, s32 t);\nextern u8 *D_800A5A58;\nextern s32 D_800A5A68;\nextern u16 D_800A5A6C;\nextern u16 D_800A5A6E;\nextern u8 D_800A5D10[];\n\n/* Recomputes one voice's volume and pan from its channel and master levels, and\n   sends each to the synth only when it has changed. */\n/* Recomputes one voice's volume and pan from its channel and master levels, and sends each to the synth only when it has changed. */ void func_8005CA2C(u8 *channel, s32 voiceIndex) {\n    u32 volume;\n    u32 masterVol;\n\n    volume = (u32) (channel[0xBC] * channel[0xC4] * channel[0xBB] * *(s16 *) (channel + 0x9E)) >> 13;\n    if (volume > 0x7FFF) {\n        volume = 0x7FFF;\n    }\n    if (*(s32 *) (channel + 0x78) == 0) {\n        masterVol = D_800A5A6E;\n    } else {\n        masterVol = D_800A5A6C;\n    }\n    volume *= masterVol;\n    volume >>= 15;\n    if (*(s32 *) (channel + 0x10) != -1) {\n        volume = (volume * *(s32 *) (channel + 0x10)) / *(u32 *) (channel + 0x1C);\n    }\n    if (volume != *(u16 *) (channel + 0xA0)) {\n        *(u16 *) (channel + 0xA0) = volume;\n        alSynSetVol(D_800A5D10, D_800A5A58 + voiceIndex * 0x1C, volume, D_800A5A68);\n    }\n    volume = ((channel[0xBD] * *(s16 *) (channel + 0xB0)) >> 7) & 0x7F;\n    if (volume != channel[0xBE]) {\n        channel[0xBE] = volume;\n        alSynSetPan(D_800A5D10, D_800A5A58 + voiceIndex * 0x1C, volume);\n    }\n}\n",
   "fcbbf7232e10f224bc092ba0b24a4bb9e9fd859d2711b186f9bcfe9715d6a524": "/* identical to func_80092224 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to stepChannelSequence in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct {\n    u16 wave;\n    u16 envelope;\n    u8 pan;\n    u8 semitone;\n} Drum;\n\ntypedef struct {\n    u8 speed;\n    u8 initVol;\n    u8 attackSpeed;\n    u8 maxVol;\n    u8 decaySpeed;\n    u8 sustainVol;\n    u8 releaseSpeed;\n} Envelope;\n\ntypedef struct {\n    char pad0[0x18];\n    Envelope *envelopes;\n    char pad1C[4];\n    u16 *waveList;\n} Song;\n\ntypedef struct {\n    char pad0[0x14];\n    u16 *waveList;\n} FxBank;\n\ntypedef struct {\n    char pad0[0x28];\n    f32 *detunes;\n    s32 *waves;\n} Bank;\n\ntypedef struct {\n    s32 pad0;\n    u8 *pdata;\n    s32 sample;\n    s32 envCurrent;\n    char pad10[0x1C];\n    f32 baseNote;\n    char pad30[0xC];\n    s32 noteEnd;\n    s32 noteStart;\n    char pad44[8];\n    f32 lastBend;\n    f32 bend;\n    s32 releaseStart;\n    f32 attackCalc;\n    f32 decayCalc;\n    f32 releaseCalc;\n    s32 speedCalc;\n    char pad68[0xC];\n    Song *song;\n    FxBank *fx;\n    Bank *bank;\n    s32 pad80;\n    Drum *drums;\n    char pad88[0x12];\n    u16 length;\n    char pad9C[4];\n    u16 sweepSpeed;\n    char padA2[8];\n    s16 sweepCount;\n    u16 fixedLength;\n    u16 wave;\n    char padB0[7];\n    u8 ignore;\n    u8 padB8;\n    u8 transpose;\n    u8 ignoreTranspose;\n    u8 velocity;\n    u8 padBC;\n    u8 pan;\n    u8 padBE;\n    u8 envSpeed;\n    u8 envInit;\n    u8 envMax;\n    u8 envSustain;\n    u8 envPhase;\n    u8 envReleaseSpeed;\n    u8 envCount;\n    u8 attackSpeed;\n    u8 decaySpeed;\n    u8 releaseSpeed;\n    u8 playing;\n    u8 fxMix;\n    u8 dryMix;\n    u8 lastFxMix;\n    u8 envSpeedCount;\n    u8 padCE;\n    u8 vibDelay;\n    u8 vibCount;\n    u8 vibPhase;\n    u8 velocityOn;\n    u8 defaultVelocity;\n    u8 sweepFlag;\n    u8 padD5;\n    u8 envFlag;\n    u8 waveLocked;\n} Channel;\n\ntypedef struct {\n    char pad[0x1C];\n} Voice;\n\ntypedef u8 *(*SeqCommand)(Channel *, u8 *);\n\nextern SeqCommand D_80097610[];\nextern s32 D_800A5A58;\nextern s32 D_800A5A68;\nextern char D_800A5D10[];\ns32 alSynSetFXMix();\ns32 alSynSetVol();\ns32 alSynStopVoice();\nvoid func_8005C9A0();\nvoid func_8005CCA4();\nvoid func_8005CEF0();\n\nstatic __inline__ void setEnvelope(Channel *cp, Envelope *envelope)\n{\n    Envelope *env = envelope;\n    u8 speed;\n    u8 vol;\n\n            speed = env->speed;\n            if (speed == 0)\n                speed = 1;\n            cp->envSpeed = speed;\n            cp->speedCalc = 0x400 / speed;\n            cp->envInit = env->initVol;\n            speed = env->attackSpeed;\n            cp->attackSpeed = speed;\n            vol = env->maxVol;\n            cp->envMax = vol;\n            cp->attackCalc = (1.0 / ((f32)speed)) * ((f32)(vol - cp->envInit));\n            speed = env->decaySpeed;\n            cp->decaySpeed = speed;\n            vol = env->sustainVol;\n            cp->envSustain = vol;\n            cp->decayCalc = (1.0 / ((f32)speed)) * ((f32)(vol - cp->envMax));\n            speed = env->releaseSpeed;\n            cp->releaseSpeed = speed;\n            cp->releaseCalc = 1.0 / ((f32)speed);\n}\n\n/* Runs pending sequence commands, then starts the next note on this channel's voice (or releases it on a rest). */\nvoid func_8005C434(Channel *chan, s32 voiceIdx)\n{\n    u8 *seq;\n    u8 cmd;\n    u8 speed;\n    s32 pitch;\n    Drum *drum;\n    Envelope *env;\n    Bank *bank;\n    s32 waveIdx;\n    u8 newFxMix;\n    u8 vol;\n\n    seq = chan->pdata;\n    if (seq) {\nloop:\n        cmd = *seq;\n        if (cmd >= 0x80) {\n            seq = D_80097610[cmd & 0x7F](chan, seq + 1);\n            if (seq)\n                goto loop;\n        }\n    }\n    chan->pdata = seq;\n    if (seq == 0)\n        goto stop;\n\n    chan->lastBend = chan->bend;\n    pitch = *(chan->pdata++);\n    if (chan->velocityOn) {\n        u8 velocity = *(chan->pdata++);\n        if (velocity >= 0x80) {\n            chan->velocityOn = 0;\n            velocity &= 0x7F;\n            chan->defaultVelocity = velocity;\n        }\n        if (pitch != 0x60)\n            chan->velocity = velocity;\n    } else {\n        chan->velocity = chan->defaultVelocity;\n    }\n\n    if (chan->fixedLength) {\n        if (chan->ignore) {\n            chan->ignore = 0;\n            cmd = *(chan->pdata++);\n            if (cmd < 0x80)\n                chan->length = cmd;\n            else\n                chan->length = *(chan->pdata++) + ((cmd & 0x7F) << 8);\n        } else {\n            chan->length = chan->fixedLength;\n        }\n    } else {\n        cmd = *(chan->pdata++);\n        if (cmd < 0x80)\n            chan->length = cmd;\n        else\n            chan->length = *(chan->pdata++) + ((cmd & 0x7F) << 8);\n    }\n\n    chan->noteStart = chan->noteEnd;\n    chan->noteEnd += chan->length << 8;\n    chan->sweepCount = 0;\n    chan->vibPhase = 0;\n    chan->vibCount = chan->vibDelay;\n\n    if (chan->song && !chan->drums && chan->song->waveList[chan->wave] == 0xFFFF)\n        pitch = 0x60;\n\n    if (pitch != 0x60) {\n        bank = chan->bank;\n        if (chan->drums) {\n            chan->wave = chan->drums[pitch].wave;\n            chan->pan = chan->drums[pitch].pan >> 1;\n            setEnvelope(chan, &chan->song->envelopes[chan->drums[pitch].envelope]);\n            pitch = chan->drums[pitch].semitone;\n        }\n        if (!chan->envFlag)\n            func_8005CCA4(chan);\n        if (chan->sweepFlag)\n            func_8005CEF0(chan);\n        waveIdx = chan->wave;\n        if (chan->song)\n            waveIdx = chan->song->waveList[waveIdx];\n        else\n            waveIdx = chan->fx->waveList[waveIdx];\n        if (!chan->waveLocked) {\n            chan->sample = bank->waves[waveIdx];\n            if (chan->playing && chan->sweepSpeed) {\n                chan->sweepSpeed = 0;\n                alSynSetVol(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx, 0, D_800A5A68);\n            } else {\n                func_8005C9A0(chan, voiceIdx);\n            }\n        }\n        chan->baseNote = (f32)pitch + bank->detunes[waveIdx];\n        cmd = chan->transpose * (1 - chan->ignoreTranspose);\n        chan->baseNote += (cmd & 0x80) ? cmd - 0x100 : cmd;\n        newFxMix = chan->fxMix;\n        if (newFxMix != chan->lastFxMix) {\n            chan->lastFxMix = newFxMix;\n            alSynSetFXMix(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx,\n                          (chan->dryMix + (((0x80 - chan->dryMix) * newFxMix) >> 7)) & 0xFF);\n        }\n    } else if (chan->envPhase < 4) {\n        chan->envPhase = 4;\n        chan->envCount = 1;\n        chan->releaseStart = chan->envCurrent;\n        chan->envSpeedCount = chan->envReleaseSpeed;\n    }\n    return;\nstop:\n    if (chan->playing) {\n        chan->playing = 0;\n        alSynSetVol(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx, 0, D_800A5A68);\n        alSynStopVoice(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx);\n    }\n}",
-  "21c57ae41ff1c340626ab1f3474992b4778dd54f48010dfc29b0730c9ae952e3": "/* identical to func_8003C80C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to spinDelay in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\nextern volatile s32 D_800A3890;\n\nvoid func_80054A1C(s32 arg0) {\n    for (D_800A3890 = 0; D_800A3890 < arg0; D_800A3890++) {\n    }\n}\n"
+  "21c57ae41ff1c340626ab1f3474992b4778dd54f48010dfc29b0730c9ae952e3": "/* identical to func_8003C80C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to spinDelay in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\nextern volatile s32 D_800A3890;\n\nvoid func_80054A1C(s32 arg0) {\n    for (D_800A3890 = 0; D_800A3890 < arg0; D_800A3890++) {\n    }\n}\n",
+  "58d52e396b7b9a411adfd7780bc9db1611fc6cb77d119e88f89ca7c334a147ef": "/* identical to stepActorScriptCmd in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* Partial candidate from function #98784249637 in project #23; rechecked locally. */\n/* adapted from similar verified C in readActorScriptCmd in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\nextern void (*D_800A5A90)(s32, u8);\n\n/* Steps a script cursor past one actor command (a command byte, then one or two operand bytes). For actors of type 2, calls D_800A5A90 with the actor's id and the command. Returns the advanced cursor. */\n/* Steps a script cursor past one actor command (and its operand bytes); for type-2 actors it calls D_800A5A90 with the actor id and command. */ u8 *func_8005E7D4(s32 *actorData, u8 *cursor) {\n    u8 cmd = *cursor++;\n    if (*cursor++ & 0x80) {\n        cursor++;\n    }\n    if ((actorData[0] & 3) == 2) {\n        if (D_800A5A90 != 0) {\n            D_800A5A90(actorData[0x11], cmd);\n        }\n    }\n    return cursor;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
