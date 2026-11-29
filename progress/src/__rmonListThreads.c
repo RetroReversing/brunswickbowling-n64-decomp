@@ -1,4 +1,4 @@
-/* identical to __rmonListThreads in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in __rmonListThreads in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef s32 TVid;
 typedef struct KKHeader {
     s32 length;
@@ -48,26 +48,26 @@ typedef struct OSThread {
     u16 flags;
     s32 id;
 } OSThread;
-extern char D_801810D0[];
+extern char D_800A8390[];
 extern OSThread* func_8006C950(void);
 
-s32 __rmonListThreads(KKObjectRequest* request) {
-    KKObjsEvent* reply = (KKObjsEvent*)D_801810D0;
-    OSThread* tptr;
+/* Answers a remote-monitor request with the list of thread ids (or a single id for method 1) and sends the reply. */ s32 __rmonListThreads(KKObjectRequest* request) {
+    KKObjsEvent* reply = (KKObjsEvent*)D_800A8390;
+    OSThread* thread;
 
     reply->object = (request->object == -1) ? 0x3EA : request->object;
     if (request->header.method == 1) {
         reply->objs.number = 1;
         reply->objs.objects[0] = 0x3E8;
     } else {
-        tptr = func_8006C950();
+        thread = func_8006C950();
         reply->objs.number = 0;
-        while (tptr->priority != -1) {
-            if (tptr->id != 0) {
-                reply->objs.objects[reply->objs.number] = tptr->id;
+        while (thread->priority != -1) {
+            if (thread->id != 0) {
+                reply->objs.objects[reply->objs.number] = thread->id;
                 reply->objs.number++;
             }
-            tptr = tptr->tlnext;
+            thread = thread->tlnext;
         }
     }
     reply->header.code = request->header.code;
