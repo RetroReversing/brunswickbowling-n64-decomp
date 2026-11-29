@@ -1,0 +1,8 @@
+/* identical to func_8003C80C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to spinDelay in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+extern volatile s32 D_800A3890;
+
+void func_80054A1C(s32 arg0) {
+    for (D_800A3890 = 0; D_800A3890 < arg0; D_800A3890++) {
+    }
+}
