@@ -1001,24 +1001,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:60e839f71274c1c064b104e4c85dc708e7629172bce35a8cd65a0bbfb2d33462"
  },
  {
-  "function": "func_8006C3A4",
-  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        func_80066C50(D_800ACBB0, D_800ACBA0, 1);\n        func_800680F0(D_800ACBB0, 0, 0);\n    }\n    func_80067FC0(D_800ACBB0, &sp10, 1);\n}",
-  "by": "autopilot",
-  "created_at": 1795621682.516727,
-  "score_before": 626,
-  "score_after": 300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
- },
- {
-  "function": "func_8006C3A4",
-  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        func_80066C50(D_800ACBB0, D_800ACBA0, 1);\n        func_800680F0(D_800ACBB0, 0, 0);\n    }\n    func_80067FC0(D_800ACBB0, &sp10, 1);\n}",
-  "by": "autopilot",
-  "created_at": 1795621685.781142,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
- },
- {
   "function": "func_80054BA0",
   "text": "Compiler detection: func_80054BA0's saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 120 under its own settings. Evidence: 3 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-184683594903",
@@ -1455,24 +1437,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8f22bbef92e79baef9914db6907e5146bdbd4b4854dc5e9927152666c8d7033f"
  },
  {
-  "function": "func_8006C3A4",
-  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        osCreateMesgQueue(D_800ACBB0, D_800ACBA0, 1);\n        osSendMesg(D_800ACBB0, 0, 0);\n    }\n    osRecvMesg(D_800ACBB0, &sp10, 1);\n}",
-  "by": "autopilot",
-  "created_at": 1795629291.0940642,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
- },
- {
-  "function": "func_8006C3A4",
-  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        osCreateMesgQueue(D_800ACBB0, D_800ACBA0, 1);\n        osSendMesg(D_800ACBB0, 0, 0);\n    }\n    osRecvMesg(D_800ACBB0, &sp10, 1);\n}",
-  "by": "autopilot",
-  "created_at": 1795629292.5694861,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
- },
- {
   "function": "__rmonSendHeader",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 104-byte function fingerprint 762a358be778dd231ba12f813d9a494adbfeae97; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -1609,5 +1573,41 @@
   "score_before": 590,
   "score_after": 590,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7b4db5344d4e51c0706466d2214ef0451dcfa2006289b8073d69281a5f78c594"
+ },
+ {
+  "function": "func_8006C3A4",
+  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        func_80066C50(D_800ACBB0, D_800ACBA0, 1);\n        func_800680F0(D_800ACBB0, 0, 0);\n    }\n    func_80067FC0(D_800ACBB0, &sp10, 1);\n}",
+  "by": "autopilot",
+  "created_at": 1795621682.516727,
+  "score_before": 626,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
+ },
+ {
+  "function": "func_8006C3A4",
+  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        func_80066C50(D_800ACBB0, D_800ACBA0, 1);\n        func_800680F0(D_800ACBB0, 0, 0);\n    }\n    func_80067FC0(D_800ACBB0, &sp10, 1);\n}",
+  "by": "autopilot",
+  "created_at": 1795621685.781142,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
+ },
+ {
+  "function": "func_8006C3A4",
+  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        osCreateMesgQueue(D_800ACBB0, D_800ACBA0, 1);\n        osSendMesg(D_800ACBB0, 0, 0);\n    }\n    osRecvMesg(D_800ACBB0, &sp10, 1);\n}",
+  "by": "autopilot",
+  "created_at": 1795629291.0940642,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
+ },
+ {
+  "function": "func_8006C3A4",
+  "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        osCreateMesgQueue(D_800ACBB0, D_800ACBA0, 1);\n        osSendMesg(D_800ACBB0, 0, 0);\n    }\n    osRecvMesg(D_800ACBB0, &sp10, 1);\n}",
+  "by": "autopilot",
+  "created_at": 1795629292.5694861,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
  }
 ]
