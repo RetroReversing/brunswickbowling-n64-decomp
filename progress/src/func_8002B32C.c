@@ -28,16 +28,29 @@ extern s32 D_8008B3DC;
 extern s32 func_8002B2EC;
 
 void func_8002B32C(void *arg0) {
+    char *__base_D_8008B2A4;
     s32 *var_v0;
 
     func_80013B4C(D_80081CE8, D_80076710, D_8008B3D8, 0x15, (char *)&func_8002B2EC + 4);
     if (D_80089944 != 0) {
-        var_v0 = D_80076718;
+      s32 *var_v0_1;
+        var_v0_1 = D_80076718;
+      M2C_FIELD(arg0, s32 **, 0x30) = var_v0_1;
     } else {
-        var_v0 = D_8007673C;
+      s32 *var_v0_2;
+        var_v0_2 = D_8007673C;
+      M2C_FIELD(arg0, s32 **, 0x30) = var_v0_2;
     }
-    M2C_FIELD(arg0, s32 **, 0x30) = var_v0;
+    
     M2C_FIELD(arg0, s32 **, 0x34) = D_80083060;
-    func_80023E08(arg0, 0xA, 0x69, 0x14A, 1);
-    func_8003EC54(D_80083AF0, *((D_8008B3DC * 4) + D_8008B2A4));
+    loop_goto_1:
+    {
+ func_80023E08(arg0, 0xA, 0x69, 0x14A, 1);
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
+    __base_D_8008B2A4 = D_8008B2A4;
+    func_8003EC54(D_80083AF0, *(s32 *)((D_8008B3DC * 4) + __base_D_8008B2A4));
 }
