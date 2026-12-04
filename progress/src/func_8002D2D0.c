@@ -17,11 +17,13 @@ extern M2C_UNK D_80076A20;
 
 void func_8002D2D0(void *arg0, s32 arg1, s32 arg2) {
     s32 var_a2;
+    s32 temp;
 
     var_a2 = arg2;
     if (var_a2 >= 0xD) {
         var_a2 = 0xC;
     }
-    M2C_FIELD(arg0, s32 *, 0x10C) = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) + arg1);
-    func_8005978C((var_a2 * 0x14) + arg0 + 0xD, &D_80076A20, arg1, arg1);
+    temp = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) + arg1);
+    M2C_FIELD(arg0, s32 *, 0x10C) = temp;
+    func_8005978C((var_a2 * 0x14) + (s32)arg0 + 0xD, &D_80076A20, arg1, arg1);
 }
