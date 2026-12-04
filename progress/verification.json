@@ -90164,6 +90164,91 @@
    "vram": 2147602872,
    "unit": "local_source_184683593971",
    "mode": "rom"
+  },
+  "func_8005F660": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1796345455.144732,
+   "attempt_id": 184683615726,
+   "source_sha256": "8f629e6a76f9ca26f8169a67aa7a91df7a11a94dad590db9628c8014c711040a",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "ff3f48ec80a8a4d7b6f30745a30b2fe224eb1f51df1c1a3efd175d918de67b7e",
+   "relocations_sha256": "5b9641309b05a5368156671086ddb4a7608fa27d1d1845622445ee13c878be32",
+   "vram": 2147874400,
+   "unit": "code_80044808_05F590",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -91171,7 +91256,8 @@
   "ae47ad4824540d417acc6b1bfae4e6e08cd34b0b7d211a81d86092dce3b1a9d5": "/* adapted from similar verified C in func_80083FA0 in TOM AND JERRY (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_800AA1F0 in TOP GEAR RALLY 2 (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8005B9A0 in Command&Conquer (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_80071AF0 in Monaco Grand Prix (matched), with its names changed by decompdecomp */\n/* Partial candidate from function #184683594997 in project #43; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nstatic inline int repair_nonzero(int value) { return value != 0; }\ns8 *func_8005AF00(u32 arg0, s8 *arg1, u32 arg2) {\n    s8 *var_a1;\n    s8 var_v0;\n    char temp_hi;\n    u32 temp_lo;\n\n    var_a1 = arg1;\n    temp_hi = arg0 % arg2;\n    temp_lo = arg0 / arg2;\n    if (repair_nonzero(temp_lo)) {\n        var_a1 = func_8005AF00(temp_lo, arg1, arg2);\n    }\n    if ((s8) temp_hi >= 0xA) { *var_a1 = temp_hi + 0x57; } else { *var_a1 = temp_hi + 0x30; }\n    return var_a1 + 1;\n}\n",
   "c92c8b8b9dc3a3be8e960be457b4ada4819ee3a9254b563c837e2574d5d2ed64": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\ns32 osPfsFileState();\nextern char D_8009C540[];\nextern char D_8009C550[];\nextern char D_8009D630[];\n\nvoid func_8003FFFC(s32 arg0, s32 arg1) {\n    osPfsFileState((arg1 * 0x68) + D_8009D630, *(s32 *)((arg1 * 4) + D_8009C540), (arg1 << 5) + D_8009C550);\n}\n",
   "ef90dca9f30477796c02c1e76c09d12174590d02820776455092be76e9f7e7fa": "/* adapted from similar verified C in func_8000BF40 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_800549E4(s32 *arg0) {\n    if (*(volatile s32 *)0xA4600010 & 3) {\n        do {\n\n        } while (*(volatile s32 *)0xA4600010 & 3);\n    }\n    return *arg0;\n}\n",
-  "4c145d0bade98f8b8badf82391b4707ae1e0caab5dd6e441629408b8397fb43b": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800235F0(void *); /* matched callee */\nM2C_UNK func_80023634(void *, s32, M2C_UNK *, M2C_UNK, s32, s32); /* extern */\nextern M2C_UNK D_800832D4;\n\nvoid func_8001D1B8(void *arg0) {\n    func_800235F0(arg0);\n    func_80023634(arg0, M2C_FIELD(arg0, s32 *, 0x50), &D_800832D4, 2, M2C_FIELD(&D_800832D4, s32 *, 4), 0);\n}"
+  "4c145d0bade98f8b8badf82391b4707ae1e0caab5dd6e441629408b8397fb43b": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800235F0(void *); /* matched callee */\nM2C_UNK func_80023634(void *, s32, M2C_UNK *, M2C_UNK, s32, s32); /* extern */\nextern M2C_UNK D_800832D4;\n\nvoid func_8001D1B8(void *arg0) {\n    func_800235F0(arg0);\n    func_80023634(arg0, M2C_FIELD(arg0, s32 *, 0x50), &D_800832D4, 2, M2C_FIELD(&D_800832D4, s32 *, 4), 0);\n}",
+  "8f629e6a76f9ca26f8169a67aa7a91df7a11a94dad590db9628c8014c711040a": "/* identical to func_80099B50 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in runScTaskSync in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct {\n    u32 type;\n    u32 flags;\n    u64 *ucode_boot;\n    u32 ucode_boot_size;\n    u64 *ucode;\n    u32 ucode_size;\n    u64 *ucode_data;\n    u32 ucode_data_size;\n    u64 *dram_stack;\n    u32 dram_stack_size;\n    u64 *output_buff;\n    u64 *output_buff_size;\n    u64 *data_ptr;\n    u32 data_size;\n    u64 *yield_data_ptr;\n    u32 yield_data_size;\n} OSTask_t;\ntypedef struct ScTask {\n    struct ScTask *next;\n    u32 state;\n    u32 flags;\n    void *framebuffer;\n    OSTask_t t;\n    s32 *msgQ;\n    void *msg;\n} ScTask;\ntypedef struct { u64 *data; u32 size; u64 *ucode; u64 *ucode_data; } Arg;\ns32 *func_8006B8F0(s32);\ns32 osRecvMesg(s32 *, void *, s32);\ns32 osSendMesg(s32 *, void *, s32);\nextern u8 D_80001140[];\nextern s32 D_800A5B40;\nextern u8 *D_800A5B44;\nextern u8 D_80001064[];\n\n/* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */ void func_8005F660(Arg *args) {\n    ScTask task;\n    s32 pad[4];\n    void *msg[8];\n\n    task.next = 0;\n    task.msgQ = (s32 *)(D_800A5B44 + 0x30);\n    task.msg = msg;\n    task.flags = 2;\n    task.t.data_ptr = args->data;\n    task.t.data_size = args->size;\n    task.t.type = 2;\n    task.t.ucode_boot = (u64 *)(D_80001064 + 0xC);\n    task.t.ucode_boot_size = (s32)D_80001140 - (s32)(D_80001064 + 0xC);\n    task.t.flags = 0;\n    task.t.ucode = args->ucode;\n    task.t.ucode_data = args->ucode_data;\n    task.t.ucode_size = 0x1000;\n    task.t.ucode_data_size = 0x800;\n    task.t.dram_stack = 0;\n    task.t.dram_stack_size = 0;\n    task.t.output_buff = 0;\n    task.t.output_buff_size = 0;\n    task.t.yield_data_ptr = 0;\n    task.t.yield_data_size = 0;\n    osSendMesg(func_8006B8F0(D_800A5B40), &task, 1);\n    osRecvMesg((s32 *)(D_800A5B44 + 0x30), 0, 1);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
