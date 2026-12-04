@@ -1,3 +1,5 @@
+/* identical to func_80047588 (matched), with its names changed by decompdecomp */
+/* Draft from identical target func_800475B8, retargeted and judged independently. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 void func_800475B8(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x7C) = (f32) M2C_FIELD(arg1, f64 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x80) = (f32) M2C_FIELD(arg1, f64 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x9C) = 1;
+    { M2C_FIELD(arg0, f32 *, 0x80) = (f32) M2C_FIELD(arg1, f64 *, 8); }
     M2C_FIELD(arg0, f32 *, 0x84) = (f32) M2C_FIELD(arg1, f64 *, 0x10);
+    M2C_FIELD(arg0, s32 *, 0x9C) = 1;
 }
