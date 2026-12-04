@@ -15,22 +15,23 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8004DB1C();                            /* extern */
 M2C_UNK func_8004FC20();                            /* extern */
 M2C_UNK func_80071430(s32, M2C_UNK);                /* extern */
-extern s32 D_8008F3B0;
+extern struct { s32 value; } D_8008F3B0;
 extern s32 D_8009CBB8;
 
 void func_8004684C(s32 arg0) {
     s32 temp_v1;
     s32 var_s0;
 
-    var_s0 = arg0 - 1;
+    var_s0 = arg0;
+    var_s0 -= 1;
     if (arg0 != 0) {
         do {
             func_80071430(D_8009CBB8, 0);
             func_8004DB1C();
-            func_8004FC20();
+            do { func_8004FC20(); } while (0);
             temp_v1 = var_s0;
             var_s0 -= 1;
-            D_8008F3B0 += 1;
+            D_8008F3B0.value += 1;
         } while (temp_v1 != 0);
     }
 }
