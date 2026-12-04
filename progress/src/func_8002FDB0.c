@@ -15,20 +15,29 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK D_8008B438;
 
 s32 func_8002FDB0(s32 arg0, s32 arg1) {
-    u16 var_v0;
-
-    if (arg0 < 0x37) {
-        if (arg0 < 0x18) {
-            if (arg0 >= 7) {
-                var_v0 = 0xE6 - ((arg0 - 7) * 5);
-            } else {
-                var_v0 = *((arg0 * 2) + &D_8008B438);
-            }
-        } else {
-            var_v0 = 0x82 - ((arg0 - 0x19) * 4);
-        }
-    } else {
-        var_v0 = 0;
+  s32 var_v0 ;
+  if (arg0 >= 0x37)
+  {
+    var_v0 = 0;
+  }
+  else
+  {
+    if (arg0 >= 0x18)
+    {
+      var_v0 = 0x82 - ((arg0 - 0x19) * 4);
     }
-    return (var_v0 * arg1) / 10000;
+    else
+    {
+      if (arg0 >= 7)
+      {
+        var_v0 = 0xE6 - ((arg0 - 7) * 5);
+      }
+      else
+      {
+        var_v0 = *(u16 *) ((u8 *) (&D_8008B438) + (arg0 * 2));
+      }
+    }
+  }
+  return (var_v0 * arg1) / 10000;
 }
+
