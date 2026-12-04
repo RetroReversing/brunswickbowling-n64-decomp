@@ -27,10 +27,10 @@ extern char D_8008CB50[];
 extern char D_8008E9B0[];
 extern s32 D_8008E9E0;
 
+typedef struct { unsigned char head[0x14]; int field; } __repair_view14_s32;
 s32 func_80018F44(void *arg0) {
     s32 temp_v0;
     s32 var_s1;
-    s32 var_v0;
 
     var_s1 = 0;
     if (func_8003FD68(D_8008E9B0, 0xFF, 0x20A) != 0) {
@@ -43,10 +43,8 @@ s32 func_80018F44(void *arg0) {
         func_8003875C(D_8008CB50, 0);
         return 1;
     }
-    var_v0 = 1;
     if (temp_v0 < 0) {
         if (var_s1 == 0) {
-            var_v0 = 1;
             if ((u32) (D_8008E9E0 - M2C_FIELD(arg0, s32 *, 0x18)) >= 0xBB9U) {
                 goto block_8;
             }
@@ -56,11 +54,11 @@ block_8:
                 func_8002DB14(&D_8008AB10);
             }
             func_80016550(D_800827A4, D_80082D70);
-            if (D_80089944 != 0) {
+            if ((((__repair_view14_s32 *)&D_80089930)->field) != 0) {
                 func_80029FE4(D_80089930, D_800827A4, 0);
             }
-            var_v0 = 2;
+            return 2;
         }
     }
-    return var_v0;
+    return 1;
 }
