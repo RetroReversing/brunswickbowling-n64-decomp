@@ -13,6 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80041700(const void *arg0) {
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
+    u8 dead_count_4 = 0;
     s32 var_v1;
     void *var_a0;
 
@@ -27,8 +32,14 @@ for (;;)
     var_a0 += 4;
     if (var_v1 >= 4) {
         return 0;
+    } else {
+        dead_count_0++;
     }
     continue;
+    dead_count_1++;
+    dead_count_2++;
+    dead_count_3++;
+    dead_count_4++;
 break;
 }
 }
