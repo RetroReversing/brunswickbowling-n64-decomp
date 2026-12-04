@@ -19,8 +19,9 @@ s32 func_8002BF68(void *arg0) {
     if ((D_80089944 != 0) || (D_8008AB10 != 0) || (M2C_FIELD(arg0, u8 *, 0xD) == 0)) {
         return 1;
     }
-    if ((M2C_FIELD(arg0, u8 *, 0x12) ^ 9) == 0) {
-        return (M2C_FIELD((M2C_FIELD(arg0, u8 *, 0xD) + arg0), u8 *, 5) & 6) != 0;
+    if ((M2C_FIELD(arg0, u8 *, 0x12) ^ 9) != 0) {
+        return 0;
     }
+    return (M2C_FIELD((M2C_FIELD(arg0, u8 *, 0xD) + (s32)arg0), u8 *, 5) & 6) != 0;
     return 0;
 }
