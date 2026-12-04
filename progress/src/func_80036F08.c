@@ -25,17 +25,20 @@ s32 func_80036F08(void *arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3) {
     void *temp_s0_2;
     void *var_a0;
     void *var_a2;
+    void *temp;
 
     var_s2 = 0;
     if (arg3 == NULL) {
         temp_v0 = func_80050988(arg1, arg2);
-        if (temp_v0 != NULL) {
-            M2C_FIELD(arg0, void ***, 0x20) = temp_v0;
-            var_a2 = *temp_v0;
-            goto block_7;
-        }
+        if (temp_v0 == NULL) {
         return 0;
     }
+        else {
+            M2C_FIELD(arg0, void ***, 0x20) = temp_v0;
+            temp = *temp_v0;
+            var_a2 = temp;
+            goto block_7;
+        }}
     func_80050A94(arg1, arg2, arg3);
     M2C_FIELD(arg0, void ***, 0x20) = NULL;
     var_a2 = arg3;
@@ -63,7 +66,7 @@ block_7:
         var_a0 = temp_s0 + 8;
     }
     M2C_FIELD(arg0, u16 *, 0x18) = (u16) M2C_FIELD(var_a0, u16 *, 6);
-    M2C_FIELD(arg0, void **, 0x1C) = (void *) (var_a0 + 8);
     M2C_FIELD(arg0, s16 *, 0x16) = (s16) (M2C_FIELD(var_a0, s16 *, 4) << var_s2);
+    M2C_FIELD(arg0, void **, 0x1C) = (void *) (var_a0 + 8);
     return -1;
 }
