@@ -18,15 +18,18 @@ s32 func_8002EDE0();
 s32 func_800343AC();
 extern char D_8008BA90[];
 
+typedef struct { unsigned char head[0x4]; int field; } __repair_view4_s32;
 s32 func_8002EC80(void *arg0) {
+  s32 *temp;
 
-    if (M2C_FIELD(arg0, const s32 *, 0x14) != 0) {
+    temp = (const s32 *)((s8 *)arg0 + 0x14);
+    if ((*temp) != 0) {
         func_800343AC(D_8008BA90, 0);
     }
-    if (D_8007D704 != 0) {
+    if ((((__repair_view4_s32 *)&D_8007D700)->field) != 0) {
+        D_8007D700 = 1;
         func_8002EDE0(arg0);
         return 0;
-        D_8007D700 = 1;
     } else {
         return 1;
     }
