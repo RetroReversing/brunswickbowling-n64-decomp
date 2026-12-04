@@ -15674,6 +15674,38 @@
    "timeout": 20,
    "vram": 2147816000,
    "function": "func_80051240"
+  },
+  "70492:2147554140": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2147554140,
+   "function": "func_8001135C"
+  },
+  "274932:2147758580": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2147758580,
+   "function": "func_800431F4"
   }
  },
  "gp": 0,
@@ -16134,7 +16166,9 @@
    "seg": "code_8000EBB0_01135C",
    "vram": 2147554140,
    "rom": 70492,
-   "asm": "asm/nonmatchings/code_8000EBB0_01135C/func_8001135C.s"
+   "asm": "asm/nonmatchings/code_8000EBB0_01135C/func_8001135C.s",
+   "c": "src/code_8000EBB0_01135C/func_8001135C.c",
+   "own": {}
   },
   {
    "name": "func_8001140C",
@@ -23743,7 +23777,9 @@
    "seg": "code_8003C00C",
    "vram": 2147758580,
    "rom": 274932,
-   "asm": "asm/nonmatchings/code_8003C00C/func_800431F4.s"
+   "asm": "asm/nonmatchings/code_8003C00C/func_800431F4.s",
+   "c": "src/code_8003C00C/func_800431F4.c",
+   "own": {}
   },
   {
    "name": "func_80043290",
