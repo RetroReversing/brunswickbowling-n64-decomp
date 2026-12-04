@@ -73,7 +73,7 @@ void func_800383E4(void) {
     do {
         func_80037590(var_s1);
         var_s0 -= 1;
-        var_s1 += 0x16;
+        (s8 *)var_s1 += 0x16;
     } while (var_s0 != -1);
     func_800375A8(D_8008C84C, 0x15);
     func_800375A8(D_8008C864, 0x16);
