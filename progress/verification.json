@@ -91034,6 +91034,106 @@
    "vram": 2147858660,
    "unit": "local_source_184683595007",
    "mode": "rom"
+  },
+  "func_80029F84": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1796345536.605068,
+   "attempt_id": 184683616360,
+   "source_sha256": "277700ae31a8766609a159fba889188677a35ee0b7e48b07b7240eff070933f0",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 259,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594219",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "d395c19eb7ae556922b3bc92d00b96acc4fccb4a8ae207d9cf02685c6e2b17d4",
+   "relocations_sha256": "6a0de2c6bb0da86db8d9960efa43f540d251a92326b9b2f43f3791e853992bd2",
+   "vram": 2147655556,
+   "unit": "local_source_184683594219",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -92050,7 +92150,8 @@
   "1abb6afddacc9083bdbe446454b286c7215343eeec13371c17c2a6e172cbce03": "/* identical to func_8003DF58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to sendCartRequest in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\nextern s32 D_800971C4;\nextern u8 D_800A4B50[];\nextern u8 D_800A4D20[];\ns32 nameLengthWithNul(void);\nvoid osSendMesg(void *, void *, s32);\nvoid osRecvMesg(void *, void *, s32);\ns32 func_80054950(void);\nvoid storeBytes(u32, s32, s32);\ns32 func_80055BFC(s32, s32, s32, s32);\nvoid func_80054984(s32);\n\ntypedef struct {\n    s32 src;\n    s32 handle;\n    s32 type;\n    u32 command;\n    s32 handle2;\n    s32 dst;\n    s32 unk18;\n    void *reply;\n} Msg8000AD28;\n\n/* Sends a cart request for requestId and returns its 16-bit signed result. Uses the message queue when the thread system is running, otherwise issues the request directly with interrupts masked. */ s32 func_80056168(s32 requestId) {\n    Msg8000AD28 request;\n    s32 result;\n    s32 savedInterrupts;\n\n    if (D_800971C4 == 2) {\n        request.handle = 0;\n        request.command = 0x80000404;\n        request.handle2 = requestId;\n        request.dst = 0;\n        request.unk18 = 0;\n        request.reply = D_800A4D20;\n        osSendMesg(D_800A4B50, &request, 1);\n        osRecvMesg(D_800A4D20, &result, 1);\n        if (result & 0x8000) {\n            result |= 0xFFFF0000;\n        }\n    } else {\n        savedInterrupts = func_80054950();\n        result = func_80055BFC(0x404, requestId, 0, 0);\n        if (result & 0x8000) {\n            result |= 0xFFFF0000;\n        }\n        func_80054984(savedInterrupts);\n    }\n    return result;\n}\n",
   "d4ea4b8863da0b8edee8b9c61fd252b56d0a75197c07c00e2472fbd678cefff8": "/* identical to func_8003DCA8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to requestDriveService in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80055B14(M2C_UNK);                     /* extern */\nM2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */\nM2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */\nextern s32 D_800971C4;\nextern M2C_UNK D_800A4B50;\nextern M2C_UNK D_800A4D20;\n\n/* Starts the drive thread if needed, sends a service request to it, and returns the reply it sends back. */ s32 func_80055EB8(void) {\n    M2C_UNK request[8];\n    M2C_UNK *replyQueue;\n    s32 reply;\n\n    D_800971C4 = 2;\n    func_80055B14(0xFF);\n    replyQueue = &D_800A4D20;\n    request[1] = 0;\n    request[3] = 0x80000101;\n    request[4] = 0;\n    request[5] = 0;\n    request[6] = 0;\n    request[7] = (M2C_UNK)replyQueue;\n    osSendMesg(&D_800A4B50, request, 1);\n    osRecvMesg(replyQueue, &reply, 1);\n    return reply;\n}\n",
   "3ab0ed9e16b49cab8fe5229cd554861df5d7e9a5d0d9b52479b2189bafe4db8c": "/* machine-generated by m2c: a starting point, not a match */\nvoid func_8005A114(s32); /* matched callee */\nextern s32 D_8008E9E0;\nextern s32 D_80099440;\n\nvoid func_8002AAC0(s32 arg0) {\n    s32 var_a0;\n\n    var_a0 = arg0;\n    if (var_a0 == -1) {\n        var_a0 = (D_80099440 * 0x11) + (D_8008E9E0 * 0x17);\n        D_80099440 = var_a0;\n    }\n    func_8005A114(var_a0);\n}",
-  "0f0dda0bb3702d3131ede160b5ff6b83e4a794d56e2e4a8b0f5461844225905f": "/* identical to func_800976F4 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80064AC4 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003BC14 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800125E4 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800FB7D4 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003BF84 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800806B4 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80027808 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800E4A64 in WIN BACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800230D8 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800298B4 in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007CE34 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800916D4 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008AD34 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800BD384 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80099F54 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80087394 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8006A0F4 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80087E34 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80065A24 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002BA24 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019BB94 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800CE374 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800656F4 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800876E4 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D444 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80095EA4 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in setVoiceChannelsForOwner in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct E8D618 {\n    s32 flags;\n    u8 pad4[0xC];\n    s32 f10;\n    u8 pad14[8];\n    s32 f1C;\n    u8 pad20[0x24];\n    s32 f44;\n    u8 pad48[0x13C - 0x48];\n} E8D618;\nextern s32 D_800A5A54;\nextern E8D618 *D_800A5A5C;\n\n/* Walks the voice channels. For each one owned by owner (f44) that is idle\n * (f10 == -1): if it has the flag bit 1 set it is stopped and cleared, else it\n * is given the level v (arg1, or 1 when arg1 is 0). Returns the number of\n * channels touched. A zero owner matches nothing. */\ns32 func_8005B8E4(s32 owner, s32 arg1) {\n    E8D618 *channel;\n    s32 i;\n    s32 count;\n    s32 level;\n\n    if (owner == 0) {\n        return 0;\n    }\n    level = arg1;\n    if (arg1 == 0) {\n        level = 1;\n    }\n    i = 0;\n    count = 0;\n    channel = D_800A5A5C;\n    for (; i < D_800A5A54; i++, channel++) {\n        if (channel->f44 == owner && channel->f10 == -1) {\n            if (channel->flags & 1) {\n                channel->f1C = 1;\n                channel->f10 = 0;\n                channel->flags &= ~1;\n            } else {\n                channel->f1C = level;\n                channel->f10 = arg1;\n            }\n            count++;\n        }\n    }\n    return count;\n}"
+  "0f0dda0bb3702d3131ede160b5ff6b83e4a794d56e2e4a8b0f5461844225905f": "/* identical to func_800976F4 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80064AC4 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003BC14 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800125E4 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800FB7D4 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003BF84 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800806B4 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80027808 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800E4A64 in WIN BACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800230D8 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800298B4 in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007CE34 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800916D4 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008AD34 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800BD384 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80099F54 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80087394 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8006A0F4 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80087E34 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80065A24 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002BA24 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019BB94 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800CE374 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800656F4 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800876E4 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D444 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80095EA4 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in setVoiceChannelsForOwner in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct E8D618 {\n    s32 flags;\n    u8 pad4[0xC];\n    s32 f10;\n    u8 pad14[8];\n    s32 f1C;\n    u8 pad20[0x24];\n    s32 f44;\n    u8 pad48[0x13C - 0x48];\n} E8D618;\nextern s32 D_800A5A54;\nextern E8D618 *D_800A5A5C;\n\n/* Walks the voice channels. For each one owned by owner (f44) that is idle\n * (f10 == -1): if it has the flag bit 1 set it is stopped and cleared, else it\n * is given the level v (arg1, or 1 when arg1 is 0). Returns the number of\n * channels touched. A zero owner matches nothing. */\ns32 func_8005B8E4(s32 owner, s32 arg1) {\n    E8D618 *channel;\n    s32 i;\n    s32 count;\n    s32 level;\n\n    if (owner == 0) {\n        return 0;\n    }\n    level = arg1;\n    if (arg1 == 0) {\n        level = 1;\n    }\n    i = 0;\n    count = 0;\n    channel = D_800A5A5C;\n    for (; i < D_800A5A54; i++, channel++) {\n        if (channel->f44 == owner && channel->f10 == -1) {\n            if (channel->flags & 1) {\n                channel->f1C = 1;\n                channel->f10 = 0;\n                channel->flags &= ~1;\n            } else {\n                channel->f1C = level;\n                channel->f10 = arg1;\n            }\n            count++;\n        }\n    }\n    return count;\n}",
+  "277700ae31a8766609a159fba889188677a35ee0b7e48b07b7240eff070933f0": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80037264(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */\nM2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);          /* extern */\nextern M2C_UNK D_80089B2C;\nextern s32 D_80089B3C;\nextern M2C_UNK D_8008C894;\nextern s32 D_8008E9E0;\n\nvoid func_80029F84(void) {\n    func_80037264(M2C_FIELD(&D_80089B2C, s32 *, 0), 0, 5, 0, (s32) M2C_FIELD(&D_80089B2C, u8 *, 5), 4);\n    D_80089B3C = D_8008E9E0;\n    func_800375C0(&D_8008C894, 0);\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
