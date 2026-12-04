@@ -21,23 +21,27 @@ s32 func_80031640(void *arg0, s32 arg1) {
 
     var_a3 = 0;
     var_a2 = 0;
-    var_t0 = *((M2C_FIELD(arg0, s32 *, 0x78) * 4) + D_800897EC);
+    var_t0 = *(s32 *)((M2C_FIELD(arg0, s32 *, 0x78) * 4) + D_800897EC);
 loop_1:
     var_a2 += 1;
     if (var_a2 >= var_a3) {
+do {
         var_a3 += 1;
         var_a2 = 0;
-    }
-    if (*(u8 *)var_t0 != (M2C_FIELD(arg0, u8 *, 0x49) - 1)) {
-        var_t0 += 1;
-        goto loop_1;
-    }
-    if (arg1 != var_a3) {
+} while (0);
+}
+    if (*(u8 *)var_t0 == (M2C_FIELD(arg0, u8 *, 0x49) - 1)) {
+    if (arg1 == var_a3) {
+    return var_a2;
+}
+    else {
         var_t0 += 1;
         if (arg1 == var_a2) {
             return var_a3;
         }
         goto loop_1;
-    }
-    return var_a2;
-}
+    }}
+    else {
+        var_t0 += 1;
+        goto loop_1;
+    }}
