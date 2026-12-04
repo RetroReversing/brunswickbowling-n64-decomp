@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80011A4C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 s32 func_80020A4C(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) ((arg1 * 0x50) + arg0 + 0x168A);
+    M2C_FIELD(arg0, s32 *, 0) = (s32) (((arg1 * 0x50) + (s32)arg0) + 0x168A);
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 8;
     func_80011A4C(arg2, arg3, 2);
