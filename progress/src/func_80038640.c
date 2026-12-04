@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 s32 func_8005A970();
 extern char D_80078030[];
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern s32 D_80081AD0[];
 
 void func_80038640(s32 arg0, void *arg1, s32 *arg2, s32 *arg3) {
     s32 temp;
 
-    *arg3 = M2C_FIELD(*((D_8007E4E0 * 4) + D_80081AD0), s32 *, 0x24);
+    *arg3 = M2C_FIELD(D_80081AD0[D_8007E4E0], s32 *, 0x24);
     if (arg0 < 7) {
         *arg2 = 1;
         temp = arg0 * 3;
