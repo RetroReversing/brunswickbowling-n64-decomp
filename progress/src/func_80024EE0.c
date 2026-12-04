@@ -18,7 +18,7 @@ M2C_UNK func_8005ACC0(void *, M2C_UNK *, s32);      /* extern */
 extern M2C_UNK D_80076030;
 
 void func_80024EE0(s32 arg0, s8 *arg1) {
-    M2C_UNK sp10;
+    char sp10[0x20];
     M2C_UNK *var_s3;
     s32 temp_s4;
     s32 temp_s5;
@@ -27,30 +27,39 @@ void func_80024EE0(s32 arg0, s8 *arg1) {
     s32 var_s2;
     s8 *var_s1;
     void *var_s1_2;
+    s32 temp;
+    s32 temp2;
+    s32 temp3;
 
     var_s1 = arg1;
-    var_s3 = &sp10;
+    var_s3 = sp10;
     func_8005978C(var_s3, &D_80076030, arg0);
     temp_v0 = func_8005AAD0(var_s3);
     var_s2 = 0;
-    temp_s5 = ((temp_v0 - 1) / 3) + 1;
-    temp_s4 = (temp_v0 - 1) % 3;
-loop_1:
+    temp3 = ((temp_v0 - 1) / 3) + 1;
+    temp = temp3;
+    temp_s5 = temp;
+    temp2 = (temp_v0 - 1) % 3;
+    temp_s4 = temp2;
+for (;;)
+{
     if (var_s2 < temp_s5) {
-        if (var_s2 != 0) {
-            *var_s1 = 0x2C;
-            var_s1_2 = var_s1 + 1;
-            var_s0 = 3;
-        } else {
+        if (var_s2 == 0) {
             *var_s1 = 0x24;
             var_s1_2 = var_s1 + 1;
             var_s0 = temp_s4 + 1;
+        } else {
+            *var_s1 = 0x2C;
+            var_s1_2 = var_s1 + 1;
+            var_s0 = 3;
         }
         func_8005ACC0(var_s1_2, var_s3, var_s0);
         var_s1 = var_s1_2 + var_s0;
-        var_s3 += var_s0;
+        (s8 *)var_s3 += var_s0;
         var_s2 += 1;
-        goto loop_1;
+        continue;
     }
+break;
+}
     *var_s1 = 0;
 }
