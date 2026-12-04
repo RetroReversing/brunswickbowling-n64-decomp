@@ -22,29 +22,42 @@ s32 func_800208B0(s32 arg0, void *arg1) {
     void *temp_v0;
 
     var_s0 = 0;
-loop_1:
-    if (var_s0 < 0xF) {
+for (;;)
+{
+    if (var_s0 < 0xF)
+    {
       u8 temp_a1;
         temp_v0 = func_800205E0(arg0, var_s0);
         temp_a1 = M2C_FIELD(temp_v0, u8 *, 0);
         do { var_v0_2 = 0; } while (0);
-        if (temp_a1 == 0) {
+        if (temp_a1 == 0)
+        {
             var_v0_2 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
         }
-        var_v0 = 0;
-        if (var_v0_2 == 0) {
+        if (var_v0_2 == 0)
+        {
             var_v1 = 0;
-            if (temp_a1 == M2C_FIELD(arg1, u8 *, 0)) {
+            if (temp_a1 == M2C_FIELD(arg1, u8 *, 0))
+            {
                 var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == M2C_FIELD(arg1, u8 *, 1);
             }
             var_v0 = 1;
-            if (var_v1 == 0) {
+            if (var_v1 == 0)
+            {
                 var_s0 += 1;
-                goto loop_1;
+                continue;
             }
         }
-    } else {
+        else
+        {
+          var_v0 = 0;
+        }
+    }
+    else
+    {
         var_v0 = 0;
     }
+break;
+}
     return var_v0;
 }
