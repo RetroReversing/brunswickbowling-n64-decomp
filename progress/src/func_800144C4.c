@@ -1,3 +1,4 @@
+/* adapted from similar verified C in func_80149A44 in BATTLEZONE (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -13,10 +14,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 void func_800144C4(void *arg0) {
-    void **temp_v1;
     void *temp_v0;
+    void *temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, void ***, 0x34);
-    temp_v0 = *temp_v1;
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0xC)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 8));
+    temp_v1 = M2C_FIELD(arg0, void **, 0x34);
+    temp_v0 = M2C_FIELD(temp_v1, void **, 0x0);
+    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0xC)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x8));
 }
