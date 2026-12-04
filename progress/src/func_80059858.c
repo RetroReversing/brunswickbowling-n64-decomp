@@ -1,4 +1,4 @@
-/* draft from the matched look-alike func_800597E4 (100% similar), tried by autopilot */
+/* adapted from similar verified C in func_800597E4 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,14 +25,12 @@ s32 func_80059858(s32 arg0, ...) {
     char sp10[0x80];
     s32 temp_s0;
 
-    do {
-    D_800A58EC = sp10;
     D_800A58E0 = 0x80;
     D_800A58E4 = 2;
+    D_800A58EC = sp10;
     D_800A58E8 = sp10;
-    } while (0);
     __repair_ap = (char *) __builtin_next_arg(arg0);
-    do { temp_s0 = func_80058AF0(sp10, arg0, __repair_ap); } while (0);
+    temp_s0 = func_80058AF0(sp10, arg0, __repair_ap);
     func_80058170(0);
     return temp_s0;
 }

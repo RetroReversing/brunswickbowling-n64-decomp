@@ -929,15 +929,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b6114fca8ce403d7e3b55a0d807bdeb0a81b3b659d1ed527342dae5b51a639c7"
  },
  {
-  "function": "func_80059858",
-  "text": "Profile probe: this saved C scores 612 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 1294 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795621568.689567,
-  "score_before": 1294,
-  "score_after": 612,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:75989dd232a52d3575e1e9face28fa52b6040184541ea42d172b8d2990483ae4"
- },
- {
   "function": "func_800583CC",
   "text": "Profile probe: this saved C scores 210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -1641,5 +1632,22 @@
   "created_at": 1795990182.569206,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "func_80059858",
+  "text": "Profile probe: this saved C scores 612 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 1294 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795621568.689567,
+  "score_before": 1294,
+  "score_after": 612,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:75989dd232a52d3575e1e9face28fa52b6040184541ea42d172b8d2990483ae4"
+ },
+ {
+  "function": "func_80059858",
+  "text": "Profile probe: this saved C scores 160 under sn-n64-281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795642203.6164439,
+  "score_before": 530,
+  "score_after": 160
  }
 ]
