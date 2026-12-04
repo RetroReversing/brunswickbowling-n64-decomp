@@ -16,37 +16,42 @@ extern unsigned char D_8008B3B8;
 void *func_800205F8();
 extern char D_8008B3A4[];
 
+typedef struct { unsigned char head[0x14]; unsigned char field; } __repair_view14_u8;
 s32 func_80020658(s32 arg0) {
     s32 var_s0;
-    s32 var_v0;
     s32 var_v0_2;
     s32 var_v1;
     u8 temp_a1;
     void *temp_v0;
+    char *__base_D_8008B3A4;
+    s8 *temp;
 
     var_s0 = 0;
-loop_1:
+    __base_D_8008B3A4 = D_8008B3A4;
+for (;;)
+{
     if (var_s0 < 6) {
         temp_v0 = func_800205F8(arg0, var_s0);
-        temp_a1 = M2C_FIELD(temp_v0, u8 *, 0);
         var_v1 = 0;
-        if (D_8008B3B8 == temp_a1) {
-            var_v1 = M2C_FIELD((D_8008B3A4 + 0x14), u8 *, 1) == M2C_FIELD(temp_v0, u8 *, 1);
+        temp_a1 = (*(u8 *)((s8 *)temp_v0 + 0));
+        if ((((__repair_view14_u8 *)&D_8008B3A4)->field) == temp_a1) {
+            temp = (s8 *)(__base_D_8008B3A4 + 0x14);
+            var_v1 = (*(u8 *)(temp + 1)) == (*(u8 *)((s8 *)temp_v0 + 1));
         }
-        var_v0 = 1;
         if (var_v1 == 0) {
             var_v0_2 = 0;
             if (temp_a1 == 0) {
-                var_v0_2 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
+                var_v0_2 = (*(u8 *)((s8 *)temp_v0 + 1)) == 0;
             }
-            var_v0 = 1;
             if (var_v0_2 == 0) {
                 var_s0 += 1;
-                goto loop_1;
+                continue;
             }
         }
     } else {
-        var_v0 = 0;
+        return 0;
     }
-    return var_v0;
+return 1;
+}
+    return 1;
 }
