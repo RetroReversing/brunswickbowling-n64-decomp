@@ -1921,5 +1921,14 @@
   "created_at": 1796345706.9690728,
   "score_before": 1685,
   "score_after": 600
+ },
+ {
+  "function": "func_800379D0",
+  "text": "Replacement matcher evidence (claim br-luna-09): target is 16 insns; under sn-n64-281 -G0 -mips3 -O2 the saved-best C scores 15, with only two `slt` results allocated to $a1 instead of target $v0 (shown by fast_judge; target loop tail is `bnez $v0, loop` with `slt $v0,$a0,$v1` in its delay slot). `prove_chain --families all --children 40` scored 342 variants; none improved 15. A semantically equivalent canonical do/break rewrite (test `p < end`, clear field at p+0x44, advance p by 4, continue while next field nonzero) compiled with a shifted cursor (`base+0x44`) and diverged in control-flow/layout; local fast_judge score 1125. The same candidate was submitted live as attempt 184683622325 (score 1125; saved best remains 15/open). It was faithful C; only the generated code diverged. No exact match or reusable repair demonstrated yet. Next useful probe: preserve the original base and inspect register allocation from the original C while varying only loop form / comparison live range; compare whether slt pseudo can land in $v0 without changing accesses.",
+  "by": "manual-23f35134311f4808",
+  "created_at": 1796581671.732471,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9213ffa4e98ce5c08531ea853cefe7c8aadb0a4483842a01fb8ad809594a48f8"
  }
 ]
