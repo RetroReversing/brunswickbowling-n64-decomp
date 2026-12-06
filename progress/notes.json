@@ -1965,5 +1965,14 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a915b64da5923d3197b4e7143dd8bbfb139a5b7b8ad87cbae68edaba0731267a"
+ },
+ {
+  "function": "func_80055BFC",
+  "text": "Focused slot baseline compile: saved candidate rechecked score 300. First mismatch is target break 1 versus candidate unresolved M2C_BREAK call plus addiu a0,1; this also shifts following bnez displacement by one. Linker says M2C_BREAK is not a known symbol. Tried inline assembly spelling for break 1; app rejected inline assembly (matches must come from C), so no candidate score. Next investigate an allowed C builtin/runtime spelling that emits break code 1; do not retry the unresolved macro.",
+  "by": "manual-8c9ab663bf574434",
+  "created_at": 1796587741.512488,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff215c691996c18ce299d239e6fbd9db2a2db26faf3868bc7b0d14a7bdb28004"
  }
 ]
