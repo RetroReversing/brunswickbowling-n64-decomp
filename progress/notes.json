@@ -1930,5 +1930,22 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9213ffa4e98ce5c08531ea853cefe7c8aadb0a4483842a01fb8ad809594a48f8"
+ },
+ {
+  "function": "func_8001161C",
+  "text": "One live faithful two-argument trial, s32 func_800114EC(void *arg0, s32 arg1); call func_800114EC(arg0, arg2), scored 325/18 target insns vs 19 candidate. Lower than historical saved score 5; current score baseline may differ. Target signature evidence remains: jal func_800114EC with a0=original arg0 and a1 copied from a2 in delay slot. Candidate differs in prologue save order and register/delay-slot allocation. No match.",
+  "by": "manual-caed05e4fba54a56",
+  "created_at": 1796580709.814692,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d2da0b396d34f1ded80b0ff407f959458b60c8817a2c7ec54f629a78ed714e1"
+ },
+ {
+  "function": "func_8001161C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Three serial local fast_judge trials; no live candidate submitted. Exact callee is s32 func_800114EC(void *, s32): bit reader, returns accumulated int; caller stores low 16 bits via sh. Repeated faithful two-arg source with result local and with explicit `u16 *out=arg1` both scored 325 (same assembly; extra early move s0,a1 before ra save, branches to 0x30 instead of 0x2c, and misses delay-slot move a1,a2). Reversed branch/common post-branch store form scored 665 with 8 reordered positions and bnez where target has beqz. No new match or improvement; saved historical 5 remains.",
+  "by": "manual-106b5fcc9ca44b0a",
+  "created_at": 1796580959.377909,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
