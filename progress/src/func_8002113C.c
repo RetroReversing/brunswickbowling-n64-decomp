@@ -33,15 +33,15 @@ loop_1:
         }
         var_v0 = var_s0;
         if (var_v1 == 0) {
-            var_v0_2 = 0;
+            var_v0 = 0;
             if (temp_a1 == 0) {
-                var_v0_2 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
+                var_v0 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
             }
-            var_v0 = -2;
-            if (var_v0_2 == 0) {
+            if (var_v0 == 0) {
                 var_s0 += 1;
                 goto loop_1;
             }
+            var_v0 = -2;
         }
     } else {
         var_v0 = -1;
