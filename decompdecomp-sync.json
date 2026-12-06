@@ -2114,16 +2114,36 @@
   ],
   "skipped": [
     {
+      "function": "func_8001B680",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "__osDevMgrMain",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "_decodeChunk",
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
+    },
+    {
+      "function": "alResampleParam",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "alFxParamHdl",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "__rmonGetBranchTarget",
+      "reason": "Function is not yet byte-identical."
     },
     {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
     },
     {
-      "function": "func_8001B680",
-      "reason": "func_8001B680: not identical yet\n  - unverified constant at 0x80074880 (48 bytes); add a reviewed data mapping"
+      "function": "__scSchedule",
+      "reason": "Function is not yet byte-identical."
     },
     {
       "function": "func_800466B0",
@@ -2158,10 +2178,6 @@
       "reason": "func_8005ED54: not identical yet\n  - unverified constant at 0x8007A280 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A288 (8 bytes); add a reviewed data mapping"
     },
     {
-      "function": "__osDevMgrMain",
-      "reason": "func_80060480: not identical yet\n  - unverified constant at 0x8007A290 (28 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A290 (4 bytes); add a reviewed data mapping"
-    },
-    {
       "function": "func_80060F50",
       "reason": "func_80060F50: not identical yet\n  - unverified constant at 0x8007A2C0 (8 bytes); add a reviewed data mapping"
     },
@@ -2172,14 +2188,6 @@
     {
       "function": "alResamplePull",
       "reason": "func_800631E0: not identical yet\n  - unverified constant at 0x8007A3F0 (8 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "alResampleParam",
-      "reason": "func_800633CC: not identical yet\n  - unverified constant at 0x8007A3F8 (36 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A3F8 (4 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "alFxParamHdl",
-      "reason": "func_80063818: not identical yet\n  - unverified constant at 0x8007A420 (32 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A420 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A448 (8 bytes); add a reviewed data mapping"
     },
     {
       "function": "_loadOutputBuffer",
@@ -2194,14 +2202,6 @@
       "reason": "func_80066A10: not identical yet\n  - unverified constant at 0x8007A5E8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A600 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A608 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A610 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A618 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A620 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A628 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A630 (8 bytes); add a reviewed data mapping"
     },
     {
-      "function": "__rmonGetBranchTarget",
-      "reason": "func_800687BC: not identical yet\n  - unverified constant at 0x8007A6B0 (96 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A6B0 (4 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "__scSchedule",
-      "reason": "func_8006BF40: not identical yet\n  - unverified constant at 0x8007A720 (28 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A720 (4 bytes); add a reviewed data mapping"
-    },
-    {
       "function": "osCreateViManager",
       "reason": "func_8006D0A0: not identical yet\n  - unverified constant at 0x80097E60 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E64 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E68 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E6C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E70 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E74 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E78 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E7C (4 bytes); add a reviewed data mapping"
     },
@@ -2213,7 +2213,7 @@
   "verified_build": true,
   "matched_app": 1078,
   "build_tools": {
-    "build.py": "f4069ec9fa425fbfdd4a39612a555020fe1a14158697b05d09451705a48f9aae",
-    "export_entry.py": "02f20397c18eba64a610d8b23ef0c263490c79842b725de4e2e214cbb1c342f5"
+    "build.py": "83bc398909f51aec9ed3ec8a687a0bff79624593338c61046e142998abec1ebf",
+    "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
   }
 }
