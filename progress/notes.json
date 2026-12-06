@@ -1956,5 +1956,14 @@
   "score_before": 5,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b4a18af4998df0c27da8cfed90297c4223d7d9e69eec87f392a01fbf9bab22ef"
+ },
+ {
+  "function": "func_800116AC",
+  "text": "func_800116AC, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2; saved best score 5 rechecked exactly 5. Only mismatch: target `move $a1,$a2` in `jal func_800114EC` delay slot; saved draft emits `move $a0,$a2`. Target assembly shows `$a0` remains caller arg0, `$a1` gets arg2. Callee matched signature is 2 params but direct C `func_800114EC(arg0,arg2)` scored 325 and moved `move $s0,$a1` from branch delay into prologue; target call-slot move did not appear as the delay-slot instruction. Faithful variant with `temp_v0` and common store under original condition also scored 325 with same diff; inverted condition/shared output store scored 665 and inverted branch. Reusable gap: callee signature alone does not give a caller repair that preserves the live `$a0` and schedules arg2 into `$a1` at the call while keeping the arg1 pointer save in the branch delay. No exact source found; no scaffolding changes.",
+  "by": "manual-f8131c553d6647ff",
+  "created_at": 1796580872.297038,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a915b64da5923d3197b4e7143dd8bbfb139a5b7b8ad87cbae68edaba0731267a"
  }
 ]
