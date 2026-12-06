@@ -16,13 +16,18 @@ s32 func_80037264();
 extern char D_80083980[];
 
 void func_8001FC78(s32 arg0, s16 arg1, s32 arg2) {
-    s32 var_t0;
-    void *temp_v1;
-
-    var_t0 = 0xD0;
-    if (arg1 == 0) {
-        var_t0 = 0xC0;
-    }
-    temp_v1 = (((s32) (arg2 << 0x10) >> 0x14) * 8) + (arg1 * 0x50) + D_80083980;
-    func_80037264(M2C_FIELD(temp_v1, s32 *, 0), 0, var_t0, M2C_FIELD(temp_v1, s32 *, 4), (arg2 & 0xF) * 0x10, 0x10);
+    char *__base_D_80083980;
+  s32 var_t0;
+  void *temp_v1;
+  s32 temp;
+  var_t0 = 0xD0;
+  if (arg1 == 0)
+  {
+    var_t0 = 0xC0;
+  }
+  temp = (s32) (arg2 << 0x10) >> 0x14;
+  __base_D_80083980 = D_80083980;
+ temp_v1 = (void *)((s32)((temp * 8) + (arg1 * 0x50) + (s32)__base_D_80083980));
+  func_80037264((*(s32 *)((s8 *)temp_v1 + 0)), 0, var_t0, (*(s32 *)((s8 *)temp_v1 + 4)), (arg2 & 0xF) * 0x10, 0x10);
 }
+
