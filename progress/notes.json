@@ -1974,5 +1974,14 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff215c691996c18ce299d239e6fbd9db2a2db26faf3868bc7b0d14a7bdb28004"
+ },
+ {
+  "function": "func_800115D4",
+  "text": "Focused slot experiment (one compile): changed only the prototype of func_800114EC from u8 to s32, score stayed 5 and produced the same known row-12 allocation mismatch (target move $a1,$a2; candidate move $a0,$a2). Prior history reports explicit func_800114EC(arg0,arg2) regressed to 325. Both current instructions otherwise match (18 total); investigate value lifetime/register allocation around the call, especially preserving $a0 and moving arg2 to $a1. No new repair family demonstrated.",
+  "by": "manual-ed90a316dffd4562",
+  "created_at": 1796587223.573316,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c6f4d2330adf26d685e6e11235211c3dde70b7bc3cee347a681ffbc9648775af"
  }
 ]
