@@ -1947,5 +1947,14 @@
   "created_at": 1796580959.377909,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_80011664",
+  "text": "Exact 18-instruction match, confirmed by compile_and_diff, after correcting both callee signatures and call arguments. func_80011460 is void and takes (arg0, *arg1, arg2); func_800114EC returns s32 and takes (arg0, arg2). Earlier candidates that fixed only func_800114EC scored 325 because func_80011460 was incorrectly declared s32 with two arguments. The first exact-correct candidate verified score 0 and the app recorded matched best 0.",
+  "by": "manual-083ce7afd8284fc8",
+  "created_at": 1796588101.196642,
+  "score_before": 5,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b4a18af4998df0c27da8cfed90297c4223d7d9e69eec87f392a01fbf9bab22ef"
  }
 ]

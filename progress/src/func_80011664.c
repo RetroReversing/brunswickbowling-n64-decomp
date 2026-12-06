@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,13 +11,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011460();
-s32 func_800114EC();
+void func_80011460(void *, s32, s32);
+s32 func_800114EC(void *, s32);
 
 void func_80011664(void *arg0, s32 *arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_80011460(arg0, *arg1);
+        func_80011460(arg0, *arg1, arg2);
         return;
     }
-    *arg1 = func_800114EC(arg2);
+    *arg1 = func_800114EC(arg0, arg2);
 }
