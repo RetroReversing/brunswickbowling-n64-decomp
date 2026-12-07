@@ -98700,6 +98700,106 @@
    "vram": 2147855200,
    "unit": "code_80044808_05AB60",
    "mode": "rom"
+  },
+  "func_80057D70": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1796670104.0275772,
+   "attempt_id": 184683622514,
+   "source_sha256": "299c84cc0a270175f970f4320359b503b98f2276671d27722306666dce6e67aa",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/py-deep-lanes-brunswickbowling",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "41a04e1fd764849014aa5acf597e8150d3aec4e1b9a2360e7d857d0fc90f6e1e",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147843440,
+   "unit": "code_80044808_057D70",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -99795,7 +99895,8 @@
   "f7c886ca6d639f4b7264f708409e634fcf66a93651c8b508a7ef898c7ddcb461": "/* identical to func_80104734 in Frogger2 (matched), with its names changed by decompdecomp */\n/* identical to func_8003E1B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to writeFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\nextern s32 D_800971C4;\nextern u8 D_800A4B50[];\nextern u8 D_800A4D20[];\nvoid osSendMesg(void *, void *, s32);\nvoid osRecvMesg(void *, void *, s32);\ns32 func_80054950(void);\nvoid func_8005509C(u32, u8 *, u32);\nvoid readRomBlock(u32, u8 *, u32);\ns32 func_80055BFC(s32, s32, s32, s32);\nvoid func_80054984(s32);\n\ntypedef struct {\n    s32 src;\n    s32 handle;\n    s32 type;\n    u32 command;\n    s32 handle2;\n    s32 dst;\n    s32 unk18;\n    void *reply;\n} IoMsg;\n\n/* Writes size bytes from buffer to file handle, at most 0x8000 per request. Returns the total bytes written. */\ns32 func_800563C4(s32 handle, u8 *buffer, u32 size) {\n    IoMsg msg;\n    s32 bytesWritten;\n    s32 savedMask;\n    u32 chunk;\n    s32 total = 0;\n\n    if (D_800971C4 == 2) {\n        while (size != 0) {\n            chunk = size;\n            if (size > 0x8000) {\n                chunk = 0x8000;\n            }\n            msg.src = (s32)buffer;\n            msg.handle = chunk;\n            msg.type = 1;\n            msg.command = 0x80000606;\n            msg.handle2 = handle;\n            msg.dst = chunk;\n            msg.unk18 = 0;\n            msg.reply = D_800A4D20;\n            osSendMesg(D_800A4B50, &msg, 1);\n            osRecvMesg(D_800A4D20, &bytesWritten, 1);\n            if (bytesWritten == 0) {\n                break;\n            }\n            buffer += bytesWritten;\n            size -= bytesWritten;\n            total += bytesWritten;\n        }\n    } else {\n        savedMask = func_80054950();\n        while (size != 0) {\n            chunk = size;\n            if (size > 0x8000) {\n                chunk = 0x8000;\n            }\n            func_8005509C(0xB1FF0000, buffer, chunk);\n            bytesWritten = func_80055BFC(0x606, handle, chunk, 0);\n            if (bytesWritten == 0) {\n                break;\n            }\n            buffer += bytesWritten;\n            size -= bytesWritten;\n            total += bytesWritten;\n        }\n        func_80054984(savedMask);\n    }\n    return total;\n}",
   "10e3fe11ec5f396d7166fd67b12e92fbf9e921d8965211b918a72e9df69efb1e": "/* identical to beginTextBuffer in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\ns32 func_80059DD0(u8 *);\ns32 func_80059EE0(s32);\nextern s32 D_800A58E0;\nextern s32 D_800A58E4;\nextern u8 *D_800A58E8;\nextern u8 *D_800A58EC;\n/* Resets the text buffer, feeds the staged string through it (per character unless mode is 2), then appends one character. */ void func_80058170(u8 ch) {\n    char *cursor;\n    *D_800A58E8 = 0;\n    if (D_800A58E4 == 2) {\n        D_800A58E8 = D_800A58EC;\n        func_80059DD0(D_800A58EC);\n    } else {\n        D_800A58E8 = D_800A58EC;\n        for (cursor = D_800A58EC; *cursor != 0; ) { func_80059EE0(*cursor++); }\n    }\n    D_800A58E0 = 0x7F;\n    *D_800A58E8++ = ch;\n}\n",
   "ec86f2594ab2b93ed9297fbc253e1af03be42db3a660eba350c3f97f9007522a": "/* identical to compareMemory in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Compares count bytes at left and right like memcmp, returning the first difference or 0; compares whole words once both pointers are aligned. */ s32 func_80057E60(u8 *left, u8 *right, u32 count) {\n    s32 diff;\n    u32 remainder;\n\n    if (count == 0) {\n        return 0;\n    }\n\n    if (((u32)left - (u32)right) & 3) {\n        while (count-- != 0) {\n            diff = *left++ - *right++;\n            if (diff != 0) {\n                return diff;\n            }\n        }\n        return 0;\n    }\n\n    if ((u32)left & 1) {\n        diff = *left++ - *right++;\n        if (diff != 0) {\n            return diff;\n        }\n        count -= 1;\n    }\n\n    if (count >= 2 && ((u32)left & 2)) {\n        diff = *(u16 *)left - *(u16 *)right;\n        right += 2;\n        left += 2;\n        if (diff != 0) {\n            return diff;\n        }\n        count -= 2;\n    }\n\n    remainder = count;\n    count = remainder >> 2;\n    while (count-- != 0) {\n        diff = *(u32 *)left - *(u32 *)right;\n        right += 4;\n        left += 4;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (remainder & 2) {\n        diff = *(u16 *)left - *(u16 *)right;\n        right += 2;\n        left += 2;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (remainder & 1) {\n        diff = *left - *right;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    return 0;\n}\n",
-  "577ac20f8fc2dc18d4e24674dd05241d5ea7c596778ac01bfd0872e5f12cbbd5": "/* identical to strncmp in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Compares at most n bytes of str1 and str2 and returns the difference of the first bytes that differ, or 0. Byte-wise until both pointers share alignment, then compares whole words and falls back to bytes for the tail. */\ns32 func_8005AB60(u8 *str1, u8 *str2, u32 n) {\n    s32 diff;\n    register u32 wordCount;\n    register u32 word1, word2;\n\n#ifdef PORT\n    if (((uintptr_t)(str1 - str2) & 3) == 0) goto aligned;\n#else\n    if (((u32)(str1 - str2) & 3) == 0) goto aligned;\n#endif\nbytes:\n    while (--n != (u32)-1) {\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    return 0;\naligned:\n#ifdef PORT\n    while ((uintptr_t)str1 & 3) {\n#else\n    while ((u32)str1 & 3) {\n#endif\n        if (--n == (u32)-1) return 0;\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    wordCount = n;\n    wordCount >>= 2;\n    wordCount -= 1;\n    if (wordCount != (u32)-1) do {\n        word1 = *(u32 *)str1; str1 += 4;\n        word2 = *(u32 *)str2; str2 += 4;\n        diff = word1 - word2;\n        if (diff) {\n            if (!(word1 & 0xff000000)) diff = 0xff000000;\n            else if (!(word1 & 0xff0000)) diff = 0xffff0000;\n            else if (!(word1 & 0xff00)) diff = 0xffffff00;\n            else return diff;\n            return (word1 & diff) - (word2 & diff);\n        }\n        if (!(word1 << 24) || !(word1 & 0xff00) || !(word1 & 0xff0000) || !(word1 & 0xff000000)) return diff;\n    } while (--wordCount != -1);\n    n &= 3;\n    goto bytes;\n}\n"
+  "577ac20f8fc2dc18d4e24674dd05241d5ea7c596778ac01bfd0872e5f12cbbd5": "/* identical to strncmp in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Compares at most n bytes of str1 and str2 and returns the difference of the first bytes that differ, or 0. Byte-wise until both pointers share alignment, then compares whole words and falls back to bytes for the tail. */\ns32 func_8005AB60(u8 *str1, u8 *str2, u32 n) {\n    s32 diff;\n    register u32 wordCount;\n    register u32 word1, word2;\n\n#ifdef PORT\n    if (((uintptr_t)(str1 - str2) & 3) == 0) goto aligned;\n#else\n    if (((u32)(str1 - str2) & 3) == 0) goto aligned;\n#endif\nbytes:\n    while (--n != (u32)-1) {\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    return 0;\naligned:\n#ifdef PORT\n    while ((uintptr_t)str1 & 3) {\n#else\n    while ((u32)str1 & 3) {\n#endif\n        if (--n == (u32)-1) return 0;\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    wordCount = n;\n    wordCount >>= 2;\n    wordCount -= 1;\n    if (wordCount != (u32)-1) do {\n        word1 = *(u32 *)str1; str1 += 4;\n        word2 = *(u32 *)str2; str2 += 4;\n        diff = word1 - word2;\n        if (diff) {\n            if (!(word1 & 0xff000000)) diff = 0xff000000;\n            else if (!(word1 & 0xff0000)) diff = 0xffff0000;\n            else if (!(word1 & 0xff00)) diff = 0xffffff00;\n            else return diff;\n            return (word1 & diff) - (word2 & diff);\n        }\n        if (!(word1 << 24) || !(word1 & 0xff00) || !(word1 & 0xff0000) || !(word1 & 0xff000000)) return diff;\n    } while (--wordCount != -1);\n    n &= 3;\n    goto bytes;\n}\n",
+  "299c84cc0a270175f970f4320359b503b98f2276671d27722306666dce6e67aa": "/* Partial candidate from function #42949673491 in project #10; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80057D70(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {\n    int arg0_flag;\n    s32 ret;\n\n    do { arg0_flag = arg0 < arg2; } while (0);\n    if (arg0_flag) {\n        return 0;\n    }\n    if (arg2 < arg0) {\n        return 2;\n    }\n    if (arg1 >= arg3) {\n    if (arg3 >= arg1) {\n        s32 ret = 1;\n        return ret;\n    } else {\n        s32 ret = 2;\n        return ret;\n    }\n    }\n    return 0;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

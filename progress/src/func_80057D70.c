@@ -14,21 +14,24 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80057D70(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {
+    int arg0_flag;
     s32 ret;
 
-    if (arg0 < arg2) {
+    do { arg0_flag = arg0 < arg2; } while (0);
+    if (arg0_flag) {
         return 0;
     }
     if (arg2 < arg0) {
         return 2;
     }
-    if (arg1 < arg3) {
-        return 0;
-    }
+    if (arg1 >= arg3) {
     if (arg3 >= arg1) {
-        ret = 1;
+        s32 ret = 1;
+        return ret;
     } else {
-        ret = 2;
+        s32 ret = 2;
+        return ret;
     }
-    return ret;
+    }
+    return 0;
 }
