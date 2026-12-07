@@ -21,12 +21,17 @@ extern s32 D_80089B34;
 extern char D_8008C8C4[];
 extern s32 D_8008E9E0;
 
+typedef struct {
+    char pad0[0x18];
+    s16 m18;
+} Rec_func_80029EE8_arg0;
+
 void func_80029EE8(void *arg0) {
     s32 var_s0;
 
-    do { var_s0 = 0; } while (0);
-    func_80037264(D_80089B14, 0, 5, 0, (s32) D_80089B19, 4);
-    do { M2C_FIELD(arg0, s16 *, 0x18) = 0; } while (0);
+    { func_80037264(D_80089B14, 0, 5, 0, (s32) (*(unsigned char *)((s8 *)&D_80089B14 + 0x5)), 4);
+ var_s0 = 0; }
+    { (((Rec_func_80029EE8_arg0 *) arg0)->m18) = 0; }
     D_80089B34 = D_8008E9E0;
     do {
         func_80029D3C(arg0, var_s0, 0);
