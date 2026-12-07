@@ -98800,6 +98800,91 @@
    "vram": 2147843440,
    "unit": "code_80044808_057D70",
    "mode": "rom"
+  },
+  "func_800583CC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1796670107.564357,
+   "attempt_id": 184683622515,
+   "source_sha256": "9ef3189c931a36fa76c864bd19a4a476ea3764ad6e41a0a0ffeff9c9dfb8d494",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "c2aaa5671cf41ba8bc1bd6b030a16d748da90f07e2911300574bc59212158828",
+   "relocations_sha256": "c66500fa54dc5394d9ffe6e9ddc06119338c76dbcad57b03b8e54e4cf4e74cbc",
+   "vram": 2147845068,
+   "unit": "code_80044808_0583CC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -99896,7 +99981,8 @@
   "10e3fe11ec5f396d7166fd67b12e92fbf9e921d8965211b918a72e9df69efb1e": "/* identical to beginTextBuffer in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\ns32 func_80059DD0(u8 *);\ns32 func_80059EE0(s32);\nextern s32 D_800A58E0;\nextern s32 D_800A58E4;\nextern u8 *D_800A58E8;\nextern u8 *D_800A58EC;\n/* Resets the text buffer, feeds the staged string through it (per character unless mode is 2), then appends one character. */ void func_80058170(u8 ch) {\n    char *cursor;\n    *D_800A58E8 = 0;\n    if (D_800A58E4 == 2) {\n        D_800A58E8 = D_800A58EC;\n        func_80059DD0(D_800A58EC);\n    } else {\n        D_800A58E8 = D_800A58EC;\n        for (cursor = D_800A58EC; *cursor != 0; ) { func_80059EE0(*cursor++); }\n    }\n    D_800A58E0 = 0x7F;\n    *D_800A58E8++ = ch;\n}\n",
   "ec86f2594ab2b93ed9297fbc253e1af03be42db3a660eba350c3f97f9007522a": "/* identical to compareMemory in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Compares count bytes at left and right like memcmp, returning the first difference or 0; compares whole words once both pointers are aligned. */ s32 func_80057E60(u8 *left, u8 *right, u32 count) {\n    s32 diff;\n    u32 remainder;\n\n    if (count == 0) {\n        return 0;\n    }\n\n    if (((u32)left - (u32)right) & 3) {\n        while (count-- != 0) {\n            diff = *left++ - *right++;\n            if (diff != 0) {\n                return diff;\n            }\n        }\n        return 0;\n    }\n\n    if ((u32)left & 1) {\n        diff = *left++ - *right++;\n        if (diff != 0) {\n            return diff;\n        }\n        count -= 1;\n    }\n\n    if (count >= 2 && ((u32)left & 2)) {\n        diff = *(u16 *)left - *(u16 *)right;\n        right += 2;\n        left += 2;\n        if (diff != 0) {\n            return diff;\n        }\n        count -= 2;\n    }\n\n    remainder = count;\n    count = remainder >> 2;\n    while (count-- != 0) {\n        diff = *(u32 *)left - *(u32 *)right;\n        right += 4;\n        left += 4;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (remainder & 2) {\n        diff = *(u16 *)left - *(u16 *)right;\n        right += 2;\n        left += 2;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (remainder & 1) {\n        diff = *left - *right;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    return 0;\n}\n",
   "577ac20f8fc2dc18d4e24674dd05241d5ea7c596778ac01bfd0872e5f12cbbd5": "/* identical to strncmp in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Compares at most n bytes of str1 and str2 and returns the difference of the first bytes that differ, or 0. Byte-wise until both pointers share alignment, then compares whole words and falls back to bytes for the tail. */\ns32 func_8005AB60(u8 *str1, u8 *str2, u32 n) {\n    s32 diff;\n    register u32 wordCount;\n    register u32 word1, word2;\n\n#ifdef PORT\n    if (((uintptr_t)(str1 - str2) & 3) == 0) goto aligned;\n#else\n    if (((u32)(str1 - str2) & 3) == 0) goto aligned;\n#endif\nbytes:\n    while (--n != (u32)-1) {\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    return 0;\naligned:\n#ifdef PORT\n    while ((uintptr_t)str1 & 3) {\n#else\n    while ((u32)str1 & 3) {\n#endif\n        if (--n == (u32)-1) return 0;\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    wordCount = n;\n    wordCount >>= 2;\n    wordCount -= 1;\n    if (wordCount != (u32)-1) do {\n        word1 = *(u32 *)str1; str1 += 4;\n        word2 = *(u32 *)str2; str2 += 4;\n        diff = word1 - word2;\n        if (diff) {\n            if (!(word1 & 0xff000000)) diff = 0xff000000;\n            else if (!(word1 & 0xff0000)) diff = 0xffff0000;\n            else if (!(word1 & 0xff00)) diff = 0xffffff00;\n            else return diff;\n            return (word1 & diff) - (word2 & diff);\n        }\n        if (!(word1 << 24) || !(word1 & 0xff00) || !(word1 & 0xff0000) || !(word1 & 0xff000000)) return diff;\n    } while (--wordCount != -1);\n    n &= 3;\n    goto bytes;\n}\n",
-  "299c84cc0a270175f970f4320359b503b98f2276671d27722306666dce6e67aa": "/* Partial candidate from function #42949673491 in project #10; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80057D70(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {\n    int arg0_flag;\n    s32 ret;\n\n    do { arg0_flag = arg0 < arg2; } while (0);\n    if (arg0_flag) {\n        return 0;\n    }\n    if (arg2 < arg0) {\n        return 2;\n    }\n    if (arg1 >= arg3) {\n    if (arg3 >= arg1) {\n        s32 ret = 1;\n        return ret;\n    } else {\n        s32 ret = 2;\n        return ret;\n    }\n    }\n    return 0;\n}\n"
+  "299c84cc0a270175f970f4320359b503b98f2276671d27722306666dce6e67aa": "/* Partial candidate from function #42949673491 in project #10; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80057D70(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {\n    int arg0_flag;\n    s32 ret;\n\n    do { arg0_flag = arg0 < arg2; } while (0);\n    if (arg0_flag) {\n        return 0;\n    }\n    if (arg2 < arg0) {\n        return 2;\n    }\n    if (arg1 >= arg3) {\n    if (arg3 >= arg1) {\n        s32 ret = 1;\n        return ret;\n    } else {\n        s32 ret = 2;\n        return ret;\n    }\n    }\n    return 0;\n}\n",
+  "9ef3189c931a36fa76c864bd19a4a476ea3764ad6e41a0a0ffeff9c9dfb8d494": "/* identical to formatExponentDigits in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\nextern void func_80057FA0(void *, void *, s32);\nextern u8 D_80097476;\nextern s8 D_800A58F4;\n\n/* Writes a value as d.ddd followed by D_80097476 and a signed exponent; trailing fraction zeros are dropped unless D_800A58F4 is set. */ /* Writes a value as d.ddd followed by D_80097476 and a signed exponent, dropping trailing fraction zeros when D_800A58F4 is zero. */ void func_800583CC(u8 *digits, s32 digitCount, s32 exponent, s8 *out)\n{\n    s32 fracLen;\n    s32 absExp;\n    s8 *cursor;\n    u8 *src;\n    u8 lead;\n\n    src = digits;\n    absExp = exponent;\n    cursor = out;\n    lead = *src;\n    *cursor++ = lead;\n    *cursor++ = '.';\n    src++;\n    fracLen = digitCount - 1;\n    func_80057FA0(cursor, src, fracLen);\n    cursor += fracLen;\n    if (D_800A58F4 == 0) {\n        if (cursor[-1] == '0') {\n            do {\n                cursor--;\n            } while (cursor[-1] == '0');\n        }\n        if (cursor[-1] == '.') {\n            cursor--;\n        }\n    }\n    *cursor++ = D_80097476;\n    if (absExp < 0) {\n        absExp = -absExp;\n        *cursor++ = '-';\n    } else {\n        *cursor++ = '+';\n    }\n    if (absExp >= 100) {\n        *cursor++ = absExp / 100 + '0';\n        absExp %= 100;\n    }\n    *cursor++ = absExp / 10 + '0';\n    absExp %= 10;\n    cursor[0] = absExp + '0';\n    cursor[1] = 0;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
