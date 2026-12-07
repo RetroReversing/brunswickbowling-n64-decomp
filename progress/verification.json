@@ -98985,6 +98985,106 @@
    "vram": 2147776928,
    "unit": "local_source_184683594710",
    "mode": "rom"
+  },
+  "func_80050380": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1796670120.01666,
+   "attempt_id": 184683622517,
+   "source_sha256": "d6b2ba87e2cd27fcbdcd516f9bd7153ebc5d681f2cebe84f80b3b4b812001c80",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 309,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594837",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "81a93ad3a2197786690b10d3789a4fab46b16329b820ed7459c919d9fa26998b",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147812224,
+   "unit": "local_source_184683594837",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -100083,7 +100183,8 @@
   "577ac20f8fc2dc18d4e24674dd05241d5ea7c596778ac01bfd0872e5f12cbbd5": "/* identical to strncmp in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Compares at most n bytes of str1 and str2 and returns the difference of the first bytes that differ, or 0. Byte-wise until both pointers share alignment, then compares whole words and falls back to bytes for the tail. */\ns32 func_8005AB60(u8 *str1, u8 *str2, u32 n) {\n    s32 diff;\n    register u32 wordCount;\n    register u32 word1, word2;\n\n#ifdef PORT\n    if (((uintptr_t)(str1 - str2) & 3) == 0) goto aligned;\n#else\n    if (((u32)(str1 - str2) & 3) == 0) goto aligned;\n#endif\nbytes:\n    while (--n != (u32)-1) {\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    return 0;\naligned:\n#ifdef PORT\n    while ((uintptr_t)str1 & 3) {\n#else\n    while ((u32)str1 & 3) {\n#endif\n        if (--n == (u32)-1) return 0;\n        word1 = *str1++;\n        diff = word1 - *str2++;\n        if ((diff != 0) | (word1 == 0)) return diff;\n    }\n    wordCount = n;\n    wordCount >>= 2;\n    wordCount -= 1;\n    if (wordCount != (u32)-1) do {\n        word1 = *(u32 *)str1; str1 += 4;\n        word2 = *(u32 *)str2; str2 += 4;\n        diff = word1 - word2;\n        if (diff) {\n            if (!(word1 & 0xff000000)) diff = 0xff000000;\n            else if (!(word1 & 0xff0000)) diff = 0xffff0000;\n            else if (!(word1 & 0xff00)) diff = 0xffffff00;\n            else return diff;\n            return (word1 & diff) - (word2 & diff);\n        }\n        if (!(word1 << 24) || !(word1 & 0xff00) || !(word1 & 0xff0000) || !(word1 & 0xff000000)) return diff;\n    } while (--wordCount != -1);\n    n &= 3;\n    goto bytes;\n}\n",
   "299c84cc0a270175f970f4320359b503b98f2276671d27722306666dce6e67aa": "/* Partial candidate from function #42949673491 in project #10; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80057D70(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {\n    int arg0_flag;\n    s32 ret;\n\n    do { arg0_flag = arg0 < arg2; } while (0);\n    if (arg0_flag) {\n        return 0;\n    }\n    if (arg2 < arg0) {\n        return 2;\n    }\n    if (arg1 >= arg3) {\n    if (arg3 >= arg1) {\n        s32 ret = 1;\n        return ret;\n    } else {\n        s32 ret = 2;\n        return ret;\n    }\n    }\n    return 0;\n}\n",
   "9ef3189c931a36fa76c864bd19a4a476ea3764ad6e41a0a0ffeff9c9dfb8d494": "/* identical to formatExponentDigits in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\nextern void func_80057FA0(void *, void *, s32);\nextern u8 D_80097476;\nextern s8 D_800A58F4;\n\n/* Writes a value as d.ddd followed by D_80097476 and a signed exponent; trailing fraction zeros are dropped unless D_800A58F4 is set. */ /* Writes a value as d.ddd followed by D_80097476 and a signed exponent, dropping trailing fraction zeros when D_800A58F4 is zero. */ void func_800583CC(u8 *digits, s32 digitCount, s32 exponent, s8 *out)\n{\n    s32 fracLen;\n    s32 absExp;\n    s8 *cursor;\n    u8 *src;\n    u8 lead;\n\n    src = digits;\n    absExp = exponent;\n    cursor = out;\n    lead = *src;\n    *cursor++ = lead;\n    *cursor++ = '.';\n    src++;\n    fracLen = digitCount - 1;\n    func_80057FA0(cursor, src, fracLen);\n    cursor += fracLen;\n    if (D_800A58F4 == 0) {\n        if (cursor[-1] == '0') {\n            do {\n                cursor--;\n            } while (cursor[-1] == '0');\n        }\n        if (cursor[-1] == '.') {\n            cursor--;\n        }\n    }\n    *cursor++ = D_80097476;\n    if (absExp < 0) {\n        absExp = -absExp;\n        *cursor++ = '-';\n    } else {\n        *cursor++ = '+';\n    }\n    if (absExp >= 100) {\n        *cursor++ = absExp / 100 + '0';\n        absExp %= 100;\n    }\n    *cursor++ = absExp / 10 + '0';\n    absExp %= 10;\n    cursor[0] = absExp + '0';\n    cursor[1] = 0;\n}\n",
-  "324f9f4ef24b4efe0ff20418f6951fa0573c28f986869850c928148cb43427c7": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern f64 D_80079AE0;\n\ntypedef struct { unsigned char pad_0[124]; float field_7C; unsigned char pad_80[28]; int field_9C; } __repair_record_arg0;\nvoid func_800479A0(void *arg0, f32 arg1) {\n    ((__repair_record_arg0*)arg0)->field_9C = 1;\n    ((__repair_record_arg0*)arg0)->field_7C = (f32) ((f64) arg1 / D_80079AE0);\n}"
+  "324f9f4ef24b4efe0ff20418f6951fa0573c28f986869850c928148cb43427c7": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern f64 D_80079AE0;\n\ntypedef struct { unsigned char pad_0[124]; float field_7C; unsigned char pad_80[28]; int field_9C; } __repair_record_arg0;\nvoid func_800479A0(void *arg0, f32 arg1) {\n    ((__repair_record_arg0*)arg0)->field_9C = 1;\n    ((__repair_record_arg0*)arg0)->field_7C = (f32) ((f64) arg1 / D_80079AE0);\n}",
+  "d6b2ba87e2cd27fcbdcd516f9bd7153ebc5d681f2cebe84f80b3b4b812001c80": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80050380(void *arg0, void *arg1, s32 arg2) {\n    f32 *temp_v0;\n    f32 temp_ft0;\n    f32 temp_ft0_2;\n    s32 var_a3;\n    s32 var_t0;\n    s32 var_t1;\n    void *var_a1;\n    void *var_v1;\n    s32 temp;\n\n    var_a1 = arg1;\n    var_t1 = 0;\n    loop_0: {\n        var_t0 = 0;\n        var_v1 = arg0;\n        temp = var_t1 * 0x10;\n        var_a3 = temp;\nloop_2:\n        temp_ft0 = M2C_FIELD(var_a1, f32 *, 0) * M2C_FIELD(var_v1, f32 *, 0);\n        do { temp_v0 = arg2 + var_a3;\n        *temp_v0 = temp_ft0;\n        temp_ft0_2 = temp_ft0 + (M2C_FIELD(var_a1, f32 *, 4) * M2C_FIELD(var_v1, f32 *, 0x10));\n        *temp_v0 = temp_ft0_2;\n        var_a3 += 4;\n        var_t0 += 1;\n        *temp_v0 = temp_ft0_2 + (M2C_FIELD(var_a1, f32 *, 8) * M2C_FIELD(var_v1, f32 *, 0x20));\n        var_v1 += 4; } while (0);\n        if (var_t0 < 3) {\n            goto loop_2;\n        }\n        var_t1 += 1;\n        var_a1 += 0x10;\n    } if (var_t1 < 3) { goto loop_0; }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
