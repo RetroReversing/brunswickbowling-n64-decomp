@@ -2085,5 +2085,21 @@
   "score_before": 2915,
   "score_after": 0,
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af83cae592081e611eaf36c16d127967fc8d658fe6b5f5ae0806a4b80499bf2a"
+ },
+ {
+  "function": "func_8005AB60",
+  "text": "Profile probe: this saved C scores 180 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 2005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795634099.147949,
+  "score_before": 2005,
+  "score_after": 180
+ },
+ {
+  "function": "func_8005AB60",
+  "text": "Profile probe: this saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (58 functions of this project were built with it), 2005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345663.3249211,
+  "score_before": 2005,
+  "score_after": 60
  }
 ]
