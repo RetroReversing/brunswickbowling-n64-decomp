@@ -98530,6 +98530,91 @@
    "vram": 2147844464,
    "unit": "code_80044808_058170",
    "mode": "rom"
+  },
+  "func_80057E60": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1796670030.068646,
+   "attempt_id": 184683622499,
+   "source_sha256": "ec86f2594ab2b93ed9297fbc253e1af03be42db3a660eba350c3f97f9007522a",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "7ecf2fd4fb089b3868fb9742f453f7aa8dd78b4d194ad8c045b64f40ce320018",
+   "relocations_sha256": "b10eab283c2a2c34b8dc83fd90cf1f1ecd8f90fed95ebf4bb62f6d8a2bf7e565",
+   "vram": 2147843680,
+   "unit": "code_80044808_057E60",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -99623,7 +99708,8 @@
   "3f22cce073b88516e5dc8cd1ccdfca86f31030057a146fee38515dff7fe51b47": "/* identical to func_800728AC in monopoly (matched), with its names changed by decompdecomp */\n/* identical to func_800A1F1C in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80081D2C in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008064C in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80033D2C in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80186D4C in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800979CC in CyberTiger (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80064D9C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003BEEC in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800128BC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800FBAAC in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8003C25C in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008098C in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80027AE0 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800E4D3C in WIN BACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800233B0 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80029B8C in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D10C in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800919AC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008B00C in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800BD65C in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8009A22C in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008766C in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8006A3CC in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008810C in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80065CFC in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8002BCFC in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8019BE6C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800CE64C in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800659CC in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D71C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8009617C in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in setVoiceVolumeById in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct {\n    u8 pad0[0x44];\n    s32 i44;\n    u8 pad48[0xCB - 0x48];\n    u8 bCB;\n    u8 bCC;\n    u8 padCD[0x13C - 0xCD];\n} Rec;\n\nextern s32 D_800A5A54;\nextern Rec *D_800A5A5C;\n\n/* Sets the volume (clamped to 0..127) on every voice channel playing soundId, and returns how many channels matched. */ s32 func_8005BBBC(s32 soundId, s32 volume) {\n    s32 i;\n    s32 matchCount;\n    Rec *channel;\n\n    if (soundId == 0) {\n        return 0;\n    }\n    if (volume < 0) {\n        volume = 0;\n    } else if (volume >= 0x80) {\n        volume = 0x7F;\n    }\n    matchCount = 0;\n    channel = D_800A5A5C;\n    for (i = 0; i < D_800A5A54; i++, channel++) {\n        if (channel->i44 == soundId) {\n            matchCount++;\n            channel->bCB = volume;\n            channel->bCC = 0xFF;\n        }\n    }\n    return matchCount;\n}\n",
   "ea31a5943c90d646f1b9417420b49bbd6acd1ee0878adb02fdc766af1117eed0": "/* identical to func_8007FA30 in SCOOBY-DOO (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in strcpy in Monaco Grand Prix (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8005A970 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Same-name source lead: func_8005A970 in Mario Party 3; donor defaults. Destination verification required. */\nchar *func_8005A970(char *dst, const char *src) {\n    char *cursor = dst;\n\n    if (((src - dst) & 3) != 0) {\n        *dst = *src;\n        src++;\n        cursor = dst + 1;\n        if (*dst == '\\0') {\n            return dst;\n        }\n        do {\n            *cursor = *src++;\n        } while (*cursor++ != '\\0');\n        return dst;\n    }\n\n    while (((s32)cursor & 3) != 0) {\n        *cursor = *src++;\n        if (*cursor++ == '\\0') {\n            return dst;\n        }\n    }\n\n    for (;;) {\n        u32 word = *(const u32 *)src;\n\n        src += 4;\n        if ((word & 0xFF000000) == 0) {\n            cursor[0] = '\\0';\n            return dst;\n        }\n        if ((word & 0x00FF0000) == 0) {\n            *(u16 *)cursor = (u16)(word >> 16);\n            return dst;\n        }\n        if ((word & 0x0000FF00) == 0) {\n            *(u16 *)cursor = (u16)(word >> 16);\n            cursor[2] = '\\0';\n            return dst;\n        }\n\n        *(u32 *)cursor = word;\n        cursor += 4;\n        if ((word & 0xFF) == 0) {\n            return dst;\n        }\n    }\n}\n",
   "f7c886ca6d639f4b7264f708409e634fcf66a93651c8b508a7ef898c7ddcb461": "/* identical to func_80104734 in Frogger2 (matched), with its names changed by decompdecomp */\n/* identical to func_8003E1B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to writeFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\nextern s32 D_800971C4;\nextern u8 D_800A4B50[];\nextern u8 D_800A4D20[];\nvoid osSendMesg(void *, void *, s32);\nvoid osRecvMesg(void *, void *, s32);\ns32 func_80054950(void);\nvoid func_8005509C(u32, u8 *, u32);\nvoid readRomBlock(u32, u8 *, u32);\ns32 func_80055BFC(s32, s32, s32, s32);\nvoid func_80054984(s32);\n\ntypedef struct {\n    s32 src;\n    s32 handle;\n    s32 type;\n    u32 command;\n    s32 handle2;\n    s32 dst;\n    s32 unk18;\n    void *reply;\n} IoMsg;\n\n/* Writes size bytes from buffer to file handle, at most 0x8000 per request. Returns the total bytes written. */\ns32 func_800563C4(s32 handle, u8 *buffer, u32 size) {\n    IoMsg msg;\n    s32 bytesWritten;\n    s32 savedMask;\n    u32 chunk;\n    s32 total = 0;\n\n    if (D_800971C4 == 2) {\n        while (size != 0) {\n            chunk = size;\n            if (size > 0x8000) {\n                chunk = 0x8000;\n            }\n            msg.src = (s32)buffer;\n            msg.handle = chunk;\n            msg.type = 1;\n            msg.command = 0x80000606;\n            msg.handle2 = handle;\n            msg.dst = chunk;\n            msg.unk18 = 0;\n            msg.reply = D_800A4D20;\n            osSendMesg(D_800A4B50, &msg, 1);\n            osRecvMesg(D_800A4D20, &bytesWritten, 1);\n            if (bytesWritten == 0) {\n                break;\n            }\n            buffer += bytesWritten;\n            size -= bytesWritten;\n            total += bytesWritten;\n        }\n    } else {\n        savedMask = func_80054950();\n        while (size != 0) {\n            chunk = size;\n            if (size > 0x8000) {\n                chunk = 0x8000;\n            }\n            func_8005509C(0xB1FF0000, buffer, chunk);\n            bytesWritten = func_80055BFC(0x606, handle, chunk, 0);\n            if (bytesWritten == 0) {\n                break;\n            }\n            buffer += bytesWritten;\n            size -= bytesWritten;\n            total += bytesWritten;\n        }\n        func_80054984(savedMask);\n    }\n    return total;\n}",
-  "10e3fe11ec5f396d7166fd67b12e92fbf9e921d8965211b918a72e9df69efb1e": "/* identical to beginTextBuffer in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\ns32 func_80059DD0(u8 *);\ns32 func_80059EE0(s32);\nextern s32 D_800A58E0;\nextern s32 D_800A58E4;\nextern u8 *D_800A58E8;\nextern u8 *D_800A58EC;\n/* Resets the text buffer, feeds the staged string through it (per character unless mode is 2), then appends one character. */ void func_80058170(u8 ch) {\n    char *cursor;\n    *D_800A58E8 = 0;\n    if (D_800A58E4 == 2) {\n        D_800A58E8 = D_800A58EC;\n        func_80059DD0(D_800A58EC);\n    } else {\n        D_800A58E8 = D_800A58EC;\n        for (cursor = D_800A58EC; *cursor != 0; ) { func_80059EE0(*cursor++); }\n    }\n    D_800A58E0 = 0x7F;\n    *D_800A58E8++ = ch;\n}\n"
+  "10e3fe11ec5f396d7166fd67b12e92fbf9e921d8965211b918a72e9df69efb1e": "/* identical to beginTextBuffer in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\ns32 func_80059DD0(u8 *);\ns32 func_80059EE0(s32);\nextern s32 D_800A58E0;\nextern s32 D_800A58E4;\nextern u8 *D_800A58E8;\nextern u8 *D_800A58EC;\n/* Resets the text buffer, feeds the staged string through it (per character unless mode is 2), then appends one character. */ void func_80058170(u8 ch) {\n    char *cursor;\n    *D_800A58E8 = 0;\n    if (D_800A58E4 == 2) {\n        D_800A58E8 = D_800A58EC;\n        func_80059DD0(D_800A58EC);\n    } else {\n        D_800A58E8 = D_800A58EC;\n        for (cursor = D_800A58EC; *cursor != 0; ) { func_80059EE0(*cursor++); }\n    }\n    D_800A58E0 = 0x7F;\n    *D_800A58E8++ = ch;\n}\n",
+  "ec86f2594ab2b93ed9297fbc253e1af03be42db3a660eba350c3f97f9007522a": "/* identical to compareMemory in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */\n/* Compares count bytes at left and right like memcmp, returning the first difference or 0; compares whole words once both pointers are aligned. */ s32 func_80057E60(u8 *left, u8 *right, u32 count) {\n    s32 diff;\n    u32 remainder;\n\n    if (count == 0) {\n        return 0;\n    }\n\n    if (((u32)left - (u32)right) & 3) {\n        while (count-- != 0) {\n            diff = *left++ - *right++;\n            if (diff != 0) {\n                return diff;\n            }\n        }\n        return 0;\n    }\n\n    if ((u32)left & 1) {\n        diff = *left++ - *right++;\n        if (diff != 0) {\n            return diff;\n        }\n        count -= 1;\n    }\n\n    if (count >= 2 && ((u32)left & 2)) {\n        diff = *(u16 *)left - *(u16 *)right;\n        right += 2;\n        left += 2;\n        if (diff != 0) {\n            return diff;\n        }\n        count -= 2;\n    }\n\n    remainder = count;\n    count = remainder >> 2;\n    while (count-- != 0) {\n        diff = *(u32 *)left - *(u32 *)right;\n        right += 4;\n        left += 4;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (remainder & 2) {\n        diff = *(u16 *)left - *(u16 *)right;\n        right += 2;\n        left += 2;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    if (remainder & 1) {\n        diff = *left - *right;\n        if (diff != 0) {\n            return diff;\n        }\n    }\n\n    return 0;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
