@@ -2214,5 +2214,23 @@
   "created_at": 1796670174.574133,
   "score_before": 518,
   "score_after": 60
+ },
+ {
+  "function": "func_80036EB4",
+  "text": "Explicit intermediates improve saved 45 -> 35, with exact target opcode order and only register assignment differences. Candidate: /tmp/dd-br-dec9-6/candidate-explicit.c. Change: compute full 0xFFFF value, top bits, shifted value, low bit, then F800/7C0 masks and compose; faithful to in-place u16 bit rotation. Current remaining diff starts at load: target lhu $a1 then preserves masked full color in $v1; candidate lhu $v1 then masked result $v0. Target also ORs shifted-top into $v0 before low bit; candidate has two ORs with $a0/$a1 swapped. No repair family found by prove_chain all (247 variants) or fp-flip (247). Next: use passes on explicit candidate; test source forms that keep original color in a1 and make widened value live through green extraction. No compiler source installed for SN 2.8.1.",
+  "by": "manual-a34fa27e080c4d20",
+  "created_at": 1796821993.016004,
+  "score_before": 45,
+  "score_after": 35,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20f67c70126eef14a1bd53654f431a2428b596eba7081b29e0c65f2c0b8852f5"
+ },
+ {
+  "function": "func_80036EB4",
+  "text": "Regrouped the final OR expression left associatively. This matches the target accumulator order: OR the doubled high bits into v0, then OR the low bit into v0. Score improved 35 to 25. Faithful change: only boolean OR association changed. Live candidate recorded by setup.py try at revision f515d996b5b95bff112c. Five register only differences remain; first is target load into a1 versus candidate load into v1. An overwrite in place low bit variant scored 40 and was not submitted.",
+  "by": "manual-a34fa27e080c4d20",
+  "created_at": 1796822309.110056,
+  "score_before": 35,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20f67c70126eef14a1bd53654f431a2428b596eba7081b29e0c65f2c0b8852f5"
  }
 ]
