@@ -1,0 +1,57 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+
+s32 func_8002FE38();
+extern char D_8008B130[];
+extern char D_8008B334[];
+extern char D_8008B3A4[];
+
+typedef struct
+{
+    s32 m0;
+    u8 pad4[0x18];
+    s32 m1C;
+    u8 pad20[0x18];
+    s32 m38;
+    u8 pad3C[0x18];
+    s32 m54;
+    u8 pad58[0x18];
+    s32 m70;
+    u8 pad74[0x18];
+    s32 m8C;
+    u8 pad90[0x18];
+    s32 mA8;
+    u8 padAC[0x18];
+    s32 mC4;
+    u8 padC8[0x18];
+    s32 mE0;
+} View_D_8008B130;
+void func_80032238(void) {
+    s32 __rise;
+    s32 temp;
+    temp = (s32) (((View_D_8008B130 *) D_8008B130)->m0);
+    (*(s32 *)((s8 *)(D_8008B334) + (0))) = temp;
+    (*(s32 *)((s8 *)(D_8008B334) + (8))) = (s32) (((View_D_8008B130 *) D_8008B130)->m38);
+    (*(s32 *)((s8 *)(D_8008B334) + (0xC))) = (s32) (((View_D_8008B130 *) D_8008B130)->m54);
+    __rise = (s32) (((View_D_8008B130 *) D_8008B130)->m70);
+    (*(s32 *)((s8 *)(D_8008B334) + (0x10))) = __rise;
+    (*(s32 *)((s8 *)(D_8008B334) + (4))) = (s32) (((View_D_8008B130 *) D_8008B130)->m1C); (*(s32 *)((s8 *)(D_8008B334) + (0x14))) = (s32) (((View_D_8008B130 *) D_8008B130)->m8C);
+    (*(s32 *)((s8 *)(D_8008B334) + (0x18))) = (s32) (((View_D_8008B130 *) D_8008B130)->mA8); (*(s32 *)((s8 *)(D_8008B334) + (0x1C))) = (s32) (((View_D_8008B130 *) D_8008B130)->mC4);
+    (*(s32 *)((s8 *)(D_8008B334) + (0x20))) = (s32) (((View_D_8008B130 *) D_8008B130)->mE0);
+    { func_8002FE38(D_8008B3A4, (((View_D_8008B130 *) D_8008B130)->m38), (((View_D_8008B130 *) D_8008B130)->m54), (((View_D_8008B130 *) D_8008B130)->m70)); }
+}
