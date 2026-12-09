@@ -48,9 +48,13 @@ void func_80015F7C(void *arg0, s8 arg1, s32 arg2) {
         }
         while (var_v1 < var_s0);
       }
+      (*(s8 *)((s8 *)(arg0 + var_s0) + 8)) = arg1;
     }
-    (*(s8 *)((s8 *)(arg0 + var_s0) + 8)) = arg1;
-    (*(s8 *)((s8 *)(var_s0 + arg0) + 9)) = 0;
+    else
+    {
+      (*(s8 *)((s8 *)(arg0 + var_s0) + 8)) = arg1;
+    }
+    (*(s8 *)((s8 *)(var_s0 + (s32)arg0) + 9)) = 0;
     func_80015E60((*(s32 *)((s8 *)arg0 + 4)), arg0 + 8, (*(u16 *)((s8 *)arg0 + 0x108)));
   }
 }
