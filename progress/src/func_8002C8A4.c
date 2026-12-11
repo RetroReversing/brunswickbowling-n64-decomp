@@ -26,11 +26,11 @@ M2C_UNK **func_8002C8A4(M2C_UNK **arg0) {
     loop_goto_1:
     {
         if (var_v1 != 0) {
-            M2C_FIELD(var_a1, void **, 4) = (void *) (arg0 + var_a2);
+            M2C_FIELD(var_a1, void **, 4) = (void *) ((s8 *)arg0 + var_a2);
         }
         M2C_FIELD(var_a1, s8 *, 0x16) = var_v1;
         var_a1 += 5;
-        do { var_v1 += 1; } while (0);
+        { var_v1 += 1; }
         var_a2 += 0x14;
     }
     if (var_v1 < 0xA)
