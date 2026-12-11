@@ -2190,14 +2190,6 @@
   "score_after": 220
  },
  {
-  "function": "func_8003FE3C",
-  "text": "Profile probe: this saved C scores 450 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345518.875266,
-  "score_before": 550,
-  "score_after": 450
- },
- {
   "function": "func_80023270",
   "text": "Profile probe: this saved C scores 665 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7080,5 +7072,13 @@
   "created_at": 1797004259.91924,
   "score_before": 2165,
   "score_after": 2165
+ },
+ {
+  "function": "func_8003FE3C",
+  "text": "Profile probe: this saved C scores 450 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345518.875266,
+  "score_before": 550,
+  "score_after": 450
  }
 ]
