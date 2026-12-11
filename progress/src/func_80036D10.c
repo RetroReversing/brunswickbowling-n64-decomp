@@ -21,9 +21,9 @@ s32 func_80036D10(void) {
     s32 var_v1;
 
     temp_v0 = func_80036D08();
-    do { var_v1 = 0; } while (0);
-    if (temp_v0 != 0) {
-        var_v1 = temp_v0 + 4;
+    var_v1 = temp_v0;
+    if (var_v1 == 0) {
+        return 0;
     }
-    return var_v1;
+    return -1;
 }
