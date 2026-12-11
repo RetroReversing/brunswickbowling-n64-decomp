@@ -13,16 +13,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8004C8E8(void *, s32, M2C_UNK);        /* extern */
-extern M2C_UNK D_8009C798;
+extern void *D_8009C798[];
 extern s32 D_8009C8A0;
 extern M2C_UNK D_8009C8A8;
 
 void *func_8004CD00(s32 arg0, M2C_UNK arg1) {
     void *temp_s0;
+    u32 index;
+    void **slot;
+    u32 byte_offset;
 
     temp_s0 = (void *)((D_8009C8A0 * 0xC)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&D_8009C8A8));
     func_8004C8E8(temp_s0, arg0, arg1);
-    (&D_8009C798)[D_8009C8A0] = temp_s0;
-    D_8009C8A0 += 1;
-    return;
+    index = D_8009C8A0;
+    byte_offset = index * 4U;
+    index++;
+    slot = (void **)((char *)D_8009C798 + byte_offset);
+    *slot = temp_s0;
+    D_8009C8A0 = index;
+    return temp_s0;
 }
