@@ -25,14 +25,14 @@ M2C_UNK func_80051204(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_8009CBD8;
 extern M2C_UNK func_8003A0D8;
 
-void func_80046730(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void func_80046730(u16 arg0, u16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK var_a1;
     s32 temp_v0;
     s32 var_a0;
 
     func_8004C850(0x100);
     func_8004D2E4(0x40);
-    func_8004D638(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2, arg3);
+    func_8004D638(arg0, arg1, arg2, arg3);
     func_8004E00C(1);
     func_8004EAB8(8);
     func_80048490();
@@ -44,10 +44,11 @@ void func_80046730(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     temp_v0 = func_8004CAD8(0x3D090);
     var_a0 = temp_v0;
     if (temp_v0 == 0) {
-        var_a0 = D_8009CBD8;
         var_a1 = 0x4B000;
+        var_a0 = D_8009CBD8;
+      func_800506C0(var_a0, var_a1);
     } else {
         var_a1 = 0x3D090;
+      func_800506C0(var_a0, var_a1);
     }
-    func_800506C0(var_a0, var_a1);
 }
