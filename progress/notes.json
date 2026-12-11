@@ -3142,14 +3142,6 @@
   "score_after": 5222
  },
  {
-  "function": "func_80025084",
-  "text": "Profile probe: this saved C scores 2826 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345727.382198,
-  "score_before": 3305,
-  "score_after": 2826
- },
- {
   "function": "func_80022624",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 3628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4516,14 +4508,6 @@
   "created_at": 1796384547.143111,
   "score_before": 4601,
   "score_after": 1010
- },
- {
-  "function": "func_80025084",
-  "text": "Profile probe: this saved C scores 2826 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796384907.427794,
-  "score_before": 3305,
-  "score_after": 2826
  },
  {
   "function": "func_80022624",
@@ -6088,33 +6072,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89663549b82c25bf83593e3ec1b09479d77b05393ad3213725bc30b6651cdc4f"
  },
  {
-  "function": "func_80025084",
-  "text": "Verified semantic error in saved best: its switch assigns case 3 -> 0x6E (n) and case 2 -> 0x72 (r), but target assembly does the reverse: the `beq v1,2` edge reaches .L80025168 with `addiu v0,0x6E`, while the case-3 edge reaches .L80025170 with `addiu v0,0x72`; case1 remains s,t. Swapping just these two constants produced KMC score3115 (saved best3095), so keep the better saved candidate until a faithful combined edit improves it. Tested source: /tmp/dd-br-dec11-2a/candidate_case_constants.c. Target evidence from `get_assembly` for func_80025084, lines around .L80025158-.L8002517C.",
-  "by": "manual-19c29976b47a4ab8",
-  "created_at": 1796980155.260569,
-  "score_before": 3095,
-  "score_after": 3095,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b98224fd53c0539f55f333abad730e7492dbbacc0e2c194dce6b8cc9fce2c520"
- },
- {
-  "function": "func_80025084",
-  "text": "Hand-off of func_80025084: best 3095 (36 differing rows) in /tmp/dd-br-dec11-2a/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  o | lui $v0, 0x51eb | sw $ra, 0x18($sp)\n  < | ori $v0, $v0, 0x851f | \n  i | lui $a0, 0x6666 | lui $v0, 0x51eb\n  i | ori $a0, $a0, 0x6667 | ori $v0, $v0, 0x851f\n  r | lui $v0, %hi(D_8007608C) | lui $a0, %hi(D_8007608C)\n  > |  | addiu $a0, $a0, %lo(D_8007608C)\n  > |  | lbu $v0, ($a0)\n  o | sw $ra, 0x18($sp) | \n  < | addiu $t3, $v0, %lo(D_8007608C) | \n  < | lb $t0, ($t3) | \n  < | lb $t1, 1($t3) | \n  < | lb $t2, 2($t3) | \n  < | sb $t0, 0x10($sp) | \n  < | sb $t1, 0x11($sp) | \n  i | sb $t2, 0x12($sp) | sb $v0, 0x10($sp)\n  < | mult $a2, $a0 | \n  > |  | lui $v0, 0x6666\n  > |  | ori $v0, $v0, 0x6667\n  > |  | mult $a2, $v0\n  > |  | lbu $v0, 1($a0)\n  i | bnel $v0, $zero, 0x100 | bnel $v0, $zero, 0xd4\n  o | lui $a1, %hi(D_80076090) | move $a0, $a3\n  i | beq $v1, $v0, 0xe4 | beq $v1, $v0, 0xc8\n  i | beq $v1, $v0, 0xd4 | beq $v1, $v0, 0xcc\n  o | lui $a1, %hi(D_80076090) | addiu $v0, $zero, 0x73\n  i | j func_80025084+0x104 | j func_80025084+0xd4\n  | | beq $v1, $v0, 0xec | bne $v1, $v0, 0xd4\n  < | lui $a1, %hi(D_80076090) | \n  < | j func_80025084+0x104 | \n  o | addiu $v0, $zero, 0x73 | \n  < | sb $v0, 0x10($sp) | \n  < | j func_80025084+0xf8 | \n  < | addiu $v0, $zero, 0x74 | \n  o | addiu $v0, $zero, 0x64 | move $a0, $a3\n  < | sb $v0, 0x11($sp) | \n  o | move $a0, $a3 | \n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 75 (0.00), pseudo 79 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - current saved best: 3095 under KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2\n  - unchanged current source SN281 profile diagnostic: 3445, not exact\n  - matched variadic formatter prototype only under SN281: 3445, same diff\n  - 3-byte contiguous char array + corrected callee/data types under SN281: 2460; KMC try score3365; source semantically mis-mapped case2/case3\n  - case2/case3 constants corrected to target (case2 n=0x6e, case3 r=0x72) under KMC: 3115\n  - array candidate plus target-backed case correction under KMC: 3375\n  - array candidate plus target-backed case correction under SN281: 2470; target-faithful but not exact\n  - prove_chain all families KMC own profile: 267 children, no child improved3095\n  - prove_chain all families KMC fp-flip to -mfp64: 267 children, no child improved3095\n  - historical SN281 note score2826 was an older source (saved score3305), not current revision\n\nFindings:\nCurrent saved best e900c7ee1d968e4548f8, score3095, on KMC profile. Target-backed semantic bug: saved C maps switch case3->0x6E and case2->0x72; assembly proves case2 branches to .L80025168 which loads0x6E, while case3 branches to .L80025170 which loads0x72. add_note recorded this. Correcting only constants scored3115 under KMC; the target-faithful combined correction is at /tmp/dd-br-dec11-2a/candidate_array_plus_case.c and scores3375 KMC /2470 SN281. Array-only source is /tmp/dd-br-dec11-2a/candidate_array_buffer.c; it scores2460 under SN but is semantically wrong due reversed case constants, so never submit it. The corrected case source is at /tmp/dd-br-dec11-2a/candidate_case_constants.c, score3115 KMC. D_8007608C is 4-byte BSS used as s8 offsets0,1,2; D_80076090 is 8-byte BSS passed as formatter address. Matched callee is `void func_8005978C(char *dst,const char *fmt,...)`. Remaining target mismatch is byte-load/codegen shape (target computes base once then three signed lb and adjacent sb; candidate array emits lbu/repacked stores), and scheduling/order of 0x51EB/0x66666667 modulo operations. Current saved best still has semantic case error; source is retained for evidence only, not claimed faithful. No exact match.",
-  "by": "manual-19c29976b47a4ab8",
-  "created_at": 1796981243.987975,
-  "score_before": 3095,
-  "score_after": 3095,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b98224fd53c0539f55f333abad730e7492dbbacc0e2c194dce6b8cc9fce2c520"
- },
- {
-  "function": "func_80025084",
-  "text": "handed off at 3095: see the note (10 approaches tried)",
-  "by": "manual-19c29976b47a4ab8",
-  "created_at": 1796981243.99952,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b98224fd53c0539f55f333abad730e7492dbbacc0e2c194dce6b8cc9fce2c520"
- },
- {
   "function": "func_80038BF4",
   "text": "Hand-off of func_80038BF4: best 6830 (140 differing rows) in /tmp/dd-br-dec11-4j/pointer-types.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | lw $t8, 0x20($sp)\n  r | move $t8, $a0 | move $t7, $a0\n  < | lw $t7, 0x20($sp) | \n  < | sw $s3, 0xc($sp) | \n  < | sw $s2, 8($sp) | \n  < | sw $s1, 4($sp) | \n  i | sw $s0, ($sp) | sw $s0, 8($sp)\n  r | sw $zero, ($t7) | sw $zero, ($t8)\n  r | lw $v0, 0x3c($t8) | lw $v0, 0x3c($t7)\n  o |  | lh $v0, 8($v0)\n  o | lh $v0, 8($v0) | \n  r | move $t9, $a1 | move $t4, $zero\n  r | lui $v0, %hi(D_8009C0D4) | lui $t5, %hi(D_8009C0D4)\n  r | lw $t2, %lo(D_8009C0D4)($v0) | lw $t5, %lo(D_8009C0D4)($t5)\n  < | move $t0, $zero | \n  r | addiu $t5, $zero, 1 | addiu $t6, $zero, 1\n  r | addiu $a0, $t2, 0x20 | addiu $a0, $t5, 0x20\n  r | lhu $t1, ($t2) | lhu $t2, ($t5)\n  r | addiu $t2, $t2, 2 | addiu $t5, $t5, 2\n  r | sll $t6, $t0, 3 | sll $v0, $t4, 3\n  > |  | lw $v1, 0x14($t7)\n  r | addu $t4, $t6, $t3 | addu $v0, $v0, $t3\n  < | lw $v0, 0x14($t8) | \n  r | andi $a1, $t4, 0xffff | andi $t0, $v0, 0xffff\n  r | sltu $v0, $a1, $v0 | sltu $v1, $t0, $v1\n  r | beqz $v0, 0xfc | beqz $v1, 0xe4\n  r | andi $v0, $t1, 1 | andi $t1, $t2, 1\n  r | beqz $v0, 0xbc | beqz $t1, 0xa8\n  i | sll $v1, $a1, 1 | sll $v0, $t0, 2\n  > |  | addu $v0, $v0, $t0\n  o |  | lwc1 $f0, ($a0)\n  i | sll $v0, $a1, 3 | sll $v0, $v0, 5\n  < | addu $v0, $v0, $v1 | \n  < | sll $v0, $v0, 4 | \n  o | lwc1 $f0, ($a0) | \n  r | addu $v0, $v0, $a2 | addu $v0, $a2, $v0\n  r | sw $t5, 0x4c($v0) | sw $t6, 0x4c($v0)\n  r | sw $t5, ($t7) | sw $t6, ($t8)\n  r | andi $v0, $t1, 2 | andi $v0, $t2, 2\n  i | sll $v1, $a1, 1 | sll $v0, $t0, 2\n  ... 100 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (11 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 98 (3.75), pseudo 99 (3.43)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 98 (3.75), pseudo 99 (3.43)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 98 (3.75), pseudo 99 (3.43)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t7 where the target has $t8 (6 rows):\n  why not $t8: $t8 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 78 (0.50), pseudo 94 (0.80)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 78 (0.50), pseudo 94 (0.80)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 78 (0.50), pseudo 94 (0.80)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t2 where the target has $t1 (5 rows):\n  why not $t1: pseudo 88 conflicts with it and was allocated first (priority 1.43 > 1.00) into $t1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $t1: pseudo 84 conflicts with it and was allocated first (priority 1.33 > 0.75) into $t1: raise this one's priority (m",
   "by": "manual-5c0d88efb0c24848",
@@ -7088,5 +7045,57 @@
   "created_at": 1797028418.066672,
   "score_before": 185,
   "score_after": 185
+ },
+ {
+  "function": "func_80025084",
+  "text": "Profile probe: this saved C scores 2826 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345727.382198,
+  "score_before": 3305,
+  "score_after": 2826
+ },
+ {
+  "function": "func_80025084",
+  "text": "Profile probe: this saved C scores 2826 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796384907.427794,
+  "score_before": 3305,
+  "score_after": 2826
+ },
+ {
+  "function": "func_80025084",
+  "text": "Verified semantic error in saved best: its switch assigns case 3 -> 0x6E (n) and case 2 -> 0x72 (r), but target assembly does the reverse: the `beq v1,2` edge reaches .L80025168 with `addiu v0,0x6E`, while the case-3 edge reaches .L80025170 with `addiu v0,0x72`; case1 remains s,t. Swapping just these two constants produced KMC score3115 (saved best3095), so keep the better saved candidate until a faithful combined edit improves it. Tested source: /tmp/dd-br-dec11-2a/candidate_case_constants.c. Target evidence from `get_assembly` for func_80025084, lines around .L80025158-.L8002517C.",
+  "by": "manual-19c29976b47a4ab8",
+  "created_at": 1796980155.260569,
+  "score_before": 3095,
+  "score_after": 3095,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b98224fd53c0539f55f333abad730e7492dbbacc0e2c194dce6b8cc9fce2c520"
+ },
+ {
+  "function": "func_80025084",
+  "text": "Hand-off of func_80025084: best 3095 (36 differing rows) in /tmp/dd-br-dec11-2a/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  o | lui $v0, 0x51eb | sw $ra, 0x18($sp)\n  < | ori $v0, $v0, 0x851f | \n  i | lui $a0, 0x6666 | lui $v0, 0x51eb\n  i | ori $a0, $a0, 0x6667 | ori $v0, $v0, 0x851f\n  r | lui $v0, %hi(D_8007608C) | lui $a0, %hi(D_8007608C)\n  > |  | addiu $a0, $a0, %lo(D_8007608C)\n  > |  | lbu $v0, ($a0)\n  o | sw $ra, 0x18($sp) | \n  < | addiu $t3, $v0, %lo(D_8007608C) | \n  < | lb $t0, ($t3) | \n  < | lb $t1, 1($t3) | \n  < | lb $t2, 2($t3) | \n  < | sb $t0, 0x10($sp) | \n  < | sb $t1, 0x11($sp) | \n  i | sb $t2, 0x12($sp) | sb $v0, 0x10($sp)\n  < | mult $a2, $a0 | \n  > |  | lui $v0, 0x6666\n  > |  | ori $v0, $v0, 0x6667\n  > |  | mult $a2, $v0\n  > |  | lbu $v0, 1($a0)\n  i | bnel $v0, $zero, 0x100 | bnel $v0, $zero, 0xd4\n  o | lui $a1, %hi(D_80076090) | move $a0, $a3\n  i | beq $v1, $v0, 0xe4 | beq $v1, $v0, 0xc8\n  i | beq $v1, $v0, 0xd4 | beq $v1, $v0, 0xcc\n  o | lui $a1, %hi(D_80076090) | addiu $v0, $zero, 0x73\n  i | j func_80025084+0x104 | j func_80025084+0xd4\n  | | beq $v1, $v0, 0xec | bne $v1, $v0, 0xd4\n  < | lui $a1, %hi(D_80076090) | \n  < | j func_80025084+0x104 | \n  o | addiu $v0, $zero, 0x73 | \n  < | sb $v0, 0x10($sp) | \n  < | j func_80025084+0xf8 | \n  < | addiu $v0, $zero, 0x74 | \n  o | addiu $v0, $zero, 0x64 | move $a0, $a3\n  < | sb $v0, 0x11($sp) | \n  o | move $a0, $a3 | \n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 75 (0.00), pseudo 79 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - current saved best: 3095 under KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2\n  - unchanged current source SN281 profile diagnostic: 3445, not exact\n  - matched variadic formatter prototype only under SN281: 3445, same diff\n  - 3-byte contiguous char array + corrected callee/data types under SN281: 2460; KMC try score3365; source semantically mis-mapped case2/case3\n  - case2/case3 constants corrected to target (case2 n=0x6e, case3 r=0x72) under KMC: 3115\n  - array candidate plus target-backed case correction under KMC: 3375\n  - array candidate plus target-backed case correction under SN281: 2470; target-faithful but not exact\n  - prove_chain all families KMC own profile: 267 children, no child improved3095\n  - prove_chain all families KMC fp-flip to -mfp64: 267 children, no child improved3095\n  - historical SN281 note score2826 was an older source (saved score3305), not current revision\n\nFindings:\nCurrent saved best e900c7ee1d968e4548f8, score3095, on KMC profile. Target-backed semantic bug: saved C maps switch case3->0x6E and case2->0x72; assembly proves case2 branches to .L80025168 which loads0x6E, while case3 branches to .L80025170 which loads0x72. add_note recorded this. Correcting only constants scored3115 under KMC; the target-faithful combined correction is at /tmp/dd-br-dec11-2a/candidate_array_plus_case.c and scores3375 KMC /2470 SN281. Array-only source is /tmp/dd-br-dec11-2a/candidate_array_buffer.c; it scores2460 under SN but is semantically wrong due reversed case constants, so never submit it. The corrected case source is at /tmp/dd-br-dec11-2a/candidate_case_constants.c, score3115 KMC. D_8007608C is 4-byte BSS used as s8 offsets0,1,2; D_80076090 is 8-byte BSS passed as formatter address. Matched callee is `void func_8005978C(char *dst,const char *fmt,...)`. Remaining target mismatch is byte-load/codegen shape (target computes base once then three signed lb and adjacent sb; candidate array emits lbu/repacked stores), and scheduling/order of 0x51EB/0x66666667 modulo operations. Current saved best still has semantic case error; source is retained for evidence only, not claimed faithful. No exact match.",
+  "by": "manual-19c29976b47a4ab8",
+  "created_at": 1796981243.987975,
+  "score_before": 3095,
+  "score_after": 3095,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b98224fd53c0539f55f333abad730e7492dbbacc0e2c194dce6b8cc9fce2c520"
+ },
+ {
+  "function": "func_80025084",
+  "text": "handed off at 3095: see the note (10 approaches tried)",
+  "by": "manual-19c29976b47a4ab8",
+  "created_at": 1796981243.99952,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b98224fd53c0539f55f333abad730e7492dbbacc0e2c194dce6b8cc9fce2c520"
+ },
+ {
+  "function": "func_80025084",
+  "text": "Profile probe: this saved C scores 2460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002164.282288,
+  "score_before": 3095,
+  "score_after": 2460,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b98224fd53c0539f55f333abad730e7492dbbacc0e2c194dce6b8cc9fce2c520"
  }
 ]
