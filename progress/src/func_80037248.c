@@ -18,7 +18,8 @@ void func_80037248(void *arg0, s16 arg1) {
     s32 temp3;
     temp = (s16 *)((s8 *)arg0 + 6);
     (*temp) = arg1;
-    temp2 = arg1 & 0xFFFF;
+    temp2 = (u16)*temp;
     temp3 = *(s32 *)((s8 *)arg0 + 0x3C);
-    (*(s32 *)((s8 *)arg0 + 0x24)) = (s32) (temp3 + (temp2 << 9));
+    temp2 = temp2 << 9;
+    (*(s32 *)((s8 *)arg0 + 0x24)) = (s32) (temp3 + temp2);
 }
