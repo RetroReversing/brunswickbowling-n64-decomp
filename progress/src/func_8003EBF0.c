@@ -17,6 +17,7 @@ s32 func_8003E8E8();                            /* extern */
 extern s32 D_80078EF8;
 extern s32 D_8008C290;
 
+typedef struct { u8 pad[0x28]; struct { u8 b[0x4]; } r[1]; } func_8003EBF0_view1;
 void func_8003EBF0(s32 *arg0, s32 arg1) {
   s32 temp;
   s32 *temp2;
@@ -24,6 +25,6 @@ void func_8003EBF0(s32 *arg0, s32 arg1) {
     if (temp != 4) {
         func_8003E8E8(arg0, arg1);
     }
-    temp2 = (s32 *)((s8 *)(arg0 + (arg1 * 4)) + 0x28);
-    func_80036F08(&D_8008C290, (*temp2), &D_80078EF8, 0);
+    temp2 = (s32 *)((s32)arg0 + arg1 * 4);
+    func_80036F08(&D_8008C290, (*(s32 *)((s8 *)temp2 + 0x28)), &D_80078EF8, 0);
 }
