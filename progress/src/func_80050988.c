@@ -19,11 +19,10 @@ extern s32 D_8009C898;
 
 s32 *func_80050988(void) {
     s32 *var_s1;
-    s32 *var_v0;
     void *temp_v0;
 
+    var_s1 = NULL;
     temp_v0 = func_80050774();
-    do { var_v0 = NULL; } while (0);
     if (temp_v0 != NULL)
     {
       s32 *temp_v0_2;
@@ -41,7 +40,6 @@ s32 *func_80050988(void) {
                 func_80050AE8(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x24), *var_s1, M2C_FIELD(temp_v0, s32 *, 0x18), M2C_FIELD(temp_v0, s32 *, 0x20), temp_v0 + 0x10);
             }
         }
-        var_v0 = var_s1;
     }
     return var_s1;
 }
