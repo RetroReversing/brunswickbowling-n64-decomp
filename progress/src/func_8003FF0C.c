@@ -18,11 +18,13 @@ s32 func_8003FF0C(void *arg0) {
     char *var_a2;
     s32 temp_v1;
     s32 var_a1;
+    s32 mask;
     void *var_a0;
 
     var_a0 = arg0;
     var_a1 = 0;
     if ((*(s32 *)((s8 *)var_a0 + 0x1C)) != 0) {
+    mask = 1;
         var_a2 = &D_8009C530;
 for (;;)
 {
@@ -33,7 +35,7 @@ for (;;)
         if (temp != temp_v1) {
             { (*(s32 *)((s8 *)var_a0 + 0xC)) = temp_v1;
 var_a0 = 0; }
-            return (1 << var_a1) & 0xFF;
+            return (mask << var_a1) & 0xFF;
         }
         { var_a1 += 1; }
         { { { var_a0 += 4; } } }
