@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 *func_8004C9A8(s32, s32, s32);              /* extern */
-s32 func_800715C0(s32, s32);           /* extern */
+s32 func_800715C0(s32, s32, s32);           /* extern */
 extern s32 D_8009C898;
 
 s32 func_8004D280(s32 arg0) {
@@ -22,6 +22,6 @@ s32 func_8004D280(s32 arg0) {
     { { { temp_s0 = arg0; } } }
 
     temp_s0 = *func_8004C9A8(D_8009C898, ((arg0 - 1) * 4) + (temp = (temp_s0 * 0x28) + 0x14), 4);
-    do { do { do { func_800715C0(temp_s0, arg0); } while (0); } while (0); } while (0);
+    { { { func_800715C0(temp_s0, arg0, 0x28); } } }
     return temp_s0;
 }
