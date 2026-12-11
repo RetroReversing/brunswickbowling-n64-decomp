@@ -7072,5 +7072,13 @@
   "created_at": 1797012951.960847,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "func_80057AC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline score 2165 is a stub (14/34 target instructions). Target assembly and caller show one signed s64 split across a0/a1: a0 high word, a1 low word. It takes absolute magnitude with low/high two-word negation and carry, converts each signed 32-bit half to double with +2^32 corrections when negative, scales the high half by 2^16 twice, sums, then restores sign based on original high sign. `return (f64)arg0` is faithful at C level but scored 3550 because KMC calls unavailable __floatdidf. Explicit unsigned split via `(u64)arg0 >> 32` plus target constants D_80079DF0/DF8/E00 scored 1265 (from baseline 2165), but introduces srl/sign extraction that target lacks. Untested next candidate is local union splitting the actual s64 argument into high/low words in /tmp/dd-br-dec11-8k/union-halves.c; it retains s64 ABI and may avoid shift scaffolding. Target constant reads are supported by assembly, but read_data says symbols are not in a loaded ROM part. No compile/judge remains active.",
+  "by": "manual-f1ef6fcc21eb4411",
+  "created_at": 1797004259.91924,
+  "score_before": 2165,
+  "score_after": 2165
  }
 ]
