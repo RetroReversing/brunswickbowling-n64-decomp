@@ -17,16 +17,18 @@ s32 func_8002C8E8(void *arg0) {
     s32 temp_a1;
     s32 var_v1;
     u8 *temp;
+    s32 temp2;
 
     temp_a1 = (*(s32 *)((s8 *)arg0 + 0xCC)) * 0x14;
-    var_v1 = 0;
-     temp = (u8 *)((s8 *)(temp_a1 + arg0) + (-7));
-     arg0_flag = *temp; 
+    temp = (u8 *)((s8 *)(temp_a1 + (s32)arg0) + (-7));
+    arg0_flag = *temp;
     if (arg0_flag == 0) {
         var_v1 = 1;
-        if ((*(u8 *)((s8 *)(((*(s32 *)((s8 *)arg0 + 0xCC)) * 0x14) + arg0) + (-0x1B))) == 0) {
+        if ((*(u8 *)((s8 *)((*(s32 *)((s8 *)arg0 + 0xCC)) + (((*(s32 *)((s8 *)arg0 + 0xCC)) * 0x13) + arg0)) + (-0x1B))) == 0) {
             var_v1 = 2;
         }
+    } else {
+        var_v1 = 0;
     }
     return var_v1;
 }
