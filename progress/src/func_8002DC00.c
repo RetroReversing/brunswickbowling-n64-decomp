@@ -17,16 +17,18 @@ extern M2C_UNK D_80081AD0;
 
 s32 func_8002DC00(void *arg0, s32 arg1) {
     s32 var_a1;
+    s32 limit;
     s32 var_a3;
     void *temp_a2;
     M2C_UNK *__base_D_80081AD0;
 
+    limit = D_8007DA44;
     __base_D_80081AD0 = &D_80081AD0;
 
     var_a1 = arg1 + 1;
 for (;;)
 {
-    if (var_a1 >= D_8007DA44) {
+    if (var_a1 >= limit) {
         var_a1 = 0;
     }
     if (var_a1 == M2C_FIELD(arg0, s32 *, 0xC)) {
