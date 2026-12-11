@@ -1593,14 +1593,6 @@
   "score_after": 1635
  },
  {
-  "function": "func_8002FF50",
-  "text": "Profile probe: this saved C scores 1570 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795630763.505915,
-  "score_before": 1800,
-  "score_after": 1570
- },
- {
   "function": "__rmonGetGRegisters",
   "text": "Profile probe: this saved C scores 2166 under gcc-2.7.2-kmc -G0 -mips3 -O2 -mgp32 -mfp32 (it is library code, and libultra was built with KMC GCC 2.7.2), 2531 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -6995,5 +6987,29 @@
   "score_before": 35,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:30ace5c3af3658829d01c0f73992f0c4fcf42102a65b8d5e7f1239dd0c4141f7"
+ },
+ {
+  "function": "func_8002FF50",
+  "text": "Profile probe: this saved C scores 1570 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795630763.505915,
+  "score_before": 1800,
+  "score_after": 1570
+ },
+ {
+  "function": "func_8002FF50",
+  "text": "Fresh holder br-dec11-3f evidence: SN272 profile diagnostics on candidate 9eef3131391f0708009a: -G8 -mips2 -O2 score1570; -G0 -mips2 -O2 score500; -G0 -mips3 -O2 score500. Current SN281 profile remains best at 300. Target-backed D_8008B130 data unit is 252 bytes (9*0x1C); target indexes by idx*28 and loads +0x15/+0x16. Corrected the source view to nine 28-byte rows with fields at +0x15/+0x16; current-profile diagnostic unchanged score300. This fixes source extent/layout representation but not codegen. Bounded proof over expression_or_near_repair, temporary_hoist, temporary_hoist_block, address_temporary, run_weight_scope, single_field_record, expanded_field_record_view, inferred_record_layout and symbol_address_local judged 63 children, no child improved. No unsafe families were included. Output file was not saved because evidence directory did not exist; saved best unchanged.",
+  "by": "manual-c4774cd163ab426d",
+  "created_at": 1797003011.829686,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8002FF50",
+  "text": "Exact match completed by holder br-dec11-3f. Trial 91cab2df89b8ad8a6ef3 was applied via suggest; summary now says matched, 28 instructions, score 0. Profile: SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. The faithful source change materializes `(field >= 6)` into an s32 local, then tests it; target `slti/xori/beqz` is matched exactly. Direct `>=`, `!(field<6)`, and `(field<6)^1` all stayed score300 / slti+bnez. Full before/after source and trial JSON at /tmp/br-dec11-3f-evidence/. Data checks: D_8008B130 is 252 bytes (9*0x1C), indexed at stride0x1C and fields +0x15/+0x16; correcting the row declaration extent was faithful but codegen unchanged (score300). Report example #184683593987 classified as other for review; no library code changed.",
+  "by": "manual-c4774cd163ab426d",
+  "created_at": 1797003340.801287,
+  "score_before": 300,
+  "score_after": 0
  }
 ]

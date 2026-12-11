@@ -26,7 +26,8 @@ extern CastRow_D_8008B130Table D_8008B130;
 void func_8002FF50(void *arg0) {
 
         if ((*(s32 *)((s8 *)arg0 + 0x18)) != 0) {
-        if ((*(s32 *)((s8 *)arg0 + 0x44)) >= 6) {
+        s32 temp_cond = ((*(s32 *)((s8 *)arg0 + 0x44)) >= 6);
+        if (temp_cond) {
             (*(s32 *)((s8 *)arg0 + 0x38)) = (s32) (D_8008B130.rows[(*(s32 *)((s8 *)arg0 + 0x28))].m1);
             return;
         }
