@@ -2361,5 +2361,21 @@
   "created_at": 1796345680.4238,
   "score_before": 1950,
   "score_after": 1655
+ },
+ {
+  "function": "func_80029D3C",
+  "text": "Profile probe: this saved C scores 3675 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345781.042445,
+  "score_before": 4825,
+  "score_after": 3675
+ },
+ {
+  "function": "func_80029D3C",
+  "text": "br-dec11-5e: preserve this semantic warning. Saved best 4825 (KMC). SN64 2.8.1 trial under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scored 3675, but no exact profile change applied. Bounded prove_chain under KMC and under SN reached score 4650 and 1620 respectively via same_line_store_reverse / symbol_address_local, but both children are unfaithful UB and were not submitted. The baseline already declares __base_D_800904A4 and __base_D_80092880 without initialization on the else path; both are dereferenced there. symbol_address_local further creates __base_D_80091494, __base_D_80090C9C, __base_D_80091C8C assigned only in the true arm and dereferenced in else. same_line_store_reverse moves __base_D_800904A4 assignment after its first dereference in the true arm. Keep these outputs only as evidence, not candidates. Private sources for Rust research were saved under /tmp/dd-br-dec11-5e: prove_all_best.c and prove_sn_best.c; exact diff/defect of same_line_store_reverse in same_line_store_reverse-evidence.txt.",
+  "by": "manual-9745a16c6eec4ba5",
+  "created_at": 1796963811.01318,
+  "score_before": 2545,
+  "score_after": 2545
  }
 ]
