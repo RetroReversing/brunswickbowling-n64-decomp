@@ -1,3 +1,5 @@
+/* identical to func_80036D10 (matched), with its names changed by decompdecomp */
+/* Draft from identical target func_80036D5C, retargeted and judged independently. */
 /* adapted from similar verified C in func_80004254 in Bottom of the 9th (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,9 +22,9 @@ s32 func_80036D5C(void) {
     s32 var_v1;
 
     temp_v0 = func_80036D08();
-    do { var_v1 = 0; } while (0);
-    if (temp_v0 != 0) {
-        var_v1 = temp_v0 + 4;
+    var_v1 = temp_v0;
+    if (var_v1 == 0) {
+        return 0;
     }
-    return var_v1;
+    return -1;
 }
