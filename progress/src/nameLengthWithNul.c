@@ -1,6 +1,6 @@
 /* identical to func_8000A6B4 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000B6D0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-s32 nameLengthWithNul(u8 *arg0)
+s32 func_80055AF4(u8 *arg0)
 {
     u8 *p;
 
