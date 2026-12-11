@@ -19,8 +19,10 @@ extern CursorCommand *D_8009CC60;
 typedef struct { s32 f0; M2C_UNK * f4; } PtrRec_D_8009CC60;
 void func_800486EC(void) {
     {
-        CursorCommand *cmd = D_8009CC60++;
-        cmd->w1 = (unsigned int)(char *)&D_80095CA8;
+        CursorCommand *cursor = D_8009CC60;
+        CursorCommand *cmd = cursor++;
         cmd->w0 = 0x6000000;
+        cmd->w1 = (unsigned int)(char *)&D_80095CA8;
+        D_8009CC60 = cursor;
     }
 }

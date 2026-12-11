@@ -1227,14 +1227,6 @@
   "score_after": 20
  },
  {
-  "function": "func_800486EC",
-  "text": "Profile probe: this saved C scores 505 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795623134.451496,
-  "score_before": 635,
-  "score_after": 505
- },
- {
   "function": "func_8004DE50",
   "text": "Profile probe: this saved C scores 930 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -1884,14 +1876,6 @@
   "created_at": 1796345435.222164,
   "score_before": 220,
   "score_after": 120
- },
- {
-  "function": "func_800486EC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 285 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 505 under its own settings (the saved C: 185); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345436.879612,
-  "score_before": 185,
-  "score_after": 285
  },
  {
   "function": "func_80015E04",
@@ -4984,14 +4968,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:45fea153de63e268765c9cde3436089b37f8f56580141c23d64ced0eb9580109"
  },
  {
-  "function": "func_800486EC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 285 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 505 under its own settings (the saved C: 100); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796669989.427999,
-  "score_before": 100,
-  "score_after": 285
- },
- {
   "function": "func_8002C8A4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1665 under its own settings (the saved C: 105); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7020,5 +6996,37 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4e4239f188e9be63cb82763141112c82e7d480a313be68a0488b08d1e4c598bc"
+ },
+ {
+  "function": "func_800486EC",
+  "text": "Profile probe: this saved C scores 505 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795623134.451496,
+  "score_before": 635,
+  "score_after": 505
+ },
+ {
+  "function": "func_800486EC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 285 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 505 under its own settings (the saved C: 185); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345436.879612,
+  "score_before": 185,
+  "score_after": 285
+ },
+ {
+  "function": "func_800486EC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 285 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 505 under its own settings (the saved C: 100); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796669989.427999,
+  "score_before": 100,
+  "score_after": 285
+ },
+ {
+  "function": "func_800486EC",
+  "text": "Semantic caution: target loads old cursor, writes command word 0 then word 1, and writes cursor=old+8 last (in jr delay slot). Saved C increments D_8009CC60 before either write and writes word 1 then word 0; if the cursor aliases the cursor global or the two stores otherwise overlap, source order can differ. Target-order variant using cmd=D_8009CC60; cmd->w0=0x6000000; cmd->w1=(unsigned int)(char *)&D_80095CA8; D_8009CC60=cmd+1 scored 185 vs saved 100; isolated diagnostic only, not submitted. Consider target memory order when judging future candidates.",
+  "by": "manual-9bd15ee0a8c444f5",
+  "created_at": 1797007347.195334,
+  "score_before": 100,
+  "score_after": 100
  }
 ]
