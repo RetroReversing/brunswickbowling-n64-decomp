@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001C08C(void *arg0) {
+void func_8001C08C(void *arg0, void *arg1) {
     void *temp_v0;
     void *temp_v1;
 
     temp_v0 = M2C_FIELD(arg0, void **, 0x14);
     temp_v1 = M2C_FIELD(temp_v0, void **, 0x10);
-    M2C_FIELD(temp_v1, M2C_UNK (**)(void *), 0x6C)(temp_v0 + M2C_FIELD(temp_v1, s16 *, 0x68));
+    M2C_FIELD(temp_v1, M2C_UNK (**)(void *, void *), 0x6C)(temp_v0 + M2C_FIELD(temp_v1, s16 *, 0x68), arg1);
 }
