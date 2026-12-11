@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80045D84(M2C_UNK *, s32);              /* extern */
+void func_80045D84(void *, s32); /* matched callee */
 extern f32 D_80073D6C;
-extern s32 D_800891DC;
-extern M2C_UNK D_8008F2F0;
+extern s32 D_800891DC[3];
+extern u8 D_8008F2F0[23];
 
 void func_800136FC(void) {
-    func_80045D84(&D_8008F2F0, (s32) ((f32) D_800891DC * D_80073D6C));
+    func_80045D84(D_8008F2F0, (s32) ((f32) D_800891DC[0] * D_80073D6C));
 }

@@ -1958,14 +1958,6 @@
   "score_after": 100
  },
  {
-  "function": "func_800136FC",
-  "text": "Profile probe: this saved C scores 35 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345442.688179,
-  "score_before": 375,
-  "score_after": 35
- },
- {
   "function": "func_8002B2EC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 640 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5047,14 +5039,6 @@
   "score_after": 610
  },
  {
-  "function": "func_800136FC",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 35 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 375 under its own settings, so func_800136FC now builds with it (this function only; score 35). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796669986.1278908,
-  "score_before": 375,
-  "score_after": 35
- },
- {
   "function": "writeFileChunked",
   "text": "Matched with func_80104734 in Frogger2's C under its own profile, sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -5672,30 +5656,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20f67c70126eef14a1bd53654f431a2428b596eba7081b29e0c65f2c0b8852f5"
  },
  {
-  "function": "func_800136FC",
-  "text": "Report-only match exploration (holder br-dec9-8). Current exact-source SN n64-281 profile -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 scores 20 (historical trial reverified by compiler_experiments); candidate and score remain unchanged. Faithful probes: reverse multiplication operands -> 40; stage integer/float pointer locals -> 20; scalar locals `s32 integer=D_800891DC; f32 scaled=(f32)integer*D_80073D6C;` -> 20. `independent_address_materialization`, `scratch_role_reuse`, and `parameter_carriers` had no applicable candidates. passes.py exact SN fp32 dump: candidate pseudo83 for D_800891DC allocated v1, priority .25 (2 refs/8 live); pseudo87 for D_80073D6C allocated v0, priority .5 (2 refs/4 live). Target requires D_800891DC in v0 and accesses D_80073D6C using $at; SN compiler reports no public pass source. Sibling func_80013490 is a 100% similar open twin and independently has identical score20 and same address-register swap; its worker reports operand reversal 40 and local staging/cast variants unchanged. Next hunt: natural type/address form or target evidence that makes float symbol access use assembler $at; do not use volatile or fixed-register scaffolding without evidence.",
-  "by": "manual-4128fecb128e4816",
-  "created_at": 1796823285.558526,
-  "score_before": 35,
-  "score_after": 35
- },
- {
-  "function": "func_800136FC",
-  "text": "Additional probe: compound assignment f32 scaled=D_80073D6C; scaled *= (f32)D_800891DC; scored 80 under the exact SN fp32 trial profile (worse than 20); not submitted. The app last_diff refers to the function profile mfp64 (best score 35), with additional FP register differences, so do not conflate that with the fp32 compiler_experiments result. Under fp32 the pass dump shows candidate FP allocator uses f2 for D_80073D6C and f4 as truncation temp; no public SN pass source.",
-  "by": "manual-4128fecb128e4816",
-  "created_at": 1796823416.415518,
-  "score_before": 35,
-  "score_after": 35
- },
- {
-  "function": "func_800136FC",
-  "text": "Another faithful source form: `f32 converted = D_800891DC; f32 scaled = converted * D_80073D6C;` then call with `(s32)scaled` scored 20, unchanged from baseline under SN fp32.",
-  "by": "manual-4128fecb128e4816",
-  "created_at": 1796823614.866396,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8002C8E8",
   "text": "Current exact judge baseline: score 15 under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), only 3 register rows differ: target loads 0xCC into $v1; candidate loads into $a2. Remaining 12 instructions match. Prove-chain all (204/207 children) and fp-flip (204/207) had no improvement. O1 -g compiler_experiments trial 0bee0b7e9975fd4bd272 scored 460, no profile change. allocation_lever 5/5 neutral. Cached-index rewrite scored120; second-address reuse-temp_a1 scored140; var_v1 holding count then reused as result scored420; combined var_v1+cached address fast_judge 155. register temp_index, register temp2, register temp_a1 all score15 unchanged. Saved source restored in app; no manual candidate beat 15. Current focused next idea: direct field*0x14 into temp_a1, removing temp2, to perturb pseudo lifetime while preserving control flow. No compiler pass source public for sn-n64-281.",
   "by": "manual-b099b13708114d98",
@@ -5703,14 +5663,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e5014d37196bd2e4e6489dfae2c2143e22f513d86e250ef2986277ba2b123bc6"
- },
- {
-  "function": "func_800136FC",
-  "text": "SN fp32 O1 profile probe (`-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32`) scored 560, far worse than O2 fp32 score20; do not apply.",
-  "by": "manual-4128fecb128e4816",
-  "created_at": 1796823732.646386,
-  "score_before": 35,
-  "score_after": 35
  },
  {
   "function": "func_80013490",
@@ -6156,22 +6108,6 @@
   "score_before": 5325,
   "score_after": 3420,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
-  "function": "func_800136FC",
-  "text": "Hand-off of func_800136FC: best 35 (7 differing rows) in /tmp/dd-br-dec11-7c/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_800891DC) | lui $v1, %hi(D_800891DC)\n  r | lui $at, %hi(D_80073D6C) | lui $v0, %hi(D_80073D6C)\n  r | lwc1 $f2, %lo(D_80073D6C)($at) | lwc1 $f1, %lo(D_80073D6C)($v0)\n  r | lwc1 $f0, %lo(D_800891DC)($v0) | lwc1 $f0, %lo(D_800891DC)($v1)\n  r | mul.s $f0, $f0, $f2 | mul.s $f0, $f0, $f1\n  r | trunc.w.s $f4, $f0 | trunc.w.s $f2, $f0\n  r | mfc1 $a1, $f4 | mfc1 $a1, $f2\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 87 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $at (2 rows):\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f2 (2 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f4 (2 rows):\n\nTried (approach: score):\n  - baseline SN mfp64: 35 (four GPR and three FPR register rows)\n  - SN mfp32 same source: 20 (FPR/trunc rows exact; four GPR rows remain)\n  - SN mfp32 reversed multiply operands: 40 (operand order and registers worse)\n  - SN mfp32 separate count/scale/scaled locals: 20 (same address register rows)\n  - SN mfp32 register locals: 20 (no change)\n  - SN mfp32 one-shot do/while scope around scaled expression: 140 (allocation/schedule disrupted)\n  - SN mfp32 corrected matched-callee signature: 20 (no change)\n  - SN mfp32 M2C_FIELD float-global access: 20 (no change)\n  - SN mfp32 M2C_FIELD integer-global access: compile failure from missing closing parenthesis; no score\n  - SN mfp32 KMC 2.7.2 profile: 375 (far worse)\n  - passes.py current SN mfp64: allocations/priority dump captured, no public pass source; no score change\n  - passes.py mfp32 experiments: not available through compiler_experiments\n\nFindings:\nNear-match, 7 pure register rows under SN mfp64 score 35. Target assembly uses D_800891DC address in $v0 and D_80073D6C address in $at; scale in $f2; integer load in $f0; truncation temp $f4. Baseline SN mfp64 candidate uses integer address $v1, float address $v0, scale $f1, trunc temp $f2. SN mfp32 changes FPR/trunc assignments to match target and reduces score to 20 but leaves 4 GPR address rows: target integer address $v0 and float address $at; candidate integer $v1 and float $v0. No profile was applied. The function is a 4-byte .bss float global, not a literal. Matched callee prototype is void(void*,s32); correcting it changed nothing. KMC mfp32 profile scores 375. passes.py has no public source for SN compiler. Earlier notes on function record 11/12 neighbors SN mfp64 and explicitly warn against volatile/fixed-register scaffolding; prior SN mfp32 O1 scored 560, compound assignment 80, scalar local and pointer materialization variants 20, and relevant local repair families had no applicable children. Best is /tmp/dd-br-dec11-7c/start/best.c.",
-  "by": "manual-d7f3d638153d45a9",
-  "created_at": 1796972255.579713,
-  "score_before": 35,
-  "score_after": 35
- },
- {
-  "function": "func_800136FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 35: see the note (12 approaches tried)",
-  "by": "manual-d7f3d638153d45a9",
-  "created_at": 1796972255.929782,
-  "score_before": 35,
-  "score_after": 35
  },
  {
   "function": "func_8004FB6C",
@@ -6954,14 +6890,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4e4239f188e9be63cb82763141112c82e7d480a313be68a0488b08d1e4c598bc"
  },
  {
-  "function": "func_800136FC",
-  "text": "Fresh holder br-dec11-3e confirmed prior evidence. compiler_experiments on candidate revision 8c10928bcd1f859fa5b0 under SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 reverified score 20 (trial 562de0a97752779de74a). New faithful shape probe declared D_80073D6C as incomplete extern f32 array and used [0], same SN281 fp32 profile: score 20 (trial d690e2ee7e5cf433a409), no GPR allocation change. Target f32 load proves only a 4-byte read; read_data reports this BSS symbol is not in a loaded part of ROM, so extent remains unknown. compiler_source reports no installed source for proprietary SN281. No source submitted/applied. Earlier notes already cover reversed multiply operands, scalar locals, pointer materialization, M2C_FIELD and callee signature; avoid repeating those.",
-  "by": "manual-6bd2e9225fc646a0",
-  "created_at": 1797001438.043341,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_8002ECDC",
   "text": "Safety correction: the recorded 335 candidate `early-return-faithful.c` moves `D_80089860 = arg1` after `func_800244FC`, while target assembly stores the byte before that call. Do not treat 335 as faithful unless the callee is proven unable to observe the byte. Corrected target order with a direct `D_80089860` store before the call is in `/tmp/dd-br-dec11-7k/store-before-call.c`; it scores 485 under SN64 2.7.2, so was not submitted as best. D_80089830 and D_80089860 are distinct adjacent data units (48 bytes and 8 bytes); do not model D_80089860 as an out-of-bounds member of D_80089830 without independent evidence.",
   "by": "manual-44926066b71f4296",
@@ -6978,5 +6906,85 @@
   "score_before": 6952,
   "score_after": 5478,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1695ca4caef78c9bc5d14498807756e53e10ff50d0d68abfe1b6340c467e2a20"
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Profile probe: this saved C scores 35 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345442.688179,
+  "score_before": 375,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 35 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 375 under its own settings, so func_800136FC now builds with it (this function only; score 35). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796669986.1278908,
+  "score_before": 375,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Report-only match exploration (holder br-dec9-8). Current exact-source SN n64-281 profile -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 scores 20 (historical trial reverified by compiler_experiments); candidate and score remain unchanged. Faithful probes: reverse multiplication operands -> 40; stage integer/float pointer locals -> 20; scalar locals `s32 integer=D_800891DC; f32 scaled=(f32)integer*D_80073D6C;` -> 20. `independent_address_materialization`, `scratch_role_reuse`, and `parameter_carriers` had no applicable candidates. passes.py exact SN fp32 dump: candidate pseudo83 for D_800891DC allocated v1, priority .25 (2 refs/8 live); pseudo87 for D_80073D6C allocated v0, priority .5 (2 refs/4 live). Target requires D_800891DC in v0 and accesses D_80073D6C using $at; SN compiler reports no public pass source. Sibling func_80013490 is a 100% similar open twin and independently has identical score20 and same address-register swap; its worker reports operand reversal 40 and local staging/cast variants unchanged. Next hunt: natural type/address form or target evidence that makes float symbol access use assembler $at; do not use volatile or fixed-register scaffolding without evidence.",
+  "by": "manual-4128fecb128e4816",
+  "created_at": 1796823285.558526,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Additional probe: compound assignment f32 scaled=D_80073D6C; scaled *= (f32)D_800891DC; scored 80 under the exact SN fp32 trial profile (worse than 20); not submitted. The app last_diff refers to the function profile mfp64 (best score 35), with additional FP register differences, so do not conflate that with the fp32 compiler_experiments result. Under fp32 the pass dump shows candidate FP allocator uses f2 for D_80073D6C and f4 as truncation temp; no public SN pass source.",
+  "by": "manual-4128fecb128e4816",
+  "created_at": 1796823416.415518,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Another faithful source form: `f32 converted = D_800891DC; f32 scaled = converted * D_80073D6C;` then call with `(s32)scaled` scored 20, unchanged from baseline under SN fp32.",
+  "by": "manual-4128fecb128e4816",
+  "created_at": 1796823614.866396,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "SN fp32 O1 profile probe (`-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32`) scored 560, far worse than O2 fp32 score20; do not apply.",
+  "by": "manual-4128fecb128e4816",
+  "created_at": 1796823732.646386,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Hand-off of func_800136FC: best 35 (7 differing rows) in /tmp/dd-br-dec11-7c/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_800891DC) | lui $v1, %hi(D_800891DC)\n  r | lui $at, %hi(D_80073D6C) | lui $v0, %hi(D_80073D6C)\n  r | lwc1 $f2, %lo(D_80073D6C)($at) | lwc1 $f1, %lo(D_80073D6C)($v0)\n  r | lwc1 $f0, %lo(D_800891DC)($v0) | lwc1 $f0, %lo(D_800891DC)($v1)\n  r | mul.s $f0, $f0, $f2 | mul.s $f0, $f0, $f1\n  r | trunc.w.s $f4, $f0 | trunc.w.s $f2, $f0\n  r | mfc1 $a1, $f4 | mfc1 $a1, $f2\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 87 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $at (2 rows):\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f2 (2 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f4 (2 rows):\n\nTried (approach: score):\n  - baseline SN mfp64: 35 (four GPR and three FPR register rows)\n  - SN mfp32 same source: 20 (FPR/trunc rows exact; four GPR rows remain)\n  - SN mfp32 reversed multiply operands: 40 (operand order and registers worse)\n  - SN mfp32 separate count/scale/scaled locals: 20 (same address register rows)\n  - SN mfp32 register locals: 20 (no change)\n  - SN mfp32 one-shot do/while scope around scaled expression: 140 (allocation/schedule disrupted)\n  - SN mfp32 corrected matched-callee signature: 20 (no change)\n  - SN mfp32 M2C_FIELD float-global access: 20 (no change)\n  - SN mfp32 M2C_FIELD integer-global access: compile failure from missing closing parenthesis; no score\n  - SN mfp32 KMC 2.7.2 profile: 375 (far worse)\n  - passes.py current SN mfp64: allocations/priority dump captured, no public pass source; no score change\n  - passes.py mfp32 experiments: not available through compiler_experiments\n\nFindings:\nNear-match, 7 pure register rows under SN mfp64 score 35. Target assembly uses D_800891DC address in $v0 and D_80073D6C address in $at; scale in $f2; integer load in $f0; truncation temp $f4. Baseline SN mfp64 candidate uses integer address $v1, float address $v0, scale $f1, trunc temp $f2. SN mfp32 changes FPR/trunc assignments to match target and reduces score to 20 but leaves 4 GPR address rows: target integer address $v0 and float address $at; candidate integer $v1 and float $v0. No profile was applied. The function is a 4-byte .bss float global, not a literal. Matched callee prototype is void(void*,s32); correcting it changed nothing. KMC mfp32 profile scores 375. passes.py has no public source for SN compiler. Earlier notes on function record 11/12 neighbors SN mfp64 and explicitly warn against volatile/fixed-register scaffolding; prior SN mfp32 O1 scored 560, compound assignment 80, scalar local and pointer materialization variants 20, and relevant local repair families had no applicable children. Best is /tmp/dd-br-dec11-7c/start/best.c.",
+  "by": "manual-d7f3d638153d45a9",
+  "created_at": 1796972255.579713,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 35: see the note (12 approaches tried)",
+  "by": "manual-d7f3d638153d45a9",
+  "created_at": 1796972255.929782,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Fresh holder br-dec11-3e confirmed prior evidence. compiler_experiments on candidate revision 8c10928bcd1f859fa5b0 under SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 reverified score 20 (trial 562de0a97752779de74a). New faithful shape probe declared D_80073D6C as incomplete extern f32 array and used [0], same SN281 fp32 profile: score 20 (trial d690e2ee7e5cf433a409), no GPR allocation change. Target f32 load proves only a 4-byte read; read_data reports this BSS symbol is not in a loaded part of ROM, so extent remains unknown. compiler_source reports no installed source for proprietary SN281. No source submitted/applied. Earlier notes already cover reversed multiply operands, scalar locals, pointer materialization, M2C_FIELD and callee signature; avoid repeating those.",
+  "by": "manual-6bd2e9225fc646a0",
+  "created_at": 1797001438.043341,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_800136FC",
+  "text": "Exact match completed by current holder. Trial fe626754c38d1ca21f74 was applied with suggest; get_function(summary) now reports matched, 16 instructions, score 0. Exact profile: SN281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32. Source declares D_800891DC as s32[3] (get_data_unit proves 12 bytes), D_8008F2F0 as u8[23] (get_data_unit proves 23 bytes), and matched callee as void(void*,s32); uses array decay and index [0]. Before/after C and full trial JSON preserved at /tmp/br-dec11-3e-evidence/. No reusable repair submitted; report_repair classified the case as other for review.",
+  "by": "manual-6bd2e9225fc646a0",
+  "created_at": 1797002262.561966,
+  "score_before": 35,
+  "score_after": 0
  }
 ]
