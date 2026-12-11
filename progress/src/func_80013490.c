@@ -1,3 +1,4 @@
+/* identical to func_800136FC (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -12,11 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003792C(M2C_UNK *, s32);              /* extern */
+void func_8003792C(void *, s32); /* matched callee */
 extern f32 D_80073D60;
-extern s32 D_800891CC;
-extern M2C_UNK D_8008C8F4;
+extern s32 D_800891CC[3];
+extern u8 D_8008C8F4[23];
 
 void func_80013490(void) {
-    func_8003792C(&D_8008C8F4, (s32) ((f32) D_800891CC * D_80073D60));
+    func_8003792C(D_8008C8F4, (s32) ((f32) D_800891CC[0] * D_80073D60));
 }
