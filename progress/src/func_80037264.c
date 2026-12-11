@@ -18,6 +18,7 @@ void func_80037264(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4_in_in, s32
   s32 arg4;
     s32 temp_a1;
     s32 temp_v0;
+    s32 base_after;
     s32 arg4_in;
     arg4_in = arg4_in_in;
   arg4 = arg4_in;
@@ -31,8 +32,9 @@ void func_80037264(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4_in_in, s32
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x3C);
     if (temp_v0 != 0) {
         func_80057FA0((((arg3 << 8) + arg4) * 2) + temp_v0, (((arg1 << 8) + arg2) * 2) + temp_v0, arg5 * 2);
+        base_after = M2C_FIELD(arg0, s32 *, 0x3C);
         if (arg3 == M2C_FIELD(arg0, u16 *, 6)) {
-            do { do { do { M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((arg3 << 9) + M2C_FIELD(arg0, s32 *, 0x3C)); } while (0); } while (0); } while (0);
+            M2C_FIELD(arg0, s32 *, 0x24) = base_after + (arg3 << 9);
         }
     }
 }
