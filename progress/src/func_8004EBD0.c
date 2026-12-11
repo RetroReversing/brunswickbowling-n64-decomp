@@ -22,7 +22,8 @@ void func_8004EBD0(void) {
     s32 temp_a0;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(D_8009CFC8, void **, 4);
+    var_s0 = D_8009CFC8;
+    var_s0 = M2C_FIELD(var_s0, void **, 4);
     if (var_s0 != NULL) {
         do {
             temp_a0 = M2C_FIELD(var_s0, s32 *, 0);
