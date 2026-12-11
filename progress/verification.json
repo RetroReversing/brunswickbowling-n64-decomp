@@ -102740,6 +102740,94 @@
    "vram": 2147769824,
    "unit": "local_source_184683594668",
    "mode": "rom"
+  },
+  "func_8005ACC0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "4d778ed2e9eea06b01e02856ba25fde40b9b96d31880a219d02744f7f41336af",
+   "recorded_at": 1797001227.892312,
+   "attempt_id": 184683623744,
+   "source_sha256": "466357f127c73d9a5129bc2070b90fe6504bbca74ab9b2a04cfb32a1731b0401",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "159f8294fbb2dab5490319d17aa62a52a3d014a542e9c0a65f66e7a861cadecd",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "a7888830afd36336a1183c6b65450b42aa87558db012c7ed52a2c1d714b7a64d",
+   "relocations_sha256": "f7d89a243989fa871252fe06c5ccbf9c2fe39725a79056d463a8467bd84a2714",
+   "vram": 2147855552,
+   "unit": "code_80044808_05ACC0",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -103876,7 +103964,8 @@
   "664f8e8a62f012a1fa9942c95330fe239eabbf3709880b7edc9ee7149c291d4e": "/* identical to func_8001FA64 (matched), with its names changed by decompdecomp */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern char D_80075350[];\nextern char D_80075A20[];\nextern char D_800834E0[];\nextern char D_80083534[];\nextern char D_80083588[];\n\nvoid func_8001DED8(void) {\n    char *__base_D_80083850;\n    char *__base_D_800838A4;\n    char *__base_D_800838F8;\n    void *temp_v0;\n    void *temp_v0_2;\n    void *temp_v0_3;\n\n    { __base_D_80083850 = D_800834E0;\n      { { { temp_v0 = __base_D_80083850 + 8; } } }\n    }\n    M2C_FIELD(__base_D_80083850, s32 **, 0x10) = D_80075A20;\n    M2C_FIELD(temp_v0, void **, 4) = temp_v0;\n    M2C_FIELD(__base_D_80083850, void **, 8) = temp_v0;\n    M2C_FIELD(__base_D_80083850, s32 **, 0x10) = D_80075350;\n\n    __base_D_800838A4 = D_80083534;\n    temp_v0_2 = __base_D_800838A4 + 8;\n    M2C_FIELD(__base_D_800838A4, s32 **, 0x10) = D_80075A20;\n    M2C_FIELD(temp_v0_2, void **, 4) = temp_v0_2;\n    M2C_FIELD(__base_D_800838A4, void **, 8) = temp_v0_2;\n    M2C_FIELD(__base_D_800838A4, s32 **, 0x10) = D_80075350;\n\n    __base_D_800838F8 = D_80083588;\n    temp_v0_3 = __base_D_800838F8 + 8;\n    M2C_FIELD(__base_D_800838F8, s32 **, 0x10) = D_80075A20;\n    M2C_FIELD(temp_v0_3, void **, 4) = temp_v0_3;\n    M2C_FIELD(__base_D_800838F8, void **, 8) = temp_v0_3;\n    M2C_FIELD(__base_D_800838F8, s32 **, 0x10) = D_80075350;\n}\n",
   "e08b2075bc4b220e7f06bc1e90fe19b60e44fc4338b9a05fd664980dd03d4e95": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004EC84(void *);                      /* extern */\nM2C_UNK func_8004F0A8(void *);                      /* extern */\nM2C_UNK func_8004F2A0(void *, u16);                 /* extern */\nextern s32 D_8009CE08;\nextern void *D_8009CFC8;\n\nvoid func_8004EBD0(void) {\n    s32 temp_a0;\n    void *var_s0;\n\n    var_s0 = D_8009CFC8;\n    var_s0 = M2C_FIELD(var_s0, void **, 4);\n    if (var_s0 != NULL) {\n        do {\n            temp_a0 = M2C_FIELD(var_s0, s32 *, 0);\n            if (!(temp_a0 & 4)) {\n                if (D_8009CE08 == M2C_FIELD(var_s0, s32 *, 0x3C)) {\n                    if (temp_a0 & 2) {\n                        func_8004F2A0(var_s0 + 0xC, M2C_FIELD(var_s0, u16 *, 0x38));\n                    }\n                    if (M2C_FIELD(var_s0, s16 *, 0x16) != 0) {\n                        func_8004EC84(var_s0);\n                    }\n                    goto block_7;\n                }\n            } else {\nblock_7:\n                if ((D_8009CE08 == M2C_FIELD(var_s0, s32 *, 0x3C)) && (M2C_FIELD(var_s0, s32 *, 0) & 1)) {\n                    func_8004F0A8(var_s0);\n                }\n            }\n            var_s0 = M2C_FIELD(var_s0, void **, 4);\n        } while (var_s0 != NULL);\n    }\n}\n",
   "da5faa979d0d717cd416c5d2b47c4521f6c32ccff0b07aa1d46a450033a76a54": "void func_8001C210(s32 *, s32 **);\nextern s32 D_8007F618;\nextern s32 D_80081AD0;\nextern s32 D_8008AAA0;\ninline static int inline_fn(s32 arg0)\n{\n    return arg0 + 8;\n}\n\nvoid func_800163B0(s32 arg0)\n{\n    s32 *__base_D_80081AD0;\n    s32 *__base_D_8007F618;\n    s32 var_a0;\n    void **var_v1;\n    void *var_v0;\n    s32 *stack_slots[12];\n\n    var_a0 = 5;\n    __base_D_80081AD0 = &D_80081AD0;\n    var_v1 = ((s8 *)__base_D_80081AD0) + 0x14;\n    __base_D_8007F618 = &D_8007F618;\n    var_v0 = ((s8 *)__base_D_8007F618) + 0x1CC;\n    do {\n        *var_v1 = var_v0;\n        var_v1 -= 1;\n        var_a0 -= 1;\n        var_v0 -= 0x5C;\n    } while (var_a0 >= 0);\n\n    stack_slots[2] = &D_8008AAA0;\n    stack_slots[8] = &D_8008AAA0;\n    stack_slots[6] = &D_8008AAA0;\n    stack_slots[10] = (s32 *)inline_fn(arg0);\n    func_8001C210(&D_8008AAA0, &stack_slots[10]);\n    stack_slots[4] = stack_slots[6];\n    stack_slots[0] = stack_slots[2];\n}\n",
-  "1ae0ba7b8ca0759072433bb9690b62e9edfa823aff1d40de729741a014b9462c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern f64 D_80079930;\nextern f64 D_80079938;\n\nvoid func_80045DE0(void *arg0, s32 arg1) {\n    f32 var_a1_float;\n    f64 var_fv0;\n    f64 var_fv1;\n    s32 var_a1_wide;\n    s16 var_a1;\n\n    var_a1_wide = arg1;\n    if (var_a1_wide < 0) {\n        var_a1_wide = 0;\n    } else if (var_a1_wide >= 0x80) {\n        var_a1_wide = 0x7F;\n    }\n    var_a1 = (s16)var_a1_wide;\n    M2C_FIELD(arg0, s16 *, 0x22) = var_a1;\n    if ((M2C_FIELD(arg0, u8 *, 0x15) == 0) && (M2C_FIELD(arg0, u8 *, 0x16) != 0)) {\n        if (M2C_FIELD(arg0, u8 *, 0x17) != 0) {\n            var_a1_float = (f32)var_a1;\n            var_fv1 = D_80079930;\n        } else {\n            var_a1_float = (f32)var_a1;\n            var_fv1 = D_80079938;\n        }\n        var_fv0 = (f64)var_a1_float;\n        M2C_FIELD(arg0, s16 *, 0x1E) = (s16) (s32) (var_fv0 * var_fv1);\n    }\n}\n"
+  "1ae0ba7b8ca0759072433bb9690b62e9edfa823aff1d40de729741a014b9462c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern f64 D_80079930;\nextern f64 D_80079938;\n\nvoid func_80045DE0(void *arg0, s32 arg1) {\n    f32 var_a1_float;\n    f64 var_fv0;\n    f64 var_fv1;\n    s32 var_a1_wide;\n    s16 var_a1;\n\n    var_a1_wide = arg1;\n    if (var_a1_wide < 0) {\n        var_a1_wide = 0;\n    } else if (var_a1_wide >= 0x80) {\n        var_a1_wide = 0x7F;\n    }\n    var_a1 = (s16)var_a1_wide;\n    M2C_FIELD(arg0, s16 *, 0x22) = var_a1;\n    if ((M2C_FIELD(arg0, u8 *, 0x15) == 0) && (M2C_FIELD(arg0, u8 *, 0x16) != 0)) {\n        if (M2C_FIELD(arg0, u8 *, 0x17) != 0) {\n            var_a1_float = (f32)var_a1;\n            var_fv1 = D_80079930;\n        } else {\n            var_a1_float = (f32)var_a1;\n            var_fv1 = D_80079938;\n        }\n        var_fv0 = (f64)var_a1_float;\n        M2C_FIELD(arg0, s16 *, 0x1E) = (s16) (s32) (var_fv0 * var_fv1);\n    }\n}\n",
+  "466357f127c73d9a5129bc2070b90fe6504bbca74ab9b2a04cfb32a1731b0401": "/* Partial candidate from function #1477468750537 in project #344; rechecked locally. */\n/* adapted from similar verified C in copyString in V-RALLY-PAL (matched), with its names changed by decompdecomp */\n/* Copies the NUL-terminated string src to dst and returns dst. Copies a word\n * at a time once both pointers are aligned, and stops at the first zero byte\n * (the bytes of the last word are checked, so the terminator is not overrun). */\nchar *func_8005ACC0(char *dst, char *src, u32 n)\n{\n    char *d = dst;\n    u32 w;\n    u32 x;\n\n    if (((u32)(src - dst)) & 3) {\nbytes:\n        while (n-- != 0) {\n            if ((*d++ = *src++) == 0) {\n                return dst;\n            }\n        }\n        return dst;\n    }\n    w = n >> 2;\n#ifdef PORT\n    if ((uintptr_t)d & 3) {\n#else\n    if ((u32)d & 3) {\n#endif\n        do {\n            if (n-- == 0) {\n                return dst;\n            }\n            if ((*d++ = *src++) == 0) {\n                return dst;\n            }\n#ifdef PORT\n        } while ((uintptr_t)d & 3);\n#else\n        } while ((u32)d & 3);\n#endif\n        w = n >> 2;\n    }\n    while (w-- != 0) {\n        x = *(u32 *)src;\n        src += 4;\n        if (!(x & 0xFF000000)) {\n            *d = 0;\n            return dst;\n        }\n        if (!(x & 0xFF0000)) {\n            *(u16 *)d = x >> 16;\n            return dst;\n        }\n        if (!(x & 0xFF00)) {\n            u32 upper = x >> 16;\n            *(u16 *)d = upper;\n            d[2] = 0;\n            return dst;\n        }\n        *(u32 *)d = x;\n        d += 4;\n        if (!(x & 0xFF)) {\n            return dst;\n        }\n    }\n    n &= 3;\n    goto bytes;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
