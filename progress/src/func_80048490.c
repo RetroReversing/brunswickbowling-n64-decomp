@@ -17,7 +17,7 @@ s32 func_8004E814();
 s32 func_800580A0();
 extern s32 D_8009C640;
 extern s32 D_8009C778;
-extern s32 D_8009C780;
+extern s32 D_8009C780[];
 extern s16 D_8009C788;
 extern s32 D_8009C898;
 extern char D_8009CE10[];
@@ -33,19 +33,17 @@ void func_80048490(void) {
 
     D_8009C788 = 0;
     temp_v0 = func_8004C9A8(D_8009C898, 0x2E68, 8);
-    /*__repair_loop_weight*/do { var_s1 = 0; } while (0);
     if (temp_v0 != NULL) {
         temp = *temp_v0;
         D_8009C778 = temp;
     }
-    var_s0 = &D_8009C780;
+    var_s1 = 0;
     do {
         temp_v0_2 = func_8004C9A8(D_8009C898, 0x700, 8);
-        do { var_s1 += 1; } while (0);
         if (temp_v0_2 != NULL) {
-            *(s32 *)var_s0 = *temp_v0_2;
+            D_8009C780[var_s1] = *temp_v0_2;
         }
-        do { var_s0 += 4; } while (0);
+        var_s1 += 1;
     } while (var_s1 < 2);
     temp_v0_3 = func_8004C9A8(D_8009C898, 0xBB8, 8);
     if (temp_v0_3 != NULL) {
