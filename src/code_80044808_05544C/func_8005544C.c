@@ -4,12 +4,12 @@
 /* identical to transferCartBlock in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;
 u32 func_800549E4(s32);
-s32 func_80054A50();
-s32 func_80054C18(u32, u32, u32);
-volatile unsigned int func_80054EA4(u32, u32, u32);
+s32 initTlbMemRegions();
+s32 readRomBlock(u32, u32, u32);
+volatile unsigned int copyFromRomBytes(u32, u32, u32);
 s32 func_8005509C(u32, u32, u32);
-s32 func_80055314(u32, s32, u32);
-s32 func_800553DC(u32, u32, u32);
+s32 fillBytes(u32, s32, u32);
+s32 copyRomBytes(u32, u32, u32);
 extern MemRegion D_800A4910[];
 extern u8 D_8F0A4D40[];
 /* Copies a block between the cart buffer at 0xB1FE0000 and the mapped memory region at remoteAddr: direction 1 loads memory into the buffer (zero-filling unmapped parts), any other value writes the buffer back. */ void func_8005544C(s32 direction)
@@ -25,7 +25,7 @@ extern u8 D_8F0A4D40[];
   remaining = func_800549E4(0xB1FFFFF8);
   if (remoteAddr + 0x80000000 > 0x3FFFFFFFU)
   {
-    func_80054A50();
+    initTlbMemRegions();
   }
   if (remoteAddr > 0xEFFFFFFFU)
   {
@@ -59,18 +59,18 @@ extern u8 D_8F0A4D40[];
     {
       if (direction == 1)
       {
-        func_80055314(cartBuf, 0, chunk);
+        fillBytes(cartBuf, 0, chunk);
       }
     }
     else if (flags & 4)
     {
       if (direction == 1)
       {
-        func_800553DC(cartBuf, remoteAddr, chunk);
+        copyRomBytes(cartBuf, remoteAddr, chunk);
       }
       else
       {
-        func_800553DC(remoteAddr, cartBuf, chunk);
+        copyRomBytes(remoteAddr, cartBuf, chunk);
       }
     }
     else if (direction == 1)
@@ -79,11 +79,11 @@ extern u8 D_8F0A4D40[];
     }
     else if (flags & 8)
     {
-      func_80054EA4(cartBuf, remoteAddr, chunk);
+      copyFromRomBytes(cartBuf, remoteAddr, chunk);
     }
     else
     {
-      func_80054C18(cartBuf, remoteAddr, chunk);
+      readRomBlock(cartBuf, remoteAddr, chunk);
     }
     cartBuf += chunk;
     remaining -= chunk;

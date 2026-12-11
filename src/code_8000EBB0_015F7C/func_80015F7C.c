@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80015E60(s32, void *, u16);            /* extern */
-s32 func_8005AAD0(void *);                          /* extern */
+s32 string_length_8003aea0(void *);                          /* extern */
 
 void func_80015F7C(void *arg0, s8 arg1, s32 arg2) {
   s32 var_s0;
@@ -25,7 +25,7 @@ void func_80015F7C(void *arg0, s8 arg1, s32 arg2) {
   var_s0 = arg2;
   if (var_s0 < 0)
   {
-    var_s0 = func_8005AAD0(arg0 + 8);
+    var_s0 = string_length_8003aea0(arg0 + 8);
   }
   loop_goto_1:
   {
@@ -37,9 +37,9 @@ void func_80015F7C(void *arg0, s8 arg1, s32 arg2) {
   }
   if (var_s0 < ((*(u16 *)((s8 *)arg0 + 0x10A)) - 1))
   {
-    if (func_8005AAD0(temp_s2) < var_s0)
+    if (string_length_8003aea0(temp_s2) < var_s0)
     {
-      var_v1 = func_8005AAD0(temp_s2);
+      var_v1 = string_length_8003aea0(temp_s2);
       if (var_v1 < var_s0)
       {
         lit_20 = 0x20;

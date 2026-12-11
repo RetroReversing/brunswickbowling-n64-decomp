@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80055B14(M2C_UNK);                     /* extern */
+M2C_UNK initDriveThread(M2C_UNK);                     /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern s32 D_800971C4;
@@ -28,7 +28,7 @@ extern M2C_UNK D_800A4D20;
     s32 reply;
 
     D_800971C4 = 2;
-    func_80055B14(0xFF);
+    initDriveThread(0xFF);
     replyQueue = &D_800A4D20;
     request[1] = 0;
     request[3] = 0x80000101;

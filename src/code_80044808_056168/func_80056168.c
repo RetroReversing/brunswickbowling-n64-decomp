@@ -8,10 +8,10 @@ extern u8 D_800A4D20[];
 s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
-s32 func_80054950(void);
+s32 disableInterrupts(void);
 void storeBytes(u32, s32, s32);
 s32 func_80055BFC(s32, s32, s32, s32);
-void func_80054984(s32);
+void restoreInterrupts(s32);
 
 typedef struct {
     s32 src;
@@ -42,12 +42,12 @@ typedef struct {
             result |= 0xFFFF0000;
         }
     } else {
-        savedInterrupts = func_80054950();
+        savedInterrupts = disableInterrupts();
         result = func_80055BFC(0x404, requestId, 0, 0);
         if (result & 0x8000) {
             result |= 0xFFFF0000;
         }
-        func_80054984(savedInterrupts);
+        restoreInterrupts(savedInterrupts);
     }
     return result;
 }

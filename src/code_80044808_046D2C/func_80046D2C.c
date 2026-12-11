@@ -22,7 +22,7 @@ s8 * appendString(s8 *, s8 *); /* matched callee */
 s8 *func_800468F4(void *, s32, M2C_UNK **, void **);   /* extern */
 s32 *func_80050988(s8 *, M2C_UNK *);                /* extern */
 M2C_UNK func_80057FA0(s32, s32, M2C_UNK);           /* extern */
-M2C_UNK func_8005A970(s8 *, s8 *);                  /* extern */
+M2C_UNK strcpy(s8 *, s8 *);                  /* extern */
 extern M2C_UNK D_80079AB0;
 extern s8 D_80095AB4;
 
@@ -48,7 +48,7 @@ void func_80046D2C(void *arg0) {
         var_s1 = var_s4;
         do {
             temp_s2 = func_800468F4(arg0, M2C_FIELD(container, s32 *, 0x30) + var_s1, &sp50, &sp54);
-            func_8005A970(sp10, &D_80095AB4);
+            strcpy(sp10, &D_80095AB4);
             appendString(sp10, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1);
             var_s0 = func_80050988(sp10, search_table);
             if (var_s0 == NULL) {
@@ -56,9 +56,9 @@ void func_80046D2C(void *arg0) {
                 if (var_s0 == NULL) {
                     goto block_7;
                 }
-                func_8005A970((s8 *)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1, temp_s2);
+                strcpy((s8 *)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1, temp_s2);
             } else {
-                func_8005A970((s8 *)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1, sp10);
+                strcpy((s8 *)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1, sp10);
             }
             if (var_s0 != NULL) {
                 func_80057FA0(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1 + 0x10, *var_s0, 0x10);

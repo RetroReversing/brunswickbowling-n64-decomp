@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800549B0(s32 *, s32); /* matched callee */
+void storeWord(s32 *, s32); /* matched callee */
 s32 func_800549E4(s32 *); /* matched callee */
-M2C_UNK func_80054A1C(M2C_UNK);                     /* extern */
+M2C_UNK spinDelay(M2C_UNK);                     /* extern */
 
 void func_80055BFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_800549B0((s32 *)0xB1FFFFE4, arg1);
-    func_800549B0((s32 *)0xB1FFFFE8, arg2);
-    func_800549B0((s32 *)0xB1FFFFEC, arg3);
-    func_800549B0((s32 *)0xB1FFFFE0, arg0);
+    storeWord((s32 *)0xB1FFFFE4, arg1);
+    storeWord((s32 *)0xB1FFFFE8, arg2);
+    storeWord((s32 *)0xB1FFFFEC, arg3);
+    storeWord((s32 *)0xB1FFFFE0, arg0);
     do {
-        func_80054A1C(0x3E8);
+        spinDelay(0x3E8);
         if (func_800549E4((s32 *)0xB1FFFFF0) != 0) {
             __builtin_mips_debug_break_1();
         }

@@ -2,8 +2,8 @@
 #line 1 "func.c"
 /* identical to func_8007FA30 in SCOOBY-DOO (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in strcpy in Monaco Grand Prix (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_8005A970 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
-/* Same-name source lead: func_8005A970 in Mario Party 3; donor defaults. Destination verification required. */
+/* adapted from similar verified C in strcpy in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
+/* Same-name source lead: strcpy in Mario Party 3; donor defaults. Destination verification required. */
 char *func_8005A970(char *dst, const char *src) {
     char *cursor = dst;
 

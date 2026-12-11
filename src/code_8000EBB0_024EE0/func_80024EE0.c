@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005978C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-s32 func_8005AAD0(M2C_UNK *);                       /* extern */
+M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
+s32 string_length_8003aea0(M2C_UNK *);                       /* extern */
 M2C_UNK func_8005ACC0(void *, M2C_UNK *, s32);      /* extern */
 extern M2C_UNK D_80076030;
 
@@ -35,8 +35,8 @@ void func_80024EE0(s32 arg0, s8 *arg1) {
 
     var_s1 = arg1;
     var_s3 = sp10;
-    func_8005978C(var_s3, &D_80076030, arg0);
-    temp_v0 = func_8005AAD0(var_s3);
+    sprintfToBuffer(var_s3, &D_80076030, arg0);
+    temp_v0 = string_length_8003aea0(var_s3);
     var_s2 = 0;
     temp3 = ((temp_v0 - 1) / 3) + 1;
     temp = temp3;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005978C(s32, M2C_UNK *, s32, s32);    /* extern */
+M2C_UNK sprintfToBuffer(s32, M2C_UNK *, s32, s32);    /* extern */
 extern M2C_UNK D_80076A20;
 
 void func_8002D2D0(void *arg0, s32 arg1, s32 arg2) {
@@ -27,6 +27,6 @@ void func_8002D2D0(void *arg0, s32 arg1, s32 arg2) {
     }
     temp = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) + arg1);
     M2C_FIELD(arg0, s32 *, 0x10C) = temp;
-    func_8005978C((var_a2 * 0x14) + (s32)arg0 + 0xD, &D_80076A20, arg1, arg1);
+    sprintfToBuffer((var_a2 * 0x14) + (s32)arg0 + 0xD, &D_80076A20, arg1, arg1);
 }
 

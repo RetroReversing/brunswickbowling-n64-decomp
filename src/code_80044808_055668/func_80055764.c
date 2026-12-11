@@ -8,9 +8,9 @@ typedef struct {
     u32 attr;
 } Region;
 
-s32 func_80054950();
-void func_80054984();
-void func_800549B0();
+s32 disableInterrupts();
+void restoreInterrupts();
+void storeWord();
 void func_80056680();
 extern u32 D_800971F0[];
 extern Region D_800A4910[];
@@ -24,10 +24,10 @@ void func_80055764(void) {
     u32 count;
     s32 savedInt;
 
-    savedInt = func_80054950();
+    savedInt = disableInterrupts();
     func_80056680();
-    func_800549B0(0xB1FFFFF0, 0);
-    func_800549B0(0xB1FFFFFC, 0);
+    storeWord(0xB1FFFFF0, 0);
+    storeWord(0xB1FFFFFC, 0);
     D_800A5060 = 1;
     D_800A5062 = 0xFF;
     count = *(u32 *)0x80000318;
@@ -53,5 +53,5 @@ void func_80055764(void) {
         D_800A4910[count].start = -1;
         D_800A4910[count].attr = 0;
     }
-    func_80054984(savedInt);
+    restoreInterrupts(savedInt);
 }

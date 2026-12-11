@@ -3,7 +3,7 @@
 /* adapted from similar verified C in formatDigitsToBuffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_8009EDD0[];
 s32 func_80058348(void *, s32, s32);
-s32 func_8005852C(s32, s32, s32, s32 *, s32);
+s32 convertNumberToDigits(s32, s32, s32, s32 *, s32);
 
 /* Formats a number into a 40-digit buffer: converts it to 20 digits, then either pads the fraction with zeros or
  * rounds the digits and returns the shared result string in D_8009EDD0. */
@@ -14,9 +14,9 @@ void *func_80058844(s32 value, s32 ndigits, s32 scale, s32 *decpt, s32 sign)
     s32 pad;
 
 #ifdef PORT
-    digits = (s8 *)(unsigned long)(u32)func_8005852C(value, ndigits, 0x14, decpt, sign);
+    digits = (s8 *)(unsigned long)(u32)convertNumberToDigits(value, ndigits, 0x14, decpt, sign);
 #else
-    digits = (s8 *) func_8005852C(value, ndigits, 0x14, decpt, sign);
+    digits = (s8 *) convertNumberToDigits(value, ndigits, 0x14, decpt, sign);
 #endif
     exponent = *decpt;
     if (exponent != 0x7FFFFFFF) {

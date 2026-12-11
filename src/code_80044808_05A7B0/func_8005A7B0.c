@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 /* identical to appendString in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern void func_8005A970(s8 *, s8 *);
+extern void strcpy(s8 *, s8 *);
 #ifdef PORT
 #define ALIGN_BITS(q) ((uintptr_t)(q)&3)
 #else
@@ -19,5 +19,5 @@ extern void func_8005A970(s8 *, s8 *);
  end+=4; word=*(s32*)end;
  }while(word&0xFF000000);
  }
- done: func_8005A970(end,src); return dest;
+ done: strcpy(end,src); return dest;
 }

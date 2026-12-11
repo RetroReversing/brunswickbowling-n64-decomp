@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005978C();
+s32 sprintfToBuffer();
 extern char D_8007700C[];
 extern char D_80077020[];
 
 void func_8002EA68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_8005978C(arg2, D_8007700C);
-    func_8005978C(arg3, D_80077020, M2C_FIELD(arg0, s32 *, 0x1C));
+    sprintfToBuffer(arg2, D_8007700C);
+    sprintfToBuffer(arg3, D_80077020, M2C_FIELD(arg0, s32 *, 0x1C));
 }
 

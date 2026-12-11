@@ -8,11 +8,11 @@ extern u8 D_800A4B50[];
 extern u8 D_800A4D20[];
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
-s32 func_80054950(void);
+s32 disableInterrupts(void);
 void func_8005509C(u32, u8 *, u32);
 void readRomBlock(u32, u8 *, u32);
 s32 func_80055BFC(s32, s32, s32, s32);
-void func_80054984(s32);
+void restoreInterrupts(s32);
 
 typedef struct {
     s32 src;
@@ -57,7 +57,7 @@ s32 func_800563C4(s32 handle, u8 *buffer, u32 size) {
             total += bytesWritten;
         }
     } else {
-        savedMask = func_80054950();
+        savedMask = disableInterrupts();
         while (size != 0) {
             chunk = size;
             if (size > 0x8000) {
@@ -72,7 +72,7 @@ s32 func_800563C4(s32 handle, u8 *buffer, u32 size) {
             size -= bytesWritten;
             total += bytesWritten;
         }
-        func_80054984(savedMask);
+        restoreInterrupts(savedMask);
     }
     return total;
 }
