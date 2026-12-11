@@ -104413,6 +104413,94 @@
    "vram": 2147846384,
    "unit": "local_source_184683594964",
    "mode": "rom"
+  },
+  "func_8004C7B8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "737992342ed621a1b0901579c9189c54dc0475398537809b6f7c9bb10ff6d816",
+   "recorded_at": 1797014158.315562,
+   "attempt_id": 184683624028,
+   "source_sha256": "dcc8cf63dc7c942addbd3baeaaeecbf65b388896a6bbc4857fc7956d8b23a0e8",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 326,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-mcpu=r4600"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-mcpu=r4600"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-mcpu=r4600",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594741",
+    "scoring_revision": "159f8294fbb2dab5490319d17aa62a52a3d014a542e9c0a65f66e7a861cadecd",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "c20823547a9d49c415278b76aa5eb407ce1e71af0fae5441df0061d47cef20cf",
+   "relocations_sha256": "2b9f30bb20245eb66e7b98216b3ba6b4a1f7175fa5598f3a45f0f2f0257bb3a9",
+   "vram": 2147796920,
+   "unit": "local_source_184683594741",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -105566,7 +105654,8 @@
   "15abb6067900e2ca2c0496cbcf1f1a54e60a54625f10f16da99574a768d9ffb1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 D_8007DA44;\nextern M2C_UNK D_80081AD0;\n\ns32 func_8002DC00(void *arg0, s32 arg1) {\n    s32 var_a1;\n    s32 limit;\n    s32 var_a3;\n    void *temp_a2;\n    M2C_UNK *__base_D_80081AD0;\n\n    limit = D_8007DA44;\n    __base_D_80081AD0 = &D_80081AD0;\n\n    var_a1 = arg1 + 1;\nfor (;;)\n{\n    if (var_a1 >= limit) {\n        var_a1 = 0;\n    }\n    if (var_a1 == M2C_FIELD(arg0, s32 *, 0xC)) {\n        return 1;\n    }\n    temp_a2 = M2C_FIELD((__base_D_80081AD0)[var_a1], void **, 0x44);\n    var_a3 = 0;\n    if (((M2C_FIELD(arg0, s32 *, 4) != 0) && (M2C_FIELD(temp_a2, s32 *, 0x118) == 0) && (M2C_FIELD(arg0, s32 *, 8) == 0)) || (M2C_FIELD(temp_a2, s32 *, 0x114) != 0)) {\n        var_a3 = 1;\n    }\n    var_a1 += 1;\n    if (var_a3 == 0) {\n        return 0;\n    }\n    continue;\nbreak;\n}\n}\n",
   "1c9a80bf1d59d62d3b335f58b8fc6009c2a0734ab2638b16ce103a8ec7068d9b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 *func_8004C9A8(s32, s32, M2C_UNK);              /* extern */\nvoid *func_80050774();                              /* extern */\nM2C_UNK func_80050AE8(s32, s32, s32, s32, s32, void *); /* extern */\nextern s32 D_8009C898;\n\ns32 *func_80050988(void) {\n    s32 *var_s1;\n    void *temp_v0;\n\n    var_s1 = NULL;\n    temp_v0 = func_80050774();\n    if (temp_v0 != NULL)\n    {\n      s32 *temp_v0_2;\n        temp_v0_2 = M2C_FIELD(temp_v0, s32 **, 0x1C);\n        if (temp_v0_2 != NULL)\n        {\n          var_s1 = temp_v0_2;\n        }\n        else\n        {\n            var_s1 = func_8004C9A8(D_8009C898, M2C_FIELD(temp_v0, s32 *, 0x18), 0x10);\n            M2C_FIELD(temp_v0, s32 **, 0x1C) = var_s1;\n            if (var_s1 != NULL)\n            {\n                func_80050AE8(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x24), *var_s1, M2C_FIELD(temp_v0, s32 *, 0x18), M2C_FIELD(temp_v0, s32 *, 0x20), temp_v0 + 0x10);\n            }\n        }\n    }\n    return var_s1;\n}\n",
   "34f861dec394412acee8a53b8c1cdbbd60d444dfee8513d28f07769f751fe22e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 *func_8004C9A8();\ns32 func_8004E814();\ns32 func_800580A0();\nextern s32 D_8009C640;\nextern s32 D_8009C778;\nextern s32 D_8009C780[];\nextern s16 D_8009C788;\nextern s32 D_8009C898;\nextern char D_8009CE10[];\nextern s32 func_80048724;\n\nvoid func_80048490(void) {\n    s32 *temp_v0;\n    s32 *temp_v0_2;\n    s32 *temp_v0_3;\n    char *var_s0;\n    s32 var_s1;\n    s32 temp;\n\n    D_8009C788 = 0;\n    temp_v0 = func_8004C9A8(D_8009C898, 0x2E68, 8);\n    if (temp_v0 != NULL) {\n        temp = *temp_v0;\n        D_8009C778 = temp;\n    }\n    var_s1 = 0;\n    do {\n        temp_v0_2 = func_8004C9A8(D_8009C898, 0x700, 8);\n        if (temp_v0_2 != NULL) {\n            D_8009C780[var_s1] = *temp_v0_2;\n        }\n        var_s1 += 1;\n    } while (var_s1 < 2);\n    temp_v0_3 = func_8004C9A8(D_8009C898, 0xBB8, 8);\n    if (temp_v0_3 != NULL) {\n        D_8009C640 = *temp_v0_3;\n    }\n    func_800580A0(D_8009C640, -1, 0xBB8);\n    func_8004E814(&func_80048724, D_8009CE10, 0x3FD3);\n}\n",
-  "5c7a30d7a3abf8fb5a47d793b9a8e405d8062ad6fa9d9e79ad4dd6b2c96517bf": "/* identical to formatFloatGeneral in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */\nextern s8 D_800A58F4;\nextern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);\nextern s32 strcpy(u8 *, u8 *);\nextern s32 func_80057FA0(u8 *, u8 *, s32);\nextern void func_800583CC(u8 *, s32, s32, u8 *);\n\n/* Formats a number into outBuf in %g style: numDigits significant digits, a leading '-' for negatives, trailing zeros stripped unless the flag at D_8007EA70+0x6b24 is set, and exponent form for large or small magnitudes. Returns outBuf. */\nu8 *formatFloatGeneral(s32 valueHi, s32 valueLo, s32 numDigits, u8 *outBuf)\n{\n    s32 decimalPos;\n    s32 isNegative;\n    u8 *digits;\n    u8 *writePtr;\n    u8 *zeroFillPtr;\n\n    digits = convertNumberToDigits(valueHi, valueLo, numDigits, &decimalPos, &isNegative);\n    writePtr = outBuf;\n    if (isNegative) { *outBuf = '-'; writePtr = outBuf + 1; }\n    if (decimalPos == 0x7fffffff) { strcpy(writePtr, digits); return outBuf; }\n    if (decimalPos <= 0) {\n        if (decimalPos >= -3) {\n            *writePtr++ = '0';\n            *writePtr++ = '.';\n            zeroFillPtr = writePtr;\n            if (decimalPos) do { *zeroFillPtr++ = '0'; decimalPos = decimalPos + 1; } while (decimalPos);\n            func_80057FA0(zeroFillPtr, digits, numDigits);\n            writePtr = zeroFillPtr + numDigits;\nstripZeros:\n            if (D_800A58F4) *writePtr = 0;\n            else {\n                if (((s8 *)writePtr)[-1] == 0x30) do { writePtr--; } while (((s8 *)writePtr)[-1] == 0x30);\n                writePtr -= ((s8 *)writePtr)[-1] == 0x2e;\n                *writePtr = 0;\n            }\n            return outBuf;\n        }\n        goto expFormat;\n    }\n    if (decimalPos < numDigits) {\n        numDigits--;\n        if (numDigits != -1) do {\n            *writePtr++ = *digits++;\n            decimalPos = decimalPos - 1;\n            if (decimalPos == 0) *writePtr++ = '.';\n            numDigits--;\n        } while (numDigits != -1);\n        goto stripZeros;\n    } else if (numDigits + 1 >= decimalPos) {\n        func_80057FA0(writePtr, digits, decimalPos);\n        writePtr[numDigits] = '0';\n        if (!D_800A58F4) writePtr[decimalPos] = 0;\n        else { writePtr[decimalPos] = '.'; (writePtr + decimalPos)[1] = 0; }\n    } else {\nexpFormat:\n        func_800583CC(digits, numDigits, decimalPos - 1, writePtr);\n    }\n    return outBuf;\n}\n"
+  "5c7a30d7a3abf8fb5a47d793b9a8e405d8062ad6fa9d9e79ad4dd6b2c96517bf": "/* identical to formatFloatGeneral in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */\nextern s8 D_800A58F4;\nextern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);\nextern s32 strcpy(u8 *, u8 *);\nextern s32 func_80057FA0(u8 *, u8 *, s32);\nextern void func_800583CC(u8 *, s32, s32, u8 *);\n\n/* Formats a number into outBuf in %g style: numDigits significant digits, a leading '-' for negatives, trailing zeros stripped unless the flag at D_8007EA70+0x6b24 is set, and exponent form for large or small magnitudes. Returns outBuf. */\nu8 *formatFloatGeneral(s32 valueHi, s32 valueLo, s32 numDigits, u8 *outBuf)\n{\n    s32 decimalPos;\n    s32 isNegative;\n    u8 *digits;\n    u8 *writePtr;\n    u8 *zeroFillPtr;\n\n    digits = convertNumberToDigits(valueHi, valueLo, numDigits, &decimalPos, &isNegative);\n    writePtr = outBuf;\n    if (isNegative) { *outBuf = '-'; writePtr = outBuf + 1; }\n    if (decimalPos == 0x7fffffff) { strcpy(writePtr, digits); return outBuf; }\n    if (decimalPos <= 0) {\n        if (decimalPos >= -3) {\n            *writePtr++ = '0';\n            *writePtr++ = '.';\n            zeroFillPtr = writePtr;\n            if (decimalPos) do { *zeroFillPtr++ = '0'; decimalPos = decimalPos + 1; } while (decimalPos);\n            func_80057FA0(zeroFillPtr, digits, numDigits);\n            writePtr = zeroFillPtr + numDigits;\nstripZeros:\n            if (D_800A58F4) *writePtr = 0;\n            else {\n                if (((s8 *)writePtr)[-1] == 0x30) do { writePtr--; } while (((s8 *)writePtr)[-1] == 0x30);\n                writePtr -= ((s8 *)writePtr)[-1] == 0x2e;\n                *writePtr = 0;\n            }\n            return outBuf;\n        }\n        goto expFormat;\n    }\n    if (decimalPos < numDigits) {\n        numDigits--;\n        if (numDigits != -1) do {\n            *writePtr++ = *digits++;\n            decimalPos = decimalPos - 1;\n            if (decimalPos == 0) *writePtr++ = '.';\n            numDigits--;\n        } while (numDigits != -1);\n        goto stripZeros;\n    } else if (numDigits + 1 >= decimalPos) {\n        func_80057FA0(writePtr, digits, decimalPos);\n        writePtr[numDigits] = '0';\n        if (!D_800A58F4) writePtr[decimalPos] = 0;\n        else { writePtr[decimalPos] = '.'; (writePtr + decimalPos)[1] = 0; }\n    } else {\nexpFormat:\n        func_800583CC(digits, numDigits, decimalPos - 1, writePtr);\n    }\n    return outBuf;\n}\n",
+  "dcc8cf63dc7c942addbd3baeaaeecbf65b388896a6bbc4857fc7956d8b23a0e8": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nf64 func_8005A340(f64);                             /* extern */\nf64 func_8005A420(f64);                             /* extern */\nextern f32 D_80079BA0;\n\ntypedef struct {\n    f32 m0;\n    f32 m4;\n    f32 m8;\n    f32 mC;\n    f32 m10;\n    f32 m14;\n    f32 m18;\n    f32 m1C;\n    f32 m20;\n    f32 m24;\n    f32 m28;\n    f32 m2C;\n    f32 m30;\n    f32 m34;\n    f32 m38;\n    f32 m3C;\n} Rec_func_8004C7B8_arg1;\n\nvoid func_8004C7B8(f32 arg0, void *arg1) {\n    f32 temp_fs0_2;\n    f32 temp_fv0;\n    f64 temp_fs0;\n    float temp;\n    f32 one;\n\n    temp_fs0 = (f64) arg0;\n    temp_fs0_2 = (f32) func_8005A340(temp_fs0);\n    temp_fv0 = (f32) func_8005A420(temp_fs0);\n    do { (((Rec_func_8004C7B8_arg1 *) arg1)->m14) = temp_fv0; } while (0);\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m0) = temp_fv0;\n    temp = 0.0f;\n    one = D_80079BA0;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m4) = temp_fs0_2;\n    do { } while (0);\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m10) = (f32) -temp_fs0_2;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m38) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m34) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m30) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m2C) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m24) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m20) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m1C) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m18) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->mC) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m8) = temp;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m3C) = one;\n    (((Rec_func_8004C7B8_arg1 *) arg1)->m28) = one;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

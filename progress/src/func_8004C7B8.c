@@ -40,6 +40,7 @@ void func_8004C7B8(f32 arg0, void *arg1) {
     f32 temp_fv0;
     f64 temp_fs0;
     float temp;
+    f32 one;
 
     temp_fs0 = (f64) arg0;
     temp_fs0_2 = (f32) func_8005A340(temp_fs0);
@@ -47,6 +48,7 @@ void func_8004C7B8(f32 arg0, void *arg1) {
     do { (((Rec_func_8004C7B8_arg1 *) arg1)->m14) = temp_fv0; } while (0);
     (((Rec_func_8004C7B8_arg1 *) arg1)->m0) = temp_fv0;
     temp = 0.0f;
+    one = D_80079BA0;
     (((Rec_func_8004C7B8_arg1 *) arg1)->m4) = temp_fs0_2;
     do { } while (0);
     (((Rec_func_8004C7B8_arg1 *) arg1)->m10) = (f32) -temp_fs0_2;
@@ -60,6 +62,6 @@ void func_8004C7B8(f32 arg0, void *arg1) {
     (((Rec_func_8004C7B8_arg1 *) arg1)->m18) = temp;
     (((Rec_func_8004C7B8_arg1 *) arg1)->mC) = temp;
     (((Rec_func_8004C7B8_arg1 *) arg1)->m8) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m3C) = (f32) D_80079BA0;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m28) = (f32) D_80079BA0;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m3C) = one;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m28) = one;
 }

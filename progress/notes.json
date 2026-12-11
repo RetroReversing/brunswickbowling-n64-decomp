@@ -7037,5 +7037,40 @@
   "score_before": 3595,
   "score_after": 760,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f231c05f3f8366154d51c0799ab51c39cda9172099a8ac51673ad0f7b32ca06a"
+ },
+ {
+  "function": "func_8004C7B8",
+  "text": "Staged the D_80079BA0 float load after cosine stores at m14/m0 and before sine store m4, matching target load timing and preserving reads across calls and potential aliases. Score 120 -> 60; all remaining mismatch is mtc1 zero scheduled after the global load rather than before. KMC sched dump places global load insn 52 before zero insn 49 in both sched/sched2. In-place sine negation scores 547; zero initialized at declaration 265, between cosine stores 130, shared cosine/zero local 280, replacing zero local with literals 2115 (integer stores), reverse chain of zero stores 60, typed record pointer 60, O1 757, O3 60, disabling scheduler 547 / 330. Removing inherited first fence gives 520, empty fence 280, both 475. Existing float_zero_store_chain emitted no children. No new source scaffolding was added; best retains two inherited do/while fences.",
+  "by": "manual-009c1725abbc4fda",
+  "created_at": 1797009109.816109,
+  "score_before": 120,
+  "score_after": 60,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83468cecafecab67c8f02067adf2975d03e2b1427c2b2ae16e0b21c543204f64"
+ },
+ {
+  "function": "func_8004C7B8",
+  "text": "Further diagnostics: SN281 mfp32 scores 205; SN272 0004/0006 score 230/365. register hints for zero/global both 60; typed matrix array 60; lexical global scope 60; chained cosine stores 520; swapped adjacent global/zero assignments 60. KMC sched-verbose: insns 49 (zero) and 52 (global load) both priority 1; reverse scheduler chooses zero first and therefore emits global load first, blocking each for one cycle. Source is community reconstruction, not original KMC. Exact target needs the two reversed without altering target-observed memory access order.",
+  "by": "manual-009c1725abbc4fda",
+  "created_at": 1797009777.28783,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83468cecafecab67c8f02067adf2975d03e2b1427c2b2ae16e0b21c543204f64"
+ },
+ {
+  "function": "func_8004C7B8",
+  "text": "Hand-off of func_8004C7B8: best 60 (2 differing rows) in /tmp/dd-terra3g/stage.c.\n\nRemaining rows (marker | target | candidate):\n  o | mtc1 $zero, $f0 | \n  o |  | mtc1 $zero, $f0\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - stage global after m14/m0: 120 to 60\n  - register hints, matrix, scoped one, swap, zero store chain: 60\n  - zero initializer before calls: 265; between stores: 130; reuse cosine local: 280; literals: 2115\n  - remove first inherited fence: 520; empty fence: 280; both: 475\n  - in-place negation: 547; SN281: 205; SN272 0004/0006: 230/365; O1: 757; O3: 60; no first/second scheduling: 547/330\n\nFindings:\nKMC sched-verbose zero insn 49 and global load 52 equal priority; reverse scheduler picks zero first, producing opposite final order. Two inherited do-while fences remain in best; no new scaffolding. Target global read after m14/m0 stores before m4, same as staged C.",
+  "by": "manual-009c1725abbc4fda",
+  "created_at": 1797011025.451408,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83468cecafecab67c8f02067adf2975d03e2b1427c2b2ae16e0b21c543204f64"
+ },
+ {
+  "function": "func_8004C7B8",
+  "text": "Further scheduling probes at score 60: reversed cosine stores 80; integer/double/cast positive-zero spellings 60; direct local pointers to the same writable global 60; reversed either final same-value store pair 80; KMC -mcpu=r4000 60, -mcpu=r4300/-mips1/-mips2 no verdict. Installed gcc-2.7.2-kmc source sched.c rank_for_schedule breaks equal-priority ties by original RTL order after dependency class; a safe source dependency that preserves possible aliasing/global read timing remains unidentified. No source submitted; inherited one-shot fences remain.",
+  "by": "manual-90f1ba98393f4d99",
+  "created_at": 1797012951.960847,
+  "score_before": 60,
+  "score_after": 60
  }
 ]
