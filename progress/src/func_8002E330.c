@@ -13,24 +13,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_8007DA44;
-extern void *D_80081AD0;
+extern void *D_80081AD0[];
 
 void func_8002E330(void *arg0) {
     s32 var_a1;
-    void **var_v1;
     void *var_a0;
 
     var_a0 = arg0;
     var_a1 = 0;
-    var_v1 = &D_80081AD0;
 for (;;)
 {
     if (var_a1 < D_8007DA44) {
-        if (M2C_FIELD(M2C_FIELD(*var_v1, void **, 0x44), s32 *, 0x114) == 0) {
+        if (M2C_FIELD(M2C_FIELD(D_80081AD0[var_a1], void **, 0x44), s32 *, 0x114) == 0) {
             M2C_FIELD(var_a0, s8 *, 0x34) = 0;
         }
         var_a0 += 0x18;
-        var_v1 += 1;
         var_a1 += 1;
         continue;
     }
