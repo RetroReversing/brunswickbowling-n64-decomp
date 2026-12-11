@@ -55,6 +55,7 @@ void func_800346A0(void *arg0) {
     s32 temp_a1;
     void *temp_v0;
     void *temp_v0_2;
+    s32 pad[16];
 
     func_800431F4(D_8008ED80);
     func_8003ED40(D_80083AF0);
@@ -75,7 +76,8 @@ void func_800346A0(void *arg0) {
     func_80022560(D_800890E8);
     D_80083B8C = 0;
     D_80083B90 = 0;
-loop_1:
+for (;;)
+{
     temp_a1 = func_8003FF0C(D_8008E9B0) & 0xFF;
     if ((temp_a1 != 0) && (D_8008CC9C == 0)) {
         func_80038EF0(D_8008CC80, temp_a1, D_80089864 == 0);
@@ -95,5 +97,7 @@ loop_1:
     }
     func_80042A1C(D_8008ED80);
     func_8003FCC8();
-    goto loop_1;
+    continue;
+break;
+}
 }

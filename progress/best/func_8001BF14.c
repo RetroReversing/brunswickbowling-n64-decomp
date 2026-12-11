@@ -26,25 +26,25 @@ void func_8001BF14(void *arg0) {
     void *sp38;
     void *temp_a0;
     void *temp_v0;
-    void *temp_v0_2;
+void *__repair_phase_temp_v0;
     void *temp_v0_3;
 
     temp_v0 = M2C_FIELD(arg0, void **, 0x14);
     M2C_FIELD(M2C_FIELD(temp_v0, void **, 0), void ***, 4) = (void **) M2C_FIELD(temp_v0, void ***, 4);
     *M2C_FIELD(temp_v0, void ***, 4) = M2C_FIELD(temp_v0, void **, 0);
     func_80025484(0, -1, -1, 0);
-    temp_v0_2 = M2C_FIELD(arg0, void **, 0x18);
+    __repair_phase_temp_v0 = M2C_FIELD(arg0, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x18) = NULL;
-    M2C_FIELD(arg0, void **, 0x14) = temp_v0_2;
-    if (temp_v0_2 != NULL) {
-        temp_v0_3 = M2C_FIELD(temp_v0_2, void **, 0x10);
-        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x4C)(temp_v0_2 + M2C_FIELD(temp_v0_3, s16 *, 0x48));
+    M2C_FIELD(arg0, void **, 0x14) = __repair_phase_temp_v0;
+    if (__repair_phase_temp_v0 != NULL) {
+        temp_v0_3 = M2C_FIELD(__repair_phase_temp_v0, void **, 0x10);
+        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x4C)(__repair_phase_temp_v0 + M2C_FIELD(temp_v0_3, s16 *, 0x48));
         temp_a0 = M2C_FIELD(arg0, void **, 0x14);
         sp38 = arg0 + 8;
         sp18 = temp_a0;
         sp30 = temp_a0;
         sp28 = temp_a0;
-        func_8001C210(temp_a0, &sp38);
+        { func_8001C210(temp_a0, &sp38); }
         sp20 = sp28;
         return;
     }

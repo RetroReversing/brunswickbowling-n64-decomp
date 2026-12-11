@@ -16,7 +16,7 @@ extern signed char D_8008DA2C;
 s32 func_80023DC0();
 s32 func_80029B08();
 void *func_8003FE3C();
-s32 func_8005978C();
+s32 sprintfToBuffer();
 extern char D_800786A4[];
 extern char D_800786A8[];
 extern char D_800786B8[];
@@ -33,32 +33,36 @@ extern char D_8008D8EC[];
 extern char D_8008D9EC[];
 extern char D_8008E9B0[];
 
+typedef struct { unsigned char head[0x40]; signed char field; } __repair_view40_s8;
 void func_8003C1EC(void) {
+    signed char *__base_D_8008DA2C;
     s32 *var_a0;
     s32 *var_a1;
     s32 var_s0;
     void *temp_s0;
+    s32 pad[8];
 
     temp_s0 = (func_80023DC0() * 0x5C) + D_8007F618;
-    func_8005978C(D_8008D9EC, D_800786A4, temp_s0);
+    sprintfToBuffer(D_8008D9EC, D_800786A4, temp_s0);
     if ((M2C_FIELD(temp_s0, u8 *, 0x18) ^ 2) == 0) {
-        func_8005978C(D_8008D9EC + 0x20, D_800786A8);
-        D_8008DA2C = 0;
-        func_8005978C(D_8008D9EC + 0x60, D_800786B8);
-        func_8005978C(D_8008D9EC + 0x80, D_800786CC);
-        func_8005978C(D_8008D9EC + 0xA0, D_800786DC);
+        sprintfToBuffer(D_8008D9EC + 0x20, D_800786A8);
+        __base_D_8008DA2C = &(((__repair_view40_s8 *)&D_8008D9EC)->field);
+        (*__base_D_8008DA2C) = 0;
+        sprintfToBuffer(D_8008D9EC + 0x60, D_800786B8);
         var_s0 = 7;
-        var_a0 = D_8008D9EC + 0xC0;
+        sprintfToBuffer(D_8008D9EC + 0x80, D_800786CC);
+        sprintfToBuffer(D_8008D9EC + 0xA0, D_800786DC);
         var_a1 = D_800786EC;
+        var_a0 = D_8008D9EC + 0xC0;
     } else {
         var_s0 = 6;
-        func_8005978C(D_8008D9EC + 0x20, D_800786F8, func_8003FE3C(D_8008E9B0, M2C_FIELD(temp_s0, u8 *, 0x2C)));
-        D_8008DA2C = 0;
-        func_8005978C(D_8008D9EC + 0x60, D_80078710);
-        func_8005978C(D_8008D9EC + 0x80, D_80078720);
+        sprintfToBuffer(D_8008D9EC + 0x20, D_800786F8, func_8003FE3C(D_8008E9B0, M2C_FIELD(temp_s0, u8 *, 0x2C)));
+        (*__base_D_8008DA2C) = 0;
+        sprintfToBuffer(D_8008D9EC + 0x60, D_80078710);
+        sprintfToBuffer(D_8008D9EC + 0x80, D_80078720);
         var_a0 = D_8008D9EC + 0xA0;
         var_a1 = D_80078730;
     }
-    func_8005978C(var_a0, var_a1);
+    sprintfToBuffer(var_a0, var_a1);
     func_80029B08(D_80083A70, D_8008D8EC, var_s0);
 }

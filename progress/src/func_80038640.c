@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005A970();
+s32 strcpy();
 extern char D_80078030[];
 extern s32 D_8007E4E0;
 extern s32 D_80081AD0[];
@@ -24,7 +24,7 @@ void func_80038640(s32 arg0, void *arg1, s32 *arg2, s32 *arg3) {
     if (arg0 < 7) {
         *arg2 = 1;
         temp = arg0 * 3;
-        do { func_8005A970(arg1, temp + D_80078030); } while (0);
+        do { strcpy(arg1, temp + D_80078030); } while (0);
         return;
     }
     *arg2 = 0;

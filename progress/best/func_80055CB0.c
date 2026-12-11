@@ -13,62 +13,64 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800549B0(M2C_UNK, s32);                /* extern */
-s32 func_800549E4(M2C_UNK);                         /* extern */
-M2C_UNK func_80054CF0(M2C_UNK, s32, s32);           /* extern */
-M2C_UNK func_80055184(M2C_UNK, s32, s32);           /* extern */
-M2C_UNK osRecvMesg(M2C_UNK *, void **, void **);    /* extern */
-M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
+s32 storeWord(s32, s32);                /* extern */
+s32 func_800549E4(s32);                         /* extern */
+s32 func_80054CF0(s32, s32);           /* extern */
+s32 copyToRamDma(s32, s32, s32);           /* extern */
+s32 osRecvMesg(s32 *, void **, void **);    /* extern */
+s32 osSendMesg(s32, s32, s32);              /* extern */
 extern s32 D_8006DE20;
-extern M2C_UNK D_80083AD0;
-extern M2C_UNK D_80084D80;
+extern s32 D_80083AD0;
+extern s32 D_80084D80;
 
 void func_80055CB0(void) {
-    s32 *__base_D_8006DE20;
     void *sp10;
     s32 temp_v0;
-    M2C_UNK *__base_D_80083AD0;
+    s32 *__base_D_80083AD0;
+    s32 *__base_D_80084D80;
+
+    __base_D_80084D80 = &D_80084D80;
 
     __base_D_80083AD0 = &D_80083AD0;
 
 loop_1:
     for (;;) {
-        osRecvMesg(&D_80084D80, &sp10, (void **)1);
-        if (M2C_FIELD(sp10, s32 *, 4) != 0) {
-            if (M2C_FIELD(sp10, s32 *, 8) == 1) {
-                if (M2C_FIELD(sp10, s32 *, 0xC) & 0x80000000) {
-                    __base_D_8006DE20 = &D_8006DE20;
-                    (*__base_D_8006DE20) = 0;
+        osRecvMesg(__base_D_80084D80, &sp10, (void **)1);
+        if ((*(s32 *)((s8 *)sp10 + 4)) != 0) {
+            if ((*(s32 *)((s8 *)sp10 + 8)) == 1) {
+                if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
+                    __base_D_80084D80 = &D_8006DE20;
+                    (*__base_D_80084D80) = 0;
                 }
-                func_80055184(0xB1FF0000, M2C_FIELD(sp10, s32 *, 0), M2C_FIELD(sp10, s32 *, 4));
-                if (M2C_FIELD(sp10, s32 *, 0xC) & 0x80000000) {
-                    (*__base_D_8006DE20) = 1;
+                copyToRamDma(0xB1FF0000, (*(s32 *)((s8 *)sp10 + 0)), (*(s32 *)((s8 *)sp10 + 4)));
+                if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
+                    (*__base_D_80084D80) = 1;
                 }
             }
         }
         osRecvMesg(__base_D_80083AD0, NULL, NULL);
-        func_800549B0(0xB1FFFFE4, M2C_FIELD(sp10, s32 *, 0x10));
-        func_800549B0(0xB1FFFFE8, M2C_FIELD(sp10, s32 *, 0x14));
-        func_800549B0(0xB1FFFFEC, M2C_FIELD(sp10, s32 *, 0x18));
-        func_800549B0(0xB1FFFFD8, 0x01010101);
-        func_800549B0(0xB1FFFFE0, (s32) M2C_FIELD(sp10, u16 *, 0xE));
+        storeWord(0xB1FFFFE4, (*(s32 *)((s8 *)sp10 + 0x10)));
+        storeWord(0xB1FFFFE8, (*(s32 *)((s8 *)sp10 + 0x14)));
+        storeWord(0xB1FFFFEC, (*(s32 *)((s8 *)sp10 + 0x18)));
+        storeWord(0xB1FFFFD8, 0x01010101);
+        storeWord(0xB1FFFFE0, (s32) (*(u16 *)((s8 *)sp10 + 0xE)));
         osRecvMesg(__base_D_80083AD0, NULL, (void **)1);
-        if ((M2C_FIELD(sp10, s32 *, 4) != 0) && (M2C_FIELD(sp10, s32 *, 8) == 0)) {
+        if (((*(s32 *)((s8 *)sp10 + 4)) != 0) && ((*(s32 *)((s8 *)sp10 + 8)) == 0)) {
             temp_v0 = func_800549E4(0xB1FFFFDC);
             if (temp_v0 != 0) {
-                if (M2C_FIELD(sp10, s32 *, 0xC) & 0x80000000) {
-                    (*__base_D_8006DE20) = 0;
+                if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
+                    (*__base_D_80084D80) = 0;
                 }
-                func_80054CF0(0xB1FF0000, M2C_FIELD(sp10, s32 *, 0), temp_v0);
-                if (M2C_FIELD(sp10, s32 *, 0xC) & 0x80000000) {
-                    (*__base_D_8006DE20) = 1;
+                func_80054CF0(0xB1FF0000, (*(s32 *)((s8 *)sp10 + 0)));
+                if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
+                    (*__base_D_80084D80) = 1;
                 }
             }
         }
-        if (M2C_FIELD(sp10, s32 *, 0x1C) == 0) {
+        if ((*(s32 *)((s8 *)sp10 + 0x1C)) == 0) {
             goto loop_1;
         }
-        osSendMesg(M2C_FIELD(sp10, s32 *, 0x1C), func_800549E4(0xB1FFFFDC), 1);
+        osSendMesg((*(s32 *)((s8 *)sp10 + 0x1C)), func_800549E4(0xB1FFFFDC), 1);
         continue;
         break;
     }

@@ -20,16 +20,14 @@ s32 func_8003732C();
 extern s32 D_8008ED30;
 extern char D_8008F0A8[];
 extern char D_8008F17C[];
-extern s32 D_8008F2C0;
+extern volatile s32 D_8008F2C0;
 extern s32 D_8009C77C;
 
-void func_80045200(s32 arg0, s32 arg1) {
+void func_80045200(s32 arg0, f32 unused_parameter, s32 arg1) {
     if (D_8008ED30 == 0) {
         D_8008F2C0 = arg1;
-        D_8008F0B4 = 0x41;
-        D_8008F0B5 = 0x4E;
-        D_8008F0B6 = 0x68;
         func_8003732C(D_8008F17C, 9);
+        do { D_8008F0B4 = 0x41; D_8008F0B5 = 0x4E; D_8008F0B6 = 0x68; } while (0);
         func_80037310(D_8008F17C);
         D_8009C77C = 1;
     }

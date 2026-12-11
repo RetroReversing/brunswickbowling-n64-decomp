@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058170(M2C_UNK);                     /* extern */
+M2C_UNK beginTextBuffer(M2C_UNK);                     /* extern */
 s32 func_80058AF0(M2C_UNK *, s32, s32 *);           /* extern */
 extern s32 D_800A58E0;
 extern s32 D_800A58E4;
@@ -30,6 +30,6 @@ s32 func_800597E4(s32 arg0, ...) {
     D_800A58E8 = sp10;
     __repair_ap = (char *) __builtin_next_arg(arg0);
     temp_s0 = func_80058AF0(sp10, arg0, __repair_ap);
-    func_80058170(0);
+    beginTextBuffer(0);
     return temp_s0;
 }

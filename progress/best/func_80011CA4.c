@@ -12,36 +12,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005A970(s32, s32);                    /* extern */
+s32 strcpy();                    /* extern */
 
 void func_80011CA4(void *arg0, void *arg1, s32 arg2) {
     s32 temp_a1;
-    s8 var_v1;
+    u8 var_v1;
     u8 temp_v0;
+    void *temp;
 
-    temp_a1 = arg1 + 0x14;
-    func_8005A970(temp_a1, temp_a1);
-    M2C_FIELD(arg0, u8 *, 0x18) = (u8) M2C_FIELD(arg1, u8 *, 0x1BC);
-    M2C_FIELD(arg0, u8 *, 0x2D) = (u8) M2C_FIELD(arg1, u8 *, 0x1BA);
-    M2C_FIELD(arg0, u8 *, 0x2E) = (u8) M2C_FIELD(arg1, u8 *, 0x1BB);
-    temp_v0 = M2C_FIELD(arg1, u8 *, 0x1B9);
+    temp = arg1 + 0x14;
+    (void)&temp_a1;
+    temp_a1 = temp;
+    strcpy(temp_a1);
+    (*(u8 *)((s8 *)arg0 + 0x18)) = (u8) (*(u8 *)((s8 *)arg1 + 0x1BC));
+    (*(u8 *)((s8 *)arg0 + 0x2D)) = (u8) (*(u8 *)((s8 *)arg1 + 0x1BA));
+    (*(u8 *)((s8 *)arg0 + 0x2E)) = (u8) (*(u8 *)((s8 *)arg1 + 0x1BB));
+    temp_v0 = (*(u8 *)((s8 *)arg1 + 0x1B9));
     var_v1 = temp_v0 - 1;
     if (temp_v0 == 0) {
-        var_v1 = M2C_FIELD(arg1, s32 *, 0x11C) + ((((M2C_FIELD(arg1, s32 *, 0x1AC) * 5) + M2C_FIELD(arg1, s32 *, 0x12C)) * 3) + 7);
+        var_v1 = ((((((*(s32 *)((s8 *)arg1 + 0x1AC)) * 5) + (*(s32 *)((s8 *)arg1 + 0x12C))) * 3) + 7)) + ((*(s32 *)((s8 *)arg1 + 0x11C)));
     }
-    M2C_FIELD(arg0, s8 *, 0x19) = var_v1;
-    M2C_FIELD(arg0, s8 *, 0x1A) = (s8) M2C_FIELD(arg1, s32 *, 0x13C);
-    M2C_FIELD(arg0, s8 *, 0x1B) = (s8) M2C_FIELD(arg1, s32 *, 0x14C);
-    M2C_FIELD(arg0, s8 *, 0x1C) = (s8) M2C_FIELD(arg1, s32 *, 0x15C);
-    M2C_FIELD(arg0, s8 *, 0x1D) = (s8) M2C_FIELD(arg1, s32 *, 0x16C);
-    M2C_FIELD(arg0, s8 *, 0x1E) = (s8) M2C_FIELD(arg1, s32 *, 0x17C);
-    M2C_FIELD(arg0, s8 *, 0x21) = (s8) M2C_FIELD(arg1, s32 *, 0x18C);
-    M2C_FIELD(arg0, s8 *, 0x22) = (s8) M2C_FIELD(arg1, s32 *, 0x19C);
-    M2C_FIELD(arg0, s32 *, 0x28) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x1AC);
-    M2C_FIELD(arg0, u8 *, 0x2C) = (u8) M2C_FIELD(arg1, u8 *, 0x1B8);
-    M2C_FIELD(arg0, s16 *, 0x54) = 0xCF;
-    M2C_FIELD(arg0, s16 *, 0x56) = 0xCF;
-    M2C_FIELD(arg0, s16 *, 0x58) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2F) = (u8) M2C_FIELD(arg1, u8 *, 0x1BD);
+    (*(s8 *)((s8 *)arg0 + 0x19)) = var_v1;
+    (*(s8 *)((s8 *)arg0 + 0x1A)) = (s8) (*(s32 *)((s8 *)arg1 + 0x13C));
+    (*(s8 *)((s8 *)arg0 + 0x1B)) = (s8) (*(s32 *)((s8 *)arg1 + 0x14C));
+    (*(s8 *)((s8 *)arg0 + 0x1C)) = (s8) (*(s32 *)((s8 *)arg1 + 0x15C));
+    (*(s8 *)((s8 *)arg0 + 0x1D)) = (s8) (*(s32 *)((s8 *)arg1 + 0x16C));
+    (*(s8 *)((s8 *)arg0 + 0x1E)) = (s8) (*(s32 *)((s8 *)arg1 + 0x17C));
+    (*(s8 *)((s8 *)arg0 + 0x21)) = (s8) (*(s32 *)((s8 *)arg1 + 0x18C));
+    do { do { (*(s8 *)((s8 *)arg0 + 0x22)) = (s8) (*(s32 *)((s8 *)arg1 + 0x19C)); } while (0); } while (0);
+    (*(s32 *)((s8 *)arg0 + 0x28)) = arg2;
+    do { do { (*(s32 *)((s8 *)arg0 + 0x24)) = (s32) (*(s32 *)((s8 *)arg1 + 0x1AC)); } while (0); } while (0);
+    do { do { (*(u8 *)((s8 *)arg0 + 0x2C)) = (u8) (*(u8 *)((s8 *)arg1 + 0x1B8)); } while (0); } while (0);
+    (*(s16 *)((s8 *)arg0 + 0x54)) = 0xCF;
+    (*(s16 *)((s8 *)arg0 + 0x56)) = 0xCF;
+    (*(s16 *)((s8 *)arg0 + 0x58)) = 0;
+    do { do { (*(u8 *)((s8 *)arg0 + 0x2F)) = (u8) (*(u8 *)((s8 *)arg1 + 0x1BD)); } while (0); } while (0);
 }

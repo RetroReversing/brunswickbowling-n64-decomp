@@ -32,8 +32,9 @@ extern char D_8008B428[];
 void func_8002B8C0(void *arg0) {
     s32 var_s4;
     s32 temp_s2;
-    s32 temp_s2_2;
+    
     s32 var_s2;
+    s32 temp;
 
     var_s2 = 0;
     var_s4 = 0x4E;
@@ -47,11 +48,12 @@ void func_8002B8C0(void *arg0) {
         M2C_FIELD(arg0, s32 **, 0x34) = D_80083110;
         M2C_FIELD(arg0, s32 **, 0x30) = D_800768D0;
     }
-    temp_s2 = var_s2 + 1;
+    temp = var_s2 + 1;
+    temp_s2 = temp;
     func_80013B4C((var_s2 << 6) + D_80081CE8, D_800768E8, D_8008B428, 5, NULL);
-    temp_s2_2 = temp_s2 + 1;
+    var_s2 = temp_s2 + 1;
     func_80013B4C((temp_s2 << 6) + D_80081CE8, D_800768F0, D_8008B428 - 0x20, -1, NULL);
-    func_80013B4C((temp_s2_2 << 6) + D_80081CE8, D_80076904, D_8008B428 - 0x10, -1, NULL);
-    func_80023E08(arg0, 0xA, var_s4, 0x14A, temp_s2_2 + 1);
+    func_80013B4C((var_s2 << 6) + D_80081CE8, D_80076904, D_8008B428 - 0x10, -1, NULL);
+    do { func_80023E08(arg0, 0xA, var_s4, 0x14A, var_s2 + 1); } while (0);
     func_8002FF2C(D_8008B428 - 0x84);
 }

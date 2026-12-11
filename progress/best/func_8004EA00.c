@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void func_8004EA00(void *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     s32 temp_v0;
-    s32 temp_v1;
+    u16 temp_v1;
 
     temp_v1 = ((arg4 & 1) | (((arg3 >> 2) & 0x3E) | (((s16) (arg1 << 8) & ~0x7FF) | ((arg2 * 8) & 0x7C0)))) & 0xFFFF;
     temp_v0 = (temp_v1 << 0x10) | temp_v1;

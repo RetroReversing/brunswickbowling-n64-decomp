@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 802 matching function(s), 814 best attempt(s)
-- **Completion:** 802 / 1,595 functions (50.3%). 125 set aside, excluded from completion.
+- **Progress:** 1135 matching function(s), 490 best attempt(s)
+- **Completion:** 1,135 / 1,592 functions (71.3%). 128 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -52,8 +52,10 @@ files; unresolved conflicts pause synchronization.
 <!-- decompdecomp:visuals:start -->
 ## Progress map
 
-![Decompilation completion and function map](decompdecomp-progress.svg)
+![Decompilation completion treemap](decompdecomp-progress.svg)
+
+![Decompilation completion and function map](decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
-The image and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
+The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
 <!-- decompdecomp:visuals:end -->

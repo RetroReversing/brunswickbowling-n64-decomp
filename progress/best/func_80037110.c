@@ -22,18 +22,18 @@ s32 func_80037110(void *arg0, s16 arg1) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_a0;
+    u16 temp;
 
-    temp_s0 = arg1 & 0xFFFF;
+    temp = arg1 & 0xFFFF;
+    temp_s0 = temp;
     M2C_FIELD(arg0, s16 *, 6) = 0;
     if (temp_s0 != 0) {
         temp_v1 = func_8003707C(arg0, 0x18) & 0xFFFF;
         switch (temp_v1) {                          /* irregular */
         case 0:
             var_a0 = temp_s0 * 4;
-            M2C_FIELD(arg0, s32 *, 0x3C) = func_8004CAD8(temp_s0 << 5);
-block_8:
-            M2C_FIELD(arg0, s32 *, 8) = func_8004CAD8(var_a0);
-            break;
+            do { do { M2C_FIELD(arg0, s32 *, 0x3C) = func_8004CAD8(temp_s0 << 5); } while (0); } while (0);
+goto block_8;
         case 1:
             temp_s2 = temp_s0 << 9;
             temp_v0 = func_8004CAD8(temp_s2);
@@ -42,7 +42,9 @@ block_8:
                 func_800580A0(temp_v0, 0, temp_s2);
             }
             var_a0 = temp_s0 * 4;
-            goto block_8;
+            block_8:
+            M2C_FIELD(arg0, s32 *, 8) = func_8004CAD8(var_a0);
+            break;
         }
     } else {
         M2C_FIELD(arg0, s32 *, 0x3C) = 0;

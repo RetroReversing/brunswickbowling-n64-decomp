@@ -12,44 +12,49 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C210();
-s32 func_80039BC4();
-extern s32 D_8008BA98;
-extern char D_8008CEB0[];
+void func_8001C210(s32 *arg0, s32 **arg1);
+s32 func_80039BC4(s32 *table, u8 *text);
+extern s32 *D_8008BA98;
+extern s32 D_8008CEB0[];
 
 void func_80021DD0(void *arg0, s32 arg1) {
-    void *sp18;
-    void *sp20;
-    void *sp28;
-    void *sp30;
-    s32 sp38;
-    s32 temp_a1;
+    struct {
+        void *sp10; s32 pad14;
+        void *sp18; s32 pad1C;
+        void *sp20; s32 pad24;
+        void *sp28; s32 pad2C;
+        void *sp30; s32 pad34;
+        s32 *sp38;
+    } locals;
+    s32 *table = D_8008CEB0;
+    u8 *temp_a1;
     s32 temp_v0;
     s32 var_v1;
 
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    (*(s32 *)((s8 *)arg0 + 0x14)) = arg1;
+    (*(s32 *)((s8 *)arg0 + 0x3C)) = 0;
+    (*(s32 *)((s8 *)arg0 + 0x44)) = 0;
+    (*(s32 *)((s8 *)arg0 + 0x4C)) = -1;
+    (*(s32 *)((s8 *)arg0 + 0x40)) = 0;
 loop_1:
-    temp_a1 = *(s32 *)((M2C_FIELD(arg0, s32 *, 0x40) * 4) + M2C_FIELD(arg0, s32 *, 0x14));
+    temp_a1 = (u8 *)*(s32 *)(((*(s32 *)(((s8 *)arg0) + 0x40)) * 4) + (*(s32 *)((s8 *)arg0 + 0x14)));
     if (temp_a1 != 0) {
-        temp_v0 = func_80039BC4(D_8008CEB0, temp_a1);
-        var_v1 = M2C_FIELD(arg0, s32 *, 0x44);
+        temp_v0 = func_80039BC4(table, temp_a1);
+        var_v1 = (*(s32 *)((s8 *)arg0 + 0x44));
         if (var_v1 < temp_v0) {
             var_v1 = temp_v0;
         }
-        M2C_FIELD(arg0, s32 *, 0x44) = var_v1;
-        M2C_FIELD(arg0, s32 *, 0x40) += 1;
+        (*(s32 *)((s8 *)arg0 + 0x44)) = var_v1;
+        (*(s32 *)((s8 *)arg0 + 0x40)) += 1;
         goto loop_1;
     }
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) ((M2C_FIELD(arg0, s32 *, 0x44) + 0x53) & ~3);
-    M2C_FIELD(arg0, s32 *, 0x48) = (s32) (((M2C_FIELD(arg0, s32 *, 0x40) - 1) * 0xF) + 0x36);
-    sp18 = arg0;
-    sp30 = arg0;
-    sp28 = arg0;
-    sp38 = D_8008BA98;
-    func_8001C210(arg0, &sp38);
-    sp20 = sp28;
+    (*(s32 *)((s8 *)arg0 + 0x44)) = (s32) (((*(s32 *)((s8 *)arg0 + 0x44)) + 0x53) & ~3);
+    (*(s32 *)((s8 *)arg0 + 0x48)) = (s32) ((((*(s32 *)((s8 *)arg0 + 0x40)) - 1) * 0xF) + 0x36);
+    locals.sp18 = arg0;
+    locals.sp30 = arg0;
+    locals.sp28 = arg0;
+    locals.sp38 = D_8008BA98;
+    func_8001C210((s32 *)arg0, &locals.sp38);
+    locals.sp20 = locals.sp28;
+    locals.sp10 = locals.sp18;
 }

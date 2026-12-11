@@ -37,5 +37,5 @@ void func_80046428(void *arg0) {
     temp_v0 = M2C_FIELD(temp_a1, void **, 4);
     M2C_FIELD(D_80089238, s32 *, -0x88) = M2C_FIELD(temp_v0, s32 (**)(void *, void *, s32), 0xC)(M2C_FIELD(temp_v0, s16 *, 8) + temp_a1, temp_a1, 0);
     func_8003E8E8(D_80083AF0);
-    func_8003EBF0(D_80083AF0);
+    func_8003EBF0(D_80083AF0, M2C_FIELD(temp_a1, s32 *, 0x8C));
 }

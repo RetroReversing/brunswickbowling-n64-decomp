@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -11,10 +10,12 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80037D58(s32,  s32 *); /* extern */
+s32 func_80037D58();
 extern s32 D_8008C9A8;
 
 void func_80037DA0(s32 arg0, s32 arg1, s32 arg2) {
-    func_80037D58(arg0 + 2,  &D_8008C9A8);
+    { long long phantom_wide = arg0; }
+    func_80037D58(arg0, arg0 + 2, &D_8008C9A8, arg1);
 }

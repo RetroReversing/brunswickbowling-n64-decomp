@@ -12,20 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005978C();    /* extern */
+M2C_UNK sprintfToBuffer();    /* extern */
 extern M2C_UNK D_80076A24;
 extern M2C_UNK D_80076A2C;
 
 void func_8002D4C0(s32 arg0, s16 arg1) {
-    s16 var_a2;
+    M2C_UNK *__base_D_80076A2C;
 
     if (arg1 == 0) {
-        func_8005978C(arg0 + 0xD6, &D_80076A24, arg1);
+        sprintfToBuffer(arg0 + 0xD6, &D_80076A24);
         return;
     }
-    var_a2 = 0x20;
-    if (arg1 > 0) {
-        var_a2 = 0x2B;
+    if (arg1 <= 0) {
+        __base_D_80076A2C = &D_80076A2C;
+        sprintfToBuffer(arg0 + 0xD6, __base_D_80076A2C, 0x20, arg1);
+    } else {
+        sprintfToBuffer(arg0 + 0xD6, __base_D_80076A2C, 0x2B, arg1);
     }
-    func_8005978C(arg0 + 0xD6, &D_80076A2C, var_a2, arg1);
 }

@@ -15,17 +15,20 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8001FCF0(s32, s16, s16, M2C_UNK);      /* extern */
 
 void func_8001FBDC(s32 arg0, s16 arg1, s16 arg2) {
+    s32 __p_tail = arg1;
     s16 temp_v0;
     void *temp_v1;
     s32 temp;
+    s32 temp2;
 
-    temp = arg0 + (arg1 * 2);
+    temp2 = arg0 + (arg1 * 2);
+    temp = temp2;
     do { temp_v1 = temp; } while (0);
-    if (arg2 >= M2C_FIELD(temp_v1, s16 *, 0x14)) {
+    do { if (arg2 >= M2C_FIELD(temp_v1, s16 *, 0x14)) {
         do {
-            do { func_8001FCF0(arg0, arg1, M2C_FIELD(temp_v1, s16 *, 0x14), 1); } while (0);
+            func_8001FCF0(arg0, __p_tail, M2C_FIELD(temp_v1, s16 *, 0x14), 1);
             temp_v0 = (u16) M2C_FIELD(temp_v1, s16 *, 0x14) + 1;
             M2C_FIELD(temp_v1, s16 *, 0x14) = temp_v0;
         } while (arg2 >= temp_v0);
-    }
+    } } while (0);
 }

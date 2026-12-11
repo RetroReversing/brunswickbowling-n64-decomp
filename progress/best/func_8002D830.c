@@ -39,6 +39,7 @@ s32 func_8002D830(void *arg0) {
             temp_s0 = func_80057660(var_s2);
             do { var_a0 = var_s2; } while (0);
             if (temp_s0 >= func_80057660(temp_s1)) {
+                { long long phantom_wide = temp_s0; }
                 do { do { var_a0 = -temp_s1; } while (0); } while (0);
             }
             M2C_FIELD(arg0, s16 *, 0x24) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x24) + var_a0);

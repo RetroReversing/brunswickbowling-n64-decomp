@@ -29,31 +29,39 @@ extern char D_8008BA90[];
 extern char D_8008C8F4[];
 extern char D_8008ED80[];
 
-s32 func_80022624(void *arg0, s32 arg1, s32 arg2) {
+s32 func_80022624(void *arg0_in, s32 arg1, s32 arg2) {
+  void * arg0;
     s32 *sp18;
     s32 *sp20;
     s32 *sp28;
     s32 *sp30;
     void *sp38;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
-    if ((D_800890E4 == 0) && (arg2 == 0x209)) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-        *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        sp18 = D_80082F78;
-        sp30 = D_80082F78;
-        sp28 = D_80082F78;
-        sp38 = D_8008BA90 + 8;
-        func_8001C210(D_80082F78, &sp38, arg0);
-        sp20 = sp28;
-        func_8001BDE4(D_80082F78, D_800833B0, sp18);
-        D_8008C906 = 0x14;
-        func_800375C0(D_8008C8F4, 0);
-        func_800149E4(D_800825D8);
-        D_80083B8C = 1;
-        D_80083B90 = 1;
-        func_8004217C(D_8008ED80, 5);
-        return 0;
+    if (D_800890E4 != 0) {
+        return 1;
     }
+    if (arg2 != 0x209) {
+        return 1;
+    }
+    sp38 = M2C_FIELD(arg0, void **, 0);
+    M2C_FIELD(sp38, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    sp18 = D_80082F78;
+    sp30 = D_80082F78;
+    sp28 = D_80082F78;
+    sp38 = D_8008BA90 + 8;
+    func_8001C210(D_80082F78, &sp38, arg0);
+    sp20 = sp28;
+    func_8001BDE4(D_80082F78, D_800833B0, sp18);
+    D_8008C906 = 0x14;
+    func_800375C0(D_8008C8F4, 0);
+    func_800149E4(D_800825D8);
+    D_80083B8C = 1;
+    D_80083B90 = 1;
+    func_8004217C(D_8008ED80, 5);
+    return 0;
     return 1;
 }

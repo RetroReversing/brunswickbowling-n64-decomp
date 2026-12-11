@@ -30,26 +30,27 @@ void func_80032B14(void *arg0, u16 arg1) {
     s32 *var_s1;
     char *var_s5;
     s32 temp_s0;
-    s32 temp_v0;
+    
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_a1;
     s32 var_s2;
     s32 var_s3;
-    u16 var_s4;
+    int var_s4;
     void *temp_s0_2;
+    int temp;
 
     sp10 = arg1;
     temp_v1 = arg1 & 0xFFFF;
     if (temp_v1 != 0) {
         var_s2 = 0;
         if (temp_v1 < D_8007B210) {
+            var_s3 = 0;
             temp_v1_2 = temp_v1 * 2;
             sp14 = temp_v1_2 + D_8007B214;
             var_s5 = &D_8007C42C;
             var_s4 = *(temp_v1_2 + D_8007BB04);
-            var_s3 = 0;
-            M2C_FIELD(arg0, u16 *, 0x2FC) = (u16) M2C_FIELD(arg0, u16 *, 0x2FA);
+            do { do { M2C_FIELD(arg0, u16 *, 0x2FC) = (u16) M2C_FIELD(arg0, u16 *, 0x2FA); } while (0); } while (0);
 loop_3:
             if (var_s2 < 0xB) {
                 if (var_s2 < 0xA) {
@@ -59,22 +60,23 @@ loop_3:
                     var_a0 = D_80092484;
                     var_s1 = D_80092550;
                 }
-                if ((1 << (0xE - var_s2)) & *sp14) {
-                    temp_v0 = var_s4 << 0x10;
+                temp = (1 << (0xE - var_s2)) & *sp14;
+                if (temp) {
+                    temp = var_s4 << 0x10;
                     var_s4 += 1;
-                    temp_s0 = (temp_v0 >> 0x10) * 0x48;
-                    func_800475E8(var_a0, D_8007C3F4 + temp_s0, 0, sp14);
+                    temp_s0 = (temp >> 0x10) * 0x48;
+                    func_800475E8(var_a0, D_8007C3F4 + temp_s0, 0);
                     var_a1 = D_8007C3F4 + temp_s0;
                     goto block_12;
                 }
                 if (var_s2 != 0xA) {
-                    temp_s0_2 = arg0 + var_s2;
+                    do { temp_s0_2 = arg0 + var_s2;
                     if (temp_v1 < *(s32 *)var_s5) {
                         func_800475E8(var_a0, D_8007C3F4 + (M2C_FIELD(temp_s0_2, u8 *, 0x310) * 0x48), 0, sp14);
                         var_a1 = D_8007C3F4 + (M2C_FIELD(temp_s0_2, u8 *, 0x310) * 0x48);
 block_12:
                         func_800475E8(var_s1, var_a1, 1);
-                    }
+                    } } while (0);
                 }
                 var_s5 += 4;
                 var_s3 += 0xCC;

@@ -17,7 +17,7 @@ M2C_UNK func_80047328(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_8004740C(M2C_UNK *, f32);              /* extern */
 M2C_UNK func_800474A4(M2C_UNK *, f32);              /* extern */
 M2C_UNK func_80047588(M2C_UNK *, s32 *);            /* extern */
-M2C_UNK func_80047948(M2C_UNK *, M2C_UNK, M2C_UNK, f32); /* extern */
+M2C_UNK func_80047948(M2C_UNK *, f32, f32, f32); /* extern */
 s32 *func_80050988(M2C_UNK *, M2C_UNK *);           /* extern */
 extern M2C_UNK D_80078FE0;
 extern M2C_UNK D_80078FE8;
@@ -106,7 +106,9 @@ void func_8003ED40(void *arg0) {
         temp_fs0 = D_800790B4;
         func_80047128(&D_8008FF10, &D_80079048, 1, 0, 1);
         func_8004740C(&D_8008FF10, temp_fs0);
-        func_80047128(&D_8008F580, &D_80079050, 1, 0, 1);
+        loop_goto_1:
+        {
+ func_80047128(&D_8008F580, &D_80079050, 1, 0, 1);
         func_8004740C(&D_8008F580, temp_fs3);
         func_80047128(&D_8008F64C, &D_80079058, 1, 0, 1);
         func_80047128(&D_8008F97C, &D_80079064, 1, 0, 1);
@@ -119,16 +121,28 @@ void func_8003ED40(void *arg0) {
         func_80047128(&D_8008FB14, &D_80079088, 1, 0, 1);
         func_80047128(&D_80090240, &D_80079094, 1, 0, 1);
         func_8004740C(&D_80090240, temp_fs3);
+        }
+        if (0)
+        {
+            goto loop_goto_1;
+        }
         func_80047128(&D_8008FBE0, &D_8007909C, 1, 0, 0);
         temp_fs2 = D_800790B8;
         temp_fs1 = D_800790BC;
-        func_80047948(&D_8008FBE0, 0, 0, temp_fs2);
-        func_800474A4(&D_8008FBE0, temp_fs1);
+        func_80047948(&D_8008FBE0, 0.0f, 0.0f, temp_fs2);
+        loop_goto_2:
+        {
+ func_800474A4(&D_8008FBE0, temp_fs1);
+        }
+        if (0)
+        {
+            goto loop_goto_2;
+        }
         func_80047328(&D_800903D8, &D_8008FBE0, 1);
-        func_80047948(&D_800903D8, 0x41980000, 0xC1A00000, 108.0f);
+        func_80047948(&D_800903D8, 19.0f, -20.0f, 108.0f);
         func_800474A4(&D_800903D8, temp_fs1);
         func_80047128(&D_8009030C, &D_800790A8, 1, 0, 1);
-        func_80047948(&D_8009030C, 0, 0, temp_fs2);
+        func_80047948(&D_8009030C, 0.0f, 0.0f, temp_fs2);
         func_8004740C(&D_8009030C, temp_fs3);
     }
 }

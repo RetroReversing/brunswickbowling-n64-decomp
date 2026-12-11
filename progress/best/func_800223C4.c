@@ -18,19 +18,21 @@ void func_800223C4(void *arg0) {
     s32 temp_v0_2;
     void *temp_a0;
     void *temp_v0;
-    void *temp_v0_3;
+    void *temp;
 
     temp_v0 = M2C_FIELD(arg0, void **, 0x10);
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x2C)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x28));
-    sp10 = arg0 + 8;
+    arg0 += 8;
+    temp = arg0;
 loop_1:
+    sp10 = arg0;
     temp_v0_2 = M2C_FIELD(arg0, s32 *, 8);
     sp18 = temp_v0_2;
     if (sp10 != temp_v0_2) {
-        temp_a0 = M2C_FIELD(sp10, void **, 4);
-        sp10 = temp_a0;
-        temp_v0_3 = M2C_FIELD(temp_a0, void **, 0x10);
-        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x3C)(temp_a0 + M2C_FIELD(temp_v0_3, s16 *, 0x38));
+        { temp_a0 = M2C_FIELD(sp10, void **, 4); }
+        do { do { sp10 = temp_a0; } while (0); } while (0);
+        temp_v0 = M2C_FIELD(temp_a0, void **, 0x10);
+        do { M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x3C)(temp_a0 + M2C_FIELD(temp_v0, s16 *, 0x38)); } while (0);
         goto loop_1;
     }
 }

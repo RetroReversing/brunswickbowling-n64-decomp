@@ -20,6 +20,7 @@ extern void *D_80082780;
 extern u8 D_80089860;
 
 s32 func_80022F78(void *arg0, s32 arg1, s32 arg2) {
+    int *__base_D_800891B0;
     void *sp10;
     void *sp18;
     void *sp20;
@@ -33,10 +34,11 @@ s32 func_80022F78(void *arg0, s32 arg1, s32 arg2) {
 
     if ((arg1 & 0xFF) == D_80089860) {
         switch (arg2) {
+        __base_D_800891B0 = &D_800891B0;
         case 0x20B:
-            M2C_FIELD(*(s32 *)(void * *)(D_800891B0 + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)(D_800891B0 + 4), s16 *, 8) + &D_800891B0, D_800891B0, &D_800891B0);
+            M2C_FIELD(*(s32 *)(void * *)((*__base_D_800891B0) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*__base_D_800891B0) + 4), s16 *, 8) + __base_D_800891B0, (*__base_D_800891B0), __base_D_800891B0);
 block_5:
-            func_80022B18(&D_800891B0);
+            func_80022B18(__base_D_800891B0);
             func_80022EF0(arg0, 1);
             break;
         case 0x209:

@@ -21,6 +21,6 @@ extern s16 D_8008F098;
 void func_800231E0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s16 *, 0x14) = arg1;
     D_8008F098 = arg1;
-    func_8002E428(D_8008ABE0, arg1);
+    func_8002E428(D_8008ABE0, arg1, D_8008F098);
     func_80016604(D_800827A4);
 }

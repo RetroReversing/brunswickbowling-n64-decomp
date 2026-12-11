@@ -21,9 +21,9 @@ extern s32 D_8008E9E0;
 s32 func_80023B50(void *arg0) {
     void *sp10;
     void *sp18;
-    s16 var_a0;
     s32 temp_s0;
-    s32 temp_s1;
+s32 __repair_result_temp_s0;
+    
     s32 temp_v1;
     s32 var_a1;
     s32 var_s4;
@@ -33,11 +33,11 @@ s32 func_80023B50(void *arg0) {
     void *temp_v0;
 
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x24);
+        temp_s0 = M2C_FIELD(arg0, s32 *, 0x24);
         D_80089820 = 0;
-        if (temp_v1 != 0) {
-            var_v1 = D_8008E9E0 - temp_v1;
-            if (var_v1 >= 0xFB) {
+        if (temp_s0 != 0) {
+            temp_v1 = D_8008E9E0 - temp_v1;
+            if (temp_v1 >= 0xFB) {
                 var_v1 = 0xFA;
             }
             var_s4 = (s32) (var_v1 * 5) >> 3;
@@ -45,21 +45,21 @@ s32 func_80023B50(void *arg0) {
                 var_s4 = -var_s4;
             }
             var_a1 = 1;
-            temp_s5 = arg0 + 8;
             sp10 = M2C_FIELD(arg0, void **, 8);
 loop_7:
+            temp_s5 = arg0 + 8;
             sp18 = temp_s5;
             if (sp10 != temp_s5) {
-                var_a0 = 0x1A;
+                var_v1 = 0x1A;
                 if (sp10 != M2C_FIELD(arg0, s32 *, 0x28)) {
-                    var_a0 = M2C_FIELD(arg0, s16 *, 0x20);
+                    var_v1 = M2C_FIELD(arg0, s16 *, 0x20);
                 }
-                temp_s1 = M2C_FIELD(sp10, s16 *, 0x18) - var_a0;
-                if (temp_s1 != 0) {
-                    temp_s0 = func_80057660(var_s4, var_a1);
+                do { var_v1 = M2C_FIELD(sp10, s16 *, 0x18) - var_v1; } while (0);
+                if (var_v1 != 0) {
+                    __repair_result_temp_s0 = func_80057660(var_s4, var_a1);
                     var_v1_2 = var_s4;
-                    if (temp_s0 >= func_80057660(temp_s1)) {
-                        var_v1_2 = -temp_s1;
+                    if (__repair_result_temp_s0 >= func_80057660(var_v1)) {
+                        var_v1_2 = -var_v1;
                     }
                     var_a1 = 0;
                     M2C_FIELD(sp10, s16 *, 0x18) = (s16) ((u16) M2C_FIELD(sp10, s16 *, 0x18) + var_v1_2);

@@ -4,10 +4,10 @@ extern int D_8008CEF4;
 s32 func_80039738();
 s32 func_80039BC4();
 s32 func_80045050();
-extern s32 D_800890E0;
+extern const s32 D_800890E0;
 extern u8 D_800890E4;
 extern char D_8008CEEC[];
-extern s32 D_8008E9E0;
+extern u32 D_8008E9E0;
 extern char D_8008ED80[];
 
 void func_800227C8(void) {

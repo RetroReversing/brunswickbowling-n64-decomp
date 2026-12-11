@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
@@ -27,8 +27,15 @@ void func_8000FA40(void *arg0, void *arg1, void *arg2) {
     temp_fv0_3 = M2C_FIELD(arg0, f64 *, 0x10) + M2C_FIELD(arg1, f64 *, 0x10);
     M2C_FIELD(arg2, f64 *, 0x10) = temp_fv0_3;
     M2C_FIELD(arg2, f64 *, 0) = (f64) (temp_fv0 * D_80073338);
-    M2C_FIELD(arg2, f64 *, 8) = (f64) (temp_fv0_2 * D_80073338);
-    M2C_FIELD(arg2, f64 *, 0x10) = (f64) (temp_fv0_3 * D_80073338);
+    loop_goto_1:
+    {
+ M2C_FIELD(arg2, f64 *, 8) = (f64) (temp_fv0_2 * D_80073338);
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
+    do { do { M2C_FIELD(arg2, f64 *, 0x10) = (f64) (temp_fv0_3 * D_80073338); } while (0); } while (0);
     M2C_FIELD(arg2, f64 *, 0x18) = (f64) (M2C_FIELD(arg0, f64 *, 0x18) + M2C_FIELD(arg1, f64 *, 0x18));
     M2C_FIELD(arg2, f64 *, 0x20) = (f64) (M2C_FIELD(arg0, f64 *, 0x20) + M2C_FIELD(arg1, f64 *, 0x20));
     M2C_FIELD(arg2, f64 *, 0x28) = (f64) (M2C_FIELD(arg0, f64 *, 0x28) + M2C_FIELD(arg1, f64 *, 0x28));

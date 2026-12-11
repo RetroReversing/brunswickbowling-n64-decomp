@@ -23,54 +23,77 @@ extern char D_80089A04[];
 extern char D_80089A08[];
 
 s32 func_8002A430(void *arg0, s32 arg1, s32 arg2) {
-    s32 *var_v0;
-    s32 var_a1;
-    s32 var_v1;
-    u8 temp_a0;
-    u8 temp_a0_2;
-
-    switch (arg2) {
+  s32 *var_v0;
+  s32 cmpFlag_entry;
+  s32 var_a1;
+  s32 var_v1;
+  u8 temp_a0;
+  u8 temp_a0_2;
+  void *join_arg;
+  switch (arg2)
+  {
     case 0x20D:
-        if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
-            var_v0 = D_800899F8;
-block_6:
-            func_80029B70(arg0, *(M2C_FIELD(arg0, s32 *, 0x40) + var_v0), 1);
-            func_80029C2C(arg0);
-        }
-        break;
-    case 0x20E:
-        if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
-            var_v0 = D_800899EC;
-            goto block_6;
-        }
-        break;
-    case 0x20F:
-        temp_a0 = *(M2C_FIELD(arg0, s32 *, 0x40) + D_80089A08);
-        var_v1 = temp_a0 + 1;
-        var_a1 = var_v1;
-        if (var_v1 < 0) {
-            var_a1 = temp_a0 + 4;
-        }
-block_11:
-        func_80029B70(arg0, *((var_v1 - (var_a1 & 0x1FC)) + D_80089A04), 1);
-        break;
-    case 0x210:
-        temp_a0_2 = *(M2C_FIELD(arg0, s32 *, 0x40) + D_80089A08);
-        var_v1 = temp_a0_2 + 3;
-        var_a1 = var_v1;
-        if (var_v1 < 0) {
-            var_a1 = temp_a0_2 + 6;
-        }
-        goto block_11;
-    case 0x216:
-        func_80029EE8(arg0);
-        break;
-    case 0x20A:
-        func_80029D3C(arg0, M2C_FIELD(arg0, s32 *, 0x40), 1);
-        break;
-    case 0x20B:
-        func_80029F84(arg0);
-        break;
+    var_a1 = *(s32 *)((s8 *)arg0 + 0x40);
+    if (var_a1 != 0)
+    {
+      join_arg = arg0;
+      var_v0 = D_800899F8;
+      goto block_6;
     }
-    return 0;
+    break;
+    case 0x20E:
+    if ((*(s32 *)((s8 *)arg0 + 0x40)) != 0)
+    {
+      join_arg = arg0;
+      var_v0 = D_800899EC;
+      goto block_6;
+    }
+    break;
+    block_6:
+    func_80029B70(join_arg, *((*(s32 *)((s8 *)arg0 + 0x40)) + (s8 *)var_v0), 1);
+    func_80029C2C(arg0);
+    break;
+    case 0x20F:
+    temp_a0 = *((*(s32 *)((s8 *)arg0 + 0x40)) + D_80089A08);
+    cmpFlag_entry = temp_a0;
+    cmpFlag_entry += 1;
+    var_a1 = cmpFlag_entry;
+    if (cmpFlag_entry < 0)
+    {
+      var_a1 = temp_a0;
+      var_a1 += 4;
+    }
+    block_11:
+    func_80029B70(arg0, *((cmpFlag_entry - (var_a1 & 0x1FC)) + D_80089A04), 1);
+    break;
+    case 0x210:
+    temp_a0_2 = *((*(s32 *)((s8 *)arg0 + 0x40)) + D_80089A08);
+    do
+    {
+      var_v1 = temp_a0_2;
+      var_v1 += 3;
+      var_a1 = var_v1;
+    }
+    while (0);
+    if (!(var_v1 >= 0))
+    {
+      var_a1 = temp_a0_2;
+      var_a1 += 6;
+    }
+    {
+      func_80029B70(arg0, *((var_v1 - (var_a1 & 0x1FC)) + D_80089A04), 1);
+      break;
+    }
+    case 0x216:
+    func_80029EE8(arg0);
+    break;
+    case 0x20A:
+    func_80029D3C(arg0, (*(s32 *)((s8 *)arg0 + 0x40)), 1);
+    break;
+    case 0x20B:
+    func_80029F84(arg0);
+    break;
+  }
+  return 0;
 }
+

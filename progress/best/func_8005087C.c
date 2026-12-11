@@ -21,53 +21,61 @@ extern s32 *D_8009DA74;
 extern char D_B0287D00[];
 
 s32 *func_8005087C(u8 *arg0) {
-    s32 sp10;
+    char sp10[0x8];
     char *var_s0;
     char *var_s1;
     u32 var_a0;
-    u32 var_a0_2;
+    
     u8 *var_v0;
     u8 temp_v1;
+    u8 temp;
+    char *__base_D_B0287D00;
 
-    func_800580A0(&sp10, 0, 8);
-    var_a0 = 0;
+    __base_D_B0287D00 = D_B0287D00;
+
+    func_800580A0(sp10, 0, 8);
     var_v0 = arg0;
+    /*__repair_loop_weight*/do { var_a0 = 0; } while (0);
 loop_1:
-    temp_v1 = *var_v0;
+    temp = *var_v0;
+    temp_v1 = temp;
+    { s8 *__loop_base = (s8 *)sp10 + 0;
     if (temp_v1 != 0) {
-        *(&sp10 + var_a0) = temp_v1;
-        var_a0 += 1;
+        *(sp10 + var_a0) = temp_v1;
+        do { var_a0 += 1; } while (0);
         var_v0 = arg0 + var_a0;
         if (var_a0 < 8U) {
             goto loop_1;
         }
     }
-    var_a0_2 = 0;
+    do { var_a0 = 0; } while (0);
     var_s1 = D_8009DA70;
     if (D_8009DA60 != 0) {
         var_s0 = var_s1 + 0x18;
 loop_5:
-        if (M2C_FIELD(&sp10, s32 *, 0) != *(s32 *)var_s1) {
-            var_a0_2 += 1;
+        if ((*(s32 *)(__loop_base)) != *(s32 *)var_s1) {
+            do { var_a0 += 1; } while (0);
             goto block_14;
         }
-        if (M2C_FIELD(&sp10, s32 *, 4) != M2C_FIELD(var_s0, s32 *, -0x14)) {
-            var_a0_2 += 1;
-block_14:
-            var_s0 += 0x28;
-            var_s1 += 0x28;
-            if (var_a0_2 >= (u32) D_8009DA60) {
-                goto block_15;
-            }
-            goto loop_5;
-        }
+        if ((*(s32 *)((s8 *)sp10 + 4)) == (*(s32 *)((s8 *)var_s0 + (-0x14)))) {
         D_8009DA74 = var_s1;
-        if (M2C_FIELD(var_s0, s32 *, 8) & 7) {
-            func_800504D8(M2C_FIELD(var_s0, s32 *, -4) + D_B0287D00, &D_8009DA68, 4, &D_8009DA74);
-            M2C_FIELD(var_s0, s32 *, 0) = D_8009DA68;
+        if ((*(s32 *)((s8 *)var_s0 + 8)) & 7) {
+            do { func_800504D8((*(s32 *)((s8 *)var_s0 + (-4))) + __base_D_B0287D00, &D_8009DA68, 4); } while (0);
+            do { do { do { (*(s32 *)((s8 *)var_s0 + 0)) = D_8009DA68; } while (0); } while (0); } while (0);
         }
         return var_s1;
     }
+        else {
+            do { var_a0 += 1; } while (0);
+block_14:
+            var_s0 += 0x28;
+            do { do { var_s1 += 0x28; } while (0); } while (0);
+            if (var_a0 >= (u32) D_8009DA60) {
+                goto block_15;
+            }
+            goto loop_5;
+        }}
 block_15:
     return NULL;
 }
+ }

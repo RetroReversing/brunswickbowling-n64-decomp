@@ -1,3 +1,4 @@
+/* Partial candidate from function #1447403982293 in project #337; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,11 +29,11 @@ f64 func_8005A4B8(f64 arg0) {
     s32 var_v0;
     s32 var_v1;
 
-    var_fv0 = D_8007A158;
+    do { var_fv0 = (-0.5);
     if (arg0 >= 0.0) {
         var_fv0 = D_8007A160;
     }
-    temp_fa0 = arg0 - ((f64) (s32) ((arg0 / D_8007A150) + var_fv0) * D_8007A168);
+    temp_fa0 = arg0 - ((f64) (s32) (var_fv0 + (arg0 / D_8007A150)) * D_8007A168);
     var_v0 = 1;
     if (!(temp_fa0 < D_8007A170)) {
         var_v0 = 0;
@@ -45,5 +46,5 @@ f64 func_8005A4B8(f64 arg0) {
         return temp_fa0;
     }
     cordicSinCos(temp_fa0, &sp10, &sp18);
-    return sp10 / sp18;
+    return sp10 / sp18; } while (0);
 }

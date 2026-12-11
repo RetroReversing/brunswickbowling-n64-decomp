@@ -19,28 +19,36 @@ extern s32 D_8009C5D0;
 extern u8 D_8009D5C4;
 
 void func_8004152C(s32 arg0, s32 arg1) {
+    s32 once_0;
+    char *__base_D_8008EB34;
     s32 *var_s1;
-    s32 temp_v0;
+    
     s32 temp_v1;
     s32 var_a2;
     s32 var_v0;
+s32 __repair_phase_var_v0;
+    s32 pad[32];
 
     var_a2 = arg1;
-    if (arg0 != 2) {
+    temp_v1 = 2;
+    if (arg0 != temp_v1) {
         if (arg0 < 3) {
             if (arg0 != 1) {
-                var_s1 = D_8008EB34;
+                __base_D_8008EB34 = D_8008EB34;
+                var_s1 = __base_D_8008EB34;
                 goto block_15;
             }
-            if ((var_a2 == 2) || (M2C_FIELD(((D_8009C5D0 * 4) + D_8008EB34), s32 *, 0x6C) == -1)) {
-                func_80040188(D_8008EB34, D_8009C5D0, var_a2);
-                D_8008EB3C = arg0;
+join_0:
+            if ((var_a2 == 2) || (M2C_FIELD(((D_8009C5D0 * 4) + __base_D_8008EB34), s32 *, 0x6C) == -1)) {
+                func_80040188(__base_D_8008EB34, D_8009C5D0, var_a2);
+                (D_8008EB3C) = arg0;
                 return;
             }
             goto block_14;
-        }
+        do { once_0 = 0; } while (0); if (once_0) goto join_0;
+        } else {
         if (arg0 != 3) {
-            var_s1 = D_8008EB34;
+            var_s1 = __base_D_8008EB34;
         } else {
             if (var_a2 == 0) {
                 var_a2 = 9;
@@ -48,27 +56,30 @@ void func_8004152C(s32 arg0, s32 arg1) {
             goto block_14;
         }
         goto block_15;
-    }
+    }}
     if (var_a2 == arg0) {
-        D_8008EB3C = 1;
-        return;
+        goto repair_exit;
     }
 block_14:
-    var_s1 = D_8008EB34;
+    var_s1 = __base_D_8008EB34;
 block_15:
     func_80040188(var_s1, D_8009C5D0, var_a2);
-    temp_v1 = D_8009C5D0 + 1;
+     temp_v1 = D_8009C5D0 + 1; 
     var_v0 = temp_v1;
     if (temp_v1 < 0) {
         var_v0 = D_8009C5D0 + 4;
     }
-    temp_v0 = temp_v1 - ((var_v0 >> 2) * 4);
-    D_8009C5D0 = temp_v0;
-    if ((temp_v0 == 1) && (D_8009D5C4 & 8)) {
+    arg0 = temp_v1 - ((var_v0 >> 2) * 4);
+    D_8009C5D0 = arg0;
+    if ((arg0 == 1) && (D_8009D5C4 & 8)) {
         D_8009C5D0 = 4;
-        func_80040188(var_s1, 1, 0xA);
+        do { do { do { do { func_80040188(var_s1, 1, 0xA);
         func_80040188(var_s1, 2, 0xA);
-        func_80040188(var_s1, 3, 0xA);
+        func_80040188(var_s1, 3, 0xA); } while (0); } while (0); } while (0); } while (0);
     }
-    D_8008EB3C = 0;
+    (D_8008EB3C) = 0;
+    return;
+repair_exit:
+    (D_8008EB3C) = 1;
+        return;
 }

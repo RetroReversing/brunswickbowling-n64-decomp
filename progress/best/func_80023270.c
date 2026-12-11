@@ -12,37 +12,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800231E0(void *, s32);                 /* extern */
+s32 func_800231E0(void *, s32);                 /* extern */
 s32 func_80057660(s32);                             /* extern */
 extern s32 D_8008E9E0;
 
 s32 func_80023270(void *arg0) {
     s32 temp_s0;
-    s32 temp_s1;
+    
     s32 temp_v1;
+s32 __repair_phase_temp_v1;
     s32 var_s2;
     s32 var_v1;
 
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x24);
-        if (temp_v1 != 0) {
-            var_s2 = (s32) (D_8008E9E0 - temp_v1) >> 2;
-            if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-                var_s2 = -var_s2;
-            }
-            temp_s1 = M2C_FIELD(arg0, s16 *, 0x14) - M2C_FIELD(arg0, s16 *, 0x20);
-            if (temp_s1 == 0) {
-                M2C_FIELD(arg0, s32 *, 0x18) = 0;
-            } else {
-                temp_s0 = func_80057660(var_s2);
-                var_v1 = var_s2;
-                if (temp_s0 >= func_80057660(temp_s1)) {
-                    var_v1 = -temp_s1;
-                }
-                func_800231E0(arg0, M2C_FIELD(arg0, s16 *, 0x14) + var_v1);
-            }
-        }
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) D_8008E9E0;
+    if ((*(s32 *)((s8 *)arg0 + 0x18)) == 0) {
+        goto __shared_return_1;
     }
+    temp_v1 = (*(s32 *)((s8 *)arg0 + 0x24));
+    if (temp_v1 != 0) {
+        var_s2 = (s32) (D_8008E9E0 - temp_v1) >> 2;
+        if ((*(s32 *)((s8 *)arg0 + 0x1C)) != 0) {
+            var_s2 = -var_s2;
+        }
+        __repair_phase_temp_v1 = (*(s16 *)((s8 *)arg0 + 0x14)) - (*(s16 *)((s8 *)arg0 + 0x20));
+        if (__repair_phase_temp_v1 != 0) {
+            do { temp_s0 = func_80057660(var_s2); } while (0);
+            var_v1 = var_s2;
+            if (temp_s0 >= func_80057660(__repair_phase_temp_v1)) {
+                do { do { var_v1 = -__repair_phase_temp_v1; } while (0); } while (0);
+            }
+            func_800231E0(arg0, (*(s16 *)((s8 *)arg0 + 0x14)) + var_v1);
+        } else {
+            (*(s32 *)((s8 *)arg0 + 0x18)) = 0;
+        }
+    }
+    (*(s32 *)((s8 *)arg0 + 0x24)) = (s32) D_8008E9E0;
+    __shared_return_1:
     return 1;
 }

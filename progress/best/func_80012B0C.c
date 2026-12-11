@@ -17,6 +17,7 @@ void func_80012B0C(void *arg0, s16 arg1, s16 arg2) {
     void *temp_v1;
     void *temp;
 
+    { long long phantom_wide = arg1; }
     do { temp_v0 = M2C_FIELD(arg0, void ***, 0x44); } while (0);
     temp = *temp_v0;
     do { temp_v1 = temp; } while (0);

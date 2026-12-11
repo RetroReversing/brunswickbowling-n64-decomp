@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,15 +16,63 @@ extern s32 D_8007B210;
 extern M2C_UNK D_8007B214;
 extern M2C_UNK D_8007BB04;
 extern s32 D_8007C3F4;
-extern M2C_UNK D_8007C458;
 extern M2C_UNK D_8007C4F0;
 extern s32 D_8007CCD8;
 extern s32 D_8007CCDC;
 extern u16 D_80099140;
 
+typedef struct {
+    f64 m0;
+    f64 m8;
+    f64 m10;
+    f64 m18;
+    f64 m20;
+    f64 m28;
+    f64 m30;
+    f64 m38;
+    f64 m40;
+} Rec_func_8000F784_temp_v0;
+typedef struct {
+    f64 m0;
+    f64 m8;
+    f64 m10;
+    f64 m18;
+    f64 m20;
+    f64 m28;
+    f64 m30;
+    f64 m38;
+    f64 m40;
+    s32 m48;
+} Rec_func_8000F784_var_a1;
+typedef struct {
+    f64 m0;
+    f64 m8;
+    f64 m10;
+    char pad18[0x48];
+    f64 m60;
+    f64 m68;
+    f64 m70;
+    f64 m78;
+    f64 m80;
+    f64 m88;
+    char pad90[0x4];
+    s32 m94;
+} Rec_func_8000F784_D_8007C458;
+extern Rec_func_8000F784_D_8007C458 D_8007C458;
+typedef struct {
+    f64 m0;
+    f64 m8;
+    f64 m10;
+    f64 m18;
+    f64 m20;
+    f64 m28;
+    f64 m30;
+    f64 m38;
+    f64 m40;
+} Rec_func_8000F784_temp_v0_2;
+
 void func_8000F784(void) {
     M2C_UNK *var_a1;
-    s32 temp_a0;
     s32 temp_v0_3;
     s32 var_a2;
     s32 var_a3;
@@ -33,47 +81,54 @@ void func_8000F784(void) {
     void *temp_v0_2;
 
     var_a3 = 0xB;
-    var_a1 = &D_8007C4F0;
-    temp_a0 = D_8007B210 * 2;
-    *(temp_a0 + &D_8007B214) = (s16) ((s32) D_8007CCD8 >> 0x10);
-    *(temp_a0 + &D_8007BB04) = D_80099140;
+    do { var_a1 = &D_8007C4F0; } while (0);
+    ((u16 *) &D_8007B214)[D_8007B210] = (s16) ((s32) D_8007CCD8 >> 0x10);
+    ((u16 *) &D_8007BB04)[D_8007B210] = D_80099140;
     var_a2 = D_8007CCD8 * 2;
-    do {
+    __repair_rows: {
         if (var_a2 < 0) {
             temp_v0 = (D_80099140 * 0x48) + D_8007C3F4;
-            M2C_FIELD(temp_v0, f64 *, 0) = (f64) M2C_FIELD(var_a1, f64 *, 0);
-            M2C_FIELD(temp_v0, f64 *, 8) = (f64) M2C_FIELD(var_a1, f64 *, 8);
-            M2C_FIELD(temp_v0, f64 *, 0x10) = (f64) M2C_FIELD(var_a1, f64 *, 0x10);
-            M2C_FIELD(temp_v0, f64 *, 0x18) = (f64) M2C_FIELD(var_a1, f64 *, 0x18);
-            M2C_FIELD(temp_v0, f64 *, 0x20) = (f64) M2C_FIELD(var_a1, f64 *, 0x20);
-            M2C_FIELD(temp_v0, f64 *, 0x28) = (f64) M2C_FIELD(var_a1, f64 *, 0x28);
-            M2C_FIELD(temp_v0, f64 *, 0x30) = (f64) M2C_FIELD(var_a1, f64 *, 0x30);
-            M2C_FIELD(temp_v0, f64 *, 0x38) = (f64) M2C_FIELD(var_a1, f64 *, 0x38);
+            loop_goto_1:
+            {
+ (((Rec_func_8000F784_temp_v0 *) temp_v0)->m0) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m0);
+            }
+            if (0)
+            {
+                goto loop_goto_1;
+            }
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m8) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m8);
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m10) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m10);
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m18) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m18);
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m20) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m20);
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m28) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m28);
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m30) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m30);
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m38) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m38);
             D_80099140 += 1;
-            M2C_FIELD(temp_v0, f64 *, 0x40) = (f64) M2C_FIELD(var_a1, f64 *, 0x40);
-            var_a1 += 0xC8;
+            (((Rec_func_8000F784_temp_v0 *) temp_v0)->m40) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m40);
+            do { var_a1 += 50; } while (0);
         } else {
-            if (M2C_FIELD(var_a1, s32 *, 0x48) == 0) {
+            if ((((Rec_func_8000F784_var_a1 *) var_a1)->m48) == 0) {
                 var_a3 -= 1;
             }
-            var_a1 += 0xC8;
+            do { var_a1 += 50; } while (0);
         }
         var_a2 *= 2;
-    } while ((s32) var_a1 < (s32) (&D_8007C4F0 + 0x7D0));
-    if (M2C_FIELD(&D_8007C458, s32 *, 0x94) != 0) {
+    }
+if ((s32) var_a1 < (s32) (&D_8007C4F0 + 0x7D0)) goto __repair_rows;
+    if (D_8007C458.m94 != 0) {
         temp_v1 = (D_8007B210 * 2) + &D_8007B214;
         *temp_v1 |= 0x10;
         temp_v0_2 = (D_80099140 * 0x48) + D_8007C3F4;
-        M2C_FIELD(temp_v0_2, f64 *, 0) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0);
-        M2C_FIELD(temp_v0_2, f64 *, 8) = (f64) M2C_FIELD(&D_8007C458, f64 *, 8);
-        M2C_FIELD(temp_v0_2, f64 *, 0x10) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0x10);
-        M2C_FIELD(temp_v0_2, f64 *, 0x18) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0x60);
-        M2C_FIELD(temp_v0_2, f64 *, 0x20) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0x68);
-        M2C_FIELD(temp_v0_2, f64 *, 0x28) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0x70);
-        M2C_FIELD(temp_v0_2, f64 *, 0x30) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0x78);
-        M2C_FIELD(temp_v0_2, f64 *, 0x38) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0x80);
+        do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m0) = (f64) D_8007C458.m0;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m8) = (f64) D_8007C458.m8;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m10) = (f64) D_8007C458.m10;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m18) = (f64) D_8007C458.m60;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m20) = (f64) D_8007C458.m68;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m28) = (f64) D_8007C458.m70;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m30) = (f64) D_8007C458.m78;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m38) = (f64) D_8007C458.m80; } while (0); } while (0);
         D_80099140 += 1;
-        M2C_FIELD(temp_v0_2, f64 *, 0x40) = (f64) M2C_FIELD(&D_8007C458, f64 *, 0x88);
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m40) = (f64) D_8007C458.m88;
     } else {
         var_a3 -= 1;
     }

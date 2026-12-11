@@ -15,13 +15,19 @@ typedef s32 M2C_UNK32;
 extern void *D_8009CC60;
 
 typedef struct { s32 f0; s32 f4; s32 f8; } PtrRec_D_8009CC60;
-void func_8004DE50(void) {
+typedef struct {
+    char pad0[0x4];
+    s32 m4;
+} Rec_func_8004DE50_temp_v0;
+
+s32 func_8004DE50(void) {
     void *temp_v0;
 
-    do { do { do { do { temp_v0 = (void *)(D_8009CC60); temp_v0 = (void *)((char *)temp_v0 + (s32)(8)); } while (0); } while (0); } while (0); } while (0);
-    ((PtrRec_D_8009CC60 *) D_8009CC60)->f0 = 0xE9000000;
+    { temp_v0 = (void *)(D_8009CC60); temp_v0 = (void *)((char *)temp_v0 + (s32)(8)); }
     ((PtrRec_D_8009CC60 *) D_8009CC60)->f4 = 0;
+    ((PtrRec_D_8009CC60 *) D_8009CC60)->f0 = 0xE9000000;
     ((PtrRec_D_8009CC60 *) D_8009CC60)->f8 = 0xB8000000;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0;
+    (((Rec_func_8004DE50_temp_v0 *) temp_v0)->m4) = 0;
     D_8009CC60 = temp_v0 + 8;
+    return D_8009CC60;
 }

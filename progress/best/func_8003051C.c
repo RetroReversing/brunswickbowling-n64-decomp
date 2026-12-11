@@ -28,35 +28,41 @@ extern char D_8008A328[];
 extern char D_8008A3B8[];
 extern s32 D_8008AB10;
 
+typedef struct { unsigned char head[0x50]; int field; } __repair_view50_s32;
 void func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 staged_field_global0;
     void **temp_a0;
     void **temp_a0_2;
     void **temp_a0_3;
     void *temp_s0;
     void *temp_v0;
+    s32 temp;
+    s32 temp2;
 
-    temp_s0 = (arg1 * 0x5C) + D_8007F618;
-    *((arg2 * 4) + D_80081AD0) = temp_s0;
-    if (D_80089944 != 0) {
+    temp = arg2 * 4;
+    temp2 = arg1 * 0x5C;
+    temp_s0 = temp2 + D_8007F618;
+    *(temp + D_80081AD0) = temp_s0;
+    do { if ((staged_field_global0 = D_80089944) != 0) {
         temp_a0 = (arg2 * 0x18) + D_8008A328;
         M2C_FIELD(temp_s0, void ***, 0x44) = temp_a0;
         func_8002CDC4(temp_a0);
         return;
-    }
+    } } while (0);
     if (D_8008AB10 != 0) {
-        temp_a0_2 = (arg2 * 0x11C) + D_8008A3B8;
+        do { temp_a0_2 = (arg2 * 0x11C) + D_8008A3B8; } while (0);
         M2C_FIELD(temp_s0, void ***, 0x44) = temp_a0_2;
-        func_8002D26C(temp_a0_2);
+        do { do { do { func_8002D26C(temp_a0_2); } while (0); } while (0); } while (0);
         return;
     }
     temp_a0_3 = (arg2 * 0xDC) + D_80089E00;
     M2C_FIELD(temp_s0, void ***, 0x44) = temp_a0_3;
-    temp_v0 = *temp_a0_3;
+    do { temp_v0 = *temp_a0_3; } while (0);
     M2C_FIELD(temp_v0, s32 (**)(void *), 0xC)(temp_a0_3 + M2C_FIELD(temp_v0, s16 *, 8));
     if (D_8007D704 != 0) {
-        D_8007F668 = 0;
-        D_8007F664 = 0;
-        D_8007F660 = 0;
+        (*(int *)((s8 *)D_8007F618 + 0x50)) = 0;
+        (((__repair_view50_s32 *)&D_8007F618)->field) = 0;
+        (*(int *)((s8 *)D_8007F618 + 0x48)) = 0;
         return;
     }
     if ((arg3 != 0) && ((M2C_FIELD(temp_s0, u8 *, 0x18) ^ 2) == 0)) {

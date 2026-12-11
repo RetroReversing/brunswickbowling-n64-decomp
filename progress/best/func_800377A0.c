@@ -19,20 +19,39 @@ s32 func_8005BD34();
 extern char D_8008C9CC[];
 
 void func_800377A0(void *arg0) {
+  char *__repair_entry___repair_addr;
+char *__repair_addr;
+
+    u8 *__base_D_8008C9CC;
     s16 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0xE);
-    if ((temp_v1 != -1) && (func_8005B998(M2C_FIELD(((temp_v1 * 4) + D_8008C9CC), s32 *, 0x140)) != 0)) {
+    __base_D_8008C9CC = 0;
+
+    temp_v1 = (*(s16 *)((s8 *)arg0 + 0xE));
+    if ((temp_v1 != -1) && (func_8005B998((*(s32 *)((s8 *)((temp_v1 * 4) + D_8008C9CC) + 0x140))) != 0)) {
+{
+do {
+__repair_entry___repair_addr = __repair_addr;
+__repair_addr = (char *)((s8 *)arg0 + 0xE);
+
 loop_2:
-        if (func_8005B9F0(M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0xE) * 4) + D_8008C9CC), s32 *, 0x140), 0) == 0) {
+        if (func_8005B9F0((*(s32 *)((s8 *)(((*(s16 *)(__repair_entry___repair_addr)) * 4) + D_8008C9CC) + 0x140)), 0) == 0) {
             func_80052A5C(1);
             goto loop_2;
         }
+} while (0);
+}
         func_80052A5C(3);
-loop_5:
-        if (func_8005BD34(M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0xE) * 4) + D_8008C9CC), s32 *, 0x140)) == 0) {
+    __base_D_8008C9CC = D_8008C9CC;
+
+    {
+    do {
+    loop_5:
+        if (func_8005BD34((*(s32 *)((s8 *)(__base_D_8008C9CC + ((*(s16 *)((s8 *)arg0 + 0xE)) * 4)) + 0x140))) == 0) {
             func_80052A5C(1);
             goto loop_5;
         }
+    } while (0);
+    }
     }
 }

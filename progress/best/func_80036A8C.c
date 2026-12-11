@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -27,15 +27,14 @@ void func_80036A8C(void) {
         var_a0 = *(((D_8009CBE0 ^ 1) * 4) + &D_8009CBC0) + 0x3E800;
         if ((var_v1 | var_a0) & 3) {
             temp_v0 = var_v1 + 0xC800;
-            __repair_rows: {
+            do {
                 M2C_FIELD(var_a0, M2C_UNK *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 0));
                 M2C_FIELD(var_a0, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 4));
                 M2C_FIELD(var_a0, M2C_UNK *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 8));
                 M2C_FIELD(var_a0, M2C_UNK *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 0xC));
                 var_v1 += 0x10;
                 var_a0 += 0x10;
-            }
-if (var_v1 != temp_v0) goto __repair_rows;
+            } while (var_v1 != temp_v0);
         } else {
             temp_v0_2 = var_v1 + 0xC800;
             do {

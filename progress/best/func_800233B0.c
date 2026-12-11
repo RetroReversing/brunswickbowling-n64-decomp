@@ -21,13 +21,13 @@ void func_800233B0(void *arg0) {
 for (;;)
 {
     temp_a0 = arg0 + 8;
-    sp8 = temp_a0;
+    do { sp8 = (arg0 + 8);
     if (sp0 != temp_a0) {
         M2C_FIELD(M2C_FIELD(sp0, void **, 0), void ***, 4) = (void **) M2C_FIELD(sp0, void ***, 4);
         *M2C_FIELD(sp0, void ***, 4) = M2C_FIELD(sp0, void **, 0);
         sp0 = M2C_FIELD(sp0, void **, 0);
         continue;
-    }
+    } } while (0);
 break;
 }
 }

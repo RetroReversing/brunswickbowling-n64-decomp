@@ -18,12 +18,15 @@ extern M2C_UNK D_8008C0D0;
 void func_8002E3A0(s32 *arg0) {
     s16 temp_v0_b1;
     s32 var_v1;
+    M2C_UNK *__base_D_8008C0D0;
 
     var_v1 = 0;
+
+    __base_D_8008C0D0 = &D_8008C0D0;
     *arg0 = 0;
     var_v1 = 0 << 0x10;
     do {
-        func_80037264(&D_8008C0D0, 0, 8, 0, ((var_v1 >> 0x10) * 7) + 0xF, 7);
+        func_80037264(__base_D_8008C0D0, 0, 8, 0, ((var_v1 >> 0x10) * 7) + 0xF, 7);
         var_v1 = var_v1 + 1;
         var_v1 = var_v1;
         temp_v0_b1 = var_v1;

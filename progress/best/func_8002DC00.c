@@ -19,16 +19,20 @@ s32 func_8002DC00(void *arg0, s32 arg1) {
     s32 var_a1;
     s32 var_a3;
     void *temp_a2;
+    M2C_UNK *__base_D_80081AD0;
+
+    __base_D_80081AD0 = &D_80081AD0;
 
     var_a1 = arg1 + 1;
-loop_1:
+for (;;)
+{
     if (var_a1 >= D_8007DA44) {
         var_a1 = 0;
     }
     if (var_a1 == M2C_FIELD(arg0, s32 *, 0xC)) {
         return 1;
     }
-    temp_a2 = M2C_FIELD((&D_80081AD0)[var_a1], void **, 0x44);
+    temp_a2 = M2C_FIELD((__base_D_80081AD0)[var_a1], void **, 0x44);
     var_a3 = 0;
     if (((M2C_FIELD(arg0, s32 *, 4) != 0) && (M2C_FIELD(temp_a2, s32 *, 0x118) == 0) && (M2C_FIELD(arg0, s32 *, 8) == 0)) || (M2C_FIELD(temp_a2, s32 *, 0x114) != 0)) {
         var_a3 = 1;
@@ -37,5 +41,7 @@ loop_1:
     if (var_a3 == 0) {
         return 0;
     }
-    goto loop_1;
+    continue;
+break;
+}
 }

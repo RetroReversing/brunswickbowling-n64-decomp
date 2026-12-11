@@ -13,45 +13,60 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80095B20;
-extern void *D_8009CC60;
+typedef struct { s32 w0, w1; } Gfx;
+extern Gfx *D_8009CC60;
 extern M2C_UNK D_8009CE10;
 
+typedef struct { unsigned char pad_0[116]; short field_74; short field_76; short field_78; short field_7A; } __repair_record___base_D_8009CE10;
 void func_80045B98(void) {
-    void *temp_a1;
-    void *temp_a1_2;
-    void *temp_a1_3;
-    void *temp_a1_4;
-    void *temp_a1_5;
-    void *temp_a1_6;
-    void *temp_a1_7;
-    void *temp_a1_8;
+    M2C_UNK *__base_D_8009CE10;
+    Gfx *cursor;
+    Gfx *slot0;
+    Gfx *temp_a1;
+    Gfx *temp_a1_2;
+    Gfx *temp_a1_3;
+    Gfx *temp_a1_4;
+    Gfx *temp_a1_5;
+    Gfx *temp_a1_6;
+    Gfx *temp_a1_7;
+    Gfx *temp_a1_8;
 
     D_80095B20 = 0;
-    temp_a1 = D_8009CC60 + 8;
-    temp_a1_2 = temp_a1 + 8;
-    temp_a1_3 = temp_a1_2 + 8;
-    temp_a1_4 = temp_a1_3 + 8;
-    temp_a1_5 = temp_a1_4 + 8;
-    temp_a1_6 = temp_a1_5 + 8;
-    temp_a1_7 = temp_a1_6 + 8;
-    M2C_FIELD(D_8009CC60, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(D_8009CC60, s32 *, 4) = 0;
-    M2C_FIELD(D_8009CC60, s32 *, 8) = 0xBA001402;
-    M2C_FIELD(temp_a1, s32 *, 4) = 0;
-    M2C_FIELD(temp_a1, s32 *, 8) = 0xB900031D;
-    M2C_FIELD(temp_a1_2, s32 *, 4) = 0x0F0A4020;
-    M2C_FIELD(temp_a1_3, s32 *, 4) = 4;
-    M2C_FIELD(temp_a1_2, s32 *, 8) = 0xB9000201;
-    M2C_FIELD(temp_a1_3, s32 *, 8) = 0xEE000000;
-    M2C_FIELD(temp_a1_4, s32 *, 4) = 0xFFFC0000;
-    temp_a1_8 = temp_a1_7 + 8;
-    M2C_FIELD(temp_a1_4, s32 *, 8) = 0xFA000000;
-    M2C_FIELD(temp_a1_5, s32 *, 4) = 0;
-    M2C_FIELD(temp_a1_5, s32 *, 8) = 0xFCFFFFFF;
-    M2C_FIELD(temp_a1_6, s32 *, 4) = 0xFFFDF6FB;
-    M2C_FIELD(temp_a1_6, s32 *, 8) = (s32) (((((M2C_FIELD(&D_8009CE10, s16 *, 0x74) + M2C_FIELD(&D_8009CE10, s16 *, 0x78)) - 1) & 0x3FF) << 0xE) | (((((M2C_FIELD(&D_8009CE10, s16 *, 0x76) + M2C_FIELD(&D_8009CE10, s16 *, 0x7A)) - 1) & 0x3FF) * 4) | 0xF6000000));
-    D_8009CC60 = temp_a1_8 + 8;
-    M2C_FIELD(temp_a1_7, s32 *, 4) = (s32) ((((u16) M2C_FIELD(&D_8009CE10, s16 *, 0x74) & 0x3FF) << 0xE) | (((u16) M2C_FIELD(&D_8009CE10, s16 *, 0x76) & 0x3FF) * 4));
-    M2C_FIELD(temp_a1_7, s32 *, 8) = 0xE7000000;
-    M2C_FIELD(temp_a1_8, s32 *, 4) = 0;
+    cursor = D_8009CC60;
+    slot0 = cursor++;
+    temp_a1_2 = cursor++;
+    temp_a1 = cursor++;
+    temp_a1_3 = cursor++;
+    temp_a1_4 = cursor++;
+    (slot0)->w1 = 0;
+    (slot0)->w0 = 0xE7000000;
+    (temp_a1)->w0 = 0xBA001402;
+    (temp_a1)->w1 = 0;
+    (temp_a1 + 1)->w0 = 0xB900031D;
+    (temp_a1_2)->w1 = 0x0F0A4020;
+    (temp_a1_3)->w1 = 4;
+    (temp_a1_2 + 1)->w0 = 0xB9000201;
+    (temp_a1_3 + 1)->w0 = 0xEE000000;
+    (temp_a1_4)->w1 = 0xFFFC0000;
+    temp_a1_5 = cursor++;
+    (temp_a1_5)->w0 = 0xFA000000;
+    (temp_a1_5)->w1 = 0;
+    (temp_a1_5 + 1)->w0 = 0xFCFFFFFF;
+    temp_a1_6 = cursor++;
+    (temp_a1_6)->w1 = 0xFFFDF6FB;
+    __base_D_8009CE10 = &D_8009CE10;
+    temp_a1_7 = cursor++;
+    (temp_a1_7)->w0 = (s32) (((((((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_74 + ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_78) - 1) & 0x3FF) << 0xE) | (((((((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_7A + ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_76) - 1) & 0x3FF) * 4) | 0xF6000000));
+    temp_a1_8 = cursor++;
+    D_8009CC60 = cursor;
+    loop_goto_1:
+    {
+ (temp_a1_7)->w1 = (s32) ((((u16) ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_74 & 0x3FF) << 0xE) | (((u16) ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_76 & 0x3FF) * 4));
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
+    do { (temp_a1_8)->w0 = 0xE7000000; } while (0);
+    (temp_a1_8)->w1 = 0;
 }

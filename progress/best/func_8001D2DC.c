@@ -16,13 +16,13 @@ extern int D_8008B3BC;
 s32 func_80013348();
 s32 func_80015DD0();
 s32 func_80032214();
-extern char D_80082760[];
+extern u8 D_80082760[];
 extern char D_8008B3A4[];
 
 s32 func_8001D2DC(void) {
     func_80013348();
-    D_8008B3BC = 1;
     func_80032214(D_8008B3A4);
     func_80015DD0(D_80082760);
     return 1;
+    D_8008B3BC = 1;
 }

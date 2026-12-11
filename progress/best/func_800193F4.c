@@ -41,8 +41,9 @@ extern char D_8008AAA0[];
 extern u32 D_8008E9E0;
 extern char D_800926E8[];
 
+typedef struct { unsigned char pad[28]; int value; } __repair_field_1C;
 s32 func_800193F4(void *arg0) {
-    s16 temp_a0_2;
+    s32 temp_a0_2;
     s16 temp_a1_2;
     s16 temp_v0_3;
     s16 temp_v1;
@@ -53,14 +54,19 @@ s32 func_800193F4(void *arg0) {
     u32 temp_a1;
     void *temp_a0;
     void *temp_v1_2;
+    s32 temp;
+    char *__base_D_80081AD0;
 
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-        if ((M2C_FIELD(*((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x18) ^ 1) != 0) {
+    __base_D_80081AD0 = D_80081AD0;
+
+    if (((__repair_field_1C *)arg0)->value != 0) {
+        ((__repair_field_1C *)arg0)->value = 0;
+        if ((M2C_FIELD(*(s32 *)((D_8007E4E0 + (D_8007E4E0 * 3)) + __base_D_80081AD0), u8 *, 0x18) ^ 1) != 0) {
             func_8001A318(D_80082ED0);
         }
-    } else if ((M2C_FIELD(*((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
-        temp_v0 = D_80082EC0 - 1;
+    } else if ((M2C_FIELD(*(s32 *)((D_8007E4E0 + (D_8007E4E0 * 3)) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
+        temp = D_80082EC0 - 1;
+        temp_v0 = temp;
         if (D_80082EC0 != 0) {
             D_80082EC0 = temp_v0;
             if (temp_v0 == 0) {
@@ -69,7 +75,7 @@ s32 func_800193F4(void *arg0) {
             }
         }
     }
-    if ((M2C_FIELD(*((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
+    if ((M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
         if (D_80083978 != D_8008397A) {
             D_80082D60 = 0;
             D_80082D58 = 1;
@@ -83,13 +89,14 @@ s32 func_800193F4(void *arg0) {
             D_80082EB8 = 1;
             var_s2 = 0;
         }
-        if (D_8008397C == 0) {
+        if ((*(int *)((char *)D_80083950 + 0x2c)) == 0) {
             if (M2C_FIELD(arg0, s16 *, 0x20) >= 2) {
-                if (var_s2 != 0) {
-                    goto block_38;
-                }
+                if (var_s2 == 0) {
                 goto block_39;
             }
+                else {
+                    goto block_38;
+                }}
             temp_v0_2 = M2C_FIELD(arg0, u16 *, 0x22) + 4;
             M2C_FIELD(arg0, u16 *, 0x22) = temp_v0_2;
             if ((s16) temp_v0_2 >= 0xA0) {
@@ -97,18 +104,22 @@ s32 func_800193F4(void *arg0) {
             }
             func_8001FBDC(D_80083950, M2C_FIELD(arg0, s16 *, 0x20), (s16) M2C_FIELD(arg0, u16 *, 0x22));
             temp_v1 = M2C_FIELD(arg0, s16 *, 0x20);
-            temp_a1 = M2C_FIELD((arg0 + (temp_v1 * 4)), u32 *, 0x14);
+            temp_a1 = M2C_FIELD((arg0 + ((temp_v1 << 2))), u32 *, 0x14);
             if (temp_a1 != 0) {
                 temp_a0 = arg0 + (temp_v1 * 2);
                 if (M2C_FIELD(temp_a0, s16 *, 0x24) == -1) {
                     if (temp_a1 < (u32) D_8008E9E0) {
-                        var_v0 = M2C_FIELD(arg0, u16 *, 0x22) - 3;
+                      s16 var_v0_1;
+                        var_v0_1 = M2C_FIELD(arg0, u16 *, 0x22) - 3;
+                      M2C_FIELD(temp_a0, s16 *, 0x24) = var_v0_1;
                     } else {
-                        var_v0 = M2C_FIELD(arg0, u16 *, 0x22) - 1;
+                      s16 var_v0_2;
+                        var_v0_2 = M2C_FIELD(arg0, u16 *, 0x22) - 1;
+                      M2C_FIELD(temp_a0, s16 *, 0x24) = var_v0_2;
                     }
-                    M2C_FIELD(temp_a0, s16 *, 0x24) = var_v0;
+                    
                     temp_a1_2 = M2C_FIELD(arg0, s16 *, 0x20);
-                    func_8001FC78(D_80083950, temp_a1_2, M2C_FIELD((arg0 + (temp_a1_2 * 2)), s16 *, 0x24));
+                    func_8001FC78(D_80083950, temp_a1_2, M2C_FIELD((arg0 + ((temp_a1_2 << 1))), s16 *, 0x24));
                 }
             }
             temp_a0_2 = (s16) M2C_FIELD(arg0, u16 *, 0x22);
@@ -134,7 +145,7 @@ block_39:
         /* Duplicate return node #40. Try simplifying control flow for better match */
         return 1;
     }
-    if (D_8008AAB4 == 0) {
+    if ((*(int *)((char *)D_8008AAA0 + 0x14)) == 0) {
         if (D_80082EB8 != 0) {
             D_80082EB8 = 0;
             func_80047A68(D_800926E8);

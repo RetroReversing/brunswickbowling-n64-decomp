@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80029704(s32, s32, s32, s32); /* extern */
 s32 func_80039738(s32 *, s32, s32, s32, s32, s32 *); /* extern */
 s32 func_8003FE3C(s32 *, u8);                   /* extern */
-s32 func_8005978C(s32 *, s32 *, s32, s32 *); /* extern */
+s32 sprintfToBuffer(s32 *, s32 *, s32, s32 *); /* extern */
 extern s32 D_80078074;
 extern s32 D_8007808C;
 extern s32 D_80078098;
@@ -39,7 +39,7 @@ void func_800391F4(void *arg0) {
     }
     __repair_rows: { arg0_flag = *(s32 *)((s8 *)arg0 + 0x20); }
 if (0) goto __repair_rows;
-    func_8005978C(sp18, &D_80078074, temp_a2, (arg0_flag != 0) ? (s32 *) (&D_8007808C) : (s32 *) (&D_80078098));
+    sprintfToBuffer(sp18, &D_80078074, temp_a2, (arg0_flag != 0) ? (s32 *) (&D_8007808C) : (s32 *) (&D_80078098));
     func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x6A, sp18);
     func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x7A, &D_800780A0);
 }

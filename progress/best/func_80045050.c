@@ -17,45 +17,43 @@ M2C_UNK func_800580A0(s32 *, M2C_UNK, M2C_UNK);     /* extern */
 
 void func_80045050(void *arg0, s16 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u32 arg9) {
     s32 sp10;
-    s16 sp14;
-    s16 sp16;
-    s16 sp18;
-    s16 sp1A;
-    s8 sp1C;
-    s8 sp1D;
-    s8 sp1E;
+    s16 sp14[4];
+    s8 sp1C[0xB];
     u16 sp20;
     s32 var_v1;
 
-    func_800580A0(&sp10, 0, 0x14);
+    do { func_800580A0(&sp10, 0, 0x14); } while (0);
     sp10 = 0x40000000;
-    sp14 = arg1;
-    sp16 = arg2;
-    sp20 = arg3;
-    sp18 = (s16) arg4;
-    sp1A = (s16) arg5;
-    sp1C = (s8) arg6;
-    sp1D = (s8) arg7;
-    sp1E = (s8) arg8;
+    sp14[0] = arg1;
+    sp14[1] = arg2;
+    do { sp20 = arg3; } while (0);
+    sp14[2] = (s16) arg4;
+    sp14[3] = (s16) arg5;
+    sp1C[0] = (s8) arg6;
+    sp1C[2] = (s8) arg8;
+    sp1C[1] = (s8) arg7;
     switch (arg9) {
     case 1:
     case 2:
         break;
+
     case 0:
         sp10 = 0;
         break;
+
     case 3:
-        var_v1 = 0x10000000;
-block_6:
-        sp10 |= var_v1;
+        sp10 |= 0x10000000;
         break;
+
     case 4:
-        var_v1 = 0x30000000;
-        goto block_6;
+        sp10 |= 0x30000000;
+        break;
+
     case 5:
-        var_v1 = 0x20000000;
-        goto block_6;
-    }
+        sp10 |= 0x20000000;
+        break;
+
+}
     if (sp20 != 0) {
         sp10 |= 4;
     }

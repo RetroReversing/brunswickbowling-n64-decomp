@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -11,6 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_800137B0();
 void *func_800205E0();
@@ -23,47 +23,61 @@ extern char D_8008B038[];
 
 void func_8001ED08(void *arg0) {
     s32 *var_a1_2;
-    s32 *var_a2;
-    s16 temp_s0;
-    s16 var_s1;
+    char *var_a2;
+    s32 var_s1;
     s32 var_a1;
     s32 var_a3;
     s32 var_t2;
     void *temp_t0;
     void *temp_v0;
 
-    if (arg0 == D_800837A0) {
-        var_s1 = M2C_FIELD(arg0, s16 *, 0x4C);
-loop_2:
-        temp_v0 = M2C_FIELD(arg0, void **, 0x10);
-        temp_s0 = M2C_FIELD(arg0, s16 *, 0x4C);
-        if (var_s1 < (temp_s0 + M2C_FIELD(temp_v0, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x70)))) {
+    if (arg0 == D_800837A0)
+    {
+      s32 temp_s0;
+        __repair_rows: { var_s1 = (*(s16 *)((s8 *)arg0 + 0x4C)); }
+if (0) goto __repair_rows;
+for (;;)
+{
+        temp_v0 = (*(void **)((s8 *)arg0 + 0x10));
+        do { do { do { temp_s0 = (*(s16 *)((s8 *)arg0 + 0x4C)); } while (0); } while (0); } while (0);
+        if (var_s1 < (temp_s0 + (*(s32 (**)(void *))((s8 *)temp_v0 + 0x74))(arg0 + (*(s16 *)((s8 *)temp_v0 + 0x70)))))
+        {
             temp_t0 = func_800205E0(D_80083BA8, var_s1);
-            var_t2 = 0;
-            var_a3 = 0;
+            do { var_t2 = 0; } while (0);
             var_a2 = D_8007DA48;
-loop_4:
+            /*__repair_loop_weight*/do {do {do { var_a3 = 0; } while (0);} while (0);} while (0);
+for (;;)
+{
             var_a1 = 0;
-            if (var_a3 < D_8007DA40) {
-                if (M2C_FIELD(var_a2, u8 *, 8) == M2C_FIELD(temp_t0, u8 *, 0)) {
-                    var_a1 = M2C_FIELD((var_a2 + 8), u8 *, 1) == M2C_FIELD(temp_t0, u8 *, 1);
+            if (var_a3 < D_8007DA40)
+            {
+                if ((*(u8 *)((s8 *)var_a2 + 8)) == (*(u8 *)((s8 *)temp_t0 + 0)))
+                {
+                    do { do { { void *__fence_temp_t0; do { __fence_temp_t0 = temp_t0; } while (0); var_a1_2 = (void *) (*(u8 *)((s8 *)(var_a2 + 8) + 1)); var_a1 = (u32) var_a1_2 == (*(u8 *)((s8 *)__fence_temp_t0 + 1)); } } while (0); } while (0);
                 }
-                if (var_a1 != 0) {
+                if (var_a1 != 0)
+                {
                     var_t2 = 1;
-                } else {
+                }
+                else
+                {
                     var_a2 += 0x1C4;
                     var_a3 += 1;
-                    goto loop_4;
+                    continue;
                 }
             }
-            if (var_t2 != 0) {
+break;
+}
+            var_a1_2 = NULL;
+            if (var_t2 != 0)
+            {
                 var_a1_2 = D_8008B038;
-            } else {
-                var_a1_2 = NULL;
             }
-            func_800137B0(((var_s1 - M2C_FIELD(arg0, s16 *, 0x4C)) * 0x4C) + D_80081B20, var_a1_2, -1, -1, 1);
+            do { func_800137B0(((var_s1 - (*(s16 *)((s8 *)arg0 + 0x4C))) * 0x4C) + D_80081B20, var_a1_2, -1, -1, 1); } while (0);
             var_s1 += 1;
-            goto loop_2;
+            continue;
         }
+break;
+}
     }
 }

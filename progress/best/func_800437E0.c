@@ -47,6 +47,8 @@ s32 func_800437E0(void *arg0, void *arg1) {
     f64 temp_fv1_2;
     f64 temp_fv1_3;
     s32 var_v0;
+    f64 temp;
+    f64 temp2;
 
     temp_ft2 = M2C_FIELD(M2C_FIELD(arg1, void **, 0xB0), f64 *, 0x18);
     sp48 = temp_ft2;
@@ -57,18 +59,20 @@ s32 func_800437E0(void *arg0, void *arg1) {
     temp_ft1 = M2C_FIELD(M2C_FIELD(arg1, void **, 0xB0), f64 *, 0);
     sp30 = temp_ft1;
     temp_fv1 = M2C_FIELD(M2C_FIELD(arg1, void **, 0xB0), f64 *, 8);
+    temp = temp_fv1 + (temp_fa0 * D_80079868);
     sp38 = temp_fv1;
     temp_ft3 = temp_fv1 + (temp_fa0 * D_80079860);
     sp8 = temp_fv1;
     sp20 = temp_fv1;
-    temp_fv1_2 = temp_fv1 + (temp_fa0 * D_80079868);
+    temp_fv1_2 = temp;
     sp0 = temp_ft1;
     sp18 = temp_ft1;
     temp_ft0 = M2C_FIELD(M2C_FIELD(arg1, void **, 0xB0), f64 *, 0x10) - D_80079870;
     sp8 = temp_ft3;
     temp_ft3_2 = temp_ft3 - D_80079878;
     sp20 = temp_fv1_2;
-    temp_fv1_3 = temp_fv1_2 - D_80079878;
+    temp2 = temp_fv1_2 - D_80079878;
+    temp_fv1_3 = temp2;
     sp18 = temp_ft1 + (temp_ft2 * D_80079868);
     temp_ft2_2 = temp_ft0 + (temp_ft4 * D_80079860);
     sp40 = temp_ft0;

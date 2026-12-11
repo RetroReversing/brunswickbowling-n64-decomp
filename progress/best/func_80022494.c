@@ -14,17 +14,21 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8001C210(s32, s32 *);                  /* extern */
 
-void func_80022494(s32 arg0, s32 arg1) {
+void func_80022494(s32 arg0, s32 arg1_in) {
+  s32 arg1;
     s32 sp18;
     s32 sp20;
     s32 sp28;
     s32 sp30;
-    s32 sp38;
+    s32 sp38[2];
+  (void)&arg1;
+  arg1 = arg1_in;
 
-    sp38 = arg0 + 8;
+    sp38[0] = arg0 + 8;
     sp18 = arg1;
+    arg1 = sp18;
     sp30 = arg1;
     sp28 = arg1;
-    func_8001C210(arg1, &sp38);
+    func_8001C210(arg1, sp38);
     sp20 = sp28;
 }

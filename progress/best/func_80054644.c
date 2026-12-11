@@ -29,9 +29,9 @@ u8 func_80054644(void) {
         var_a0 += 1;
         *temp_v1 = temp_v0;
     } while (var_a0 <= 0x7FFFU);
-    D_800A3860 = 0x7FFF;
     D_800A3858 += 0x8000;
     D_800A3850 = D_800A385C;
+    D_800A3860 = 0x7FFF;
     D_800A3850 = D_800A385C + 1;
     return *D_800A385C;
 }

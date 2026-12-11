@@ -19,20 +19,23 @@ s32 func_800407F0();
 extern char D_80083BA8[];
 
 s32 func_80040780(void) {
-    u8 sp10;
-    u8 sp11;
+    struct {
+        u8 f10;
+        u8 f11;
+    } __repair_frame;
     s32 var_a1;
     s32 var_v0;
 
-    var_v0 = 0;
-    if (func_800407F0() == 0) {
-        var_a1 = 0;
-        sp11 = D_8008EB15;
-        sp10 = D_8008EB14;
-        if ((D_8008EB14 & 0xFF) == D_80085228) {
-            var_a1 = M2C_FIELD(&sp10, u8 *, 1) == M2C_FIELD((D_80083BA8 + 0x1680), u8 *, 1);
-        }
-        var_v0 = var_a1;
+    do { var_v0 = 0;
+    if (func_800407F0() != 0) {
+        return var_v0;
     }
+    var_a1 = 0;
+    __repair_frame.f10 = D_8008EB14;
+    __repair_frame.f11 = D_8008EB15; } while (0);
+    if ((D_8008EB14 & 0xFF) == D_80085228) {
+        var_a1 = M2C_FIELD(&__repair_frame, u8 *, 1) == M2C_FIELD((D_80083BA8 + 0x1680), u8 *, 1);
+    }
+    var_v0 = var_a1;
     return var_v0;
 }

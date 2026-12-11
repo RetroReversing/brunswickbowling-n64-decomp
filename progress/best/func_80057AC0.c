@@ -12,27 +12,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80057AC0(s32 arg0, s32 arg1) {
+f64 func_80057AC0(s32 arg0) {
     s32 var_a1;
     s32 var_a2;
     s32 var_a3;
 
-    var_a2 = arg0;
-    var_a3 = arg1;
+    var_a3 = var_a1;
     var_a1 = 0;
-    if (var_a2 < 0) {
+    
+    if ((arg0) < 0) {
+        var_a1 = 1;
         var_a3 = -var_a3;
         var_a2 = -var_a2 - (var_a3 != 0);
-        var_a1 = 1;
     }
     if ((var_a2 >> 0) < 0) {
 
     }
     if (var_a3 < 0) {
 
+        { long long phantom_wide = arg0; }
     }
     if (var_a1 != 0) {
 
+        { long long phantom_wide2 = arg0; }
     }
     return M2C_BITWISE(f64, (var_a2 >> 0x1F));
 }

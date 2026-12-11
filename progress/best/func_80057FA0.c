@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 s32 func_80057FA0(u8 *arg0, u8 *arg1, u32 arg2) {
     s32 var_a2_2;
     s32 var_v0;
@@ -50,13 +50,12 @@ block_11:
             }
             var_v0_2 = var_a2 & 2;
             if (var_v1_2 != -1) {
-                __repair_rows: {
+                do {
                     *var_a3 = (s32) *var_a1;
                     var_a1 += 4;
                     var_v1_2 -= 1;
                     var_a3 += 4;
-                }
-if (var_v1_2 != -1) goto __repair_rows;
+                } while (var_v1_2 != -1);
                 var_v0_2 = var_a2 & 2;
             }
             var_v0_3 = var_a2 & 1;

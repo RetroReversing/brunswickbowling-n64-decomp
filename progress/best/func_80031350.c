@@ -44,6 +44,6 @@ void func_80031350(void *arg0, void *arg1) {
         sp20 = sp28;
         temp_v1_2 = M2C_FIELD(arg0, void **, 0x1C);
         temp_v0_3 = M2C_FIELD(temp_v1_2, void **, 0x10);
-        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *, void *), 0x44)(temp_v1_2 + M2C_FIELD(temp_v0_3, s16 *, 0x40), sp18);
+        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x44)(temp_v1_2 + M2C_FIELD(temp_v0_3, s16 *, 0x40));
     }
 }

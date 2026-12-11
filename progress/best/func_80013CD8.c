@@ -17,52 +17,66 @@ extern short D_8008BEA2;
 s32 func_80037310();
 s32 func_8003732C();
 s32 func_80039738();
-s32 func_8005978C();
+s32 sprintfToBuffer();
 extern char D_80073D70[];
 extern s32 D_80082780;
 extern char D_8008BE90[];
 extern char D_8008CF28[];
 extern s32 D_8008D8E8;
 
+typedef struct { unsigned char pad_0[20]; int field_14; short field_18; unsigned short field_1A; unsigned char pad_1C[12]; int field_28; int field_2C; unsigned char pad_30[4]; void * field_34; unsigned char pad_38[2]; unsigned short field_3A; } __repair_record_arg0;
 void func_80013CD8(void *arg0) {
-    s32 sp18;
+  s32 sentinel_neg0 = -1;
+int __repair_constant = 2;
+
+    char sp18[0x80];
     s32 *sp98;
     s32 var_a1;
     s32 var_a1_2;
-    s16 temp_s1;
+    s32 temp_s1;
     s32 temp_v0;
     s32 temp_v0_2;
     void **temp_v1;
     void *temp_v0_3;
+    s32 *__base_D_8008D8E8;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x28);
-    temp_s1 = M2C_FIELD(arg0, s16 *, 0x18);
-    if (temp_v0 != -1) {
-        temp_v0_2 = D_8008D8E8;
-        D_8008D8E8 = temp_v0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = temp_v0_2;
-        func_8003732C(D_8008BE90, temp_v0, &D_8008D8E8);
+    __base_D_8008D8E8 = &D_8008D8E8;
+
+    temp_v0 = ((__repair_record_arg0*)arg0)->field_28;
+    loop_goto_1:
+    {
+ temp_s1 = ((__repair_record_arg0*)arg0)->field_18;
+    if (temp_v0 != sentinel_neg0) {
+        (*__base_D_8008D8E8) = temp_v0;
+        temp_v0_2 = (*__base_D_8008D8E8);
+        ((__repair_record_arg0*)arg0)->field_2C = temp_v0_2;
+        func_8003732C(D_8008BE90, temp_v0, __base_D_8008D8E8);
+    }
+    }
+    if (0)
+    {
+        goto loop_goto_1;
     }
     if (D_80082780 == arg0) {
-        D_8008BEA0 = (u16) M2C_FIELD(arg0, s16 *, 0x18);
-        D_8008BEA2 = (s16) (M2C_FIELD(arg0, u16 *, 0x1A) + 2);
-        func_80037310(D_8008BE90);
+        D_8008BEA0 = (u16) ((__repair_record_arg0*)arg0)->field_18;
+        D_8008BEA2 = (s16) (((__repair_record_arg0*)arg0)->field_1A + 2);
+        func_80037310();
     }
-    func_8005978C(&sp18, D_80073D70, M2C_FIELD(arg0, s32 *, 0x14));
+    do { sprintfToBuffer(sp18, D_80073D70, ((__repair_record_arg0*)arg0)->field_14); } while (0);
     var_a1 = 7;
     if (D_80082780 == arg0) {
-        var_a1 = 2;
+        var_a1 = __repair_constant;
     }
-    func_80039738(D_8008CF28, var_a1, 0, (s16) (temp_s1 + 0x10), (s32) (s16) M2C_FIELD(arg0, u16 *, 0x1A), &sp18);
-    temp_v1 = M2C_FIELD(arg0, void ***, 0x34);
+    func_80039738(D_8008CF28, var_a1, 0, (s16) (temp_s1 + 0x10), (s32) (s16) ((__repair_record_arg0*)arg0)->field_1A, sp18);
+    temp_v1 = ((__repair_record_arg0*)arg0)->field_34;
     temp_v0_3 = *temp_v1;
     M2C_FIELD(temp_v0_3, s32 (**)(void *, s32 **), 0x14)(temp_v1 + M2C_FIELD(temp_v0_3, s16 *, 0x10), &sp98);
     var_a1_2 = 5;
     if (D_80082780 == arg0) {
-        var_a1_2 = 2;
+        var_a1_2 = __repair_constant;
     }
-    func_80039738(D_8008CF28, var_a1_2, 2, (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x18) + M2C_FIELD(arg0, u16 *, 0x3A)), (s32) (s16) M2C_FIELD(arg0, u16 *, 0x1A), sp98);
-    if (M2C_FIELD(arg0, s32 *, 0x28) != -1) {
-        D_8008D8E8 = M2C_FIELD(arg0, s32 *, 0x2C);
+    func_80039738(D_8008CF28, var_a1_2, 2, (s16) ((u16) ((__repair_record_arg0*)arg0)->field_18 + ((__repair_record_arg0*)arg0)->field_3A), (s32) (s16) ((__repair_record_arg0*)arg0)->field_1A, sp98);
+    if (((__repair_record_arg0*)arg0)->field_28 != sentinel_neg0) {
+        (*__base_D_8008D8E8) = ((__repair_record_arg0*)arg0)->field_2C;
     }
 }

@@ -33,39 +33,43 @@ extern u16 D_8009D5B0;
 extern char D_8009D630[];
 
 s32 func_80034918(s32 arg0) {
-    s32 sp18;
+    char *__base_D_8009D630;
     s32 *var_a0;
     s32 var_a1;
     s32 var_a3;
-    s32 temp_v0;
-    s32 var_fp;
+    s32 var_a3_2;
+    s8 var_fp;
     s32 var_s0;
     s32 var_s0_2;
     s32 var_s1;
+s32 __repair_result_var_s1;
     s32 var_s3;
     s32 var_s4;
+    s32 k_0x9B;
 
     var_fp = 0;
     var_s4 = 1;
-    sp18 = arg0 * 0x68;
-loop_1:
+    
+for (;;)
+{
     var_s3 = 0;
     var_s1 = 0;
-    if (osPfsRepairId(sp18 + D_8009D630) == 0) {
+    __base_D_8009D630 = D_8009D630;
+    do { if (osPfsRepairId((arg0 * 0x68) + __base_D_8009D630) == 0) {
         var_s3 = 1;
         goto block_7;
-    }
+    } } while (0);
     var_fp = 0;
-    if (var_fp == 0) {
-        temp_v0 = func_8004FC64(arg0);
+    do { do { do { if (var_fp == 0) {
+        __repair_result_var_s1 = func_8004FC64(arg0);
         var_fp = 1;
-        if (temp_v0 == 2) {
-            D_80083BA4 = temp_v0;
+        if (__repair_result_var_s1 == 2) {
+            D_80083BA4 = __repair_result_var_s1;
             D_80083BA0 = 1;
             return 1;
         }
         goto block_26;
-    }
+    } } while (0); } while (0); } while (0);
     var_s1 = 1;
 block_7:
     func_8004EA00(D_8009CE10, 0, 0, 0, 1);
@@ -78,17 +82,18 @@ block_7:
             var_a0 = D_8008CEEC;
             var_a1 = 5;
             var_a3 = 0x64;
-block_13:
             func_80039738(var_a0, var_a1, 0, var_a3);
             break;
         case 1:                                     /* switch 1 */
             func_80039738(D_8008CEEC, 7, 1, 0x140, 0x73, D_80077994);
-            func_80039738(D_8008CEEC, 5, 0, 0x64, 0x87, D_800779A4);
-            func_80039738(D_8008CEEC, 5, 0, 0x64, 0x9B, D_8007797C);
-            var_a0 = D_8008CEB0;
             var_a1 = 7;
-            var_a3 = 0xA0;
-            goto block_13;
+            k_0x9B = 0x9B;
+            func_80039738(D_8008CEEC, 5, 0, 0x64, 0x87, D_800779A4);
+            func_80039738(D_8008CEEC, 5, 0, 0x64, k_0x9B, D_8007797C);
+            var_a0 = D_8008CEB0;
+            var_a3_2 = 0xA0;
+            do { do { func_80039738(var_a0, var_a1, 0, var_a3); } while (0); } while (0);
+            break;
         }
         func_80042A1C(D_8008ED80);
         var_s0 += 1;
@@ -108,10 +113,11 @@ block_13:
                 var_s4 = 1;
                 var_s3 = 0;
             }
+            var_s4 = 0;
             if (D_8009D5B0 & 0x4000) {
-                var_s0_2 = 1;
-                var_s4 = 0;
+                
                 var_s3 = 0;
+                var_s0_2 = 1;
             }
             break;
         }
@@ -121,5 +127,7 @@ block_26:
     if (var_s4 != 1) {
         return var_s3;
     }
-    goto loop_1;
+    continue;
+break;
+}
 }

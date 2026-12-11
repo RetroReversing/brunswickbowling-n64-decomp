@@ -13,11 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_80095CA8;
-extern void *D_8009CC60;
+typedef struct { unsigned int w0; unsigned int w1; } CursorCommand;
+extern CursorCommand *D_8009CC60;
 
 typedef struct { s32 f0; M2C_UNK * f4; } PtrRec_D_8009CC60;
 void func_800486EC(void) {
-    ((PtrRec_D_8009CC60 *) D_8009CC60)->f0 = 0x06000000;
-    ((PtrRec_D_8009CC60 *) D_8009CC60)->f4 = &D_80095CA8;
-    D_8009CC60 += 8;
+    {
+        CursorCommand *cmd = D_8009CC60++;
+        cmd->w1 = (unsigned int)(char *)&D_80095CA8;
+        cmd->w0 = 0x6000000;
+    }
 }

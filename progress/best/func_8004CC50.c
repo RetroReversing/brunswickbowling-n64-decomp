@@ -11,22 +11,24 @@ s32 func_8004CC50(s32 arg0) {
     s32 temp_v0;
     u32 var_s1;
 
-    var_s1 = 0;
-    if (D_8009C8A0 != 0) {
-        var_s2 = &D_8009C798;
-loop_2:
-        temp_v0 = func_8004CD7C(*(s32 *)var_s2, arg0);
-        var_s1 += 1;
+    var_s2 = &D_8009C798;
+    var_s1 = 0; if (D_8009C8A0 != 0) {
+for (;;)
+{
+        do { { temp_v0 = func_8004CD7C(*(s32 *)var_s2, arg0); }/*__repair_loop_weight*/do {do {{
+        var_s1 += 1;}} while (0);} while (0);
         if (temp_v0 != 0) {
             func_80071700(temp_v0);
             func_8007169C(D_8009C898, temp_v0);
             return -1;
         }
-        var_s2 += 4;
-        if (var_s1 >= (u32) D_8009C8A0) {
+        var_s2 += 4; } while (0);
+        do { if (var_s1 >= (u32) D_8009C8A0) {
             goto block_5;
-        }
-        goto loop_2;
+        } } while (0);
+        continue;
+break;
+}
     }
 block_5:
     return 0;

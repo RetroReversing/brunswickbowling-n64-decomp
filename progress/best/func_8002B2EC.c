@@ -19,6 +19,10 @@ extern char D_8008B2A4[];
 extern s32 D_8008B3DC;
 
 void func_8002B2EC(void) {
-    func_84002000();
-    func_8003EC54(D_80083AF0, *((D_8008B3DC * 4) + D_8008B2A4));
+int __repair_literal;
+
+    do { func_84002000(); } while (0);
+__repair_literal = 4;
+
+    func_8003EC54(D_80083AF0, *(s32 *)((D_8008B3DC * __repair_literal) + D_8008B2A4));
 }

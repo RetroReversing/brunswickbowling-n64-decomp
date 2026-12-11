@@ -29,21 +29,23 @@ void func_80048490(void) {
     s32 *temp_v0_3;
     char *var_s0;
     s32 var_s1;
+    s32 temp;
 
     D_8009C788 = 0;
     temp_v0 = func_8004C9A8(D_8009C898, 0x2E68, 8);
-    var_s1 = 0;
+    /*__repair_loop_weight*/do { var_s1 = 0; } while (0);
     if (temp_v0 != NULL) {
-        D_8009C778 = *temp_v0;
+        temp = *temp_v0;
+        D_8009C778 = temp;
     }
     var_s0 = &D_8009C780;
     do {
         temp_v0_2 = func_8004C9A8(D_8009C898, 0x700, 8);
-        var_s1 += 1;
+        do { var_s1 += 1; } while (0);
         if (temp_v0_2 != NULL) {
             *(s32 *)var_s0 = *temp_v0_2;
         }
-        var_s0 += 4;
+        do { var_s0 += 4; } while (0);
     } while (var_s1 < 2);
     temp_v0_3 = func_8004C9A8(D_8009C898, 0xBB8, 8);
     if (temp_v0_3 != NULL) {

@@ -22,22 +22,29 @@ s32 func_8003FF0C(void *arg0) {
 
     var_a0 = arg0;
     var_a1 = 0;
-    if (M2C_FIELD(var_a0, s32 *, 0x1C) != 0) {
+    if ((*(s32 *)((s8 *)var_a0 + 0x1C)) != 0) {
         var_a2 = &D_8009C530;
-loop_2:
+for (;;)
+{
+        s32 temp;
+        temp = *(s32 *)((s8 *)var_a0 + 0xC);
         temp_v1 = *(s32 *)var_a2;
         var_a2 += 4;
-        if (M2C_FIELD(var_a0, s32 *, 0xC) != temp_v1) {
-            do { M2C_FIELD(var_a0, s32 *, 0xC) = temp_v1; } while (0);
+        if (temp != temp_v1) {
+            { (*(s32 *)((s8 *)var_a0 + 0xC)) = temp_v1;
+var_a0 = 0; }
             return (1 << var_a1) & 0xFF;
         }
-        do { var_a1 += 1; } while (0);
-        do { do { do { var_a0 += 4; } while (0); } while (0); } while (0);
+        { var_a1 += 1; }
+        { { { var_a0 += 4; } } }
         if (var_a1 >= 4) {
             /* Duplicate return node #5. Try simplifying control flow for better match */
-            return 0;
+            goto __shared_return_0;
         }
-        goto loop_2;
+        continue;
+break;
+}
     }
+    __shared_return_0:
     return 0;
 }

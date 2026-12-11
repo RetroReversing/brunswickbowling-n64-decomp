@@ -47,14 +47,14 @@ s32 func_80037264();
 s32 func_8003AEBC();
 s32 func_800452EC();
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern u8 D_80081AD0[];
 extern char D_800827A4[];
 extern char D_80089830[];
 extern char D_8008ABE0[];
 extern char D_8008B470[];
 extern char D_8008BA90[];
 extern char D_8008ED80[];
-extern s16 D_8008F098;
+extern u16 D_8008F098;
 extern s32 D_80092524;
 extern s32 D_800925F0;
 extern s32 D_800926BC;
@@ -66,12 +66,15 @@ void func_800330A4(void *arg0) {
     s32 sp30;
     s32 sp38;
     void *sp40;
-    s16 temp_a1;
     s32 temp_a0;
+    u16 *__base_D_8008F098;
+
+    __base_D_8008F098 = &D_8008F098;
 
     M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
     *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x14);
+    do { } while (0);
+    temp_a0 = M2C_FIELD(arg0, const s32 *, 0x14);
     sp40 = D_8008BA90 + 8;
     sp20 = temp_a0;
     sp38 = temp_a0;
@@ -94,23 +97,22 @@ void func_800330A4(void *arg0) {
     func_8000EC00(D_80082D52, 1);
     func_80032870(arg0);
     func_80032744(arg0, 0, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x320) != 0) {
+    if (M2C_FIELD(arg0, const s32 *, 0x320) != 0) {
         D_80092524 = 1;
         D_800925F0 = 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x324) == 0) {
+    if (M2C_FIELD(arg0, const s32 *, 0x324) == 0) {
         D_80092788 = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x328) == 0) {
+    if (M2C_FIELD(arg0, const s32 *, 0x328) == 0) {
         D_800926BC = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x32C) != 0) {
+    if (M2C_FIELD(arg0, const s32 *, 0x32C) != 0) {
         func_800452EC(D_8008ED80);
     }
-    func_800149E4(M2C_FIELD(arg0, s32 *, 0x18));
-    temp_a1 = M2C_FIELD(arg0, s16 *, 0x2F8);
-    D_8008F098 = temp_a1;
-    func_8002E428(D_8008ABE0, temp_a1);
+    func_800149E4(M2C_FIELD(arg0, const s32 *, 0x18));
+    do { (*__base_D_8008F098) = M2C_FIELD(arg0, const s16 *, 0x2F8); } while (0);
+    func_8002E428(D_8008ABE0, (*__base_D_8008F098));
     func_80024834(D_80089830, 1);
     func_80016604(D_800827A4);
 }

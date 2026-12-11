@@ -45,10 +45,10 @@ s32 func_8002F2B8(void *arg0) {
 
     var_s1 = 0;
     if (func_8003FD68(D_8008E9B0, 0xFF, 0x20A) != 0) {
-        var_s1 = M2C_FIELD(arg0, s16 *, 0x18) < 1;
+        var_s1 = (*(s16 *)((s8 *)arg0 + 0x18)) < 1;
     }
-    temp_v0 = (u16) M2C_FIELD(arg0, s16 *, 0x18) - 1;
-    M2C_FIELD(arg0, s16 *, 0x18) = temp_v0;
+    temp_v0 = (u16) (*(s16 *)((s8 *)arg0 + 0x18)) - 1;
+    (*(s16 *)((s8 *)arg0 + 0x18)) = temp_v0;
     if (temp_v0 == 0) {
         func_80043290(D_8008ED80);
         func_80043108(D_8008ED80, D_8008B3DC);
@@ -59,7 +59,7 @@ s32 func_8002F2B8(void *arg0) {
     if (temp_v0 < 0) {
         if (var_s1 == 0) {
             var_v0 = 1;
-            if ((u32) (D_8008E9E0 - M2C_FIELD(arg0, s32 *, 0x14)) >= 0x2329U) {
+            if ((u32) (D_8008E9E0 - (*(s32 *)((s8 *)arg0 + 0x14))) >= 0x2329U) {
                 goto block_8;
             }
             /* Duplicate return node #27. Try simplifying control flow for better match */
@@ -72,7 +72,7 @@ block_8:
             if (D_8008B3E8 != 0) {
                 var_v1 = 0;
                 if (D_8008B3E8 == 9) {
-                    var_v1 = func_800315E0(D_8008B3A4, D_8008B3E8) != 0;
+                    var_v1 = func_800315E0(D_8008B3A4) != 0;
                 }
                 if (var_v1 != 0) {
                     goto block_13;
@@ -89,13 +89,11 @@ block_13:
             func_80031350(D_8008B3A4, D_8008B0D0);
             return 2;
         }
-        if (D_80089028 != 0) {
+        if ((*(s32 *)&D_80089028) != 0) {
             func_8002110C(D_80083BA8);
-            goto block_22;
-        }
-        if (D_8008B3BC != 0) {
+            func_80021378(D_80083BA8);
+        } else if (D_80089028 != 0) {
             func_80021324(D_80083BA8);
-block_22:
             func_80021378(D_80083BA8);
         }
         if ((D_8008B3BC != 0) && (func_800315E0(D_8008B3A4) != 0)) {

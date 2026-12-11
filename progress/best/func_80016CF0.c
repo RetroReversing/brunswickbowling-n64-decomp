@@ -12,23 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80081AD0;
+extern s32 D_80081AD0;
 extern s32 D_8008B3E8;
 
 s32 func_80016CF0(void) {
-    s16 temp_s0;
-    void **temp_v0;
-    void **temp_v1;
-    void *temp_a2;
-    void *temp_v1_2;
-
-    if (D_8008B3E8 >= 6) {
-        temp_v0 = M2C_FIELD(M2C_FIELD(&D_80081AD0, void **, 0), void ***, 0x44);
-        temp_v1_2 = *temp_v0;
-        temp_v1 = M2C_FIELD(M2C_FIELD(&D_80081AD0, void **, 4), void ***, 0x44);
-        temp_a2 = *temp_v1;
-        temp_s0 = M2C_FIELD(M2C_FIELD(temp_v1_2, void *(**)(void *, M2C_UNK), 0x44)(temp_v0 + M2C_FIELD(temp_v1_2, s16 *, 0x40), 9), s16 *, 4);
-        return temp_s0 == M2C_FIELD(M2C_FIELD(temp_a2, void *(**)(void *, M2C_UNK, void *), 0x44)(temp_v1 + M2C_FIELD(temp_a2, s16 *, 0x40), 9, temp_a2), s16 *, 4);
-    }
+  s32 temp_s0;
+  void **temp_v0;
+  void *temp_v1_2;
+  if (D_8008B3E8 < 6)
+  {
     return 0;
+  }
+  temp_v0 = (*(void ***)((s8 *)(*(void **)((s8 *)&D_80081AD0 + 0)) + 0x44));
+  temp_v1_2 = *temp_v0;
+  temp_s0 = (*(s16 *)((s8 *)((*(void *(**)(void *, s32))((s8 *)temp_v1_2 + 0x44))(temp_v0 + (*(s16 *)((s8 *)temp_v1_2 + 0x40)), 9)) + 4));
+  return temp_s0 == (*(s16 *)((s8 *)((*(void *(**)(void *, s32, void *))((s8 *)(*((*(void ***)((s8 *)(*(void **)((s8 *)&D_80081AD0 + 4)) + 0x44)))) + 0x44))(((*(void ***)((s8 *)(*(void **)((s8 *)&D_80081AD0 + 4)) + 0x44))) + (*(s16 *)((s8 *)(*((*(void ***)((s8 *)(*(void **)((s8 *)&D_80081AD0 + 4)) + 0x44)))) + 0x40)), 9, (*((*(void ***)((s8 *)(*(void **)((s8 *)&D_80081AD0 + 4)) + 0x44)))))) + 4));
+  return 0;
 }
+

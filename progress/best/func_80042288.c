@@ -12,41 +12,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048B3C(M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
+s32 func_80048B3C(s32 *); /* extern */
 
 typedef struct { s32 w[3]; } __repair_words3;
 void func_80042288(s32 arg0, s32 arg1) {
     s32 temp_copy;
     char sp10[0x38];
-    M2C_UNK *var_a2;
-    s32 temp_a3;
+    s32 *var_a2;
+    
     s32 temp_v0;
     s32 var_a0;
     void *var_v1;
     s32 temp;
 
     var_a2 = sp10;
-    temp = (arg1 * 0x38) + arg0;
-    temp_v0 = temp;
+    temp_v0 = (arg1 * 0x38) + arg0;
     var_v1 = temp_v0 + 0x48;
  do
  {
    {
-          do { do { do { M2C_FIELD(var_a2, s32 *, 0) = (s32) M2C_FIELD(var_v1, s32 *, 0); } while (0); } while (0); } while (0);
-          M2C_FIELD(var_a2, __repair_words3 *, 0x4) = *(__repair_words3 *) ((s8 *) var_v1 + 0x4);
+          do { do { do { (*(s32 *)((s8 *)var_a2 + 0)) = (s32) (*(s32 *)((s8 *)var_v1 + 0)); } while (0); } while (0); } while (0);
+          (*(__repair_words3 *)((s8 *)var_a2 + 0x4)) = *(__repair_words3 *) ((s8 *) var_v1 + 0x4);
           /*__repair_loop_weight*/do { var_v1 += 0x10; } while (0);
           do { var_a2 += 4; } while (0);
       }
- } while (var_v1 != (temp_v0 + 0x78));
-    temp_a3 = M2C_FIELD(var_v1, s32 *, 0);
-    temp_copy = (s32) M2C_FIELD(var_v1, s32 *, 4);
-    M2C_FIELD(var_a2, s32 *, 0) = temp_a3;
-    M2C_FIELD(var_a2, s32 *, 4) = temp_copy;
+ } while (var_v1 != (temp + 0x78));
+    temp = (*(s32 *)((s8 *)var_v1 + 0));
+    temp_copy = (s32) (*(s32 *)((s8 *)var_v1 + 4));
+    (*(s32 *)((s8 *)var_a2 + 0)) = temp;
+    (*(s32 *)((s8 *)var_a2 + 4)) = temp_copy;
     do { var_a0 = 0; } while (0);
     do {
-        M2C_FIELD(((M2C_UNK *)((u8 *)sp10 + var_a0 * 16)), s8 *, 0x10) = 0;
-        M2C_FIELD(((M2C_UNK *)((u8 *)sp10 + var_a0 * 16)), s8 *, 0x11) = 0x64;
+        (*(s8 *)((s8 *)((s32 *)((u8 *)sp10 + var_a0 * 16)) + 0x10)) = 0;
+        (*(s8 *)((s8 *)((s32 *)((u8 *)sp10 + var_a0 * 16)) + 0x11)) = 0x64;
         do { var_a0 += 1; } while (0);
     } while (var_a0 < 3);
-    func_80048B3C(sp10, 0x64, var_a2, temp_a3);
+    func_80048B3C(sp10);
 }

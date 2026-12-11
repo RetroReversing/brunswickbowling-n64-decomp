@@ -16,9 +16,10 @@ void func_80037034(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_v1;
     s32 var_v0;
 
-    temp_v1 = arg1 & 0xFFFF;
-    if ((temp_v1 == 0x18) || (var_v0 = 1, (temp_v1 == 0x1C))) {
+    if (((temp_v1 = arg1 & 0xFFFF) == 0x18) || (temp_v1 == 0x1C)) {
         var_v0 = 3;
+    } else {
+        var_v0 = 1;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) & ~(var_v0 << temp_v1));
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) | ((arg2 & 0xFFFF) << arg1));

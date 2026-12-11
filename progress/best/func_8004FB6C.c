@@ -20,25 +20,30 @@ extern u16 D_8009D838;
 extern u16 D_8009D884;
 
 void func_8004FB6C(s32 arg0) {
+    char *__base_D_8009D5F8;
+    char *__base_D_8009D608;
     s32 temp_a2;
-    s32 temp_v1;
-    u16 *temp_a0;
+    
+    union { u16 * pointer; s32 value; } __repair_phase_storage;
     u16 *temp_a1;
     u16 temp_v0;
 
     temp_a2 = arg0 * 2;
-    temp_a0 = temp_a2 + D_8009D5F8;
-    if (*(temp_a2 + D_8009D5E0) == *temp_a0) {
-        temp_a1 = temp_a2 + D_8009D608;
+    __base_D_8009D5F8 = D_8009D5F8;
+    __repair_phase_storage.pointer = temp_a2 + __base_D_8009D5F8;
+    if (*(temp_a2 + D_8009D5E0) == *__repair_phase_storage.pointer) {
+        char *__base_D_8009D608_a1;
+        __base_D_8009D608_a1 = D_8009D608;
+        do { temp_a1 = temp_a2 + __base_D_8009D608_a1; } while (0);
         temp_v0 = *temp_a1 - 1;
         *temp_a1 = temp_v0;
-        if ((temp_v0 & 0xFFFF) == 0xFFFF) {
-            *(temp_a2 + D_8009D5B0) = *temp_a0;
+        if (((*temp_a1 - 1) & 0xFFFF) == 0xFFFF) {
             *temp_a1 = D_8009D838;
+            *(temp_a2 + D_8009D5B0) = *__repair_phase_storage.pointer;
         }
     } else {
-        *(temp_a2 + D_8009D608) = D_8009D884;
+        *(temp_a2 + __base_D_8009D608) = D_8009D884;
     }
-    temp_v1 = arg0 * 2;
-    *(temp_v1 + D_8009D5E0) = *(temp_v1 + D_8009D5F8);
+    __repair_phase_storage.value = arg0 * 2;
+    *(__repair_phase_storage.value + D_8009D5E0) = *(u16 *)(__repair_phase_storage.value + __base_D_8009D5F8);
 }

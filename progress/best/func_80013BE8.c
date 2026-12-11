@@ -31,34 +31,53 @@ s32 func_80013BE8(void *arg0, s32 arg2) {
 
     var_s0 = 1;
     if (D_80082780 == arg0) {
-        switch (arg2) {                             /* irregular */
-        case 0x20D:
-            temp_v0 = *M2C_FIELD(arg0, void ***, 0x34);
-            var_a0 = M2C_FIELD(temp_v0, s16 *, 0x18);
-            var_v0_2 = M2C_FIELD(temp_v0, M2C_UNK (**)(s32), 0x1C);
-            var_s0 = 0;
-block_5:
-            var_v0_2(M2C_FIELD(arg0, void ***, 0x34) + var_a0);
-            break;
-        case 0x20E:
-            temp_v0_2 = *M2C_FIELD(arg0, void ***, 0x34);
-            var_s0 = 0;
-            var_a0 = M2C_FIELD(temp_v0_2, s16 *, 0x20);
-            var_v0_2 = M2C_FIELD(temp_v0_2, M2C_UNK (**)(s32), 0x24);
-            goto block_5;
-        case 0x215:
-            temp_v1 = M2C_FIELD(arg0, void ***, 0x34);
-            temp_v0_3 = *temp_v1;
-            if (M2C_FIELD(temp_v0_3, s32 (**)(void *), 0xC)(temp_v1 + M2C_FIELD(temp_v0_3, s16 *, 8)) != 0) {
-                var_s0 = 0;
-                func_800417A0(&D_8008EBD0, M2C_FIELD(arg0, void ***, 0x34));
+        switch (arg2) {
+case 0: break;
+
+    case 0x20D:
+    {
+        s16 var_a0;
+        temp_v0 = *M2C_FIELD(arg0, void ***, 0x34);
+        var_a0 = M2C_FIELD(temp_v0, s16 *, 0x18);
+        var_v0_2 = M2C_FIELD(temp_v0, M2C_UNK (**)(s32), 0x1C);
+        var_s0 = 0;
+        var_v0_2(M2C_FIELD(arg0, void ***, 0x34) + var_a0);
+        break;
+    }
+
+    case 0x20E:
+    {
+        s16 var_a0;
+        temp_v0_2 = *M2C_FIELD(arg0, void ***, 0x34);
+        var_s0 = 0;
+        var_a0 = M2C_FIELD(temp_v0_2, s16 *, 0x20);
+        var_v0_2 = M2C_FIELD(temp_v0_2, M2C_UNK (**)(s32), 0x24);
+        var_v0_2(M2C_FIELD(arg0, void ***, 0x34) + var_a0);
+        break;
+    }
+
+    case 0x215:
+        temp_v1 = M2C_FIELD(arg0, void ***, 0x34);
+        temp_v0_3 = *temp_v1;
+        var_s0 = 0;
+        if (M2C_FIELD(temp_v0_3, s32 (**)(void *), 0xC)(temp_v1 + M2C_FIELD(temp_v0_3, s16 *, 8)) != 0) {
+                
+                loop_goto_1:
+                {
+ func_800417A0(&D_8008EBD0, M2C_FIELD(arg0, void ***, 0x34));
+                }
+                if (0)
+                {
+                    goto loop_goto_1;
+                }
             }
-            break;
-        }
+        break;
+
+}
         var_v0 = var_s0;
         if (var_s0 == 0) {
             func_800375C0(&D_8008C864, 1);
-            temp_a0 = M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK), 0x3C);
+            do { temp_a0 = M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK), 0x3C); } while (0);
             var_v0 = var_s0;
             if (temp_a0 != NULL) {
                 temp_a0(temp_a0);
@@ -69,5 +88,5 @@ block_5:
 block_12:
         var_v0 = var_s0;
     }
-    return var_v0;
+    return var_s0;
 }

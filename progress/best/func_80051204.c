@@ -22,10 +22,11 @@ u32 func_80051204(s32 arg0, s16 arg1, s16 arg2) {
 
     temp = (u32) D_8009DB58;
     if (temp < 6U) {
-        temp_v1 = (D_8009DB58 * 8) + D_8009DB28;
+        temp_v1 = D_8009DB28;
+        temp_v1 = (s8 *)temp_v1 + (temp * 8);
         count_next = D_8009DB58 + 1;
-        M2C_FIELD(temp_v1, s32 *, 0) = arg0;
-        M2C_FIELD(temp_v1, s16 *, 4) = arg2;
+        do { M2C_FIELD(temp_v1, s32 *, 0) = arg0; } while (0);
+        do { M2C_FIELD(temp_v1, s16 *, 4) = arg2; } while (0);
         M2C_FIELD(temp_v1, s16 *, 6) = arg1;
         D_8009DB58 = count_next;
         return D_8009DB58;

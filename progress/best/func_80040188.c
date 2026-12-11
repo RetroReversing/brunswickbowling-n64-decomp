@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,51 +12,52 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005978C();
-extern char D_80079180[];
-extern char D_8007918C[];
-extern char D_800791A4[];
-extern char D_800791B4[];
-extern char D_800791C8[];
+M2C_UNK sprintfToBuffer();      /* extern */
+extern M2C_UNK D_80079180;
+extern M2C_UNK D_8007918C;
+extern M2C_UNK D_800791A4;
+extern M2C_UNK D_800791B4;
+extern M2C_UNK D_800791C8;
 extern s32 D_8008E9E0;
-extern char D_8008E9E4[];
+extern M2C_UNK D_8008E9E4;
 
+typedef struct { unsigned char pad[108]; int value; } __repair_field_6C;
 s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
     s32 var_s1;
     s32 var_s3;
-    s32 var_v0;
     s32 var_v1;
     void *temp_a0;
 
     var_s3 = 1;
     switch (arg2) {
     case 0:
-        if (M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x6C) != -2) {
+        if (M2C_FIELD((arg0 + ((arg1 << 2))), s32 *, 0x6C) != -2) {
             var_s3 = 0;
-            var_v0 = arg1 * 4;
         } else {
             var_s1 = -1;
-            func_8005978C(arg0 + ((arg1 * 0x18) + 0xC), D_80079180);
-            var_v0 = arg1 * 4;
+            sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_80079180);
         }
-        var_v1 = ~M2C_FIELD((arg0 + var_v0), s32 *, 0x6C) != 0;
+        var_v1 = ~M2C_FIELD((arg0 + ((arg1 << 2))), s32 *, 0x6C) != 0;
         break;
     case 1:
-        func_8005978C(arg0 + ((arg1 * 0x18) + 0xC), D_8007918C, *((arg1 * 4) + D_8008E9E4));
+        do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_8007918C, (&D_8008E9E4)[arg1]); } while (0);
         var_s1 = 0;
-block_17:
         var_v1 = 1;
         if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
             M2C_FIELD(arg0, s32 *, 0x8C) = -1;
         }
         break;
     case 10:
-        func_8005978C(arg0 + ((arg1 * 0x18) + 0xC), D_800791A4, *((arg1 * 4) + D_8008E9E4));
+        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791A4, (&D_8008E9E4)[arg1]);
     default:
         var_s1 = -2;
-        goto block_17;
+        var_v1 = 1;
+        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
+            M2C_FIELD(arg0, s32 *, 0x8C) = -1;
+        }
+        break;
     case 2:
-        func_8005978C(arg0 + ((arg1 * 0x18) + 0xC), D_80079180);
+        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_80079180);
         var_s1 = -1;
         if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
             M2C_FIELD(arg0, s32 *, 0x8C) = -1;
@@ -64,23 +65,31 @@ block_17:
         var_v1 = 0;
         break;
     case 5:
-        func_8005978C(arg0 + ((arg1 * 0x18) + 0xC), D_800791B4, *((arg1 * 4) + D_8008E9E4));
+        do { do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&D_8008E9E4)[arg1]); } while (0); } while (0);
         var_s1 = 3;
-        goto block_17;
+        var_v1 = 1;
+        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
+            M2C_FIELD(arg0, s32 *, 0x8C) = -1;
+        }
+        break;
     case 9:
         var_s1 = 4;
-        func_8005978C(arg0 + ((arg1 * 0x18) + 0xC), D_800791B4, *((arg1 * 4) + D_8008E9E4));
+        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&D_8008E9E4)[arg1]);
         var_v1 = 1;
         break;
     case 7:
-        func_8005978C(arg0 + ((arg1 * 0x18) + 0xC), D_800791C8, *((arg1 * 4) + D_8008E9E4));
-        var_s1 = 1;
-        goto block_17;
+        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791C8, (&D_8008E9E4)[arg1]);
+        do { var_s1 = 1;
+        var_v1 = 1;
+        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
+            M2C_FIELD(arg0, s32 *, 0x8C) = -1;
+        } } while (0);
+        break;
     }
     if (var_s3 != 0) {
         temp_a0 = arg0 + (arg1 * 4);
-        if (var_s1 != M2C_FIELD(temp_a0, s32 *, 0x6C)) {
-            M2C_FIELD(temp_a0, s32 *, 0x6C) = var_s1;
+        if (var_s1 != ((__repair_field_6C *)temp_a0)->value) {
+            ((__repair_field_6C *)temp_a0)->value = var_s1;
             M2C_FIELD(temp_a0, s32 *, 0x7C) = (s32) D_8008E9E0;
         }
     }

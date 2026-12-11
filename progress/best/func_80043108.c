@@ -21,7 +21,7 @@ extern s32 D_8007D704;
 extern s32 D_80089944;
 extern s32 D_8008AB10;
 extern s32 D_8008B3BC;
-extern s32 D_8008B3DC;
+extern volatile s32 D_8008B3DC;
 extern s8 D_8008F307;
 
 void func_80043108(void *arg0, s32 arg1) {
@@ -42,7 +42,7 @@ void func_80043108(void *arg0, s32 arg1) {
         }
         D_8008F307 = 0;
     }
-    func_8003A1C0();
+    func_8003A1C0(1);
     func_8003B130();
     func_8003B244(arg1);
     func_8003B24C(arg1);

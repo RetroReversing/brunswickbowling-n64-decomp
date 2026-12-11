@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_8005A590(f64);                             /* extern */
+f64 sqrt(f64);                             /* extern */
 
 f32 func_80042DA0(s64 arg0, M2C_UNK arg1, f64 arg2, M2C_UNK arg3, f64 arg4) {
     f64 temp_fa0;
@@ -21,7 +21,7 @@ f32 func_80042DA0(s64 arg0, M2C_UNK arg1, f64 arg2, M2C_UNK arg3, f64 arg4) {
     temp_fa0 = (M2C_BITWISE(f64, arg0) * M2C_BITWISE(f64, arg0)) + (arg2 * arg2) + (arg4 * arg4);
     var_fv0 = sqrt(temp_fa0);
     if (var_fv0 != var_fv0) {
-        var_fv0 = func_8005A590(temp_fa0);
+        var_fv0 = sqrt(temp_fa0);
     }
     return (f32) var_fv0;
 }

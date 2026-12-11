@@ -25,21 +25,23 @@ s32 func_80032CE8(void *arg0) {
     u32 var_s0;
 
     temp_a3 = M2C_FIELD(arg0, u32 *, 0x2DC);
-    temp_v0 = ((u32) ((D_8008E9E0 - M2C_FIELD(arg0, s32 *, 0x2E4)) * temp_a3) / (u32) M2C_FIELD(arg0, u32 *, 0x2E0)) + 1;
+    var_v0 = ((u32) ((D_8008E9E0 - M2C_FIELD(arg0, s32 *, 0x2E4)) * temp_a3) / (u32) M2C_FIELD(arg0, u32 *, 0x2E0)); do { temp_v0 = var_v0 + 1;
     var_a1 = temp_v0;
-    do { var_s0 = 0; } while (0);
+    var_s0 = 0;
     if (temp_v0 <= 0) {
+do {
         var_a1 = 1;
         var_s0 = temp_a3 >> 0x1F;
-    } else if (temp_v0 >= D_8007B210) {
+} while (0);
+} else if (temp_v0 >= D_8007B210) {
         var_s0 = (s32) temp_a3 > 0;
         var_a1 = D_8007B212 - 1;
     }
-    do { var_v0 = var_s0 ^ 1; } while (0);
+    var_v0 = var_s0 ^ 1; } while (0);
     if (var_a1 != M2C_FIELD(arg0, s16 *, 0x2FA)) {/*__repair_call_balance*/if(var_s0){
-        func_80032B14(arg0, var_a1 & 0xFFFF);}else{
-        func_80032B14(arg0, var_a1 & 0xFFFF);}
-        do { var_v0 = var_s0 ^ 1; } while (0);
+        func_80032B14(arg0, (u16)var_a1);}else{
+        func_80032B14(arg0, (u16)var_a1);}
+        var_v0 = var_s0 ^ 1;
     }
     return var_v0;
 }

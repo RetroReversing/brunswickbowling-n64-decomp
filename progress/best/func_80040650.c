@@ -25,8 +25,7 @@ extern char D_8009C540[];
 extern char D_8009D630[];
 
 s32 func_80040650(void *arg0, s32 arg1) {
-    u8 sp20;
-    u8 sp21;
+    u8 sp20[2];
     s32 var_a3;
     s32 var_s1;
     u32 temp_a0;
@@ -36,15 +35,15 @@ s32 func_80040650(void *arg0, s32 arg1) {
 
     var_s1 = osPfsAllocateFile((arg1 * 0x68) + D_8009D630, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, 0x3E00, (arg1 * 4) + D_8009C540);
     if (var_s1 == 9) {
-        var_s1 = 0;
+        
     }
-    func_80021A94(D_80083BA8, &sp20);
+    func_80021A94((var_s1 = 0, D_80083BA8), sp20);
+    var_a2 = sp20;
     var_s0 = D_80083BA8 + 0x1680;
+    temp_a0 = func_8005A0E0() ^ D_8008E9E0;
     var_a3 = 1;
-    var_a2 = &sp20;
-    temp_a0 = D_8008E9E0 ^ func_8005A0E0();
-    sp21 ^= temp_a0;
-    sp20 ^= temp_a0 >> 8;
+    sp20[1] ^= temp_a0;
+    sp20[0] ^= temp_a0 >> 8;
     do {
         temp_v0 = *(u8 *)var_a2;
         var_a2 += 1;
@@ -52,8 +51,8 @@ s32 func_80040650(void *arg0, s32 arg1) {
         *(u8 *)var_s0 = temp_v0;
         var_s0 += 1;
     } while (var_a3 != -1);
-    D_8008EB14 = sp20;
-    D_8008EB15 = sp21;
+    D_8008EB14 = sp20[0];
+    do { D_8008EB15 = sp20[1]; } while (0);
     M2C_FIELD(arg0, s32 *, 4) = 1;
     return var_s1;
 }

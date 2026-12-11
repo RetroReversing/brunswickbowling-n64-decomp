@@ -13,40 +13,49 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_8007B210;
-extern M2C_UNK D_8007B214;
-extern M2C_UNK D_8007BB04;
+extern s32 D_8007B214;
+extern s32 D_8007BB04;
 extern s32 D_8007C3F4;
 extern u16 D_80099140;
 
+typedef struct { unsigned char pad[4]; int value; } __repair_field_4;
 void func_8000F968(void) {
+    s32 *__base_D_8007B210;
+  char *__repair_entry___repair_addr;
+char *__repair_addr;
+
     s32 temp_a3;
-    s32 temp_v1;
     s32 var_t1;
     void *var_a1;
     void *var_a2;
+    u16 *d_8007bb04_base;
 
     var_t1 = 1;
     do {
+        __repair_entry___repair_addr = __repair_addr;
         var_a1 = (D_80099140 * 0x48) + D_8007C3F4;
         var_a2 = var_a1 - 0x48;
         temp_a3 = var_a1 - 8;
-        temp_v1 = D_8007B210 * 2;
-        *(temp_v1 + &D_8007BB04) = D_80099140;
-        *(temp_v1 + &D_8007B214) = 0x10;
+        d_8007bb04_base = (u16 *)&D_8007BB04;
+        __base_D_8007B210 = &D_8007B210;
+        d_8007bb04_base[(*__base_D_8007B210)] = D_80099140;
+        ((u16 *) &D_8007B214)[(*__base_D_8007B210)] = 0x10;
+__repair_addr = (char *)((s8 *)var_a1 + 0);
+
 loop_2:
-        M2C_FIELD(var_a1, s32 *, 0) = (s32) M2C_FIELD(var_a2, s32 *, 0);
-        M2C_FIELD(var_a1, s32 *, 4) = (s32) M2C_FIELD(var_a2, s32 *, 4);
-        M2C_FIELD(var_a1, s32 *, 8) = (s32) M2C_FIELD(var_a2, s32 *, 8);
-        M2C_FIELD(var_a1, s32 *, 0xC) = (s32) M2C_FIELD(var_a2, s32 *, 0xC);
-        var_a2 += 0x10;
+        (*(s32 *)(__repair_entry___repair_addr)) = (s32) (*(const s32 *)((s8 *)var_a2 + 0));
+        ((__repair_field_4 *)var_a1)->value = (s32) (*(const s32 *)((s8 *)var_a2 + 4));
+        (*(s32 *)((s8 *)var_a1 + 8)) = (s32) (*(const s32 *)((s8 *)var_a2 + 8));
+        (*(s32 *)((s8 *)var_a1 + 0xC)) = (s32) (*(const s32 *)((s8 *)var_a2 + 0xC));
+        do { var_a2 += 0x10; } while (0);
         var_a1 += 0x10;
         if (var_a2 != temp_a3) {
             goto loop_2;
         }
         var_t1 += 1;
-        M2C_FIELD(var_a1, s32 *, 0) = (s32) M2C_FIELD(var_a2, s32 *, 0);
-        M2C_FIELD(var_a1, s32 *, 4) = (s32) M2C_FIELD(var_a2, s32 *, 4);
-        D_80099140 += 1;
-        D_8007B210 += 1;
+        do { (*(s32 *)((s8 *)var_a1 + 0)) = (s32) (*(const s32 *)((s8 *)var_a2 + 0));
+        ((__repair_field_4 *)var_a1)->value = (s32) (*(const s32 *)((s8 *)var_a2 + 4)); } while (0);
+        { s32 old, add, sum; do { old = D_80099140; } while (0);add = 1;sum = old + add;D_80099140 = sum; }
+        (char *)__base_D_8007B210 += 1;
     } while (var_t1 < 4);
 }

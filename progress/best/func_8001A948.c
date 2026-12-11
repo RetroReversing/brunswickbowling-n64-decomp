@@ -23,15 +23,16 @@ extern s32 D_80089C54;
 extern M2C_UNK D_8008C9CC;
 extern M2C_UNK D_800926E8;
 
+typedef struct { u8 pad_0[0x1A]; u16 f1A; s32 f1C; } PtrRec_arg0;
 s32 func_8001A948(void *arg0) {
     s16 temp_v0;
     s32 temp_a0;
     s32 var_v0;
 
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    if (((PtrRec_arg0 *) arg0)->f1C != 0) {
+        ((PtrRec_arg0 *) arg0)->f1C = 0;
         func_80047A68(&D_800926E8);
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x1A) + 2;
+        temp_v0 = ((PtrRec_arg0 *) arg0)->f1A + 2;
         switch (temp_v0) {
         case 3:
         case 4:
@@ -49,7 +50,7 @@ s32 func_8001A948(void *arg0) {
         }
     }
     temp_a0 = func_80047B44(&D_800926E8);
-    if ((s16) M2C_FIELD(arg0, u16 *, 0x1A) != 0) {
+    if ((s16) ((PtrRec_arg0 *) arg0)->f1A != 0) {
         if (temp_a0 == 0) {
             return 1;
         }

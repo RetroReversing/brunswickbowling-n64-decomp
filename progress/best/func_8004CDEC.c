@@ -19,7 +19,8 @@ u32 func_8004CDEC(s32 arg0, s32 arg1) {
     
     u32 temp_v1;
 
-    temp_v1 = (D_80095CE0 - (arg0 + arg1)) & -arg1;
+    temp_v1 = -arg1;
+    temp_v1 &= ((D_80095CE0 - (arg0 + arg1)));
     if (temp_v1 >= (u32) &D_80358900) {
         arg1 = temp_v1;
         D_80095CE0 = temp_v1;

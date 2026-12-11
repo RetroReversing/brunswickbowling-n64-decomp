@@ -26,53 +26,50 @@ void func_8003F798(void *arg0) {
     s16 temp_v0_2;
     s16 temp_v0_3;
     s16 temp_v0_4;
-    s16 var_a1;
-    s16 var_a2;
-    s16 var_a2_2;
-    s16 var_a2_3;
     s32 temp_v1;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v1;
+    s16 var_v0;
+    int var_v0_2;
+    
+    
 
-    var_a2 = 0;
+    var_v0 = 0;
     D_8009C528 = 0;
     D_8009C52A = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     var_v0 = 0 << 0x10;
     do {
         *((var_v0 >> 0xE) + &D_8009C430) = 0;
-        temp_v0 = var_a2 + 1;
-        var_a2 = temp_v0;
-        var_v0 = var_a2 << 0x10;
+        temp_v0 = var_v0 + 1;
+        var_v0 = var_v0 << 0x10;
+        var_v0 = temp_v0;
     } while (temp_v0 < 0x3E);
-    var_a2_2 = 0;
-    var_v1 = 0 << 0x10;
+    var_v0 = 0;
+    var_v0 = 0 << 0x10;
     do {
-        temp_v1 = var_v1 >> 0x10;
+        temp_v1 = var_v0 >> 0x10;
         *(temp_v1 + &D_8009C52C) = 5;
-        var_a1 = 0;
-        var_v0_2 = 0 << 0x10;
+        do { var_v0_2 = 0; } while (0);
+        do { var_v0_2 = 0 << 0x10; } while (0);
 loop_4:
-        *((var_v0_2 >> 0xF) + (temp_v1 * 0x7C) + &D_8009C240) = 0;
-        temp_v0_3 = var_a1 + 1;
-        var_a1 = temp_v0_3;
-        var_v0_2 = var_a1 << 0x10;
-        if (temp_v0_3 < 0x3E) {
+        temp_v1 = temp_v1 * 0x7C;
+        *((var_v0_2 >> 0xF) + temp_v1 + (u8 *)&D_8009C240) = 0;
+        temp_v0_3 = var_v0_2 + 1;
+        var_v0_2 = temp_v0_3;
+        do { var_v0_2 = var_v0_2 << 0x10; } while (0);
+        do { if (temp_v0_3 < 0x3E) {
             goto loop_4;
-        }
-        temp_v0_2 = var_a2_2 + 1;
-        var_a2_2 = temp_v0_2;
-        var_v1 = var_a2_2 << 0x10;
+        } } while (0);
+        temp_v0_2 = var_v0 + 1;
+        var_v0 = var_v0 << 0x10;
+        var_v0 = temp_v0_2;
     } while (temp_v0_2 < 4);
-    var_a2_3 = 0;
-    var_v0_3 = 0 << 0x10;
+    var_v0 = 0;
+    var_v0 = 0 << 0x10;
     do {
-        *((var_v0_3 >> 0x10) + &D_8009C220) = 0;
-        temp_v0_4 = var_a2_3 + 1;
-        var_a2_3 = temp_v0_4;
-        var_v0_3 = var_a2_3 << 0x10;
+        *((var_v0 >> 0x10) + &D_8009C220) = 0;
+        temp_v0_4 = var_v0 + 1;
+        var_v0 = var_v0 << 0x10;
+        var_v0 = temp_v0_4;
     } while (temp_v0_4 < 0x17);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8008E9F4;
     D_8008E9E0 = 0x10;

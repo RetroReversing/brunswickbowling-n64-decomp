@@ -30,7 +30,7 @@ M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 s32 func_8004684C(s32);                             /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_80051240(s32 *, M2C_UNK);              /* extern */
-M2C_UNK func_8005978C(s32 *, M2C_UNK *, s32);       /* extern */
+M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, s32);       /* extern */
 extern s32 D_8007797C;
 extern s32 D_800779A4;
 extern s32 D_800779BC;
@@ -110,7 +110,7 @@ loop_1:
         do {
             func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077D34);
             var_s0 += 1;
-            func_8005978C(&sp18, &D_80077D4C, *(((*__repair_home0) * 4) + &D_8008E9E4));
+            sprintfToBuffer(&sp18, &D_80077D4C, *(((*__repair_home0) * 4) + &D_8008E9E4));
             func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x73, &sp18);
             func_80042A1C(&D_8008ED80);
         } while (var_s0 < 2);
@@ -238,9 +238,9 @@ block_21:
                     func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x37, &D_80077E0C);
                     func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x46, &D_80077E2C);
                     var_s1_2 += 1;
-                    func_8005978C(&sp18, &D_80077E48, *(((*__repair_home0) * 4) + &D_8008E9E4));
+                    sprintfToBuffer(&sp18, &D_80077E48, *(((*__repair_home0) * 4) + &D_8008E9E4));
                     func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x55, &sp18);
-                    func_8005978C(&sp18, &D_80077E64, 0x3E);
+                    sprintfToBuffer(&sp18, &D_80077E64, 0x3E);
                     func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &sp18);
                     func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x73, &D_80077E78);
                     func_80039738(&D_8008CEEC, 5, 0, 0x64, 0x87, &D_800779A4);

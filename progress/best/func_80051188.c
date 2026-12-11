@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 D_8009DB1C;
 extern u32 D_8009DB20;
 
-void func_80051188(const void *arg0) {
+void func_80051188(void) {
 s32 __repair_operand;
 
     void *temp_a2;
@@ -25,7 +25,7 @@ s32 __repair_operand;
 
     temp = (u32) D_8009DB20;
     if (temp < 0x1C2U) {
-        var_a0 = arg0;
+        var_a0 = var_a0;
         temp_a2 = var_a0 + 0x30;
         if (M2C_FIELD(var_a0, const s32 *, 0x10) != 0) {
             __repair_operand = D_8009DB1C;

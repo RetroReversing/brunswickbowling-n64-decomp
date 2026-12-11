@@ -12,46 +12,54 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80032A74(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_80032AB0(void *, s16);                 /* extern */
-M2C_UNK func_80032B14(void *, s32);                 /* extern */
-M2C_UNK func_800473DC(M2C_UNK *, M2C_UNK *);        /* extern */
+s32 func_80032A74(void *, s32, s32);    /* extern */
+s32 func_80032AB0(void *, s16);                 /* extern */
+s32 func_80032B14(void *, s32);                 /* extern */
+s32 func_800473DC(s32 *, s32 *);        /* extern */
 extern f64 D_80077878;
 extern s32 D_8008E9E0;
-extern M2C_UNK D_80092484;
+extern s32 D_80092484;
 
 void func_80032DA0(void *arg0, s32 arg1) {
     union {
         unsigned char bytes[24];
-        struct { M2C_UNK value; } view_sp10;
+        struct { s32 value; } view_sp10;
         struct { unsigned char pad[16]; f64 value; } view_sp20;
     } m2c_initial_frame;
 
                  
     f64 temp_fs0;
-    s16 temp_s0;
+    s32 temp_s0;
     s16 temp_s3;
-    s16 var_s1;
+    s32 var_s1;
+    s16 var_s1_1;
     s32 temp_a0;
     s32 temp_a2;
     u32 temp_v1;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x2E4);
-    temp_a2 = M2C_FIELD(arg0, s32 *, 0x2DC);
-    temp_v1 = M2C_FIELD(arg0, u32 *, 0x2E0);
+    temp_a0 = (*(s32 *)((s8 *)arg0 + 0x2E4));
+    temp_a2 = (*(s32 *)((s8 *)arg0 + 0x2DC));
+    temp_v1 = (*(u32 *)((s8 *)arg0 + 0x2E0));
     temp_fs0 = D_80077878;
     var_s1 = ((u32) ((arg1 - temp_a0) * temp_a2) / temp_v1) + 1;
     temp_s3 = ((u32) ((D_8008E9E0 - temp_a0) * temp_a2) / temp_v1) + 1;
-loop_1:
-    temp_s0 = var_s1 + 1;
+loop_goto_1:
+{
+    int temp;
+    temp = var_s1 + 1;
+    temp_s0 = temp;
     func_80032B14(arg0, temp_s0 & 0xFFFF);
     func_800473DC(&D_80092484, &m2c_initial_frame.view_sp10.value);
-    var_s1 = temp_s0;
-    if (m2c_initial_frame.view_sp20.value < temp_fs0) {
-        if (temp_s0 < temp_s3) {
-            goto loop_1;
-        }
-    }
+    var_s1_1 = temp_s0;
+    if (!(m2c_initial_frame.view_sp20.value < temp_fs0))
+      goto loop_goto_end_1;
+}
+if (temp_s0 < temp_s3)
+{
+    goto loop_goto_1;
+}
+loop_goto_end_1:;
     func_80032A74(arg0, 1, 1);
-    func_80032AB0(arg0, temp_s0);
+    var_s1 = (s16)temp_s0;
+func_80032AB0(arg0, var_s1);
 }

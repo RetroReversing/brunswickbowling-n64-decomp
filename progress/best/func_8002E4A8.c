@@ -26,6 +26,6 @@ void func_8002E4A8(s32 *arg0) {
         }
         temp_v1_2 = *arg0;
         *arg0 = temp_v1_2 + 1;
-        func_80037264(&D_8008C0D0, 0, 1, 0, (temp_v1_2 * 7) + 0xF, 7);
+        func_80037264(&D_8008C0D0, 0, 1, 0, ((*arg0) * 7) + 0xF, 7);
     }
 }

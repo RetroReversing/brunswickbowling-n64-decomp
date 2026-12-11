@@ -23,7 +23,6 @@ void func_8001BDE4(void *arg0, void *arg1) {
     void *temp_a0;
     void *temp_v0;
     void *temp_v0_2;
-    void *temp_v1;
 
     if (M2C_FIELD(arg0, void **, 0x14) == NULL) {
         M2C_FIELD(arg0, void **, 0x14) = arg1;
@@ -39,9 +38,9 @@ void func_8001BDE4(void *arg0, void *arg1) {
             sp20 = sp28;
         }
     } else {
-        temp_v1 = M2C_FIELD(arg0, void **, 0x14);
         M2C_FIELD(arg0, void **, 0x18) = arg1;
-        temp_v0_2 = M2C_FIELD(temp_v1, void **, 0x10);
-        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *), 0x5C)(temp_v1 + M2C_FIELD(temp_v0_2, s16 *, 0x58));
+        sp28 = M2C_FIELD(arg0, void **, 0x14);
+        temp_v0_2 = M2C_FIELD(sp28, void **, 0x10);
+        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *), 0x5C)(sp28 + M2C_FIELD(temp_v0_2, s16 *, 0x58));
     }
 }

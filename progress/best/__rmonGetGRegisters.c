@@ -1,78 +1,48 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void *__rmonGetTCB(s32);                           /* extern */
-M2C_UNK __rmonSendReply(M2C_UNK *, M2C_UNK, M2C_UNK, void *); /* extern */
-
+/* Same-name source lead: __rmonGetGRegisters in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */
 s32 __rmonGetGRegisters(void *arg0) {
-    M2C_UNK sp10;
-    u8 sp14;
-    s16 sp16;
-    s32 sp1C;
-    s32 sp20;
-    M2C_UNK sp80;
-    s32 spA8;
-    s32 spAC;
-    s32 spB0;
-    M2C_UNK *var_a2_2;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_v0;
-    u8 *var_a2;
-    void *temp_v0;
-    void *var_a0;
-    void *var_a0_2;
+    register s32 *msg = arg0;
+    struct {
+        s32 w0;
+        u8 tag;     /* +4 */
+        u8 p5;
+        s16 zero;   /* +6 */
+        s32 w8;
+        s32 id;     /* +C */
+        s32 reg[0x25]; /* +0x10: KKGregSet gregs[37] (0 zero, 1..0x19 at..t9, 0x1C..0x21 gp..hi, 0x22 cause, 0x23 pc, 0x24 sr) */
+    } hdr;
+    OSThread *ctx;
+    s64 *src;
+    register s32 i;
 
-    sp1C = M2C_FIELD(arg0, s32 *, 0xC);
-    sp16 = 0;
-    sp14 = M2C_FIELD(arg0, u8 *, 4);
-    var_v0 = -2;
-    if (M2C_FIELD(arg0, u8 *, 9) == 0) {
-        temp_v0 = __rmonGetTCB(M2C_FIELD(arg0, s32 *, 0xC));
-        var_a1 = 1;
-        if (temp_v0 == NULL) {
+    hdr.id = msg[3];
+    hdr.tag = ((u8 *)msg)[4];
+    hdr.zero = 0;
+    if (((u8 *)msg)[9] == 0) {
+        ctx = __rmonGetTCB(msg[3]);
+        if (ctx == NULL) {
             return -2;
         }
-        var_a0 = temp_v0 + 0x20;
-        var_a2 = &sp14;
-        do {
-            temp_v1 = M2C_FIELD(var_a0, s32 *, 4);
-            var_a1 += 1;
-            var_a0 += 8;
-            M2C_FIELD(var_a2, s32 *, 0x10) = temp_v1;
-            var_a2 += 4;
-        } while (var_a1 < 0x1A);
-        var_a1_2 = 0x1C;
-        var_a0_2 = temp_v0 + 0xE8;
-        var_a2_2 = &sp80;
-        do {
-            temp_v1_2 = M2C_FIELD(var_a0_2, s32 *, 4);
-            var_a1_2 += 1;
-            var_a0_2 += 8;
-            M2C_FIELD(var_a2_2, s32 *, 0x10) = temp_v1_2;
-            var_a2_2 += 4;
-        } while (var_a1_2 < 0x22);
-        spA8 = M2C_FIELD(temp_v0, s32 *, 0x120);
-        spAC = M2C_FIELD(temp_v0, s32 *, 0x11C);
-        sp20 = 0;
-        spB0 = M2C_FIELD(temp_v0, s32 *, 0x118);
-        __rmonSendReply(&sp10, 0xA4, 1, temp_v0);
-        var_v0 = 0;
-        /* Duplicate return node #8. Try simplifying control flow for better match */
-        return var_v0;
+        src = (s64 *)&ctx->context.at;
+        for (i = 1; i < 0x1A; i++) {
+            s64 temp2;
+            temp2 = *src;
+            hdr.reg[i] = (s32)temp2;
+            src++;
+        }
+        src = (s64 *)&ctx->context.gp;
+        for (i = 0x1C; i < 0x22; i++) {
+            s64 temp;
+            temp = *src;
+            hdr.reg[i] = (s32)temp;
+            src++;
+        }
+        hdr.reg[0x22] = ctx->context.cause;
+        hdr.reg[0x23] = ctx->context.pc;
+        hdr.reg[0x24] = ctx->context.sr;
+        hdr.reg[0] = 0;
+    } else {
+        return -2;
     }
-    return var_v0;
+    __rmonSendReply(&hdr, 0xA4, 1);
+    return 0;
 }

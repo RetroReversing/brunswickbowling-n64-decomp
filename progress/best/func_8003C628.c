@@ -21,7 +21,7 @@ s32 func_80023B50();
 s32 func_80023DC0();
 s32 func_80029B08();
 s32 *func_80041730();
-s32 func_8005978C();
+s32 sprintfToBuffer();
 extern char D_80078838[];
 extern char D_80078844[];
 extern char D_80078848[];
@@ -73,13 +73,13 @@ void func_8003C628(void *arg0) {
             if (M2C_FIELD(arg0, s32 *, 0x58) != 0) {
                 goto block_6;
             }
-            func_8005978C(D_8008D9EC, D_80078878, func_80041730(D_8008EB34, M2C_FIELD(arg0, s32 *, 0x50), D_8008CEB0, temp_a3));
-            func_8005978C(D_8008D9EC + 0x20, D_8007887C);
-            func_8005978C(D_8008D9EC + 0x40, D_8007888C);
-            func_8005978C(D_8008D9EC + 0x60, D_80078848);
-            func_8005978C(D_8008D9EC + 0x80, D_8007889C);
-            func_8005978C(D_8008D9EC + 0xA0, D_800788B4);
-            func_8005978C(D_8008D9EC + 0xC0, D_800788C8);
+            sprintfToBuffer(D_8008D9EC, D_80078878, func_80041730(D_8008EB34, M2C_FIELD(arg0, s32 *, 0x50), D_8008CEB0, temp_a3));
+            sprintfToBuffer(D_8008D9EC + 0x20, D_8007887C);
+            sprintfToBuffer(D_8008D9EC + 0x40, D_8007888C);
+            sprintfToBuffer(D_8008D9EC + 0x60, D_80078848);
+            sprintfToBuffer(D_8008D9EC + 0x80, D_8007889C);
+            sprintfToBuffer(D_8008D9EC + 0xA0, D_800788B4);
+            sprintfToBuffer(D_8008D9EC + 0xC0, D_800788C8);
             var_a2 = 7;
             M2C_FIELD(D_8008D8EC, s32 **, 0x38) = D_8008CF28;
             M2C_FIELD(D_8008D8EC, s32 **, 0x48) = D_8008CF28;
@@ -90,12 +90,12 @@ void func_8003C628(void *arg0) {
             D_8008D94C = 7;
         } else {
 block_6:
-            func_8005978C(D_8008D9EC, D_80078838, D_8008CEB0, temp_a3);
-            func_8005978C(D_8008D9EC + 0x20, D_80078844, func_80041730(D_8008EB34, M2C_FIELD(arg0, s32 *, 0x50)));
-            func_8005978C(D_8008D9EC + 0x40, D_80078848);
-            func_8005978C(D_8008D9EC + 0x60, D_8007884C);
-            func_8005978C(D_8008D9EC + 0x80, D_8007885C);
-            func_8005978C(D_8008D9EC + 0xA0, D_80078870, *((M2C_FIELD(arg0, s32 *, 0x50) * 4) + D_8008E9E4));
+            sprintfToBuffer(D_8008D9EC, D_80078838, D_8008CEB0, temp_a3);
+            sprintfToBuffer(D_8008D9EC + 0x20, D_80078844, func_80041730(D_8008EB34, M2C_FIELD(arg0, s32 *, 0x50)));
+            sprintfToBuffer(D_8008D9EC + 0x40, D_80078848);
+            sprintfToBuffer(D_8008D9EC + 0x60, D_8007884C);
+            sprintfToBuffer(D_8008D9EC + 0x80, D_8007885C);
+            sprintfToBuffer(D_8008D9EC + 0xA0, D_80078870, *((M2C_FIELD(arg0, s32 *, 0x50) * 4) + D_8008E9E4));
             var_a2 = 6;
             M2C_FIELD(D_8008D8EC, s32 **, 0x28) = D_8008CF28;
             M2C_FIELD(D_8008D8EC, s32 **, 0x38) = D_8008CF28;
@@ -106,9 +106,9 @@ block_6:
             D_8008D93C = 7;
         }
     } else {
-        func_8005978C(D_8008D9EC, D_800788D8, D_8008CEB0, temp_a3);
-        func_8005978C(D_8008D9EC + 0x20, D_800788E4);
-        func_8005978C(D_8008D9EC + 0x40, D_80078878, func_80041730(D_8008EB34, M2C_FIELD(arg0, s32 *, 0x50)));
+        sprintfToBuffer(D_8008D9EC, D_800788D8, D_8008CEB0, temp_a3);
+        sprintfToBuffer(D_8008D9EC + 0x20, D_800788E4);
+        sprintfToBuffer(D_8008D9EC + 0x40, D_80078878, func_80041730(D_8008EB34, M2C_FIELD(arg0, s32 *, 0x50)));
         var_a2 = 3;
     }
     func_80029B08(D_80083A70, D_8008D8EC, var_a2);

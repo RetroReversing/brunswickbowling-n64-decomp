@@ -17,14 +17,13 @@ extern s32 D_8008BA98;
 
 void func_8002E674(s32 arg0) {
     s32 sp18;
-    s32 sp20;
-    s32 sp28;
+    
     s32 sp30;
 
-    do { sp18 = arg0; } while (0);
+    { sp18 = arg0; }
     sp30 = arg0;
-    sp28 = arg0;
-    sp30 = D_8008BA98;
-    func_8001C210(arg0, &sp30);
-    sp20 = sp28;
+    { sp30 = D_8008BA98; }
+    do { func_8001C210(arg0, &sp30); } while (0);
+    sp18 = arg0;
+    sp30 = sp18;
 }

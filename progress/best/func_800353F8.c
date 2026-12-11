@@ -21,8 +21,8 @@ M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8004684C(s32);                         /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_800580A0(s32 *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_8005978C(s32 *, M2C_UNK *, u32);       /* extern */
-s32 func_8005AAD0();          /* extern */
+M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, u32);       /* extern */
+s32 string_length_8003aea0();          /* extern */
 s32 func_8006F030(void *, M2C_UNK *, s32 *);        /* extern */
 s32 osPfsDeleteFile(void *, u16, s32, void *, void *); /* extern */
 s32 osPfsFileState(void *, s32, M2C_UNK *);         /* extern */
@@ -176,7 +176,7 @@ loop_17:
                             if (var_fp == var_s4) {
                                 var_s3_2 = 5;
                             }
-                            func_8005978C(&sp258, &D_80077C50, var_s4 + 1);
+                            sprintfToBuffer(&sp258, &D_80077C50, var_s4 + 1);
                             func_80039738(&D_8008CEEC, var_s3_2, 2, 0x55, var_s6 >> 0x10, &sp258);
                             func_800580A0(&sp258, 0, 0x40);
                             func_800580A0(&sp298, 0, 8);
@@ -242,7 +242,7 @@ block_36:
                                     } while ((s32) var_a1 < 4);
                                 }
                             }
-                            if (func_8005AAD0(&sp298, (s32) var_a1, (s32 *) var_a2, (s32) var_a3) != 0) {
+                            if (string_length_8003aea0(&sp298, (s32) var_a1, (s32 *) var_a2, (s32) var_a3) != 0) {
                                 appendString(&sp258, &D_80077C64);
                                 appendString(&sp258, &sp298);
                             }
@@ -253,7 +253,7 @@ block_36:
                             var_s7 += 0x20;
                             var_s5 += 4;
                             var_s4 += 1;
-                            func_8005978C(&sp258, &D_80077910, temp_a2 >> 8);
+                            sprintfToBuffer(&sp258, &D_80077910, temp_a2 >> 8);
                             func_80039738(&D_8008CEEC, var_s3_2, 2, 0x253, temp_s0, &sp258);
                             var_s6 += 0xA0000;
                             goto loop_17;
@@ -263,12 +263,12 @@ block_36:
                         if (var_a2_2 < 0) {
                             var_a2_2 += 0xFF;
                         }
-                        func_8005978C(&sp258, &D_80077910, (u32) (var_a2_2 >> 8));
+                        sprintfToBuffer(&sp258, &D_80077910, (u32) (var_a2_2 >> 8));
                         func_80039738(&D_8008CF28, 5, 0, 0xB4, 0xCB, &sp258);
-                        func_8005978C(&sp258, &D_80077910, 1U);
+                        sprintfToBuffer(&sp258, &D_80077910, 1U);
                         func_80039738(&D_8008CF28, 7, 1, 0x140, 0xCB, &D_80077C7C);
                         func_80039738(&D_8008CF28, 5, 1, 0x18C, 0xCB, &sp258);
-                        func_8005978C(&sp258, &D_80077910, 0x3EU);
+                        sprintfToBuffer(&sp258, &D_80077910, 0x3EU);
                         func_80039738(&D_8008CF28, 7, 2, 0x24B, 0xCB, &D_80077C90);
                         func_80039738(&D_8008CF28, 5, 2, 0x256, 0xCB, &sp258);
                         if (sp2B4 > 0) {
@@ -361,7 +361,7 @@ loop_80:
                                     *temp_v1_7 = 0;
                                 } while (var_a1_3 < 4);
                             }
-                            if (func_8005AAD0(&sp298, var_a1_3, &sp298) != 0) {
+                            if (string_length_8003aea0(&sp298, var_a1_3, &sp298) != 0) {
                                 appendString(&sp258, &D_80077C64);
                                 appendString(&sp258, &sp298);
                             }

@@ -4,6 +4,7 @@ s32 func_80057BA0();                             /* extern */
 s32 func_80057B50(f64 arg0) {
     s32 temp_ret;
 
+    { long long phantom_wide = temp_ret; }
     if (!(arg0 < 0.0)) {
         return func_80057BA0();
     }

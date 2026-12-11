@@ -18,6 +18,7 @@ extern f64 D_800734B8;
 
 f64 func_80010D14(void *arg0) {
     f64 temp_fv0;
+    f64 temp_product;
     f64 var_fs0;
     f64 var_fs1;
     f64 var_ft0;
@@ -26,8 +27,9 @@ f64 func_80010D14(void *arg0) {
     var_fs0 = func_80057DC0(M2C_FIELD(arg0, f64 *, 8));
     temp_fv0 = func_80057DC0(M2C_FIELD(arg0, f64 *, 0x10));
     if (var_fs1 <= temp_fv0) {
-        var_ft0 = temp_fv0;
-        if (!(var_fs0 <= temp_fv0)) {
+        if (var_fs0 <= temp_fv0) {
+            var_ft0 = temp_fv0;
+        } else {
             var_ft0 = var_fs0;
             goto block_4;
         }
@@ -41,5 +43,7 @@ block_4:
             var_fs1 = temp_fv0;
         }
     }
-    return (var_ft0 * D_800734B0) + ((var_fs1 + var_fs0) * D_800734B8);
+    temp_product = var_ft0 * D_800734B0;
+    var_fs0 = var_fs1 + var_fs0;
+    return temp_product + (var_fs0 * D_800734B8);
 }

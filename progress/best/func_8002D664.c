@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001C210(void **);                     /* extern */
-M2C_UNK func_8002E428(M2C_UNK *, M2C_UNK, void *);  /* extern */
-extern M2C_UNK D_8008ABE0;
-extern M2C_UNK D_8008BA90;
-extern M2C_UNK D_8008ED80;
+s32 func_8001C210(void *arg0, void **);                     /* extern */
+s32 func_8002E428(s32 *, void *);  /* extern */
+extern s32 D_8008ABE0;
+extern s32 D_8008BA90;
+extern s32 D_8008ED80;
 
 void func_8002D664(void *arg0, void *arg1) {
     void *sp18;
@@ -25,16 +25,16 @@ void func_8002D664(void *arg0, void *arg1) {
     void *sp30;
     void *sp38;
 
-    M2C_FIELD(M2C_FIELD(arg1, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg1, void ***, 4);
-    *M2C_FIELD(arg1, void ***, 4) = M2C_FIELD(arg1, void **, 0);
+    do { (*(void ***)((s8 *)(*(void **)((s8 *)arg1 + 0)) + 4)) = (void **) (*(void ***)((s8 *)arg1 + 4)); } while (0);
+    *(*(void ***)((s8 *)arg1 + 4)) = (*(void **)((s8 *)arg1 + 0));
     sp18 = arg0;
     sp30 = arg0;
     sp28 = arg0;
     sp38 = &D_8008BA90 + 8;
-    func_8001C210(&sp38);
+    func_8001C210(arg0, &sp38);
     sp20 = sp28;
-    M2C_FIELD(arg0, void **, 0x14) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x18) = (s16) M2C_FIELD(&D_8008ED80, s16 *, 0x318);
-    M2C_FIELD(&D_8008ED80, s16 *, 0x318) = -0xA0;
-    func_8002E428(&D_8008ABE0, -0xA0, sp18);
+    (*(void **)((s8 *)arg0 + 0x14)) = arg1;
+    do { (*(s16 *)((s8 *)arg0 + 0x18)) = (s16) (*(s16 *)((s8 *)&D_8008ED80 + 0x318)); } while (0);
+    (*(s16 *)((s8 *)&D_8008ED80 + 0x318)) = -0xA0;
+    func_8002E428(&D_8008ABE0, arg1);
 }

@@ -6,10 +6,10 @@ extern u8 D_800A4D20[];
 s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
-s32 func_80054950(void);
+s32 disableInterrupts(void);
 void storeBytes(u32, s32, s32);
 s32 func_80055BFC(s32, s32, s32, s32);
-void func_80054984(s32);
+void restoreInterrupts(s32);
 
 typedef struct {
     s32 src;
@@ -37,9 +37,9 @@ typedef struct {
         osSendMesg(D_800A4B50, &msg, 1);
         osRecvMesg(D_800A4D20, &result, 1);
     } else {
-        mask = func_80054950();
+        mask = disableInterrupts();
         result = func_80055BFC(0x707, objHandle, destId, param);
-        func_80054984(mask);
+        restoreInterrupts(mask);
     }
     return result;
 }

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -11,40 +10,44 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
-M2C_UNK func_800235F0();                            /* extern */
-M2C_UNK func_80023634(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
-extern M2C_UNK D_800749A4;
+s32 func_800235F0();
+s32 func_80023634();
+extern s32 D_800749A4;
 extern s32 D_80081B60;
-extern M2C_UNK D_80083014;
-extern M2C_UNK D_80083060;
-extern M2C_UNK *D_800835E4;
+extern s32 D_80083014;
+extern s32 D_80083060;
+extern s32 *D_800835E4;
 extern s32 D_800835E8;
-extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008D8EC;
-extern M2C_UNK D_8008D9EC;
+extern s32 D_8008CEB0;
+extern s32 D_8008D8EC;
+extern s32 D_8008D9EC;
 
 void func_8001C2E0(s32 arg0) {
-    M2C_UNK *var_a0;
-    M2C_UNK *var_v1;
+    char *var_a0;
+    char *var_v1;
     s32 var_a1;
+    s32 *__base_D_80083060;
+
+    __base_D_80083060 = &D_80083060;
 
     D_80081B60 = 2;
-    func_800235F0();
-    func_80023634(arg0, &D_800749A4, &D_80083014, 4, &D_80083060, 0);
+    func_800235F0(arg0);
+    func_80023634(arg0, &D_800749A4, &D_80083014, 4, __base_D_80083060, 0);
     var_a1 = 0;
     var_v1 = &D_8008D8EC;
     var_a0 = &D_8008D9EC;
     D_800835E8 = arg0;
-    D_800835E4 = &D_80083060;
+    D_800835E4 = __base_D_80083060;
     __repair_rows: {
-        M2C_FIELD(var_v1, M2C_UNK **, 0xC) = var_a0;
-        M2C_FIELD(var_v1, s32 *, 0) = 5;
-        M2C_FIELD(var_v1, s32 *, 4) = 1;
-        M2C_FIELD(var_v1, M2C_UNK **, 8) = &D_8008CEB0;
+        (*(s32 **)((s8 *)var_v1 + 0xC)) = var_a0;
+        do { (*(s32 *)((s8 *)var_v1 + 0)) = 5;
+        (*(s32 *)((s8 *)var_v1 + 4)) = 1;
+        (*(s32 **)((s8 *)var_v1 + 8)) = &D_8008CEB0;
         var_v1 += 0x10;
         var_a1 += 1;
-        var_a0 += 0x20;
+        var_a0 += 0x20; } while (0);
     }
 if (var_a1 < 0x10) goto __repair_rows;
 }

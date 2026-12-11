@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_800160A4(void *, s32);                 /* extern */
 s32 func_80039BC4(s32, void *);                     /* extern */
-s32 func_8005AAD0(s32);                             /* extern */
+s32 string_length_8003aea0(s32);                             /* extern */
 
 s32 func_800160D8(void *arg0, s8 arg1, s32 arg2) {
     s32 temp_s1;
@@ -26,22 +26,21 @@ s32 func_800160D8(void *arg0, s8 arg1, s32 arg2) {
 
     temp_s1 = arg0 + 8;
     var_v0 = 0;
-    if (func_8005AAD0(temp_s1) < (M2C_FIELD(arg0, u16 *, 0x10A) - 1)) {
-        do { do { var_a0 = func_8005AAD0(temp_s1); } while (0); } while (0);
-        do { var_v0_2 = arg0 + arg2; } while (0);
+    if (string_length_8003aea0(temp_s1) < (M2C_FIELD(arg0, u16 *, 0x10A) - 1)) {
+        var_a0 = string_length_8003aea0(temp_s1);
+        var_v0_2 = arg0 + arg2;
         if (var_a0 >= arg2) {
-            var_v1 = (void *) ((var_a0) + (s32) arg0);
-            __repair_rows: {
+            var_v1 = var_a0 + arg0;
+            do {
                 temp_v0 = M2C_FIELD((arg0 + var_a0), u8 *, 8);
                 var_a0 -= 1;
                 M2C_FIELD(var_v1, u8 *, 9) = temp_v0;
-                var_v1 = (void *) ((var_a0) + (s32) arg0);
-            }
-if (var_a0 >= arg2) goto __repair_rows;
-            do { do { var_v0_2 = arg0 + arg2; } while (0); } while (0);
+                var_v1 = var_a0 + arg0;
+            } while (var_a0 >= arg2);
+            var_v0_2 = arg0 + arg2;
         }
-        do { M2C_FIELD(var_v0_2, s8 *, 8) = arg1; } while (0);
-        if (func_80039BC4(M2C_FIELD(arg0, s32 *, 4), arg0 + 8) > (s32) M2C_FIELD(arg0, u16 *, 0x108)) {
+        M2C_FIELD(var_v0_2, s8 *, 8) = arg1;
+        if ((s32) M2C_FIELD(arg0, u16 *, 0x108) < func_80039BC4(M2C_FIELD(arg0, s32 *, 4), arg0 + 8)) {
             func_800160A4(arg0, arg2);
             return 0;
         }

@@ -25,9 +25,9 @@ void func_80032558(void *arg0, void *arg1, s32 arg2) {
         unsigned char bytes[48];
         struct { s32 value; } view_sp10;
         struct { unsigned char pad[4]; s32 value; } view_sp14;
-        struct { unsigned char pad[8]; s32 value; } view_sp18;
+        s32 view_sp18_value;
         struct { unsigned char pad[12]; s32 value; } view_sp1C;
-        struct { unsigned char pad[16]; s32 value; } view_sp20;
+        s32 view_sp20_value;
         struct { unsigned char pad[20]; s32 value; } view_sp24;
         struct { unsigned char pad[24]; f64 value; } view_sp28;
         struct { unsigned char pad[32]; s32 value; } view_sp30;
@@ -43,8 +43,6 @@ void func_80032558(void *arg0, void *arg1, s32 arg2) {
              
                                                     /* compiler-managed */
              
-             
-             
     f64 temp_fs0;
     f64 temp_fs1;
     f64 temp_fs2;
@@ -53,7 +51,7 @@ void func_80032558(void *arg0, void *arg1, s32 arg2) {
     s32 var_a3;
     s32 var_v0;
 
-    temp_v1 = M2C_FIELD(arg1, s16 *, 0);
+    do { temp_v1 = M2C_FIELD(arg1, s16 *, 0); } while (0);
     if (temp_v1 < 0x7C) {
         var_a3 = 0x5DC;
         var_v0 = 0x514;
@@ -68,21 +66,28 @@ void func_80032558(void *arg0, void *arg1, s32 arg2) {
     }
     temp_fs1 = D_80077858;
     temp_fs2 = D_80077860;
-    temp_fs0 = ((f64) (var_a3 + ((M2C_FIELD(arg1, s16 *, 0) * var_v0) / 160)) / temp_fs1) * temp_fs2;
+    do { temp_fs0 = ((f64) (var_a3 + ((M2C_FIELD(arg1, s16 *, 0) * var_v0) / 160)) / temp_fs1) * temp_fs2; } while (0);
     func_800580A0(&m2c_initial_frame.view_sp28.value, 0, 0x18, var_a3);
     m2c_initial_frame.view_sp38.value = D_80077868;
-    m2c_initial_frame.view_sp28.value = ((f64) (M2C_FIELD(arg1, s16 *, 8) - M2C_FIELD(arg1, s16 *, 6)) / temp_fs1) * temp_fs2;
+    loop_goto_1:
+    {
+ m2c_initial_frame.view_sp28.value = ((f64) (M2C_FIELD(arg1, s16 *, 8) - M2C_FIELD(arg1, s16 *, 6)) / temp_fs1) * temp_fs2;
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     m2c_initial_frame.view_sp10.value = M2C_BITWISE(s32, m2c_initial_frame.view_sp28.value);
+    do { m2c_initial_frame.view_sp18_value = m2c_initial_frame.view_sp30.value;
     m2c_initial_frame.view_sp14.value = m2c_initial_frame.view_unksp2C.value;
-    m2c_initial_frame.view_sp18.value = m2c_initial_frame.view_sp30.value;
     m2c_initial_frame.view_sp1C.value = m2c_initial_frame.view_sp34.value;
-    m2c_initial_frame.view_sp20.value = (s32) m2c_initial_frame.view_sp38.value;
+    m2c_initial_frame.view_sp20_value = (s32) m2c_initial_frame.view_sp38.value;
     m2c_initial_frame.view_sp24.value = m2c_initial_frame.view_unksp3C.value;
-    func_80010BCC(&m2c_initial_frame.view_sp10.value);
-    temp_fv0 = M2C_BITWISE(f64, m2c_initial_frame.view_sp20.value) * temp_fs0;
+    do { func_80010BCC(&m2c_initial_frame.view_sp10.value); } while (0);
+    do { (void)&temp_fv0; } while (0); temp_fv0 = M2C_BITWISE(f64, m2c_initial_frame.view_sp20_value) * temp_fs0;
     m2c_initial_frame.view_sp10.value = M2C_BITWISE(f64, m2c_initial_frame.view_sp10.value) * temp_fs0;
-    m2c_initial_frame.view_sp18.value = M2C_BITWISE(f64, m2c_initial_frame.view_sp18.value) * temp_fs0;
-    m2c_initial_frame.view_sp20.value = temp_fv0;
+    m2c_initial_frame.view_sp18_value = M2C_BITWISE(f64, m2c_initial_frame.view_sp18_value) * temp_fs0;
+    do { m2c_initial_frame.view_sp20_value = temp_fv0; } while (0); } while (0);
     M2C_FIELD(arg0, f64 *, 0x338) = (f64) (((f64) M2C_FIELD(arg1, s16 *, 6) / temp_fs1) * temp_fs2);
     M2C_FIELD(arg0, f64 *, 0x340) = m2c_initial_frame.view_sp10.value;
     M2C_FIELD(arg0, f64 *, 0x348) = temp_fv0;

@@ -38,7 +38,7 @@ extern f64 D_8008EDA8;
 extern f64 D_8008EDB0;
 extern f64 D_8008EDC0;
 extern s32 D_8008F09C;
-extern s32 D_80097030;
+extern volatile s32 D_80097030;
 
 void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_a1;
@@ -98,8 +98,8 @@ block_16:
                 M2C_FIELD(&D_800826A0, f64 *, 0) += D_80073E60;
             }
             D_8008EDA0 = M2C_FIELD(&D_800826A0, f64 *, 0);
-            D_8008EDB0 = D_800826B0;
             D_8008EDA8 = -D_800826A8;
+            D_8008EDB0 = D_800826B0;
         }
         if (D_80082698 != D_80073E68) {
             D_80082698 = D_80073E68;

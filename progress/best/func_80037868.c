@@ -19,13 +19,16 @@ extern char D_8008C9CC[];
 
 void func_80037868(void *arg0) {
     u32 temp_a1;
+    char *__base_D_8008C9CC;
 
-    if (M2C_FIELD(arg0, s16 *, 0xE) != -1) {
+
+    if ((*(s16 *)((s8 *)arg0 + 0xE)) != -1) {
+        __base_D_8008C9CC = D_8008C9CC;
         do {
 
-        } while (func_8005BD58(M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0xE) * 4) + D_8008C9CC), s32 *, 0x140)) == 0);
+        } while (func_8005BD58((*(s32 *)((s8 *)(((*(s16 *)((s8 *)arg0 + 0xE)) * 4) + __base_D_8008C9CC) + 0x140))) == 0);
         func_80052A5C(2);
-        temp_a1 = M2C_FIELD(arg0, s16 *, 0xA) + M2C_FIELD(arg0, s16 *, 0xC);
-        func_8005B9F0(M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0xE) * 4) + D_8008C9CC), s32 *, 0x140), (s32) (temp_a1 + (temp_a1 >> 0x1F)) >> 1);
+        do { temp_a1 = (*(s16 *)((s8 *)arg0 + 0xA)) + (*(s16 *)((s8 *)arg0 + 0xC)); } while (0);
+        func_8005B9F0((*(s32 *)((s8 *)(((*(s16 *)((s8 *)arg0 + 0xE)) * 4) + __base_D_8008C9CC) + 0x140)), (s32) (temp_a1 + (temp_a1 >> 0x1F)) >> 1);
     }
 }

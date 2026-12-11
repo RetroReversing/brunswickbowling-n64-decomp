@@ -15,8 +15,11 @@ typedef s32 M2C_UNK32;
 s32 func_80045050();
 extern s32 D_8008F24C;
 
-void func_80045188(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
+void func_80045188(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, f32 unused_parameter, u8 arg7, s32 arg8) {
+    u8 temp;
     M2C_FIELD(arg0, s32 *, 4) = 9;
-    func_80045050(arg0, D_8008F24C, arg3, arg4, arg5 & 0xFF, arg6 & 0xFF, arg7 & 0xFF, arg8, 0);
+    do { temp = 0xFF;
+ temp &= arg7; } while (0);
+    do { func_80045050(arg0, D_8008F24C, arg3, arg4, arg5 & 0xFF, arg6 & 0xFF, temp, arg8); } while (0);
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }

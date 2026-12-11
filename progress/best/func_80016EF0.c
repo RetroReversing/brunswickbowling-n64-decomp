@@ -18,13 +18,12 @@ s32 func_80016EF0(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 temp_v1;
 
     if (arg0 != 0) {
-        temp_v1 = *arg1;
-        if (temp_v1 != 2) {
+        if ((temp_v1 = *arg1) != 2) {
             if (temp_v1 >= 3) {
-                if (temp_v1 != 3) {
-                    return 0;
+                if (temp_v1 == 3) {
+                    return;
                 }
-                return 1;
+
             }
             if (temp_v1 >= 0) {
                 *arg2 = D_8008E9E0;
@@ -39,5 +38,5 @@ s32 func_80016EF0(s32 arg0, s32 *arg1, s32 *arg2) {
         return *arg1 == 3;
     }
     *arg1 = 0;
-    return 0;
+    return arg1;
 }

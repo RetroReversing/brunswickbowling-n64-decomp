@@ -3,13 +3,13 @@
 extern s32 D_800971C4;
 extern u8 D_800A4B50[];
 extern u8 D_800A4D20[];
-s32 func_80055AF4(void);
+s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
-s32 func_80054950(void);
+s32 disableInterrupts(void);
 void func_8005509C(u32, s32, s32);
 s32 func_80055BFC(s32, s32, s32, s32);
-void func_80054984(s32);
+void restoreInterrupts(s32);
 
 typedef struct {
     s32 src;
@@ -30,7 +30,7 @@ s32 func_80055F38(s32 src, s32 dst) {
     s32 handle;
     s32 savedMask;
 
-    handle = func_80055AF4();
+    handle = nameLengthWithNul();
     if (D_800971C4 == 2) {
         msg.src = src;
         msg.handle = handle;
@@ -46,13 +46,13 @@ s32 func_80055F38(s32 src, s32 dst) {
             status |= 0xFFFF0000;
         }
     } else {
-        savedMask = func_80054950();
+        savedMask = disableInterrupts();
         func_8005509C(0xB1FF0000, src, handle);
         status = func_80055BFC(0x202, handle, dst, 0);
         if (status & 0x8000) {
             status |= 0xFFFF0000;
         }
-        func_80054984(savedMask);
+        restoreInterrupts(savedMask);
     }
     return status;
 }

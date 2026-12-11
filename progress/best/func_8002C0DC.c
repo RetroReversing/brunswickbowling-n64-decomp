@@ -135,7 +135,7 @@ block_32:
             do {
                 temp_a0_5 = *(s32 *)var_s0_4;
                 if (temp_a0_5 != 0) {
-                    func_8002E75C(temp_a0_5, arg2 == 0);
+                    do { do { func_8002E75C(temp_a0_5, arg2 == 0); } while (0); } while (0);
                 }
                 var_s1_4 += 1;
                 var_s0_4 += 4;

@@ -24,18 +24,24 @@ s32 *func_80050988(void) {
 
     temp_v0 = func_80050774();
     do { var_v0 = NULL; } while (0);
-    if (temp_v0 != NULL) {
+    if (temp_v0 != NULL)
+    {
       s32 *temp_v0_2;
         temp_v0_2 = M2C_FIELD(temp_v0, s32 **, 0x1C);
-        var_s1 = temp_v0_2;
-        if (temp_v0_2 == NULL) {
+        if (temp_v0_2 != NULL)
+        {
+          var_s1 = temp_v0_2;
+        }
+        else
+        {
             var_s1 = func_8004C9A8(D_8009C898, M2C_FIELD(temp_v0, s32 *, 0x18), 0x10);
             M2C_FIELD(temp_v0, s32 **, 0x1C) = var_s1;
-            if (var_s1 != NULL) {
+            if (var_s1 != NULL)
+            {
                 func_80050AE8(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x24), *var_s1, M2C_FIELD(temp_v0, s32 *, 0x18), M2C_FIELD(temp_v0, s32 *, 0x20), temp_v0 + 0x10);
             }
         }
         var_v0 = var_s1;
     }
-    return var_v0;
+    return var_s1;
 }

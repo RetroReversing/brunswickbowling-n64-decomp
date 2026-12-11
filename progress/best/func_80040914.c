@@ -31,15 +31,19 @@ s32 func_80040914(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s1;
     s32 var_s2;
     s32 var_v0;
+    s32 temp;
+    char *__base_D_8009C540;
+
+    __base_D_8009C540 = D_8009C540;
 
     var_s2 = arg2;
-    var_s0 = arg3;
+    var_s0_2 = arg3;
     var_s1 = -1;
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {
         M2C_FIELD(arg0, s32 *, 4) = 0;
         var_s2 = 0;
     }
-    if (var_s0 == -1) {
+    if (var_s0_2 == -1) {
         var_s0 = M2C_FIELD(arg0, s32 *, 0x8C);
     }
     if (func_80034BD8(var_s0, 1) != 0) {
@@ -48,8 +52,9 @@ s32 func_80040914(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_v0 = 0x3E00;
         }
+        temp = var_s0 * 4;
+        temp_s2 = func_8006E4A0((var_s0 * 0x68) + D_8009D630, *(temp + __base_D_8009C540), 1, 0, var_v0, arg1);
         var_s0_2 = 0x3C;
-        temp_s2 = func_8006E4A0((var_s0 * 0x68) + D_8009D630, *((var_s0 * 4) + D_8009C540), 1, 0, var_v0, arg1);
         do {
             func_800223C4(D_8008BA90);
             func_8003E544(D_80083AF0);

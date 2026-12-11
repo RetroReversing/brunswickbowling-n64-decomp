@@ -16,20 +16,18 @@ extern int D_800891B0;
 s32 func_80022B18();
 s32 func_80023FBC();
 
-void func_800464F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_800464F0(s32 arg0, s32 arg1, s32 arg2_in, s32 arg3) {
+  s32 arg2;
+  arg2 = arg2_in;
     if (arg2 >= 0x209) {
         if (arg2 < 0x20B) {
-            M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s16 *, 8) + &D_800891B0, (*(s32 *)&D_800891B0), &D_800891B0);
-
             func_80022B18(&D_800891B0);
+        } else {
+            if (arg2 == 0x20B) {
+                M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s16 *, 8) + (u8 *)&D_800891B0, (*(s32 *)&D_800891B0), &D_800891B0);
+                func_80022B18(&D_800891B0);
+            }
         }
-        else {
-if (arg2 == 0x20B) {
-            M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s16 *, 8) + &D_800891B0, (*(s32 *)&D_800891B0), &D_800891B0);
-
-            func_80022B18(&D_800891B0);
-        }
-}
     }
     loop_goto_1:
     {

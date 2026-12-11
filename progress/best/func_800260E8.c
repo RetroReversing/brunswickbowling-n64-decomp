@@ -16,7 +16,7 @@ M2C_UNK func_8002EB74(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *, s16 *, s16 *, M2C_UN
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, s16, s32, M2C_UNK *); /* extern */
 M2C_UNK func_80044FB0(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80045050(M2C_UNK *, s32, s16, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8005978C(M2C_UNK *, M2C_UNK *, s32);   /* extern */
+M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 extern M2C_UNK D_800760B8;
 extern M2C_UNK D_80076518;
 extern M2C_UNK D_80076524;
@@ -94,7 +94,7 @@ loop_5:
     var_v0_2 = var_s0 < 3;
 loop_8:
     if (var_v0_2 != 0) {
-        func_8005978C(&sp30, &D_800760B8, (M2C_FIELD(&D_8008B060, s32 *, 0x20) != 4) + var_s0);
+        sprintfToBuffer(&sp30, &D_800760B8, (M2C_FIELD(&D_8008B060, s32 *, 0x20) != 4) + var_s0);
         temp_v1_2 = *var_s1;
         var_s1 += 2;
         var_s0 += 1;

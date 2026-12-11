@@ -19,42 +19,38 @@ extern s32 D_800A3870;
 extern s32 D_800A3874;
 
 s32 func_80054574(s32 arg0, u32 arg1, s32 arg2) {
-    s32 temp_a1;
+    int arg1_flag;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
-    s32 var_v0;
 
     if (arg0 != 0) {
         if (arg2 == 0) {
-            if (arg1 > 0x15DBFU) {
-                var_v0 = arg0 + 7;
-                goto block_7;
-            }
+            do { arg1_flag = arg1 <= 0x15DBFU; } while (0);
+            if (arg1_flag) {
             /* Duplicate return node #5. Try simplifying control flow for better match */
-            return 1;
+            __shared_return_1:
+    return 0;
         }
+            else {
+                goto block_7;
+            }}
         if (arg1 <= 0xDDBFU) {
             /* Duplicate return node #5. Try simplifying control flow for better match */
-            return 1;
+            goto __shared_return_1;
         }
-        var_v0 = arg0 + 7;
 block_7:
-        temp_a1 = var_v0 & ~7;
-        D_800A3868 = temp_a1;
+        D_800A3868 = ((arg0 + 7) & ~7);
         if (arg2 != 0) {
-            temp_v1 = (temp_a1 + 0x8007) & ~7;
-            D_800A3870 = temp_v1;
-            D_800A3874 = temp_v1;
+            D_800A3870 = ((((arg0 + 7) & ~7) + 0x8007) & ~7);
+            D_800A3874 = ((((arg0 + 7) & ~7) + 0x8007) & ~7);
         } else {
-            temp_v0 = (temp_a1 + 0x8007) & ~7;
-            D_800A385C = temp_v0;
+            D_800A385C = ((((arg0 + 7) & ~7) + 0x8007) & ~7);
             D_800A3860 = 0;
-            temp_v0_2 = (temp_v0 + 0x8007) & ~7;
-            D_800A3870 = temp_v0_2;
-            D_800A3874 = temp_v0_2;
+            D_800A3870 = ((((((arg0 + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
+            D_800A3874 = ((((((arg0 + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
         }
         return 0;
     }
-    return 1;
+    goto __shared_return_1;
 }

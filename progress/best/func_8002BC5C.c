@@ -1,3 +1,5 @@
+/* Draft from identical target func_8002B6C4, retargeted and judged independently. */
+/* Draft from identical target func_8002BC5C, retargeted and judged independently. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,22 +22,25 @@ s32 func_80047948();
 extern char D_80083430[];
 extern char D_8008FE44[];
 
-void func_8002BC5C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_8002BC5C(void *arg0, u8 arg1, s32 arg2, s32 arg3) {
+    int *__base_D_800891B0;
     if (arg2 >= 0x209) {
         if (arg2 >= 0x20B) {
             if (arg2 == 0x20B) {
-                M2C_FIELD(*(s32 *)(void * *)(D_800891B0 + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)(D_800891B0 + 4), s16 *, 8) + &D_800891B0, D_800891B0, &D_800891B0);
-                func_80022B18(&D_800891B0);
+                __base_D_800891B0 = &D_800891B0; do { } while (0);
+                M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s16 *, 8) + (s8 *)(&D_800891B0), (*(&D_800891B0)), (&D_800891B0));
+                func_80022B18((&D_800891B0));
                 goto block_6;
             }
         } else {
-            func_80022B18(&D_800891B0);
-            if (func_80022AF4(&D_800891B0) == 0) {
+            __base_D_800891B0 = &D_800891B0;
+            func_80022B18(__base_D_800891B0);
+            if (func_80022AF4(__base_D_800891B0) == 0) {
                 M2C_FIELD(arg0, s32 **, 0x34) = D_80083430;
             }
 block_6:
-            func_80047948(D_8008FE44, 0, 0, 0);
+            func_80047948(D_8008FE44, 0, 0);
         }
     }
-    func_80023FBC(arg0, arg1 & 0xFF, arg2, arg3);
+    func_80023FBC(arg0, arg1, arg2, arg3);
 }

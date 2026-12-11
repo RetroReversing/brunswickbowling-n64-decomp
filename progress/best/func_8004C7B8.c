@@ -16,28 +16,50 @@ f64 func_8005A340(f64);                             /* extern */
 f64 func_8005A420(f64);                             /* extern */
 extern f32 D_80079BA0;
 
+typedef struct {
+    f32 m0;
+    f32 m4;
+    f32 m8;
+    f32 mC;
+    f32 m10;
+    f32 m14;
+    f32 m18;
+    f32 m1C;
+    f32 m20;
+    f32 m24;
+    f32 m28;
+    f32 m2C;
+    f32 m30;
+    f32 m34;
+    f32 m38;
+    f32 m3C;
+} Rec_func_8004C7B8_arg1;
+
 void func_8004C7B8(f32 arg0, void *arg1) {
     f32 temp_fs0_2;
     f32 temp_fv0;
     f64 temp_fs0;
+    float temp;
 
     temp_fs0 = (f64) arg0;
     temp_fs0_2 = (f32) func_8005A340(temp_fs0);
     temp_fv0 = (f32) func_8005A420(temp_fs0);
-    M2C_FIELD(arg1, f32 *, 0x14) = temp_fv0;
-    M2C_FIELD(arg1, f32 *, 0) = temp_fv0;
-    M2C_FIELD(arg1, f32 *, 4) = temp_fs0_2;
-    M2C_FIELD(arg1, f32 *, 0x10) = (f32) -temp_fs0_2;
-    M2C_FIELD(arg1, f32 *, 0x38) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x34) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x30) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x2C) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x24) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x20) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x1C) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x18) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0xC) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 8) = 0.0f;
-    M2C_FIELD(arg1, f32 *, 0x3C) = (f32) D_80079BA0;
-    M2C_FIELD(arg1, f32 *, 0x28) = (f32) D_80079BA0;
+    do { (((Rec_func_8004C7B8_arg1 *) arg1)->m14) = temp_fv0; } while (0);
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m0) = temp_fv0;
+    temp = 0.0f;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m4) = temp_fs0_2;
+    do { } while (0);
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m10) = (f32) -temp_fs0_2;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m38) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m34) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m30) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m2C) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m24) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m20) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m1C) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m18) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->mC) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m8) = temp;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m3C) = (f32) D_80079BA0;
+    (((Rec_func_8004C7B8_arg1 *) arg1)->m28) = (f32) D_80079BA0;
 }

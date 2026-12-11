@@ -33,15 +33,16 @@ s32 func_80016C70(void) {
         goto loop_goto_1;
     }
 loop_1:
-    if (var_s1_copy < D_8007DA44) {
+    if (var_s1_copy >= D_8007DA44) {
+    return 1;
+}
+    else {
         temp_v1 = M2C_FIELD(*var_s0, void ***, 0x44);
         temp_v0 = *temp_v1;
         do { var_s0 += 1; } while (0);
         if (M2C_FIELD(temp_v0, s32 (**)(void *), 0x24)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x20)) == 0) {
-            return 0;
+            return var_s1;
         }
         var_s1 += 1;
         goto loop_1;
-    }
-    return 1;
-}
+    }}

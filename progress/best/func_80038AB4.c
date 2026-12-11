@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038BD8(void *);                      /* extern */
-void **func_80050988(s32, M2C_UNK *);               /* extern */
-M2C_UNK func_80050DE8(s8 *, M2C_UNK *);             /* extern */
-M2C_UNK func_8005ACC0(s8 *, s32, M2C_UNK);          /* extern */
-extern M2C_UNK D_80078050;
+s32 func_80038BD8(void *);                      /* extern */
+void **func_80050988(s32, s32 *);               /* extern */
+s32 func_80050DE8(s8 *, s32 *);             /* extern */
+s32 func_8005ACC0(s8 *, void *, s32);          /* extern */
+extern s32 D_80078050;
 extern void **D_8008CC70;
 extern s8 D_8009C0B0;
 
@@ -34,12 +34,13 @@ s16 func_80038AB4(s32 arg0, void *arg1) {
     if (temp_v0 == NULL) {
         return 0;
     }
-    M2C_FIELD(arg1, void **, 0x3C) = (void *) *temp_v0;
-    func_8005ACC0(&D_8009C0B0, arg0, 0x1F);
+    (*(void **)((s8 *)arg1 + 0x3C)) = (void *) *temp_v0;
+    func_8005ACC0(&D_8009C0B0, arg1, 0x1F);
     var_v0 = -1;
-    if (M2C_FIELD(M2C_FIELD(arg1, void **, 0x3C), s32 *, 0) == 0x43324144) {
-        func_80038BD8(arg1);
-        var_v0 = M2C_FIELD(M2C_FIELD(arg1, void **, 0x3C), s16 *, 8);
+    if ((*(s32 *)((s8 *)(*(void **)((s8 *)arg1 + 0x3C)) + 0)) != 0x43324144) {
+        return var_v0;
     }
+    func_80038BD8(arg1);
+    var_v0 = (*(s16 *)((s8 *)(*(void **)((s8 *)arg1 + 0x3C)) + 8));
     return var_v0;
 }

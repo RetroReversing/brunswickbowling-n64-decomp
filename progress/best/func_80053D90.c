@@ -53,8 +53,8 @@ u32 func_80053D90(void) {
     s32 var_v0_4;
     s32 var_v1_2;
     s32 var_v1_3;
-    u16 temp_s0_2;
-    u16 var_s5;
+    s32 temp_s0_2 ;
+    s32 var_s5 ;
     u32 temp_fp;
     u32 temp_s3;
     u32 temp_s5;

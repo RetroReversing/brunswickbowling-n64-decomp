@@ -58,7 +58,7 @@ void func_800190B4(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
     D_80082EC0 = 2;
-    func_80038924(D_8008CB50);
+    func_80038924(D_8008CB50, 2);
     temp_v1 = (D_8007E4E0 * 4) + D_80081AD0;
     if ((M2C_FIELD(*temp_v1, u8 *, 0x18) ^ 1) == 0) {
         D_80082D58 = 0;

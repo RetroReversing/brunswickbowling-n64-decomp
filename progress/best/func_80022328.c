@@ -22,20 +22,24 @@ s32 func_80022328(void *arg0) {
 
     temp_s0 = arg0 + 8;
     sp10 = M2C_FIELD(arg0, void **, 8);
-loop_1:
+for (;;)
+{
     sp18 = temp_s0;
     if (sp10 != temp_s0) {
         temp_v0_2 = M2C_FIELD(sp10, void **, 0x10);
+        (void)&temp_v0_3;
         temp_v0_3 = M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x14)(sp10 + M2C_FIELD(temp_v0_2, s16 *, 0x10));
         if (temp_v0_3 == 0) {
             return 0;
         }
         if (temp_v0_3 != 2) {
             sp10 = M2C_FIELD(sp10, void **, 0);
-            goto loop_1;
+            continue;
         }
         goto block_6;
     }
+break;
+}
 block_6:
     temp_v0 = M2C_FIELD(arg0, void **, 0x10);
     return M2C_FIELD(temp_v0, s32 (**)(void *), 0x24)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x20));

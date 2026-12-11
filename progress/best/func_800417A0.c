@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80016044(void **, M2C_UNK *);          /* extern */
 M2C_UNK func_8001C210(void *, s32 *);               /* extern */
-M2C_UNK func_8005978C(void *, M2C_UNK *, s32);      /* extern */
+M2C_UNK sprintfToBuffer(void *, M2C_UNK *, s32);      /* extern */
 extern M2C_UNK D_80079640;
 extern M2C_UNK D_80079644;
 extern s32 D_8008BA98;
 
-void func_800417A0(void *arg0, void **arg1) {
+void func_800417A0(void *arg0_in, void **arg1) {
+  void * arg0;
     void *sp18;
     void *sp20;
     void *sp28;
@@ -27,12 +28,14 @@ void func_800417A0(void *arg0, void **arg1) {
     s32 sp38;
     s32 sp40;
     void *temp_v0;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     M2C_FIELD(arg0, void ***, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x118) = 0;
     temp_v0 = *arg1;
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, s32 *), 0x14)(arg1 + M2C_FIELD(temp_v0, s16 *, 0x10), &sp40);
-    func_8005978C(arg0 + 0x18, &D_80079640, sp40);
+    sprintfToBuffer(arg0 + 0x18, &D_80079640, sp40);
     func_80016044(M2C_FIELD(arg0, void ***, 0x14), &D_80079644);
     sp18 = arg0;
     sp30 = arg0;

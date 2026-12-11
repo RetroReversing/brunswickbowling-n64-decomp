@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_800205F8(M2C_UNK *, s32);                /* extern */
 s32 func_80020620(M2C_UNK *, s32, s32);             /* extern */
 M2C_UNK func_80029B08(s32, M2C_UNK *, s32);         /* extern */
-M2C_UNK func_8005A970(void *, s32);                 /* extern */
+M2C_UNK strcpy(void *, s32);                 /* extern */
 extern M2C_UNK D_80075758;
 extern M2C_UNK D_80075764;
 extern M2C_UNK D_80075768;
@@ -55,20 +55,20 @@ void func_8001F59C(void *arg0) {
     temp_v0 = func_800205F8(&D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50));
     if (M2C_FIELD(temp_v0, u8 *, 2) != 0) {
         temp_s0 = (0 << 5) + &D_8008D9EC;
-        func_8005A970(temp_s0, func_80020620(&D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), 0) + 2);
+        strcpy(temp_s0, func_80020620(&D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), 0) + 2);
         M2C_FIELD(((0 * 0x10) + &D_8008D8EC), void **, 0xC) = temp_s0;
         temp_a0 = (2 * 0x10) + &D_8008D8EC;
         M2C_FIELD(((1 * 0x10) + &D_8008D8EC), M2C_UNK **, 0xC) = &D_80075758;
         M2C_FIELD(temp_a0, M2C_UNK **, 8) = &D_8008CF28;
         M2C_FIELD(temp_a0, M2C_UNK **, 0xC) = &D_80075764;
         temp_s0_2 = (3 << 5) + &D_8008D9EC;
-        func_8005A970(temp_s0_2, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &D_8008B130));
+        strcpy(temp_s0_2, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &D_8008B130));
         var_s3 = 4;
         M2C_FIELD(((3 * 0x10) + &D_8008D8EC), void **, 0xC) = temp_s0_2;
     } else {
         temp_s1 = (0 << 5) + &D_8008D9EC;
         var_s2_2 = 0;
-        func_8005A970(temp_s1, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &D_8008B130));
+        strcpy(temp_s1, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &D_8008B130));
         var_s3 = 4;
         var_s4 = (4 << 5) + &D_8008D9EC;
         var_s0 = (4 * 0x10) + &D_8008D8EC;
@@ -85,7 +85,7 @@ void func_8001F59C(void *arg0) {
             M2C_FIELD(var_s0, s32 *, 4) = 1;
             M2C_FIELD(var_s0, M2C_UNK **, 8) = &D_8008CEB0;
             var_s3 += 1;
-            func_8005A970(var_s4, func_80020620(&D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), temp_a2_2) + 2);
+            strcpy(var_s4, func_80020620(&D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), temp_a2_2) + 2);
             M2C_FIELD(var_s0, void **, 0xC) = var_s4;
             var_s4 += 0x20;
             var_s0 += 0x10;

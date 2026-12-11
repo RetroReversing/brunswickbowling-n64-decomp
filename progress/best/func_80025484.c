@@ -26,21 +26,21 @@ void func_80025484(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
 
     D_800898FC = arg0;
-    D_80089928 = arg1;
     D_80089924 = arg2;
+    D_80089928 = arg1;
     D_80089920 = 0x10;
     D_8008991C = 8;
     if (arg0 != NULL) {
         D_80089918 = arg3;
         if (*arg0 != 0) {
-            var_s0 = arg0;
+            do { var_s0 = arg0; } while (0);
             do {
                 D_8008991C += 0xC;
                 var_v1 = D_80089920;
-                if (var_v1 < (func_80039BC4(D_8008CEB0, *(s32 *)var_s0) + 0x10)) {
+                do { if (var_v1 < (func_80039BC4(D_8008CEB0, *(s32 *)var_s0) + 0x10)) {
                     var_v1 = func_80039BC4(D_8008CEB0, *(s32 *)var_s0) + 0x10;
-                }
-                var_s0 += 4;
+                } } while (0);
+                do { var_s0 += 4; } while (0);
                 D_80089920 = var_v1;
             } while (*(s32 *)var_s0 != 0);
         }

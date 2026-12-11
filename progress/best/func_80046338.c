@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001C210(s32 *);                       /* extern */
+M2C_UNK func_8001C210(void *, s32 *);                       /* extern */
 extern s32 D_8008BA98;
 extern u8 D_8008F340;
 
@@ -28,7 +28,7 @@ void func_80046338(void *arg0) {
         sp30 = arg0;
         sp28 = arg0;
         sp38 = D_8008BA98;
-        func_8001C210(&sp38);
+        func_8001C210(arg0, &sp38);
         sp20 = sp28;
         M2C_FIELD(arg0, u8 *, 0x15) = 1U;
         M2C_FIELD(arg0, u16 *, 0x1C) = (u16) M2C_FIELD(arg0, u16 *, 0x1E);
