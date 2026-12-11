@@ -1,5 +1,5 @@
 /* identical to formatFloatGeneral in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
-extern u8 D_8007EA70[];
+extern s8 D_800A58F4;
 extern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);
 extern s32 strcpy(u8 *, u8 *);
 extern s32 func_80057FA0(u8 *, u8 *, s32);
@@ -27,7 +27,7 @@ u8 *formatFloatGeneral(s32 valueHi, s32 valueLo, s32 numDigits, u8 *outBuf)
             func_80057FA0(zeroFillPtr, digits, numDigits);
             writePtr = zeroFillPtr + numDigits;
 stripZeros:
-            if (*(s8 *)(D_8007EA70 + 0x6b24)) *writePtr = 0;
+            if (D_800A58F4) *writePtr = 0;
             else {
                 if (((s8 *)writePtr)[-1] == 0x30) do { writePtr--; } while (((s8 *)writePtr)[-1] == 0x30);
                 writePtr -= ((s8 *)writePtr)[-1] == 0x2e;
@@ -49,7 +49,7 @@ stripZeros:
     } else if (numDigits + 1 >= decimalPos) {
         func_80057FA0(writePtr, digits, decimalPos);
         writePtr[numDigits] = '0';
-        if (!*(s8 *)(D_8007EA70 + 0x6b24)) writePtr[decimalPos] = 0;
+        if (!D_800A58F4) writePtr[decimalPos] = 0;
         else { writePtr[decimalPos] = '.'; (writePtr + decimalPos)[1] = 0; }
     } else {
 expFormat:
