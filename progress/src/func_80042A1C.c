@@ -34,13 +34,11 @@ void func_80042A1C(void *arg0) {
 
     if (M2C_FIELD(arg0, s32 *, 0x320) != 0) {
         do {
-            var_v1 = 1;
-loop_2:
-            temp_v0_2 = var_v1 < 0xA;
-            var_v1 += 1;
-            if (temp_v0_2 != 0) {
-                goto loop_2;
-            }
+            var_v1 = 0;
+            do {
+                var_v1 += 1;
+                temp_v0_2 = var_v1 < 0xA;
+            } while (temp_v0_2 != 0);
             temp_v0 = func_8000FCD0();
             M2C_FIELD(arg0, s32 *, 0x320) = temp_v0;
         } while (temp_v0 != 0);
