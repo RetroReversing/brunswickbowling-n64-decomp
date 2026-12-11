@@ -15,26 +15,30 @@ typedef s32 M2C_UNK32;
 extern f64 D_80079930;
 extern f64 D_80079938;
 
-void func_80045DE0(void *arg0, s16 arg1) {
+void func_80045DE0(void *arg0, s32 arg1) {
+    f32 var_a1_float;
     f64 var_fv0;
     f64 var_fv1;
+    s32 var_a1_wide;
     s16 var_a1;
 
-    var_a1 = arg1;
-    if (var_a1 < 0) {
-        var_a1 = 0;
-    } else if (var_a1 >= 0x80) {
-        var_a1 = 0x7F;
+    var_a1_wide = arg1;
+    if (var_a1_wide < 0) {
+        var_a1_wide = 0;
+    } else if (var_a1_wide >= 0x80) {
+        var_a1_wide = 0x7F;
     }
+    var_a1 = (s16)var_a1_wide;
     M2C_FIELD(arg0, s16 *, 0x22) = var_a1;
     if ((M2C_FIELD(arg0, u8 *, 0x15) == 0) && (M2C_FIELD(arg0, u8 *, 0x16) != 0)) {
         if (M2C_FIELD(arg0, u8 *, 0x17) != 0) {
+            var_a1_float = (f32)var_a1;
             var_fv1 = D_80079930;
-            var_fv0 = (f64) (f32) var_a1;
         } else {
+            var_a1_float = (f32)var_a1;
             var_fv1 = D_80079938;
-            var_fv0 = (f64) (f32) var_a1;
         }
+        var_fv0 = (f64)var_a1_float;
         M2C_FIELD(arg0, s16 *, 0x1E) = (s16) (s32) (var_fv0 * var_fv1);
     }
 }
