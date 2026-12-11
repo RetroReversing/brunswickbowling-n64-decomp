@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft corrected for the two adjacent globals read by the target */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,13 +17,20 @@ extern int D_8008B3CC;
 extern char D_8008B130[];
 extern char D_8008B3A4[];
 
+typedef struct {
+    u8 pad_0[0x18];
+    s32 field_18;
+    u8 pad_1[0xC];
+    s32 field_28;
+} __repair_view_b3a4;
 s32 func_8001268C(void *arg0) {
+    __repair_view_b3a4 *__g_D_8008B3A4 = (__repair_view_b3a4 *)&D_8008B3A4;
     s32 temp_v0;
     u8 var_a1;
 
     var_a1 = M2C_FIELD(arg0, u8 *, 0x2E);
-    if (D_8008B3BC != 0) {
-        temp_v0 = var_a1 + M2C_FIELD(((D_8008B3CC * 0x1C) + D_8008B130), s8 *, 0x14);
+    if (__g_D_8008B3A4->field_18 != 0) {
+        { char *__fence___base_D_8008B130; { __fence___base_D_8008B130 = D_8008B130; } temp_v0 = var_a1 + M2C_FIELD(((__g_D_8008B3A4->field_28 * 0x1C) + __fence___base_D_8008B130), s8 *, 0x14); }
         var_a1 = (u8) temp_v0;
         if (temp_v0 <= 0) {
             var_a1 = 1;
