@@ -17161,6 +17161,22 @@
    "timeout": 20,
    "vram": 2147757952,
    "function": "func_80042F80"
+  },
+  "69072:2147552720": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2147552720,
+   "function": "func_80010DD0"
   }
  },
  "gp": 0,
@@ -17577,7 +17593,9 @@
    "seg": "code_8000EBB0_010DD0",
    "vram": 2147552720,
    "rom": 69072,
-   "asm": "asm/nonmatchings/code_8000EBB0_010DD0/func_80010DD0.s"
+   "asm": "asm/nonmatchings/code_8000EBB0_010DD0/func_80010DD0.s",
+   "c": "src/code_8000EBB0_010DD0/func_80010DD0.c",
+   "own": {}
   },
   {
    "name": "func_80010E04",

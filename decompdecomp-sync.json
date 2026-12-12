@@ -1135,7 +1135,8 @@
     "src/code_8003C00C/func_80042DA0.c": "aa68b0b931f9f3ec57a0ffa7d56bd46d40cc10af33d17a869762b021e55f0272",
     "src/code_8000EBB0_025084/func_80025084.c": "f87fc3bef49c26019904b42bd260bf5e0f04c069532c23ae01fbf5fd22fdc4d3",
     "src/code_80044808_04CBD8/func_8004CD00.c": "5f48faded00ca378346598ccff23e5dd6ded95e82a3c03c3d0fdf357e64c9a0a",
-    "src/code_8003C00C/func_80042F80.c": "811413d5c3eaff728acea0b208d6578b9f7dfa172375d7cc7ae458a7c2ddec87"
+    "src/code_8003C00C/func_80042F80.c": "811413d5c3eaff728acea0b208d6578b9f7dfa172375d7cc7ae458a7c2ddec87",
+    "src/code_8000EBB0_010DD0/func_80010DD0.c": "4a509026361d6165b2d91377b8b637922706dc60c1298f669cd9e9028a537496"
   },
   "accepted": [
     "__allocParam",
@@ -1260,6 +1261,7 @@
     "formatNumberToBuffer",
     "func_8000EBB0",
     "func_8000FCD0",
+    "func_80010DD0",
     "func_8001113C",
     "func_8001135C",
     "func_800114EC",
@@ -2286,6 +2288,10 @@
   ],
   "skipped": [
     {
+      "function": "func_8001B680",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "__osDevMgrMain",
       "reason": "Function is not yet byte-identical."
     },
@@ -2312,10 +2318,6 @@
     {
       "function": "__scSchedule",
       "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_8001B680",
-      "reason": "func_8001B680: not identical yet\n  - the ROM has no bytes at jtbl_80074880 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x80074880 (48 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_800466B0",
@@ -2391,7 +2393,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 1161,
+  "matched_app": 1162,
   "build_tools": {
     "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
