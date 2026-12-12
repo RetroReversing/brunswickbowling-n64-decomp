@@ -7194,5 +7194,41 @@
   "created_at": 1797014608.436275,
   "score_before": 15,
   "score_after": 15
+ },
+ {
+  "function": "func_80010BCC",
+  "text": "Profile probe: this saved C scores 1487 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002027.0595179,
+  "score_before": 1712,
+  "score_after": 1487,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99827dbbe8afa36076f63d73a13933a79bab16f02f9783dfdbb1d406beb8cbab"
+ },
+ {
+  "function": "func_80010BCC",
+  "text": "Hand-off of func_80010BCC: best 1712 (28 differing rows) in /tmp/dd-br-dec12-5q/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x18 | addiu $sp, $sp, -0x20\n  > |  | sdc1 $f20, 0x18($sp)\n  r | cvt.s.d $f12, $f0 | cvt.s.d $f20, $f0\n  r | sqrt.s $f2, $f12 | sqrt.s $f0, $f20\n  r | c.eq.s $f2, $f2 | c.eq.s $f0, $f0\n  o |  | nop\n  > |  | bc1t .L5c\n  > |  | mov.s $f2, $f0\n  > |  | jal ?sqrtf\n  > |  | mov.s $f12, $f20\n  > |  | mov.s $f2, $f0\n  > |  | c.eq.s $f2, $f2\n  o |  | nop\n  o | nop | mov.s $f12, $f20\n  r | cvt.d.s $f4, $f2 | cvt.d.s $f6, $f2\n  r | c.le.d $f4, $f0 | c.le.d $f6, $f0\n  r | ldc1 $f0, ($s0) | ldc1 $f4, ($s0)\n  > |  | div.d $f4, $f4, $f6\n  > |  | ldc1 $f2, 0x10($s0)\n  > |  | div.d $f2, $f2, $f6\n  i | ldc1 $f2, 0x10($s0) | ldc1 $f0, 8($s0)\n  r | div.d $f0, $f0, $f4 | div.d $f0, $f0, $f6\n  r | sdc1 $f0, ($s0) | sdc1 $f4, ($s0)\n  < | ldc1 $f0, 8($s0) | \n  < | div.d $f2, $f2, $f4 | \n  < | div.d $f0, $f0, $f4 | \n  > |  | ldc1 $f20, 0x18($sp)\n  s | addiu $sp, $sp, 0x18 | addiu $sp, $sp, 0x20\n\nRegister pairs (explain_regs.py):\n  $f6 where the target has $f4 (3 rows):\n  why not $f4: $f4 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $f4.\n  $f20 where the target has $f12 (2 rows):\n  why not $f12: $f12 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $f12.\n  $f0 where the target has $f2 (2 rows):\n  why not $f2: its own copy preference for $f0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 74 (1.67), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 74 (1.67), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f4 where the target has $f0 (2 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 77 (0.75), pseudo 79 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 77 (0.75), pseudo 79 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 77 (0.75), pseudo 79 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - baseline KMC saved candidate: 1712\n  - SN64 GCC 2.8.1 mfp64 profile: 510\n  - SN64 GCC 2.8.1 mfp32 score-10 candidate: 10 (compiler trial 4a69ea335fc1ae4f2e2f)\n  - root reuse temp_ft0_2 into temp_ft0 under mfp64: 495; KMC: 660\n  - float zero literal spelling variants (0.0f / 0): no codegen change\n  - separate root under SN mfp32: 40\n  - explicit x/z staging under KMC: 620\n  - z-only staging into temp_fv1 under SN mfp32: 60\n  - root reuse plus z staging into temp_fv1 under SN mfp32: 20\n  - swapped input local plus z staging (score-10 source): 10\n  - scoped x/y/z sum lifetime: 40; branch memory order changed x,z,y to x,y,z\n  - f64 declaration order only: 10; identical codegen/diff\n  - explicit sequential x2,y2,add,z2,add products: 30\n  - mixed x/y local updates while keeping z expression: 30\n  - branch-local distinct z staging on score-10 source: 40; branch access ord",
+  "by": "manual-d05411d221a942be",
+  "created_at": 1797047611.304188,
+  "score_before": 1712,
+  "score_after": 635,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99827dbbe8afa36076f63d73a13933a79bab16f02f9783dfdbb1d406beb8cbab"
+ },
+ {
+  "function": "func_80010BCC",
+  "text": "handed off at 1712: see the note (19 approaches tried)",
+  "by": "manual-d05411d221a942be",
+  "created_at": 1797047611.766968,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99827dbbe8afa36076f63d73a13933a79bab16f02f9783dfdbb1d406beb8cbab"
+ },
+ {
+  "function": "func_80010BCC",
+  "text": "Correction to the prior handoff: `/tmp/dd-br-dec12-5q/start/best.c` is the session-start source (score 1712), not the latest KMC best. The latest submitted source is `/tmp/dd-dec12-current-source.c` (revision f06281323868c96e537c, recorded attempt score 635; compiler trial 6b02abe9d910013e65c3 says same_current_source=true). The score-10 SN281 mfp32 trial source is separately preserved at `/tmp/dd-dec12-best10.c`, compiler trial 4a69ea335fc1ae4f2e2f. Handoff diff output for 1712 is therefore not the remaining diff for the 635 candidate; inspect the 635 source or compiler trial for its own rows. The score-10 near-match and allocation findings in the prior note remain correct.",
+  "by": "manual-d05411d221a942be",
+  "created_at": 1797047704.175196,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99827dbbe8afa36076f63d73a13933a79bab16f02f9783dfdbb1d406beb8cbab"
  }
 ]

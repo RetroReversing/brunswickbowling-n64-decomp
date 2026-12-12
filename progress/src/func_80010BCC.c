@@ -13,6 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_80065690(f32);                             /* extern */
+extern f32 sqrtf(f32);
 
 void func_80010BCC(void *arg0) {
     f32 temp_fa0;
@@ -27,13 +28,10 @@ void func_80010BCC(void *arg0) {
     temp_fv1 = M2C_FIELD(arg0, f64 *, 0x10);
     temp_fa0 = (f32) ((temp_fv0 * temp_fv0) + (temp_ft0 * temp_ft0) + (temp_fv1 * temp_fv1));
     var_fv1 = sqrtf(temp_fa0);
-    if (var_fv1 != var_fv1) {
-        var_fv1 = func_80065690(temp_fa0);
-    }
     temp_ft0_2 = (f64) var_fv1;
     if (!(temp_ft0_2 <= 0.0)) {
         M2C_FIELD(arg0, f64 *, 0) = (f64) (M2C_FIELD(arg0, f64 *, 0) / temp_ft0_2);
-        M2C_FIELD(arg0, f64 *, 0x10) = (f64) (M2C_FIELD(arg0, f64 *, 0x10) / temp_ft0_2);
         M2C_FIELD(arg0, f64 *, 8) = (f64) (M2C_FIELD(arg0, f64 *, 8) / temp_ft0_2);
+        M2C_FIELD(arg0, f64 *, 0x10) = (f64) (M2C_FIELD(arg0, f64 *, 0x10) / temp_ft0_2);
     }
 }
