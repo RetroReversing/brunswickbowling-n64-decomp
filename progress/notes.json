@@ -4592,15 +4592,6 @@
   "score_after": 5
  },
  {
-  "function": "func_80010DD0",
-  "text": "Report-only matcher handoff (2026-12-06). Live status remains open, saved historical best 15 (13 instructions); no exact match. Profile: SN ASN64 2.78 / sn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Baseline recompile confirmed 15; 3 remaining register differences in the loop exit: target sra/bnez/move through $v0, saved best through $a0. The entry `arg0 << 16` guard and signed shift reuse `temp_v0`; target allocates guard in $a0 and loop shift in $v0. Focused prove_chain runs: (1) nine families (dead_scratch_reuse, entry_parameter_clobber, entry_parameter_copy, live_range_retarget, local_web_split, shift_assign_split, shift_pair_statements, word_zero_test_reuse, dead_copy_source), 22 children, no improvement; (2) allocation_lever, priority_tie_declaration_order, declaration_front, temporary_hoist_block, initializer_single_use_inline, 15 children, no improvement. Manual split-shift candidate scored 140 and dropped target's initial move $v1,$a0; a second variant preserving the m2c copies also scored 140 with same diff. Exact baseline source was already judged twice before this claim. No scaffolding stripped or relied upon. Rust formatter emitted two ParseIntError panics in each prove_chain, which still completed bounded search normally. No reusable gap repair verified.",
-  "by": "manual-002769cb0fa246c2",
-  "created_at": 1796581284.309113,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
- },
- {
   "function": "func_800379D0",
   "text": "Replacement matcher evidence (claim br-luna-09): target is 16 insns; under sn-n64-281 -G0 -mips3 -O2 the saved-best C scores 15, with only two `slt` results allocated to $a1 instead of target $v0 (shown by fast_judge; target loop tail is `bnez $v0, loop` with `slt $v0,$a0,$v1` in its delay slot). `prove_chain --families all --children 40` scored 342 variants; none improved 15. A semantically equivalent canonical do/break rewrite (test `p < end`, clear field at p+0x44, advance p by 4, continue while next field nonzero) compiled with a shifted cursor (`base+0x44`) and diverged in control-flow/layout; local fast_judge score 1125. The same candidate was submitted live as attempt 184683622325 (score 1125; saved best remains 15/open). It was faithful C; only the generated code diverged. No exact match or reusable repair demonstrated yet. Next useful probe: preserve the original base and inspect register allocation from the original C while varying only loop form / comparison live range; compare whether slt pseudo can land in $v0 without changing accesses.",
   "by": "manual-23f35134311f4808",
@@ -4754,24 +4745,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
- },
- {
-  "function": "func_80010DD0",
-  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-br-pool-5/saved_best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - loop-carried test uses var_v1 after shift assignment: 345\n  - guarded return adds arg0 == 0 fallback: 670\n  - direct arg0 guard with separate temp_shift, preserving setup copies: 140\n  - redundant loop condition also checks arg0 << 16: 650\n  - separate temp_shift while retaining temp_v0 guard: 140\n  - input-copy guard then shift temp_v0 in place: 140\n  - modify arg0 in place after copying loop state: 140\n  - keep guard live through return with guard == 0: 940\n\nFindings:\nCompiler: SN ASN64 2.78, sn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Saved best is 15, confirmed by the app recheck, 13 instructions; remaining mismatch is the loop shift result/test/copy: target sra/bnez/move through $v0, candidate through $a0. passes.py on saved best: pseudo81 (11 refs, 7 live, priority 4.714) prefers $v0/$a0 but is assigned $a0; it is the shared guard and loop-shift pseudo. Target uses sll $a0,$a0,16 for guard, then sra $v0,$v0,17; bnez $v0 with move $v1,$v0 in the delay slot. Split-temp variants all score 140: the guard drops to scratch $v0, the original input stays in $a0 as loop state, and the initial move to $v1 is optimized away; pass dump has two pseudos only, state $a0 and counter $v1, with $v0 as scratch. This describes the register-allocation obstacle, not a proven repair. Earlier focused family batches and all app-suggested families yielded no applicable variants. No scaffolding in saved best. Compiler source unavailable for SN 2.78; no reusable repair verified.",
-  "by": "manual-b2e9dd574d4d4f22",
-  "created_at": 1796590099.294811,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
- },
- {
-  "function": "func_80010DD0",
-  "text": "handed off at 15: see the note (8 approaches tried)",
-  "by": "manual-b2e9dd574d4d4f22",
-  "created_at": 1796590099.608473,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
  },
  {
   "function": "func_8002BD80",
@@ -5503,24 +5476,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
  },
  {
-  "function": "func_80010DD0",
-  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-br-dec11-1/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - split loop shift into a new s32 temp_shift: 140\n  - split guard and loop shift into separate locals: 140\n  - dead_copy_source variant 1, temp_v0 reset after initial copy: 15, no diff changed\n  - dead_copy_source variant 2, temp_v0 reset after state copy: 45\n  - in-place arg0 shift combined with dead-copy variant: 45, same diff\n  - split loop shift while retaining the saved M2C copy chain: 140\n  - s16 loop-carried state: 200, extra srl\n  - s16 parameter, caller range verified 11-bit signed: 470, sign-extension instructions added\n  - s16 loop shift result: 345\n  - test shifted value before copying to loop state with comma condition: 140\n  - reverse initial copy order plus test-before-copy: 345\n\nFindings:\nHand-off allowed at 45.9 minutes; saved best is 15, 13 instructions, unchanged. SN ASN64 2.78, compiler sn-n64-281, flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; public compiler source is unavailable. Target only differs in three register rows: target sra/bnez/move through $v0; saved candidate through $a0. Baseline greg priorities: pseudo81 11 refs, 7 live, priority 4.714, prefs $v0/$a0, allocated $a0; pseudo84 loop state 7 refs, 10 live, priority 1.4, allocated $v1; pseudo83 counter 6 refs, 11 live, priority 1.091, allocated $a1. The dead-copy score-45 alternative changes allocation: pseudo81 8 refs, 3 live, priority 8, preference $v0 and allocated $v0; pseudo84 10 refs, 11 live, priority 2.727, preference $a0 and allocated $a0; pseudo83 counter allocated $v1. This fixes the shifted result register but moves the entry state and counter. The loop-test-before-copy form moves the late shifted-value branch closer but does not repair the entry allocation. Diagnostic flags: -fno-schedule-insns scored 15; -fno-delayed-branch scored 1085. Caller contract: func_80010E04 sets $a0 with sll/sra by 16/21, so argument is signed 11-bit; s16 parameter still scored 470 due emitted extension. No reusable repair family gap verified.",
-  "by": "manual-06a6b7c531df408e",
-  "created_at": 1796954800.371567,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
- },
- {
-  "function": "func_80010DD0",
-  "text": "handed off at 15: see the note (11 approaches tried)",
-  "by": "manual-06a6b7c531df408e",
-  "created_at": 1796954800.380875,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
- },
- {
   "function": "func_8002DD30",
   "text": "Hand-off of func_8002DD30: best 2023 (71 differing rows) in /tmp/dd-br-dec11-2c/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x38 | addiu $sp, $sp, -0x40\n  i | sw $s2, 0x18($sp) | sw $s3, 0x24($sp)\n  r | move $s2, $a0 | move $s3, $a1\n  i | sw $s3, 0x1c($sp) | sw $s6, 0x30($sp)\n  < | move $s3, $a1 | \n  < | sw $s5, 0x24($sp) | \n  o | lui $s5, %hi(D_8007DA44) | \n  r | lui $v0, %hi(D_80081AD0) | lui $s6, %hi(D_80081AD0)\n  r | addiu $v0, $v0, %lo(D_80081AD0) | addiu $s6, $s6, %lo(D_80081AD0)\n  < | sw $s6, 0x28($sp) | \n  < | move $s6, $v0 | \n  < | addu $v0, $v0, $s6 | \n  s | sw $ra, 0x30($sp) | sw $ra, 0x38($sp)\n  s | sw $s7, 0x2c($sp) | sw $s7, 0x34($sp)\n  i | sw $s4, 0x20($sp) | sw $s5, 0x2c($sp)\n  i | sw $s1, 0x14($sp) | sw $s4, 0x28($sp)\n  i | sw $s0, 0x10($sp) | sw $s2, 0x20($sp)\n  > |  | sw $s1, 0x1c($sp)\n  > |  | sw $s0, 0x18($sp)\n  > |  | lui $at, %hi(D_80081AD0)\n  > |  | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_80081AD0)($at)\n  > |  | move $s0, $a0\n  r | lw $v0, 4($s2) | lw $v0, 4($s0)\n  i | beqz $v0, 0x6c | beqz $v0, 0x68\n  o |  | lui $s5, %hi(D_8007DA44)\n  r | lw $v0, %lo(D_8007DA44)($s5) | lw $s5, %lo(D_8007DA44)($s5)\n  > |  | lw $v0, ($s5)\n  i | lw $v1, 0xc($s2) | lw $s4, 0x44($v0)\n  i | lw $s4, 0x44($v0) | lw $v0, 0xc($s0)\n  r | bne $s3, $v1, 0x180 | bne $s3, $v0, 0x188\n  r | lw $v0, 4($s2) | lw $v0, 4($s0)\n  r | lw $v1, 0x2c($s2) | lw $v1, 0x2c($s0)\n  r | sw $v1, 0x2c($s2) | sw $v1, 0x2c($s0)\n  r | sw $s7, 8($s2) | sw $s7, 8($s0)\n  r | sw $zero, 0xc($s2) | sw $zero, 0xc($s0)\n  r | sw $v0, 0x10($s2) | sw $v0, 0x10($s0)\n  r | sw $zero, 0x30($s2) | sw $zero, 0x30($s0)\n  r | move $s1, $zero | move $s2, $s6\n  r | move $s0, $s6 | move $s1, $zero\n  ... 31 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $s2 (23 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $s2 where the target has $s0 (2 rows):\n  why not $s0: pseudo 74 conflicts with it and was allocated first (priority 3.50 > 2.00) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s3 where the target has $s2 (1 row):\n  why not $s2: pseudo 88 conflicts with it and was allocated first (priority 2.00 > 1.24) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a1 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 113 (6.00), pseudo 121 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 206 puts a value computed from pseudo 113 into $a0 for the call to func_8002BE68 (insn 208), argument 1, C line 78. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $s5 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n\nTried (approach: score):\n  - current m2c draft under SN 2.8.1 profile: 1430\n  - correct D_8007DA44 double dereference to direct scalar and retain arg0 alias under SN: 715 (trial 988ba352365dc07e3943)\n  - also remove redundant arg0 alias under SN: 695 (trial 527f1d681aaf3e622d47; best diagnostic)\n  - address-of-pointer spelling for D_8007DA44 under SN: 1400\n  - typed State/Context structs under SN: 695\n  - table pointer alias for initial lookup under SN: 695\n  - local declaration order",
   "by": "manual-24bbbb5b7224474c",
@@ -5722,22 +5677,6 @@
   "score_after": 1500
  },
  {
-  "function": "func_80010DD0",
-  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/br-dec11-4-evidence/best_for_handoff.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - baseline: 15\n  - split loop shift into new s32 temp_shift: 140\n  - split guard and loop shift into separate locals: 140\n  - dead_copy_source variant 1: 15, no diff\n  - dead_copy_source variant 2: 45\n  - in-place arg0 shift plus dead-copy variant: 45\n  - split loop shift retaining saved M2C copy chain: 140\n  - s16 loop-carried state: 200\n  - s16 parameter: 470\n  - s16 loop shift result: 345\n  - test shifted value before copying with comma condition: 140\n  - reverse initial copy plus test-before-copy: 345\n  - loop-carried test after shift assignment: 345\n  - guarded return with arg0 == 0 fallback: 670\n  - direct arg0 guard plus separate temp_shift: 140\n  - redundant loop condition also checks arg0 << 16: 650\n  - separate temp_shift retaining temp_v0 guard: 140\n  - input-copy guard then temp_v0 shift in place: 140\n  - modify arg0 in place after copying loop state: 140\n  - keep guard live through return with guard == 0: 940\n  - split guard/next candidate: 140\n  - separate guard and loop next locals: 140\n  - in-place arg0 guard plus separate next: 140\n  - copy-chain guard with separate shift: 140\n  - guard tested as loop invariant: 270\n  - guarded while-loop form: 450\n  - break before copying loop state: 140\n  - minimal split using temp_v0 guard and var_a1 shift: 140\n  - auto local repair loop_weight_scope depth 1: 15\n  - auto local repair loop_weight_scope depth 2: 15\n  - auto local repair loop_weight_scope depth 3: 15\n  - loop_counter_init_sink: 15\n  - prove_chain all families: 216 judged of 223, no improvement, final 15\n  - prove_chain fp-flip: 216 judged of 223, no improvement, final 15\n  - guard_copy_hoist: no applicable variant\n  - last_use_shift_in_place: no applicable variant\n  - scratch_role_reuse: declined applicability\n  - parameter_carriers: no applicable variant\n  - loop_test_snapshot: no applicable variant\n\nFindings:\nsn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Compiler source unavailable. Baseline score 15, exactly three register differences: target sra/bnez/delay-slot move through $v0, best through $a0. Baseline greg: pseudo81 11 refs, 7 live, priority 4.714, preferences $v0/$a0, allocated $a0; pseudo84 state 7 refs/10 live, allocated $v1; pseudo83 counter 6 refs/11 live, allocated $a1. Split variants repeatedly coalesced the loop state with input, changing assignments to guard $v0, state $a0, counter $v1; best split dump is /tmp/br-dec11-4-evidence/split.greg. No verified reusable repair gap or improvement. Source evidence and failed candidate C files saved at /tmp/br-dec11-4-evidence.",
-  "by": "manual-1d310294bd9944bf",
-  "created_at": 1796968811.035231,
-  "score_before": 15,
-  "score_after": 15
- },
- {
-  "function": "func_80010DD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 15: see the note (39 approaches tried)",
-  "by": "manual-1d310294bd9944bf",
-  "created_at": 1796968812.0160651,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "func_8002744C",
   "text": "Hand-off of func_8002744C: best 6770 (159 differing rows) in /tmp/dd-br-dec11-1d/candidate_top_guard_two_scoped.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | lui $t0, %hi(D_8008D8E8)\n  > |  | lw $t0, %lo(D_8008D8E8)($t0)\n  s | addiu $sp, $sp, -0x98 | addiu $sp, $sp, -0xa8\n  s | sw $a0, 0x98($sp) | sw $a0, 0x6c($sp)\n  > |  | sw $t0, 0x74($sp)\n  i | lui $v1, %hi(D_8008D8E8) | lui $t0, %hi(D_8008ED84)\n  i | lw $v1, %lo(D_8008D8E8)($v1) | lw $t0, %lo(D_8008ED84)($t0)\n  i | addiu $v0, $zero, 0xe | addiu $a2, $sp, 0x30\n  o | sw $v0, 0x48($sp) | \n  < | lui $v0, %hi(D_8008ED80) | \n  < | sw $s2, 0x78($sp) | \n  i | addiu $s2, $v0, %lo(D_8008ED80) | addiu $v0, $zero, 0xe\n  s | sw $ra, 0x94($sp) | sw $ra, 0xa4($sp)\n  s | sw $fp, 0x90($sp) | sw $fp, 0xa0($sp)\n  s | sw $s7, 0x8c($sp) | sw $s7, 0x9c($sp)\n  s | sw $s6, 0x88($sp) | sw $s6, 0x98($sp)\n  s | sw $s5, 0x84($sp) | sw $s5, 0x94($sp)\n  s | sw $s4, 0x80($sp) | sw $s4, 0x90($sp)\n  s | sw $s3, 0x7c($sp) | sw $s3, 0x8c($sp)\n  i | sw $s1, 0x74($sp) | sw $s2, 0x88($sp)\n  i | sw $s0, 0x70($sp) | sw $s1, 0x84($sp)\n  i | sw $v1, 0x68($sp) | sw $s0, 0x80($sp)\n  o | lw $fp, 4($s2) | sw $v0, 0x48($sp)\n  > |  | sw $t0, 0x7c($sp)\n  > |  | lui $s2, %hi(D_8008ED80)\n  i | addiu $a2, $sp, 0x30 | addiu $s2, $s2, %lo(D_8008ED80)\n  > |  | lui $at, %hi(D_8008ED84)\n  i | sw $v0, 4($s2) | sw $v0, %lo(D_8008ED84)($at)\n  r | move $a3, $a1 | move $a3, $zero\n  r | move $a3, $a1 | move $a3, $zero\n  s | lw $t0, 0x98($sp) | lw $t0, 0x6c($sp)\n  > |  | lui $fp, 0x5a\n  > |  | addiu $s4, $zero, 0x5b\n  > |  | lui $s5, %hi(D_8008ED80)\n  > |  | addiu $s5, $s5, %lo(D_8008ED80)\n  r | lui $v0, %hi(D_8008CF28) | lui $s6, %hi(D_8008CF28)\n  r | addiu $s4, $v0, %lo(D_8008CF28) | addiu $s6, $s6, %lo(D_8008CF28)\n  > |  | lw $t0, 0x7c($sp)\n  r | lui $v0, %hi(D_80076030) | lui $s7, %hi(D_80076030)\n  r | addiu $s6, $v0, %lo(D_80076030) | addiu $s7, $s7, %lo(D_80076030)\n  ... 119 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s5 where the target has $s2 (10 rows):\n  why not $s2: pseudo 156 conflicts with it and was allocated first (priority 0.62 > 0.14) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s2: pseudo 92 conflicts with it and was allocated first (priority 0.13 > 0.10) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s2 where the target has $s3 (9 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $zero where the target has $a1 (7 rows):\n  cause: call-argument copy: insn 422 puts a copy of pseudo 142 into $a1 for the call to func_800307D4 (insn 428), argument 2, C line 101. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $s6 where the target has $s4 (7 rows):\n  why not $s4: pseudo 90 conflicts with it and was allocated first (priority 0.16 > 0.12) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s7 where the target has $s6 (6 rows):\n  why not $s6: pseudo 154 conflicts with it and was allocated first (priority 0.12 > 0.10) into $s6: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s3 where the target has $s4 (4 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing",
   "by": "manual-38fbf0b0fa034b87",
@@ -5838,15 +5777,6 @@
   "created_at": 1796972559.434684,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80010DD0",
-  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-br-dec11-6c/reclaim-best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - baseline recheck of saved best: 15\n  - split shift into a separate temp: 20\n  - inline guard from arg0: 25\n  - register declarations: 15, unchanged diff\n  - unsigned pre-shift cast: 15, unchanged diff\n  - remove initial copy roundtrip: 140\n  - nested shadowed shift temporary: 140\n  - copied/in-place guard plus separate loop temp: 140\n  - signed-narrowed guard: 25\n  - signed guard declaration reorder: 25, identical diff\n  - signed guard setup-copy reorder: 25, identical diff\n\nFindings:\nsn-n64-281 / SN ASN64 2.78; flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Saved best rechecked at 15: 13 instructions, only sra/bnez/delay-slot move use $a0 instead of target $v0. Baseline greg: pseudo81 11 refs, 7 live, priority 4.714, prefers $v0/$a0 but is allocated $a0; it represents the shared guard/loop shift. Split-temp family repeatedly changes to score 140, drops target move $v1,$a0, and allocates guard $v0 and loop state $a0. Signed-narrowed guard improved that candidate to 25 and restored exact entry move plus counter initialization delay slot, but left a pure register swap: guard sll/beqz in $v0 vs target $a0, and loop sra/bnez/move in $a0 vs target $v0. Declaration and copy-order trials were identical. Earlier 39-approach/46-total trials, all-family and fp-flip prove_chain searches (216 judged each), focused repair families, profile/compiler experiments and pass diagnostics are recorded in function notes. No reusable permuter repair gap verified; no scaffolding used. Compiler source unavailable.",
-  "by": "manual-f66175fd719942f3",
-  "created_at": 1796973136.133869,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
  },
  {
   "function": "func_80053D90",
@@ -7106,5 +7036,163 @@
   "score_before": 3405,
   "score_after": 2485,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9c8046e3887a73953c212e2c91da78a9be702b9df13c06a8142b16d7b43c23be"
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Report-only matcher handoff (2026-12-06). Live status remains open, saved historical best 15 (13 instructions); no exact match. Profile: SN ASN64 2.78 / sn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Baseline recompile confirmed 15; 3 remaining register differences in the loop exit: target sra/bnez/move through $v0, saved best through $a0. The entry `arg0 << 16` guard and signed shift reuse `temp_v0`; target allocates guard in $a0 and loop shift in $v0. Focused prove_chain runs: (1) nine families (dead_scratch_reuse, entry_parameter_clobber, entry_parameter_copy, live_range_retarget, local_web_split, shift_assign_split, shift_pair_statements, word_zero_test_reuse, dead_copy_source), 22 children, no improvement; (2) allocation_lever, priority_tie_declaration_order, declaration_front, temporary_hoist_block, initializer_single_use_inline, 15 children, no improvement. Manual split-shift candidate scored 140 and dropped target's initial move $v1,$a0; a second variant preserving the m2c copies also scored 140 with same diff. Exact baseline source was already judged twice before this claim. No scaffolding stripped or relied upon. Rust formatter emitted two ParseIntError panics in each prove_chain, which still completed bounded search normally. No reusable gap repair verified.",
+  "by": "manual-002769cb0fa246c2",
+  "created_at": 1796581284.309113,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-br-pool-5/saved_best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - loop-carried test uses var_v1 after shift assignment: 345\n  - guarded return adds arg0 == 0 fallback: 670\n  - direct arg0 guard with separate temp_shift, preserving setup copies: 140\n  - redundant loop condition also checks arg0 << 16: 650\n  - separate temp_shift while retaining temp_v0 guard: 140\n  - input-copy guard then shift temp_v0 in place: 140\n  - modify arg0 in place after copying loop state: 140\n  - keep guard live through return with guard == 0: 940\n\nFindings:\nCompiler: SN ASN64 2.78, sn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Saved best is 15, confirmed by the app recheck, 13 instructions; remaining mismatch is the loop shift result/test/copy: target sra/bnez/move through $v0, candidate through $a0. passes.py on saved best: pseudo81 (11 refs, 7 live, priority 4.714) prefers $v0/$a0 but is assigned $a0; it is the shared guard and loop-shift pseudo. Target uses sll $a0,$a0,16 for guard, then sra $v0,$v0,17; bnez $v0 with move $v1,$v0 in the delay slot. Split-temp variants all score 140: the guard drops to scratch $v0, the original input stays in $a0 as loop state, and the initial move to $v1 is optimized away; pass dump has two pseudos only, state $a0 and counter $v1, with $v0 as scratch. This describes the register-allocation obstacle, not a proven repair. Earlier focused family batches and all app-suggested families yielded no applicable variants. No scaffolding in saved best. Compiler source unavailable for SN 2.78; no reusable repair verified.",
+  "by": "manual-b2e9dd574d4d4f22",
+  "created_at": 1796590099.294811,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "handed off at 15: see the note (8 approaches tried)",
+  "by": "manual-b2e9dd574d4d4f22",
+  "created_at": 1796590099.608473,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-br-dec11-1/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - split loop shift into a new s32 temp_shift: 140\n  - split guard and loop shift into separate locals: 140\n  - dead_copy_source variant 1, temp_v0 reset after initial copy: 15, no diff changed\n  - dead_copy_source variant 2, temp_v0 reset after state copy: 45\n  - in-place arg0 shift combined with dead-copy variant: 45, same diff\n  - split loop shift while retaining the saved M2C copy chain: 140\n  - s16 loop-carried state: 200, extra srl\n  - s16 parameter, caller range verified 11-bit signed: 470, sign-extension instructions added\n  - s16 loop shift result: 345\n  - test shifted value before copying to loop state with comma condition: 140\n  - reverse initial copy order plus test-before-copy: 345\n\nFindings:\nHand-off allowed at 45.9 minutes; saved best is 15, 13 instructions, unchanged. SN ASN64 2.78, compiler sn-n64-281, flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; public compiler source is unavailable. Target only differs in three register rows: target sra/bnez/move through $v0; saved candidate through $a0. Baseline greg priorities: pseudo81 11 refs, 7 live, priority 4.714, prefs $v0/$a0, allocated $a0; pseudo84 loop state 7 refs, 10 live, priority 1.4, allocated $v1; pseudo83 counter 6 refs, 11 live, priority 1.091, allocated $a1. The dead-copy score-45 alternative changes allocation: pseudo81 8 refs, 3 live, priority 8, preference $v0 and allocated $v0; pseudo84 10 refs, 11 live, priority 2.727, preference $a0 and allocated $a0; pseudo83 counter allocated $v1. This fixes the shifted result register but moves the entry state and counter. The loop-test-before-copy form moves the late shifted-value branch closer but does not repair the entry allocation. Diagnostic flags: -fno-schedule-insns scored 15; -fno-delayed-branch scored 1085. Caller contract: func_80010E04 sets $a0 with sll/sra by 16/21, so argument is signed 11-bit; s16 parameter still scored 470 due emitted extension. No reusable repair family gap verified.",
+  "by": "manual-06a6b7c531df408e",
+  "created_at": 1796954800.371567,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "handed off at 15: see the note (11 approaches tried)",
+  "by": "manual-06a6b7c531df408e",
+  "created_at": 1796954800.380875,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/br-dec11-4-evidence/best_for_handoff.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - baseline: 15\n  - split loop shift into new s32 temp_shift: 140\n  - split guard and loop shift into separate locals: 140\n  - dead_copy_source variant 1: 15, no diff\n  - dead_copy_source variant 2: 45\n  - in-place arg0 shift plus dead-copy variant: 45\n  - split loop shift retaining saved M2C copy chain: 140\n  - s16 loop-carried state: 200\n  - s16 parameter: 470\n  - s16 loop shift result: 345\n  - test shifted value before copying with comma condition: 140\n  - reverse initial copy plus test-before-copy: 345\n  - loop-carried test after shift assignment: 345\n  - guarded return with arg0 == 0 fallback: 670\n  - direct arg0 guard plus separate temp_shift: 140\n  - redundant loop condition also checks arg0 << 16: 650\n  - separate temp_shift retaining temp_v0 guard: 140\n  - input-copy guard then temp_v0 shift in place: 140\n  - modify arg0 in place after copying loop state: 140\n  - keep guard live through return with guard == 0: 940\n  - split guard/next candidate: 140\n  - separate guard and loop next locals: 140\n  - in-place arg0 guard plus separate next: 140\n  - copy-chain guard with separate shift: 140\n  - guard tested as loop invariant: 270\n  - guarded while-loop form: 450\n  - break before copying loop state: 140\n  - minimal split using temp_v0 guard and var_a1 shift: 140\n  - auto local repair loop_weight_scope depth 1: 15\n  - auto local repair loop_weight_scope depth 2: 15\n  - auto local repair loop_weight_scope depth 3: 15\n  - loop_counter_init_sink: 15\n  - prove_chain all families: 216 judged of 223, no improvement, final 15\n  - prove_chain fp-flip: 216 judged of 223, no improvement, final 15\n  - guard_copy_hoist: no applicable variant\n  - last_use_shift_in_place: no applicable variant\n  - scratch_role_reuse: declined applicability\n  - parameter_carriers: no applicable variant\n  - loop_test_snapshot: no applicable variant\n\nFindings:\nsn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Compiler source unavailable. Baseline score 15, exactly three register differences: target sra/bnez/delay-slot move through $v0, best through $a0. Baseline greg: pseudo81 11 refs, 7 live, priority 4.714, preferences $v0/$a0, allocated $a0; pseudo84 state 7 refs/10 live, allocated $v1; pseudo83 counter 6 refs/11 live, allocated $a1. Split variants repeatedly coalesced the loop state with input, changing assignments to guard $v0, state $a0, counter $v1; best split dump is /tmp/br-dec11-4-evidence/split.greg. No verified reusable repair gap or improvement. Source evidence and failed candidate C files saved at /tmp/br-dec11-4-evidence.",
+  "by": "manual-1d310294bd9944bf",
+  "created_at": 1796968811.035231,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 15: see the note (39 approaches tried)",
+  "by": "manual-1d310294bd9944bf",
+  "created_at": 1796968812.0160651,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-br-dec11-6c/reclaim-best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - baseline recheck of saved best: 15\n  - split shift into a separate temp: 20\n  - inline guard from arg0: 25\n  - register declarations: 15, unchanged diff\n  - unsigned pre-shift cast: 15, unchanged diff\n  - remove initial copy roundtrip: 140\n  - nested shadowed shift temporary: 140\n  - copied/in-place guard plus separate loop temp: 140\n  - signed-narrowed guard: 25\n  - signed guard declaration reorder: 25, identical diff\n  - signed guard setup-copy reorder: 25, identical diff\n\nFindings:\nsn-n64-281 / SN ASN64 2.78; flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Saved best rechecked at 15: 13 instructions, only sra/bnez/delay-slot move use $a0 instead of target $v0. Baseline greg: pseudo81 11 refs, 7 live, priority 4.714, prefers $v0/$a0 but is allocated $a0; it represents the shared guard/loop shift. Split-temp family repeatedly changes to score 140, drops target move $v1,$a0, and allocates guard $v0 and loop state $a0. Signed-narrowed guard improved that candidate to 25 and restored exact entry move plus counter initialization delay slot, but left a pure register swap: guard sll/beqz in $v0 vs target $a0, and loop sra/bnez/move in $a0 vs target $v0. Declaration and copy-order trials were identical. Earlier 39-approach/46-total trials, all-family and fp-flip prove_chain searches (216 judged each), focused repair families, profile/compiler experiments and pass diagnostics are recorded in function notes. No reusable permuter repair gap verified; no scaffolding used. Compiler source unavailable.",
+  "by": "manual-f66175fd719942f3",
+  "created_at": 1796973136.133869,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a20cb5fbf0162b63edb6ebbd0668df69c3c3be04c5c05de0e0ea375850dc142"
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-terra1/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - 14 safe loop/shift proof children: 15 unchanged\n  - separate shift assignments: 20\n  - three signed-low-halfword shift spellings: 15\n  - two guard-copy spellings: 15\n  - two unsigned storage variants: 15\n  - unsigned multiplication shift spellings: 15\n  - sign-extend initial loop state: 450\n\nFindings:\nSN ASN64 2.78: guard and loop shift share pseudo 81, allocated a0 due to incoming argument preference; target uses a0 for guard and v0 for shift. Prior handoffs tested split lifetimes but lost initial v1 copy. No evidence-backed repair or exact source found.",
+  "by": "manual-ed32fb0890db4804",
+  "created_at": 1797007111.995372,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 15: see the note (7 approaches tried)",
+  "by": "manual-ed32fb0890db4804",
+  "created_at": 1797007112.949425,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Further diagnostic evidence at saved score 15: SN272 0001/G8/mips2=315 (trial 1c13d8b34a3e752793de), 0004/G0/mips2=315 (6b8b01e0a3a3a175942b), 0006/G0/mips3=15 (c339d79d288306c619e2); GCC KMC -G0 -mips3 -O2 -mgp32 -mfp32=315 (448102fe29f02c49153e). Combined u16 guard and separate s16 shift result scored 335; original shift guard plus separate signed shift scored 140; updating arg0 for guard and using separate signed state scored 140; early return for zero low halfword scored 940. None submitted. Best source retains signed-left-shift UB in C; target behaves as 32-bit shifts, so preserve that behavior in a final candidate. The three remaining rows change only the shift result register.",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797008970.501526,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Additional results: split guard/signed shift with register hints on state, counter or shift each scored 140. Saved control flow spelled as for/break with unsigned left shifts scored 15, same three register rows, and removes signed left-shift undefined behavior; no submission. In-place loop-state shift scored 345. No improvement beyond saved 15.",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797009355.648304,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "On defined-unsigned-shift for/break source, -fno-cse-follow-jumps and -fno-cse-skip-blocks each score 15; -fno-regmove gave no verdict. No profile or source applied.",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797009756.328091,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Reused temp_v0 for final count<6 boolean then returned it, with unsigned-left-shift-safe for/break source; score 15, same three register rows. It did not alter allocator preference.",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797009821.451665,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Saved copy chain with unsigned guard shift assigned to arg0 scored 25 (guard shifts v1 into v0; loop shift still a0). Combining that change with a separate loop shift result scored 140 (entry copy removed; state in a0). Neither submitted.",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797010225.207757,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "gcc-2.8.1-pm-sn-as with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on defined-shift source scored 15, same register rows; no profile applied.",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797010309.822778,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-terra2g/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - SN272 0001/G8 mips2=315 trial 1c13d8b34a3e752793de; 0004/G0 mips2=315 trial 6b8b01e0a3a3a175942b; 0006/G0 mips3=15 trial c339d79d288306c619e2\n  - KMC -G0 -mips3 -O2 -mgp32 -mfp32=315 trial 448102fe29f02c49153e\n  - u16 guard plus separate signed shift=335\n  - original shift guard plus separate signed shift=140\n  - update arg0 for guard plus separate signed state=140\n  - early return on zero low halfword=940\n  - three register hints on split guard/shift each=140\n  - for/break control flow with defined unsigned left shifts=15, same rows\n  - in-place state shift=345\n  - defined shifts with -fno-cse-follow-jumps=15, -fno-cse-skip-blocks=15; -fno-regmove no verdict\n  - reuse temporary for final boolean return=15\n  - guard directly in arg0 preserving copy chain=25; combined with separate shift result=140\n  - gcc-2.8.1-pm-sn-as defined-shift candidate=15\n  - six local declaration orders on defined-shift source: 15 each\n\nFindings:\nTarget only differs in shift-result register: sra, bnez, and move use v0; saved uses a0. Earlier handoff greg dump shows one high-priority pseudo owns both initial guard and later shift result with a0/v0 preferences and chooses a0. Attempts splitting them cause GCC to eliminate the initial input copy and allocate state to a0 instead. Saved C signed left shift can be undefined for negative inputs or overflow; for/break candidate uses unsigned left shifts and retains the same score 15; arithmetic signed right shift on the actual compiler matches the target. Sole caller passes signed 11-bit input. Many prior source shapes are in earlier handoff notes; no source or profile applied and no verified repair gap found.",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797010865.272206,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 15: see the note (14 approaches tried)",
+  "by": "manual-9e378ebab7324e50",
+  "created_at": 1797010865.283106,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80010DD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Immediately reselected after my clock-approved handoff at 15; detailed evidence is already recorded. Releasing for another worker.",
+  "by": "manual-2981c68944d24dea",
+  "created_at": 1797014608.436275,
+  "score_before": 15,
+  "score_after": 15
  }
 ]
