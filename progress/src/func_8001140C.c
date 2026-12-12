@@ -16,10 +16,13 @@ M2C_UNK func_80011700(void *);                      /* extern */
 extern u8 D_8007D700[];
 
 void func_8001140C(void) {
+    u8 *base;
+
+    base = D_8007D700;
+    func_80011700(base + 0x18);
     M2C_FIELD(D_8007D700, s32 *, 0) = 0;
-    M2C_FIELD(D_8007D700, s32 *, 0x14) = -1;
-    func_80011700(D_8007D700 + 0x18);
-    M2C_FIELD(D_8007D700, s32 *, 4) = 0;
-    M2C_FIELD(D_8007D700, s32 *, 8) = 1;
-    M2C_FIELD(D_8007D700, s32 *, 0x10) = -1;
+    M2C_FIELD(base, s32 *, 8) = 1;
+    M2C_FIELD(base, s32 *, 4) = 0;
+    M2C_FIELD(base, s32 *, 0x14) = -1;
+    M2C_FIELD(base, s32 *, 0x10) = -1;
 }
