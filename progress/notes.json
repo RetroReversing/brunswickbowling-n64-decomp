@@ -2174,14 +2174,6 @@
   "score_after": 525
  },
  {
-  "function": "func_800223C4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 873); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345530.5223548,
-  "score_before": 873,
-  "score_after": 1063
- },
- {
   "function": "func_8001442C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1480 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2300 under its own settings (the saved C: 660); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4848,14 +4840,6 @@
   "created_at": 1796670349.2211032,
   "score_before": 455,
   "score_after": 1890
- },
- {
-  "function": "func_800223C4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 773); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796670485.180373,
-  "score_before": 773,
-  "score_after": 1063
  },
  {
   "function": "func_8001268C",
@@ -7602,5 +7586,57 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:705372b172ff0a66d5815ceac6656e7621d31c0fe041f7da7bad0d1a3642925c"
+ },
+ {
+  "function": "func_800223C4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 873); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345530.5223548,
+  "score_before": 873,
+  "score_after": 1063
+ },
+ {
+  "function": "func_800223C4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 773); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796670485.180373,
+  "score_before": 773,
+  "score_after": 1063
+ },
+ {
+  "function": "func_800223C4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 681); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001945.991893,
+  "score_before": 681,
+  "score_after": 1063,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
+ },
+ {
+  "function": "func_800223C4",
+  "text": "WARNING: saved historical best 681 has a suspected link-field/base-offset defect. It does `arg0 += 8` then reads `M2C_FIELD(arg0, s32 *, 8)`, i.e. offset 0x10 from the original argument, and resets `sp10 = arg0` at each loop head, so the loop cursor does not advance. Target assembly keeps base in $s0, initializes cursor to base+8, loads link from base+8, compares cursor to that value, then advances cursor from cursor+4 before the indirect call. `guess_struct(arg0)` independently identifies a pointer field at offset 0x08. A corrected base/cursor source is preserved at `/tmp/brunswick_func_800223C4_candidate_1293.c` (app trial 184683624231, score 1293; higher score because GCC allocated cursor in $s0 and changed frame from target 0x28 to 0x20). The source-level pointer offsets, types and traversal are better supported, but stack/register shape remains unresolved; do not discard this semantic finding based on score alone.",
+  "by": "manual-8cdf1169f1f84139",
+  "created_at": 1797031104.102353,
+  "score_before": 1283,
+  "score_after": 681,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
+ },
+ {
+  "function": "func_800223C4",
+  "text": "Hand-off of func_800223C4: best 681 (15 differing rows) in /tmp/dd-br-dec11-6s/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x28 | addiu $sp, $sp, -0x18\n  s | sw $s0, 0x20($sp) | sw $s0, 0x10($sp)\n  s | sw $ra, 0x24($sp) | sw $ra, 0x14($sp)\n  r | addiu $v0, $s0, 8 | addiu $s0, $s0, 8\n  < | sw $v0, 0x10($sp) | \n  < | lw $v0, 8($s0) | \n  i | lw $v1, 0x10($sp) | lw $v0, 8($s0)\n  r | beq $v1, $v0, 0x60 | beq $s0, $v0, 0x54\n  | | sw $v0, 0x18($sp) | nop\n  r | lw $a0, 4($v1) | lw $a0, 4($s0)\n  < | sw $a0, 0x10($sp) | \n  i | j func_800223C4+0x2c | j func_800223C4+0x28\n  s | lw $ra, 0x24($sp) | lw $ra, 0x14($sp)\n  s | lw $s0, 0x20($sp) | lw $s0, 0x10($sp)\n  s | addiu $sp, $sp, 0x28 | addiu $sp, $sp, 0x18\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v0 (1 row):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 94 puts a value computed from pseudo 96 into $v0 (the function's result).\n  cause: return-value copy: insn 24 puts a value computed from pseudo 91 into $v0 (the function's result).\n\nTried (approach: score):\n  - faithful base/cursor traversal, saved candidate: app score 681 (baseline)\n  - base/cursor explicit locals, cursor initialized to base+8 and advanced from cursor+4: 1293\n  - stable-base alias spelling: 2034\n  - head-tested while form preserving cursor traversal: 1478\n  - typed void** cursor candidate: prepared only, not compiled because app move-on limit was reached\n\nFindings:\nSemantic warning: saved historical best 681 appears to traverse incorrectly: it offsets arg0 by 8, then reads offset 8 again (original +0x10), and resets the cursor at loop head. Target assembly instead holds base, initializes cursor to base+8, reloads link at base+8 each iteration, compares cursor, loads next from cursor+4 and advances before callback. guess_struct independently supports a link pointer at +8. Matched func_80022434 uses pointer-to-pointer link updates at offsets 0 and 4, supporting typed_cursor.c as a source hypothesis but not proving this function full node type. Corrected candidates and exact target evidence are preserved in /tmp/brunswick_func_800223C4_evidence/; the typed cursor candidate was not compiled due app move-on budget. Best remains 681; best corrected traversal score is 1293, while the latest faithful loop-shape trial scored 1478. Frame/register allocation remains the specific stall. No synthetic padding or volatile qualifiers used.",
+  "by": "manual-8cdf1169f1f84139",
+  "created_at": 1797033550.537067,
+  "score_before": 681,
+  "score_after": 681,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
+ },
+ {
+  "function": "func_800223C4",
+  "text": "handed off at 681: see the note (5 approaches tried)",
+  "by": "manual-8cdf1169f1f84139",
+  "created_at": 1797033550.551274,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
  }
 ]
