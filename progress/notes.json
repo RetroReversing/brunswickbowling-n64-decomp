@@ -4890,14 +4890,6 @@
   "score_after": 585
  },
  {
-  "function": "func_80011460",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 465 under its own settings, so func_80011460 now builds with it (this function only; score 420). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796670909.3435059,
-  "score_before": 465,
-  "score_after": 420
- },
- {
   "function": "func_80010348",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 955 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1120 under its own settings, so func_80010348 now builds with it (this function only; score 955). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -7665,5 +7657,66 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36a7f1c9196963d6510ebe1824d23c8912092f4fe0dddf8214bddaab5ec551dc"
+ },
+ {
+  "function": "func_80011460",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 465 under its own settings, so func_80011460 now builds with it (this function only; score 420). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796670909.3435059,
+  "score_before": 465,
+  "score_after": 420
+ },
+ {
+  "function": "func_80011460",
+  "text": "Staging guarded `bit = arg1 >> var_a2;` before cursor update scores 235, then splitting `bit &= 1` before the cursor work scores 35 (from 390). No speculative negative shift or changed memory order. All remaining 7 rows are registers: target srav v0, lw v1, andi a0, versus candidate v1, v0, v1. SN pass: shifted bit pseudo84 priority 2.182 -> v1; cursor pseudo82 priority 8 -> v0. Target-backed separate shifted s32/u8 flag gives score 105 with all target registers/instructions except redundant andi ff before branch; s32 flag scores 500 due scheduling. u16 flag 105, s8/s16 615, u32 500; branch ==1 200, >0/!=0 105; scoped shift 500. Correcting cursor count from fake pointer to s32 retains 35 and preserves unsigned decrement. Reusing bit after branch for write mask 55; distinct cursor local and register hints 35; -g 35; SN272 0001/0004 575, 0006 35. Evidence /tmp/brunswick-terra3l-evidence/; no new scaffolding.",
+  "by": "manual-e606ef720f6441d5",
+  "created_at": 1797019609.993202,
+  "score_before": 420,
+  "score_after": 35,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
+ },
+ {
+  "function": "func_80011460",
+  "text": "Additional trials: intermediate shifted value narrowed u8/u16/s16 all 500; signed/u32 flag separated 500, u8/u16 flag 105 (only extra andi ff before branch); explicit boolean conversion still 105. Distinct cursor local, unsigned wrap cursor with signed test, reusing consumed arg2 as flag, Stream {u8 *ptr; s32 count} type, and register hints all preserve 35. SN272 0006 -G0/-G8 -mips2 scores 35 / 105 on two candidates; -mips3 same. No speculative masked shift attempted. Exact allocation mismatch remains, with no new scaffolding.",
+  "by": "manual-e606ef720f6441d5",
+  "created_at": 1797020030.776779,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
+ },
+ {
+  "function": "func_80011460",
+  "text": "Further target-backed trials: early widening u8 bit 500; u32 intermediate with u8/s32 flag 105/500; narrower u8/u16/s16 intermediate 500; explicit Boolean u8 105; output-mask local narrowed scope 35; reusing consumed arg2 as flag 35. SN281 no-first-scheduler scores 380/670 for best/u8 alternative; no-second-scheduler 35/105. Compiler profile remains unchanged.",
+  "by": "manual-e606ef720f6441d5",
+  "created_at": 1797020374.232729,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
+ },
+ {
+  "function": "func_80011460",
+  "text": "Hand-off of func_80011460: best 35 (7 differing rows) in /tmp/dd-terra3l/shiftmask.c.\n\nRemaining rows (marker | target | candidate):\n  r | srav $v0, $a1, $a2 | srav $v1, $a1, $a2\n  r | lw $v1, 4($a3) | lw $v0, 4($a3)\n  r | andi $a0, $v0, 1 | andi $v1, $v1, 1\n  r | addiu $v1, $v1, -1 | addiu $v0, $v0, -1\n  r | bgez $v1, 0x3c | bgez $v0, 0x3c\n  r | sw $v1, 4($a3) | sw $v0, 4($a3)\n  r | beqz $a0, 0x60 | beqz $v1, 0x60\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (4 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 83 (4.00), pseudo 84 (2.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 83 (4.00), pseudo 84 (2.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (8.00), pseudo 86 (1.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (8.00), pseudo 86 (1.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (2 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 93 (1.33), pseudo 95 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 93 (1.33), pseudo 95 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - guarded shift staged 390 -> 235; then separate in-place bit mask 235 -> 35\n  - separate s32 shift and u8 flag 105, all target registers/instructions except redundant andi ff before branch; s32 flag 500\n  - s8/s16 flag 615, u16 105, u32 500; explicit boolean u8 105; register hints and distinct cursor 35\n  - natural Stream struct 35/500/105; correct cursor count type retains scores; masked shift before guard not attempted\n  - SN272 0006 -G0/-G8 mips2 gives 35/105; SN281 -g 35; no first scheduler 380/670; no second scheduler 35/105; O1 905/1000, O3 35/105\n\nFindings:\nRemaining seven register-only rows: target shift v0, cursor v1, masked bit a0; candidate shift v1, cursor v0, bit v1. SN pass bit pseudo84 priority 2.182 -> v1; decremented cursor pseudo82 priority 8 -> v0. Source has no new scaffolding. Target and saved source guard signed shift before computing it; no speculative masked shift was attempted.",
+  "by": "manual-e606ef720f6441d5",
+  "created_at": 1797021202.046418,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
+ },
+ {
+  "function": "func_80011460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clock-authorized handoff; inherited best 35 unchanged, no new compiles. Prior agent documented seven register-only rows and extensive variants; see /tmp/terra1af-evidence. Matched bit-reader confirms signed cursor field; prior corrected cursor spelling tied 35. Saved source uses fake pointer conversion for cursor. Visible direct and wrapper callers use small bit counts, but complete shift domain, cursor range and output buffer extents remain unproven. Preserve these C semantics caveats.",
+  "by": "manual-d0177fb479884089",
+  "created_at": 1797118202.143842,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_80011460",
+  "text": "Tried for-loop with hoisted constants 7 and 1 (500), goto-loop (1150), struct for-loop (720). None beat the saved 35. The target's loop is rotated: bltz test at the top, decrement in the j delay slot, and the constants 7/1 hoisted into t1/t0 before the loop. The C forms all produce a bgez/srav sequence after the test instead. Saved 35 remains the best; 7 register rows are regalloc. Next step: rotate the loop by hand (test i<0 once before a do/while that ends with i--), keeping the hoisted constants.",
+  "by": "claude-haiku-68",
+  "created_at": 1797199943.651484,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
  }
 ]
