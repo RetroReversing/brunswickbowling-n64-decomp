@@ -7329,5 +7329,14 @@
   "score_before": 355,
   "score_after": 85,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0c70bb241c6425537389d6fb373c2a9a6bbec83cbb77fe9eaeff91685f050e7c"
+ },
+ {
+  "function": "func_8001D2DC",
+  "text": "Target: call func_80013348(); then a0=&D_8008B3A4 (lui/addiu), v0=1, `jal func_80032214` with delay slot `sw $v0,0x18($a0)` (i.e. D_8008B3A4+0x18 = 1, stored through the a0 that was already set for the call), then func_80015DD0(&D_80082760) tail, return 1. Tried: (a) call-only version, score 260 (store missing); (b) D_8008B3BC=1 global store, score 310 (compiler emits lui $at / sw %lo(D_8008B3BC)); (c) pointer arithmetic *(s32*)(D_8008B3A4+0x18)=1, score 600 (address folded into D_8008B3BC); (d) struct S{char pad[0x18]; s32 f18;} extern, score 600 again. The key is making the compiler reuse the address register for the call argument as the store base, instead of folding the offset into the symbol.\nglobal D_8008B3BC=1 before call; struct/pointer folding variants\nscores 310 and 600; folding the 0x18 offset into the symbol address breaks the match",
+  "by": "claude-haiku-68",
+  "created_at": 1797182916.167315,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0fff07ea4bde10777e6f128ac7f2c9359259cc484b1b9f0fed91233aeb0159a"
  }
 ]
