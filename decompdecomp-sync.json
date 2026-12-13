@@ -1195,7 +1195,9 @@
     "src/code_80044808_046338/func_80046338.c": "8785e12227ca8bf367a05e9b02ad2e27fa24d6f45496c01936e95e4e39187022",
     "src/code_80044808_04D60C/func_8004D60C.c": "78816cd092db58bb42fd4d532cc5dfe9de472594336940d637836a130c131e8d",
     "src/code_80044808_058278/func_80058278.c": "041f59ab6257df23b331a9524021170ba4e0a473a26a34beef4e01bc558abee6",
-    "src/code_80044808_045188/func_80045188.c": "dafa288db322cdd20afde88674471d6a9c0ee3a271c2ce3ec36adcfc764a346f"
+    "src/code_80044808_045188/func_80045188.c": "dafa288db322cdd20afde88674471d6a9c0ee3a271c2ce3ec36adcfc764a346f",
+    "src/code_80044808_060300/func_80060480.c": "7c564fa97b6184077001ea5a579bfc36dc542ae74b26600fa415a133c3780c5f",
+    "src/code_8000EBB0_023254/func_80023270.c": "86caa34374ecf721327e21b012ba516feda2f5dd7359c7de2e8e3ffeb8ce8ee8"
   },
   "accepted": [
     "__allocParam",
@@ -1205,6 +1207,7 @@
     "__osContAddressCrc",
     "__osContDataCrc",
     "__osDequeueThread",
+    "__osDevMgrMain",
     "__osEPiRawReadIo",
     "__osEPiRawWriteIo",
     "__osGetId",
@@ -1599,6 +1602,7 @@
     "func_800231E0",
     "func_80023220",
     "func_80023254",
+    "func_80023270",
     "func_80023338",
     "func_80023368",
     "func_80023374",
@@ -2406,14 +2410,6 @@
   ],
   "skipped": [
     {
-      "function": "func_80012BD4",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "__osDevMgrMain",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "_decodeChunk",
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
     },
@@ -2428,10 +2424,14 @@
     {
       "function": "func_800466B0",
       "reason": "func_800466B0: not identical yet"
+    },
+    {
+      "function": "func_80012BD4",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x12C72 (in or after func_80012BD4); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1201,
+  "matched_app": 1203,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
