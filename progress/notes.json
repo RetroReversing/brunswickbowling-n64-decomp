@@ -2230,14 +2230,6 @@
   "score_after": 2435
  },
  {
-  "function": "func_800420C8",
-  "text": "Profile probe: this saved C scores 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345555.506592,
-  "score_before": 1215,
-  "score_after": 450
- },
- {
   "function": "func_80022250",
   "text": "Profile probe: this saved C scores 1247 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1551 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5034,14 +5026,6 @@
   "score_after": 638
  },
  {
-  "function": "func_800420C8",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1215 under its own settings, so func_800420C8 now builds with it (this function only; score 450). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796671595.66063,
-  "score_before": 1215,
-  "score_after": 450
- },
- {
   "function": "func_800465A4",
   "text": "Profile probe: this saved C scores 61 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2136 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7718,5 +7702,39 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
+ },
+ {
+  "function": "func_800420C8",
+  "text": "Profile probe: this saved C scores 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345555.506592,
+  "score_before": 1215,
+  "score_after": 450
+ },
+ {
+  "function": "func_800420C8",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1215 under its own settings, so func_800420C8 now builds with it (this function only; score 450). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796671595.66063,
+  "score_before": 1215,
+  "score_after": 450
+ },
+ {
+  "function": "func_800420C8",
+  "text": "Best is 10 (revision d06404ef7b9c06a0829f). Structure matches: sp10 is char[0x40] at sp+0x10, buf = sp10 assigned after the func_80036F08 call, then buf used for all later calls. Only 2 rows differ: the float load of D_8007972C uses $v0 (lui $v0 / lwc1 $f0,%lo($v0)) where the target uses $at. Tried: a local f32 k copy (10), direct D_8007972C twice (10), and the scratch_role_reuse/parameter_carriers/dead_copy_source families (no applicable repairs). Next step: try making the float load happen before the func_80036F08 call, or try a float-typed local that is loaded once before the first call.",
+  "by": "claude-haiku-68",
+  "created_at": 1797198091.180696,
+  "score_before": 310,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f11e3de77577b754ed394092f864c35bec05adb7d83473ee52e88be33fd0828"
+ },
+ {
+  "function": "func_800420C8",
+  "text": "Matched: D_8007972C is the literal-pool word 1.0f (ROM 0x7972C); writing 1.0f gives the target lui $at/lwc1 load. float_literal_global would have found it but the ROM tail was unread (PR #6528).",
+  "by": "manual-526124c9bbd24ff0",
+  "created_at": 1797205130.096819,
+  "score_before": 10,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f11e3de77577b754ed394092f864c35bec05adb7d83473ee52e88be33fd0828"
  }
 ]
