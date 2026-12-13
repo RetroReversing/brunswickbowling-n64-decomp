@@ -57,7 +57,7 @@ extern IndexedRow D_80081AD0[];
 
 s32 func_800183C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
-    u8 temp_a0;
+    s32 temp_a0;
     u8 temp_v0;
     u8 temp_v1;
     void *temp_a1;
@@ -104,7 +104,8 @@ s32 func_800183C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             case 0x206:
             case 0x207:
                 temp_a1 = D_80081AD0[D_8007E4E0].m0;
-                temp_v1 = (((Rec_func_800183C4_temp_a1 *) temp_a1)->m20);
+                { void *m = temp_a1;
+                temp_v1 = (((Rec_func_800183C4_temp_a1 *) m)->m20);
                 if (arg3 == 0x206) {
                   s32 var_v1_1;
                     var_v1_1 = temp_v1 + 1;
@@ -115,7 +116,8 @@ s32 func_800183C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                   temp_a0 = var_v1_2 % 6;
                 }
                 
-                (((Rec_func_800183C4_temp_a1 *) temp_a1)->m1F) = temp_a0;
+                (((Rec_func_800183C4_temp_a1 *) m)->m1F) = temp_a0;
+                }
                 (((Rec_func_800183C4_temp_a1 *) temp_a1)->m20) = temp_a0;
                 temp_v0 = M2C_FIELD(D_80081AD0[D_8007E4E0].m0, u8 *, 0x20);
                 D_800827A4.m2C = (s16) temp_v0;
@@ -138,4 +140,5 @@ s32 func_800183C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else {
         return 1;
     }
+    return 1;
 }

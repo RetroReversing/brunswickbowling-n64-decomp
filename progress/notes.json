@@ -7293,5 +7293,32 @@
   "score_before": 555,
   "score_after": 6475,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:485faba6d784090bb86432246dfc899ea315307494604b8e51034403091a116b"
+ },
+ {
+  "function": "func_800183C4",
+  "text": "Historical 635 draft fell off nonvoid function for unknown event when controller matches and m44 is zero; target returns 1. Corrected 265 continuation revision c0034e3b1121141280d0 also types indexed controller member as pointer. ROM 0x744A0 original jump table 80018488 80018494 80018438 8001844c 80018460 80018474 800184a0 800184a0 80018580 verifies cases 0x200..0x208. Remaining diff is modulo branch constant and register allocation; do not change side effects merely to force them.",
+  "by": "manual-3f74e41bcf7f482e",
+  "created_at": 1797041676.728546,
+  "score_before": 635,
+  "score_after": 265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a01e8d398e4d73bcc745eefc18d2b6f9675a05cd6e5250b911911ee4363fe4aa"
+ },
+ {
+  "function": "func_800183C4",
+  "text": "Hand-off of func_800183C4: best 265 (14 differing rows) in /tmp/terra1t-pointer.c.\n\nRemaining rows (marker | target | candidate):\n  r | lbu $v1, 0x20($a1) | lbu $a0, 0x20($a1)\n  i | bne $a3, $v0, 0x118 | bne $a3, $v0, 0x114\n  < | move $a2, $a1 | \n  r | addiu $v1, $v1, 1 | addiu $a0, $a0, 1\n  < | lui $v0, 0x2aaa | \n  r | addiu $v1, $v1, 5 | addiu $a0, $a0, 5\n  r | mult $v1, $v0 | mult $a0, $v0\n  r | sra $v0, $v1, 0x1f | sra $v1, $a0, 0x1f\n  r | mfhi $t0 | mfhi $a2\n  r | subu $a0, $t0, $v0 | subu $v1, $a2, $v1\n  r | sll $v0, $a0, 1 | sll $v0, $v1, 1\n  r | addu $v0, $v0, $a0 | addu $v0, $v0, $v1\n  r | subu $a0, $v1, $v0 | subu $a0, $a0, $v0\n  r | sb $a0, 0x1f($a2) | sb $a0, 0x1f($a1)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v1 (6 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 90 (0.33), pseudo 91 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 90 (0.33), pseudo 91 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 85 (1.60), pseudo 87 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 85 (1.60), pseudo 87 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 85 (1.60), pseudo 87 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 93 (0.50), pseudo 94 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 93 (0.50), pseudo 94 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 93 (0.50), pseudo 94 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $t0 (2 rows):\n  $a1 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 16 takes parameter 2 ($a1).\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - Added target-required default return and typed controller pointer, SN281 score 635 to 265\n  - Shared modulo expression 770, signed int spelling tied 265, remainder families generated no children\n  - SN272 0004 and 0",
+  "by": "manual-3f74e41bcf7f482e",
+  "created_at": 1797044177.241832,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a01e8d398e4d73bcc745eefc18d2b6f9675a05cd6e5250b911911ee4363fe4aa"
+ },
+ {
+  "function": "func_800183C4",
+  "text": "handed off at 265: see the note (3 approaches tried)",
+  "by": "manual-3f74e41bcf7f482e",
+  "created_at": 1797044177.251708,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a01e8d398e4d73bcc745eefc18d2b6f9675a05cd6e5250b911911ee4363fe4aa"
  }
 ]
