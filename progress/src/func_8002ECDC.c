@@ -14,8 +14,8 @@ s32 func_8002ECDC(s32 arg0, s8 arg1, s32 arg2) {
     }
     if (arg2 == 0x216) {
         func_800375C0(D_8008C864, 0);
-        func_800244FC(D_80089830, 1);
-        D_80089860 = arg1;
+        { char *base = (char *)&D_80089830; *(signed char *)(base + 0x30) = arg1; func_800244FC(base, 1); }
+        
         return 0;
     }
     return 1;

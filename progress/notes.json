@@ -6354,15 +6354,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1870382a8b724f19298694fc98ed51de376f6331f3f40c3afbcb441ce9253277"
  },
  {
-  "function": "func_8002ECDC",
-  "text": "Safety correction: the recorded 335 candidate `early-return-faithful.c` moves `D_80089860 = arg1` after `func_800244FC`, while target assembly stores the byte before that call. Do not treat 335 as faithful unless the callee is proven unable to observe the byte. Corrected target order with a direct `D_80089860` store before the call is in `/tmp/dd-br-dec11-7k/store-before-call.c`; it scores 485 under SN64 2.7.2, so was not submitted as best. D_80089830 and D_80089860 are distinct adjacent data units (48 bytes and 8 bytes); do not model D_80089860 as an out-of-bounds member of D_80089830 without independent evidence.",
-  "by": "manual-44926066b71f4296",
-  "created_at": 1797001618.840914,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3d6d0d0a61fff372a042bfcc83b949ae48d87355cc50b20cd791df6242235e61"
- },
- {
   "function": "func_8003AEBC",
   "text": "Profile-probe follow-up: compiler_experiments on saved-best revision 43df672cb8bcf1d3ad20 under exact SN64 GCC 2.8.1 flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 reproduced score 1545 (trial b8e56102c587bc048c77). No profile applied; not exact. This confirms the existing closer profile attempt and supersedes the old instruction to use try_compiler, which the current matching workflow forbids. Target loop 2 keeps a separate byte offset in $s3, initialized zero and incremented by 0x20 in the branch delay; saved C has an unused var_s3 and recomputes var_s2_2 << 5. A faithful next candidate is to use var_s3 for that byte offset, incrementing it alongside the unsigned element count.",
   "by": "manual-ef78876fe5f3454c",
@@ -7338,5 +7329,32 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0fff07ea4bde10777e6f128ac7f2c9359259cc484b1b9f0fed91233aeb0159a"
+ },
+ {
+  "function": "func_8002ECDC",
+  "text": "Safety correction: the recorded 335 candidate `early-return-faithful.c` moves `D_80089860 = arg1` after `func_800244FC`, while target assembly stores the byte before that call. Do not treat 335 as faithful unless the callee is proven unable to observe the byte. Corrected target order with a direct `D_80089860` store before the call is in `/tmp/dd-br-dec11-7k/store-before-call.c`; it scores 485 under SN64 2.7.2, so was not submitted as best. D_80089830 and D_80089860 are distinct adjacent data units (48 bytes and 8 bytes); do not model D_80089860 as an out-of-bounds member of D_80089830 without independent evidence.",
+  "by": "manual-44926066b71f4296",
+  "created_at": 1797001618.840914,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3d6d0d0a61fff372a042bfcc83b949ae48d87355cc50b20cd791df6242235e61"
+ },
+ {
+  "function": "func_8002ECDC",
+  "text": "Hand-off of func_8002ECDC: best 350 (11 differing rows) in /tmp/dd-br-dec11-7k/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s1, 0x14($sp) | sw $s0, 0x10($sp)\n  r | move $s1, $a0 | move $s0, $a0\n  i | sw $s0, 0x10($sp) | sw $s1, 0x14($sp)\n  r | move $s0, $a1 | move $s1, $a1\n  r | move $a0, $s1 | move $a0, $s0\n  r | addiu $v0, $zero, 1 | addiu $s0, $zero, 1\n  r | move $a1, $zero | move $s0, $zero\n  < | sb $s0, 0x30($a0) | \n  > |  | lui $at, %hi(D_80089860)\n  > |  | sb $s1, %lo(D_80089860)($at)\n  r | move $v0, $zero | move $v0, $s0\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $s1 (2 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $s0 (1 row):\n  why not $s0: pseudo 76 conflicts with it and was allocated first (priority 0.89 > 0.23) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: return-value copy: insn 88 puts a copy of pseudo 76 into $v0 (the function's result), C 17: var_v0 = 1;.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $s0 where the target has $a1 (1 row):\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 69 sets $a1 as argument 2 of the call to func_800244FC (insn 71), C line 21 while pseudo 76 is live: move that argument's computation or the value's last use.\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 26 sets $a1 as argument 2 of the call to func_800375C0 (insn 28), C lines 13, 19 while pseudo 72 is live: move that argument's computation or the value's last use.\n  $s0 where the target has $zero (1 row):\n  why not $zero: $zero was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $zero: $zero was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - store-before-call direct D_80089860 assignment: 485 (faithful, best safe source)\n  - store-before-call u8: 485\n  - return-result-local with store before call: 890\n  - reversed branch order with store before call: 580\n  - common-call factoring with store before call: 2570\n  - base-plus-offset access through D_80089830[0x30]: 335 but not submitted; violates separate declared C object bounds\n\nFindings:\nSaved candidate score 335 is semantically wrong: it stores D_80089860 after func_800244FC, while target sb to address +0x30 occurs before the call and callee reads that byte. Best faithful direct-symbol source is /tmp/dd-br-dec11-7k/store-before-call.c at score 485; it preserves store-before-call but compiles absolute lui/sb through D_80089860 instead of target sb $s0,0x30($a0). Target addresses place D_80089860 exactly +0x30 from D_80089830, and func_800244FC reads byte +0x30 through passed pointer; however data-unit metadata declares separate objects (48-byte D_80089830 and separate D_80089860), so do not submit an out-of-bounds",
+  "by": "manual-44926066b71f4296",
+  "created_at": 1797003831.070193,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3d6d0d0a61fff372a042bfcc83b949ae48d87355cc50b20cd791df6242235e61"
+ },
+ {
+  "function": "func_8002ECDC",
+  "text": "Store of arg1 to D_80089830+0x30 before the call: source forms tried (direct D_80089860 store; char* p=D_80089830 then p[0x30]; *(s8*)((u32)p+0x30)) all fold to lui $at,%hi(D_80089860)+sb %lo. Still 485 (saved best 335 has the store after the call, which is not faithful per handoff). Register order also differs: target saves arg0 in $s1 and arg1 in $s0 with sw $s1 at 0x14 first; my C saves them the other way. try_local_repairs families (if_tree_switch, guard_exit_switch, entry_copy_cse_barrier) gave nothing better. Next step: find a source spelling where the D_80089830 base is not constant-folded (e.g. a separate function-local s8 *base chosen through a call, or a struct typed extern for D_80089830 with field at 0x30), and swap the saved-argument order by using arg1 before arg0 in source.",
+  "by": "claude-haiku-69",
+  "created_at": 1797185208.530228,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3d6d0d0a61fff372a042bfcc83b949ae48d87355cc50b20cd791df6242235e61"
  }
 ]
