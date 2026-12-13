@@ -7392,5 +7392,50 @@
   "score_before": 820,
   "score_after": 820,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2bad14e4db0c88b58f56399f17aa11cbfc30c92268f6082e6427b6adc743079"
+ },
+ {
+  "function": "func_8004D60C",
+  "text": "Inherited 508 draft omits both target stores of 0x800 to D_8009CBE8+0x2C and +0x40, passes an extra stack pointer to one-argument matched osViSetMode, and returns a fabricated zero. Target makes the stores then calls osViSetMode(D_8009CBE8); its one observed caller discards return, and target has no defined return assignment after the void call. D_8009CBE8 recorded unit is 80 bytes, covering both fields. Corrected source /tmp/brunswick-terra3ac-evidence/fix.c; not yet judged.",
+  "by": "manual-37e79767f8574b49",
+  "created_at": 1797064366.906318,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9f607ff6750674928e460696bc7c4f2620aafb538c1522cfb0b0eb03d545e44e"
+ },
+ {
+  "function": "func_8004D60C",
+  "text": "Exact diagnostic trial 60a5240b71c637975d61: SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, score 0 / linked byte-identical. Source /tmp/brunswick-terra3ac-evidence/sdk-pointer.c uses SDK OSViMode (80 bytes, fldRegs[0].yScale +0x2C, fldRegs[1].yScale +0x40), writes 0x800 then calls matched void osViSetMode. No profile applied or match credited. Target performs no return assignment after the void callee; one direct caller ignores v0 and raw ROM pointer search found none, but indirect callers are not excluded, so wrapper void-return contract remains provisional. Inherited score-508 source omits both stores and returns fabricated zero.",
+  "by": "manual-37e79767f8574b49",
+  "created_at": 1797064565.35307,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9f607ff6750674928e460696bc7c4f2620aafb538c1522cfb0b0eb03d545e44e"
+ },
+ {
+  "function": "func_8004D60C",
+  "text": "Return-path evidence: osViSetMode calls func_8005FEF0, which sets v0 to the prior interrupt-enable bit, then func_8005FF60, whose assembly leaves v0 untouched. Thus machine execution incidentally leaves that bit in v0, despite matched osViSetMode being void; callers observing it would need investigation. ROM search found exactly one direct jal (known caller discards v0), no raw 0x8004D60C pointer and no adjacent lui/addiu address materialization, but this does not exclude indirect callers. Exact SN trial remains diagnostic only.",
+  "by": "manual-37e79767f8574b49",
+  "created_at": 1797109548.368381,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9f607ff6750674928e460696bc7c4f2620aafb538c1522cfb0b0eb03d545e44e"
+ },
+ {
+  "function": "func_8004D60C",
+  "text": "Hand-off of func_8004D60C: best 710 (7 differing rows) in /tmp/brunswick-terra3ac-evidence/sdk-pointer.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | addiu $sp, $sp, -0x18\n  i | addiu $sp, $sp, -0x18 | addiu $v0, $zero, 0x800\n  < | addiu $v0, $zero, 0x800 | \n  > |  | lui $at, %hi(D_8009CC14)\n  i | sw $v0, 0x2c($a0) | sw $v0, %lo(D_8009CC14)($at)\n  > |  | lui $at, %hi(D_8009CC28)\n  i | sw $v0, 0x40($a0) | sw $v0, %lo(D_8009CC28)($at)\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - Target stores and matched osViSetMode: KMC 710, SN281 diagnostic exact score 0 trial 60a5240b71c637975d61; profile not applied.\n\nFindings:\nTarget does not assign a return after void osViSetMode; v0 incidentally holds the previous interrupt-enable bit. One direct caller discards v0, and no raw function pointer found; indirect callers not excluded. Exact diagnostic only; no match or profile applied. Original 508 source omits both stores and fabricates zero. Full evidence: /tmp/brunswick-terra3ac-evidence/.",
+  "by": "manual-37e79767f8574b49",
+  "created_at": 1797110912.269912,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9f607ff6750674928e460696bc7c4f2620aafb538c1522cfb0b0eb03d545e44e"
+ },
+ {
+  "function": "func_8004D60C",
+  "text": "handed off at 710: see the note (1 approaches tried)",
+  "by": "manual-37e79767f8574b49",
+  "created_at": 1797110912.295631,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9f607ff6750674928e460696bc7c4f2620aafb538c1522cfb0b0eb03d545e44e"
  }
 ]
