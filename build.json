@@ -17856,6 +17856,48 @@
    "timeout": 20,
    "vram": 2147931744,
    "function": "func_8006D660"
+  },
+  "173836:2147657484": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2147657484,
+   "function": "func_8002A70C"
+  },
+  "427964:2147911612": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147911612,
+   "function": "func_800687BC"
+  },
+  "442176:2147925824": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "vram": 2147925824,
+   "function": "func_8006BF40"
   }
  },
  "gp": 0,
@@ -22440,7 +22482,9 @@
    "seg": "code_8000EBB0_02A70C",
    "vram": 2147657484,
    "rom": 173836,
-   "asm": "asm/nonmatchings/code_8000EBB0_02A70C/func_8002A70C.s"
+   "asm": "asm/nonmatchings/code_8000EBB0_02A70C/func_8002A70C.s",
+   "c": "src/code_8000EBB0_02A70C/func_8002A70C.c",
+   "own": {}
   },
   {
    "name": "func_8002A840",
@@ -32488,7 +32532,25 @@
    "seg": "code_80044808_0687BC",
    "vram": 2147911612,
    "rom": 427964,
-   "asm": "asm/nonmatchings/code_80044808_0687BC/func_800687BC.s"
+   "asm": "asm/nonmatchings/code_80044808_0687BC/func_800687BC.s",
+   "c": "src/code_80044808_0687BC/func_800687BC.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     384
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2147985072
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8006893C",
@@ -33170,7 +33232,25 @@
    "seg": "code_80044808_06BF40",
    "vram": 2147925824,
    "rom": 442176,
-   "asm": "asm/nonmatchings/code_80044808_06BF40/func_8006BF40.s"
+   "asm": "asm/nonmatchings/code_80044808_06BF40/func_8006BF40.s",
+   "c": "src/code_80044808_06BF40/func_8006BF40.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     1,
+     0,
+     532
+    ],
+    "own": [
+     [
+      7,
+      0,
+      2147985184
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8006C154",
@@ -40216,6 +40296,11 @@
    "rom_start": 501568,
    "rom_end": 501576,
    "vram": 2147985216
+  },
+  {
+   "rom_start": 500368,
+   "rom_end": 500396,
+   "vram": 2147984016
   }
  ]
 }

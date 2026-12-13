@@ -1183,7 +1183,10 @@
     "src/code_80044808_05A590/func_8005A590.c": "05483ec42ae30bca167b4865d26732238f3bfa717f6b147862cb6cb051aecd33",
     "src/code_80044808_05D144/func_8005D144.c": "afc6736b6caa759adf2dd08c450f36bed8d112fe0658440b52faba4819320a5d",
     "src/code_80044808_057838/func_80057950.c": "a92b7e4403bb1863146d9f4d36f68b5f79f29834977f3a7dcbd6b3a728de17aa",
-    "src/code_80044808_0633CC/func_800633CC.c": "d31111b21f022d3cac8d7efc9d1723b6d90496cc0c0a516dbc8638a7b5c4ec9f"
+    "src/code_80044808_0633CC/func_800633CC.c": "d31111b21f022d3cac8d7efc9d1723b6d90496cc0c0a516dbc8638a7b5c4ec9f",
+    "src/code_8000EBB0_02A70C/func_8002A70C.c": "76940adb173c2dd1306cb50a0030b699a08c956810164afcea2dd420971f0970",
+    "src/code_80044808_0687BC/func_800687BC.c": "2d0bf5a99f5f4d489d8ab92b27a9045a4e0d140fbddd0b6f2b4768e8150ca211",
+    "src/code_80044808_06BF40/func_8006BF40.c": "5dfa65f7b0ed16a0dffe2c6a9ce4e1adfe529fa579c40bb3024738b45313f271"
   },
   "accepted": [
     "__allocParam",
@@ -1214,6 +1217,7 @@
     "__osViSwapContext",
     "__rmonClearBreak",
     "__rmonExecute",
+    "__rmonGetBranchTarget",
     "__rmonGetExceptionStatus",
     "__rmonGetExeName",
     "__rmonGetFRegisters",
@@ -1257,6 +1261,7 @@
     "__scHandleRSP",
     "__scHandleRetrace",
     "__scMain",
+    "__scSchedule",
     "__scTaskComplete",
     "__scTaskReady",
     "__scYield",
@@ -1635,6 +1640,7 @@
     "func_80029F84",
     "func_8002A578",
     "func_8002A6A4",
+    "func_8002A70C",
     "func_8002A840",
     "func_8002A84C",
     "func_8002A858",
@@ -2382,7 +2388,7 @@
   ],
   "skipped": [
     {
-      "function": "__osDevMgrMain",
+      "function": "func_80012BD4",
       "reason": "Function is not yet byte-identical."
     },
     {
@@ -2394,24 +2400,20 @@
       "reason": "Function is not yet byte-identical."
     },
     {
-      "function": "__rmonGetBranchTarget",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
     },
     {
-      "function": "__scSchedule",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "func_800466B0",
       "reason": "func_800466B0: not identical yet"
+    },
+    {
+      "function": "__osDevMgrMain",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x606D2 (in or after func_80060480); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1191,
+  "matched_app": 1192,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
