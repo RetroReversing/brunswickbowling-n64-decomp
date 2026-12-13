@@ -7560,5 +7560,29 @@
   "score_before": 809,
   "score_after": 370,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
+ },
+ {
+  "function": "func_80037D74",
+  "text": "Wrapper contract investigation: no direct callers are known. The target passes values in a1/a2/a3 and stores incoming a2 at sp+0x10 before calling func_80037D58; a near-identical wrapper func_80037DA0 does the same. However func_80037D58 immediately calls func_80037C78, whose body consumes incoming a0 only. The matched void(void) source for func_80037D58 therefore does not describe the required incoming a0; extra argument source-level intent remains unproven. Saved best score 100 has an unused volatile pad and is not a reliable contract. No source change submitted.",
+  "by": "manual-0e016f0bcbe64a00",
+  "created_at": 1797008351.082608,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_80037D74",
+  "text": "Hand-off of func_80037D74: best 100 (1 differing rows) in /tmp/dd-terra1c/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $a2, 0x10($sp) | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - Target and both sibling wrappers inspected; no source candidate submitted due to unresolved wrapper contract\n\nFindings:\nSaved best uses unused volatile pad and passes four arguments, while target sets four registers and outgoing stack slot. No direct callers known. Callee func_80037D58 calls func_80037C78, which consumes only a0; source-level intent for other arguments is not established. Do not infer extra arguments solely from outgoing stack store.",
+  "by": "manual-0e016f0bcbe64a00",
+  "created_at": 1797010027.765525,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_80037D74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 100: see the note (1 approaches tried)",
+  "by": "manual-0e016f0bcbe64a00",
+  "created_at": 1797010027.776754,
+  "score_before": 100,
+  "score_after": 100
  }
 ]
