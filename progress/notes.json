@@ -7524,5 +7524,41 @@
   "score_before": 1155,
   "score_after": 1021,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
+ },
+ {
+  "function": "func_80045188",
+  "text": "Important semantic caveat: the current saved best 809 still has a historical `f32 unused_parameter` and u8 byte formals, but direct caller evidence supports a 9-argument signature with no float. `source/progress/best/func_80029978.c` declares (pointer, three s16, five s32); `func_80024124.c` calls with nine args. Their target callsites store five stack args at +0x10..+0x20, matching this function's entry loads at +0x48, +0x4f, +0x53, +0x57, +0x58. The higher-scoring 809 source conflicts with this signature evidence; preserve that caveat. The call-argument correction in the 809 source is target-backed: pass arg0,arg1,arg2,D_8008F24C,arg3,arg4,arg5&0xff,arg6&0xff,arg7&0xff,arg8,0 to func_80045050. Other callsites use 11 arguments, but the target callee consumes only the first ten; do not claim the final zero is used. Tested nine-arg source scored 814; nine args with s32 args5-7 scored 1276; full caller types (void*, three s16, five s32) scored 2225. Mapped SN281 profile trials scored 945/950; KMC O3 tied 809. No profile was applied. App move-on threshold is exhausted; no further judge attempts before skill clock allows handoff. Private candidates/evidence: /tmp/dd-br-p3-rnd-1213-evidence/.",
+  "by": "manual-09c5f4df49e34dd5",
+  "created_at": 1797122649.832759,
+  "score_before": 1069,
+  "score_after": 809,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
+ },
+ {
+  "function": "func_80045188",
+  "text": "Hand-off of func_80045188: best 809 (18 differing rows) in /tmp/dd-br-p3-rnd-1213-evidence/call-args-best-809.c.\n\nRemaining rows (marker | target | candidate):\n  r | lw $t2, 0x58($sp) | lw $v1, 0x58($sp)\n  | | lbu $v1, 0x4f($sp) | lw $t2, 0x5c($sp)\n  s | lbu $a0, 0x53($sp) | lbu $a0, 0x4f($sp)\n  s | lbu $t0, 0x57($sp) | lbu $t0, 0x53($sp)\n  o | sw $a3, 0x10($sp) | \n  r | lw $a3, %lo(D_8008F24C)($v0) | lw $v0, %lo(D_8008F24C)($v0)\n  < | sw $zero, 0x28($sp) | \n  < | andi $v1, $v1, 0xff | \n  < | andi $a0, $a0, 0xff | \n  r | andi $t0, $t0, 0xff | andi $v1, $v1, 0xff\n  s | sw $a0, 0x1c($sp) | sw $a0, 0x18($sp)\n  o |  | sw $a3, 0x10($sp)\n  > |  | move $a3, $v0\n  > |  | sw $t1, 0x14($sp)\n  i | sw $t1, 0x14($sp) | sw $t0, 0x1c($sp)\n  s | sw $v1, 0x18($sp) | sw $v1, 0x20($sp)\n  i | sw $t0, 0x20($sp) | sw $t2, 0x24($sp)\n  i | sw $t2, 0x24($sp) | sw $zero, 0x28($sp)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $t2 (1 row):\n  why not $t2: block-local: local-alloc gives quantities registers in priority order and $t2 was taken or tied up in that block (also in $t2: pseudo 84 (0.12)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t2: block-local: local-alloc gives quantities registers in priority order and $t2 was taken or tied up in that block (also in $t2: pseudo 84 (0.12)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $a3 (1 row):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 87 puts a copy of pseudo 88 into $a3 for the call to func_80045050 (insn 89), argument 4, C line 23. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $t0 (1 row):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block (also in $t0: pseudo 79 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block (also in $t0: pseudo 79 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - baseline saved-source recheck under KMC O2: 882\n  - reorder helper call, pass original arg1/arg2, global in a3, all original args and trailing zero: 809\n  - remove unsupported f32 unused_parameter; 9-argument source: 814\n  - 9 args with s32 byte formals 5-7 and masks: 1276\n  - full caller-supported signature (pointer, three s16, five s32): 2225\n  - compiler_experiments SN281 on 10-arg corrected source: 945 (trial e26c508581ba12dd4854)\n  - compiler_experiments SN281 on 9-arg source: 950 (trial d6cdff2ae7ebe82b941e)\n  - compiler_experiments KMC O3 on corrected-call 809 source: 809 tie (trial 9990b8b26bdef5d32bf8)\n\nFindings:\nBest 809 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, target 30 instructions. Source reorders the 11-argument call to func_80045050 as arg0,arg1,arg2,D_8008F24C,arg3,arg4,arg5&0xff,arg6&0xff,arg7&0xff,arg8,0; target setup and other source callers support this, while target callee reads only first ten (trailing zero remains unused). Critical semantic caveat: saved 809 source retains f32 unused_parameter and u8 byte formals, yet two direct callers pass nine args with no float; func_80029978.c declares pointer + three s16 + five s32, and func_80024124.c calls nine args. Target caller assembly stores five stack a",
+  "by": "manual-09c5f4df49e34dd5",
+  "created_at": 1797124678.417744,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
+ },
+ {
+  "function": "func_80045188",
+  "text": "handed off at 809: see the note (8 approaches tried)",
+  "by": "manual-09c5f4df49e34dd5",
+  "created_at": 1797124678.442358,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
+ },
+ {
+  "function": "func_80045188",
+  "text": "Best 370 (revision ea723a200802c2e126b7): u8 args arg5..arg7 at caller stack 0x14/0x18/0x1c, arg4 s32 at 0x10, arg8 s32 at 0x20; body: *(arg0+4)=9; func_80045050(arg0,arg1,arg2,D_8008F24C,arg3,arg4,arg5&0xff,arg6&0xff,arg7&0xff,arg8,0); *(arg0+4)=0. Remaining diff: target has three andi $x,$x,0xff right after the lbu loads, which the compiler drops with u8 args. Tried and worse: s32 args with &0xFF (1411), s8 args (680), temp variable (370, same). Next step (untested): find a source form that keeps the andi, e.g. the byte is read through a u8 struct field or bitfield rather than a parameter; also the target stores a3 to 0x10($sp) before loading D_8008F24C.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197751.9451451,
+  "score_before": 809,
+  "score_after": 370,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
  }
 ]
