@@ -1142,7 +1142,8 @@
     "src/code_8000EBB0_031724/func_80031724.c": "e748b79888cfad6da3fcdc0b23f1025618a4f6091926f951ba39bfd6923cbda6",
     "src/code_8000EBB0_01140C/func_8001140C.c": "593065dbdafefaa23ac2d58797d33dae35399a66affbe413c7329fb6ce512007",
     "src/code_8000EBB0_0315E0/func_800315E0.c": "fcde06dc76c39f41de9985417d717a98f92ae383093d214a78b4ed69d4d65310",
-    "src/code_8000EBB0_02E3A0/func_8002E3A0.c": "727b40151b088fc228feaf3187a5258a51070aab6996f31e621650dd02d40cae"
+    "src/code_8000EBB0_02E3A0/func_8002E3A0.c": "727b40151b088fc228feaf3187a5258a51070aab6996f31e621650dd02d40cae",
+    "src/code_8003C00C/func_80042288.c": "a5f91724428bea664af6644e75ddba77294196e4b08e7871bc98d2abdff04dca"
   },
   "accepted": [
     "__allocParam",
@@ -1862,6 +1863,7 @@
     "func_80042174",
     "func_8004217C",
     "func_800421A8",
+    "func_80042288",
     "func_800423DC",
     "func_80042A1C",
     "func_80042DA0",
@@ -2300,6 +2302,10 @@
   ],
   "skipped": [
     {
+      "function": "func_8001B680",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "__osDevMgrMain",
       "reason": "Function is not yet byte-identical."
     },
@@ -2316,16 +2322,16 @@
       "reason": "Function is not yet byte-identical."
     },
     {
+      "function": "__rmonGetBranchTarget",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
     },
     {
       "function": "__scSchedule",
       "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_8001B680",
-      "reason": "func_8001B680: not identical yet\n  - the ROM has no bytes at jtbl_80074880 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x80074880 (48 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_800466B0",
@@ -2392,10 +2398,6 @@
       "reason": "func_80066A10: not identical yet\n  - unverified constant at 0x8007A5E8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A600 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A608 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A610 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A618 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A620 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A628 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A630 (8 bytes); add a reviewed data mapping"
     },
     {
-      "function": "__rmonGetBranchTarget",
-      "reason": "func_800687BC: not identical yet\n  - the ROM has no bytes at jtbl_8007A6B0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x8007A6B0 (96 bytes); add a reviewed data mapping"
-    },
-    {
       "function": "osCreateViManager",
       "reason": "func_8006D0A0: not identical yet\n  - unverified constant at 0x80097E60 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E64 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E68 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E6C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E70 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E74 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E78 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E7C (4 bytes); add a reviewed data mapping"
     },
@@ -2405,7 +2407,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 1168,
+  "matched_app": 1169,
   "build_tools": {
     "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
