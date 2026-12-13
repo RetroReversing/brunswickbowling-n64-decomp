@@ -1186,7 +1186,16 @@
     "src/code_80044808_0633CC/func_800633CC.c": "d31111b21f022d3cac8d7efc9d1723b6d90496cc0c0a516dbc8638a7b5c4ec9f",
     "src/code_8000EBB0_02A70C/func_8002A70C.c": "76940adb173c2dd1306cb50a0030b699a08c956810164afcea2dd420971f0970",
     "src/code_80044808_0687BC/func_800687BC.c": "2d0bf5a99f5f4d489d8ab92b27a9045a4e0d140fbddd0b6f2b4768e8150ca211",
-    "src/code_80044808_06BF40/func_8006BF40.c": "5dfa65f7b0ed16a0dffe2c6a9ce4e1adfe529fa579c40bb3024738b45313f271"
+    "src/code_80044808_06BF40/func_8006BF40.c": "5dfa65f7b0ed16a0dffe2c6a9ce4e1adfe529fa579c40bb3024738b45313f271",
+    "src/code_8000EBB0_037DA0/func_80037DA0.c": "ae05544d27ea855699bf1c706bd12f2ff0f4f4fbb935d8e713b0b2f4a1f18248",
+    "src/code_8003C00C/func_80040858.c": "2231070233f3555ed252f01a56c74c92828dab4e3fa8926055dd2865f0a2a536",
+    "src/code_8000EBB0_022250/func_800223C4.c": "3cb97531bb81adc578660d7a42fb467baaa0fab6e49a2bde48fba0f629533e26",
+    "src/code_8000EBB0_037D74/func_80037D74.c": "717c2eeda68020395d5f37316e33a767e97d10ac9c0f70865de8ce363350353f",
+    "src/code_80044808_046428/func_80046428.c": "e4592a8660658da29296fc91147ac3e764305b80c20b7fc520278e95fa32c39f",
+    "src/code_80044808_046338/func_80046338.c": "8785e12227ca8bf367a05e9b02ad2e27fa24d6f45496c01936e95e4e39187022",
+    "src/code_80044808_04D60C/func_8004D60C.c": "78816cd092db58bb42fd4d532cc5dfe9de472594336940d637836a130c131e8d",
+    "src/code_80044808_058278/func_80058278.c": "041f59ab6257df23b331a9524021170ba4e0a473a26a34beef4e01bc558abee6",
+    "src/code_80044808_045188/func_80045188.c": "dafa288db322cdd20afde88674471d6a9c0ee3a271c2ce3ec36adcfc764a346f"
   },
   "accepted": [
     "__allocParam",
@@ -1558,6 +1567,7 @@
     "func_8002221C",
     "func_80022228",
     "func_80022230",
+    "func_800223C4",
     "func_80022434",
     "func_8002251C",
     "func_80022524",
@@ -1847,6 +1857,8 @@
     "func_80037C2C",
     "func_80037C78",
     "func_80037D58",
+    "func_80037D74",
+    "func_80037DA0",
     "func_80037DCC",
     "func_80037E40",
     "func_80037EC4",
@@ -1922,6 +1934,7 @@
     "func_80040564",
     "func_800405D4",
     "func_800407F0",
+    "func_80040858",
     "func_80041690",
     "func_800416B4",
     "func_800416D0",
@@ -1943,6 +1956,7 @@
     "func_800439CC",
     "func_80044FB0",
     "func_80045048",
+    "func_80045188",
     "func_80045278",
     "func_80045B78",
     "func_80045CFC",
@@ -1954,10 +1968,12 @@
     "func_80046014",
     "func_80046230",
     "func_800462AC",
+    "func_80046338",
     "func_800463AC",
     "func_800463B4",
     "func_800463E4",
     "func_800463F0",
+    "func_80046428",
     "func_80046650",
     "func_80046678",
     "func_80046730",
@@ -2020,6 +2036,7 @@
     "func_8004D53C",
     "func_8004D58C",
     "func_8004D5D0",
+    "func_8004D60C",
     "func_8004DAF8",
     "func_8004E000",
     "func_8004E814",
@@ -2383,12 +2400,17 @@
     "strcpy",
     "stringCompare",
     "transferCartBlock",
+    "unsignedToDigitString",
     "viMgrMain",
     "writeFileChunked"
   ],
   "skipped": [
     {
       "function": "func_80012BD4",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "__osDevMgrMain",
       "reason": "Function is not yet byte-identical."
     },
     {
@@ -2406,14 +2428,10 @@
     {
       "function": "func_800466B0",
       "reason": "func_800466B0: not identical yet"
-    },
-    {
-      "function": "__osDevMgrMain",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x606D2 (in or after func_80060480); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1192,
+  "matched_app": 1201,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
