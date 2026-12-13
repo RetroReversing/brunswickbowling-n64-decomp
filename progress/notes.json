@@ -2166,14 +2166,6 @@
   "score_after": 2440
  },
  {
-  "function": "unsignedToDigitString",
-  "text": "Profile probe: this saved C scores 1021 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (439 functions of this project were built with it), 1291 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345525.832883,
-  "score_before": 1291,
-  "score_after": 1021
- },
- {
   "function": "func_8004EA00",
   "text": "Profile probe: this saved C scores 525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4054,14 +4046,6 @@
   "score_after": 485
  },
  {
-  "function": "unsignedToDigitString",
-  "text": "Profile probe: this saved C scores 1021 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (417 functions of this project were built with it), 1291 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796352237.554219,
-  "score_before": 1291,
-  "score_after": 1021
- },
- {
   "function": "func_8003EABC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 800 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5869,24 +5853,6 @@
   "score_after": 640
  },
  {
-  "function": "unsignedToDigitString",
-  "text": "Hand-off of func_80058278: best 1155 (30 differing rows) in /tmp/dd-br-dec11-2l/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $ra, 0x34($sp) | \n  r | sw $s6, 0x30($sp) | sw $ra, 0x30($sp)\n  r | move $s2, $a0 | move $s5, $a3\n  r | move $s3, $a1 | move $s0, $a0\n  r | move $s5, $a2 | move $s1, $a1\n  r | sra $s6, $s5, 0x1f | sra $s3, $s5, 0x1f\n  r | move $s1, $s5 | move $s2, $a2\n  r | move $s0, $s6 | move $a0, $s0\n  r | move $a0, $s2 | move $a1, $s1\n  r | move $a1, $s3 | move $a2, $s2\n  < | move $a2, $s0 | \n  r | move $a3, $s1 | move $a3, $s3\n  < | sw $v1, 0x10($sp) | \n  o | addiu $s4, $s4, -1 | \n  < | lw $v1, 0x10($sp) | \n  o |  | addiu $s4, $s4, -1\n  > |  | sw $s5, 0x10($sp)\n  r | move $a0, $s2 | move $a0, $s0\n  r | move $a1, $s3 | move $a1, $s1\n  r | move $a2, $s0 | move $a2, $s2\n  r | move $a3, $s1 | move $a3, $s3\n  r | move $s2, $v0 | move $s3, $v1\n  r | move $s3, $v1 | move $s0, $v0\n  < | bnel $s2, $zero, 0x40 | \n  r | move $s1, $s5 | move $s1, $v1\n  | | bnel $s3, $zero, 0x40 | bnez $s0, 0x3c\n  r | move $s1, $s5 | move $s2, $s3\n  > |  | bnez $s1, 0x3c\n  < | lw $ra, 0x34($sp) | \n  r | lw $s6, 0x30($sp) | lw $ra, 0x30($sp)\n\nRegister pairs (explain_regs.py):\n  $ra where the target has $s6 (2 rows):\n  $s0 where the target has $s3 (2 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s1 (2 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s3 where the target has $s1 (2 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a3 where the target has $a0 (1 row):\n  $s5 where the target has $s2 (1 row):\n  why not $s2: pseudo 78 conflicts with it and was allocated first (priority 1.83 > 0.52) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - saved best baseline, current function profile with no-schedule flags: 1155\n  - two-parameter caller with typed u64 pair and explicit helper word splits: 1827\n  - narrower typed pair call, retained u64 state: 1627\n  - unprototyped pair calls, two parameters, separate raw arg copy: 1508\n  - saved best through compiler_experiments under standard -G0 -mips3 -mgp32 -mfp32 -O2 flags: 1905, trial e523dd203549733f6dff\n  - recovered closer source through compiler_experiments under standard flags: 1021, trial 95ba1ed3acd6d59876eb\n  - corrected closer source with two params, u64 remainder, divisor pair, no stale entry copy: 1788, trial 0f83fdb42b593ad44645\n  - closer source with only func_800598D0 return type changed u32 to u64: 1021, trial 0e5e6982b99d94e91c46\n\nFindings:\nCurrent function profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns -fno-schedule-insns2; current best 1155/52 instructions. Target caller func_80058AF0 loads only a2 for this call after holding a0/a1 pair, so func_80058278 should take u64 state plus one signed 32-bit argument. Its target preserves a2 in s5, sign-extends to s6, copies raw a2 to s1, and calls func_800598D0 with state words in a0/a1 and sign-high/raw argument in a2/a3; matched func_800598D0 is UDItype modulo two UDItype args. func_800570C0 matched candidate takes four u32 words and target returns live v0/v1 pair; caller passes state pair plus sign-high/raw parameter pair. Current m2c C aliases the low state and divisor incorrectly; target ends with two branch-likely tests whose delay slots both restore s1 from s5. Tested multiple caller/signature shapes but none matched; the most faithful untested source plan is explicit 32-bit state high/low locals, stable sign-high/raw argument copies, f",
-  "by": "manual-1e2d7776d516403b",
-  "created_at": 1796984604.282423,
-  "score_before": 1291,
-  "score_after": 1155,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
- },
- {
-  "function": "unsignedToDigitString",
-  "text": "handed off at 1155: see the note (8 approaches tried)",
-  "by": "manual-1e2d7776d516403b",
-  "created_at": 1796984604.740654,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
- },
- {
   "function": "func_80010348",
   "text": "Matcher evidence, 2026-12-11: target profile is SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Baseline saved C scored 565. Valid faithful source `/tmp/dd-br-dec11-7h/delta-temp.c` materializes `delta = temp_ft0 - D_80073438` at branch entry before field+0x28 multiplication, improving to 445; saved as attempt 184683623641, revision face4a53caf797cca5ce. Bounded prove_chain from that source selected `outer_cursor_entry_copy` and scored195, but this family result is NOT semantically valid: `/tmp/dd-br-dec11-7h/chain-445.c` declares `f64 __repair_entry_delta;` and executes `__repair_entry_delta = delta;` before `delta = temp_ft0 - D_80073438;` inside the branch, then uses the uninitialized copy. Do not submit or treat as a valid improvement. This exact saved reproduction is preserved for Sol to investigate the unsafe family generation. Remaining faithful baseline delta-temp was 445; typed-state struct experiment was score565 (no change).",
   "by": "manual-f7745da683b146dd",
@@ -7515,5 +7481,48 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
+ },
+ {
+  "function": "unsignedToDigitString",
+  "text": "Profile probe: this saved C scores 1021 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (439 functions of this project were built with it), 1291 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345525.832883,
+  "score_before": 1291,
+  "score_after": 1021
+ },
+ {
+  "function": "unsignedToDigitString",
+  "text": "Profile probe: this saved C scores 1021 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (417 functions of this project were built with it), 1291 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796352237.554219,
+  "score_before": 1291,
+  "score_after": 1021
+ },
+ {
+  "function": "unsignedToDigitString",
+  "text": "Hand-off of func_80058278: best 1155 (30 differing rows) in /tmp/dd-br-dec11-2l/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $ra, 0x34($sp) | \n  r | sw $s6, 0x30($sp) | sw $ra, 0x30($sp)\n  r | move $s2, $a0 | move $s5, $a3\n  r | move $s3, $a1 | move $s0, $a0\n  r | move $s5, $a2 | move $s1, $a1\n  r | sra $s6, $s5, 0x1f | sra $s3, $s5, 0x1f\n  r | move $s1, $s5 | move $s2, $a2\n  r | move $s0, $s6 | move $a0, $s0\n  r | move $a0, $s2 | move $a1, $s1\n  r | move $a1, $s3 | move $a2, $s2\n  < | move $a2, $s0 | \n  r | move $a3, $s1 | move $a3, $s3\n  < | sw $v1, 0x10($sp) | \n  o | addiu $s4, $s4, -1 | \n  < | lw $v1, 0x10($sp) | \n  o |  | addiu $s4, $s4, -1\n  > |  | sw $s5, 0x10($sp)\n  r | move $a0, $s2 | move $a0, $s0\n  r | move $a1, $s3 | move $a1, $s1\n  r | move $a2, $s0 | move $a2, $s2\n  r | move $a3, $s1 | move $a3, $s3\n  r | move $s2, $v0 | move $s3, $v1\n  r | move $s3, $v1 | move $s0, $v0\n  < | bnel $s2, $zero, 0x40 | \n  r | move $s1, $s5 | move $s1, $v1\n  | | bnel $s3, $zero, 0x40 | bnez $s0, 0x3c\n  r | move $s1, $s5 | move $s2, $s3\n  > |  | bnez $s1, 0x3c\n  < | lw $ra, 0x34($sp) | \n  r | lw $s6, 0x30($sp) | lw $ra, 0x30($sp)\n\nRegister pairs (explain_regs.py):\n  $ra where the target has $s6 (2 rows):\n  $s0 where the target has $s3 (2 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s1 (2 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s3 where the target has $s1 (2 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a3 where the target has $a0 (1 row):\n  $s5 where the target has $s2 (1 row):\n  why not $s2: pseudo 78 conflicts with it and was allocated first (priority 1.83 > 0.52) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - saved best baseline, current function profile with no-schedule flags: 1155\n  - two-parameter caller with typed u64 pair and explicit helper word splits: 1827\n  - narrower typed pair call, retained u64 state: 1627\n  - unprototyped pair calls, two parameters, separate raw arg copy: 1508\n  - saved best through compiler_experiments under standard -G0 -mips3 -mgp32 -mfp32 -O2 flags: 1905, trial e523dd203549733f6dff\n  - recovered closer source through compiler_experiments under standard flags: 1021, trial 95ba1ed3acd6d59876eb\n  - corrected closer source with two params, u64 remainder, divisor pair, no stale entry copy: 1788, trial 0f83fdb42b593ad44645\n  - closer source with only func_800598D0 return type changed u32 to u64: 1021, trial 0e5e6982b99d94e91c46\n\nFindings:\nCurrent function profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns -fno-schedule-insns2; current best 1155/52 instructions. Target caller func_80058AF0 loads only a2 for this call after holding a0/a1 pair, so func_80058278 should take u64 state plus one signed 32-bit argument. Its target preserves a2 in s5, sign-extends to s6, copies raw a2 to s1, and calls func_800598D0 with state words in a0/a1 and sign-high/raw argument in a2/a3; matched func_800598D0 is UDItype modulo two UDItype args. func_800570C0 matched candidate takes four u32 words and target returns live v0/v1 pair; caller passes state pair plus sign-high/raw parameter pair. Current m2c C aliases the low state and divisor incorrectly; target ends with two branch-likely tests whose delay slots both restore s1 from s5. Tested multiple caller/signature shapes but none matched; the most faithful untested source plan is explicit 32-bit state high/low locals, stable sign-high/raw argument copies, f",
+  "by": "manual-1e2d7776d516403b",
+  "created_at": 1796984604.282423,
+  "score_before": 1291,
+  "score_after": 1155,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
+ },
+ {
+  "function": "unsignedToDigitString",
+  "text": "handed off at 1155: see the note (8 approaches tried)",
+  "by": "manual-1e2d7776d516403b",
+  "created_at": 1796984604.740654,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
+ },
+ {
+  "function": "unsignedToDigitString",
+  "text": "Profile probe: this saved C scores 1021 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002032.582319,
+  "score_before": 1155,
+  "score_after": 1021,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
  }
 ]
