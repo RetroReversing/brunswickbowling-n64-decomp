@@ -109679,6 +109679,108 @@
    "vram": 2147754184,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "func_80051204": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "737992342ed621a1b0901579c9189c54dc0475398537809b6f7c9bb10ff6d816",
+   "recorded_at": 1797205028.0202172,
+   "attempt_id": 184683626553,
+   "source_sha256": "6074b878987f1228519a073c46ba26e885a5ce0d366208b6830420be9231d295",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "7448bfcbf0c76b8ea4d9ed00ba33f642609eb3db4755ed87cd5644b6155e3f33",
+   "relocations_sha256": "83ae92cdb68e55931431eab66443ca6b7dad0e4039870b04e02ccfde2c952df0",
+   "vram": 2147815940,
+   "unit": "code_80044808_051204",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -110885,7 +110987,8 @@
   "879029f12518e5a0320ef8de7df9a00f32d0cb429712b9e42ec96efa5a6354f1": "void func_800223C4(void *arg0) {\n    void *cur;\n    struct { void *a; void *pad; s32 b; } loc;\n    void *s;\n    void **vt;\n    void **vt2;\n\n    vt = *(void ***)((u8 *)arg0 + 0x10);\n    (*(void (**)(void *))((u8 *)vt + 0x2C))((u8 *)arg0 + *(s16 *)((u8 *)vt + 0x28));\n    cur = (u8 *)arg0 + 8;\n    loc.a = cur;\n    while (1) {\n        loc.b = *(s32 *)((u8 *)arg0 + 8);\n        if (loc.a == (void *)loc.b) break;\n        s = *(void **)((u8 *)loc.a + 4);\n        loc.a = s;\n        vt2 = *(void ***)((u8 *)s + 0x10);\n        (*(void (**)(void *))((u8 *)vt2 + 0x3C))((u8 *)s + *(s16 *)((u8 *)vt2 + 0x38));\n    }\n}",
   "b1c191054793289a4b039d139f0d81ec665777c7c0c802962c016b4df1c4cd27": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_800231E0(void *, s32);                 /* extern */\ns32 func_80057660(s32);                             /* extern */\nextern s32 D_8008E9E0;\n\ns32 func_80023270(void *arg0) {\n    s32 temp_s0;\n    \n    s32 temp_v1;\ns32 __repair_phase_temp_v1;\n    s32 var_s2;\n\n    if ((*(s32 *)((s8 *)arg0 + 0x18)) == 0) {\n        goto __shared_return_1;\n    }\n    temp_v1 = (*(s32 *)((s8 *)arg0 + 0x24));\n    if (temp_v1 != 0) {\n        var_s2 = (s32) (D_8008E9E0 - temp_v1) >> 2;\n        if ((*(s32 *)((s8 *)arg0 + 0x1C)) != 0) {\n            var_s2 = -var_s2;\n        }\n        __repair_phase_temp_v1 = (*(s16 *)((s8 *)arg0 + 0x14)) - (*(s16 *)((s8 *)arg0 + 0x20));\n        if (__repair_phase_temp_v1 != 0) {\n            loop_goto_1:\n            {\n temp_s0 = func_80057660(var_s2);\n            }\n            if (0)\n            {\n                goto loop_goto_1;\n            }\n            if (temp_s0 < func_80057660(__repair_phase_temp_v1)) {\n                temp_v1 = var_s2;var_s2=0;\n            } else {\n                temp_v1 = -__repair_phase_temp_v1;\n            }\n            func_800231E0(arg0, (*(s16 *)((s8 *)arg0 + 0x14)) + temp_v1);\n        } else {\n            (*(s32 *)((s8 *)arg0 + 0x18)) = 0;\n        }\n    }\n    (*(s32 *)((s8 *)arg0 + 0x24)) = (s32) D_8008E9E0;\n    __shared_return_1:\n    return 1;\n}\n",
   "9492822fba46f484bdb9daf9009a0a927e265ce12c32e7bebfe84b3090e57066": "typedef struct { u8 *ptr; s32 count; } BitStream;\nvoid func_80011460(BitStream *bs, s32 value, s32 n) {\n    s32 bit;\n    n--;\n    while (1) {\n        if (n < 0) break;\n        bit = (value >> n) & 1;\n        if (--bs->count < 0) { bs->count = 7; bs->ptr++; }\n        if (bit) *bs->ptr |= 1 << bs->count;\n        else *bs->ptr &= ~(1 << bs->count);\n        n--;\n    }\n}\n",
-  "94908035e64e91bd683229685e4c5d18267f0bf54e7c66803a7a78d0e0ad944c": "s32 func_80036DA4();\ns32 func_80036E8C();\ns32 func_80036F08();\ns32 func_80037310();\ns32 func_8004684C();\nextern char D_80079724[];\nextern f32 D_8007972C;\nextern s32 D_80095CF0;\n\nvoid func_800420C8(s32 arg0, s32 arg1) {\n    char sp10[0x40];\n    char *buf;\n    s32 temp_s2;\n\n    func_80036DA4(sp10);\n    temp_s2 = D_80095CF0;\n    D_80095CF0 = 0;\n    func_8004684C(2);\n    func_80036F08(sp10, arg1, D_80079724, 0);\n    buf = sp10;\n    *(s16 *)(buf + 0x10) = 0;\n    *(s16 *)(buf + 0x12) = 0;\n    *(f32 *)(buf + 0x2C) = 1.0f;\n    *(f32 *)(buf + 0x30) = 1.0f;\n    func_80037310(buf);\n    func_8004684C(1);\n    func_80037310(buf);\n    func_8004684C(1);\n    func_80036E8C(buf);\n    D_80095CF0 = temp_s2;\n}\n"
+  "94908035e64e91bd683229685e4c5d18267f0bf54e7c66803a7a78d0e0ad944c": "s32 func_80036DA4();\ns32 func_80036E8C();\ns32 func_80036F08();\ns32 func_80037310();\ns32 func_8004684C();\nextern char D_80079724[];\nextern f32 D_8007972C;\nextern s32 D_80095CF0;\n\nvoid func_800420C8(s32 arg0, s32 arg1) {\n    char sp10[0x40];\n    char *buf;\n    s32 temp_s2;\n\n    func_80036DA4(sp10);\n    temp_s2 = D_80095CF0;\n    D_80095CF0 = 0;\n    func_8004684C(2);\n    func_80036F08(sp10, arg1, D_80079724, 0);\n    buf = sp10;\n    *(s16 *)(buf + 0x10) = 0;\n    *(s16 *)(buf + 0x12) = 0;\n    *(f32 *)(buf + 0x2C) = 1.0f;\n    *(f32 *)(buf + 0x30) = 1.0f;\n    func_80037310(buf);\n    func_8004684C(1);\n    func_80037310(buf);\n    func_8004684C(1);\n    func_80036E8C(buf);\n    D_80095CF0 = temp_s2;\n}\n",
+  "6074b878987f1228519a073c46ba26e885a5ce0d366208b6830420be9231d295": "extern char D_8009DB28[];\nextern u32 D_8009DB58;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\nvoid func_80051204(s32 arg0, s16 arg1, s16 arg2) {\n    u32 count_next;\n    void *temp_v1;\n    u32 temp;\n    s32 off;\n    char *base;\n    temp = (u32) D_8009DB58;\n    if (temp < 6U) {\n        base = D_8009DB28; off = temp * 8; temp_v1 = off + base;\n        count_next = D_8009DB58 + 1;\n        do { M2C_FIELD(temp_v1, s32 *, 0) = arg0; } while (0);\n        do { M2C_FIELD(temp_v1, s16 *, 4) = arg2; } while (0);\n        M2C_FIELD(temp_v1, s16 *, 6) = arg1;\n        D_8009DB58 = count_next;\n        \n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

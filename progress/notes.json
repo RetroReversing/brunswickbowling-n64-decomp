@@ -1195,14 +1195,6 @@
   "score_after": 275
  },
  {
-  "function": "func_80051204",
-  "text": "Profile probe: this saved C scores 550 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 750 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795623132.623164,
-  "score_before": 750,
-  "score_after": 550
- },
- {
   "function": "func_8004CDEC",
   "text": "Profile probe: this saved C scores 380 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -1675,14 +1667,6 @@
   "created_at": 1795641223.131629,
   "score_before": 120,
   "score_after": 5
- },
- {
-  "function": "func_80051204",
-  "text": "Compiler detection: func_80051204's saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns, 290 under its own settings. Evidence: the saved C differs from the target only in the order of its instructions and the registers that follow: GCC's scheduling passes decide that order, and the profile sets them. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "",
-  "created_at": 1795641273.4983208,
-  "score_before": 290,
-  "score_after": 60
  },
  {
   "function": "func_8003694C",
@@ -5158,15 +5142,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e5014d37196bd2e4e6489dfae2c2143e22f513d86e250ef2986277ba2b123bc6"
  },
  {
-  "function": "func_80051204",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "manual-b8be3afd8bfd4a74",
-  "created_at": 1796824111.795191,
-  "score_before": 60,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
- },
- {
   "function": "func_80046188",
   "text": "Claim br-dec11-2b (random replacement). Current m2c draft freshly judged once with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 638, 40 candidate vs 42 target instructions. First mismatch is frame/stack: target allocates 0x30, saves s1/s0/ra at +0x24/+0x20/+0x28; draft allocates 0x20 and saves at +0x14/+0x10/+0x18. Target loop has stores at sp+0x10 and sp+0x18, with a reload from +0x10 into v1 before comparisons. Target pointer setup retains D_8008BA90 base then adds 8; direct Node field syntax folds address to D_8008BA98. Isolated fast_judge probes: struct rewrite retaining base local scored 1158; direct constant-offset struct version 1833; volatile cursor/limit 1780; making draft sp10/sp18 pointer locals volatile 1213; removing inner base alias block from draft scored 933. All are regressions, saved 638 remains best; no source submitted. Hypothesis only: a source shape or compiler allocation behavior must preserve loop-carried stack temporaries/frame; these tests do not establish a reusable repair. Existing neighbor func_80046014 calls this function with the arg0 structure; target unlink writes through offsets 0 and 4, while clearing bytes at 0x14/0x15. No report_repair: no matched case.",
   "by": "manual-2b7b186af4c94788",
@@ -5244,24 +5219,6 @@
   "created_at": 1796955763.7361012,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_80051204",
-  "text": "Hand-off of func_80051204: best 20 (4 differing rows) in /tmp/dd-br-dec11-1b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  r | sll $v1, $a3, 3 | sll $v0, $a3, 3\n  r | addu $v1, $v1, $v0 | addu $v1, $v0, $v1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n\nTried (approach: score):\n  - fresh baseline recheck: 20\n  - pointer integer phase union repair: no applicable variants\n  - paired_integer_lifetimes repair: no applicable variants\n  - split_integer_lifetime repair: no applicable variants\n  - later_local_reuse repair: no applicable variants\n  - current-profile -fno-schedule-insns compiler_experiments trial: 20 (no gain)\n  - 8-byte record struct pointer: 140\n  - index/result local temp, index then base: 290\n  - explicit separate index local, index then base: 140\n  - base assignment duplicated, then index: 140 (not a valid order test)\n\nFindings:\nTarget is 15 instructions; saved best is 20 with four register-only rows. Target uses v0 for base and v1 for scaled count/result; baseline allocates base to v1 and scale scratch to v0. Candidate pointer/index forms reorder sll before lui/addiu and use v0 for final address, score 140. Current-profile -fno-schedule-insns remained 20. Caller func_80046730 supplies callback and small integer fields; record is 8 bytes, function return ignored. One hypothesized base-first explicit index variant remains untested; handoff rather than repeating existing index-first family. No source/library change.",
-  "by": "manual-0d63afb202134536",
-  "created_at": 1796957718.347248,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
- },
- {
-  "function": "func_80051204",
-  "text": "handed off at 20: see the note (10 approaches tried)",
-  "by": "manual-0d63afb202134536",
-  "created_at": 1796957718.368314,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
  },
  {
   "function": "func_800343AC",
@@ -5431,22 +5388,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b43d031195f5ddabbc99b05e0331ebf1bd5828194c04502f171928538907b03d"
  },
  {
-  "function": "func_80051204",
-  "text": "Hand-off of func_80051204: best 20 (4 differing rows) in /tmp/dd-br-dec11-7b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  r | sll $v1, $a3, 3 | sll $v0, $a3, 3\n  r | addu $v1, $v1, $v0 | addu $v1, $v0, $v1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n\nTried (approach: score):\n  - combined pointer+index expression: 60 (target registers, but sll moved into branch delay slot)\n  - explicit s8* pointer: 20 (unchanged)\n  - local declaration order: 20 (unchanged)\n  - typed struct-array indexing: 335 (arg0 moved to a3; extra move)\n  - explicit byte_offset temporary through same pointer: 20 (unchanged)\n  - reverse integer add operands: 20 (unchanged)\n  - register void* pointer hint: 20 (unchanged)\n  - distinct base/offset/result locals: 60 (registers matched, sll moved before base load)\n  - base copy into a distinct result pointer: 60 (same sll reordering)\n  - s32* word indexing with temp*2: 20 (unchanged)\n  - count_next after stores: 540 (reloaded global counter; address register changes)\n  - do/while fence around base assignment: 60 (same sll reordering)\n  - pointer_index_order local family: no applicable children; score remained 20\n  - pointer_integer_phase_union local family: no applicable children; score remained 20\n  - paired_integer_lifetimes local family: no applicable children; score remained 20\n  - split_integer_lifetime local family: no applicable children; score remained 20\n  - pointer_sum_u32_swap repair chain: 20 (two children scored; no improvement)\n  - integer_pointer_sum repair chain: 20 (four children scored; no improvement)\n\nFindings:\nStalled at four pure register rows after the best score 20. Target uses $v0 for D_8009DB28 base, $v1 for count<<3, then addu $v1,$v1,$v0. Saved candidate uses $v1 for base, $v0 for count<<3, and addu $v1,$v0,$v1. passes.py showed no public source for sn-n64-281 and did not expose the derived local pseudos. One combined expression and distinct-pointer forms achieved the target register roles but made sched place sll $v1,$a3,3 in the beqz delay slot before the base lui/addiu, raising score to 60. Baseline exact schedule and other variants remain 20. Best source: /tmp/dd-br-dec11-7b/start/best.c.",
-  "by": "manual-e9ae7373cdbe4b02",
-  "created_at": 1796969355.98088,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "func_80051204",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 20: see the note (18 approaches tried)",
-  "by": "manual-e9ae7373cdbe4b02",
-  "created_at": 1796969356.860228,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_800260E8",
   "text": "Move-on after 8/8 compile attempts; function remains unmatched. Best KMC source score 4886 (union output-buffer layout), 194 target vs 191 candidate instructions, frame -0x80 vs target -0x78. Under SN64 GCC 2.8.1 (`sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64`), the union source scores 4560; diagnostic only, not exact and profile not applied. A SN trial flipping only `if (temp_v0 == 0) var_s5=0; else var_s5=-0x68;` to the equivalent inverted assignment scored 4165 (trial a1cf6e50f63266009b12), still not exact; do not apply profile. Faithful stack evidence: target passes func_8002EB74 six u16 output pointers at stack offsets +0x40,+0x42,+0x44,+0x46,+0x48,+0x4A, then reuses the same region starting at +0x30 as the formatting buffer. Replacing distinct overlapping locals `sp30[7], sp42, sp44[2], sp4A[6]` with one 32-byte union containing `text[0x20]` and six u16 outputs at offset 0x10 is semantically faithful and improved KMC 5170\u21924886, SN 4588\u21924560. Matched func_8002EB74 prototype did not change score. Exact func_80045050 scalar-global/prototype attempt and branch switch/combined-if attempts worsened. Mode base pointer at D8B060+0x20 produced no KMC change; SN score4530 with that source. KMC O1 profile scored 13477 vs KMC O2 5170. Next experiment: continue from union source and investigate target condition/branch source shape and register lifetimes under SN profile; candidate trial a1cf is the closest recorded but not exact.",
   "by": "manual-3186a7095d3246e8",
@@ -5540,24 +5481,6 @@
   "score_before": 1431,
   "score_after": 730,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eeae11502db3d202ac3a4b5b394c19c4b6a44ea657218ff64fe8534a81653350"
- },
- {
-  "function": "func_80051204",
-  "text": "Hand-off of func_80051204: best 20 (4 differing rows) in /tmp/dd-br-dec11-p3-3/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  r | sll $v1, $a3, 3 | sll $v0, $a3, 3\n  r | addu $v1, $v1, $v0 | addu $v1, $v0, $v1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n\nTried (approach: score):\n  - baseline m2c candidate: 20 rechecked\n  - combined base-plus-scaled-index expression: 60\n  - explicit s8 pointer offset form: 20\n  - struct-array index form: 335\n  - explicit base-first byte_offset: 20\n  - reverse integer addition operands: 20\n  - register void-pointer hint: 20\n  - distinct base/offset/result locals: 60\n  - copy base into distinct result pointer: 60\n  - s32 pointer word indexing with doubled index: 20\n  - count_next local returned after global store (alias-safe): 20\n  - do-while fence around base assignment: 60\n  - 8-byte record pointer: 140\n  - index/result local index-then-base: 290\n  - explicit separate index local index-first: 140\n  - duplicate base then index: 140\n  - direct global count in guard and address scale: 20\n  - offset accumulator index-first; repaired store pointer: 60\n  - explicit base pseudo then index accumulator: 60\n  - KMC 2.7.2 profile -G0 -mips3 -mgp32 -mfp32 -O2: 235\n  - SN281 mfp64 profile diagnostic with compiler_map default flags: 20\n  - prove_chain all families, 521/521 judged: no improvement from 20\n  - prove_chain fp-flip bounded search: no improvement from 20\n\nFindings:\nHand-off clock 45.1 min; held best is /tmp/dd-br-dec11-p3-3/start/best.c (historical score 20, freshly rechecked 20), with 4 register-only rows different. Target order: condition branch with lui v0,%hi(D_8009DB28) in delay slot, addiu v0, then sll v1,a3,3 and addu v1,v1,v0; best allocates base to v1 and scale to v0, reversing addu operands. The exact assembly shape is correct, but compiler pseudo lifetimes keep this swapped across tested source order and pointer types. compiler_map confirms game default SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; mfp64 trial stays 20, KMC mfp32 trial is 235. Direct count guard and returned count_next local stay 20; safe alias reasoning: D_8009DB28 table occupies six 8-byte records and ends at D_8009DB58. Two accumulator forms move sll before branch-delay lu",
-  "by": "manual-b1170e204ca24f77",
-  "created_at": 1796974448.827592,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
- },
- {
-  "function": "func_80051204",
-  "text": "handed off at 20: see the note (23 approaches tried)",
-  "by": "manual-b1170e204ca24f77",
-  "created_at": 1796974448.83877,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
  },
  {
   "function": "func_8004FB6C",
@@ -7736,5 +7659,139 @@
   "score_before": 10,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f11e3de77577b754ed394092f864c35bec05adb7d83473ee52e88be33fd0828"
+ },
+ {
+  "function": "func_80051204",
+  "text": "Profile probe: this saved C scores 550 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 750 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795623132.623164,
+  "score_before": 750,
+  "score_after": 550
+ },
+ {
+  "function": "func_80051204",
+  "text": "Compiler detection: func_80051204's saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns, 290 under its own settings. Evidence: the saved C differs from the target only in the order of its instructions and the registers that follow: GCC's scheduling passes decide that order, and the profile sets them. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "",
+  "created_at": 1795641273.4983208,
+  "score_before": 290,
+  "score_after": 60
+ },
+ {
+  "function": "func_80051204",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "manual-b8be3afd8bfd4a74",
+  "created_at": 1796824111.795191,
+  "score_before": 60,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
+ },
+ {
+  "function": "func_80051204",
+  "text": "Hand-off of func_80051204: best 20 (4 differing rows) in /tmp/dd-br-dec11-1b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  r | sll $v1, $a3, 3 | sll $v0, $a3, 3\n  r | addu $v1, $v1, $v0 | addu $v1, $v0, $v1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n\nTried (approach: score):\n  - fresh baseline recheck: 20\n  - pointer integer phase union repair: no applicable variants\n  - paired_integer_lifetimes repair: no applicable variants\n  - split_integer_lifetime repair: no applicable variants\n  - later_local_reuse repair: no applicable variants\n  - current-profile -fno-schedule-insns compiler_experiments trial: 20 (no gain)\n  - 8-byte record struct pointer: 140\n  - index/result local temp, index then base: 290\n  - explicit separate index local, index then base: 140\n  - base assignment duplicated, then index: 140 (not a valid order test)\n\nFindings:\nTarget is 15 instructions; saved best is 20 with four register-only rows. Target uses v0 for base and v1 for scaled count/result; baseline allocates base to v1 and scale scratch to v0. Candidate pointer/index forms reorder sll before lui/addiu and use v0 for final address, score 140. Current-profile -fno-schedule-insns remained 20. Caller func_80046730 supplies callback and small integer fields; record is 8 bytes, function return ignored. One hypothesized base-first explicit index variant remains untested; handoff rather than repeating existing index-first family. No source/library change.",
+  "by": "manual-0d63afb202134536",
+  "created_at": 1796957718.347248,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
+ },
+ {
+  "function": "func_80051204",
+  "text": "handed off at 20: see the note (10 approaches tried)",
+  "by": "manual-0d63afb202134536",
+  "created_at": 1796957718.368314,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
+ },
+ {
+  "function": "func_80051204",
+  "text": "Hand-off of func_80051204: best 20 (4 differing rows) in /tmp/dd-br-dec11-7b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  r | sll $v1, $a3, 3 | sll $v0, $a3, 3\n  r | addu $v1, $v1, $v0 | addu $v1, $v0, $v1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n\nTried (approach: score):\n  - combined pointer+index expression: 60 (target registers, but sll moved into branch delay slot)\n  - explicit s8* pointer: 20 (unchanged)\n  - local declaration order: 20 (unchanged)\n  - typed struct-array indexing: 335 (arg0 moved to a3; extra move)\n  - explicit byte_offset temporary through same pointer: 20 (unchanged)\n  - reverse integer add operands: 20 (unchanged)\n  - register void* pointer hint: 20 (unchanged)\n  - distinct base/offset/result locals: 60 (registers matched, sll moved before base load)\n  - base copy into a distinct result pointer: 60 (same sll reordering)\n  - s32* word indexing with temp*2: 20 (unchanged)\n  - count_next after stores: 540 (reloaded global counter; address register changes)\n  - do/while fence around base assignment: 60 (same sll reordering)\n  - pointer_index_order local family: no applicable children; score remained 20\n  - pointer_integer_phase_union local family: no applicable children; score remained 20\n  - paired_integer_lifetimes local family: no applicable children; score remained 20\n  - split_integer_lifetime local family: no applicable children; score remained 20\n  - pointer_sum_u32_swap repair chain: 20 (two children scored; no improvement)\n  - integer_pointer_sum repair chain: 20 (four children scored; no improvement)\n\nFindings:\nStalled at four pure register rows after the best score 20. Target uses $v0 for D_8009DB28 base, $v1 for count<<3, then addu $v1,$v1,$v0. Saved candidate uses $v1 for base, $v0 for count<<3, and addu $v1,$v0,$v1. passes.py showed no public source for sn-n64-281 and did not expose the derived local pseudos. One combined expression and distinct-pointer forms achieved the target register roles but made sched place sll $v1,$a3,3 in the beqz delay slot before the base lui/addiu, raising score to 60. Baseline exact schedule and other variants remain 20. Best source: /tmp/dd-br-dec11-7b/start/best.c.",
+  "by": "manual-e9ae7373cdbe4b02",
+  "created_at": 1796969355.98088,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 20: see the note (18 approaches tried)",
+  "by": "manual-e9ae7373cdbe4b02",
+  "created_at": 1796969356.860228,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "Hand-off of func_80051204: best 20 (4 differing rows) in /tmp/dd-br-dec11-p3-3/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  r | sll $v1, $a3, 3 | sll $v0, $a3, 3\n  r | addu $v1, $v1, $v0 | addu $v1, $v0, $v1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n\nTried (approach: score):\n  - baseline m2c candidate: 20 rechecked\n  - combined base-plus-scaled-index expression: 60\n  - explicit s8 pointer offset form: 20\n  - struct-array index form: 335\n  - explicit base-first byte_offset: 20\n  - reverse integer addition operands: 20\n  - register void-pointer hint: 20\n  - distinct base/offset/result locals: 60\n  - copy base into distinct result pointer: 60\n  - s32 pointer word indexing with doubled index: 20\n  - count_next local returned after global store (alias-safe): 20\n  - do-while fence around base assignment: 60\n  - 8-byte record pointer: 140\n  - index/result local index-then-base: 290\n  - explicit separate index local index-first: 140\n  - duplicate base then index: 140\n  - direct global count in guard and address scale: 20\n  - offset accumulator index-first; repaired store pointer: 60\n  - explicit base pseudo then index accumulator: 60\n  - KMC 2.7.2 profile -G0 -mips3 -mgp32 -mfp32 -O2: 235\n  - SN281 mfp64 profile diagnostic with compiler_map default flags: 20\n  - prove_chain all families, 521/521 judged: no improvement from 20\n  - prove_chain fp-flip bounded search: no improvement from 20\n\nFindings:\nHand-off clock 45.1 min; held best is /tmp/dd-br-dec11-p3-3/start/best.c (historical score 20, freshly rechecked 20), with 4 register-only rows different. Target order: condition branch with lui v0,%hi(D_8009DB28) in delay slot, addiu v0, then sll v1,a3,3 and addu v1,v1,v0; best allocates base to v1 and scale to v0, reversing addu operands. The exact assembly shape is correct, but compiler pseudo lifetimes keep this swapped across tested source order and pointer types. compiler_map confirms game default SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; mfp64 trial stays 20, KMC mfp32 trial is 235. Direct count guard and returned count_next local stay 20; safe alias reasoning: D_8009DB28 table occupies six 8-byte records and ends at D_8009DB58. Two accumulator forms move sll before branch-delay lu",
+  "by": "manual-b1170e204ca24f77",
+  "created_at": 1796974448.827592,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
+ },
+ {
+  "function": "func_80051204",
+  "text": "handed off at 20: see the note (23 approaches tried)",
+  "by": "manual-b1170e204ca24f77",
+  "created_at": 1796974448.83877,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
+ },
+ {
+  "function": "func_80051204",
+  "text": "Hand-off of func_80051204: best 20 (4 differing rows) in /tmp/dd-terra2/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  r | sll $v1, $a3, 3 | sll $v0, $a3, 3\n  r | addu $v1, $v1, $v0 | addu $v1, $v0, $v1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 90 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 86 (3.43), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 87 puts a copy of pseudo 85 into $v0 (the function's result).\n\nTried (approach: score):\n  - targeted safe address/order/hoist families, 50 children: none improved 20\n  - void return: 30; caller discards result but declaration unknown\n  - void count-assignment placement (five): 30,30,30,345,345\n  - explicit false return 0 with global or local true result: 580 each; target delay slot changes v0 on rejected path\n  - void pointer expression forms (five): 240,240,240,240,30\n  - void count increment spellings (four): 30,345,345,80\n  - void typed 8-byte record, staged/direct: 30/240\n  - void callback argument and field types: 30 each\n  - common exit initialized result local: 330 twice\n  - staged base/result with -fno-schedule-insns and -fno-schedule-insns2: 60 each\n  - SN281 saved source with -fno-schedule-insns2 trial 747a521df52b29713df0: 20\n  - SN272 0001 G8 mips2 trial d144f5cca29448c5dd2c: 235; 0004 G0 mips2 trial f1e48290ddd1b0c32181: 20; 0006 G0 mips3 trial 6dc1b70467fabaf68fc2: 20\n  - staged base/result under SN272 0004 and 0006: 60 each\n  - staged count assignment placements (three): 335,345,385\n  - void register declarations (four): 30 each\n  - remove either saved store wrapper in void: 30 each; remove both: 80\n  - void calculate unsigned next count before guard: 240\n\nFindings:\nSaved source is 20 and contains two one-shot store wrappers. Target branch delay slot executes lui v0 even on rejected path: do not assume its return is zero; sole known caller discards all four results, so void is plausible but unproved. Saved u32 path has undefined return on rejected case; do not submit without reviewing contract. In baseline and staged-source compiler dumps, sched and sched2 order are identical; final dbr picks lui v1 for baseline but sll v1 for staged, leaving target's lui v0 after branch. Installed community SN272 reconstruction reorg.c fill_slots_from_thread excludes instructions that write registers needed on opposite branch; this suggests, without proving proprietary SN281 behavior, that a nonvoid v0 live-out blocks the",
+  "by": "manual-990c9ae4bcc24d9d",
+  "created_at": 1797007111.738439,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 20: see the note (17 approaches tried)",
+  "by": "manual-990c9ae4bcc24d9d",
+  "created_at": 1797007113.532769,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "Historical 20 source has nonvoid fallthrough when counter\u22656 and two one-shot fences; target leaves a register value but sole matched caller ignores it, so return contract is unproven. D_8009DB28 spans 48 bytes, six 8-byte records. Consumer func_80051AA4 calls record+0 as callback with index in a0; observed callback func_8003A0D8 is void(s32). Non-submitting typed-record void hypothesis /tmp/terra1ae-callback.c scores KMC 405 and SN281 290; do not invent a return merely for score.",
+  "by": "manual-8e1d00a58747411a",
+  "created_at": 1797112803.106423,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "Hand-off of func_80051204: best 290 (10 differing rows) in /tmp/terra1ae-callback.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | sll $v0, $a3, 3\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  < | sll $v1, $a3, 3 | \n  r | addu $v1, $v1, $v0 | addu $v0, $v0, $v1\n  o | addiu $v0, $a3, 1 | \n  r | sw $a0, ($v1) | sw $a0, ($v0)\n  r | sh $a2, 4($v1) | sh $a2, 4($v0)\n  r | sh $a1, 6($v1) | sh $a1, 6($v0)\n  o |  | addiu $v0, $a3, 1\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (4 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 92 (0.50), pseudo 93 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 92 (0.50), pseudo 93 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 92 (0.50), pseudo 93 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 88 (1.00), pseudo 89 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 88 (1.00), pseudo 89 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - Void no-fence snapshot KMC 255; typed six-record callback KMC 405 and SN281 290\n  - Precomputed counter value before stores ties SN281 290\n\nFindings:\nHistorical 20 source falls off nonvoid function when count is at least six and retains two one-shot fences. Sole matched caller ignores return; target register residue alone does not prove return contract. Data extent supports six eight-byte records; consumer calls callback with index, observed callback is void(s32). Typed void source is a hypothesis, not a verified original contract. Evidence /tmp/terra1ae-evidence.",
+  "by": "manual-8e1d00a58747411a",
+  "created_at": 1797115399.03552,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 290: see the note (2 approaches tried)",
+  "by": "manual-8e1d00a58747411a",
+  "created_at": 1797115399.045705,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Duplicate claim; prior handoff remains authoritative. Historical score 20 has nonvoid fallthrough and two fences; return contract is unknown because sole caller discards result. Typed void callback diagnostic scored 290 SN281; evidence /tmp/terra1ae-evidence. No new compilations or justified hypothesis.",
+  "by": "manual-6405a3400ae948c2",
+  "created_at": 1797120946.026151,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80051204",
+  "text": "Best candidate scores 60 (revision a5344d872ce4e6437261, or 9e1e80c4f6211cf954b1): `temp = D_8009DB58; if (temp < 6U) { base = D_8009DB28; p = base + (temp << 3); next = temp + 1; *(s32*)p = arg0; *(s16*)(p+4) = arg2; *(s16*)(p+6) = arg1; D_8009DB58 = next; return next; }`. Only remaining diff: target emits lui/addiu of D_8009DB28 before the sll of temp*8; the compiler always schedules sll first. Tried and worse: p=base+temp*8 with base hoisted (595), &D_8009DB28[temp*8] (290), struct Entry array indexing (290-300), next stored before stores (60, same), local repairs families (no gain). Also: the return-0 fallthrough form scored 1110/715, so the if-only form with implicit return is right. Next step (untested): look for a source form where the address is formed from a 32-bit base expression computed before the index, e.g. a global u8 pointer cast from a separate function-scope static, or check whether the caller passes temp via a different load order.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197531.74879,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
  }
 ]
