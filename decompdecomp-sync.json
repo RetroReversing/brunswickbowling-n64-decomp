@@ -2302,10 +2302,6 @@
   ],
   "skipped": [
     {
-      "function": "func_8001B680",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "__osDevMgrMain",
       "reason": "Function is not yet byte-identical."
     },
@@ -2332,6 +2328,10 @@
     {
       "function": "__scSchedule",
       "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_8001B680",
+      "reason": "func_8001B680: not identical yet\n  - the ROM has no bytes at jtbl_80074880 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x80074880 (48 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_800466B0",
@@ -2409,7 +2409,7 @@
   "verified_build": true,
   "matched_app": 1169,
   "build_tools": {
-    "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
+    "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
   }
 }
