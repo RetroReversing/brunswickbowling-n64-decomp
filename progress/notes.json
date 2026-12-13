@@ -7584,5 +7584,23 @@
   "created_at": 1797010027.776754,
   "score_before": 100,
   "score_after": 100
+ },
+ {
+  "function": "func_80037DA0",
+  "text": "Hand-off of func_80037DA0: best 100 (1 differing rows) in /tmp/br-37da0-handoff-evidence/saved-best-score100-artificial.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $a2, 0x10($sp) | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - saved best recheck: score 100 unchanged; exact source contains unused phantom_wide stack scaffold\n  - clean source removing phantom_wide: score 104; frame 0x18, no a2 stack store\n  - clean source with matched void return declaration for func_80037D58: score 104, unchanged\n  - safe-family proof on clean source: 15 variants, none improved score 104\n\nFindings:\nPreserved clean and saved-best evidence at /tmp/br-37da0-handoff-evidence/. Best100 is not faithful: it relies on `{ long long phantom_wide = arg0; }`; clean source is104. Exact target has sw a2,0x10(sp), target frame0x20 versus clean frame0x18. Matched func_80037D58 wrapper forwards only a0 to func_80037C78; downstream matched body consumes only a0. Two call sites store incoming a2 before clobbering it, but no evidence supports passing an extra ignored argument, so no fifth-arg trial was run. SN64 GCC2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; proprietary compiler sources unavailable. Safe proof and void declaration had no gain.",
+  "by": "manual-2e377a2e114c4a21",
+  "created_at": 1797009628.953425,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:705372b172ff0a66d5815ceac6656e7621d31c0fe041f7da7bad0d1a3642925c"
+ },
+ {
+  "function": "func_80037DA0",
+  "text": "handed off at 100: see the note (4 approaches tried)",
+  "by": "manual-2e377a2e114c4a21",
+  "created_at": 1797009631.838336,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:705372b172ff0a66d5815ceac6656e7621d31c0fe041f7da7bad0d1a3642925c"
  }
 ]
