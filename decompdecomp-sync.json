@@ -1143,7 +1143,12 @@
     "src/code_8000EBB0_01140C/func_8001140C.c": "593065dbdafefaa23ac2d58797d33dae35399a66affbe413c7329fb6ce512007",
     "src/code_8000EBB0_0315E0/func_800315E0.c": "fcde06dc76c39f41de9985417d717a98f92ae383093d214a78b4ed69d4d65310",
     "src/code_8000EBB0_02E3A0/func_8002E3A0.c": "727b40151b088fc228feaf3187a5258a51070aab6996f31e621650dd02d40cae",
-    "src/code_8003C00C/func_80042288.c": "a5f91724428bea664af6644e75ddba77294196e4b08e7871bc98d2abdff04dca"
+    "src/code_8003C00C/func_80042288.c": "a5f91724428bea664af6644e75ddba77294196e4b08e7871bc98d2abdff04dca",
+    "src/code_8003C00C/func_80041730.c": "7a8eea9ade108144598dad5a705e835950734af9b2ad69eeefc95699ffce36fd",
+    "src/code_80044808_04CD7C/func_8004CDAC.c": "ca0642d7b33faea321e4b70bd99d7c22682b60e364a74d545faceacae0613e9b",
+    "src/code_80044808_04E83C/func_8004E8E4.c": "5a3b98ec796a84f8e45e4e60cc04e33b775c7a1649b806f07e6c461a38d5e7e7",
+    "src/code_80044808_059F80/func_80059F80.c": "67ccd517691fe11c583d4bdaeeefa105458c3aa117d4fc8067b0ea27b0de037b",
+    "src/code_80044808_054644/func_80054644.c": "2b282cd22268ebcc3f2ed410e949e8c7e6a889ee84161134314a6f4f4e34612d"
   },
   "accepted": [
     "__allocParam",
@@ -1858,6 +1863,7 @@
     "func_800416B4",
     "func_800416D0",
     "func_80041700",
+    "func_80041730",
     "func_8004176C",
     "func_8004183C",
     "func_80042174",
@@ -1939,6 +1945,7 @@
     "func_8004CC0C",
     "func_8004CD00",
     "func_8004CD7C",
+    "func_8004CDAC",
     "func_8004D280",
     "func_8004D2E4",
     "func_8004D314",
@@ -1955,6 +1962,7 @@
     "func_8004E814",
     "func_8004E83C",
     "func_8004E898",
+    "func_8004E8E4",
     "func_8004E9C4",
     "func_8004EA60",
     "func_8004EBD0",
@@ -2011,6 +2019,7 @@
     "func_80053330",
     "func_80053D48",
     "func_80054624",
+    "func_80054644",
     "func_800548DC",
     "func_80054918",
     "func_80054950",
@@ -2064,6 +2073,7 @@
     "func_80059EE0",
     "func_80059F20",
     "func_80059F50",
+    "func_80059F80",
     "func_8005A0E0",
     "func_8005A114",
     "func_8005A970",
@@ -2302,7 +2312,7 @@
   ],
   "skipped": [
     {
-      "function": "__osDevMgrMain",
+      "function": "func_8001B680",
       "reason": "Function is not yet byte-identical."
     },
     {
@@ -2318,20 +2328,8 @@
       "reason": "Function is not yet byte-identical."
     },
     {
-      "function": "__rmonGetBranchTarget",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
-    },
-    {
-      "function": "__scSchedule",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_8001B680",
-      "reason": "func_8001B680: not identical yet\n  - the ROM has no bytes at jtbl_80074880 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x80074880 (48 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_800466B0",
@@ -2374,6 +2372,10 @@
       "reason": "func_8005ED54: not identical yet\n  - unverified constant at 0x8007A280 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A288 (8 bytes); add a reviewed data mapping"
     },
     {
+      "function": "__osDevMgrMain",
+      "reason": "func_80060480: not identical yet\n  - the ROM has no bytes at jtbl_8007A290 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x8007A290 (28 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "func_80060F50",
       "reason": "func_80060F50: not identical yet\n  - unverified constant at 0x8007A2C0 (8 bytes); add a reviewed data mapping"
     },
@@ -2398,6 +2400,14 @@
       "reason": "func_80066A10: not identical yet\n  - unverified constant at 0x8007A5E8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A600 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A608 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A610 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A618 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A620 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A628 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A630 (8 bytes); add a reviewed data mapping"
     },
     {
+      "function": "__rmonGetBranchTarget",
+      "reason": "func_800687BC: not identical yet\n  - the ROM has no bytes at jtbl_8007A6B0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x8007A6B0 (96 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "__scSchedule",
+      "reason": "func_8006BF40: not identical yet\n  - the ROM has no bytes at jtbl_8007A720 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x8007A720 (28 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "osCreateViManager",
       "reason": "func_8006D0A0: not identical yet\n  - unverified constant at 0x80097E60 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E64 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E68 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E6C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E70 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E74 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E78 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E7C (4 bytes); add a reviewed data mapping"
     },
@@ -2407,7 +2417,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 1169,
+  "matched_app": 1174,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
