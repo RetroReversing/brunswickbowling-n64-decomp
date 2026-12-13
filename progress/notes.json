@@ -2126,14 +2126,6 @@
   "score_after": 220
  },
  {
-  "function": "func_80023270",
-  "text": "Profile probe: this saved C scores 665 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345519.825335,
-  "score_before": 830,
-  "score_after": 665
- },
- {
   "function": "func_8001F540",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5139,14 +5131,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:58db7c70529525bed0fcaa50c1cc834771a3f1513b41c41015b017cf19215fcb"
  },
  {
-  "function": "func_80023270",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 665 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 830 under its own settings, so func_80023270 now builds with it (this function only; score 665). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796672155.267859,
-  "score_before": 830,
-  "score_after": 665
- },
- {
   "function": "func_800239EC",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 310 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 380 under its own settings, so func_800239EC now builds with it (this function only; score 310). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -7638,5 +7622,48 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
+ },
+ {
+  "function": "func_80023270",
+  "text": "Profile probe: this saved C scores 665 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345519.825335,
+  "score_before": 830,
+  "score_after": 665
+ },
+ {
+  "function": "func_80023270",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 665 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 830 under its own settings, so func_80023270 now builds with it (this function only; score 665). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796672155.267859,
+  "score_before": 830,
+  "score_after": 665
+ },
+ {
+  "function": "func_80023270",
+  "text": "The current app candidate revision f2acd013020177b97ce9 is an auto-selected score-25 variant that adds `var_s2=0` after `var_v1 = var_s2`; this is an unsupported synthetic dead-store scaffold and is not a verified match. Preserve it only as diagnostic evidence; do not treat the score gain as a source repair. The clean target-shaped branch-polarity candidate is `/tmp/dd-dec12-branch-polarity.c`, score 45, before the automatic local pass. It changes `if (abs(step) >= abs(delta)) step=-delta` into explicit `if (abs(step) < abs(delta)) step=step; else step=-delta`, matching target `slt`/`bnez` branch shape; remaining mismatches are 9 register rows. Current score-25 source differs in registers after two abs calls and includes the dead store. Baseline was 345.",
+  "by": "manual-f4476239e2e24823",
+  "created_at": 1797047931.441244,
+  "score_before": 345,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36a7f1c9196963d6510ebe1824d23c8912092f4fe0dddf8214bddaab5ec551dc"
+ },
+ {
+  "function": "func_80023270",
+  "text": "Clock-authorized handoff. Keep sources distinct: clean target-shaped branch-polarity candidate is /tmp/dd-dec12-branch-polarity.c (verified score 45, SN64 GCC 2.8.1 mfp64; 50/50 instruction alignment, 9 register rows remain). The current saved score 25 revision f2acd013020177b97ce9 is NOT a faithful repair: automatic dead_copy_source local variant inserted var_s2=0 after var_v1 = var_s2; do not treat it as a match. Baseline 345. Diagnostic trials on current profile: temp_s0 as selected output (4862f9c447cc6dbba346) score 60; temp_v1/pointer carrier as selected output (60fe13b33f66ca213818) score 45, same 9-register diff; explicit target u32 wrap subtraction (791457c248cecaf7f550) score 45, same diff; u32 temp_v1 carrier on scaffold source (6bf8f3641694b106a721) score 25, unchanged from scaffold baseline. Target subu then sra confirms wrapping address difference then signed arithmetic shift. Target abs helper is plain signed abs. Final helper stores a1 as s16 at arg0+0x14 before side-effect calls. No direct callers (table/indirect). Remaining clean45 mismatch is step/phase allocation swap ($s1/$s2) and related call staging; do not invent register pinning or disturb memory/call order. Clock handoff permitted; current C remains saved score25 scaffold; preserve clean45 file outside session.",
+  "by": "manual-f4476239e2e24823",
+  "created_at": 1797050654.025231,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36a7f1c9196963d6510ebe1824d23c8912092f4fe0dddf8214bddaab5ec551dc"
+ },
+ {
+  "function": "func_80023270",
+  "text": "Clock-authorized handoff after 48.1m work / 45.4m since improvement. Preserve clean score45 source separately from unsupported saved score25 dead-store variant. Clean source /tmp/dd-dec12-branch-polarity.c; see durable note for exact trial IDs and remaining register mismatch.",
+  "by": "manual-f4476239e2e24823",
+  "created_at": 1797050654.094644,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36a7f1c9196963d6510ebe1824d23c8912092f4fe0dddf8214bddaab5ec551dc"
  }
 ]

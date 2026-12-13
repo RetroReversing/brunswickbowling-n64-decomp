@@ -22,7 +22,6 @@ s32 func_80023270(void *arg0) {
     s32 temp_v1;
 s32 __repair_phase_temp_v1;
     s32 var_s2;
-    s32 var_v1;
 
     if ((*(s32 *)((s8 *)arg0 + 0x18)) == 0) {
         goto __shared_return_1;
@@ -35,12 +34,20 @@ s32 __repair_phase_temp_v1;
         }
         __repair_phase_temp_v1 = (*(s16 *)((s8 *)arg0 + 0x14)) - (*(s16 *)((s8 *)arg0 + 0x20));
         if (__repair_phase_temp_v1 != 0) {
-            do { temp_s0 = func_80057660(var_s2); } while (0);
-            var_v1 = var_s2;
-            if (temp_s0 >= func_80057660(__repair_phase_temp_v1)) {
-                do { do { var_v1 = -__repair_phase_temp_v1; } while (0); } while (0);
+            loop_goto_1:
+            {
+ temp_s0 = func_80057660(var_s2);
             }
-            func_800231E0(arg0, (*(s16 *)((s8 *)arg0 + 0x14)) + var_v1);
+            if (0)
+            {
+                goto loop_goto_1;
+            }
+            if (temp_s0 < func_80057660(__repair_phase_temp_v1)) {
+                temp_v1 = var_s2;var_s2=0;
+            } else {
+                temp_v1 = -__repair_phase_temp_v1;
+            }
+            func_800231E0(arg0, (*(s16 *)((s8 *)arg0 + 0x14)) + temp_v1);
         } else {
             (*(s32 *)((s8 *)arg0 + 0x18)) = 0;
         }
