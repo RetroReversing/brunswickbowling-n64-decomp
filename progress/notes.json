@@ -1958,14 +1958,6 @@
   "score_after": 640
  },
  {
-  "function": "func_80046428",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345476.222235,
-  "score_before": 320,
-  "score_after": 150
- },
- {
   "function": "func_8003ECB8",
   "text": "Profile probe: this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 632 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5170,14 +5162,6 @@
   "score_after": 450
  },
  {
-  "function": "func_80046428",
-  "text": "Profile probe: this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796672086.390522,
-  "score_before": 320,
-  "score_after": 150
- },
- {
   "function": "func_8003EB8C",
   "text": "Best remains score 5 (target 25 insns, only row 14 differs): target `addu $v0,$s0,$v0`, saved source `addu $v0,$v0,$s0`. The target function is 25 instructions and project target C has `s32 func_8003E7FC()` call with (arg0,arg1), while matched callee takes one parameter; changing call/prototype to one arg was a faithful ABI cleanup but stayed score 5. Local prove_chain --families all judged 124 variants with no improvement, repeated under mfp32 flip (also no improvement). Compiler pass report for SN GCC 2.7.2 profile (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): pseudoregisters s0 priority .400 (4 refs/20 live), s1 .167 (3/18); no compiler source exists for SN passes. Single remaining mismatch is commutative add operand ordering; likely needs a source/typed-pointer restructuring and a targeted Rust repair gap, not established reusable rule yet. No permuter repair added.",
   "by": "manual-6bfedd9dbce54b97",
@@ -5772,15 +5756,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
  },
  {
-  "function": "func_80046428",
-  "text": "Range check #366: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_80046428 matches with it. Match func_80046428 as usual; then try_compiler(\"func_80046428\", \"sn-n64-281\", \"-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
-  "by": "autopilot",
-  "created_at": 1796978716.840713,
-  "score_before": 940,
-  "score_after": 320,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
- },
- {
   "function": "func_80022624",
   "text": "Hand-off of func_80022624: best 3238 (44 differing rows) in /tmp/dd-br-dec11-2i/start/split_guards.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x20\n  > |  | move $v1, $a2\n  r | move $a3, $a0 | move $a2, $a0\n  s | sw $ra, 0x44($sp) | sw $ra, 0x1c($sp)\n  s | sw $s0, 0x40($sp) | sw $s0, 0x18($sp)\n  r | bnel $a2, $v0, 0xe8 | bnel $v1, $v0, 0xd8\n  > |  | lw $v1, ($a2)\n  o |  | sw $v1, 0x10($sp)\n  > |  | lw $v0, 4($a2)\n  o |  | sw $v0, 4($v1)\n  i | lw $v1, ($a3) | lw $v1, 4($a2)\n  i | lw $v0, 4($a3) | lw $v0, ($a2)\n  o | sw $v0, 4($v1) | \n  < | lw $v1, 4($a3) | \n  < | lw $v0, ($a3) | \n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  i | lui $v0, %hi(D_8008BA90) | lui $v0, %hi(D_8008BA98)\n  i | addiu $v0, $v0, %lo(D_8008BA90) | addiu $v0, $v0, %lo(D_8008BA98)\n  < | addiu $v0, $v0, 8 | \n  < | sw $zero, 0x14($a3) | \n  < | sw $s0, 0x18($sp) | \n  < | sw $s0, 0x30($sp) | \n  i | sw $s0, 0x28($sp) | sw $zero, 0x14($a2)\n  s | sw $v0, 0x38($sp) | sw $v0, 0x10($sp)\n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  < | sw $v0, 0x20($sp) | \n  o | sw $v1, 0x10($sp) | move $a2, $a0\n  o |  | addiu $v0, $zero, 0x14\n  > |  | lui $at, %hi(D_8008C906)\n  > |  | sh $v0, %lo(D_8008C906)($at)\n  o |  | jal func_800375C0\n  o | addiu $v0, $zero, 0x14 | \n  o | jal func_800375C0 | \n  < | sh $v0, 0x12($a0) | \n  i | addiu $a1, $zero, 5 | addiu $v0, $zero, 1\n  i | lui $v0, %hi(D_80083AF0) | lui $at, %hi(D_80083B8C)\n  | | addiu $v0, $v0, %lo(D_80083AF0) | sw $v0, %lo(D_80083B8C)($at)\n  | | addiu $v1, $zero, 1 | lui $at, %hi(D_80083B90)\n  i | sw $v1, 0x9c($v0) | sw $v0, %lo(D_80083B90)($at)\n  ... 4 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $a3 (1 row):\n  why not $a3: its own copy preference for $a2 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-argument copy: insn 94 puts a copy of pseudo 75 into $a2 for the call to func_8001C210 (insn 96), argument 3, C line 56. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.86)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: pseudo 75 conflicts with it and was allocated first (priority 0.86 > 0.40) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: incoming-argument copy: insn 8 takes parameter 3 ($a2), C 32: s32 func_80022624(void *arg0_in, s32 arg1, s32 arg2) {.\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.86)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 94 sets $a2 as argument 3 of the call to func_8001C210 (insn 96), C line 56 while pseudo 85 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 94 puts a copy of pseudo 75 into $a2 for the call to func_8001C210 (insn 96), argument 3, C line 56. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - original saved best: 3568 (rechecked)\n  - C210 exact two-argument typed prototype + dropped arg0: 3828 on pre-split source\n  - C210 dropped arg0 with unprototyped declaration: 3828 on pre-split source\n  - BDE4 dropped third sp18 arg: 4337 on pre-split source\n  - BDE4 third actual changed to arg2: 4157 on pre-split source\n  - split early guards: 3238, new best\n  - D_80083AF0 base+offset stores: 3238, same diff\n  - split guards plus two-argument C210: 3327\n\nFindings:\nKMC gcc-2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2. Ta",
   "by": "manual-4af5d192946a480a",
@@ -5860,24 +5835,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:908d48f9023b19d05cfce8aa47d9de8627a9ab84115fdfaa58c9d7fb2f9f1a70"
- },
- {
-  "function": "func_80046428",
-  "text": "Hand-off of func_80046428: best 220 (5 differing rows) in /tmp/dd-br-dec11-7g/missing-arg-via-base.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a2, $a1 | move $a2, $zero\n  r | move $a3, $a1 | move $a3, $zero\n  i | lw $v0, 4($a1) | lw $v0, -0x84($s1)\n  o | move $a2, $zero | \n  o |  | move $a2, $zero\n\nRegister pairs (explain_regs.py):\n  $zero where the target has $a1 (2 rows):\n  cause: call-argument copy: insn 85 puts a copy of pseudo 73 into $a1 for the call to a pointer (insn 89), argument 2. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - saved baseline m2c: 320\n  - add direct D_8008923C second argument: 470\n  - pass M2C_FIELD(temp_a1,s32*,0x8C) as second func_8003EBF0 argument: 220, saved attempt 184683623627\n  - shared local zero for func_80023E08 args: 220, identical output\n  - typed func_80023E08 prototype: 220, identical output\n  - pointer-typed indexed temp_a1[1] load: 220, identical output\n  - typed record member temp_a1->field_4: 220, identical output\n  - prove_chain all families normal profile: all 407 generated, 404 scored, no improvement\n  - prove_chain all families fp-flip -mfp64: all 407 generated, 404 scored, no improvement\n  - try_local_repairs suggested scratch_role_reuse, parameter_carriers, dead_copy_source: no untried applicable repairs; scratch-role analysis declined due body macros\n\nFindings:\nFaithful target-backed fix: target calls func_8003EBF0 with a second argument loaded from D_80089238+4. Source global D_8008923C directly made a fresh lui/lw pair and scored470; expressing it as M2C_FIELD(temp_a1,s32*,0x8C), where temp_a1=D_80089238-0x88, preserved the base path and reached score220. Candidate has target and C both 50 instructions. Remaining mismatches: target copies zero in a1 into a2/a3 before func_80023E08, while C emits independent zero moves; target uses `lw v0,4(a1)` after `a1=s1-0x88`, C folds the same effective address into `lw v0,-0x84(s1)`. A pointer-typed temp, indexed field, and struct field member did not change this. Target\u2019s final `lw a1,4(s1)` for func_8003EBF0 is now matched. Search proved no single repair among all 407 generated variants (404 scoreable) at either mfp32 or fp-flipped mfp64; local repair tool found no untried applicable options. Claim remains held until handoff.",
-  "by": "manual-39a4367c51344170",
-  "created_at": 1796983176.313177,
-  "score_before": 320,
-  "score_after": 220,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
- },
- {
-  "function": "func_80046428",
-  "text": "handed off at 220: see the note (10 approaches tried)",
-  "by": "manual-39a4367c51344170",
-  "created_at": 1796983177.255362,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
  },
  {
   "function": "func_80048578",
@@ -7488,5 +7445,75 @@
   "created_at": 1797122028.298407,
   "score_before": 205,
   "score_after": 205
+ },
+ {
+  "function": "func_80046428",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345476.222235,
+  "score_before": 320,
+  "score_after": 150
+ },
+ {
+  "function": "func_80046428",
+  "text": "Profile probe: this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796672086.390522,
+  "score_before": 320,
+  "score_after": 150
+ },
+ {
+  "function": "func_80046428",
+  "text": "Range check #366: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_80046428 matches with it. Match func_80046428 as usual; then try_compiler(\"func_80046428\", \"sn-n64-281\", \"-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
+  "by": "autopilot",
+  "created_at": 1796978716.840713,
+  "score_before": 940,
+  "score_after": 320,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
+ },
+ {
+  "function": "func_80046428",
+  "text": "Hand-off of func_80046428: best 220 (5 differing rows) in /tmp/dd-br-dec11-7g/missing-arg-via-base.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a2, $a1 | move $a2, $zero\n  r | move $a3, $a1 | move $a3, $zero\n  i | lw $v0, 4($a1) | lw $v0, -0x84($s1)\n  o | move $a2, $zero | \n  o |  | move $a2, $zero\n\nRegister pairs (explain_regs.py):\n  $zero where the target has $a1 (2 rows):\n  cause: call-argument copy: insn 85 puts a copy of pseudo 73 into $a1 for the call to a pointer (insn 89), argument 2. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - saved baseline m2c: 320\n  - add direct D_8008923C second argument: 470\n  - pass M2C_FIELD(temp_a1,s32*,0x8C) as second func_8003EBF0 argument: 220, saved attempt 184683623627\n  - shared local zero for func_80023E08 args: 220, identical output\n  - typed func_80023E08 prototype: 220, identical output\n  - pointer-typed indexed temp_a1[1] load: 220, identical output\n  - typed record member temp_a1->field_4: 220, identical output\n  - prove_chain all families normal profile: all 407 generated, 404 scored, no improvement\n  - prove_chain all families fp-flip -mfp64: all 407 generated, 404 scored, no improvement\n  - try_local_repairs suggested scratch_role_reuse, parameter_carriers, dead_copy_source: no untried applicable repairs; scratch-role analysis declined due body macros\n\nFindings:\nFaithful target-backed fix: target calls func_8003EBF0 with a second argument loaded from D_80089238+4. Source global D_8008923C directly made a fresh lui/lw pair and scored470; expressing it as M2C_FIELD(temp_a1,s32*,0x8C), where temp_a1=D_80089238-0x88, preserved the base path and reached score220. Candidate has target and C both 50 instructions. Remaining mismatches: target copies zero in a1 into a2/a3 before func_80023E08, while C emits independent zero moves; target uses `lw v0,4(a1)` after `a1=s1-0x88`, C folds the same effective address into `lw v0,-0x84(s1)`. A pointer-typed temp, indexed field, and struct field member did not change this. Target\u2019s final `lw a1,4(s1)` for func_8003EBF0 is now matched. Search proved no single repair among all 407 generated variants (404 scoreable) at either mfp32 or fp-flipped mfp64; local repair tool found no untried applicable options. Claim remains held until handoff.",
+  "by": "manual-39a4367c51344170",
+  "created_at": 1796983176.313177,
+  "score_before": 320,
+  "score_after": 220,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
+ },
+ {
+  "function": "func_80046428",
+  "text": "handed off at 220: see the note (10 approaches tried)",
+  "by": "manual-39a4367c51344170",
+  "created_at": 1796983177.255362,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
+ },
+ {
+  "function": "func_80046428",
+  "text": "Profile probe: this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), 220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002030.144317,
+  "score_before": 220,
+  "score_after": 150,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
+ },
+ {
+  "function": "func_80046428",
+  "text": "Hand-off of func_80046428: best 220 (5 differing rows) in /tmp/dd-br-dec13-p5c/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a2, $a1 | move $a2, $zero\n  r | move $a3, $a1 | move $a3, $zero\n  i | lw $v0, 4($a1) | lw $v0, -0x84($s1)\n  o | move $a2, $zero | \n  o |  | move $a2, $zero\n\nRegister pairs (explain_regs.py):\n  $zero where the target has $a1 (2 rows):\n  cause: call-argument copy: insn 85 puts a copy of pseudo 73 into $a1 for the call to a pointer (insn 89), argument 2. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - corrected matched callee signatures and casts: 220\n  - shared zero local: 220\n  - char pointer cursor: 220\n  - equivalent indexed load ((void**)temp_a1)[1]: 220; duplicate of prior family, not repeated\n  - s32 pointer cursor: 770 (regressed; unsupported effective-type/alignment assumptions)\n\nFindings:\nClock explicitly says hand-off allowed at 46.7 min worked and 46.7 min since improvement. Best source is /tmp/dd-br-dec13-p5c/start/best.c, score 220. Active revision a95c360b5c10 is the bad s32-pointer trial score 770; restore saved_best before further work. Target computes a1=s1-0x88 then loads word at +4 and later loads s32 at +0x8C (effective s1+4). Do not infer an s32* object or effective type/alignment from matching offsets alone. Matched callee evidence: func_80013B4C(void*,s32,s32,s32,s32), func_8003E8E8(void*), func_8003EBF0(s32*,s32); func_80023E08 remains unmatched, and D_80083AF0 object/return semantics unresolved. Recorded historical closer attempt score 150 under SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is historical only; brief recommends SN281 -O1 from nearest neighbors. Consider compiler_experiments for a fresh profile trial if the coordinator authorizes a judge slot. Function move-on reached 4/4; no compiler process running.",
+  "by": "manual-6c29d3e85cf34c0d",
+  "created_at": 1797128867.368741,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
+ },
+ {
+  "function": "func_80046428",
+  "text": "handed off at 220: see the note (5 approaches tried)",
+  "by": "manual-6c29d3e85cf34c0d",
+  "created_at": 1797128867.387351,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
  }
 ]
