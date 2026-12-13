@@ -106893,6 +106893,108 @@
    "vram": 2147669184,
    "unit": "code_8000EBB0_02D4C0",
    "mode": "rom"
+  },
+  "func_8002CE14": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "737992342ed621a1b0901579c9189c54dc0475398537809b6f7c9bb10ff6d816",
+   "recorded_at": 1797184370.431079,
+   "attempt_id": 184683626018,
+   "source_sha256": "f6eefced3ce13b171aaecae85cb39557959d20776d5a43b3bca020fad218d416",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "464d5789291ff3734f60d72b69fae3da403d452b0949de7a34c78462d7fe2cd0",
+   "relocations_sha256": "c7927e80899c776b569766f9947201d8c5153da6b0d1db5854141f3a3e16cb69",
+   "vram": 2147667476,
+   "unit": "code_8000EBB0_02CE14",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -108071,7 +108173,8 @@
   "9e4c09a3681e867a8c50aa177e90814c61983ae5d7b5de2bb08c91692267a22d": "extern u8 *D_800A3850;\nextern s32 D_800A3858;\nextern u8 *D_800A385C;\nextern s32 D_800A3860;\n\nu8 func_80054644(void) {\n    u32 i;\n    s32 ret;\n\n    i = 0;\n    do {\n        *(D_800A385C + i) = *((u8 *)D_800A3858 + i);\n        i++;\n    } while (i <= 0x7FFF);\n    D_800A3860 = 0x7FFF;\n    D_800A3858 += 0x8000;\n    D_800A3850 = D_800A385C;\n    ret = *D_800A385C;\n    D_800A3850 = D_800A385C + 1;\n    return ret;\n}",
   "f062f23fdf10742b37114bdc7153cc28921db2d18fa8fe3db4d78cf4e7ea686f": "/* identical to func_80070B20 in Monaco Grand Prix (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in func_8009DA90 in V-RALLY (matched), with its names changed by decompdecomp */\n/* identical to shell_sort in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */\nvoid func_80059F50(u32 size, u8 *a, u8 *b);\n\n/* Shell sort of n fixed-size records starting at base, ordered by cmp.\n   Records are swapped byte-wise with func_80059F50. */\nvoid func_80059F80(u8 *base, u32 n, u32 size, s32 (*cmp)(u8 *, u8 *))\n{\n    u32 gap;\n    u32 half;\n    u32 step;\n    u8 *end;\n    u8 *q;\n    u8 *p;\n\n    if (n < 2) {\n        return;\n    }\n    if (n == 2) {\n        p = base + size;\n        if (cmp(base, p) > 0) {\n            func_80059F50(size, base, p);\n        }\n        return;\n    }\n    gap = 1;\n    while (gap < n) {\n        gap = (gap * 2) + 1;\n    }\n    end = base + (n * size);\n    gap >>= 1;\n    while (gap != 0) {\n        step = gap * size;\n        q = base + step;\n        if (q < end) {\n            do {\n                p = q - step;\n                while (p >= base && p < end) {\n                    if (cmp(p, p + step) <= 0) {\n                        break;\n                    }\n                    func_80059F50(size, p, p + step);\n                    p -= step;\n                }\n                q += size;\n            } while (q < end);\n        }\n        half = gap >> 1;\n        if (half == 0) {\n            break;\n        }\n        gap = half;\n    }\n}\n",
   "a1eec665ce81d654c533c8dc284f9e2eae156f96a8929ae902987663e2493ee8": "extern f64 D_8007F580[];\n\nf64 func_8001266C(void *arg0) {\n    return D_8007F580[*((unsigned char *) arg0 + 0x22)];\n}",
-  "f6ae625d4f55c3c952a9ff272788e03028dc7638985ebb87d1491d25a35f86ff": "extern s32 sprintfToBuffer();\nextern s32 D_80076A24;\nextern s32 D_80076A2C;\n\nvoid func_8002D4C0(s32 arg0, s16 arg1) {\n    s32 n;\n    s32 *p;\n    s32 buf;\n    if (arg1 == 0) {\n        sprintfToBuffer(arg0 + 0xD6, &D_80076A24);\n        return;\n    }\n    buf = arg0 + 0xD6;\n    n = 0x20;\n    p = &D_80076A2C;\n    if (arg1 > 0) {\n        n = 0x2B;\n    }\n    sprintfToBuffer(buf, p, n, arg1);\n}\n"
+  "f6ae625d4f55c3c952a9ff272788e03028dc7638985ebb87d1491d25a35f86ff": "extern s32 sprintfToBuffer();\nextern s32 D_80076A24;\nextern s32 D_80076A2C;\n\nvoid func_8002D4C0(s32 arg0, s16 arg1) {\n    s32 n;\n    s32 *p;\n    s32 buf;\n    if (arg1 == 0) {\n        sprintfToBuffer(arg0 + 0xD6, &D_80076A24);\n        return;\n    }\n    buf = arg0 + 0xD6;\n    n = 0x20;\n    p = &D_80076A2C;\n    if (arg1 > 0) {\n        n = 0x2B;\n    }\n    sprintfToBuffer(buf, p, n, arg1);\n}\n",
+  "f6eefced3ce13b171aaecae85cb39557959d20776d5a43b3bca020fad218d416": "extern s16 D_80089948;\nextern char D_8008AA64[];\nvoid func_8002BE68(void *);\nvoid func_8002C0DC(void *, s32, s16, void *);\nvoid func_800580A0(void *, s32, s32);\n\nvoid func_8002CE14(void *arg0) {\n    char buf[0x10];\n    s32 v;\n\n    func_8002BE68(D_8008AA64);\n    v = (s16)D_80089948;\n    *(s16 *)((char *)arg0 + 0x14) = (s16)v;\n    func_800580A0(buf, 0, 0xC);\n    func_8002C0DC(D_8008AA64, 0x7FE0, *(s16 *)((char *)arg0 + 0x14), buf);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
