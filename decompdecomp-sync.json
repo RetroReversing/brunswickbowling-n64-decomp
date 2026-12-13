@@ -1148,7 +1148,13 @@
     "src/code_80044808_04CD7C/func_8004CDAC.c": "ca0642d7b33faea321e4b70bd99d7c22682b60e364a74d545faceacae0613e9b",
     "src/code_80044808_04E83C/func_8004E8E4.c": "5a3b98ec796a84f8e45e4e60cc04e33b775c7a1649b806f07e6c461a38d5e7e7",
     "src/code_80044808_059F80/func_80059F80.c": "67ccd517691fe11c583d4bdaeeefa105458c3aa117d4fc8067b0ea27b0de037b",
-    "src/code_80044808_054644/func_80054644.c": "2b282cd22268ebcc3f2ed410e949e8c7e6a889ee84161134314a6f4f4e34612d"
+    "src/code_80044808_054644/func_80054644.c": "2b282cd22268ebcc3f2ed410e949e8c7e6a889ee84161134314a6f4f4e34612d",
+    "src/code_8000EBB0_02D4C0/func_8002D4C0.c": "3f46aabc63e80a56f76a8c65db123febea5b42476b43769be6e98549d49c20cf",
+    "src/code_8000EBB0_02CE14/func_8002CE14.c": "2d7b198847f341549006a68307b3e4a22d27fa11f83798b9eb2ddf2518c49a98",
+    "src/code_8000EBB0_01266C/func_8001266C.c": "0226d617eb7a4d01b99f98f6716562e44644626410dd8f76c8c02950471d39cd",
+    "src/code_8000EBB0_02EAC0/func_8002EAC0.c": "54e7172df95e6799fd9d7d17e3dcf159aff735c3b5d1cd5e8c79a30097076016",
+    "src/code_8000EBB0_03409C/func_8003409C.c": "866482e32151b22d711205353c07bd27d9b23e976738edd329c4139a917d07e3",
+    "src/code_80044808_057B50/func_80057B50.c": "f4ab69a4d4d1240c4caed5cc5e54270bf41654965454190a636ad4fcbab09158"
   },
   "accepted": [
     "__allocParam",
@@ -1291,6 +1297,7 @@
     "func_80011BEC",
     "func_80011C98",
     "func_80012628",
+    "func_8001266C",
     "func_8001268C",
     "func_80012B50",
     "func_80012BA4",
@@ -1621,6 +1628,7 @@
     "func_8002CB54",
     "func_8002CDC4",
     "func_8002CDEC",
+    "func_8002CE14",
     "func_8002CE7C",
     "func_8002CF70",
     "func_8002CF78",
@@ -1647,6 +1655,7 @@
     "func_8002D4A4",
     "func_8002D4AC",
     "func_8002D4B8",
+    "func_8002D4C0",
     "func_8002D518",
     "func_8002D550",
     "func_8002D574",
@@ -1695,6 +1704,7 @@
     "func_8002EA60",
     "func_8002EA68",
     "func_8002EAB8",
+    "func_8002EAC0",
     "func_8002EB74",
     "func_8002EBC8",
     "func_8002EC80",
@@ -1734,6 +1744,7 @@
     "func_80032AB0",
     "func_80033CBC",
     "func_80034090",
+    "func_8003409C",
     "func_80034138",
     "func_8003417C",
     "func_8003419C",
@@ -2055,6 +2066,7 @@
     "func_80057060",
     "func_80057660",
     "func_80057AC0",
+    "func_80057B50",
     "func_80057D70",
     "func_80057DF0",
     "func_80057E60",
@@ -2312,16 +2324,12 @@
   ],
   "skipped": [
     {
-      "function": "func_8001B680",
+      "function": "__osDevMgrMain",
       "reason": "Function is not yet byte-identical."
     },
     {
       "function": "_decodeChunk",
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
-    },
-    {
-      "function": "alResampleParam",
-      "reason": "Function is not yet byte-identical."
     },
     {
       "function": "alFxParamHdl",
@@ -2336,88 +2344,96 @@
       "reason": "func_800466B0: not identical yet"
     },
     {
+      "function": "func_800183C4",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x1841E (in or after func_800183C4); sizes 8388608 vs 8388608\n"
+    },
+    {
+      "function": "func_8001B680",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x1B696 (in or after func_8001B680); sizes 8388608 vs 8388608\n"
+    },
+    {
       "function": "atan2",
-      "reason": "func_80057950: not identical yet\n  - unverified constant at 0x80079F58 (6 bytes); add a reviewed data mapping\n  - unverified constant at 0x80079F60 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80079F68 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80079F70 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80079F78 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80079F80 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x579CA (in or after func_80057950); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "sqrt",
-      "reason": "func_8005A590: not identical yet\n  - unverified constant at 0x8007A180 (5 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A188 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A190 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5A5C2 (in or after func_8005A590); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_8005AF70",
-      "reason": "func_8005AF70: not identical yet\n  - unverified constant at 0x8007A1A0 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5AFFE (in or after func_8005AF70); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_8005C434",
-      "reason": "func_8005C434: not identical yet\n  - unverified constant at 0x8007A1A8 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5C6A6 (in or after func_8005C434); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_8005D144",
-      "reason": "func_8005D144: not identical yet\n  - unverified constant at 0x8007A1C0 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5D14A (in or after func_8005D144); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_8005DEE8",
-      "reason": "func_8005DEE8: not identical yet\n  - unverified constant at 0x8007A240 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5DF42 (in or after func_8005DEE8); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_8005E12C",
-      "reason": "func_8005E12C: not identical yet\n  - unverified constant at 0x8007A248 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A250 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5E14A (in or after func_8005E12C); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_8005E19C",
-      "reason": "func_8005E19C: not identical yet\n  - unverified constant at 0x8007A258 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A260 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5E1B6 (in or after func_8005E19C); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_8005ED54",
-      "reason": "func_8005ED54: not identical yet\n  - unverified constant at 0x8007A280 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A288 (8 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "__osDevMgrMain",
-      "reason": "func_80060480: not identical yet\n  - the ROM has no bytes at jtbl_8007A290 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x8007A290 (28 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x5EF26 (in or after func_8005ED54); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_80060F50",
-      "reason": "func_80060F50: not identical yet\n  - unverified constant at 0x8007A2C0 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x60F8E (in or after func_80060F50); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "_frexpf",
-      "reason": "func_80062C48: not identical yet\n  - unverified constant at 0x8007A348 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A350 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A358 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x62C8A (in or after func_80062C48); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "alResamplePull",
-      "reason": "func_800631E0: not identical yet\n  - unverified constant at 0x8007A3F0 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x63282 (in or after func_800631E0); sizes 8388608 vs 8388608\n"
+    },
+    {
+      "function": "alResampleParam",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x633EA (in or after func_800633CC); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "_loadOutputBuffer",
-      "reason": "func_80063A08: not identical yet\n  - unverified constant at 0x8007A450 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x63AA6 (in or after func_80063A08); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_800668C0",
-      "reason": "func_800668C0: not identical yet\n  - unverified constant at 0x8007A578 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A580 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A588 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A590 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A598 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5A0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5A8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5B0 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5B8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5C0 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x668FE (in or after func_800668C0); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "func_80066A10",
-      "reason": "func_80066A10: not identical yet\n  - unverified constant at 0x8007A5E8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A5F8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A600 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A608 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A610 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A618 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A620 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A628 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x8007A630 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x66A3E (in or after func_80066A10); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "__rmonGetBranchTarget",
-      "reason": "func_800687BC: not identical yet\n  - the ROM has no bytes at jtbl_8007A6B0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x8007A6B0 (96 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x6880A (in or after func_800687BC); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "__scSchedule",
-      "reason": "func_8006BF40: not identical yet\n  - the ROM has no bytes at jtbl_8007A720 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x8007A720 (28 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x6C01E (in or after func_8006BF40); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "osCreateViManager",
-      "reason": "func_8006D0A0: not identical yet\n  - unverified constant at 0x80097E60 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E64 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E68 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E6C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E70 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E74 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E78 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80097E7C (4 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x6D0AA (in or after func_8006D0A0); sizes 8388608 vs 8388608\n"
     },
     {
       "function": "__osViSwapContext",
-      "reason": "func_8006D660: not identical yet\n  - unverified constant at 0x8007A740 (8 bytes); add a reviewed data mapping"
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x6D71E (in or after func_8006D660); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1174,
+  "matched_app": 1184,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
