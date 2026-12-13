@@ -2478,14 +2478,6 @@
   "score_after": 35
  },
  {
-  "function": "func_8004FA04",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2780 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345628.897413,
-  "score_before": 650,
-  "score_after": 2020
- },
- {
   "function": "func_800134D0",
   "text": "Profile probe: this saved C scores 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7793,5 +7785,31 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
+ },
+ {
+  "function": "func_8004FA04",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2780 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345628.897413,
+  "score_before": 650,
+  "score_after": 2020
+ },
+ {
+  "function": "func_8004FA04",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2780 under its own settings (the saved C: 400); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002323.6013281,
+  "score_before": 400,
+  "score_after": 2020,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67f1af854f70f56c8de936253667ef3d060832bf64085b9a4b13df7dd81c68c6"
+ },
+ {
+  "function": "func_8004FA04",
+  "text": "Near-match: 35 (99.5%) under the function's own profile (gcc-2.7.2-kmc), best source = the 'u16 temp_a3 read before the flag test, var_v1 = temp_a3 in both branches, end = (char*)&D_8009D5B0 + 8, *(s16*)var_a1 = var_v1 & ~temp_a3' version with var_s0 = &D_8009D5C0. Under sn-n64-281 the same source scores 15 (99.8%), not saved; there the remaining rows are address staging through s0 (target lui s0 / addiu s0 for D_8009CFE0 and D_8009D5C0), not v0. Remaining 7 kmc rows are all lui/addiu register choice for D_8009D5B0, D_8009D5F8, D_8009D870 (target computes lui into v0 then addiu into the arg reg) plus one and-operand order. Tried with no change (35): pointer-local temps (__base_D_8009D5B0), tmp=(s32)&..., end=var_a1+8, plain (char*)&... assignments. Next step (untested): find a source form that makes the three hi-parts go through one v0 temp (e.g. assign the three addresses from a struct/array base expression) or check compiler_experiments with the kmc profile for a scheduling flag.",
+  "by": "claude-haiku-69",
+  "created_at": 1797189944.6303291,
+  "score_before": 400,
+  "score_after": 35,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67f1af854f70f56c8de936253667ef3d060832bf64085b9a4b13df7dd81c68c6"
  }
 ]
