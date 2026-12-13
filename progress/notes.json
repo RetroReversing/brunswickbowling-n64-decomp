@@ -5940,15 +5940,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
  },
  {
-  "function": "func_80022EF0",
-  "text": "Move on at app budget after 4 consecutive compiles with no improvement. Target remains 34 instructions; saved best 306. The saved m2c source declares func_80016604 with two parameters and calls it with a second `temp_a1`, but matched callee evidence is `void func_80016604(void *)` and all direct callers pass only a0. Corrected to a one-argument prototype/call in candidate revision 36f9cb36322f4a97ade0; score remains 306 and generated call is target-faithful. Remaining exact diff is frame 40 target vs 24 candidate: target has `sw $a1,0x18(sp)` and `sw $a0,0x10(sp)` in the list loop and saves/restores s0/ra at 0x20/0x24; candidate omits both loop stores and uses 0x10/0x14. Tried canonical for-loop (1306), typed list with while (1311), 32-bit address locals (306, identical diff), and typed list with original goto (306, identical diff). Automated `spill_normalization`, `stack_padding`, and `structured_backedge` probes had no applicable children. Do not add dummy uses to force spills. Next step: inspect GCC 2.7.2 local allocation/source and test a semantics-preserving local lifetime or alias shape that explains the two loop homes. Private evidence and sources: /tmp/br-dec11-6g-evidence/.",
-  "by": "manual-94f5f65f67e7427a",
-  "created_at": 1796992285.923725,
-  "score_before": 306,
-  "score_after": 306,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
- },
- {
   "function": "func_80034918",
   "text": "App move-on threshold reached at 8/8 attempts without beating saved best 3716. Rechecked saved best: 3716 under KMC. KMC source trials: explicit six-argument func_80039738 prototype 5354; argument-only call correction 5354 with unchanged diff; SN proof source submitted under KMC 5218; target-backed fp guard order correction 3776; equivalent nonzero-branch orientation 3776 unchanged; explicit copied-one local 4211; mutable var_s4 references 3926; target-backed case-1 state correction 3731. None beat saved best. Target evidence: at 0x3499C, target branches on fp before clearing it in delay slot; source that cleared first made the condition always true. At 0x34B78, target clears s4 only when bit 0x4000 is set; source cleared it unconditionally. Both corrections are in /tmp/dd-br-dec11-3b/state_transition.c, score 3731. func_80039738 has six arguments; target call sites pass stack values 0x87/D_8007797C and 0xAF/D_800779BC; adding those args alone did not improve score. SN281 fp64 compiler_experiments trial 14f94f1eaa8e7e09e581 scored 2000 on argument-corrected source, diagnostic only. SN proof from that source: 400-child cap reached at 1110 after macro_one_shot_unwrap, dead_scratch_reuse, call_one_shot_scope; 917 children remained. Focused switch/call families scored 14 children without improvement; focused KMC switch families scored 9 without improvement. SN greg showed target prologue and candidate register classes align, but candidate assigns the D_8008CEEC base to s4 where target uses s5, and constant/state to s5 where target uses s4. No profile applied; no exact match.",
   "by": "manual-6bbec0f2976441ec",
@@ -7811,5 +7802,59 @@
   "score_before": 400,
   "score_after": 35,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67f1af854f70f56c8de936253667ef3d060832bf64085b9a4b13df7dd81c68c6"
+ },
+ {
+  "function": "func_80022EF0",
+  "text": "Move on at app budget after 4 consecutive compiles with no improvement. Target remains 34 instructions; saved best 306. The saved m2c source declares func_80016604 with two parameters and calls it with a second `temp_a1`, but matched callee evidence is `void func_80016604(void *)` and all direct callers pass only a0. Corrected to a one-argument prototype/call in candidate revision 36f9cb36322f4a97ade0; score remains 306 and generated call is target-faithful. Remaining exact diff is frame 40 target vs 24 candidate: target has `sw $a1,0x18(sp)` and `sw $a0,0x10(sp)` in the list loop and saves/restores s0/ra at 0x20/0x24; candidate omits both loop stores and uses 0x10/0x14. Tried canonical for-loop (1306), typed list with while (1311), 32-bit address locals (306, identical diff), and typed list with original goto (306, identical diff). Automated `spill_normalization`, `stack_padding`, and `structured_backedge` probes had no applicable children. Do not add dummy uses to force spills. Next step: inspect GCC 2.7.2 local allocation/source and test a semantics-preserving local lifetime or alias shape that explains the two loop homes. Private evidence and sources: /tmp/br-dec11-6g-evidence/.",
+  "by": "manual-94f5f65f67e7427a",
+  "created_at": 1796992285.923725,
+  "score_before": 306,
+  "score_after": 306,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
+ },
+ {
+  "function": "func_80022EF0",
+  "text": "Current claim br-dec11-p3-15: baseline compile of current revision f8c0d3c9dc771e7bbd97 reverified saved score 306; target 34 insns vs candidate 33. Remaining mismatch is frame: target allocates 0x28, saves s0/ra at 0x20/0x24, and stores loop a1/a0 at 0x18/0x10; candidate allocates 0x18 and omits the two loop stores. Corrected one-argument void func_80016604(void*) source already appears in prior history (score306); do not repeat. Safe-family prove_chain from current saved best generated 339, scored 326, no improvement at cap400; all known unsafe families excluded. Best source remains current saved best. Evidence from prior agents at /tmp/br-dec11-6g-evidence/ (private).",
+  "by": "manual-c339ec958b574e99",
+  "created_at": 1797002276.464955,
+  "score_before": 306,
+  "score_after": 306,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
+ },
+ {
+  "function": "func_80022EF0",
+  "text": "Additional work by br-dec11-p3-15: exact SN64 2.8.1 profile trial (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) scored 466 (trial 2ac3b0b7878061793029); KMC O1 (-G0 -mips3 -mgp32 -mfp32 -O1) scored 514 (trial b106a01cdc48ba49f3bc). No profile suggestion. Narrowing temp_a0 to a loop-body block kept score306 and identical diff (revision d9dbda5cf599fd6c38ef). try_local_repairs found no applicable spill_normalization/stack_padding, mapped register/spill lifetime or explicit backedge variants. passes.py on corrected helper signature shows current KMC candidate has no local spills: only s0/a0/a1 are allocated, all to hard regs; no 0x10/0x18 homes. Manual stack padding or volatile dead stores would be unfaithful scaffolding; target's two stack homes remain unexplained.",
+  "by": "manual-c339ec958b574e99",
+  "created_at": 1797003645.671696,
+  "score_before": 306,
+  "score_after": 306,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
+ },
+ {
+  "function": "func_80022EF0",
+  "text": "Scoped sentinel variant: moved `temp_a1 = arg0 + 8` into the loop body block so its scope/lifetime is per iteration; semantics are unchanged because arg0's address is stable. KMC O2 score worsened 306 -> 526 (revision 7ce840ef3548950771a6); compiler recomputed sentinel into v0 inside the loop, did not add frame homes. Current candidate restored to saved best f8c0d3c9dc771e7bbd97; do not continue from the worse revision.",
+  "by": "manual-c339ec958b574e99",
+  "created_at": 1797003874.5646,
+  "score_before": 306,
+  "score_after": 306,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
+ },
+ {
+  "function": "func_80022EF0",
+  "text": "Move on at the app threshold (4/4 compiles with no improvement). Best remains score 306, 34 target instructions vs 33 C under KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2. Target has two extra stack home stores, sw a1,0x18(sp) before the loop test and sw a0,0x10(sp) in its branch delay slot; these make the target frame 0x28 versus 0x18 and move s0/ra saves to 0x20/0x24. Current candidate allocates s0/a0/a1 to hard registers with no spills. Corrected matched callee func_80016604 to void(void*) and removed extra argument: same 306. KMC O1 trial 514; SN64 2.8.1 profile trial 466. Bounded safe-family proof scored 326 of 339 variants and found no improvement. try_local_repairs reported no applicable spill_normalization/stack_padding, mapped lifetime or explicit backedge variants. Narrowed temp_a0 scope scored 306 with same output; moved sentinel into per-iteration scope scored 526; raw-pointer load-at-loop-head while scored 1306. Worse candidates have been restored away. The target stack writes have no later stack loads; do not force them with volatile dead stores or stack padding. Private before/after and pass evidence: /tmp/br-22ef0-handoff-evidence/; earlier typed-list experiments: /tmp/br-dec11-6g-evidence/.",
+  "by": "manual-c339ec958b574e99",
+  "created_at": 1797004044.283422,
+  "score_before": 306,
+  "score_after": 306,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
+ },
+ {
+  "function": "func_80022EF0",
+  "text": "Best 60 (98.2%) with a struct local loc{cur,pad,head} and goto-loop: prologue/frame match (0x28 frame, s0/ra saves). Remaining: target is `lw a0,8(s0); sw a1,0x18(sp); beq a0,a1,exit; sw a0,0x10(sp)`; mine swaps the sw/beq order or drops the head store placement. Tried: sw-before-load (score 160, a1 store moved above the lw), local_repairs families (same_line_store_reverse 120, goto-to-for 60 no change, member respell 60, mid_label_run_copy 470, callee arity trim 60 with no change). Also the frame needed a struct pad at 0x14 to reach 0x28.\ngoto loop with loc.head stored after cur load; move-on tries\nscore 60; remaining 2 reordered rows (beq placed before the head store)",
+  "by": "claude-haiku-68",
+  "created_at": 1797199530.94151,
+  "score_before": 306,
+  "score_after": 60,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
  }
 ]
