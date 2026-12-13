@@ -2110,14 +2110,6 @@
   "score_after": 60
  },
  {
-  "function": "func_80046338",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 712 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 911 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345512.6501582,
-  "score_before": 911,
-  "score_after": 712
- },
- {
   "function": "func_800118B8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1890 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3055 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4890,14 +4882,6 @@
   "score_after": 1063
  },
  {
-  "function": "func_80046338",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 721 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 911 under its own settings, so func_80046338 now builds with it (this function only; score 721). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796670516.62401,
-  "score_before": 911,
-  "score_after": 721
- },
- {
   "function": "func_8001268C",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1735 under its own settings, so func_8001268C now builds with it (this function only; score 1130). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -7437,5 +7421,48 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9f607ff6750674928e460696bc7c4f2620aafb538c1522cfb0b0eb03d545e44e"
+ },
+ {
+  "function": "func_80046338",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 712 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 911 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345512.6501582,
+  "score_before": 911,
+  "score_after": 712
+ },
+ {
+  "function": "func_80046338",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 721 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 911 under its own settings, so func_80046338 now builds with it (this function only; score 721). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796670516.62401,
+  "score_before": 911,
+  "score_after": 721
+ },
+ {
+  "function": "func_80046338",
+  "text": "Matched helper func_8001C210 takes a pointer-to-list-node pointer, so D_8008BA98 and local sp38 should be s32 * and the helper declared void(s32 *,s32 **). Corrected candidate attempt 184683624479 ties 712 with identical diff; /tmp/brunswick-terra3u-evidence/pointer-slot.c. Target writes additional local stack slots +0x18/+0x28/+0x30 before the helper and copies +0x28\u2192+0x20 and +0x18\u2192+0x10 after; only +0x38 escapes. Their source purpose is unknown; no evidence supports fabricating an escaped aggregate or volatile locals. SN281 -g also 712.",
+  "by": "manual-bbf4e123f0cc432a",
+  "created_at": 1797043988.624031,
+  "score_before": 721,
+  "score_after": 712,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:725b5c632b21ef704b31a9909c8fc7e8522701372eb56c1e7e231cef69b4ab3e"
+ },
+ {
+  "function": "func_80046338",
+  "text": "Hand-off of func_80046338: best 712 (15 differing rows) in /tmp/brunswick-terra3u-evidence/pointer-slot.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x20\n  s | sw $s0, 0x40($sp) | sw $s0, 0x18($sp)\n  s | sw $ra, 0x44($sp) | sw $ra, 0x1c($sp)\n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  < | sw $s0, 0x18($sp) | \n  < | sw $s0, 0x30($sp) | \n  < | sw $s0, 0x28($sp) | \n  < | sw $v0, 0x38($sp) | \n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  < | sw $v0, 0x20($sp) | \n  r | sw $v1, 0x10($sp) | sw $v0, 0x10($sp)\n  s | lw $ra, 0x44($sp) | lw $ra, 0x1c($sp)\n  s | lw $s0, 0x40($sp) | lw $s0, 0x18($sp)\n  s | addiu $sp, $sp, 0x48 | addiu $sp, $sp, 0x20\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (1 row):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 98 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 98 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 98 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - correct list-node pointer slot and matched callee signature: 712 identical diff\n  - SN281 -g 712; SN272-0004 and -0006 each 1011\n\nFindings:\nTarget writes stack +18/+28/+30 then copies +28 to +20 and +18 to +10 across helper call. Only +38 escapes as pointer-to-list-node slot; matched helper has no apparent access to surrounding locals. No evidence justifies invented volatile or escaped aggregate. Tied corrected pointer source in /tmp/brunswick-terra3u-evidence/pointer-slot.c.",
+  "by": "manual-bbf4e123f0cc432a",
+  "created_at": 1797046636.380702,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:725b5c632b21ef704b31a9909c8fc7e8522701372eb56c1e7e231cef69b4ab3e"
+ },
+ {
+  "function": "func_80046338",
+  "text": "handed off at 712: see the note (2 approaches tried)",
+  "by": "manual-bbf4e123f0cc432a",
+  "created_at": 1797046636.393896,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:725b5c632b21ef704b31a9909c8fc7e8522701372eb56c1e7e231cef69b4ab3e"
  }
 ]
