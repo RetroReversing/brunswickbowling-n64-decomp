@@ -107289,6 +107289,91 @@
    "vram": 2147582916,
    "unit": "code_8000EBB0_017D3C",
    "mode": "rom"
+  },
+  "func_8002EAC0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "737992342ed621a1b0901579c9189c54dc0475398537809b6f7c9bb10ff6d816",
+   "recorded_at": 1797186346.227015,
+   "attempt_id": 184683626084,
+   "source_sha256": "883f531f27d16e358cdf070f954620d3959de4075d87febdf9b4aeadf80ab794",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e5f0c9dedd415745399ea39246efc54fc42b6fb3455e3129983e2f00bdcc9113",
+   "relocations_sha256": "9886c3694830e13f2570c7c242e473b3cbd1c991110b58dce9bdd6a205f5d6e2",
+   "vram": 2147674816,
+   "unit": "code_8000EBB0_02EAC0",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -108471,7 +108556,8 @@
   "f6eefced3ce13b171aaecae85cb39557959d20776d5a43b3bca020fad218d416": "extern s16 D_80089948;\nextern char D_8008AA64[];\nvoid func_8002BE68(void *);\nvoid func_8002C0DC(void *, s32, s16, void *);\nvoid func_800580A0(void *, s32, s32);\n\nvoid func_8002CE14(void *arg0) {\n    char buf[0x10];\n    s32 v;\n\n    func_8002BE68(D_8008AA64);\n    v = (s16)D_80089948;\n    *(s16 *)((char *)arg0 + 0x14) = (s16)v;\n    func_800580A0(buf, 0, 0xC);\n    func_8002C0DC(D_8008AA64, 0x7FE0, *(s16 *)((char *)arg0 + 0x14), buf);\n}\n",
   "3872fc56ef82598c1053a2cd7ae527a93a8bb72584a63c3e875500b8d3d94d5a": "s64 func_80057BA0(f64 arg0);\n\ns64 func_80057B50(f64 arg0)\n{\n    if (arg0 < 0.0) {\n        return -func_80057BA0(-arg0);\n    }\n    return func_80057BA0(arg0);\n}",
   "4aa5af857344fc93155438a899bd3188d1086a89be72ade62293f2657437a9a0": "typedef struct {\n    unsigned char data[0x2C0];\n} Block;\n\nvoid func_8003409C(void *arg0, void *arg1) {\n    *(Block *)((char *)arg0 + 0x1C) = *(Block *)arg1;\n}\n",
-  "f1fea3552efbc7ba49e48b1bb3d3d6ece9119d01c4ed1360a2e4f2799d07c738": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n\nvoid func_80016604();\nvoid func_8002D814();\ns32 func_800375C0();\ns32 func_8003AEBC();\nextern s32 D_8007E4E0;\nextern char D_8008AAA0[];\nextern char D_8008C864[];\n\ntypedef struct {\n    char pad0[0x14];\n    s32 m14;\n    s32 m18;\n    s32 m1C;\n    s32 m20;\n    char pad24[0x10];\n    s32 m34;\n    s32 m38;\n    s32 m3C;\n    char pad40[0x4];\n    s32 m44;\n    s32 m48;\n} Rec_func_800183C4_arg0;\ntypedef struct {\n    char pad0[0x1F];\n    u8 m1F;\n    u8 m20;\n} Rec_func_800183C4_temp_a1;\ntypedef struct {\n    char pad0[0x2A];\n    s16 m2A;\n    s16 m2C;\n} Rec_func_800183C4_D_800827A4;\nextern Rec_func_800183C4_D_800827A4 D_800827A4;\n\ntypedef struct {\n    s32 m0;\n} IndexedRow;\nextern IndexedRow D_80081AD0[];\n\ns32 func_800183C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    s32 var_v1;\n    s32 temp_a0;\n    u8 temp_v0;\n    u8 temp_v1;\n    void *temp_a1;\n    s32 temp;\n\n    temp = arg1 & 0xFF;\n    if (temp == M2C_FIELD(D_80081AD0[D_8007E4E0].m0, u8 *, 0x2C)) {\n        if ((((Rec_func_800183C4_arg0 *) arg0)->m44) == 0) {\n            switch (arg3) {\n            case 0x202:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m14) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m14) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x203:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m18) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m18) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x204:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m1C) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m1C) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x205:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m20) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m20) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x200:\n                (((Rec_func_800183C4_arg0 *) arg0)->m34) = 1;\n                return 1;\n            case 0x201:\n                (((Rec_func_800183C4_arg0 *) arg0)->m38) = 1;\n                return 1;\n            case 0x206:\n            case 0x207:\n                temp_a1 = D_80081AD0[D_8007E4E0].m0;\n                { void *m = temp_a1;\n                temp_v1 = (((Rec_func_800183C4_temp_a1 *) m)->m20);\n                if (arg3 == 0x206) {\n                  s32 var_v1_1;\n                    var_v1_1 = temp_v1 + 1;\n                  temp_a0 = var_v1_1 % 6;\n                } else {\n                  s32 var_v1_2;\n                    var_v1_2 = temp_v1 + 5;\n                  temp_a0 = var_v1_2 % 6;\n                }\n                \n                (((Rec_func_800183C4_temp_a1 *) m)->m1F) = temp_a0;\n                }\n                (((Rec_func_800183C4_temp_a1 *) temp_a1)->m20) = temp_a0;\n                temp_v0 = M2C_FIELD(D_80081AD0[D_8007E4E0].m0, u8 *, 0x20);\n                D_800827A4.m2C = (s16) temp_v0;\n                D_800827A4.m2A = (s16) temp_v0;\n                (((Rec_func_800183C4_arg0 *) arg0)->m3C) = 1;\n                func_80016604(&D_800827A4);\n                func_8003AEBC(M2C_FIELD(D_80081AD0[D_8007E4E0].m0, u8 *, 0x1F));\n                func_800375C0(D_8008C864, 0);\n                return 0;\n            case 0x208:\n                func_8002D814(D_8008AAA0);\n                (((Rec_func_800183C4_arg0 *) arg0)->m48) = 1;\n                (((Rec_func_800183C4_arg0 *) arg0)->m44) = 1;\n                return 0;\n            }\n        } else {\n            /* Duplicate return node #20. Try simplifying control flow for better match */\n            return 1;\n        }\n    } else {\n        return 1;\n    }\n    return 1;\n}\n"
+  "f1fea3552efbc7ba49e48b1bb3d3d6ece9119d01c4ed1360a2e4f2799d07c738": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n\nvoid func_80016604();\nvoid func_8002D814();\ns32 func_800375C0();\ns32 func_8003AEBC();\nextern s32 D_8007E4E0;\nextern char D_8008AAA0[];\nextern char D_8008C864[];\n\ntypedef struct {\n    char pad0[0x14];\n    s32 m14;\n    s32 m18;\n    s32 m1C;\n    s32 m20;\n    char pad24[0x10];\n    s32 m34;\n    s32 m38;\n    s32 m3C;\n    char pad40[0x4];\n    s32 m44;\n    s32 m48;\n} Rec_func_800183C4_arg0;\ntypedef struct {\n    char pad0[0x1F];\n    u8 m1F;\n    u8 m20;\n} Rec_func_800183C4_temp_a1;\ntypedef struct {\n    char pad0[0x2A];\n    s16 m2A;\n    s16 m2C;\n} Rec_func_800183C4_D_800827A4;\nextern Rec_func_800183C4_D_800827A4 D_800827A4;\n\ntypedef struct {\n    s32 m0;\n} IndexedRow;\nextern IndexedRow D_80081AD0[];\n\ns32 func_800183C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    s32 var_v1;\n    s32 temp_a0;\n    u8 temp_v0;\n    u8 temp_v1;\n    void *temp_a1;\n    s32 temp;\n\n    temp = arg1 & 0xFF;\n    if (temp == M2C_FIELD(D_80081AD0[D_8007E4E0].m0, u8 *, 0x2C)) {\n        if ((((Rec_func_800183C4_arg0 *) arg0)->m44) == 0) {\n            switch (arg3) {\n            case 0x202:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m14) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m14) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x203:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m18) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m18) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x204:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m1C) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m1C) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x205:\n                if ((((Rec_func_800183C4_arg0 *) arg0)->m20) == 0) {\n                    (((Rec_func_800183C4_arg0 *) arg0)->m20) = 1;\n                    return 1;\n                }\n                /* Duplicate return node #20. Try simplifying control flow for better match */\n                return 1;\n            case 0x200:\n                (((Rec_func_800183C4_arg0 *) arg0)->m34) = 1;\n                return 1;\n            case 0x201:\n                (((Rec_func_800183C4_arg0 *) arg0)->m38) = 1;\n                return 1;\n            case 0x206:\n            case 0x207:\n                temp_a1 = D_80081AD0[D_8007E4E0].m0;\n                { void *m = temp_a1;\n                temp_v1 = (((Rec_func_800183C4_temp_a1 *) m)->m20);\n                if (arg3 == 0x206) {\n                  s32 var_v1_1;\n                    var_v1_1 = temp_v1 + 1;\n                  temp_a0 = var_v1_1 % 6;\n                } else {\n                  s32 var_v1_2;\n                    var_v1_2 = temp_v1 + 5;\n                  temp_a0 = var_v1_2 % 6;\n                }\n                \n                (((Rec_func_800183C4_temp_a1 *) m)->m1F) = temp_a0;\n                }\n                (((Rec_func_800183C4_temp_a1 *) temp_a1)->m20) = temp_a0;\n                temp_v0 = M2C_FIELD(D_80081AD0[D_8007E4E0].m0, u8 *, 0x20);\n                D_800827A4.m2C = (s16) temp_v0;\n                D_800827A4.m2A = (s16) temp_v0;\n                (((Rec_func_800183C4_arg0 *) arg0)->m3C) = 1;\n                func_80016604(&D_800827A4);\n                func_8003AEBC(M2C_FIELD(D_80081AD0[D_8007E4E0].m0, u8 *, 0x1F));\n                func_800375C0(D_8008C864, 0);\n                return 0;\n            case 0x208:\n                func_8002D814(D_8008AAA0);\n                (((Rec_func_800183C4_arg0 *) arg0)->m48) = 1;\n                (((Rec_func_800183C4_arg0 *) arg0)->m44) = 1;\n                return 0;\n            }\n        } else {\n            /* Duplicate return node #20. Try simplifying control flow for better match */\n            return 1;\n        }\n    } else {\n        return 1;\n    }\n    return 1;\n}\n",
+  "883f531f27d16e358cdf070f954620d3959de4075d87febdf9b4aeadf80ab794": "typedef struct Link { struct Link *next; struct Link *prev; } Link;\ntypedef struct Vt { char pad[0x40]; s16 o40; void (*f44)(void *); s16 o48; void (*f4c)(void *); } Vt;\ntypedef struct Item { Link link; char pad[8]; Vt *vt; } Item;\ntypedef struct Obj { char pad[8]; Link head; char pad2[8]; Item *cur; } Obj;\ntypedef struct Slot { void *p; s32 pad; } Slot;\n\nvoid func_8001C210(Item *item, void **head);\n\nvoid func_8002EAC0(Obj *arg0, Item *arg1) {\n    Slot s[5];\n    Item *cur;\n    Item *nxt;\n    void *head;\n\n    if (arg0->cur != NULL) {\n        cur = arg0->cur;\n        cur->vt->f4c((char *)cur + cur->vt->o48);\n        cur = arg0->cur;\n        cur->link.next->prev = cur->link.prev;\n        cur->link.prev->next = cur->link.next;\n    }\n    arg0->cur = arg1;\n    if (arg1 != NULL) {\n        s[1].p = arg1;\n        s[4].p = arg1;\n        s[3].p = arg1;\n        head = (char *)arg0 + 8;\n        func_8001C210(arg1, &head);\n        s[2].p = s[3].p;\n        s[0].p = s[1].p;\n        nxt = arg0->cur;\n        nxt->vt->f44((char *)nxt + nxt->vt->o40);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
