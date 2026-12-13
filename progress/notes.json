@@ -2102,14 +2102,6 @@
   "score_after": 15
  },
  {
-  "function": "func_80037868",
-  "text": "Profile probe: this saved C scores 355 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345508.8562481,
-  "score_before": 485,
-  "score_after": 355
- },
- {
   "function": "func_800512F0",
   "text": "Profile probe: this saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5066,14 +5058,6 @@
   "score_after": 1000
  },
  {
-  "function": "func_80037868",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 355 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 485 under its own settings, so func_80037868 now builds with it (this function only; score 355). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796671194.421568,
-  "score_before": 485,
-  "score_after": 355
- },
- {
   "function": "func_8005A420",
   "text": "Profile probe: this saved C scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (376 functions of this project were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7320,5 +7304,30 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a01e8d398e4d73bcc745eefc18d2b6f9675a05cd6e5250b911911ee4363fe4aa"
+ },
+ {
+  "function": "func_80037868",
+  "text": "Profile probe: this saved C scores 355 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345508.8562481,
+  "score_before": 485,
+  "score_after": 355
+ },
+ {
+  "function": "func_80037868",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 355 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 485 under its own settings, so func_80037868 now builds with it (this function only; score 355). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796671194.421568,
+  "score_before": 485,
+  "score_after": 355
+ },
+ {
+  "function": "func_80037868",
+  "text": "Best candidate revision 2bd1de43fd88522a9dab scores 85 (97.7%). Remaining diff is register assignment only: target keeps arg0 in $s0 and the table base (D_8008C9CC, stored at 0x14 slot) in $s1, while ours swaps them (arg0 in $s1, base in $s0). Using the base pointer as a local made the 0x140 offset fold into the symbol (900) and hoisting base to the top gave 615; a s16 idx local gave 225. Next step: try_local_repairs(compare=true) on 2bd1de43fd88522a9dab with families paired_integer_lifetimes / scratch_role_reuse, or declare `char *base` after `char *ent` so the register order changes.\nbase local + ent local, reloading arg0 field each time (85); variants: base hoisted (615), s16 idx local (225)\n85: only register swap of arg0/base remains (13 register rows)",
+  "by": "claude-haiku-69",
+  "created_at": 1797185419.066036,
+  "score_before": 355,
+  "score_after": 85,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0c70bb241c6425537389d6fb373c2a9a6bbec83cbb77fe9eaeff91685f050e7c"
  }
 ]
