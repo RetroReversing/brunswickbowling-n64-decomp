@@ -12,24 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037264(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+void func_80037264(void *, s32, s32, s32, s32, s32);
 extern M2C_UNK D_8008C0D0;
 
 void func_8002E3A0(s32 *arg0) {
-    s16 temp_v0_b1;
-    s32 var_v1;
-    M2C_UNK *__base_D_8008C0D0;
-
-    var_v1 = 0;
-
-    __base_D_8008C0D0 = &D_8008C0D0;
+    s16 index = 0;
     *arg0 = 0;
-    var_v1 = 0 << 0x10;
     do {
-        func_80037264(__base_D_8008C0D0, 0, 8, 0, ((var_v1 >> 0x10) * 7) + 0xF, 7);
-        var_v1 = var_v1 + 1;
-        var_v1 = var_v1;
-        temp_v0_b1 = var_v1;
-        var_v1 = var_v1 << 0x10;
-    } while (temp_v0_b1 < 0x22);
+        func_80037264(&D_8008C0D0, 0, 8, 0, index * 7 + 15, 7);
+        index++;
+    } while (index < 34);
 }

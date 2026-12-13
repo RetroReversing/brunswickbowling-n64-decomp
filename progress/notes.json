@@ -7230,5 +7230,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99827dbbe8afa36076f63d73a13933a79bab16f02f9783dfdbb1d406beb8cbab"
+ },
+ {
+  "function": "func_8002E3A0",
+  "text": "Historical KMC425 source shifts the persistent counter by 16 each iteration; after first iteration it can remain at 1 indefinitely and signed shifts may overflow. Target increments a separate counter 0..33, sign-extending only at the call and test, so executes 34 calls. Corrected bounded-counter and matched void six-argument prototype source is attempt 184683625225, KMC1660; app retains historical defective best. Sources /tmp/dd-8002e3a0-evidence.",
+  "by": "manual-7e64de61cc3d47c8",
+  "created_at": 1797124985.256382,
+  "score_before": 926,
+  "score_after": 926,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:72e61e8692e4d70115f77b3a7cd3d61cb2ca601b5bcd5be7ae1dc7c2d85def10"
  }
 ]
