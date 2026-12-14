@@ -13752,15 +13752,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56076644e5a6c6e831c2587c59f23de8b279ee0b51d66de648079d940180a8d0"
  },
  {
-  "function": "func_800377A0",
-  "text": "Best 650 (revision de7258e5b4ed9d73a2f6). Remaining: sw s1/ra order, and the lui/addiu of D sits before the -1 beq in ours (target has it after). Moving base after the -1 check raises frame to 0x28 (720). Local repair families 1-6 gave no gain.",
-  "by": "claude-haiku-69",
-  "created_at": 1797186966.666532,
-  "score_before": 2150,
-  "score_after": 650,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a129af23dab10c7eb3ee7d940efa0315775acee00e27bab5f6b5651b3f768885"
- },
- {
   "function": "func_8001BF14",
   "text": "Best 114 (97.8%), revision 119aa0708b15e6837a20, sn-n64-281 profile. Only one difference left: target loads arg0[0x18] into $v0, clears it, and copies it to $v1 for the beqz (`lw v0,0x18(s0); sw zero,0x18(s0); move v1,v0; beqz v1; sw v0,0x14(s0)`); ours uses $v1 for the load and has no move. Tried: separate `pend` local with node = pend (still 114, same diff). Frame/t[11] array/unlink/vtable call all match. Next step: try the value as an assignment in the condition (`if ((node = pend) != NULL)` after storing arg0[5] = pend), or a `node_b1` copy used only for the null test, and check whether try_local_repairs(families=independent_statement_swap) reorders the store and test.",
   "by": "claude-haiku-68",
@@ -16337,5 +16328,14 @@
   "score_before": 845,
   "score_after": 650,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c2a2dac9b2439c8b28cb6fc4d96dbe0efcf15ec9d77208a420f8949233c6271e"
+ },
+ {
+  "function": "func_800377A0",
+  "text": "Best 650 (revision de7258e5b4ed9d73a2f6). Remaining: sw s1/ra order, and the lui/addiu of D sits before the -1 beq in ours (target has it after). Moving base after the -1 check raises frame to 0x28 (720). Local repair families 1-6 gave no gain.",
+  "by": "claude-haiku-69",
+  "created_at": 1797186966.666532,
+  "score_before": 2150,
+  "score_after": 650,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a129af23dab10c7eb3ee7d940efa0315775acee00e27bab5f6b5651b3f768885"
  }
 ]

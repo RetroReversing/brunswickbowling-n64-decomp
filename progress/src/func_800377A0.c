@@ -7,14 +7,12 @@ void func_80052A5C(s32 a);
 
 void func_800377A0(void *arg0) {
     u8 *base;
-    s16 idx;
 
-    base = D_8008C9CC;
-    idx = *(s16 *)((u8 *)arg0 + 0xE);
-    if (idx == -1) {
+    if (*(s16 *)((u8 *)arg0 + 0xE) == -1) {
         return;
     }
-    if (func_8005B998(*(s32 *)(base + idx * 4 + 0x140)) == 0) {
+    base = D_8008C9CC;
+    if (func_8005B998(*(s32 *)(base + *(s16 *)((u8 *)arg0 + 0xE) * 4 + 0x140)) == 0) {
         return;
     }
     while (func_8005B9F0(*(s32 *)(base + *(s16 *)((u8 *)arg0 + 0xE) * 4 + 0x140), 0) == 0) {
