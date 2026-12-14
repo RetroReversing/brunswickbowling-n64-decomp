@@ -24,13 +24,13 @@ extern f64 D_80073448;
 extern s32 D_8007B210;
 extern s32 D_8007C400;
 extern u8 D_8007C458[];
-
 void func_80010348(void) {
     u8 *base_D_8007C458 = D_8007C458;
     f64 temp_ft0;
     f64 delta;
     f64 updated20;
     f64 threshold;
+    f64 k;
 
     updated20 = (*(f64 *)(base_D_8007C458 + 0x20));
     updated20 += D_80073428;
@@ -38,13 +38,12 @@ void func_80010348(void) {
     temp_ft0 += D_80073430;
     threshold = D_80073438;
     (*(f64 *)(base_D_8007C458 + 0x20)) = updated20;
-    do { } while (0);
     do { if (threshold <= temp_ft0) {
-    delta = temp_ft0 - threshold;
-do {
-        (*(f64 *)(base_D_8007C458 + 0x28)) = (f64) -(D_80073440[0] * (*(f64 *)(base_D_8007C458 + 0x28)));
-        D_8007C400 = D_8007B210;
-        (*(f64 *)(base_D_8007C458 + 0x10)) = (f64) (D_80073448 - (D_80073440[0] * delta));
-} while (0);
-} } while (0);
+k = D_80073440[0];
+do { temp_ft0 -= threshold; delta = (*(f64 *)(base_D_8007C458 + 0x28)) * k; } while (0);
+temp_ft0 *= k;
+D_8007C400 = D_8007B210;
+(*(f64 *)(base_D_8007C458 + 0x28)) = -delta;
+(*(f64 *)(base_D_8007C458 + 0x10)) = D_80073448 - temp_ft0;
+    } } while (0);
 }
