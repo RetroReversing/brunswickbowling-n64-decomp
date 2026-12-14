@@ -5420,14 +5420,6 @@
   "score_after": 665
  },
  {
-  "function": "func_800239EC",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 310 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 380 under its own settings, so func_800239EC now builds with it (this function only; score 310). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796672160.6986969,
-  "score_before": 380,
-  "score_after": 310
- },
- {
   "function": "func_80043108",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 535 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 615 under its own settings, so func_80043108 now builds with it (this function only; score 535). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -13354,15 +13346,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a01cbeb97b2eb313e3970d435e9149f551cfb6212dc3a297ea995b8b303c426"
  },
  {
-  "function": "func_800239EC",
-  "text": "Best 310 under sn-n64-281 (saved C, revision c6f54d26be39bbafbfec). Remaining differences: (1) target does a NULL test on temp_v0 then calls it: `beqz v0,0x7c; lui a0,%hi(D_8008C8C4); jalr v0; nop; beqz v0,0xa8`. Ours emits `addiu a0,a0,%lo(D_8008C8C4)` where the target's delay slot is a nop, so the argument in the target is probably not the plain symbol address (check the declared type of D_8008C8C4 / other callers of this pointer). (2) Ours ends with an extra `move v0,zero` after the beqz. Tried: dropping the NULL test (1133, worse: frame 0x20, s1 instead of s0). Next step: keep the saved 310 C, and try try_local_repairs(families=branch_orientation, guard_forward_jump) on revision c6f54d26be39bbafbfec for the call/return block; and check the argument's declared type for D_8008C8C4.",
-  "by": "claude-haiku-68",
-  "created_at": 1797186892.7104352,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56076644e5a6c6e831c2587c59f23de8b279ee0b51d66de648079d940180a8d0"
- },
- {
   "function": "func_8001BF14",
   "text": "Best 114 (97.8%), revision 119aa0708b15e6837a20, sn-n64-281 profile. Only one difference left: target loads arg0[0x18] into $v0, clears it, and copies it to $v1 for the beqz (`lw v0,0x18(s0); sw zero,0x18(s0); move v1,v0; beqz v1; sw v0,0x14(s0)`); ours uses $v1 for the load and has no move. Tried: separate `pend` local with node = pend (still 114, same diff). Frame/t[11] array/unlink/vtable call all match. Next step: try the value as an assignment in the condition (`if ((node = pend) != NULL)` after storing arg0[5] = pend), or a `node_b1` copy used only for the null test, and check whether try_local_repairs(families=independent_statement_swap) reorders the store and test.",
   "by": "claude-haiku-68",
@@ -16337,5 +16320,22 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ebd4e6777924b39379b3e26411fbbffe6db866fc995119506247818cfe5e9c1"
+ },
+ {
+  "function": "func_800239EC",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 310 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 380 under its own settings, so func_800239EC now builds with it (this function only; score 310). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796672160.6986969,
+  "score_before": 380,
+  "score_after": 310
+ },
+ {
+  "function": "func_800239EC",
+  "text": "Best 310 under sn-n64-281 (saved C, revision c6f54d26be39bbafbfec). Remaining differences: (1) target does a NULL test on temp_v0 then calls it: `beqz v0,0x7c; lui a0,%hi(D_8008C8C4); jalr v0; nop; beqz v0,0xa8`. Ours emits `addiu a0,a0,%lo(D_8008C8C4)` where the target's delay slot is a nop, so the argument in the target is probably not the plain symbol address (check the declared type of D_8008C8C4 / other callers of this pointer). (2) Ours ends with an extra `move v0,zero` after the beqz. Tried: dropping the NULL test (1133, worse: frame 0x20, s1 instead of s0). Next step: keep the saved 310 C, and try try_local_repairs(families=branch_orientation, guard_forward_jump) on revision c6f54d26be39bbafbfec for the call/return block; and check the argument's declared type for D_8008C8C4.",
+  "by": "claude-haiku-68",
+  "created_at": 1797186892.7104352,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56076644e5a6c6e831c2587c59f23de8b279ee0b51d66de648079d940180a8d0"
  }
 ]
