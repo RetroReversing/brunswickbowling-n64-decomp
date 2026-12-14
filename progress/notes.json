@@ -14373,15 +14373,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
  },
  {
-  "function": "func_8001092C",
-  "text": "Best 980 (84.4%) with sn-free own-profile compile: volatile f64 sp[3] holds the three cross products (sp[0]=a1[8]*a2[0x10]-a1[0x10]*a2[8], sp[1]=a1[0x10]*a2[0]-a1[0]*a2[0x10], sp[2]=a1[0]*a2[8]-a1[8]*a2[0]); base = D_8007C4F0 assigned after the spills; temp_v0 = arg0*0xC8 + base; then +=sp*D_80073498 into 0x68/0x70/0x78, += arg2[0]/arg2[8] into 0x50/0x58, and temp_copy load of 0x60 then 0x60 = arg2[0x10] + temp_copy. Remaining diff is register allocation of the f64 loads (target f6 for a1[8], our f4) and the order of the a2[0x10]/a1[0x10] loads; the target frame addiu sp is after the first loads. Tried: temp for the first product (no change), base before/after spills (980 after moving it). Next step (untested): try a 2-element spill split or swap the operand order in each product (a2*a1) to shift the f-register choice.",
-  "by": "claude-haiku-69",
-  "created_at": 1797189345.135736,
-  "score_before": 2940,
-  "score_after": 980,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:75abaf49ba70f9b3888d19118b39d8041452d723367ddc127c9c3e00e989826a"
- },
- {
   "function": "func_8000FA40",
   "text": "Best 1145 (rev 4f852ef61f9c37efd5a2). Shape: t0=arg0[0]+arg1[0]; arg2[0]=t0; s0=t0*K; t1 and t2 likewise (arg2[1]=t1, arg2[2]=t2); then arg2[0]=s0, arg2[1]=s1, arg2[2]=t2*K; arg2[3..5]=sums; func_80010BCC(arg2+3); arg2[6..8]=sums; func_80010BCC(arg2+6). Store order and calls match; only register allocation differs (target: a0[0]/a1[0] in $f0/$f2, K in $f6 with two mov.d $f8,$f0; ours: sums in $f4/$f6, K in $f8/$f2). Tried with no change or worse: hoisted constant, a0/b0 pre-loads (1145, same), s2 temp (1735), no temps (1935), local_repairs scratch_role_reuse/dead_copy_source (no applicable variants). Why no closer by source: register picks follow from the expression tree, and no tried form reproduces the mov.d pair. Next step: try expressing the scaled products as t0 = (arg0[0] * K) form or a separate K load (f64 k = D_80073338) placed after the first sum, to see if the mov.d pair appears.",
   "by": "claude-haiku-68",
@@ -16537,5 +16528,14 @@
   "score_before": 2559,
   "score_after": 1340,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:94f937179338cd84a0c65b6130897180f535502af56024b63473c3881fc7c5d9"
+ },
+ {
+  "function": "func_8001092C",
+  "text": "Best 980 (84.4%) with sn-free own-profile compile: volatile f64 sp[3] holds the three cross products (sp[0]=a1[8]*a2[0x10]-a1[0x10]*a2[8], sp[1]=a1[0x10]*a2[0]-a1[0]*a2[0x10], sp[2]=a1[0]*a2[8]-a1[8]*a2[0]); base = D_8007C4F0 assigned after the spills; temp_v0 = arg0*0xC8 + base; then +=sp*D_80073498 into 0x68/0x70/0x78, += arg2[0]/arg2[8] into 0x50/0x58, and temp_copy load of 0x60 then 0x60 = arg2[0x10] + temp_copy. Remaining diff is register allocation of the f64 loads (target f6 for a1[8], our f4) and the order of the a2[0x10]/a1[0x10] loads; the target frame addiu sp is after the first loads. Tried: temp for the first product (no change), base before/after spills (980 after moving it). Next step (untested): try a 2-element spill split or swap the operand order in each product (a2*a1) to shift the f-register choice.",
+  "by": "claude-haiku-69",
+  "created_at": 1797189345.135736,
+  "score_before": 2940,
+  "score_after": 980,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:75abaf49ba70f9b3888d19118b39d8041452d723367ddc127c9c3e00e989826a"
  }
 ]
