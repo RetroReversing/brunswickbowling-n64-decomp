@@ -2198,14 +2198,6 @@
   "score_after": 150
  },
  {
-  "function": "func_80042320",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1589 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3984 under its own settings (the saved C: 1589); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345501.353961,
-  "score_before": 1589,
-  "score_after": 1589
- },
- {
   "function": "func_8003FD9C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 480); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7118,15 +7110,6 @@
   "score_before": 615,
   "score_after": 225,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
- },
- {
-  "function": "func_80042320",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1589 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3984 under its own settings (the saved C: 500); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002024.207679,
-  "score_before": 500,
-  "score_after": 1589,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:465d84b20ba9e7724d9c34a206ca23218d289307ea74f52c205a9f3f24feb31e"
  },
  {
   "function": "func_80010BCC",
@@ -13704,15 +13687,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a10beebc6e31a50b10c7c9366a91de6b336b743bd08a97d5e31875649b4dab6b"
  },
  {
-  "function": "func_80042320",
-  "text": "Not matched. Best measured score 1940 at revision e29bb8d9d8a8c4e908e9: Blk16 (4x s32) struct copy of 0x30 bytes from arg0+arg1*0x38+0x48 to buf[0x38] plus 8-byte tail, then a 3-iteration do-while over buf with 0x10 stride. The copy part matches well; the byte loop does not. Target does lbu C, lbu E first, then sb 0 to +0x10 and 0x64 to +0x11, then sb (C>>3) to +8, sb (E>>3) to +0xA, and (D>>3) to +9 with base a0=sp+0x10. Candidates instead fold the base to sp+0x19 (wrong offsets). u8 temporaries add andi; s32 temporaries use sra instead of srl (the target needs unsigned loads, srl). Next step: untested \u2014 use u32 temporaries (or a u8 cast on the shift) to get srl without andi, and keep the store order from the target.\nu8/s32 byte temporaries in the 3-iteration loop\n1940 best; u8 temps add andi, s32 temps use sra",
-  "by": "claude-haiku-69",
-  "created_at": 1797181962.113694,
-  "score_before": 3064,
-  "score_after": 1940,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:465d84b20ba9e7724d9c34a206ca23218d289307ea74f52c205a9f3f24feb31e"
- },
- {
   "function": "func_80059F80",
   "text": "Matched with func_80070B20 in Monaco Grand Prix's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -16555,5 +16529,31 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b6247ac2f23b8952781a43fa814ebbf30bb488b569a673fc3c5ea2ebc8144b1c"
+ },
+ {
+  "function": "func_80042320",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1589 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3984 under its own settings (the saved C: 1589); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345501.353961,
+  "score_before": 1589,
+  "score_after": 1589
+ },
+ {
+  "function": "func_80042320",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1589 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3984 under its own settings (the saved C: 500); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002024.207679,
+  "score_before": 500,
+  "score_after": 1589,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:465d84b20ba9e7724d9c34a206ca23218d289307ea74f52c205a9f3f24feb31e"
+ },
+ {
+  "function": "func_80042320",
+  "text": "Not matched. Best measured score 1940 at revision e29bb8d9d8a8c4e908e9: Blk16 (4x s32) struct copy of 0x30 bytes from arg0+arg1*0x38+0x48 to buf[0x38] plus 8-byte tail, then a 3-iteration do-while over buf with 0x10 stride. The copy part matches well; the byte loop does not. Target does lbu C, lbu E first, then sb 0 to +0x10 and 0x64 to +0x11, then sb (C>>3) to +8, sb (E>>3) to +0xA, and (D>>3) to +9 with base a0=sp+0x10. Candidates instead fold the base to sp+0x19 (wrong offsets). u8 temporaries add andi; s32 temporaries use sra instead of srl (the target needs unsigned loads, srl). Next step: untested \u2014 use u32 temporaries (or a u8 cast on the shift) to get srl without andi, and keep the store order from the target.\nu8/s32 byte temporaries in the 3-iteration loop\n1940 best; u8 temps add andi, s32 temps use sra",
+  "by": "claude-haiku-69",
+  "created_at": 1797181962.113694,
+  "score_before": 3064,
+  "score_after": 1940,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:465d84b20ba9e7724d9c34a206ca23218d289307ea74f52c205a9f3f24feb31e"
  }
 ]
