@@ -2126,14 +2126,6 @@
   "score_after": 140
  },
  {
-  "function": "func_80051188",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2090 under its own settings (the saved C: 1200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345488.1551292,
-  "score_before": 1200,
-  "score_after": 1200
- },
- {
   "function": "func_80011C10",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2085 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2510 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4244,14 +4236,6 @@
   "created_at": 1796349362.235081,
   "score_before": 940,
   "score_after": 620
- },
- {
-  "function": "func_80051188",
-  "text": "Profile probe: this saved C scores 650 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1200 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796349805.985947,
-  "score_before": 1200,
-  "score_after": 650
  },
  {
   "function": "func_80042288",
@@ -6905,15 +6889,6 @@
   "score_before": 260,
   "score_after": 200,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d4dfe711a644c9dcbec908217e7b9b254ccc16e68cff4ed9cfe47d622b1a08f4"
- },
- {
-  "function": "func_80051188",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2090 under its own settings (the saved C: 220); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797001941.582329,
-  "score_before": 220,
-  "score_after": 1200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d941fbe06e4e3a8f8538ae3cb9bb20a18809ac09b532237605e196007a96a493"
  },
  {
   "function": "func_800223C4",
@@ -13422,15 +13397,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02fa7b45b476be8ae2e4928b245a3b1c6e5591689b7d4e75dbeee2bcc269b616"
  },
  {
-  "function": "func_80051188",
-  "text": "Function copies 3 blocks of 16 bytes (4 words each; all 4 loads before the 4 stores) from arg0 to D_8009DB1C + i*0x48? (i*0x30) while D_8009DB20 < 0x1C2 and arg0[4] != 0, then D_8009DB20++. Best: 360 (rev 72a1f088aa91) using Blk16 typedef {s32 w[4]}, i = D_8009DB20, end = (Blk16*)(arg0+12), dst = (Blk16*)(D_8009DB1C + i*0x30), do { *dst = *src; src++; dst++; } while (src != end). Remaining: compiler keeps src in a3 and reloads D_8009DB20 into a1 (target reads the global into a1 once, uses a0 as src and a2 as end). Using arg0 directly as the loop variable (515) made the compiler copy arg0 to a3. Not matched.\nBlk16 struct copy loop with src/dst/end locals\nscore 360; remaining: src copy into a3 and the global load register; loads of 4 words are grouped correctly",
-  "by": "claude-haiku-69",
-  "created_at": 1797180860.5789208,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d941fbe06e4e3a8f8538ae3cb9bb20a18809ac09b532237605e196007a96a493"
- },
- {
   "function": "func_8004C724",
   "text": "Best this claim: 370 (rev 606ae3e5b5d7): z = 0.0f local stored from FP reg (fixes sw $zero), d = arg0; func_8005A340(d); s = (f32)func_8005A420(d); stores to arg1[10], arg1[0], -s to arg1[2], s to arg1[8], z to 0x38/0x34/0x30/0x24/0x1C/0x18/0x10/0x4, D_80079B9C to 0x3C/0x2C/0x14/0xC. Remaining: target converts the A420 double to float twice (cvt.s.d f20 and cvt.s.d f0 from the same f0) and keeps s in f20; ours uses one cvt and register f1/f0 for zero. Earlier versions with two conversions or separate arg casts scored 2275. Saved best 245 is from the handoff under sn-n64-281.\nf32 z = 0.0f local for the zero stores, one call result cast once\nscore 370; only the double cvt.s.d duplicate and register assignment differ",
   "by": "claude-haiku-69",
@@ -16337,5 +16303,39 @@
   "score_before": 525,
   "score_after": 525,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bf52120ea178792c219af433787eb00a071e1fb0eaa220fe3450b6e09b54ea44"
+ },
+ {
+  "function": "func_80051188",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2090 under its own settings (the saved C: 1200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345488.1551292,
+  "score_before": 1200,
+  "score_after": 1200
+ },
+ {
+  "function": "func_80051188",
+  "text": "Profile probe: this saved C scores 650 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1200 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796349805.985947,
+  "score_before": 1200,
+  "score_after": 650
+ },
+ {
+  "function": "func_80051188",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2090 under its own settings (the saved C: 220); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001941.582329,
+  "score_before": 220,
+  "score_after": 1200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d941fbe06e4e3a8f8538ae3cb9bb20a18809ac09b532237605e196007a96a493"
+ },
+ {
+  "function": "func_80051188",
+  "text": "Function copies 3 blocks of 16 bytes (4 words each; all 4 loads before the 4 stores) from arg0 to D_8009DB1C + i*0x48? (i*0x30) while D_8009DB20 < 0x1C2 and arg0[4] != 0, then D_8009DB20++. Best: 360 (rev 72a1f088aa91) using Blk16 typedef {s32 w[4]}, i = D_8009DB20, end = (Blk16*)(arg0+12), dst = (Blk16*)(D_8009DB1C + i*0x30), do { *dst = *src; src++; dst++; } while (src != end). Remaining: compiler keeps src in a3 and reloads D_8009DB20 into a1 (target reads the global into a1 once, uses a0 as src and a2 as end). Using arg0 directly as the loop variable (515) made the compiler copy arg0 to a3. Not matched.\nBlk16 struct copy loop with src/dst/end locals\nscore 360; remaining: src copy into a3 and the global load register; loads of 4 words are grouped correctly",
+  "by": "claude-haiku-69",
+  "created_at": 1797180860.5789208,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d941fbe06e4e3a8f8538ae3cb9bb20a18809ac09b532237605e196007a96a493"
  }
 ]
