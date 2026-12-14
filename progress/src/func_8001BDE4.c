@@ -14,11 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8001C210(void *, void **);             /* extern */
 
-typedef struct { void *sp18; u32 pad18; void *sp20; u32 pad20; void *sp28; u32 pad28; void *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
+typedef struct { void *sp10; u32 pad10; void *sp18; u32 pad18; void *sp20; u32 pad20; void *sp28; u32 pad28; void *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
 void func_8001BDE4(void *arg0, void *arg1) {
     void *temp_a0;
     void *temp_v0;
     void *temp_v0_2;
+    void *temp_a0_2;
     stack_locals frame;
 
     if (M2C_FIELD(arg0, void **, 0x14) == NULL) {
@@ -33,11 +34,12 @@ void func_8001BDE4(void *arg0, void *arg1) {
             frame.sp28 = temp_a0;
             func_8001C210(temp_a0, &frame.sp38);
             frame.sp20 = frame.sp28;
+            frame.sp10 = frame.sp18;
         }
     } else {
         M2C_FIELD(arg0, void **, 0x18) = arg1;
-        frame.sp28 = M2C_FIELD(arg0, void **, 0x14);
-        temp_v0_2 = M2C_FIELD(frame.sp28, void **, 0x10);
-        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *), 0x5C)(frame.sp28 + M2C_FIELD(temp_v0_2, s16 *, 0x58));
+        temp_a0_2 = M2C_FIELD(arg0, void **, 0x14);
+        temp_v0_2 = M2C_FIELD(temp_a0_2, void **, 0x10);
+        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *), 0x5C)(temp_a0_2 + M2C_FIELD(temp_v0_2, s16 *, 0x58));
     }
 }

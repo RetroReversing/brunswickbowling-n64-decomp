@@ -13957,15 +13957,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b6247ac2f23b8952781a43fa814ebbf30bb488b569a673fc3c5ea2ebc8144b1c"
  },
  {
-  "function": "func_8001BDE4",
-  "text": "Control flow and semantics match the draft: if (arg0->0x14 == NULL) { arg0->0x14 = arg1; if (arg1) { vt=arg1->0x10; vt->0x4C(arg1 + vt->0x48 as s16); func_8001C210(arg0->0x14, &tmp) with tmp = arg0+8 } } else { arg0->0x18 = arg1; obj=arg0->0x14; vt=obj->0x10; vt->0x5C(obj + (s16)vt->0x58) }. Clean C scored 1226 (saved best 817 from m2c draft). The target frame is 0x48 with spills at 0x18,0x28,0x30,0x38 and a 0x38 local (arg0+8 stored at 0x38, then &sp38 passed) and sp40 holds s0, so the original has more locals (probably a small struct or several temporaries at 0x18..0x38). Next step: declare a local struct/array of 0x30 bytes at the sp38 slot so the frame is 0x48, keep arg0 in $s0 via a value used after both calls, and check the saved-best 817 draft for the arg1 vt call order.",
-  "by": "claude-haiku-69",
-  "created_at": 1797185263.556716,
-  "score_before": 1142,
-  "score_after": 1142,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:01647ec16fddfb847bbff9c9e99f0995cb5cf1491902079f067662d5da899c01"
- },
- {
   "function": "func_80037868",
   "text": "Best candidate revision 2bd1de43fd88522a9dab scores 85 (97.7%). Remaining diff is register assignment only: target keeps arg0 in $s0 and the table base (D_8008C9CC, stored at 0x14 slot) in $s1, while ours swaps them (arg0 in $s1, base in $s0). Using the base pointer as a local made the 0x140 offset fold into the symbol (900) and hoisting base to the top gave 615; a s16 idx local gave 225. Next step: try_local_repairs(compare=true) on 2bd1de43fd88522a9dab with families paired_integer_lifetimes / scratch_role_reuse, or declare `char *base` after `char *ent` so the register order changes.\nbase local + ent local, reloading arg0 field each time (85); variants: base hoisted (615), s16 idx local (225)\n85: only register swap of arg0/base remains (13 register rows)",
   "by": "claude-haiku-69",
@@ -16555,5 +16546,14 @@
   "created_at": 1797067491.366045,
   "score_before": 1235,
   "score_after": 1235
+ },
+ {
+  "function": "func_8001BDE4",
+  "text": "Control flow and semantics match the draft: if (arg0->0x14 == NULL) { arg0->0x14 = arg1; if (arg1) { vt=arg1->0x10; vt->0x4C(arg1 + vt->0x48 as s16); func_8001C210(arg0->0x14, &tmp) with tmp = arg0+8 } } else { arg0->0x18 = arg1; obj=arg0->0x14; vt=obj->0x10; vt->0x5C(obj + (s16)vt->0x58) }. Clean C scored 1226 (saved best 817 from m2c draft). The target frame is 0x48 with spills at 0x18,0x28,0x30,0x38 and a 0x38 local (arg0+8 stored at 0x38, then &sp38 passed) and sp40 holds s0, so the original has more locals (probably a small struct or several temporaries at 0x18..0x38). Next step: declare a local struct/array of 0x30 bytes at the sp38 slot so the frame is 0x48, keep arg0 in $s0 via a value used after both calls, and check the saved-best 817 draft for the arg1 vt call order.",
+  "by": "claude-haiku-69",
+  "created_at": 1797185263.556716,
+  "score_before": 1142,
+  "score_after": 1142,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:01647ec16fddfb847bbff9c9e99f0995cb5cf1491902079f067662d5da899c01"
  }
 ]
