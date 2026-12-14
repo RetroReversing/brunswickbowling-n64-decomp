@@ -1219,14 +1219,6 @@
   "score_after": 550
  },
  {
-  "function": "func_8004CDEC",
-  "text": "Profile probe: this saved C scores 380 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795623133.140071,
-  "score_before": 785,
-  "score_after": 380
- },
- {
   "function": "func_80047898",
   "text": "Profile probe: this saved C scores 20 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -1940,14 +1932,6 @@
   "created_at": 1796345444.007643,
   "score_before": 860,
   "score_after": 640
- },
- {
-  "function": "func_8004CDEC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345444.290019,
-  "score_before": 500,
-  "score_after": 380
  },
  {
   "function": "func_80013348",
@@ -12879,15 +12863,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d37a708ced45d01b1333936ff8489243268c0b796dafd8059c8ece983bd383d8"
  },
  {
-  "function": "func_8004CDEC",
-  "text": "Best under the probe profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): score 60 with `u32 temp_v1; temp_v1 = (D_80095CE0 - (arg0 + arg1)) & -arg1; if (temp_v1 < (u32)&D_80358900) return 0U; D_80095CE0 = temp_v1; return temp_v1;`. Only remaining diff: target computes `addu $a0,$a0,$a1` before `lui/lw` of D_80095CE0; ours after. Tried a separate `sum` statement (still 60 under probe; 785 under function's own profile, so own profile is a different compiler setup). Tried `(D - a0 - a1) & -a1`: 260. Next step: under the probe profile, try declaring the sum as `u32` or reading the global into a local before the sum to see if the scheduler moves the addu; if still 60, suggest the probe settings for this function.",
-  "by": "claude-haiku-69",
-  "created_at": 1797179522.159391,
-  "score_before": 785,
-  "score_after": 785,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:756d447c937544deb780ab7bca487b8b77a9ee3103026cca53d01b01b322b588"
- },
- {
   "function": "func_80052860",
   "text": "Structure matches: D_8009DE10=0; load m2208 (off 0x2208); store arg0 to m2210 unconditionally (in the bnez delay slot); if m2208==0 {m220C=1; osSpTaskLoad(arg0); osSpTaskStartGo(arg0);}. Best is 560 (ae18d0ea90fe; local repair variant 2 gave 520 by changing osSpTaskLoad to no-arg prototype, which is not the true signature so not kept). Remaining diff: compiler saves s0 and does `move $s0,$a0` at function entry before the D store; target does the move after the lw of m2208 (in the delay slot of bnez). Tried: reordering with temp v loaded before store (560, same asm), local repairs (560-911). Not matched.\nReordered source: D=0; v=m2208; m2210=arg0; if(v==0){...}\nunchanged score 560; compiler still hoists move s0,a0 and sw s0 to the entry",
   "by": "claude-haiku-69",
@@ -16337,5 +16312,30 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e902d16a710b09cb84380de3475f3ae8a9f8b3834aaa534e43e2be9a364caa54"
+ },
+ {
+  "function": "func_8004CDEC",
+  "text": "Profile probe: this saved C scores 380 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795623133.140071,
+  "score_before": 785,
+  "score_after": 380
+ },
+ {
+  "function": "func_8004CDEC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345444.290019,
+  "score_before": 500,
+  "score_after": 380
+ },
+ {
+  "function": "func_8004CDEC",
+  "text": "Best under the probe profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): score 60 with `u32 temp_v1; temp_v1 = (D_80095CE0 - (arg0 + arg1)) & -arg1; if (temp_v1 < (u32)&D_80358900) return 0U; D_80095CE0 = temp_v1; return temp_v1;`. Only remaining diff: target computes `addu $a0,$a0,$a1` before `lui/lw` of D_80095CE0; ours after. Tried a separate `sum` statement (still 60 under probe; 785 under function's own profile, so own profile is a different compiler setup). Tried `(D - a0 - a1) & -a1`: 260. Next step: under the probe profile, try declaring the sum as `u32` or reading the global into a local before the sum to see if the scheduler moves the addu; if still 60, suggest the probe settings for this function.",
+  "by": "claude-haiku-69",
+  "created_at": 1797179522.159391,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:756d447c937544deb780ab7bca487b8b77a9ee3103026cca53d01b01b322b588"
  }
 ]
