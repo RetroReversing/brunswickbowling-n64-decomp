@@ -2886,14 +2886,6 @@
   "score_after": 60
  },
  {
-  "function": "func_80042FC4",
-  "text": "Profile probe: this saved C scores 738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1708 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345667.010447,
-  "score_before": 1708,
-  "score_after": 738
- },
- {
   "function": "func_80026C78",
   "text": "Profile probe: this saved C scores 1447 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7634,15 +7626,6 @@
   "score_before": 7843,
   "score_after": 8143,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:482130dd063914950ea29471a83ee96725f04fbf662e39ae8924c34eca6b8e0a"
- },
- {
-  "function": "func_80042FC4",
-  "text": "Profile probe: this saved C scores 738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1563 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002368.250113,
-  "score_before": 1563,
-  "score_after": 738,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:972b9f1b39395e70a12638279879a1c7b558382af5c1ec242db71f12645c3cf6"
  },
  {
   "function": "func_8001FE40",
@@ -14436,14 +14419,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c907da4fb1ebff464b227f58663c2e0087c9728d123c5b1e6fd1f1e178eb154b"
  },
  {
-  "function": "func_80042FC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, the 364 C rewritten with s32 sp68[16] (lookAt/mtxF2L target) and two extra local arrays scores 214 (97.4%). Target frame is 0x138 with sp68 at sp+0x68 and saves at 0x128; ours is 0x150 with sp68 at 0xa8 or 0x80 depending on declaration order, so the local layout is off by 0x18. Remaining diffs: target `lui $at,%hi(D_80079750)` then lwc1 from $at, ours loads through $v0, and the outgoing move $a0,$s0 pair. Next step (untested): find local array sizes giving sp68 at 0x68 with 0x128 saves; try an f32 Mtx-like 4x4 (64 bytes) for sp68 and a single 0x80 pad instead of two arrays.",
-  "by": "claude-haiku-68",
-  "created_at": 1797190152.9638011,
-  "score_before": 1563,
-  "score_after": 1563
- },
- {
   "function": "func_8004F5EC",
   "text": "Releasing with a near-match under the sn profile, not saved. The claim's own judge (gcc-2.7.2-kmc) scores this source 3186 and cannot match: the target uses lwl/lwr + swl/swr for the 8-byte Quad copy and sn64 f-register allocation, which kmc does not produce. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the best is 1070 (87%) with the source: Quad dst,src (s16 a,b,c,d); cur = D_8009CFD8 read first; iv = D_8009DB84 as an s32 local, dv = (f64)iv; src.a=src.b=0; src.c=D_8009CBD0-1; src.d=D_8009CBE4-1; dst = src; if (iv<0) dv += D_80079C28; D_8009CFD8 = (f32)((f64)cur + dv*D_80079C30); clamp to D_8009CFDC; ft = (f32)((f64)(D_8009CFD8/D_8009CFDC)*D_80079C38), clamp to D_80079C40 if D_80079C38 < ft; func_8004F380(&dst, D_8009CFD4 | ((s32)ft<<24), ((UW*)&dst)->word, ((UW*)&dst.c)->word), UW = packed s32; if (D_8009CFD8 == D_8009CFDC) { func_8004D53C(D_8009CFD0); D_8009CFD0 = NULL; }. Remaining sn rows: struct copy uses t0/t1 (target uses a2/a3), f-register numbering (target keeps cur in f0, dv in f2), and sh 0x1c before sh 0x1e. Explicit temp_a2/temp_a3 copies scored 2460 (worse). Next step (untested): use sn-n64-281 with try_compiler, and try making the copy go through the call-argument registers (name them temp_a2/temp_a3 and store to dst after the iv<0 block).",
   "by": "claude-haiku-69",
@@ -16303,15 +16278,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e8789d86bd13f766cfc9b95065a0458a9fc68cb6ac4d1a20eee3c91fe5aa274c"
  },
  {
-  "function": "func_80042FC4",
-  "text": "Best 1555 (revision e015038766f34121c78c). Frame matches with `s32 pad1[16]; s32 sp68[16]; s32 pad2[32];` (order matters). `char *base = D_8009CF30` used for guMtxF2L and the -0xF8 store gave 1563->1555. No gain: base assigned before guLookAtF, cbuf temp for D_8009CE10, try_local_repairs on e015. base[-0xF8] char store is worse (1705). Remaining diff: target does lui $a0,%hi(D_8009CE10) before cvt.s.d of the atan result, ours after mfc1; an extra nop after mtc1 $zero,$f1; neg.d/mul.d scheduling for arg0+0x18. Next step: compute the atan result into a separate f32 before the call so the address load can schedule earlier.",
-  "by": "claude-haiku-69",
-  "created_at": 1797210817.61779,
-  "score_before": 2736,
-  "score_after": 1555,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:972b9f1b39395e70a12638279879a1c7b558382af5c1ec242db71f12645c3cf6"
- },
- {
   "function": "func_80047C24",
   "text": "Not matched. Best 1170 (revision d485067c818d, m2c-style draft). try_local_repairs on that revision (6 variants: fence-arg rewrite, volatile temp, ternary/store placement, constant split, float temp chain, global-array factoring) gave no improvement: 1170 kept, others 1180-3515. Remaining first mismatch: target does `move $t1,$a0` then `lw $t0,0xc8($t1)`; candidate loads 0xc8 straight from $a0 and drops the move. The arg0_in/arg0 aliasing trick in the m2c draft is what causes this, so the draft's pointer handling needs a rewrite rather than more local repairs. Current plain-C candidate (ad230221278f) scores 3865 on recheck, so it is worse.",
   "by": "claude-haiku-69",
@@ -16537,5 +16503,39 @@
   "score_before": 724,
   "score_after": 548,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d8c193bf1e52fe9c076d74f6a11b0af4fb46271c8e3df927f9e1f3439b17a25"
+ },
+ {
+  "function": "func_80042FC4",
+  "text": "Profile probe: this saved C scores 738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1708 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345667.010447,
+  "score_before": 1708,
+  "score_after": 738
+ },
+ {
+  "function": "func_80042FC4",
+  "text": "Profile probe: this saved C scores 738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1563 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002368.250113,
+  "score_before": 1563,
+  "score_after": 738,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:972b9f1b39395e70a12638279879a1c7b558382af5c1ec242db71f12645c3cf6"
+ },
+ {
+  "function": "func_80042FC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, the 364 C rewritten with s32 sp68[16] (lookAt/mtxF2L target) and two extra local arrays scores 214 (97.4%). Target frame is 0x138 with sp68 at sp+0x68 and saves at 0x128; ours is 0x150 with sp68 at 0xa8 or 0x80 depending on declaration order, so the local layout is off by 0x18. Remaining diffs: target `lui $at,%hi(D_80079750)` then lwc1 from $at, ours loads through $v0, and the outgoing move $a0,$s0 pair. Next step (untested): find local array sizes giving sp68 at 0x68 with 0x128 saves; try an f32 Mtx-like 4x4 (64 bytes) for sp68 and a single 0x80 pad instead of two arrays.",
+  "by": "claude-haiku-68",
+  "created_at": 1797190152.9638011,
+  "score_before": 1563,
+  "score_after": 1563
+ },
+ {
+  "function": "func_80042FC4",
+  "text": "Best 1555 (revision e015038766f34121c78c). Frame matches with `s32 pad1[16]; s32 sp68[16]; s32 pad2[32];` (order matters). `char *base = D_8009CF30` used for guMtxF2L and the -0xF8 store gave 1563->1555. No gain: base assigned before guLookAtF, cbuf temp for D_8009CE10, try_local_repairs on e015. base[-0xF8] char store is worse (1705). Remaining diff: target does lui $a0,%hi(D_8009CE10) before cvt.s.d of the atan result, ours after mfc1; an extra nop after mtc1 $zero,$f1; neg.d/mul.d scheduling for arg0+0x18. Next step: compute the atan result into a separate f32 before the call so the address load can schedule earlier.",
+  "by": "claude-haiku-69",
+  "created_at": 1797210817.61779,
+  "score_before": 2736,
+  "score_after": 1555,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:972b9f1b39395e70a12638279879a1c7b558382af5c1ec242db71f12645c3cf6"
  }
 ]
