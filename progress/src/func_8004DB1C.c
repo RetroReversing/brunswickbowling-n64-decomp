@@ -15,28 +15,26 @@ typedef s32 M2C_UNK32;
 s32 func_8004DE88();
 s32 func_800527D0();
 s32 osViSetMode();
-extern s32 D_80097030;
+extern volatile s32 D_80097030;
 extern s32 D_8009CBE0;
 extern s32 D_8009CBE8;
 extern s32 D_8009CC58[];
 extern s32 D_8009CC60;
 extern s32 D_8009CD88;
 extern volatile s32 D_8009DE10;
-extern s32 D_8009FE20;
+typedef struct { char pad0[0x2208]; s32 m2208; s32 m220C; void *m2210; } R;
+extern volatile R D_8009FE20;
 
 void func_8004DB1C(void) {
-    s32 once_0;
     func_800527D0();
     if (((s32) (D_8009CC60 - D_8009CC58[D_8009CBE0]) >> 3) != 0) {
         D_8009DE10 = 0;
         func_8004DE88();
         D_80097030 += 1;
         D_8009CBE0 ^= 1;
-        (*(s32 *)((s8 *)D_8009FE20 + 0x220C)) = 1;
+        D_8009FE20.m220C = 1;
     }
-join_0:
     if (D_8009CD88 != 0) {
         osViSetMode(&D_8009CBE8);
     }
-    do { once_0 = 0; } while (0); if (once_0) goto join_0;
 }

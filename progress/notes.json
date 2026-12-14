@@ -2150,14 +2150,6 @@
   "score_after": 2085
  },
  {
-  "function": "func_8004DB1C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1225 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1680 under its own settings (the saved C: 390); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345489.5807402,
-  "score_before": 390,
-  "score_after": 1225
- },
- {
   "function": "func_80020658",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1867 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2139 under its own settings (the saved C: 580); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5469,14 +5461,6 @@
   "score_after": 1386
  },
  {
-  "function": "func_8004DB1C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1225 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1680 under its own settings (the saved C: 210); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796671568.655027,
-  "score_before": 210,
-  "score_after": 1225
- },
- {
   "function": "func_80046188",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 638 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1119 under its own settings, so func_80046188 now builds with it (this function only; score 638). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -6055,15 +6039,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a6d38cc5378a902579f9ba3b1e7c32fc45cb9899c4806408011d069203d4a30"
- },
- {
-  "function": "func_8004DB1C",
-  "text": "No match; move-on reached 4/4. Rechecked SN64 2.8.1 O2 baseline is 210, same saved historical best. Saved C semantically misreads D_8009FE20 as a pointer value in `((s8 *)D_8009FE20 + 0x220c)`. Target instead forms the address of the global D_8009FE20 (LUI/addiu) then stores 1 at 0x220c(base). Faithful address variants tested: `(s8 *)&D_8009FE20 + 0x220c`, `(u32)&D_8009FE20 + 0x220c`, array element `D_8009FE20[0x883]`, and a struct field at offset 0x220c. All compile to the same D_800A202C relocation, score 1000, so none submitted as best. Outstanding compiler/source-shape mismatch: reproduce base-symbol materialization and store immediate without constant folding to D_800A202C. Best remains saved 210; no candidate improved it.",
-  "by": "manual-55d20cc0b6df4d9d",
-  "created_at": 1796970627.38942,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edb2eb97d535285714469e93471b334bef089964863d2826fc703c57e4173892"
  },
  {
   "function": "func_80013490",
@@ -15579,15 +15554,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
  },
  {
-  "function": "func_8004DB1C",
-  "text": "Best stays the saved 210 C (revision a87000aa4edd76c9a30a). Remaining diff is one address form: target does `lui/addiu $v0 = D_8009FE20` (base kept in a register, not folded), then `sw ..., 0x220c($v0)`. Tried with the pointer as s32 extern (lw of the symbol, wrong), as s8 array (compiler folds +0x220C into %lo(D_800A202C), score 1000), as &D_8009FE20 cast (also 1000), and via an s8 *base local (1000). Next step: keep the saved 210 source and find a form that stops the fold, e.g. a volatile-qualified pointer or a store through a separate global base. Untested.\naddress forms for D_8009FE20 (s32 extern, s8[] array, &cast, s8* local): folded into one %lo(D_800A202C) store, 1000\nbest stays 210; no candidate beat it",
-  "by": "claude-haiku-68",
-  "created_at": 1797197997.747811,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edb2eb97d535285714469e93471b334bef089964863d2826fc703c57e4173892"
- },
- {
   "function": "func_800420C8",
   "text": "Best is 10 (revision d06404ef7b9c06a0829f). Structure matches: sp10 is char[0x40] at sp+0x10, buf = sp10 assigned after the func_80036F08 call, then buf used for all later calls. Only 2 rows differ: the float load of D_8007972C uses $v0 (lui $v0 / lwc1 $f0,%lo($v0)) where the target uses $at. Tried: a local f32 k copy (10), direct D_8007972C twice (10), and the scratch_role_reuse/parameter_carriers/dead_copy_source families (no applicable repairs). Next step: try making the float load happen before the func_80036F08 call, or try a float-typed local that is loaded once before the first call.",
   "by": "claude-haiku-68",
@@ -16337,5 +16303,39 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
+ },
+ {
+  "function": "func_8004DB1C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1225 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1680 under its own settings (the saved C: 390); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345489.5807402,
+  "score_before": 390,
+  "score_after": 1225
+ },
+ {
+  "function": "func_8004DB1C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1225 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1680 under its own settings (the saved C: 210); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796671568.655027,
+  "score_before": 210,
+  "score_after": 1225
+ },
+ {
+  "function": "func_8004DB1C",
+  "text": "No match; move-on reached 4/4. Rechecked SN64 2.8.1 O2 baseline is 210, same saved historical best. Saved C semantically misreads D_8009FE20 as a pointer value in `((s8 *)D_8009FE20 + 0x220c)`. Target instead forms the address of the global D_8009FE20 (LUI/addiu) then stores 1 at 0x220c(base). Faithful address variants tested: `(s8 *)&D_8009FE20 + 0x220c`, `(u32)&D_8009FE20 + 0x220c`, array element `D_8009FE20[0x883]`, and a struct field at offset 0x220c. All compile to the same D_800A202C relocation, score 1000, so none submitted as best. Outstanding compiler/source-shape mismatch: reproduce base-symbol materialization and store immediate without constant folding to D_800A202C. Best remains saved 210; no candidate improved it.",
+  "by": "manual-55d20cc0b6df4d9d",
+  "created_at": 1796970627.38942,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edb2eb97d535285714469e93471b334bef089964863d2826fc703c57e4173892"
+ },
+ {
+  "function": "func_8004DB1C",
+  "text": "Best stays the saved 210 C (revision a87000aa4edd76c9a30a). Remaining diff is one address form: target does `lui/addiu $v0 = D_8009FE20` (base kept in a register, not folded), then `sw ..., 0x220c($v0)`. Tried with the pointer as s32 extern (lw of the symbol, wrong), as s8 array (compiler folds +0x220C into %lo(D_800A202C), score 1000), as &D_8009FE20 cast (also 1000), and via an s8 *base local (1000). Next step: keep the saved 210 source and find a form that stops the fold, e.g. a volatile-qualified pointer or a store through a separate global base. Untested.\naddress forms for D_8009FE20 (s32 extern, s8[] array, &cast, s8* local): folded into one %lo(D_800A202C) store, 1000\nbest stays 210; no candidate beat it",
+  "by": "claude-haiku-68",
+  "created_at": 1797197997.747811,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edb2eb97d535285714469e93471b334bef089964863d2826fc703c57e4173892"
  }
 ]
