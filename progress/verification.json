@@ -112473,6 +112473,108 @@
    "vram": 2147560204,
    "unit": "local_source_184683593790",
    "mode": "rom"
+  },
+  "func_8003FE98": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "095411b59564e35ad661736e32daf8f5b4c7d9db4a7dc1c07a10cf3c4724c3cc",
+   "recorded_at": 1797213428.4442828,
+   "attempt_id": 184683626730,
+   "source_sha256": "51adaf1e215f9c5072b441ed203813aebba471ca9ccc4c657e0b257d0fc7fdf9",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e34c6ad5913982fb5bada0b00d397e0c1391d3eac980ec8a1bb69076adba4a3a",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147745432,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -113708,7 +113810,8 @@
   "90da43b09dd0e26a3ae52aa0def71902bf5f2dabb241fc3dbf482dba4a2a9ff0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nf64 func_8005A340(f64);                             /* extern */\nf64 func_8005A420(f64);                             /* extern */\nextern f32 D_80079B98;\n\ntypedef struct {\n    f32 m0;\n    f32 m4;\n    f32 m8;\n    f32 mC;\n    f32 m10;\n    f32 m14;\n    f32 m18;\n    f32 m1C;\n    f32 m20;\n    f32 m24;\n    f32 m28;\n    f32 m2C;\n    f32 m30;\n    f32 m34;\n    f32 m38;\n    f32 m3C;\n} Rec_func_8004C690_arg1;\n\nvoid func_8004C690(f32 arg0, void *arg1) {\n    f32 __repair_fzero;\n\n    f32 temp_fs0_2;\n    f32 temp_fs0_3;\n    f32 temp_fv0;\n    f64 temp_fs0; f32 one;\n\n    temp_fs0 = (f64) arg0;\n    temp_fs0_2 = (f32) func_8005A340(temp_fs0);\n    temp_fv0 = (f32) func_8005A420(temp_fs0);\none = D_80079B98; do {    (((Rec_func_8004C690_arg1 *) arg1)->m28) = temp_fv0;\n    (((Rec_func_8004C690_arg1 *) arg1)->m14) = temp_fv0; } while (0); __repair_fzero = 0.0f; do {\n    (((Rec_func_8004C690_arg1 *) arg1)->m18) = temp_fs0_2; } while (0);\n    temp_fs0_3 = -temp_fs0_2;\n    (((Rec_func_8004C690_arg1 *) arg1)->m24) = temp_fs0_3;\n    (((Rec_func_8004C690_arg1 *) arg1)->m1C) = temp_fs0_3; do { } while (0);\n    (((Rec_func_8004C690_arg1 *) arg1)->m3C) = one;\n    do { (((Rec_func_8004C690_arg1 *) arg1)->m2C) = one;\n    (((Rec_func_8004C690_arg1 *) arg1)->m0) = one;\n    (((Rec_func_8004C690_arg1 *) arg1)->m38) = __repair_fzero;\n    (((Rec_func_8004C690_arg1 *) arg1)->m34) = __repair_fzero;\n    (((Rec_func_8004C690_arg1 *) arg1)->m30) = __repair_fzero;\n    (((Rec_func_8004C690_arg1 *) arg1)->m20) = __repair_fzero;\n    (((Rec_func_8004C690_arg1 *) arg1)->m10) = __repair_fzero;\n    (((Rec_func_8004C690_arg1 *) arg1)->mC) = __repair_fzero;\n    (((Rec_func_8004C690_arg1 *) arg1)->m8) = __repair_fzero;\n    (((Rec_func_8004C690_arg1 *) arg1)->m4) = __repair_fzero; } while (0);\n}\n",
   "008ba660fff480cb63ea9a1c23b3562eb29959dc44c8221145c1b74321652c87": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n\ns32 func_8004DE88();\ns32 func_800527D0();\ns32 osViSetMode();\nextern volatile s32 D_80097030;\nextern s32 D_8009CBE0;\nextern s32 D_8009CBE8;\nextern s32 D_8009CC58[];\nextern s32 D_8009CC60;\nextern s32 D_8009CD88;\nextern volatile s32 D_8009DE10;\ntypedef struct { char pad0[0x2208]; s32 m2208; s32 m220C; void *m2210; } R;\nextern volatile R D_8009FE20;\n\nvoid func_8004DB1C(void) {\n    func_800527D0();\n    if (((s32) (D_8009CC60 - D_8009CC58[D_8009CBE0]) >> 3) != 0) {\n        D_8009DE10 = 0;\n        func_8004DE88();\n        D_80097030 += 1;\n        D_8009CBE0 ^= 1;\n        D_8009FE20.m220C = 1;\n    }\n    if (D_8009CD88 != 0) {\n        osViSetMode(&D_8009CBE8);\n    }\n}\n",
   "75606a61843a01275175cd95a3a60213fd65fc36544ff11a637c5baade848d9d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8002BE68(void *arg0) {\n    s32 i;\n    s8 *p;\n\n    i = 0;\n    M2C_FIELD(arg0, s8 *, 9) = 0;\n    M2C_FIELD(arg0, s16 *, 4) = 0;\n    do {\n        p = (s8 *)arg0 + i;\n        i++;\n        p[0xF] = 0;\n        p[6] = 0;\n    } while (i < 3);\n    M2C_FIELD(arg0, s8 *, 0xD) = 0;\n    M2C_FIELD(arg0, s8 *, 0xE) = 0;\n}\n",
-  "2fcd90be3d7ad4502b519b866c4f1abdab6c7a17def5d19af3a0904da0ea92c6": "void func_80012B0C(void *arg0, s32 arg1, s32 arg2) {\n    void **temp_v0;\n    void *temp_v1;\n\n    temp_v0 = *(void ***)((s8 *)arg0 + 0x44);\n    temp_v1 = *temp_v0;\n    ((void (*)(void *, s16, s16, void *))(*(void **)((s8 *)temp_v1 + 0x14)))(\n        (void *)((s8 *)temp_v0 + *(s16 *)((s8 *)temp_v1 + 0x10)), (s16)arg1, (s16)arg2, (s8 *)arg0 + 0x48);\n}"
+  "2fcd90be3d7ad4502b519b866c4f1abdab6c7a17def5d19af3a0904da0ea92c6": "void func_80012B0C(void *arg0, s32 arg1, s32 arg2) {\n    void **temp_v0;\n    void *temp_v1;\n\n    temp_v0 = *(void ***)((s8 *)arg0 + 0x44);\n    temp_v1 = *temp_v0;\n    ((void (*)(void *, s16, s16, void *))(*(void **)((s8 *)temp_v1 + 0x14)))(\n        (void *)((s8 *)temp_v0 + *(s16 *)((s8 *)temp_v1 + 0x10)), (s16)arg1, (s16)arg2, (s8 *)arg0 + 0x48);\n}",
+  "51adaf1e215f9c5072b441ed203813aebba471ca9ccc4c657e0b257d0fc7fdf9": "s32 func_8003FE98(s32 unused, u8 bits) {\n    s32 i = 0;\n    while (!(bits & 1)) {\n        bits >>= 1;\n        i++;\n        if (i >= 5) return -1;\n    }\n    return i;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

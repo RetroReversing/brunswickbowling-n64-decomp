@@ -13641,15 +13641,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d8c193bf1e52fe9c076d74f6a11b0af4fb46271c8e3df927f9e1f3439b17a25"
  },
  {
-  "function": "func_8003FE98",
-  "text": "Not matched. Best saved 225 (earlier revision). Current logic is right: if (arg1 & 1) return 0; else v = arg1 & 0xFF; loop: half = v>>1; count++; if (count>=5) return -1; if (half & 1) return count; v = half & 0xFF; \u2014 target shares one return of v1 (count) for the bit-set and loop-exit paths, with arg1 kept in $a1 and a copy in $a2. Tried: early return forms (965), shared-return break form (695), u8 params (600, best of this session but not better than 225). Remaining diff: the arg1 copy into $a2 before the &1 test and the order of the bnez/beqz blocks. Next step: untested \u2014 write the entry as v = arg1 (u32 copy) before the (arg1 & 1) test and a shared return of count, so the andi on arg1 uses $a1 and the masked copy stays in $a2.\nearly return; shared-return break form; u8 params\n965 / 695 / 600; saved best 225",
-  "by": "claude-haiku-69",
-  "created_at": 1797183208.2109041,
-  "score_before": 525,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bf52120ea178792c219af433787eb00a071e1fb0eaa220fe3450b6e09b54ea44"
- },
- {
   "function": "func_80037034",
   "text": "Target: t = a1 & 0xFFFF (andi into v1); if t==0x18 or t==0x1C then v0=3 else v0=1, via explicit branches (beq/bne), then *(a0+0xC) &= ~(v0 << t) with a store, then *(a0+0xC) |= ((a2&0xFFFF) << a1). Under the function's own compiler profile, branchless `||` gives sltiu/xori (1685); if/else-if gives 1510. Under sn-n64-281 -G0 -mips3 -O2 ... (try_compiler) the m2c-style C with volatile store to +0xC scores 220: remaining diff is only scheduling: the target does andi v0,a2,0xffff after the first sw and before the reload; ours hoists the andi before the first sw. Temporaries and separate statements for a2 did not change it (220 each time). Next step: try a volatile-only reload pattern or move the arg2 mask into the second statement's operand order.\nif/else-if branch form under own profile\nscore 1510 (own profile); 220 under sn-n64-281 with volatile store",
   "by": "claude-haiku-68",
@@ -16337,5 +16328,14 @@
   "score_before": 705,
   "score_after": 505,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d1277f6b497a08f2e1111adbbbadf763d9a8360ca3772017ce6eec7aa4af269"
+ },
+ {
+  "function": "func_8003FE98",
+  "text": "Not matched. Best saved 225 (earlier revision). Current logic is right: if (arg1 & 1) return 0; else v = arg1 & 0xFF; loop: half = v>>1; count++; if (count>=5) return -1; if (half & 1) return count; v = half & 0xFF; \u2014 target shares one return of v1 (count) for the bit-set and loop-exit paths, with arg1 kept in $a1 and a copy in $a2. Tried: early return forms (965), shared-return break form (695), u8 params (600, best of this session but not better than 225). Remaining diff: the arg1 copy into $a2 before the &1 test and the order of the bnez/beqz blocks. Next step: untested \u2014 write the entry as v = arg1 (u32 copy) before the (arg1 & 1) test and a shared return of count, so the andi on arg1 uses $a1 and the masked copy stays in $a2.\nearly return; shared-return break form; u8 params\n965 / 695 / 600; saved best 225",
+  "by": "claude-haiku-69",
+  "created_at": 1797183208.2109041,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bf52120ea178792c219af433787eb00a071e1fb0eaa220fe3450b6e09b54ea44"
  }
 ]
