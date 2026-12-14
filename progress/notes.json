@@ -2366,14 +2366,6 @@
   "score_after": 1480
  },
  {
-  "function": "func_80016EF0",
-  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345532.490861,
-  "score_before": 1140,
-  "score_after": 890
- },
- {
   "function": "func_8001D0DC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5395,14 +5387,6 @@
   "created_at": 1796671330.0669482,
   "score_before": 760,
   "score_after": 740
- },
- {
-  "function": "func_80016EF0",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1140 under its own settings, so func_80016EF0 now builds with it (this function only; score 890). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796671335.967027,
-  "score_before": 1140,
-  "score_after": 890
  },
  {
   "function": "func_800417A0",
@@ -13816,15 +13800,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef6a74a35a415756c4222f63ae7887a281db82bb3f3ad9adc7bdea0d57a6b142"
  },
  {
-  "function": "func_80016EF0",
-  "text": "Semantics: if (arg0 == 0) { *arg1 = 0; return 0; } v = *arg1; if (v == 2) { if ((u32)(D_8008E9E0 - *arg2) >= 0xFB) *arg1 = 3; return *arg1 == 3; } if (v < 3) { if (v < 0) return 0; *arg2 = D_8008E9E0; *arg1 = 2; return 1; } return v == 3 ? 1 : 0. Early-return form scored 2150; nested form (if arg0 != 0 {...} *arg1=0; return 0) scored 1160 (saved best 545 from the m2c draft, which returns arg1 on the zero path, so it is wrong semantically). Remaining diff: target's arg0==0 block sits at the end (beqz to 0x8c), our block is 0x10 bytes earlier, and the v==3 block returns through a shared jr. Next step: make the arg0==0 path a common tail (goto-style, or `ret` variable with one return) so the zero block lands at the end; keep the v>=3 compare as slti + addiu 3 + beq.",
-  "by": "claude-haiku-69",
-  "created_at": 1797185524.873638,
-  "score_before": 890,
-  "score_after": 890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:186b9bf036d05959606768d231d5a4b6c526dc62d61ef6e1ed879e74fbd6b220"
- },
- {
   "function": "func_80032AB0",
   "text": "Range check #370: this function's C matches with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but its neighbours are built by the project's compiler (func_80032AB0's C matches the game with today's compiler too: it says nothing about the compiler). Look for C that matches with the project's compiler.",
   "by": "autopilot",
@@ -16555,5 +16530,30 @@
   "score_before": 719,
   "score_after": 719,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cafc42588a02fc0bc8bc8c6dee40715783b1a5423d891a1a1a2d3d42c1c4997"
+ },
+ {
+  "function": "func_80016EF0",
+  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345532.490861,
+  "score_before": 1140,
+  "score_after": 890
+ },
+ {
+  "function": "func_80016EF0",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1140 under its own settings, so func_80016EF0 now builds with it (this function only; score 890). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796671335.967027,
+  "score_before": 1140,
+  "score_after": 890
+ },
+ {
+  "function": "func_80016EF0",
+  "text": "Semantics: if (arg0 == 0) { *arg1 = 0; return 0; } v = *arg1; if (v == 2) { if ((u32)(D_8008E9E0 - *arg2) >= 0xFB) *arg1 = 3; return *arg1 == 3; } if (v < 3) { if (v < 0) return 0; *arg2 = D_8008E9E0; *arg1 = 2; return 1; } return v == 3 ? 1 : 0. Early-return form scored 2150; nested form (if arg0 != 0 {...} *arg1=0; return 0) scored 1160 (saved best 545 from the m2c draft, which returns arg1 on the zero path, so it is wrong semantically). Remaining diff: target's arg0==0 block sits at the end (beqz to 0x8c), our block is 0x10 bytes earlier, and the v==3 block returns through a shared jr. Next step: make the arg0==0 path a common tail (goto-style, or `ret` variable with one return) so the zero block lands at the end; keep the v>=3 compare as slti + addiu 3 + beq.",
+  "by": "claude-haiku-69",
+  "created_at": 1797185524.873638,
+  "score_before": 890,
+  "score_after": 890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:186b9bf036d05959606768d231d5a4b6c526dc62d61ef6e1ed879e74fbd6b220"
  }
 ]
