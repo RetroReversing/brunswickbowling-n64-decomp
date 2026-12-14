@@ -10093,15 +10093,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a01e8d398e4d73bcc745eefc18d2b6f9675a05cd6e5250b911911ee4363fe4aa"
  },
  {
-  "function": "func_8002CC38",
-  "text": "Historical score1400 uses incompatible func_8002CB54 prototype (s32 return and void * first argument). Exact matched callee is s16 func_8002CB54(s32,s32,s32,s32). Corrected tied KMC1400 attempt 184683624448 revision 0015eceaaa2262a478ff uses pointer-to-s32 casts for the N64 ABI; historical saved source remains different.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797041759.635595,
-  "score_before": 3035,
-  "score_after": 1400,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
   "function": "func_80052C50",
   "text": "UPDATE to byte-offset evidence: current saved best is attempt 184683624451, score 22353. It adds byte-based offsets for D_800A29C0 via the precomputed var_s7*4 (target computes sll index,2 then adds base), improving prior 22468 by 115. WARNING: this is target-shape evidence, not proven object-safe C. var_s7 starts -1, and target writes/reads D_800A29C0-4 = 0x800A29BC; get_data_unit says D_800A29C0 is a 64-byte unit starting 0x29C0, while the preceding D_800A2974 unit ends at 0x29C0. The negative offset therefore crosses the listed unit boundary; runtime index range and C object provenance are unresolved. Keep this explicit caveat. D_800A2974 has the same -4 sentinel issue noted earlier.",
   "by": "manual-967a8dbfdf1c4e14",
@@ -10109,33 +10100,6 @@
   "score_before": 22468,
   "score_after": 22353,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
- },
- {
-  "function": "func_8002CC38",
-  "text": "Correctness: historical 360 saved source computes direct and initial 20*index using signed s32 multiplication, which can overflow although target MIPS address arithmetic wraps. Equivalent modular entry-offset attempt 184683624461 revision cbb91fb0d3a4369a8793 scores 360 with same diff; app retains different historical source. SN60 trial 7adc4283366851b9bfbd corrects later row-offset wrap but precedes this entry correction. Earlier 1072 and 1400 sources used a stale first-inner offset on later rows; current 360 sources correct it.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797042907.944514,
-  "score_before": 1400,
-  "score_after": 360,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
-  "function": "func_8002CC38",
-  "text": "Latest corrected-source KMC360 attempt 184683624462 revision db9ece99ff3db60b8550 also makes outer counter increment wrap in u32 then cast to s32, as target addiu and signed compare do. Exact mapped SN60 trial 83f60bf7d090ef35a5db contains both entry-address and counter-wrap corrections. App retains a different historical best 360 whose entry signed multiplication and counter increment can overflow.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797042984.235201,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
-  "function": "func_8002CC38",
-  "text": "Latest target-backed wrapping row-address correction is KMC360 attempt 184683624464 revision 9933c854ebdbcc73f005 and mapped SN60 trial f9c39c7ca9bbfba38f04. It also contains modular entry offsets and row-counter increment. App retains different historical KMC360 best. Remaining SN differences are s3/s4 allocation swap only; SN profile was not applied.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797043108.454122,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
   "function": "func_800538D0",
@@ -10154,15 +10118,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:634b27ec8c83e33033db519690f313c9145e67236e9939a928f7815427d8fff4"
- },
- {
-  "function": "func_8002CC38",
-  "text": "SN exact diagnostic trial 9aff3f591fad13110de5 includes unsupported artificial do/while(0) around row-address increment; do not apply it as a match without removing that scaffold. Removing it preserves semantics but changes allocation (SN105); a cleaned, modular and wrapper-free alternative is SN85 trial b02e1034c8b9869832d5 (KMC385). Sources and before/after evidence preserved at /tmp/dd-8002cc38-evidence. Current historical KMC360 best is different from the corrected attempts and retains signed entry/counter overflow risk.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797043606.33957,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
   "function": "func_80051B5C",
@@ -10234,42 +10189,6 @@
   "created_at": 1797044328.856195,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_8002CC38",
-  "text": "Correction: SN85 trial b02e1034c8b9869832d5 still contains a do/while(0) around the flag load, though the row-update wrapper is absent. Fully wrapper-free corrected source is SN85 trial 55bf6d176982f1d861e1, KMC595; source /tmp/dd-8002cc38-evidence/fullyclean.c. SN0 trial 9aff3f591fad13110de5 retains an unsupported row-update no-op wrapper and must remain diagnostic. Neither compiler profile applied.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797044415.846744,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
-  "function": "func_8002CC38",
-  "text": "Exact SN0 trial 9aff3f591fad13110de5 actually contains five inherited do/while(0) wrappers (counter initialization, flag load, and three cursor/counter advances); the row-address wrapper is necessary in isolation. It remains diagnostic only. Fully wrapper-free source is SN85 trial 55bf6d176982f1d861e1.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797044463.694613,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
-  "function": "func_8002CC38",
-  "text": "Hand-off of func_8002CC38: best 595 (22 differing rows) in /tmp/dd-8002cc38-evidence/fullyclean.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s5, 0x24($sp) | sw $s4, 0x20($sp)\n  r | move $s5, $a0 | move $s4, $a0\n  i | sw $s4, 0x20($sp) | sw $s5, 0x24($sp)\n  r | lw $a1, 0xd0($s5) | lw $a1, 0xd0($s4)\n  r | addu $v0, $v0, $s5 | addu $v0, $v0, $s4\n  > |  | j func_8002CC38+0x158\n  < | j func_8002CC38+0x15c | \n  < | nop | \n  r | addu $v0, $v0, $s5 | addu $v0, $v0, $s4\n  r | addu $s4, $v0, $s5 | addu $s5, $v0, $s4\n  r | addu $a0, $s5, $fp | addu $a0, $s4, $fp\n  r | lbu $v0, 0x12($s4) | lbu $v0, 0x12($s5)\n  r | addu $v0, $s5, $v0 | addu $v0, $s4, $v0\n  > |  | lbu $a0, 0xa($v0)\n  < | lbu $v1, 0xa($v0) | \n  r | andi $v0, $v1, 2 | andi $v0, $a0, 2\n  r | move $a0, $s5 | move $a0, $s4\n  r | move $a0, $s5 | move $a0, $s4\n  r | andi $v0, $v1, 4 | andi $v0, $a0, 4\n  r | move $a0, $s5 | move $a0, $s4\n  r | lbu $v0, 0x12($s4) | lbu $v0, 0x12($s5)\n  r | addiu $s4, $s4, 0x14 | addiu $s5, $s5, 0x14\n\nRegister pairs (explain_regs.py):\n  $s4 where the target has $s5 (10 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s4 (4 rows):\n  why not $s4: pseudo 72 conflicts with it and was allocated first (priority 0.63 > 0.26) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a0 where the target has $v1 (2 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  cause: conflict: insn 151 sets $a0 as argument 1 of the call to func_8002CB54 (insn 159), C lines 48, 49, 55 while pseudo 84 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 168 sets $a0 as argument 1 of the call to func_8002CB54 (insn 176), C lines 48, 49, 55 while pseudo 84 is live: move that argument's computation or the value's last use.\n\nTried (approach: score):\n  - Stale outer-row first-inner-offset fix improved 1072 to 740; shared exit and proper per-iteration index improved to KMC370; corrected unsigned row offset 360.\n  - Corrected modular entry/counter/row-address KMC360 attempt 184683624464; historical best retained different source.\n  - Fully wrapper-free defined arithmetic SN85 trial 55bf6d176982f1d861e1, KMC595. Exact SN0 trial 9aff3f591fad13110de5 includes five inherited no-op do/while wrappers; diagnostic only and no profile applied.\n\nFindings:\nTarget wraps row/index arithmetic in 32-bit MIPS, and uses current row offset on every outer iteration. Historical best has potential signed overflow at entry and counter; corrected source preserved in /tmp/dd-8002cc38-evidence. SN exact depends on unsupported artificial wrapper and must not be applied. Wrapper-free candidate retains target reads/calls and has s3/s4/s5/s6 allocation differences; allocator comparison and failed natural loop/width/profile variants noted.",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797045601.423962,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
-  "function": "func_8002CC38",
-  "text": "handed off at 595: see the note (3 approaches tried)",
-  "by": "manual-9862358fa21845f6",
-  "created_at": 1797045601.436147,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
   "function": "func_80022328",
@@ -12654,14 +12573,6 @@
   "score_before": 2940,
   "score_after": 1718,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
- },
- {
-  "function": "func_8002CC38",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clock handoff, no new compilations. Prior evidence /tmp/dd-8002cc38-evidence: fully wrapper-free corrected modular source SN85, KMC595; historical SN0 exact is diagnostic only with five artificial one-shot scopes. Historical KMC best has stale row or signed overflow concerns; preserve prior notes and do not apply scaffolded profile. Record extents and conversion semantics remain uncertain.",
-  "by": "manual-5eb8ba5e43e14f07",
-  "created_at": 1797123745.952346,
-  "score_before": 360,
-  "score_after": 360
  },
  {
   "function": "func_80045188",
@@ -16337,5 +16248,94 @@
   "score_before": 525,
   "score_after": 305,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d07776b15abcea1529d0a0780ede8a806545848371ec6e82b28e558023e15e4"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "Historical score1400 uses incompatible func_8002CB54 prototype (s32 return and void * first argument). Exact matched callee is s16 func_8002CB54(s32,s32,s32,s32). Corrected tied KMC1400 attempt 184683624448 revision 0015eceaaa2262a478ff uses pointer-to-s32 casts for the N64 ABI; historical saved source remains different.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797041759.635595,
+  "score_before": 3035,
+  "score_after": 1400,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "Correctness: historical 360 saved source computes direct and initial 20*index using signed s32 multiplication, which can overflow although target MIPS address arithmetic wraps. Equivalent modular entry-offset attempt 184683624461 revision cbb91fb0d3a4369a8793 scores 360 with same diff; app retains different historical source. SN60 trial 7adc4283366851b9bfbd corrects later row-offset wrap but precedes this entry correction. Earlier 1072 and 1400 sources used a stale first-inner offset on later rows; current 360 sources correct it.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797042907.944514,
+  "score_before": 1400,
+  "score_after": 360,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "Latest corrected-source KMC360 attempt 184683624462 revision db9ece99ff3db60b8550 also makes outer counter increment wrap in u32 then cast to s32, as target addiu and signed compare do. Exact mapped SN60 trial 83f60bf7d090ef35a5db contains both entry-address and counter-wrap corrections. App retains a different historical best 360 whose entry signed multiplication and counter increment can overflow.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797042984.235201,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "Latest target-backed wrapping row-address correction is KMC360 attempt 184683624464 revision 9933c854ebdbcc73f005 and mapped SN60 trial f9c39c7ca9bbfba38f04. It also contains modular entry offsets and row-counter increment. App retains different historical KMC360 best. Remaining SN differences are s3/s4 allocation swap only; SN profile was not applied.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797043108.454122,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "SN exact diagnostic trial 9aff3f591fad13110de5 includes unsupported artificial do/while(0) around row-address increment; do not apply it as a match without removing that scaffold. Removing it preserves semantics but changes allocation (SN105); a cleaned, modular and wrapper-free alternative is SN85 trial b02e1034c8b9869832d5 (KMC385). Sources and before/after evidence preserved at /tmp/dd-8002cc38-evidence. Current historical KMC360 best is different from the corrected attempts and retains signed entry/counter overflow risk.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797043606.33957,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "Correction: SN85 trial b02e1034c8b9869832d5 still contains a do/while(0) around the flag load, though the row-update wrapper is absent. Fully wrapper-free corrected source is SN85 trial 55bf6d176982f1d861e1, KMC595; source /tmp/dd-8002cc38-evidence/fullyclean.c. SN0 trial 9aff3f591fad13110de5 retains an unsupported row-update no-op wrapper and must remain diagnostic. Neither compiler profile applied.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797044415.846744,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "Exact SN0 trial 9aff3f591fad13110de5 actually contains five inherited do/while(0) wrappers (counter initialization, flag load, and three cursor/counter advances); the row-address wrapper is necessary in isolation. It remains diagnostic only. Fully wrapper-free source is SN85 trial 55bf6d176982f1d861e1.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797044463.694613,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "Hand-off of func_8002CC38: best 595 (22 differing rows) in /tmp/dd-8002cc38-evidence/fullyclean.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s5, 0x24($sp) | sw $s4, 0x20($sp)\n  r | move $s5, $a0 | move $s4, $a0\n  i | sw $s4, 0x20($sp) | sw $s5, 0x24($sp)\n  r | lw $a1, 0xd0($s5) | lw $a1, 0xd0($s4)\n  r | addu $v0, $v0, $s5 | addu $v0, $v0, $s4\n  > |  | j func_8002CC38+0x158\n  < | j func_8002CC38+0x15c | \n  < | nop | \n  r | addu $v0, $v0, $s5 | addu $v0, $v0, $s4\n  r | addu $s4, $v0, $s5 | addu $s5, $v0, $s4\n  r | addu $a0, $s5, $fp | addu $a0, $s4, $fp\n  r | lbu $v0, 0x12($s4) | lbu $v0, 0x12($s5)\n  r | addu $v0, $s5, $v0 | addu $v0, $s4, $v0\n  > |  | lbu $a0, 0xa($v0)\n  < | lbu $v1, 0xa($v0) | \n  r | andi $v0, $v1, 2 | andi $v0, $a0, 2\n  r | move $a0, $s5 | move $a0, $s4\n  r | move $a0, $s5 | move $a0, $s4\n  r | andi $v0, $v1, 4 | andi $v0, $a0, 4\n  r | move $a0, $s5 | move $a0, $s4\n  r | lbu $v0, 0x12($s4) | lbu $v0, 0x12($s5)\n  r | addiu $s4, $s4, 0x14 | addiu $s5, $s5, 0x14\n\nRegister pairs (explain_regs.py):\n  $s4 where the target has $s5 (10 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s4 (4 rows):\n  why not $s4: pseudo 72 conflicts with it and was allocated first (priority 0.63 > 0.26) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a0 where the target has $v1 (2 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  cause: conflict: insn 151 sets $a0 as argument 1 of the call to func_8002CB54 (insn 159), C lines 48, 49, 55 while pseudo 84 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 168 sets $a0 as argument 1 of the call to func_8002CB54 (insn 176), C lines 48, 49, 55 while pseudo 84 is live: move that argument's computation or the value's last use.\n\nTried (approach: score):\n  - Stale outer-row first-inner-offset fix improved 1072 to 740; shared exit and proper per-iteration index improved to KMC370; corrected unsigned row offset 360.\n  - Corrected modular entry/counter/row-address KMC360 attempt 184683624464; historical best retained different source.\n  - Fully wrapper-free defined arithmetic SN85 trial 55bf6d176982f1d861e1, KMC595. Exact SN0 trial 9aff3f591fad13110de5 includes five inherited no-op do/while wrappers; diagnostic only and no profile applied.\n\nFindings:\nTarget wraps row/index arithmetic in 32-bit MIPS, and uses current row offset on every outer iteration. Historical best has potential signed overflow at entry and counter; corrected source preserved in /tmp/dd-8002cc38-evidence. SN exact depends on unsupported artificial wrapper and must not be applied. Wrapper-free candidate retains target reads/calls and has s3/s4/s5/s6 allocation differences; allocator comparison and failed natural loop/width/profile variants noted.",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797045601.423962,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "handed off at 595: see the note (3 approaches tried)",
+  "by": "manual-9862358fa21845f6",
+  "created_at": 1797045601.436147,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
+ },
+ {
+  "function": "func_8002CC38",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clock handoff, no new compilations. Prior evidence /tmp/dd-8002cc38-evidence: fully wrapper-free corrected modular source SN85, KMC595; historical SN0 exact is diagnostic only with five artificial one-shot scopes. Historical KMC best has stale row or signed overflow concerns; preserve prior notes and do not apply scaffolded profile. Record extents and conversion semantics remain uncertain.",
+  "by": "manual-5eb8ba5e43e14f07",
+  "created_at": 1797123745.952346,
+  "score_before": 360,
+  "score_after": 360
  }
 ]
