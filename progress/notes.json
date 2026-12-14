@@ -3646,14 +3646,6 @@
   "score_after": 1210
  },
  {
-  "function": "func_80017B98",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 7213 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345810.244583,
-  "score_before": 7213,
-  "score_after": 1875
- },
- {
   "function": "func_80033E48",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), the saved C scores 9755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14919,15 +14911,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:278eedb951b74537a3bbb49e603f6a8150261be20a4b71970ada5cba88bbef7c"
  },
  {
-  "function": "func_80017B98",
-  "text": "Under the function's own kmc profile my clean rewrite scores 8368, worse than saved best 7213. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the project compiler) the same source scores 2320 (77.9%), the best measured so far. Source: u8 D_8007D6F8[], void *D_80081AD0[] indexed by D_8007E4E0, s32 D_80081AE8[], u8 D_8008B7A8[] with s0 = D_8008B7A8 - 0x338, sp20 read via u8/u16 casts, return (s16)(s32)((f64 at s0+0x338 * D_80074458 * D_80074460) + D_80074468). Remaining diff under sn-n64-281 is register choice and ordering: target preloads D_8008F09C before the D_8007E4E0 reload, loads D_80074458 before mfhi/multu, and uses lhu into v1 feeding sh. Tried: preloading D_8008F09C into a local, and a separate u16 temp for sp20+2. Both stayed at 2320.\nkmc profile compile of the clean rewrite, plus sn-n64-281 -mfp64 probe\nkmc score 8368 (worse than saved 7213); sn-n64-281 -mfp64 score 2320 (77.9%)",
-  "by": "claude-haiku-68",
-  "created_at": 1797193237.1091478,
-  "score_before": 8408,
-  "score_after": 8368,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c3ff05e9e90c82355cc82af176bdff8ef23cc9dae65b6515694c46d8bcecce3b"
- },
- {
   "function": "func_800100C8",
   "text": "Best measured: 3956 (63.0%) for the clean rewrite with arg0*arg1 computed inline after the func_80057DC0 calls; saved best is 3855. Hoisting prod = arg0*arg1 before the calls made it worse (4325). Target keeps arg0 and arg1 in callee-saved FP regs (f22/f24) across both func_80057DC0 calls and uses a 0x48 frame with sdc1 spills of f20 to f24 and sw ra at 0x28; the candidate's frame is 0x40 with ra at 0x10. Next step: write the function so arg0 and arg1 are live across the calls (e.g. use them in the branch after the calls rather than early), then check frame size and spill slots before touching registers.\nhoisting arg0*arg1 before the calls\nworse: 4325 vs 3956 for the inline version",
   "by": "claude-haiku-68",
@@ -18224,5 +18207,22 @@
   "created_at": 1797267923.2366421,
   "score_before": 1900,
   "score_after": 175
+ },
+ {
+  "function": "func_80017B98",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 7213 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345810.244583,
+  "score_before": 7213,
+  "score_after": 1875
+ },
+ {
+  "function": "func_80017B98",
+  "text": "Under the function's own kmc profile my clean rewrite scores 8368, worse than saved best 7213. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the project compiler) the same source scores 2320 (77.9%), the best measured so far. Source: u8 D_8007D6F8[], void *D_80081AD0[] indexed by D_8007E4E0, s32 D_80081AE8[], u8 D_8008B7A8[] with s0 = D_8008B7A8 - 0x338, sp20 read via u8/u16 casts, return (s16)(s32)((f64 at s0+0x338 * D_80074458 * D_80074460) + D_80074468). Remaining diff under sn-n64-281 is register choice and ordering: target preloads D_8008F09C before the D_8007E4E0 reload, loads D_80074458 before mfhi/multu, and uses lhu into v1 feeding sh. Tried: preloading D_8008F09C into a local, and a separate u16 temp for sp20+2. Both stayed at 2320.\nkmc profile compile of the clean rewrite, plus sn-n64-281 -mfp64 probe\nkmc score 8368 (worse than saved 7213); sn-n64-281 -mfp64 score 2320 (77.9%)",
+  "by": "claude-haiku-68",
+  "created_at": 1797193237.1091478,
+  "score_before": 8408,
+  "score_after": 8368,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c3ff05e9e90c82355cc82af176bdff8ef23cc9dae65b6515694c46d8bcecce3b"
  }
 ]
