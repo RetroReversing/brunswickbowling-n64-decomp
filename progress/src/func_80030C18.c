@@ -34,17 +34,20 @@ typedef struct { unsigned char pad_0[24]; int field_18; unsigned char pad_1C[40]
 void func_80030C18(void *arg0, M2C_UNK **arg1, void *arg2, void *arg3) {
     const char *temp_a1;
     s32 temp_v0;
+s32 __repair_phase_temp_v0;
+    struct { M2C_UNK *sel; const char *name; } loc;
     
     u8 temp_a3;
     void *temp_v1;
+void *__repair_phase_temp_v1;
     
 
-    { long long phantom_wide = temp_v0; }
     M2C_FIELD(arg3, s8 *, 0) = 0;
     M2C_FIELD(arg2, s8 *, 0) = 0;
     temp_v1 = arg0 + 0x24;
     if (((__repair_record_arg0*)arg0)->field_18 != 0) {
-        *arg1 = *(M2C_UNK **)((M2C_FIELD(temp_v1, s32 *, 4) * 4) + M2C_FIELD(temp_v1, s32 *, 0xC));
+        loc.sel = *(M2C_UNK **)((M2C_FIELD(temp_v1, s32 *, 4) * 4) + M2C_FIELD(temp_v1, s32 *, 0xC));
+        *arg1 = loc.sel;
         temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
         switch (temp_v0) {
         case 1:
@@ -66,12 +69,12 @@ block_10:
         case 8:
         case 9:
             __builtin_memcpy((char *)arg2, (char *)D_80077704, 10);
-            temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
-            if (temp_v0 == 9) {
+            __repair_phase_temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
+            if (__repair_phase_temp_v0 == 9) {
                 __builtin_memcpy((char *)arg3, (char *)D_80077710, 19);
                 return;
             }
-            func_8005978C(arg3, D_80077724, temp_v0 - 5);
+            func_8005978C(arg3, D_80077724, __repair_phase_temp_v0 - 5);
             return;
         default:
             { temp_a3 = ((__repair_record_arg0*)arg0)->field_4A; func_8005978C(arg3, D_80077730, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3); return; }
@@ -84,8 +87,8 @@ block_10:
         } else {
             *arg1 = &D_8008B454;
         }
-        temp_v1 = arg0 + 0x34;
-        temp_a1 = *(const char **)((M2C_FIELD(temp_v1, s32 *, 4) * 4) + M2C_FIELD(temp_v1, s32 *, 0xC));
-        func_8005A970(arg3, temp_a1);
+        __repair_phase_temp_v1 = arg0 + 0x34;
+        loc.name = *(const char **)((M2C_FIELD(__repair_phase_temp_v1, s32 *, 4) * 4) + M2C_FIELD(__repair_phase_temp_v1, s32 *, 0xC));
+        func_8005A970(arg3, loc.name);
     }
 }

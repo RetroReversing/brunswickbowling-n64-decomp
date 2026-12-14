@@ -8284,15 +8284,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
-  "function": "func_80030C18",
-  "text": "App move-on reached at 8/8 non-improving compiles. Best faithful source is score 613 (96.3%), attempt 184683623888; private evidence in /tmp/dd-br-dec11-5n-evidence/README.md and candidate files. Exact remaining issue is target jump through D_80077740 versus compiler-generated .rdata+0 table. D_80077740 is a 40-byte BSS unit with no ROM bytes; do not use computed goto without proving table contents and rebuilt-label relocation equivalence. Preserve target-bounded whole-record memcpy lengths and nested branch assignments. Do not add dead stores, padding locals, or volatile solely to force target stack frame. Latest type and unsigned-index hypotheses scored 613 with unchanged instruction output; direct typed table indexing regressed to 1603. No exact match.",
-  "by": "manual-5c909ecbf16c4d12",
-  "created_at": 1797005222.083552,
-  "score_before": 18952,
-  "score_after": 613,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4e22329aefdcc310a2a98f07559218a93969b01c14941627e1538299269d167"
- },
- {
   "function": "string_length_8003aea0",
   "text": "Moved on by the app after four consecutive no-better compiles. Faithful best score 685 is /tmp/dd-br-dec11-6i/pointer-offset-return.c (revision 470f28863c3436456828), SN281 default profile -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. It fixes the inherited semantic bug: the byte prefix checks *(s8*)cursor, not a whole-word equality, and returns byte length. Evidence: baseline score 990; byte probe/return correction 930; target-backed start-pointer offsets (temp_a1 -= 1/2/3) 685. Failed faithful variants: integer base scalarization 685, same diff; explicit single shared exit 1150; separate per-case pointer result/return 1440; two exits with pointer result 1330. Best assembly mismatch starts at target move a1,a0 vs candidate move v1,a0, then branch/control-flow layout. Allocation diagnostic saved at /tmp/dd-br-dec11-6i/passes-685: pseudo 81 cursor in a0; pseudo 82 base in v1; pseudo 83 loaded word in a1. Target uses a1 for base and v1 for word; source allocation priorities were 1.034 vs 1.000, only cursor had a preference. No fixed-register speculation. Next target-backed idea: with two exits, express positive nested tests (if (word & 0x00ff0000) goto next; result=start-1; goto adjusted; etc.) to obtain target bnez polarity, jump-to-adjusted epilogue, and backedge; current two-exit candidate's negated tests still generated beqls. Source and all failed attempts remain under /tmp/dd-br-dec11-6i.",
   "by": "manual-07f307f64cd64f6f",
@@ -16337,5 +16328,14 @@
   "created_at": 1797194535.946787,
   "score_before": 2315,
   "score_after": 2315
+ },
+ {
+  "function": "func_80030C18",
+  "text": "App move-on reached at 8/8 non-improving compiles. Best faithful source is score 613 (96.3%), attempt 184683623888; private evidence in /tmp/dd-br-dec11-5n-evidence/README.md and candidate files. Exact remaining issue is target jump through D_80077740 versus compiler-generated .rdata+0 table. D_80077740 is a 40-byte BSS unit with no ROM bytes; do not use computed goto without proving table contents and rebuilt-label relocation equivalence. Preserve target-bounded whole-record memcpy lengths and nested branch assignments. Do not add dead stores, padding locals, or volatile solely to force target stack frame. Latest type and unsigned-index hypotheses scored 613 with unchanged instruction output; direct typed table indexing regressed to 1603. No exact match.",
+  "by": "manual-5c909ecbf16c4d12",
+  "created_at": 1797005222.083552,
+  "score_before": 18952,
+  "score_after": 613,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4e22329aefdcc310a2a98f07559218a93969b01c14941627e1538299269d167"
  }
 ]
