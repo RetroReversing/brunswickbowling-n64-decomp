@@ -38,7 +38,7 @@ s32 func_80032CE8();
 s32 func_800330A4();
 s32 func_80037264();
 s32 func_8003FD68();
-s32 func_800473DC();
+void func_800473DC(void *, void *); /* matched callee */
 extern f64 D_800778C8;
 extern s32 D_80082040;
 extern char D_80082198[];
@@ -47,10 +47,8 @@ extern char D_8008E9B0[];
 extern s32 D_8008E9E0;
 extern char D_80092484[];
 
-#define sp18 (*(s32 *)(sp + 0x18))
-#define sp28 (*(s32 *)(sp + 0x28))
 s32 func_800338F4(void *arg0) {
-    u8 sp[64];
+    f64 result[3];
     s32 *var_v1;
     s32 var_a1;
     s32 var_a1_2;
@@ -84,8 +82,8 @@ s32 func_800338F4(void *arg0) {
         goto block_10;
     }
 block_10:
-    func_800473DC(D_80092484, &sp18);
-    if (D_800778C8 < sp28) {
+    func_800473DC(D_80092484, result);
+    if (result[2] > D_800778C8) {
         var_v0 = M2C_FIELD(arg0, s16 *, 0x300);
         var_v1 = D_80082198;
     } else {

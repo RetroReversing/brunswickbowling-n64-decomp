@@ -54,7 +54,6 @@ void func_8001D538(s32 arg0) {
     s32 *var_a0_2;
     s32 *var_a1;
     s32 *var_a1_2;
-    s32 *var_a2_2;
     s32 var_a2;
     s32 temp_v0_2;
     s32 var_v1;
@@ -112,11 +111,10 @@ block_14:
             sprintfToBuffer(D_8008D9EC + 0x20, D_800750D4);
             sprintfToBuffer(D_8008D9EC + 0x40, D_80075124);
             if (func_8004176C(D_8008EB34) >= 2) {
-                var_a2_2 = D_8007513C;
+                sprintfToBuffer(__base_D_8008DA4C, D_8007514C, D_8007513C);
             } else {
-                var_a2_2 = D_80075144;
+                sprintfToBuffer(__base_D_8008DA4C, D_8007514C, D_80075144);
             }
-            sprintfToBuffer(__base_D_8008DA4C, D_8007514C, var_a2_2);
             sprintfToBuffer(__base_D_8008DA4C + 0x20, D_80075158);
             sprintfToBuffer(__base_D_8008DA4C + 0x40, D_8007516C);
             var_a2 = 6;

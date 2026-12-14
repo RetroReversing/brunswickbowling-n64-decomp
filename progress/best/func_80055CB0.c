@@ -14,63 +14,58 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 storeWord(s32, s32);                /* extern */
-s32 func_800549E4(s32);                         /* extern */
-s32 func_80054CF0(s32, s32);           /* extern */
+u32 func_800549E4(u32);                         /* extern */
+typedef struct OSMesgQueue_s OSMesgQueue;
+typedef void *OSMesg;
+void func_80054CF0(u32, u8 *, u32);      /* extern */
 s32 copyToRamDma(s32, s32, s32);           /* extern */
-s32 osRecvMesg(s32 *, void **, void **);    /* extern */
-s32 osSendMesg(s32, s32, s32);              /* extern */
-extern s32 D_8006DE20;
-extern s32 D_80083AD0;
-extern s32 D_80084D80;
+s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32); /* extern */
+s32 osSendMesg(OSMesgQueue *, OSMesg, s32); /* extern */
+extern s32 D_800971C0;
+extern OSMesgQueue D_800A38A0;
+extern OSMesgQueue D_800A4B50;
 
 void func_80055CB0(void) {
     void *sp10;
-    s32 temp_v0;
-    s32 *__base_D_80083AD0;
-    s32 *__base_D_80084D80;
-
-    __base_D_80084D80 = &D_80084D80;
-
-    __base_D_80083AD0 = &D_80083AD0;
-
+    u32 temp_v0;
+    s32 *state = &D_800971C0;
 loop_1:
     for (;;) {
-        osRecvMesg(__base_D_80084D80, &sp10, (void **)1);
+        osRecvMesg(&D_800A4B50, &sp10, 1);
         if ((*(s32 *)((s8 *)sp10 + 4)) != 0) {
             if ((*(s32 *)((s8 *)sp10 + 8)) == 1) {
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
-                    __base_D_80084D80 = &D_8006DE20;
-                    (*__base_D_80084D80) = 0;
+                    *state = 0;
                 }
                 copyToRamDma(0xB1FF0000, (*(s32 *)((s8 *)sp10 + 0)), (*(s32 *)((s8 *)sp10 + 4)));
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
-                    (*__base_D_80084D80) = 1;
+                    *state = 1;
                 }
             }
         }
-        osRecvMesg(__base_D_80083AD0, NULL, NULL);
+        osRecvMesg(&D_800A38A0, NULL, 0);
         storeWord(0xB1FFFFE4, (*(s32 *)((s8 *)sp10 + 0x10)));
         storeWord(0xB1FFFFE8, (*(s32 *)((s8 *)sp10 + 0x14)));
         storeWord(0xB1FFFFEC, (*(s32 *)((s8 *)sp10 + 0x18)));
         storeWord(0xB1FFFFD8, 0x01010101);
         storeWord(0xB1FFFFE0, (s32) (*(u16 *)((s8 *)sp10 + 0xE)));
-        osRecvMesg(__base_D_80083AD0, NULL, (void **)1);
+        osRecvMesg(&D_800A38A0, NULL, 1);
         if (((*(s32 *)((s8 *)sp10 + 4)) != 0) && ((*(s32 *)((s8 *)sp10 + 8)) == 0)) {
             temp_v0 = func_800549E4(0xB1FFFFDC);
             if (temp_v0 != 0) {
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
-                    (*__base_D_80084D80) = 0;
+                    *state = 0;
                 }
-                func_80054CF0(0xB1FF0000, (*(s32 *)((s8 *)sp10 + 0)));
+                func_80054CF0(0xB1FF0000, (u8 *)(*(s32 *)((s8 *)sp10 + 0)), temp_v0);
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
-                    (*__base_D_80084D80) = 1;
+                    *state = 1;
                 }
             }
         }
         if ((*(s32 *)((s8 *)sp10 + 0x1C)) == 0) {
             goto loop_1;
         }
-        osSendMesg((*(s32 *)((s8 *)sp10 + 0x1C)), func_800549E4(0xB1FFFFDC), 1);
+        osSendMesg((OSMesgQueue *)(*(s32 *)((s8 *)sp10 + 0x1C)), (OSMesg)func_800549E4(0xB1FFFFDC), 1);
         continue;
         break;
     }

@@ -114,9 +114,9 @@ void func_8000F784(void) {
         }
         var_a2 *= 2;
     }
-if ((s32) var_a1 < (s32) (&D_8007C4F0 + 0x7D0)) goto __repair_rows;
+if ((s32) var_a1 < (s32) ((u8 *)&D_8007C4F0 + 0x7D0)) goto __repair_rows;
     if (D_8007C458.m94 != 0) {
-        temp_v1 = (D_8007B210 * 2) + &D_8007B214;
+        temp_v1 = (D_8007B210 * 2) + (u8 *)&D_8007B214;
         *temp_v1 |= 0x10;
         temp_v0_2 = (D_80099140 * 0x48) + D_8007C3F4;
         do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m0) = (f64) D_8007C458.m0;

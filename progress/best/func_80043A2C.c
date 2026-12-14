@@ -166,7 +166,8 @@ void func_80043A2C(void *arg0) {
                 }
                 func_80048478(0x40);
                 var_s0_3 = 9;
-                var_s2 = D_80091C8C + 0x72C;
+                var_s2 = (s32 *)D_80091C8C;
+                var_s2 = (s32 *)((u8 *)var_s2 + 0x72C);
                 var_s1_3 = D_8008F2C4 + 0x24;
                 do {
                     if (temp_s5 != 0) {

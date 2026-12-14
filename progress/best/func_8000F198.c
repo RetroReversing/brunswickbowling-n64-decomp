@@ -98,19 +98,14 @@ void func_8000F198(void) {
     u16 *__base_D_80099132;
     u8 **__base_D_8007CCD0;
 
-    __base_D_8007CCD0 = &D_8007CCD0;
-
-    do { __base_D_80099132 = &D_80099132; } while (0);
-
-    __base_D_8007CCD4 = &D_8007CCD4;
-
-    __base_D_80099130 = &D_80099130;
-
-    __base_D_8007C458 = D_8007C458;
-
     var_s4 = 0;
     D_8007CCD8 = 0;
     func_8000F784();
+    __base_D_8007C458 = D_8007C458;
+    __base_D_8007CCD4 = &D_8007CCD4;
+    __base_D_8007CCD0 = &D_8007CCD0;
+    __base_D_80099130 = &D_80099130;
+    do { __base_D_80099132 = &D_80099132; } while (0);
     temp_fs1 = D_80073288;
     while (1) {
         if ((var_s4 == 0) && (D_8007CCDC == 0)) {

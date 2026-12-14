@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern char D_8007F618[];
 
-void func_800318E4(void *arg0, s32 arg1, s32 arg2) {
+void func_800318E4(void *arg0, s32 arg1, u8 *arg2) {
     char *__base_D_8007F618;
     s32 temp_a0_2;
     s32 var_t4;
@@ -22,29 +22,27 @@ void func_800318E4(void *arg0, s32 arg1, s32 arg2) {
     s32 var_v1;
     u16 temp_a0;
     u16 temp_v1;
-    u8 temp_a1;
-    u8 temp_a3_2;
+    s32 temp_a1;
+    s32 temp_a3_2;
     
-    u8 temp_t3;
-    u8 temp_v1_2;
+    s32 temp_t3;
+    s32 temp_v1_2;
     void *temp_a3;
     void *temp_t0;
     void *temp_t1;
     void *var_t0;
 
+    __base_D_8007F618 = D_8007F618;
     if (M2C_FIELD(arg0, s32 *, 0x44) < 6) {
         var_t5 = 0;
         do {
+            var_t5 = 0;
             var_t4 = 1;
             var_t0 = arg2 + 1;
 loop_3:
-            if (var_t4 >= arg1) {
-            var_t5 = 0;
-        }
-            else {
+            if (var_t4 < arg1) {
                 temp_t3 = M2C_FIELD(var_t0, u8 *, 0);
                 temp_a1 = M2C_FIELD(var_t0, u8 *, -1);
-                __base_D_8007F618 = D_8007F618;
                 temp_a3 = (temp_a1 * 0x5C) + __base_D_8007F618;
                 temp_t1 = (temp_t3 * 0x5C) + __base_D_8007F618;
                 temp_a0 = M2C_FIELD(temp_t1, u16 *, 0x38);

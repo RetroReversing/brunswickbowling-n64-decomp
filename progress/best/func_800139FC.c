@@ -42,8 +42,9 @@ void func_800139FC(void *arg0) {
     }
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x40);
     if (temp_v1 != -1) {
+        { s32 *pg_; do { pg_ = &D_8008D8E8; } while (0);
         temp_v0_2 = D_8008D8E8;
-        D_8008D8E8 = temp_v1;
+        *pg_ = temp_v1; }
         M2C_FIELD(arg0, s32 *, 0x44) = temp_v0_2;
         func_8003732C(D_8008BD10, temp_v1, &D_8008D8E8);
         func_8003732C(D_8008BE90, M2C_FIELD(arg0, s32 *, 0x40));

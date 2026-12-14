@@ -8,6 +8,7 @@ typedef struct
 } View_D_8007F618;
 void func_80030688(void *arg0, s32 *arg1, s32 arg2)
 {
+  s32 arg2_late;
   u8 *__base_D_8007F618;
   s32 __index_D_8007F618;
   s32 var_a1;
@@ -16,8 +17,9 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
   s32 temp_a3;
   u8 temp_v1;
   u8 temp_v1_2;
+  arg2_late = arg2;
   __base_D_8007F618 = 0;
-  var_a1 = 0;
+  /*__repair_loop_weight*/do {do {do { var_a1 = 0; } while (0);} while (0);} while (0);
   do
   {
     var_a3 = 0;
@@ -77,7 +79,7 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
       temp_v1_2 = *(var_a3_2 + D_80081A08); } while (0);
       if (((((View_D_8007F618 *) D_8007F618)->m28[temp_v1_2][0]) == 0) && (var_a3_2 != __index_D_8007F618))
       {
-        *((u8 *) (arg2 + var_a1)) = temp_v1_2;
+        *((u8 *) (arg2_late + var_a1)) = temp_v1_2;
         var_a1 += 1;
       }
       var_a3_2 += 1;

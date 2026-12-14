@@ -24,10 +24,10 @@ extern f32 D_80079134;
 extern M2C_UNK D_8007D700;
 extern M2C_UNK D_8008BA90;
 extern u32 D_8008E9E0;
-extern M2C_UNK D_8008EAB4;
-extern M2C_UNK D_8009C220;
-extern M2C_UNK D_8009C240;
-extern M2C_UNK D_8009C430;
+extern s32 D_8008EAB4[];
+extern u8 D_8009C220[];
+extern u16 D_8009C240[];
+extern s32 D_8009C430[];
 extern u16 D_8009C528;
 extern s32 D_8009DB84;
 
@@ -64,8 +64,8 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
     s32 var_t3;
     s32 var_t5;
     s32 var_v1;
-    s8 temp_s1;
-    s8 temp_s2;
+    s32 temp_s1;
+    s32 temp_s2;
     u16 *var_t1;
     u16 temp_a0_2;
     u32 *var_a1;
@@ -96,24 +96,24 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
         }
         D_8008E9E0 += var_a0;
     }
-    var_t7 = &D_8009C430;
+    var_t7 = D_8009C430;
     var_t1 = &D_8009C528;
     var_t0 = 1;
-    var_t2 = &D_8009C240;
-    var_t6 = &D_8008EAB4;
+    var_t2 = (s32 *) D_8009C240;
+    var_t6 = D_8008EAB4;
     var_t4 = &D_8007D700;
     sp10 = D_8008E9E0 - M2C_FIELD(arg0, u32 *, 0x28);
     M2C_FIELD(arg0, u32 *, 0x2C) = (u32) D_8008E9E0;
 loop_10:
     var_s5 = 0;
-    if (*((*var_t1 * 4) + var_t7) == var_t0) {
+    if (var_t7[*var_t1] == var_t0) {
         var_t3 = (var_t5 & 0xFFFF) * 2;
 loop_12:
         temp_a0 = var_s5 & 0xFFFF;
         if (temp_a0 < 4U) {
             temp_a1 = temp_a0 * 0x7C;
             temp_s2 = var_t0 << temp_a0;
-            temp_v1 = *(s32 *)(var_t3 + temp_a1 + var_t2) ^ *((*var_t1 * 2) + temp_a1 + var_t2);
+            temp_v1 = *(u16 *)((u8 *)var_t2 + var_t3 + temp_a1) ^ *(u16 *)((u8 *)var_t2 + (*var_t1 * 2) + temp_a1);
             if (temp_v1 != 0) {
                 var_s0 = 0;
                 temp_s1 = temp_s2;
@@ -125,8 +125,8 @@ loop_15:
                     temp_v1_3 = temp_v1_2 * 4;
                     if (temp_v1 & temp_a1_2) {
                         temp_a3 = *(s32 *)(temp_v1_3 + M2C_FIELD(arg0, s32 *, 0));
-                        temp_a2 = *(s32 *)(temp_v1_3 + var_t6);
-                        if (*((*var_t1 * 2) + temp_a1 + var_t2) & temp_a1_2) {
+                        temp_a2 = *(s32 *)((u8 *)var_t6 + temp_v1_3);
+                        if (*(u16 *)((u8 *)var_t2 + (*var_t1 * 2) + temp_a1) & temp_a1_2) {
                             if (M2C_FIELD(var_t4, s32 *, 4) == 0) {
                                 var_v1 = 1;
                                 M2C_FIELD(var_t4, u32 *, 0xC) = (u32) D_8008E9E0;
@@ -138,11 +138,11 @@ loop_15:
                                 var_s0 += 1;
                             } else {
                                 if (temp_a3 != 0) {
-                                    temp_v1_4 = temp_a3 - 0x200 + &D_8009C220;
+                                    temp_v1_4 = D_8009C220 + temp_a3 - 0x200;
                                     *temp_v1_4 |= temp_s1;
                                 }
                                 if (temp_a2 != 0) {
-                                    temp_v1_5 = temp_a2 - 0x200 + &D_8009C220;
+                                    temp_v1_5 = D_8009C220 + temp_a2 - 0x200;
                                     *temp_v1_5 |= temp_s1;
                                 }
                                 if (var_t8 == NULL) {
@@ -166,11 +166,11 @@ loop_15:
                             }
                         } else {
                             if (temp_a3 != 0) {
-                                temp_v1_6 = temp_a3 - 0x200 + &D_8009C220;
+                                temp_v1_6 = D_8009C220 + temp_a3 - 0x200;
                                 *temp_v1_6 &= temp_s3;
                             }
                             if (temp_a2 != 0) {
-                                temp_v1_7 = temp_a2 - 0x200 + &D_8009C220;
+                                temp_v1_7 = D_8009C220 + temp_a2 - 0x200;
                                 *temp_v1_7 &= temp_s3;
                             }
                             goto block_39;
@@ -189,7 +189,7 @@ block_39:
         temp_a1_3 = var_t5 & 0xFFFF;
         var_a1 = temp_a1_3 + 1;
         temp_a0_2 = *var_t1;
-        *(s32 *)((temp_a0_2 * 4) + var_t7) = 0;
+        var_t7[temp_a0_2] = 0;
         var_t5 = (s32) (temp_a1_3 + 1) % 62;
         *var_t1 = (temp_a0_2 + 1) % 62;
         goto loop_10;

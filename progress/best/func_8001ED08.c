@@ -34,8 +34,7 @@ void func_8001ED08(void *arg0) {
     if (arg0 == D_800837A0)
     {
       s32 temp_s0;
-        __repair_rows: { var_s1 = (*(s16 *)((s8 *)arg0 + 0x4C)); }
-if (0) goto __repair_rows;
+        do { var_s1 = (*(s16 *)((s8 *)arg0 + 0x4C)); } while (0);
 for (;;)
 {
         temp_v0 = (*(void **)((s8 *)arg0 + 0x10));
@@ -44,8 +43,8 @@ for (;;)
         {
             temp_t0 = func_800205E0(D_80083BA8, var_s1);
             do { var_t2 = 0; } while (0);
+            var_a3 = 0;
             var_a2 = D_8007DA48;
-            /*__repair_loop_weight*/do {do {do { var_a3 = 0; } while (0);} while (0);} while (0);
 for (;;)
 {
             var_a1 = 0;
@@ -53,7 +52,7 @@ for (;;)
             {
                 if ((*(u8 *)((s8 *)var_a2 + 8)) == (*(u8 *)((s8 *)temp_t0 + 0)))
                 {
-                    do { do { { void *__fence_temp_t0; do { __fence_temp_t0 = temp_t0; } while (0); var_a1_2 = (void *) (*(u8 *)((s8 *)(var_a2 + 8) + 1)); var_a1 = (u32) var_a1_2 == (*(u8 *)((s8 *)__fence_temp_t0 + 1)); } } while (0); } while (0);
+                    { void *__fence_temp_t0; do { __fence_temp_t0 = temp_t0; } while (0); var_a1 = (*(u8 *)((s8 *)(var_a2 + 8) + 1)) == (*(u8 *)((s8 *)__fence_temp_t0 + 1)); }
                 }
                 if (var_a1 != 0)
                 {

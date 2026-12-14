@@ -18,7 +18,7 @@ extern int D_8008D94C;
 extern int D_8008D91C;
 s32 func_80022250();
 s32 func_80023B50();
-s32 func_80023DC0();
+s32 func_80023DC0(void *);
 s32 func_80029B08();
 s32 *func_80041730();
 s32 sprintfToBuffer();
@@ -45,8 +45,9 @@ extern char D_8008E9E4[];
 extern char D_8008EB34[];
 
 void func_8003C628(void *arg0) {
-    s32 *var_a0;
-    s32 *var_v1;
+    u32 var_a0;
+    u32 var_v1;
+    char *table_text_base;
     s32 var_a2;
     s32 temp_a3;
     s32 temp_v0;
@@ -55,15 +56,16 @@ void func_8003C628(void *arg0) {
     s32 var_a1;
     s32 var_v1_2;
 
-    temp_a3 = func_80023DC0();
+    temp_a3 = func_80023DC0(arg0);
     var_a1 = 0;
-    var_v1 = D_8008D8EC;
-    var_a0 = D_8008D9EC;
+    var_v1 = (u32)D_8008D8EC;
+    var_a0 = (u32)D_8008D9EC;
+    table_text_base = D_8008CEB0;
     do {
-        M2C_FIELD(var_v1, s32 **, 0xC) = var_a0;
-        M2C_FIELD(var_v1, s32 *, 0) = 5;
-        M2C_FIELD(var_v1, s32 *, 4) = 1;
-        M2C_FIELD(var_v1, s32 **, 8) = D_8008CEB0;
+        *(char **)(var_v1 + 0xC) = (char *)var_a0;
+        *(s32 *)(var_v1 + 0x0) = 5;
+        *(s32 *)(var_v1 + 0x4) = 1;
+        *(char **)(var_v1 + 0x8) = table_text_base;
         var_v1 += 0x10;
         var_a1 += 1;
         var_a0 += 0x20;

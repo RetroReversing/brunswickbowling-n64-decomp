@@ -25,10 +25,10 @@ void func_80021378(s32 arg0) {
     temp_v0 = arg0 + 0x960;
     if ((var_v1 | var_a1) & 3) {
         do {
-            M2C_FIELD(var_a1, M2C_UNK *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 0));
-            M2C_FIELD(var_a1, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 4));
-            M2C_FIELD(var_a1, M2C_UNK *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 8));
-            M2C_FIELD(var_a1, M2C_UNK *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 0xC));
+            __builtin_memcpy((char *) ((char *) (var_a1) + 0), (char *) ((char *) (var_v1) + 0), 4);
+            __builtin_memcpy((char *) ((char *) (var_a1) + 4), (char *) ((char *) (var_v1) + 4), 4);
+            __builtin_memcpy((char *) ((char *) (var_a1) + 8), (char *) ((char *) (var_v1) + 8), 4);
+            __builtin_memcpy((char *) ((char *) (var_a1) + 0xC), (char *) ((char *) (var_v1) + 0xC), 4);
             var_v1 += 0x10;
             var_a1 += 0x10;
         } while (var_v1 != temp_v0);
@@ -42,9 +42,9 @@ void func_80021378(s32 arg0) {
             var_a1 += 0x10;
         } while (var_v1 != temp_v0);
     }
-    M2C_FIELD(var_a1, M2C_UNK *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 0));
-    M2C_FIELD(var_a1, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 4));
-    M2C_FIELD(var_a1, M2C_UNK *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_v1, M2C_UNK *, 8));
+    __builtin_memcpy((char *) ((char *) (var_a1) + 0), (char *) ((char *) (var_v1) + 0), 4);
+    __builtin_memcpy((char *) ((char *) (var_a1) + 4), (char *) ((char *) (var_v1) + 4), 4);
+    __builtin_memcpy((char *) ((char *) (var_a1) + 8), (char *) ((char *) (var_v1) + 8), 4);
     var_v0 = arg0 + 0x149C;
     var_a0 = arg0 + 0x12BC;
     temp_v1 = var_v0;

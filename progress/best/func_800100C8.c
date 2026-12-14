@@ -53,11 +53,13 @@ void func_800100C8(f64 arg0, f64 arg1) {
     f64 temp_fv0_2;
     f64 var_ft0;
 
+    do {
     temp_fa0 = D_8007C458.m18 + D_8007C458.m30;
     sp18 = 0;
     sp1C = 0;
     sp10 = temp_fa0;
     sp20 = D_8007C458.m28 + D_8007C458.m40;
+    } while (0);
     temp_fs0 = func_80057DC0(temp_fa0);
     temp_fv0 = func_80057DC0(sp20);
     if (temp_fv0 < temp_fs0) {

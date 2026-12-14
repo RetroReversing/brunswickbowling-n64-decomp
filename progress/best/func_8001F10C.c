@@ -87,10 +87,7 @@ s32 __repair_phase_var_s1;
 loop_6:
     if (var_s1 < 0xF) {
         temp_v0 = func_800205E0(&D_80083BA8, var_s1);
-        var_a0_2 = 0;
-        if ((*(u8 *)((s8 *)temp_v0 + 0)) == 0) {
-            var_a0_2 = (*(u8 *)((s8 *)temp_v0 + 1)) == 0;
-        }
+        if ((*(u8 *)((s8 *)temp_v0 + 0)) != 0) { var_a0_2 = 0; } else { var_a0_2 = (*(u8 *)((s8 *)temp_v0 + 1)) == 0; }
         if (var_a0_2 != 0) {
             var_s1 += 1;
         } else {

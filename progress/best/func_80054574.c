@@ -24,22 +24,16 @@ s32 func_80054574(s32 arg0, u32 arg1, s32 arg2) {
     s32 temp_v0_2;
     s32 temp_v1;
 
-    if (arg0 != 0) {
-        if (arg2 == 0) {
-            do { arg1_flag = arg1 <= 0x15DBFU; } while (0);
-            if (arg1_flag) {
-            /* Duplicate return node #5. Try simplifying control flow for better match */
-            __shared_return_1:
-    return 0;
+    if (arg0 == 0) {
+        return 1;
+    }
+    if (arg2 == 0) {
+        if (arg1 <= 0x15DBFU) {
+            return 1;
         }
-            else {
-                goto block_7;
-            }}
-        if (arg1 <= 0xDDBFU) {
-            /* Duplicate return node #5. Try simplifying control flow for better match */
-            goto __shared_return_1;
-        }
-block_7:
+    } else if (arg1 <= 0xDDBFU) {
+        return 1;
+    }
         D_800A3868 = ((arg0 + 7) & ~7);
         if (arg2 != 0) {
             D_800A3870 = ((((arg0 + 7) & ~7) + 0x8007) & ~7);
@@ -51,6 +45,4 @@ block_7:
             D_800A3874 = ((((((arg0 + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
         }
         return 0;
-    }
-    goto __shared_return_1;
 }

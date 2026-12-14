@@ -167,7 +167,7 @@ block_13:
 block_14:
         var_a1 = &D_8009CBE8;
     }
-    var_v0_2 = ((((Rec_func_8004D638_var_s0 *) var_s0)->m8) * 0x50) + &D_80097E80;
+    var_v0_2 = (void *)(((((Rec_func_8004D638_var_s0 *) var_s0)->m8) * 0x50)); var_v0_2 = (void *)((char *)var_v0_2 + (s32)(&D_80097E80));
     temp_v1 = var_v0_2 + 0x50;
     do {
         (((Rec_func_8004D638_var_a1 *) var_a1)->m0) = (s32) (((Rec_func_8004D638_var_v0_2 *) var_v0_2)->m0);

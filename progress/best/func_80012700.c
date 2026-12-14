@@ -28,6 +28,7 @@ extern char D_8007F608[];
 extern s8 D_8007F647;
 
 s16 func_80012700(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 arg5_late;
     s16 *temp_s2;
     s16 *temp_s3;
     s16 *temp_s5;
@@ -52,6 +53,7 @@ s16 func_80012700(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     void *temp_v0_5;
     void *temp_v1_6;
 
+    arg5_late = arg5;
     var_a0 = (M2C_FIELD(arg1, u8 *, 0) << 8) + M2C_FIELD(arg1, u8 *, 1) + arg4 + (arg2 * 0x11) + (arg3 * 0x9D) + (arg5 * 0x8FF);
     if (D_80082760 != 0) {
         var_a0 = var_a0 + (D_80082764 * 0x460B) + (D_8007F647 * 0xF0241);
@@ -60,7 +62,7 @@ s16 func_80012700(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     temp_v1_2 = M2C_FIELD(arg0, void ***, 0x44);
     temp_v0_2 = *temp_v1_2;
     M2C_FIELD(temp_v0_2, s32 (**)(void *), 0xC)(temp_v1_2 + M2C_FIELD(temp_v0_2, s16 *, 8));
-    if (arg5 != 0) {
+    if (arg5_late != 0) {
         temp_v1_3 = M2C_FIELD(arg0, void ***, 0x44);
         temp_v0_3 = *temp_v1_3;
         M2C_FIELD(temp_v0_3, s32 (**)(void *), 0x34)(temp_v1_3 + M2C_FIELD(temp_v0_3, s16 *, 0x30));

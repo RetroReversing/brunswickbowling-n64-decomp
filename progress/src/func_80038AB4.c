@@ -35,7 +35,7 @@ s16 func_80038AB4(s32 arg0, void *arg1) {
         return 0;
     }
     (*(void **)((s8 *)arg1 + 0x3C)) = (void *) *temp_v0;
-    func_8005ACC0(&D_8009C0B0, arg1, 0x1F);
+    func_8005ACC0(&D_8009C0B0, (void *)arg0, 0x1F);
     var_v0 = -1;
     if ((*(s32 *)((s8 *)(*(void **)((s8 *)arg1 + 0x3C)) + 0)) != 0x43324144) {
         return var_v0;
@@ -44,3 +44,4 @@ s16 func_80038AB4(s32 arg0, void *arg1) {
     var_v0 = (*(s16 *)((s8 *)(*(void **)((s8 *)arg1 + 0x3C)) + 8));
     return var_v0;
 }
+

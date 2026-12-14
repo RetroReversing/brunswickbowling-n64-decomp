@@ -36,15 +36,8 @@ extern char D_8008AAA0[];
 extern char D_8008CB50[];
 extern char D_800926E8[];
 
+typedef struct { s32 *sp10; u32 pad10; s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; s32 *sp38; u32 pad38; s32 *sp40; u32 pad40; void *sp48; u32 pad48; } stack_locals;
 void func_800190B4(void *arg0) {
-    s32 *sp10;
-    s32 *sp18;
-    s32 *sp20;
-    s32 *sp28;
-    s32 *sp30;
-    s32 *sp38;
-    s32 *sp40;
-    void *sp48;
     u8 sp50;
     u8 sp51;
     s32 *temp_a0;
@@ -55,6 +48,7 @@ void func_800190B4(void *arg0) {
     u8 var_a0;
     u8 var_s2;
     void **temp_v1;
+    stack_locals frame;
 
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
     D_80082EC0 = 2;
@@ -66,26 +60,26 @@ void func_800190B4(void *arg0) {
         var_v0 = M2C_FIELD(arg0, s32 **, 8);
         temp_a0 = arg0 + 8;
 loop_2:
-        sp10 = var_v0;
-        sp18 = temp_a0;
-        if (sp10 != temp_a0) {
+        frame.sp10 = var_v0;
+        frame.sp18 = temp_a0;
+        if (frame.sp10 != temp_a0) {
             var_v0_2 = 1;
-            if (sp10 != D_80083950) {
-                var_v0 = *sp10;
-                sp18 = sp10;
+            if (frame.sp10 != D_80083950) {
+                var_v0 = *frame.sp10;
+                frame.sp18 = frame.sp10;
                 goto loop_2;
             }
         } else {
             var_v0_2 = 0;
         }
         if (var_v0_2 == 0) {
-            sp28 = D_80083950;
-            sp48 = arg0 + 8;
-            sp40 = D_80083950;
-            sp38 = D_80083950;
-            func_8001C210(D_80083950, &sp48);
-            sp30 = sp38;
-            sp20 = sp28;
+            frame.sp28 = D_80083950;
+            frame.sp48 = arg0 + 8;
+            frame.sp40 = D_80083950;
+            frame.sp38 = D_80083950;
+            func_8001C210(D_80083950, &frame.sp48);
+            frame.sp30 = frame.sp38;
+            frame.sp20 = frame.sp28;
         }
         M2C_FIELD(arg0, s32 *, 0x18) = 0;
         M2C_FIELD(arg0, s32 *, 0x14) = 0;

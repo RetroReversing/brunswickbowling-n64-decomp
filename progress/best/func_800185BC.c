@@ -241,8 +241,11 @@ block_70:
                 M2C_FIELD(arg0, f64 *, 0x60) = (f64) M2C_FIELD(arg0, f64 *, 0x58);
             }
         }
-        D_80092784 = 1;
-        D_80092764 = (f32) (M2C_FIELD(arg0, f64 *, 0x58) * D_800744C8);
+        {
+          __typeof__(((f32) (M2C_FIELD(arg0, f64 *, 0x58) * D_800744C8)) + 0) callArg = (f32) (M2C_FIELD(arg0, f64 *, 0x58) * D_800744C8);
+          D_80092784 = 1;
+          D_80092764 = callArg;
+        }
         M2C_FIELD(D_800827A4, u16 *, 0x26) = (u16) (s32) ((M2C_FIELD(arg0, f64 *, 0x60) * D_800744C8 * D_800744D0) + D_800744D8);
         M2C_FIELD(arg0, s32 *, 0x3C) = 1;
         if (M2C_FIELD(arg0, s16 *, 0x56) >= 0x1C) {

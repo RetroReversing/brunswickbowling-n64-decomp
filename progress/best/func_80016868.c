@@ -53,12 +53,8 @@ extern char D_8008BA90[];
 extern s32 D_8008E9CC;
 extern char D_8008ED80[];
 
+typedef struct { s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
 void func_80016868(void *arg0) {
-    s32 *sp18;
-    s32 *sp20;
-    s32 *sp28;
-    s32 *sp30;
-    void *sp38;
     s32 *var_a1;
     s32 temp_s3;
     s32 temp_v1_4;
@@ -79,6 +75,7 @@ void func_80016868(void *arg0) {
     void *temp_v0_4;
     void *temp_v0_5;
     void *temp_v0_6;
+    stack_locals frame;
 
     var_s2 = 0;
     if (M2C_FIELD(arg0, s32 *, 0x14) == D_80082F00) {
@@ -154,12 +151,12 @@ void func_80016868(void *arg0) {
     D_8008E9CC = 0;
     if (var_s2 != 0) {
         func_80031350(D_8008B3A4, D_8008B0D0);
-        sp18 = D_8008B3A4;
-        sp30 = D_8008B3A4;
-        sp28 = D_8008B3A4;
-        sp38 = D_8008BA90 + 8;
-        func_8001C210(D_8008B3A4, &sp38);
-        sp20 = sp28;
+        frame.sp18 = D_8008B3A4;
+        frame.sp30 = D_8008B3A4;
+        frame.sp28 = D_8008B3A4;
+        frame.sp38 = D_8008BA90 + 8;
+        func_8001C210(D_8008B3A4, &frame.sp38);
+        frame.sp20 = frame.sp28;
         M2C_FIELD(M2C_FIELD(D_800827A4, s32 **, 0), void ***, 4) = (void **) M2C_FIELD(D_800827A4, void ***, 4);
         *M2C_FIELD(D_800827A4, void ***, 4) = M2C_FIELD(D_800827A4, s32 **, 0);
         return;

@@ -233,14 +233,14 @@ loop_32:
         var_a3 = *sp4C - 1;
         if (var_a3 != -1) {
             temp_v0_3 = var_s7 * 4;
-            var_t1 = temp_v0_3 + &D_800A2974;
+            var_t1 = (s8 *)&D_800A2974 + temp_v0_3;
             var_fp = temp_v0_3;
             sp18 = sp50;
 loop_34:
             temp_v0_4 = var_s7 * 4;
             if ((var_s2 + *(s32 *)var_t1) < (s32) var_t2) {
                 var_t0 = temp_v0_4 - 4;
-                var_s4 = temp_v0_4 + &D_800A2974;
+                var_s4 = (s8 *)&D_800A2974 + temp_v0_4;
 loop_36:
                 temp_t0 = var_t0 + 4;
                 temp_v0_5 = *(u32 *)var_s4;
@@ -300,13 +300,13 @@ block_42:
                 arg5 = temp_v0_6 + 4;
                 M2C_FIELD(temp_v0_6, s32 *, 4) = 0;
                 var_a2 = temp_v0_7;
-                *(s32 *)(var_fp + &D_800A29C0) = var_a2;
+                *(s32 *)((s8 *)&D_800A29C0 + var_fp) = var_a2;
                 if (var_s7 != 0) {
                     *(s32 *)(var_fp + D_800A2E80) = var_s3_6;
                     sp10 = var_s0_3 + 0x10;
                     sp14 = var_a2;
                     sp11 = M2C_FIELD(var_s4, u8 *, -1);
-                    temp_v0_8 = (((u32) (var_s3_6 & ((var_t4 << var_s2) - 1)) >> (var_s2 - M2C_FIELD(var_s4, s32 *, -4))) * 8) + *(s32 *)(var_t0 + &D_800A29C0);
+                    temp_v0_8 = (((u32) (var_s3_6 & ((var_t4 << var_s2) - 1)) >> (var_s2 - M2C_FIELD(var_s4, s32 *, -4))) * 8) + *(s32 *)((s8 *)&D_800A29C0 + var_t0);
                     M2C_FIELD(temp_v0_8, s32 *, 0) = (s32) sp10;
                     M2C_FIELD(temp_v0_8, u32 *, 4) = sp14;
                 }
@@ -360,7 +360,7 @@ block_53:
             if ((var_s3_6 & ((var_t4 << var_s2) - 1)) != *(s32 *)(var_fp + D_800A2E80)) {
                 temp_v0_11 = var_s7 * 4;
                 var_a1_3 = temp_v0_11 + D_800A2E80;
-                var_a0_4 = temp_v0_11 + &D_800A2974;
+                var_a0_4 = (s8 *)&D_800A2974 + temp_v0_11;
                 do {
                     var_a1_3 -= 4;
                     var_a0_4 -= 4;
@@ -393,3 +393,4 @@ block_71:
     }
     return var_v1;
 }
+

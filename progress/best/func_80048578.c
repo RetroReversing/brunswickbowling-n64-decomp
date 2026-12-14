@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80079B64;
+extern f32 D_80079B64[];
 extern u8 D_80095B24;
 extern u8 D_8009C774;
 extern s32 D_8009C778;
@@ -32,11 +32,12 @@ void func_80048578(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5,
     void *var_a1;
     void *var_v1;
     s32 temp;
+    s32 index;
 
     var_a1 = arg1;
-    do { do { temp = (s32) D_8009C788; } while (0); } while (0);
+    do { do { temp = index = D_8009C788; } while (0); } while (0);
     if (temp < 0x6E) {
-        do { do { do { temp = D_8009C788 * 0x6C; } while (0); } while (0); } while (0);
+        do { do { do { temp = index * 0x6C; } while (0); } while (0); } while (0);
         temp_a0 = (u32) (temp + D_8009C778);
         M2C_FIELD(((void *) temp_a0), s16 *, 0x50) = (s16) D_80095B24;
         if (D_8009C774 != 0) {
@@ -63,10 +64,10 @@ void func_80048578(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5,
             var_v1 += 0x10; } while (0);
         }
 if (var_a1 != temp_a0) goto __repair_rows;
-        temp_v0 = (D_8009C788 * 0x6C) + D_8009C778;
-        temp_ft1 = D_80079B64 * M2C_FIELD(temp_v0, f32 *, 0x30);
-        temp_ft0 = M2C_FIELD(temp_v0, f32 *, 0x34) * D_80079B64;
-        temp_fv1 = M2C_FIELD(temp_v0, f32 *, 0x38) * D_80079B64;
+        temp_v0 = (index * 0x6C) + D_8009C778;
+        temp_ft1 = M2C_FIELD(temp_v0, f32 *, 0x30) * D_80079B64[0];
+        temp_ft0 = M2C_FIELD(temp_v0, f32 *, 0x34) * D_80079B64[0];
+        temp_fv1 = M2C_FIELD(temp_v0, f32 *, 0x38) * D_80079B64[0];
         D_8009C788 += 1;
         M2C_FIELD(temp_v0, f32 *, 0x30) = temp_ft1;
         M2C_FIELD(temp_v0, f32 *, 0x34) = temp_ft0;

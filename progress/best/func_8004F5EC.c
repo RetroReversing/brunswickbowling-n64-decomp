@@ -1,23 +1,5 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void func_8004D53C(void *); /* matched callee */
-M2C_UNK func_8004F380(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
+void func_8004D53C(void *);
+s32 func_8004F380(void *, s32, s32, s32);
 extern f64 D_80079C28;
 extern f64 D_80079C30;
 extern f64 D_80079C38;
@@ -27,45 +9,41 @@ extern u16 D_8009CBE4;
 extern void *D_8009CFD0;
 extern s32 D_8009CFD4;
 extern f32 D_8009CFD8;
-extern f32 D_8009CFDC[];
+extern f32 D_8009CFDC;
 extern s32 D_8009DB84;
 
-void func_8004F5EC(void) {
-    M2C_UNK sp10;
-    M2C_UNK sp14;
-    s16 sp18;
-    s16 sp1A;
-    s16 sp1C;
-    s16 sp1E;
-    M2C_UNK temp_a2;
-    M2C_UNK temp_a3;
-    f32 temp_fv0;
-    f32 var_ft0;
-    f64 var_fv1;
+typedef struct { s32 word; } __attribute__((packed)) UW;
+typedef struct { s16 a; s16 b; s16 c; s16 d; } Quad;
 
-    sp18 = 0;
-    sp1A = 0;
-    var_fv1 = (f64) D_8009DB84;
-    sp1C = D_8009CBD0 - 1;
-    sp1E = D_8009CBE4 - 1;
-    temp_a2 = M2C_UNALIGNED32(sp18);
-    temp_a3 = M2C_UNALIGNED32(sp1C);
-    sp10 = temp_a2;
-    sp14 = temp_a3;
-    if (D_8009DB84 < 0) {
-        var_fv1 += D_80079C28;
+void func_8004F5EC(void) {
+    Quad dst;
+    Quad src;
+    f64 dv;
+    f32 cur;
+    f32 ft;
+    s32 iv;
+
+    cur = D_8009CFD8;
+    src.a = 0;
+    src.b = 0;
+    iv = D_8009DB84;
+    dv = (f64) iv;
+    src.c = D_8009CBD0 - 1;
+    src.d = D_8009CBE4 - 1;
+    dst = src;
+    if (iv < 0) {
+        dv += D_80079C28;
     }
-    temp_fv0 = (f32) ((f64) D_8009CFD8 + (var_fv1 * D_80079C30));
-    D_8009CFD8 = temp_fv0;
-    if (D_8009CFDC[0] < temp_fv0) {
-        D_8009CFD8 = D_8009CFDC[0];
+    D_8009CFD8 = (f32) ((f64) cur + (dv * D_80079C30));
+    if (D_8009CFDC < D_8009CFD8) {
+        D_8009CFD8 = D_8009CFDC;
     }
-    var_ft0 = (f32) ((f64) (D_8009CFD8 / D_8009CFDC[0]) * D_80079C38);
-    if (D_80079C38 < (f64) var_ft0) {
-        var_ft0 = D_80079C40;
+    ft = (f32) ((f64) (D_8009CFD8 / D_8009CFDC) * D_80079C38);
+    if (D_80079C38 < (f64) ft) {
+        ft = D_80079C40;
     }
-    func_8004F380(&sp10, D_8009CFD4 | ((s32) var_ft0 << 0x18), temp_a2, temp_a3);
-    if (D_8009CFD8 == D_8009CFDC[0]) {
+    func_8004F380(&dst, D_8009CFD4 | ((s32) ft << 0x18), ((UW *)&dst)->word, ((UW *)&dst.c)->word);
+    if (D_8009CFD8 == D_8009CFDC) {
         func_8004D53C(D_8009CFD0);
         D_8009CFD0 = NULL;
     }

@@ -26,7 +26,6 @@ extern char D_8008BA90[];
 typedef struct { s32 w[4]; } __repair_words4;
 typedef struct { unsigned char head[0x4]; int field; } __repair_view4_s32;
 void func_80011150(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *__base_D_8007DA48;
     s32 *var_v0_2;
     char *var_v0;
     char *var_v1;
@@ -41,13 +40,12 @@ void func_80011150(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (D_8007DA40 > 0) {
         M2C_FIELD(arg0, s32 *, 0x10) = (s32) D_8007DA40;
         do { var_v1 = arg0 + 0x18; } while (0);
-        __base_D_8007DA48 = &D_8007DA48;
-        var_v0 = __base_D_8007DA48;
+        var_v0 = &D_8007DA48;
         do {
             M2C_FIELD(var_v1, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) var_v0 + 0x0);
             /*__repair_loop_weight*/do { var_v0 += 0x10; } while (0);
             do { do { do { do { var_v1 += 0x10; } while (0); } while (0); } while (0); } while (0);
-        } while (var_v0 != ((char *)__base_D_8007DA48 + 0x1C0));
+        } while (var_v0 != ((char *)&D_8007DA48 + 0x1C0));
         *(s32 *)var_v1 = *(s32 *)var_v0;
         do { do { var_v1_2 = arg0 + 0x1DC; } while (0); } while (0);
         var_v0_2 = D_8007F618;
@@ -66,8 +64,8 @@ void func_80011150(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else {
         M2C_FIELD(arg0, s32 *, 0x10) = -1;
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (((__repair_view4_s32 *)__base_D_8007DA48)->field);
-    (((__repair_view4_s32 *)__base_D_8007DA48)->field) = func_8002AB14(0xF, var_a1, var_a2, var_a3);
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (((__repair_view4_s32 *)&D_8007DA48)->field);
+    (((__repair_view4_s32 *)&D_8007DA48)->field) = func_8002AB14(0xF, var_a1, var_a2, var_a3);
     M2C_FIELD(arg0, s32 *, 4) = 1;
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;

@@ -22,7 +22,7 @@ void func_8001C210(void *, void **); /* matched callee */
 u32 func_8002AB14(s32); /* matched callee */
 M2C_UNK func_8002EA58(M2C_UNK *, s32 *);            /* extern */
 M2C_UNK func_8003051C(void *, s32, s32, M2C_UNK);   /* extern */
-s32 func_80031640(void *, s32, M2C_UNK *);          /* extern */
+s32 func_80031640(void *, s32); /* matched callee */
 extern s32 D_8007DA40;
 extern s32 D_8007DA44;
 extern M2C_UNK D_8007E4E4;
@@ -47,9 +47,7 @@ void func_80030EF8(void *arg0) {
     s32 temp_a2;
     s32 temp_s0;
     s32 temp_v0;
-    s32 temp_v0_2;
     s32 var_a0;
-    s32 var_a0_2;
     s32 var_a2;
     s32 var_a3;
     s32 var_s0_3;
@@ -60,7 +58,7 @@ void func_80030EF8(void *arg0) {
     s32 var_s2;
     s32 var_t0;
     s32 var_v1;
-    u8 *temp_s2;
+    u32 temp_s2;
     u8 temp_a1;
     u8 temp_v1;
     u8 var_a1_2;
@@ -93,7 +91,7 @@ loop_11:
                         if (var_a3 < D_8007DA44) {
                             temp_v1 = M2C_FIELD(var_a1, u8 *, 0x19);
                             var_a1 += 23;
-                            if (temp_v1 != (M2C_FIELD(((temp_a2 * 0x18) + &D_8007E4E4), u8 *, 4) - 1)) {
+                            if (temp_v1 != (*(u8 *)((u32)&D_8007E4E4 + (u32)temp_a2 * 0x18U + 4U) - 1)) {
                                 var_a3 += 1;
                                 goto loop_11;
                             }
@@ -101,7 +99,7 @@ loop_11:
                         }
                         var_a0 = temp_a2 + 1;
                     } while (var_t0 != 0);
-                    func_80012B50((s32) var_s0_2, (s32) ((temp_a2 * 0x18) + &D_8007E4E4));
+                    func_80012B50((s32) var_s0_2, (s32)((u32)&D_8007E4E4 + (u32)temp_a2 * 0x18U));
                     M2C_FIELD(var_s0_2, s32 *, 0x50) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x4C) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x48) = 0;
@@ -145,21 +143,21 @@ loop_27:
             case 4:
                 var_s0_5 = 0;
 loop_32:
-                temp_s2 = var_s0_5 + &D_80081A6C;
+                temp_s2 = (u32)&D_80081A6C + (u32)var_s0_5;
                 if (var_s0_5 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-                    temp_v1_2 = (*temp_s2 * 0x5C) + &D_8007F618;
-                    var_a0_2 = 0;
+                    temp_v1_2 = (void *)((u32)&D_8007F618 + (u32)*(u8 *)temp_s2 * 0x5CU);
+                    var_a0 = 0;
                     if (M2C_FIELD(temp_v1_2, s32 *, 0x28) != 0) {
-                        var_a0_2 = M2C_FIELD(arg0, u8 *, 0x49) == M2C_FIELD(temp_v1_2, u8 *, 0x42);
+                        var_a0 = M2C_FIELD(arg0, u8 *, 0x49) == M2C_FIELD(temp_v1_2, u8 *, 0x42);
                     }
-                    if (var_a0_2 == 0) {
+                    if (var_a0 == 0) {
                         var_s0_5 += 1;
                         goto loop_32;
                     }
-                    temp_v0_2 = func_80031640(arg0, var_s0_5, &D_8007F618);
-                    temp_s0 = (temp_v0_2 + var_s0_5) & 1;
-                    func_8003051C(arg0, (s32) *temp_s2, temp_s0, 1);
-                    var_a1_2 = *(u8 *)(temp_v0_2 + &D_80081A6C);
+                    temp_v0 = func_80031640(arg0, var_s0_5);
+                    temp_s0 = (temp_v0 + var_s0_5) & 1;
+                    func_8003051C(arg0, (s32)*(u8 *)temp_s2, temp_s0, 1);
+                    var_a1_2 = *(u8 *)((u32)&D_80081A6C + (u32)temp_v0);
                     var_a2 = temp_s0 ^ 1;
 block_44:
                     func_8003051C(arg0, (s32) var_a1_2, var_a2, 1);
@@ -171,7 +169,7 @@ block_44:
 loop_38:
                 if (var_s0_6 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
                     temp_a1 = *(u8 *)(var_s0_6 + &D_80081A08);
-                    temp_a0 = (temp_a1 * 0x5C) + &D_8007F618;
+                    temp_a0 = (void *)((u32)&D_8007F618 + (u32)temp_a1 * 0x5CU);
                     var_v1 = 0;
                     if (M2C_FIELD(temp_a0, s32 *, 0x28) != 0) {
                         var_v1 = M2C_FIELD(arg0, u8 *, 0x49) == M2C_FIELD(temp_a0, u8 *, 0x42);
@@ -208,3 +206,11 @@ loop_38:
     func_8001C210(var_s0, &sp38);
     sp20 = sp28;
 }
+
+
+
+
+
+
+
+

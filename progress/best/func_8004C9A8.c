@@ -28,6 +28,7 @@ void *func_8004C9A8(void *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
     void *var_v0;
     u32 temp;
+    u16 generation;
 
     var_s0 = (*(s32 **)((s8 *)arg0 + 4));
     temp_s1 = -arg2;
@@ -73,10 +74,11 @@ block_8:
     }
     return var_v0;
 repair_exit:
+    generation = D_8009C790;
     (*(volatile u32 *)((s8 *)temp_v0 + 0)) = var_a2;
             (*(volatile s32 *)((s8 *)temp_v0 + 0xC)) = arg1;
             (*(void **)((s8 *)temp_v0 + 0x14)) = arg0;
-            (*(u16 *)((s8 *)temp_v0 + 0x10)) = (u16) D_8009C790;
+            (*(u16 *)((s8 *)temp_v0 + 0x10)) = generation;
             func_800716BC(var_s0, temp_v0, var_a2);
             var_v0 = temp_v0;
             /* Duplicate return node #12. Try simplifying control flow for better match */

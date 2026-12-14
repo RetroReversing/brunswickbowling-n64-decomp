@@ -23,6 +23,7 @@ extern M2C_UNK D_8008E9E4;
 
 typedef struct { unsigned char pad[108]; int value; } __repair_field_6C;
 s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
+    s32 temp;
     s32 var_s1;
     s32 var_s3;
     s32 var_v1;
@@ -30,20 +31,24 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
 
     var_s3 = 1;
     switch (arg2) {
+  s32 temp2;
     case 0:
-        if (M2C_FIELD((arg0 + ((arg1 << 2))), s32 *, 0x6C) != -2) {
-            var_s3 = 0;
-        } else {
+        if (M2C_FIELD((arg0 + ((arg1 << 2))), s32 *, 0x6C) == -2) {
             var_s1 = -1;
             sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_80079180);
+        } else {
+            var_s3 = 0;
         }
-        var_v1 = ~M2C_FIELD((arg0 + ((arg1 << 2))), s32 *, 0x6C) != 0;
+        temp = (arg0 + ((arg1 << 2)));
+        temp = ~M2C_FIELD(temp, s32 *, 0x6C) != 0;
+        var_v1 = temp;
         break;
     case 1:
         do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_8007918C, (&D_8008E9E4)[arg1]); } while (0);
+        temp2 = M2C_FIELD(arg0, s32 *, 0x8C);
         var_s1 = 0;
         var_v1 = 1;
-        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
+        if (arg1 == temp2) {
             M2C_FIELD(arg0, s32 *, 0x8C) = -1;
         }
         break;

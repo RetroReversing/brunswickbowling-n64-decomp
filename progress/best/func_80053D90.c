@@ -16,7 +16,7 @@ u32 func_80052C50();
 s32 func_80053330();
 u32 func_80053338();
 s32 func_80054644();
-extern char D_80097058[];
+extern s32 D_80097058[];
 extern char D_800970A4[];
 extern char D_800970E4[];
 extern char D_80097124[];
@@ -39,11 +39,11 @@ u32 func_80053D90(void) {
     s32 sp30;
     u32 sp34;
     u32 sp38;
-    char *var_s4;
-    char *var_v0_2;
-    char *var_v0_5;
-    char *var_v0_6;
-    char *var_v1;
+    s32 *var_s4;
+    s32 *var_v0_2;
+    s32 *var_v0_5;
+    s32 *var_v0_6;
+    s32 *var_v1;
     s32 temp_s0_3;
     s32 temp_v1_10;
     s32 var_s0_2;
@@ -70,14 +70,14 @@ u32 func_80053D90(void) {
     u32 var_s3;
     u32 var_v0;
     u8 temp_s0;
-    u8 temp_v1;
-    u8 temp_v1_2;
-    u8 temp_v1_3;
-    u8 temp_v1_4;
-    u8 temp_v1_5;
-    u8 temp_v1_7;
-    u8 temp_v1_8;
-    u8 temp_v1_9;
+    u32 temp_v1;
+    u32 temp_v1_2;
+    u32 temp_v1_3;
+    u32 temp_v1_4;
+    u32 temp_v1_5;
+    u32 temp_v1_7;
+    u32 temp_v1_8;
+    u32 temp_v1_9;
     void *temp_v1_6;
 
     var_s1 = D_800A3884;
@@ -145,18 +145,18 @@ loop_31:
                 var_s1_4 += 8;
                 goto loop_31;
             }
-            (&D_800A3350)[*((var_s0 * 4) + D_80097058)] = var_s2_4 & 7;
+            (&D_800A3350)[D_80097058[var_s0]] = var_s2_4 & 7;
             var_s2_4 = var_s2_4 >> 3;
             var_s0 += 1;
             var_s1_4 -= 3;
         } while (var_s0 < temp_s5);
     }
     if (var_s0 < 0x13U) {
-        var_v1 = (var_s0 * 4) + D_80097058;
+        var_v1 = &D_80097058[var_s0];
         do {
             var_s0 += 1;
-            (&D_800A3350)[*(s32 *)var_v1] = 0;
-            var_v1 += 4;
+            (&D_800A3350)[*var_v1] = 0;
+            var_v1 += 1;
         } while (var_s0 < 0x13U);
     }
     sp24 = 7;
@@ -164,7 +164,7 @@ loop_31:
     if (var_s3 == 0) {
         var_s5 = 0;
         temp_fp = sp34 + sp38;
-        sp30 = (s32) *((sp24 * 2) + D_8009719C);
+        sp30 = M2C_FIELD(D_8009719C, u16 *, sp24 * 2);
         if (var_s3 < temp_fp) {
             var_s4 = &D_800A3350;
 loop_39:
@@ -188,8 +188,8 @@ loop_39:
             temp_s0_2 = M2C_FIELD(temp_v1_6, u16 *, 4);
             if (temp_s0_2 < 0x10U) {
                 var_s5 = temp_s0_2;
-                *(s32 *)var_s4 = (s32) temp_s0_2;
-                var_s4 += 4;
+                *var_s4 = (s32) temp_s0_2;
+                var_s4 += 1;
                 var_s3 += 1;
                 goto block_86;
             }
@@ -215,9 +215,9 @@ loop_39:
                     if (var_s0_2 != -1) {
                         var_v0_2 = &(&D_800A3350)[var_s3];
                         do {
-                            *(s32 *)var_v0_2 = (s32) var_s5;
-                            var_v0_2 += 4;
-                            var_s4 += 4;
+                            *var_v0_2 = (s32) var_s5;
+                            var_v0_2 += 1;
+                            var_s4 += 1;
                             var_s0_2 -= 1;
                             var_s3 += 1;
                         } while (var_s0_2 != -1);
@@ -252,9 +252,9 @@ loop_39:
                     if (var_s0_3 != -1) {
                         var_v0_5 = &(&D_800A3350)[var_s3];
                         do {
-                            *(s32 *)var_v0_5 = 0;
-                            var_v0_5 += 4;
-                            var_s4 += 4;
+                            *var_v0_5 = 0;
+                            var_v0_5 += 1;
+                            var_s4 += 1;
                             var_s0_3 -= 1;
                             var_s3 += 1;
                         } while (var_s0_3 != -1);
@@ -288,9 +288,9 @@ loop_80:
                 if (var_s0_4 != -1) {
                     var_v0_6 = &(&D_800A3350)[var_s3];
                     do {
-                        *(s32 *)var_v0_6 = 0;
-                        var_v0_6 += 4;
-                        var_s4 += 4;
+                        *var_v0_6 = 0;
+                        var_v0_6 += 1;
+                        var_s4 += 1;
                         var_s0_4 -= 1;
                         var_s3 += 1;
                     } while (var_s0_4 != -1);

@@ -30,13 +30,13 @@ s32 func_800160D8(void *arg0, s8 arg1, s32 arg2) {
         var_a0 = string_length_8003aea0(temp_s1);
         var_v0_2 = arg0 + arg2;
         if (var_a0 >= arg2) {
-            var_v1 = var_a0 + arg0;
-            do {
+            for (var_v1 = var_a0 + arg0; ; ) {
                 temp_v0 = M2C_FIELD((arg0 + var_a0), u8 *, 8);
                 var_a0 -= 1;
                 M2C_FIELD(var_v1, u8 *, 9) = temp_v0;
                 var_v1 = var_a0 + arg0;
-            } while (var_a0 >= arg2);
+                if (var_a0 < arg2) break;
+            }
             var_v0_2 = arg0 + arg2;
         }
         M2C_FIELD(var_v0_2, s8 *, 8) = arg1;

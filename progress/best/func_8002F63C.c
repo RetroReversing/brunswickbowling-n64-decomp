@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_80020178(M2C_UNK *);                   /* extern */
 M2C_UNK func_800244FC(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8002FA24(void *);                      /* extern */
-s32 func_800315E0(M2C_UNK *, s8);                   /* extern */
+s32 func_800315E0(M2C_UNK *);                   /* extern */
 M2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_80085224;
 extern s16 D_8008B7A0;
@@ -49,7 +49,7 @@ typedef struct {
 } Rec_func_8002F63C_D_80083BA8;
 extern Rec_func_8002F63C_D_80083BA8 D_80083BA8;
 
-s32 func_8002F63C(void *arg0, s8 arg1, s32 arg2) {
+s32 func_8002F63C(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_v1;
     s32 var_s1;
     s32 var_a1;
@@ -71,7 +71,7 @@ s32 func_8002F63C(void *arg0, s8 arg1, s32 arg2) {
             if (D_80085224 == 0) {
                 var_a1 = 0;
                 if (D_8008B3A4.m44 == 9) {
-                    var_a1 = func_800315E0(&D_8008B3A4, 0) != 0;
+                    var_a1 = func_800315E0(&D_8008B3A4) != 0;
                 }
                 if (var_a1 == 0) {
                     var_s1 = 1;
@@ -96,25 +96,25 @@ block_13:
         }
         if (arg2 == 0x20A) {
             temp_v1 = (((Rec_func_8002F63C_arg0 *) arg0)->m14);
-            if (temp_v1 != 1) {
-                if (temp_v1 < 2) {
-                    if (temp_v1 != 0) {
-                        return 0;
-                    }
-                    if (func_800315E0(&D_8008B3A4, var_a1) != 0) {
-                        join_arg = arg0;
-                        goto block_26;
-                    }
-                    /* Duplicate return node #28. Try simplifying control flow for better match */
+            if (temp_v1 == 1) {
+                join_arg = arg0;
+                goto block_26;
+            }
+            if (temp_v1 < 2) {
+                if (temp_v1 != 0) {
                     return 0;
                 }
-                if (temp_v1 != 2) {
+                if (func_800315E0(&D_8008B3A4) == 0) {
+                    /* Duplicate return node #28. Try simplifying control flow for better match */
                     return 0;
                 }
                 join_arg = arg0;
                 goto block_26;
             }
-join_arg = arg0;
+            if (temp_v1 != 2) {
+                return 0;
+            }
+            join_arg = arg0;
 block_26:
             func_8002FA24(join_arg);
             goto block_27;

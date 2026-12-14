@@ -43,48 +43,53 @@ extern char D_8008DAAC[];
 #define sp24 (*(s32 *)(sp + 0x14))
 #define sp1D8 (*(s32 *)(sp + 0x1C8))
 #define sp1FC (*(s32 *)(sp + 0x1EC))
-#define sp228 (*(s32 * *)(sp + 0x228))
+#define sp228 (*(s32 * *)(sp + 0x218))
 #define sp238 (*(s32 *)(sp + 0x228))
 #define sp268 (*(s32 *)(sp + 0x258))
 void func_8001EE44(void *arg0) {
     u8 sp[632];
     s32 *var_a2;
+    u8 *record;
     u16 temp_a2;
     u16 temp_a2_2;
 
     func_80011700(&sp10);
-    sp228 = &sp238;
+    record = (u8 *)&sp238;
+    sp228 = (s32 *)record;
     func_80020A4C(D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), &sp10, &sp1D8);
     func_80011CA4(&sp1D8, &sp10, 0);
     sprintfToBuffer(D_8008D9EC, D_800755CC, &sp24);
     func_80024EE0(sp238, &sp268);
-    if (sp1FC == 0) {
-        var_a2 = D_800755E0;
-    } else {
-        var_a2 = D_800755D0;
-    }
+    if (!(sp1FC == 0)) goto else_out_1;
+    var_a2 = D_800755E0;
+    else_back_1:
     sprintfToBuffer(D_8008DA0C, D_800755CC, var_a2);
     sprintfToBuffer(D_8008DA0C + 0x20, D_800755EC, &sp268);
-    func_80024FDC(&sp268, M2C_FIELD(&sp238, s32 *, 4), M2C_FIELD(&sp238, u16 *, 8));
+    func_80024FDC(&sp268, M2C_FIELD(record, s32 *, 4), M2C_FIELD(record, u16 *, 8));
     sprintfToBuffer(D_8008DA0C + 0x40, D_800755F8, &sp268);
-    sprintfToBuffer(D_8008DA0C + 0x60, D_80075604, (s32 *) M2C_FIELD(&sp238, u16 *, 8));
-    if ((u16) M2C_FIELD(&sp238, u16 *, 0x18) >= 3U) {
-        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(&sp238, u16 *, 0x18));
+    sprintfToBuffer(D_8008DA0C + 0x60, D_80075604, (s32 *) M2C_FIELD(record, u16 *, 8));
+    if ((u16) M2C_FIELD(record, u16 *, 0x18) >= 3U) {
+        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(record, u16 *, 0x18));
     } else {
-        sprintfToBuffer(&sp268);
+        sprintfToBuffer(&sp268, D_8007561C);
     }
-    sprintfToBuffer(D_8008DA8C, D_80075620, (s32 *) M2C_FIELD(&sp238, u16 *, 0x16), &sp268);
-    if ((u16) M2C_FIELD(&sp238, u16 *, 0x1C) >= 2U) {
-        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(&sp238, u16 *, 0x1C));
+    sprintfToBuffer(D_8008DA8C, D_80075620, (s32 *) M2C_FIELD(record, u16 *, 0x16), &sp268);
+    if ((u16) M2C_FIELD(record, u16 *, 0x1C) >= 2U) {
+        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(record, u16 *, 0x1C));
     } else {
-        sprintfToBuffer(&sp268);
+        sprintfToBuffer(&sp268, D_8007561C);
     }
-    sprintfToBuffer(D_8008DAAC, D_80075630, (s32 *) M2C_FIELD(&sp238, u16 *, 0x1A), &sp268);
-    temp_a2 = M2C_FIELD(&sp238, u16 *, 0x1E);
-    func_80024FDC(&sp268, temp_a2 * 0x64, temp_a2 + M2C_FIELD(&sp238, u16 *, 0x20));
+    sprintfToBuffer(D_8008DAAC, D_80075630, (s32 *) M2C_FIELD(record, u16 *, 0x1A), &sp268);
+    temp_a2 = M2C_FIELD(record, u16 *, 0x1E);
+    func_80024FDC(&sp268, temp_a2 * 0x64, temp_a2 + M2C_FIELD(record, u16 *, 0x20));
     sprintfToBuffer(D_8008DAAC + 0x20, D_80075640, &sp268);
-    temp_a2_2 = M2C_FIELD(&sp238, u16 *, 0x22);
-    func_80024FDC(&sp268, temp_a2_2 * 0x64, temp_a2_2 + M2C_FIELD(&sp238, u16 *, 0x24));
+    temp_a2_2 = M2C_FIELD(record, u16 *, 0x22);
+    func_80024FDC(&sp268, temp_a2_2 * 0x64, temp_a2_2 + M2C_FIELD(record, u16 *, 0x24));
     sprintfToBuffer(D_8008DAAC + 0x40, D_80075654, &sp268);
     func_80029B08(D_80083A70, D_8008D8EC, 9);
+    if (0) {
+    else_out_1:
+        var_a2 = D_800755D0;
+        goto else_back_1;
+    }
 }

@@ -1,74 +1,49 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-s32 func_80057FA0(u8 *arg0, u8 *arg1, u32 arg2) {
-    s32 var_a2_2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v1_2;
-    u32 var_a2;
-    u32 var_v1;
-    u8 *var_a1;
-    u8 *var_a3;
+void *func_80057FA0(u8 *dst0, u8 *src, u32 count) {
+    u8 *dst;
+    u32 remainder;
+    u32 n;
 
-    var_a1 = arg1;
-    var_a2 = arg2;
-    if (var_a2 != 0) {
-        var_a3 = arg0;
-        if ((var_a1 - arg0) & 3) {
-            var_a2_2 = var_a2 - 1;
-            if (var_a2_2 != -1) {
-                do {
-                    *var_a3 = *var_a1;
-                    var_a1 += 1;
-                    var_a2_2 -= 1;
-                    var_a3 += 1;
-                } while (var_a2_2 != -1);
-            }
-        } else {
-            var_v0 = var_a2 < 2U;
-            if ((s32) var_a3 & 1) {
-                *var_a3 = *var_a1;
-                var_a1 += 1;
-                var_a3 += 1;
-                var_a2 -= 1;
-                var_v0 = var_a2 < 2U;
-            }
-            var_v1 = var_a2 >> 2;
-            if (var_v0 == 0) {
-                var_v1_2 = var_v1 - 1;
-                if ((s32) var_a3 & 2) {
-                    *var_a3 = (u16) *var_a1;
-                    var_a1 += 2;
-                    var_a3 += 2;
-                    var_a2 -= 2;
-                    var_v1 = var_a2 >> 2;
-                    goto block_11;
-                }
-            } else {
-block_11:
-                var_v1_2 = var_v1 - 1;
-            }
-            var_v0_2 = var_a2 & 2;
-            if (var_v1_2 != -1) {
-                do {
-                    *var_a3 = (s32) *var_a1;
-                    var_a1 += 4;
-                    var_v1_2 -= 1;
-                    var_a3 += 4;
-                } while (var_v1_2 != -1);
-                var_v0_2 = var_a2 & 2;
-            }
-            var_v0_3 = var_a2 & 1;
-            if (var_v0_2 != 0) {
-                *var_a3 = (u16) *var_a1;
-                var_a1 += 2;
-                var_a3 += 2;
-                var_v0_3 = var_a2 & 1;
-            }
-            if (var_v0_3 != 0) {
-                *var_a3 = *var_a1;
-            }
-        }
+    dst = dst0;
+    if (count == 0) {
+        return dst0;
     }
-    return (s32) arg0;
+
+    if (((u32)src - (u32)dst) & 3) {
+        while (count-- != 0) {
+            *dst++ = *src++;
+        }
+        return dst0;
+    }
+
+    if ((u32)dst & 1) {
+        *dst++ = *src++;
+        count -= 1;
+    }
+
+    if (count >= 2 && ((u32)dst & 2)) {
+        *(u16 *)dst = *(u16 *)src;
+        src += 2;
+        dst += 2;
+        count -= 2;
+    }
+
+    remainder = count;
+    n = remainder >> 2;
+    while (n-- != 0) {
+        *(u32 *)dst = *(u32 *)src;
+        src += 4;
+        dst += 4;
+    }
+
+    if (remainder & 2) {
+        *(u16 *)dst = *(u16 *)src;
+        src += 2;
+        dst += 2;
+    }
+
+    if (remainder & 1) {
+        *dst = *src;
+    }
+
+    return dst0;
 }

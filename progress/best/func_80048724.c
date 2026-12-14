@@ -22,25 +22,24 @@ extern s32 D_80095B28;
 extern s16 D_8009C776;
 extern s32 D_8009C778;
 extern s32 D_8009C77C;
-extern M2C_UNK D_8009C780;
+extern s32 D_8009C780[];
 extern u16 D_8009C788;
 extern void *D_8009CC60;
+typedef struct { unsigned int w0; unsigned int w1; } CursorCommand;
 
+typedef struct { unsigned char pad_0[80]; unsigned short field_50; unsigned char pad_52[2]; int field_54; int field_58; int field_5C; int field_60; float field_64; int field_68; } __repair_record_temp_t1;
 void func_80048724(void) {
     s32 *var_a0;
     s32 temp_v1;
     s32 var_s0;
     s32 var_s2;
-    u16 temp_s6;
-    void *temp_t0;
-    void *temp_t0_2;
-    void *temp_t0_3;
-    void *temp_t0_4;
-    void *temp_t0_5;
-    void *temp_t0_6;
+    s32 temp_s6;
+    CursorCommand *temp_t0;
+    CursorCommand *temp_t0_2;
+    CursorCommand *temp_t0_3;
     void *temp_t1;
-    void *var_a1;
-    void *var_t0;
+    CursorCommand *var_a1;
+    CursorCommand *var_t0;
 
     if (D_8009C77C != 0) {
         D_8009C77C = 0;
@@ -53,70 +52,66 @@ void func_80048724(void) {
     temp_s6 = D_8009C788;
     if (temp_s6 != 0) {
         var_s0 = 0;
-        if (temp_s6 != 0) {
+        if (temp_s6 > var_s0) {
             var_s2 = 0;
             do {
                 temp_t1 = D_8009C778 + var_s2;
-                temp_v1 = M2C_FIELD(temp_t1, u16 *, 0x50) & 0xF;
-                if (temp_v1 != 1) {
-                    if (temp_v1 < 2) {
-                        if (temp_v1 != 0) {
-                            var_s2 += 0x6C;
-                        } else {
-                            func_80049F14(M2C_FIELD(temp_t1, s32 *, 0x54), temp_t1, M2C_FIELD(temp_t1, s32 *, 0x58), M2C_FIELD(temp_t1, s32 *, 0x5C), M2C_FIELD(temp_t1, s32 *, 0x60), M2C_FIELD(temp_t1, f32 *, 0x64), M2C_FIELD(temp_t1, s32 *, 0x68), (s32) M2C_FIELD(temp_t1, u16 *, 0x50));
-                            var_s2 += 0x6C;
-                        }
-                    } else if (temp_v1 != 2) {
-                        if (temp_v1 != 3) {
-                            var_s2 += 0x6C;
-                        } else {
-                            temp_t0 = D_8009CC60 + 8;
-                            temp_t0_2 = temp_t0 + 8;
-                            M2C_FIELD(D_8009CC60, s32 *, 0) = 0xBC000002;
-                            M2C_FIELD(D_8009CC60, s32 *, 4) = 0x80000080;
-                            M2C_FIELD(D_8009CC60, s32 *, 8) = 0x03860010;
-                            var_a0 = (D_80095B28 * 4) + &D_8009C780;
-                            M2C_FIELD(temp_t0, s32 *, 4) = (s32) (*var_a0 + (M2C_FIELD(temp_t1, s32 *, 0x54) * 0x38) + 8);
-                            M2C_FIELD(temp_t0, s32 *, 8) = 0x03880010;
-                            temp_t0_3 = temp_t0_2 + 8;
-                            M2C_FIELD(temp_t0_2, s32 *, 4) = (s32) (*var_a0 + (M2C_FIELD(temp_t1, s32 *, 0x54) * 0x38) + 0x18);
-                            M2C_FIELD(temp_t0_2, s32 *, 8) = 0x038A0010;
-                            var_t0 = temp_t0_3 + 8;
-                            M2C_FIELD(temp_t0_3, s32 *, 4) = (s32) (*var_a0 + (M2C_FIELD(temp_t1, s32 *, 0x54) * 0x38) + 0x28);
-                            var_a1 = var_t0;
-                            M2C_FIELD(temp_t0_3, s32 *, 8) = 0x038C0010;
-                            goto block_18;
-                        }
-                    } else {
-                        temp_t0_4 = D_8009CC60 + 8;
-                        temp_t0_5 = temp_t0_4 + 8;
-                        M2C_FIELD(D_8009CC60, s32 *, 0) = 0xBC000002;
-                        M2C_FIELD(D_8009CC60, s32 *, 4) = 0x80000060;
-                        M2C_FIELD(D_8009CC60, s32 *, 8) = 0x03860010;
-                        var_a0 = (D_80095B28 * 4) + &D_8009C780;
-                        M2C_FIELD(temp_t0_4, s32 *, 4) = (s32) (*var_a0 + (M2C_FIELD(temp_t1, s32 *, 0x54) * 0x38) + 8);
-                        M2C_FIELD(temp_t0_4, s32 *, 8) = 0x03880010;
-                        var_t0 = temp_t0_5 + 8;
-                        M2C_FIELD(temp_t0_5, s32 *, 4) = (s32) (*var_a0 + (M2C_FIELD(temp_t1, s32 *, 0x54) * 0x38) + 0x18);
-                        var_a1 = var_t0;
-                        M2C_FIELD(temp_t0_5, s32 *, 8) = 0x038A0010;
-                        goto block_18;
-                    }
-                } else {
-                    temp_t0_6 = D_8009CC60 + 8;
-                    var_t0 = temp_t0_6 + 8;
-                    M2C_FIELD(D_8009CC60, s32 *, 0) = 0xBC000002;
-                    M2C_FIELD(D_8009CC60, s32 *, 4) = 0x80000040;
-                    M2C_FIELD(D_8009CC60, s32 *, 8) = 0x03860010;
-                    var_a0 = (D_80095B28 * 4) + &D_8009C780;
-                    M2C_FIELD(temp_t0_6, s32 *, 4) = (s32) (*var_a0 + (M2C_FIELD(temp_t1, s32 *, 0x54) * 0x38) + 8);
+                temp_v1 = ((__repair_record_temp_t1*)temp_t1)->field_50 & 0xF;
+                switch (temp_v1) {
+                case 0:
+                    func_80049F14(((__repair_record_temp_t1*)temp_t1)->field_54, temp_t1, ((__repair_record_temp_t1*)temp_t1)->field_58, ((__repair_record_temp_t1*)temp_t1)->field_5C, ((__repair_record_temp_t1*)temp_t1)->field_60, ((__repair_record_temp_t1*)temp_t1)->field_64, ((__repair_record_temp_t1*)temp_t1)->field_68, (s32) ((__repair_record_temp_t1*)temp_t1)->field_50);
+                    goto offset_update;
+                case 1:
+                    temp_t0 = (CursorCommand *)D_8009CC60 + 1;
+                    var_t0 = temp_t0 + 1;
+                    ((CursorCommand *)D_8009CC60)->w0 = 0xBC000002;
+                    ((CursorCommand *)D_8009CC60)->w1 = 0x80000040;
+                    ((CursorCommand *)D_8009CC60)[1].w0 = 0x03860010;
+                    var_a0 = D_8009C780 + D_80095B28;
+                    temp_t0->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 8);
                     var_a1 = var_t0;
-                    M2C_FIELD(temp_t0_6, s32 *, 8) = 0x03880010;
-block_18:
-                    D_8009CC60 = var_t0 + 8;
-                    M2C_FIELD(var_a1, s32 *, 4) = (s32) (*var_a0 + (M2C_FIELD(temp_t1, s32 *, 0x54) * 0x38));
-                    var_s2 += 0x6C;
+                    temp_t0[1].w0 = 0x03880010;
+                    goto block_18;
+                case 2:
+                    temp_t0_2 = (CursorCommand *)D_8009CC60 + 1;
+                    temp_t0 = temp_t0_2 + 1;
+                    ((CursorCommand *)D_8009CC60)->w0 = 0xBC000002;
+                    ((CursorCommand *)D_8009CC60)->w1 = 0x80000060;
+                    ((CursorCommand *)D_8009CC60)[1].w0 = 0x03860010;
+                    var_a0 = D_8009C780 + D_80095B28;
+                    temp_t0_2->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 8);
+                    temp_t0_2[1].w0 = 0x03880010;
+                    var_t0 = temp_t0 + 1;
+                    temp_t0->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 0x18);
+                    var_a1 = var_t0;
+                    temp_t0[1].w0 = 0x038A0010;
+                    goto block_18;
+                case 3:
+                    temp_t0 = (CursorCommand *)D_8009CC60 + 1;
+                    temp_t0_2 = temp_t0 + 1;
+                    ((CursorCommand *)D_8009CC60)->w0 = 0xBC000002;
+                    ((CursorCommand *)D_8009CC60)->w1 = 0x80000080;
+                    ((CursorCommand *)D_8009CC60)[1].w0 = 0x03860010;
+                    var_a0 = D_8009C780 + D_80095B28;
+                    temp_t0->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 8);
+                    temp_t0[1].w0 = 0x03880010;
+                    temp_t0_3 = temp_t0_2 + 1;
+                    temp_t0_2->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 0x18);
+                    temp_t0_2[1].w0 = 0x038A0010;
+                    var_t0 = temp_t0_3 + 1;
+                    temp_t0_3->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 0x28);
+                    var_a1 = var_t0;
+                    temp_t0_3[1].w0 = 0x038C0010;
+                    goto block_18;
+                default:
+                    goto offset_update;
                 }
+block_18:
+                D_8009CC60 = var_t0 + 1;
+                var_a1->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38));
+offset_update:
+                var_s2 += 0x6C;
+loop_bottom:
                 var_s0 += 1;
             } while (var_s0 < (s32) temp_s6);
         }

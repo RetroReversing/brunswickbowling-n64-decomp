@@ -115,14 +115,14 @@ void func_8001AD98(void *arg0) {
     func_80032870(D_8008B470);
     if ((D_80089248 ^ 1) == 0) {
         var_a0_3 = 2;
-        goto block_14;
-    }
-    var_a0_3 = 4;
-    if ((D_80089248 ^ 2) == 0) {
-        var_v0 = func_8002AB14(2) + 2;
-    } else {
-block_14:
         var_v0 = func_8002AB14(var_a0_3);
+    } else {
+        var_a0_3 = 4;
+        if ((D_80089248 ^ 2) == 0) {
+            var_v0 = func_8002AB14(2) + 2;
+        } else {
+            var_v0 = func_8002AB14(var_a0_3);
+        }
     }
     func_800149E4(*(s32 *)((var_v0 * 4) + D_80082368));
 }

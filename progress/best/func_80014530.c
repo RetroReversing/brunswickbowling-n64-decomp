@@ -100,13 +100,13 @@ M2C_UNK *func_80014530(void *arg0) {
             func_800473DC(M2C_FIELD(arg0, s32 *, 0), &m2c_initial_frame.view_sp18.value);
             temp_v1 = M2C_FIELD(arg0, u8 *, 0x38);
             if (temp_v1 & 0x20) {
-                var_fv0 = m2c_initial_frame.view_sp18.value;
-                goto block_17;
-            }
-            if ((temp_v1 & 0x80) && (D_8008F09C != 0)) {
-                var_fv0 = M2C_FIELD(&D_800826B8, f64 *, 0) + D_80073E40;
-block_17:
-                M2C_FIELD(&D_800826B8, f64 *, 0) = var_fv0;
+                f64 var_fv0_a1;
+                var_fv0_a1 = m2c_initial_frame.view_sp18.value;
+                M2C_FIELD(&D_800826B8, f64 *, 0) = var_fv0_a1;
+            } else if ((temp_v1 & 0x80) && (D_8008F09C != 0)) {
+                f64 var_fv0_a2;
+                var_fv0_a2 = M2C_FIELD(&D_800826B8, f64 *, 0) + D_80073E40;
+                M2C_FIELD(&D_800826B8, f64 *, 0) = var_fv0_a2;
             }
             if (M2C_FIELD(arg0, u8 *, 0x38) & 0x10) {
                 D_800826C0 = m2c_initial_frame.view_sp20.value;

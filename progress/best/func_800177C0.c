@@ -62,7 +62,7 @@ void func_800177C0(void) {
             if (M2C_FIELD(&D_8008AB10, s32 *, 0xC) == D_8007E4E0) {
                 sprintfToBuffer(sp40, &D_8007430C, M2C_FIELD(&D_8008AB10, s32 *, 0x2C) - 0xB);
                 sprintfToBuffer(sp80, &D_80074028);
-                sprintfToBuffer(spC0, &D_80074330, *(s32 *)((D_8007E4E0 * 4) + &D_80081AD0));
+                sprintfToBuffer(spC0, &D_80074330, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
                 var_a3 = &D_80074028;
                 if (M2C_FIELD(&D_8008AB10, s32 *, 0x18) >= 2) {
                     var_a3 = &D_80074024;
@@ -73,12 +73,12 @@ void func_800177C0(void) {
                 var_s1 = 1;
                 sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&D_8008AB10, s32 *, 0x2C) - 0xB);
                 sprintfToBuffer(sp80, &D_80074028);
-                sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((D_8007E4E0 * 4) + &D_80081AD0));
+                sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
                 sprintfToBuffer(sp100, &D_8007438C);
             } else if (func_8002DC00(&D_8008AB10, D_8007E4E0) != 0) {
                 sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&D_8008AB10, s32 *, 0x2C) - 0xB);
                 sprintfToBuffer(sp80, &D_80074028);
-                sprintfToBuffer(spC0, &D_800743A4, *(s32 *)((D_8007E4E0 * 4) + &D_80081AD0));
+                sprintfToBuffer(spC0, &D_800743A4, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
                 var_a3_2 = &D_80074028;
                 if (M2C_FIELD(&D_8008AB10, s32 *, 0x18) >= 2) {
                     var_a3_2 = &D_80074024;
@@ -91,7 +91,7 @@ void func_800177C0(void) {
                 if (func_8002DC00(&D_8008AB10, D_8007E4E0) != 0) {
                     sprintfToBuffer(sp40, &D_80074420, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
-                    sprintfToBuffer(spC0, &D_80074430, *(s32 *)((D_8007E4E0 * 4) + &D_80081AD0));
+                    sprintfToBuffer(spC0, &D_80074430, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
                     var_a3_3 = &D_80074028;
                     if (M2C_FIELD(&D_8008AB10, s32 *, 0x18) >= 2) {
                         var_a3_3 = &D_80074024;
@@ -103,7 +103,7 @@ void func_800177C0(void) {
                 if (func_8002DC00(&D_8008AB10, D_8007E4E0) != 0) {
                     sprintfToBuffer(sp40, &D_800743D0, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
-                    sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((D_8007E4E0 * 4) + &D_80081AD0));
+                    sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
                     var_a3_3 = NULL;
                     if (M2C_FIELD(&D_8008AB10, s32 *, 0x18) >= 2) {
                         var_a3_3 = (M2C_UNK *)0x73;
@@ -112,7 +112,7 @@ void func_800177C0(void) {
                 } else {
                     sprintfToBuffer(sp40, &D_800743FC, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
-                    sprintfToBuffer(spC0, &D_800743A4, *(s32 *)((D_8007E4E0 * 4) + &D_80081AD0));
+                    sprintfToBuffer(spC0, &D_800743A4, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
                     var_a3_3 = NULL;
                     if (M2C_FIELD(&D_8008AB10, s32 *, 0x18) >= 2) {
                         var_a3_3 = (M2C_UNK *)0x73;

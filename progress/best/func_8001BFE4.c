@@ -12,16 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001C210(void *, s32 *);               /* extern */
+void func_8001C210(void *, void **);               /* extern */
 M2C_UNK func_80025484(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[16]; void * field_1C; void * field_20; } __repair_record_arg0;
+typedef struct { unsigned char pad_0[8]; void *field_8; unsigned char pad_C[16]; void * field_1C; void * field_20; } __repair_record_arg0;
+typedef struct {
+    void *sp10; u32 pad10;
+    void *sp18; u32 pad18;
+    void *sp20; u32 pad20;
+    void *sp28; u32 pad28;
+    void *sp30; u32 pad30;
+    void *sp38; u32 pad38;
+} stack_locals;
 void func_8001BFE4(void *arg0) {
-    void *sp18;
-    void *sp20;
-    void *sp28;
-    void *sp30;
-    s32 sp38;
+    stack_locals frame;
+    void *next;
     void *temp_a0;
     void *temp_v0;
     void *temp_v0_3;
@@ -30,18 +35,19 @@ void func_8001BFE4(void *arg0) {
     M2C_FIELD(M2C_FIELD(temp_v0, void **, 0), void ***, 4) = (void **) M2C_FIELD(temp_v0, void ***, 4);
     *M2C_FIELD(temp_v0, void ***, 4) = M2C_FIELD(temp_v0, void **, 0);
     func_80025484(0, -1, -1, 0);
-    sp38 = (u32) (((__repair_record_arg0*)arg0)->field_20);
+    next = ((__repair_record_arg0*)arg0)->field_20;
     ((__repair_record_arg0*)arg0)->field_20 = NULL;
-    ((__repair_record_arg0*)arg0)->field_1C = ((void *) sp38);
-    if (((void *) sp38) != NULL) {
-        temp_v0_3 = M2C_FIELD(((void *) sp38), void **, 0x10);
-        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x4C)(((void *) sp38) + M2C_FIELD(temp_v0_3, s16 *, 0x48));
+    ((__repair_record_arg0*)arg0)->field_1C = next;
+    if (next != NULL) {
+        temp_v0_3 = M2C_FIELD(next, void **, 0x10);
+        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x4C)(next + M2C_FIELD(temp_v0_3, s16 *, 0x48));
         temp_a0 = ((__repair_record_arg0*)arg0)->field_1C;
-        sp18 = temp_a0;
-        sp30 = temp_a0;
-        sp28 = temp_a0;
-        sp38 = ((__repair_record_arg0*)arg0)->field_8;
-        func_8001C210(temp_a0, &sp38);
-        sp20 = sp28;
+        frame.sp18 = temp_a0;
+        frame.sp30 = temp_a0;
+        frame.sp28 = temp_a0;
+        frame.sp38 = ((__repair_record_arg0*)arg0)->field_8;
+        func_8001C210(temp_a0, &frame.sp38);
+        frame.sp20 = frame.sp28;
+        frame.sp10 = frame.sp18;
     }
 }

@@ -17,33 +17,58 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800478C0(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
-extern M2C_UNK D_800826D0;
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 limit;
+    s32 index0;
+    s32 index1;
+    s32 index2;
+} PlaneRecord;
+extern PlaneRecord D_800826D0[];
 
 s32 func_80015540(void *arg0) {
-  u32 guard_value;
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 sp2C;
-    f32 sp30;
-    f32 sp34;
-    M2C_UNK *var_a0;
+    f32 sp20[2];
+    f32 sp28[2];
+    f32 sp30[2];
+    f32 *base20;
+    f32 *base28;
+    f32 *base30;
+    PlaneRecord *var_a0;
+    s32 index0;
+    s32 index1;
+    s32 index2;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 first;
+    f32 second;
     s32 var_a1;
-    s32 var_v0;
 
-    func_800478C0(arg0, &sp20, &sp28, &sp30, &sp24, &sp2C, &sp34);
+    base28 = sp28;
+    base30 = sp30;
+    func_800478C0(arg0, &sp20[0], base28, base30, &sp20[1], base28 + 1, base30 + 1);
     var_a1 = 0;
-    var_a0 = &D_800826D0;
+    base20 = sp20;
+    var_a0 = D_800826D0;
 loop_1:
-    var_v0 = 1;
-    guard_value = (var_a1 < 5);
-    var_v0 = 0;
-    if (guard_value) {
-        if (!(M2C_FIELD(var_a0, f32 *, 0xC) < ((M2C_FIELD(var_a0, f32 *, 0) * (&sp20)[M2C_FIELD(var_a0, s32 *, 0x10)]) + (M2C_FIELD(var_a0, f32 *, 4) * -(&sp28)[M2C_FIELD(var_a0, s32 *, 0x14) == 0]) + (M2C_FIELD(var_a0, f32 *, 8) * (&sp30)[M2C_FIELD(var_a0, s32 *, 0x18)])))) {
-            var_a0 += 7;
-            var_a1 += 1;
-            goto loop_1;
-        }
+    if (var_a1 >= 5) {
+        return 1;
     }
-    return var_v0;
+    index0 = var_a0->index0;
+    index1 = var_a0->index1;
+    x = var_a0->x;
+    y = var_a0->y;
+    z = var_a0->z;
+    first = x;
+    first *= (base20[index0]);
+    second = y * -base28[index1 == 0];
+    index2 = var_a0->index2;
+    if (var_a0->limit < (first + second + (z * base30[index2]))) {
+        return 0;
+    }
+    var_a0 += 1;
+    var_a1 += 1;
+    goto loop_1;
 }

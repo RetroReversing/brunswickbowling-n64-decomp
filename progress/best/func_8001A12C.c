@@ -72,7 +72,7 @@ void func_8001A12C(void *arg0) {
             }
             var_v1 -= 1;
             var_a1 += 1;
-            var_a0 += 4;
+            var_a0 += 1;
         }
 if (var_a1 < 0xA) goto __repair_rows;
         if (var_a2 != 0) {

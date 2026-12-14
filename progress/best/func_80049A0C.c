@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 
 void func_80049A0C(void *arg0) {
     s32 temp_a3;
+s32 __repair_phase_temp_a3;
     s32 temp_t1;
-    s32 temp_t5;
+    
     s32 temp_t8;
     s32 var_a2;
     s32 var_t0;
@@ -36,12 +37,11 @@ void func_80049A0C(void *arg0) {
 
     var_t7 = 0;
     if ((*(u32 *)((s8 *)arg0 + 8)) != 0) {
-        var_t9 = 0;
         do {
-            temp_a3 = (*(s32 *)((s8 *)arg0 + 0x28)); temp_a1 = var_t9 + temp_a3;
-            temp_a3 = (*(s32 *)((s8 *)arg0 + 0x20)) + (*(s32 *)((var_t7 * 2) + (*(s32 *)((s8 *)arg0 + 0x58))) * 0x10);
+            temp_a3 = (*(s32 *)((s8 *)arg0 + 0x28)); temp_a1 = (var_t7 * 0xC) + temp_a3;
+            __repair_phase_temp_a3 = (*(s32 *)((s8 *)arg0 + 0x20)) + (*(s32 *)((var_t7 * 2) + (*(s32 *)((s8 *)arg0 + 0x58))) * 0x10);
             temp_t8 = ((*(u16 *)((s8 *)temp_a1 + 2)) / 3) & 0xFFFF;
-            do { temp_t5 = (*(s32 *)((s8 *)arg0 + 0x2C)) + ((*(u16 *)((s8 *)temp_a1 + 4)) * 2); } while (0);
+            do { temp_a3 = (*(s32 *)((s8 *)arg0 + 0x2C)) + ((*(u16 *)((s8 *)temp_a1 + 4)) * 2); } while (0);
             var_t4 = 0;
             if (temp_t8 != 0) {
                 do { temp_t6 = (*(u16 *)((s8 *)temp_a1 + 8)) & 0xFFFF; } while (0);
@@ -51,12 +51,12 @@ void func_80049A0C(void *arg0) {
                     var_t0 = 0;
                     var_a2 = var_t3;
 loop_5:
-                    temp_v1 = (((u16 *)temp_t5)[var_a2] * 0x10) + temp_a3;
+                    temp_v1 = (((u16 *)temp_a3)[var_a2] * 0x10) + __repair_phase_temp_a3;
                     temp_v0 = (*(u16 *)((s8 *)temp_v1 + 6));
                     if (temp_v0 == 0) {
                         (*(u16 *)((s8 *)temp_v1 + 6)) = (u16) (temp_v0 | 1);
                         if (temp_t6 < (u32) (*(u32 *)((s8 *)arg0 + 0x10))) {
-                            temp_v1_2 = temp_t1 + (*(s32 *)((s8 *)arg0 + 0x30));
+                            do { temp_v1_2 = temp_t1 + (*(s32 *)((s8 *)arg0 + 0x30)); } while (0);
                             temp_v0_2 = (*(u16 *)((s8 *)temp_v1_2 + 0x1C));
                             switch (temp_v0_2) {    /* irregular */
                             case 0x10:
@@ -73,10 +73,10 @@ loop_5:
                                 while (0);
                                 break;
                             }
-                            temp_a1_2 = (var_a2 * 2) + temp_t5;
-                            temp_a0 = (*temp_a1_2 * 0x10) + temp_a3;
+                            temp_a1_2 = (var_a2 * 2) + temp_a3;
+                            temp_a0 = (*temp_a1_2 * 0x10) + __repair_phase_temp_a3;
                             (*(s16 *)((s8 *)temp_a0 + 8)) = (s16) ((s32) ((*(s16 *)((s8 *)temp_a0 + 8)) * (s16) var_v1) / 8);
-                            temp_a0_2 = (*temp_a1_2 * 0x10) + temp_a3;
+                            temp_a0_2 = (*temp_a1_2 * 0x10) + __repair_phase_temp_a3;
                             (*(s16 *)((s8 *)temp_a0_2 + 0xA)) = (s16) ((s32) ((*(s16 *)((s8 *)temp_a0_2 + 0xA)) * ((*(u16 *)((s8 *)(temp_t1 + (*(s32 *)((s8 *)arg0 + 0x30))) + 0x1A)) - 1)) / 8);
                         }
                     }
@@ -89,7 +89,6 @@ loop_5:
                     /*__repair_update_run*/do { do { var_t3 += 3; } while (0); } while (0);
                 } while (var_t4 < temp_t8);
             }
-            var_t9 += 0xC;
             var_t7 += 1;
         } while (var_t7 < (u32) (*(u32 *)((s8 *)arg0 + 8)));
     }

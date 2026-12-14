@@ -21,19 +21,20 @@ extern u16 D_8009CD90;
 extern s32 D_8009CDD8;
 
 void func_8004E304(void *arg0, void *arg1, s32 arg2) {
+    typedef struct { u8 bytes[8]; } ByteRecord8;
+    typedef struct { s32 word; } __attribute__((packed)) UnalignedWord;
     s32 temp_a3;
     s16 temp_v0;
     s16 temp_v0_2;
-    s16 var_a1;
+    s32 var_a1;
     u32 var_a2;
 
     func_8004CF14(arg0, 0, 0x1A8);
     var_a1 = 1;
     M2C_FIELD(arg0, s32 *, 0) = arg2;
     M2C_FIELD(arg0, s16 *, 0x70) = 0x6000;
-    temp_a3 = M2C_UNALIGNED32(M2C_FIELD(arg1, s32 *, 0));
-    M2C_FIELD(arg0, s32 *, 0x74) = temp_a3;
-    M2C_FIELD(arg0, s32 *, 0x78) = M2C_UNALIGNED32(M2C_FIELD(arg1, u16 *, 4));
+    temp_a3 = ((UnalignedWord *) arg1)->word;
+    *(ByteRecord8 *) ((s8 *) arg0 + 0x74) = *(ByteRecord8 *) arg1;
     var_a2 = 0;
     M2C_FIELD(arg0, s16 *, 0x94) = (s16) ((s32) (M2C_FIELD(arg1, u16 *, 4) << 0x10) >> 0x11);
     M2C_FIELD(arg0, s32 *, 0x98) = 0;

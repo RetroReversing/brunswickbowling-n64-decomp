@@ -41,7 +41,8 @@ void func_8002A28C(void *arg0)
   sp30 = temp_a0;
   sp28 = temp_a0;
   func_8001C210(temp_a0, &sp38);
-  temp_a0 = sp28;
+  sp20 = sp28;
+  temp_a0 = sp20;
   D_80082D52 = (u16) (*((u16 *) (((char *) arg0) + 0x18)));
   do
   {
@@ -104,4 +105,3 @@ void func_8002A28C(void *arg0)
   }
   func_80016604(D_800827C4 - 0x20);
 }
-

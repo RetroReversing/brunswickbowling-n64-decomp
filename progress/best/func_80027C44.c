@@ -26,20 +26,20 @@ extern short D_8008C1A2;
 extern short D_8008C1A0;
 void func_80025438();
 void func_80037310();
-s32 func_80024EE0();
-s32 func_80030B14();
+void func_80024EE0(s32, s8 *);
+s32 func_80030B14(void *, s32, u16 *, void **, s16 *, s16 *, s16 *, s16 *, s16 *, u16 *, s32 *, s32 *);
 s32 func_800315E0();
 s32 func_80039738();
 s32 func_80045050();
 s32 func_80045200();
-s32 sprintfToBuffer();
+void sprintfToBuffer(char *, const char *, ...);
 extern char D_80076030[];
 extern char D_8007635C[];
 extern char D_80076364[];
 extern char D_8007F618[];
-extern u8 D_80081A08;
+extern u8 D_80081A08[100];
 extern char D_80089900[];
-extern char D_8008990C[];
+extern u8 D_8008990C[];
 extern char D_8008B3A4[];
 extern char D_8008C190[];
 extern char D_8008C1D0[];
@@ -50,40 +50,40 @@ extern s32 D_8008D8E8;
 extern char D_8008ED80[];
 
 void func_80027C44(void) {
-    s32 sp30;
-    s32 sp40;
-    s32 sp44;
-    s32 sp48;
-    s32 sp4A;
-    s32 sp4C;
-    s32 sp4E;
-    s32 sp50;
-    s32 sp52;
+    char sp30[0x10];
+    u16 sp40;
+    void *sp44;
+    s16 sp48;
+    s16 sp4A;
+    s16 sp4C;
+    s16 sp4E;
+    s16 sp50;
+    u16 sp52;
     s32 sp54;
     s32 sp58;
-    s32 sp5C;
-    s32 sp60;
-    s32 sp64;
-    s32 sp66;
-    s32 sp68;
-    s32 sp6A;
-    s32 sp6C;
-    s32 sp6E;
+    u16 sp5C;
+    void *sp60;
+    s16 sp64;
+    s16 sp66;
+    s16 sp68;
+    s16 sp6A;
+    s16 sp6C;
+    u16 sp6E;
     s32 sp70;
     s32 sp74;
     s32 sp78;
     s32 sp7C;
     s32 sp80;
     s32 sp84;
-    s32 *sp88;
+    char *sp88;
     u8 *sp8C;
     s32 sp90;
     s32 sp94;
     s32 sp98;
-    s32 *var_s7;
+    u8 *var_s7;
     s32 var_a3;
-    s16 temp_s1;
-    s16 temp_s2;
+    s32 temp_s1;
+    s32 temp_s2;
     s16 var_s3;
     s32 temp_s0_2;
     s32 temp_s0_3;
@@ -116,8 +116,8 @@ void func_80027C44(void) {
     func_80045050(D_8008ED80, 0x32, 0, 0, 0x3E, 0xF0, 8, 0, 0x60, 2, 0);
     var_fp = 0;
     var_s7 = D_8008990C;
-    sp88 = &sp30;
-    sp8C = &D_80081A08;
+    sp88 = sp30;
+    sp8C = D_80081A08;
     sp90 = 0;
     sp94 = 0x490000;
     sp98 = 0x540000;
@@ -136,9 +136,9 @@ loop_5:
         } else {
             func_80039738(D_8008CF28, 4, 1, 0x51, D_80076364);
         }
-        sprintfToBuffer(&sp30, D_80076030, 4 - var_fp);
+        sprintfToBuffer(sp30, D_80076030, 4 - var_fp);
         if (var_fp != 0) {
-            func_80039738(D_8008CF28, 4, 1, 0x51, &sp30);
+            func_80039738(D_8008CF28, 4, 1, 0x51, sp30);
         } else {
             func_80039738(D_8008CF28, 4, 1, 0x51, D_80076364);
         }
@@ -167,7 +167,7 @@ loop_5:
             var_s2 = M2C_FIELD(temp_v0, u8 *, 0x5C);
             var_s1 = M2C_FIELD(temp_v0, u8 *, 0x5D);
             if (sp84 == temp_s5) {
-                var_s1 = M2C_FIELD(&(&D_80081A08)[var_fp], u8 *, 1);
+                var_s1 = M2C_FIELD(&D_80081A08[var_fp], u8 *, 1);
                 var_s2 = *sp8C;
             }
             temp_s6 = sp94 >> 0x10;
@@ -176,16 +176,16 @@ loop_5:
             func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s4, (var_s1 * 0x5C) + D_8007F618);
             if (sp84 != temp_s5) {
                 temp_s0_5 = (temp_s0_4 * 4) + D_8008B3A4;
-                sprintfToBuffer(&sp30, D_80076030, M2C_FIELD(temp_s0_5, s16 *, 0x4C));
+                sprintfToBuffer(sp30, D_80076030, M2C_FIELD(temp_s0_5, s16 *, 0x4C));
                 func_80039738(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s6, sp88);
                 sprintfToBuffer(sp88, D_80076030, M2C_FIELD(temp_s0_5, s16 *, 0x4E));
                 func_80039738(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s4, sp88);
                 func_80030B14(D_8008B3A4, var_s1, &sp40, &sp44, &sp48, &sp4A, &sp4C, &sp4E, &sp50, &sp52, &sp54, &sp58);
-                func_80024EE0(sp54, sp88);
+                func_80024EE0(sp54, (s8 *) sp88);
                 func_80039738(D_8008CEB0, 4, 0, 0x1CA, (s32 *) temp_s4, sp88);
                 if (temp_s5 == 9) {
                     func_80030B14(D_8008B3A4, var_s2, &sp5C, &sp60, &sp64, &sp66, &sp68, &sp6A, &sp6C, &sp6E, &sp70, &sp74);
-                    func_80024EE0(sp70, sp88);
+                    func_80024EE0(sp70, (s8 *) sp88);
                     var_a3 = 0x1CA;
                     goto block_19;
                 }

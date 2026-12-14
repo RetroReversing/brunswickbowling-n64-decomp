@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001092C(f64, f64, void *, f64 *);     /* extern */
+M2C_UNK func_8001092C(f64, s32, f64, void *, f64 *);     /* extern */
 extern f64 D_80072690;
 extern f64 D_80072698;
 extern f64 D_800726A0;
@@ -25,7 +25,7 @@ extern f64 D_800726B0;
 extern f64 D_800726B8;
 extern M2C_UNK D_8007C4F0;
 
-void func_800077A4(s32 arg0, M2C_UNK arg2, f64 arg3, f64 arg4, f64 arg6, void *arg8, void *arg9) {
+void func_800077A4(s32 arg0, s32 arg1, M2C_UNK arg2, f64 arg3, f64 arg4, f64 arg6, void *arg8, void *arg9) {
     f64 sp28[9];
     f64 temp_fa0;
     f64 temp_fa0_2;
@@ -82,7 +82,7 @@ void func_800077A4(s32 arg0, M2C_UNK arg2, f64 arg3, f64 arg4, f64 arg6, void *a
         sp28[0] = temp_fv1_2 * M2C_FIELD(arg8, f64 *, 0);
         sp28[1] = temp_fv1_2 * M2C_FIELD(arg8, f64 *, 8);
         sp28[2] = temp_fv1_2 * M2C_FIELD(arg8, f64 *, 0x10);
-        func_8001092C(temp_fa0, temp_fa1, arg9, sp28);
+        func_8001092C(temp_fa0, arg1, temp_fa1, arg9, sp28);
         temp_ft2_3 = (M2C_FIELD(temp_s0, f64 *, 0x70) * M2C_FIELD(temp_s0, f64 *, 0x28)) - (M2C_FIELD(temp_s0, f64 *, 0x78) * M2C_FIELD(temp_s0, f64 *, 0x20));
         M2C_FIELD(temp_s0, f64 *, 0) = (f64) (M2C_FIELD(temp_s0, f64 *, 0) + (var_fs0 * M2C_FIELD(temp_s0, f64 *, 0x50)));
         M2C_FIELD(temp_s0, f64 *, 0x10) = (f64) (M2C_FIELD(temp_s0, f64 *, 0x10) + (var_fs0 * M2C_FIELD(temp_s0, f64 *, 0x60)));

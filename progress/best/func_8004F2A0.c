@@ -1,54 +1,41 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern u32 *D_8009CC60;
 
-extern void *D_8009CC60;
+void func_8004F2A0(s16 *arg0, s32 arg1) {
+    u32 *g0;
+    u32 *g1;
+    u32 *g2;
+    u32 *g3;
+    u32 *g4;
+    u32 *p;
+    u32 a1;
+    u32 c0;
+    u32 c1;
+    u32 c2;
 
-void func_8004F2A0(void *arg0, s32 arg1) {
-    void **__base_D_8009CC60;
-    s32 temp_a1;
-    void *temp_a2;
-    void *temp_a2_2;
-    void *temp_a2_3;
-    void *temp_a2_4;
-    s32 temp;
-    int temp2;
-    int temp3;
-
-    temp = arg1 & 0xFFFF;
-    temp_a1 = temp;
-    __base_D_8009CC60 = &D_8009CC60;
-    temp_a2 = (*__base_D_8009CC60);
-    temp_a2 += 8;
-    temp_a2_2 = temp_a2;
-    temp_a2_2 += 8;
-
- temp_a2_3 = temp_a2_2;
- temp_a2_3 += 8;
-        M2C_FIELD(D_8009CC60, s32 *, 4) = 0x0F0A4000;
-    M2C_FIELD(D_8009CC60, s32 *, 0) = 0xB900031D;
-    M2C_FIELD(temp_a2, s32 *, 4) = 0x300000;
-    M2C_FIELD(D_8009CC60, s32 *, 8) = 0xBA001402;
-    do { M2C_FIELD(temp_a2_2, s32 *, 4) = (s32) ((temp_a1 << 0x10) | temp_a1); } while (0);
-    M2C_FIELD(temp_a2, s32 *, 8) = 0xF7000000;
-    do { temp_a2_4 = temp_a2_3;
-    temp_a2_3 = temp_a2_4;
-    temp_a2_4 += 8;
-    temp3 = ((M2C_FIELD(arg0, s16 *, 0) + M2C_FIELD(arg0, s16 *, 4)) & 0x3FF) << 0xE;
-    temp2 = ((M2C_FIELD(arg0, s16 *, 2) + M2C_FIELD(arg0, s16 *, 6)) & 0x3FF) * 4; } while (0);
-    M2C_FIELD(temp_a2_2, s32 *, 8) = (s32) (0xF6000000 | temp3 | temp2);
-    ((*__base_D_8009CC60)) = temp_a2_4 + 8;
-    do { do { M2C_FIELD(temp_a2_3, s32 *, 4) = (s32) ((((u16) M2C_FIELD(arg0, s16 *, 0) & 0x3FF) << 0xE) | (((u16) M2C_FIELD(arg0, s16 *, 2) & 0x3FF) * 4)); } while (0); } while (0);
-    do { M2C_FIELD(temp_a2_3, s32 *, 8) = 0xE7000000; } while (0);
-    M2C_FIELD(temp_a2_4, s32 *, 4) = 0;
+    c0 = 0xB900031D;
+    c1 = 0x0F0A4000;
+    c2 = 0xBA001402;
+    p = D_8009CC60;
+    a1 = arg1 & 0xFFFF;
+    g0 = p;
+    p += 2;
+    g1 = p;
+    p += 2;
+    g2 = p;
+    p += 2;
+    g3 = p;
+    p += 2;
+    g4 = p;
+    p += 2;
+    g0[0] = c0;
+    g0[1] = c1;
+    g1[0] = c2;
+    g1[1] = 0x00300000;
+    g2[0] = 0xF7000000;
+    g2[1] = (a1 << 16) | a1;
+    g3[0] = 0xF6000000 | (((arg0[0] + arg0[2]) & 0x3FF) << 14) | (((arg0[1] + arg0[3]) & 0x3FF) * 4);
+    g3[1] = ((((u16)arg0[0]) & 0x3FF) << 14) | ((((u16)arg0[1]) & 0x3FF) * 4);
+    g4[0] = 0xE7000000;
+    g4[1] = 0;
+    D_8009CC60 = p;
 }
