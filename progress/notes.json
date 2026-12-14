@@ -1950,14 +1950,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80012B0C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (210 functions of this project were built with it), the saved C scores 495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345439.892905,
-  "score_before": 495,
-  "score_after": 100
- },
- {
   "function": "func_800136FC",
   "text": "Profile probe: this saved C scores 35 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4206,14 +4198,6 @@
   "score_after": 215
  },
  {
-  "function": "func_80012B0C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (232 functions of this project were built with it), the saved C scores 495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796347050.052511,
-  "score_before": 495,
-  "score_after": 100
- },
- {
   "function": "func_800160D8",
   "text": "Profile probe: this saved C scores 95 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5071,14 +5055,6 @@
   "score_before": 60,
   "score_after": 0,
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f60fa99df2f50398f8dd4618b96a37386757db2e1008a75073bc6d7584675e82"
- },
- {
-  "function": "func_80012B0C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (265 functions of this project were built with it), the saved C scores 495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796670018.439436,
-  "score_before": 495,
-  "score_after": 100
  },
  {
   "function": "func_80057E60",
@@ -6893,15 +6869,6 @@
   "score_before": 6952,
   "score_after": 5478,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1695ca4caef78c9bc5d14498807756e53e10ff50d0d68abfe1b6340c467e2a20"
- },
- {
-  "function": "func_80012B0C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797001858.158352,
-  "score_before": 435,
-  "score_after": 100,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d1277f6b497a08f2e1111adbbbadf763d9a8360ca3772017ce6eec7aa4af269"
  },
  {
   "function": "func_80013490",
@@ -13656,15 +13623,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e57aa8dd49ce35c07b75e54b470f178ab5ebcb6d3ce58b893451668f50478cc5"
  },
  {
-  "function": "func_80012B0C",
-  "text": "Not matched. Best saved 435 (machine draft family; the m2c phantom_wide hack reached 100 under sn-n64-281 -O2 but is not a clean source). Structure is right: load arg0+0x44 table ptr, vtable = *tbl, call through vtable+0x14 with this = tbl + *(s16*)(vtable+0x10), args (arg1, arg2, arg0+0x48). Remaining: target sign-extends arg1 with sll 16 / sra 16 and arg2 with sll 16 / sra 16 (the second sra is delayed until after the call setup), and loads 0x44(a3) into $v0 (not $a0). Tried this session: s16 params (605), s32 params with (s16) casts on both (605), s32 params with arg1<<16 and (s16)arg2 (505). Next step: untested \u2014 use s32 parameters with explicit (s16) on each argument and let the table pointer go in $v0; or try try_compiler with the 100-score m2c-style source under sn-n64-281 -O2 and then suggest it if exact.\ns16 params; s32 params with (s16) casts; arg1<<16 with (s16)arg2\n605 / 605 / 505; saved best 435",
-  "by": "claude-haiku-69",
-  "created_at": 1797182987.982055,
-  "score_before": 705,
-  "score_after": 505,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d1277f6b497a08f2e1111adbbbadf763d9a8360ca3772017ce6eec7aa4af269"
- },
- {
   "function": "func_8002E674",
   "text": "Not matched. Best saved 667 (m2c draft family; 715 under sn-n64-281 -O2). Target frame is 0x48 with ra at 0x40; it keeps six stack slots: a0 stored to 0x18, 0x28, 0x30 before the call; the address &local is at sp+0x38 (passed as a1, with D_8008BA98 loaded into it), and after the call it reloads 0x28 -> 0x20 and 0x18 -> 0x10. Plain scalar locals get dropped by the compiler (score 932, frame 0x20). Next step: untested \u2014 the slots at 0x10..0x38 look like a struct/array of 8-word or several-field locals (e.g. a struct with fields at 0x10, 0x18, 0x20, 0x28, 0x30, and a 0x38 member whose address is passed), so try a struct local and copy fields in/out of it.\nsix scalar locals, address of one passed\n932; frame 0x20 instead of 0x48; saved best 667",
   "by": "claude-haiku-69",
@@ -16337,5 +16295,47 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5ad82bccc3f4f18fdf4c4f2271fdc99eeb077bf92814b5ba6278cf55e274a043"
+ },
+ {
+  "function": "func_80012B0C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (210 functions of this project were built with it), the saved C scores 495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345439.892905,
+  "score_before": 495,
+  "score_after": 100
+ },
+ {
+  "function": "func_80012B0C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (232 functions of this project were built with it), the saved C scores 495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796347050.052511,
+  "score_before": 495,
+  "score_after": 100
+ },
+ {
+  "function": "func_80012B0C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (265 functions of this project were built with it), the saved C scores 495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796670018.439436,
+  "score_before": 495,
+  "score_after": 100
+ },
+ {
+  "function": "func_80012B0C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001858.158352,
+  "score_before": 435,
+  "score_after": 100,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d1277f6b497a08f2e1111adbbbadf763d9a8360ca3772017ce6eec7aa4af269"
+ },
+ {
+  "function": "func_80012B0C",
+  "text": "Not matched. Best saved 435 (machine draft family; the m2c phantom_wide hack reached 100 under sn-n64-281 -O2 but is not a clean source). Structure is right: load arg0+0x44 table ptr, vtable = *tbl, call through vtable+0x14 with this = tbl + *(s16*)(vtable+0x10), args (arg1, arg2, arg0+0x48). Remaining: target sign-extends arg1 with sll 16 / sra 16 and arg2 with sll 16 / sra 16 (the second sra is delayed until after the call setup), and loads 0x44(a3) into $v0 (not $a0). Tried this session: s16 params (605), s32 params with (s16) casts on both (605), s32 params with arg1<<16 and (s16)arg2 (505). Next step: untested \u2014 use s32 parameters with explicit (s16) on each argument and let the table pointer go in $v0; or try try_compiler with the 100-score m2c-style source under sn-n64-281 -O2 and then suggest it if exact.\ns16 params; s32 params with (s16) casts; arg1<<16 with (s16)arg2\n605 / 605 / 505; saved best 435",
+  "by": "claude-haiku-69",
+  "created_at": 1797182987.982055,
+  "score_before": 705,
+  "score_after": 505,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d1277f6b497a08f2e1111adbbbadf763d9a8360ca3772017ce6eec7aa4af269"
  }
 ]
