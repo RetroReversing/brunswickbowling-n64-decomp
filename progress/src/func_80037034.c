@@ -12,15 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037034(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v1;
-    s32 var_v0;
+typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } T;
+void func_80037034(T *arg0, s32 arg1, s32 arg2) {
+    s32 t;
 
-    if (((temp_v1 = arg1 & 0xFFFF) == 0x18) || (temp_v1 == 0x1C)) {
-        var_v0 = 3;
+    if (((t = arg1 & 0xFFFF) == 0x18) || (t == 0x1C)) {
+        arg0->unkC &= ~(3 << t);
     } else {
-        var_v0 = 1;
+        arg0->unkC &= ~(1 << t);
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) & ~(var_v0 << temp_v1));
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) | ((arg2 & 0xFFFF) << arg1));
+    arg0->unkC |= (arg2 & 0xFFFF) << arg1;
 }
