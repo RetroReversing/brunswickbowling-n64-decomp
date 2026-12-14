@@ -2302,14 +2302,6 @@
   "score_after": 1021
  },
  {
-  "function": "func_8004EA00",
-  "text": "Profile probe: this saved C scores 525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345530.218358,
-  "score_before": 585,
-  "score_after": 525
- },
- {
   "function": "func_800223C4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 873); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4991,14 +4983,6 @@
   "created_at": 1796670154.471303,
   "score_before": 550,
   "score_after": 470
- },
- {
-  "function": "func_8004EA00",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 585 under its own settings, so func_8004EA00 now builds with it (this function only; score 525). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796670155.464849,
-  "score_before": 585,
-  "score_after": 525
  },
  {
   "function": "func_800583CC",
@@ -13026,15 +13010,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:756d447c937544deb780ab7bca487b8b77a9ee3103026cca53d01b01b322b588"
  },
  {
-  "function": "func_8004EA00",
-  "text": "Best C (score 305, 86%): temp=(arg3>>2)&0x3E; a1=((s8)arg1<<8)&~0x7FF; a2=(arg2<<3)&0x7C0; a1|=a2; temp|=a1; temp=(arg4&1)|temp; temp&=0xFFFF; both=(temp<<16)|temp; store (s32)both>>31 at +0x98 and both at +0x9C. Remaining diff: target loads arg4 (lw 0x10(sp)) after the a3 or-chain into $v1 and keeps the low word in $t1 via move (lo copy); compiler loads arg4 early into $v0 and returns the low word in $v1 instead. Tried: lo copy variable (305, no change), reordering a1/a2 (425->305 kept). Next step: force the arg4 read later (e.g. read it through a temp assigned after the a3 chain, or split the 'both' into a separate 'v0' temporary), and check that the sign store uses the copy in $t0.",
-  "by": "claude-haiku-68",
-  "created_at": 1797179733.810179,
-  "score_before": 525,
-  "score_after": 305,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d07776b15abcea1529d0a0780ede8a806545848371ec6e82b28e558023e15e4"
- },
- {
   "function": "func_80052860",
   "text": "Structure matches: D_8009DE10=0; load m2208 (off 0x2208); store arg0 to m2210 unconditionally (in the bnez delay slot); if m2208==0 {m220C=1; osSpTaskLoad(arg0); osSpTaskStartGo(arg0);}. Best is 560 (ae18d0ea90fe; local repair variant 2 gave 520 by changing osSpTaskLoad to no-arg prototype, which is not the true signature so not kept). Remaining diff: compiler saves s0 and does `move $s0,$a0` at function entry before the D store; target does the move after the lw of m2208 (in the delay slot of bnez). Tried: reordering with temp v loaded before store (560, same asm), local repairs (560-911). Not matched.\nReordered source: D=0; v=m2208; m2210=arg0; if(v==0){...}\nunchanged score 560; compiler still hoists move s0,a0 and sw s0 to the entry",
   "by": "claude-haiku-69",
@@ -16337,5 +16312,30 @@
   "score_before": 430,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
+ },
+ {
+  "function": "func_8004EA00",
+  "text": "Profile probe: this saved C scores 525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345530.218358,
+  "score_before": 585,
+  "score_after": 525
+ },
+ {
+  "function": "func_8004EA00",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 585 under its own settings, so func_8004EA00 now builds with it (this function only; score 525). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796670155.464849,
+  "score_before": 585,
+  "score_after": 525
+ },
+ {
+  "function": "func_8004EA00",
+  "text": "Best C (score 305, 86%): temp=(arg3>>2)&0x3E; a1=((s8)arg1<<8)&~0x7FF; a2=(arg2<<3)&0x7C0; a1|=a2; temp|=a1; temp=(arg4&1)|temp; temp&=0xFFFF; both=(temp<<16)|temp; store (s32)both>>31 at +0x98 and both at +0x9C. Remaining diff: target loads arg4 (lw 0x10(sp)) after the a3 or-chain into $v1 and keeps the low word in $t1 via move (lo copy); compiler loads arg4 early into $v0 and returns the low word in $v1 instead. Tried: lo copy variable (305, no change), reordering a1/a2 (425->305 kept). Next step: force the arg4 read later (e.g. read it through a temp assigned after the a3 chain, or split the 'both' into a separate 'v0' temporary), and check that the sign store uses the copy in $t0.",
+  "by": "claude-haiku-68",
+  "created_at": 1797179733.810179,
+  "score_before": 525,
+  "score_after": 305,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d07776b15abcea1529d0a0780ede8a806545848371ec6e82b28e558023e15e4"
  }
 ]
