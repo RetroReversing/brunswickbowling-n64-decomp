@@ -2406,14 +2406,6 @@
   "score_after": 470
  },
  {
-  "function": "func_80022B80",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 640); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345546.163349,
-  "score_before": 640,
-  "score_after": 1690
- },
- {
   "function": "func_80038640",
   "text": "Profile probe: this saved C scores 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5213,14 +5205,6 @@
   "score_after": 440
  },
  {
-  "function": "func_80022B80",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796670348.273543,
-  "score_before": 560,
-  "score_after": 1690
- },
- {
   "function": "func_800118B8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1890 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3055 under its own settings (the saved C: 455); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7005,15 +6989,6 @@
   "score_before": 3405,
   "score_after": 2485,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9c8046e3887a73953c212e2c91da78a9be702b9df13c06a8142b16d7b43c23be"
- },
- {
-  "function": "func_80022B80",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797001897.583662,
-  "score_before": 465,
-  "score_after": 1690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:969ca325a1dd58a59bfeeee6b9708f536df430f2ff28083c5147eb4dcf7816b8"
  },
  {
   "function": "func_80037034",
@@ -14015,15 +13990,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a6d88f79cc8ce1a6f70c9c2af310cb984c8a8c0898e73626603de5d8e66dc099"
  },
  {
-  "function": "func_80022B80",
-  "text": "Semantics: if (arg2==NULL) arg2=D_80089110; saved=arg2[1]; copy 0xA0 bytes from arg1 to arg2 in 16-byte blocks (4 lw/4 sw per iter, loop end = arg1+0xA0); arg2[1]=saved; return arg2. Frame is 8 bytes, allocated in the bnez delay slot; saved word lives in 0($sp). My hand C (plain pointer loop, and the t0..t3 temporaries version) scored 2615 / 2160, worse than the m2c saved best 465. Target also loads 4($a2) right after the join, before the copy loop. Next step: write the loop with explicit `s32 saved` kept live across the loop so it spills to the stack slot, and make the NULL assignment a separate path (if (arg2==NULL) arg2 = ...; saved = arg2[1]) so the join is at the lw; or start from saved_best (465) and try_local_repairs with structured_backedge / guard_forward_jump.",
-  "by": "claude-haiku-69",
-  "created_at": 1797184112.110243,
-  "score_before": 2705,
-  "score_after": 2160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:969ca325a1dd58a59bfeeee6b9708f536df430f2ff28083c5147eb4dcf7816b8"
- },
- {
   "function": "func_800118B8",
   "text": "Target (104 bytes): a2 defaults to &D_8007F218 when NULL; saves dst[1] into an 8-byte stack slot; copies src (a1) to dst in 16-byte blocks while a1 != a1+0x1C0 (end computed before loop); after loop copies one more word src[0x70] -> dst[0x70] (dst+0x1C0), restores dst[1] from the stack slot, returns dst. Frame is 8 (saved word on stack; use volatile). Tried: temporaries per word (a,b,c,e) with non-volatile saved (2405), volatile saved + direct copy (1895), volatile saved + w0..w3 temps (1935). Compiler unrolls or re-associates the loop; the target keeps the 4 loads grouped, then 4 stores, with the copy pointer as a1 and dst as v1. Saved best is 455 from an earlier attempt. Unfinished.\nvolatile saved + direct 4-word copy loop\nscore 1895, best of this claim but saved best is 455 from earlier",
   "by": "claude-haiku-68",
@@ -16555,5 +16521,39 @@
   "score_before": 1560,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5fec7975a010b95bcd57b9d058f906ef4db11f9479ae9c8d686d36a6ab22c57f"
+ },
+ {
+  "function": "func_80022B80",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 640); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345546.163349,
+  "score_before": 640,
+  "score_after": 1690
+ },
+ {
+  "function": "func_80022B80",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796670348.273543,
+  "score_before": 560,
+  "score_after": 1690
+ },
+ {
+  "function": "func_80022B80",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001897.583662,
+  "score_before": 465,
+  "score_after": 1690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:969ca325a1dd58a59bfeeee6b9708f536df430f2ff28083c5147eb4dcf7816b8"
+ },
+ {
+  "function": "func_80022B80",
+  "text": "Semantics: if (arg2==NULL) arg2=D_80089110; saved=arg2[1]; copy 0xA0 bytes from arg1 to arg2 in 16-byte blocks (4 lw/4 sw per iter, loop end = arg1+0xA0); arg2[1]=saved; return arg2. Frame is 8 bytes, allocated in the bnez delay slot; saved word lives in 0($sp). My hand C (plain pointer loop, and the t0..t3 temporaries version) scored 2615 / 2160, worse than the m2c saved best 465. Target also loads 4($a2) right after the join, before the copy loop. Next step: write the loop with explicit `s32 saved` kept live across the loop so it spills to the stack slot, and make the NULL assignment a separate path (if (arg2==NULL) arg2 = ...; saved = arg2[1]) so the join is at the lw; or start from saved_best (465) and try_local_repairs with structured_backedge / guard_forward_jump.",
+  "by": "claude-haiku-69",
+  "created_at": 1797184112.110243,
+  "score_before": 2705,
+  "score_after": 2160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:969ca325a1dd58a59bfeeee6b9708f536df430f2ff28083c5147eb4dcf7816b8"
  }
 ]
