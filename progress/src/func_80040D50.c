@@ -78,6 +78,8 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
     s32 *var_a1_3;
     s32 *var_a1_4;
     char *var_v1;
+    char *source;
+    s32 kind;
     s32 var_a2;
     s32 var_a2_2;
     s32 var_s3;
@@ -94,20 +96,22 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
 
     var_s3 = arg2;
     var_a2 = 0;
+    source = D_8008CEB0;
+    kind = 6;
     var_v1 = D_8008D8EC;
     var_a1 = D_8008D9EC;
-    __repair_rows: {
-        do { M2C_FIELD(var_v1, s32 **, 0xC) = var_a1; } while (0); M2C_FIELD(var_v1, s32 **, 8) = D_8008CEB0;
-        M2C_FIELD(var_v1, s32 *, 0) = 6;
+    do {
+        M2C_FIELD(var_v1, s32 **, 0xC) = var_a1;
+        M2C_FIELD(var_v1, char **, 8) = source;
+        M2C_FIELD(var_v1, s32 *, 0) = kind;
         var_v1 += 0x10;
         var_a2 += 1;
         var_a1 += 0x20;
-    }
-if (var_a2 < 0x10) goto __repair_rows;
+    } while (var_a2 < 0x10);
     if (var_s3 == -1) {
         var_s3 = M2C_FIELD(arg0, s32 *, 0x8C);
     }
-    sprintfToBuffer(D_8008D9EC, D_8007920C, var_a2);
+    sprintfToBuffer(D_8008D9EC, D_8007920C, var_a2, kind);
     sprintfToBuffer(D_8008D9EC + 0x20, D_8007920C);
     sprintfToBuffer(D_8008D9EC + 0x40, D_8007920C);
     var_s4 = 4;

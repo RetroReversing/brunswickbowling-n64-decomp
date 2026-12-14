@@ -9815,15 +9815,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
  },
  {
-  "function": "func_80040D50",
-  "text": "Saved best 1235 revision b6ef91a5f60e5f6aefde corrects initial loop byte strides and uses target-backed output index progression. Diagnostic source /tmp/brunswick-terra3q-evidence/loop-locals.c with sn-n64-281 flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-strength-reduce scores 1, zero rendered instruction differences; NOT a verified match. Judge cannot verify switch table at D_800795E8: get_data_unit calls it 72 bytes of BSS with no ROM bytes; target loads it and jumps through it. Mutable format D_8007920C is BSS, so preserve first call arguments. Full evidence /tmp/brunswick-terra3q-evidence/.",
-  "by": "manual-faeb8d5940a84f5a",
-  "created_at": 1797032500.464753,
-  "score_before": 51315,
-  "score_after": 1235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
- },
- {
   "function": "func_8002BFC8",
   "text": "Hand-off of func_8002BFC8: best 105 (2 differing rows) in /tmp/dd-8002bfc8-evidence/firstlocal1.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $a0, $v0 | \n  r | sll $v0, $a0, 0x10 | sll $v0, $v0, 0x10\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (1 row):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 201 puts a value computed from pseudo 84 into $v0 (the function's result).\n  cause: conflict: insn 34 sets $a0 as argument 1 of the call to func_8002BFC8 (insn 38), C line 28 while pseudo 84 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 82 (1.12), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 34 sets $a0 as argument 1 of the call to func_8002BFC8 (insn 38), C line 28 while pseudo 82 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 34 puts a copy of pseudo 87 into $a0 for the call to func_8002BFC8 (insn 38), argument 1, C line 28. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - Structured switch, target-backed shared +30 path, second byte reread and unsigned shifts: SN3420 to105.\n  - Common shifted-word exit, signed16 type2 locals and target-backed first-byte s32 local produced105; only move a0,v0 then shift source differs.\n  - Natural local types, lifetimes, declaration ordering, return forms and compiler flags tie or worsen; details in notes.\n\nFindings:\nTarget recursion and all reads including conditional second +0xF read retained. Target and candidate return the same low16 sign extension. Original saved C had signed-left-shift UB; current source uses defined unsigned shifts. Do not force missing move with dead writes, artificial fences or fixed-register scaffolding.",
   "by": "manual-b31218a1e9d64475",
@@ -9858,15 +9849,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
- },
- {
-  "function": "func_80040D50",
-  "text": "Read-only search_rom recovered the target 18-entry jump table at ROM offset 0x795E8: 80040e28 80040f10 80040f74 80041058 800414e4 800414e4 800410f4 80041158 80041388 8004143c 800413c0 80041474 800412a8 800412e0 80041288 80041224 80041350 80041318. The score-1 compiler trial d6ced067a4ef2757faed emits labels corresponding to all 18 by instruction/label comparison: $L7 for cases 4/5 is on the same lui at target 0x800414e4. However the project treats virtual D_800795E8 as BSS/unmapped; app cannot compare the table and has not returned score 0. Do not mark matched or apply profile on this evidence alone.",
-  "by": "manual-faeb8d5940a84f5a",
-  "created_at": 1797032694.605291,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
  },
  {
   "function": "func_80010D14",
@@ -9909,15 +9891,6 @@
   "score_before": 3116,
   "score_after": 2696,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2ea045d4b06ed53ad8a0281ab8650fa96a7861b8baa8e86035d206e6973e4560"
- },
- {
-  "function": "func_80040D50",
-  "text": "Independent isolated patched-linker replay by Sol reports exact linked instructions and all 18 table bytes for compiler trial d6ced067a4ef2757faed. The running app still records score 1 because of table mapping: no live-app match is recorded. Recheck normally after the reader fix ships; do not label matched on the isolated replay alone.",
-  "by": "manual-faeb8d5940a84f5a",
-  "created_at": 1797033108.649071,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
  },
  {
   "function": "func_80023B50",
@@ -10008,15 +9981,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d0aa2d7ffdaaf3098e25a4d35a15a2d7cf58bfd6a1cb4732b7612e97a5154a3"
- },
- {
-  "function": "func_80040D50",
-  "text": "Hand-off of func_80040D50: best 1235 (18 differing rows) in /tmp/brunswick-terra3q-evidence/last-direct.c.\n\nRemaining rows (marker | target | candidate):\n  i | lui $v0, %hi(D_8008CEB0) | lui $v0, %hi(D_8008D8EC)\n  i | addiu $t0, $v0, %lo(D_8008CEB0) | addiu $a1, $v0, %lo(D_8008D8EC)\n  o |  | lui $v0, %hi(D_8008D9EC)\n  i | addiu $a3, $zero, 6 | addiu $a3, $v0, %lo(D_8008D9EC)\n  i | lui $v0, %hi(D_8008D8EC) | lui $v0, %hi(D_8008CEB0)\n  i | addiu $v1, $v0, %lo(D_8008D8EC) | addiu $t1, $v0, %lo(D_8008CEB0)\n  o | lui $v0, %hi(D_8008D9EC) | addiu $t0, $zero, 6\n  i | addiu $a1, $v0, %lo(D_8008D9EC) | addiu $v1, $a1, 8\n  i | sw $a1, 0xc($v1) | sw $a3, 4($v1)\n  i | sw $t0, 8($v1) | sw $t1, ($v1)\n  > |  | addiu $v1, $v1, 0x10\n  r | sw $a3, ($v1) | sw $t0, ($a1)\n  r | addiu $v1, $v1, 0x10 | addiu $a1, $a1, 0x10\n  r | addiu $a1, $a1, 0x20 | addiu $a3, $a3, 0x20\n  o |  | move $a1, $s0\n  o | move $a1, $s0 | addiu $a3, $zero, 6\n  i | lui $v0, %hi(D_800795E8) | lui $v0, %hi(?.rdata)\n  i | addiu $v0, $v0, %lo(D_800795E8) | addiu $v0, $v0, %lo(?.rdata)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 151 (0.33), pseudo 152 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 147 puts a value computed from pseudo 132 into $a1 for the call to sprintfToBuffer (insn 149), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 151 (0.33), pseudo 152 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 163 puts a value computed from pseudo 138 into $a1 for the call to sprintfToBuffer (insn 165), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $t0 where the target has $a3 (1 row):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a3 where the target has $a1 (1 row):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: call-argument copy: insn 147 puts a value computed from pseudo 132 into $a1 for the call to sprintfToBuffer (insn 149), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: call-argument copy: insn 163 puts a value computed from pseudo 138 into $a1 for the call to sprintfToBuffer (insn 165), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - initial byte stride fix and indexed calls: 50990 to 1235\n  - source/kind locals with SN281 -fno-strength-reduce: diagnostic 1, trial d6ced067a4ef2757faed\n\nFindings:\nLive app cannot map D_800795E8 and records score 1, not a match. ROM search recovered all 18 table entries; isolated patched-linker replay verified exact linked instructions and table. Fix PR 6306 merged but running app remains unchanged. Full source, table comparison and compiler dump at /tmp/brunswick-terra3q-evidence/. Recheck normally after updated app runs; do not clai",
-  "by": "manual-faeb8d5940a84f5a",
-  "created_at": 1797035079.446858,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
  },
  {
   "function": "func_800193F4",
@@ -12502,14 +12466,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:11b1130ebfd45a85441858814804c301ee442a37ee750a5fba376f65f0e68533"
  },
  {
-  "function": "func_80040D50",
-  "text": "Live SN281 mfp64 -fno-strength-reduce now reports exact for non-submitting /tmp/terra1ac-evidence/prototypes-exact.c, including removal of dead initialization, unsigned wraparound D_8008E9E4 address, char-pointer field types and matched callee prototypes. Still do not apply: var_s3 index range and global record extents/effective types unproven; D_8007920C initially has four zero ROM bytes but is mutable and later calls omit variadic args, so runtime format contract is not established. Original 18-entry table proof in same evidence folder.",
-  "by": "manual-b42120a14678443a",
-  "created_at": 1797064068.328796,
-  "score_before": 1235,
-  "score_after": 1235
- },
- {
   "function": "func_80047B44",
   "text": "Historical 1218 source reads an uninitialized global-base pointer on empty/no-flag path and stores before loading overlapping source halfword. Corrected start_from scored 1638 and preserves target read/write order and u32 address wrapping. Integer-pointer and record effective types remain target-specific. Full evidence /tmp/brunswick-terra3ab-evidence/.\n(The best attempt is now C that does what the game does, score 1638: the lower-scoring C before it doesn't.)",
   "by": "manual-72d1e1c28fe044ef",
@@ -12597,14 +12553,6 @@
   "created_at": 1797067458.332949,
   "score_before": 2870,
   "score_after": 2870
- },
- {
-  "function": "func_80040D50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Live SN281 exact trial remains diagnostic only. Table index/object extents, effective types and mutable variadic format contract remain unproven. Corrected no-dead, raw-index and matched-prototype evidence /tmp/terra1ac-evidence. Do not apply until caveats resolved.",
-  "by": "manual-b42120a14678443a",
-  "created_at": 1797067491.366045,
-  "score_before": 1235,
-  "score_after": 1235
  },
  {
   "function": "func_80057FA0",
@@ -16555,5 +16503,57 @@
   "score_before": 465,
   "score_after": 465,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a01cbeb97b2eb313e3970d435e9149f551cfb6212dc3a297ea995b8b303c426"
+ },
+ {
+  "function": "func_80040D50",
+  "text": "Saved best 1235 revision b6ef91a5f60e5f6aefde corrects initial loop byte strides and uses target-backed output index progression. Diagnostic source /tmp/brunswick-terra3q-evidence/loop-locals.c with sn-n64-281 flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-strength-reduce scores 1, zero rendered instruction differences; NOT a verified match. Judge cannot verify switch table at D_800795E8: get_data_unit calls it 72 bytes of BSS with no ROM bytes; target loads it and jumps through it. Mutable format D_8007920C is BSS, so preserve first call arguments. Full evidence /tmp/brunswick-terra3q-evidence/.",
+  "by": "manual-faeb8d5940a84f5a",
+  "created_at": 1797032500.464753,
+  "score_before": 51315,
+  "score_after": 1235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
+ },
+ {
+  "function": "func_80040D50",
+  "text": "Read-only search_rom recovered the target 18-entry jump table at ROM offset 0x795E8: 80040e28 80040f10 80040f74 80041058 800414e4 800414e4 800410f4 80041158 80041388 8004143c 800413c0 80041474 800412a8 800412e0 80041288 80041224 80041350 80041318. The score-1 compiler trial d6ced067a4ef2757faed emits labels corresponding to all 18 by instruction/label comparison: $L7 for cases 4/5 is on the same lui at target 0x800414e4. However the project treats virtual D_800795E8 as BSS/unmapped; app cannot compare the table and has not returned score 0. Do not mark matched or apply profile on this evidence alone.",
+  "by": "manual-faeb8d5940a84f5a",
+  "created_at": 1797032694.605291,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
+ },
+ {
+  "function": "func_80040D50",
+  "text": "Independent isolated patched-linker replay by Sol reports exact linked instructions and all 18 table bytes for compiler trial d6ced067a4ef2757faed. The running app still records score 1 because of table mapping: no live-app match is recorded. Recheck normally after the reader fix ships; do not label matched on the isolated replay alone.",
+  "by": "manual-faeb8d5940a84f5a",
+  "created_at": 1797033108.649071,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
+ },
+ {
+  "function": "func_80040D50",
+  "text": "Hand-off of func_80040D50: best 1235 (18 differing rows) in /tmp/brunswick-terra3q-evidence/last-direct.c.\n\nRemaining rows (marker | target | candidate):\n  i | lui $v0, %hi(D_8008CEB0) | lui $v0, %hi(D_8008D8EC)\n  i | addiu $t0, $v0, %lo(D_8008CEB0) | addiu $a1, $v0, %lo(D_8008D8EC)\n  o |  | lui $v0, %hi(D_8008D9EC)\n  i | addiu $a3, $zero, 6 | addiu $a3, $v0, %lo(D_8008D9EC)\n  i | lui $v0, %hi(D_8008D8EC) | lui $v0, %hi(D_8008CEB0)\n  i | addiu $v1, $v0, %lo(D_8008D8EC) | addiu $t1, $v0, %lo(D_8008CEB0)\n  o | lui $v0, %hi(D_8008D9EC) | addiu $t0, $zero, 6\n  i | addiu $a1, $v0, %lo(D_8008D9EC) | addiu $v1, $a1, 8\n  i | sw $a1, 0xc($v1) | sw $a3, 4($v1)\n  i | sw $t0, 8($v1) | sw $t1, ($v1)\n  > |  | addiu $v1, $v1, 0x10\n  r | sw $a3, ($v1) | sw $t0, ($a1)\n  r | addiu $v1, $v1, 0x10 | addiu $a1, $a1, 0x10\n  r | addiu $a1, $a1, 0x20 | addiu $a3, $a3, 0x20\n  o |  | move $a1, $s0\n  o | move $a1, $s0 | addiu $a3, $zero, 6\n  i | lui $v0, %hi(D_800795E8) | lui $v0, %hi(?.rdata)\n  i | addiu $v0, $v0, %lo(D_800795E8) | addiu $v0, $v0, %lo(?.rdata)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 151 (0.33), pseudo 152 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 147 puts a value computed from pseudo 132 into $a1 for the call to sprintfToBuffer (insn 149), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 151 (0.33), pseudo 152 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 163 puts a value computed from pseudo 138 into $a1 for the call to sprintfToBuffer (insn 165), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $t0 where the target has $a3 (1 row):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a3 where the target has $a1 (1 row):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: call-argument copy: insn 147 puts a value computed from pseudo 132 into $a1 for the call to sprintfToBuffer (insn 149), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: call-argument copy: insn 163 puts a value computed from pseudo 138 into $a1 for the call to sprintfToBuffer (insn 165), argument 2, C lines 110, 111, 112. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - initial byte stride fix and indexed calls: 50990 to 1235\n  - source/kind locals with SN281 -fno-strength-reduce: diagnostic 1, trial d6ced067a4ef2757faed\n\nFindings:\nLive app cannot map D_800795E8 and records score 1, not a match. ROM search recovered all 18 table entries; isolated patched-linker replay verified exact linked instructions and table. Fix PR 6306 merged but running app remains unchanged. Full source, table comparison and compiler dump at /tmp/brunswick-terra3q-evidence/. Recheck normally after updated app runs; do not clai",
+  "by": "manual-faeb8d5940a84f5a",
+  "created_at": 1797035079.446858,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
+ },
+ {
+  "function": "func_80040D50",
+  "text": "Live SN281 mfp64 -fno-strength-reduce now reports exact for non-submitting /tmp/terra1ac-evidence/prototypes-exact.c, including removal of dead initialization, unsigned wraparound D_8008E9E4 address, char-pointer field types and matched callee prototypes. Still do not apply: var_s3 index range and global record extents/effective types unproven; D_8007920C initially has four zero ROM bytes but is mutable and later calls omit variadic args, so runtime format contract is not established. Original 18-entry table proof in same evidence folder.",
+  "by": "manual-b42120a14678443a",
+  "created_at": 1797064068.328796,
+  "score_before": 1235,
+  "score_after": 1235
+ },
+ {
+  "function": "func_80040D50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Live SN281 exact trial remains diagnostic only. Table index/object extents, effective types and mutable variadic format contract remain unproven. Corrected no-dead, raw-index and matched-prototype evidence /tmp/terra1ac-evidence. Do not apply until caveats resolved.",
+  "by": "manual-b42120a14678443a",
+  "created_at": 1797067491.366045,
+  "score_before": 1235,
+  "score_after": 1235
  }
 ]
