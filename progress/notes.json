@@ -7537,15 +7537,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8003F198",
-  "text": "Profile probe: this saved C scores 820 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002273.513831,
-  "score_before": 1090,
-  "score_after": 820,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:94f937179338cd84a0c65b6130897180f535502af56024b63473c3881fc7c5d9"
- },
- {
   "function": "func_80022EF0",
   "text": "Current claim br-dec11-p3-15: baseline compile of current revision f8c0d3c9dc771e7bbd97 reverified saved score 306; target 34 insns vs candidate 33. Remaining mismatch is frame: target allocates 0x28, saves s0/ra at 0x20/0x24, and stores loop a1/a0 at 0x18/0x10; candidate allocates 0x18 and omits the two loop stores. Corrected one-argument void func_80016604(void*) source already appears in prior history (score306); do not repeat. Safe-family prove_chain from current saved best generated 339, scored 326, no improvement at cap400; all known unsafe families excluded. Best source remains current saved best. Evidence from prior agents at /tmp/br-dec11-6g-evidence/ (private).",
   "by": "manual-c339ec958b574e99",
@@ -14659,15 +14650,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5f25971dc9905f2f5d87f2403a595f4103fcfc2227922e2de0d198623801aa52"
  },
  {
-  "function": "func_8003F198",
-  "text": "Not exact. Best C found (own profile score 1340, 81.3%; under sn-n64-281 via try_compiler score 205, 97.2%):\ntypedef struct { s32 w[6]; } Blk6; extern char D_80078FF0[] etc.; func_8003F198(void){ Blk6 tmp; f32 fs; tmp = *(Blk6*)D_80078FF0; func_80047128(D_80090174, D_80079028, 1, 0, 1); func_80047588(D_80090174, &tmp); func_80047128(D_8008FBE0, D_8007909C, 1, 0, 0); fs = D_800790C0; func_80047948(D_8008FBE0, 0.0f, 0.0f, 150.0f); func_800474A4(D_8008FBE0, fs); func_80047328(D_800903D8, D_8008FBE0, 1); func_80047948(D_800903D8, 19.0f, -20.0f, 108.0f); func_800474A4(D_800903D8, fs); }\nStructure, the 6-word struct copy, and all call args match. What remains under sn-n64-281: the target loads D_800790C0 through $at (lui at / lwc1 fs0 after the 150.0f setup `lui a3`), while mine loads it via $v0 and hoists the lui. Moving `fs = D_800790C0` after the 150.0f call gave 470 (worse). Next step (untested): keep the 205 ordering and try an intermediate float/temporary so gcc picks $at for the address (e.g. a static/const alias of D_800790C0 or a local f32 copied from it in the same expression as the first 150.0f call); or try_local_repairs on the 205 source under sn-n64-281 to choose among register-only options.",
-  "by": "claude-haiku-68",
-  "created_at": 1797191306.573428,
-  "score_before": 2559,
-  "score_after": 1340,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:94f937179338cd84a0c65b6130897180f535502af56024b63473c3881fc7c5d9"
- },
- {
   "function": "func_80011150",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session and not attempted. Release only; no C tried. The machine draft is wrong (undefined __base_D_8007DA48 use, repair junk). Start from the handoff notes on the claim: the target does not use incoming a1-a3, and the caller passes only the base and arg0.",
   "by": "claude-haiku-68",
@@ -16537,5 +16519,23 @@
   "created_at": 1797223223.313065,
   "score_before": 515,
   "score_after": 515
+ },
+ {
+  "function": "func_8003F198",
+  "text": "Profile probe: this saved C scores 820 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002273.513831,
+  "score_before": 1090,
+  "score_after": 820,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:94f937179338cd84a0c65b6130897180f535502af56024b63473c3881fc7c5d9"
+ },
+ {
+  "function": "func_8003F198",
+  "text": "Not exact. Best C found (own profile score 1340, 81.3%; under sn-n64-281 via try_compiler score 205, 97.2%):\ntypedef struct { s32 w[6]; } Blk6; extern char D_80078FF0[] etc.; func_8003F198(void){ Blk6 tmp; f32 fs; tmp = *(Blk6*)D_80078FF0; func_80047128(D_80090174, D_80079028, 1, 0, 1); func_80047588(D_80090174, &tmp); func_80047128(D_8008FBE0, D_8007909C, 1, 0, 0); fs = D_800790C0; func_80047948(D_8008FBE0, 0.0f, 0.0f, 150.0f); func_800474A4(D_8008FBE0, fs); func_80047328(D_800903D8, D_8008FBE0, 1); func_80047948(D_800903D8, 19.0f, -20.0f, 108.0f); func_800474A4(D_800903D8, fs); }\nStructure, the 6-word struct copy, and all call args match. What remains under sn-n64-281: the target loads D_800790C0 through $at (lui at / lwc1 fs0 after the 150.0f setup `lui a3`), while mine loads it via $v0 and hoists the lui. Moving `fs = D_800790C0` after the 150.0f call gave 470 (worse). Next step (untested): keep the 205 ordering and try an intermediate float/temporary so gcc picks $at for the address (e.g. a static/const alias of D_800790C0 or a local f32 copied from it in the same expression as the first 150.0f call); or try_local_repairs on the 205 source under sn-n64-281 to choose among register-only options.",
+  "by": "claude-haiku-68",
+  "created_at": 1797191306.573428,
+  "score_before": 2559,
+  "score_after": 1340,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:94f937179338cd84a0c65b6130897180f535502af56024b63473c3881fc7c5d9"
  }
 ]
