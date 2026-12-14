@@ -13961,15 +13961,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9823465dbb8f823dfe831767b07625da9850fdcce6a8d52f90ee5cacb621f672"
  },
  {
-  "function": "func_800224D8",
-  "text": "Target: frame 0x48, saves ra at 0x40; a1 spilled to 0x18, 0x30, 0x28; a0[2] loaded to 0x38; call func_8001C210(a1, &local@0x38); then copies 0x28->0x20 and 0x18->0x10. Stack layout is the problem: an s32 local array of 10 volatile slots (0x10..0x34) plus 0x38 and 0x3c pad got frame and ra placement close (score 745) but the address-taken local lands at 0x3c, not 0x38. Scores tried: 548 (frame 0x28), 747 (frame 0x40), 745 (frame 0x48 with a 0x3c slot). Saved best 417 is from an earlier attempt. Matched donor alSynAddPlayer is not the same shape.\nten volatile s32 slots plus address-taken sp38 and pad sp3c\nscore 745; frame now 0x48 but address-taken local at 0x3c instead of 0x38",
-  "by": "claude-haiku-68",
-  "created_at": 1797183077.960877,
-  "score_before": 724,
-  "score_after": 548,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d8c193bf1e52fe9c076d74f6a11b0af4fb46271c8e3df927f9e1f3439b17a25"
- },
- {
   "function": "func_8003FE98",
   "text": "Not matched. Best saved 225 (earlier revision). Current logic is right: if (arg1 & 1) return 0; else v = arg1 & 0xFF; loop: half = v>>1; count++; if (count>=5) return -1; if (half & 1) return count; v = half & 0xFF; \u2014 target shares one return of v1 (count) for the bit-set and loop-exit paths, with arg1 kept in $a1 and a copy in $a2. Tried: early return forms (965), shared-return break form (695), u8 params (600, best of this session but not better than 225). Remaining diff: the arg1 copy into $a2 before the &1 test and the order of the bnez/beqz blocks. Next step: untested \u2014 write the entry as v = arg1 (u32 copy) before the (arg1 & 1) test and a shared return of count, so the andi on arg1 uses $a1 and the masked copy stays in $a2.\nearly return; shared-return break form; u8 params\n965 / 695 / 600; saved best 225",
   "by": "claude-haiku-69",
@@ -16537,5 +16528,14 @@
   "score_before": 2940,
   "score_after": 980,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:75abaf49ba70f9b3888d19118b39d8041452d723367ddc127c9c3e00e989826a"
+ },
+ {
+  "function": "func_800224D8",
+  "text": "Target: frame 0x48, saves ra at 0x40; a1 spilled to 0x18, 0x30, 0x28; a0[2] loaded to 0x38; call func_8001C210(a1, &local@0x38); then copies 0x28->0x20 and 0x18->0x10. Stack layout is the problem: an s32 local array of 10 volatile slots (0x10..0x34) plus 0x38 and 0x3c pad got frame and ra placement close (score 745) but the address-taken local lands at 0x3c, not 0x38. Scores tried: 548 (frame 0x28), 747 (frame 0x40), 745 (frame 0x48 with a 0x3c slot). Saved best 417 is from an earlier attempt. Matched donor alSynAddPlayer is not the same shape.\nten volatile s32 slots plus address-taken sp38 and pad sp3c\nscore 745; frame now 0x48 but address-taken local at 0x3c instead of 0x38",
+  "by": "claude-haiku-68",
+  "created_at": 1797183077.960877,
+  "score_before": 724,
+  "score_after": 548,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0d8c193bf1e52fe9c076d74f6a11b0af4fb46271c8e3df927f9e1f3439b17a25"
  }
 ]
