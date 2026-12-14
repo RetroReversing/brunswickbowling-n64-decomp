@@ -1,0 +1,20 @@
+/* Same-name source lead: __rmonGetTCB in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
+OSThread *func_8006C950(void);
+
+RmonThreadNode *__rmonGetTCB(s32 threadNumber) {
+    register OSThread *tptr = func_8006C950();
+
+    if (threadNumber < 1) {
+        return NULL;
+    }
+
+    while (tptr->priority != -1) {
+        if (tptr->id == threadNumber) {
+            return (RmonThreadNode *)tptr;
+        }
+        tptr = tptr->tlnext;
+    }
+
+    return NULL;
+}
+

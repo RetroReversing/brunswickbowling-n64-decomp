@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001092C(f64, f64, s32, void *, s32 *); /* extern */
+void func_8001092C(s32, void *, void *); /* matched callee */
 M2C_UNK func_80010A28(s32, void *, f64 *);          /* extern */
 f64 func_80057DC0();                        /* extern */
 extern f64 D_800726C0;
@@ -104,7 +104,7 @@ void func_80007D34(s32 arg0, M2C_UNK arg2, f64 arg3, f64 arg4, f64 arg6, f64 arg
             sp30 = var_fv0;
             sp38 = 0;
             sp3C = 0;
-            func_8001092C(arg4, temp_ft2_2, arg0, arg12, &sp28);
+            func_8001092C(arg0, arg12, &sp28);
         }
         return;
     }

@@ -352,6 +352,8 @@ extern M2C_UNK D_8007CD00;
 extern M2C_UNK D_8007CF00;
 
 void func_80008408(s32 arg0, s32 arg1) {
+char *__repair_addr;
+
     f64 sp30[3];
     f64 sp48[3];
     f64 sp60[3];
@@ -1282,7 +1284,9 @@ void func_80008408(s32 arg0, s32 arg1) {
 
     var_s3 = arg1;
     var_s2 = arg0;
-    if ((u32) (M2C_FIELD(((var_s3 * 0xC8) + &D_8007C4F0), s32 *, 0x48) - 1) < 2U) {
+__repair_addr = (char *)(((var_s3 * 0xC8) + &D_8007C4F0));
+
+    if ((u32) (M2C_FIELD(__repair_addr, s32 *, 0x48) - 1) < 2U) {
         if (M2C_FIELD(((var_s2 * 0xC8) + &D_8007C4F0), s32 *, 0x48) != 1) {
             var_s2 = var_s3;
             var_s3 = arg0;

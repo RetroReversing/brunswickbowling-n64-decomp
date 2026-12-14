@@ -6,8 +6,8 @@
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1265 matching function(s), 366 best attempt(s)
-- **Completion:** 1,265 / 1,591 functions (79.5%). 129 set aside, excluded from completion.
+- **Progress:** 1273 matching function(s), 360 best attempt(s)
+- **Completion:** 1,273 / 1,589 functions (80.1%). 131 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -24,7 +24,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,265 of 1,720 functions in C |
+| The game's code in C | ⬜ in progress | 1,273 of 1,720 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | 6 resources mapped |
@@ -33,7 +33,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 <!-- decompdecomp:port:end -->
 
 A matching decompilation of BRUNSWICKBOWLING for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-1217 of 1865 functions are C that compiles to exactly the original code; the rest are still assembly.
+1269 of 1866 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).

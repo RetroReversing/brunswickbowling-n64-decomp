@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 
 extern int D_80092784;
 extern float D_80092764;
+void func_80011C10();
+void func_80016550();
 void func_80016604();
+void func_8001A318();
 void func_80023254();
 void func_8002D7E0();
+void func_8002E4A8();
 void func_8002E54C();
 s32 func_8003FD68();
+void func_800479A0(void *, f32); /* matched callee */
 void func_80047A68();
 s32 func_80057660();
-s32 func_80011C10();
-s32 func_80016550();
 s32 func_80016EF0();
-s32 func_8001A318();
-s32 func_8002E4A8();
 s32 func_80032558();
-s32 func_800479A0(s32 *, f32);              /* extern */
 s32 func_80047B44();
 extern f64 D_800744C8;
 extern f64 D_800744D0;
@@ -128,7 +128,7 @@ s32 func_800185BC(void *arg0) {
                     var_s0 = var_s0 == 0;
                 }
                 if (var_s0 != 0) {
-                    func_8002E4A8(&D_8008ABE0, &D_80082E60);
+                    func_8002E4A8(&D_8008ABE0);
                 } else {
                     func_8002E54C(&D_8008ABE0);
                 }
@@ -241,11 +241,8 @@ block_70:
                 M2C_FIELD(arg0, f64 *, 0x60) = (f64) M2C_FIELD(arg0, f64 *, 0x58);
             }
         }
-        {
-          __typeof__(((f32) (M2C_FIELD(arg0, f64 *, 0x58) * D_800744C8)) + 0) callArg = (f32) (M2C_FIELD(arg0, f64 *, 0x58) * D_800744C8);
-          D_80092784 = 1;
-          D_80092764 = callArg;
-        }
+        D_80092784 = 1;
+        D_80092764 = (f32) (M2C_FIELD(arg0, f64 *, 0x58) * D_800744C8);
         M2C_FIELD(D_800827A4, u16 *, 0x26) = (u16) (s32) ((M2C_FIELD(arg0, f64 *, 0x60) * D_800744C8 * D_800744D0) + D_800744D8);
         M2C_FIELD(arg0, s32 *, 0x3C) = 1;
         if (M2C_FIELD(arg0, s16 *, 0x56) >= 0x1C) {
