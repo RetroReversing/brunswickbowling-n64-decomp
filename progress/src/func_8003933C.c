@@ -11,14 +11,15 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+typedef struct { u8 pad0[0x16]; u16 u16_16; u16 u16_18; u8 pad1A[2]; s32 s32_1C; u8 pad20[4]; s32 s32_24; } SrcRec;
 
-s32 func_80036F08(void *arg0, s32 *, s32 *, s32); /* extern */
+s32 func_80036F08(void *, s32, s32 *, void *); /* extern */
 s32 strcasecmp(s32, s32 *);              /* extern */
 extern s32 D_80078100;
 extern s32 D_80078108;
 extern s32 D_80078114;
 extern s32 D_8007811C;
-extern s32 D_8008CCB0;
+extern SrcRec D_8008CCB0;
 extern s32 *D_8008DBEC;
 
 void func_8003933C(void *arg0, s32 arg1, s32 arg2) {
@@ -27,13 +28,13 @@ void func_8003933C(void *arg0, s32 arg1, s32 arg2) {
     u32 temp_a0;
     void *temp_v0;
 
-    D_8008DBEC = &D_8008CCB0;
-    func_80036F08(arg0, &D_8008CCB0, &D_80078100, 0);
-    if ((*(s32 *)((s8 *)&D_8008CCB0 + 0x1C)) != 0) {
-        (*(u16 *)((s8 *)arg0 + 0x14)) = (u16) (*(u16 *)((s8 *)&D_8008CCB0 + 0x16));
-        (*(u16 *)((s8 *)arg0 + 0x16)) = (u16) (*(u16 *)((s8 *)&D_8008CCB0 + 0x18));
-        (*(s32 *)((s8 *)arg0 + 0x18)) = (s32) (*(s32 *)((s8 *)&D_8008CCB0 + 0x1C));
-        (*(s32 *)((s8 *)arg0 + 0x1C)) = (s32) (*(s32 *)((s8 *)&D_8008CCB0 + 0x24));
+    D_8008DBEC = (s32 *)&D_8008CCB0;
+    func_80036F08(&D_8008CCB0, arg1, &D_80078100, 0);
+    if (D_8008CCB0.s32_1C != 0) {
+        (*(u16 *)((s8 *)arg0 + 0x14)) = (u16) D_8008CCB0.u16_16;
+        (*(u16 *)((s8 *)arg0 + 0x16)) = (u16) D_8008CCB0.u16_18;
+        (*(s32 *)((s8 *)arg0 + 0x18)) = (s32) D_8008CCB0.s32_1C;
+        (*(s32 *)((s8 *)arg0 + 0x1C)) = (s32) D_8008CCB0.s32_24;
         if (strcasecmp(arg1, &D_80078108) == 0) {
             (*(s32 *)((s8 *)arg0 + 0xC)) = 0x11;
             (*(s32 *)((s8 *)arg0 + 0x10)) = 2;

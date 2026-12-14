@@ -12729,14 +12729,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
  },
  {
-  "function": "func_8003933C",
-  "text": "Historical SN180 source calls func_80036F08 with wrong first two arguments: target passes (&D_8008CCB0, arg1, &D_80078100, NULL), whereas saved C passes (arg0, &D_8008CCB0, ...). Target and matched func_80036F08 confirm global-first contract. Historical strcasecmp declarations mismatch verified u8* parameters, and scan address adds signed integers where target wraps. Non-submitting partial correction /tmp/dd-8003933c-evidence/partial.c scores SN175; global object representation and alias behavior remain unverified, so do not treat this as faithful. Historical best remains retained.",
-  "by": "manual-49ef0cc9fc444334",
-  "created_at": 1797115385.449282,
-  "score_before": 180,
-  "score_after": 180
- },
- {
   "function": "func_80051204",
   "text": "Hand-off of func_80051204: best 290 (10 differing rows) in /tmp/terra1ae-callback.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | sll $v0, $a3, 3\n  r | lui $v0, %hi(D_8009DB28) | lui $v1, %hi(D_8009DB28)\n  r | addiu $v0, $v0, %lo(D_8009DB28) | addiu $v1, $v1, %lo(D_8009DB28)\n  < | sll $v1, $a3, 3 | \n  r | addu $v1, $v1, $v0 | addu $v0, $v0, $v1\n  o | addiu $v0, $a3, 1 | \n  r | sw $a0, ($v1) | sw $a0, ($v0)\n  r | sh $a2, 4($v1) | sh $a2, 4($v0)\n  r | sh $a1, 6($v1) | sh $a1, 6($v0)\n  o |  | addiu $v0, $a3, 1\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (4 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 92 (0.50), pseudo 93 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 92 (0.50), pseudo 93 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 92 (0.50), pseudo 93 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 88 (1.00), pseudo 89 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 88 (1.00), pseudo 89 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - Void no-fence snapshot KMC 255; typed six-record callback KMC 405 and SN281 290\n  - Precomputed counter value before stores ties SN281 290\n\nFindings:\nHistorical 20 source falls off nonvoid function when count is at least six and retains two one-shot fences. Sole matched caller ignores return; target register residue alone does not prove return contract. Data extent supports six eight-byte records; consumer calls callback with index, observed callback is void(s32). Typed void source is a hypothesis, not a verified original contract. Evidence /tmp/terra1ae-evidence.",
   "by": "manual-8e1d00a58747411a",
@@ -12751,14 +12743,6 @@
   "created_at": 1797115399.045705,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_8003933C",
-  "text": "Non-submitting exact SN281 diagnostic /tmp/dd-8003933c-evidence/exact-provisional.c scores 0: the corrected call and a typed global object make the target reload +0x1c after arg0 halfword stores. Matched func_80036F08 supports +0x16/+0x18 halfword and +0x1c/+0x20/+0x24 pointer fields. The only listed caller func_800432AC target has three direct calls with separate arg0 globals and 96x8 scan buffers, distinct from D_8008CCB0; buffers are spaced 0x300 apart. Full global object C identity and any other indirect/partial-overlap cases remain unproven; do not treat as verified match or apply profile yet. Historical best still contains wrong call.",
-  "by": "manual-49ef0cc9fc444334",
-  "created_at": 1797115544.279634,
-  "score_before": 180,
-  "score_after": 180
  },
  {
   "function": "func_8004E440",
@@ -12848,22 +12832,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
- },
- {
-  "function": "func_8003933C",
-  "text": "Hand-off of func_8003933C: best 180 (7 differing rows) in /tmp/dd-8003933c-evidence/historical.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a0, $s1 | move $a1, $s1\n  r | lw $v0, 0x1c($s1) | lw $v1, 0x1c($s1)\n  r | beqz $v0, 0x1a8 | beqz $v1, 0x1a4\n  o | sh $v0, 0x16($s0) | \n  < | lw $v0, 0x1c($s1) | \n  r | sw $v0, 0x18($s0) | sw $v1, 0x18($s0)\n  o |  | sh $v0, 0x16($s0)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (1.00), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (1.00), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a1 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.75), pseudo 85 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 127 puts a value computed from pseudo 120 into $a1 for the call to strcasecmp (insn 129), argument 2, C lines 37, 46, 57. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.75), pseudo 85 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 186 puts a value computed from pseudo 131 into $a1 for the call to strcasecmp (insn 188), argument 2, C lines 37, 46, 57. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - correct global-first call, matched prototypes, modular scan address: SN175, provisional alias caveat\n  - matched-callee-supported typed global fields: exact SN0 diagnostic, unsubmitted\n\nFindings:\nSaved historical SN180 passes wrong first two arguments to func_80036F08. Target uses global first and input string second. Matched callee supports global halfword and pointer fields, typed representation generates exact bytes; direct caller supplies three distinct global objects and three 0x300-byte scan buffers. Full C object identity, indirect callers and partial alias semantics remain unproved. Do not submit provisional exact without resolving caveats. Evidence /tmp/dd-8003933c-evidence.",
-  "by": "manual-49ef0cc9fc444334",
-  "created_at": 1797118047.246799,
-  "score_before": 180,
-  "score_after": 180
- },
- {
-  "function": "func_8003933C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 180: see the note (2 approaches tried)",
-  "by": "manual-49ef0cc9fc444334",
-  "created_at": 1797118047.260739,
-  "score_before": 180,
-  "score_after": 180
  },
  {
   "function": "func_80011460",
@@ -16337,5 +16305,37 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8284d662735a2f8400392c676dbd50fa7cb7c06e9b467cb2b2c02471dc2a9d50"
+ },
+ {
+  "function": "func_8003933C",
+  "text": "Historical SN180 source calls func_80036F08 with wrong first two arguments: target passes (&D_8008CCB0, arg1, &D_80078100, NULL), whereas saved C passes (arg0, &D_8008CCB0, ...). Target and matched func_80036F08 confirm global-first contract. Historical strcasecmp declarations mismatch verified u8* parameters, and scan address adds signed integers where target wraps. Non-submitting partial correction /tmp/dd-8003933c-evidence/partial.c scores SN175; global object representation and alias behavior remain unverified, so do not treat this as faithful. Historical best remains retained.",
+  "by": "manual-49ef0cc9fc444334",
+  "created_at": 1797115385.449282,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_8003933C",
+  "text": "Non-submitting exact SN281 diagnostic /tmp/dd-8003933c-evidence/exact-provisional.c scores 0: the corrected call and a typed global object make the target reload +0x1c after arg0 halfword stores. Matched func_80036F08 supports +0x16/+0x18 halfword and +0x1c/+0x20/+0x24 pointer fields. The only listed caller func_800432AC target has three direct calls with separate arg0 globals and 96x8 scan buffers, distinct from D_8008CCB0; buffers are spaced 0x300 apart. Full global object C identity and any other indirect/partial-overlap cases remain unproven; do not treat as verified match or apply profile yet. Historical best still contains wrong call.",
+  "by": "manual-49ef0cc9fc444334",
+  "created_at": 1797115544.279634,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_8003933C",
+  "text": "Hand-off of func_8003933C: best 180 (7 differing rows) in /tmp/dd-8003933c-evidence/historical.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a0, $s1 | move $a1, $s1\n  r | lw $v0, 0x1c($s1) | lw $v1, 0x1c($s1)\n  r | beqz $v0, 0x1a8 | beqz $v1, 0x1a4\n  o | sh $v0, 0x16($s0) | \n  < | lw $v0, 0x1c($s1) | \n  r | sw $v0, 0x18($s0) | sw $v1, 0x18($s0)\n  o |  | sh $v0, 0x16($s0)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (1.00), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (1.00), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a1 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.75), pseudo 85 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 127 puts a value computed from pseudo 120 into $a1 for the call to strcasecmp (insn 129), argument 2, C lines 37, 46, 57. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.75), pseudo 85 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 186 puts a value computed from pseudo 131 into $a1 for the call to strcasecmp (insn 188), argument 2, C lines 37, 46, 57. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - correct global-first call, matched prototypes, modular scan address: SN175, provisional alias caveat\n  - matched-callee-supported typed global fields: exact SN0 diagnostic, unsubmitted\n\nFindings:\nSaved historical SN180 passes wrong first two arguments to func_80036F08. Target uses global first and input string second. Matched callee supports global halfword and pointer fields, typed representation generates exact bytes; direct caller supplies three distinct global objects and three 0x300-byte scan buffers. Full C object identity, indirect callers and partial alias semantics remain unproved. Do not submit provisional exact without resolving caveats. Evidence /tmp/dd-8003933c-evidence.",
+  "by": "manual-49ef0cc9fc444334",
+  "created_at": 1797118047.246799,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_8003933C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 180: see the note (2 approaches tried)",
+  "by": "manual-49ef0cc9fc444334",
+  "created_at": 1797118047.260739,
+  "score_before": 180,
+  "score_after": 180
  }
 ]
