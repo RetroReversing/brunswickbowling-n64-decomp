@@ -23,7 +23,7 @@ typedef struct {
 } IoMsg;
 
 /* Reads size bytes from file handle into buffer, at most 0x8000 per request. Returns the total bytes read. */
-s32 func_80056248(s32 handle, u8 *buffer, u32 size) {
+s32 readFileChunked(s32 handle, u8 *buffer, u32 size) {
     IoMsg msg;
     s32 bytesRead;
     s32 savedMask;

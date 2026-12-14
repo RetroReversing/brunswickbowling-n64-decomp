@@ -35,9 +35,9 @@ void func_8001BFE4(void *arg0) {
     M2C_FIELD(M2C_FIELD(temp_v0, void **, 0), void ***, 4) = (void **) M2C_FIELD(temp_v0, void ***, 4);
     *M2C_FIELD(temp_v0, void ***, 4) = M2C_FIELD(temp_v0, void **, 0);
     func_80025484(0, -1, -1, 0);
-    next = ((__repair_record_arg0*)arg0)->field_20;
+    ((__repair_record_arg0*)arg0)->field_1C = ((__repair_record_arg0*)arg0)->field_20;
     ((__repair_record_arg0*)arg0)->field_20 = NULL;
-    ((__repair_record_arg0*)arg0)->field_1C = next;
+    next = ((__repair_record_arg0*)arg0)->field_1C;
     if (next != NULL) {
         temp_v0_3 = M2C_FIELD(next, void **, 0x10);
         M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x4C)(next + M2C_FIELD(temp_v0_3, s16 *, 0x48));

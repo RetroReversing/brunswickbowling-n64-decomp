@@ -1,4 +1,4 @@
-/* Partial candidate from function #1129576400312 in project #263; rechecked locally. */
+/* Partial candidate from function #1451698946956 in project #338; rechecked locally. */
 /* adapted from similar verified C in func_8009E6DC in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to ecvt_digits in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_800A58F8[];

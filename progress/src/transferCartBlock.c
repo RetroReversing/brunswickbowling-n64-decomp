@@ -1,11 +1,11 @@
 /* identical to func_8003D23C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to transferCartBlock in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;
-u32 func_800549E4(s32);
+u32 readRomWord(s32);
 s32 initTlbMemRegions();
 s32 readRomBlock(u32, u32, u32);
 volatile unsigned int copyFromRomBytes(u32, u32, u32);
-s32 func_8005509C(u32, u32, u32);
+s32 storeBytes(u32, u32, u32);
 s32 fillBytes(u32, s32, u32);
 s32 copyRomBytes(u32, u32, u32);
 extern MemRegion D_800A4910[];
@@ -19,8 +19,8 @@ extern u8 D_8F0A4D40[];
   u32 i;
   s32 flags;
   cartBuf = 0xB1FE0000;
-  remoteAddr = func_800549E4(0xB1FFFFF4);
-  remaining = func_800549E4(0xB1FFFFF8);
+  remoteAddr = readRomWord(0xB1FFFFF4);
+  remaining = readRomWord(0xB1FFFFF8);
   if (remoteAddr + 0x80000000 > 0x3FFFFFFFU)
   {
     initTlbMemRegions();
@@ -73,7 +73,7 @@ extern u8 D_8F0A4D40[];
     }
     else if (direction == 1)
     {
-      func_8005509C(cartBuf, remoteAddr, chunk);
+      storeBytes(cartBuf, remoteAddr, chunk);
     }
     else if (flags & 8)
     {

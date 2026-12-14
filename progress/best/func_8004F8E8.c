@@ -38,8 +38,8 @@ void func_8004F8E8(void)
   {
     byte_ready = (((s32) sp10) >> var_s1) & 1;
     *((s16 *) var_s0) = 0;
-    if (byte_ready == 0) goto failed;
     *((s16 *) var_s4) = 0;
+    if (byte_ready == 0) goto failed;
     temp_v1 = *((u16 *) var_s5);
     if ((temp_v1 & 1) == 0) goto failed;
     if ((temp_v1 & 4) == 0) goto failed;

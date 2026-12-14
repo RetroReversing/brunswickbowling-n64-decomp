@@ -47,11 +47,11 @@ void func_80026EC4(void) {
             sprintfToBuffer(sp98, D_80076190, D_80081AD0.m8, D_80081AD0.mC);
             break;
         case 5:
-            sprintfToBuffer(sp18, D_80076210, D_80081AD0.m0, D_80081AD0.m4, D_80081AD0.m8);
+            { s32 a = D_80081AD0.m0, b = D_80081AD0.m4, c = D_80081AD0.m8; sprintfToBuffer(sp18, D_80076210, a, b, c); }
             sprintfToBuffer(sp98, D_80076190, D_80081AD0.mC, D_80081AD0.m10);
             break;
         case 6:
-            sprintfToBuffer(sp18, D_80076210, D_80081AD0.m0, D_80081AD0.m4, D_80081AD0.m8);
+            { s32 a = D_80081AD0.m0, b = D_80081AD0.m4, c = D_80081AD0.m8; sprintfToBuffer(sp18, D_80076210, a, b, c); }
             sprintfToBuffer(sp98, D_8007621C, D_80081AD0.mC, D_80081AD0.m10, D_80081AD0.m14);
             break;
         }

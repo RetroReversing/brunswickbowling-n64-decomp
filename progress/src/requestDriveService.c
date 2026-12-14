@@ -20,7 +20,7 @@ extern s32 D_800971C4;
 extern M2C_UNK D_800A4B50;
 extern M2C_UNK D_800A4D20;
 
-/* Starts the drive thread if needed, sends a service request to it, and returns the reply it sends back. */ s32 func_80055EB8(void) {
+/* Starts the drive thread if needed, sends a service request to it, and returns the reply it sends back. */ s32 requestDriveService(void) {
     M2C_UNK request[8];
     M2C_UNK *replyQueue;
     s32 reply;

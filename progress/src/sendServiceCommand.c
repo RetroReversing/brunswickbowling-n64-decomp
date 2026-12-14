@@ -22,7 +22,7 @@ typedef struct {
     void *reply;
 } Msg8000B0FC;
 
-/* Sends service command 0x707 with a handle, destination and parameter, via the service queue when the service thread runs, or as a direct call otherwise. */ s32 func_8005653C(s32 objHandle, s32 destId, s32 param) {
+/* Sends service command 0x707 with a handle, destination and parameter, via the service queue when the service thread runs, or as a direct call otherwise. */ s32 sendServiceCommand(s32 objHandle, s32 destId, s32 param) {
     Msg8000B0FC msg;
     s32 result;
     s32 mask;

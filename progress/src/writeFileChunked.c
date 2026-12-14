@@ -7,7 +7,7 @@ extern u8 D_800A4D20[];
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
 s32 disableInterrupts(void);
-void func_8005509C(u32, u8 *, u32);
+void storeBytes(u32, u8 *, u32);
 void readRomBlock(u32, u8 *, u32);
 s32 func_80055BFC(s32, s32, s32, s32);
 void restoreInterrupts(s32);
@@ -61,7 +61,7 @@ s32 writeFileChunked(s32 handle, u8 *buffer, u32 size) {
             if (size > 0x8000) {
                 chunk = 0x8000;
             }
-            func_8005509C(0xB1FF0000, buffer, chunk);
+            storeBytes(0xB1FF0000, buffer, chunk);
             bytesWritten = func_80055BFC(0x606, handle, chunk, 0);
             if (bytesWritten == 0) {
                 break;

@@ -1,5 +1,5 @@
 /* identical to beginTextBuffer in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
-s32 func_80059DD0(u8 *);
+s32 findStringLastChar(u8 *);
 s32 putTextChar(s32);
 extern s32 D_800A58E0;
 extern s32 D_800A58E4;
@@ -10,7 +10,7 @@ extern u8 *D_800A58EC;
     *D_800A58E8 = 0;
     if (D_800A58E4 == 2) {
         D_800A58E8 = D_800A58EC;
-        func_80059DD0(D_800A58EC);
+        findStringLastChar(D_800A58EC);
     } else {
         D_800A58E8 = D_800A58EC;
         for (cursor = D_800A58EC; *cursor != 0; ) { putTextChar(*cursor++); }

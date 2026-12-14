@@ -14,18 +14,18 @@ void func_8001BF14(void *arg0) {
     ((void **)((void **)node)[0])[1] = ((void **)node)[1];
     *(void **)((void **)node)[1] = ((void **)node)[0];
     func_80025484(0, -1, -1, 0);
-    node_b1 = ((void **)arg0)[6];
+    ((void **)arg0)[5] = ((void **)arg0)[6];
     ((void **)arg0)[6] = NULL;
-    ((void **)arg0)[5] = node_b1;
+    node_b1 = ((void **)arg0)[5];
     if (node_b1 != NULL) {
         vt = ((void **)node_b1)[4];
         ((void (*)(void *))((void **)vt)[0x4C / 4])((char *)node_b1 + *(s16 *)((char *)vt + 0x48));
         t[2] = ((void **)arg0)[5];
-        t[4] = t[2];
+        t[8] = t[2];
         t[10] = (char *)arg0 + 8;
         t[6] = t[2];
         func_8001C210(t[2], &t[10]);
-        t[8] = t[4];
+        t[4] = t[6];
         t[0] = t[2];
         return;
     }

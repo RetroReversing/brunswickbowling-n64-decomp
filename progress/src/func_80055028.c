@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK storeWord(s32, s32);                    /* extern */
-s32 func_800549E4(s32);                             /* extern */
+s32 readRomWord(s32);                             /* extern */
 
 void func_80055028(s32 arg0, u8 arg1) {
     s32 sh;
 
     sh = (~arg0 & 3) * 8;
     arg0 &= ~3;
-    storeWord(arg0, (func_800549E4(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    storeWord(arg0, (readRomWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
 }

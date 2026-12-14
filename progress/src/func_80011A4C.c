@@ -25,7 +25,7 @@ void func_80011A4C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C0) = 1;
     func_8001154C(&D_80083BA8, arg0 + 8, 2);
     temp_a1 = arg0 + 0x14;
-    func_8001154C(&D_80083BA8, temp_a1, 0x18);
+    func_8001154C(&D_80083BA8, temp_a1, 0x18); (void)&temp_a1;
     func_80011664(&D_80083BA8, arg0 + 0x11C, 6);
     func_80011664(&D_80083BA8, arg0 + 0x12C, 3);
     func_80011664(&D_80083BA8, arg0 + 0x13C, 2);

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80054E68(s32 arg0, s32 arg1) {
+void writeRamByte(s32 arg0, s32 arg1) {
     s32 temp_a0;
     s32 temp_a2;
 

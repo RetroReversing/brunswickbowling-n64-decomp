@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797208495.871534,
- "revision": 4213,
+ "saved_at": 1797210454.8854,
+ "revision": 4240,
  "title": "BRUNSWICKBOWLING",
  "platform": "n64",
  "game": {
@@ -2520,7 +2520,7 @@
   },
   "348316:2147831964": {
    "vram": 2147831964,
-   "function": "func_8005509C",
+   "function": "storeBytes",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2595,7 +2595,7 @@
   },
   "349800:2147833448": {
    "vram": 2147833448,
-   "function": "func_80055668",
+   "function": "loadCartBlockToRam",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2622,7 +2622,7 @@
   },
   "351928:2147835576": {
    "vram": 2147835576,
-   "function": "func_80055EB8",
+   "function": "requestDriveService",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2661,7 +2661,7 @@
   },
   "352616:2147836264": {
    "vram": 2147836264,
-   "function": "func_80056168",
+   "function": "sendCartRequest",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2724,7 +2724,7 @@
   },
   "353596:2147837244": {
    "vram": 2147837244,
-   "function": "func_8005653C",
+   "function": "sendServiceCommand",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2823,7 +2823,7 @@
   },
   "352056:2147835704": {
    "vram": 2147835704,
-   "function": "func_80055F38",
+   "function": "sendDriveRequest",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2838,7 +2838,7 @@
   },
   "352336:2147835984": {
    "vram": 2147835984,
-   "function": "func_80056050",
+   "function": "sendDriveCommand303",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2853,7 +2853,7 @@
   },
   "347376:2147831024": {
    "vram": 2147831024,
-   "function": "func_80054CF0",
+   "function": "copyFromRomDma",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2880,7 +2880,7 @@
   },
   "352840:2147836488": {
    "vram": 2147836488,
-   "function": "func_80056248",
+   "function": "readFileChunked",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3455,7 +3455,7 @@
   },
   "347752:2147831400": {
    "vram": 2147831400,
-   "function": "func_80054E68",
+   "function": "writeRamByte",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -7498,7 +7498,7 @@
   },
   "346596:2147830244": {
    "vram": 2147830244,
-   "function": "func_800549E4",
+   "function": "readRomWord",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -11094,7 +11094,7 @@
   },
   "288976:2147772624": {
    "vram": 2147772624,
-   "function": "func_800468D0",
+   "function": "__builtin_delete",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -12077,7 +12077,7 @@
   },
   "361012:2147844660": {
    "vram": 2147844660,
-   "function": "func_80058234",
+   "function": "formatUnsignedBackward",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12353,70 +12353,6 @@
     "-O1"
    ]
   },
-  "119008:2147602656": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8001D0E0",
-   "vram": 2147602656
-  },
-  "295376:2147779024": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_800481D0",
-   "vram": 2147779024
-  },
-  "198280:2147681928": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80030688",
-   "vram": 2147681928
-  },
-  "180168:2147663816": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8002BFC8",
-   "vram": 2147663816
-  },
   "79056:2147562704": {
    "vram": 2147562704,
    "function": "func_800134D0",
@@ -12430,8 +12366,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -12456,6 +12391,7 @@
   "local_source_184683593807": "common_local_source_184683593807.h",
   "local_source_184683593808": "common_local_source_184683593808.h",
   "local_source_184683593809": "common_local_source_184683593809.h",
+  "local_source_184683593811": "common_local_source_184683593811.h",
   "local_source_184683593814": "common_local_source_184683593814.h",
   "local_source_184683593816": "common_local_source_184683593816.h",
   "local_source_184683593817": "common_local_source_184683593817.h",
@@ -12785,12 +12721,7 @@
   "local_source_184683595314": "common_local_source_184683595314.h",
   "local_source_184683595316": "common_local_source_184683595316.h",
   "local_source_184683595317": "common_local_source_184683595317.h",
-  "local_source_184683595318": "common_local_source_184683595318.h",
-  "code_8000EBB0_01C0BC": "common_code_8000EBB0_01C0BC.h",
-  "code_80044808_047D74": "common_code_80044808_047D74.h",
-  "code_8000EBB0_030688": "common_code_8000EBB0_030688.h",
-  "code_8000EBB0_02BFC8": "common_code_8000EBB0_02BFC8.h",
-  "local_source_184683593811": "common_local_source_184683593811.h"
+  "local_source_184683595318": "common_local_source_184683595318.h"
  },
  "functions": {
   "func_80003390": {
@@ -13030,8 +12961,8 @@
   },
   "func_80011A4C": {
    "vram": 2147555916,
-   "best_score": 172,
-   "best_by": ""
+   "matched_by": "manual-5cf1df041a02421a",
+   "readable": false
   },
   "func_80011BEC": {
    "vram": 2147556332,
@@ -13475,8 +13406,8 @@
   },
   "func_80016550": {
    "vram": 2147575120,
-   "best_score": 223,
-   "best_by": ""
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_80016604": {
    "vram": 2147575300,
@@ -13830,13 +13761,13 @@
   },
   "func_8001BF14": {
    "vram": 2147598100,
-   "best_score": 113,
-   "best_by": ""
+   "matched_by": "manual-0ef9fdfa72e04806",
+   "readable": false
   },
   "func_8001BFE4": {
    "vram": 2147598308,
-   "best_score": 110,
-   "best_by": "manual-5870153b7c614273"
+   "matched_by": "manual-a3632da0b85048c5",
+   "readable": false
   },
   "func_8001C08C": {
    "vram": 2147598476,
@@ -15040,8 +14971,8 @@
   },
   "func_80024DE8": {
    "vram": 2147634664,
-   "best_score": 200,
-   "best_by": ""
+   "matched_by": "permuter",
+   "readable": false
   },
   "func_80024E8C": {
    "vram": 2147634828,
@@ -15125,8 +15056,8 @@
   },
   "func_80026EC4": {
    "vram": 2147643076,
-   "best_score": 120,
-   "best_by": "claude-haiku-69"
+   "matched_by": "manual-e254838923f34a0d",
+   "readable": false
   },
   "func_800271F8": {
    "vram": 2147643896,
@@ -16125,8 +16056,8 @@
   },
   "func_80031350": {
    "vram": 2147685200,
-   "best_score": 435,
-   "best_by": "claude-haiku-68"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_80031404": {
    "vram": 2147685380,
@@ -16905,8 +16836,8 @@
   },
   "func_8003C32C": {
    "vram": 2147730220,
-   "best_score": 430,
-   "best_by": "manual-f119b6e7fe994fb4"
+   "best_score": 300,
+   "best_by": "claude-haiku-69"
   },
   "func_8003C42C": {
    "vram": 2147730476,
@@ -17548,7 +17479,7 @@
    "matched_by": "",
    "readable": false
   },
-  "func_800468D0": {
+  "__builtin_delete": {
    "vram": 2147772624,
    "matched_by": "",
    "readable": false
@@ -17688,6 +17619,11 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "func_800481D0": {
+   "vram": 2147779024,
+   "matched_by": "manual-35d416596d3e481d",
+   "readable": false
+  },
   "func_800481D8": {
    "vram": 2147779032,
    "matched_by": "you",
@@ -17720,7 +17656,7 @@
   },
   "func_80048578": {
    "vram": 2147779960,
-   "best_score": 680,
+   "best_score": 715,
    "best_by": "manual-743eeb2011764d3b"
   },
   "func_80048690": {
@@ -18025,7 +17961,7 @@
   },
   "func_8004E954": {
    "vram": 2147805524,
-   "best_score": 2347,
+   "best_score": 1002,
    "best_by": "autopilot"
   },
   "func_8004E9C4": {
@@ -18155,8 +18091,8 @@
   },
   "func_8004F8E8": {
    "vram": 2147809512,
-   "best_score": 170,
-   "best_by": "manual-10d5c0a82fc04c2b"
+   "best_score": 110,
+   "best_by": "manual-f17ddeb85f3d4358"
   },
   "func_8004FA04": {
    "vram": 2147809796,
@@ -18533,7 +18469,7 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_800549E4": {
+  "readRomWord": {
    "vram": 2147830244,
    "matched_by": "",
    "readable": false
@@ -18563,12 +18499,12 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80054CF0": {
+  "copyFromRomDma": {
    "vram": 2147831024,
    "matched_by": "",
    "readable": false
   },
-  "func_80054E68": {
+  "writeRamByte": {
    "vram": 2147831400,
    "matched_by": "",
    "readable": false
@@ -18588,7 +18524,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005509C": {
+  "storeBytes": {
    "vram": 2147831964,
    "matched_by": "",
    "readable": false
@@ -18613,7 +18549,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80055668": {
+  "loadCartBlockToRam": {
    "vram": 2147833448,
    "matched_by": "",
    "readable": false
@@ -18648,27 +18584,27 @@
    "best_score": 4247,
    "best_by": "manual-1f209fd4d00849d6"
   },
-  "func_80055EB8": {
+  "requestDriveService": {
    "vram": 2147835576,
    "matched_by": "",
    "readable": false
   },
-  "func_80055F38": {
+  "sendDriveRequest": {
    "vram": 2147835704,
    "matched_by": "",
    "readable": false
   },
-  "func_80056050": {
+  "sendDriveCommand303": {
    "vram": 2147835984,
    "matched_by": "",
    "readable": false
   },
-  "func_80056168": {
+  "sendCartRequest": {
    "vram": 2147836264,
    "matched_by": "",
    "readable": false
   },
-  "func_80056248": {
+  "readFileChunked": {
    "vram": 2147836488,
    "matched_by": "",
    "readable": false
@@ -18678,7 +18614,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005653C": {
+  "sendServiceCommand": {
    "vram": 2147837244,
    "matched_by": "",
    "readable": false
@@ -18768,7 +18704,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80058234": {
+  "formatUnsignedBackward": {
    "vram": 2147844660,
    "matched_by": "permuter",
    "readable": false
@@ -18790,7 +18726,7 @@
   },
   "convertNumberToDigits": {
    "vram": 2147845420,
-   "best_score": 7780,
+   "best_score": 6590,
    "best_by": "autopilot"
   },
   "formatNumberToBuffer": {
@@ -18813,7 +18749,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800597E4": {
+  "startFormattedText": {
    "vram": 2147850212,
    "matched_by": "",
    "readable": false
@@ -18828,7 +18764,7 @@
    "best_score": 8375,
    "best_by": ""
   },
-  "func_80059DD0": {
+  "findStringLastChar": {
    "vram": 2147851728,
    "matched_by": "",
    "readable": false
@@ -18880,12 +18816,12 @@
   },
   "func_8005A420": {
    "vram": 2147853344,
-   "best_score": 1360,
-   "best_by": ""
+   "best_score": 1315,
+   "best_by": "autopilot"
   },
   "func_8005A4B8": {
    "vram": 2147853496,
-   "best_score": 1725,
+   "best_score": 1430,
    "best_by": "autopilot"
   },
   "sqrt": {
@@ -20947,11 +20883,6 @@
    "vram": 2147949220,
    "matched_by": "autopilot",
    "readable": false
-  },
-  "func_800481D0": {
-   "vram": 2147779024,
-   "matched_by": "manual-35d416596d3e481d",
-   "readable": false
   }
  },
  "function_headers": {
@@ -20967,6 +20898,7 @@
   "func_80013348": "local_source_184683593807",
   "func_80013394": "local_source_184683593808",
   "func_80013404": "local_source_184683593809",
+  "func_800134D0": "local_source_184683593811",
   "func_800136FC": "local_source_184683593814",
   "func_80013758": "local_source_184683593816",
   "func_80013784": "local_source_184683593817",
@@ -21179,7 +21111,7 @@
   "func_80046428": "local_source_184683594681",
   "func_80046730": "local_source_184683594687",
   "func_8004684C": "local_source_184683594689",
-  "func_800468D0": "local_source_184683594690",
+  "__builtin_delete": "local_source_184683594690",
   "func_80046D2C": "local_source_184683594692",
   "func_80046F10": "local_source_184683594693",
   "func_80047298": "local_source_184683594696",
@@ -21259,21 +21191,21 @@
   "func_800548DC": "local_source_184683594895",
   "func_80054918": "local_source_184683594896",
   "storeWord": "local_source_184683594899",
-  "func_800549E4": "local_source_184683594900",
+  "readRomWord": "local_source_184683594900",
   "func_80054BA0": "local_source_184683594903",
-  "func_80054CF0": "local_source_184683594906",
-  "func_80054E68": "local_source_184683594907",
-  "func_8005509C": "local_source_184683594911",
-  "func_80055668": "local_source_184683594916",
-  "func_80055EB8": "local_source_184683594923",
-  "func_80055F38": "local_source_184683594924",
-  "func_80056050": "local_source_184683594925",
-  "func_80056168": "local_source_184683594926",
-  "func_80056248": "local_source_184683594927",
-  "func_8005653C": "local_source_184683594929",
+  "copyFromRomDma": "local_source_184683594906",
+  "writeRamByte": "local_source_184683594907",
+  "storeBytes": "local_source_184683594911",
+  "loadCartBlockToRam": "local_source_184683594916",
+  "requestDriveService": "local_source_184683594923",
+  "sendDriveRequest": "local_source_184683594924",
+  "sendDriveCommand303": "local_source_184683594925",
+  "sendCartRequest": "local_source_184683594926",
+  "readFileChunked": "local_source_184683594927",
+  "sendServiceCommand": "local_source_184683594929",
   "func_80057AC0": "local_source_184683594947",
   "func_80057DF0": "local_source_184683594952",
-  "func_80058234": "local_source_184683594958",
+  "formatUnsignedBackward": "local_source_184683594958",
   "unsignedToDigitString": "local_source_184683594959",
   "formatFloatGeneral": "local_source_184683594964",
   "sqrt": "local_source_184683594982",
@@ -27073,7 +27005,7 @@
    "status": "open"
   },
   {
-   "name": "func_800468D0",
+   "name": "__builtin_delete",
    "vram": 2147772624,
    "size": 36,
    "status": "open"
@@ -28340,7 +28272,7 @@
    "status": "open"
   },
   {
-   "name": "func_800549E4",
+   "name": "readRomWord",
    "vram": 2147830244,
    "size": 56,
    "status": "open"
@@ -28376,13 +28308,13 @@
    "status": "open"
   },
   {
-   "name": "func_80054CF0",
+   "name": "copyFromRomDma",
    "vram": 2147831024,
    "size": 376,
    "status": "open"
   },
   {
-   "name": "func_80054E68",
+   "name": "writeRamByte",
    "vram": 2147831400,
    "size": 60,
    "status": "open"
@@ -28406,7 +28338,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005509C",
+   "name": "storeBytes",
    "vram": 2147831964,
    "size": 232,
    "status": "open"
@@ -28436,7 +28368,7 @@
    "status": "open"
   },
   {
-   "name": "func_80055668",
+   "name": "loadCartBlockToRam",
    "vram": 2147833448,
    "size": 252,
    "status": "open"
@@ -28478,31 +28410,31 @@
    "status": "open"
   },
   {
-   "name": "func_80055EB8",
+   "name": "requestDriveService",
    "vram": 2147835576,
    "size": 128,
    "status": "open"
   },
   {
-   "name": "func_80055F38",
+   "name": "sendDriveRequest",
    "vram": 2147835704,
    "size": 280,
    "status": "open"
   },
   {
-   "name": "func_80056050",
+   "name": "sendDriveCommand303",
    "vram": 2147835984,
    "size": 280,
    "status": "open"
   },
   {
-   "name": "func_80056168",
+   "name": "sendCartRequest",
    "vram": 2147836264,
    "size": 224,
    "status": "open"
   },
   {
-   "name": "func_80056248",
+   "name": "readFileChunked",
    "vram": 2147836488,
    "size": 380,
    "status": "open"
@@ -28514,7 +28446,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005653C",
+   "name": "sendServiceCommand",
    "vram": 2147837244,
    "size": 204,
    "status": "open"
@@ -28688,7 +28620,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058234",
+   "name": "formatUnsignedBackward",
    "vram": 2147844660,
    "size": 68,
    "status": "open"
@@ -28742,7 +28674,7 @@
    "status": "open"
   },
   {
-   "name": "func_800597E4",
+   "name": "startFormattedText",
    "vram": 2147850212,
    "size": 116,
    "status": "open"
@@ -28760,7 +28692,7 @@
    "status": "open"
   },
   {
-   "name": "func_80059DD0",
+   "name": "findStringLastChar",
    "vram": 2147851728,
    "size": 84,
    "status": "open"
@@ -31666,6 +31598,12 @@
    "kind": "func"
   },
   {
+   "name": "__builtin_delete",
+   "address": 2147772624,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "disableInterrupts",
    "address": 2147830096,
    "size": 52,
@@ -31681,6 +31619,12 @@
    "name": "storeWord",
    "address": 2147830192,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "readRomWord",
+   "address": 2147830244,
+   "size": 56,
    "kind": "func"
   },
   {
@@ -31702,9 +31646,27 @@
    "kind": "func"
   },
   {
+   "name": "copyFromRomDma",
+   "address": 2147831024,
+   "size": 376,
+   "kind": "func"
+  },
+  {
+   "name": "writeRamByte",
+   "address": 2147831400,
+   "size": 60,
+   "kind": "func"
+  },
+  {
    "name": "copyFromRomBytes",
    "address": 2147831460,
    "size": 272,
+   "kind": "func"
+  },
+  {
+   "name": "storeBytes",
+   "address": 2147831964,
+   "size": 232,
    "kind": "func"
   },
   {
@@ -31732,6 +31694,12 @@
    "kind": "func"
   },
   {
+   "name": "loadCartBlockToRam",
+   "address": 2147833448,
+   "size": 252,
+   "kind": "func"
+  },
+  {
    "name": "initMemoryRegions",
    "address": 2147833700,
    "size": 352,
@@ -31750,9 +31718,45 @@
    "kind": "func"
   },
   {
+   "name": "requestDriveService",
+   "address": 2147835576,
+   "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "sendDriveRequest",
+   "address": 2147835704,
+   "size": 280,
+   "kind": "func"
+  },
+  {
+   "name": "sendDriveCommand303",
+   "address": 2147835984,
+   "size": 280,
+   "kind": "func"
+  },
+  {
+   "name": "sendCartRequest",
+   "address": 2147836264,
+   "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "readFileChunked",
+   "address": 2147836488,
+   "size": 380,
+   "kind": "func"
+  },
+  {
    "name": "writeFileChunked",
    "address": 2147836868,
    "size": 376,
+   "kind": "func"
+  },
+  {
+   "name": "sendServiceCommand",
+   "address": 2147837244,
+   "size": 204,
    "kind": "func"
   },
   {
@@ -31777,6 +31781,12 @@
    "name": "beginTextBuffer",
    "address": 2147844464,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "formatUnsignedBackward",
+   "address": 2147844660,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -31810,9 +31820,21 @@
    "kind": "func"
   },
   {
+   "name": "startFormattedText",
+   "address": 2147850212,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "startFormattedTextBlock",
    "address": 2147850328,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "findStringLastChar",
+   "address": 2147851728,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -33360,7 +33382,7 @@
    "name": "func_8005E8A8",
    "vram": 2147870888,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33384,7 +33406,7 @@
     "target_sha256": "7474bb82aeb4b2a002b7aeb39ec2fa2c481297acaa12ee41d9c224d57f3c507c",
     "bytes": 716,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181942.924163,
+    "at": 1797209387.1225011,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33393,7 +33415,7 @@
    "name": "func_8005FC00",
    "vram": 2147875840,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33417,7 +33439,7 @@
     "target_sha256": "e950cf29c20b4b8a7d6af554b50f52c1e267fbf0888705279090dc48ddeca330",
     "bytes": 460,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181914.520066,
+    "at": 1797209385.799778,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33427,7 +33449,7 @@
    "vram": 2147876592,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33444,7 +33466,7 @@
     "fingerprint": "09c99fa45c979f2f0df8f9fc3fbb594f442c09eb34a928e9bc1e21d11b7c7f00",
     "target_sha256": "d1121c9f40282fb4ce42266459404c19c80da73a9e076f975b1fa041aa56d798",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181943.0113971
+    "at": 1797209387.1324
    }
   },
   {
@@ -33474,7 +33496,7 @@
    "name": "__osEPiRawStartDma",
    "vram": 2147876944,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33491,7 +33513,7 @@
     "fingerprint": "109b275beac371f6aea3f641ae7abdcba9091f17a8e74bc9916c4130a5b0c289",
     "target_sha256": "2bad043e6981f278b3148ddf183693467f937b19dbc1b36f57e3d710864a3c0b",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181943.095823
+    "at": 1797209387.1382558
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33499,7 +33521,7 @@
    "name": "osCartRomInit",
    "vram": 2147877632,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33516,7 +33538,7 @@
     "fingerprint": "7a26e04c5eaca6aa449141f0a7016c9e9c416d2fcd9030158aa731d76fb6b2dc",
     "target_sha256": "aed16db8f3a87bc2700de7dc327a897d762df76d1e886391147533b6143a21ea",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181943.230203
+    "at": 1797209387.141825
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33524,7 +33546,7 @@
    "name": "osAiSetFrequency",
    "vram": 2147880304,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33541,7 +33563,7 @@
     "fingerprint": "151b06167cb52296f0371b62971b3173cbc966838195452e079556697e955619",
     "target_sha256": "129af84fa800167f0c1c2a4c8939f745eadb5912f93b5e74e0308732d5d5283f",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181943.2897122
+    "at": 1797209387.144813
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33549,7 +33571,7 @@
    "name": "alFxNew",
    "vram": 2147880948,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33573,7 +33595,7 @@
     "target_sha256": "094f66e01f2fdc4fbcaf30490d1d0eef4f920701262d7aa89018536fa3860b58",
     "bytes": 1176,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181943.925855,
+    "at": 1797209387.289771,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33606,7 +33628,7 @@
    "name": "alEnvmixerPull",
    "vram": 2147885984,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33626,7 +33648,7 @@
     "fingerprint": "592d20380a9ee9a16ac4e72fb8d843085ea0cf03efc418d41637cf350027ef99",
     "target_sha256": "7c2c1f079e3036589fa73eb19cdc1092b143b062c9f7066dc19f6be96f545bb4",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181943.997916,
+    "at": 1797209387.5748081,
     "port_source": {
      "ultralib": "src/audio/env.c",
      "build": "2.0I/libgultra"
@@ -33662,7 +33684,7 @@
    "name": "alFxPull",
    "vram": 2147890320,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33686,7 +33708,7 @@
     "target_sha256": "c964dfb87d302a480a5d78f6d9b665f20991aa923a1f011edd0197c8e505d74e",
     "bytes": 884,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181944.180382,
+    "at": 1797209387.738235,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33744,7 +33766,7 @@
    "vram": 2147895584,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33761,14 +33783,14 @@
     "fingerprint": "901dddb8ff855cc3447db5058318c1e259ac64c404c5de317ae845e32a5aca54",
     "target_sha256": "4ed359c308d8ac37cd1d450399befdc95377f9c4bc00a6bfd965aa16fc5cb9fe",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181944.2709
+    "at": 1797209387.745955
    }
   },
   {
    "name": "alSynSetPitch",
    "vram": 2147896512,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33792,7 +33814,7 @@
     "target_sha256": "38c38fbc32ede578b1dac38483e825405e1aee3be7223eb16544e5825eb93ee7",
     "bytes": 144,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181944.448864,
+    "at": 1797209387.7737741,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33801,7 +33823,7 @@
    "name": "alSynSetFXMix",
    "vram": 2147896848,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33818,7 +33840,7 @@
     "fingerprint": "596399f61ed82a265708fb83f12dac68666de6e7f86840f3d58c8f4f94e012c1",
     "target_sha256": "94d71b080c007a831e8999d00606693fb9ce8f9c7967bc55927c7b6a5d845609",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181944.610844,
+    "at": 1797209387.7784488,
     "port_source": {
      "ultralib": "src/audio/synsetfxmix.c",
      "build": "2.0J/libgultra"
@@ -33899,7 +33921,7 @@
    "name": "osContInit",
    "vram": 2147898144,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33916,7 +33938,7 @@
     "fingerprint": "c1bbe545626372641bd13f373cba1e7f78b4464f754e31aad688f2a9cc8ec712",
     "target_sha256": "05be89188302072776b782f827eed7125e579a2e30fa477d329d81f8ea4e55d6",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181944.7628071
+    "at": 1797209387.7818391
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33924,7 +33946,7 @@
    "name": "guLookAtF",
    "vram": 2147899040,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33948,7 +33970,7 @@
     "target_sha256": "dee7708e2122d093984af97548354682300be60d3bc83826058bf5c25f7381af",
     "bytes": 896,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181945.205301,
+    "at": 1797209387.843233,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33957,7 +33979,7 @@
    "name": "guLookAt",
    "vram": 2147899936,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33981,7 +34003,7 @@
     "target_sha256": "9e50ea30aae4cd385f6642b66a57233d913782d5f843bf4aa56c0e8627947692",
     "bytes": 900,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181945.627077,
+    "at": 1797209387.9305542,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -34038,7 +34060,7 @@
    "name": "guPerspectiveF",
    "vram": 2147902784,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34062,7 +34084,7 @@
     "target_sha256": "b8caf1fbb1701f77e6176b4810401d527278c1884585e597981d274a2cdbb1fc",
     "bytes": 432,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181945.97031,
+    "at": 1797209387.979384,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -34071,7 +34093,7 @@
    "name": "guPerspective",
    "vram": 2147903216,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34095,7 +34117,7 @@
     "target_sha256": "57cee15cac9921f73e28d04cde7ef4fb5a19df78990f6ba0bbc2d961aeb1cf4a",
     "bytes": 456,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181946.3487759,
+    "at": 1797209388.020616,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -34138,7 +34160,7 @@
    "vram": 2147907780,
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34155,7 +34177,7 @@
     "fingerprint": "3520f8e620e249f5765a75e2f46ddee4c1b79e25c31b3c167e372aa5a8df05d8",
     "target_sha256": "1b8b08f3649f345557fd85780b774cd9dcda8774891182f2ba2d395608de349a",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181946.621053
+    "at": 1797209388.040191
    }
   },
   {
@@ -34213,7 +34235,7 @@
    "name": "osInitRdb",
    "vram": 2147909232,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34233,7 +34255,7 @@
     "fingerprint": "c764c76168acdf932b29d7dfcbe8e47ee3c28b12ecb7322117fc3fa5a11ff14d",
     "target_sha256": "8d9f01957ca210a8d682850422a97cb3d2362be91c97d817d0fcf75c031e74ae",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181946.7426639
+    "at": 1797209388.042818
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34241,7 +34263,7 @@
    "name": "osSetEventMesg",
    "vram": 2147910176,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34258,7 +34280,7 @@
     "fingerprint": "05605dd7ec23f92a68df46641907c0591b619df51ec4904629d1bd7be2eff9f1",
     "target_sha256": "cfca1f84e7f99be30f62d00567433175cfabeace16b71c55de880b0d1da8e14e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181946.8594172
+    "at": 1797209388.0468118
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34360,7 +34382,7 @@
    "name": "__rmonGetRegionCount",
    "vram": 2147914960,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34377,7 +34399,7 @@
     "fingerprint": "f062f54eaad7ace5246f28e5d9d065ad87efab42c029f0791b618f7f678eca68",
     "target_sha256": "15193314b7ee508e94aecefcf4643c81c112e37f079de88699620db591f8727f",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181947.111926
+    "at": 1797209388.0497322
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34385,7 +34407,7 @@
    "name": "__rmonGetGRegisters",
    "vram": 2147915776,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34402,7 +34424,7 @@
     "fingerprint": "00d07c0ac89422f01327c466540f7e363016647fd16af7b53074b9ea924a7ba4",
     "target_sha256": "d966fc1144cc1d5a12a67a38cad45869e9a7e292de8700109b9d23c91363b367",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181947.252823
+    "at": 1797209388.0524
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34525,7 +34547,7 @@
    "name": "osDpSetNextBuffer",
    "vram": 2147926368,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34542,7 +34564,7 @@
     "fingerprint": "9806416e9a8af830db544785e083d6ae808636dd9a4b8e779109262ed0ce8560",
     "target_sha256": "ba7a5e22a476daaa6b2ea215d2153e1f7e2f9ee81a799af6241cb910f2f33ac9",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181947.513412
+    "at": 1797209388.0551019
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34550,7 +34572,7 @@
    "name": "osCreateThread",
    "vram": 2147927104,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34574,7 +34596,7 @@
     "target_sha256": "2a74cf88986fd2882b8bbfc96cd5ef54e43f3e3deb065e0a9377a296550de675",
     "bytes": 208,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181947.74452,
+    "at": 1797209388.1706188,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -34583,7 +34605,7 @@
    "name": "osDestroyThread",
    "vram": 2147927312,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34600,7 +34622,7 @@
     "fingerprint": "1c6dbb670d1d763075d17b8864adb9e7c31c180617ea8bcf3388485fd0dddacc",
     "target_sha256": "f031183abb664eb7c67a28bb9c18ec0164dd6245bab045b683ef9e915b8ce957",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181947.9337971
+    "at": 1797209388.1819782
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34608,7 +34630,7 @@
    "name": "osStartThread",
    "vram": 2147927776,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34632,7 +34654,7 @@
     "target_sha256": "4ed944955db2038825c5c544ce4592d8e4df8fea645893fac08624c0967c7ed9",
     "bytes": 280,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181948.216618,
+    "at": 1797209388.283343,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -34641,7 +34663,7 @@
    "name": "osStopThread",
    "vram": 2147928064,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34665,7 +34687,7 @@
     "target_sha256": "ab64836af74ac95365e17162737bfaf9e222cfa65d84f0fded685f3a5c46f7df",
     "bytes": 180,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181948.46467,
+    "at": 1797209388.335187,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -34674,7 +34696,7 @@
    "name": "osGetTime",
    "vram": 2147928416,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -34698,7 +34720,7 @@
     "target_sha256": "4182b54531086794d74831dfbc03aabdd0340070fb2aa3e3ae08aa70685ee64b",
     "bytes": 132,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797181948.981149,
+    "at": 1797209388.3855941,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -34730,7 +34752,7 @@
    "name": "__osTimerServicesInit",
    "vram": 2147928736,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34751,7 +34773,7 @@
     "fingerprint": "bcc1549a0614177c8ddf5183783a632e57e6b9a6bd787013ce22df795aacdf91",
     "target_sha256": "3a2eb0dcb339dd8c7bd117099889be59d530ff525903fce18107cdff0215e92a",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.085671
+    "at": 1797209388.3948338
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34759,7 +34781,7 @@
    "name": "__osTimerInterrupt",
    "vram": 2147928820,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34779,7 +34801,7 @@
     "fingerprint": "4ce3eb6ec82abc280b6ef9715e9deb566d3c0e270460def9f23a5a652adcf18c",
     "target_sha256": "4588f406af2851e1bfa0f596366a9ce5356f2e23e2de577a4d20fa5d12a5d543",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.2131588
+    "at": 1797209388.398054
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34833,7 +34855,7 @@
    "name": "osPfsAllocateFile",
    "vram": 2147933776,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34850,7 +34872,7 @@
     "fingerprint": "262f3021d783a1c4b0aa782952e9aef91a856dc314725d477d2d794bcf83668d",
     "target_sha256": "93f676cfded5a1137b38bd1c95cc9224c710be81dcc72fb8707b3d93176eb1bc",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.3100748
+    "at": 1797209388.401437
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34858,7 +34880,7 @@
    "name": "__osPfsDeclearPage",
    "vram": 2147934556,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34875,7 +34897,7 @@
     "fingerprint": "890c4bd74a6a97b94c362aa3843aa8f6969758fa1eb4110eb95e89e9b41123f2",
     "target_sha256": "48bc007623949ce0f0fd45903d681b75f839987a9838c5a12795871f7a8980d4",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.439397
+    "at": 1797209388.404649
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34883,7 +34905,7 @@
    "name": "osPfsDeleteFile",
    "vram": 2147934848,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34900,7 +34922,7 @@
     "fingerprint": "90d4649a0585c5dd74df9610f583b73243995744b0b40f56ba4e7edb119bef2b",
     "target_sha256": "f9a717755400ba62b7358f46812202f8e54a7960bacb4ba569bb6b5705e14379",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.543288
+    "at": 1797209388.4131782
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34932,7 +34954,7 @@
    "name": "osPfsReadWriteFile",
    "vram": 2147935392,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34949,7 +34971,7 @@
     "fingerprint": "7ff2dcfd75ae3b3e6a1e4e43edb370760f82b23492a5a4a8b4aca064ad51179c",
     "target_sha256": "dfea7220f5b18d7cd5e8402a513f7029503bd21f95366a12f62bdd063e93a145",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.633305
+    "at": 1797209388.41602
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34957,7 +34979,7 @@
    "name": "osPfsFileState",
    "vram": 2147936480,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34974,7 +34996,7 @@
     "fingerprint": "e6594a7921d87a9a11edeaf7f9ce09bc0db16891c4a6e9203e8a05913363255c",
     "target_sha256": "7926c3ece9c37fcd9d1a297c47c13645de42c1c2942c40f540bbcb9fd69d0f37",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.7234108
+    "at": 1797209388.418772
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -34982,7 +35004,7 @@
    "name": "osPfsFindFile",
    "vram": 2147936896,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -34999,7 +35021,7 @@
     "fingerprint": "c0217c85b23646b59ebd29fb2a90d916510fff1f14ee84a764c198b53210256f",
     "target_sha256": "3bcaf356edf44002eb58bebf0c082f7a484cc2288fc1fb23632bbbe29b0929d8",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.787589
+    "at": 1797209388.4215438
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35007,7 +35029,7 @@
    "name": "osPfsIsPlug",
    "vram": 2147937344,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35028,7 +35050,7 @@
     "fingerprint": "d519da33394c1ca7a1a700845bd038f1d191a230ad65a0621bed83198d9da718",
     "target_sha256": "2e90aacf1f042e8d741776f604a4e555ac59164961e4ab3be71638e82b99b79f",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181949.907937
+    "at": 1797209388.424277
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35036,7 +35058,7 @@
    "name": "__osPfsRequestData",
    "vram": 2147937724,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35053,7 +35075,7 @@
     "fingerprint": "f55d657d325ffb880c2eb006cb8a6f95588ef4b1cbf3748b9f234523b69f1788",
     "target_sha256": "aac296b114aaae871e88536f621897554a1432f95965f36ba44bec6e74927476",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181950.055517
+    "at": 1797209388.426908
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35061,7 +35083,7 @@
    "name": "osPfsFreeBlocks",
    "vram": 2147938080,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35078,7 +35100,7 @@
     "fingerprint": "6f25856bd7a35344228692d54855f41d70bbf42edb5d6f47dcdd7b0a69a8f63c",
     "target_sha256": "413717d407f02c929a1e15f59879f561b9315e4b36780f304e29f53f7dd3380e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181950.200438
+    "at": 1797209388.4334998
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35086,7 +35108,7 @@
    "name": "osPfsInitPak",
    "vram": 2147938608,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35103,7 +35125,7 @@
     "fingerprint": "0c11fd32a7639eca4b525b4ce188d460e75b8cffdff4f78469e2a0b08fce20ce",
     "target_sha256": "4a77db35460b2b400449e75c8476cce8f3e1e3568968407eb2e4d6ccd02aff70",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181950.434655
+    "at": 1797209388.43738
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35111,7 +35133,7 @@
    "name": "__osPfsCheckRamArea",
    "vram": 2147939112,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35128,7 +35150,7 @@
     "fingerprint": "57d1de536050be7ee6fc096f2d3ae3571667f44055314afdc45caf7fc6a5cdc4",
     "target_sha256": "f5b972337bc6e703b669a08990a52601fe46e91592dc4014d68ff278617b967c",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181950.601752
+    "at": 1797209388.443278
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35159,7 +35181,7 @@
    "name": "corrupted_init",
    "vram": 2147940720,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35176,7 +35198,7 @@
     "fingerprint": "a9bebd41123783b5a6eda016b4861330bc14ee58183f6a404c6463fc1476df2b",
     "target_sha256": "e7c84f61bbeefdec3631449f394816f66d318d67c64c98640a85a76f556c4329",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181950.9281259
+    "at": 1797209388.47807
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35184,7 +35206,7 @@
    "name": "osPfsRepairId",
    "vram": 2147941424,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35201,7 +35223,7 @@
     "fingerprint": "669a94d335db6351d8dd426359032d7b271dfd2d45008b50cb1de64d3691d4f0",
     "target_sha256": "5f4ca7e2a39af44c3b1d65b3edf645c74e1b4ea69f610876cde059aa0d449d6d",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181951.186352
+    "at": 1797209388.481405
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35209,7 +35231,7 @@
    "name": "__osPfsGetStatus",
    "vram": 2147941520,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35226,7 +35248,7 @@
     "fingerprint": "9d8f4ffe786fed1ab019d4454e03862688c898139fe186facc930200065dbc51",
     "target_sha256": "dcb202d3ed1d9874797b23814eae98db6adf5dc6b02a041ae627bd4df6e58991",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181951.337575
+    "at": 1797209388.4841542
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35234,7 +35256,7 @@
    "name": "__osPfsRequestOneChannel",
    "vram": 2147941760,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35251,7 +35273,7 @@
     "fingerprint": "e202d77a581e83fb3c2ea44be6794eacc475a407330893d315053c87888e9930",
     "target_sha256": "f7a8212157c385272afee272e3e9cc529abae3299cd4fb253275f42f5ad95abe",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181951.556819
+    "at": 1797209388.486958
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35283,7 +35305,7 @@
    "name": "__osPfsRWInode",
    "vram": 2147944028,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35300,7 +35322,7 @@
     "fingerprint": "9d06760e9934865fce83debbfc92ef5d66bad5275ab9c0131b3485064f9acb7c",
     "target_sha256": "77c8aef83c49a6bf21d7112e62073944887d00a636d4693bba88a602098fb57a",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181951.820029
+    "at": 1797209388.4971972
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35308,7 +35330,7 @@
    "name": "__osContRamRead",
    "vram": 2147944864,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35325,7 +35347,7 @@
     "fingerprint": "e02210b75fd5bd2578e3293eb08ee9f3704a91dc743f87aed8abaf75001d7e13",
     "target_sha256": "892617c4803e1669b59915c2860df0844ed78f98a2989b7571d494691101148b",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181951.984622
+    "at": 1797209388.500152
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35333,7 +35355,7 @@
    "name": "__osContRamWrite",
    "vram": 2147945360,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -35350,7 +35372,7 @@
     "fingerprint": "89938f8fb6fb39bd24282c1a3e7a9006552d9a34cb92a934f46a14d7c84aa40b",
     "target_sha256": "f92168d11acc4a8035883ef36ab9b61cfd091ced762a133e7f53776a12d59f3e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797181952.141907
+    "at": 1797209388.502896
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },

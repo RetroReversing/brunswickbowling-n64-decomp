@@ -22,7 +22,7 @@ typedef struct {
     void *reply;
 } Msg8000AD28;
 
-/* Sends a cart request for requestId and returns its 16-bit signed result. Uses the message queue when the thread system is running, otherwise issues the request directly with interrupts masked. */ s32 func_80056168(s32 requestId) {
+/* Sends a cart request for requestId and returns its 16-bit signed result. Uses the message queue when the thread system is running, otherwise issues the request directly with interrupts masked. */ s32 sendCartRequest(s32 requestId) {
     Msg8000AD28 request;
     s32 result;
     s32 savedInterrupts;

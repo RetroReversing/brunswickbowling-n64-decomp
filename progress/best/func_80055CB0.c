@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 storeWord(s32, s32);                /* extern */
-u32 func_800549E4(u32);                         /* extern */
+u32 readRomWord(u32);                         /* extern */
 typedef struct OSMesgQueue_s OSMesgQueue;
 typedef void *OSMesg;
-void func_80054CF0(u32, u8 *, u32);      /* extern */
+void copyFromRomDma(u32, u8 *, u32);      /* extern */
 s32 copyToRamDma(s32, s32, s32);           /* extern */
 s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32); /* extern */
 s32 osSendMesg(OSMesgQueue *, OSMesg, s32); /* extern */
@@ -51,12 +51,12 @@ loop_1:
         storeWord(0xB1FFFFE0, (s32) (*(u16 *)((s8 *)sp10 + 0xE)));
         osRecvMesg(&D_800A38A0, NULL, 1);
         if (((*(s32 *)((s8 *)sp10 + 4)) != 0) && ((*(s32 *)((s8 *)sp10 + 8)) == 0)) {
-            temp_v0 = func_800549E4(0xB1FFFFDC);
+            temp_v0 = readRomWord(0xB1FFFFDC);
             if (temp_v0 != 0) {
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
                     *state = 0;
                 }
-                func_80054CF0(0xB1FF0000, (u8 *)(*(s32 *)((s8 *)sp10 + 0)), temp_v0);
+                copyFromRomDma(0xB1FF0000, (u8 *)(*(s32 *)((s8 *)sp10 + 0)), temp_v0);
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
                     *state = 1;
                 }
@@ -65,7 +65,7 @@ loop_1:
         if ((*(s32 *)((s8 *)sp10 + 0x1C)) == 0) {
             goto loop_1;
         }
-        osSendMesg((OSMesgQueue *)(*(s32 *)((s8 *)sp10 + 0x1C)), (OSMesg)func_800549E4(0xB1FFFFDC), 1);
+        osSendMesg((OSMesgQueue *)(*(s32 *)((s8 *)sp10 + 0x1C)), (OSMesg)readRomWord(0xB1FFFFDC), 1);
         continue;
         break;
     }

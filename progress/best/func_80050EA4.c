@@ -1,7 +1,7 @@
 void **func_8004C9A8(s32, s32, s32);
 s32 func_8004CBA0();
-s32 func_80055F38();
-s32 func_80056168();
+s32 sendDriveRequest();
+s32 sendCartRequest();
 s32 writeFileChunked();
 s32 func_800580A0();
 s32 sprintfToBuffer();
@@ -77,7 +77,7 @@ void func_80050EA4(void)
           p8009DA70 = D_8009DA70;
           var_a0_2 = p8009DA70;
       } while (0);
-      temp_s6 = func_80055F38(__base_D_8009DA80, 0);
+      temp_s6 = sendDriveRequest(__base_D_8009DA80, 0);
       if (D_8009DA60 != 0)
       {
         var_v1 = (0 * 4) + temp_s3;
@@ -123,7 +123,7 @@ void func_80050EA4(void)
         }
         while (var_s1_3 < var_s4);
       }
-      func_80056168(temp_s6);
+      sendCartRequest(temp_s6);
       D_80096FB0 += 1;
       func_8004CBA0(D_8009C898, temp_v0_arm);
     }

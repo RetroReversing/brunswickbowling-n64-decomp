@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80057FA0(u8 *, s32, s32);              /* extern */
 M2C_UNK beginTextBuffer(s8);                          /* extern */
-u8 *func_80058234(s16, s32);                        /* extern */
+u8 *formatUnsignedBackward(s16, s32);                        /* extern */
 u8 *unsignedToDigitString(s32, s32, s32);                   /* extern */
 M2C_UNK func_800583CC(s32, s32, s32, u8 *);         /* extern */
 s32 convertNumberToDigits(f64, s32, s32 *, s32 *);          /* extern */
@@ -212,7 +212,7 @@ block_112:
                     var_a0_2 = -var_a0_2;
                     var_s4 |= 0x100;
                 }
-                var_s2 = func_80058234((s16) var_a0_2, sp34);
+                var_s2 = formatUnsignedBackward((s16) var_a0_2, sp34);
             }
             var_s0_2 = (s32)&D_800A5A20 - (s32)var_s2;
 block_129:

@@ -4,7 +4,7 @@ inline static int inline_fn(s8 arg0)
   return arg0 != 0;
 }
 
-s32 func_80059DD0(u8 *arg0)
+s32 findStringLastChar(u8 *arg0)
 {
   u64 scratch;
   s32 var_a0;

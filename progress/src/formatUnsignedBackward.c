@@ -4,7 +4,7 @@
 extern s32 D_800A58F0;
 extern u8 D_800A5A20;
 
-u8 *func_80058234(u32 arg0, u32 arg1) {
+u8 *formatUnsignedBackward(u32 arg0, u32 arg1) {
     u32 temp_hi;
     u32 var_a0;
     char *var_a2;

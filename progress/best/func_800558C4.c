@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 storeWord(s32, s32);                    /* extern */
-s32 func_800549E4(s32);                             /* extern */
+s32 readRomWord(s32);                             /* extern */
 s32 spinDelay(s32);                     /* extern */
 s32 transferCartBlock(s32);                     /* extern */
-s32 func_80055668();                            /* extern */
+s32 loadCartBlockToRam();                            /* extern */
 s32 func_80056764();                                /* extern */
 s32 func_80056770(s32);                         /* extern */
 extern s32 D_800A5062;
@@ -36,7 +36,7 @@ loop_1:
 if (0) goto __repair_rows;
     do {
 loop_2:
-        temp_v0 = func_800549E4(0xB1FFFFF0);
+        temp_v0 = readRomWord(0xB1FFFFF0);
         if (temp_v0 == 0) {
             spinDelay(0x3E8);
             goto loop_2;
@@ -49,11 +49,11 @@ loop_2:
             storeWord(0xB1FFFFFC, 0x101);
             __repair_entry_temp_v0 = temp_v0;
 loop_7:
-            if (func_800549E4(0xB1FFFFF0) == __repair_entry_temp_v0) {
+            if (readRomWord(0xB1FFFFF0) == __repair_entry_temp_v0) {
                 spinDelay(0x1F4);
                 goto loop_7;
             }
-            if (func_800549E4(0xB1FFFFF0) == sentinel_const0) {
+            if (readRomWord(0xB1FFFFF0) == sentinel_const0) {
                 storeWord(0xB1FFFFFC, 0);
             } else {
                 s32 var_s2_a1;
@@ -89,13 +89,13 @@ loop_7:
                     transferCartBlock(1);
                     break;
                 case 25:
-                    func_80055668();
+                    loadCartBlockToRam();
                     break;
                 }
                 storeWord(0xB1FFFFFC, 0);
 for (;;)
 {
-                if (func_800549E4(0xB1FFFFF0) == 1) {
+                if (readRomWord(0xB1FFFFF0) == 1) {
                     spinDelay(0x1F4);
                     continue;
                 }

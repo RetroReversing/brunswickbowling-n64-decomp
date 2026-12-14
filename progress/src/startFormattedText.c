@@ -19,7 +19,7 @@ extern s32 D_800A58E4;
 extern M2C_UNK *D_800A58E8;
 extern M2C_UNK *D_800A58EC;
 
-s32 func_800597E4(s32 arg0, ...) {
+s32 startFormattedText(s32 arg0, ...) {
     char *__repair_ap;
     char sp10[0x80];
     s32 temp_s0;

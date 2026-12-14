@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK strcpy(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK D_80095AB4;
 
-void func_800468D0(s32 arg0) {
+void __builtin_delete(s32 arg0) {
     strcpy(&D_80095AB4, arg0);
 }

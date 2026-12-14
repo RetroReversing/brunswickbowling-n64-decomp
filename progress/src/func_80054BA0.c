@@ -17,10 +17,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_800549E4(s32);                             /* extern */
+u32 readRomWord(s32);                             /* extern */
 
 s32 func_80054BA0(s32 arg0) {
   s32 temp;
     temp = (~arg0 & 3) * 8;
-    return (func_800549E4(arg0 & ~3) >> temp) & 0xFF;
+    return (readRomWord(arg0 & ~3) >> temp) & 0xFF;
 }

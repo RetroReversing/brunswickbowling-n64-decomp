@@ -7,7 +7,7 @@ s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
 s32 disableInterrupts(void);
-void func_8005509C(u32, s32, s32);
+void storeBytes(u32, s32, s32);
 s32 func_80055BFC(s32, s32, s32, s32);
 void restoreInterrupts(s32);
 
@@ -24,7 +24,7 @@ typedef struct {
 
 /* Sends drive command 0x80000303 from src to dst and returns the signed 16-bit result.
  * Uses the message queue when the drive thread is up (mode 2), otherwise calls the drive directly. */
-s32 func_80056050(s32 src, s32 dst) {
+s32 sendDriveCommand303(s32 src, s32 dst) {
     Msg8000AC10 msg;
     s32 result;
     s32 handle;
@@ -47,7 +47,7 @@ s32 func_80056050(s32 src, s32 dst) {
         }
     } else {
         savedMask = disableInterrupts();
-        func_8005509C(0xB1FF0000, src, handle);
+        storeBytes(0xB1FF0000, src, handle);
         result = func_80055BFC(0x303, handle, dst, 0);
         if (result & 0x8000) {
             result |= 0xFFFF0000;
