@@ -2286,14 +2286,6 @@
   "score_after": 585
  },
  {
-  "function": "func_80022560",
-  "text": "Profile probe: this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345571.180607,
-  "score_before": 1785,
-  "score_after": 1405
- },
- {
   "function": "func_8002BD80",
   "text": "Profile probe: this saved C scores 1860 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4030,14 +4022,6 @@
   "score_after": 225
  },
  {
-  "function": "func_80022560",
-  "text": "Profile probe: this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796356569.4308212,
-  "score_before": 1785,
-  "score_after": 1405
- },
- {
   "function": "func_8005A4B8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5056,14 +5040,6 @@
   "created_at": 1796672000.882551,
   "score_before": 1000,
   "score_after": 2440
- },
- {
-  "function": "func_80022560",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1785 under its own settings, so func_80022560 now builds with it (this function only; score 1405). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796672019.103926,
-  "score_before": 1785,
-  "score_after": 1405
  },
  {
   "function": "func_80038AB4",
@@ -7927,5 +7903,65 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
+ },
+ {
+  "function": "func_80022560",
+  "text": "Profile probe: this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345571.180607,
+  "score_before": 1785,
+  "score_after": 1405
+ },
+ {
+  "function": "func_80022560",
+  "text": "Profile probe: this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796356569.4308212,
+  "score_before": 1785,
+  "score_after": 1405
+ },
+ {
+  "function": "func_80022560",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1785 under its own settings, so func_80022560 now builds with it (this function only; score 1405). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796672019.103926,
+  "score_before": 1785,
+  "score_after": 1405
+ },
+ {
+  "function": "func_80022560",
+  "text": "Inherited 722 draft incorrectly passes arg0 as first parameter to func_80011278; target sets $a0=D_8007D700 before that call, and callee immediately loads +0x14 through $a0 while overwriting $a1. Corrected source /tmp/brunswick-terra3x-evidence/correct-call.c also types the list-head local to match func_8001C210(s32*,s32**). Extra arguments to func_80045278 are deliberately retained because target explicitly sets both registers, although matched callee ignores them.",
+  "by": "manual-c81a3cf63ecf4224",
+  "created_at": 1797052675.737845,
+  "score_before": 1405,
+  "score_after": 722,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:486aa367a51006f919a4d0bc513f94fd7890b254b2b7b4f33915046d46c4b73f"
+ },
+ {
+  "function": "func_80022560",
+  "text": "Corrected call and exact list-helper pointer type score 1155 (attempt 184683624577). Correcting first call alone scores 755 (attempt 184683624578), but retains unprototyped void** list slot rather than matched s32**. Historical 722 source passes wrong first argument. Target stack copies at +0x18/+0x28/+0x30 and +0x10/+0x20 remain unexplained; only +0x38 escapes to the helper. D_80083AF0 recorded extent includes +0x9C; D_8008BA90 is split at +8 but unit boundaries do not prove whole C object extent. See /tmp/brunswick-terra3x-evidence/.",
+  "by": "manual-c81a3cf63ecf4224",
+  "created_at": 1797052746.201535,
+  "score_before": 722,
+  "score_after": 722,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:486aa367a51006f919a4d0bc513f94fd7890b254b2b7b4f33915046d46c4b73f"
+ },
+ {
+  "function": "func_80022560",
+  "text": "Hand-off of func_80022560: best 1155 (27 differing rows) in /tmp/brunswick-terra3x-evidence/correct-call.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x50 | addiu $sp, $sp, -0x28\n  i | sw $s1, 0x44($sp) | sw $s2, 0x20($sp)\n  r | move $s1, $a0 | move $s2, $a0\n  i | sw $s2, 0x48($sp) | sw $s1, 0x1c($sp)\n  r | addiu $s2, $zero, 1 | addiu $s1, $zero, 1\n  s | sw $ra, 0x4c($sp) | sw $ra, 0x24($sp)\n  s | sw $s0, 0x40($sp) | sw $s0, 0x18($sp)\n  r | sw $s2, %lo(D_80089100)($v0) | sw $s1, %lo(D_80089100)($v0)\n  r | move $a0, $s1 | move $a0, $s2\n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  i | lui $v0, %hi(D_8008BA90) | lui $v0, %hi(D_8008BA98)\n  i | addiu $v0, $v0, %lo(D_8008BA90) | addiu $v0, $v0, %lo(D_8008BA98)\n  < | addiu $v0, $v0, 8 | \n  < | sw $s1, 0x18($sp) | \n  < | sw $s1, 0x30($sp) | \n  < | sw $s1, 0x28($sp) | \n  s | sw $v0, 0x38($sp) | sw $v0, 0x10($sp)\n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  < | sw $v0, 0x20($sp) | \n  < | sw $v1, 0x10($sp) | \n  r | sw $s2, 0x14($s1) | sw $s1, 0x14($s2)\n  s | lw $ra, 0x4c($sp) | lw $ra, 0x24($sp)\n  s | lw $s2, 0x48($sp) | lw $s2, 0x20($sp)\n  s | lw $s1, 0x44($sp) | lw $s1, 0x1c($sp)\n  s | lw $s0, 0x40($sp) | lw $s0, 0x18($sp)\n  s | addiu $sp, $sp, 0x50 | addiu $sp, $sp, 0x28\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s1 (3 rows):\n  why not $s1: block-local: local-alloc gives quantities registers in priority order and $s1 was taken or tied up in that block (also in $s1: pseudo 88 (0.11)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s1 where the target has $s2 (3 rows):\n  why not $s2: block-local: local-alloc gives quantities registers in priority order and $s2 was taken or tied up in that block (also in $s2: pseudo 80 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - target first argument D_8007D700 and exact list slot: 1155; correcting first arg alone 755 vs unsafe 722\n  - matched zero-argument func_80045278 diagnostic 2056; target explicitly initializes unused argument registers\n\nFindings:\nHistorical 722 passes arg0 to func_80011278, but target passes D_8007D700 and callee immediately reads through a0; do not use saved source unchanged. Target stack locals +18/+28/+30 and later copies +28 to +20 and +18 to +10 remain unexplained; only +38 escapes to linked-list helper. D_80083AF0 unit spans +0x9C; D_8008BA90 is split at +8 but object boundaries remain unproven. Evidence /tmp/brunswick-terra3x-evidence/.",
+  "by": "manual-c81a3cf63ecf4224",
+  "created_at": 1797055404.887983,
+  "score_before": 722,
+  "score_after": 722,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:486aa367a51006f919a4d0bc513f94fd7890b254b2b7b4f33915046d46c4b73f"
+ },
+ {
+  "function": "func_80022560",
+  "text": "handed off at 1155: see the note (2 approaches tried)",
+  "by": "manual-c81a3cf63ecf4224",
+  "created_at": 1797055404.900013,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:486aa367a51006f919a4d0bc513f94fd7890b254b2b7b4f33915046d46c4b73f"
  }
 ]
