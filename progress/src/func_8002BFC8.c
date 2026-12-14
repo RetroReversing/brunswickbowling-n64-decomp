@@ -62,11 +62,12 @@ plus20:
         break;
     }
     default:
-        shifted = (s32)((u32)base << 16);
-        goto exit;
+        goto shift;
     }
 done:
-    shifted = (s32)((u32)result << 16);
+    base = result;
+shift:
+    shifted = (s32)((u32)base << 16);
 exit:
     return shifted >> 16;
 }

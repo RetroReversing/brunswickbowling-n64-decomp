@@ -6149,15 +6149,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:52a8f7e10ef2fd3791b1f1e84cd054e0e391fa8db6cab8690161f3a68035b690"
  },
  {
-  "function": "func_8002BFC8",
-  "text": "Best score 3420 (saved revision 40aa37b0c6a7ecd1da7d, from 3430). Improved early field load to target $a0 by assigning the u16 field to existing s32 var_a0 before shifting. Remaining first mismatch is recursive null guard: target beql $a0,$zero with move $a0,$zero in delay slot, while saved candidate uses bnez plus nop/j. Tried all-family prove_chain (fp-flip: 3430\u21923420 dead_local_stage; recorded official SN trial d62b87323e4f4c9757e7 scored 3420, nonexact), local repairs dead_copy_source (tie), structured_backedge/guard_forward_jump/branch_orientation (worse/tie), target_constant (none). Source trials: typed u16 temp tied 3430; var_a0 field carrier 3420; default-zero, ternary, null-result fence, fence-before-load, recursive pointer/result reuse, equality-first dispatch all worse (3860\u20135240) or 4100/4135. Saved best restored after every worse trial. Exact evidence: none. Next experiment: explore a C representation that preserves var_a0 field-carrier allocation while producing the target likely null-branch delay-slot zero; compare SN64 2.8.1 register allocation around recursive call. No profile was applied.",
-  "by": "manual-281b0cc76d3c49bd",
-  "created_at": 1796972145.022783,
-  "score_before": 5325,
-  "score_after": 3420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
   "function": "func_800136FC",
   "text": "Hand-off of func_800136FC: best 35 (7 differing rows) in /tmp/dd-br-dec11-7c/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_800891DC) | lui $v1, %hi(D_800891DC)\n  r | lui $at, %hi(D_80073D6C) | lui $v0, %hi(D_80073D6C)\n  r | lwc1 $f2, %lo(D_80073D6C)($at) | lwc1 $f1, %lo(D_80073D6C)($v0)\n  r | lwc1 $f0, %lo(D_800891DC)($v0) | lwc1 $f0, %lo(D_800891DC)($v1)\n  r | mul.s $f0, $f0, $f2 | mul.s $f0, $f0, $f1\n  r | trunc.w.s $f4, $f0 | trunc.w.s $f2, $f0\n  r | mfc1 $a1, $f4 | mfc1 $a1, $f2\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 87 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $at (2 rows):\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f2 (2 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f4 (2 rows):\n\nTried (approach: score):\n  - baseline SN mfp64: 35 (four GPR and three FPR register rows)\n  - SN mfp32 same source: 20 (FPR/trunc rows exact; four GPR rows remain)\n  - SN mfp32 reversed multiply operands: 40 (operand order and registers worse)\n  - SN mfp32 separate count/scale/scaled locals: 20 (same address register rows)\n  - SN mfp32 register locals: 20 (no change)\n  - SN mfp32 one-shot do/while scope around scaled expression: 140 (allocation/schedule disrupted)\n  - SN mfp32 corrected matched-callee signature: 20 (no change)\n  - SN mfp32 M2C_FIELD float-global access: 20 (no change)\n  - SN mfp32 M2C_FIELD integer-global access: compile failure from missing closing parenthesis; no score\n  - SN mfp32 KMC 2.7.2 profile: 375 (far worse)\n  - passes.py current SN mfp64: allocations/priority dump captured, no public pass source; no score change\n  - passes.py mfp32 experiments: not available through compiler_experiments\n\nFindings:\nNear-match, 7 pure register rows under SN mfp64 score 35. Target assembly uses D_800891DC address in $v0 and D_80073D6C address in $at; scale in $f2; integer load in $f0; truncation temp $f4. Baseline SN mfp64 candidate uses integer address $v1, float address $v0, scale $f1, trunc temp $f2. SN mfp32 changes FPR/trunc assignments to match target and reduces score to 20 but leaves 4 GPR address rows: target integer address $v0 and float address $at; candidate integer $v1 and float $v0. No profile was applied. The function is a 4-byte .bss float global, not a literal. Matched callee prototype is void(void*,s32); correcting it changed nothing. KMC mfp32 profile scores 375. passes.py has no public source for SN compiler. Earlier notes on function record 11/12 neighbors SN mfp64 and explicitly warn against volatile/fixed-register scaffolding; prior SN mfp32 O1 scored 560, compound assignment 80, scalar local and pointer materialization variants 20, and relevant local repair families had no applicable children. Best is /tmp/dd-br-dec11-7c/start/best.c.",
   "by": "manual-d7f3d638153d45a9",
@@ -9592,15 +9583,6 @@
   "score_after": 460
  },
  {
-  "function": "func_8002BFC8",
-  "text": "Historical saved3420 C left-shifts signed s32 values that can be negative or overflow, undefined in C. Corrected attempt184683624132 revision e876ef734744b378610a casts each operand to u32 before shifting then back to s32, preserving target sll/sra bit semantics; also scores3420. Resume corrected version if historical best retained.",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797025144.939294,
-  "score_before": 3420,
-  "score_after": 3420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
   "function": "func_80023634",
   "text": "No saved best existed. Draft used s32 pointer arithmetic for the 0x4C-byte node stride, multiplying the intended stride by four in both loop and final selected-node address; corrected to byte arithmetic. It also failed compilation because the second virtual call was declared with two mandatory args but supplied one. Using an unspecified argument list compiles and scores 2639 under current SN281. Candidate not submitted: first virtual call retains a1=vtable while second does not reset a1, and dynamic method argument contract has not been established. The target also has extra unobserved stack copies around list insertion; do not add phantom locals merely for its frame.",
   "by": "manual-016c1c3d9182457d",
@@ -9670,24 +9652,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04e7285b435041873805b8d131001985738bf6b76a59adf75560e5b13016ea8b"
- },
- {
-  "function": "func_8002BFC8",
-  "text": "Saved SN1275 revision434b4d1bbc17923504dd attempt184683624153: defined low16 shift, structured switch, nonnull-first recursion, target-backed shared +30 branch, explicit type1 nonzero branch; preserves target second +0xF read when type1 and arg1=0. Target 69 instructions, candidate67. Remaining differences dispatch branch-likely, type2 conditional and 11 register rows. Type2 snapshot/total/join/orientation tie; in-place accumulator2040; s16 result3865, s16 base1655, u32 base ties; s16 return3155. Natural if/else dispatch 2540/3105; explicit nested dispatch1920; -fno-schedule-insns ties, -fno-schedule-insns2 2170, -fno-delayed-branch5255. No profile changes.",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797026362.473972,
-  "score_before": 3420,
-  "score_after": 1275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
-  "function": "func_8002BFC8",
-  "text": "Current saved SN1270 revision be8699cc153e0314f8c1 attempt184683624168: type1 signed-base local after explicit nonzero branch. Target 69 instructions; candidate67, remaining two missing moves, branch-likely/ordinary branch differences and register names. Nested type2 switch ties; type2 snapshot widths u8/u32/s32 all compile identically and tie; explicit low16 shifts on type0/type1 tie. Type1/2 byte read count remains target-faithful.",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797027626.777935,
-  "score_before": 1275,
-  "score_after": 1270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
  },
  {
   "function": "func_800318E4",
@@ -9777,15 +9741,6 @@
   "score_after": 310
  },
  {
-  "function": "func_8002BFC8",
-  "text": "Current SN105 revision d182a69c4fa8f24f2453 attempt184683624217: target-backed shared shifted return, initial value carrier, type2 signed16 total/adjusted, and s32 first-byte local. Exact full diff has only target move a0,v0 missing and final shift using v0 instead of a0. Target low16 behavior preserved for all inputs, including defined unsigned left shifts, and type1 rereads +0xF only in arg1==0 arm. Type2 total u16 ties, adjusted u16 worsens; simple carrier copies/final s16 local and six declaration permutations tie. -fno-peephole/-fno-cse-follow-jumps tie, -fno-schedule-insns2 worsens; no profile changed. Avoid dead_copy_source (inserts synthetic dead assignment) or fake register scaffolding.",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797030466.516674,
-  "score_before": 1270,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
   "function": "func_800107E0",
   "text": "Hand-off of func_800107E0: best 180 (36 differing rows) in /tmp/brunswick_func_800107E0_handoff/float_local_merge_best.c.\n\nRemaining rows (marker | target | candidate):\n  r | ldc1 $f14, 0x78($v0) | ldc1 $f5, 0x78($v0)\n  r | mul.d $f0, $f8, $f14 | mul.d $f9, $f8, $f5\n  r | ldc1 $f4, 0x68($v0) | ldc1 $f2, 0x68($v0)\n  r | ldc1 $f12, 0x80($v0) | ldc1 $f4, 0x80($v0)\n  r | mul.d $f16, $f4, $f12 | mul.d $f7, $f2, $f4\n  r | ldc1 $f10, 0x88($v0) | ldc1 $f3, 0x88($v0)\n  r | mul.d $f2, $f6, $f10 | mul.d $f1, $f6, $f3\n  r | add.d $f0, $f0, $f16 | add.d $f0, $f9, $f7\n  r | add.d $f2, $f0, $f2 | add.d $f0, $f0, $f1\n  r | mul.d $f8, $f2, $f8 | mul.d $f1, $f0, $f8\n  r | mul.d $f4, $f2, $f4 | mul.d $f2, $f0, $f2\n  r | mul.d $f6, $f2, $f6 | mul.d $f0, $f0, $f6\n  r | sub.d $f14, $f14, $f8 | sub.d $f5, $f5, $f1\n  r | sub.d $f12, $f12, $f4 | sub.d $f4, $f4, $f2\n  r | sub.d $f10, $f10, $f6 | sub.d $f3, $f3, $f0\n  r | sdc1 $f14, 0x78($v0) | sdc1 $f5, 0x78($v0)\n  r | sdc1 $f12, 0x80($v0) | sdc1 $f4, 0x80($v0)\n  r | sdc1 $f10, 0x88($v0) | sdc1 $f3, 0x88($v0)\n  r | ldc1 $f10, 0x30($s0) | ldc1 $f3, 0x30($s0)\n  r | mul.d $f6, $f8, $f10 | mul.d $f9, $f8, $f3\n  r | ldc1 $f4, 0x20($s0) | ldc1 $f1, 0x20($s0)\n  r | mul.d $f4, $f4, $f0 | mul.d $f7, $f1, $f0\n  r | add.d $f6, $f6, $f4 | add.d $f1, $f9, $f7\n  r | add.d $f2, $f6, $f2 | add.d $f1, $f1, $f2\n  r | mul.d $f8, $f2, $f8 | mul.d $f2, $f1, $f8\n  r | mul.d $f0, $f2, $f0 | mul.d $f8, $f1, $f0\n  r | ldc1 $f4, 0x28($s0) | ldc1 $f0, 0x28($s0)\n  r | mul.d $f4, $f2, $f4 | mul.d $f1, $f1, $f0\n  r | sub.d $f10, $f10, $f8 | sub.d $f3, $f3, $f2\n  r | ldc1 $f2, 0x38($s0) | ldc1 $f0, 0x38($s0)\n  r | sub.d $f2, $f2, $f0 | sub.d $f0, $f0, $f8\n  r | ldc1 $f0, 0x40($s0) | ldc1 $f2, 0x40($s0)\n  r | sub.d $f0, $f0, $f4 | sub.d $f2, $f2, $f1\n  r | sdc1 $f10, 0x30($s0) | sdc1 $f3, 0x30($s0)\n  r | sdc1 $f2, 0x38($s0) | sdc1 $f0, 0x38($s0)\n  r | sdc1 $f0, 0x40($s0) | sdc1 $f2, 0x40($s0)\n\nRegister pairs (explain_regs.py):\n  $f3 where the target has $f10 (8 rows):\n  why not $f10: block-local: local-alloc gives quantities registers in priority order and $f10 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f10: block-local: local-alloc gives quantities registers in priority order and $f10 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f10: block-local: local-alloc gives quantities registers in priority order and $f10 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f0 where the target has $f2 (7 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 87 (0.15), pseudo 97 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 87 (0.15), pseudo 97 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 87 (0.15), pseudo 97 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f2 (6 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 87 (0.15), pseudo 97 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 87 (0.15), pseudo 97 (2.67)",
   "by": "manual-df166853035848f1",
@@ -9795,15 +9750,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e0e212a85ce5e74cb161e61420b547bff21c5708e4176fbfc6139dcf066c42b2"
  },
  {
-  "function": "func_8002BFC8",
-  "text": "Further SN105 diagnostics: ordinary declaration permutations, selector reuse, signed/unsigned final-value casts, base/result unsigned, arg1 unsigned and target-shaped common-exit gotos all tie; signed16 result or early adjusted update worsens. Compiler pass flags -fno-peephole, -fno-cse-follow-jumps, -fno-caller-saves tie; -fno-schedule-insns2 worsens, -fno-regmove/-fno-crossjumping unavailable. Remaining target instruction is move a0,v0 before sll; avoid dead-copy or other synthetic allocation scaffolding.",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797030685.529582,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
   "function": "func_800107E0",
   "text": "Clock-authorized handoff. Best 180 (attempt 184683624177), exact profile SN281 mfp64; source preserved at /tmp/brunswick_func_800107E0_handoff/float_local_merge_best.c. 36 remaining rows are register-only local-allocation differences. Best source preserves FP operation, access, store and call order. Improvements: sibling_block_local_split (195\u2192185), then reuse dead temp_ft2 for temp_update_20 (185\u2192180). Safe all-family proof from 180 found no gain in 400 judged; focused float_local_merge exhausted 80 children; sibling split exhausted 6; later_local_reuse had no candidates. Rejected source tests: product1 split 240, late declaration split 235, product2 split 195, temp_ft2 split 220, temp_ft3_2 reuse 380. Current source under mfp32 scores 200. explain_regs_180 and passes185 evidence preserved under /tmp/brunswick_func_800107E0_handoff. Previous notes list loop_weight_scope 39/2, allocation_schedule_bridge 33/0, commute_factor 11/0; synthetic weight scopes excluded. Proof-chain crash loop_scaled_index_local on 0xC8U and traceback preserved. No exact match; remaining mismatch appears to be a compiler allocation behavior with no established safe C shape.",
   "by": "manual-df166853035848f1",
@@ -9811,15 +9757,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e0e212a85ce5e74cb161e61420b547bff21c5708e4176fbfc6139dcf066c42b2"
- },
- {
-  "function": "func_8002BFC8",
-  "text": "Current saved SN105 exact source revision d182a69c4fa8f24f2453 attempt184683624217; near-match differs solely by target move a0,v0 and subsequent shift source. Safe natural final s16/u16 temporaries, base/result unsigned, selector-local reuse, ordinary register hints and declaration scope/order all tie; branch-specific alternatives worsen. Target does not require a different operation at C level: missing move just feeds same shift. Do not add synthetic dead stores/copies or hardcoded register constraints solely to force it.",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797031015.248774,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
  },
  {
   "function": "func_800223C4",
@@ -9864,24 +9801,6 @@
   "score_before": 51315,
   "score_after": 1235,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
- },
- {
-  "function": "func_8002BFC8",
-  "text": "Hand-off of func_8002BFC8: best 105 (2 differing rows) in /tmp/dd-8002bfc8-evidence/firstlocal1.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $a0, $v0 | \n  r | sll $v0, $a0, 0x10 | sll $v0, $v0, 0x10\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (1 row):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 201 puts a value computed from pseudo 84 into $v0 (the function's result).\n  cause: conflict: insn 34 sets $a0 as argument 1 of the call to func_8002BFC8 (insn 38), C line 28 while pseudo 84 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 82 (1.12), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 34 sets $a0 as argument 1 of the call to func_8002BFC8 (insn 38), C line 28 while pseudo 82 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 34 puts a copy of pseudo 87 into $a0 for the call to func_8002BFC8 (insn 38), argument 1, C line 28. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - Structured switch, target-backed shared +30 path, second byte reread and unsigned shifts: SN3420 to105.\n  - Common shifted-word exit, signed16 type2 locals and target-backed first-byte s32 local produced105; only move a0,v0 then shift source differs.\n  - Natural local types, lifetimes, declaration ordering, return forms and compiler flags tie or worsen; details in notes.\n\nFindings:\nTarget recursion and all reads including conditional second +0xF read retained. Target and candidate return the same low16 sign extension. Original saved C had signed-left-shift UB; current source uses defined unsigned shifts. Do not force missing move with dead writes, artificial fences or fixed-register scaffolding.",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797032602.33854,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
-  "function": "func_8002BFC8",
-  "text": "handed off at 105: see the note (3 approaches tried)",
-  "by": "manual-b31218a1e9d64475",
-  "created_at": 1797032602.349201,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
  },
  {
   "function": "func_80003390",
@@ -10494,15 +10413,6 @@
   "score_before": 9130,
   "score_after": 9130,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
- },
- {
-  "function": "func_8002BFC8",
-  "text": "Clock-authorized handoff after baseline recheck at 105. The exact saved source was already judged twice; remaining target-only move $a0,$v0 before sll $v0,$a0,16 is semantically redundant. Prior handoff evidence /tmp/dd-8002bfc8-evidence and fresh recheck /tmp/br-func_8002BFC8-p3-handoff. Existing notes exhaust natural return/type/declaration/profile forms; do not add dead copies/fences/register scaffolding. No new candidate tested.",
-  "by": "manual-5ba6c143f035407f",
-  "created_at": 1797040774.912135,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
  },
  {
   "function": "func_800538D0",
@@ -16260,5 +16170,95 @@
   "created_at": 1797115278.454265,
   "score_before": 195,
   "score_after": 195
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Best score 3420 (saved revision 40aa37b0c6a7ecd1da7d, from 3430). Improved early field load to target $a0 by assigning the u16 field to existing s32 var_a0 before shifting. Remaining first mismatch is recursive null guard: target beql $a0,$zero with move $a0,$zero in delay slot, while saved candidate uses bnez plus nop/j. Tried all-family prove_chain (fp-flip: 3430\u21923420 dead_local_stage; recorded official SN trial d62b87323e4f4c9757e7 scored 3420, nonexact), local repairs dead_copy_source (tie), structured_backedge/guard_forward_jump/branch_orientation (worse/tie), target_constant (none). Source trials: typed u16 temp tied 3430; var_a0 field carrier 3420; default-zero, ternary, null-result fence, fence-before-load, recursive pointer/result reuse, equality-first dispatch all worse (3860\u20135240) or 4100/4135. Saved best restored after every worse trial. Exact evidence: none. Next experiment: explore a C representation that preserves var_a0 field-carrier allocation while producing the target likely null-branch delay-slot zero; compare SN64 2.8.1 register allocation around recursive call. No profile was applied.",
+  "by": "manual-281b0cc76d3c49bd",
+  "created_at": 1796972145.022783,
+  "score_before": 5325,
+  "score_after": 3420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Historical saved3420 C left-shifts signed s32 values that can be negative or overflow, undefined in C. Corrected attempt184683624132 revision e876ef734744b378610a casts each operand to u32 before shifting then back to s32, preserving target sll/sra bit semantics; also scores3420. Resume corrected version if historical best retained.",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797025144.939294,
+  "score_before": 3420,
+  "score_after": 3420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Saved SN1275 revision434b4d1bbc17923504dd attempt184683624153: defined low16 shift, structured switch, nonnull-first recursion, target-backed shared +30 branch, explicit type1 nonzero branch; preserves target second +0xF read when type1 and arg1=0. Target 69 instructions, candidate67. Remaining differences dispatch branch-likely, type2 conditional and 11 register rows. Type2 snapshot/total/join/orientation tie; in-place accumulator2040; s16 result3865, s16 base1655, u32 base ties; s16 return3155. Natural if/else dispatch 2540/3105; explicit nested dispatch1920; -fno-schedule-insns ties, -fno-schedule-insns2 2170, -fno-delayed-branch5255. No profile changes.",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797026362.473972,
+  "score_before": 3420,
+  "score_after": 1275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Current saved SN1270 revision be8699cc153e0314f8c1 attempt184683624168: type1 signed-base local after explicit nonzero branch. Target 69 instructions; candidate67, remaining two missing moves, branch-likely/ordinary branch differences and register names. Nested type2 switch ties; type2 snapshot widths u8/u32/s32 all compile identically and tie; explicit low16 shifts on type0/type1 tie. Type1/2 byte read count remains target-faithful.",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797027626.777935,
+  "score_before": 1275,
+  "score_after": 1270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Current SN105 revision d182a69c4fa8f24f2453 attempt184683624217: target-backed shared shifted return, initial value carrier, type2 signed16 total/adjusted, and s32 first-byte local. Exact full diff has only target move a0,v0 missing and final shift using v0 instead of a0. Target low16 behavior preserved for all inputs, including defined unsigned left shifts, and type1 rereads +0xF only in arg1==0 arm. Type2 total u16 ties, adjusted u16 worsens; simple carrier copies/final s16 local and six declaration permutations tie. -fno-peephole/-fno-cse-follow-jumps tie, -fno-schedule-insns2 worsens; no profile changed. Avoid dead_copy_source (inserts synthetic dead assignment) or fake register scaffolding.",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797030466.516674,
+  "score_before": 1270,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Further SN105 diagnostics: ordinary declaration permutations, selector reuse, signed/unsigned final-value casts, base/result unsigned, arg1 unsigned and target-shaped common-exit gotos all tie; signed16 result or early adjusted update worsens. Compiler pass flags -fno-peephole, -fno-cse-follow-jumps, -fno-caller-saves tie; -fno-schedule-insns2 worsens, -fno-regmove/-fno-crossjumping unavailable. Remaining target instruction is move a0,v0 before sll; avoid dead-copy or other synthetic allocation scaffolding.",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797030685.529582,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Current saved SN105 exact source revision d182a69c4fa8f24f2453 attempt184683624217; near-match differs solely by target move a0,v0 and subsequent shift source. Safe natural final s16/u16 temporaries, base/result unsigned, selector-local reuse, ordinary register hints and declaration scope/order all tie; branch-specific alternatives worsen. Target does not require a different operation at C level: missing move just feeds same shift. Do not add synthetic dead stores/copies or hardcoded register constraints solely to force it.",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797031015.248774,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Hand-off of func_8002BFC8: best 105 (2 differing rows) in /tmp/dd-8002bfc8-evidence/firstlocal1.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $a0, $v0 | \n  r | sll $v0, $a0, 0x10 | sll $v0, $v0, 0x10\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (1 row):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 201 puts a value computed from pseudo 84 into $v0 (the function's result).\n  cause: conflict: insn 34 sets $a0 as argument 1 of the call to func_8002BFC8 (insn 38), C line 28 while pseudo 84 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 82 (1.12), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 34 sets $a0 as argument 1 of the call to func_8002BFC8 (insn 38), C line 28 while pseudo 82 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 34 puts a copy of pseudo 87 into $a0 for the call to func_8002BFC8 (insn 38), argument 1, C line 28. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - Structured switch, target-backed shared +30 path, second byte reread and unsigned shifts: SN3420 to105.\n  - Common shifted-word exit, signed16 type2 locals and target-backed first-byte s32 local produced105; only move a0,v0 then shift source differs.\n  - Natural local types, lifetimes, declaration ordering, return forms and compiler flags tie or worsen; details in notes.\n\nFindings:\nTarget recursion and all reads including conditional second +0xF read retained. Target and candidate return the same low16 sign extension. Original saved C had signed-left-shift UB; current source uses defined unsigned shifts. Do not force missing move with dead writes, artificial fences or fixed-register scaffolding.",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797032602.33854,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "handed off at 105: see the note (3 approaches tried)",
+  "by": "manual-b31218a1e9d64475",
+  "created_at": 1797032602.349201,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_8002BFC8",
+  "text": "Clock-authorized handoff after baseline recheck at 105. The exact saved source was already judged twice; remaining target-only move $a0,$v0 before sll $v0,$a0,16 is semantically redundant. Prior handoff evidence /tmp/dd-8002bfc8-evidence and fresh recheck /tmp/br-func_8002BFC8-p3-handoff. Existing notes exhaust natural return/type/declaration/profile forms; do not add dead copies/fences/register scaffolding. No new candidate tested.",
+  "by": "manual-5ba6c143f035407f",
+  "created_at": 1797040774.912135,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
  }
 ]
