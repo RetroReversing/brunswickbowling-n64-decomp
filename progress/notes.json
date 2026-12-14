@@ -12838,14 +12838,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8f3e258ac795ed1ef40592c73d80c18a200daea29feff6a1a10c2a64141ae427"
  },
  {
-  "function": "func_80030688",
-  "text": "Historical SN195 declares a 16-row D_8007F618 view even though sibling func_80030464 initializes 100 records of 92 bytes; target uses byte indexes, potentially beyond 15, so source has an object-bounds defect. D_80081A08 starts exactly 100*92 bytes after D_8007F618; a 100-row m28 view starting at +0x28 would extend 40 bytes into that next symbol and is not yet justified. Historical signed index*2+5 and output address arithmetic may overflow unlike target wrapping. Provisional non-submitted partial-wrap.c explicitly wraps these and ties SN195, but retains unresolved table bounds and alias semantics. Sources /tmp/dd-80030688-evidence. Preserve target count/table reload timing.",
-  "by": "manual-18822980311a481d",
-  "created_at": 1797112627.622436,
-  "score_before": 195,
-  "score_after": 195
- },
- {
   "function": "func_80051204",
   "text": "Historical 20 source has nonvoid fallthrough when counter\u22656 and two one-shot fences; target leaves a register value but sole matched caller ignores it, so return contract is unproven. D_8009DB28 spans 48 bytes, six 8-byte records. Consumer func_80051AA4 calls record+0 as callback with index in a0; observed callback func_8003A0D8 is void(s32). Non-submitting typed-record void hypothesis /tmp/terra1ae-callback.c scores KMC 405 and SN281 290; do not invent a return merely for score.",
   "by": "manual-8e1d00a58747411a",
@@ -12906,30 +12898,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:225f2a173b2b24fad85a3c9ecebe0c98b190ff60c89295b610250a62a243150d"
- },
- {
-  "function": "func_80030688",
-  "text": "Further sibling evidence: func_80030464 initializes 100 92-byte records and index bytes 0..99. A record shape {pad[40], s32 field, tail[48]} spans exactly the 9200 bytes up to D_80081A08, avoiding the earlier 40-byte spill. Non-submitted partial-row.c uses this layout plus modular arithmetic and ties SN195; /tmp/dd-80030688-evidence/partial-row.c. It remains provisional: the 17 references to the index table and arbitrary destination aliases have not proved all later byte indexes remain below 100, nor the C effective type.",
-  "by": "manual-18822980311a481d",
-  "created_at": 1797114636.681554,
-  "score_before": 195,
-  "score_after": 195
- },
- {
-  "function": "func_80030688",
-  "text": "Hand-off of func_80030688: best 195 (20 differing rows) in /tmp/dd-80030688-evidence/historical.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $t3, $a1 | \n  r | move $a1, $zero | move $t0, $zero\n  r | move $a3, $a1 | move $a3, $t0\n  r | addiu $t0, $v0, %lo(D_8007F618) | addiu $t2, $v0, %lo(D_8007F618)\n  r | addu $v0, $v0, $t0 | addu $v0, $t2, $v0\n  r | addu $v0, $a2, $a1 | addu $v0, $a2, $t0\n  r | addiu $a1, $a1, 1 | addiu $t0, $t0, 1\n  r | addiu $t0, $zero, -1 | addiu $t1, $zero, -1\n  r | addiu $t0, $v0, 5 | addiu $t1, $v0, 5\n  r | addu $v0, $t0, $v0 | addu $v0, $t1, $v0\n  r | addu $v0, $a2, $a1 | addu $v0, $a2, $t0\n  r | addiu $a1, $a1, 1 | addiu $t0, $t0, 1\n  r | addiu $t1, $v0, %lo(D_8007F618) | addiu $t3, $v0, %lo(D_8007F618)\n  r | addu $v0, $v0, $t1 | addu $v0, $v0, $t3\n  r | beq $a3, $t0, 0x12c | beq $a3, $t1, 0x128\n  r | addu $v0, $a2, $a1 | addu $v0, $a2, $t0\n  r | addiu $a1, $a1, 1 | addiu $t0, $t0, 1\n  r | lw $v0, ($t3) | lw $v0, ($a1)\n  r | bne $a1, $v0, 0xe4 | bne $t0, $v0, 0xe0\n  r | sw $a1, ($t3) | sw $t0, ($a1)\n\nRegister pairs (explain_regs.py):\n  $t0 where the target has $a1 (10 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $t1 where the target has $t0 (4 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t3 where the target has $t1 (2 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a1 where the target has $t3 (2 rows):\n  why not $t3: $t3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $t2 where the target has $t0 (1 row):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t2 where the target has $v0 (1 row):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - modular index and output address correction: 195, provisional with old 16-row view\n  - sibling-supported 92-byte exact-size row view and wrapping: 195, index/effective type assumptions unproved\n\nFindings:\nHistorical SN195 has 16-row view despite sibling initializing 100 92-byte records and may use overflowing signed address/index arithmetic. Row[100] with field +0x28 spans exactly through the next symbol; 17 references and possible output aliasing leave the byte-index invariant and effective types unresolved. Preserve target count and table reload order. No candidate submitted; evidence /tmp/dd-80030688-evidence.",
-  "by": "manual-18822980311a481d",
-  "created_at": 1797115278.438966,
-  "score_before": 195,
-  "score_after": 195
- },
- {
-  "function": "func_80030688",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 195: see the note (2 approaches tried)",
-  "by": "manual-18822980311a481d",
-  "created_at": 1797115278.454265,
-  "score_before": 195,
-  "score_after": 195
  },
  {
   "function": "func_8004E440",
@@ -16260,5 +16228,37 @@
   "score_before": 1575,
   "score_after": 1575,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
+ },
+ {
+  "function": "func_80030688",
+  "text": "Historical SN195 declares a 16-row D_8007F618 view even though sibling func_80030464 initializes 100 records of 92 bytes; target uses byte indexes, potentially beyond 15, so source has an object-bounds defect. D_80081A08 starts exactly 100*92 bytes after D_8007F618; a 100-row m28 view starting at +0x28 would extend 40 bytes into that next symbol and is not yet justified. Historical signed index*2+5 and output address arithmetic may overflow unlike target wrapping. Provisional non-submitted partial-wrap.c explicitly wraps these and ties SN195, but retains unresolved table bounds and alias semantics. Sources /tmp/dd-80030688-evidence. Preserve target count/table reload timing.",
+  "by": "manual-18822980311a481d",
+  "created_at": 1797112627.622436,
+  "score_before": 195,
+  "score_after": 195
+ },
+ {
+  "function": "func_80030688",
+  "text": "Further sibling evidence: func_80030464 initializes 100 92-byte records and index bytes 0..99. A record shape {pad[40], s32 field, tail[48]} spans exactly the 9200 bytes up to D_80081A08, avoiding the earlier 40-byte spill. Non-submitted partial-row.c uses this layout plus modular arithmetic and ties SN195; /tmp/dd-80030688-evidence/partial-row.c. It remains provisional: the 17 references to the index table and arbitrary destination aliases have not proved all later byte indexes remain below 100, nor the C effective type.",
+  "by": "manual-18822980311a481d",
+  "created_at": 1797114636.681554,
+  "score_before": 195,
+  "score_after": 195
+ },
+ {
+  "function": "func_80030688",
+  "text": "Hand-off of func_80030688: best 195 (20 differing rows) in /tmp/dd-80030688-evidence/historical.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $t3, $a1 | \n  r | move $a1, $zero | move $t0, $zero\n  r | move $a3, $a1 | move $a3, $t0\n  r | addiu $t0, $v0, %lo(D_8007F618) | addiu $t2, $v0, %lo(D_8007F618)\n  r | addu $v0, $v0, $t0 | addu $v0, $t2, $v0\n  r | addu $v0, $a2, $a1 | addu $v0, $a2, $t0\n  r | addiu $a1, $a1, 1 | addiu $t0, $t0, 1\n  r | addiu $t0, $zero, -1 | addiu $t1, $zero, -1\n  r | addiu $t0, $v0, 5 | addiu $t1, $v0, 5\n  r | addu $v0, $t0, $v0 | addu $v0, $t1, $v0\n  r | addu $v0, $a2, $a1 | addu $v0, $a2, $t0\n  r | addiu $a1, $a1, 1 | addiu $t0, $t0, 1\n  r | addiu $t1, $v0, %lo(D_8007F618) | addiu $t3, $v0, %lo(D_8007F618)\n  r | addu $v0, $v0, $t1 | addu $v0, $v0, $t3\n  r | beq $a3, $t0, 0x12c | beq $a3, $t1, 0x128\n  r | addu $v0, $a2, $a1 | addu $v0, $a2, $t0\n  r | addiu $a1, $a1, 1 | addiu $t0, $t0, 1\n  r | lw $v0, ($t3) | lw $v0, ($a1)\n  r | bne $a1, $v0, 0xe4 | bne $t0, $v0, 0xe0\n  r | sw $a1, ($t3) | sw $t0, ($a1)\n\nRegister pairs (explain_regs.py):\n  $t0 where the target has $a1 (10 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $t1 where the target has $t0 (4 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t3 where the target has $t1 (2 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a1 where the target has $t3 (2 rows):\n  why not $t3: $t3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $t2 where the target has $t0 (1 row):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t2 where the target has $v0 (1 row):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - modular index and output address correction: 195, provisional with old 16-row view\n  - sibling-supported 92-byte exact-size row view and wrapping: 195, index/effective type assumptions unproved\n\nFindings:\nHistorical SN195 has 16-row view despite sibling initializing 100 92-byte records and may use overflowing signed address/index arithmetic. Row[100] with field +0x28 spans exactly through the next symbol; 17 references and possible output aliasing leave the byte-index invariant and effective types unresolved. Preserve target count and table reload order. No candidate submitted; evidence /tmp/dd-80030688-evidence.",
+  "by": "manual-18822980311a481d",
+  "created_at": 1797115278.438966,
+  "score_before": 195,
+  "score_after": 195
+ },
+ {
+  "function": "func_80030688",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 195: see the note (2 approaches tried)",
+  "by": "manual-18822980311a481d",
+  "created_at": 1797115278.454265,
+  "score_before": 195,
+  "score_after": 195
  }
 ]

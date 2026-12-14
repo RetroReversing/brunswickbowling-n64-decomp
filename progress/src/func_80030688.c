@@ -19,41 +19,31 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
   u8 temp_v1_2;
   arg2_late = arg2;
   __base_D_8007F618 = 0;
-  /*__repair_loop_weight*/do {do {do { var_a1 = 0; } while (0);} while (0);} while (0);
-  do
+  /*__repair_loop_weight*/{{{ var_a1 = 0; }}}
   {
     var_a3 = 0;
   }
-  while (0);
   for (;;)
   {
     if (var_a3 < ((s32) (*((u8 *) (((char *) arg0) + 0x48)))))
     {
       View_D_8007F618 *__base_D_8007F618_a1;
       s32 var_a3_2_a1;
-      do { var_a3_2_a1 = (u8) (*(var_a3 + D_80081A08)); } while (0);
-      do
+      { var_a3_2_a1 = (u8) (*(var_a3 + D_80081A08)); }
       {
         __base_D_8007F618_a1 = (View_D_8007F618 *) D_8007F618;
       }
-      while (0);
       if ((__base_D_8007F618_a1->m28[var_a3_2_a1][0]) != 0)
       {
- do { *((u8 *) (arg2 + var_a1)) = var_a3_2_a1; var_a1 += 1; } while (0);
+ { *((u8 *) (arg2 + var_a1)) = var_a3_2_a1; var_a1 += 1; }
       }
-      do
       {
-        do
         {
-          do
           {
             var_a3 += 1;
           }
-          while (0);
         }
-        while (0);
       }
-      while (0);
       continue;
     }
     break;
@@ -75,8 +65,8 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
   {
     if (var_a3_2 < ((s32) (*((u8 *) (((char *) arg0) + 0x48)))))
     {
-      do { (void)&temp_v1_2;
-      temp_v1_2 = *(var_a3_2 + D_80081A08); } while (0);
+      { (void)&temp_v1_2;
+      temp_v1_2 = *(var_a3_2 + D_80081A08); }
       if (((((View_D_8007F618 *) D_8007F618)->m28[temp_v1_2][0]) == 0) && (var_a3_2 != __index_D_8007F618))
       {
         *((u8 *) (arg2 + var_a1)) = temp_v1_2;
