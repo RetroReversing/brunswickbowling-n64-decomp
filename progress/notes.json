@@ -3614,14 +3614,6 @@
   "score_after": 1678
  },
  {
-  "function": "func_800432AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 24 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345819.288535,
-  "score_before": 2315,
-  "score_after": 24
- },
- {
   "function": "func_80048324",
   "text": "Profile probe: this saved C scores 5507 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 6780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7924,15 +7916,6 @@
   "score_before": 5390,
   "score_after": 4545,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3170edbf1148c5137bab34aab7c2e25651ffa79f5e9e58d0f350b901812ca7a9"
- },
- {
-  "function": "func_800432AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 24 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002824.787672,
-  "score_before": 2315,
-  "score_after": 24,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67eb4cfcea918e33a1070016d5c22330488f555b78f3dfab693d5fe9cba72935"
  },
  {
   "function": "func_8003F358",
@@ -14729,14 +14712,6 @@
   "score_after": 7728
  },
  {
-  "function": "func_800432AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under try_compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), the m2c draft with a `s32 pad[12];` local scores 10 (100%). The frame now matches (0x58, saves s0-s4 and ra), and all calls and stores match. The only remaining difference: the target loads D_80079818 via `lui $at, %hi(D_80079818)` / `lwc1 $f0, %lo(...)($at)`, while mine uses `$v0`. Tried: a local `f32 scale = D_80079818;` used for both stores (still $v0). Not tried: keeping the two float stores as direct reads of D_80079818 with the M2C_FIELD casts changed, or a different declared type for D_80079818. The saved C (score 2315 under the function's own profile) is a different, worse source and was not used. The sn-n64-281 result is not applied, because it is not exact.\nm2c draft under sn-n64-281 with s32 pad[12] local (score 10); same with f32 scale local (score 10)\nframe matched (0x58); only the float constant load register differs ($at expected, $v0 produced)",
-  "by": "claude-haiku-68",
-  "created_at": 1797194535.946787,
-  "score_before": 2315,
-  "score_after": 2315
- },
- {
   "function": "func_8002FA24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. A hand-written switch-structured rewrite under sn-n64-281 scored 11630 and is a stub: it emits 97 of the target's 195 instructions, so the loop and branch structure is wrong (the target has many repeated calls to func_800315E0/func_800316AC/func_80031F58 guarded by loads of 0x20(s0) and 0x38(s0)). The handed-over m2c draft scores 5625 under sn-n64-281 and is the better starting point. Next step: rebuild from the target assembly's branch graph (get_assembly), not the m2c switch, and check the case-3 path first.",
   "by": "claude-haiku-68",
@@ -16337,5 +16312,30 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d4dfe711a644c9dcbec908217e7b9b254ccc16e68cff4ed9cfe47d622b1a08f4"
+ },
+ {
+  "function": "func_800432AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345819.288535,
+  "score_before": 2315,
+  "score_after": 24
+ },
+ {
+  "function": "func_800432AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002824.787672,
+  "score_before": 2315,
+  "score_after": 24,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67eb4cfcea918e33a1070016d5c22330488f555b78f3dfab693d5fe9cba72935"
+ },
+ {
+  "function": "func_800432AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under try_compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), the m2c draft with a `s32 pad[12];` local scores 10 (100%). The frame now matches (0x58, saves s0-s4 and ra), and all calls and stores match. The only remaining difference: the target loads D_80079818 via `lui $at, %hi(D_80079818)` / `lwc1 $f0, %lo(...)($at)`, while mine uses `$v0`. Tried: a local `f32 scale = D_80079818;` used for both stores (still $v0). Not tried: keeping the two float stores as direct reads of D_80079818 with the M2C_FIELD casts changed, or a different declared type for D_80079818. The saved C (score 2315 under the function's own profile) is a different, worse source and was not used. The sn-n64-281 result is not applied, because it is not exact.\nm2c draft under sn-n64-281 with s32 pad[12] local (score 10); same with f32 scale local (score 10)\nframe matched (0x58); only the float constant load register differs ($at expected, $v0 produced)",
+  "by": "claude-haiku-68",
+  "created_at": 1797194535.946787,
+  "score_before": 2315,
+  "score_after": 2315
  }
 ]
