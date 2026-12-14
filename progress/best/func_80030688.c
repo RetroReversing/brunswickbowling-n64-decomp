@@ -79,7 +79,7 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
       temp_v1_2 = *(var_a3_2 + D_80081A08); } while (0);
       if (((((View_D_8007F618 *) D_8007F618)->m28[temp_v1_2][0]) == 0) && (var_a3_2 != __index_D_8007F618))
       {
-        *((u8 *) (arg2_late + var_a1)) = temp_v1_2;
+        *((u8 *) (arg2 + var_a1)) = temp_v1_2;
         var_a1 += 1;
       }
       var_a3_2 += 1;
@@ -92,5 +92,5 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
   }
 
   *arg1 = var_a1;
-  func_800318E4(arg0);
+  func_800318E4(arg0, var_a1, arg2);
 }

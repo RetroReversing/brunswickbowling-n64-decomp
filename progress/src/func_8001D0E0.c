@@ -22,7 +22,7 @@ extern s32 D_80083300;
 extern s32 *D_800835E4;
 extern s32 D_800835E8;
 
-void func_8001D0DC(s32 arg0) {
+void func_8001D0E0(s32 arg0) {
     s32 *__base_D_80083110;
     D_80081B60 = 2 ;
     func_800235F0(arg0);
