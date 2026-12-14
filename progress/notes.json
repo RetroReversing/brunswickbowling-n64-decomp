@@ -1950,14 +1950,6 @@
   "score_after": 1789
  },
  {
-  "function": "func_800160D8",
-  "text": "Profile probe: this saved C scores 325 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345458.271699,
-  "score_before": 730,
-  "score_after": 325
- },
- {
   "function": "func_8001FDE8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 740 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 995 under its own settings (the saved C: 130); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4086,14 +4078,6 @@
   "score_after": 18298
  },
  {
-  "function": "func_800160D8",
-  "text": "Profile probe: this saved C scores 95 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796347484.528725,
-  "score_before": 730,
-  "score_after": 95
- },
- {
   "function": "func_8001FDE8",
   "text": "Profile probe: this saved C scores 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (425 functions of this project were built with it), 130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5485,24 +5469,6 @@
   "score_before": 3937,
   "score_after": 2076,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c422d865da6e47003241e82135ba09a4faa0be9db5f198acbb1dc23baee8873"
- },
- {
-  "function": "func_800160D8",
-  "text": "Hand-off of func_800160D8: best 15 (3 differing rows) in /tmp/dd-br-dec11-8/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $v0, $s0, $s2 | addu $v1, $s0, $s2\n  r | addu $v0, $s0, $s2 | addu $v1, $s0, $s2\n  r | sb $s3, 8($v0) | sb $s3, 8($v1)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (0.67), pseudo 86 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (0.67), pseudo 86 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 34 takes a value computed from the result ($v0) of the call to func_8005AAD0 (insn 25), C lines 29, 30.\n\nTried (approach: score):\n  - prove_chain all, 400 judged/1514 children: 15 unchanged\n  - prove_chain fp-flip, 400 judged/1514 children: 15 unchanged (KMC -G0 -mips3 -mgp32 -mfp64 -O2)\n  - func_80039BC4 prototype s32*(u8*) and field s32**: 15 unchanged\n  - func_8005AAD0 prototype u8*: 15 unchanged\n  - temp_s1 u8* and destination var_v0_2 u8*: 15 unchanged\n  - register void *var_v0_2: 15 unchanged\n  - direct insertion store instead of var_v0_2: 40, loop counter allocation changed\n  - try_local_repairs scratch_role_reuse, parameter_carriers, dead_copy_source: declaration-only no-op, 15 unchanged\n\nFindings:\nTarget asm has initial insertion address arg0+arg2 in $v0 in branch delay slot, loop cursor in $v1; saved 15 candidate uses $v1 for insertion address; only 3 register rows remain. Correcting callee/pointer declarations did not change allocation. Direct store worsens loop counter from $a0 to $v1 (score 40). No compiler pass dump read yet; brief suggests compiler map SN GCC 2.8.1, while per-function source/profile is KMC GCC 2.7.2. Strong next experiment: app compiler_experiments trial for SN profile (not try_compiler); compare frozen candidates. No new best or permuter gap established.",
-  "by": "manual-4b2e9beafbf54c45",
-  "created_at": 1796954593.462538,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
- },
- {
-  "function": "func_800160D8",
-  "text": "handed off at 15: see the note (8 approaches tried)",
-  "by": "manual-4b2e9beafbf54c45",
-  "created_at": 1796954593.474171,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
  },
  {
   "function": "func_80010DD0",
@@ -15077,15 +15043,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04d3f8f8d9fdcf66c35c6a9656175c1daecce5ff77cdd3bbaa26f81a17b4cb0e"
  },
  {
-  "function": "func_800160D8",
-  "text": "Released at saved best 625 (default profile). Tried: local repairs (3 variants, none better); removing temp_s1 (730, arg0 gets s1); reordering declarations (625, unchanged); the 625 source under sn-n64-281 / SN64 GCC 2.8.1 (625, 88%). Remaining diffs: register allocation (target s0=arg0, s1=arg0+8, s3=arg1) and the copy loop: target loads from arg0+a0+8 via a separate pointer and stores via v1=a0+s0 (+9); arg0+arg2 is computed in the bnez delay slot. Next step: write the copy loop as a do-while with distinct load and store pointer expressions, and try declaring temps so s0 holds arg0.",
-  "by": "claude-haiku-69",
-  "created_at": 1797207335.664074,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
- },
- {
   "function": "func_80038EF0",
   "text": "Tried 4 compiles, none better than saved 950 (best candidate 1080-1130). Stack block matches the three-pair layout used in func_80022560 (struct {void*p0; s32 pad0; void*p1; s32 pad1;} t[3], 0x10 stride) and the arg2/arg1/0x1C/0x20 tail. Remaining diff: the D_8008BA90+0x14 access (target: lui v0,%hi(D_8008BA90); addiu v1,v0,%lo; lw 0x14(v1)); writing it as a named base pointer or s32 array index gets folded into D_8008BAA4 direct access. Next step: force the base pointer via a value the compiler cannot fold (e.g. a volatile-free helper or a struct member of a pointer-typed extern), then check the 0x20 tail (sll/addu from func_8003FE98 result) and the lui a0 D_80082F00 placement.",
   "by": "claude-haiku-69",
@@ -16337,5 +16294,57 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
+ },
+ {
+  "function": "func_800160D8",
+  "text": "Profile probe: this saved C scores 325 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345458.271699,
+  "score_before": 730,
+  "score_after": 325
+ },
+ {
+  "function": "func_800160D8",
+  "text": "Profile probe: this saved C scores 95 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796347484.528725,
+  "score_before": 730,
+  "score_after": 95
+ },
+ {
+  "function": "func_800160D8",
+  "text": "Hand-off of func_800160D8: best 15 (3 differing rows) in /tmp/dd-br-dec11-8/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $v0, $s0, $s2 | addu $v1, $s0, $s2\n  r | addu $v0, $s0, $s2 | addu $v1, $s0, $s2\n  r | sb $s3, 8($v0) | sb $s3, 8($v1)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (0.67), pseudo 86 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (0.67), pseudo 86 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 34 takes a value computed from the result ($v0) of the call to func_8005AAD0 (insn 25), C lines 29, 30.\n\nTried (approach: score):\n  - prove_chain all, 400 judged/1514 children: 15 unchanged\n  - prove_chain fp-flip, 400 judged/1514 children: 15 unchanged (KMC -G0 -mips3 -mgp32 -mfp64 -O2)\n  - func_80039BC4 prototype s32*(u8*) and field s32**: 15 unchanged\n  - func_8005AAD0 prototype u8*: 15 unchanged\n  - temp_s1 u8* and destination var_v0_2 u8*: 15 unchanged\n  - register void *var_v0_2: 15 unchanged\n  - direct insertion store instead of var_v0_2: 40, loop counter allocation changed\n  - try_local_repairs scratch_role_reuse, parameter_carriers, dead_copy_source: declaration-only no-op, 15 unchanged\n\nFindings:\nTarget asm has initial insertion address arg0+arg2 in $v0 in branch delay slot, loop cursor in $v1; saved 15 candidate uses $v1 for insertion address; only 3 register rows remain. Correcting callee/pointer declarations did not change allocation. Direct store worsens loop counter from $a0 to $v1 (score 40). No compiler pass dump read yet; brief suggests compiler map SN GCC 2.8.1, while per-function source/profile is KMC GCC 2.7.2. Strong next experiment: app compiler_experiments trial for SN profile (not try_compiler); compare frozen candidates. No new best or permuter gap established.",
+  "by": "manual-4b2e9beafbf54c45",
+  "created_at": 1796954593.462538,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
+ },
+ {
+  "function": "func_800160D8",
+  "text": "handed off at 15: see the note (8 approaches tried)",
+  "by": "manual-4b2e9beafbf54c45",
+  "created_at": 1796954593.474171,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
+ },
+ {
+  "function": "func_800160D8",
+  "text": "Released at saved best 625 (default profile). Tried: local repairs (3 variants, none better); removing temp_s1 (730, arg0 gets s1); reordering declarations (625, unchanged); the 625 source under sn-n64-281 / SN64 GCC 2.8.1 (625, 88%). Remaining diffs: register allocation (target s0=arg0, s1=arg0+8, s3=arg1) and the copy loop: target loads from arg0+a0+8 via a separate pointer and stores via v1=a0+s0 (+9); arg0+arg2 is computed in the bnez delay slot. Next step: write the copy loop as a do-while with distinct load and store pointer expressions, and try declaring temps so s0 holds arg0.",
+  "by": "claude-haiku-69",
+  "created_at": 1797207335.664074,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
+ },
+ {
+  "function": "func_800160D8",
+  "text": "Hand-off of func_800160D8: best 95 (17 differing rows) in pc160.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s1, 0x14($sp) | sw $s2, 0x18($sp)\n  r | addiu $s1, $s0, 8 | addiu $s2, $s0, 8\n  r | move $a0, $s1 | move $a0, $s2\n  i | sw $s2, 0x18($sp) | sw $s1, 0x14($sp)\n  r | move $s2, $a2 | move $s1, $a2\n  r | move $a0, $s1 | move $a0, $s2\n  r | move $a0, $v0 | move $v1, $v0\n  r | slt $v0, $a0, $s2 | slt $v0, $v1, $s1\n  r | addu $v0, $s0, $s2 | addu $v0, $s0, $s1\n  r | addu $v1, $a0, $s0 | addu $a0, $v1, $s0\n  r | addu $v0, $s0, $a0 | addu $v0, $s0, $v1\n  r | addiu $a0, $a0, -1 | addiu $v1, $v1, -1\n  r | sb $v0, 9($v1) | sb $v0, 9($a0)\n  r | slt $v0, $a0, $s2 | slt $v0, $v1, $s1\n  r | addu $v1, $a0, $s0 | addu $a0, $v1, $s0\n  r | addu $v0, $s0, $s2 | addu $v0, $s0, $s1\n  r | move $a1, $s2 | move $a1, $s1\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (7 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s1 where the target has $s2 (6 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s1 (3 rows):\n  why not $s1: pseudo 75 conflicts with it and was allocated first (priority 0.33 > 0.30) into $s1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a0 where the target has $v1 (3 rows):\n  why not $v1: pseudo 77 conflicts with it and was allocated first (priority 2.18 > 0.38) into $v1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - SN 2.8.1 -G0 -mips3 -O2 trial on this source: 40 (kept by the app; suggest refuses non-exact)\n  - wrapper depth grid on var_v0_2 copies: 55; delay_slot_duplicate via prove_chain: 40\n  - do/while(0) weight on the pointer or counter statements, register, types, decl order: 40\n  - for/while/do loop rewrites: 120-485\n\nFindings:\nOnly rows left: loop counter (pseudo 85, 8 refs/11 insns, priority 2.18) takes $v1 and the store pointer (pseudo 89, 0.375) $a0; the target has them the other way round. Wrappers inside the goto loop do not change the priorities.",
+  "by": "manual-f3dd92a8e4ed4d7c",
+  "created_at": 1797220298.196718,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
  }
 ]
