@@ -2550,14 +2550,6 @@
   "score_after": 1810
  },
  {
-  "function": "func_80016CF0",
-  "text": "Profile probe: this saved C scores 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345577.412992,
-  "score_before": 1375,
-  "score_after": 1075
- },
- {
   "function": "func_8005A420",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5323,14 +5315,6 @@
   "created_at": 1796670913.5784829,
   "score_before": 1120,
   "score_after": 955
- },
- {
-  "function": "func_80016CF0",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 500 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1140 under its own settings, so func_80016CF0 now builds with it (this function only; score 500). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796670998.057324,
-  "score_before": 1140,
-  "score_after": 500
  },
  {
   "function": "func_80050988",
@@ -13924,15 +13908,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3d6d0d0a61fff372a042bfcc83b949ae48d87355cc50b20cd791df6242235e61"
  },
  {
-  "function": "func_80016CF0",
-  "text": "Target (144 bytes): if (D_8008B3E8 < 6) return 0; else two virtual-style calls through object chains: q = *(D_80081AD0+0x44), v = *q, s0 = (s16)(v[0x44] fn)(q + (s16)v[0x40], 9)+4; then q1 = *(*(D_80081AD0+4)+0x44), v1 = *q1, r = fn(q1 + (s16)v1[0x40], 9, v1); return s0 == (s16)(r+4). Own-profile trials: 1195, 865, 795, 795 (the guard as !(>=6) is identical). Remaining diff: the guard compiles to slti/bnez instead of slti/xori/beqz, and the target's register use of q/v differs. The saved C at 500 under sn-n64-281 is the better base; the mismatch is in the guard and first-call lowering, not in the call arguments.\ns32 object chain with function-pointer casts, guard as < 6 and !(>= 6)\n795 each; saved 500 is better",
-  "by": "claude-haiku-68",
-  "created_at": 1797185223.6592798,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b6247ac2f23b8952781a43fa814ebbf30bb488b569a673fc3c5ea2ebc8144b1c"
- },
- {
   "function": "func_80037868",
   "text": "Best candidate revision 2bd1de43fd88522a9dab scores 85 (97.7%). Remaining diff is register assignment only: target keeps arg0 in $s0 and the table base (D_8008C9CC, stored at 0x14 slot) in $s1, while ours swaps them (arg0 in $s1, base in $s0). Using the base pointer as a local made the 0x140 offset fold into the symbol (900) and hoisting base to the top gave 615; a s16 idx local gave 225. Next step: try_local_repairs(compare=true) on 2bd1de43fd88522a9dab with families paired_integer_lifetimes / scratch_role_reuse, or declare `char *base` after `char *ent` so the register order changes.\nbase local + ent local, reloading arg0 field each time (85); variants: base hoisted (615), s16 idx local (225)\n85: only register swap of arg0/base remains (13 register rows)",
   "by": "claude-haiku-69",
@@ -16555,5 +16530,30 @@
   "created_at": 1797208118.561693,
   "score_before": 480,
   "score_after": 480
+ },
+ {
+  "function": "func_80016CF0",
+  "text": "Profile probe: this saved C scores 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345577.412992,
+  "score_before": 1375,
+  "score_after": 1075
+ },
+ {
+  "function": "func_80016CF0",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 500 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1140 under its own settings, so func_80016CF0 now builds with it (this function only; score 500). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796670998.057324,
+  "score_before": 1140,
+  "score_after": 500
+ },
+ {
+  "function": "func_80016CF0",
+  "text": "Target (144 bytes): if (D_8008B3E8 < 6) return 0; else two virtual-style calls through object chains: q = *(D_80081AD0+0x44), v = *q, s0 = (s16)(v[0x44] fn)(q + (s16)v[0x40], 9)+4; then q1 = *(*(D_80081AD0+4)+0x44), v1 = *q1, r = fn(q1 + (s16)v1[0x40], 9, v1); return s0 == (s16)(r+4). Own-profile trials: 1195, 865, 795, 795 (the guard as !(>=6) is identical). Remaining diff: the guard compiles to slti/bnez instead of slti/xori/beqz, and the target's register use of q/v differs. The saved C at 500 under sn-n64-281 is the better base; the mismatch is in the guard and first-call lowering, not in the call arguments.\ns32 object chain with function-pointer casts, guard as < 6 and !(>= 6)\n795 each; saved 500 is better",
+  "by": "claude-haiku-68",
+  "created_at": 1797185223.6592798,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b6247ac2f23b8952781a43fa814ebbf30bb488b569a673fc3c5ea2ebc8144b1c"
  }
 ]
