@@ -29,25 +29,29 @@ void func_8003FD9C(void) {
     s32 var_v1_2;
     s32 var_v1_3;
     char *var_v0;
+    s32 var_one;
+    s32 base;
 
+    var_one = 1;
     var_a0 = 0x3D;
     var_v1_1 = D_8009C430;
     var_v1_2_ = var_v1_1 + (0xF4);
     D_8009C528 = 0;
-    do { D_8009C52A = 0;
+    D_8009C52A = 0;
     do {
-        *(s32 *)var_v1_2_ = 1;
+        *(s32 *)var_v1_2_ = var_one;
         var_a0 -= 1;
         var_v1_2_ -= 4;
     } while (var_a0 >= 0);
     var_a2 = 0;
-    var_a1 = 0; } while (0);
+    base = (s32)D_8009C240;
+    var_a1 = 0;
 for (;;)
 {
     var_a0_2 = 0;
     if (var_a2 < 4) {
         for (; var_a0_2 < 62; var_a0_2++) {
-            *((var_a1 + var_a0_2 * 2) + D_8009C240) = 0;
+            *(s16 *)((var_a1 + var_a0_2 * 2) + base) = 0;
         }
         var_a1 += 0x7C;
         var_a2 += 1;

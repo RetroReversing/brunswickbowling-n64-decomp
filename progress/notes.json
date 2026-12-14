@@ -2158,14 +2158,6 @@
   "score_after": 1589
  },
  {
-  "function": "func_8003FD9C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 480); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345502.22447,
-  "score_before": 480,
-  "score_after": 1590
- },
- {
   "function": "func_8002CB54",
   "text": "Profile probe: this saved C scores 410 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5267,14 +5259,6 @@
   "score_after": 1237
  },
  {
-  "function": "func_8003FD9C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 330); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796671401.129398,
-  "score_before": 330,
-  "score_after": 1590
- },
- {
   "function": "func_80021F18",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 965 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1057 under its own settings, so func_80021F18 now builds with it (this function only; score 965). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -6742,15 +6726,6 @@
   "score_before": 990,
   "score_after": 680,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
-  "function": "func_8003FD9C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 320); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797001984.621641,
-  "score_before": 320,
-  "score_after": 1590,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e902d16a710b09cb84380de3475f3ae8a9f8b3834aaa534e43e2be9a364caa54"
  },
  {
   "function": "func_8000F198",
@@ -13276,15 +13251,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3d6b2522f61d429773cd34bbf26d8bcc01d37e47ba6f6a11da2ccdd9968778e9"
  },
  {
-  "function": "func_8003FD9C",
-  "text": "Target (160 bytes): D_8009C528 and D_8009C52A are zeroed as shorts first; then a word loop writes 1 to D_8009C430 + 0xF4 down to D_8009C430 + 0 (62 words, counter from 0x3D, bgez); then 4 rows of 0x3E halfwords zeroed at D_8009C240 + k*0x7C (outer loop k<4, inner j<0x3E); then D_8009C220[0x16..0] zeroed bytes. Best: revision 3668516d684f58633a72, score 990 (using ((s32*)D_8009C430)[i]=1 for the first loop). Pointer-walk forms (p-- from D+0xF4) and row-pointer forms are worse (1575, 2100). Remaining diff: register assignment for the loop pointer (target uses v1 for the word pointer, a0 for the count) and the inner-loop walk (target uses a3 as row base, a1 as offset register). Next step: keep 990 form and try the count in a0 with the pointer in v1 via an explicit s32 *p computed from D_8009C430+0xF4 while keeping the counter named i.\nword loop with array index; pointer walk; row pointer\n990 best; pointer walk 1575; row pointer 2100",
-  "by": "claude-haiku-68",
-  "created_at": 1797185794.0435169,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e902d16a710b09cb84380de3475f3ae8a9f8b3834aaa534e43e2be9a364caa54"
- },
- {
   "function": "func_8002D708",
   "text": "Semantics: swap the list links: ((void**)arg0->0)[1] = arg0->4; ((void**)arg0->4)[0] = arg0->0; sp38 = (&D_8008BA90)+8; func_8001C210(arg0->0x14, &sp38); func_80024834(&D_80089830, 1); D_8008F098 = (s16)arg0->0x18; func_8002E428(&D_8008ABE0, D_8008F098); func_80016604(&D_800827A4). Frame is 0x48 with spills at 0x18,0x20,0x28,0x30,0x38 (sp38 is the pointer passed as &sp38), which my plain C does not reproduce (frame 0x20). Also `D_8008BA90 + 8` on a char array folded into D_8008BA98 (wrong symbol offset); the target keeps lui/addiu D_8008BA90 then addiu 8 in a register. Best attempt 777 (saved, m2c draft) remains. Next step: store the address in a local `void *base = D_8008BA90;` then `tmp = (char*)base + 8` so the +8 is not folded, and declare a second local (s32 sp28-like) carrying arg0->0x14 so the frame grows to 0x48.",
   "by": "claude-haiku-69",
@@ -16337,5 +16303,39 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56076644e5a6c6e831c2587c59f23de8b279ee0b51d66de648079d940180a8d0"
+ },
+ {
+  "function": "func_8003FD9C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 480); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345502.22447,
+  "score_before": 480,
+  "score_after": 1590
+ },
+ {
+  "function": "func_8003FD9C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 330); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796671401.129398,
+  "score_before": 330,
+  "score_after": 1590
+ },
+ {
+  "function": "func_8003FD9C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 320); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001984.621641,
+  "score_before": 320,
+  "score_after": 1590,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e902d16a710b09cb84380de3475f3ae8a9f8b3834aaa534e43e2be9a364caa54"
+ },
+ {
+  "function": "func_8003FD9C",
+  "text": "Target (160 bytes): D_8009C528 and D_8009C52A are zeroed as shorts first; then a word loop writes 1 to D_8009C430 + 0xF4 down to D_8009C430 + 0 (62 words, counter from 0x3D, bgez); then 4 rows of 0x3E halfwords zeroed at D_8009C240 + k*0x7C (outer loop k<4, inner j<0x3E); then D_8009C220[0x16..0] zeroed bytes. Best: revision 3668516d684f58633a72, score 990 (using ((s32*)D_8009C430)[i]=1 for the first loop). Pointer-walk forms (p-- from D+0xF4) and row-pointer forms are worse (1575, 2100). Remaining diff: register assignment for the loop pointer (target uses v1 for the word pointer, a0 for the count) and the inner-loop walk (target uses a3 as row base, a1 as offset register). Next step: keep 990 form and try the count in a0 with the pointer in v1 via an explicit s32 *p computed from D_8009C430+0xF4 while keeping the counter named i.\nword loop with array index; pointer walk; row pointer\n990 best; pointer walk 1575; row pointer 2100",
+  "by": "claude-haiku-68",
+  "created_at": 1797185794.0435169,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e902d16a710b09cb84380de3475f3ae8a9f8b3834aaa534e43e2be9a364caa54"
  }
 ]
