@@ -26,7 +26,7 @@ extern s32 D_8008EB34;
 extern s32 D_8008ED80;
 extern s32 D_8008F2F0;
 extern s32 D_80095CF0;
-extern s32 D_8009CE10;
+extern u16 D_8009CE10[];
 
 void func_800341B0(void *arg0) {
     (*(s32 *)((s8 *)arg0 + 0x14)) = 0;
@@ -37,6 +37,6 @@ void func_800341B0(void *arg0) {
     func_80045D40(&D_8008F2F0);
     func_8004005C(&D_8008EB34);
     func_800149E4(&D_800825D8);
-    (*(u16 *)((s8 *)D_8009CE10 + 0x70)) = (u16) ((*(u16 *)((s8 *)D_8009CE10 + 0x70)) & 0xBFFF);
+    D_8009CE10[0x38] = (u16)(D_8009CE10[0x38] & 0xBFFF);
     D_80095CF0 = 0;
 }

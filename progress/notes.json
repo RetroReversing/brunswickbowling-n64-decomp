@@ -2470,14 +2470,6 @@
   "score_after": 2685
  },
  {
-  "function": "func_800341B0",
-  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (218 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345566.393316,
-  "score_before": 615,
-  "score_after": 225
- },
- {
   "function": "func_80047B44",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1243 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4294,14 +4286,6 @@
   "score_after": 890
  },
  {
-  "function": "func_800341B0",
-  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (249 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796355908.5310311,
-  "score_before": 615,
-  "score_after": 225
- },
- {
   "function": "func_80022560",
   "text": "Profile probe: this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -4922,24 +4906,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
  },
  {
-  "function": "func_800341B0",
-  "text": "Hand-off of func_800341B0: best 615 (8 differing rows) in /tmp/dd-br-pool-3b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a0, %hi(D_8009CE10) | lui $v1, %hi(D_8009CE10)\n  | | addiu $a0, $a0, %lo(D_8009CE10) | lw $v1, %lo(D_8009CE10)($v1)\n  r | lhu $v0, 0x70($a0) | lhu $v0, 0x70($v1)\n  r | sh $v0, 0x70($a0) | sh $v0, 0x70($v1)\n  > |  | lui $at, %hi(D_80095CF0)\n  > |  | sw $zero, %lo(D_80095CF0)($at)\n  < | lui $v1, %hi(D_80095CF0) | \n  < | sw $zero, %lo(D_80095CF0)($v1) | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - KMC baseline -G0 -mips3 -mgp32 -mfp32 -O2: score 615 rechecked\n  - KMC address-of D_8009CE10 field: score 1000\n  - KMC struct field D_8009CE10: score 1000\n  - KMC u16 array D_8009CE10[0x38]: score 1000\n  - KMC byte-array declaration with byte offset: score 1000\n  - KMC local u8 base pointer: score 1050\n  - SN baseline source: score 225\n  - SN address-of D_8009CE10 field: score 660\n  - SN raw address 0x8009CE10 plus 0x70: score 770\n  - SN local base pointer default scheduling: score 120\n  - SN local base with -fno-schedule-insns2: score 390\n  - SN local base with both scheduling passes disabled: score 690\n  - SN local base with -fno-schedule-insns: score 30\n  - SN local base without register hint: score 120\n  - SN arg0 reassigned to base pointer, default scheduling: score 425\n  - SN arg0 reassigned to base pointer, -fno-schedule-insns: score 30\n  - SN u16 pointer base with -fno-schedule-insns: score 30\n  - SN reset pointer for D_80095CF0 with local base: score 30\n  - SN volatile D_80095CF0 store with local base: score 120; diagnostic only, not retained as faithful\n  - SN register-qualified arg0 plus base reassignment with -fno-schedule-insns: score 30\n\nFindings:\nThe target forms the address of D_8009CE10 and accesses the halfword at +0x70. The saved best instead loads D_8009CE10 as a pointer value before accessing +0x70; read_data says the address is not in a loaded ROM part, likely BSS, supporting an object rather than pointer. The best faithful source shape uses a local u8 base = (u8 *)&D_8009CE10; under SN 2.8.1 with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns it scores 30. Remaining diff is six register choices only: target uses a0 for D_8009CE10 base and v1 for D_80095CF0 store; candidate uses v1 for the base and v0 for the D_80095CF0 store. Reusing arg0, u16 pointer indexing, and a reset pointer did not change allocation. This SN profile is diagnostic and was not applied. Under the current KMC profile, best saved source remains score 615 and object-address shapes were worse. No repository changes or exact match.",
-  "by": "manual-f54f9bf0adbe48bd",
-  "created_at": 1796591214.000125,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
- },
- {
-  "function": "func_800341B0",
-  "text": "handed off at 615: see the note (20 approaches tried)",
-  "by": "manual-f54f9bf0adbe48bd",
-  "created_at": 1796591262.441613,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
- },
- {
   "function": "func_8005B9F0",
   "text": "Matched with func_800726E0 in monopoly's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -5299,14 +5265,6 @@
   "created_at": 1796671049.4841971,
   "score_before": 290,
   "score_after": 120
- },
- {
-  "function": "func_800341B0",
-  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (284 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796671065.365515,
-  "score_before": 615,
-  "score_after": 225
  },
  {
   "function": "func_8004C724",
@@ -7015,15 +6973,6 @@
   "score_before": 3085,
   "score_after": 30,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a4053923b9cd0bad53fdb1e2e49086d975aa613a770d680c6a854309b54a229d"
- },
- {
-  "function": "func_800341B0",
-  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002019.173839,
-  "score_before": 615,
-  "score_after": 225,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
  },
  {
   "function": "func_80042320",
@@ -15625,15 +15574,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
  },
  {
-  "function": "func_800341B0",
-  "text": "Own-profile compile of the saved C: 1050 (base is treated as an address of D_8009CE80 under this profile). Under sn-n64-281 with -mfp64 -fno-schedule-insns the same source scores 30 (99.2%, regalloc only: target base in a0, D_80095CF0 base in v1). Not exact. Next step: confirm the -fno-schedule-insns profile in suggest only if an exact match appears; otherwise swap the base register via try_local_repairs under that profile.",
-  "by": "claude-haiku-68",
-  "created_at": 1797200246.595649,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
- },
- {
   "function": "func_800474F0",
   "text": "Under the function's own profile the best is 920 (75.7%). Under -G8 (sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) the same C scores 600 (84.2%). The only remaining diff in the -G8 build: the target has lwc1/swc1 pairs on 0x7C,0x80,0x84 (self-copies into f2/f4/f6) that the compiler deletes. Tried: volatile casts on the self-assignments (still 600, deleted); `* 1.0f` and `+ 0.0f` forms (under default profile 920/920/1130, no help); a struct copy via __repair_vec3 tmp (2510, worse, goes through int regs and stack frame).\nVolatile casts and float-identity forms on the 0x7C/0x80/0x84 self-assignments under -G8; struct copy\nStill 600 under -G8 (volatile dropped); struct copy 2510; identity forms 920/1130 under default profile",
   "by": "claude-haiku-69",
@@ -16337,5 +16277,65 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d941fbe06e4e3a8f8538ae3cb9bb20a18809ac09b532237605e196007a96a493"
+ },
+ {
+  "function": "func_800341B0",
+  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (218 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345566.393316,
+  "score_before": 615,
+  "score_after": 225
+ },
+ {
+  "function": "func_800341B0",
+  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (249 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796355908.5310311,
+  "score_before": 615,
+  "score_after": 225
+ },
+ {
+  "function": "func_800341B0",
+  "text": "Hand-off of func_800341B0: best 615 (8 differing rows) in /tmp/dd-br-pool-3b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a0, %hi(D_8009CE10) | lui $v1, %hi(D_8009CE10)\n  | | addiu $a0, $a0, %lo(D_8009CE10) | lw $v1, %lo(D_8009CE10)($v1)\n  r | lhu $v0, 0x70($a0) | lhu $v0, 0x70($v1)\n  r | sh $v0, 0x70($a0) | sh $v0, 0x70($v1)\n  > |  | lui $at, %hi(D_80095CF0)\n  > |  | sw $zero, %lo(D_80095CF0)($at)\n  < | lui $v1, %hi(D_80095CF0) | \n  < | sw $zero, %lo(D_80095CF0)($v1) | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - KMC baseline -G0 -mips3 -mgp32 -mfp32 -O2: score 615 rechecked\n  - KMC address-of D_8009CE10 field: score 1000\n  - KMC struct field D_8009CE10: score 1000\n  - KMC u16 array D_8009CE10[0x38]: score 1000\n  - KMC byte-array declaration with byte offset: score 1000\n  - KMC local u8 base pointer: score 1050\n  - SN baseline source: score 225\n  - SN address-of D_8009CE10 field: score 660\n  - SN raw address 0x8009CE10 plus 0x70: score 770\n  - SN local base pointer default scheduling: score 120\n  - SN local base with -fno-schedule-insns2: score 390\n  - SN local base with both scheduling passes disabled: score 690\n  - SN local base with -fno-schedule-insns: score 30\n  - SN local base without register hint: score 120\n  - SN arg0 reassigned to base pointer, default scheduling: score 425\n  - SN arg0 reassigned to base pointer, -fno-schedule-insns: score 30\n  - SN u16 pointer base with -fno-schedule-insns: score 30\n  - SN reset pointer for D_80095CF0 with local base: score 30\n  - SN volatile D_80095CF0 store with local base: score 120; diagnostic only, not retained as faithful\n  - SN register-qualified arg0 plus base reassignment with -fno-schedule-insns: score 30\n\nFindings:\nThe target forms the address of D_8009CE10 and accesses the halfword at +0x70. The saved best instead loads D_8009CE10 as a pointer value before accessing +0x70; read_data says the address is not in a loaded ROM part, likely BSS, supporting an object rather than pointer. The best faithful source shape uses a local u8 base = (u8 *)&D_8009CE10; under SN 2.8.1 with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns it scores 30. Remaining diff is six register choices only: target uses a0 for D_8009CE10 base and v1 for D_80095CF0 store; candidate uses v1 for the base and v0 for the D_80095CF0 store. Reusing arg0, u16 pointer indexing, and a reset pointer did not change allocation. This SN profile is diagnostic and was not applied. Under the current KMC profile, best saved source remains score 615 and object-address shapes were worse. No repository changes or exact match.",
+  "by": "manual-f54f9bf0adbe48bd",
+  "created_at": 1796591214.000125,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
+ },
+ {
+  "function": "func_800341B0",
+  "text": "handed off at 615: see the note (20 approaches tried)",
+  "by": "manual-f54f9bf0adbe48bd",
+  "created_at": 1796591262.441613,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
+ },
+ {
+  "function": "func_800341B0",
+  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (284 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796671065.365515,
+  "score_before": 615,
+  "score_after": 225
+ },
+ {
+  "function": "func_800341B0",
+  "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002019.173839,
+  "score_before": 615,
+  "score_after": 225,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
+ },
+ {
+  "function": "func_800341B0",
+  "text": "Own-profile compile of the saved C: 1050 (base is treated as an address of D_8009CE80 under this profile). Under sn-n64-281 with -mfp64 -fno-schedule-insns the same source scores 30 (99.2%, regalloc only: target base in a0, D_80095CF0 base in v1). Not exact. Next step: confirm the -fno-schedule-insns profile in suggest only if an exact match appears; otherwise swap the base register via try_local_repairs under that profile.",
+  "by": "claude-haiku-68",
+  "created_at": 1797200246.595649,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
  }
 ]
