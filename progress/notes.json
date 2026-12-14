@@ -2446,14 +2446,6 @@
   "score_after": 450
  },
  {
-  "function": "func_80022250",
-  "text": "Profile probe: this saved C scores 1247 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1551 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345555.718302,
-  "score_before": 1551,
-  "score_after": 1247
- },
- {
   "function": "func_8005A340",
   "text": "Profile probe: this saved C scores 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7250,15 +7242,6 @@
   "score_before": 1218,
   "score_after": 585,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
- },
- {
-  "function": "func_80022250",
-  "text": "Profile probe: this saved C scores 1247 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1398 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002064.936606,
-  "score_before": 1398,
-  "score_after": 1247,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a9511d397246dbe900a174dbf5695f54ff783a3860dbedc05a2efa8282b04f9"
  },
  {
   "function": "func_80015540",
@@ -14196,15 +14179,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b9fd29c540e9012e744dc63cbc50e25bde9c52573e75a50d5341ddf4383af81"
  },
  {
-  "function": "func_80022250",
-  "text": "Not matched. Best: score 800 (85.1%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, revision 248384bde3e37297bd8c. Source: m2c-style loop (temp_s0 = arg0+8 head, sp10 = node, sp18 = temp_s0) with (void)&sp10; (void)&sp18; to force node/head into stack slots as the target does (lw 0x10(sp) at loop top, sw 0x18(sp)). Remaining diff: frame is 0x38 vs target 0x40 (target saves s0..s5 + ra at 0x20..0x38, and head is in $s0, so the s0 save is missing in ours); argument registers are assigned differently (target: arg0->s2, arg2->s3, arg3->s4, arg1->s1). Next step: rewrite so head (arg0+8) stays in a register live across the call (e.g. use it directly as the loop bound, not a copy) to get the s0 save and the 0x40 frame; then fix arg-register order by moving the arg1 &0xFF masking. Tried: plain version (2789), volatile node/head (2789), address-taken copies in a different order (3049), all worse.",
-  "by": "claude-haiku-69",
-  "created_at": 1797187856.4380429,
-  "score_before": 3821,
-  "score_after": 800,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a9511d397246dbe900a174dbf5695f54ff783a3860dbedc05a2efa8282b04f9"
- },
- {
   "function": "func_8001E3E0",
   "text": "No match after 4 compiles. Best is 1930 (revision 7023f0c4a4f2e7e8c45c, 64%). Flipping the if (branch_orientation, revision eff445398ffa5903d252) scores 3400 and loses the D_80082F8C/D_800836F0 compare block, so do not use it as-is. Remaining diffs in the 1930 candidate: (1) the lh 0x20(a0) of D_80083744 is folded to a symbolic lui/%lo(D_80083764) load; the target instead reuses the address register from the first call argument (a local char* pointer does not stop the fold). (2) Order: target loads D_80082F8C before the lui of D_800836F0 and compares with the addiu-materialised address. Next step: keep the 1930 if/else layout and find a source form where the struct address for D_80083744 is used as the call argument and the 0x20 offset is read from that same register (e.g. a s16 read via a helper pointer variable passed through a function argument); the branch-orientation layout is correct and worth a combined retry only after that.",
   "by": "claude-haiku-68",
@@ -18233,5 +18207,39 @@
   "created_at": 1797185942.4320772,
   "score_before": 986,
   "score_after": 986
+ },
+ {
+  "function": "func_80022250",
+  "text": "Profile probe: this saved C scores 1247 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1551 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345555.718302,
+  "score_before": 1551,
+  "score_after": 1247
+ },
+ {
+  "function": "func_80022250",
+  "text": "Profile probe: this saved C scores 1247 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1398 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002064.936606,
+  "score_before": 1398,
+  "score_after": 1247,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a9511d397246dbe900a174dbf5695f54ff783a3860dbedc05a2efa8282b04f9"
+ },
+ {
+  "function": "func_80022250",
+  "text": "Not matched. Best: score 800 (85.1%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, revision 248384bde3e37297bd8c. Source: m2c-style loop (temp_s0 = arg0+8 head, sp10 = node, sp18 = temp_s0) with (void)&sp10; (void)&sp18; to force node/head into stack slots as the target does (lw 0x10(sp) at loop top, sw 0x18(sp)). Remaining diff: frame is 0x38 vs target 0x40 (target saves s0..s5 + ra at 0x20..0x38, and head is in $s0, so the s0 save is missing in ours); argument registers are assigned differently (target: arg0->s2, arg2->s3, arg3->s4, arg1->s1). Next step: rewrite so head (arg0+8) stays in a register live across the call (e.g. use it directly as the loop bound, not a copy) to get the s0 save and the 0x40 frame; then fix arg-register order by moving the arg1 &0xFF masking. Tried: plain version (2789), volatile node/head (2789), address-taken copies in a different order (3049), all worse.",
+  "by": "claude-haiku-69",
+  "created_at": 1797187856.4380429,
+  "score_before": 3821,
+  "score_after": 800,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a9511d397246dbe900a174dbf5695f54ff783a3860dbedc05a2efa8282b04f9"
+ },
+ {
+  "function": "func_80022250",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 536 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 730 under its own settings, so func_80022250 now builds with it (this function only; score 536). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "permuter",
+  "created_at": 1797284492.1023,
+  "score_before": 730,
+  "score_after": 536
  }
 ]
