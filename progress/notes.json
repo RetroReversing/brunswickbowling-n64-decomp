@@ -1235,14 +1235,6 @@
   "score_after": 505
  },
  {
-  "function": "func_8004DE50",
-  "text": "Profile probe: this saved C scores 930 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795623134.871438,
-  "score_before": 1130,
-  "score_after": 930
- },
- {
   "function": "func_8001EBE4",
   "text": "Profile probe: this saved C scores 2120 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 2610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -1940,14 +1932,6 @@
   "created_at": 1796345445.40497,
   "score_before": 825,
   "score_after": 630
- },
- {
-  "function": "func_8004DE50",
-  "text": "Profile probe: this saved C scores 610 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345449.132432,
-  "score_before": 790,
-  "score_after": 610
  },
  {
   "function": "func_8002E674",
@@ -4859,14 +4843,6 @@
   "created_at": 1796669984.1744928,
   "score_before": 375,
   "score_after": 35
- },
- {
-  "function": "func_8004DE50",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 610 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 790 under its own settings, so func_8004DE50 now builds with it (this function only; score 610). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796669984.496019,
-  "score_before": 790,
-  "score_after": 610
  },
  {
   "function": "func_800136FC",
@@ -12795,15 +12771,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2cb93b73f6e929730db01c309429e266a5f1c04e37e47b762873d1d5ae723e04"
  },
  {
-  "function": "func_8004DE50",
-  "text": "Target (14 insns): lui a2,%hi(D); lw v0,%lo(D)(a2); lui v1,0xE900; move a0,v0; addiu v0,v0,8; move a1,v0; addiu v0,v0,8; sw v1,0(a0); lui v1,0xB800 (B8000000); sw zero,4(a0); sw v1,0(a1); sw zero,4(a1); jr ra; sw v0,%lo(D)(a2). Semantics: void, writes two 8-byte display-list-style words (E9000000,0) and (B8000000,0) at D, D+8, then D = D+16. Tried: u32 pointer arithmetic (825), char* offsets (825), Gfx struct a/b/c (825). Compiler always folds to lui a0 / 8($v0)-style offsets and uses one 0x10 addiu; the target keeps a0 = old D and a1 = D+8 as separate live copies, so the needed form forces the pointer copies to stay live (e.g. a0 read, then v0 incremented, then a1 copied). Next step: try a volatile-free form with explicit temporaries used across the stores via a helper, or search_flags for a profile that keeps the move copies; the 0xE9/0xB8 constants are the Gfx-style command words.",
-  "by": "claude-haiku-68",
-  "created_at": 1797179470.2686741,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1ea0a7426f806fc72b8f45bee6a96401ffef8cbe26501a96ec5eb5ad64aa5292"
- },
- {
   "function": "func_8004CE70",
   "text": "Target (14 insns): slt $at,a0,a1; beqz -> L88; nop; move a0,a1; jr ra; ori v0,0,1. L88: slt $at,a0,a2; bnez -> LA0; move a0,a2; jr ra; ori v0,0,1. LA0: jr ra; move v0,0. Tried: (1) `if(a0<a1){a0=a1;return 1;} if(a0>=a2){a0=a2;return 1;} return 0;` with volatile char and volatile u8 return: 1240 both. (2) `if(a0<a1){a0=a1;return 1;} if(a0<a2) return 0; a0=a2; return 1;` volatile char: 915. Saved best 690 (goto form) stays. Remaining: compiler puts the slt result in $a1/$v0 rather than $at, and uses addiu for the constant 1 where target uses ori. Next step: try compile_patch on the saved 690 candidate changing the constant 1 to an unsigned/u8 expression and keeping the slt results in $at.",
   "by": "claude-haiku-69",
@@ -16337,5 +16304,38 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:828ce4ca2d9a7ffbfb34289877a01b48a5851ffa9485c1ba8eca58fa0fbc421f"
+ },
+ {
+  "function": "func_8004DE50",
+  "text": "Profile probe: this saved C scores 930 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795623134.871438,
+  "score_before": 1130,
+  "score_after": 930
+ },
+ {
+  "function": "func_8004DE50",
+  "text": "Profile probe: this saved C scores 610 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345449.132432,
+  "score_before": 790,
+  "score_after": 610
+ },
+ {
+  "function": "func_8004DE50",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 610 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 790 under its own settings, so func_8004DE50 now builds with it (this function only; score 610). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796669984.496019,
+  "score_before": 790,
+  "score_after": 610
+ },
+ {
+  "function": "func_8004DE50",
+  "text": "Target (14 insns): lui a2,%hi(D); lw v0,%lo(D)(a2); lui v1,0xE900; move a0,v0; addiu v0,v0,8; move a1,v0; addiu v0,v0,8; sw v1,0(a0); lui v1,0xB800 (B8000000); sw zero,4(a0); sw v1,0(a1); sw zero,4(a1); jr ra; sw v0,%lo(D)(a2). Semantics: void, writes two 8-byte display-list-style words (E9000000,0) and (B8000000,0) at D, D+8, then D = D+16. Tried: u32 pointer arithmetic (825), char* offsets (825), Gfx struct a/b/c (825). Compiler always folds to lui a0 / 8($v0)-style offsets and uses one 0x10 addiu; the target keeps a0 = old D and a1 = D+8 as separate live copies, so the needed form forces the pointer copies to stay live (e.g. a0 read, then v0 incremented, then a1 copied). Next step: try a volatile-free form with explicit temporaries used across the stores via a helper, or search_flags for a profile that keeps the move copies; the 0xE9/0xB8 constants are the Gfx-style command words.",
+  "by": "claude-haiku-68",
+  "created_at": 1797179470.2686741,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1ea0a7426f806fc72b8f45bee6a96401ffef8cbe26501a96ec5eb5ad64aa5292"
  }
 ]
