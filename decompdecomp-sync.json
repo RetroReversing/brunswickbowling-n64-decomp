@@ -1282,7 +1282,14 @@
     "src/code_80044808_05D080/func_8005D080.c": "fb1e11fbf02fbbf50ceb342f75b4be3ae374a8ba6421af1e422d0204471e3ca2",
     "src/code_8000EBB0_0322B0/func_800322B0.c": "07e05a1044c0a7f3ef104fa66f34659d6796974982ee75aa98c1d59aadd9474f",
     "src/code_80044808_054574/func_80054574.c": "f40ece2adb00dc99290ffb37c58ce6e0b15eb32c7d10a5f194f74160013b1d96",
-    "src/code_8000EBB0_022250/func_80022494.c": "cd8ecdc3658c4c3a489f3e20501036e80cd9d7cd3d99a5be3b5a543fd4d83529"
+    "src/code_8000EBB0_022250/func_80022494.c": "cd8ecdc3658c4c3a489f3e20501036e80cd9d7cd3d99a5be3b5a543fd4d83529",
+    "src/code_8003C00C/func_80042EE8.c": "47d9a9c8343b1ee7bbd8c1cfabb035704886ff47700a4ef353ea4c7c885ea5a1",
+    "src/code_8000EBB0_00FA40/func_8000FA40.c": "f6f90beba039b411649e2d0bc3e12e4c2df0564d7534602b723a8511ddb778ad",
+    "src/code_8000EBB0_02B8C0/func_8002B8C0.c": "e91fb4da4579f3a7ca4c2d9563d0a70a31fa7ef019f7362810e55984723fa50a",
+    "src/code_8000EBB0_02094C/func_8002094C.c": "5ffab8911436d29334d2f44c3243929e45ea9233ccbcb83d6a5312ef756fb4c0",
+    "src/code_8000EBB0_0298C0/func_800298C0.c": "f072de07c8ed73890517b94d7f88be459b8117674048b77c2c6521e675a8103e",
+    "src/code_8000EBB0_02A430/func_8002A430.c": "6bdfd8fbbe0a3f4d6254c36c1e9196bd00c27dea2b3ff094ee374a66dea372ce",
+    "src/code_8000EBB0_016EF0/func_80016EF0.c": "42fe550d8253f10c2dd71bb36e3a7f4f48a559c531645c0a11bb71165c8fc760"
   },
   "accepted": [
     "GotoMapByID",
@@ -1425,6 +1432,7 @@
     "formatNumberToBuffer",
     "formatUnsignedBackward",
     "func_8000EBB0",
+    "func_8000FA40",
     "func_8000FCD0",
     "func_80010348",
     "func_800107E0",
@@ -1536,6 +1544,7 @@
     "func_80016E0C",
     "func_80016EAC",
     "func_80016EE0",
+    "func_80016EF0",
     "func_80018370",
     "func_800183C4",
     "func_80018DB4",
@@ -1663,6 +1672,7 @@
     "func_80020620",
     "func_80020658",
     "func_800208B0",
+    "func_8002094C",
     "func_80020A4C",
     "func_80020A98",
     "func_80020D48",
@@ -1773,6 +1783,7 @@
     "func_80027420",
     "func_80029600",
     "func_80029704",
+    "func_800298C0",
     "func_80029B08",
     "func_80029B54",
     "func_80029B68",
@@ -1780,6 +1791,7 @@
     "func_80029D3C",
     "func_80029EE8",
     "func_80029F84",
+    "func_8002A430",
     "func_8002A578",
     "func_8002A6A4",
     "func_8002A70C",
@@ -1803,6 +1815,7 @@
     "func_8002B518",
     "func_8002B7B8",
     "func_8002B864",
+    "func_8002B8C0",
     "func_8002BB70",
     "func_8002BBA0",
     "func_8002BD50",
@@ -2106,6 +2119,7 @@
     "func_800423DC",
     "func_80042A1C",
     "func_80042DA0",
+    "func_80042EE8",
     "func_80042F80",
     "func_80042FC4",
     "func_80043108",
@@ -2578,14 +2592,10 @@
     {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
-    },
-    {
-      "function": "func_8002A430",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x2A44E (in or after func_8002A430); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1285,
+  "matched_app": 1290,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
