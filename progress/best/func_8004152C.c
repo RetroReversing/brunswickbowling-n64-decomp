@@ -10,6 +10,7 @@ void func_8004152C(s32 action, s32 value) {
     s32 adjusted;
     s32 remainder;
     char *base;
+    s32 unused[32];
 
     switch (action) {
     case 1:

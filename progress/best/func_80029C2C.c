@@ -38,16 +38,16 @@ void func_80029C2C(void *arg0)
     do
     {
       temp_v1_2 = (*((u8 *) (((char *) var_a2) + (-1))));
-      /*__repair_loop_weight*/do { temp_v1_2 += var_a1; } while (0);
+      temp_v1_2 += var_a1;
       if (temp_v1_2 >= ((s32) inline_fn((u8 *) (((char *) var_a2) + 0))))
       {
         *((u8 *) (((char *) var_a2) + 0)) = (u8) temp_v1_2;
-        do { var_a1 += 1; } while (0);
+        var_a1 += 1;
       }
       else
       {
         *((u8 *) (((char *) var_a2) + 0)) = (u8) (temp_v1_2 + 1);
-        do { var_a1 += 1; } while (0);
+        var_a1 += 1;
       }
       var_a2 = var_a1 + (&D_80089A04);
     }
@@ -73,7 +73,7 @@ void func_80029C2C(void *arg0)
       {
         *temp_a0 = (u8) temp_v0;
       }
-      do { do { do { var_a1_2 -= 1; } while (0); } while (0); } while (0);
+      var_a1_2 -= 1;
     }
     while (var_a1_2 > 0);
   }

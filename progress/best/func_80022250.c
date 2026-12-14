@@ -1,7 +1,6 @@
 typedef s32 (*VFn4)(void *, s32, s32, s32);
 
-s32 func_80022250(void *arg0_in, s32 arg1_in, s32 arg2, s32 arg3) {
-    void *arg0 = arg0_in;
+s32 func_80022250(void *arg0, s32 arg1_in, s32 arg2, s32 arg3) {
     s32 arg1 = arg1_in;
     void *sp10;
     s32 sp18;
