@@ -2558,14 +2558,6 @@
   "score_after": 5270
  },
  {
-  "function": "func_80054574",
-  "text": "Profile probe: this saved C scores 1735 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345581.0118752,
-  "score_before": 2500,
-  "score_after": 1735
- },
- {
   "function": "func_80054644",
   "text": "Profile probe: this saved C scores 420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5509,14 +5501,6 @@
   "score_after": 2300
  },
  {
-  "function": "func_80054574",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1735 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2500 under its own settings, so func_80054574 now builds with it (this function only; score 1735). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796671677.934827,
-  "score_before": 2500,
-  "score_after": 1735
- },
- {
   "function": "func_8004FB6C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1990 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7083,15 +7067,6 @@
   "score_before": 240,
   "score_after": 1734,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
- },
- {
-  "function": "func_80054574",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2165 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3545 under its own settings (the saved C: 780); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002008.182847,
-  "score_before": 780,
-  "score_after": 2165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caeb3f418ecd83cf3d07f11e08f752ddbc99fc23f140748f86eae6c15edc0c20"
  },
  {
   "function": "func_8004FB6C",
@@ -15846,15 +15821,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21f27e48f477853964dbff5ffcfe9469c1629c45b6cb4e0a38fbf6bef53e2651"
  },
  {
-  "function": "func_80054574",
-  "text": "Saved C (rev 77653a..., score 500 under -G0) remains best. Tried this session, both worse: (a) body-first split with arg2 ternary limit (2875/3245); (b) goto-based form `if (arg2!=0){if(arg1>0xDDBF)goto body;} else {...} return 1; body:` (2875). Target layout: arg2!=0 path tests `sltu; bnez` into the shared body, arg2==0 path tests `sltu; beqz -> ret1` then `j` into the body tail at the `addiu a3,-8` point, so the tail is shared and the 0x8007 region reuses a0. Remaining mismatch is branch orientation/placement of the arg1 checks, not the arithmetic.\nternary limit and goto-body restructurings\nscore 2875/3245, worse than saved 500",
-  "by": "claude-haiku-69",
-  "created_at": 1797204594.7441301,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caeb3f418ecd83cf3d07f11e08f752ddbc99fc23f140748f86eae6c15edc0c20"
- },
- {
   "function": "func_8004FB6C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler) the simple source (D_8009D5E0[arg0] == D_8009D5F8[arg0], temp_v0 decrement, D_8009D608/D_8009D838/D_8009D884 stores, D_8009D5E0[arg0] = D_8009D5F8[arg0] at end) scores 30 (99.3%), 6 register-only rows: target holds the D_8009D5E0 address in $v1 and the D_8009D5F8 address in $a0, and recomputes the D_8009D5E0 address at the end. Tried this session under the same profile, both worse: (a) separate src/dst base pointers loaded first: 1115; (b) pointer temps pa=D_8009D5E0+arg0, pb=D_8009D5F8+arg0: 1495 (CSE removes the recomputation the target keeps). Not tried: local-repair families on the 30 source (no revision saved under that profile), and declaring the arrays with different element types. Next step: run try_local_repairs on the 30 source saved as a revision under that profile, targeting the register allocation of the 5E0 and 5F8 bases.",
   "by": "claude-haiku-69",
@@ -16555,5 +16521,39 @@
   "created_at": 1797223223.313065,
   "score_before": 515,
   "score_after": 515
+ },
+ {
+  "function": "func_80054574",
+  "text": "Profile probe: this saved C scores 1735 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345581.0118752,
+  "score_before": 2500,
+  "score_after": 1735
+ },
+ {
+  "function": "func_80054574",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1735 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2500 under its own settings, so func_80054574 now builds with it (this function only; score 1735). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796671677.934827,
+  "score_before": 2500,
+  "score_after": 1735
+ },
+ {
+  "function": "func_80054574",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2165 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3545 under its own settings (the saved C: 780); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002008.182847,
+  "score_before": 780,
+  "score_after": 2165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caeb3f418ecd83cf3d07f11e08f752ddbc99fc23f140748f86eae6c15edc0c20"
+ },
+ {
+  "function": "func_80054574",
+  "text": "Saved C (rev 77653a..., score 500 under -G0) remains best. Tried this session, both worse: (a) body-first split with arg2 ternary limit (2875/3245); (b) goto-based form `if (arg2!=0){if(arg1>0xDDBF)goto body;} else {...} return 1; body:` (2875). Target layout: arg2!=0 path tests `sltu; bnez` into the shared body, arg2==0 path tests `sltu; beqz -> ret1` then `j` into the body tail at the `addiu a3,-8` point, so the tail is shared and the 0x8007 region reuses a0. Remaining mismatch is branch orientation/placement of the arg1 checks, not the arithmetic.\nternary limit and goto-body restructurings\nscore 2875/3245, worse than saved 500",
+  "by": "claude-haiku-69",
+  "created_at": 1797204594.7441301,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caeb3f418ecd83cf3d07f11e08f752ddbc99fc23f140748f86eae6c15edc0c20"
  }
 ]
