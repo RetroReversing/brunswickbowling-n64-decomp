@@ -1,5 +1,5 @@
 void func_8004D53C(void *);
-s32 func_8004F380(void *, s32, s32, s32);
+s32 func_8004F380(void *, s32);
 extern f64 D_80079C00;
 extern f64 D_80079C08;
 extern f64 D_80079C10;
@@ -35,15 +35,15 @@ void func_8004F498(void) {
     if (iv < 0) {
         dv += D_80079C00;
     }
-    D_8009CFD8 = (f32) ((f64) cur + (dv * D_80079C08));
+    D_8009CFD8 = (f32) ((dv * D_80079C08) + (f64) cur);
     if (D_8009CFDC < D_8009CFD8) {
         D_8009CFD8 = D_8009CFDC;
     }
     ft = (f32) ((D_80079C10 - (f64) (D_8009CFD8 / D_8009CFDC)) * D_80079C18);
     if (D_80079C18 < (f64) ft) {
-        ft = D_80079C20;
+        ft = 255.0f;
     }
-    func_8004F380(&dst, D_8009CFD4 | ((s32) ft << 0x18), ((UW *)&dst)->word, ((UW *)&dst.c)->word);
+    func_8004F380(&dst, D_8009CFD4 | ((s32) ft << 0x18));
     if (D_8009CFD8 == D_8009CFDC) {
         func_8004D53C(D_8009CFD0);
         D_8009CFD0 = NULL;

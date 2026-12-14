@@ -38,10 +38,8 @@ void func_80045B98(void) {
     temp_a1 = cursor++;
     temp_a1_3 = cursor++;
     temp_a1_4 = cursor++;
-    (slot0)->w1 = 0;
     (slot0)->w0 = 0xE7000000;
-    (temp_a1)->w0 = 0xBA001402;
-    (temp_a1)->w1 = 0;
+    (temp_a1)->w1 = 0; (temp_a1)->w0 = 0xBA001402; (slot0)->w1 = 0;
     (temp_a1 + 1)->w0 = 0xB900031D;
     (temp_a1_2)->w1 = 0x0F0A4020;
     (temp_a1_3)->w1 = 4;

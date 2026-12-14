@@ -8,19 +8,18 @@ void func_800211D8(char *arg0, s32 arg1) {
     char *dst;
 
     for (i = arg1; i < 5; i++) {
-        dst = arg0 + i * 0x94C + 0x1B3A;
+        do { dst = arg0 + i * 0x94C + 0x1B3A;
         src = arg0 + i * 0x94C + 0x2486;
         while (src != arg0 + i * 0x94C + 0x2DC6) {
-            ((s32 *)dst)[0] = ((s32 *)src)[0];
-            ((s32 *)dst)[1] = ((s32 *)src)[1];
-            ((s32 *)dst)[2] = ((s32 *)src)[2];
-            ((s32 *)dst)[3] = ((s32 *)src)[3];
-            src += 0x10;
+            ((s32 *)dst)[3] = ((s32 *)src)[3]; ((s32 *)dst)[2] = ((s32 *)src)[2]; ((s32 *)dst)[1] = ((s32 *)src)[1]; ((s32 *)dst)[0] = ((s32 *)src)[0];
+            src += 4;
+            src += 4;
+            src += 8;
             dst += 0x10;
         }
         ((s32 *)dst)[0] = ((s32 *)src)[0];
         ((s32 *)dst)[1] = ((s32 *)src)[1];
-        ((s32 *)dst)[2] = ((s32 *)src)[2];
+        ((s32 *)dst)[2] = ((s32 *)src)[2]; } while (0);
     }
     func_800580A0(arg0 + 0x49B6, 0, 0x94C);
     func_80040914(D_8008EB34, arg0 + 0x1680, 0, -1);

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80066C50();
+s32 func_80066C50(s32, s32, s32);
 s32 osCreateThread();
 s32 osSetEventMesg();
 s32 osStartThread();
@@ -31,7 +31,7 @@ extern s32 func_80055CB0;
 void initDriveThread(s32 arg0) {
     if (D_800971C0 == 0) {
         D_800971C0 = 1;
-        func_80066C50(D_800A48D0, D_800A48C4);
+        func_80066C50(D_800A48D0, D_800A48C4, 1);
         func_80066C50(D_800A4B50, ((s32 *) ((u8 *) &D_800A48D0 - 0x10)), 1);
         func_80066C50(D_800A4D20, D_800A4B68, 1);
         func_80066C50(D_800A38A0, D_800A3894, 1);

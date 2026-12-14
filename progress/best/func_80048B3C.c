@@ -68,8 +68,8 @@ __repair_store_1 = ( s32 ) ( * ( s32 * ) ( ( s8 * ) var_a2 + 8 ) ) ;
 __repair_store_2 = ( s32 ) ( * ( s32 * ) ( ( s8 * ) var_a2 + 4 ) ) ;
 __repair_store_3 = ( s32 ) ( * ( s32 * ) ( ( s8 * ) var_a2 + 0xC ) ) ;
 ( * ( s32 * ) ( ( s8 * ) var_v0 + 0 ) ) = __repair_phase_temp ;
-( * ( s32 * ) ( ( s8 * ) var_v0 + 8 ) ) = __repair_store_1 ;
 ( * ( s32 * ) ( ( s8 * ) var_v0 + 4 ) ) = __repair_store_2 ;
+( * ( s32 * ) ( ( s8 * ) var_v0 + 8 ) ) = __repair_store_1 ;
 ( * ( s32 * ) ( ( s8 * ) var_v0 + 0xC ) ) = __repair_store_3 ;
 do {
 var_a2 += 0x10 ;

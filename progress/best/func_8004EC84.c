@@ -86,10 +86,10 @@ void func_8004EC84(void *arg0) {
     M2C_FIELD(cmd6, s32 *, 4) = 0;
     M2C_FIELD(cmd7, s32 *, 0) = 0xF2000000;
     M2C_FIELD(cmd7, s32 *, 4) = cmd_fc0fc;
-    entry_first = (Entry *)M2C_FIELD(arg0, s16 **, 0x1C);
+    do { do { do { entry_first = (Entry *)M2C_FIELD(arg0, s16 **, 0x1C); } while (0);
 
     var_a2 = var_t8 - 4;
-    if (temp_s3 > 0) {
+    do { do { do { if (temp_s3 > 0) {
         do {
             temp_t1 = (u16)(*entry_first)[3];
             var_t9 += 1;
@@ -110,11 +110,11 @@ void func_8004EC84(void *arg0) {
             }
             entry_first++;
         } while (var_t9 < temp_s3);
-    }
+    } } while (0); } while (0); } while (0);
     cmd8 = var_t8; var_t8 += 8;
     cmd9 = var_t8; var_t8 += 8;
     cmd10 = var_t8; var_t8 += 8;
-    cmd11 = var_t8; var_t8 += 8;
+    cmd11 = var_t8; } while (0); } while (0); var_t8 += 8;
     cmd12 = var_t8; var_t8 += 8;
     cmd13 = var_t8; var_t8 += 8;
     cmd14 = var_t8; var_t8 += 8;

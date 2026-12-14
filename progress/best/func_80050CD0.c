@@ -13,6 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 typedef struct { unsigned char pad[24]; void * value; } __repair_field_18;
+static inline int repair_nonzero(int value) { return value != 0; }
 void func_80050CD0(void *arg0, s32 arg1) {
     void *__repair_hdr_arg0 = arg0;
     
@@ -43,7 +44,7 @@ u32 __repair_result_temp_v0;
     (*(void **)((s8 *)__repair_hdr_arg0 + 0x5C)) = (void *) ((s32)((*(void **)((s8 *)__repair_hdr_arg0 + 0x5C)) - arg1) + (s32)arg0);
     if (__repair_result_temp_v0 != 0) {
         do { do { do { var_a2 = 0; } while (0); } while (0); } while (0);
-        if (__repair_result_temp_v0 != 0) {
+        if (repair_nonzero(__repair_result_temp_v0)) {
             do {
                 temp_v0 = var_a2 << 5;
                 temp_v1 = (void *)(temp_v0); temp_v1 = (void *)((char *)temp_v1 + (s32)((*(void **)((s8 *)__repair_hdr_arg0 + 0x30))));

@@ -5,7 +5,7 @@ s32 func_8006CF10(void);
 u32 osGetTime();
 s32 osRecvMesg(s32 *, s16 **, s32);
 s32 osViBlack(s32);
-extern s32 D_80097030;
+extern volatile s32 D_80097030;
 extern s32 D_8009CBC0;
 extern s32 D_8009CBE0;
 extern u32 D_8009DB68;
@@ -53,7 +53,7 @@ void func_800528C0(void)
       ;
       temp_a1 = inline_fn2(temp_v1_2, D_800A2104);
       *((u32 *) 0x8009db68) = (u32) func_800570C0((inline_fn2(inline_fn2(temp_ret, D_800A2100), ((u32) temp_ret) < ((u32) D_800A2104)) << 6) | (temp_a1 >> 0x1A), temp_a1 << 6, 0, 0xBB8);
-      D_80097030 -= 1;
+      D_80097030 = D_80097030 - (1);
       *((s32 *) (((s8 *) temp_s1) + 0x220C)) = 3;
       continue;
     }

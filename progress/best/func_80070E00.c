@@ -51,7 +51,6 @@ void func_80070E00(void) {
     s32 *var_v1;
     s32 temp_ret;
     s32 temp_v0_5;
-    s32 var_a0;
     u32 var_a1;
     s32 var_v0;
     u32 temp_a1;
@@ -89,30 +88,35 @@ void func_80070E00(void) {
     func_8007113C();
     func_80071350();
     func_800712F0();
-    temp_a1 = D_80099114 * 3;
-    temp_ret = func_800570C0(((D_80099110 * 2) | ((u32) D_80099114 >> 0x1F)) + D_80099110 + (temp_a1 < (u32) D_80099114), temp_a1, 0, 4);
+    do { var_a1 = ((D_80099110 * 2) | ((u32) D_80099114 >> 0x1F)) + ((temp_a1 = D_80099114 * 3) < (u32) D_80099114); } while (0);
+    temp_ret = func_800570C0(D_80099110 + var_a1, temp_a1, 0, 4);
     D_80099110 = temp_ret;
     D_80099114 = (u32) (u64) temp_ret;
     if (D_8000030C == 0) {
         bzero(&D_8000031C, 0x40);
     }
-    if (D_80000300 != 0) {
-        if (D_80000300 == 2) {
-            var_v0 = 0x02E6025C;
-        } else {
-            var_v0 = 0x02E6D354;
-        }
-    } else {
-        var_v0 = 0x02F5B2D2;
+    if (D_80000300 == 0)
+    {
+      var_v0 = 0x02F5B2D2;
+      D_80099118 = var_v0;
     }
-    D_80099118 = var_v0;
+    else if (D_80000300 == 2)
+    {
+      var_v0 = 0x02E6025C;
+      D_80099118 = var_v0;
+    }
+    else
+    {
+      var_v0 = 0x02E6D354;
+      D_80099118 = var_v0;
+    }
     if (func_800682D0() & 0x1000) {
 loop_13:
         goto loop_13;
     }
-    *(s32 *)0xA4500008 = 1;
-    *(s32 *)0xA4500010 = 0x3FFF;
-    *(s32 *)0xA4500014 = 0xF;
+    *(volatile s32 *)0xA4500008 = 1;
+    *(volatile s32 *)0xA4500010 = 0x3FFF;
+    *(volatile s32 *)0xA4500014 = 0xF;
     if ((D_800AE090 == 0) && (D_BFF00000 == 0x4B4D4300)) {
         temp_v0 = &func_80066DC0 + 0x10;
         temp_v0_2 = temp_v0 + 4;
@@ -127,18 +131,20 @@ loop_13:
         osWritebackDCache(0x80000180, 0x24);
         osInvalICache(0x80000180, 0x24);
         D_800AE090 = 1;
-        if (!(*(s32 *)0xBFF08004 & 0x10)) {
+        if (!(*(volatile s32 *)0xBFF08004 & 0x10)) {
             if (D_BFF00004 != (unsigned char *) &D_BFF00000) {
+s32 __block_var_v0;
+
                 var_a1 = (u32) D_BFF00004 | 0x20000000U;
-                var_a0 = 0x800;
+                __block_var_v0 = 0x800;
                 var_v1 = (s32 *) (volatile s32 *) &D_BFF00000;
                 do {
-                    temp_v0_5 = *(volatile s32 *) var_v1;
-                    var_v1 = (s32 *) (volatile s32 *) &D_BFF00004;
-                    var_a0 -= 1;
-                    *(s32 *)var_a1 = temp_v0_5;
+                    do { do { do { temp_v0_5 = *(volatile s32 *) var_v1;
+                    var_v1 = (s32 *) (volatile s32 *) &D_BFF00004; } while (0);
+                    __block_var_v0 -= 1; } while (0);
+                    *(s32 *)var_a1 = temp_v0_5; } while (0);
                     var_a1 += 4;
-                } while (var_a0 != 0);
+                } while (__block_var_v0 != 0);
             }
             ((void (*)(u32, u32, void *)) ((u32) D_BFF00004 + 8U))(0x4B4D4300U, 0, D_BFF00004);
         }

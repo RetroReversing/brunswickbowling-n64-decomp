@@ -33,7 +33,9 @@ extern s32 D_800992E0;
 extern s32 func_8001318C;
 extern s32 func_8001EC70;
 
+typedef struct { int value; } __repair_field_0;
 void func_8001F10C(void *arg0) {
+    void *arg0_2 = arg0;
     char *var_a0;
     char *var_s0;
     s32 *var_s3;
@@ -56,12 +58,12 @@ s32 __repair_phase_var_s1;
     loop_goto_1:
     {
         (*(s32 **)((s8 *)var_v1 + 0xC)) = var_a0;
-        (*(s32 *)((s8 *)var_v1 + 0)) = 5;
+        do { (((__repair_field_0 *)var_v1)->value) = 5;
         (*(s32 *)((s8 *)var_v1 + 4)) = 1;
         (*(s32 **)((s8 *)var_v1 + 8)) = &D_8008CEB0;
         var_v1 += 0x10;
         var_s1 += 1;
-        var_a0 += 0x20;
+        var_a0 += 0x20; } while (0);
     }
     if (var_s1 < 9)
     {
@@ -69,30 +71,30 @@ s32 __repair_phase_var_s1;
     }
     (*(s32 **)((s8 *)D_8008D8EC + 8)) = &D_8008CEEC;
     (*(s32 **)((s8 *)D_8008D8EC + 0x18)) = &D_8008CF28;
-    (*(s32 *)((s8 *)D_8008D8EC + 0)) = 0;
+    (((__repair_field_0 *)D_8008D8EC)->value) = 0;
     (*(s32 *)((s8 *)D_8008D8EC + 0x10)) = 0;
-    func_8001EE44(arg0, &D_8008D8EC, 1, 5);
+    func_8001EE44(arg0,  &D_8008D8EC);
     if (arg0 == &D_800837A0) {
         var_s3 = &func_8001318C;
         var_s6 = &D_80075668;
         var_s5 = &D_80083060;
+        do { __repair_phase_var_s1 = 0; } while (0);
+        var_s1 = 0;
     } else {
         var_s6 = &D_8007568C;
         var_s3 = &func_8001EC70;
         var_s5 = &D_80083430;
+        do { __repair_phase_var_s1 = 0; } while (0);
+        var_s1 = 0;
     }
-    __repair_phase_var_s1 = 0;
-    var_s1 = 0;
     var_s0 = &D_800992E0;
 loop_6:
     if (var_s1 < 0xF) {
         temp_v0 = func_800205E0(&D_80083BA8, var_s1);
         if ((*(u8 *)((s8 *)temp_v0 + 0)) != 0) { var_a0_2 = 0; } else { var_a0_2 = (*(u8 *)((s8 *)temp_v0 + 1)) == 0; }
-        if (var_a0_2 != 0) {
-            var_s1 += 1;
-        } else {
-            (*(void **)((s8 *)var_s0 + 0)) = (void *) (temp_v0 + 2);
-            if (arg0 == &D_800837A0) {
+        do { if (0 == var_a0_2) {
+            (((__repair_field_0 *)var_s0)->value) = (void *) (temp_v0 + 2);
+            if (arg0_2 == &D_800837A0) {
                 (*(s32 **)((s8 *)var_s0 + 4)) = &D_80083060;
             } else {
                 (*(s32 **)((s8 *)var_s0 + 4)) = &D_80083280;
@@ -102,7 +104,9 @@ loop_6:
             var_s0 += 0x10;
             __repair_phase_var_s1 += 1;
             var_s1 += 1;
-        }
+        } else {
+            var_s1 += 1;
+        } } while (0);
         goto loop_6;
     }
     func_80023634(arg0, var_s6, &D_800992E0, __repair_phase_var_s1, var_s5, 0);

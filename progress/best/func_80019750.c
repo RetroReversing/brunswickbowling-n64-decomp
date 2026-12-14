@@ -37,83 +37,124 @@ void func_80019750(void) {
     s32 var_v1;
     u8 *ab;
 
-    ab = (u8 *)&D_8008AB10;
     var_s1 = 0;
-    if ((func_8002DC80(ab, D_8007E4E0) != 0) || (*(s32 *)(ab + 0x30) == 2)) {
+    if ((func_8002DC80((ab = (u8 *)&D_8008AB10), D_8007E4E0) != 0) || (*(s32 *)(ab + 0x30) == 2))
+    {
         var_s1 = 1;
     }
-    if (var_s1 != 0) {
-        if (*(s32 *)(ab + 0x30) == 1) {
+    if (var_s1 != 0)
+    {
+        ab = (u8 *)&D_8008AB10;
+        if (*(s32 *)(ab + 0x30) == 1)
+        {
             var_v1 = 0;
-            if (*(s32 *)(ab + 8) != 0) {
+            if (*(s32 *)(ab + 8) != 0)
+            {
                 var_v1 = *(s32 *)(ab + 0x28) != 1;
             }
-            if (var_v1 != 0) {
+            if (var_v1 != 0)
+            {
                 func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
                 sprintfToBuffer(sp40, &D_80074624);
                 sprintfToBuffer(sp80, &D_8007463C);
-                var_a3_3 = &D_8007463C;
-                if (*(s32 *)(ab + 0x18) >= 2) {
+                if (*(s32 *)(ab + 0x18) >= 2)
+                {
                     var_a3_3 = &D_80074640;
+                }
+                else
+                {
+                  var_a3_3 = &D_8007463C;
                 }
                 sprintfToBuffer(spC0, &D_80074644, *(s32 *)(ab + 0x18), var_a3_3, sp20);
                 var_a1 = &D_80074658;
                 sprintfToBuffer(sp100, var_a1);
-            } else {
+            }
+            else
+            {
                 func_80024EE0(*(s32 *)(ab + 0x24), sp20);
-                sprintfToBuffer(sp40, &D_80074678, (s32) ((*(s32 *)(ab + 0x10) * 0x5C) + &D_8007F618));
+                sprintfToBuffer(sp40, &D_80074678, (s32) ((*(s32 *)(ab + 0x10) * 0x5C) + (u8 *)&D_8007F618));
                 sprintfToBuffer(sp80, &D_8007463C);
-                sprintfToBuffer(spC0, &D_8007468C, (s32) ((*(s32 *)(ab + 0x10) * 0x5C) + &D_8007F618));
-                var_a3_4 = &D_8007463C;
-                if (*(s32 *)(ab + 0x20) >= 2) {
+                sprintfToBuffer(spC0, &D_8007468C, (s32) ((*(s32 *)(ab + 0x10) * 0x5C) + (u8 *)&D_8007F618));
+                if (*(s32 *)(ab + 0x20) >= 2)
+                {
                     var_a3_4 = &D_80074640;
+                }
+                else
+                {
+                  var_a3_4 = &D_8007463C;
                 }
                 sprintfToBuffer(sp100, &D_80074694, *(s32 *)(ab + 0x20), var_a3_4, sp20);
             }
             var_a0 = &D_80089B40;
             func_8002A890(var_a0, &D_800827A4, 0x1388, sp40, sp80, spC0, sp100, 0);
-        } else {
-            if (*(s32 *)(ab + 0x30) < 2) {
-                if (*(s32 *)(ab + 0x30) != 0) {
+        }
+        else
+        {
+            if (*(s32 *)(ab + 0x30) >= 2)
+            {
+                if (*(s32 *)(ab + 0x30) == 2)
+                {
+                func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
+                sprintfToBuffer(sp40, &D_800746A8, (s32) ((D_8007E4E0 * 0x5C) + (u8 *)&D_8007F618));
+                sprintfToBuffer(sp80, &D_8007463C);
+                if (*(s32 *)(ab + 0x18) >= 2)
+                {
+                    var_a3_2 = &D_80074640;
+                }
+                else
+                {
+                  var_a3_2 = &D_8007463C;
+                }
+                sprintfToBuffer(spC0, &D_800746BC, *(s32 *)(ab + 0x18), var_a3_2, sp20);
+                var_a1 = &D_800746D4;
+                sprintfToBuffer(sp100, var_a1);
+            }
+            else
+            {
+                var_a0 = &D_80089B40;
+            }
+            }
+            else
+            {
+                if (*(s32 *)(ab + 0x30) != 0)
+                {
                     var_a0 = &D_80089B40;
-                } else {
+                }
+                else
+                {
                     func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
-                    if (*(s32 *)(ab + 8) != 0) {
+                    if (*(s32 *)(ab + 8) != 0)
+                    {
                         sprintfToBuffer(sp40, &D_80074624);
                         sprintfToBuffer(sp80, &D_8007463C);
                         var_a3 = &D_8007463C;
-                        if (*(s32 *)(ab + 0x18) >= 2) {
+                        if (*(s32 *)(ab + 0x18) >= 2)
+                        {
                             var_a3 = &D_80074640;
                         }
                         sprintfToBuffer(spC0, &D_80074644, *(s32 *)(ab + 0x18), var_a3, sp20);
                         var_a1 = &D_80074658;
                         sprintfToBuffer(sp100, var_a1);
-                    } else {
+                    }
+                    else
+                    {
                         sprintfToBuffer(sp40, &D_800746F4, *(s32 *)(ab + 0x2C) + 1);
                         sprintfToBuffer(sp80, &D_8007463C);
-                        var_a3_2 = &D_8007463C;
-                        if (*(s32 *)(ab + 0x18) >= 2) {
+                        if (*(s32 *)(ab + 0x18) >= 2)
+                        {
                             var_a3_2 = &D_80074640;
+                        }
+                        else
+                        {
+                          var_a3_2 = &D_8007463C;
                         }
                         sprintfToBuffer(spC0, &D_800746BC, *(s32 *)(ab + 0x18), var_a3_2, sp20);
                         var_a1 = &D_800746D4;
                         sprintfToBuffer(sp100, var_a1);
                     }
                 }
-            } else if (*(s32 *)(ab + 0x30) == 2) {
-                func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
-                sprintfToBuffer(sp40, &D_800746A8, (s32) ((D_8007E4E0 * 0x5C) + &D_8007F618));
-                sprintfToBuffer(sp80, &D_8007463C);
-                var_a3_2 = &D_8007463C;
-                if (*(s32 *)(ab + 0x18) >= 2) {
-                    var_a3_2 = &D_80074640;
-                }
-                sprintfToBuffer(spC0, &D_800746BC, *(s32 *)(ab + 0x18), var_a3_2, sp20);
-                var_a1 = &D_800746D4;
-                sprintfToBuffer(sp100, var_a1);
-            } else {
-                var_a0 = &D_80089B40;
             }
+            var_a0 = &D_80089B40;
             func_8002A890(var_a0, &D_800827A4, 0x1388, sp40, sp80, spC0, sp100, 0);
         }
     }

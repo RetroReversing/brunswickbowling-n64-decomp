@@ -34,50 +34,61 @@ extern s32 GotoMapSpecial;
 extern s32 GotoMapByID;
 extern s32 func_8001DA9C;
 
+typedef struct {
+    char pad0[0x50];
+    s32 m50;
+} Rec_func_8001DBF4_arg0;
+typedef struct {
+    s32 m0;
+    s32 m4;
+    void *m8;
+    s32 mC;
+} Rec_func_8001DBF4_var_a0;
+
 void func_8001DBF4(void *arg0) {
     s32 *var_a0;
     s32 *var_a1_2;
     char *var_a1;
     s32 var_a2;
 
+    s32 *old;
     func_800235F0();
     var_a2 = 0;
     var_a0 = D_800991C0;
-    var_a1 = &D_8007E4E4;
     D_800835DC = -2;
-    M2C_FIELD(arg0, s32 *, 0x50) = -1;
+    (((Rec_func_8001DBF4_arg0 *) arg0)->m50) = -1;
     D_800835E0 = -1;
     do {
-        M2C_FIELD(var_a0, s32 *, 0) = (s32) *(s32 *)var_a1;
+        (((Rec_func_8001DBF4_var_a0 *) var_a0)->m0) = (s32) *(s32 *)((char *) (&D_8007E4E4) + var_a2 * 0x18);
         if (arg0 == D_80083588) {
-            M2C_FIELD(var_a0, s32 *, 4) = -1;
+            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m4) = -1;
         } else {
-            M2C_FIELD(var_a0, s32 *, 4) = (s32) D_800835E4;
+            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m4) = (s32) D_800835E4;
         }
         if (arg0 == D_800834E0) {
-            M2C_FIELD(var_a0, s32 **, 8) = &GotoMapSpecial;
+            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &GotoMapSpecial;
         } else if (arg0 == D_80083534) {
-            M2C_FIELD(var_a0, s32 **, 8) = &GotoMapByID;
+            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &GotoMapByID;
         } else if (arg0 == D_80083588) {
-            M2C_FIELD(var_a0, s32 **, 8) = &func_8001DA9C;
+            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &func_8001DA9C;
         }
-        M2C_FIELD(var_a0, s32 *, 0xC) = 0x16;
-        var_a0 += 0x10;
+        do { old = var_a0; } while (0);
+        (((Rec_func_8001DBF4_var_a0 *) var_a0)->mC) = 0x16;
+        var_a0 = (void *) ((0x10) + (s32) old);
         var_a2 += 1;
-        var_a1 += 0x18;
     } while (var_a2 < 7);
     if (arg0 == D_800834E0) {
         var_a1_2 = D_80075304;
-        goto block_15;
-    }
-    if (arg0 == D_80083534) {
-        var_a1_2 = D_8007531C;
-block_15:
         func_80023634(arg0, var_a1_2, D_800991C0, 7, D_800835E8, 0);
-    } else if (arg0 == D_80083588) {
-        func_80023634(arg0, D_80075334, D_800991C0, 7, D_800835E8, 0);
-        func_8003F2B8(D_80083AF0);
-        func_8003E7FC(D_80083AF0);
+    } else {
+        if (arg0 == D_80083534) {
+            var_a1_2 = D_8007531C;
+            func_80023634(arg0, var_a1_2, D_800991C0, 7, D_800835E8, 0);
+        } else if (arg0 == D_80083588) {
+            func_80023634(arg0, D_80075334, D_800991C0, 7, D_800835E8, 0);
+            func_8003F2B8(D_80083AF0);
+            func_8003E7FC(D_80083AF0);
+        }
     }
     func_8001DAD8(arg0);
 }

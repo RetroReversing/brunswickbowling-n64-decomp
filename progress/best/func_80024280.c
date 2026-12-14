@@ -29,13 +29,14 @@ s32 func_80024280(void *arg0) {
     void *temp_a1;
     void *temp_v0;
 
+    { long long phantom_wide2 = temp_s0; }
+    { long long phantom_wide = temp_s0; }
     if ((*(s32 *)((s8 *)arg0 + 0x18)) != 0)
     {
         if ((*(s32 *)((s8 *)arg0 + 0x2C)) != 0)
         {
             var_s1 = (*(s32 *)((s8 *)arg0 + 0x2C));
-            var_v1 = D_8008E9E0;
-            var_v1 -= var_s1;
+            var_v1 = D_8008E9E0 - var_s1;
             if (var_v1 >= 0xFB)
             {
                 var_v1 = 0xFA;
@@ -59,7 +60,7 @@ s32 func_80024280(void *arg0) {
             temp_a1 = arg0 + 8;
 loop_9:
             sp18 = temp_a1;
-            if (sp10 != temp_a1)
+            if (sp10 != (arg0 + 8))
             {
                 (*(u16 *)((s8 *)sp10 + 0x18)) = (u16) ((*(u16 *)((s8 *)sp10 + 0x18)) + var_a0);
                 sp10 = (*(void **)((s8 *)sp10 + 0));

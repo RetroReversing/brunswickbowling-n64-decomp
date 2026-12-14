@@ -10,23 +10,20 @@ s32 func_80047B44(void *arg0) {
     u16 flags;
     u8 *entry;
     u8 *dst;
-    u8 *src;
 
-    i = 0;
-    if (*(u32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 4) != 0) {
-        do {
+    
+    for (i = 0; i < *(u32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 4); i += 1) {
+
             entry = (u8 *)*(s32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 0x20) + i * 0x10;
             flags = *(u16 *)(entry + 6);
             if (flags & 2) {
-                *(u16 *)(entry + 6) = flags & 0xFFFD;
+                do { *(u16 *)(entry + 6) = flags & 0xFFFD;
                 dst = (u8 *)D_80095B14 + i * 0x10;
-                src = (u8 *)*(s32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 0x20) + i * 0x10;
-                *(s32 *)dst = *(s32 *)src;
-                *(s16 *)(dst + 4) = *(s16 *)(src + 4);
+                entry = (u8 *)*(s32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 0x20) + i * 0x10; } while (0);
+                *(s32 *)dst = *(s32 *)entry;
+                *(s16 *)(dst + 4) = *(s16 *)(entry + 4);
             }
-            i += 1;
-        } while (i < *(u32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 4));
-    }
+}
     result = func_80038BF4(*(void **)((u8 *)arg0 + 0xC8), D_80095B14, *(s32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 0x18), &sp18, &sp1C) == 0;
     if (sp18 != 0) {
         tmp = *(s32 *)(*(u8 **)((u8 *)arg0 + 0xC8) + 0x20);

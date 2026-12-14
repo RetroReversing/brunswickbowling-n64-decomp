@@ -6,11 +6,16 @@ extern char D_800834E0[];
 extern char D_80083534[];
 extern char D_8008B038[];
 
-void func_8001DAD8(void *arg0) {
+void func_8001DAD8(void *arg0_in) {
+  void * arg0;
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
+    u8 dead_count_4 = 0;
     s32 index;
     s32 limit_base;
     s32 offset;
-    s32 result;
     s32 count;
     s32 i;
     s32 found;
@@ -19,6 +24,7 @@ void func_8001DAD8(void *arg0) {
     u32 destination;
     void *node;
     s32 (*callback)(void *);
+  arg0 = arg0_in;
 
     if (arg0 != D_800834E0 && arg0 != D_80083534)
         return;
@@ -28,8 +34,8 @@ void func_8001DAD8(void *arg0) {
         limit_base = *(s16 *) ((u32) arg0 + 0x4CU);
         offset = *(s16 *) ((u32) node + 0x70U);
         callback = *(s32 (**)(void *)) ((u32) node + 0x74U);
-        result = callback((void *) ((u32) arg0 + (u32) offset));
-        if (index >= (s32) ((u32) limit_base + (u32) result))
+        current = callback((void *) ((u32) arg0 + (u32) offset));
+        if (index >= (s32) ((u32) limit_base + (u32) current))
             break;
         found -= 1;
         i = 0;
@@ -44,6 +50,8 @@ scan:
             if (record - 1 == index) {
                 found = 1;
                 goto scan_done;
+            } else {
+                dead_count_0++;
             }
             i += 1;
         }
@@ -51,7 +59,11 @@ scan:
 scan_done:;
         current = *(s16 *) ((u32) arg0 + 0x4CU);
         destination = (u32) D_80081B20 + ((u32) index - (u32) current) * 0x4CU;
-        func_800137B0((void *) destination, found ? (void *) D_8008B038 : (void *) 0, 0x1F6, 0x9B, 0);
+        do { { long long phantom_wide = dead_count_0; } func_800137B0((void *) destination, found ? (void *) D_8008B038 : (void *) 0, 0x1F6, 0x9B, 0); } while (0);
         index = (s32) ((u32) index + 1U);
+        dead_count_1++;
+        dead_count_2++;
+        dead_count_3++;
+        dead_count_4++;
     }
 }

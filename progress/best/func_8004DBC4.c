@@ -35,7 +35,6 @@ void func_8004DBC4(M2C_UNK arg1, void *arg2, void *arg3) {
     M2C_UNK var_a1;
     M2C_UNK var_a1_entry;
     s32 temp_a0;
-    __repair_gfx_cmd *temp_a0_2;
     __repair_gfx_cmd *temp_s2;
     __repair_gfx_cmd *temp_s2_3;
     __repair_gfx_cmd *temp_s2_4;
@@ -60,8 +59,7 @@ void func_8004DBC4(M2C_UNK arg1, void *arg2, void *arg3) {
     temp->word1 = (u32) &D_80095DD8;
     if (D_8009CBD8 != 0) {
         if (D_80095CF0 != 0) {
-            __repair_gfx_cmd *temp_v0;
-            temp_v0 = var_s2;
+            temp = var_s2;
             var_s2 += 1;
             temp_s2 = var_s2;
             var_s2 += 1;
@@ -76,9 +74,9 @@ void func_8004DBC4(M2C_UNK arg1, void *arg2, void *arg3) {
             temp_s2_6 = var_s2;
             var_s2 += 1;
             var_a1 = 0xE7000000;
-            temp_v0->word0 = 0xE7000000;
-            temp_v0->word1 = 0;
+            temp->word0 = 0xE7000000;
             temp_s2->word0 = 0xBA001402;
+            temp->word1 = 0;
             temp_s2->word1 = 0x300000;
             var_a2->word1 = (s32) D_8009CBD8;
             temp_a0 = D_8009CBD0 - 1;
@@ -97,10 +95,10 @@ void func_8004DBC4(M2C_UNK arg1, void *arg2, void *arg3) {
             temp_s2_6->word1 = 0;
             temp_s2_6->word0 = (s32) (((temp_a0 & 0x3FF) << 0xE) | ((((D_8009CBE4 - 1) & 0x3FF) * 4) | 0xF6000000));
         }
-        temp_a0_2 = var_s2;
+        temp_s2_3 = var_s2;
         var_s2 += 1;
-        temp_a0_2->word0 = 0xFE000000;
-        temp_a0_2->word1 = (s32) D_8009CBD8;
+        temp_s2_3->word0 = 0xFE000000;
+        temp_s2_3->word1 = (s32) D_8009CBD8;
     }
     temp_s2_7 = var_s2 + 1;
     var_s2->word0 = 0xE7000000;
@@ -110,8 +108,8 @@ void func_8004DBC4(M2C_UNK arg1, void *arg2, void *arg3) {
     temp_s2_9 = temp_s2_8 + 1;
     temp_s2_7->word1 = func_80065630(D_8009CBC0[D_8009CBE0], var_a1);
     D_8009CC60 = temp_s2_9 + 1;
-    do { temp_s2_8->word0 = (s32) ((((s32) ((f32) D_8009CC4C * D_80079BCC) & 0xFFF) << 0xC) | (((s32) ((f32) D_8009CC4E * D_80079BCC) & 0xFFF) | 0xED000000));
-    temp_s2_8->word1 = (s32) ((((s32) ((f32) D_8009CC3C * D_80079BCC) & 0xFFF) << 0xC) | ((s32) ((f32) D_8009CC50 * D_80079BCC) & 0xFFF)); } while (0);
+    do { temp_s2_8->word0 = (s32) ((((s32) ((f32) D_8009CC4C * 4.0f) & 0xFFF) << 0xC) | (((s32) ((f32) D_8009CC4E * 4.0f) & 0xFFF) | 0xED000000));
+    temp_s2_8->word1 = (s32) ((((s32) ((f32) D_8009CC3C * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) D_8009CC50 * 4.0f) & 0xFFF)); } while (0);
     temp_s2_9->word0 = 0xE7000000;
     temp_s2_9->word1 = 0;
 }

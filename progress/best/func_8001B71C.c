@@ -22,7 +22,6 @@ extern M2C_UNK D_800825D8;
 extern M2C_UNK D_8008ABE0;
 extern M2C_UNK D_8008BA98;
 extern s32 D_8008E9CC;
-extern M2C_UNK D_8008ED80;
 
 typedef struct {
         M2C_UNK *p0;
@@ -53,19 +52,33 @@ typedef struct {
         s32 pad12;
 } func_8001B71C_locals;
 
+typedef struct {
+    char pad0[0x318];
+    s16 m318;
+} Rec_func_8001B71C_D_8008ED80;
+extern Rec_func_8001B71C_D_8008ED80 D_8008ED80;
+typedef struct {
+    char pad0[0x28];
+    s32 m28;
+    s16 m2C;
+    char pad2E[0x2];
+    s32 m30;
+} Rec_func_8001B71C_arg0;
+
 void func_8001B71C(M2C_UNK *arg0, M2C_UNK arg1) {
+    Rec_func_8001B71C_D_8008ED80 *held_D_8008ED80 = &D_8008ED80;
     func_8001B71C_locals stack;
     M2C_UNK *__base_D_8008BA98;
-    s16 temp;
+    s32 temp;
 
-    temp = (s16) M2C_FIELD(&D_8008ED80, s16 *, 0x318);
-    M2C_FIELD(arg0, s16 *, 0x2C) = temp;
-    M2C_FIELD(&D_8008ED80, s16 *, 0x318) = -0xA0;
+    temp = (s16) held_D_8008ED80->m318;
+    (((Rec_func_8001B71C_arg0 *) arg0)->m2C) = temp;
+    held_D_8008ED80->m318 = -0xA0;
     func_8002E428(&D_8008ABE0, -0xA0);
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) D_80082040;
+    (((Rec_func_8001B71C_arg0 *) arg0)->m28) = (s32) D_80082040;
     func_800149E4(&D_800825D8);
     D_8008E9CC = 0;
-    func_8004217C(&D_8008ED80, 5);
+    func_8004217C(held_D_8008ED80, 5);
 for (;;)
 {
     __base_D_8008BA98 = &D_8008BA98;
@@ -74,7 +87,7 @@ for (;;)
     if ((*__base_D_8008BA98) != __base_D_8008BA98) {
         M2C_FIELD(M2C_FIELD((*__base_D_8008BA98), void **, 0), void ***, 4) = (void **) M2C_FIELD((*__base_D_8008BA98), void ***, 4);
         *M2C_FIELD((*__base_D_8008BA98), void ***, 4) = M2C_FIELD((*__base_D_8008BA98), void **, 0);
-        stack.p6 = &D_8008ED80;
+        stack.p6 = held_D_8008ED80;
         stack.p2 = stack.p0;
         stack.p5 = stack.p0;
         stack.p4 = stack.p0;
@@ -99,6 +112,6 @@ break;
     func_8001C210(arg0, &stack.p12);
     stack.p9 = stack.p10;
     stack.p7 = stack.p8;
-    M2C_FIELD(arg0, s32 *, 0x30) = 1;
+    (((Rec_func_8001B71C_arg0 *) arg0)->m30) = 1;
     func_8001BDE4(arg0, arg1);
 }

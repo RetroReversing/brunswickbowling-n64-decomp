@@ -65,7 +65,7 @@ loop_1:
     first *= (base20[index0]);
     second = y * -base28[index1 == 0];
     index2 = var_a0->index2;
-    if (var_a0->limit < (first + second + (z * base30[index2]))) {
+    if (var_a0->limit < ((z * base30[index2]) + (first + second))) {
         return 0;
     }
     var_a0 += 1;

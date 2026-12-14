@@ -31,9 +31,9 @@ f64 func_8005A4B8(f64 arg0) {
 
     do { var_fv0 = (-0.5);
     if (arg0 >= 0.0) {
-        var_fv0 = D_8007A160;
+        var_fv0 = 0.5;
     }
-    temp_fa0 = arg0 - ((f64) (s32) (var_fv0 + (arg0 / D_8007A150)) * D_8007A168);
+    temp_fa0 = arg0 - ((f64) (s32) (var_fv0 + (arg0 / 3.141592653589793)) * 3.141592653589793);
     var_v0 = 1;
     if (!(temp_fa0 < D_8007A170)) {
         var_v0 = 0;

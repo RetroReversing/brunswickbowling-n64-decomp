@@ -72,22 +72,25 @@ typedef struct {
 } Rec_func_8000F784_temp_v0_2;
 
 void func_8000F784(void) {
+    u8 *symBase = (u8 *)&D_8007C4F0;
     M2C_UNK *var_a1;
     s32 temp_v0_3;
     s32 var_a2;
     s32 var_a3;
     u16 *temp_v1;
     void *temp_v0;
-    void *temp_v0_2;
+    u16 *d_8007b214_base;
 
     var_a3 = 0xB;
     do { var_a1 = &D_8007C4F0; } while (0);
-    ((u16 *) &D_8007B214)[D_8007B210] = (s16) ((s32) D_8007CCD8 >> 0x10);
+    d_8007b214_base = (u16 *)&D_8007B214;
+    { u16 *__fence_d_8007b214_base; do { __fence_d_8007b214_base = d_8007b214_base; } while (0); __fence_d_8007b214_base[D_8007B210] = (s16) ((s32) D_8007CCD8 >> 0x10); }
     ((u16 *) &D_8007BB04)[D_8007B210] = D_80099140;
-    var_a2 = D_8007CCD8 * 2;
+    do {
+var_a2 = D_8007CCD8 * 2;
     __repair_rows: {
         if (var_a2 < 0) {
-            temp_v0 = (D_80099140 * 0x48) + D_8007C3F4;
+            temp_v0 = (D_8007C3F4) + ((D_80099140 * 0x48));
             loop_goto_1:
             {
  (((Rec_func_8000F784_temp_v0 *) temp_v0)->m0) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m0);
@@ -114,21 +117,22 @@ void func_8000F784(void) {
         }
         var_a2 *= 2;
     }
-if ((s32) var_a1 < (s32) ((u8 *)&D_8007C4F0 + 0x7D0)) goto __repair_rows;
+if ((s32) var_a1 < (s32) (symBase + 0x7D0)) goto __repair_rows;
+} while (0);
     if (D_8007C458.m94 != 0) {
         temp_v1 = (D_8007B210 * 2) + (u8 *)&D_8007B214;
         *temp_v1 |= 0x10;
-        temp_v0_2 = (D_80099140 * 0x48) + D_8007C3F4;
-        do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m0) = (f64) D_8007C458.m0;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m8) = (f64) D_8007C458.m8;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m10) = (f64) D_8007C458.m10;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m18) = (f64) D_8007C458.m60;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m20) = (f64) D_8007C458.m68;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m28) = (f64) D_8007C458.m70;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m30) = (f64) D_8007C458.m78;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m38) = (f64) D_8007C458.m80; } while (0); } while (0);
+        temp_v0 = (D_80099140 * 0x48) + D_8007C3F4;
+        do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m0) = (f64) D_8007C458.m0;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m8) = (f64) D_8007C458.m8;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m10) = (f64) D_8007C458.m10;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m18) = (f64) D_8007C458.m60;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m20) = (f64) D_8007C458.m68;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m28) = (f64) D_8007C458.m70;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m30) = (f64) D_8007C458.m78;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m38) = (f64) D_8007C458.m80; } while (0); } while (0);
         D_80099140 += 1;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0_2)->m40) = (f64) D_8007C458.m88;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m40) = (f64) D_8007C458.m88;
     } else {
         var_a3 -= 1;
     }

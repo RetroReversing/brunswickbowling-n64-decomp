@@ -33,25 +33,25 @@ for (;;)
 {
     if (var_s0 < 0xF) {
         var_v1 = 0;
+        do { temp_v0 = func_800205E0(arg0, var_s0, var_a2);
         var_t2 = 0;
-        temp_v0 = func_800205E0(arg0, var_s0, var_a2);
         if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
             var_a0 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
-        }
+        } } while (0);
         if (var_a0 == 0) {
             __repair_entry_temp_v0 = temp_v0;
             var_a3 = 0;
-            var_a2 = D_8007DA48;
+            do { var_a2 = D_8007DA48; } while (0);
 loop_6:
             var_a0 = 0;
             if (var_a3 < D_8007DA40) {
-                if (M2C_FIELD(__repair_entry_temp_v0, u8 *, 0) == M2C_FIELD(var_a2, u8 *, 8)) {
+                if (M2C_FIELD(temp_v0, u8 *, 0) == M2C_FIELD(var_a2, u8 *, 8)) {
                     var_a3 = M2C_FIELD(__repair_entry_temp_v0, u8 *, 1) == M2C_FIELD((var_a2 + 8), u8 *, 1);
                 }
                 if (var_a3 != 0) {
                     var_t2 = 1;
                 } else {
-                    var_a2 += 0x1C4;
+                    do { var_a2 += 0x1C4; } while (0);
                     var_a3 += 1;
                     goto loop_6;
                 }
@@ -62,10 +62,9 @@ loop_6:
             }
             continue;
         }
-        goto block_15;
+        return 1;
     }
 break;
 }
-block_15:
     return 1;
 }

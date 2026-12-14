@@ -37,6 +37,10 @@ extern s32 D_8009CE08;
 extern s32 D_8009CFB8;
 
 void func_8004E440(void) {
+unsigned int __repair_literal;
+
+    u32 index;
+u32 __repair_phase_index;
     f32 sp10[16];
     f32 sp50[3];
     void *sp60;
@@ -54,7 +58,7 @@ void func_8004E440(void) {
     u8 *temp_s0_7;
     u8 *temp_s0_8;
     u8 *temp_s0_9;
-    void *temp_v0;
+    
     void *temp_v0_2;
     void *temp_v0_3;
     void *temp_v1;
@@ -62,20 +66,21 @@ void func_8004E440(void) {
     void *second_node;
     u8 *var_s0;
 
-    temp_v0 = D_8009CDD8;
-    sp60 = temp_v0;
+    temp_a2 = D_8009CDD8;
+    sp60 = temp_a2;
     func_8004DBC4();
     temp_v0_2 = M2C_FIELD(sp60, void **, 4);
     sp60 = temp_v0_2;
     if (temp_v0_2 != NULL) {
-        temp_fs0 = D_80079BFC;
+        (void)&temp_fs0;
+        temp_fs0 = 4.0f;
         do {
             u32 count = (u32)D_8009CFB8;
             void *node = sp60;
             u16 flags = M2C_FIELD(node, u16 *, 0x70);
             D_8009CFB8 = (s32)(count + 1U);
-            if (!(flags & 0x8000)) {
-                u16 state;
+            do { do { if (!(flags & 0x8000)) {
+                s32 state ;
                 s32 transform;
                 var_s0 = D_8009CC60;
                 state = M2C_FIELD(node, u16 *, 0x72);
@@ -104,15 +109,15 @@ void func_8004E440(void) {
                 M2C_FIELD(var_s0, s32 *, 4) = 0;
                 var_s0 += 8;
                 if (!(M2C_FIELD(first_node, u16 *, 0x70) & 0x1000)) {
-                    u32 index = (u32)D_8009CD84;
-                    temp_v1 = var_s0;
+                    index = (u32)D_8009CD84;
                     M2C_FIELD(var_s0, s32 *, 0) = 0xBC00000E;
                     var_s0 += 8;
-                    M2C_FIELD(temp_v1, s32 *, 4) = (s32) M2C_FIELD((first_node + (index * 2U)), u16 *, 0x1A0);
+__repair_literal = 2U;
+
+                    M2C_FIELD((var_s0), s32 *, 4) = (s32) M2C_FIELD((first_node + (index * __repair_literal)), u16 *, 0x1A0);
                 }
                 second_node = sp60;
-                if (M2C_FIELD(second_node, u16 *, 0x70) & 0x4000) {
-                    temp_s0_4 = var_s0 + 8;
+                temp_s0_4 = var_s0 + 8; if (M2C_FIELD(second_node, u16 *, 0x70) & 0x4000) {
                     temp_s0_5 = temp_s0_4 + 8;
                     temp_s0_6 = temp_s0_5 + 8;
                     M2C_FIELD(var_s0, s32 *, 0) = 0xB900031D;
@@ -124,11 +129,11 @@ void func_8004E440(void) {
                     temp_s0_8 = temp_s0_7 + 8;
                     {
                         u16 width = D_8009CBD0;
-                        s32 color = M2C_FIELD(second_node, s32 *, 0x9C);
+                        index = M2C_FIELD(second_node, s32 *, 0x9C);
                         f32 scaled_width = (f32)width * temp_fs0;
                         u16 height = D_8009CBE4;
                         f32 scaled_height = (f32)height * temp_fs0;
-                        M2C_FIELD(temp_s0_5, s32 *, 4) = color;
+                        M2C_FIELD(temp_s0_5, s32 *, 4) = index;
                         M2C_FIELD(temp_s0_5, s32 *, 8) = 0xED000000;
                         M2C_FIELD(temp_s0_6, s32 *, 4) = (s32) ((((s32) scaled_width & 0xFFF) << 0xC) | ((s32) scaled_height & 0xFFF));
                     }
@@ -144,18 +149,18 @@ void func_8004E440(void) {
                 {
                     u32 display_index = (u32)D_8009CD84;
                     void *node = sp60;
-                    u32 matrix_index = (u32)D_8009CC48;
+                    __repair_phase_index = (u32)D_8009CC48;
                     D_8009CC60 = temp_s0_10 + 8;
-                    temp_a2 = node + ((matrix_index << 6) + 0x120);
+                    first_node = node + ((__repair_phase_index <<= 6) + 0x120);
                     M2C_FIELD(var_s0, void **, 4) = (void *) (node + ((display_index << 6) + 0xA0));
                 }
                 M2C_FIELD(var_s0, s32 *, 8) = 0x01010040;
-                M2C_FIELD(temp_s0_9, void **, 4) = temp_a2;
+                M2C_FIELD(temp_s0_9, void **, 4) = first_node;
                 M2C_FIELD(temp_s0_9, s32 *, 8) = 0x01020040;
                 M2C_FIELD(temp_s0_10, M2C_UNK **, 4) = &D_80095E60;
-                func_80071430(&D_8009CDE0, 0, temp_a2, var_s0);
+                func_80071430(&D_8009CDE0, 0, first_node, var_s0);
                 osWritebackDCache(&sp60, 0x1A8);
-            }
+            } } while (0); } while (0);
             temp_v0_3 = M2C_FIELD(sp60, void **, 4);
             sp60 = temp_v0_3;
         } while (temp_v0_3 != NULL);

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80032A74(void *, s32, s32);    /* extern */
-s32 func_80032AB0(void *, s16);                 /* extern */
-s32 func_80032B14(void *, s32);                 /* extern */
-s32 func_800473DC(s32 *, s32 *);        /* extern */
+void func_80032A74(void *, s32, s32);    /* extern */
+void func_80032AB0(void *, s16);                 /* extern */
+void func_80032B14(void *, s32);                 /* extern */
+void func_800473DC(s32 *, s32 *);        /* extern */
 extern f64 D_80077878;
 extern s32 D_8008E9E0;
 extern s32 D_80092484;

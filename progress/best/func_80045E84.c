@@ -22,11 +22,13 @@ extern s32 D_8008F358;
 extern s32 D_8008F35C;
 extern char D_8008F360[];
 
+typedef struct { unsigned char head[0x3]; unsigned char field; } __repair_view3_u8;
 s32 func_80045E84(s32 arg0, s32 arg1, s32 *arg2) {
     s32 *var_a2;
+    s32 cmpFlag;
     s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_v1_2;
+    
+    
     s32 var_a1;
     u8 *var_a0;
     u8 temp_v0_2;
@@ -35,8 +37,8 @@ s32 func_80045E84(s32 arg0, s32 arg1, s32 *arg2) {
     if ((D_8008F34C == -1) || (D_8008F348 >= (D_8008F34C - 1))) {
         var_a2 = (s32 *) D_8008F348;
         D_8008F358 = D_8008F34C;
-        D_8008F35C = 0;
         D_8008F354 = (s32) var_a2;
+        D_8008F35C = 0;
     } else {
         if (D_8008F35C != 0) {
             var_a1 = 0;
@@ -52,31 +54,30 @@ block_6:
             var_a1 = 0;
 block_7:
             var_a2 = &D_8008F35C;
-            D_8008F358 = D_8008F34C;
-            temp_v0 = D_8008F34C - D_8008F348;
             D_8008F354 = (s32) D_8008F348;
-            D_8008F35C = temp_v0;
-            if (temp_v0 > 0) {
+            D_8008F358 = D_8008F34C;
+            do { D_8008F35C = (temp_v0 = D_8008F34C - D_8008F348); } while (0);cmpFlag = temp_v0 <= 0; 
+            if (!cmpFlag) {
                 do {
-                    *(var_a1 + D_8008F360) = D_8008F357 + var_a1;
+                    *(var_a1 + D_8008F360) = (((__repair_view3_u8 *)&D_8008F354)->field) + var_a1;
                     var_a1 += 1;
                 } while (var_a1 < D_8008F35C);
             }
         }
         do {
-            temp_v1 = func_8002AB14(D_8008F35C, var_a1, (u8) var_a2);
-            var_a2 = (s32 *) *(temp_v1 + D_8008F360);
-            var_a1 = temp_v1;
+            temp_v0 = func_8002AB14(D_8008F35C);
+            var_a2 = (s32 *) *(temp_v0 + D_8008F360);
+            var_a1 = temp_v0;
         } while (var_a2 == D_8008F344);
         if (var_a1 < 0xB) {
-            var_a0 = var_a1 + D_8008F360;
-            do {
-                temp_v1_2 = var_a1 + 1;
-                temp_v0_2 = *(temp_v1_2 + D_8008F360);
-                var_a1 = temp_v1_2;
+            for (var_a0 = var_a1 + D_8008F360; ; ) {
+                temp_v0 = var_a1 + 1;
+                temp_v0_2 = *(temp_v0 + D_8008F360);
+                var_a1 = temp_v0;temp_v0=0;
                 *var_a0 = temp_v0_2;
                 var_a0 = var_a1 + D_8008F360;
-            } while (var_a1 < 0xB);
+                if (var_a1 >= 0xB) break;
+            }
         }
         D_8008F35C -= 1;
     }

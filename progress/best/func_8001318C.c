@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80011CA4();
 s32 func_80020A4C();
-extern s32 D_8007DA40;
+extern const s32 D_8007DA40;
 extern char D_8007DA48[];
 extern s32 D_8007E4E0;
 extern char D_8007F618[];
@@ -28,16 +28,14 @@ s32 func_8001318C(s32 arg0) {
     void **temp_t1;
     void *temp_a2;
     void *temp_a3;
-    s32 temp;
     char *__base_D_8007DA48;
 
     __base_D_8007DA48 = D_8007DA48;
 
-    temp = D_8007DA40 * 0x5C;
     temp_t1 = (D_8007DA40 * 4) + D_80081AD0;
-    temp_a3 = temp + D_8007F618;
+    temp_a3 = (D_8007DA40 * 0x5C) + D_8007F618;
     *temp_t1 = temp_a3;
-    do { M2C_FIELD(temp_a3, void **, 0x50) = (void *) ((D_8007DA40 * 0x2C) + D_8008AD48); } while (0);
+    { M2C_FIELD(temp_a3, void **, 0x50) = (void *) ((D_8007DA40 * 0x2C) + D_8008AD48); }
     temp_a2 = (D_8007DA40 * 0x1C4) + __base_D_8007DA48;
     D_8007E4E0 = D_8007DA40;
     D_8007DA40 += 1;

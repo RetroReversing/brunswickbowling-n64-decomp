@@ -41,6 +41,7 @@ void func_80012414(void *arg0) {
     (*(s16 *)((s8 *)temp_s5 + 0x12)) = (s16) (*(u8 *)((s8 *)arg0 + 0x40));
     var_s1 = 0;
     (*(s16 *)((s8 *)temp_s5 + 0x14)) = (s16) (*(u8 *)((s8 *)arg0 + 0x41));
+    if (arg0 != 0) temp_v0_2 = *(s16 *)arg0;
     var_s0 = 0;
     (*(s32 *)((s8 *)temp_s5 + 4)) = (s32) ((*(u16 *)((s8 *)arg0 + 0x38)) - (*(u16 *)((s8 *)arg0 + 0x3C)));
 loop_1:

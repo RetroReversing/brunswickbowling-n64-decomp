@@ -60,19 +60,18 @@ void func_80049C50(s32 arg0, void *arg1, f32 *arg2, f32 *arg3, f32 * arg4_in, f3
     f32 * arg5;
     f32 * arg6;
     f32 * arg7;
-    do { } while (0);
     arg4 = arg4_in;
     arg5 = arg5_in;
     arg6 = arg6_in;
     arg7 = arg7_in;
 
-    temp_fs0 = M2C_FIELD(arg1, f32 *, 0x50) * D_80079B74;
-    temp_fs1 = M2C_FIELD(arg1, f32 *, 0x48) * D_80079B74;
-    temp_fs5 = M2C_FIELD(arg1, f32 *, 0x40) * D_80079B74;
-    temp_fs2 = M2C_FIELD(arg1, f32 *, 0x44) * D_80079B74;
-    temp_fs4 = M2C_FIELD(arg1, f32 *, 0x4C) * D_80079B74;
-    temp_fs3 = M2C_FIELD(arg1, f32 *, 0x54) * D_80079B74;
-    guMtxCatF(arg0);
+    temp_fs5 = M2C_FIELD(arg1, f32 *, 0x40) * 4.0f;
+    temp_fs1 = M2C_FIELD(arg1, f32 *, 0x48) * 4.0f;
+    temp_fs0 = M2C_FIELD(arg1, f32 *, 0x50) * 4.0f;
+    temp_fs2 = M2C_FIELD(arg1, f32 *, 0x44) * 4.0f;
+    temp_fs4 = M2C_FIELD(arg1, f32 *, 0x4C) * 4.0f;
+    temp_fs3 = M2C_FIELD(arg1, f32 *, 0x54) * 4.0f;
+    guMtxCatF(arg0, D_8009C6D0, D_8009C690);
     func_80048324(temp_fs5, temp_fs1, temp_fs0, &sp18, &sp1C, &sp20);
     func_80048324(temp_fs2, temp_fs1, temp_fs0, sp24, &sp24[1], &sp24[2]);
     func_80048324(temp_fs2, temp_fs4, temp_fs0, &sp30, &sp34, &sp38);
@@ -89,8 +88,7 @@ void func_80049C50(s32 arg0, void *arg1, f32 *arg2, f32 *arg3, f32 * arg4_in, f3
     loop_goto_1:
     {
         temp_fv1 = M2C_FIELD(var_v1, f32 *, 0);
-        __repair_rows: { arg2_flag = temp_fv1 < *arg2; }
-if (0) goto __repair_rows;
+        do { arg2_flag = temp_fv1 < *arg2; } while (0);
         if (arg2_flag) {
             *arg2 = temp_fv1;
         }

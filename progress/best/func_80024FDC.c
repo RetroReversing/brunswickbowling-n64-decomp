@@ -21,7 +21,7 @@ void func_80024FDC(s32 *arg0, s32 arg1, s32 arg2) {
 
     if (arg2 != 0) {
         temp_v1 = arg1 * 0xA;
-        sprintfToBuffer(arg0, D_80076080, (temp_v1 / arg2) / 10, (temp_v1 / arg2) % 10);
+        do { sprintfToBuffer(arg0, D_80076080, (temp_v1 / arg2) / 10, (temp_v1 / arg2) % 10); } while (0);
         return;
     }
     *arg0 = M2C_UNALIGNED32(D_80076088);

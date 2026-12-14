@@ -44,7 +44,10 @@ extern s32 D_800994E0;
 extern s32 D_800994E4;
 
 typedef struct { unsigned char head[0x20]; int field; } __repair_view20_s32;
+typedef struct { unsigned char head[0x44]; int field; } __repair_view44_s32;
 void func_8002FA24(void *arg0) {
+    char *__base_D_80081AD0;
+    char *__base_D_8007F618;
     char *__base_D_8008B3A4;
     int *__base_D_8008B3E8;
     s32 *var_a1_2;
@@ -59,20 +62,26 @@ void func_8002FA24(void *arg0) {
     var_s2 = 1;
     switch (temp_v1) {                              /* irregular */
     case 0:
-do {
-        do { __base_D_8008B3A4 = D_8008B3A4; } while (0);
+loop_goto_1:
+{
+        { __base_D_8008B3A4 = D_8008B3A4; }
         if (!(func_800315E0(__base_D_8008B3A4) != 0))
-      break;
+      goto loop_goto_end_1;
 
-            do { func_8002FFC0(__base_D_8008B3A4); } while (0);
-            } while ((((__repair_view20_s32 *)__base_D_8008B3A4)->field) == 0);
+            { func_8002FFC0(__base_D_8008B3A4); }
+}
+if ((((__repair_view20_s32 *)__base_D_8008B3A4)->field) == 0)
+{
+    goto loop_goto_1;
+}
+loop_goto_end_1:;
         if ((((__repair_view20_s32 *)__base_D_8008B3A4)->field) != 0) {
             int *__base_D_8008B3E8_a1;
             if (func_800316AC(__base_D_8008B3A4) != 0) {
-                do { func_80031F58(__base_D_8008B3A4); } while (0);
+                { func_80031F58(__base_D_8008B3A4); }
                 goto block_18;
             }
-            __base_D_8008B3E8_a1 = &D_8008B3E8;
+            __base_D_8008B3E8_a1 = &(((__repair_view44_s32 *)&D_8008B3A4)->field);
             if ((*__base_D_8008B3E8_a1) < 6) {
                 M2C_FIELD(arg0, s32 *, 0x14) = 2;
             } else {
@@ -82,11 +91,11 @@ do {
 block_18:
             M2C_FIELD(arg0, s32 *, 0x14) = 1;
         } else {
-            do { func_80030EF8(__base_D_8008B3A4); } while (0);
+            { func_80030EF8(__base_D_8008B3A4); }
         }
         if ((M2C_FIELD(arg0, s32 *, 0x14) == 1) && (func_800316AC(__base_D_8008B3A4) == 0)) {
-            do { func_8002FF50(__base_D_8008B3A4); } while (0);
-            if (D_8008B3DC != D_8008F068) {
+            { func_8002FF50(__base_D_8008B3A4); }
+            if (D_8008F068 != D_8008B3DC) {
                 M2C_FIELD(arg0, s32 *, 0x18) = 2;
             }
         }
@@ -94,24 +103,26 @@ block_18:
     case 1:
         var_a0 = 0;
         if ((*__base_D_8008B3E8) == 9) {
-            do { var_a0 = func_800315E0(__base_D_8008B3A4) != 0; } while (0);
+            { var_a0 = func_800315E0(__base_D_8008B3A4) != 0; }
         }
         if (var_a0 == 0) {
             if ((((__repair_view20_s32 *)__base_D_8008B3A4)->field) != 0) {
                 if (func_800316AC(__base_D_8008B3A4) != 0) {
-                    do { func_80031F58(__base_D_8008B3A4); } while (0);
+                    { func_80031F58(__base_D_8008B3A4); }
                 }
                 goto block_30;
             } 
-            do { func_80030EF8(__base_D_8008B3A4); } while (0);
+            { func_80030EF8(__base_D_8008B3A4); }
         } else {
 block_30:
             M2C_FIELD(arg0, s32 *, 0x14) = 2;
         }
         break;
     case 2:
+      {
+        s32 *ptr = &D_800994E0;
         if (func_800316AC(__base_D_8008B3A4) != 0) {
-            do { func_80031F58(__base_D_8008B3A4); } while (0);
+            { func_80031F58(__base_D_8008B3A4); }
         }
         var_a0_2 = 0;
         if ((*__base_D_8008B3E8) == 9) {
@@ -122,10 +133,13 @@ block_30:
             M2C_FIELD(arg0, s32 *, 0x14) = 3;
             var_a2 = 5;
             if (D_80082760 != 0) {
-                { var_a1 = D_80081AD0 + 0x14; }
-                do { do { var_a0_3 = D_8007F618 + 0x1CC; } while (0); } while (0);
-                D_800994E0 = D_8008B3CC;
-                do { D_800994E4 = (*(int *)((char *)__base_D_8008B3A4 + 0x38)); } while (0);
+                { __base_D_80081AD0 = D_80081AD0;
+ var_a1 = __base_D_80081AD0 + 0x14; }
+                { {
+do { __base_D_8007F618 = D_8007F618; var_a0_3 = __base_D_8007F618 + 0x1CC; } while (0);
+} }
+                *ptr = D_8008B3CC;
+                { D_800994E4 = (*(int *)((char *)__base_D_8008B3A4 + 0x38)); }
                 do {
                     *var_a1 = var_a0_3;
                     { var_a1 -= 4; }
@@ -135,29 +149,27 @@ block_30:
                 D_8007E4E0 = 0;
                 func_80015E04(&D_80082760, var_a1, var_a2);
             }
-            D_8008903C = 0;
+            
             D_80083BB0 = 1;
-            func_80020178(D_80083BA8);
+            { char *base = (char *)&D_80083BA8; *(int *)(base + 0x5494) = 0; func_80020178(base); }
         } else {
-            do { func_80030018(__base_D_8008B3A4); } while (0);
+            { func_80030018(__base_D_8008B3A4); }
 for (;;)
 {
             if (func_800315E0(__base_D_8008B3A4) != 0) {
-                do { func_8002FFC0(__base_D_8008B3A4); } while (0);
+                { func_8002FFC0(__base_D_8008B3A4); }
                 continue;
             }
 break;
 }
-            do { func_80030EF8(__base_D_8008B3A4); } while (0);
+            { func_80030EF8(__base_D_8008B3A4); }
         }
         break;
+      }
     case 3:
         var_s2 = 0;
         if (D_80082760 != 0) {
-            var_a1_2 = NULL;
-            if (D_80084E60 == 0) {
-                var_a1_2 = D_80083110;
-            }
+            var_a1_2 = (D_80084E60 == 0) ? D_80083110 : NULL;
           func_800343AC(D_8008BA90, var_a1_2);
         } else {
             var_a1_2 = NULL;

@@ -19,30 +19,45 @@ extern f32 m2c_fbits;
 M2C_UNK func_80037264(s32, M2C_UNK, s32, s32, s32, s32); /* extern */
 extern u8 D_80083980[];
 
-void func_8001FCF0(void *arg0, s16 arg1, s16 arg2, s32 arg3) {
+void func_8001FCF0(void *arg0, s32 arg1_in, s32 arg2_in, s32 arg3) {
+    s16 arg1 = arg1_in;
+    s16 arg2 = arg2_in;
+char *__repair_addr;
+
     s32 var_a2;
     void *temp_v1;
 
-    if ((arg1 << 0x10) == 0) {
-        var_a2 = 0x20;
-        if (arg2 >= M2C_FIELD(arg0, s16 *, 0x18)) {
+    if ((arg1 << 0x10) == 0)
+    {
+        if (arg2 >= M2C_FIELD(arg0, s16 *, 0x18))
+        {
             var_a2 = 0x40;
-            if (arg2 < M2C_FIELD(arg0, s16 *, 0x1A)) {
+            if (arg2 < M2C_FIELD(arg0, s16 *, 0x1A))
+            {
                 var_a2 = 0x60;
             }
         }
-    } else {
-        var_a2 = 0;
-        if ((arg2 >= M2C_FIELD(arg0, s16 *, 0x1C)) && (M2C_FIELD(arg0, s16 *, 0x22) >= arg2)) {
+        else
+        {
+          var_a2 = 0x20;
+        }
+    }
+    else
+    {
+        if (!((arg2 >= M2C_FIELD(arg0, s16 *, 0x1C)) && (M2C_FIELD(arg0, s16 *, 0x22) >= arg2))) {
+            var_a2 = 0;
+        } else if (!((arg2 >= M2C_FIELD(arg0, s16 *, 0x1E)) && (M2C_FIELD(arg0, s16 *, 0x20) >= arg2))) {
             var_a2 = 0x80;
-            if ((arg2 >= M2C_FIELD(arg0, s16 *, 0x1E)) && (M2C_FIELD(arg0, s16 *, 0x20) >= arg2)) {
-                var_a2 = 0xA0;
-            }
+        } else {
+            var_a2 = 0xA0;
         }
     }
     temp_v1 = (((s32) (arg2 << 0x10) >> 0x14) * 8) + (arg1 * 0x50) + D_80083980;
-    if (arg3 != 0) {
+    if (arg3 != 0)
+    {
         var_a2 += 0x10;
     }
-    func_80037264(M2C_FIELD(temp_v1, s32 *, 0), 0, var_a2, M2C_FIELD(((((s32) (arg2 << 0x10) >> 0x14) * 8) + (arg1 * 0x50) + D_80083980), s32 *, 4), (arg2 & 0xF) * 0x10, 0x10);
+__repair_addr = (char *)(((((s32) (arg2 << 0x10) >> 0x14) * 8) + (arg1 * 0x50) + D_80083980));
+
+    func_80037264(M2C_FIELD(temp_v1, s32 *, 0), 0, var_a2, M2C_FIELD(__repair_addr, s32 *, 4), (arg2 & 0xF) * 0x10, 0x10);
 }

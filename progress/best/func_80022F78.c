@@ -20,7 +20,9 @@ extern void *D_80082780;
 extern u8 D_80089860;
 
 s32 func_80022F78(void *arg0, s32 arg1, s32 arg2) {
-    int *__base_D_800891B0;
+char *__repair_addr;
+
+    s32 __p_tail = arg0;
     void *sp10;
     void *sp18;
     void *sp20;
@@ -34,22 +36,24 @@ s32 func_80022F78(void *arg0, s32 arg1, s32 arg2) {
 
     if ((arg1 & 0xFF) == D_80089860) {
         switch (arg2) {
-        __base_D_800891B0 = &D_800891B0;
+__repair_addr = (char *)(*(s32 *)(void * *)((*(&D_800891B0)) + 4));
+
         case 0x20B:
-            M2C_FIELD(*(s32 *)(void * *)((*__base_D_800891B0) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*__base_D_800891B0) + 4), s16 *, 8) + __base_D_800891B0, (*__base_D_800891B0), __base_D_800891B0);
-block_5:
-            func_80022B18(__base_D_800891B0);
+            M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(__repair_addr, s16 *, 8) + (s8 *)(&D_800891B0), (*(&D_800891B0)), (&D_800891B0));
+            func_80022B18((&D_800891B0));
             func_80022EF0(arg0, 1);
             break;
         case 0x209:
         case 0x20A:
-            goto block_5;
+            func_80022B18((&D_800891B0));
+            func_80022EF0(arg0, 1);
+            break;
         case 0x20F:
-            sp10 = D_80082780;
             temp_a1 = M2C_FIELD(D_80082780, void **, 4);
             sp18 = D_80082780;
+            sp10 = D_80082780;
             sp10 = temp_a1;
-            temp_a0 = M2C_FIELD(arg0, void **, 8);
+            do { temp_a0 = M2C_FIELD(arg0, void **, 8); } while (0);
             sp20 = temp_a0;
             if (D_80082780 == temp_a0) {
                 sp28 = temp_a1;
@@ -69,7 +73,8 @@ block_11:
                 sp30 = temp_v0_2;
                 sp10 = temp_v0_2;
             }
-            goto block_11;
+            {
+            func_800162E0(&D_80082780, sp10, 1);break;}
         }
     }
     return 0;

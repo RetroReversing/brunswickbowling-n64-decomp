@@ -44,7 +44,8 @@ extern s32 D_8009261C ;
 extern s32 D_800926E8 ;
 extern s32 D_80092854 ;
 extern s32 D_80092880 ;
-void func_80029FE4 ( void * arg0 , void * arg1 , s32 arg2 ) {
+void func_80029FE4 ( void * arg0 , f32 unused_parameter, void * arg1 , s32 arg2 ) {
+    void *arg1_2 = arg1;
     u8 *base_D_8008ED80 = D_8008ED80;
 void * sp20 ;
 void * sp28 ;
@@ -74,7 +75,7 @@ else {
 ( * ( u16 * ) ( ( s8 * ) arg0 + 0x1A ) ) = - 1U ;
 }
 ( * ( u16 * ) ( ( s8 * ) arg0 + 0x1C ) ) = ( u16 ) D_8007B214 ;
-func_8000EC00 ( 0x7FE0 , 1 ) ;
+func_8000EC00 ( 0x7FE0 , arg1_2, 1 ) ;
 func_80032870 ( & D_8008B470 ) ;
 func_8000EC00 ( ( s16 ) ( * ( u16 * ) ( ( s8 * ) arg0 + 0x18 ) ) , 1 ) ;
 func_80032870 ( & D_8008B470 ) ;

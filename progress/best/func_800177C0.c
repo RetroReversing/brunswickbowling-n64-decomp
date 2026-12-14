@@ -60,6 +60,7 @@ void func_800177C0(void) {
         func_80024EE0(M2C_FIELD(&D_8008AB10, s32 *, 0x1C), sp20);
         if (M2C_FIELD(&D_8008AB10, s32 *, 8) != 0) {
             if (M2C_FIELD(&D_8008AB10, s32 *, 0xC) == D_8007E4E0) {
+                var_s1 = 1;
                 sprintfToBuffer(sp40, &D_8007430C, M2C_FIELD(&D_8008AB10, s32 *, 0x2C) - 0xB);
                 sprintfToBuffer(sp80, &D_80074028);
                 sprintfToBuffer(spC0, &D_80074330, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
@@ -68,7 +69,6 @@ void func_800177C0(void) {
                     var_a3 = &D_80074024;
                 }
                 sprintfToBuffer(sp100, &D_80074348, M2C_FIELD(&D_8008AB10, s32 *, 0x18), var_a3, sp20);
-                var_s1 = 1;
             } else if (M2C_FIELD(&D_8008AB10, s32 *, 0x30) == 1) {
                 var_s1 = 1;
                 sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&D_8008AB10, s32 *, 0x2C) - 0xB);
@@ -86,20 +86,8 @@ void func_800177C0(void) {
                 sprintfToBuffer(sp100, &D_800743B4, M2C_FIELD(&D_8008AB10, s32 *, 0x18), var_a3_2, sp20);
                 var_s1 = 1;
             }
-        } else if (M2C_FIELD(&D_8008AB10, s32 *, 4) != 0) {
-            if (M2C_FIELD(&D_8008AB10, s32 *, 0x30) != 1) {
-                if (func_8002DC00(&D_8008AB10, D_8007E4E0) != 0) {
-                    sprintfToBuffer(sp40, &D_80074420, (s32) sp20);
-                    sprintfToBuffer(sp80, &D_80074028);
-                    sprintfToBuffer(spC0, &D_80074430, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
-                    var_a3_3 = &D_80074028;
-                    if (M2C_FIELD(&D_8008AB10, s32 *, 0x18) >= 2) {
-                        var_a3_3 = &D_80074024;
-                    }
-                    var_a1 = &D_80074440;
-                    goto block_27;
-                }
-            } else {
+        } else do { if (M2C_FIELD(&D_8008AB10, s32 *, 4) != 0) {
+            if (1 == M2C_FIELD(&D_8008AB10, s32 *, 0x30)) {
                 if (func_8002DC00(&D_8008AB10, D_8007E4E0) != 0) {
                     sprintfToBuffer(sp40, &D_800743D0, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
@@ -119,11 +107,23 @@ void func_800177C0(void) {
                     }
                     var_a1 = &D_80074410;
                 }
-block_27:
                 var_s1 = 1;
                 sprintfToBuffer(sp100, var_a1, M2C_FIELD(&D_8008AB10, s32 *, 0x18), var_a3_3);
+            } else {
+                if (func_8002DC00(&D_8008AB10, D_8007E4E0) != 0) {
+                    sprintfToBuffer(sp40, &D_80074420, (s32) sp20);
+                    sprintfToBuffer(sp80, &D_80074028);
+                    sprintfToBuffer(spC0, &D_80074430, *(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0));
+                    var_a3_3 = &D_80074028;
+                    if (M2C_FIELD(&D_8008AB10, s32 *, 0x18) >= 2) {
+                        var_a3_3 = &D_80074024;
+                    }
+                    var_a1 = &D_80074440;
+                    var_s1 = 1;
+                    sprintfToBuffer(sp100, var_a1, M2C_FIELD(&D_8008AB10, s32 *, 0x18), var_a3_3);
+                }
             }
-        }
+        } } while (0);
     }
     if (var_s1 != 0) {
         func_8002A890(&D_80089B40, &D_800827A4, 0x1388, sp40, sp80, spC0, sp100, 1);

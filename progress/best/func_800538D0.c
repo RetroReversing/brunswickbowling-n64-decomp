@@ -31,54 +31,54 @@ s32 func_800538D0(void) {
     s32 var_s3;
     s8 *temp_v0;
     u32 var_s0;
+    u32 __repair_var_s0_1;
     u32 var_s0_2;
     u32 var_s0_3;
     u32 var_s1;
     
     u32 var_s1_3;
-    u8 temp_v1;
-    u8 temp_v1_2;
-    u8 temp_v1_3;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 temp_v1_3;
     u32 temp;
 
     var_s3 = D_800A386C;
-    temp_s2 = D_800A3884 & 7;
-    temp = (u32) D_800A3880 >> temp_s2;
+    temp = (u32) D_800A3880 >> (temp_s2 = D_800A3884 & 7);
     var_s0 = D_800A3884 - temp_s2;
-    var_s1 = temp;
+    temp = temp;
     if (var_s0 < 0x10U) {
         do {
             if ((D_800A3864 != 0) || ((old_count = D_800A3860), (D_800A3860 = (s32)((u32)old_count - 1U), old_count > 0))) {
                 temp_v1 = *D_800A3850;
                 D_800A3850 += 1;
-                var_s1 |= temp_v1 << var_s0;
+                temp |= temp_v1 << var_s0;
             } else {
-                var_s1 |= (func_80054644() & 0xFF) << var_s0;
+                temp |= (func_80054644() & 0xFF) << var_s0;
             }
             var_s0 += 8;
         } while (var_s0 < 0x10U);
     }
-    temp_s2_2 = var_s1 & 0xFFFF;
+    temp_s2_2 = temp & 0xFFFF;
     var_s0_2 = var_s0 - 0x10;
-    var_s0 = var_s1 >> 0x10;
+    __repair_var_s0_1 = temp >> 0x10;
     if (var_s0_2 < 0x10U) {
         do {
             if ((D_800A3864 != 0) || ((old_count = D_800A3860), (D_800A3860 = (s32)((u32)old_count - 1U), old_count > 0))) {
                 temp_v1_2 = *D_800A3850;
                 D_800A3850 += 1;
-                var_s0 |= temp_v1_2 << var_s0_2;
+                __repair_var_s0_1 |= temp_v1_2 << var_s0_2;
             } else {
-                var_s0 |= (func_80054644() & 0xFF) << var_s0_2;
+                __repair_var_s0_1 |= (func_80054644() & 0xFF) << var_s0_2;
             }
             var_s0_2 += 8;
         } while (var_s0_2 < 0x10U);
     }
-    if (temp_s2_2 == (~var_s0 & 0xFFFF)) {
-        var_s1_3 = var_s0 >> 0x10;
+    if (temp_s2_2 == (~__repair_var_s0_1 & 0xFFFF)) {
+        var_s1_3 = __repair_var_s0_1 >> 0x10;
         temp_s2_2 = temp_s2_2 - 1;
         var_s0_3 = var_s0_2 - 0x10;
         if (temp_s2_2 != -1) {
-            loop_goto_1:
+            do {
             {
                 while (var_s0_3 < 8U) {
                     if ((D_800A3864 != 0) || ((old_count = D_800A3860), (D_800A3860 = (s32)((u32)old_count - 1U), old_count > 0))) {
@@ -94,18 +94,15 @@ s32 func_800538D0(void) {
                 var_s3 += 1;
                 *temp_v0 = (s8) var_s1_3;
                 if (var_s3 == 0x8000) {
-                    func_80057FA0(D_800A3854, D_800A3868, 0x8000);
+                    do { func_80057FA0(D_800A3854, D_800A3868, 0x8000); } while (0);
                     D_800A3854 += var_s3;
-                    var_s3 = 0;
+                    /*__repair_loop_weight*/do { var_s3 = 0; } while (0);
                 }
                 var_s1_3 = var_s1_3 >> 8;
-                temp_s2_2 -= 1;
-                var_s0_3 -= 8;
+                do { temp_s2_2 -= 1; } while (0);
+                do { var_s0_3 -= 8; } while (0);
             }
-            if (temp_s2_2 != -1)
-            {
-                goto loop_goto_1;
-            }
+            } while (temp_s2_2 != -1);
         }
         D_800A386C = var_s3;
         D_800A3880 = var_s1_3;

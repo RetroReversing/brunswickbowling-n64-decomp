@@ -26,7 +26,6 @@ void func_8002C64C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     
     s32 temp_a1;
     s32 var_s0;
-    s32 var_s0_2;
     s32 var_s2;
     
     s32 var_v1;
@@ -106,18 +105,18 @@ block_19:
         var_s3 -= 0xA;
     }
     func_800580A0(&sp30, 0, 2);
-    var_s0_2 = 0;
-    if (var_s2 > 0) {
-        var_a1 = sp20;
-        do {
-            temp = *(s32 *)var_a1;
-            temp_v0_2 = (sp18)[var_s0_2];
-            var_s0_2 += 1;
+    var_v1 = 0;
+    do { do { do { if (var_s2 > 0) {
+        char *var_a1_a1;
+        var_a1_a1 = sp20;
+        do { do {
+            do { temp = *(s32 *)var_a1_a1;
+            temp_v0_2 = (sp18)[var_v1];
             sp30 = temp_v0_2;
             temp_a1 = temp;
-            var_a1 += 4;
-            func_80039738(D_8008CF28, temp_a1, 1, var_s3, (s32) arg2, &sp30);
-            var_s3 += var_s0;
-        } while ((temp = var_s0_2) < var_s2);
-    }
+            var_a1_a1 += 4;
+            func_80039738(D_8008CF28, temp_a1, 1, var_s3, (s32) arg2, &sp30); } while (0); /*__repair_update_run*/do { do { do { var_s3 += var_s0;
+            var_v1 += 1; } while (0); } while (0); } while (0);
+        } while ((temp = var_v1) < var_s2); } while (0);
+    } } while (0); } while (0); } while (0);
 }

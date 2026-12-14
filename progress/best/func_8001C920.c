@@ -28,11 +28,10 @@ extern s32 D_8008B3CC;
 
 typedef struct { unsigned char pad[64]; int value; } __repair_field_40;
 void func_8001C920(s32 arg0) {
+    s32 *__base_D_80081AD0;
     s32 var_a1;
     void *temp_a0;
-    s32 *__base_D_80081AD0;
 
-    __base_D_80081AD0 = &D_80081AD0;
 
     var_a1 = 0x10;
     if ((u8) D_8007F631 < 7U) {
@@ -41,7 +40,8 @@ void func_8001C920(s32 arg0) {
     (*(s32 *)((s8 *)D_80083160 + 0x1C)) = var_a1;
     func_800235F0(arg0);
     var_a1 = 0;
-    if (((*(s8 *)((s8 *)((__base_D_80081AD0)[D_8007E4E0]) + 0x2F)) != 0) || (D_8008B3CC != 0)) {
+    __base_D_80081AD0 = &D_80081AD0;
+    if (((*(s8 *)((s8 *)(((__base_D_80081AD0))[D_8007E4E0]) + 0x2F)) != 0) || (D_8008B3CC != 0)) {
         var_a1 = 1;
     }
     if (var_a1 != 0) {

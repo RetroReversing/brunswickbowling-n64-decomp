@@ -24,9 +24,9 @@ void func_800192F4(void *arg0) {
     s32 *__base_D_8008AAA0;
 
     __base_D_8008AAA0 = &D_8008AAA0;
-  __base_D_80083950 = &D_80083950;
-  do { do {  } while (0); } while (0);
   D_80092788 = 1;
+  { do {  } while (0); }
+  __base_D_80083950 = &D_80083950;
   { s32 *__fence___base_D_8008AAA0; do { do { __fence___base_D_8008AAA0 = __base_D_8008AAA0; } while (0); } while (0); M2C_FIELD(__fence___base_D_8008AAA0, s16 *, 0x24) = 0xF0; }
   do { { s32 *__fence___base_D_8008AAA0; do { do { __fence___base_D_8008AAA0 = __base_D_8008AAA0; } while (0); } while (0); M2C_FIELD(__fence___base_D_8008AAA0, s32 *, 0x14) = 0; }
   var_v0 = M2C_FIELD(arg0, s32 **, 8); } while (0);
@@ -47,7 +47,8 @@ void func_800192F4(void *arg0) {
   }
   if (var_a0 != 0)
   {
-    M2C_FIELD(M2C_FIELD((&D_80083950), void **, 0), void ***, 4) = (void **) M2C_FIELD(__base_D_80083950, void ***, 4);
+    __base_D_80083950 = &D_80083950;
+    M2C_FIELD(M2C_FIELD((&D_80083950), void **, 0), void ***, 4) = (void **) M2C_FIELD((&D_80083950), void ***, 4);
     *M2C_FIELD(__base_D_80083950, void ***, 4) = M2C_FIELD(__base_D_80083950, void **, 0);
   }
 }

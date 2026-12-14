@@ -6,11 +6,11 @@ s32 func_8006D970();
 extern char D_8007A750[];
 extern char D_80095D90[];
 extern char D_8009CBC0[];
-extern s32 D_8009CBCC;
+extern const s32 D_8009CBCC;
 extern s32 D_8009CBE0;
 extern s32 D_8009CC44;
 extern char D_8009CC58[];
-extern s32 D_8009CC60;
+extern const s32 D_8009CC60;
 extern char D_8009CC70[];
 extern char D_8009DB88[];
 extern char D_800A1FD0[];
@@ -19,7 +19,8 @@ extern s32 func_80001068;
 void func_8004DE88(void) {
     char *s0;
     char *v1;
-    char *a1;
+    char *a1_1;
+    char *a1_2;
     char *tab;
     char *tbl;
     s32 a0;
@@ -29,12 +30,11 @@ void func_8004DE88(void) {
 
     tbl = D_8009CC58;
     a2 = D_8009CBE0 * 4;
-    a0 = D_8009CBE0 * 0x88;
-    a1 = D_8009CC70;
+    a1_1 = D_8009CC70;
     a3 = *(s32 *) (tbl + a2);
     tab = D_80095D90;
     v1 = (char *) &func_80001068 + 0x8;
-    s0 = a0 + a1;
+    s0 = (D_8009CBE0 * 0x88) + a1_1;
     F(s0, 0x10) = 1;
     F(s0, 0x1C) = (s32) ((char *) &func_80001068 + 0xD8) - (s32) v1;
     F(s0, 0x20) = (s32) ((char *) &func_80001068 + 0xD8);
@@ -47,8 +47,8 @@ void func_8004DE88(void) {
     F(s0, 0x44) = ((D_8009CC60 - a3) >> 3) << 3;
     F(s0, 0x38) = F(tab, 0x28);
     F(s0, 0x3C) = F(tab, 0x2C);
-    a1 = a1 + 0x68;
-    a0 = a0 + (s32) a1;
+    a1_2 = a1_1 + 0x68;
+    a0 = a0 + (s32) a1_2;
     F(s0, 0x30) = F(tab, 0x20);
     F(s0, 0x48) = D_8009CBCC;
     F(s0, 0x34) = 0x400;
@@ -57,8 +57,12 @@ void func_8004DE88(void) {
     F(s0, 0x50) = (s32) D_800A1FD0;
     F(s0, 0x0) = 0;
     F(s0, 0x54) = a0;
-    F(s0, 0xC) = *(s32 *) (D_8009CBC0 + a2);
-    func_80065110(a0, a1, D_8009CBC0 + a2, F(tab, 0x20));
+    {
+      __typeof__((D_8009CBC0 + a2) + 0) callArg = D_8009CBC0 + a2;
+      __typeof__((F(tab, 0x20)) + 0) callArg1 = F(tab, 0x20);
+      F(s0, 0xC) = *(s32 *) (D_8009CBC0 + a2);
+      func_80065110(a0,  a1_2);
+    }
     func_800680F0(func_8006B8F0(D_8009DB88), s0, 1);
     if (D_8009CC44 != 0) {
         t = D_8009CC44 - 1;

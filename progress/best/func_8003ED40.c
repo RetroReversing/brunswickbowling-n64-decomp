@@ -67,12 +67,13 @@ extern M2C_UNK D_8009030C;
 extern M2C_UNK D_800903D8;
 
 void func_8003ED40(void *arg0) {
-    s32 sp18;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp24;
-    s32 sp28;
-    s32 sp2C;
+    struct {
+        s32 f18;
+        s32 f20;
+        s32 f24;
+        s32 f28;
+        s32 f2C;
+    } __repair_frame;
     f32 temp_fs0;
     f32 temp_fs1;
     f32 temp_fs2;
@@ -85,25 +86,28 @@ void func_8003ED40(void *arg0) {
         M2C_FIELD(arg0, s32 **, 8) = temp_v0;
         M2C_FIELD(arg0, s32 *, 0x74) = (s32) *temp_v0;
         M2C_FIELD(arg0, s32 *, 0x7C) = (s32) M2C_FIELD(M2C_FIELD(arg0, s32 **, 8), s32 *, 0xC);
-        sp18 = M2C_FIELD(&D_80078FF0, s32 *, 0);
-        sp1C = M2C_FIELD(&D_80078FF0, s32 *, 4);
-        sp20 = M2C_FIELD(&D_80078FF0, s32 *, 8);
-        sp24 = M2C_FIELD(&D_80078FF0, s32 *, 0xC);
-        sp28 = M2C_FIELD(&D_80078FF0, s32 *, 0x10);
-        sp2C = M2C_FIELD(&D_80078FF0, s32 *, 0x14);
+        __repair_frame.f18 = M2C_FIELD(&D_80078FF0, s32 *, 0);
+        __repair_frame.f18 = M2C_FIELD(&D_80078FF0, s32 *, 4);
+        {
+          __typeof__((M2C_FIELD(&D_80078FF0, s32 *, 0xC)) + 0) callArg = M2C_FIELD(&D_80078FF0, s32 *, 0xC);
+          __repair_frame.f20 = M2C_FIELD(&D_80078FF0, s32 *, 8);
+          __repair_frame.f24 = callArg;
+        }
+        do { __repair_frame.f28 = M2C_FIELD(&D_80078FF0, s32 *, 0x10);
+        __repair_frame.f2C = M2C_FIELD(&D_80078FF0, s32 *, 0x14); } while (0);
         func_80047128(&D_8008F4B4, &D_80079008, 1, 0, 1);
         func_80047128(&D_8008FCAC, &D_80079010, 1, 0, 1);
         func_80047128(&D_8008F718, &D_80079018, 1, 0, 1);
         func_80047128(&D_8008FE44, &D_80079020, 1, 0, 1);
         func_80047128(&D_80090174, &D_80079028, 1, 0, 1);
-        func_80047588(&D_80090174, &sp18);
-        temp_fs3 = D_800790B0;
+        func_80047588(&D_80090174, &__repair_frame);
+        temp_fs3 = 0.30679616f;
         func_80047128(&D_8008FFDC, &D_80079030, 1, 0, 1);
         func_8004740C(&D_8008FFDC, temp_fs3);
         func_80047128(&D_800900A8, &D_80079038, 1, 0, 1);
         func_80047128(&D_8008FD78, &D_80079040, 1, 0, 1);
         func_8004740C(&D_8008FD78, temp_fs3);
-        temp_fs0 = D_800790B4;
+        temp_fs0 = 0.6135923f;
         func_80047128(&D_8008FF10, &D_80079048, 1, 0, 1);
         func_8004740C(&D_8008FF10, temp_fs0);
         loop_goto_1:
@@ -127,9 +131,9 @@ void func_8003ED40(void *arg0) {
             goto loop_goto_1;
         }
         func_80047128(&D_8008FBE0, &D_8007909C, 1, 0, 0);
-        temp_fs2 = D_800790B8;
-        temp_fs1 = D_800790BC;
+        temp_fs2 = 150.0f;
         func_80047948(&D_8008FBE0, 0.0f, 0.0f, temp_fs2);
+        temp_fs1 = 3.1415927f;
         loop_goto_2:
         {
  func_800474A4(&D_8008FBE0, temp_fs1);
@@ -142,7 +146,7 @@ void func_8003ED40(void *arg0) {
         func_80047948(&D_800903D8, 19.0f, -20.0f, 108.0f);
         func_800474A4(&D_800903D8, temp_fs1);
         func_80047128(&D_8009030C, &D_800790A8, 1, 0, 1);
-        func_80047948(&D_8009030C, 0.0f, 0.0f, temp_fs2);
+        do { func_80047948(&D_8009030C, 0.0f, 0.0f, temp_fs2); } while (0);
         func_8004740C(&D_8009030C, temp_fs3);
     }
 }

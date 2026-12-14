@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8004CF14();
-s32 func_8004E194();
+s32 func_8004E194(s32, f32);
 s32 func_800661D0();
 s32 func_8007175C();
 extern s32 D_8009CC48;
@@ -35,12 +35,11 @@ void func_8004E304(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s16 *, 0x70) = 0x6000;
     temp_a3 = ((UnalignedWord *) arg1)->word;
     *(ByteRecord8 *) ((s8 *) arg0 + 0x74) = *(ByteRecord8 *) arg1;
-    var_a2 = 0;
     M2C_FIELD(arg0, s16 *, 0x94) = (s16) ((s32) (M2C_FIELD(arg1, u16 *, 4) << 0x10) >> 0x11);
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
     M2C_FIELD(arg0, s32 *, 0x9C) = 0x10001;
-    M2C_FIELD(arg0, s16 *, 0x96) = (s16) ((s32) (M2C_FIELD(arg1, u16 *, 6) << 0x10) >> 0x11);
     temp_v0 = M2C_FIELD(arg1, u16 *, 4) * 2;
+    M2C_FIELD(arg0, s16 *, 0x96) = (s16) ((s32) (M2C_FIELD(arg1, u16 *, 6) << 0x10) >> 0x11);
     M2C_FIELD(arg0, s16 *, 0x88) = temp_v0;
     M2C_FIELD(arg0, s16 *, 0x80) = temp_v0;
     M2C_FIELD(arg0, s16 *, 0x8C) = 0x1FF;
@@ -48,18 +47,21 @@ void func_8004E304(void *arg0, void *arg1, s32 arg2) {
     temp_v0_2 = M2C_FIELD(arg1, u16 *, 6) * 2;
     M2C_FIELD(arg0, s16 *, 0x8A) = temp_v0_2;
     M2C_FIELD(arg0, s16 *, 0x82) = temp_v0_2;
-loop_1:
-    var_a2 += 1;
-    if (!(D_8009CD90 & var_a1)) {
-        M2C_FIELD(arg0, s16 *, 0x72) = var_a1;
-        D_8009CD90 |= var_a1;
-    } else {
-        var_a1 *= 2;
-        if (var_a2 < 0x10U) {
-            goto loop_1;
+    var_a2 = 0;
+    for (;;) {
+        var_a2 += 1;
+        if (!(D_8009CD90 & var_a1)) {
+            M2C_FIELD(arg0, s16 *, 0x72) = var_a1;
+            D_8009CD90 |= var_a1;
+        } else {
+            var_a1 *= 2;
+            if (var_a2 < 0x10U) {
+                continue;
+            }
         }
+        break;
     }
-    func_800661D0(arg0 + ((D_8009CC48 << 6) + 0x120), var_a1, var_a2, temp_a3);
-    func_8004E194(arg0, 0x41C80000);
+    func_800661D0(arg0 + ((D_8009CC48 << 6) + 0x120), var_a1);
+    func_8004E194(arg0, 25.0f);
     func_8007175C(D_8009CDD8, arg0);
 }

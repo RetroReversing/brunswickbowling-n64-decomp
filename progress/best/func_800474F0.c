@@ -29,8 +29,8 @@ void func_800474F0(void *arg0) {
         var_v1 += 0x10;
     } while (var_v0 != (D_80079B10 + 0x40));
     if ((M2C_FIELD(arg0, s32 *, 0x48) != 0) || (M2C_FIELD(arg0, s32 *, 0x44) > 0)) {
-        M2C_FIELD(arg0, f32 *, 0x60) = (f32) D_80079AC8;
-        M2C_FIELD(arg0, f32 *, 0x74) = (f32) D_80079AC8;
+        M2C_FIELD(arg0, f32 *, 0x60) = (f32) (-1.0f);
+        M2C_FIELD(arg0, f32 *, 0x74) = (f32) (-1.0f);
     }
     M2C_FIELD(arg0, f32 *, 0x7C) = (f32) M2C_FIELD(arg0, f32 *, 0x7C);
     lit_0p0 = 0.0f;

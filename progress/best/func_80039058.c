@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 
 extern int D_80089864;
 extern unsigned char D_80089860;
+void func_80011CA4();
+void func_800375C0();
 void func_80038FD0();
-s32 func_80011CA4();
-s32 func_800375C0();
 s32 func_8003FE98();
 extern char D_8007DA48[];
 extern s32 D_8007E4E0;
@@ -32,29 +32,33 @@ extern char D_80089830[];
 extern char D_8008C864[];
 extern char D_8008E9B0[];
 
+struct __rows_D_8008E9B0_4 { char pad[0xc]; struct { s32 m0; } e[1]; };
+struct __rows_D_80081AD0_4 { struct { s32 m0; } e[1]; };
 s32 func_80039058(void *arg0, u8 arg1, s32 arg2) {
-    s32 temp_v0;
     s32 var_a0;
     s32 var_v1;
-    void *temp_a1;
+    u8 *temp_a1;
+    unsigned char *__base_D_80089860;
+
+    __base_D_80089860 = &D_80089860;
 
     if (arg2 == 0x20A) {
         var_v1 = 0;
         if (D_80089864 != 0) {
-            var_v1 = M2C_FIELD(((D_80089860 * 4) + D_8008E9B0), s32 *, 0xC) == 0;
+            
+            var_v1 = (((struct __rows_D_8008E9B0_4 *)D_8008E9B0)->e[(*__base_D_80089860)].m0) == 0;
         }
         if (var_v1 != 0) {
-            D_80089860 = arg1;
+            (*__base_D_80089860) = arg1;
         }
         var_a0 = 0;
         if (D_800827B8 == D_80082E90) {
-            var_a0 = M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x18) == 1;
+            var_a0 = M2C_FIELD((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), u8 *, 0x18) == 1;
         }
-        if ((var_a0 != 0) && (M2C_FIELD(((func_8003FE98(D_8008E9B0, M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x2C)) * 4) + D_8008E9B0), s32 *, 0xC) == 0)) {
-            temp_v0 = *(s32 *)((D_8007E4E0 * 4) + D_80081AD0);
-            temp_a1 = (((temp_v0 - (s32) &D_8007F618) / 92) * 0x1C4) + D_8007DA48;
+        if ((var_a0 != 0) && (M2C_FIELD(((func_8003FE98((s32) &D_8008E9B0, M2C_FIELD((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), u8 *, 0x2C)) * 4) + D_8008E9B0), s32 *, 0xC) == 0)) {
+            temp_a1 = ((((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0) - (s32) &D_8007F618) / 92U) * 0x1C4) + D_8007DA48;
             M2C_FIELD(temp_a1, u8 *, 0x1B8) = arg1;
-            func_80011CA4(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), temp_a1, 1, MULTU_HI((temp_v0 - (s32) &D_8007F618), 0xB21642C9));
+            func_80011CA4((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), temp_a1, 1);
         }
         func_800375C0(D_8008C864, 1);
         func_80038FD0(arg0);

@@ -80,6 +80,6 @@ void *__repair_phase_var_v0;
       sp10 = __repair_phase_var_v0;
     }
   }
-  do { do { do { func_800162E0(__base_D_80082780, sp10, 1); } while (0); } while (0); } while (0);
+  do { do { do { do { do { func_800162E0(__base_D_80082780, sp10, 1); } while (0); } while (0); } while (0); } while (0); } while (0);
 }
  }

@@ -31,10 +31,10 @@ f64 func_8005A340(f64 arg0) {
     s32 var_v0;
     s32 var_v1;
 
-    do { var_fv0_2 = (-0.5); } while (0);
+    do { var_fv0_2 = (-0.5);
     if (arg0 >= 0.0) {
         do { do { do { var_fv0_2 = D_8007A110; } while (0); } while (0); } while (0);
-    }
+    } } while (0);
     do { temp_fv1 = (s32) ((arg0 / D_8007A100) + var_fv0_2); } while (0);
     temp_fa0 = arg0 - ((f64) temp_fv1 * D_8007A118);
     var_v0 = 1;

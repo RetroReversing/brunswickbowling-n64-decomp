@@ -22,6 +22,7 @@ M2C_UNK func_800233FC(void *, M2C_UNK);             /* extern */
 extern u8 D_80081B20[];
 extern void *D_80082780;
 
+typedef struct { unsigned char pad_0[48]; int field_30; int field_34; int field_38; unsigned char pad_3C[8]; int field_44; unsigned short field_48; short field_4A; short field_4C; } __repair_record_arg0;
 void func_80023634(void *arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
     M2C_UNK *sp18;
     M2C_UNK *sp20;
@@ -31,37 +32,37 @@ void func_80023634(void *arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5)
     u8 *var_s0;
     s32 var_s1;
     void *temp_a1;
-    void *temp_v0;
     void *list_head;
 
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x4A) = arg3;
+    ((__repair_record_arg0*)arg0)->field_30 = arg1;
+    ((__repair_record_arg0*)arg0)->field_44 = arg2;
+    ((__repair_record_arg0*)arg0)->field_4A = arg3;
     temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x34) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg5;
-    if (M2C_FIELD(temp_a1, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_a1, s16 *, 0x70)) >= arg3) {
-        M2C_FIELD(arg0, u16 *, 0x48) = (u16) M2C_FIELD(arg0, s16 *, 0x4A);
+    ((__repair_record_arg0*)arg0)->field_34 = arg4;
+    ((__repair_record_arg0*)arg0)->field_38 = arg5;
+    if (arg3 <= M2C_FIELD(temp_a1, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_a1, s16 *, 0x70))) {
+        ((__repair_record_arg0*)arg0)->field_48 = (u16) ((__repair_record_arg0*)arg0)->field_4A;
     } else {
-        temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-        M2C_FIELD(arg0, u16 *, 0x48) = M2C_FIELD(temp_v0, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x70));
+        void *temp_a1_a1;
+        temp_a1_a1 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
+        ((__repair_record_arg0*)arg0)->field_48 = M2C_FIELD(temp_a1_a1, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_a1_a1, s16 *, 0x70));
     }
-    var_s1 = 0;
+    /*__repair_loop_weight*/do { var_s1 = 0; } while (0);
     list_head = (u8 *)arg0 + 8;
     var_s0 = D_80081B20;
 loop_4:
-    if (var_s1 < (s16) M2C_FIELD(arg0, u16 *, 0x48)) {
+    if (var_s1 < (s16) ((__repair_record_arg0*)arg0)->field_48) {
         sp18 = var_s0;
         sp30 = var_s0;
         sp28 = var_s0;
         sp38 = list_head;
         func_8001C210(var_s0, &sp38);
-        var_s0 += 0x4C;
-        var_s1 += 1;
+        do { var_s0 += 0x4C; } while (0);
+        do { var_s1 += 1; } while (0);
         sp20 = sp28;
         goto loop_4;
     }
     func_800233FC(arg0, -0x140);
     func_800162E0(&D_80082780, NULL, 0);
-    func_800162E0(&D_80082780, D_80081B20 + (M2C_FIELD(arg0, s16 *, 0x4C) * 0x4C), 0);
+    func_800162E0(&D_80082780, D_80081B20 + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
 }

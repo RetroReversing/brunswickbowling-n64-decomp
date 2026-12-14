@@ -28,14 +28,14 @@ extern OSMesgQueue D_800A4B50;
 void func_80055CB0(void) {
     void *sp10;
     u32 temp_v0;
-    s32 *state = &D_800971C0;
 loop_1:
     for (;;) {
+        s32 *state = &D_800971C0;
         osRecvMesg(&D_800A4B50, &sp10, 1);
         if ((*(s32 *)((s8 *)sp10 + 4)) != 0) {
             if ((*(s32 *)((s8 *)sp10 + 8)) == 1) {
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {
-                    *state = 0;
+                    do {*state = 0;}while(0);
                 }
                 copyToRamDma(0xB1FF0000, (*(s32 *)((s8 *)sp10 + 0)), (*(s32 *)((s8 *)sp10 + 4)));
                 if ((*(s32 *)((s8 *)sp10 + 0xC)) & 0x80000000) {

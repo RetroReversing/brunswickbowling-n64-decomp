@@ -12,8 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern short D_80083978;
-extern short D_8008397A;
+extern short D_80083978[2];
 extern int D_8008397C;
 extern int D_8008AAB4;
 extern signed char D_800827C2;
@@ -28,7 +27,7 @@ s32 func_80036980();
 s32 func_80047A68();
 s32 func_80047B44();
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern s32 D_80081AD0[];
 extern char D_800827A4[];
 extern s8 D_80082D58;
 extern s32 D_80082D60;
@@ -42,12 +41,13 @@ extern u32 D_8008E9E0;
 extern char D_800926E8[];
 
 typedef struct { unsigned char pad[28]; int value; } __repair_field_1C;
+typedef struct { unsigned char head[0x1E]; signed char field; } __repair_view1E_s8;
 s32 func_800193F4(void *arg0) {
+    char *__base_D_8008AAA0;
     s32 temp_a0_2;
     s16 temp_a1_2;
     s16 temp_v0_3;
     s16 temp_v1;
-    s16 var_v0;
     s32 temp_v0;
     s32 var_s2;
     u16 temp_v0_2;
@@ -55,16 +55,16 @@ s32 func_800193F4(void *arg0) {
     void *temp_a0;
     void *temp_v1_2;
     s32 temp;
-    char *__base_D_80081AD0;
+    int temp2;
 
-    __base_D_80081AD0 = D_80081AD0;
 
     if (((__repair_field_1C *)arg0)->value != 0) {
         ((__repair_field_1C *)arg0)->value = 0;
-        if ((M2C_FIELD(*(s32 *)((D_8007E4E0 + (D_8007E4E0 * 3)) + __base_D_80081AD0), u8 *, 0x18) ^ 1) != 0) {
+        temp2 = M2C_FIELD(D_80081AD0[D_8007E4E0], u8 *, 0x18) ^ 1;
+        if (temp2 != 0) {
             func_8001A318(D_80082ED0);
         }
-    } else if ((M2C_FIELD(*(s32 *)((D_8007E4E0 + (D_8007E4E0 * 3)) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
+    } else if ((M2C_FIELD((*(s32 *)((D_8007E4E0 * 4) + (u8 *)D_80081AD0)), u8 *, 0x18) ^ 1) == 0) {
         temp = D_80082EC0 - 1;
         temp_v0 = temp;
         if (D_80082EC0 != 0) {
@@ -75,29 +75,29 @@ s32 func_800193F4(void *arg0) {
             }
         }
     }
-    if ((M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
-        if (D_80083978 != D_8008397A) {
+    if ((M2C_FIELD(D_80081AD0[D_8007E4E0], u8 *, 0x18) ^ 1) == 0) {
+        if (D_80083978[0] != D_80083978[1]) {
             D_80082D60 = 0;
             D_80082D58 = 1;
             if (D_80082EB8 != 0) {
                 func_80047A68(D_800926E8);
                 D_80082EB8 = 0;
             } else {
-                var_s2 = func_80047B44(D_800926E8);
+                temp_v0 = func_80047B44(D_800926E8);
             }
         } else {
             D_80082EB8 = 1;
-            var_s2 = 0;
+            temp_v0 = 0;
         }
         if ((*(int *)((char *)D_80083950 + 0x2c)) == 0) {
             if (M2C_FIELD(arg0, s16 *, 0x20) >= 2) {
-                if (var_s2 == 0) {
+                if (temp_v0 == 0) {
                 goto block_39;
             }
                 else {
                     goto block_38;
                 }}
-            temp_v0_2 = M2C_FIELD(arg0, u16 *, 0x22) + 4;
+            do { temp_v0_2 = M2C_FIELD(arg0, u16 *, 0x22) + 4; } while (0);
             M2C_FIELD(arg0, u16 *, 0x22) = temp_v0_2;
             if ((s16) temp_v0_2 >= 0xA0) {
                 M2C_FIELD(arg0, u16 *, 0x22) = 0x9FU;
@@ -145,15 +145,16 @@ block_39:
         /* Duplicate return node #40. Try simplifying control flow for better match */
         return 1;
     }
-    if ((*(int *)((char *)D_8008AAA0 + 0x14)) == 0) {
+    __base_D_8008AAA0 = D_8008AAA0;
+    if ((*(int *)((char *)__base_D_8008AAA0 + 0x14)) == 0) {
         if (D_80082EB8 != 0) {
             D_80082EB8 = 0;
             func_80047A68(D_800926E8);
         }
         if (func_80047B44(D_800926E8) != 0) {
-            func_8002D814(D_8008AAA0);
+            func_8002D814(__base_D_8008AAA0);
 block_38:
-            D_800827C2 = 0;
+            (((__repair_view1E_s8 *)&D_800827A4)->field) = 0;
             func_80016550(D_800827A4, D_80082F00);
             return 2;
         }

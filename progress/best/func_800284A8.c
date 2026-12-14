@@ -38,19 +38,28 @@ extern M2C_UNK D_8007639C;
 extern M2C_UNK D_800763A4;
 extern M2C_UNK D_800763B0;
 extern M2C_UNK D_800763CC;
-extern M2C_UNK D_8008B3A4;
 extern M2C_UNK D_8008CF28;
 extern s32 D_8008D8E8;
-extern M2C_UNK D_8008ED80;
 extern s32 D_8008ED84;
 
-void func_800284A8(s32 arg0) {
-int *__repair_home0 = &arg0;
+typedef struct {
+    char pad0[0x4];
+    s32 m4;
+} Rec_func_800284A8_D_8008ED80;
+extern Rec_func_800284A8_D_8008ED80 D_8008ED80;
+typedef struct {
+    char pad0[0x44];
+    s32 m44;
+} Rec_func_800284A8_D_8008B3A4;
+extern Rec_func_800284A8_D_8008B3A4 D_8008B3A4;
 
-    u8 sp[256];
-    M2C_UNK sp30;
-    M2C_UNK sp40;
-    s8 sp50;
+void func_800284A8(s32 arg0) {
+    M2C_UNK *hoist_D_8008CF28;
+
+    
+    u8 sp30[0x10];
+    u8 sp40[0x10];
+    s8 sp50[80];
     M2C_UNK spA0;
     s32 spF0;
     s16 spF4;
@@ -63,10 +72,10 @@ int *__repair_home0 = &arg0;
     s16 sp106;
     s32 sp108;
     s32 sp10C;
+    M2C_UNK *var_a3;
     s32 sp110;
     s32 sp114;
     s32 sp118;
-    M2C_UNK *var_a3;
     M2C_UNK var_s0;
     s32 temp_s1;
     s32 var_s3;
@@ -77,10 +86,10 @@ int *__repair_home0 = &arg0;
 
     spF0 = 0xE;
     sp114 = D_8008D8E8;
-    sp118 = M2C_FIELD(&D_8008ED80, s32 *, 4);
-    func_80030940(&D_8008B3A4, &spF0, &sp30);
+    sp118 = D_8008ED80.m4;
+    func_80030940(&D_8008B3A4, &spF0, sp30);
     func_80045200(&D_8008ED80, 1);
-    M2C_FIELD(&D_8008ED80, s32 *, 4) = 2;
+    D_8008ED80.m4 = 2;
     func_80045050(&D_8008ED80, 0, 0x42, 0, 0x280, 1, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, 0, 0x4D, 0, 0x280, 1, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, 0, 0xCC, 0, 0x280, 1, 8, 8, 8, 0, 0);
@@ -89,7 +98,7 @@ int *__repair_home0 = &arg0;
     func_80045050(&D_8008ED80, 0, 0x4C, 0, 0x280, 1, 0x2E, 0x35, 0x3B, 0, 0);
     D_8008D8E8 = 1;
     func_80039738(&D_8008CF28, 0, 0, 0x66, 0x43, &D_8007636C);
-    if ((*__repair_home0) != 0) {
+    if ((*(&arg0)) != 0) {
         func_80039738(&D_8008CF28, 0, 1, 0x134, 0x43, &D_80076374);
         func_80039738(&D_8008CF28, 0, 1, 0x19E, 0x43, &D_8007637C);
         func_80039738(&D_8008CF28, 0, 1, 0x208, 0x43, &D_80076384);
@@ -99,9 +108,11 @@ int *__repair_home0 = &arg0;
         func_80039738(&D_8008CF28, 0, 1, 0x208, 0x43, &D_8007639C);
     }
     var_s3 = 0;
-    var_s6 = 0x4E0000;
     var_s5 = 0x4E;
-loop_4:
+    hoist_D_8008CF28 = &D_8008CF28;
+    var_s6 = 0x4E0000;
+for (;;)
+{
     if (var_s3 < 0xE) {
         if (var_s3 & 1) {
             func_80045050(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xA8, 0x70, 0, 1, 0);
@@ -109,49 +120,53 @@ loop_4:
             func_80045050(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xFF, 0x70, 0xE8, 1, 0);
         }
         if (var_s3 < spF0) {
+      u8 sp[256];
             func_80030B14(&D_8008B3A4, M2C_FIELD((sp + var_s3), u8 *, 0x30), &spF4, &spF8, &spFC, &spFE, &sp100, &sp102, &sp104, &sp106, &sp108, &sp10C);
             var_s0 = 4;
             if (sp10C != 0) {
                 var_s0 = 6;
             }
-            sprintfToBuffer(&sp40, &D_80076030, spF4 + 1);
+            sprintfToBuffer(sp40, &D_80076030, spF4 + 1);
             temp_s1 = var_s6 >> 0x10;
-            func_80039738(&D_8008CF28, var_s0, 1, 0x50, temp_s1, &sp40);
-            func_80039738(&D_8008CF28, var_s0, 0, 0x66, temp_s1, spF8);
-            if ((*__repair_home0) != 0) {
-                sprintfToBuffer(&sp40, &D_80076030, sp106);
-                func_80039738(&D_8008CF28, var_s0, 1, 0x134, temp_s1, &sp40);
-                sprintfToBuffer(&sp40, &D_80076030, sp106 + spFE);
-                func_80039738(&D_8008CF28, var_s0, 1, 0x19E, temp_s1, &sp40);
-                func_80024EE0(sp108, &sp40);
+            func_80039738(hoist_D_8008CF28, var_s0, 1, 0x50, temp_s1, sp40);
+            func_80039738(hoist_D_8008CF28, var_s0, 0, 0x66, temp_s1, spF8);
+            if ((*(&arg0)) != 0) {
+                sprintfToBuffer(sp40, &D_80076030, sp106);
+                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
+                sprintfToBuffer(sp40, &D_80076030, sp106 + spFE);
+                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
+                func_80024EE0(sp108, sp40);
+                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
             } else {
-                sprintfToBuffer(&sp40, &D_80076030, spFE);
-                func_80039738(&D_8008CF28, var_s0, 1, 0x134, temp_s1, &sp40);
-                func_80024FDC(&sp40, spFE, spFC);
-                func_80039738(&D_8008CF28, var_s0, 1, 0x19E, temp_s1, &sp40);
-                sprintfToBuffer(&sp40, &D_800763A4, sp100, sp102, (s32) sp104);
+                sprintfToBuffer(sp40, &D_80076030, spFE);
+                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
+                func_80024FDC(sp40, spFE, spFC);
+                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
+                sprintfToBuffer(sp40, &D_800763A4, sp100, sp102, (s32) sp104);
+                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
             }
-            func_80039738(&D_8008CF28, var_s0, 1, 0x208, temp_s1, &sp40);
         }
         var_s6 += 0x90000;
         var_s5 += 9;
         var_s3 += 1;
-        goto loop_4;
+        continue;
     }
+break;
+}
     func_80045050(&D_8008ED80, 0x5E, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80030EBC(&D_8008B3A4);
     var_v1 = 0;
-    if (M2C_FIELD(&D_8008B3A4, s32 *, 0x44) == 9) {
+    if (D_8008B3A4.m44 == 9) {
         var_v1 = func_800315E0(&D_8008B3A4) != 0;
     }
     if (var_v1 != 0) {
-        sp50 = 0;
+        sp50[0] = 0;
     }
     var_v1_2 = 0;
-    if (M2C_FIELD(&D_8008B3A4, s32 *, 0x44) == 9) {
+    if (D_8008B3A4.m44 == 9) {
         var_v1_2 = func_800315E0(&D_8008B3A4) != 0;
     }
     if (var_v1_2 != 0) {
@@ -159,7 +174,7 @@ loop_4:
     } else {
         var_a3 = &D_800763CC;
     }
-    func_8002529C(1, sp110, (s32) &sp50, (s32) var_a3);
+    func_8002529C(1, sp110, (s32) sp50, (s32) var_a3);
     D_8008ED84 = sp118;
     D_8008D8E8 = sp114;
 }

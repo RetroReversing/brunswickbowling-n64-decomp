@@ -12,8 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern unsigned short D_8008BD20;
-extern unsigned short D_8008BD22;
+extern unsigned short D_8008BD20[2];
 s32 func_80037310();
 s32 func_8003732C();
 s32 func_80039738();
@@ -42,17 +41,17 @@ void func_800139FC(void *arg0) {
     }
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x40);
     if (temp_v1 != -1) {
-        { s32 *pg_; do { pg_ = &D_8008D8E8; } while (0);
+        { s32 *pg_; { pg_ = &D_8008D8E8; }
         temp_v0_2 = D_8008D8E8;
         *pg_ = temp_v1; }
         M2C_FIELD(arg0, s32 *, 0x44) = temp_v0_2;
-        func_8003732C(D_8008BD10, temp_v1, &D_8008D8E8);
+        func_8003732C(arg0, D_8008BD10);
         func_8003732C(D_8008BE90, M2C_FIELD(arg0, s32 *, 0x40));
         func_8003732C(D_8008BD50, M2C_FIELD(arg0, s32 *, 0x40));
     }
     if (temp_v0 != 0) {
-        D_8008BD20 = (u16) M2C_FIELD(arg0, u16 *, 0x18);
-        D_8008BD22 = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
+        D_8008BD20[0] = (u16) M2C_FIELD(arg0, u16 *, 0x18);
+        D_8008BD20[1] = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
         do { func_80037310(); } while (0);
         var_a0 = D_8008BE90;
         var_v0 = M2C_FIELD(arg0, u16 *, 0x18) + 0xA;

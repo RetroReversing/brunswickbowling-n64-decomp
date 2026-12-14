@@ -50,10 +50,7 @@ void func_80052AF4(void) {
     sp10[0] = 0;
     sp10[13] = 1;
     sp10[14] = 0x24;
-    sp10[15] = 0x800; } while (0);
-    
-    sp10[6] = (s32) (D_800A2110.value);
-    func_8005B0BC(sp10, D_800A2110.value);
+    sp10[15] = 0x800; sp10[6] = (s32) (D_800A2110.value); func_8005B0BC(sp10, D_800A2110.value); } while (0);
     do { func_8005B354(1, 0x3FFF); } while (0);
     func_8005B354(2, 0x3FFF);
     func_8005BD80(0);

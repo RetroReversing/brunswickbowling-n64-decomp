@@ -21,16 +21,17 @@ void func_800424D4(void *arg0) {
     s32 var_a0;
     void *var_v1;
 
+    { long long phantom_wide = var_a0; }
     var_a0 = 9;
     var_v1 = arg0 + 0x24;
-    M2C_FIELD(arg0, s32 *, 0x2E8) = -1;
+    do { M2C_FIELD(arg0, s32 *, 0x2E8) = -1;
     do {
         M2C_FIELD(var_v1, s32 *, 0x2EC) = 0;
         var_a0 -= 1;
         var_v1 -= 4;
     } while (var_a0 >= 0);
     M2C_FIELD(arg0, s32 *, 0x320) = 0;
-    func_80046730(5, 2, 0x5000, 0x10);
+    func_80046730(5, 2, 0x5000, 0x10); } while (0);
     func_8004EA00(&D_8009CE10, 0x10, 0x10, 0x10, 1);
     M2C_FIELD(&D_8009CE10, u16 *, 0x70) = (u16) (M2C_FIELD(&D_8009CE10, u16 *, 0x70) & 0xBFFF);
     M2C_FIELD(arg0, s32 *, 0x38) = 0;

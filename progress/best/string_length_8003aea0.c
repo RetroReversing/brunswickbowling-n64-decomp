@@ -18,9 +18,9 @@ s32 string_length_8003aea0(s8 *arg0) {
     }
 loop_3:
     temp_v1 = *(s32 *) var_a0;
-    if (!(temp_v1 & 0xFF000000)) {
+    do { if (!(temp_v1 & 0xFF000000)) {
         return var_a0 - temp_a1;
-    }
+    } } while (0);
     if (!(temp_v1 & 0x00FF0000)) {
         temp_a1 -= 1;
     } else if (!(temp_v1 & 0x0000FF00)) {

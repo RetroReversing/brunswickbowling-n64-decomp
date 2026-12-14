@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 s32 func_800205E0(s32, s32); /* matched callee */
 s32 func_800205F8(s32, s32); /* matched callee */
 void func_800235F0(void *); /* matched callee */
-s32 func_800407F0(s32, s32); /* caller reads the target's returned v0 */
+s32 func_800407F0(void *, s32, s32); /* caller reads the target's returned v0 */
 u8 func_8004FC3C(void); /* matched callee */
 s32 func_80035F18(M2C_UNK, M2C_UNK, s32);           /* extern */
-s32 func_80040780(M2C_UNK *, M2C_UNK);              /* extern */
+s32 func_80040780(void *, M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 extern M2C_UNK D_8003DC30;
 extern M2C_UNK D_8003DC38;
@@ -50,7 +50,8 @@ extern u8 D_8009C170[];
 extern M2C_UNK D_8009C1A0;
 extern s32 D_8009C200;
 
-s32 func_8003DCE4(void *arg0) {
+s32 func_8003DCE4(void *arg0_in) {
+  void * arg0;
     s32 temp_v0_4;
     M2C_UNK **var_v1;
     M2C_UNK *var_v0;
@@ -64,15 +65,16 @@ s32 func_8003DCE4(void *arg0) {
     void *temp_v1;
     void *temp_v1_2;
     void *temp_v1_3;
+  arg0 = arg0_in;
 
     temp_s4 = func_8004FC3C();
     D_8008E854 = -1;
     var_s1 = 0;
     if (temp_s4 & 1) {
-        temp_v0_4 = func_800407F0((s32) &D_8008EB34, var_s1);
+        temp_v0_4 = func_800407F0(arg0_in, (s32) &D_8008EB34, var_s1);
         D_80083BA4 = temp_v0_4;
         var_s0 = 0;
-        if ((temp_v0_4 != 0) || (func_80040780(&D_8008EB34, var_s1) == 0)) {
+        if ((temp_v0_4 != 0) || (func_80040780(arg0_in, &D_8008EB34, var_s1) == 0)) {
             var_s0 = 1;
         }
         if (var_s0 != 0) {
@@ -87,8 +89,7 @@ s32 func_8003DCE4(void *arg0) {
                 D_8008E854 = 0;
                 if (D_8008BB30 == temp_a0) {
                     sprintfToBuffer(&D_8009C1A0, &D_80078C84, D_8008E9E4);
-                    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
-                    temp_v0 -= 2;
+                    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50) - 2;
                     if ((u32) temp_v0 < 5) {
                         goto *D_80078CC0[temp_v0];
                     }
@@ -105,8 +106,7 @@ s32 func_8003DCE4(void *arg0) {
         } else {
             D_8008E854 = 0;
             sprintfToBuffer(&D_8009C1A0, &D_80078C84, D_8008E9E4);
-            temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x50);
-            temp_v0_2 -= 2;
+            temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x50) - 2;
             if ((u32) temp_v0_2 < 5) {
                 goto *D_80078CD8[temp_v0_2];
             }
@@ -141,12 +141,11 @@ block_22:
         M2C_FIELD(D_8009C170, s32 *, 0xC) = 0xC;
         M2C_FIELD(D_8009C170, M2C_UNK **, 0) = &D_8009C1A0;
     }
-    temp_v1_3 = (1 * 0x10) + D_8009C170;
+    temp_v0_4 = (1 * 0x10); temp_v1_3 = temp_v0_4 + D_8009C170;
     M2C_FIELD(temp_v1_3, M2C_UNK **, 8) = &D_8003DCDC;
     M2C_FIELD(temp_v1_3, s32 *, 0xC) = 0xC;
     M2C_FIELD(temp_v1_3, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x54);
-    temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x50);
-    temp_v0_3 -= 2;
+    temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x50) - 2;
     if ((u32) temp_v0_3 < 5) {
         goto *D_80078CF0[temp_v0_3];
     }

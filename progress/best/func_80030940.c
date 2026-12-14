@@ -22,8 +22,7 @@ s32 __repair_phase_var_a1;
 
     __base_D_8007F618 = D_8007F618;
   var_s1 = 0;
-  __repair_rows: { var_s0 = 0x64; }
-if (0) goto __repair_rows;
+  do { var_s0 = 0x64; } while (0);
   var_a0 = 0;
   if ((*((s32 *) (((char *) arg0) + 0x44))) == 9)
   {
@@ -68,20 +67,24 @@ if (0) goto __repair_rows;
 
   }
   var_a1 = var_s1;
-  temp_v1 = var_a1 + var_s0;
-  loop_11:
-  if (var_a1 < temp_v1)
-  {
-      { long long phantom_wide = arg2; }
-    temp_a0 = *(var_a1 + D_80081A08);
-    var_v0 = (sp10) - (-var_a2);
-    if (((*((s32 *) (((char *) ((temp_a0 * 0x5C) + __base_D_8007F618)) + 0x28))) != 0) || ((var_v0 = (sp10) + var_a2, (var_a1 < (var_s1 + (*arg1))) != 0)))
-    {
-      *var_v0 = temp_a0;
-      var_a2 += 1;
-    }
-    var_a1 += 1;
-    goto loop_11;
+  do {
+        temp_v1 = var_a1 + var_s0;
+    } while (0);
+  while (1) {
+      if (var_a1 < temp_v1) {
+            do { 
+          var_v0 = (sp10) - (-var_a2);
+          temp_a0 = *(var_a1 + D_80081A08);
+          if (((*((s32 *) (((char *) ((temp_a0 * 0x5C) + __base_D_8007F618)) + 0x28))) != 0) || ((var_v0 = (sp10) + var_a2, (var_a1 < (var_s1 + (*arg1))) != 0)))
+          {
+            *var_v0 = temp_a0;
+            var_a2 += 2;
+            var_a2--;
+          } } while (0);
+          var_a1 += 1;
+      } else {
+          break;
+      }
   }
 
   var_a1 = (*arg1) - 1;
@@ -89,18 +92,19 @@ if (0) goto __repair_rows;
   var_a1_2 = var_a2 + (sp10);
   temp_a0 = var_a1;
   __repair_phase_var_a1 = temp_a0;
-  loop_17:
-  if (var_a2 >= 0)
-  {
-    var_v1 = arg2 + __repair_phase_var_a1;
-    if ((temp_a0 == var_a2) || ((var_v1 = arg2 + temp_a0, (*((s32 *) (((char *) (((*((u8 *) var_a1_2)) * 0x5C) + __base_D_8007F618)) + 0x28))) != 0)))
-    {
-      temp_a0 -= 1;
-      *var_v1 = *((u8 *) var_a1_2);
-    }
-    var_a1_2 -= 1;
-    var_a2 -= 1;
-    goto loop_17;
+  while (1) {
+      if (var_a2 >= 0) {
+          var_v1 = arg2 + __repair_phase_var_a1;
+          if ((temp_a0 == var_a2) || ((var_v1 = arg2 + temp_a0, (*((s32 *) (((char *) (((*((u8 *) var_a1_2)) * 0x5C) + __base_D_8007F618)) + 0x28))) != 0)))
+          {
+            temp_a0 -= 1;
+            *var_v1 = *((u8 *) var_a1_2);
+          }
+          var_a1_2 -= 1;
+          var_a2 -= 1;
+      } else {
+          break;
+      }
   }
 
 }

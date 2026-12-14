@@ -12,7 +12,7 @@ extern char D_80079C84[];
 extern char D_80079C90[];
 extern char D_80079C98[];
 extern char D_80079CA4[];
-extern volatile s32 D_80096FB0;
+extern s32 D_80096FB0;
 extern s32 D_8009C898;
 extern u32 D_8009DA60;
 extern void *D_8009DA70;
@@ -28,7 +28,7 @@ void func_80050EA4(void)
   s32 temp_v0_2;
   s32 var_s3;
   u32 var_s1;
-  u32 var_s1_2;
+  
   u32 var_s1_3;
   u32 var_s4;
   void **temp_v0;
@@ -39,16 +39,16 @@ void func_80050EA4(void)
   void *temp_s3;
   void *temp_v1;
   void *var_a0;
-  void *var_a0_2;
   void *var_s0;
+    void **__base_D_8009DA70;
+
+    __base_D_8009DA70 = &D_8009DA70;
   var_s4 = 0;
   if (D_8009DB00 != 0)
   {
-    p8009DA70 = D_8009DA70;
     var_a0 = p8009DA70;
-    do {
-        var_s1 = 0;
-    } while (0);
+    p8009DA70 = (*__base_D_8009DA70);
+    var_s1 = 0 ;
     if (((u32) D_8009DA60) > 0U)
     {
       do
@@ -65,7 +65,7 @@ void func_80050EA4(void)
     temp_v0 = func_8004C9A8(D_8009C898, var_s4 * 4, 4);
     do
     {
-      var_s1_2 = 0;
+      var_s1 = 0;
     }
     while (0);
     temp_v0_arm = temp_v0; if (temp_v0 != NULL)
@@ -74,24 +74,24 @@ void func_80050EA4(void)
       __base_D_8009DA80 = D_8009DA80;
       sprintfToBuffer(__base_D_8009DA80, D_80079C60, D_80096FB0);
       do {
-          p8009DA70 = D_8009DA70;
-          var_a0_2 = p8009DA70;
+          var_a0 = p8009DA70;
+          p8009DA70 = (*__base_D_8009DA70);
       } while (0);
       temp_s6 = sendDriveRequest(__base_D_8009DA80, 0);
-      if (D_8009DA60 != 0)
+      if ((*(u32 *)((char *)D_8009DA80 - 0x20)) != 0)
       {
         var_v1 = (0 * 4) + temp_s3;
         do
         {
-          var_s1_2 += 1;
-          if ((*((s32 *) (((char *) var_a0_2) + 0x1C))) != 0)
+          var_s1 += 1;
+          if ((*((s32 *) (((char *) var_a0) + 0x1C))) != 0)
           {
-            *var_v1 = var_a0_2;
+            *var_v1 = var_a0;
             var_v1 += 1;
           }
-          var_a0_2 += 0x28;
+          var_a0 += 0x28;
         }
-        while (var_s1_2 < ((u32) (*(u32 *)((char *)D_8009DA80 - 0x20))));
+        while (var_s1 < ((u32) (*(u32 *)((char *)D_8009DA80 - 0x20))));
       }
       func_80059F80(temp_s3, var_s4, 4, &func_80050E68);
       var_s1_3 = 0;

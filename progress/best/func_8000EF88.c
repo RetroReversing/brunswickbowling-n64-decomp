@@ -30,14 +30,15 @@ extern s32 D_8007C400;
 extern f64 D_8007CCC0;
 extern f64 D_8007CCC8;
 extern s32 D_8007CCD0;
-extern s32 D_8007CCD4;
+typedef struct { s32 value; } __repair_global_s32;
+extern __repair_global_s32 D_8007CCD4;
 extern s32 D_8007CCDC;
 extern f64 D_8007CCE0;
 extern s16 D_80099132;
 extern s16 D_80099134;
 extern s32 D_80099138;
 extern s32 D_8009913C;
-extern u16 D_80099140;
+extern u16 D_80099140[];
 extern u16 D_80099142;
 
 typedef struct {
@@ -71,7 +72,7 @@ typedef struct {
 } Rec_func_8000EF88_D_8007C458;
 extern Rec_func_8000EF88_D_8007C458 D_8007C458;
 
-s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f64 arg8, f64 arg10, f64 arg12, s32 arg13, f64 arg14, s32 arg15, s32 arg16, u16 arg17, s32 arg18, s32 arg19, s32 arg20) {
+s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f64 arg8, f64 arg10, f64 arg12, f64 arg14, s32 arg15, s32 arg16, u16 arg17, s32 arg18, s32 arg19, s32 arg20) {
     u16 copy_arg17;
     f64 temp_fv0;
 
@@ -96,7 +97,7 @@ s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f6
     D_8007C458.m3C = 0;
     D_8007C458.m50 = 0;
     D_8007C458.m54 = 0;
-    D_80099140 = D_80099142;
+    D_80099140[0] = D_80099142;
     D_8007C458.m8 = (f64) D_80073258;
     D_8007C458.m18 = (f64) (arg4 / D_80073260);
     D_8007C458.m28 = (f64) (arg6 / D_80073260);
@@ -107,7 +108,7 @@ s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f6
     D_8007C458.m58 = (f64) -(arg8 / D_80073278);
     D_8007C458.m30 = arg8;
     D_8007CCD0 = arg19;
-    D_8007CCD4 = arg20;
+    D_8007CCD4.value = arg20;
     D_8007C3F8 = 0;
     D_8007C3FC = 0;
     D_8007C400 = 0;

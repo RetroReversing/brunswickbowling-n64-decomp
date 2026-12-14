@@ -52,7 +52,7 @@ void func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (D_8008AB10 != 0) {
         do { temp_a0_2 = (arg2 * 0x11C) + D_8008A3B8; } while (0);
         M2C_FIELD(temp_s0, void ***, 0x44) = temp_a0_2;
-        do { do { do { func_8002D26C(temp_a0_2); } while (0); } while (0); } while (0);
+        do { do { do { func_8002D26C(arg0, temp_a0_2); } while (0); } while (0); } while (0);
         return;
     }
     temp_a0_3 = (arg2 * 0xDC) + D_80089E00;

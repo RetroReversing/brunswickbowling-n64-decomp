@@ -5,7 +5,7 @@ s32 func_8004740C();
 s32 func_80047948(s32, f32, f32, f32);
 s32 func_80050EA4();
 s32 func_8005A7B0();
-s32 strcpy();
+s32 func_8005A970();
 extern char D_80077FF8[];
 extern s32 D_8007E4E0;
 extern char D_80081AD0[];
@@ -13,9 +13,10 @@ extern s32 D_8008B3DC;
 extern char D_800926E8[];
 void func_8003875C(s32 arg0, s32 arg1)
 {
+    char *held_D_80081AD0 = D_80081AD0;
   s32 __repair_entry_var_t2;
   char *__base_D_800926E8;
-  char sp18[0x8];
+  char sp18[0x10];
   char sp28[0x8];
   s32 sp30;
   s32 sp34;
@@ -29,9 +30,9 @@ void func_8003875C(s32 arg0, s32 arg1)
   u16 temp_a0;
   u32 var_t4;
   void *temp_v0;
-  func_800386FC();
-  func_80038640(*((u8 *) (((s8 *) (*(s32 *)((D_8007E4E0 * 4) + D_80081AD0))) + 0x19)), sp28, &sp30, &sp34);
-  strcpy(sp18, sp28);
+  do { func_800386FC(); } while (0);
+  func_80038640(*((u8 *) (((s8 *) (*(s32 *)((D_8007E4E0 * 4) + held_D_80081AD0))) + 0x19)), sp28, &sp30, &sp34);
+  func_8005A970(sp18, sp28);
   if (arg1 != 0)
   {
     func_8005A7B0(sp18, D_80077FF8);
@@ -61,10 +62,9 @@ void func_8003875C(s32 arg0, s32 arg1)
           loop_goto_1:
           {
             temp_a0 = (u16) (*((s16 *) var_a3));
-            __repair_rows: {
+            {
               temp_v0_2 = (((s32) ((*((s16 *) var_a3)) & 0xF800)) >> 0xB) - 4;
             }
-if (0) goto __repair_rows;
             var_a1 = temp_v0_2;
             if (temp_v0_2 < 0)
             {
@@ -72,9 +72,9 @@ if (0) goto __repair_rows;
             }
             temp_v0_3 = (((u32) (temp_a0 & 0x7C0)) >> 6) - 4;
             if (temp_v0_3 < 0) var_v1 = temp_v0_3 = 0; else var_v1 = temp_v0_3;
-            *((s16 *) var_a3) = (temp_a0 & 1) | ((var_v1 << 6) | ((var_a1 <<= 0xB) | (((u32) (temp_a0 & 0x3E)) >> 1)));
-            var_t1 += 1;
+            *((s16 *) var_a3) = ((var_v1 << 6) | ((var_a1 <<= 0xB) | (((u32) (temp_a0 & 0x3E)) >> 1))) | (temp_a0 & 1);
             var_a3 += 2;
+            var_t1 += 1;
           }
 
           if (var_t1 < ((s32) (*((u16 *) (((s8 *) (__repair_entry_var_t2 + (*((s32 *) (((s8 *) (*((void **) (((s8 *) __base_D_800926E8) + 0xC8)))) + 0x30))))) + 0x1C)))))

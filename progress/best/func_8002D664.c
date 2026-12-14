@@ -18,22 +18,19 @@ extern s32 D_8008ABE0;
 extern s32 D_8008BA90;
 extern s32 D_8008ED80;
 
+typedef struct { void *sp18; u32 pad18; void *sp20; u32 pad20; void *sp28; u32 pad28; void *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
 void func_8002D664(void *arg0, void *arg1) {
-    void *sp18;
-    void *sp20;
-    void *sp28;
-    void *sp30;
-    void *sp38;
+    stack_locals frame;
 
     do { (*(void ***)((s8 *)(*(void **)((s8 *)arg1 + 0)) + 4)) = (void **) (*(void ***)((s8 *)arg1 + 4)); } while (0);
     *(*(void ***)((s8 *)arg1 + 4)) = (*(void **)((s8 *)arg1 + 0));
-    sp18 = arg0;
-    sp30 = arg0;
-    sp28 = arg0;
-    sp38 = &D_8008BA90 + 8;
-    func_8001C210(arg0, &sp38);
-    sp20 = sp28;
+    frame.sp18 = arg0;
+    frame.sp28 = arg0;
+    frame.sp30 = arg0;
+    frame.sp38 = &D_8008BA90 + 8;
+    func_8001C210(arg0, &frame.sp38);
     (*(void **)((s8 *)arg0 + 0x14)) = arg1;
+    frame.sp20 = frame.sp28;
     do { (*(s16 *)((s8 *)arg0 + 0x18)) = (s16) (*(s16 *)((s8 *)&D_8008ED80 + 0x318)); } while (0);
     (*(s16 *)((s8 *)&D_8008ED80 + 0x318)) = -0xA0;
     func_8002E428(&D_8008ABE0, arg1);

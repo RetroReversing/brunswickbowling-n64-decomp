@@ -2,8 +2,9 @@ extern void *D_8009CC60;
 extern s32 D_8009DB10;
 extern s32 D_8009DB14;
 extern s32 D_8009DB18;
-void *func_80051B5C(void *arg0, void *arg1)
+void *func_80051B5C(void *arg0, f32 unused_parameter, void *arg1)
 {
+    u32 lc0_;
   s32 temp_v1;
   s32 texture;
   s32 var_t4;
@@ -25,14 +26,14 @@ void *func_80051B5C(void *arg0, void *arg1)
   switch (temp_v1) {
   case 0:
   {
-      temp_v1_4 = arg1;
+      do { temp_v1_4 = arg1;
         arg1 += 8;
       var_a1 = arg1;
       arg1 += 8;
       var_a2 = arg1;
       arg1 += 8;
       var_t1 = arg1;
-      arg1 += 8;
+      arg1 += 8; } while (0);
       tile_command = 0xF5000100;
       var_a3 = arg1;
       arg1 += 8;
@@ -56,7 +57,7 @@ void *func_80051B5C(void *arg0, void *arg1)
     arg1 += 8;
     var_a1 = arg1;
     arg1 += 8;
-    var_a2 = arg1;
+    var_a2 = arg1; lc0_ = 0x07000000;
     arg1 += 8;
     var_t1 = arg1;
     arg1 += 8;
@@ -80,7 +81,7 @@ void *func_80051B5C(void *arg0, void *arg1)
 
     *((s32 *) (((char *) var_a2) + 0)) = 0xE8000000;
     *((s32 *) (((char *) var_a2) + 4)) = 0;
-    *((s32 *) (((char *) var_t1) + 4)) = 0x07000000;
+    *((s32 *) (((char *) var_t1) + 4)) = lc0_;
     *((s32 *) (((char *) var_t1) + 0)) = tile_command;
     *((s32 *) (((char *) var_a3) + 0)) = 0xE6000000;
     *((s32 *) (((char *) var_a3) + 4)) = 0;

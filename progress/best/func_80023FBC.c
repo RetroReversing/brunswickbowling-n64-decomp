@@ -22,16 +22,17 @@ extern s32 D_80082F78;
 extern s32 D_8008C894;
 extern s32 D_8008C8C4;
 
-s32 func_80023FBC(void *arg0, s32 arg2) {
-    void *sp10;
+s32 func_80023FBC(void *arg0, s32 arg1, s32 arg2) {
+    void *sp10_1;
+    void *sp10_2;
+    void *sp10_3;
+    void *sp10_4;
     void *sp18;
     void *sp20;
     void *sp28;
     void *sp30;
     s32 temp_a1;
     void *temp_a0;
-    void *temp_a1_2;
-    void *temp_v0;
     void *temp_v0_2;
     void *temp_v1;
 
@@ -55,32 +56,32 @@ func_8001BE7C(&D_80082F78, 0);
 return 0;
 }
     case 0x20F:
-        temp_a1_2 = (*(void **)((s8 *)D_80082780 + 4));
-        sp10 = D_80082780;
+        sp10_3 = (*(void **)((s8 *)D_80082780 + 4));
+        sp10_1 = D_80082780;
         do { sp18 = D_80082780; } while (0);
-        sp10 = temp_a1_2;
+        sp10_2 = sp10_3;
         temp_a0 = (*(void **)((s8 *)arg0 + 8));
         sp20 = temp_a0;
         if (D_80082780 == temp_a0) {
-            sp28 = temp_a1_2;
-            sp10 = (*(void **)((s8 *)temp_a1_2 + 4));
+            sp28 = sp10_3;
+            sp10_2 = (*(void **)((s8 *)sp10_3 + 4));
         }
 
-        do { func_800162E0(&D_80082780, sp10, 1); } while (0);
+        do { func_800162E0(&D_80082780, sp10_2, 1); } while (0);
         return 0;
     case 0x210:
-        sp10 = D_80082780;
+        sp10_3 = D_80082780;
         do { temp_v1 = (*(void **)((s8 *)D_80082780 + 0)); } while (0);
-        temp_v0 = arg0 + 8;
-        sp18 = temp_v0;
-        sp10 = temp_v1;
-        if (temp_v1 == temp_v0) {
+        sp10_4 = temp_v1;
+        sp20 = arg0 + 8;
+        sp18 = sp20;
+        if (temp_v1 == sp20) {
             temp_v0_2 = (*(void **)((s8 *)arg0 + 8));
             sp30 = temp_v0_2;
-            sp10 = temp_v0_2;
+            sp10_4 = temp_v0_2;
         }
         {
-func_800162E0(&D_80082780, sp10, 1);
+func_800162E0(&D_80082780, sp10_4, 1);
 return 0;
 }
     default:

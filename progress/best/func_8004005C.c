@@ -27,9 +27,9 @@ void func_8004005C(void *arg0) {
     if (0)
     {
         goto loop_goto_1;
-    var_a1 = arg0;
     }
     M2C_FIELD(arg0, s32 *, 4) = 0;
+    var_a1 = arg0;
     var_a2 = 0;
     for (; var_a2 < 4; var_a2++) {
         M2C_FIELD(var_a1, s32 *, 0x7C) = 0;

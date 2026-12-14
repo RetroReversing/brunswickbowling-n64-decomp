@@ -12,6 +12,7 @@ extern Rec_D8008CCB0 D_8008CCB0;
 void func_80039540(void) {
     s32 i;
     s32 blk;
+    s32 __repair_blk_1;
     s32 k;
     u16 v;
 
@@ -22,20 +23,26 @@ void func_80039540(void) {
         D_8008CCB0.m3C[blk + 16] = D_8008CCB0.m3C[blk];
         blk++;
     } while (blk < 16);
-    D_8008CCB0.m3C[0x11] = D_8008CCB0.m3C[0];
+    v = D_8008CCB0.m3C[0];
     D_8008CCB0.m3C[0x18] = D_8008CCB0.m3C[0];
+    D_8008CCB0.m3C[0x11] = v;
     D_8008CCB0.m8[1] = D_8008CCB0.m3C + 0x10;
-    for (blk = 0; blk < 2; blk++) {
-        for (k = 0; k < 8; k++) {
-            D_8008CCB0.m3C[0x20 + blk * 16 + k] = 0xFFFF;
-        }
-        for (k = 8; k < 16; k++) {
-            D_8008CCB0.m3C[0x20 + blk * 16 + k] = 0xFFFF;
+    __repair_blk_1 = 0;
+    while (1) {
+        if (__repair_blk_1 < 2) {
+            do { for (k = 0; k < 8; k++) {
+                D_8008CCB0.m3C[0x20 + __repair_blk_1 * 16 + k] = 0xFFFF;
+            } } while (0);
+            for (k = 8; k < 16; k++) {
+                D_8008CCB0.m3C[0x20 + __repair_blk_1 * 16 + k] = 0xFFFF;
+            }
+            __repair_blk_1++;
+        } else {
+            break;
         }
     }
     v = D_8008CCB0.m3C[0];
-    D_8008CCB0.m3C[0x30] = v;
-    D_8008CCB0.m3C[0x20] = v;
+    D_8008CCB0.m3C[0x20] = D_8008CCB0.m3C[0x30] = v;
     D_8008CCB0.m3C[0x21] = D_8008CCB0.m3C[1];
     D_8008CCB0.m3C[0x31] = D_8008CCB0.m3C[0];
     D_8008CCB0.m3C[0x28] = D_8008CCB0.m3C[1] | 1;

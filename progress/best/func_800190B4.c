@@ -30,6 +30,7 @@ extern s8 D_80082D58;
 extern s32 D_80082EB8;
 extern u8 D_80082EBC;
 extern s32 D_80082EC0;
+extern u8 D_80082950[];
 extern char D_80083950[];
 extern char D_800891B0[];
 extern char D_8008AAA0[];
@@ -37,44 +38,49 @@ extern char D_8008CB50[];
 extern char D_800926E8[];
 
 typedef struct { s32 *sp10; u32 pad10; s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; s32 *sp38; u32 pad38; s32 *sp40; u32 pad40; void *sp48; u32 pad48; } stack_locals;
-void func_800190B4(void *arg0) {
+inline static void **__repair_slot(char *b, s32 i) { return (void **) (b + i * 4); }
+typedef struct { unsigned char head[0x98]; int field; } __repair_view98_s32;
+void func_800190B4(void *arg0_in) {
+  void * arg0;
     u8 sp50;
     u8 sp51;
     s32 *temp_a0;
     s32 *var_v0;
     s32 temp_s1;
     s32 var_s0;
-    s32 var_v0_2;
-    u8 var_a0;
+    
     u8 var_s2;
     void **temp_v1;
     stack_locals frame;
+    int temp;
+  arg0 = arg0_in;
 
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
     D_80082EC0 = 2;
     func_80038924(D_8008CB50, 2);
-    temp_v1 = (D_8007E4E0 * 4) + D_80081AD0;
+    temp_v1 = __repair_slot(D_80081AD0, D_8007E4E0);
     if ((M2C_FIELD(*temp_v1, u8 *, 0x18) ^ 1) == 0) {
-        D_80082D58 = 0;
         D_800827C2 = M2C_FIELD(*temp_v1, u8 *, 0x2C);
+        D_80082D58 = 0;
         var_v0 = M2C_FIELD(arg0, s32 **, 8);
         temp_a0 = arg0 + 8;
+frame.sp10 = var_v0;
 loop_2:
-        frame.sp10 = var_v0;
         frame.sp18 = temp_a0;
         if (frame.sp10 != temp_a0) {
-            var_v0_2 = 1;
+            temp_s1 = 1;
             if (frame.sp10 != D_80083950) {
-                var_v0 = *frame.sp10;
+                s32 *var_v0_a1;
+                var_v0_a1 = *frame.sp10;
                 frame.sp18 = frame.sp10;
-                goto loop_2;
+                frame.sp10 = var_v0_a1; goto loop_2;
             }
         } else {
-            var_v0_2 = 0;
+            temp_s1 = 0;
         }
-        if (var_v0_2 == 0) {
+        if (temp_s1 == 0) {
             frame.sp28 = D_80083950;
-            frame.sp48 = arg0 + 8;
+            do { frame.sp48 = arg0 + 8; } while (0);
             frame.sp40 = D_80083950;
             frame.sp38 = D_80083950;
             func_8001C210(D_80083950, &frame.sp48);
@@ -87,35 +93,36 @@ loop_2:
         M2C_FIELD(arg0, s16 *, 0x24) = -1;
         M2C_FIELD(arg0, s16 *, 0x20) = 0;
         M2C_FIELD(arg0, s16 *, 0x22) = 0;
-        func_8001FAD0(D_80083950, 4, 4, 0x10);
+        func_8001FAD0((D_80082950 + 0x1000), 4, 4, 0x10);
     } else {
         func_8002D7E0(D_8008AAA0);
     }
     func_80047D74(D_800926E8, &sp50, &sp51);
     var_s0 = 0;
     temp_s1 = sp50 - sp51;
-loop_11:
-    if (var_s0 < 0xA) {
-        if ((D_80089248 ^ 1) == 0) {
-            var_a0 = sp51;
-            goto block_17;
-        }
-        if ((D_80089248 ^ 2) == 0) {
-            var_s2 = sp51 + func_8002AB14(temp_s1 & 0xFF);
-        } else {
-            var_a0 = sp51 + (temp_s1 & 0xFF);
-block_17:
-            var_s2 = func_8002AB14(var_a0);
-        }
-        var_s0 += 1;
-        if ((var_s2 & 0xFF) != D_80082EBC) {
+    for (;;) {
+        if (var_s0 < 0xA) {
+            if (((((__repair_view98_s32 *)&D_800891B0)->field) ^ 1) == 0) {
+                var_s2 = func_8002AB14((sp51));
+            } else {
+                if (((((__repair_view98_s32 *)&D_800891B0)->field) ^ 2) == 0) {
+                    var_s2 = sp51 + func_8002AB14(temp_s1 & 0xFF);
+                } else {
+                    var_s2 = func_8002AB14((sp51 + (temp_s1 & 0xFF)));
+                }
+            }
+            var_s0 += 1;
+            if ((var_s2 & 0xFF) != D_80082EBC) {
 
-        } else {
-            goto loop_11;
+            } else {
+                continue;
+            }
         }
+        break;
     }
     D_80082EBC = var_s2;
-    D_80082044 = var_s2 & 0xFF;
+    temp = var_s2 & 0xFF;
+    D_80082044 = temp;
     func_800149E4(D_800823A8);
     func_80047A68(D_800926E8);
     D_80082EB8 = 1;

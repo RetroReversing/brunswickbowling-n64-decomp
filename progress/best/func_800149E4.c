@@ -5,14 +5,14 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80042FC4(M2C_UNK *, s32, s32, s32);    /* extern */
+M2C_UNK func_80042FC4(M2C_UNK *);    /* extern */
 extern f64 D_80073E50;
 extern f64 D_80073E58;
 extern f64 D_80073E60;
@@ -26,7 +26,7 @@ extern f64 D_80082698;
 extern f64 D_800826A0;
 extern f64 D_800826A8;
 extern f64 D_800826B0;
-extern f64 D_800826B8;
+extern f64 D_800826B8[];
 extern f64 D_800826C0;
 extern f64 D_800826C8;
 extern M2C_UNK D_8008ED80;
@@ -41,7 +41,9 @@ extern s32 D_8008F09C;
 extern volatile s32 D_80097030;
 
 void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 once_0;
     s32 var_a1;
+    s32 var_a1_2;
     s32 var_a2;
     s32 var_a3;
     s32 first, second, third;
@@ -64,6 +66,7 @@ void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (D_80082698 == D_80073E50) {
                     return;
                 }
+join_0:
                 if (M2C_FIELD(arg0, s32 *, 4) == 0) {
                     first = M2C_FIELD(arg0, s32 *, 0x20);
                     second = M2C_FIELD(arg0, s32 *, 0x24);
@@ -84,6 +87,7 @@ void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     D_8008EDA8 = -D_800826A8;
                     D_8008EDB0 = D_800826B0;
                 }
+            do { once_0 = 0; } while (0); if (once_0) goto join_0;
             } else {
                 first = M2C_FIELD(arg0, s32 *, 0x20);
                 second = M2C_FIELD(arg0, s32 *, 0x24);
@@ -108,19 +112,19 @@ void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             first = M2C_FIELD(arg0, s32 *, 8);
             second = M2C_FIELD(arg0, s32 *, 0xC);
             third = M2C_FIELD(arg0, s32 *, 0x10);
-            M2C_FIELD(&D_800826B8, s32 *, 0) = first;
-            M2C_FIELD(&D_800826B8, s32 *, 4) = second;
-            M2C_FIELD(&D_800826B8, s32 *, 8) = third;
-            var_a1 = M2C_FIELD(arg0, s32 *, 0x14);
+            M2C_FIELD(&D_800826B8[0], s32 *, 0) = first;
+            M2C_FIELD(&D_800826B8[0], s32 *, 4) = second;
+            M2C_FIELD(&D_800826B8[0], s32 *, 8) = third;
+            var_a1_2 = M2C_FIELD(arg0, s32 *, 0x14);
             var_a2 = M2C_FIELD(arg0, s32 *, 0x18);
             var_a3 = M2C_FIELD(arg0, s32 *, 0x1C);
-            M2C_FIELD(&D_800826B8, s32 *, 0xC) = var_a1;
-            M2C_FIELD(&D_800826B8, s32 *, 0x10) = var_a2;
-            M2C_FIELD(&D_800826B8, s32 *, 0x14) = var_a3;
+            M2C_FIELD(&D_800826B8[0], s32 *, 0xC) = var_a1_2;
+            M2C_FIELD(&D_800826B8[0], s32 *, 0x10) = var_a2;
+            M2C_FIELD(&D_800826B8[0], s32 *, 0x14) = var_a3;
             if ((M2C_FIELD(arg0, u8 *, 0x38) & 0x80) && (D_8008F09C != 0)) {
-                D_800826B8 += D_80073E58;
+                D_800826B8[0] += D_80073E58;
             }
-            D_8008ED88 = D_800826B8;
+            D_8008ED88 = D_800826B8[0];
             D_8008ED98 = D_800826C8;
             D_8008ED90 = -D_800826C0;
             if (M2C_FIELD(arg0, s32 *, 4) == 0) {
@@ -130,10 +134,10 @@ void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 M2C_FIELD(&D_800826A0, s32 *, 0) = first;
                 M2C_FIELD(&D_800826A0, s32 *, 4) = second;
                 M2C_FIELD(&D_800826A0, s32 *, 8) = third;
-                var_a1 = M2C_FIELD(arg0, s32 *, 0x2C);
+                var_a1_2 = M2C_FIELD(arg0, s32 *, 0x2C);
                 var_a2 = M2C_FIELD(arg0, s32 *, 0x30);
                 var_a3 = M2C_FIELD(arg0, s32 *, 0x34);
-                M2C_FIELD(&D_800826A0, s32 *, 0xC) = var_a1;
+                M2C_FIELD(&D_800826A0, s32 *, 0xC) = var_a1_2;
                 M2C_FIELD(&D_800826A0, s32 *, 0x10) = var_a2;
                 M2C_FIELD(&D_800826A0, s32 *, 0x14) = var_a3;
                 if ((M2C_FIELD(arg0, u8 *, 0x38) & 0x80) && (D_8008F09C != 0)) {
@@ -148,6 +152,6 @@ void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             D_80082698 = D_80073E68;
             D_8008EDC0 = D_80073E68;
         }
-        func_80042FC4(&D_8008ED80, var_a1, var_a2, var_a3);
+        func_80042FC4(&D_8008ED80);
     }
 }

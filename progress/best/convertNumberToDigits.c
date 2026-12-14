@@ -23,7 +23,6 @@ typedef union {
  * decimal point), setting *decpt to the decimal exponent and *sign to 1 for a
  * negative value. Handles zero, NaN and infinity. Returns D_800A58F8. */
 char *convertNumberToDigits(f64 value, s32 ndigit, s32 *decpt, s32 *sign) {
-    char *__base_D_80066BE4;
     DBits bits;
     volatile f64 x;
     f64 ip;
@@ -60,8 +59,7 @@ char *convertNumberToDigits(f64 value, s32 ndigit, s32 *decpt, s32 *sign) {
             *sign = 0;
             return D_800A58F8;
         }
-        __base_D_80066BE4 = D_80079F94;
-        __builtin_memcpy(D_800A58F8, __base_D_80066BE4, 4); return D_800A58F8;
+        __builtin_memcpy(D_800A58F8, D_80079F94, 4); return D_800A58F8;
     }
     if (value < 0.0) {
         *sign = 1;
@@ -94,7 +92,7 @@ char *convertNumberToDigits(f64 value, s32 ndigit, s32 *decpt, s32 *sign) {
         do { x = value; } while (0);
     }
 again:
-    if (x >= (*(f64 *)((char *)__base_D_80066BE4 + 0x14))) {
+    if (x >= (*(f64 *)((char *)D_80079F94 + 0x14))) {
         exp10++;
         x *= 0.1; goto again;
     }
@@ -105,7 +103,7 @@ again:
     p = D_800A58F8;
     ten = 10.0;
     do {
-        x = func_80059E30(x, &ip) * ten;
+        do { x = func_80059E30(x, &ip) * ten; } while (0);
         *p++ = (s32)ip + '0';
     } while (--n >= 0);
     if (ndigit >= 20) {

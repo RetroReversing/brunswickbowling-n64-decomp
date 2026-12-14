@@ -14,6 +14,8 @@ inline static u8 *inline_fn(u8 *arg0, s32 arg1)
 
 void func_800301F8(void *arg0)
 {
+    s32 __p_tail = arg0;
+  s32 wide_sum;
     u8 __repair_narrow_0;
   u8 *__base_D_8007F618;
   s32 __index_D_8007F618;
@@ -21,6 +23,7 @@ void func_800301F8(void *arg0)
   s32 temp_v0;
   s32 temp_v1;
   s32 var_s0;
+  s32 var_s0_entry;
   u8 *temp_s0;
   s32 temp_s5;
   u8 temp_v0_2;
@@ -30,7 +33,7 @@ void func_800301F8(void *arg0)
   int temp;
   __base_D_8007F618 = 0;
   temp_s5 = *((u8 *) (((char *) arg0) + 0x48));
-  var_s0 = 0;
+  var_s0_entry = 0;
   if ((*((s32 *) (((char *) arg0) + 0x44))) >= 6)
   {
     func_800318E4(arg0, temp_s5, D_80081A08);
@@ -54,7 +57,8 @@ void func_800301F8(void *arg0)
 
     case 3:
       *((u8 *) (((char *) arg0) + 0x48)) = 0x64U;
-      *((u8 *) (((char *) arg0) + 0x4A)) = (u8) ((*((s32 *) (((char *) arg0) + 0x68))) + 1);
+      wide_sum = (*((s32 *) (((char *) arg0) + 0x68))) + 1;
+      *((u8 *) (((char *) arg0) + 0x4A)) = (u8) wide_sum;
       break;
 
     case 4:
@@ -126,13 +130,11 @@ void func_800301F8(void *arg0)
   for (;;)
   {
     if (((s32) var_s0) < ((s32) temp_s5))
-    {
-      temp_s2 = var_s0 + 1;
-      temp_s0 = var_s0 + D_80081A08;
-      func_80012DA8(((*temp_s0) * 0x5C) + D_8007F618, temp_s2, func_8002FDB0((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + D_8008B130), 0x10))));
+    {{ s32 __repair_value; temp_s2 = __repair_value = var_s0 + 1; }
+      func_80012DA8(((*(temp_s0 = var_s0 + D_80081A08)) * 0x5C) + D_8007F618, temp_s2, func_8002FDB0((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + D_8008B130), 0x10))));
       do { if ((*((s32 *) inline_fn((char *) (((*temp_s0) * 0x5C) + D_8007F618), 0x28))) != 0)
       {
-        *((s32 *) inline_fn((char *) arg0, 0x20)) = 1;
+        *((s32 *) inline_fn((char *) __p_tail, 0x20)) = 1;
       } } while (0);
       var_s0 = (u8) temp_s2;
       continue;

@@ -76,12 +76,13 @@ block_13:
         var_t0_2 += 1;
         if (var_t0_2 >= 5) {
             /* Duplicate return node #14. Try simplifying control flow for better match */
-            return 0;
+            goto __shared_return_0;
         }
         var_v0 = var_t0_2 + 2;
         continue;
 break;
 }
     }
-    return 0;
+    __shared_return_0:
+    return 1;
 }

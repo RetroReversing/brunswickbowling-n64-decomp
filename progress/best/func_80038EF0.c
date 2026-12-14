@@ -51,5 +51,5 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
     stack_slots[0] = stack_slots[2];
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(((func_8003FE98(__base_D_8008E9B0, arg1 & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);
+    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(((func_8003FE98(__base_D_8008E9B0, M2C_FIELD(arg0, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);
 }

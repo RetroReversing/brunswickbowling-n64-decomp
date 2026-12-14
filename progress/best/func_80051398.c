@@ -25,13 +25,14 @@ extern s32 *D_8009CC60;
 extern s32 D_8009DB20;
 
 void func_80051398(void) {
-    union { s32 * pointer; s32 value; } __repair_phase_storage;
+    s32 *__repair_phase_storage_pointer;
+    s32 __repair_phase_storage_value;
     
     s32 var_s0;
 
     if (D_8009CC4C == 0) {
         if (D_8009CC4E == 0) {
-            if (D_8009CBD0 == D_8009CC3C) {
+            if (D_8009CC3C == D_8009CBD0) {
                 do { var_s0 = 0xA; } while (0);
                 if (D_8009CBE4.value != 0) {
                     goto block_4;
@@ -42,23 +43,23 @@ void func_80051398(void) {
         } else {
             goto block_5;
         }
+        __repair_phase_storage_value = 0xA;
     } else {
 block_4:
 block_5:
 block_6:
-        __repair_phase_storage.pointer = D_8009CC60;
-        M2C_FIELD(__repair_phase_storage.pointer, s32 *, 0) = 0xED000000;
+        __repair_phase_storage_pointer = D_8009CC60;
+        M2C_FIELD(__repair_phase_storage_pointer, s32 *, 4) = (s32) ((((s32) ((f32) D_8009CBD0 * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) D_8009CBE4.value * 4.0f) & 0xFFF)); M2C_FIELD(__repair_phase_storage_pointer, s32 *, 0) = 0xED000000;
         D_8009CC60 += 8;
-        M2C_FIELD(__repair_phase_storage.pointer, s32 *, 4) = (s32) ((((s32) ((f32) D_8009CBD0 * D_80079CB0) & 0xFFF) << 0xC) | ((s32) ((f32) D_8009CBE4.value * D_80079CB0) & 0xFFF));
         do { var_s0 = 0xA; } while (0);
+        __repair_phase_storage_value = 0xA;
     }
-    __repair_phase_storage.value = 0xA;
     do {
-        func_80051AA4(__repair_phase_storage.value, 0);
+        func_80051AA4(__repair_phase_storage_value, 0);
         do { func_80051938(var_s0); } while (0);
         do { func_80051AA4(var_s0, 1); } while (0);
         do { var_s0 -= 1; } while (0);
-        __repair_phase_storage.value = var_s0;
+        __repair_phase_storage_value = var_s0;
     } while (var_s0 >= 0);
     D_8009DB20 = 0;
 }

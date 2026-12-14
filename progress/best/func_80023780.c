@@ -23,12 +23,15 @@ extern s32 D_80089820;
 extern s32 D_80089824;
 extern s32 D_8008E9E0;
 
+typedef struct { unsigned char pad_0[32]; short field_20; unsigned char pad_22[40]; short field_4A; short field_4C; } __repair_record___repair_hdr_arg0;
 void func_80023780(void *arg0) {
+    void *__repair_hdr_arg0 = arg0;
     void *sp10;
     void *sp18;
     void *sp20;
     void *sp28;
     s32 temp_s0;
+s32 __repair_phase_temp_s0;
     void *temp_a1;
     void *temp_v0;
     void *temp_v0_2;
@@ -39,8 +42,8 @@ void func_80023780(void *arg0) {
 
     D_80089820 = 1;
     sp10 = D_80082780;
-    temp_a1 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-    temp_s0 = M2C_FIELD(arg0, s16 *, 0x4A);
+    temp_a1 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x10);
+    temp_s0 = ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4A;
     D_80089824 = D_8008E9E0;
     if (M2C_FIELD(temp_a1, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_a1, s16 *, 0x70)) < temp_s0) {
         temp_v1 = M2C_FIELD(sp10, M2C_UNK **, 0);
@@ -48,26 +51,27 @@ void func_80023780(void *arg0) {
         sp18 = temp_v0;
         sp10 = temp_v1;
         if (temp_v1 == temp_v0) {
-            temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
-            temp_s0 = M2C_FIELD(arg0, s16 *, 0x4C);
-            if ((temp_s0 + M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_v0_2, s16 *, 0x70))) < M2C_FIELD(arg0, s16 *, 0x4A)) {
+            temp_v0_2 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x10);
+            __repair_phase_temp_s0 = ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4C;
+            if ((__repair_phase_temp_s0 + M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_v0_2, s16 *, 0x70))) < ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4A) {
                 func_800162E0(&D_80082780, NULL, 1);
-                M2C_FIELD(arg0, s16 *, 0x4C) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x4C) + 1);
-                func_800233FC(arg0, M2C_FIELD(arg0, s16 *, 0x20));
+                ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4C = (s16) ((u16) ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4C + 1);
+                func_800233FC(arg0, ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_20);
             }
             sp20 = sp10;
             sp10 = M2C_FIELD(sp10, M2C_UNK **, 4);
         }
+      func_800162E0(&D_80082780, sp10, 1);
     } else {
         temp_v1_2 = M2C_FIELD(sp10, M2C_UNK **, 0);
         temp_v0_3 = arg0 + 8;
         sp18 = temp_v0_3;
         sp10 = temp_v1_2;
         if (temp_v1_2 == temp_v0_3) {
-            temp_v0_4 = M2C_FIELD(arg0, M2C_UNK **, 8);
+            temp_v0_4 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 8);
             sp28 = temp_v0_4;
             sp10 = temp_v0_4;
         }
+      func_800162E0(&D_80082780, sp10, 1);
     }
-    func_800162E0(&D_80082780, sp10, 1);
 }

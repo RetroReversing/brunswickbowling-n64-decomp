@@ -10,6 +10,14 @@ extern S2C D_8008AD48[];
 extern S2C D_8008AE7C[];
 
 s32 func_8001DF70(s32 arg0) {
+    S2C *tab1;
+    S2C *tab2;
+    S2C *tab3;
+    S2C *tab4;
+    S1C4 *tab5;
+    S1C4 *tab6;
+    S5C *tab7;
+    S5C *tab8;
     s32 i;
     S2C *d3;
     S2C *s3;
@@ -22,24 +30,34 @@ s32 func_8001DF70(s32 arg0) {
 
     D_8007E4E0 = 0;
     D_8007DA40 = D_8007DA40 - 1;
-    if (arg0 < D_8007DA40) {
-        i = arg0;
-        d3 = &D_8008AE7C[i];
-        s3 = &D_8008AE7C[i + 1];
-        d2 = &D_8008AD48[i];
-        s2 = &D_8008AD48[i + 1];
-        d1 = &D_8007DA48[i];
-        s1 = &D_8007DA48[i + 1];
-        d5 = &D_8007F618[i];
-        s5 = &D_8007F618[i + 1];
+    i = arg0; do { if (arg0 < D_8007DA40) {
+        tab1 = D_8008AE7C;
+        do {
+        d3 = tab1 + i;
+    } while (0);
+        tab2 = D_8008AE7C;
+        tab3 = D_8008AD48;
+        d2 = tab3 + i;
+        tab4 = D_8008AD48;
+        s2 = tab4 + (i + 1);
+        tab5 = D_8007DA48;
+        s3 = tab2 + (i + 1);
+        d1 = tab5 + i;
+        tab6 = D_8007DA48;
+        s1 = tab6 + (i + 1);
+        tab7 = D_8007F618;
+        d5 = tab7 + i;
+        tab8 = D_8007F618;
+        s5 = tab8 + (i + 1);
         do {
             *d5 = *s5;
             *d1 = *s1;
             *d2 = *s2;
             *d3 = *s3;
-            d5++; s5++; d1++; s1++; d2++; s2++; d3++; s3++;
+            d5 += 2;
+            d5--; s5++; d1++; s1++; d2++; s2++; d3++; s3++;
             i++;
         } while (i < D_8007DA40);
-    }
+    } } while (0);
     return 1;
 }

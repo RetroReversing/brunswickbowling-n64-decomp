@@ -25,6 +25,7 @@ s32 func_80037110(void *arg0, s16 arg1) {
     u16 temp;
 
     temp = arg1 & 0xFFFF;
+    if (arg0 != 0) temp_s0 = *(s32 *)arg0;
     temp_s0 = temp;
     M2C_FIELD(arg0, s16 *, 6) = 0;
     if (temp_s0 != 0) {

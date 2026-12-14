@@ -12,9 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern signed char D_8008BA4C;
-extern signed char D_8008BA4D;
-extern signed char D_8008BA4E;
+extern signed char D_8008BA4C[3];
 extern signed char D_8008BA54;
 extern signed char D_8008BA55;
 extern signed char D_8008BA56;
@@ -63,6 +61,7 @@ extern char D_8008BA80[];
 extern char D_8008BA88[];
 
 void func_80033E48(void) {
+    s32 k0, k1;
     void *temp_v0;
 
     (*(s32 **)((s8 *)D_8008B470 + 0x10)) = D_80075A20;
@@ -80,13 +79,13 @@ void func_80033E48(void) {
     func_80036E08(D_8008B9C8, 0x1A4, 0xBF);
     func_80036E08(D_8008BA08, 0x1F0, 0xBF);
     (*(s32 **)((s8 *)D_8008BA48 + 0)) = D_8008B808;
-    do { D_8008BA4D = 9; D_8008BA4C = 1; D_8008BA4E = 0; } while (0);
+    do { D_8008BA4C[1] = 9; } while (0); D_8008BA4C[0] = 1; D_8008BA4C[2] = 0;
     (*(s32 **)((s8 *)D_8008BA50 + 0)) = D_8008B848;
-    D_8008BA54 = 1;
+    (*(signed char *)((char *)D_8008BA4C + 0x8)) = 1;
     D_8008BA55 = 9;
-    (*(s32 **)((s8 *)D_8008BA58 + 0)) = D_8008B888;
+    { char *base = (char *)&D_8008BA58; *(signed char *)(base + 0x4) = 1; (*(s32 **)((s8 *)base + 0)) = D_8008B888; }
     D_8008BA56 = 0;
-    D_8008BA5C = 1;
+    
     D_8008BA5D = 9;
     D_8008BA5E = 0;
     (*(s32 **)((s8 *)D_8008BA60 + 0)) = D_8008B8C8;
@@ -102,9 +101,13 @@ void func_80033E48(void) {
     D_8008BA75 = 9;
     D_8008BA76 = 0;
     (*(s32 **)((s8 *)D_8008BA78 + 0)) = D_8008B988;
-    D_8008BA7C = 1;
-    D_8008BA7D = 9;
+    k0 = 1;
+    k1 = 9;
+    do {
+    D_8008BA7C = k0;
+    D_8008BA7D = k1;
     D_8008BA7E = 0;
+    } while (0);
     (*(s32 **)((s8 *)D_8008BA80 + 0)) = D_8008B9C8;
     D_8008BA84 = 2;
     D_8008BA85 = 9;

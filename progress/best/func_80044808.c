@@ -10,18 +10,19 @@ extern s32 D_80093870;
 extern s32 D_80093C6C;
 extern s32 D_800951F0;
 extern s32 D_80095454;
-extern volatile s32 D_80095B04;
+extern s32 D_80095B04;
 extern s32 D_80095B20;
 
 void func_80044808(s32 arg0) {
     s32 i;
+    s32 i_b;
 
     D_80095B20 = 1;
     func_8004217C(arg0, 0);
     func_80048478(0x20);
     func_80047370(&D_800951F0);
-    for (i = 0; i < D_80095B04; i++) {
-        func_80047370((s32 *)((u8 *)&D_80093078 + i * 204));
+    for (i_b = 0; i_b < D_80095B04; i_b++) {
+        func_80047370((s32 *)((u8 *)&D_80093078 + i_b * 204));
     }
     func_80048478(0x40);
     for (i = 9; i >= 0; i--) {

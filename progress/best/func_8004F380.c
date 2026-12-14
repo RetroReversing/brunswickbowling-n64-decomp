@@ -21,12 +21,12 @@ void func_8004F380(void *arg0, u32 arg1) {
     u32 cmd_othermode;
 
     do { cmd_ba = 0xBA001402; } while (0);
-    cmd_b9 = 0xB900031D;
+    do { cmd_b9 = 0xB900031D;
     cmd_color = 0x00504240;
     cmd_cycle = 0xFCFFFFFF;
     cmd_othermode = 0xFFFDF6FB;
     base_D = &D_8009CC60;
-    gdl = (GfxPair *)*base_D;
+    gdl = (GfxPair *)*base_D; } while (0);
     {
         GfxPair *_g;
         _g = gdl++;
@@ -46,8 +46,8 @@ void func_8004F380(void *arg0, u32 arg1) {
         _g->w1 = cmd_othermode;
     }
     gdl->w0 = 0xFA000000;
-    temp = (((arg1 >> 8) & 0xFF) << 16) | ((arg1 >> 8) & 0xFF00);
-    gdl->w1 = ((arg1 << 24) | temp) | (arg1 >> 24);
+    do { do { temp = (((arg1 >> 8) & 0xFF) << 16) | ((arg1 >> 8) & 0xFF00); } while (0); } while (0);
+    gdl->w1 = (temp | (arg1 << 24)) | (arg1 >> 24);
     gdl++;
     pixel = gdl++;
     pixel->w0 = 0xF6000000 | ((u32)((((s32)*(s16 *)((s8 *)arg0 + 0) + (s32)*(s16 *)((s8 *)arg0 + 4)) & 0x3FF) << 14)) | ((((s32)*(s16 *)((s8 *)arg0 + 2) + (s32)*(s16 *)((s8 *)arg0 + 6)) & 0x3FF) * 4);

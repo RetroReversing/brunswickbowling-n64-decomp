@@ -21,6 +21,7 @@ extern s32 D_800925F0;
 extern s32 D_800926BC;
 extern s32 D_80092788;
 extern s32 D_80092854;
+typedef struct { unsigned char head[0x5AE]; unsigned short field; } __repair_view5AE_u16;
 void func_8002A28C(void *arg0)
 {
   s32 sp18;
@@ -30,20 +31,25 @@ void func_8002A28C(void *arg0)
   void *sp38;
   char *var_s0;
   s32 temp_a0;
+    s32 __repair_temp_a0_1;
   s32 temp_v1;
   s32 var_s1;
-  s32 __repair_narrow_temp_v1;
+  s32 var_s1_entry;
+  s16 __repair_narrow_temp_v1;
   *((void ***) (((char *) (*((void **) (((char *) arg0) + 0)))) + 4)) = (void **) (*((void ***) (((char *) arg0) + 4)));
   *(*((void ***) (((char *) arg0) + 4))) = *((void **) (((char *) arg0) + 0));
   temp_a0 = *((s32 *) (((char *) arg0) + 0x20));
-  sp38 = D_8008BA90 + 8;
+  sp38 = D_8008BA90;
+  sp38 += 8;
   sp18 = temp_a0;
   sp30 = temp_a0;
-  sp28 = temp_a0;
   func_8001C210(temp_a0, &sp38);
-  sp20 = sp28;
-  temp_a0 = sp20;
-  D_80082D52 = (u16) (*((u16 *) (((char *) arg0) + 0x18)));
+  sp28 = temp_a0;
+  __repair_temp_a0_1 = sp28;
+  var_s1_entry = sp28;
+  sp28 = var_s1_entry;
+  temp_a0 = var_s1_entry;
+  (((__repair_view5AE_u16 *)&D_800827A4)->field) = (u16) (*((u16 *) (((char *) arg0) + 0x18)));
   do
   {
     do

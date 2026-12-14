@@ -19,8 +19,6 @@ extern char D_8008CF28[];
 extern char D_8008ED80[];
 
 void func_80026C78(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-int __repair_literal;
-
     s32 sp30[4];
     s32 var_a1;
     char *var_s0;
@@ -44,40 +42,43 @@ int __repair_literal;
     sp30[2] = arg2;
     sp30[3] = arg3;
     } while (0);
-loop_1:
-    if (var_fp < 4) {
-        temp_a1 = *(s32 *)var_s0;
-        if (temp_a1 != 0) {
-            temp_v1 = func_80039BC4(D_8008CF28, temp_a1) + 0x14;
-            if (var_s7 < temp_v1) {
-                var_s7 = temp_v1;
+    for (;;) {
+        if (var_fp < 4) {
+            temp_a1 = *(s32 *)var_s0;
+            if (temp_a1 != 0) {
+                temp_v1 = func_80039BC4(D_8008CF28, temp_a1) + 0x14;
+                if (var_s7 < temp_v1) {
+                    var_s7 = temp_v1;
+                }
+                var_s0 += 4;
+                var_fp += 1;
+                continue;
             }
-            var_s0 += 4;
-            var_fp += 1;
-            goto loop_1;
         }
+        break;
     }
-    do { do { do { func_80045050(D_8008ED80, (temp_s1 = 0x140 - (var_s7 >> 1)), 0x57, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0); } while (0); } while (0); } while (0);
-    do { do { func_80045050(D_8008ED80, temp_s1, 0x5B, 0, var_s7, 1, 8, 8, 8, 0, 0);
+    temp_s1 = 0x140 - (var_s7 >> 1);
+    func_80045050(D_8008ED80, temp_s1, 0x57, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
+    func_80045050(D_8008ED80, temp_s1, 0x5B, 0, var_s7, 1, 8, 8, 8, 0, 0);
     func_80045050(D_8008ED80, temp_s1, 0x5C, 0, var_s7, 0x38, 0, 0x10, 0x58, 1, 0);
     func_80045050(D_8008ED80, temp_s1, 0x94, 0, var_s7, 1, 8, 8, 8, 0, 0);
-    func_80045050(D_8008ED80, temp_s1, 0x95, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0); } while (0); } while (0);
+    func_80045050(D_8008ED80, temp_s1, 0x95, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
     var_s2 = 0x78 - ((s32) (var_fp * 0xC) >> 1);
     var_s0_2 = 0;
     var_s1 = sp30;
-__repair_literal = 0;
-
-    var_v0 = var_fp > __repair_literal;
-loop_8:
-    if (var_v0 != 0) {
-        var_a1 = 0;
-        if (var_s0_2 != 0) {
-            var_a1 = 5;
+    var_v0 = var_fp > 0;
+    while (1) {
+        if (var_v0 != 0) {
+            var_a1 = 0;
+            if (var_s0_2 != 0) {
+                var_a1 = 5;
+            }
+            temp_v0 = var_s2;
+            func_80039738(D_8008CF28, var_a1, 1, 0x140, temp_v0, (*(s32 *)var_s1));
+            var_s2 += 0xC; var_s1 += 4; var_s0_2 += 1;
+            var_v0 = var_s0_2 < var_fp;
+        } else {
+            break;
         }
-        temp_v0 = var_s2;
-        var_s2 += 0xC;
-        func_80039738(D_8008CF28, var_a1, 1, 0x140, temp_v0, (*(s32 *)var_s1)); var_s1 += 4; var_s0_2 += 1;
-        var_v0 = var_s0_2 < var_fp;
-        goto loop_8;
     }
 }

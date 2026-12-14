@@ -1,6 +1,6 @@
 s32 func_80042CB4(s32 *, s32, s32, s32, s32, f32);
-f32 func_80042DA0(s32, s32, s32, s32, s32, s32);
-void *func_80042E00(void *arg0, volatile unsigned long long arg2, s32 arg3, s32 arg4, s32 arg5, short arg6, s32 arg7)
+f32 func_80042DA0(void *, s32);
+void *func_80042E00(void *arg0, volatile unsigned long long arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
 {
     volatile u64 scratch[2];
   union 
@@ -62,11 +62,9 @@ void *func_80042E00(void *arg0, volatile unsigned long long arg2, s32 arg3, s32 
       s32 value;
     } view_sp54;
   } m2c_initial_frame;
-  func_80042CB4(&m2c_initial_frame.view_sp40.value, arg4, arg5, arg6, arg7, func_80042DA0(arg2, arg3, arg4, arg5, arg6, arg7));
+  func_80042CB4(&m2c_initial_frame.view_sp40.value, arg4, arg5, arg6, arg7, func_80042DA0(arg0, arg2));
   m2c_initial_frame.view_sp28.value = m2c_initial_frame.view_sp40.value;
-  m2c_initial_frame.view_sp2C.value = m2c_initial_frame.view_sp44.value;
-  m2c_initial_frame.view_sp30.value = m2c_initial_frame.view_sp48.value;
-  m2c_initial_frame.view_sp34.value = m2c_initial_frame.view_sp4C.value;
+  m2c_initial_frame.view_sp34.value = m2c_initial_frame.view_sp4C.value; m2c_initial_frame.view_sp30.value = m2c_initial_frame.view_sp48.value; m2c_initial_frame.view_sp2C.value = m2c_initial_frame.view_sp44.value;
   *((s32 *) (((char *) arg0) + 4)) = m2c_initial_frame.view_sp44.value;
   *((s32 *) (((char *) arg0) + 0)) = m2c_initial_frame.view_sp40.value;
   m2c_initial_frame.view_sp38_value = m2c_initial_frame.view_sp50.value;

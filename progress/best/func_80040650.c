@@ -37,7 +37,7 @@ s32 func_80040650(void *arg0, s32 arg1) {
     if (var_s1 == 9) {
         
     }
-    func_80021A94((var_s1 = 0, D_80083BA8), sp20);
+    func_80021A94(arg0, (var_s1 = 0, D_80083BA8), sp20);
     var_a2 = sp20;
     var_s0 = D_80083BA8 + 0x1680;
     temp_a0 = func_8005A0E0() ^ D_8008E9E0;

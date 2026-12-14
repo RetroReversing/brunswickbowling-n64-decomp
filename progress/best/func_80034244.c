@@ -45,6 +45,7 @@ s32 *__repair_phase_sp20;
     s32 *var_v0;
     s32 var_a0;
 
+    { long long phantom_wide = var_a0; }
     func_80048718();
     func_80037744(&D_8008C8F4);
     func_8003F2B8(&D_80083AF0);
@@ -52,7 +53,7 @@ s32 *__repair_phase_sp20;
     func_80046730(5, 2, 0x5000, 0x10);
     func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
     D_80095CF0 = 0;
-    (*(u16 *)((s8 *)D_8009CE10 + 0x70)) = (u16) ((*(u16 *)((s8 *)D_8009CE10 + 0x70)) & 0xBFFF);
+    (*(u16 *)((s8 *)&D_8009CE10 + 0x70)) = (u16) ((*(u16 *)((s8 *)&D_8009CE10 + 0x70)) & 0xBFFF);
     func_800432AC(&D_8008ED80);
     func_8003F198(&D_80083AF0);
     func_80030464(&D_8008B3A4);

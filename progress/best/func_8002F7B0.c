@@ -26,18 +26,16 @@ void func_8002F7B0(void *arg0) {
     s32 var_a1;
     s32 temp_a0;
 
+    
     switch (*(s32 *)((char *)arg0 + 0x14)) {
     case 0:
         func_8002744C(*(s32 *)((char *)arg0 + 0x1C));
-        break;
-    case 1:
-        func_80027C44();
         break;
     case 2:
         func_800284A8(*(s32 *)((char *)arg0 + 0x1C));
         break;
     case 3:
-        s0 = &D_8008B3D8;
+        s0 = (void *)((&D_8008B3D8)); s0 = (void *)((char *)s0 + (s32)((3 - 3)));
         s1 = (s32 *)((char *)s0 - 0x10);
         s3 = s0[1];
         s2 = s1[1];
@@ -50,6 +48,9 @@ void func_8002F7B0(void *arg0) {
             s0[1] = s3;
             s1[1] = s2;
         }
+        break;
+    case 1:
+        func_80027C44();
         break;
     }
 

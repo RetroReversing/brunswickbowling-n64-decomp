@@ -24,13 +24,7 @@ void func_8003C090(void *arg0)
   s32 var_v0;
   __repair_rows:
   {
-    do
-    {
-      
-        var_s4 = 0;
-      
-    }
-    while (0);
+    var_s4 = 0 ;
   }
 
   if (0)
@@ -42,12 +36,12 @@ void func_8003C090(void *arg0)
   var_s2 = D_8007DA48;
   var_s1 = D_8007F618;
   loop_1:
-  if (var_s4 < D_8007DA40)
+  if (var_s4 < (*(s32 *)((char *)D_8007DA48 - 0x8)))
   {
     if (((*((u8 *) (((char *) var_s1) + 0x18))) ^ 2) == 0)
     {
-      sprintfToBuffer(arg0 - (-var_s0), D_80078694, var_s2 + 0x14);
-      var_s2_2 = arg0 + var_s0;
+      do { sprintfToBuffer(arg0 - (-var_s0), D_80078694, var_s2 + 0x14); } while (0);
+      do { var_s2_2 = arg0 + var_s0; } while (0);
       *((s32 *) var_s3) = var_s2_2;
     }
     else
@@ -69,21 +63,22 @@ void func_8003C090(void *arg0)
     goto loop_1;
   }
 
-  var_s2_2 = 0;
   func_800233FC(arg0, *((s16 *) (((char *) arg0) + 0x20)));
-  var_s0_2 = D_8007F618;
   var_s1 = D_80081B20;
-  loop_7:
-  if (var_s2_2 < D_8007DA40)
-  {
-    if (((*((u8 *) (((char *) var_s0_2) + 0x18))) ^ 2) == 0)
-    {
-      do { func_800137B0(var_s1, D_8008AFB0, -1, -1, 2); } while (0);
-    }
-    var_s1 += 0x4C;
-    var_s0_2 += 23;
-    var_s2_2 += 1;
-    goto loop_7;
+  var_s2_2 = 0;
+  var_s0_2 = D_8007F618;
+  while (1) {
+      if (var_s2_2 < D_8007DA40) {
+          if (((*((u8 *) (((char *) var_s0_2) + 0x18))) ^ 2) == 0)
+          {
+            do { func_800137B0(var_s1, D_8008AFB0, -1, -1, 2); } while (0);
+          }
+          var_s1 += 0x4C;
+          var_s0_2 += 23;
+          var_s2_2 += 1;
+      } else {
+          break;
+      }
   }
 
 }

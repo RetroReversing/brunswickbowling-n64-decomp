@@ -31,12 +31,11 @@ void func_80010E04(void **arg0, s16 arg1, s32 arg2, f64 *arg3, f64 *arg4, f64 *a
     s32 temp_s2;
     u32 temp_call;
     s32 var_a0;
-    s32 var_a0_2;
+    
     s32 var_s1;
     s32 var_s3;
     s32 var_sentinel;
     s32 var_v0;
-    s32 var_v1;
     s32 var_v1_2;
     void *temp_a3;
     void *var_v1_3;
@@ -51,14 +50,15 @@ void func_80010E04(void **arg0, s16 arg1, s32 arg2, f64 *arg3, f64 *arg4, f64 *a
         *arg7 = (s32) M2C_FIELD(*arg0, u8 *, 0);
     }
     var_s3 = -1;
+    (void)&var_sentinel;
     var_sentinel = var_s3;
     var_a0 = M2C_FIELD(*arg0, s16 *, 2) - 1;
     if (var_a0 >= 0)
     {
-        var_v1 = var_a0 * 0x28;
-        for (; var_a0 >= 0 && var_s3 == var_sentinel; var_a0--, var_v1 -= 0x28)
+        var_s1 = var_a0 * 0x28;
+        for (; var_a0 >= 0 && var_s3 == var_sentinel; var_a0--, var_s1 -= 0x28)
         {
-            if (arg1 == M2C_FIELD((*arg0 + var_v1), s16 *, 8))
+            if (arg1 == M2C_FIELD((*arg0 + var_s1), s16 *, 8))
             {
                 var_s3 = var_a0;
             }
@@ -144,19 +144,23 @@ block_35:
               var_v0 = 9;
             }
             temp_a3 = *arg0;
-            temp_a1 = M2C_FIELD(temp_a3, s16 *, 2);
-            var_a0_2 = 0;
+            do
+            {
+              temp_a1 = M2C_FIELD(temp_a3, s16 *, 2);
+            }
+            while (0);
+            saved_reg_s1 = 0;
             if (temp_a1 > 0)
             {
                 var_v1_3 = temp_a3;
                 do
                 {
-                    if (*(s16 *)((s8 *)D_8007D6E4 + ((s32) (var_v0 << 0x10) >> 0xF)) == M2C_FIELD(var_v1_3, s16 *, var_a0_2 * 0x28 + 8))
+                    if (*(s16 *)((s8 *)D_8007D6E4 + ((s32) (var_v0 << 0x10) >> 0xF)) == M2C_FIELD(var_v1_3, s16 *, saved_reg_s1 * 0x28 + 8))
                     {
-                        var_s3 = var_a0_2;
+                        var_s3 = saved_reg_s1;
                     }
-                    var_a0_2 += 1;
-                } while (var_a0_2 < temp_a1);
+                    saved_reg_s1 += 1;
+                } while (saved_reg_s1 < temp_a1);
             }
         }
     temp_s1 = *(s32 *)((arg2 * 4) + D_8007D6C8);

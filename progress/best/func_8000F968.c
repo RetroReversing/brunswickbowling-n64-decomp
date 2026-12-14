@@ -34,17 +34,19 @@ char *__repair_addr;
     do {
         __repair_entry___repair_addr = __repair_addr;
         var_a1 = (D_80099140 * 0x48) + D_8007C3F4;
-        var_a2 = var_a1 - 0x48;
-        temp_a3 = var_a1 - 8;
+        { void *m = var_a1;
+        var_a2 = m - 0x48;
+        temp_a3 = m - 8;
         d_8007bb04_base = (u16 *)&D_8007BB04;
         __base_D_8007B210 = &D_8007B210;
         d_8007bb04_base[(*__base_D_8007B210)] = D_80099140;
         ((u16 *) &D_8007B214)[(*__base_D_8007B210)] = 0x10;
-__repair_addr = (char *)((s8 *)var_a1 + 0);
+__repair_addr = (char *)((s8 *)m + 0);
 
 loop_2:
         (*(s32 *)(__repair_entry___repair_addr)) = (s32) (*(const s32 *)((s8 *)var_a2 + 0));
-        ((__repair_field_4 *)var_a1)->value = (s32) (*(const s32 *)((s8 *)var_a2 + 4));
+        ((__repair_field_4 *)m)->value = (s32) (*(const s32 *)((s8 *)var_a2 + 4));
+        }
         (*(s32 *)((s8 *)var_a1 + 8)) = (s32) (*(const s32 *)((s8 *)var_a2 + 8));
         (*(s32 *)((s8 *)var_a1 + 0xC)) = (s32) (*(const s32 *)((s8 *)var_a2 + 0xC));
         do { var_a2 += 0x10; } while (0);

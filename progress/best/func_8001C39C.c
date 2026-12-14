@@ -25,6 +25,7 @@ s32 sprintfToBuffer();
 extern char D_800749B8[];
 extern char D_800749CC[];
 extern char D_800749D8[];
+extern u8 D_800739DC[];
 extern char D_800749DC[];
 extern char D_800749F0[];
 extern char D_80074A00[];
@@ -56,8 +57,7 @@ extern char D_8008EB34[];
 typedef struct { unsigned char head[0x8C]; int field; } __repair_view8C_s32;
 void func_8001C39C(s32 arg0) {
     s32 *var_a0;
-    s32 *var_a0_2;
-    s32 * var_a0_2_arm;
+    
     s32 *var_a1;
     s32 *var_a1_2;
     s32 *var_a2_2;
@@ -65,6 +65,9 @@ void func_8001C39C(s32 arg0) {
     s32 temp_v0_2;
     s32 var_v1;
     void *temp_v0;
+    char *__base_D_800749B8;
+
+    __base_D_800749B8 = D_800749B8; do { } while (0);
 
     if ((((__repair_view8C_s32 *)&D_8008EB34)->field) >= 0)
     {
@@ -76,21 +79,21 @@ void func_8001C39C(s32 arg0) {
         }
         if (var_v1 != 0)
         {
-            sprintfToBuffer(D_8008D9EC, D_800749B8);
+            sprintfToBuffer(D_8008D9EC, __base_D_800749B8);
             var_a0 = D_8008D9EC + 0x20;
-            var_a1 = D_800749CC;
-            sprintfToBuffer(var_a0, var_a1);
-            sprintfToBuffer(D_8008D9EC + 0x40, (D_800749CC + 0xc), func_80041730(D_8008EB34, -1));
+            var_a1 = (__base_D_800749B8 + 0x14);
+            do { sprintfToBuffer(var_a0, var_a1); } while (0);
+            sprintfToBuffer(D_8008D9EC + 0x40, ((__base_D_800749B8 + 0x14) + 0xc), func_80041730(D_8008EB34, -1));
             var_a2 = 3;
         }
         else
         {
-            if (func_80020704(D_80083BA8, D_800749B8) != 0)
+            if (func_80020704(D_80083BA8, __base_D_800749B8) != 0)
             {
-                sprintfToBuffer(D_8008D9EC, D_800749DC);
+                sprintfToBuffer(D_8008D9EC, (D_800749DC-4));
                 sprintfToBuffer(D_8008D9EC + 0x20, D_800749F0);
-                sprintfToBuffer(D_8008D9EC + 0x40, (D_800749CC + 0xc), func_80041730(D_8008EB34, -1));
-                sprintfToBuffer(D_8008D9EC + 0x60, ((D_800749DC-4) + 0x24));
+                sprintfToBuffer(D_8008D9EC + 0x40, ((__base_D_800749B8 + 0x14) + 0xc), func_80041730(D_8008EB34, -1));
+                sprintfToBuffer(D_8008D9EC + 0x60, (((D_800739DC + 0x1000)-4) + 0x24));
                 sprintfToBuffer(D_8008D9EC + 0x80, D_80074A10);
                 var_a2 = 5;
             }
@@ -100,7 +103,7 @@ void func_8001C39C(s32 arg0) {
                 var_a0 = D_8008D9EC + 0x20;
                 var_a1 = D_80074A2C;
                 sprintfToBuffer(var_a0, var_a1);
-                sprintfToBuffer(D_8008D9EC + 0x40, (D_800749CC + 0xc), func_80041730(D_8008EB34, -1));
+                sprintfToBuffer(D_8008D9EC + 0x40, ((__base_D_800749B8 + 0x14) + 0xc), func_80041730(D_8008EB34, -1));
                 var_a2 = 3;
             }
         }
@@ -111,7 +114,7 @@ void func_8001C39C(s32 arg0) {
         {
             sprintfToBuffer(D_8008D9EC, D_80074A3C);
             var_a1_2 = D_80074A4C;
-            var_a0_2 = D_8008D9EC + 0x20;
+            var_a0 = D_8008D9EC + 0x20;
             goto block_16;
         }
         temp_v0_2 = func_800416D0(D_8008EB34);
@@ -127,19 +130,22 @@ void func_8001C39C(s32 arg0) {
         case 4:
             sprintfToBuffer(D_8008D9EC, D_80074A98);
             var_a1_2 = D_80074AA8;
-            var_a0_2_arm = D_8008D9EC + 0x20;
+            var_a0 = D_8008D9EC + 0x20;
 block_16:
-            sprintfToBuffer(var_a0_2_arm, var_a1_2);
+            sprintfToBuffer(var_a0, var_a1_2);
             var_a2 = 2;
             break;
         default:
             sprintfToBuffer(D_8008D9EC, D_80074A5C);
             sprintfToBuffer(D_8008D9EC + 0x20, D_80074A68);
             sprintfToBuffer(D_8008D9EC + 0x40, D_80074AB8);
-            var_a2_2 = D_80074AD8;
             if (func_8004176C(D_8008EB34) >= 2)
             {
                 var_a2_2 = D_80074AD0;
+            }
+            else
+            {
+              var_a2_2 = D_80074AD8;
             }
             sprintfToBuffer(D_8008DA4C, D_80074AE0, var_a2_2);
             sprintfToBuffer(D_8008DA4C + 0x20, D_80074AEC);

@@ -21,6 +21,7 @@ void func_8002949C(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     char *var_s0;
     char *var_s1_2;
     s32 temp_s3;
+    s32 __repair_temp_s3_1;
     s32 temp_s4;
     s32 temp_t0;
     s32 temp_v0;
@@ -46,9 +47,8 @@ loop_1:
     var_s1 += 0x28;
     temp_s4 = M2C_FIELD(arg0, s32 *, 8) + 4;
     temp_s3 = (arg3 * temp_s4); temp_t0 = temp_s3 + 0x14;
-    temp_s3 = 0x78;
-    temp_s3 -= (temp_t0 >> 1);
-    func_80045050(D_8008ED80, 0x140 - (var_s1 >> 1), temp_s3, 0, var_s1, temp_t0, 8, 8, 8, 1, 0);
+    __repair_temp_s3_1 = 0x78 - (temp_t0 >> 1);
+    func_80045050(D_8008ED80, 0x140 - (var_s1 >> 1), __repair_temp_s3_1, 0, var_s1, temp_t0, 8, 8, 8, 1, 0);
     var_s2_2 = 0;
     do {
         var_s0_2 = 0xA;
@@ -60,7 +60,7 @@ loop_1:
             var_s0_2 += temp_s4;
             var_s1_2 += 4;
             var_s2_2 += 1;
-            func_80039738(arg0, arg1, 1, 0x140, (s32) (s16) (temp_s3 + var_s0_2), temp_v0_2);
+            func_80039738(arg0, arg1, 1, 0x140, (s32) (s16) (__repair_temp_s3_1 + var_s0_2), temp_v0_2);
         } while (var_s2_2 < arg3);
     }
 }

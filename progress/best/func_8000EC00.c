@@ -1,4 +1,4 @@
-void func_80010BCC(void *);
+void func_80010BCC(s32, void *);
 s32 func_8002AB14(s32);
 void func_800439CC(void);
 s32 func_8000F784(void);
@@ -44,16 +44,18 @@ void func_8000EC00(s32 arg0, s32 arg1) {
     s32 var_s2;
     s32 var_s7;
     u8 *var_s5;
+    f64 temp_copy;
 
     var_fp = arg0;
     D_8007B210 = 0;
     D_80099140 = 0;
     D_8007CCDC = 0;
-    if (arg1 != 0) {
+    if (arg1 != 0)
+    {
         func_800439CC();
     }
     var_s3 = &D_8007C404;
-    var_s7 = 0;
+    /*__repair_loop_weight*/do { var_s7 = 0; } while (0);
     var_s0 = (u8 *) &D_8007C4F0;
     var_s6 = jtbl_800731F0;
     var_s5 = (u8 *) &D_8007C4F0 + 0x18;
@@ -63,37 +65,53 @@ void func_8000EC00(s32 arg0, s32 arg1) {
     D_8007CCD8 = arg0 << 0x10;
 loop_3:
     temp_v0 = var_fp * 2;
-    if ((s32) var_s3 < (s32) (&D_8007C404 + 0x28)) {
+    if ((s32) var_s3 < (s32) (&D_8007C404 + 0x28))
+    {
         var_fp = temp_v0;
-        if (!(temp_v0 & 0x8000)) {
+        if (!(temp_v0 & 0x8000))
+        {
             *(s32 *)(var_s0 + 0x48) = 0;
             *var_s3 = 0;
-        } else {
+        }
+        else
+        {
             *(s32 *)(var_s0 + 0x48) = 1;
             *(s32 *)(var_s0 + 0x18) = 0;
             *(s32 *)(var_s0 + 0x1C) = 0;
             *(f64 *)(var_s0 + 0x20) = temp_fs1;
             *(s32 *)(var_s0 + 0x28) = 0;
             *(s32 *)(var_s0 + 0x2C) = 0;
-            if (arg1 != 0) {
+            if (arg1 != 0)
+            {
                 *(s32 *)(var_s0 + 0x38) = 0;
                 *(s32 *)(var_s0 + 0x3C) = 0;
-                if (func_8002AB14(2) != 0) {
+                if (func_8002AB14(2) != 0)
+                {
                     *(f64 *)(var_s0 + 0x30) = temp_fs0 - ((f64) func_8002AB14(0x10) * temp_fs2);
-                    var_fv0 = temp_fs1;
-                    if (func_8002AB14(2) != 0) {
+                    if (func_8002AB14(2) != 0)
+                    {
                         var_fv0 = temp_fs0;
                     }
-                } else {
-                    var_fv0_2 = temp_fs1;
-                    if (func_8002AB14(2) != 0) {
+                    else
+                    {
+                      var_fv0 = temp_fs1;
+                    }
+                }
+                else
+                {
+                    if (func_8002AB14(2) != 0)
+                    {
                         var_fv0_2 = D_800731E8;
+                    }
+                    else
+                    {
+                      var_fv0_2 = temp_fs1;
                     }
                     *(f64 *)(var_s0 + 0x30) = var_fv0_2;
                     var_fv0 = temp_fs0 - ((f64) func_8002AB14(0x10) * temp_fs2);
                 }
                 *(f64 *)(var_s0 + 0x40) = var_fv0;
-                func_80010BCC(var_s5 + 0x18);
+                func_80010BCC(arg0, var_s5 + 0x18);
             }
             *(s32 *)(var_s0 + 0x50) = 0;
             *(s32 *)(var_s0 + 0x54) = 0;
@@ -107,8 +125,10 @@ loop_3:
             *(s32 *)(var_s0 + 0x74) = 0;
             *(s32 *)(var_s0 + 0x78) = 0;
             *(s32 *)(var_s0 + 0x7C) = 0;
-            if ((u32) var_s3 < (u32) (&D_8007C404 + 0x28)) {
-                switch (*var_s6) {
+            if ((u32) var_s3 < (u32) (&D_8007C404 + 0x28))
+            {
+                switch (*var_s6)
+                {
                 case 0:
                     var_s2 = 0;
                     var_s1 = var_s2;
@@ -163,16 +183,17 @@ loop_3:
             *(f64 *)(var_s0 + 0x88) = D_80073248;
             *(f64 *)(var_s0 + 0x90) = temp_fv1;
             *(f64 *)(var_s0 + 0xA8) = temp_fv1;
+            temp_copy = D_80073250;
             *(f64 *)(var_s0 + 0xC0) = temp_fv1;
-            *(f64 *)(var_s0 + 0xA0) = D_80073250;
+            *(f64 *)(var_s0 + 0xA0) = temp_copy;
             *var_s3 = 0;
         }
-        var_s3 += 1;
+        do { var_s3 += 1; } while (0);
         temp_v0_2 = (s32 *) ((u8 *) &D_8007C42C + var_s7);
-        var_s7 += 4;
+        do { var_s7 += 4; } while (0);
         var_s0 += 0xC8;
-        var_s6 += 1;
-        var_s5 += 0xC8;
+        do { var_s6 += 1; } while (0);
+        do { var_s5 += 0xC8; } while (0);
         *temp_v0_2 = 0;
         goto loop_3;
     }

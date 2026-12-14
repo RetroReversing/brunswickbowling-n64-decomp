@@ -35,7 +35,7 @@ s32 func_8001A948(void *arg0) {
             break;
         }
     }
-    temp_a0 = func_80047B44(D_800926E8);
+    do { temp_a0 = func_80047B44(D_800926E8); } while (0);
     if ((s16)((PtrRec_arg0 *)arg0)->f1A != 0) {
         if (temp_a0 == 0) {
             return 1;
