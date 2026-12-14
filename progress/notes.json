@@ -1533,14 +1533,6 @@
   "score_after": 120
  },
  {
-  "function": "func_80010D14",
-  "text": "Profile probe: this saved C scores 255 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1795628903.875551,
-  "score_before": 315,
-  "score_after": 255
- },
- {
   "function": "func_80060C04",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097950;\nextern char D_800A76C0[];\nextern char D_800A76B0[];\n\nvoid func_80060C04(void)\n{\n    s32 sp10;\n\n    if (D_80097950 == 0) {\n        D_80097950 = 1;\n        osCreateMesgQueue(D_800A76C0, D_800A76B0, 1);\n        osSendMesg(D_800A76C0, 0, 0);\n    }\n    osRecvMesg(D_800A76C0, &sp10, 1);\n}",
   "by": "autopilot",
@@ -6442,24 +6434,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
  },
  {
-  "function": "func_80010D14",
-  "text": "Hand-off of func_80010D14: best 310 (12 differing rows) in /tmp/dd-br-dec11-3a/candidate_distinct_product.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | jal func_80057DC0\n  o | jal func_80057DC0 | \n  o | nop | \n  | | bc1f .L64 [bytes 45000007] | bc1f .L64 [bytes 45000008]\n  o |  | nop\n  o |  | nop\n  r | add.d $f22, $f22, $f20 | add.d $f20, $f20, $f22\n  r | mul.d $f0, $f22, $f0 | mul.d $f0, $f20, $f0\n  o |  | add.d $f0, $f2, $f0\n  i | ldc1 $f20, 0x18($sp) | ldc1 $f22, 0x20($sp)\n  o | add.d $f0, $f2, $f0 | \n  i | ldc1 $f22, 0x20($sp) | ldc1 $f20, 0x18($sp)\n\nRegister pairs (explain_regs.py):\n  $f20 where the target has $f22 (2 rows):\n  why not $f22: $f22 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f22 where the target has $f20 (1 row):\n  why not $f20: pseudo 75 conflicts with it and was allocated first (priority 1.23 > 0.50) into $f20: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - Original KMC saved source: 315; baseline SN281 fp32 diagnostic: 160\n  - Positive inner comparison without original goto/label: SN281 fp32 295\n  - Positive comparison with original goto/label, KMC submission: tied315; SN281 fp32 35\n  - Explicit product/sum/product reusing temp_fv0: SN281 fp32 170\n  - Compiler-map SN281 fp64 on positive-comparison source: 95\n  - Distinct temp_product with sum into var_fs0: SN281 fp32 30; KMC submitted and saved310\n  - Distinct temp_product with sum into var_fs1: SN281 fp32 80\n  - Distinct temp_sum local (and copy-plus-accumulate variant): SN281 fp32 35\n  - Swap var_fs0/var_fs1 declarations only: SN281 fp32 30; plus var_fs1 accumulation: 80\n  - SN272 0001 + 0004 assembler profile: 250 (historical old source note255)\n  - Compound var_fs1 accumulation: SN281 fp32 80\n  - register hints on var_fs0 or var_fs1: SN281 fp32 30\n  - register hint on temp_sum: SN281 fp32 35\n\nFindings:\nBest faithful source is /tmp/dd-br-dec11-3a/candidate_distinct_product.c, saved by current KMC judge at310 (improves315), with diagnostic SN281 fp32 score30. The faithful source preserves the original branch/goto layout, moves var_ft0=temp_fv0 after the positive inner <= test (same unordered-NaN behavior as else for !(x<=temp_fv0)), then sequences temp_product=var_ft0*D_800734B0; var_fs0=var_fs1+var_fs0; return temp_product+(var_fs0*D_800734B8), preserving target FP operation order. Target still differs in final two FPR operations: target add.d/mul.d use $f22; candidate uses $f20, plus resulting epilogue restore ordering. Passes.py shows current SN32 allocation assigns var_fs0 pseudo83 to f20 (priority1.286) and var_fs1 pseudo84 to f22 (priority0.522). Assigning sum to var_fs1 or compound form changes earlier call-result FPR assignments and scores80; temp_sum and register hints do not improve. The compiler-map SN281 fp64 profile scores95, SN281 fp32 is closest. Callee target takes and returns f64; input pointer has three f64 fields; D_800734B0/B8 are BSS f64 weights. No exact match; stall is the final accumulator pseudo choosing f20 instead of target f22 without disturbing the earlier call-result FPR assignments.",
-  "by": "manual-04eba1ee47564993",
-  "created_at": 1796990021.322143,
-  "score_before": 315,
-  "score_after": 310,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
- },
- {
-  "function": "func_80010D14",
-  "text": "handed off at 310: see the note (13 approaches tried)",
-  "by": "manual-04eba1ee47564993",
-  "created_at": 1796990021.870698,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
- },
- {
   "function": "func_8000F198",
   "text": "WARNING: Do not submit the KMC prove_chain helper_live_arguments candidate. It rewrites the target no-argument `func_80010274()` call as a three-argument call (`temp_a0_3, var_a2_2, temp_ft5_4`). Target/callee evidence shows func_80010274 operates on global D_8007C458, with no incoming arguments. Unsafe full candidate and diff preserved at /tmp/dd-br-dec11-4n/unsafe-helper-live-arguments.c and .diff. Proof-chain score 11877 is not faithful. The saved best remains the faithful 21282 source.",
   "by": "manual-cd9684109b794ff5",
@@ -6936,15 +6910,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
-  "function": "func_80010D14",
-  "text": "Profile probe: this saved C scores 90 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 310 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002050.058602,
-  "score_before": 310,
-  "score_after": 90,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
  },
  {
   "function": "func_80047B44",
@@ -9421,14 +9386,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
  },
  {
-  "function": "func_80010D14",
-  "text": "Reproduced current-source SN281 mfp32 score 30 and recorded diagnostic trial 959b90efbdd829f91b70; SN272 variants score 250. Ordered comparison reversals with original accumulator tie 30; using first-value alias plus alternate accumulator gives 80. Reusing dead third-result or selected-largest local as sum gives 230/545; distinct-sum prior source scores 35 (sum in f0 instead of target f22). Sum-result transfers between existing locals give 80/30. All preserve operation and global-read order; no candidate submitted. Remaining issue is f20 vs target f22 sum and restore ordering.",
-  "by": "manual-36db82de19df4d75",
-  "created_at": 1797030460.539366,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "func_8002BFC8",
   "text": "Current SN105 revision d182a69c4fa8f24f2453 attempt184683624217: target-backed shared shifted return, initial value carrier, type2 signed16 total/adjusted, and s32 first-byte local. Exact full diff has only target move a0,v0 missing and final shift using v0 instead of a0. Target low16 behavior preserved for all inputs, including defined unsigned left shifts, and type1 rereads +0xF only in arg1==0 arm. Type2 total u16 ties, adjusted u16 worsens; simple carrier copies/final s16 local and six declaration permutations tie. -fno-peephole/-fno-cse-follow-jumps tie, -fno-schedule-insns2 worsens; no profile changed. Avoid dead_copy_source (inserts synthetic dead assignment) or fake register scaffolding.",
   "by": "manual-b31218a1e9d64475",
@@ -9463,14 +9420,6 @@
   "score_before": 1283,
   "score_after": 681,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
- },
- {
-  "function": "func_80010D14",
-  "text": "Further SN281 mfp32 diagnostics: O3 and -fno-schedule-insns tie 30; O1 and -fno-schedule-insns2 170; -fno-caller-saves and either CSE-cross-block disable tie 30; -fno-regmove no verdict. Ordered comma-expression variants score 30/80. No profile applied, no candidate submitted; operation/exception and global-read order preserved.",
-  "by": "manual-36db82de19df4d75",
-  "created_at": 1797031833.406081,
-  "score_before": 310,
-  "score_after": 310
  },
  {
   "function": "string_length_8003aea0",
@@ -9543,22 +9492,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d401532ee03ddf927b57f4b84194a3c894fac8868891302192d00241c51221b"
- },
- {
-  "function": "func_80010D14",
-  "text": "Hand-off of func_80010D14: best 310 (12 differing rows) in /tmp/dd-terra1o/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | jal func_80057DC0\n  o | jal func_80057DC0 | \n  o | nop | \n  | | bc1f .L64 [bytes 45000007] | bc1f .L64 [bytes 45000008]\n  o |  | nop\n  o |  | nop\n  r | add.d $f22, $f22, $f20 | add.d $f20, $f20, $f22\n  r | mul.d $f0, $f22, $f0 | mul.d $f0, $f20, $f0\n  o |  | add.d $f0, $f2, $f0\n  i | ldc1 $f20, 0x18($sp) | ldc1 $f22, 0x20($sp)\n  o | add.d $f0, $f2, $f0 | \n  i | ldc1 $f22, 0x20($sp) | ldc1 $f20, 0x18($sp)\n\nRegister pairs (explain_regs.py):\n  $f20 where the target has $f22 (2 rows):\n  why not $f22: $f22 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f22 where the target has $f20 (1 row):\n  why not $f20: pseudo 75 conflicts with it and was allocated first (priority 1.23 > 0.50) into $f20: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - SN281 mfp32 score 30 reproduced and recorded trial 959b90efbdd829f91b70\n  - SN272 variants 250; FP comparison and accumulator aliases 30 or 80; dead-value reuse 230 or 545; distinct-sum source 35\n  - SN mfp32 scheduler and optimizer changes tie 30 or score 170; comma sequences 30 or 80\n  - Three FP reuse families generated no children\n\nFindings:\nReviewed SN source at score 30 differs in ordered double sum and multiply using f20 instead of target f22 and reverse FPR restore order. Preserve NaN and exception behavior and global read order. Evidence at /tmp/terra1o-evidence; KMC saved best remains 310.",
-  "by": "manual-36db82de19df4d75",
-  "created_at": 1797032846.861346,
-  "score_before": 310,
-  "score_after": 310
- },
- {
-  "function": "func_80010D14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 310: see the note (4 approaches tried)",
-  "by": "manual-36db82de19df4d75",
-  "created_at": 1797032846.878499,
-  "score_before": 310,
-  "score_after": 310
  },
  {
   "function": "func_80023B50",
@@ -15497,15 +15430,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0c4fcc2091699c9ec6f5d3fbdf10029a619e307751119af7deafbf52a1d09bd5"
  },
  {
-  "function": "func_80010D14",
-  "text": "Under sn-n64-281 -mfp32 (try_compiler): 30 (99.4%). Only diffs are two f20/f22 regalloc swaps: target add.d $f22,$f22,$f20 and mul.d $f0,$f22,$f0, spills ldc1 f20 at 0x18 and f22 at 0x20. Tried decl-order swap and final add operand swap: both still 30. Own kmc profile: 310 (bc1f delay/branch layout differs). Next: swap the roles of var_fs0/var_fs1 via temps for the first two call results, under sn-n64-281 -mfp32.",
-  "by": "claude-haiku-69",
-  "created_at": 1797206631.261887,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
- },
- {
   "function": "func_8001C2E0",
   "text": "Plain-C rewrite scores 1435 under the own profile (saved best 675 from the fenced draft is kept). Target keeps arg0 in s1 and &D_80083060 in s0 across the first call; the loop wants data=&D_8008D9EC in a0 and &D_8008CEB0 in a2 (ours swaps those roles, so the raw address diff at row 35 shows). Next: express the loop with two separate pointer locals in the target's order (a0 data, v1 row), and keep the call's &D_80083060 in a local.",
   "by": "claude-haiku-69",
@@ -16337,5 +16261,81 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
+ },
+ {
+  "function": "func_80010D14",
+  "text": "Profile probe: this saved C scores 255 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1795628903.875551,
+  "score_before": 315,
+  "score_after": 255
+ },
+ {
+  "function": "func_80010D14",
+  "text": "Hand-off of func_80010D14: best 310 (12 differing rows) in /tmp/dd-br-dec11-3a/candidate_distinct_product.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | jal func_80057DC0\n  o | jal func_80057DC0 | \n  o | nop | \n  | | bc1f .L64 [bytes 45000007] | bc1f .L64 [bytes 45000008]\n  o |  | nop\n  o |  | nop\n  r | add.d $f22, $f22, $f20 | add.d $f20, $f20, $f22\n  r | mul.d $f0, $f22, $f0 | mul.d $f0, $f20, $f0\n  o |  | add.d $f0, $f2, $f0\n  i | ldc1 $f20, 0x18($sp) | ldc1 $f22, 0x20($sp)\n  o | add.d $f0, $f2, $f0 | \n  i | ldc1 $f22, 0x20($sp) | ldc1 $f20, 0x18($sp)\n\nRegister pairs (explain_regs.py):\n  $f20 where the target has $f22 (2 rows):\n  why not $f22: $f22 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f22 where the target has $f20 (1 row):\n  why not $f20: pseudo 75 conflicts with it and was allocated first (priority 1.23 > 0.50) into $f20: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - Original KMC saved source: 315; baseline SN281 fp32 diagnostic: 160\n  - Positive inner comparison without original goto/label: SN281 fp32 295\n  - Positive comparison with original goto/label, KMC submission: tied315; SN281 fp32 35\n  - Explicit product/sum/product reusing temp_fv0: SN281 fp32 170\n  - Compiler-map SN281 fp64 on positive-comparison source: 95\n  - Distinct temp_product with sum into var_fs0: SN281 fp32 30; KMC submitted and saved310\n  - Distinct temp_product with sum into var_fs1: SN281 fp32 80\n  - Distinct temp_sum local (and copy-plus-accumulate variant): SN281 fp32 35\n  - Swap var_fs0/var_fs1 declarations only: SN281 fp32 30; plus var_fs1 accumulation: 80\n  - SN272 0001 + 0004 assembler profile: 250 (historical old source note255)\n  - Compound var_fs1 accumulation: SN281 fp32 80\n  - register hints on var_fs0 or var_fs1: SN281 fp32 30\n  - register hint on temp_sum: SN281 fp32 35\n\nFindings:\nBest faithful source is /tmp/dd-br-dec11-3a/candidate_distinct_product.c, saved by current KMC judge at310 (improves315), with diagnostic SN281 fp32 score30. The faithful source preserves the original branch/goto layout, moves var_ft0=temp_fv0 after the positive inner <= test (same unordered-NaN behavior as else for !(x<=temp_fv0)), then sequences temp_product=var_ft0*D_800734B0; var_fs0=var_fs1+var_fs0; return temp_product+(var_fs0*D_800734B8), preserving target FP operation order. Target still differs in final two FPR operations: target add.d/mul.d use $f22; candidate uses $f20, plus resulting epilogue restore ordering. Passes.py shows current SN32 allocation assigns var_fs0 pseudo83 to f20 (priority1.286) and var_fs1 pseudo84 to f22 (priority0.522). Assigning sum to var_fs1 or compound form changes earlier call-result FPR assignments and scores80; temp_sum and register hints do not improve. The compiler-map SN281 fp64 profile scores95, SN281 fp32 is closest. Callee target takes and returns f64; input pointer has three f64 fields; D_800734B0/B8 are BSS f64 weights. No exact match; stall is the final accumulator pseudo choosing f20 instead of target f22 without disturbing the earlier call-result FPR assignments.",
+  "by": "manual-04eba1ee47564993",
+  "created_at": 1796990021.322143,
+  "score_before": 315,
+  "score_after": 310,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
+ },
+ {
+  "function": "func_80010D14",
+  "text": "handed off at 310: see the note (13 approaches tried)",
+  "by": "manual-04eba1ee47564993",
+  "created_at": 1796990021.870698,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
+ },
+ {
+  "function": "func_80010D14",
+  "text": "Profile probe: this saved C scores 90 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 310 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002050.058602,
+  "score_before": 310,
+  "score_after": 90,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
+ },
+ {
+  "function": "func_80010D14",
+  "text": "Reproduced current-source SN281 mfp32 score 30 and recorded diagnostic trial 959b90efbdd829f91b70; SN272 variants score 250. Ordered comparison reversals with original accumulator tie 30; using first-value alias plus alternate accumulator gives 80. Reusing dead third-result or selected-largest local as sum gives 230/545; distinct-sum prior source scores 35 (sum in f0 instead of target f22). Sum-result transfers between existing locals give 80/30. All preserve operation and global-read order; no candidate submitted. Remaining issue is f20 vs target f22 sum and restore ordering.",
+  "by": "manual-36db82de19df4d75",
+  "created_at": 1797030460.539366,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_80010D14",
+  "text": "Further SN281 mfp32 diagnostics: O3 and -fno-schedule-insns tie 30; O1 and -fno-schedule-insns2 170; -fno-caller-saves and either CSE-cross-block disable tie 30; -fno-regmove no verdict. Ordered comma-expression variants score 30/80. No profile applied, no candidate submitted; operation/exception and global-read order preserved.",
+  "by": "manual-36db82de19df4d75",
+  "created_at": 1797031833.406081,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_80010D14",
+  "text": "Hand-off of func_80010D14: best 310 (12 differing rows) in /tmp/dd-terra1o/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | jal func_80057DC0\n  o | jal func_80057DC0 | \n  o | nop | \n  | | bc1f .L64 [bytes 45000007] | bc1f .L64 [bytes 45000008]\n  o |  | nop\n  o |  | nop\n  r | add.d $f22, $f22, $f20 | add.d $f20, $f20, $f22\n  r | mul.d $f0, $f22, $f0 | mul.d $f0, $f20, $f0\n  o |  | add.d $f0, $f2, $f0\n  i | ldc1 $f20, 0x18($sp) | ldc1 $f22, 0x20($sp)\n  o | add.d $f0, $f2, $f0 | \n  i | ldc1 $f22, 0x20($sp) | ldc1 $f20, 0x18($sp)\n\nRegister pairs (explain_regs.py):\n  $f20 where the target has $f22 (2 rows):\n  why not $f22: $f22 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f22 where the target has $f20 (1 row):\n  why not $f20: pseudo 75 conflicts with it and was allocated first (priority 1.23 > 0.50) into $f20: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - SN281 mfp32 score 30 reproduced and recorded trial 959b90efbdd829f91b70\n  - SN272 variants 250; FP comparison and accumulator aliases 30 or 80; dead-value reuse 230 or 545; distinct-sum source 35\n  - SN mfp32 scheduler and optimizer changes tie 30 or score 170; comma sequences 30 or 80\n  - Three FP reuse families generated no children\n\nFindings:\nReviewed SN source at score 30 differs in ordered double sum and multiply using f20 instead of target f22 and reverse FPR restore order. Preserve NaN and exception behavior and global read order. Evidence at /tmp/terra1o-evidence; KMC saved best remains 310.",
+  "by": "manual-36db82de19df4d75",
+  "created_at": 1797032846.861346,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_80010D14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 310: see the note (4 approaches tried)",
+  "by": "manual-36db82de19df4d75",
+  "created_at": 1797032846.878499,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_80010D14",
+  "text": "Under sn-n64-281 -mfp32 (try_compiler): 30 (99.4%). Only diffs are two f20/f22 regalloc swaps: target add.d $f22,$f22,$f20 and mul.d $f0,$f22,$f0, spills ldc1 f20 at 0x18 and f22 at 0x20. Tried decl-order swap and final add operand swap: both still 30. Own kmc profile: 310 (bc1f delay/branch layout differs). Next: swap the roles of var_fs0/var_fs1 via temps for the first two call results, under sn-n64-281 -mfp32.",
+  "by": "claude-haiku-69",
+  "created_at": 1797206631.261887,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
  }
 ]

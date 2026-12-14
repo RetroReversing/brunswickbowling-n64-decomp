@@ -24,7 +24,9 @@ f64 func_80010D14(void *arg0) {
     f64 var_ft0;
 
     var_fs1 = func_80057DC0(M2C_FIELD(arg0, f64 *, 0));
+    do {
     var_fs0 = func_80057DC0(M2C_FIELD(arg0, f64 *, 8));
+    } while (0);
     temp_fv0 = func_80057DC0(M2C_FIELD(arg0, f64 *, 0x10));
     if (var_fs1 <= temp_fv0) {
         if (var_fs0 <= temp_fv0) {
@@ -44,6 +46,6 @@ block_4:
         }
     }
     temp_product = var_ft0 * D_800734B0;
-    var_fs0 = var_fs1 + var_fs0;
-    return temp_product + (var_fs0 * D_800734B8);
+    var_fs1 = var_fs1 + var_fs0;
+    return temp_product + (var_fs1 * D_800734B8);
 }
