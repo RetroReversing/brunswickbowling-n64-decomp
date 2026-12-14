@@ -1298,7 +1298,8 @@
     "src/code_80044808_057FA0/func_80057FA0.c": "7c188fc3861da2dfdd7898659dc9b90a0cd504df305db0403237c32da53fca49",
     "src/code_8000EBB0_02C0DC/func_8002C0DC.c": "d5de45892ded05ba9d784896484ccb71669d7b8e3c6f00a29f6c60098616db7d",
     "src/code_8000EBB0_01AAB0/func_8001AAB0.c": "d602f023304843b667850f62a82ebed2a04e968163a54bc6a437952a476a280b",
-    "src/code_8000EBB0_032CE8/func_80032CE8.c": "7b9b4b1824a18b16f7bd4df329027d048044bd622a54684e3d5a2539d106e73e"
+    "src/code_8000EBB0_032CE8/func_80032CE8.c": "7b9b4b1824a18b16f7bd4df329027d048044bd622a54684e3d5a2539d106e73e",
+    "src/code_80044808_045050/func_80045050.c": "5186ee631ab921ad5fcbd0e731d87d6397301fdb6e6ba2c5d914e3c76ce62261"
   },
   "accepted": [
     "GotoMapByID",
@@ -2146,6 +2147,7 @@
     "func_800439CC",
     "func_80044FB0",
     "func_80045048",
+    "func_80045050",
     "func_80045188",
     "func_80045278",
     "func_80045B78",
@@ -2612,12 +2614,16 @@
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
     },
     {
-      "function": "func_80045050",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x450E6 (in or after func_80045050); sizes 8388608 vs 8388608\n"
+      "function": "func_80017B98",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x17CA6 (in or after func_80017B98); sizes 8388608 vs 8388608\n"
+    },
+    {
+      "function": "func_800558C4",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x558D2 (in or after func_800558C4); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1300,
+  "matched_app": 1302,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"

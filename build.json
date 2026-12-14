@@ -10084,16 +10084,20 @@
    ]
   },
   "282704:2147766352": {
-   "vram": 2147766352,
-   "function": "func_80045050",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2147766352,
+   "function": "func_80045050"
   },
   "203528:2147687176": {
    "vram": 2147687176,
@@ -24313,6 +24317,16 @@
    "rom_start": 497912,
    "rom_end": 497936,
    "vram": 2147981560
+  },
+  {
+   "rom_start": 476248,
+   "rom_end": 476256,
+   "vram": 2147959896
+  },
+  {
+   "rom_start": 498880,
+   "rom_end": 498920,
+   "vram": 2147982528
   }
  ],
  "assembly": [
@@ -33157,7 +33171,25 @@
    "seg": "code_80044808_045050",
    "vram": 2147766352,
    "rom": 282704,
-   "asm": "asm/nonmatchings/code_80044808_045050/func_80045050.s"
+   "asm": "asm/nonmatchings/code_80044808_045050/func_80045050.s",
+   "c": "src/code_80044808_045050/func_80045050.c",
+   "entry_only": true,
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     312
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147981560
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80045188",
