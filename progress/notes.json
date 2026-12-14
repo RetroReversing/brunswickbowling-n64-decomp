@@ -7865,5 +7865,67 @@
   "score_before": 1133,
   "score_after": 355,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef6a74a35a415756c4222f63ae7887a281db82bb3f3ad9adc7bdea0d57a6b142"
+ },
+ {
+  "function": "func_8004EAB8",
+  "text": "Near-match evidence (br-dec12-p6h): best score 60 under SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Corrected saved draft defects: use WordPair/WordBlock8 for the two disjoint 8-byte stack records so the target's word copies compile to LWL/LWR + SWL/SWR; use target's 3-argument func_8004C9A8 contract; func_8004E814 takes 3 args; compute the table offset as explicit modulo-32 stages; func_8004F05C returns the propagated func_8004F0B8 result (matched callers read $v0), so store it in D_8009CFC4. Original draft had unresolved M2C_UNALIGNED32 and an uninitialized return value. Current diff is only two reordered rows: target saves $ra at row 14 before first local store; candidate saves it later. Tried source declaration position, scoped temp_a0, and assignment-expression argument producer; all score 60 with identical instruction diff. Do not reorder observed global accesses/calls or stack writes to force the prologue; no target-backed source shape found yet. Source attempts remain in /tmp/dd-br-dec12-p6h/ while this claim is active.",
+  "by": "manual-91f4e9884f764e15",
+  "created_at": 1797060173.364254,
+  "score_before": 6403,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
+ },
+ {
+  "function": "func_8004EAB8",
+  "text": "Follow-up diagnostic: tested one unsigned parenthesized offset expression, `(((u32)arg0 - 1) << 2) + (((u32)arg0 << 6) + 0x14)`, preserving defined modulo-32 value. SN O2 reassociated it to `arg0*4 + 0x10` plus `arg0*0x40`, eliminating the target's `(arg0-1)` intermediate; score regressed 60 to 525 (69 vs 70 instructions). Saved at /tmp/dd-br-dec12-p6h/unsigned_expression.c; do not reuse without a source shape that blocks this reassociation while preserving the target arithmetic chain.",
+  "by": "manual-91f4e9884f764e15",
+  "created_at": 1797060805.829999,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
+ },
+ {
+  "function": "func_8004EAB8",
+  "text": "Hand-off of func_8004EAB8: best 60 (2 differing rows) in /tmp/br-dec12-p6h-func_8004EAB8-evidence/block8_copies.c.\n\nRemaining rows (marker | target | candidate):\n  o | sw $ra, 0x2c($sp) | \n  o |  | sw $ra, 0x2c($sp)\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - baseline saved C with undefined M2C_UNALIGNED32 and bad call interfaces: 6403\n  - memcpy plus explicit temporary copy: 5033, but wrong lw/sw and frame shape\n  - pointer return correction: 4670\n  - WordPair aggregate word-copy source: 2065 local fast_judge\n  - three-argument C9A8 and corrected call contracts: 1615\n  - explicit modulo-32 table offset stages: 1150\n  - remove unsupported C9A8 fourth argument: 340\n  - two explicit WordPair snapshots: 1849, frame 0x40\n  - WordBlock8 whole-block copy source: 60\n  - temp_a0 declaration position: 60, same instructions\n  - temp_a0 scoped to call lifetime: 60, same instructions\n  - assignment-expression call argument: 60, same instructions\n  - stack records scoped after offset computation: 60, same instructions\n  - single unsigned offset expression: 525 due reassociation to arg0*4+0x10\n\nFindings:\nExact SN281 profile is -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Best revision 5744fbaa6c5c419e7b9d, score 60, 70 instructions. Only diff is target sw $ra,0x2c($sp) at row 14 before first local store; candidate schedules the same save later. Compiler pass dump shows the same instruction multiset and a single basic block; SN compiler source unavailable. Faithful fixes: WordPair/WordBlock8 aggregate assignments for exact disjoint 8-byte stack copies (LWL/LWR+SWL/SWR), C9A8 takes 3 args, E814 takes 3 args, explicit unsigned 32-bit offset stages, F05C returns the propagated F0B8 allocation pointer. Source and trial evidence preserved under /tmp/br-dec12-p6h-func_8004EAB8-evidence; function note includes caveats. Avoid reordering target-observed global reads, stack stores or calls merely to force the RA spill.",
+  "by": "manual-91f4e9884f764e15",
+  "created_at": 1797062096.003404,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
+ },
+ {
+  "function": "func_8004EAB8",
+  "text": "handed off at 60: see the note (14 approaches tried)",
+  "by": "manual-91f4e9884f764e15",
+  "created_at": 1797062096.016314,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
+ },
+ {
+  "function": "func_8004EAB8",
+  "text": "Signature hints are unsafe as stated: target stores v0 returned from func_8004F05C, whose assembly returns directly after func_8004F0B8, so the matched void declaration omits a caller-observed return. Target also passes a2=0x3FC3 through func_8004E814 into func_8004D480, which saves that value and stores it at result+0; the matched one-argument wrapper omits this incoming-register contract. Do not drop return or third argument based on matched C alone.",
+  "by": "manual-5dedd70fcd904dd7",
+  "created_at": 1797116276.087269,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8004EAB8",
+  "text": "Saved 60 source declares func_8004EBD0 as a data object despite target passing the address of the matched void(void) function. Corrected declaration in attempt 184683624794 ties 60 with identical diff; source /tmp/brunswick-terra3af-evidence/corrected.c. Caller declarations for func_8004E814 and func_8004F05C match machine-observed argument and return behavior but conflict with their currently matched C definitions, requiring separate contract repair.",
+  "by": "manual-5dedd70fcd904dd7",
+  "created_at": 1797116913.396975,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
+ },
+ {
+  "function": "func_8004EAB8",
+  "text": "Clock-authorized handoff: 60-point SN281 candidate differs only in ra-save scheduling. start_from fixes func_8004EBD0 declaration from object to verified void(void) function; tied attempt 184683624794. Matched func_8004F05C void C conflicts with observed propagated node-or-NULL return, and matched func_8004E814 one-arg C omits a2 passed through and stored by func_8004D480. Preserve observed caller behavior and review callee contracts separately. Baseline, corrected C, and target traces are in /tmp/brunswick-terra3af-evidence/. Width/global/offset staging tied; reversed declarations score 86; SN272 scores 1211+, scheduler flags regress. No profile applied.\n(The best attempt is now C that does what the game does, score 60: the lower-scoring C before it doesn't.)",
+  "by": "manual-5dedd70fcd904dd7",
+  "created_at": 1797118987.562176,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
  }
 ]
