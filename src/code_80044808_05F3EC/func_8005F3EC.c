@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002B1BC in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E869C in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80026A8C in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */

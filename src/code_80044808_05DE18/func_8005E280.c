@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8009A0A4 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80067474 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E530 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -61,4 +61,3 @@ extern f64 D_8007A268;
     state->f90 = delta;
     return src;
 }
-

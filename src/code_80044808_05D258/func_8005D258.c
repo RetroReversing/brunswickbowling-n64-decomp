@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in approxSpecialFunc in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern f64 D_8007A1C8;
 extern f64 D_8007A1D0;
@@ -37,4 +37,3 @@ extern f64 D_8007A230;
   return D_8007A1E8 / (x * D_8007A1C8 + D_8007A1E8 + xSq * D_8007A1D0 + (xSq * x) * D_8007A1D8
          + xQuad * D_8007A1E0 + (xQuad * x) * D_8007A1F0 + (xQuad * xSq) * D_8007A1F8);
 }
-

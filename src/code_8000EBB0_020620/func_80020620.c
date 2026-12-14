@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,4 +19,3 @@ s32 func_80020620(s32 arg0, s32 arg1, s32 arg2) {
     temp = (arg1 * 0x94C) + 0x1B3A;
     return arg0 + temp + (arg2 * 0x50);
 }
-

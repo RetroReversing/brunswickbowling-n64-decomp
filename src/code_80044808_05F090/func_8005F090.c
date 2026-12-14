@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8003711C in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80068290 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80015CCC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -47,4 +47,3 @@ s32 func_8005F090(void) {
     }
     return var_a1;
 }
-

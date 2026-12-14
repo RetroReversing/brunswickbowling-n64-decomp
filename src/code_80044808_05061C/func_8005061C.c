@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594841.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,4 +30,3 @@ void func_8005061C(s32 arg0, s32 arg1, s32 arg2) {
     osPiStartDma(&D_8009D8B0, 0, 0, arg0, arg1, arg2, &D_8009D890);
     osRecvMesg(&D_8009D890, 0, 1);
 }
-

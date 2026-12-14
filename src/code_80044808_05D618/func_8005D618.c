@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8009943C in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006680C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D90C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -79,4 +79,3 @@ extern s32 D_800A5A7C;
     *(s32 *) (chan + 0x7C) = bank;
     chan[0xC9] = keptByte;
 }
-

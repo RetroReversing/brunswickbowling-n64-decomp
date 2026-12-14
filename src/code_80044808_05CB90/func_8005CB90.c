@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80073928 in SNOWBOARD KIDS2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80066CCC in RAINBOW SIX (matched), with its names changed by decompdecomp */
 /* identical to func_8002CCE0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -60,4 +60,3 @@ extern M2C_UNK D_800A5D10;
         alSynSetPitch(&D_800A5D10, D_800A5A58 + (voiceIndex * 0x1C), pitch);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80096ECC in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006429C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002908C in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */

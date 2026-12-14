@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683595037.h"
+
 /* identical to func_80097F4C in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006531C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002A10C in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -176,5 +176,3 @@ inline static int inline_fn(int arg0)
   }
   return D_800A5A68;
 }
-
-

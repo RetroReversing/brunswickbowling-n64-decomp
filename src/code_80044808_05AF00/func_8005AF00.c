@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80083FA0 in TOM AND JERRY (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800AA1F0 in TOP GEAR RALLY 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8005B9A0 in Command&Conquer (matched), with its names changed by decompdecomp */
@@ -22,4 +22,3 @@ s8 *func_8005AF00(u32 arg0, s8 *arg1, u32 arg2) {
     if ((s8) temp_hi >= 0xA) { *var_a1 = temp_hi + 0x57; } else { *var_a1 = temp_hi + 0x30; }
     return var_a1 + 1;
 }
-

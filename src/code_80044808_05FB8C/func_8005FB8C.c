@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8006DD6C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090D28 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 void func_8005FB8C(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -15,5 +15,3 @@ void func_8005FB8C(u8 *arg0, u8 *arg1, s32 arg2) {
         }
     }
 }
-
-

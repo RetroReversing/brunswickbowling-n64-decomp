@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594058.h"
+
 typedef struct { u32 w[4] __attribute__((packed)); } PackedQ;
 typedef struct { u32 w[4]; } Quad;
 
@@ -34,4 +34,3 @@ void func_80020A98(char *arg0, s32 arg1) {
     func_800580A0((s32) (arg0 + 0x1AEA), 0, 0x50);
     func_80040914(&D_8008EB34, (s32) (arg0 + 0x1680), 0, -1);
 }
-
