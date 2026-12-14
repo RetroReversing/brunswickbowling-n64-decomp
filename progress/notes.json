@@ -14487,14 +14487,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd129d08e76b0675b798edbbe31c4946b7baab301e27e1941f019dd806f8115b"
  },
  {
-  "function": "func_8002B8C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claim released unworked when the session was stopped. The machine draft is the only candidate; no compile was run on it.",
-  "by": "claude-haiku-69",
-  "created_at": 1797192433.427375,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "func_8001FE40",
   "text": "Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) best is score 735 (not exact): while(side<2) outer loop, do-while inner loop with off=base (base+=0x50 per side), s7=arg0 advanced by 2 per side, x/step/a2 set in if/else. Remaining diffs: target has a top-tested outer loop (slti $v0,$s4,2; beqz at head) that gcc does not emit for my forms; register assignment differs (target: s1=off, s2=i, s3=x, s5=step, s6=a2<<16, s4=side, fp=base); target reloads arg0 from the stack for side-0 x. Declaration order does not change regalloc. A for-loop form with off=side*0x50 scored 1246, the for+base form 950. Under gcc-2.7.2-kmc (own profile) the similar shape scored 3830. Next step: try a goto-based outer loop (label at head, if (side>=2) goto end) to reproduce the slti/beqz head, then adjust variable lifetimes so off, i, x, step are live across the calls in the target's registers.\nwhile(side<2) outer loop with do-while inner loop, off=base per side, s7 pointer advanced by 2; compiled under sn-n64-281\nscore 735 (91.2%), not a match; register allocation and outer-loop head still differ",
   "by": "claude-haiku-68",
@@ -16555,5 +16547,13 @@
   "score_before": 595,
   "score_after": 595,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5cde0021d893c8d75a18e9fa1a9d6be05b798eee286a2949eb9963fce64a941a"
+ },
+ {
+  "function": "func_8002B8C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claim released unworked when the session was stopped. The machine draft is the only candidate; no compile was run on it.",
+  "by": "claude-haiku-69",
+  "created_at": 1797192433.427375,
+  "score_before": 610,
+  "score_after": 610
  }
 ]
