@@ -12780,15 +12780,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d37a708ced45d01b1333936ff8489243268c0b796dafd8059c8ece983bd383d8"
  },
  {
-  "function": "func_80052860",
-  "text": "Structure matches: D_8009DE10=0; load m2208 (off 0x2208); store arg0 to m2210 unconditionally (in the bnez delay slot); if m2208==0 {m220C=1; osSpTaskLoad(arg0); osSpTaskStartGo(arg0);}. Best is 560 (ae18d0ea90fe; local repair variant 2 gave 520 by changing osSpTaskLoad to no-arg prototype, which is not the true signature so not kept). Remaining diff: compiler saves s0 and does `move $s0,$a0` at function entry before the D store; target does the move after the lw of m2208 (in the delay slot of bnez). Tried: reordering with temp v loaded before store (560, same asm), local repairs (560-911). Not matched.\nReordered source: D=0; v=m2208; m2210=arg0; if(v==0){...}\nunchanged score 560; compiler still hoists move s0,a0 and sw s0 to the entry",
-  "by": "claude-haiku-69",
-  "created_at": 1797179739.411183,
-  "score_before": 911,
-  "score_after": 520,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7b66ed2ab96425ae2241ee2977c2ae2a46c943a8ef4a0cadd5799cbf95dc7d37"
- },
- {
   "function": "func_80040780",
   "text": "Target: jal func_800407F0; bnez v0 -> return 0 (frame 0x20, ra at 0x18). Else: a1=0; a0=lbu D_8008EB14 (b0); v0=lbu D_8008EB15 (b1); sb b1 -> 0x11(sp); sb b0 -> 0x10(sp); a2=(&D_80083BA8)+0x1680 via lui/addiu of D_80083BA8; v0=lbu 0x1680(v0); a0&=0xff; if a0 != v0 skip; else v1=sp+0x10; r = (lbu 1(sp+0x10)) ^ (lbu 1(a2)) == 0. Return r. Compiler folds D_80083BA8+0x1680 to D_80085228 (same address) and emits a direct lbu %lo, not the lui/addiu/0x1680 form; the frame stores come out at 0x11/0x10 swapped or the wrong order. Best candidate ~1672-1686 (bad, mostly register/order). Tried: u8 buf[2] (1686), b0/buf order swap (1685), p = D_80083BA8+0x1680 pointer (1686). Next step: declare D_80083BA8 with a type so the 0x1680 offset is not folded to D_80085228 (e.g. extern u8 D_80083BA8[]; and index via (u8*)&D_80083BA8 + 0x1680 with a volatile-free cast), and write the frame as a struct {u8 f0; u8 f1;} local stored f1 first.",
   "by": "claude-haiku-68",
@@ -16337,5 +16328,14 @@
   "score_before": 610,
   "score_after": 610,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1ea0a7426f806fc72b8f45bee6a96401ffef8cbe26501a96ec5eb5ad64aa5292"
+ },
+ {
+  "function": "func_80052860",
+  "text": "Structure matches: D_8009DE10=0; load m2208 (off 0x2208); store arg0 to m2210 unconditionally (in the bnez delay slot); if m2208==0 {m220C=1; osSpTaskLoad(arg0); osSpTaskStartGo(arg0);}. Best is 560 (ae18d0ea90fe; local repair variant 2 gave 520 by changing osSpTaskLoad to no-arg prototype, which is not the true signature so not kept). Remaining diff: compiler saves s0 and does `move $s0,$a0` at function entry before the D store; target does the move after the lw of m2208 (in the delay slot of bnez). Tried: reordering with temp v loaded before store (560, same asm), local repairs (560-911). Not matched.\nReordered source: D=0; v=m2208; m2210=arg0; if(v==0){...}\nunchanged score 560; compiler still hoists move s0,a0 and sw s0 to the entry",
+  "by": "claude-haiku-69",
+  "created_at": 1797179739.411183,
+  "score_before": 911,
+  "score_after": 520,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7b66ed2ab96425ae2241ee2977c2ae2a46c943a8ef4a0cadd5799cbf95dc7d37"
  }
 ]
