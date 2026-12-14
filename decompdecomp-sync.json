@@ -1289,7 +1289,16 @@
     "src/code_8000EBB0_02094C/func_8002094C.c": "5ffab8911436d29334d2f44c3243929e45ea9233ccbcb83d6a5312ef756fb4c0",
     "src/code_8000EBB0_0298C0/func_800298C0.c": "f072de07c8ed73890517b94d7f88be459b8117674048b77c2c6521e675a8103e",
     "src/code_8000EBB0_02A430/func_8002A430.c": "6bdfd8fbbe0a3f4d6254c36c1e9196bd00c27dea2b3ff094ee374a66dea372ce",
-    "src/code_8000EBB0_016EF0/func_80016EF0.c": "42fe550d8253f10c2dd71bb36e3a7f4f48a559c531645c0a11bb71165c8fc760"
+    "src/code_8000EBB0_016EF0/func_80016EF0.c": "42fe550d8253f10c2dd71bb36e3a7f4f48a559c531645c0a11bb71165c8fc760",
+    "src/code_8000EBB0_030B14/func_80030B14.c": "65bccf5f6720a84a89dc8521ba827ba4314744c8c17428489480b12452243bac",
+    "src/code_80044808_04F2A0/func_8004F2A0.c": "65691bcbba874c3a780da31e3b2a29142632ab5717415455e8ee0be5917ae59f",
+    "src/code_8000EBB0_02B078/func_8002B078.c": "045ca3ac6a11a70a3e1090a9b401f971b3e204fdd819b777950400c557d74f37",
+    "src/code_8000EBB0_0346A0/func_800346A0.c": "0ab77d788507c2b77060aa7100490d09e9e478ea10bf0a7f6bee74b95105bc88",
+    "src/code_8000EBB0_01EE44/func_8001EE44.c": "c9c310663aee144764c05117b0a395015e76eaef72a92fa2456cfbc4a08f634d",
+    "src/code_80044808_057FA0/func_80057FA0.c": "7c188fc3861da2dfdd7898659dc9b90a0cd504df305db0403237c32da53fca49",
+    "src/code_8000EBB0_02C0DC/func_8002C0DC.c": "d5de45892ded05ba9d784896484ccb71669d7b8e3c6f00a29f6c60098616db7d",
+    "src/code_8000EBB0_01AAB0/func_8001AAB0.c": "d602f023304843b667850f62a82ebed2a04e968163a54bc6a437952a476a280b",
+    "src/code_8000EBB0_032CE8/func_80032CE8.c": "7b9b4b1824a18b16f7bd4df329027d048044bd622a54684e3d5a2539d106e73e"
   },
   "accepted": [
     "GotoMapByID",
@@ -1566,6 +1575,7 @@
     "func_8001A938",
     "func_8001AA2C",
     "func_8001AA60",
+    "func_8001AAB0",
     "func_8001AC48",
     "func_8001ACB8",
     "func_8001AD28",
@@ -1640,6 +1650,7 @@
     "func_8001EBE4",
     "func_8001EC30",
     "func_8001EC70",
+    "func_8001EE44",
     "func_8001F098",
     "func_8001F2F0",
     "func_8001F468",
@@ -1808,6 +1819,7 @@
     "func_8002AAB4",
     "func_8002AAC0",
     "func_8002AB14",
+    "func_8002B078",
     "func_8002B2A0",
     "func_8002B2F0",
     "func_8002B32C",
@@ -1824,6 +1836,7 @@
     "func_8002BEE0",
     "func_8002BF68",
     "func_8002BFC8",
+    "func_8002C0DC",
     "func_8002C478",
     "func_8002C5CC",
     "func_8002C8A4",
@@ -1940,6 +1953,7 @@
     "func_8003050C",
     "func_80030514",
     "func_80030688",
+    "func_80030B14",
     "func_80030C18",
     "func_80030EBC",
     "func_80031350",
@@ -1957,6 +1971,7 @@
     "func_800322E0",
     "func_80032A74",
     "func_80032AB0",
+    "func_80032CE8",
     "func_80033CBC",
     "func_80034090",
     "func_8003409C",
@@ -1965,6 +1980,7 @@
     "func_8003419C",
     "func_800341A8",
     "func_800341B0",
+    "func_800346A0",
     "func_80036830",
     "func_80036924",
     "func_8003694C",
@@ -2240,6 +2256,7 @@
     "func_8004F244",
     "func_8004F25C",
     "func_8004F264",
+    "func_8004F2A0",
     "func_8004F734",
     "func_8004F7C0",
     "func_8004F84C",
@@ -2306,6 +2323,7 @@
     "func_80057D70",
     "func_80057DF0",
     "func_80057E60",
+    "func_80057FA0",
     "func_800580A0",
     "func_80058140",
     "func_80058348",
@@ -2592,10 +2610,14 @@
     {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
+    },
+    {
+      "function": "func_80045050",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x450E6 (in or after func_80045050); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1290,
+  "matched_app": 1300,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
