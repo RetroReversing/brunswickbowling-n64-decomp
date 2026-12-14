@@ -2502,14 +2502,6 @@
   "score_after": 225
  },
  {
-  "function": "func_8001BFE4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 841 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1151 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345566.778906,
-  "score_before": 1151,
-  "score_after": 841
- },
- {
   "function": "func_80047B44",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1243 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5483,14 +5475,6 @@
   "created_at": 1796671487.351211,
   "score_before": 1456,
   "score_after": 1386
- },
- {
-  "function": "func_8001BFE4",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 941 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1151 under its own settings, so func_8001BFE4 now builds with it (this function only; score 941). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796671536.885907,
-  "score_before": 1151,
-  "score_after": 941
  },
  {
   "function": "func_8004DB1C",
@@ -9927,23 +9911,6 @@
   "score_after": 310
  },
  {
-  "function": "func_8001BFE4",
-  "text": "Target stack evidence: after callback reload of arg0+0x1C, stores the value at sp+18,+30,+28; loads arg0+8 into sp+38 and passes &sp+38 to matched func_8001C210; after the call reloads sp+28 and sp+18 and stores them at sp+20 and sp+10. Saved801 source has dead local placeholders that compile away, so target stack writes/reloads are missing. Their true object/lifetime identity and possible alias visibility are not established; do not invent volatile stack padding or assume writes are meaningless. Matched helper dereferences the second argument as pointer-to-pointer, so field8 and its passed local have pointer semantics; correcting their types ties801. Separate next pointer removes an extraneous pre-branch stack write but scores841.",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797032888.557393,
-  "score_before": 801,
-  "score_after": 801
- },
- {
-  "function": "func_8001BFE4",
-  "text": "Attempt184683624264 revision dce5515a7e13a7de3848 scores841: separate typed next pointer removes saved801 source extra write to address-taken sp38 before callback; target makes no such stack write at that point. Matched helper pointer prototype and field8 pointer typing retained. Both sources still lack target sp+18/+28/+30 pre-call and sp+10/+20 post-call stack operations; their real object identity and alias significance remain unresolved. Do not infer they are dead or add fake volatile padding.",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797033022.40639,
-  "score_before": 941,
-  "score_after": 801,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
- },
- {
   "function": "func_80023B50",
   "text": "WARNING: historical best 2486 has uninitialized temp_v1 and var_v1, so it is not faithful. Target subtracts the saved field at offset 0x24 from D_8008E9E0 and clamps to 250. Corrected KMC trial 2696 is preserved at /tmp/terra1q-correct.c. Indirect call argument contract remains uncertain; target only explicitly sets a0.",
   "by": "manual-0bbd38aa2b1046f1",
@@ -9971,15 +9938,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2ea045d4b06ed53ad8a0281ab8650fa96a7861b8baa8e86035d206e6973e4560"
  },
  {
-  "function": "func_8001BFE4",
-  "text": "Current SN110 revision7895a0c831da6653c600 attempt184683624267 reproduces exact target stack writes, reloads, frame size and call sequence using a padded stack aggregate analogous to exact-matched sibling func_8001B858 around the same matched helper func_8001C210. The original high-level object identity remains inferred; no volatile or fake call inserted. Remaining target move v1,v0 after field20 load is coalesced away; target loads v0 vs candidate v1, store/branch values match. Pointer declaration permutations, ordinary hints, assignment in condition and separate transfer/callback locals tie; disjoint temp pointer reuse and early null guard worsen. O1=1487, O3=110, no-schedule-insns2=705; g/no-expensive/no-peephole tie. No profile applied.",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797033544.934225,
-  "score_before": 801,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
- },
- {
   "function": "func_800223C4",
   "text": "Hand-off of func_800223C4: best 681 (15 differing rows) in /tmp/dd-br-dec11-6s/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x28 | addiu $sp, $sp, -0x18\n  s | sw $s0, 0x20($sp) | sw $s0, 0x10($sp)\n  s | sw $ra, 0x24($sp) | sw $ra, 0x14($sp)\n  r | addiu $v0, $s0, 8 | addiu $s0, $s0, 8\n  < | sw $v0, 0x10($sp) | \n  < | lw $v0, 8($s0) | \n  i | lw $v1, 0x10($sp) | lw $v0, 8($s0)\n  r | beq $v1, $v0, 0x60 | beq $s0, $v0, 0x54\n  | | sw $v0, 0x18($sp) | nop\n  r | lw $a0, 4($v1) | lw $a0, 4($s0)\n  < | sw $a0, 0x10($sp) | \n  i | j func_800223C4+0x2c | j func_800223C4+0x28\n  s | lw $ra, 0x24($sp) | lw $ra, 0x14($sp)\n  s | lw $s0, 0x20($sp) | lw $s0, 0x10($sp)\n  s | addiu $sp, $sp, 0x28 | addiu $sp, $sp, 0x18\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v0 (1 row):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 94 puts a value computed from pseudo 96 into $v0 (the function's result).\n  cause: return-value copy: insn 24 puts a value computed from pseudo 91 into $v0 (the function's result).\n\nTried (approach: score):\n  - faithful base/cursor traversal, saved candidate: app score 681 (baseline)\n  - base/cursor explicit locals, cursor initialized to base+8 and advanced from cursor+4: 1293\n  - stable-base alias spelling: 2034\n  - head-tested while form preserving cursor traversal: 1478\n  - typed void** cursor candidate: prepared only, not compiled because app move-on limit was reached\n\nFindings:\nSemantic warning: saved historical best 681 appears to traverse incorrectly: it offsets arg0 by 8, then reads offset 8 again (original +0x10), and resets the cursor at loop head. Target assembly instead holds base, initializes cursor to base+8, reloads link at base+8 each iteration, compares cursor, loads next from cursor+4 and advances before callback. guess_struct independently supports a link pointer at +8. Matched func_80022434 uses pointer-to-pointer link updates at offsets 0 and 4, supporting typed_cursor.c as a source hypothesis but not proving this function full node type. Corrected candidates and exact target evidence are preserved in /tmp/brunswick_func_800223C4_evidence/; the typed cursor candidate was not compiled due app move-on budget. Best remains 681; best corrected traversal score is 1293, while the latest faithful loop-shape trial scored 1478. Frame/register allocation remains the specific stall. No synthetic padding or volatile qualifiers used.",
   "by": "manual-8cdf1169f1f84139",
@@ -9998,15 +9956,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
  },
  {
-  "function": "func_8001BFE4",
-  "text": "SN110 frame source remaining mismatch is target lw v0 / move v1,v0 vs candidate direct lw v1 (same stored/tested pointer). Exact-matched sibling func_8001B858 uses the same helper and analogous padded aggregate stack-copy pattern; high-level source identity still inferred. Ordinary pointer declaration permutations and register hints tie, node pointer typing ties, assignment-in-condition and distinct ownership/callback locals tie; proven disjoint pointer-scratch reuse and early null guard worsen. -g, -fno-peephole and -fno-expensive-optimizations tie; O1 and no-schedule-insns2 worsen. Avoid synthetic dead copies or invented calls for the redundant move.",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797033637.667709,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
- },
- {
   "function": "func_80022D08",
   "text": "Target-backed call-contract finding: historical saved source declares `s32 func_8001C210();` and calls `func_8001C210(&sp40)` before setup, omitting the first parameter. Exact-matched callee `func_8001C210` takes `(M2C_UNK *arg0, M2C_UNK **arg1)` and links arg0 into the list headed through arg1. In target assembly at the initial jal, $a0 remains incoming arg0 in $s4, $a1 is &sp40 ($sp+0x40), and the jal delay slot stores the loaded D_8008BA98 into sp40. Later loop call sets $a0=$s2, $a1=&sp40, agreeing with the historical C call. Prepared /tmp/dd-br-dec11-7a/call_contract.c and judged it once: attempt 184683624270 scored 6734, worse than saved best 6444, so it is not a best. The corrected candidate changes only prototype and initial call to `func_8001C210(arg0, &sp40)`; preserve this semantic correction despite score. First visible mismatch after this candidate is frame 0x40 vs target 0x70; investigate missing faithful source structure, not artificial padding.",
   "by": "manual-e789a7bfcf534822",
@@ -10014,24 +9963,6 @@
   "score_before": 8199,
   "score_after": 6734,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d0aa2d7ffdaaf3098e25a4d35a15a2d7cf58bfd6a1cb4732b7612e97a5154a3"
- },
- {
-  "function": "func_8001BFE4",
-  "text": "Attempt184683624272 revision b8e22d0f2e845b7a3125 ties110 and uses exact-matched func_8001C210 prototype void(s32 *, s32 **) plus s32* field8/frame.sp38. Historical saved110 may retain incompatible void** function declaration; resume typed tied attempt for C correctness. The padded frame follows exact-matched sibling func_8001B858; its high-level identity remains inferred.",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797033773.446613,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
- },
- {
-  "function": "func_8001BFE4",
-  "text": "Corroboration: matched func_800163B0 also uses a 12-pointer stack_slots array with exactly the same 8-byte-spaced pre-call copies and post-call reload/copies around func_8001C210. Target sibling func_8001BF14 has identical field transfer and same target v0\u2192v1 move, but is currently unmatched. Array-form of this candidate ties110. Exact-matched helper prototype corrected in tied attempt184683624272; historical saved110 may retain earlier void** declaration.",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797034273.227075,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
  },
  {
   "function": "func_80022D08",
@@ -10149,24 +10080,6 @@
   "score_before": 3673,
   "score_after": 3673,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
- },
- {
-  "function": "func_8001BFE4",
-  "text": "Hand-off of func_8001BFE4: best 110 (3 differing rows) in /tmp/dd-8001bfe4-evidence/exactproto.c.\n\nRemaining rows (marker | target | candidate):\n  r | lw $v0, 0x20($s0) | lw $v1, 0x20($s0)\n  < | move $v1, $v0 | \n  r | sw $v0, 0x1c($s0) | sw $v1, 0x1c($s0)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (1.43), pseudo 84 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (1.43), pseudo 84 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 65 puts a value computed from pseudo 93 into $v0 (the function's result).\n\nTried (approach: score):\n  - Sibling-supported padded frame recovers target stack writes/reloads and frame: SN801 to110.\n  - Exact-matched helper prototype void(s32*,s32**) tied110; retained as attempt184683624272 because strict-best may retain prior prototype.\n  - Typed owner/node, natural control flow, register hints, declaration order, SN optimizer profiles tie or worsen; detailed notes.\n\nFindings:\nOnly remaining target lw v0 then move v1,v0 differs from candidate lw v1; both use same pointer with matching effects. Frame representation is corroborated by exact-matched siblings func_8001B858 and func_800163B0 but original high-level object identity remains inferred. Avoid added reads, fake volatile stack padding, dead copies or fixed registers.",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797035909.139606,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
- },
- {
-  "function": "func_8001BFE4",
-  "text": "handed off at 110: see the note (3 approaches tried)",
-  "by": "manual-5870153b7c614273",
-  "created_at": 1797035909.151126,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
  },
  {
   "function": "func_80038924",
@@ -16190,15 +16103,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
  },
  {
-  "function": "func_8001BFE4",
-  "text": "Added the missing first store (*(*temp_v0 + 4) = temp_v0[4]): 680 -> 110 (97.3%). Then a temp for the 0x20 load copied into next (215) and a store of temp_v0 to 0x1c before the copy (215). Both put the load in the wrong register.\nBest 110 at revision 5dce49576969b50d63ed. Remaining diff: target loads arg0->f20 into v0, zeroes it, copies to v1 and tests v1 (beqz v1), then stores v0 to 0x1c. Ours loads into v1 and tests it directly.",
-  "by": "claude-haiku-69",
-  "created_at": 1797206078.197278,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
- },
- {
   "function": "func_80032CE8",
   "text": "sn-n64-281 try_compiler: best 205 (95.5%). Halfword read as *(u16*)((u8*)&D_8007B210 + 2) fixes the lui of D_8007B212 (260 -> 205 with one return var_s0^1). Remaining diff: target has xori v0,s0,1 in the beq delay slot (computed before the call, again after); ours uses beql and move. Registers a3/t0 and a2/s0 swapped. Next: compute var_v0 = s0^1 before the if and again after the call.",
   "by": "claude-haiku-69",
@@ -16337,5 +16241,101 @@
   "score_before": 2864,
   "score_after": 2005,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e8789d86bd13f766cfc9b95065a0458a9fc68cb6ac4d1a20eee3c91fe5aa274c"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 841 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1151 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345566.778906,
+  "score_before": 1151,
+  "score_after": 841
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 941 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1151 under its own settings, so func_8001BFE4 now builds with it (this function only; score 941). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796671536.885907,
+  "score_before": 1151,
+  "score_after": 941
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Target stack evidence: after callback reload of arg0+0x1C, stores the value at sp+18,+30,+28; loads arg0+8 into sp+38 and passes &sp+38 to matched func_8001C210; after the call reloads sp+28 and sp+18 and stores them at sp+20 and sp+10. Saved801 source has dead local placeholders that compile away, so target stack writes/reloads are missing. Their true object/lifetime identity and possible alias visibility are not established; do not invent volatile stack padding or assume writes are meaningless. Matched helper dereferences the second argument as pointer-to-pointer, so field8 and its passed local have pointer semantics; correcting their types ties801. Separate next pointer removes an extraneous pre-branch stack write but scores841.",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797032888.557393,
+  "score_before": 801,
+  "score_after": 801
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Attempt184683624264 revision dce5515a7e13a7de3848 scores841: separate typed next pointer removes saved801 source extra write to address-taken sp38 before callback; target makes no such stack write at that point. Matched helper pointer prototype and field8 pointer typing retained. Both sources still lack target sp+18/+28/+30 pre-call and sp+10/+20 post-call stack operations; their real object identity and alias significance remain unresolved. Do not infer they are dead or add fake volatile padding.",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797033022.40639,
+  "score_before": 941,
+  "score_after": 801,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Current SN110 revision7895a0c831da6653c600 attempt184683624267 reproduces exact target stack writes, reloads, frame size and call sequence using a padded stack aggregate analogous to exact-matched sibling func_8001B858 around the same matched helper func_8001C210. The original high-level object identity remains inferred; no volatile or fake call inserted. Remaining target move v1,v0 after field20 load is coalesced away; target loads v0 vs candidate v1, store/branch values match. Pointer declaration permutations, ordinary hints, assignment in condition and separate transfer/callback locals tie; disjoint temp pointer reuse and early null guard worsen. O1=1487, O3=110, no-schedule-insns2=705; g/no-expensive/no-peephole tie. No profile applied.",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797033544.934225,
+  "score_before": 801,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "SN110 frame source remaining mismatch is target lw v0 / move v1,v0 vs candidate direct lw v1 (same stored/tested pointer). Exact-matched sibling func_8001B858 uses the same helper and analogous padded aggregate stack-copy pattern; high-level source identity still inferred. Ordinary pointer declaration permutations and register hints tie, node pointer typing ties, assignment-in-condition and distinct ownership/callback locals tie; proven disjoint pointer-scratch reuse and early null guard worsen. -g, -fno-peephole and -fno-expensive-optimizations tie; O1 and no-schedule-insns2 worsen. Avoid synthetic dead copies or invented calls for the redundant move.",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797033637.667709,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Attempt184683624272 revision b8e22d0f2e845b7a3125 ties110 and uses exact-matched func_8001C210 prototype void(s32 *, s32 **) plus s32* field8/frame.sp38. Historical saved110 may retain incompatible void** function declaration; resume typed tied attempt for C correctness. The padded frame follows exact-matched sibling func_8001B858; its high-level identity remains inferred.",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797033773.446613,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Corroboration: matched func_800163B0 also uses a 12-pointer stack_slots array with exactly the same 8-byte-spaced pre-call copies and post-call reload/copies around func_8001C210. Target sibling func_8001BF14 has identical field transfer and same target v0\u2192v1 move, but is currently unmatched. Array-form of this candidate ties110. Exact-matched helper prototype corrected in tied attempt184683624272; historical saved110 may retain earlier void** declaration.",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797034273.227075,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Hand-off of func_8001BFE4: best 110 (3 differing rows) in /tmp/dd-8001bfe4-evidence/exactproto.c.\n\nRemaining rows (marker | target | candidate):\n  r | lw $v0, 0x20($s0) | lw $v1, 0x20($s0)\n  < | move $v1, $v0 | \n  r | sw $v0, 0x1c($s0) | sw $v1, 0x1c($s0)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (1.43), pseudo 84 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (1.43), pseudo 84 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 65 puts a value computed from pseudo 93 into $v0 (the function's result).\n\nTried (approach: score):\n  - Sibling-supported padded frame recovers target stack writes/reloads and frame: SN801 to110.\n  - Exact-matched helper prototype void(s32*,s32**) tied110; retained as attempt184683624272 because strict-best may retain prior prototype.\n  - Typed owner/node, natural control flow, register hints, declaration order, SN optimizer profiles tie or worsen; detailed notes.\n\nFindings:\nOnly remaining target lw v0 then move v1,v0 differs from candidate lw v1; both use same pointer with matching effects. Frame representation is corroborated by exact-matched siblings func_8001B858 and func_800163B0 but original high-level object identity remains inferred. Avoid added reads, fake volatile stack padding, dead copies or fixed registers.",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797035909.139606,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "handed off at 110: see the note (3 approaches tried)",
+  "by": "manual-5870153b7c614273",
+  "created_at": 1797035909.151126,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
+ },
+ {
+  "function": "func_8001BFE4",
+  "text": "Added the missing first store (*(*temp_v0 + 4) = temp_v0[4]): 680 -> 110 (97.3%). Then a temp for the 0x20 load copied into next (215) and a store of temp_v0 to 0x1c before the copy (215). Both put the load in the wrong register.\nBest 110 at revision 5dce49576969b50d63ed. Remaining diff: target loads arg0->f20 into v0, zeroes it, copies to v1 and tests v1 (beqz v1), then stores v0 to 0x1c. Ours loads into v1 and tests it directly.",
+  "by": "claude-haiku-69",
+  "created_at": 1797206078.197278,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
  }
 ]
