@@ -5373,14 +5373,6 @@
   "score_after": 1480
  },
  {
-  "function": "func_80042EE8",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2121 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2576 under its own settings, so func_80042EE8 now builds with it (this function only; score 2121). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796671257.1553779,
-  "score_before": 2576,
-  "score_after": 2121
- },
- {
   "function": "func_80029EE8",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 740 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 760 under its own settings, so func_80029EE8 now builds with it (this function only; score 740). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -13526,15 +13518,6 @@
   "score_after": 888
  },
  {
-  "function": "func_80042EE8",
-  "text": "Function is a 3D cross-product-style routine: out (Vec3d*, a0) gets three f64 values: x = A*E - B*D, y = B*C - X*E, z = X*D - A*C, where X is the double in a2:a3 and A..E are stack-passed doubles (caller offsets 0x10..0x30). Built through a local Vec3d tmp then *arg0 = tmp (lw/sw copy). Best 614 (rev d9cd6c1f5471): remaining diff is the frame: target frame is 0x18 (X read via ldc1 from its home slot 0x20, no spill), ours is 0x20 with a2/a3 spilled to our own frame, which shifts all stack-arg offsets by 8. Tried taking &X (still 614). Next step: find a source shape where X is not spilled to the local frame (e.g. X unused by address; or declare A..E so the stack args are read from 0x28..0x48 with only tmp in the frame).\nVec3d tmp with x/y/z; also &X variant\nscore 2105 -> 614; frame 0x20 instead of 0x18 from the X spill; &X variant unchanged",
-  "by": "claude-haiku-69",
-  "created_at": 1797181455.489331,
-  "score_before": 2121,
-  "score_after": 614,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a661b11c10c1753143a0b212347946c28d03d7eb53793d896137366af61ebd19"
- },
- {
   "function": "func_80046188",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved draft scores 638 under sn-n64-281 -G0 -mips3 -O2 (the profile neighbours use). First mismatch is the frame: target allocates 0x30 with s1/s0/ra saved at +0x24/+0x20/+0x28 and loop stores at sp+0x10/+0x18; draft allocates 0x20. Next step: rewrite the loop as a clean list-walk with the locals that the frame needs, then compare the frame first.",
   "by": "claude-haiku-68",
@@ -16555,5 +16538,22 @@
   "created_at": 1797192433.427375,
   "score_before": 610,
   "score_after": 610
+ },
+ {
+  "function": "func_80042EE8",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2121 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2576 under its own settings, so func_80042EE8 now builds with it (this function only; score 2121). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796671257.1553779,
+  "score_before": 2576,
+  "score_after": 2121
+ },
+ {
+  "function": "func_80042EE8",
+  "text": "Function is a 3D cross-product-style routine: out (Vec3d*, a0) gets three f64 values: x = A*E - B*D, y = B*C - X*E, z = X*D - A*C, where X is the double in a2:a3 and A..E are stack-passed doubles (caller offsets 0x10..0x30). Built through a local Vec3d tmp then *arg0 = tmp (lw/sw copy). Best 614 (rev d9cd6c1f5471): remaining diff is the frame: target frame is 0x18 (X read via ldc1 from its home slot 0x20, no spill), ours is 0x20 with a2/a3 spilled to our own frame, which shifts all stack-arg offsets by 8. Tried taking &X (still 614). Next step: find a source shape where X is not spilled to the local frame (e.g. X unused by address; or declare A..E so the stack args are read from 0x28..0x48 with only tmp in the frame).\nVec3d tmp with x/y/z; also &X variant\nscore 2105 -> 614; frame 0x20 instead of 0x18 from the X spill; &X variant unchanged",
+  "by": "claude-haiku-69",
+  "created_at": 1797181455.489331,
+  "score_before": 2121,
+  "score_after": 614,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a661b11c10c1753143a0b212347946c28d03d7eb53793d896137366af61ebd19"
  }
 ]
