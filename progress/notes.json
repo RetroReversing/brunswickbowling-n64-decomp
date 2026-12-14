@@ -14069,15 +14069,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:75abaf49ba70f9b3888d19118b39d8041452d723367ddc127c9c3e00e989826a"
  },
  {
-  "function": "func_8000FA40",
-  "text": "Best 1145 (rev 4f852ef61f9c37efd5a2). Shape: t0=arg0[0]+arg1[0]; arg2[0]=t0; s0=t0*K; t1 and t2 likewise (arg2[1]=t1, arg2[2]=t2); then arg2[0]=s0, arg2[1]=s1, arg2[2]=t2*K; arg2[3..5]=sums; func_80010BCC(arg2+3); arg2[6..8]=sums; func_80010BCC(arg2+6). Store order and calls match; only register allocation differs (target: a0[0]/a1[0] in $f0/$f2, K in $f6 with two mov.d $f8,$f0; ours: sums in $f4/$f6, K in $f8/$f2). Tried with no change or worse: hoisted constant, a0/b0 pre-loads (1145, same), s2 temp (1735), no temps (1935), local_repairs scratch_role_reuse/dead_copy_source (no applicable variants). Why no closer by source: register picks follow from the expression tree, and no tried form reproduces the mov.d pair. Next step: try expressing the scaled products as t0 = (arg0[0] * K) form or a separate K load (f64 k = D_80073338) placed after the first sum, to see if the mov.d pair appears.",
-  "by": "claude-haiku-68",
-  "created_at": 1797189469.9171112,
-  "score_before": 595,
-  "score_after": 595,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5cde0021d893c8d75a18e9fa1a9d6be05b798eee286a2949eb9963fce64a941a"
- },
- {
   "function": "func_80051398",
   "text": "Not matched after 6 structure variants; the branch_orientation / guard_forward_jump / structured_backedge repairs offer nothing for rev 87cca9c4344cbd10f2b3. Best kept at the saved 2405 (profile probe 1850 under sn-n64-281 -mfp32 per the handoff, 1675 for the -mfp32 variant). Target layout: CC4C!=0 branches to a block starting with lui a1,%hi(D_8009CC60) (E8); the record-build block follows, then the s0=10 loop. Our emit block gets its lui a1 hoisted past the first bnez, leaving a nop in the slot. Next step: write the record-build as a separate static helper-free block whose first statement reads D_8009CC60 into a local before any of the BD0/BE4 loads, and test branch order with the -mfp32 profile.",
   "by": "claude-haiku-68",
@@ -16555,5 +16546,14 @@
   "score_before": 540,
   "score_after": 540,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a19c134e61da8a980c20be95d4d99f522a53e8b24c9f897549282dec6c70fc7"
+ },
+ {
+  "function": "func_8000FA40",
+  "text": "Best 1145 (rev 4f852ef61f9c37efd5a2). Shape: t0=arg0[0]+arg1[0]; arg2[0]=t0; s0=t0*K; t1 and t2 likewise (arg2[1]=t1, arg2[2]=t2); then arg2[0]=s0, arg2[1]=s1, arg2[2]=t2*K; arg2[3..5]=sums; func_80010BCC(arg2+3); arg2[6..8]=sums; func_80010BCC(arg2+6). Store order and calls match; only register allocation differs (target: a0[0]/a1[0] in $f0/$f2, K in $f6 with two mov.d $f8,$f0; ours: sums in $f4/$f6, K in $f8/$f2). Tried with no change or worse: hoisted constant, a0/b0 pre-loads (1145, same), s2 temp (1735), no temps (1935), local_repairs scratch_role_reuse/dead_copy_source (no applicable variants). Why no closer by source: register picks follow from the expression tree, and no tried form reproduces the mov.d pair. Next step: try expressing the scaled products as t0 = (arg0[0] * K) form or a separate K load (f64 k = D_80073338) placed after the first sum, to see if the mov.d pair appears.",
+  "by": "claude-haiku-68",
+  "created_at": 1797189469.9171112,
+  "score_before": 595,
+  "score_after": 595,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5cde0021d893c8d75a18e9fa1a9d6be05b798eee286a2949eb9963fce64a941a"
  }
 ]
