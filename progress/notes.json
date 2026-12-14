@@ -5267,22 +5267,6 @@
   "score_after": 120
  },
  {
-  "function": "func_8004C724",
-  "text": "Compiler detection: func_8004C724's saved C scores 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 275 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it; its code habits agree with that compiler better (+4 against +2). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "",
-  "created_at": 1796671088.768279,
-  "score_before": 275,
-  "score_after": 245
- },
- {
-  "function": "func_8004C724",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 275 under its own settings, so func_8004C724 now builds with it (this function only; score 245). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "",
-  "created_at": 1796671090.59972,
-  "score_before": 275,
-  "score_after": 245
- },
- {
   "function": "func_800322E0",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1000 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1210 under its own settings, so func_800322E0 now builds with it (this function only; score 1000). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "",
@@ -13337,15 +13321,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02fa7b45b476be8ae2e4928b245a3b1c6e5591689b7d4e75dbeee2bcc269b616"
  },
  {
-  "function": "func_8004C724",
-  "text": "Best this claim: 370 (rev 606ae3e5b5d7): z = 0.0f local stored from FP reg (fixes sw $zero), d = arg0; func_8005A340(d); s = (f32)func_8005A420(d); stores to arg1[10], arg1[0], -s to arg1[2], s to arg1[8], z to 0x38/0x34/0x30/0x24/0x1C/0x18/0x10/0x4, D_80079B9C to 0x3C/0x2C/0x14/0xC. Remaining: target converts the A420 double to float twice (cvt.s.d f20 and cvt.s.d f0 from the same f0) and keeps s in f20; ours uses one cvt and register f1/f0 for zero. Earlier versions with two conversions or separate arg casts scored 2275. Saved best 245 is from the handoff under sn-n64-281.\nf32 z = 0.0f local for the zero stores, one call result cast once\nscore 370; only the double cvt.s.d duplicate and register assignment differ",
-  "by": "claude-haiku-69",
-  "created_at": 1797181007.528041,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de23d987a20c2d8e6ebfa783c8c0605c8838d89894560e836edfcf1876954d20"
- },
- {
   "function": "func_8007178C",
   "text": "BST lookup (node: key@0, left@4, right@8). Under the project compiler sn-n64-281 (try_compiler, flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) this goto form scores 745 (76.7%): control flow matches; the only differences are register allocation (target keeps loaded keys/child pointers in $t0 and the pointer in $a0; compiler uses $v0 for these temps). Source: a0=arg0; t=*a0; if t==arg1 goto ret; if t<arg1 goto right; left loop: t=a0[1]; if t==0 goto ret; a0=t; if !(arg1<*a0) return a0[2]; loop; right loop: t=a0[2]; if t==arg1 goto ret; a0=t; if !(*a0<arg1) goto ret; loop; ret: return a0. Tried, no gain under sn: pointer-typed temp, separate key variable, a0=a0[2] before goto ret (1495, worse). Under the function's own gcc-2.7.2-kmc profile the same form scores 1970. Next step: reproduce the $t0 temp allocation under sn-n64-281 (e.g. try_local_repairs on the sn-profile source, or a different temp scope).",
   "by": "claude-haiku-68",
@@ -16337,5 +16312,30 @@
   "score_before": 2150,
   "score_after": 650,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a129af23dab10c7eb3ee7d940efa0315775acee00e27bab5f6b5651b3f768885"
+ },
+ {
+  "function": "func_8004C724",
+  "text": "Compiler detection: func_8004C724's saved C scores 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 275 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it; its code habits agree with that compiler better (+4 against +2). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "",
+  "created_at": 1796671088.768279,
+  "score_before": 275,
+  "score_after": 245
+ },
+ {
+  "function": "func_8004C724",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 275 under its own settings, so func_8004C724 now builds with it (this function only; score 245). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1796671090.59972,
+  "score_before": 275,
+  "score_after": 245
+ },
+ {
+  "function": "func_8004C724",
+  "text": "Best this claim: 370 (rev 606ae3e5b5d7): z = 0.0f local stored from FP reg (fixes sw $zero), d = arg0; func_8005A340(d); s = (f32)func_8005A420(d); stores to arg1[10], arg1[0], -s to arg1[2], s to arg1[8], z to 0x38/0x34/0x30/0x24/0x1C/0x18/0x10/0x4, D_80079B9C to 0x3C/0x2C/0x14/0xC. Remaining: target converts the A420 double to float twice (cvt.s.d f20 and cvt.s.d f0 from the same f0) and keeps s in f20; ours uses one cvt and register f1/f0 for zero. Earlier versions with two conversions or separate arg casts scored 2275. Saved best 245 is from the handoff under sn-n64-281.\nf32 z = 0.0f local for the zero stores, one call result cast once\nscore 370; only the double cvt.s.d duplicate and register assignment differ",
+  "by": "claude-haiku-69",
+  "created_at": 1797181007.528041,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de23d987a20c2d8e6ebfa783c8c0605c8838d89894560e836edfcf1876954d20"
  }
 ]
