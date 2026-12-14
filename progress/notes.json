@@ -13753,15 +13753,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d4dfe711a644c9dcbec908217e7b9b254ccc16e68cff4ed9cfe47d622b1a08f4"
  },
  {
-  "function": "func_80037D08",
-  "text": "Target: 24 insns, pre-test loop with slti/beqz at top and duplicated test in the delay slot of the back-jump (j .L + slti); pointer in $s0 (+4 per iter), counter in $s1, loads 0x140($s0). Tried: (1) for loop with s32* arg0 and p[0x140/4] -> 490, emits bnez at bottom, wrong layout; (2) i=0; while (i<0x10) {call(p[0x140/4]); p++; i++;} -> 490, same diff; register assignment still puts $a0 into $s1. Saved best (200, revision 14cebae588804a118ae0) is the m2c-style goto loop with void *var_s0 and var_v0 flag. Next step: try_local_repairs on saved_best 14cebae588804a118ae0 with paired_integer_lifetimes / split_integer_lifetime, or declare p before the counter so the counter is allocated first.",
-  "by": "claude-haiku-69",
-  "created_at": 1797183400.283335,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f8c6b3ea401bf0229be198f391405164172458c5b72e3df1a7d6165ebd7c4b8c"
- },
- {
   "function": "func_80016468",
   "text": "Semantics confirmed: if (D_80082D58==1 && arg3==0x209) { t=arg0[0x1E]; if (t==0 || t==(u8)arg1) { D_80089830[0x30]=arg1; func_800244FC(D_80089830,0); return 0; } } return 1. Target copies a1 into a2 first (move $a2,$a1, dead copy) so the 2nd param is kept in a register; the arg2=arg1 trick reproduces that. Remaining diffs: (a) the store to D_80089830+0x30 is emitted as direct symbol D_80089860 (lui $at / sb %lo) instead of lui $a0,%hi(D_80089830); addiu $a0 / sb 0x30($a0). Writing it through a char* local (p=D_80089830; p[0x30]=arg1) gives 830 (saved best 795). (b) the scheduling of lui/lbu for D_80082D58 and the bnel vs bne for arg3 check. Next step: try a struct/extern typed as the struct base for D_80089830 so the store uses a0 base register with offset 0x30 and the call reuses a0; or try_local_repairs on the 830 candidate for the register order.",
   "by": "claude-haiku-69",
@@ -16337,5 +16328,14 @@
   "created_at": 1797118047.260739,
   "score_before": 180,
   "score_after": 180
+ },
+ {
+  "function": "func_80037D08",
+  "text": "Target: 24 insns, pre-test loop with slti/beqz at top and duplicated test in the delay slot of the back-jump (j .L + slti); pointer in $s0 (+4 per iter), counter in $s1, loads 0x140($s0). Tried: (1) for loop with s32* arg0 and p[0x140/4] -> 490, emits bnez at bottom, wrong layout; (2) i=0; while (i<0x10) {call(p[0x140/4]); p++; i++;} -> 490, same diff; register assignment still puts $a0 into $s1. Saved best (200, revision 14cebae588804a118ae0) is the m2c-style goto loop with void *var_s0 and var_v0 flag. Next step: try_local_repairs on saved_best 14cebae588804a118ae0 with paired_integer_lifetimes / split_integer_lifetime, or declare p before the counter so the counter is allocated first.",
+  "by": "claude-haiku-69",
+  "created_at": 1797183400.283335,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f8c6b3ea401bf0229be198f391405164172458c5b72e3df1a7d6165ebd7c4b8c"
  }
 ]
