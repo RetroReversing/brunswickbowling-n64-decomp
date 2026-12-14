@@ -3446,14 +3446,6 @@
   "score_after": 2585
  },
  {
-  "function": "func_800558C4",
-  "text": "Profile probe: this saved C scores 4152 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4657 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345767.50124,
-  "score_before": 4657,
-  "score_after": 4152
- },
- {
   "function": "func_80034244",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2017 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (225 functions of this project were built with it), the saved C scores 3969 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15072,14 +15064,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86af5ec6e0dfe9b22cc876b76cb915f31d1dc59b01eda7cfd6ea77d74f3be194"
  },
  {
-  "function": "func_800558C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C attempt this turn. The target is a state machine that polls MMIO at 0xB1FFFFF0 and writes 0xB1FFFFFC, with a 10-case switch (index r0-16, cases 16..25) dispatched through a jump table at D_80079CC0. read_data cannot read D_80079CC0 (\"not in a loaded part of the ROM\"), so the case-to-target mapping is unverified. The saved C's switch cases are guesses, and its repair artifacts (__fence_, __repair_rows) don't reflect the target. Next step: get the jump table bytes (split the ROM segment or report_data_region for D_80079CC0) before tuning the switch; then rewrite the outer loop as: wait while get()==0 (spinDelay 0x3E8); r0==2 branch; else store 0x101, spin while get()==r0, then dispatch on r0-16.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193753.2021198,
-  "score_before": 4030,
-  "score_after": 4030
- },
- {
   "function": "func_80050EA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing so the claim is not left to expire. Saved C is repair-artifact heavy (do{}while(0) wrappers, a bogus *(u32*)((char*)D_8009DA80 - 0x20) bound, and a volatile D_80096FB0 that the target does not use). Its profile probe is 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, not exact. Next step: rewrite from the target without the repair wrappers. The loop bound is D_8009DA60 as u32, the loop body is sprintf/writeFileChunked, and the sort comparator is &func_80050E68.",
   "by": "claude-haiku-68",
@@ -17430,14 +17414,6 @@
   "score_after": 6655
  },
  {
-  "function": "func_800558C4",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3545 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4225 under its own settings, so func_800558C4 now builds with it (this function only; score 3545). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268770.10388,
-  "score_before": 4225,
-  "score_after": 3545
- },
- {
   "function": "func_80031FD4",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3835 under its own settings, so func_80031FD4 now builds with it (this function only; score 2255). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18224,5 +18200,38 @@
   "score_before": 8408,
   "score_after": 8368,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c3ff05e9e90c82355cc82af176bdff8ef23cc9dae65b6515694c46d8bcecce3b"
+ },
+ {
+  "function": "func_800558C4",
+  "text": "Profile probe: this saved C scores 4152 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4657 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345767.50124,
+  "score_before": 4657,
+  "score_after": 4152
+ },
+ {
+  "function": "func_800558C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C attempt this turn. The target is a state machine that polls MMIO at 0xB1FFFFF0 and writes 0xB1FFFFFC, with a 10-case switch (index r0-16, cases 16..25) dispatched through a jump table at D_80079CC0. read_data cannot read D_80079CC0 (\"not in a loaded part of the ROM\"), so the case-to-target mapping is unverified. The saved C's switch cases are guesses, and its repair artifacts (__fence_, __repair_rows) don't reflect the target. Next step: get the jump table bytes (split the ROM segment or report_data_region for D_80079CC0) before tuning the switch; then rewrite the outer loop as: wait while get()==0 (spinDelay 0x3E8); r0==2 branch; else store 0x101, spin while get()==r0, then dispatch on r0-16.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193753.2021198,
+  "score_before": 4030,
+  "score_after": 4030
+ },
+ {
+  "function": "func_800558C4",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3545 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4225 under its own settings, so func_800558C4 now builds with it (this function only; score 3545). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268770.10388,
+  "score_before": 4225,
+  "score_after": 3545
+ },
+ {
+  "function": "func_800558C4",
+  "text": "Best verified this session: 2757 (80.3%) at revision 58291df990f6d26c3a0c. Structure: for(;;) loop with s2 restart flag; switch(s0) on the first ROM read (cases 17-25 plus a 'case 0x10: break;' that the permuter found); D_800A5062 as extern u8; 0x800A5060 and 0x800A4EB8 as absolute casts. Remaining diffs: prologue save order and regalloc (target frame 0x38, saves s0-s7/fp/ra, shared lui base for 0x800A4EB8/0x5060); jump-table D_80079CC0 entries differ by a few bytes (case-body sizes: target case 18 is 10 insns). A hoisted-pointer variant (s32 *p = 0x800A4EB8) scored 3480, worse. Saved best 2550 from a different source is historical and not rechecked.\nfor(;;) rewrite with switch(s0) cases 17-25 and case 0x10 no-op; absolute casts for 0x800A5060/0x800A4EB8; D_800A5062 extern u8; hoisted-pointer variant.\n2757 (80.3%) verified now; 3461 before the permuter's case 0x10; hoisted pointer 3480 (worse). Target 140 insns, mine 139.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273349.335531,
+  "score_before": 3400,
+  "score_after": 2757,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b7d8a613bc2cd872d70155b832fc63216bc1d63412d7ea1b217932cdb49e38eb"
  }
 ]
