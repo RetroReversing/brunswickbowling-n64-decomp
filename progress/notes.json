@@ -1684,14 +1684,6 @@
   "score_after": 3392
  },
  {
-  "function": "func_8003ED40",
-  "text": "Profile probe: this saved C scores 7814 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 8815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795640758.972252,
-  "score_before": 8815,
-  "score_after": 7814
- },
- {
   "function": "func_80025438",
   "text": "Range check #364: this function's C matches with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but its neighbours are built by the project's compiler (func_80025438's C matches the game with today's compiler too: it says nothing about the compiler). Look for C that matches with the project's compiler.",
   "by": "autopilot",
@@ -3700,14 +3692,6 @@
   "created_at": 1796345825.448738,
   "score_before": 13246,
   "score_after": 7753
- },
- {
-  "function": "func_8003ED40",
-  "text": "Profile probe: this saved C scores 2077 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 7783 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345825.459688,
-  "score_before": 7783,
-  "score_after": 2077
  },
  {
   "function": "func_8001AFD8",
@@ -15401,14 +15385,6 @@
   "score_after": 12488
  },
  {
-  "function": "func_8003ED40",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 510 (98.2%). Under the function's own profile the saved C is 7783, so the profile matters a lot here.\nWhat got it there: (1) the frame copy `Blk6 sp; sp = *(Blk6 *)&D_80078FF0;` with `func_80047588(&D_80090174, sp.w)` (a 6-word struct copy, which gives the target's lw t0/t1/t2 + sw block, and the 0x60 frame); (2) the four float constants kept in locals `temp_fs3 = D_800790B0; temp_fs0 = D_800790B4; temp_fs2 = D_800790B8; temp_fs1 = D_800790BC;` assigned at their first use, not hoisted (hoisting to the top scored 2130) and not inlined per use (6316).\nRemaining diff: float register allocation only. Target keeps fs3=f26, fs2=f24, fs1=f22, fs0=f20 (even registers, 4 sdc1 saves f20/f22/f24/f26); ours gives f23/f22/f21/f20. Declaration order of the temps made no difference (same 510). Target loads each constant with lui $at + lwc1 at first use; ours uses $v0.\nNext step: untested. Try making the temps f64-typed locals assigned from the f32 globals (keeps them in even fp pairs), or add an extra live float temp so the allocator starts at f26; judge with try_compiler under sn-n64-281 -mfp64 and keep the 510 version as baseline.",
-  "by": "claude-haiku-68",
-  "created_at": 1797195569.9091892,
-  "score_before": 7783,
-  "score_after": 7783
- },
- {
   "function": "func_8001B978",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the candidate C scores 3044 (89.2%), the same as the saved closer attempt. Under the function's own profile it is 5281. Not tried: any source change.\nDiff summary from the sn compile: frame is 0xF0 in ours vs 0xB8 in the target (sp[184] plus 56 bytes of spills we don't need). Our saved-register set and spill slots are wrong, and we keep &sp+0x18 in s1 across the loop while the target recomputes addiu a0,sp,0x18 at each call. The for(;;) loop around func_80039738 (s1 count, s3 stride +0xD) is structurally close; the main fix is to reduce live pointers across calls (use sp18/sp58 inline, not via a pointer local) and drop the redundant var_a1_2/__repair locals.\nNext step: untested. Rewrite the three sprintfToBuffer sites to pass &sp18 / &sp58 inline with no var_a1_2 temporary, then recheck frame size with try_compiler under sn-n64-281 -mfp64; keep 3044 as the baseline.",
   "by": "claude-haiku-68",
@@ -17740,14 +17716,6 @@
   "score_after": 15690
  },
  {
-  "function": "func_8003ED40",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2077 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 7783 under its own settings, so func_8003ED40 now builds with it (this function only; score 2077). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269097.6405141,
-  "score_before": 7783,
-  "score_after": 2077
- },
- {
   "function": "func_8001B978",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3044 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5281 under its own settings, so func_8001B978 now builds with it (this function only; score 3044). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18241,5 +18209,54 @@
   "created_at": 1797284492.1023,
   "score_before": 730,
   "score_after": 536
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Profile probe: this saved C scores 7814 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 8815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795640758.972252,
+  "score_before": 8815,
+  "score_after": 7814
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Profile probe: this saved C scores 2077 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 7783 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345825.459688,
+  "score_before": 7783,
+  "score_after": 2077
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 510 (98.2%). Under the function's own profile the saved C is 7783, so the profile matters a lot here.\nWhat got it there: (1) the frame copy `Blk6 sp; sp = *(Blk6 *)&D_80078FF0;` with `func_80047588(&D_80090174, sp.w)` (a 6-word struct copy, which gives the target's lw t0/t1/t2 + sw block, and the 0x60 frame); (2) the four float constants kept in locals `temp_fs3 = D_800790B0; temp_fs0 = D_800790B4; temp_fs2 = D_800790B8; temp_fs1 = D_800790BC;` assigned at their first use, not hoisted (hoisting to the top scored 2130) and not inlined per use (6316).\nRemaining diff: float register allocation only. Target keeps fs3=f26, fs2=f24, fs1=f22, fs0=f20 (even registers, 4 sdc1 saves f20/f22/f24/f26); ours gives f23/f22/f21/f20. Declaration order of the temps made no difference (same 510). Target loads each constant with lui $at + lwc1 at first use; ours uses $v0.\nNext step: untested. Try making the temps f64-typed locals assigned from the f32 globals (keeps them in even fp pairs), or add an extra live float temp so the allocator starts at f26; judge with try_compiler under sn-n64-281 -mfp64 and keep the 510 version as baseline.",
+  "by": "claude-haiku-68",
+  "created_at": 1797195569.9091892,
+  "score_before": 7783,
+  "score_after": 7783
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2077 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 7783 under its own settings, so func_8003ED40 now builds with it (this function only; score 2077). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269097.6405141,
+  "score_before": 7783,
+  "score_after": 2077
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Not matched. Saved 510 source (98.1%) reproduced under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. try_local_repairs variant 4 (temp_fs3 = 0.30679616f literal in place of the D_800790B0 load) scores 505, but it is NOT faithful: target still loads D_800790B0 via lui/lwc1 with %lo, so do not keep the literal in a final version. Remaining diff is float register allocation: the 24-byte `sp = *(Blk6 *)&D_80078FF0` copy uses f26/f24/f22 in the target (sdc1 at 0x58/0x50/0x48) and we use f23/f22/f21; the temp_fs0 load (D_800790B4) is already f20 in both, and the mfc1 $a1 argument moves in both use the value held in f26 in the target and f23 in ours. Next step (untested): make the three-double copy a f64 array (f64 sp[3] with a per-element copy from &D_80078FF0) and judge the saved float register order; keep D_800790B0 as a load, not a literal.",
+  "by": "claude-haiku-69",
+  "created_at": 1797277644.020566,
+  "score_before": 1050,
+  "score_after": 505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e5f25ac233f0ac7c90546aceae8ae84f8623e80b1fb6ac5e918fa12be977cee3"
+ },
+ {
+  "function": "func_8003ED40",
+  "text": "Profile probe: this saved C scores 425 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797284706.133088,
+  "score_before": 505,
+  "score_after": 425
  }
 ]
