@@ -14,7 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80025484(s32 *, s16, s16, s32 *);      /* extern */
 extern s32 D_80082780;
-
 void func_800137B0(void *arg0, s32 *arg1, s16 arg2, s16 arg3, s32 *arg4) {
     s32 *var_a0;
     s32 *var_a3;
@@ -23,12 +22,14 @@ void func_800137B0(void *arg0, s32 *arg1, s16 arg2, s16 arg3, s32 *arg4) {
     M2C_FIELD(arg0, s16 *, 0x24) = arg2;
     M2C_FIELD(arg0, s16 *, 0x26) = arg3;
     M2C_FIELD(arg0, s32 **, 0x28) = arg4;
-    var_a0 = arg1;
     if (D_80082780 == arg0) {
-        if ((var_a0 == NULL) || (var_a3 = arg4, (*var_a0 == 0))) {
+        var_a0 = M2C_FIELD(arg0, s32 **, 0x20);
+        if ((var_a0 == NULL) || (*var_a0 == 0)) {
             var_a0 = NULL;
-            var_a3 = NULL;
+            func_80025484(var_a0, M2C_FIELD(arg0, s16 *, 0x24), M2C_FIELD(arg0, s16 *, 0x26), var_a0);
+        } else {
+            func_80025484(var_a0, M2C_FIELD(arg0, s16 *, 0x24), M2C_FIELD(arg0, s16 *, 0x26), M2C_FIELD(arg0, s32 **, 0x28));
         }
-        func_80025484(var_a0, M2C_FIELD(arg0, s16 *, 0x24), M2C_FIELD(arg0, s16 *, 0x26), var_a3);
     }
+    var_a0 = arg0;
 }

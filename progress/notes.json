@@ -13212,15 +13212,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e77b34ca0cb4109e2fb801658a86f7886c9d27270f222ec206a894852b9c2f1c"
  },
  {
-  "function": "func_800137B0",
-  "text": "Target (func_800137B0): stores a1 at +0x20, a2 halfword at +0x24, a3 halfword at +0x26, stack arg at +0x28; if (p == D_80082780): if a1 != NULL and *a1 != 0 then call func_80025484(a1, h(+0x24), h(+0x26), t0), else call with a0=0, a3=0. Args h(+0x24)/h(+0x26) are reloaded from the struct after the stores. Trials: 635 (struct fields, a0/a3 temps, best this claim); 640 (pointer local, explicit null branches); 1420 (a0/a3 defaults with merged call). Saved best 300 predates this claim. Remaining diff is control-flow shape around the null check: target keeps p in v1 and tests a1 with beql, while the compiler puts the test on a1 before the stores' reuse. Untested: move the stores after the p==D_80082780 comparison.\nstruct field stores then compare then null-check branches\nbest 635 for this claim; saved best 300 predates it",
-  "by": "claude-haiku-68",
-  "created_at": 1797184813.629431,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ebd4e6777924b39379b3e26411fbbffe6db866fc995119506247818cfe5e9c1"
- },
- {
   "function": "func_8002ECDC",
   "text": "Store of arg1 to D_80089830+0x30 before the call: source forms tried (direct D_80089860 store; char* p=D_80089830 then p[0x30]; *(s8*)((u32)p+0x30)) all fold to lui $at,%hi(D_80089860)+sb %lo. Still 485 (saved best 335 has the store after the call, which is not faithful per handoff). Register order also differs: target saves arg0 in $s1 and arg1 in $s0 with sw $s1 at 0x14 first; my C saves them the other way. try_local_repairs families (if_tree_switch, guard_exit_switch, entry_copy_cse_barrier) gave nothing better. Next step: find a source spelling where the D_80089830 base is not constant-folded (e.g. a separate function-local s8 *base chosen through a call, or a struct typed extern for D_80089830 with field at 0x30), and swap the saved-argument order by using arg1 before arg0 in source.",
   "by": "claude-haiku-69",
@@ -16337,5 +16328,14 @@
   "created_at": 1797123745.952346,
   "score_before": 360,
   "score_after": 360
+ },
+ {
+  "function": "func_800137B0",
+  "text": "Target (func_800137B0): stores a1 at +0x20, a2 halfword at +0x24, a3 halfword at +0x26, stack arg at +0x28; if (p == D_80082780): if a1 != NULL and *a1 != 0 then call func_80025484(a1, h(+0x24), h(+0x26), t0), else call with a0=0, a3=0. Args h(+0x24)/h(+0x26) are reloaded from the struct after the stores. Trials: 635 (struct fields, a0/a3 temps, best this claim); 640 (pointer local, explicit null branches); 1420 (a0/a3 defaults with merged call). Saved best 300 predates this claim. Remaining diff is control-flow shape around the null check: target keeps p in v1 and tests a1 with beql, while the compiler puts the test on a1 before the stores' reuse. Untested: move the stores after the p==D_80082780 comparison.\nstruct field stores then compare then null-check branches\nbest 635 for this claim; saved best 300 predates it",
+  "by": "claude-haiku-68",
+  "created_at": 1797184813.629431,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ebd4e6777924b39379b3e26411fbbffe6db866fc995119506247818cfe5e9c1"
  }
 ]
