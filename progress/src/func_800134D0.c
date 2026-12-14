@@ -27,11 +27,11 @@ void func_800134D0(void) {
     f32 temp_fs0;
 
     __base_D_800891E8 = &D_800891E8;
-    do {  } while (0);
-    do { temp_fs0 = D_80073D64; func_8003792C(&D_8008C864, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
+    
+    temp_fs0 = 11.545455f; func_8003792C(&D_8008C864, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
     func_8003792C(&D_8008C87C, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
     func_8003792C(&D_8008C894, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
     func_8003792C(&D_8008C8C4, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
     func_8003792C(&D_8008C8AC, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
-    func_8003792C(&D_8008C8DC, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0)); } while (0);
+    func_8003792C(&D_8008C8DC, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
 }

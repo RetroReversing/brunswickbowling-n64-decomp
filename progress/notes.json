@@ -2742,14 +2742,6 @@
   "score_after": 2020
  },
  {
-  "function": "func_800134D0",
-  "text": "Profile probe: this saved C scores 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345629.572914,
-  "score_before": 265,
-  "score_after": 205
- },
- {
   "function": "func_8001CE3C",
   "text": "Profile probe: this saved C scores 510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -7311,15 +7303,6 @@
   "score_before": 2045,
   "score_after": 1505,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b95da4d36164d9db9bb0e79dd8e259ec40582cf66aa4dd114bb980c9a4242f04"
- },
- {
-  "function": "func_800134D0",
-  "text": "Profile probe: this saved C scores 130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002101.243135,
-  "score_before": 190,
-  "score_after": 130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4335ea8d2a38eb26ff288f5e4b565bb3dd3687c1e010442028929dd00bd9a76f"
  },
  {
   "function": "initDriveThread",
@@ -14224,15 +14207,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2477a2857c1726280f09c72496c66a40a4636aa2c037738e825b8a88a05bc532"
  },
  {
-  "function": "func_800134D0",
-  "text": "Not matched. Best 265 (95.6%) from revision 5c5db6aeb1aa9aaa6010: f32 k = D_80073D64; s32 *p = &D_800891E8; six calls func_8003792C(&D_8008C..., (s32)((f32)p[1] * k)). Remaining diff: the target loads D_80073D64 with lui $at + lwc1 $f20 (assembler temp), then p with lui $s0/addiu $s0, and trunc.w.s results go through $f2; ours uses lui $v0 for the constant and trunc into $f1. A temp variable t (revision cc604c88e595c80174b5) gave no change (265); local repairs (split lifetime, signedness, temp hoist) also no gain. Saved best 190 is a different (m2c-style do-while) C; its -mfp32 probe scores 130, not exact.\nlocal k and pointer p declared before the six calls; temp t per call; try_local_repairs families split_scalar_lifetime, signedness, temporary_hoist\n265 with the pointer version; temp version unchanged at 265; repairs no gain",
-  "by": "claude-haiku-69",
-  "created_at": 1797188947.3741639,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4335ea8d2a38eb26ff288f5e4b565bb3dd3687c1e010442028929dd00bd9a76f"
- },
- {
   "function": "func_8002A890",
   "text": "Best 1904 (rev d1b784df26b9f9be71e5), restore with get_candidate(base=\"saved_best\"). Structure: struct Rec {void *p; s32 q;} loc[5]; loc[1].p/loc[3].p/loc[4].p = arg0 before the sprintf calls; loc[2].p = loc[3].p and loc[0].p = loc[1].p after func_8001C210; sp38 is s32 with &sp38. Frame now matches (0x60, s0-s5, ra). Remaining diff is ordering: target does the 0x124/0x11c/0x120 stores (with lui/lw of D_8008E9E0) and the loc stores differently. Tried and worse: loc stores at top (2151); loc stores after 0x120 store (2151); plain void* locals (2503); void* loc[5] (3048); try_local_repairs families (none better than 1904). Next step: keep the struct version and try a non-struct stride-8 layout, or a local struct holding arg0 only in fields that feed the 0x18/0x28/0x30 stores, to change the scheduling of the first sprintf.",
   "by": "claude-haiku-68",
@@ -16260,5 +16234,31 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
+ },
+ {
+  "function": "func_800134D0",
+  "text": "Profile probe: this saved C scores 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345629.572914,
+  "score_before": 265,
+  "score_after": 205
+ },
+ {
+  "function": "func_800134D0",
+  "text": "Profile probe: this saved C scores 130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002101.243135,
+  "score_before": 190,
+  "score_after": 130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4335ea8d2a38eb26ff288f5e4b565bb3dd3687c1e010442028929dd00bd9a76f"
+ },
+ {
+  "function": "func_800134D0",
+  "text": "Not matched. Best 265 (95.6%) from revision 5c5db6aeb1aa9aaa6010: f32 k = D_80073D64; s32 *p = &D_800891E8; six calls func_8003792C(&D_8008C..., (s32)((f32)p[1] * k)). Remaining diff: the target loads D_80073D64 with lui $at + lwc1 $f20 (assembler temp), then p with lui $s0/addiu $s0, and trunc.w.s results go through $f2; ours uses lui $v0 for the constant and trunc into $f1. A temp variable t (revision cc604c88e595c80174b5) gave no change (265); local repairs (split lifetime, signedness, temp hoist) also no gain. Saved best 190 is a different (m2c-style do-while) C; its -mfp32 probe scores 130, not exact.\nlocal k and pointer p declared before the six calls; temp t per call; try_local_repairs families split_scalar_lifetime, signedness, temporary_hoist\n265 with the pointer version; temp version unchanged at 265; repairs no gain",
+  "by": "claude-haiku-69",
+  "created_at": 1797188947.3741639,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4335ea8d2a38eb26ff288f5e4b565bb3dd3687c1e010442028929dd00bd9a76f"
  }
 ]
