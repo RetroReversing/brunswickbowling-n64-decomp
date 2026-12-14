@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to beginTextBuffer in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 s32 findStringLastChar(u8 *);
 s32 putTextChar(s32);
@@ -20,3 +20,4 @@ extern u8 *D_800A58EC;
     D_800A58E0 = 0x7F;
     *D_800A58E8++ = ch;
 }
+

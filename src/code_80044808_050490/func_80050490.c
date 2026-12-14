@@ -1,5 +1,5 @@
-#include "common_local_source_184683594839.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ void func_80050490(void) {
     func_8005FC00(0x96, &D_8009D8C8, &D_8009D9E0, 0x20);
     osCreateMesgQueue(&D_8009D890, &D_8009D8A8, 1);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8010B330 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDevMgrMain in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005BC00 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -217,3 +217,4 @@ typedef struct {
         }
     }
 }
+

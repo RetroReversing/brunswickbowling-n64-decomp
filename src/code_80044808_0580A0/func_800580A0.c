@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8004A3D0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80069F50 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007BB60 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
@@ -75,3 +75,4 @@ s32 func_800580A0(s32 dst, s32 c, u32 n)
     }
     return dst;
 }
+

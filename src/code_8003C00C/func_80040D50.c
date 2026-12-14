@@ -1,5 +1,5 @@
-#include "common_local_source_184683594616.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -236,3 +236,4 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
     func_80029B08(D_80083A70, (s32) &D_8008D8EC, var_s4);
     func_8003E500(D_80083AF0, 0x18);
 }
+

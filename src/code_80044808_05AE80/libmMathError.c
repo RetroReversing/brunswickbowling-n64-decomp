@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8004AD50 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BBF60 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to libmMathError in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ f64 libmMathError(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
     }
     return __repair_frame.f28;
 }
+

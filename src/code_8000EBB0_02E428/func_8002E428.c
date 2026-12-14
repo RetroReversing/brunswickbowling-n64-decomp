@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -44,3 +44,4 @@ join_0:
     func_80037034(&D_8008C0D0, 0x17, M2C_FIELD(D_80081AD0[D_8007E4E0], s32 *, 0x24) == 0);
     do { once_0 = 0; } while (0); } while (0); if (once_0) goto join_0;
 }
+

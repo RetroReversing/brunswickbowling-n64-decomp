@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 void func_80011CA4(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 var_v1;
     u8 temp_v0;
@@ -35,3 +35,4 @@ void func_80011CA4(u8 *arg0, u8 *arg1, s32 arg2) {
     *(s16 *)(arg0 + 0x56) = 0xCF;
     *(s16 *)(arg0 + 0x58) = 0;
 }
+

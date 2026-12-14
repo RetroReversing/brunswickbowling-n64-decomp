@@ -1,5 +1,5 @@
-#include "common_local_source_184683594109.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef struct { s32 f0; s32 f4; } Type_D_8008ED80;
 typedef struct { void *f0; s8 f4; s8 f5; s16 pad6; s32 f8; } Type_D_8008CEEC;
@@ -30,3 +30,4 @@ void func_800227C8(void) {
         }
     }
 }
+

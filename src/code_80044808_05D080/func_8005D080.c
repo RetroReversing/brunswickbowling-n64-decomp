@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80066E90 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008ED20 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 void func_8005D080(void *arg0)
@@ -33,3 +33,4 @@ void func_8005D080(void *arg0)
         }
     } while (*(s32 *)(obj + 0x14) - *(s32 *)(obj + 0xC) < 0);
 }
+

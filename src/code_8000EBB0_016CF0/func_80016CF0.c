@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 typedef struct VT { char pad[0x40]; s16 delta; s16 pad42; void *(*fn)(); } VT;
 typedef struct Obj { VT *vt; } Obj;
 typedef struct Holder { char pad[0x44]; Obj *obj; } Holder;
@@ -16,3 +16,4 @@ s32 func_80016CF0(void) {
     vt = o->vt;
     return a == ((s16 *)vt->fn((char *)o + vt->delta, 9, vt))[2];
 }
+

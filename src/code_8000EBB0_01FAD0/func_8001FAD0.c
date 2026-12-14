@@ -1,5 +1,5 @@
-#include "common_local_source_184683594025.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 void func_8001FCF0(void *, s16, s16, s32);
 
 typedef struct {
@@ -35,3 +35,4 @@ void func_8001FAD0(Obj8001FAD0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else break;
     }
 }
+

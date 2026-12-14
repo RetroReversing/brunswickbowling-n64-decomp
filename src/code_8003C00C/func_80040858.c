@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_80034BD8();
 s32 osPfsReadWriteFile();
 extern s32 D_80085228;
@@ -29,3 +29,4 @@ block_6:
         return var_s0;
     }
 }
+

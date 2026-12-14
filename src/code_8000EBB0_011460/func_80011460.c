@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 typedef struct { u8 *ptr; s32 count; } BitStream;
 void func_80011460(BitStream *bs, s32 value, s32 n) {
     s32 bit;
@@ -13,3 +13,4 @@ void func_80011460(BitStream *bs, s32 value, s32 n) {
         n--;
     }
 }
+

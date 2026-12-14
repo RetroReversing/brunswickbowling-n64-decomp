@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to formatExponentDigits in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 extern void func_80057FA0(void *, void *, s32);
 extern u8 D_80097476;
@@ -49,3 +49,4 @@ extern s8 D_800A58F4;
     cursor[0] = absExp + '0';
     cursor[1] = 0;
 }
+

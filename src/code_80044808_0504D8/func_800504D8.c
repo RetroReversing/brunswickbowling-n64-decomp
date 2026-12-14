@@ -1,5 +1,5 @@
-#include "common_local_source_184683594840.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8005061C();
 s32 func_80057FA0();
@@ -64,3 +64,4 @@ return;
         func_8005061C(var_s2, (s32 *) var_s3, var_s1);
     }
 }
+

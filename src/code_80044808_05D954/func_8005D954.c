@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80099778 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80066B48 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003DC48 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -60,3 +60,4 @@ if (0) { do { goto __repair_rows; } while (0); }
   ((__repair_record_arg0 *) arg0)->field_4 = __repair_phase_temp_v1;
   return ((__repair_record_arg0 *) arg0)->field_44;
 }
+

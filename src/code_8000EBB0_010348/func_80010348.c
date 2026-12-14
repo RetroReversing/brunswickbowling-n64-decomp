@@ -1,5 +1,5 @@
-#include "common_local_source_184683593751.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -49,3 +49,4 @@ D_8007C400 = D_8007B210;
 (*(f64 *)(base_D_8007C458 + 0x10)) = D_80073448 - temp_ft0;
     } } while (0);
 }
+

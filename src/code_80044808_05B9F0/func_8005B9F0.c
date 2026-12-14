@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_800726E0 in monopoly (matched), with its names changed by decompdecomp */
 /* identical to func_800A1D50 in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081B60 in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
@@ -77,3 +77,4 @@ extern E8D72C *D_800A5A5C;
     }
     return matchCount;
 }
+

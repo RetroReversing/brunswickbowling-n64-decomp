@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -27,3 +27,4 @@ void func_80019090(void) {
     __repair_narrow_1 = (s16) (*(s16 *)(base_D_80082E90 + 0x26));
     (*(s16 *)(base_D_800827A4 + 0x22)) = __repair_narrow_1;
 }
+

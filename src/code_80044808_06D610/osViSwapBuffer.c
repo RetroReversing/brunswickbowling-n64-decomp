@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,3 +26,4 @@ void osViSwapBuffer(s32 arg0) {
     M2C_FIELD(D_80097E54, u16 *, 0) = (u16) (M2C_FIELD(D_80097E54, u16 *, 0) | 0x10);
     func_8005FF60(temp_v0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_184683594439.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -42,3 +42,4 @@ void func_800341B0(void *arg0) {
     D_8009CE10[0x38] = (u16)(D_8009CE10[0x38] & 0xBFFF);
     D_80095CF0 = 0;
 }
+

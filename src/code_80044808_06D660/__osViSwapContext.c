@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to vi_apply_context in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osViSwapContext in TWINE (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -78,3 +78,4 @@ void __osViSwapContext(void) {
     VI_CONTROL = ctrl;
     __builtin_memcpy(new_active_ctx, ctx, sizeof(ViContext));
 }
+

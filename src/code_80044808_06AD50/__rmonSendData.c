@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in rmonSendData in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* Sends a buffer to the debug host one 32-bit word at a time. Addresses in the
    RSP register range (0x04000000-0x04FFFFFF) need a special read, so they take a

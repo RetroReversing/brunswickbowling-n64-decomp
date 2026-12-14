@@ -1,5 +1,5 @@
-#include "common_local_source_184683595317.h"
-
+#include "decompdecomp_sync_6082696d4994994ead5c.h"
+#line 1 "func.c"
 /* Same-name source lead: __rmonSendHeader in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
 /* Same-name source lead: __rmonSendHeader in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */
 void __rmonSendHeader(KKHeader* block, s32 size, s32 type) {
@@ -13,3 +13,4 @@ void __rmonSendHeader(KKHeader* block, s32 size, s32 type) {
         sent = __osRdbSend(p + totalSent, size - totalSent, 8);
     }
 }
+

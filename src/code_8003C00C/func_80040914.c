@@ -1,5 +1,5 @@
-#include "common_local_source_184683594614.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_800223C4();
 s32 func_80034BD8();
 s32 func_8003E544();

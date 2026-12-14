@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in _pullSubFrame in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     u32 w0;
@@ -122,3 +122,4 @@ AcmdU *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sample
 
     return ptr;
 }
+

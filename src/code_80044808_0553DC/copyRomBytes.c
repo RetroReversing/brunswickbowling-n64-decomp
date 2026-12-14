@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8000C48C in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D0CC in WCW BACKSTAGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006EDBC in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ void func_80054FB4(s32, s32);
 void copyRomBytes(s32 arg0, s32 arg1, s32 arg2) {
     s32 n = arg2 - 1; if (arg2 != 0) { do { func_80054FB4(arg0++, func_80054BA0(arg1++) & 0xFF); do { n--; } while (0); } while (n != -1); }
 }
+

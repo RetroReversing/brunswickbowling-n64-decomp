@@ -1,5 +1,5 @@
-#include "common_local_source_184683593935.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_800149E4(s32);
 s32 func_80016604(s32 *);
 s32 func_8001C210(void *, s32 **);
@@ -71,3 +71,5 @@ void func_8001B858(void *arg0)
   func_8003FEDC(final_global = &D_8008E9B0);
   final_global->value_1c = 1;
 }
+
+

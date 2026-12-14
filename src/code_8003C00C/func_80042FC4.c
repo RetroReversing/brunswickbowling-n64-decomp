@@ -1,5 +1,5 @@
-#include "common_local_source_184683594643.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 f64 atan(f64);
 s32 func_8004E194(s32 *, f32);
 void guMtxF2L(void *, s32 *);
@@ -32,3 +32,4 @@ void func_80042FC4(void *arg0) {
     *(s32 *)(D_8009CF30 - 0xF8) = 1;
     *(s32 *)((s8 *)arg0 + 0x324) = 1;
 }
+

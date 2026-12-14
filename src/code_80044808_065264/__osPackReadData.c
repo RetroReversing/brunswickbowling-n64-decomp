@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to __osPackReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800A64D0[];
 extern u8 D_800A771C;
@@ -47,3 +47,4 @@ void __osPackReadData(void)
     }
     *dst = 0xFE;
 }
+

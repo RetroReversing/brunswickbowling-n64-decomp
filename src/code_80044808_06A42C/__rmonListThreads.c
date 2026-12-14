@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in __rmonListThreads in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef s32 TVid;
 typedef struct KKHeader {
@@ -77,3 +77,4 @@ extern OSThread* func_8006C950(void);
     __rmonSendReply(&reply->header, reply->objs.number * 4 + 0x14, 1);
     return 0;
 }
+

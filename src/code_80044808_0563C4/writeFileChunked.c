@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80104734 in Frogger2 (matched), with its names changed by decompdecomp */
 /* identical to func_8003E1B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to writeFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */

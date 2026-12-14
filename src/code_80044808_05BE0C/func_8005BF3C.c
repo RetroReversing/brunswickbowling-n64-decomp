@@ -1,5 +1,5 @@
-#include "common_local_source_184683595032.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80097D4C in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006511C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C26C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ s32 func_8005BF3C(s32 id) {
     }
     return 0;
 }
+

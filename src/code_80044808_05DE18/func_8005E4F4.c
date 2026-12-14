@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80068304 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CA48 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #408021895441 in project #95; rechecked locally. */
@@ -40,3 +40,4 @@ s32 func_8005E4F4(S8CA48 *obj, u8 *data)
     x += hi_x;
     return obj->base_x + x;
 }
+
