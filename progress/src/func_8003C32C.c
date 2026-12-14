@@ -37,18 +37,16 @@ void func_8003C32C(s32 arg0) {
     func_80023634(arg0, var_s2, D_8008E670, D_8007DA40, var_s0, 0);
     var_v1 = (D_8008D8EC_entry *)&D_8008D8EC;
     var_a1 = 0;
-    var_a0 = (s32 *)D_8008D9EC;
     do {
-        var_v1[var_a1].fieldC = var_a0;
+        var_v1[var_a1].fieldC = (s32 *)(D_8008D9EC + var_a1 * 32);
         var_v1[var_a1].field0 = 5;
         var_v1[var_a1].field4 = 1;
         var_v1[var_a1].field8 = (s32 *)D_8008CEB0;
-        do { var_a1 += 1; var_a0 += 8; } while (0);
+        var_a1 += 1;
     } while (var_a1 < 9);
-    var_v1 = (D_8008D8EC_entry *)&D_8008D8EC;
-    var_v1->field8 = (s32 *)D_8008CEEC;
-    var_v1[1].field8 = (s32 *)D_8008CEB0;
+    ((D_8008D8EC_entry *)&D_8008D8EC)->field8 = (s32 *)D_8008CEEC;
+    ((D_8008D8EC_entry *)&D_8008D8EC)[1].field8 = (s32 *)D_8008CEB0;
     D_8008D8EC = 0;
-    var_v1[1].field0 = 7;
+    ((D_8008D8EC_entry *)&D_8008D8EC)[1].field0 = 7;
     func_8003C1EC(arg0);
 }

@@ -5759,24 +5759,6 @@
   "score_after": 2545
  },
  {
-  "function": "func_8003C32C",
-  "text": "Important validity warning: an apparent score-430 candidate used a D_8008D8EC_entry struct view plus var_v1[1].field0=7, but retained the old expressions `*(s32 **)(D_8008D8EC + 8) = D_8008CEEC` and `*(s32 **)(D_8008D8EC + 0x18) = D_8008CEB0`. Those use the loaded scalar value, not the table base &D_8008D8EC, and are not faithful to target stores. A fully faithful candidate replaced them with `var_v1[0].field8 = (s32 *)D_8008CEEC; var_v1[1].field8 = (s32 *)D_8008CEB0;`, retained D_8008D8EC=0 and var_v1[1].field0=7, and rechecked at 770 (64 target/candidate instructions). Do not treat historical 430 as valid evidence. Next source probe: use an explicitly incremented pointer in the 9-entry loop, reset it to &D_8008D8EC for final writes, preserve semantics; target increments $v1 by 0x10 and rebuilds base after loop.",
-  "by": "manual-f119b6e7fe994fb4",
-  "created_at": 1796965516.520914,
-  "score_before": 2557,
-  "score_after": 430,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
- },
- {
-  "function": "func_8003C32C",
-  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 27; 25 differing rows (10 register, 5 operand, 6 reordered, 3 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $v0, %hi(D_8008D8EC)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80023634\n  = sw $zero, 0x14($sp)\no T:  | C: lui $v0, %hi(D_8008D8EC)\n> T:  | C: addiu $a2, $v0, %lo(D_8008D8EC)\n  = move $a1, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-f119b6e7fe994fb4",
-  "created_at": 1796965967.187697,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
- },
- {
   "function": "func_80040650",
   "text": "br-dec11-5f found an inherited semantic defect in the saved m2c source. It contains `if (var_s1 == 9) { }` but later calls `func_80021A94((var_s1 = 0, D_80083BA8), sp20)`, clearing the allocator result unconditionally; this makes the return always 0. Target assembly instead uses `beql $s1, 9; move $s1,$zero`, so only result 9 is replaced by 0, while other allocator results are preserved. A faithful source is `if (var_s1 == 9) var_s1 = 0; func_80021A94(D_80083BA8,sp20);` but KMC score worsened 1500\u21922053 due `xori/sltu/negu/and` lowering rather than branch. Do not submit the lower source. Start from /tmp/dd-br-dec11-5f/faithful_alloc_result.c if continuing; function result and surrounding saved candidate are game-derived scratch, not a repair.",
   "by": "manual-4852b9852aff41da",
@@ -15508,15 +15490,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a19c134e61da8a980c20be95d4d99f522a53e8b24c9f897549282dec6c70fc7"
  },
  {
-  "function": "func_8003C32C",
-  "text": "Stopping: best stays 300 (revision 133aace675f0e3e87d99). Further tries this claim: swapping the loop-prologue order of a0/v1 gave 505 (target uses a1 as the loop counter, set by `move a1,zero` before the lui for D_8008D9EC); local repairs on 300 had no better variant. Remaining diff is register allocation and load order in the prologue and loop; the stores and constants all match. Next step: write the loop counter as the first declared local so it lands in a1, and keep var_a0 = D_8008D9EC loaded after the lui for D_8008CEB0.\nswapped prologue order of var_a0 and var_v1 (505, worse); local repairs (declaration order, branch orientation, loop backedge) no better than 300\n300 unchanged as best",
-  "by": "claude-haiku-69",
-  "created_at": 1797209465.777689,
-  "score_before": 430,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
- },
- {
   "function": "func_80048578",
   "text": "Moving on: I cannot get closer to the saved 680 with the time I have in this claim. The clean rewrite (2890 default, 2685 under -mfp32) reorders the index chain and copy loop; the 640 -mfp32 draft is the start the next agent should use. Next step: as in next_experiment.\nclean rewrite of index chain and copy loop under default and -mfp32\n2890 default / 2685 -mfp32, worse than saved 680",
   "by": "claude-haiku-69",
@@ -16337,5 +16310,32 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
+ },
+ {
+  "function": "func_8003C32C",
+  "text": "Important validity warning: an apparent score-430 candidate used a D_8008D8EC_entry struct view plus var_v1[1].field0=7, but retained the old expressions `*(s32 **)(D_8008D8EC + 8) = D_8008CEEC` and `*(s32 **)(D_8008D8EC + 0x18) = D_8008CEB0`. Those use the loaded scalar value, not the table base &D_8008D8EC, and are not faithful to target stores. A fully faithful candidate replaced them with `var_v1[0].field8 = (s32 *)D_8008CEEC; var_v1[1].field8 = (s32 *)D_8008CEB0;`, retained D_8008D8EC=0 and var_v1[1].field0=7, and rechecked at 770 (64 target/candidate instructions). Do not treat historical 430 as valid evidence. Next source probe: use an explicitly incremented pointer in the 9-entry loop, reset it to &D_8008D8EC for final writes, preserve semantics; target increments $v1 by 0x10 and rebuilds base after loop.",
+  "by": "manual-f119b6e7fe994fb4",
+  "created_at": 1796965516.520914,
+  "score_before": 2557,
+  "score_after": 430,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
+ },
+ {
+  "function": "func_8003C32C",
+  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 27; 25 differing rows (10 register, 5 operand, 6 reordered, 3 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $v0, %hi(D_8008D8EC)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80023634\n  = sw $zero, 0x14($sp)\no T:  | C: lui $v0, %hi(D_8008D8EC)\n> T:  | C: addiu $a2, $v0, %lo(D_8008D8EC)\n  = move $a1, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-f119b6e7fe994fb4",
+  "created_at": 1796965967.187697,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
+ },
+ {
+  "function": "func_8003C32C",
+  "text": "Stopping: best stays 300 (revision 133aace675f0e3e87d99). Further tries this claim: swapping the loop-prologue order of a0/v1 gave 505 (target uses a1 as the loop counter, set by `move a1,zero` before the lui for D_8008D9EC); local repairs on 300 had no better variant. Remaining diff is register allocation and load order in the prologue and loop; the stores and constants all match. Next step: write the loop counter as the first declared local so it lands in a1, and keep var_a0 = D_8008D9EC loaded after the lui for D_8008CEB0.\nswapped prologue order of var_a0 and var_v1 (505, worse); local repairs (declaration order, branch orientation, loop backedge) no better than 300\n300 unchanged as best",
+  "by": "claude-haiku-69",
+  "created_at": 1797209465.777689,
+  "score_before": 430,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
  }
 ]
