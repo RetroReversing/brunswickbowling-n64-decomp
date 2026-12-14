@@ -7856,5 +7856,14 @@
   "score_before": 306,
   "score_after": 60,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
+ },
+ {
+  "function": "func_8001BE7C",
+  "text": "Best: revision 6251d26c8ecd1a3bb153, score 355 (90.6%). Structure matches the target: outer test on arg0->0x1c, then/else branches, 0x38 address-taken local, frame 0x48 via volatile slots sp10..sp34. Remaining diffs are register choices: the first-branch call temp (target v0 for the vtable, we use v1) and the else branch (target loads t into v1 before the 0x20 store; we reload 0x1c and call through v1). Tried: shared t in the guard (505/1095/650), else-branch reorders (650), the 355 form again (no change). Next step: keep 355 and change only the first-branch vtable temp to an explicit variable used once so the compiler picks v0.",
+  "by": "claude-haiku-68",
+  "created_at": 1797185454.6164649,
+  "score_before": 1133,
+  "score_after": 355,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef6a74a35a415756c4222f63ae7887a281db82bb3f3ad9adc7bdea0d57a6b142"
  }
 ]
