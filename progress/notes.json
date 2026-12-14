@@ -13258,14 +13258,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a10caf80e25300d058d3d40c21edc14546e5126865f776664596f2e5d3e0cc4c"
  },
  {
-  "function": "func_8002094C",
-  "text": "Historical KMC540 declares matched func_800205E0 as pointer-return/pointer-arg, but its verified signature is s32(s32,s32); reviewed func_80040914 is s32(void*,s32,s32,s32), unlike the saved pointer second parameter. Non-submitted /tmp/dd-8002094c-evidence/partial.c corrects both and expresses target modulo address arithmetic, scores KMC545. Search index is bounded 0..15; backing object extents/effective types and unmatched func_80011A4C contract remain unverified. Historical source retained.",
-  "by": "manual-7160dad4783b4fd9",
-  "created_at": 1797128084.742827,
-  "score_before": 540,
-  "score_after": 540
- },
- {
   "function": "func_800149E4",
   "text": "Hand-off of func_800149E4: best 2700 (56 differing rows) in /tmp/brunswick-terra3ai-evidence/saved-best-2700.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v1, %hi(D_800826B8) | lui $v0, %hi(D_800826B8)\n  i | beqz $v0, 0x144 | beqz $v0, 0x148\n  | | lui $v1, %hi(D_800826A0) | nop\n  r | ldc1 $f2, %lo(D_80082698)($at) | ldc1 $f1, %lo(D_80082698)($at)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  < | addiu $t0, $v1, %lo(D_800826B8) | \n  r | lw $a1, 8($a0) | lw $v1, 8($a0)\n  r | lw $a2, 0xc($a0) | lw $a1, 0xc($a0)\n  r | lw $a3, 0x10($a0) | lw $a2, 0x10($a0)\n  i | sw $a1, ($t0) | sw $v1, %lo(D_800826B8)($v0)\n  > |  | addiu $v0, $v0, %lo(D_800826B8)\n  r | sw $a2, 4($t0) | sw $a1, 4($v0)\n  r | sw $a3, 8($t0) | sw $a2, 8($v0)\n  r | sw $a1, 0xc($t0) | sw $a1, 0xc($v0)\n  r | sw $a2, 0x10($t0) | sw $a2, 0x10($v0)\n  r | sw $a3, 0x14($t0) | sw $a3, 0x14($v0)\n  < | addiu $v1, $v1, %lo(D_800826B8) | \n  > |  | lui $at, %hi(D_800826B8)\n  i | ldc1 $f0, ($v1) | ldc1 $f0, %lo(D_800826B8)($at)\n  r | ldc1 $f2, %lo(D_80073E58)($at) | ldc1 $f1, %lo(D_80073E58)($at)\n  r | add.d $f0, $f0, $f2 | add.d $f0, $f0, $f1\n  > |  | lui $at, %hi(D_800826B8)\n  i | sdc1 $f0, ($v1) | sdc1 $f0, %lo(D_800826B8)($at)\n  i | lui $at, %hi(D_800826C8) | lui $at, %hi(D_800826C0)\n  i | ldc1 $f2, %lo(D_800826C8)($at) | ldc1 $f1, %lo(D_800826C0)($at)\n  i | lui $at, %hi(D_8008ED88) | lui $at, %hi(D_800826C8)\n  > |  | ldc1 $f2, %lo(D_800826C8)($at)\n  > |  | neg.d $f1, $f1\n  > |  | lui $at, %hi(D_8008ED88)\n  i | lui $at, %hi(D_800826C0) | lui $at, %hi(D_8008ED98)\n  < | ldc1 $f0, %lo(D_800826C0)($at) | \n  < | lui $at, %hi(D_8008ED98) | \n  < | neg.d $f0, $f0 | \n  r | sdc1 $f0, %lo(D_8008ED90)($at) | sdc1 $f1, %lo(D_8008ED90)($at)\n  | | lui $v1, %hi(D_800826A0) | nop\n  < | addiu $t0, $v1, %lo(D_800826A0) | \n  r | lw $a1, 0x20($a0) | lw $v1, 0x20($a0)\n  r | lw $a2, 0x24($a0) | lw $a1, 0x24($a0)\n  r | lw $a3, 0x28($a0) | lw $a2, 0x28($a0)\n  > |  | lui $v0, %hi(D_800826A0)\n  ... 16 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (12 rows):\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 132 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 132 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $t0 (5 rows):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $t0 (5 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class i",
   "by": "manual-31c954b34708408d",
@@ -15946,15 +15938,6 @@
   "score_after": 375
  },
  {
-  "function": "func_8002094C",
-  "text": "Release with move-on: best 540 (revision 7dc0ffd5bc850ecda043, m2c draft) is the saved C. Blocker: target hoists `addiu $s3,$s2,8` before the loop, uses $s2 for arg1[8] and $s3 for the second byte. Every way I hoisted q (pointer or s32 offset, goto or break loop, found-flag form) either adds a saved register (frame 0x30 vs 0x28, scores 813-3046) or swaps s2/s3. Local repairs on 540 hit the time budget with no variants submitted. Next step: try a different source expression for arg1+8, or check whether arg1 is a struct whose bytes 8 and 9 are used so the compiler keeps the base in $s3.\nhoisting q = (u8*)arg1 + 8 before the loop (goto and break forms), s32 offset form\n813-3046; saved best unchanged at 540",
-  "by": "claude-haiku-69",
-  "created_at": 1797209024.427839,
-  "score_before": 540,
-  "score_after": 540,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a19c134e61da8a980c20be95d4d99f522a53e8b24c9f897549282dec6c70fc7"
- },
- {
   "function": "func_8003C32C",
   "text": "Stopping: best stays 300 (revision 133aace675f0e3e87d99). Further tries this claim: swapping the loop-prologue order of a0/v1 gave 505 (target uses a1 as the loop counter, set by `move a1,zero` before the lui for D_8008D9EC); local repairs on 300 had no better variant. Remaining diff is register allocation and load order in the prologue and loop; the stores and constants all match. Next step: write the loop counter as the first declared local so it lands in a1, and keep var_a0 = D_8008D9EC loaded after the lui for D_8008CEB0.\nswapped prologue order of var_a0 and var_v1 (505, worse); local repairs (declaration order, branch orientation, loop backedge) no better than 300\n300 unchanged as best",
   "by": "claude-haiku-69",
@@ -16555,5 +16538,22 @@
   "score_before": 890,
   "score_after": 890,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:186b9bf036d05959606768d231d5a4b6c526dc62d61ef6e1ed879e74fbd6b220"
+ },
+ {
+  "function": "func_8002094C",
+  "text": "Historical KMC540 declares matched func_800205E0 as pointer-return/pointer-arg, but its verified signature is s32(s32,s32); reviewed func_80040914 is s32(void*,s32,s32,s32), unlike the saved pointer second parameter. Non-submitted /tmp/dd-8002094c-evidence/partial.c corrects both and expresses target modulo address arithmetic, scores KMC545. Search index is bounded 0..15; backing object extents/effective types and unmatched func_80011A4C contract remain unverified. Historical source retained.",
+  "by": "manual-7160dad4783b4fd9",
+  "created_at": 1797128084.742827,
+  "score_before": 540,
+  "score_after": 540
+ },
+ {
+  "function": "func_8002094C",
+  "text": "Release with move-on: best 540 (revision 7dc0ffd5bc850ecda043, m2c draft) is the saved C. Blocker: target hoists `addiu $s3,$s2,8` before the loop, uses $s2 for arg1[8] and $s3 for the second byte. Every way I hoisted q (pointer or s32 offset, goto or break loop, found-flag form) either adds a saved register (frame 0x30 vs 0x28, scores 813-3046) or swaps s2/s3. Local repairs on 540 hit the time budget with no variants submitted. Next step: try a different source expression for arg1+8, or check whether arg1 is a struct whose bytes 8 and 9 are used so the compiler keeps the base in $s3.\nhoisting q = (u8*)arg1 + 8 before the loop (goto and break forms), s32 offset form\n813-3046; saved best unchanged at 540",
+  "by": "claude-haiku-69",
+  "created_at": 1797209024.427839,
+  "score_before": 540,
+  "score_after": 540,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a19c134e61da8a980c20be95d4d99f522a53e8b24c9f897549282dec6c70fc7"
  }
 ]
