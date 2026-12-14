@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 s32 func_8002AB14();
 s32 func_80036F08();
@@ -38,3 +38,4 @@ void func_800431F4(s32 arg0, s8 arg1) {
         return;
     }
 }
+

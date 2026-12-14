@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in __rmonGetThreadStatus in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct KKHeader { s32 length; u8 code; u8 type; s16 error; u8 rev; u8 method; s16 notused2; } KKHeader;
 typedef struct KKFaultInfo { u32 addr; s16 major; s16 minor; } KKFaultInfo;
@@ -105,3 +105,4 @@ s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* reply) {
     }
     return 0;
 }
+

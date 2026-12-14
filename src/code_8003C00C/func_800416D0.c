@@ -1,5 +1,5 @@
-#include "common_local_source_184683594620.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,3 +33,4 @@ s32 func_800416D0(void *arg0) {
     } while (var_a1 < 4);
     return var_a2;
 }
+

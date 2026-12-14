@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -35,3 +35,4 @@ s32 func_8005D584(s32 arg0) {
     } while (var_a2 < 8);
     return (s32) ((f32) arg0 * (((f32) D_800A5A74 / 65536.0f) / 65536.0f));
 }
+

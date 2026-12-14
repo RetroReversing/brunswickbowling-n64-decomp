@@ -1,5 +1,5 @@
-#include "common_local_source_184683594958.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80053BD4 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #184683594958 in project #43; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -21,3 +21,4 @@ u8 *func_80058234(u32 arg0, u32 arg1) {
     } if (var_a0 != 0) { goto loop_0; }
     return var_a2;
 }
+

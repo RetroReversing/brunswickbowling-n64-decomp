@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to __scMain in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scMain in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scMain in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@ void __scMain(void* arg) {
         }
     }
 }
+

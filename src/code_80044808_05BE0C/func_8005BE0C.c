@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80097C1C in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800815A4 in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007AD60 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */

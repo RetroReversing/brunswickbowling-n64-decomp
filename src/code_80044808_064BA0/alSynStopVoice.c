@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to alSynStopVoice in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800584D0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStopVoice in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
@@ -71,3 +71,4 @@ void alSynStopVoice(void *synth, void *voice) {
         }
     }
 }
+

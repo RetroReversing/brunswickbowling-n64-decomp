@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80102FDC in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _doModFunc in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80061D7C in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ f32 _doModFunc(void *arg0, s32 arg1)
   var_fv1 = ((f64) var_ft0) - D_8007A468;
   return (*((f32 *) (((char *) arg0) + 0x1C))) * ((f32) var_fv1);
 }
+

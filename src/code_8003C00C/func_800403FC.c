@@ -1,5 +1,5 @@
-#include "common_local_source_184683594606.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_8004011C(void);
 s32 func_80040188(s32 arg0, s32 arg1, s32 arg2);
 
@@ -35,3 +35,4 @@ s32 func_800403FC(char *arg0, s32 arg1, s32 *arg2, u8 *arg3) {
     }
     return *(s32 *)(arg0 + (arg1 << 2) + 0x6C) == 4;
 }
+

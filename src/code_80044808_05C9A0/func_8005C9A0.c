@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,3 +27,4 @@ void func_8005C9A0(void *arg0, s32 arg1) {
     alSynStartVoice(&D_800A5D10, D_800A5A58 + (arg1 * 0x1C), M2C_FIELD(arg0, s32 *, 8));
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+

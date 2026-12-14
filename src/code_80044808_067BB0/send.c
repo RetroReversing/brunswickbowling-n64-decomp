@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in send in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     unsigned type : 6;
@@ -57,3 +57,4 @@ void send(u8 *buf, u32 len) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80099C30 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in initAudioDriver in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Cfg908D0 {
@@ -71,3 +71,4 @@ extern char D_800A5D10[];
     osCreateThread(D_800A5B50, 3, func_8005F878, 0, (void *)(D_800A5D00 + 0x2000), cfg->fC);
     osStartThread(D_800A5B50);
 }
+

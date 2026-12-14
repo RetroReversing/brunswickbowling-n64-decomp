@@ -1,5 +1,5 @@
-#include "common_local_source_184683594911.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8003CE8C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to storeBytes in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 void storeWord(s32 *, s32);
@@ -21,3 +21,4 @@ void func_80054FB4(s32, u8);
         count--;
     }
 }
+

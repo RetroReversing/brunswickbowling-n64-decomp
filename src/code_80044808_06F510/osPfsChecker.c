@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_800771D0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800289B0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsChecker in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -209,3 +209,4 @@ extern void bzero(void *, int);
 
     return 0;
 }
+

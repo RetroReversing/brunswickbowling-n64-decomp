@@ -1,5 +1,5 @@
-#include "common_local_source_184683593814.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,3 +22,4 @@ extern u8 D_8008F2F0[23];
 void func_800136FC(void) {
     func_80045D84(D_8008F2F0, (s32) ((f32) D_800891DC[0] * D_80073D6C));
 }
+

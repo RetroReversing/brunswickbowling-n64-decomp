@@ -1,5 +1,5 @@
-#include "common_local_source_184683594215.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,3 +37,4 @@ void func_80029B70(void *arg0, s32 arg1, s32 arg2) {
     __base_D_80089A04 = D_80089A04;
     *(*(arg1 + D_80089A08) + __base_D_80089A04) = (s8) arg1;
 }
+

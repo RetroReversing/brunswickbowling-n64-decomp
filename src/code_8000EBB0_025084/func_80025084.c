@@ -1,5 +1,5 @@
-#include "common_local_source_184683594190.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 void sprintfToBuffer(char *, const char *, ...);
 typedef struct { s8 bytes[3]; } Suffix;
 extern Suffix D_8007608C;
@@ -19,3 +19,4 @@ void func_80025084(char *dst, s32 n) {
     }
     sprintfToBuffer(dst, D_80076090, n, (char *)&suffix);
 }
+

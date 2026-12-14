@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to osScRemoveClient in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,5 @@ void osScRemoveClient(void *arg0, s32 arg1)
   }
   func_80064920(temp_a0);
 }
+
+

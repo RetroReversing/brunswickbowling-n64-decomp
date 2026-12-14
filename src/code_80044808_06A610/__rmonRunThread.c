@@ -1,5 +1,5 @@
-#include "common_local_source_184683595316.h"
-
+#include "decompdecomp_sync_305f3768933b0a5ed9be.h"
+#line 1 "func.c"
 /* adapted from similar verified C in __rmonRunThread in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 __rmonGetThreadStatus(s32, s32, KKStatusEvent*);
 extern OSThread* func_8006C950(void);
@@ -79,3 +79,4 @@ s32 __rmonRunThread(KKRunThreadRequest* request) {
     }
     return 1;
 }
+

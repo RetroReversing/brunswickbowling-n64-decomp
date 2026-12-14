@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80036D10 (matched), with its names changed by decompdecomp */
 /* Draft from identical target func_80036D5C, retargeted and judged independently. */
 /* adapted from similar verified C in func_80004254 in Bottom of the 9th (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ s32 func_80036D5C(void) {
     }
     return -1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to stringCompare in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 stringCompare(const u8 *lhs, const u8 *rhs)
@@ -49,3 +49,4 @@
       return diff;
   }
 }
+

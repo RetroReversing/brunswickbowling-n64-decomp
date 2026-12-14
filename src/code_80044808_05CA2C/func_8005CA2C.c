@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80098838 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065C08 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002A9F8 in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ extern u8 D_800A5D10[];
         alSynSetPan(D_800A5D10, D_800A5A58 + voiceIndex * 0x1C, volume);
     }
 }
+

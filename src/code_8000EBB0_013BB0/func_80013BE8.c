@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 typedef s32 (*VFn)(void *);
 typedef s32 (*VFn0)(void);
 

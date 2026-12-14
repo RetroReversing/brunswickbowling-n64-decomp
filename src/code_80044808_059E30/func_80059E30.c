@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to libmSplitExponent in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80059E30 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef union { f64 d; u32 w[2]; u8 b[8]; } U;
@@ -28,3 +28,4 @@ f64 func_80059E30(f64 x, U *p) {
     }
     return x - p->d;
 }
+

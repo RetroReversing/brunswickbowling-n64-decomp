@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8009AF60 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80068330 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003F3A0 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -72,3 +72,4 @@ extern s32 D_800A5B28;
     osCreateMesgQueue(D_800A5B10, D_800A5B00, blockCount * 2);
     return func_8005F374;
 }
+

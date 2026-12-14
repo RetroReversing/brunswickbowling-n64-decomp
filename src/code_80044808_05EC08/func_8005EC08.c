@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -41,3 +41,4 @@ void func_8005EC08(void *arg0, void *arg1, s32 arg2) {
     D_800A5AE4 = alHeapDBAlloc(0, 0, arg2, 1, 8);
     func_8005ED54(M2C_FIELD(arg1, s32 *, 0x20));
 }
+

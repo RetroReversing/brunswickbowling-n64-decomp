@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800AD61C in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8007D4F8 in Army Men Sarge (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80065ECC in DESTRUCT DERBY (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern u8 *D_800A5A5C;
     }
     return count;
 }
+

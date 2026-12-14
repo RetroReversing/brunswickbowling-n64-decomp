@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to osAiSetNextBuffer in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A720 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091390 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@ s32 osAiSetNextBuffer(s32 arg0, s32 arg1) {
     }
     return -1;
 }
+

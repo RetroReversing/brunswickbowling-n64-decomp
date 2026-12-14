@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_800672FC in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80014DCC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E3B8 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -17,3 +17,4 @@
 /* identical to func_8005E108 in V-RALLY (matched), with its names changed by decompdecomp */
 
 unsigned char *func_8005E108(char *obj, unsigned char *src) { unsigned int b0 = *src++; unsigned int b1 = *src; *(short *)(obj + 180) = 0; *(short *)(obj + 178) = b1 | (b0 << 8); return src + 1; }
+

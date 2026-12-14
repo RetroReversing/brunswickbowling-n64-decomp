@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_8003707C();
 s32 func_80037200(s32 arg0)
 {
@@ -21,3 +21,5 @@ s32 func_80037200(s32 arg0)
   var_v0 = 0x100;
   return var_v0;
 }
+
+

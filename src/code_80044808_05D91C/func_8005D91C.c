@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80055AB4 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80066B10 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AEFC4 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -51,3 +51,4 @@ void func_8005D91C(s32 *arg0, s32 arg1, s32 arg2) {
         } while (var_v1 < arg2);
     }
 }
+

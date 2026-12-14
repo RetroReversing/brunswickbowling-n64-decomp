@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 typedef struct { u32 a; u32 b; } __attribute__((packed)) PkPair;
 
 s32 func_8004E83C(void *, s32);
