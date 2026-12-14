@@ -9050,22 +9050,6 @@
   "score_after": 6444
  },
  {
-  "function": "func_80022494",
-  "text": "Target computes local head = arg0+8 and calls func_8001C210(arg1, &head), whose assembly reads the pointed head and updates the list only. Saved score-525 C additionally declares and assigns several unobserved stack locals and takes a throwaway local address; automatic plain-best did not recognize this scaffolding. A minimal target-backed semantic seed without those dead locals scores 719 and was not submitted. Target has seven additional stack-copy rows and a larger frame; no faithful non-scaffolding source shape for those is established.",
-  "by": "manual-e7cdd2763d2d49d8",
-  "created_at": 1797018795.239175,
-  "score_before": 525,
-  "score_after": 525
- },
- {
-  "function": "func_80022494",
-  "text": "The target reloads a copy of arg1 into v0 at return, but it also stores the same value to an unobserved stack location. There are no known direct callers, so this does not prove a non-void return. A clean return-arg1 hypothesis scored 934 and was not submitted. Similar matched func_800163B0 repeats the exact stack-copy tail using unobserved stack_slots, supporting its classification as scaffold rather than evidence of returned node semantics.",
-  "by": "manual-e7cdd2763d2d49d8",
-  "created_at": 1797019098.743478,
-  "score_before": 525,
-  "score_after": 525
- },
- {
   "function": "func_80039C20",
   "text": "Progress from initial22562 to saved10837: 1) snapshot D_8009CC60 once before first two output writes, matching target and preserving alias behavior; 2) hoist target recurrent pipe_sync E7000000, segment07000000 and per-outer tile F400 word, with u32 arithmetic for target wrapping shifts/adds; 3) replace temporary command-pointer chain by one advancing var_t3, preserving every command address, value, store order and intervening reads; 4) use verified D_8008CCB0 64-byte object base with +8 and +0x24 fields (addresses D_8008CCB8 and D_8008CCD4), matching target without invoking unsafe generic families; 5) reuse a reset counter local across two non-overlapping loops. Saved KMC score sequence 22562\u219220337\u219213317\u219210872\u219210837. Closer SN281 profile on current source is recorded as trial b3c9dcea20ff10428c88 score10219; no profile applied. KMC current source -O1=13577, scheduler1 off=12332, scheduler2 off=12252. Main residual stack/frame 0x20 vs target0x30 and register/control differences; do not add artificial stack padding or unproven source effects.",
   "by": "manual-c98b92d1ef4c4212",
@@ -9190,22 +9174,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
- },
- {
-  "function": "func_80022494",
-  "text": "Hand-off of func_80022494: best 525 (12 differing rows) in /tmp/dd-terra1i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x28\n  s | sw $a0, 0x38($sp) | sw $a0, 0x10($sp)\n  s | sw $a1, 0x30($sp) | sw $a1, 0x18($sp)\n  i | sw $a1, 0x28($sp) | sw $ra, 0x20($sp)\n  < | sw $ra, 0x40($sp) | \n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  i | lw $v0, 0x28($sp) | lw $ra, 0x20($sp)\n  < | lw $v1, 0x18($sp) | \n  < | lw $ra, 0x40($sp) | \n  < | sw $v0, 0x20($sp) | \n  < | sw $v1, 0x10($sp) | \n  s | addiu $sp, $sp, 0x48 | addiu $sp, $sp, 0x28\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - Minimal void list-link source without dead locals: 719\n  - Unproven return-arg1 hypothesis: 934\n\nFindings:\nInherited best 525 uses several unobserved stack locals and a throwaway address, despite automatic plain-best claiming no scaffold. Target calls func_8001C210(arg1, &head), head = arg0 + 8. Callee only updates linked list, so extra stack copies have no established observable purpose; related func_800163B0 reproduces same pattern using unobserved stack array. Final v0 equals arg1, but may be incidental; no direct callers prove return contract. Do not treat scaffolded 525 as clean.",
-  "by": "manual-e7cdd2763d2d49d8",
-  "created_at": 1797021380.890214,
-  "score_before": 525,
-  "score_after": 525
- },
- {
-  "function": "func_80022494",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 525: see the note (2 approaches tried)",
-  "by": "manual-e7cdd2763d2d49d8",
-  "created_at": 1797021380.899885,
-  "score_before": 525,
-  "score_after": 525
  },
  {
   "function": "func_80039C20",
@@ -15705,15 +15673,6 @@
   "score_after": 460
  },
  {
-  "function": "func_80022494",
-  "text": "Tried one source (p[2] array + three locals): score 719, worse than saved best 525. Target frame is 0x48 with stores of arg1 to 0x18, 0x28, 0x30 and a copy-out of 0x28->0x20 and 0x18->0x10 after the call; my frame came out 0x20. Next step: reconstruct a larger local block (e.g. a 0x20-byte struct at 0x10..0x2F plus arg0+8 at 0x38) so the frame size matches before tuning registers.\np[2] array plus three locals, arg1 copies around one call\n719 (worse than saved best 525); frame 0x20 vs target 0x48",
-  "by": "claude-haiku-68",
-  "created_at": 1797199010.034636,
-  "score_before": 719,
-  "score_after": 719,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cafc42588a02fc0bc8bc8c6dee40715783b1a5423d891a1a1a2d3d42c1c4997"
- },
- {
   "function": "func_800233B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session reached its 10-claim maximum. No compile was run on this function.",
   "by": "claude-haiku-68",
@@ -16555,5 +16514,46 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caeb3f418ecd83cf3d07f11e08f752ddbc99fc23f140748f86eae6c15edc0c20"
+ },
+ {
+  "function": "func_80022494",
+  "text": "Target computes local head = arg0+8 and calls func_8001C210(arg1, &head), whose assembly reads the pointed head and updates the list only. Saved score-525 C additionally declares and assigns several unobserved stack locals and takes a throwaway local address; automatic plain-best did not recognize this scaffolding. A minimal target-backed semantic seed without those dead locals scores 719 and was not submitted. Target has seven additional stack-copy rows and a larger frame; no faithful non-scaffolding source shape for those is established.",
+  "by": "manual-e7cdd2763d2d49d8",
+  "created_at": 1797018795.239175,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_80022494",
+  "text": "The target reloads a copy of arg1 into v0 at return, but it also stores the same value to an unobserved stack location. There are no known direct callers, so this does not prove a non-void return. A clean return-arg1 hypothesis scored 934 and was not submitted. Similar matched func_800163B0 repeats the exact stack-copy tail using unobserved stack_slots, supporting its classification as scaffold rather than evidence of returned node semantics.",
+  "by": "manual-e7cdd2763d2d49d8",
+  "created_at": 1797019098.743478,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_80022494",
+  "text": "Hand-off of func_80022494: best 525 (12 differing rows) in /tmp/dd-terra1i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x28\n  s | sw $a0, 0x38($sp) | sw $a0, 0x10($sp)\n  s | sw $a1, 0x30($sp) | sw $a1, 0x18($sp)\n  i | sw $a1, 0x28($sp) | sw $ra, 0x20($sp)\n  < | sw $ra, 0x40($sp) | \n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  i | lw $v0, 0x28($sp) | lw $ra, 0x20($sp)\n  < | lw $v1, 0x18($sp) | \n  < | lw $ra, 0x40($sp) | \n  < | sw $v0, 0x20($sp) | \n  < | sw $v1, 0x10($sp) | \n  s | addiu $sp, $sp, 0x48 | addiu $sp, $sp, 0x28\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - Minimal void list-link source without dead locals: 719\n  - Unproven return-arg1 hypothesis: 934\n\nFindings:\nInherited best 525 uses several unobserved stack locals and a throwaway address, despite automatic plain-best claiming no scaffold. Target calls func_8001C210(arg1, &head), head = arg0 + 8. Callee only updates linked list, so extra stack copies have no established observable purpose; related func_800163B0 reproduces same pattern using unobserved stack array. Final v0 equals arg1, but may be incidental; no direct callers prove return contract. Do not treat scaffolded 525 as clean.",
+  "by": "manual-e7cdd2763d2d49d8",
+  "created_at": 1797021380.890214,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_80022494",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 525: see the note (2 approaches tried)",
+  "by": "manual-e7cdd2763d2d49d8",
+  "created_at": 1797021380.899885,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_80022494",
+  "text": "Tried one source (p[2] array + three locals): score 719, worse than saved best 525. Target frame is 0x48 with stores of arg1 to 0x18, 0x28, 0x30 and a copy-out of 0x28->0x20 and 0x18->0x10 after the call; my frame came out 0x20. Next step: reconstruct a larger local block (e.g. a 0x20-byte struct at 0x10..0x2F plus arg0+8 at 0x38) so the frame size matches before tuning registers.\np[2] array plus three locals, arg1 copies around one call\n719 (worse than saved best 525); frame 0x20 vs target 0x48",
+  "by": "claude-haiku-68",
+  "created_at": 1797199010.034636,
+  "score_before": 719,
+  "score_after": 719,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cafc42588a02fc0bc8bc8c6dee40715783b1a5423d891a1a1a2d3d42c1c4997"
  }
 ]
