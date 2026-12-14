@@ -12816,24 +12816,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea33bf176ae93b283e3299f6c69785c5f1dbca93b0eb62c20b3c09b4479b245d"
  },
  {
-  "function": "func_8004C690",
-  "text": "Hand-off of func_8004C690: best 210 (4 differing rows) in /tmp/dd-br-dec12-p5g/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | neg.s $f4, $f20\n  < | neg.s $f20, $f20 | \n  r | swc1 $f20, 0x24($s0) | swc1 $f4, 0x24($s0)\n  r | swc1 $f20, 0x1c($s0) | swc1 $f4, 0x1c($s0)\n\nRegister pairs (explain_regs.py):\n  $f4 where the target has $f20 (2 rows):\n  why not $f20: block-local: local-alloc gives quantities registers in priority order and $f20 was taken or tied up in that block (also in $f20: pseudo 75 (0.33), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - baseline saved best: 210, four remaining negation rows\n  - f64 second-call return staged in temp_fv0_64 then cast after D_80079B98 load: 210, four rows\n  - staged f64 plus in-place temp_fs0_2 negate: 972; extra FPU save/frame\n  - in-place temp_fs0_2 negate on saved source: 972; pass dump maps first result to f22\n  - nested scope for separate negated local on staged source: 210, identical diff\n  - direct negated field expressions on staged source: 210, identical diff\n\nFindings:\nTarget uses the first helper result in $f20 and emits neg.s $f20,$f20 after storing positive m18. Saved 210 source emits neg.s $f4,$f20 and two stores via f4; only four rows remain. Pass dump for the exact 210 source maps first result pseudo75 to f20 (3 refs, 9 live) and separate neg pseudo76 to f4 (3 refs, 4 live). In-place source pass dump maps first result pseudo75 to f22 (6 refs, 12 live) while input pseudo77 holds f20 across helper two, triggering extra saved FPU register and score 972. Candidate scheduler truncates helper-one double result before helper two; target schedules cvt.s.d into helper-two call delay slot, apparently allowing f20 reuse after argument copy. No candidate reached better than 210; current saved best remains 210. Untested target-backed next idea: call helper one with temp_fs0 then helper two with (f64)arg0, so exact f32-to-f64 conversion is recomputed and input local may die earlier, while preserving argument values and call order. Parent directed no further judges after app move-on 4/4. Clock hand-off allowed at 45.3 minutes.",
-  "by": "manual-ff8045b2a8814ce4",
-  "created_at": 1797117355.336425,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
- },
- {
-  "function": "func_8004C690",
-  "text": "handed off at 210: see the note (6 approaches tried)",
-  "by": "manual-ff8045b2a8814ce4",
-  "created_at": 1797117355.361328,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
- },
- {
   "function": "func_80011460",
   "text": "[Released without compiling it once; notes not checked by a compile.] Clock-authorized handoff; inherited best 35 unchanged, no new compiles. Prior agent documented seven register-only rows and extensive variants; see /tmp/terra1af-evidence. Matched bit-reader confirms signed cursor field; prior corrected cursor spelling tied 35. Saved source uses fake pointer conversion for cursor. Visible direct and wrapper callers use small bit counts, but complete shift domain, cursor range and output buffer extents remain unproven. Preserve these C semantics caveats.",
   "by": "manual-d0177fb479884089",
@@ -15588,15 +15570,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
  },
  {
-  "function": "func_8004C690",
-  "text": "Stopping here; saved best 210 remains (the one-compile rewrite with plain 0.0f stores scored 2480 and was worse). Observed: the target zeroes fields with `mtc1 $zero,$f0` and swc1 of $f0, so the zero-fill must be an f32 0.0f constant, not an integer store; the rewrite emitted sw $zero for the same fields, which is why it lost. Also the target has two extra swc1 of $f2 to offsets 0x3c, 0x2c and 0x0 (the D_80079B98 value kept in $f2) and the stores to 0x14/0x18 come after the fz. Next step (untested): start from the saved 210 C (/tmp/dd-br-dec12-p5g/start/best.c), keep the 0.0f zero-fill via a local f32 zero variable, and reorder the stores to match the target's 0x28, 0x14, 0x18 sequence.",
-  "by": "claude-haiku-68",
-  "created_at": 1797197881.2840488,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
- },
- {
   "function": "func_8005A420",
   "text": "Stopping here at the session's effort limit. Saved best 1360 (inherited C in /tmp/brunswick-terra3ah-evidence/inherited.c) is still the best. A clean rewrite (one compile) scored 1770 and linked with a .rdata reference the ROM code does not have; the target loads D_8007A130 first and divides, zeroes two f64 with mtc1 for the zero comparison (0.0 <= arg0 via c.le.d), and keeps the sin/cos pair on the stack at 0x18/0x20. Next step (untested): write the 0.0 comparison against a literal zero double rather than a float constant, so no .rdata literal appears, and keep the division before the bias select.",
   "by": "claude-haiku-68",
@@ -16337,5 +16310,32 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f8c6b3ea401bf0229be198f391405164172458c5b72e3df1a7d6165ebd7c4b8c"
+ },
+ {
+  "function": "func_8004C690",
+  "text": "Hand-off of func_8004C690: best 210 (4 differing rows) in /tmp/dd-br-dec12-p5g/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | neg.s $f4, $f20\n  < | neg.s $f20, $f20 | \n  r | swc1 $f20, 0x24($s0) | swc1 $f4, 0x24($s0)\n  r | swc1 $f20, 0x1c($s0) | swc1 $f4, 0x1c($s0)\n\nRegister pairs (explain_regs.py):\n  $f4 where the target has $f20 (2 rows):\n  why not $f20: block-local: local-alloc gives quantities registers in priority order and $f20 was taken or tied up in that block (also in $f20: pseudo 75 (0.33), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - baseline saved best: 210, four remaining negation rows\n  - f64 second-call return staged in temp_fv0_64 then cast after D_80079B98 load: 210, four rows\n  - staged f64 plus in-place temp_fs0_2 negate: 972; extra FPU save/frame\n  - in-place temp_fs0_2 negate on saved source: 972; pass dump maps first result to f22\n  - nested scope for separate negated local on staged source: 210, identical diff\n  - direct negated field expressions on staged source: 210, identical diff\n\nFindings:\nTarget uses the first helper result in $f20 and emits neg.s $f20,$f20 after storing positive m18. Saved 210 source emits neg.s $f4,$f20 and two stores via f4; only four rows remain. Pass dump for the exact 210 source maps first result pseudo75 to f20 (3 refs, 9 live) and separate neg pseudo76 to f4 (3 refs, 4 live). In-place source pass dump maps first result pseudo75 to f22 (6 refs, 12 live) while input pseudo77 holds f20 across helper two, triggering extra saved FPU register and score 972. Candidate scheduler truncates helper-one double result before helper two; target schedules cvt.s.d into helper-two call delay slot, apparently allowing f20 reuse after argument copy. No candidate reached better than 210; current saved best remains 210. Untested target-backed next idea: call helper one with temp_fs0 then helper two with (f64)arg0, so exact f32-to-f64 conversion is recomputed and input local may die earlier, while preserving argument values and call order. Parent directed no further judges after app move-on 4/4. Clock hand-off allowed at 45.3 minutes.",
+  "by": "manual-ff8045b2a8814ce4",
+  "created_at": 1797117355.336425,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
+ },
+ {
+  "function": "func_8004C690",
+  "text": "handed off at 210: see the note (6 approaches tried)",
+  "by": "manual-ff8045b2a8814ce4",
+  "created_at": 1797117355.361328,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
+ },
+ {
+  "function": "func_8004C690",
+  "text": "Stopping here; saved best 210 remains (the one-compile rewrite with plain 0.0f stores scored 2480 and was worse). Observed: the target zeroes fields with `mtc1 $zero,$f0` and swc1 of $f0, so the zero-fill must be an f32 0.0f constant, not an integer store; the rewrite emitted sw $zero for the same fields, which is why it lost. Also the target has two extra swc1 of $f2 to offsets 0x3c, 0x2c and 0x0 (the D_80079B98 value kept in $f2) and the stores to 0x14/0x18 come after the fz. Next step (untested): start from the saved 210 C (/tmp/dd-br-dec12-p5g/start/best.c), keep the 0.0f zero-fill via a local f32 zero variable, and reorder the stores to match the target's 0x28, 0x14, 0x18 sequence.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197881.2840488,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9ea4fb795b81a7e6c2aa1b2b796b265170bad7af63a40c57fccb188aa4835beb"
  }
 ]

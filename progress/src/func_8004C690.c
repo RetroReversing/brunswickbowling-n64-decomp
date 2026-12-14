@@ -36,25 +36,25 @@ typedef struct {
 } Rec_func_8004C690_arg1;
 
 void func_8004C690(f32 arg0, void *arg1) {
-    f32 __repair_fzero = 0.0f;
+    f32 __repair_fzero;
 
     f32 temp_fs0_2;
     f32 temp_fs0_3;
     f32 temp_fv0;
-    f64 temp_fs0;
+    f64 temp_fs0; f32 one;
 
     temp_fs0 = (f64) arg0;
     temp_fs0_2 = (f32) func_8005A340(temp_fs0);
     temp_fv0 = (f32) func_8005A420(temp_fs0);
-    (((Rec_func_8004C690_arg1 *) arg1)->m28) = temp_fv0;
-    (((Rec_func_8004C690_arg1 *) arg1)->m14) = temp_fv0;
-    (((Rec_func_8004C690_arg1 *) arg1)->m18) = temp_fs0_2;
+one = D_80079B98; do {    (((Rec_func_8004C690_arg1 *) arg1)->m28) = temp_fv0;
+    (((Rec_func_8004C690_arg1 *) arg1)->m14) = temp_fv0; } while (0); __repair_fzero = 0.0f; do {
+    (((Rec_func_8004C690_arg1 *) arg1)->m18) = temp_fs0_2; } while (0);
     temp_fs0_3 = -temp_fs0_2;
     (((Rec_func_8004C690_arg1 *) arg1)->m24) = temp_fs0_3;
-    (((Rec_func_8004C690_arg1 *) arg1)->m1C) = temp_fs0_3;
-    (((Rec_func_8004C690_arg1 *) arg1)->m3C) = (f32) D_80079B98;
-    do { (((Rec_func_8004C690_arg1 *) arg1)->m2C) = (f32) D_80079B98;
-    (((Rec_func_8004C690_arg1 *) arg1)->m0) = (f32) D_80079B98;
+    (((Rec_func_8004C690_arg1 *) arg1)->m1C) = temp_fs0_3; do { } while (0);
+    (((Rec_func_8004C690_arg1 *) arg1)->m3C) = one;
+    do { (((Rec_func_8004C690_arg1 *) arg1)->m2C) = one;
+    (((Rec_func_8004C690_arg1 *) arg1)->m0) = one;
     (((Rec_func_8004C690_arg1 *) arg1)->m38) = __repair_fzero;
     (((Rec_func_8004C690_arg1 *) arg1)->m34) = __repair_fzero;
     (((Rec_func_8004C690_arg1 *) arg1)->m30) = __repair_fzero;
