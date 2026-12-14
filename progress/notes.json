@@ -2006,14 +2006,6 @@
   "score_after": 5
  },
  {
-  "function": "func_8004CC50",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1734 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2074 under its own settings (the saved C: 355); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "",
-  "created_at": 1796345478.4058619,
-  "score_before": 355,
-  "score_after": 1734
- },
- {
   "function": "func_8002D2D0",
   "text": "Profile probe: this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 275 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "",
@@ -5453,15 +5445,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb48ea168024069ac56afa56bc9aad1a3a30eaff07524d4f8671d591fb4aa914"
  },
  {
-  "function": "func_8004CC50",
-  "text": "Measured this session: saved best verified score 270 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Moving the var_s2 pointer initialization before var_s1 zero initialization yielded score 240 (attempt 184683623314; revision 68693bda6c16b9024c0c), but remaining differences are prologue/setup reorder plus branch offset; no exact match. prove_chain all families and fp-flip found no improvement from 270. Compiler experiment O1 scored 1075; fno-schedule-insns 240 and fno-schedule-insns2 805. Tried pointer/global spelling and scope changes; none beat 240. Current best source is represented by attempt 184683623314. Further work should focus on setup scheduling while preserving the target branch displacement 0x88; the pointer-before-counter source is not exact.",
-  "by": "manual-ace59ca17c1a4b56",
-  "created_at": 1796952698.665221,
-  "score_before": 270,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
- },
- {
   "function": "func_8001B71C",
   "text": "Submitted exact local-record candidate revision a068256553050080ca6f via setup.py try; current saved best 2076 vs 3934. Target local stack values are pointers at sp+0x10,0x18,...,0x70 (8-byte stride); independent scalar temps were compacted to a 0x30 frame. Modeling them as one local struct with pointer+32-bit pad per field (candidate record-locals.c) reproduces the target 0x90 frame and yields 2076 under current KMC profile; same source scores 1705 under SN-N64-281 diagnostic profile. The app prompt asks recover one frame/stack access difference; frame was fixed. Remaining first mismatch: saved-register assignment swaps arg1 into s3 vs target s4 and global bases; target uses base D_8008ED80 in s0 then offset 0x318, candidate references D_8008F098. A separate base_ED80 pointer local did not help under current compiler. Changing sp40 to &D_8008ED80 alone worsened; a full record base variant scored 3681. Prove-chain reached 400-variant cap with no improvement. No library repair added.",
   "by": "manual-bcef1428e6cc47be",
@@ -6612,15 +6595,6 @@
   "score_before": 2136,
   "score_after": 61,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21f27e48f477853964dbff5ffcfe9469c1629c45b6cb4e0a38fbf6bef53e2651"
- },
- {
-  "function": "func_8004CC50",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1734 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2074 under its own settings (the saved C: 240); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797001997.009755,
-  "score_before": 240,
-  "score_after": 1734,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
  },
  {
   "function": "func_80054574",
@@ -12825,15 +12799,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:abcc67a75987aba284700c57469d10a73bfe1fa5d849218ecc961d7a25b70d1f"
  },
  {
-  "function": "func_8004CC50",
-  "text": "Not matched. Best saved score 240 (revision 68693bda6c16b9024c0c, m2c-style var_s1/var_s2 loop). Clean do-while rewrite with u32 i scores 1768 (revision 3e8b4a1fb59c4c1c642d), same as s32 i. Target keeps arg0 in $s5 (frame 0x30, saves s0-s5, ra) and CSEs the hi halves of &D_8009C8A0 and &D_8009C898 into $s3/$s4 across calls; candidates use a 0x28 frame and reload lui per use. Tried: loop as do-while vs. for/break, u32 vs s32 counter, pointer walk p++. Next step: untested \u2014 make the global addresses live across calls (e.g. local pointer to D_8009C8A0 or D_8009C898 used on both paths) to force the extra saved registers.\ndo-while/for-break loop variants with u32 or s32 counter and pointer walk\nscore 1768 for clean rewrites; saved best 240 unchanged",
-  "by": "claude-haiku-69",
-  "created_at": 1797181834.134971,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
- },
- {
   "function": "func_80051AA4",
   "text": "Loop over an 8-byte entry table at D_8009DB28 (count D_8009DB58): entry has fn pointer at +0, u16 at +4 (vs arg1), u16 at +6 (vs arg0). On match: store saved D_8009CC60 value, call entry fn with the index, reload D_8009CC60. Target keeps arg0/arg1 in $s4/$s5 across the loop and the stored value in $v1. Plain C rewrites (u8*/u32* table, do/while) score 4454 both times, worse than the m2c draft (saved best 1880). Next step: start from the saved best (m2c draft) and change only the call's argument (index vs. other value) and the store placement, not the loop shape. Untested.",
   "by": "claude-haiku-68",
@@ -16346,5 +16311,40 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c55cadc4af9e69ddd619eb4a5e341e40e6e98e3ed8d2bbf293a61159c3ba035"
+ },
+ {
+  "function": "func_8004CC50",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1734 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2074 under its own settings (the saved C: 355); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1796345478.4058619,
+  "score_before": 355,
+  "score_after": 1734
+ },
+ {
+  "function": "func_8004CC50",
+  "text": "Measured this session: saved best verified score 270 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Moving the var_s2 pointer initialization before var_s1 zero initialization yielded score 240 (attempt 184683623314; revision 68693bda6c16b9024c0c), but remaining differences are prologue/setup reorder plus branch offset; no exact match. prove_chain all families and fp-flip found no improvement from 270. Compiler experiment O1 scored 1075; fno-schedule-insns 240 and fno-schedule-insns2 805. Tried pointer/global spelling and scope changes; none beat 240. Current best source is represented by attempt 184683623314. Further work should focus on setup scheduling while preserving the target branch displacement 0x88; the pointer-before-counter source is not exact.",
+  "by": "manual-ace59ca17c1a4b56",
+  "created_at": 1796952698.665221,
+  "score_before": 270,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
+ },
+ {
+  "function": "func_8004CC50",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1734 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2074 under its own settings (the saved C: 240); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001997.009755,
+  "score_before": 240,
+  "score_after": 1734,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
+ },
+ {
+  "function": "func_8004CC50",
+  "text": "Not matched. Best saved score 240 (revision 68693bda6c16b9024c0c, m2c-style var_s1/var_s2 loop). Clean do-while rewrite with u32 i scores 1768 (revision 3e8b4a1fb59c4c1c642d), same as s32 i. Target keeps arg0 in $s5 (frame 0x30, saves s0-s5, ra) and CSEs the hi halves of &D_8009C8A0 and &D_8009C898 into $s3/$s4 across calls; candidates use a 0x28 frame and reload lui per use. Tried: loop as do-while vs. for/break, u32 vs s32 counter, pointer walk p++. Next step: untested \u2014 make the global addresses live across calls (e.g. local pointer to D_8009C8A0 or D_8009C898 used on both paths) to force the extra saved registers.\ndo-while/for-break loop variants with u32 or s32 counter and pointer walk\nscore 1768 for clean rewrites; saved best 240 unchanged",
+  "by": "claude-haiku-69",
+  "created_at": 1797181834.134971,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
  }
 ]
