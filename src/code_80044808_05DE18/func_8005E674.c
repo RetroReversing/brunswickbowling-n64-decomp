@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8009A498 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80067868 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003E968 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -76,3 +76,4 @@ extern Rec *D_800A5A5C;
     }
     return script;
 }
+

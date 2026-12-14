@@ -1,5 +1,5 @@
-#include "common_local_source_184683593739.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -32,3 +32,4 @@ s16 func_8000EBB0(void) {
     } while (var_v1 < 0xA);
     return var_a1;
 }
+

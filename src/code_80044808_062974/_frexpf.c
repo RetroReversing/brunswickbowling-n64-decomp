@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_801020C8 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060A28 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -7598,3 +7598,4 @@ _frexpf(f64 value, s32 *eptr)
         --*eptr;
     return (value > 0.0 ? absvalue : -absvalue);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_184683594720.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern f32 D_80079B58;
 extern f32 D_80079B5C;
@@ -22,3 +22,4 @@ s32 func_800482C4(f32 arg0, f32 arg1) {
     }
     return var_v0;
 }
+

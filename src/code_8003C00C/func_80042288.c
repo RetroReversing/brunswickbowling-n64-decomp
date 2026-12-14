@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* Target-shaped stack cursor, guided by matched func_800421A8. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -48,3 +48,4 @@ void func_80042288(s32 arg0, s32 arg1) {
     } while (var_a0 < 3);
     func_80048B3C(sp10, var_a1, var_a2);
 }
+

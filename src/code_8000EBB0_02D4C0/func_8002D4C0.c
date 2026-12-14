@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 extern s32 sprintfToBuffer();
 extern s32 D_80076A24;
 extern s32 D_80076A2C;
@@ -20,3 +20,4 @@ void func_8002D4C0(s32 arg0, s16 arg1) {
     }
     sprintfToBuffer(buf, p, n, arg1);
 }
+

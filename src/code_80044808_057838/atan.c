@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8004A148 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BBBC8 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to atan in TWINE (local match library) (matched), with its names changed by decompdecomp */

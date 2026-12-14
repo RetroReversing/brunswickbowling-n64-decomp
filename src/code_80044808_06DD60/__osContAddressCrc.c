@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to __osContAddressCrc in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076850 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80028610 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -63,3 +63,4 @@ s32 __osContAddressCrc(s32 addr)
   } while (bit != 0);
   return crc & 0x1F;
 }
+

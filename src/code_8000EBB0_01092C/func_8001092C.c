@@ -1,5 +1,5 @@
-#include "common_local_source_184683593755.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 extern f64 D_80073498;
 extern char D_8007C4F0[];
 void func_8001092C(s32 arg0, void *arg1, void *arg2)
@@ -19,3 +19,4 @@ void func_8001092C(s32 arg0, void *arg1, void *arg2)
   *((f64 *) (((s8 *) temp_v0) + 0x58)) += *((f64 *) (((s8 *) arg2) + 8));
   *((f64 *) (((s8 *) temp_v0) + 0x60)) += *((f64 *) (((s8 *) arg2) + 0x10));
 }
+

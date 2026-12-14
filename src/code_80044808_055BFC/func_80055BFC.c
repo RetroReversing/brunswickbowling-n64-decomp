@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1() __asm__ volatile("break 1" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_89d537ccc3fde2ca79a7.h"
+#line 1 "func.c"
 /* Partial candidate from function #1163936138575 in project #271; rechecked locally. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80108A00 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadParam in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005FD40 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -8017,3 +8017,4 @@ alLoadParam(void *filter, s32 paramID, void *param)
             break;
     }
 }
+

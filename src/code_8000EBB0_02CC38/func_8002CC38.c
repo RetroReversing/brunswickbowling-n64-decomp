@@ -1,5 +1,5 @@
-#include "common_local_source_184683594273.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_8002C4E0(void *);
 s16 func_8002CB54(s32, s32, s32, s32);
 s16 func_8002CC38(void *arg0, s32 arg1)
@@ -73,3 +73,4 @@ s16 func_8002CC38(void *arg0, s32 arg1)
 done:
   return (s16) var_s2;
 }
+

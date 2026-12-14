@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8007B6E0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonHitSpBreak in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002C840 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -55,3 +55,4 @@ extern u8 D_800A8380;
     __rmonSendReply(&event.header, 0x4C, 2);
     D_800A8380 = 1;
 }
+

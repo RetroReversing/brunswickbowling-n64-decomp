@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80098F68 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80066338 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D438 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -56,3 +56,4 @@
         }
     } while (*(s32 *)(voice + 0x18) - *(s32 *)(voice + 0xC) < 0);
 }
+

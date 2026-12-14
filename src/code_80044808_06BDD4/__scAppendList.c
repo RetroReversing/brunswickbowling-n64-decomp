@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to __scAppendList in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scAppendList in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #64424513051 in project #15; rechecked locally. */
@@ -42,3 +42,4 @@ void __scAppendList(void *arg0, M2C_UNK *arg1) {
     M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;
     M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 8) & 3);
 }
+

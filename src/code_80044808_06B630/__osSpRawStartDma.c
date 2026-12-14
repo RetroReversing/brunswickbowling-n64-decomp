@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80105730 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guOrtho in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077BA0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ s32 __osSpRawStartDma(s32 direction, u32 spAddress, s32 dramAddress, u32 size) {
     *length = size - 1;
     return 0;
 }
+

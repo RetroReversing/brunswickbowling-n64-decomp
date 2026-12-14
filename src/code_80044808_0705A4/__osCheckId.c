@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -43,3 +43,4 @@ s32 __osCheckId(void *arg0) {
     }
     return (bcmp((char *)arg0 + 12, __repair_read_buffer, 32) != 0) * 2;
 }
+

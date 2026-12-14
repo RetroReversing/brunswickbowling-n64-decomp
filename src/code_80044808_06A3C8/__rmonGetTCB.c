@@ -1,5 +1,5 @@
-#include "common_local_source_184683595310.h"
-
+#include "decompdecomp_sync_a4841bf6058f2c044a08.h"
+#line 1 "func.c"
 /* Same-name source lead: __rmonGetTCB in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
 OSThread *func_8006C950(void);
 
@@ -19,3 +19,5 @@ RmonThreadNode *__rmonGetTCB(s32 threadNumber) {
 
     return NULL;
 }
+
+

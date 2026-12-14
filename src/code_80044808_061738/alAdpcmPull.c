@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to alAdpcmPull in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001AFF0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80010540 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -8091,3 +8091,4 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
 
     return ptr;
 }
+

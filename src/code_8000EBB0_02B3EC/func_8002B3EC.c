@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_80024124 ( ) ;
 s32 func_80039738 ( ) ;
 s32 sprintfToBuffer ( ) ;
@@ -27,3 +27,4 @@ void func_8002B3EC ( void * arg0 ) {
         func_80039738 ( D_8008CF28 , 7 , 1 , 0x19F , ( s32 ) ( s16 ) ( D_8008BCA8 + 0x5E ) , sp18 ) ;
     }
 }
+

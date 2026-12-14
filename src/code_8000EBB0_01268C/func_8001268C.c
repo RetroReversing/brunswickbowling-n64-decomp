@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* machine draft corrected for the two adjacent globals read by the target */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -45,3 +45,4 @@ s32 func_8001268C(void *arg0) {
     }
     return var_a1 & 0xFF;
 }
+

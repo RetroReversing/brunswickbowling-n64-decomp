@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_801091BC in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResampleParam in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800611AC in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -82,3 +82,4 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     }
     return 0;
 }
+

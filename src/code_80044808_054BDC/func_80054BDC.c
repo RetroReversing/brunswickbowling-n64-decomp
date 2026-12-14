@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80054BA0 (matched), with its names changed by decompdecomp */
 /* identical to readRomByte in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_802A6E3C in Armorines Project S. (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ s32 func_80054BDC(s32 arg0) {
     temp = (~arg0 & 3) * 8;
     return (readRomWord(arg0 & ~3) >> temp) & 0xFF;
 }
+

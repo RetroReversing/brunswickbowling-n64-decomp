@@ -1,5 +1,5 @@
-#include "common_local_source_184683594982.h"
-
+#include "decompdecomp_sync_554a40ea2961faf692d9.h"
+#line 1 "func.c"
 /* identical to sqrt in RUGRATS IN PARIS, a same-name donor (verified ROM source) (matched), with its names changed by decompdecomp */
 /* Same-name source lead: sqrt in RUGRATS IN PARIS; verified ROM source. Destination verification required. */
 double libmMathError(int, char *, double, double, double);
@@ -52,3 +52,4 @@ double libmMathError(int, char *, double, double, double);
     result.w.hi = ( result.w.hi & 0x800FFFFF  ) | ( ( ( resultExp + 0x3FF  ) & 0x7FF ) << 20 );
     return result.d;
 }
+

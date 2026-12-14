@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80103140 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynNew in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80057C50 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -4351,3 +4351,4 @@ void func_80064280(ALSynth *drvr, ALSynConfig *c)
 
     drvr->heap = hp;
 }
+

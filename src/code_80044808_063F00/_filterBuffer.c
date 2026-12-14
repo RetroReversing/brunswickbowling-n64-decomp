@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80102F40 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _filterBuffer in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80061CE0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ void *_filterBuffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
     *((s32 *) ((char *) arg0 + 0x2C)) = 0;
     return new_var;
 }
+

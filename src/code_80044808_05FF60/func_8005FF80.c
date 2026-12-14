@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8003D3E0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pi_raw_start_dma in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005FF80 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@ s32 func_8005FF80(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
     *lenReg = length - 1;
     return 0;
 }
+

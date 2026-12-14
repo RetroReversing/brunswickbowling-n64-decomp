@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_800682A8 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C9EC in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct N8C9ECB { u8 pad0[0x1C]; s32 f1C; } N8C9ECB;
@@ -17,3 +17,5 @@ u8 *func_8005E498(N8C9ECA *arg0, u8 *arg1) {
     arg0->f84 = arg0->f74->f1C + v * 6;
     return arg1;
 }
+
+

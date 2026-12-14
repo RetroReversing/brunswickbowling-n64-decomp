@@ -1,5 +1,5 @@
-#include "common_local_source_184683594756.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 s32 func_8004CDAC(void *arg0) {
     s32 temp_a0;
     s32 temp_v1;

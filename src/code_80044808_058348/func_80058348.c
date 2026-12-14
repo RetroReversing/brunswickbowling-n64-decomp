@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in roundDigitString in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Rounds the decimal digit string buf to len digits. The digit at buf[len] decides it: below
    '5' the string is cut there and value is returned. Otherwise the last kept digit is
@@ -51,3 +51,4 @@ end:
   cutTail[1] = 0;
   return intPart + 1;
 }
+

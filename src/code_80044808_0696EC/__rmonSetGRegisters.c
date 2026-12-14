@@ -1,5 +1,5 @@
-#include "common_local_source_184683595296.h"
-
+#include "decompdecomp_sync_4f024f3bd98441cbd979.h"
+#line 1 "func.c"
 /* Same-name source lead: __rmonSetGRegisters in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
 typedef struct {
     s32 length;
@@ -57,3 +57,6 @@ s32 __rmonSetGRegisters(void *req0) {
     __rmonSendReply(&reply.header, sizeof(reply), 1);
     return 0;
 }
+
+
+

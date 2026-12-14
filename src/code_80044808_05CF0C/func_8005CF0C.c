@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_80066D1C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003502C in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #158913791768 in project #37; rechecked locally. */
@@ -53,3 +53,4 @@ void func_8005CF0C(void *arg0)
     }
     while (*((s32 *) (((s8 *) arg0) + 0x94)) - *((s32 *) (((s8 *) arg0) + 0xC)) < 0);
 }
+
