@@ -13138,15 +13138,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:756d447c937544deb780ab7bca487b8b77a9ee3103026cca53d01b01b322b588"
  },
  {
-  "function": "func_80052A5C",
-  "text": "Busy-wait loop on volatile D_8009DE10. Control flow is right: guard blez, body with two volatile reads compared (v1 vs v0), inner while(D==v1), tail bgtz on counter then decrement. Best score 275 (source: guard on arg0, i=arg0-1, do{...}while(i-- > 0)). Remaining diff: target copies arg0 into v0 (move v0,a0) before the guard and the tail test; compiler emits blez $a0 directly. Tried: while(arg0-- > 0) (310), guard via copy n with arg0=n-1 (275, same asm), for(i=arg0;...) (1555). Not matched.\nguard on arg0 + do-while with separate counter i=arg0-1, using volatile reads v=D; if(v==D) while(D==v)\nscore 275; the register copy before blez and the tail bgtz operand differ",
-  "by": "claude-haiku-69",
-  "created_at": 1797179657.542378,
-  "score_before": 1605,
-  "score_after": 275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d87826d77426eac40b92daf221a0aae9ad361673df805adce0eef310cf972508"
- },
- {
   "function": "func_8004EA00",
   "text": "Best C (score 305, 86%): temp=(arg3>>2)&0x3E; a1=((s8)arg1<<8)&~0x7FF; a2=(arg2<<3)&0x7C0; a1|=a2; temp|=a1; temp=(arg4&1)|temp; temp&=0xFFFF; both=(temp<<16)|temp; store (s32)both>>31 at +0x98 and both at +0x9C. Remaining diff: target loads arg4 (lw 0x10(sp)) after the a3 or-chain into $v1 and keeps the low word in $t1 via move (lo copy); compiler loads arg4 early into $v0 and returns the low word in $v1 instead. Tried: lo copy variable (305, no change), reordering a1/a2 (425->305 kept). Next step: force the arg4 read later (e.g. read it through a temp assigned after the a3 chain, or split the 'both' into a separate 'v0' temporary), and check that the sign store uses the copy in $t0.",
   "by": "claude-haiku-68",
@@ -16337,5 +16328,14 @@
   "score_before": 18952,
   "score_after": 613,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4e22329aefdcc310a2a98f07559218a93969b01c14941627e1538299269d167"
+ },
+ {
+  "function": "func_80052A5C",
+  "text": "Busy-wait loop on volatile D_8009DE10. Control flow is right: guard blez, body with two volatile reads compared (v1 vs v0), inner while(D==v1), tail bgtz on counter then decrement. Best score 275 (source: guard on arg0, i=arg0-1, do{...}while(i-- > 0)). Remaining diff: target copies arg0 into v0 (move v0,a0) before the guard and the tail test; compiler emits blez $a0 directly. Tried: while(arg0-- > 0) (310), guard via copy n with arg0=n-1 (275, same asm), for(i=arg0;...) (1555). Not matched.\nguard on arg0 + do-while with separate counter i=arg0-1, using volatile reads v=D; if(v==D) while(D==v)\nscore 275; the register copy before blez and the tail bgtz operand differ",
+  "by": "claude-haiku-69",
+  "created_at": 1797179657.542378,
+  "score_before": 1605,
+  "score_after": 275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d87826d77426eac40b92daf221a0aae9ad361673df805adce0eef310cf972508"
  }
 ]
