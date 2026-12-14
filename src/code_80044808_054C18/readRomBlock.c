@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8000C004 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* identical to piReadBlock in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-u32 func_800549E4(u32);
+u32 readRomWord(u32);
 u8 func_80054BA0(u32);
 
 void readRomBlock(u32 romAddr, u8 *dest, u32 len) {
@@ -14,7 +14,7 @@ void readRomBlock(u32 romAddr, u8 *dest, u32 len) {
         len--;
     }
     while (len >= 4) {
-        word = func_800549E4(romAddr);
+        word = readRomWord(romAddr);
         *dest++ = word >> 24;
         *dest++ = word >> 16;
         *dest++ = word >> 8;

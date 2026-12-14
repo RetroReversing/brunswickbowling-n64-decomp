@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1() __asm__ volatile("break 1" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_89d537ccc3fde2ca79a7.h"
+#line 1 "func.c"
 /* Partial candidate from function #1163936138575 in project #271; rechecked locally. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void storeWord(s32 *, s32); /* matched callee */
-s32 func_800549E4(s32 *); /* matched callee */
+s32 readRomWord(s32 *); /* matched callee */
 M2C_UNK spinDelay(M2C_UNK);                     /* extern */
 
 void func_80055BFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -33,9 +29,9 @@ void func_80055BFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     storeWord((s32 *)0xB1FFFFE0, arg0);
     do {
         spinDelay(0x3E8);
-        if (func_800549E4((s32 *)0xB1FFFFF0) != 0) {
+        if (readRomWord((s32 *)0xB1FFFFF0) != 0) {
             __builtin_mips_debug_break_1();
         }
-    } while (func_800549E4((s32 *)0xB1FFFFE0) != 0);
-    func_800549E4((s32 *)0xB1FFFFDC);
+    } while (readRomWord((s32 *)0xB1FFFFE0) != 0);
+    readRomWord((s32 *)0xB1FFFFDC);
 }

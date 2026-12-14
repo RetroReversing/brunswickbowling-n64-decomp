@@ -1,9 +1,9 @@
-#include "common_local_source_184683594906.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8003CAE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to copyFromRomDma in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 u8 func_80054BDC(u32);
-u32 func_800549E4(u32);
+u32 readRomWord(u32);
 s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);
 s32 osRecvMesg(void *, void *, s32);
 extern s32 D_800971C0;
@@ -28,7 +28,7 @@ extern u8 D_800A48D0[], D_800A48F0[];
                 len = 0;
             }
         } else {
-            word = func_800549E4(src);
+            word = readRomWord(src);
             *dst++ = word >> 24;
             *dst++ = word >> 16;
             *dst++ = word >> 8;
@@ -42,3 +42,4 @@ extern u8 D_800A48D0[], D_800A48F0[];
         len--;
     }
 }
+

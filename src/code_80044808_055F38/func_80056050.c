@@ -1,5 +1,5 @@
-#include "common_local_source_184683594925.h"
-
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
 /* identical to func_8003DE40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sendDriveCommand303 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_800971C4;
@@ -9,7 +9,7 @@ s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
 s32 disableInterrupts(void);
-void func_8005509C(u32, s32, s32);
+void storeBytes(u32, s32, s32);
 s32 func_80055BFC(s32, s32, s32, s32);
 void restoreInterrupts(s32);
 
@@ -49,7 +49,7 @@ s32 func_80056050(s32 src, s32 dst) {
         }
     } else {
         savedMask = disableInterrupts();
-        func_8005509C(0xB1FF0000, src, handle);
+        storeBytes(0xB1FF0000, src, handle);
         result = func_80055BFC(0x303, handle, dst, 0);
         if (result & 0x8000) {
             result |= 0xFFFF0000;
