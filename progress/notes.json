@@ -13759,15 +13759,6 @@
   "score_after": 755
  },
  {
-  "function": "func_8002B3EC",
-  "text": "Best 320 (95.7%) at revision a642b4bb68b682f0e83b. Frame now matches 0x70 (sp18[0x48] + sp58 pointer local). Remaining diffs: (1) target spills v1 to 0x58(sp) before first call; ours does not. (2) Target computes s0 via lui D_8008B3A4; addiu %lo; addiu 0x34 (separate steps). With base var + 0x34 we fold the offset into loads (320). Folding directly as (s8*)D_8008B3A4+0x34 gives D_8008B3D8 in one addiu (700, worse). Tried: buffer 0x40 (708/328 history), no-op reassignment (no effect), keeping sp58 live across later call (same 320). Next step: find a source form that keeps base address in a register as a separate step (e.g. make the +0x34 depend on a runtime-opaque value), and force the spill of the first loaded value to 0x58.",
-  "by": "claude-haiku-69",
-  "created_at": 1797191662.609205,
-  "score_before": 1900,
-  "score_after": 320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9112d0ba56c01eeab31c34dd706f21eb7892753d7227f710fe2699fdfc5cd0f4"
- },
- {
   "function": "func_8001318C",
   "text": "Best under profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 685 (91.0%), not exact; saved as best-known source in the handoff. Under this function's own profile (gcc-2.7.2-kmc) the same source scores 5121, so use try_compiler with sn-n64-281, not compile_and_diff. Source: idx=D_8007DA40 read once; slot=(void**)(D_80081AD0+idx*4); rec=D_8007F618+idx*0x5C; *slot=rec; *(void**)(rec+0x50)=D_8008AD48+idx*0x2C; item=*slot (reload matches target); buf=D_8007DA48+idx*0x1C4; D_8007E4E0=idx; D_8007DA40=idx+1; func_80020A4C(D_80083BA8,arg0,buf,item); *(u8*)(D_8007DA48+D_8007E4E0*0x1C4+0x1B8)=D_8008E9D0; func_80011CA4(D_8007F618+D_8007E4E0*0x5C, D_8007DA48+D_8007E4E0*0x1C4, 1); return 1;\nTried under sn-n64-281: global re-reads of D_8007DA40 (2565), base hoisting into locals rbase/bbase/n (2400), buf before stores (685, same as above). Remaining diff is register allocation: target keeps DA48 base in s1, F618 base in s0, E4E0 base hoisted into s2 before the slot stores; mine assigns E4E0 to s0. Target loads D_8008E9D0 via lui a0 before the E4E0 reload.\ncompile_and_diff with the 685 source under the function's own profile\nscore 5121 (wrong profile for this function; the 685 result is under sn-n64-281)",
   "by": "claude-haiku-68",
@@ -16337,5 +16328,14 @@
   "score_before": 785,
   "score_after": 785,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:756d447c937544deb780ab7bca487b8b77a9ee3103026cca53d01b01b322b588"
+ },
+ {
+  "function": "func_8002B3EC",
+  "text": "Best 320 (95.7%) at revision a642b4bb68b682f0e83b. Frame now matches 0x70 (sp18[0x48] + sp58 pointer local). Remaining diffs: (1) target spills v1 to 0x58(sp) before first call; ours does not. (2) Target computes s0 via lui D_8008B3A4; addiu %lo; addiu 0x34 (separate steps). With base var + 0x34 we fold the offset into loads (320). Folding directly as (s8*)D_8008B3A4+0x34 gives D_8008B3D8 in one addiu (700, worse). Tried: buffer 0x40 (708/328 history), no-op reassignment (no effect), keeping sp58 live across later call (same 320). Next step: find a source form that keeps base address in a register as a separate step (e.g. make the +0x34 depend on a runtime-opaque value), and force the spill of the first loaded value to 0x58.",
+  "by": "claude-haiku-69",
+  "created_at": 1797191662.609205,
+  "score_before": 1900,
+  "score_after": 320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9112d0ba56c01eeab31c34dd706f21eb7892753d7227f710fe2699fdfc5cd0f4"
  }
 ]
