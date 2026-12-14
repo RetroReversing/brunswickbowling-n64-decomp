@@ -13,19 +13,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 void func_8002BE68(void *arg0) {
-    s32 var_v1;
-    void *var_v0;
+    s32 i;
+    s8 *p;
 
-    do { var_v1 = 0; } while (0);
+    i = 0;
     M2C_FIELD(arg0, s8 *, 9) = 0;
     M2C_FIELD(arg0, s16 *, 4) = 0;
-    var_v0 = arg0;
     do {
-        do { var_v1 += 1; } while (0);
-        M2C_FIELD(var_v0, s8 *, 0xF) = 0;
-        M2C_FIELD(var_v0, s8 *, 6) = 0;
-        var_v0 = arg0 + var_v1;
-    } while (var_v1 < 3);
+        p = (s8 *)arg0 + i;
+        i++;
+        p[0xF] = 0;
+        p[6] = 0;
+    } while (i < 3);
     M2C_FIELD(arg0, s8 *, 0xD) = 0;
     M2C_FIELD(arg0, s8 *, 0xE) = 0;
 }

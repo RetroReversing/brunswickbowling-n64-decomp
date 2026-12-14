@@ -13638,15 +13638,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:94844a8c21183372986f18da8ff13975e2da9cb14cf882a648563c0611822e40"
  },
  {
-  "function": "func_8002BE68",
-  "text": "Not matched. Best saved 215 (earlier revision); current C reaches 220 (83%). Target: v1=i=0; sb arg0[9]; sh arg0[4]; v0 = arg0+v1; loop {v1++; sb v0[0xF]; sb v0[6]; v0 = arg0+v1} while v1<3; sb arg0[0xD]; sb arg0[0xE]. Candidates copy arg0 into a separate register (move $a1,$a0) and set the zero index as move $v1,$zero after the stores. Tried: void*/s8* arg0, pointer p with p = arg0+i before/after the stores. None beat 220. Next step: untested \u2014 write the loop with the index as the only live value (no pointer local), e.g. store through (arg0 + i - 1) with i as the loop counter, so the compiler keeps arg0 in $a0 and only one addu per iteration.\nvoid*/s8* arg0; pointer p = arg0+i before/after stores\n220, not better than saved 215",
-  "by": "claude-haiku-69",
-  "created_at": 1797182910.422625,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5ad82bccc3f4f18fdf4c4f2271fdc99eeb077bf92814b5ba6278cf55e274a043"
- },
- {
   "function": "func_8001D2DC",
   "text": "Target: call func_80013348(); then a0=&D_8008B3A4 (lui/addiu), v0=1, `jal func_80032214` with delay slot `sw $v0,0x18($a0)` (i.e. D_8008B3A4+0x18 = 1, stored through the a0 that was already set for the call), then func_80015DD0(&D_80082760) tail, return 1. Tried: (a) call-only version, score 260 (store missing); (b) D_8008B3BC=1 global store, score 310 (compiler emits lui $at / sw %lo(D_8008B3BC)); (c) pointer arithmetic *(s32*)(D_8008B3A4+0x18)=1, score 600 (address folded into D_8008B3BC); (d) struct S{char pad[0x18]; s32 f18;} extern, score 600 again. The key is making the compiler reuse the address register for the call argument as the store base, instead of folding the offset into the symbol.\nglobal D_8008B3BC=1 before call; struct/pointer folding variants\nscores 310 and 600; folding the 0x18 offset into the symbol address breaks the match",
   "by": "claude-haiku-68",
@@ -16337,5 +16328,14 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edb2eb97d535285714469e93471b334bef089964863d2826fc703c57e4173892"
+ },
+ {
+  "function": "func_8002BE68",
+  "text": "Not matched. Best saved 215 (earlier revision); current C reaches 220 (83%). Target: v1=i=0; sb arg0[9]; sh arg0[4]; v0 = arg0+v1; loop {v1++; sb v0[0xF]; sb v0[6]; v0 = arg0+v1} while v1<3; sb arg0[0xD]; sb arg0[0xE]. Candidates copy arg0 into a separate register (move $a1,$a0) and set the zero index as move $v1,$zero after the stores. Tried: void*/s8* arg0, pointer p with p = arg0+i before/after the stores. None beat 220. Next step: untested \u2014 write the loop with the index as the only live value (no pointer local), e.g. store through (arg0 + i - 1) with i as the loop counter, so the compiler keeps arg0 in $a0 and only one addu per iteration.\nvoid*/s8* arg0; pointer p = arg0+i before/after stores\n220, not better than saved 215",
+  "by": "claude-haiku-69",
+  "created_at": 1797182910.422625,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5ad82bccc3f4f18fdf4c4f2271fdc99eeb077bf92814b5ba6278cf55e274a043"
  }
 ]
