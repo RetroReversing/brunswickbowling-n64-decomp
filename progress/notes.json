@@ -13854,15 +13854,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a8c797414e5cb7f89b50228ffa55876f780a8c5f1277d3b280215b5b48d2442"
  },
  {
-  "function": "func_800298C0",
-  "text": "Target is a leaf (no frame, no calls): 8 stores of the args into the struct (sh/sb/sw at +0..+0x10), then a loop over arg9 16-byte entries reading entry->p (+8) and p->s32 (+8), with a p==&D_8008CEEC case that subtracts 3, and a final (s16)(b + (s16)d/2 - (s16)sum/2) store at +0x14. Tried: clean C with a struct Obj/Ent and s32 stack args (score 2670-3555, always emits addiu sp,-8 and a different loop shape); the saved m2c candidate (610) with its f32 unused param. Nothing reached a usable shape.\nNext step: start from the saved best (610) and fix the frame first: find which local causes the -8 frame in the clean C (try removing the `s32 *p` local and using arg8[i].p directly, and drop the arg0->n field store to see whether the frame goes away), then order the loads from the stack args (lw a0..a3 from 0x10..0x1C, then v0=arg9 at 0x24, v1=arg8 at 0x20).\n\nLeaf, no frame, no calls. Stores 9 args into struct (sh/sb/sw at +0..+0x10), then loops arg9 times over 16-byte entries: p=entry->+8; if p: sum+=p->+8 and sum-=3 if p==&D_8008CEEC; else sum+=4. Final store (s16)(b + s16(d)/2 - s16(sum)/2) at +0x14. Clean struct C gave 2670-3555 and always emitted addiu sp,-8 (not in target). Saved m2c candidate 610 (with the f32 unused param) is the best start. Next step: find which local causes the -8 frame, and match the stack-arg loads (lw a0..a3 from 0x10..0x1C, v0=arg9 at 0x24, v1=arg8 at 0x20).",
-  "by": "claude-haiku-69",
-  "created_at": 1797186643.006484,
-  "score_before": 1550,
-  "score_after": 1550,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e6c96fa4f30f47d40fa3246fcd579b7a241391d80b55f5e7a0f2c7d5513d2479"
- },
- {
   "function": "func_800239EC",
   "text": "Best 310 under sn-n64-281 (saved C, revision c6f54d26be39bbafbfec). Remaining differences: (1) target does a NULL test on temp_v0 then calls it: `beqz v0,0x7c; lui a0,%hi(D_8008C8C4); jalr v0; nop; beqz v0,0xa8`. Ours emits `addiu a0,a0,%lo(D_8008C8C4)` where the target's delay slot is a nop, so the argument in the target is probably not the plain symbol address (check the declared type of D_8008C8C4 / other callers of this pointer). (2) Ours ends with an extra `move v0,zero` after the beqz. Tried: dropping the NULL test (1133, worse: frame 0x20, s1 instead of s0). Next step: keep the saved 310 C, and try try_local_repairs(families=branch_orientation, guard_forward_jump) on revision c6f54d26be39bbafbfec for the call/return block; and check the argument's declared type for D_8008C8C4.",
   "by": "claude-haiku-68",
@@ -16555,5 +16546,14 @@
   "score_before": 2121,
   "score_after": 614,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a661b11c10c1753143a0b212347946c28d03d7eb53793d896137366af61ebd19"
+ },
+ {
+  "function": "func_800298C0",
+  "text": "Target is a leaf (no frame, no calls): 8 stores of the args into the struct (sh/sb/sw at +0..+0x10), then a loop over arg9 16-byte entries reading entry->p (+8) and p->s32 (+8), with a p==&D_8008CEEC case that subtracts 3, and a final (s16)(b + (s16)d/2 - (s16)sum/2) store at +0x14. Tried: clean C with a struct Obj/Ent and s32 stack args (score 2670-3555, always emits addiu sp,-8 and a different loop shape); the saved m2c candidate (610) with its f32 unused param. Nothing reached a usable shape.\nNext step: start from the saved best (610) and fix the frame first: find which local causes the -8 frame in the clean C (try removing the `s32 *p` local and using arg8[i].p directly, and drop the arg0->n field store to see whether the frame goes away), then order the loads from the stack args (lw a0..a3 from 0x10..0x1C, then v0=arg9 at 0x24, v1=arg8 at 0x20).\n\nLeaf, no frame, no calls. Stores 9 args into struct (sh/sb/sw at +0..+0x10), then loops arg9 times over 16-byte entries: p=entry->+8; if p: sum+=p->+8 and sum-=3 if p==&D_8008CEEC; else sum+=4. Final store (s16)(b + s16(d)/2 - s16(sum)/2) at +0x14. Clean struct C gave 2670-3555 and always emitted addiu sp,-8 (not in target). Saved m2c candidate 610 (with the f32 unused param) is the best start. Next step: find which local causes the -8 frame, and match the stack-arg loads (lw a0..a3 from 0x10..0x1C, v0=arg9 at 0x24, v1=arg8 at 0x20).",
+  "by": "claude-haiku-69",
+  "created_at": 1797186643.006484,
+  "score_before": 1550,
+  "score_after": 1550,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e6c96fa4f30f47d40fa3246fcd579b7a241391d80b55f5e7a0f2c7d5513d2479"
  }
 ]
