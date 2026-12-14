@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _getRate in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _getRate in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern double D_8007A3A0,D_8007A3A8,D_8007A3B0,D_8007A3B8,D_8007A3C0,D_8007A3C8,D_8007A3D0,D_8007A3D8,D_8007A3E0,D_8007A3E8;
@@ -21,4 +21,3 @@ y=(tab[(s32)(mant*D_8007A3C8)-8]+(double)exp2)*D_8007A3D0/D_8007A3D8;z=D_8007A3E
 while(power){if(power&1)z*=y;power>>=1;y*=y;}
 z*=z;z*=z;z*=z;whole=(s16)(s32)z;*frac_out=(s16)(s32)((z-(double)(float)whole)*D_8007A3E8);return whole;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osCheckPackId in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osCheckPackId in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024324 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -114,4 +114,3 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
   }
   return ret;
 }
-

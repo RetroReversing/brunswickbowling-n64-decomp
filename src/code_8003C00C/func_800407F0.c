@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594612.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,4 +22,3 @@ extern u8 D_8009D630[];
 void func_800407F0(s32 arg0, s32 arg1) {
     osPfsReadWriteFile((arg1 * 0x68) + D_8009D630, (&D_8009C540)[arg1], 0, 0, 0x20, &D_8008EB14);
 }
-

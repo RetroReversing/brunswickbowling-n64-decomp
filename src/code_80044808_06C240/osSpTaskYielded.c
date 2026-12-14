@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_801001C0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80062240 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -43,4 +43,3 @@ s32 osSpTaskYielded(void *task)
   }
   return signal;
 }
-

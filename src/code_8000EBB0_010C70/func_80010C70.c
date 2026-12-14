@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683593758.h"
+
 extern f32 sqrtf(f32);
 
 void func_80010C70(void *arg0) {
@@ -22,4 +22,3 @@ void func_80010C70(void *arg0) {
         *(f64 *)((char *)arg0 + 0x10) = *(f64 *)((char *)arg0 + 0x10) / temp_ft0_2;
     }
 }
-

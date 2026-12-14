@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __rmonStopThread in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef s32 TVid;
 typedef struct KKHeader { s32 length; u8 code; u8 type; s16 error; u8 rev; u8 method; s16 notused2; } KKHeader;
@@ -102,4 +102,3 @@ s32 __rmonStopThread(KKHeader* req) {
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8002EAC0 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 typedef struct Link { struct Link *next; struct Link *prev; } Link;
 typedef struct Vt { char pad[0x40]; s16 o40; void (*f44)(void *); s16 o48; void (*f4c)(void *); } Vt;
@@ -35,4 +35,3 @@ void func_80016550(Obj *arg0, Item *arg1) {
         nxt->vt->f44((char *)nxt + nxt->vt->o40);
     }
 }
-

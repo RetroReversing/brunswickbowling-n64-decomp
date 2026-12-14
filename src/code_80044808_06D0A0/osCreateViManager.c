@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osCreateViManager in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80021A80 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -170,4 +170,3 @@ void osCreateViManager(OSPri pri) {
         osSetThreadPri(0 , old_pri);
     }
 }
-

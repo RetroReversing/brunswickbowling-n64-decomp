@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594947.h"
+
 extern f64 D_80079DF0, D_80079DF8, D_80079E00;
 typedef union { u64 n; struct { u32 hi, lo; } w; } Words;
 f64 func_80057AC0(s64 arg0) {
@@ -23,4 +23,3 @@ f64 func_80057AC0(s64 arg0) {
     if (negative) return -(high + low);
     return high + low;
 }
-

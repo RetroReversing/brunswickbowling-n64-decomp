@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80052A5C(s32);
 s32 func_8005B9F0(s32, s32);
 s32 func_8005BD58(s32);
@@ -24,4 +24,3 @@ char *__repair_phase_ent;
         func_8005B9F0(*(s32 *)(__repair_phase_ent + 0x140), n / 2);
     }
 }
-

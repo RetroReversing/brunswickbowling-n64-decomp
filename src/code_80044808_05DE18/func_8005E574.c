@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80067768 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80015238 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009A398 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -21,4 +21,3 @@ unsigned char *func_8005E574(char *arg0, unsigned char *arg1) {
     arg0[185] = v;
     return arg1 + 1;
 }
-

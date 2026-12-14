@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8003D23C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to transferCartBlock in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;
@@ -90,4 +90,3 @@ extern u8 D_8F0A4D40[];
     remoteAddr += chunk;
   }
 }
-

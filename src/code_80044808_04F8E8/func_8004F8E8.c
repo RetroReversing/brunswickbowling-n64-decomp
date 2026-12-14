@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594823.h"
+
 s32 osContInit();
 s32 osPfsInitPak();
 typedef struct { u16 type; u8 status; u8 errno_; } ContStatus;
@@ -33,4 +33,3 @@ void func_8004F8E8(void)
     }
   }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,4 +36,3 @@ loop_2:
     M2C_FIELD((arg0 + ((var_v1 << 2))), s32 *, 0x44) = arg1;
     D_8009C0A0 = D_8008E9E0;
 }
-

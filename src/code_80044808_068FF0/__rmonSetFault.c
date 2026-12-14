@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_e86ce37aea2645e8c59d.h"
-#line 1 "func.c"
+#include "common_local_source_184683595292.h"
+
 /* Same-name source lead: __rmonSetFault in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */
 s32 __rmonSetFault(RmonMsg* msg) {
     RmonMsg* p = msg;
@@ -10,4 +10,3 @@ s32 __rmonSetFault(RmonMsg* msg) {
     __rmonSendReply(&hdr, 0x10, 1);
     return 0;
 }
-

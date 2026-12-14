@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8007B604 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonHitBreak in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002C764 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -60,4 +60,3 @@ extern s32 D_800A82F4;
     __rmonStopUserThreads(0);
     rmonFindFaultedThreads();
 }
-

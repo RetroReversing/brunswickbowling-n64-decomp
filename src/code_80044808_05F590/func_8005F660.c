@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80099B50 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in runScTaskSync in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -66,4 +66,3 @@ extern u8 D_80001064[];
     osSendMesg(func_8006B8F0(D_800A5B40), &task, 1);
     osRecvMesg((s32 *)(D_800A5B44 + 0x30), 0, 1);
 }
-

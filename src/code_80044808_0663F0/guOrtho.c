@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8001F810 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80012390 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guOrtho in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ void guOrtho(void *m, float left, float right, float bottom, float top, float ne
     }
     guMtxF2L(ortho, m);
 }
-

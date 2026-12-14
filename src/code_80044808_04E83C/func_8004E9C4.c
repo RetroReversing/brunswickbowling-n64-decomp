@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594798.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,4 +26,3 @@ void func_8004E9C4(void *arg0) {
     ((__repair_record_arg0*)arg0)->field_94 = (s16) ((u32) (D_8009CBD0 & 0xFFFF) >> 1);
     ((__repair_record_arg0*)arg0)->field_96 = (s16) ((u32) (D_8009CBE4 & 0xFFFF) >> 1);
 }
-

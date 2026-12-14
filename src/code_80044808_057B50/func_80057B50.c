@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 s64 func_80057BA0(f64 arg0);
 
 s64 func_80057B50(f64 arg0)

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8001FA64 (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -50,4 +50,3 @@ void func_8001DED8(void) {
     M2C_FIELD(__base_D_800838F8, void **, 8) = temp_v0_3;
     M2C_FIELD(__base_D_800838F8, s32 **, 0x10) = D_80075350;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in __rmonSetSRegs in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 length;
@@ -80,5 +80,3 @@ extern u32 D_800AC6C8;
     __rmonSendReply(&replyEvent.header, sizeof(replyEvent), 1);
     return 0;
 }
-
-

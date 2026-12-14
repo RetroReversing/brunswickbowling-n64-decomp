@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to atan2 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 f64 atan(f64);
 f64 libmMathError(s32, char *, f64, f64, f64);
@@ -25,4 +25,3 @@ f64 libmMathError(s32, char *, f64, f64, f64);
     }
     return angle - 3.141592653589793;
 }
-

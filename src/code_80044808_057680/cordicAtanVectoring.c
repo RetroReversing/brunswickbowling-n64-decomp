@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80049F90 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BBA10 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to cordicAtanVectoring in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -23,4 +23,3 @@ void cordicAtanVectoring(s64 xin, s64 yin, f64 *out) {
     } while (i < 52);
     *out = func_80057AC0(z) / D_80079F30;
 }
-

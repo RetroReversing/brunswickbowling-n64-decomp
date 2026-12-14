@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guMtxCatL in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800252B0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatL in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ void guMtxCatL(s32 arg0, s32 arg1, M2C_UNK arg2) {
     guMtxCatF(sp10, sp50, sp90);
     guMtxF2L(sp90, arg2);
 }
-

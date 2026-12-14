@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8007FA30 in SCOOBY-DOO (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in strcpy in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in strcpy in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
@@ -52,4 +52,3 @@ char *strcpy(char *dst, const char *src) {
         }
     }
 }
-

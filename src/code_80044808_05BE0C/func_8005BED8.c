@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80097CE8 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800650B8 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C208 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -57,4 +57,3 @@ extern Ent *D_800A5A5C;
     }
     return 0;
 }
-
