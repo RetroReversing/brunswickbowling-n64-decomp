@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797226808.670769,
- "revision": 4336,
+ "saved_at": 1797227092.239717,
+ "revision": 4337,
  "title": "BRUNSWICKBOWLING",
  "platform": "n64",
  "game": {
@@ -6387,14 +6387,18 @@
   "186416:2147670064": {
    "vram": 2147670064,
    "function": "func_8002D830",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20
   },
   "436724:2147920372": {
    "vram": 2147920372,
@@ -12763,7 +12767,8 @@
   "local_source_184683595318": "common_local_source_184683595318.h",
   "code_8000EBB0_022B18": "common_code_8000EBB0_022B18.h",
   "code_8000EBB0_02B2EC": "common_code_8000EBB0_02B2EC.h",
-  "code_8003C00C": "common_code_8003C00C.h"
+  "code_8003C00C": "common_code_8003C00C.h",
+  "local_source_184683594321": "common_local_source_184683594321.h"
  },
  "functions": {
   "func_80003390": {
@@ -15708,8 +15713,8 @@
   },
   "func_8002D830": {
    "vram": 2147670064,
-   "best_score": 465,
-   "best_by": ""
+   "matched_by": "manual-c5702b6427334560",
+   "readable": false
   },
   "func_8002D8F4": {
    "vram": 2147670260,

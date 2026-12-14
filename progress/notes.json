@@ -7253,15 +7253,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
  },
  {
-  "function": "func_8002D830",
-  "text": "Profile probe: this saved C scores 372 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002078.596162,
-  "score_before": 465,
-  "score_after": 372,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a01cbeb97b2eb313e3970d435e9149f551cfb6212dc3a297ea995b8b303c426"
- },
- {
   "function": "func_80011278",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2805 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5845 under its own settings (the saved C: 75); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14142,15 +14133,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e6c96fa4f30f47d40fa3246fcd579b7a241391d80b55f5e7a0f2c7d5513d2479"
  },
  {
-  "function": "func_8002D830",
-  "text": "Under compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; use try_compiler, not compile_and_diff) this C scores 50 (99.0%). Every instruction matches; only register assignment differs. Our compile puts the shift value ((D_8008E9E0 - v1) >> 2, later negated) in $s1 and the difference (s16 arg0[0x24] - s16 arg0[0x1C]) in $s2; the target has shift in $s2 and difference in $s1. Source: if (*(s32*)(a0+0x14) != 0) { v1 = *(s32*)(a0+0x20); if (v1 != 0) { s2 = (D_8008E9E0 - v1) >> 2; if (s2 == 0) s2 = 1; if (*(s32*)(a0+0x18) == 0) s2 = -s2; s1 = (s16)a0[0x24] - (s16)a0[0x1C]; if (s1 != 0) { s0 = func_80057660(s2); a0v = (s0 < func_80057660(s1)) ? s2 : -s1; *(u16*)(a0+0x24) += a0v; } else *(s32*)(a0+0x14) = 0; } *(s32*)(a0+0x20) = D_8008E9E0; } return 1; Tried: declaration order (no change); a separate temporary for the difference (850, worse); the same shape under the function's own kmc profile scores 1155. Next step: find the source change that makes the shift the longer-lived register (e.g. the shift assigned after the difference is computed, or the sign applied via a different expression such as s2 = 0 - s2 selected by the branch) under sn-n64-281 with try_compiler; the rest of the body already matches.",
-  "by": "claude-haiku-68",
-  "created_at": 1797186808.903051,
-  "score_before": 465,
-  "score_after": 465,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a01cbeb97b2eb313e3970d435e9149f551cfb6212dc3a297ea995b8b303c426"
- },
- {
   "function": "func_800239EC",
   "text": "Best 310 under sn-n64-281 (saved C, revision c6f54d26be39bbafbfec). Remaining differences: (1) target does a NULL test on temp_v0 then calls it: `beqz v0,0x7c; lui a0,%hi(D_8008C8C4); jalr v0; nop; beqz v0,0xa8`. Ours emits `addiu a0,a0,%lo(D_8008C8C4)` where the target's delay slot is a nop, so the argument in the target is probably not the plain symbol address (check the declared type of D_8008C8C4 / other callers of this pointer). (2) Ours ends with an extra `move v0,zero` after the beqz. Tried: dropping the NULL test (1133, worse: frame 0x20, s1 instead of s0). Next step: keep the saved 310 C, and try try_local_repairs(families=branch_orientation, guard_forward_jump) on revision c6f54d26be39bbafbfec for the call/return block; and check the argument's declared type for D_8008C8C4.",
   "by": "claude-haiku-68",
@@ -16555,5 +16537,23 @@
   "score_before": 535,
   "score_after": 420,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c2ae5d5e56494d9b88c1e2fcca45f19734375da255f66e103bf8c62cb4df0edd"
+ },
+ {
+  "function": "func_8002D830",
+  "text": "Profile probe: this saved C scores 372 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002078.596162,
+  "score_before": 465,
+  "score_after": 372,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a01cbeb97b2eb313e3970d435e9149f551cfb6212dc3a297ea995b8b303c426"
+ },
+ {
+  "function": "func_8002D830",
+  "text": "Under compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; use try_compiler, not compile_and_diff) this C scores 50 (99.0%). Every instruction matches; only register assignment differs. Our compile puts the shift value ((D_8008E9E0 - v1) >> 2, later negated) in $s1 and the difference (s16 arg0[0x24] - s16 arg0[0x1C]) in $s2; the target has shift in $s2 and difference in $s1. Source: if (*(s32*)(a0+0x14) != 0) { v1 = *(s32*)(a0+0x20); if (v1 != 0) { s2 = (D_8008E9E0 - v1) >> 2; if (s2 == 0) s2 = 1; if (*(s32*)(a0+0x18) == 0) s2 = -s2; s1 = (s16)a0[0x24] - (s16)a0[0x1C]; if (s1 != 0) { s0 = func_80057660(s2); a0v = (s0 < func_80057660(s1)) ? s2 : -s1; *(u16*)(a0+0x24) += a0v; } else *(s32*)(a0+0x14) = 0; } *(s32*)(a0+0x20) = D_8008E9E0; } return 1; Tried: declaration order (no change); a separate temporary for the difference (850, worse); the same shape under the function's own kmc profile scores 1155. Next step: find the source change that makes the shift the longer-lived register (e.g. the shift assigned after the difference is computed, or the sign applied via a different expression such as s2 = 0 - s2 selected by the branch) under sn-n64-281 with try_compiler; the rest of the body already matches.",
+  "by": "claude-haiku-68",
+  "created_at": 1797186808.903051,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4a01cbeb97b2eb313e3970d435e9149f551cfb6212dc3a297ea995b8b303c426"
  }
 ]
