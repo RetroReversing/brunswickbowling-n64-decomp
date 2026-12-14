@@ -6337,24 +6337,6 @@
   "score_after": 1052
  },
  {
-  "function": "func_800527D0",
-  "text": "Hand-off of func_800527D0: best 340 (10 differing rows) in /tmp/br-527d0-u64-timestamp-a0.c.\n\nRemaining rows (marker | target | candidate):\n  r | subu $a1, $v1, $a1 | subu $v1, $v1, $a1\n  r | subu $a0, $v0, $a0 | subu $v0, $v0, $a0\n  r | subu $a0, $a0, $a2 | subu $v0, $v0, $a2\n  r | sll $a0, $a0, 6 | sll $a0, $v0, 6\n  r | srl $v0, $a1, 0x1a | srl $a2, $v1, 0x1a\n  r | or $a0, $a0, $v0 | or $a0, $a0, $a2\n  > |  | sll $a1, $v1, 6\n  | | sll $a1, $a1, 6 | nop\n  r | lui $a1, %hi(D_8009DB70) | lui $v0, %hi(D_8009DB70)\n  r | sw $v1, %lo(D_8009DB70)($a1) | sw $v1, %lo(D_8009DB70)($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  cause: call-argument copy: insn 21 puts a value computed from pseudo 84 into $a0 for the call to func_800570C0 (insn 25), argument 1, C line 12. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (0.50), pseudo 84 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (0.50), pseudo 84 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  $v0 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - u64 timestamp global plus u64 quotient/division arguments: 440 (attempt 184683623658; 1115 -> 440)\n  - added the evidence-backed a0=0 argument to func_800527A0: 340 (attempt 184683623661; 440 -> 340)\n  - old_time assigned before osGetTime then updated in place: 718 (attempt 184683623663; frame grew to 0x20)\n  - separate now, old_time and elapsed snapshots a",
-  "by": "manual-521961ed29ee48e5",
-  "created_at": 1796991413.171722,
-  "score_before": 3137,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
- },
- {
-  "function": "func_800527D0",
-  "text": "handed off at 340: see the note (10 approaches tried)",
-  "by": "manual-521961ed29ee48e5",
-  "created_at": 1796991413.180668,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
- },
- {
   "function": "func_80051938",
   "text": "Target-proven callback branch ordering: when callback field at +0x2C is non-null, store D_8009CC60 = var_a2 in the jalr delay slot BEFORE invoking callback, then reload var_a2 = D_8009CC60 after return; target advances var_s3 by 0x30 in the jump delay slot after reload. Candidate moving the store before call and reloading after call scored 2441 (worse than saved best 1108); retain this semantic warning, but the codegen shape remains unresolved.",
   "by": "manual-2ba4872aa6b24b50",
@@ -14773,15 +14755,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
  },
  {
-  "function": "func_800527D0",
-  "text": "Stopped at the saved 340 (revision ea07838a387228ea53e1, 90.5%). This exact source has been reached 5 times already, so I did not spend more compiles. Remaining diff: register allocation for the 64-bit subtract/shift/or sequence. The target computes the high-word subu into a1 (from v1 - a1) and keeps v0/a0 for the low word, then sll a0,a0,6 and srl v0,a1,0x1a, while ours reuses v1 and a2. Next step (untested): write the 64-bit delta as explicit hi/lo u32 temporaries (hi = now_hi - base_hi, lo = now_lo - base_lo with borrow, then (hi<<6)|(lo>>26)) so the compiler allocates a1 for the high difference.",
-  "by": "claude-haiku-68",
-  "created_at": 1797197843.984672,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
- },
- {
   "function": "func_8005A420",
   "text": "Stopping here at the session's effort limit. Saved best 1360 (inherited C in /tmp/brunswick-terra3ah-evidence/inherited.c) is still the best. A clean rewrite (one compile) scored 1770 and linked with a .rdata reference the ROM code does not have; the target loads D_8007A130 first and divides, zeroes two f64 with mtc1 for the zero comparison (0.0 <= arg0 via c.le.d), and keeps the sin/cos pair on the stack at 0x18/0x20. Next step (untested): write the 0.0 comparison against a literal zero double rather than a float constant, so no .rdata literal appears, and keep the division before the bias select.",
   "by": "claude-haiku-68",
@@ -16337,5 +16310,32 @@
   "score_before": 370,
   "score_after": 370,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3d6b2522f61d429773cd34bbf26d8bcc01d37e47ba6f6a11da2ccdd9968778e9"
+ },
+ {
+  "function": "func_800527D0",
+  "text": "Hand-off of func_800527D0: best 340 (10 differing rows) in /tmp/br-527d0-u64-timestamp-a0.c.\n\nRemaining rows (marker | target | candidate):\n  r | subu $a1, $v1, $a1 | subu $v1, $v1, $a1\n  r | subu $a0, $v0, $a0 | subu $v0, $v0, $a0\n  r | subu $a0, $a0, $a2 | subu $v0, $v0, $a2\n  r | sll $a0, $a0, 6 | sll $a0, $v0, 6\n  r | srl $v0, $a1, 0x1a | srl $a2, $v1, 0x1a\n  r | or $a0, $a0, $v0 | or $a0, $a0, $a2\n  > |  | sll $a1, $v1, 6\n  | | sll $a1, $a1, 6 | nop\n  r | lui $a1, %hi(D_8009DB70) | lui $v0, %hi(D_8009DB70)\n  r | sw $v1, %lo(D_8009DB70)($a1) | sw $v1, %lo(D_8009DB70)($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  cause: call-argument copy: insn 21 puts a value computed from pseudo 84 into $a0 for the call to func_800570C0 (insn 25), argument 1, C line 12. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (0.50), pseudo 84 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (0.50), pseudo 84 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  $v0 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - u64 timestamp global plus u64 quotient/division arguments: 440 (attempt 184683623658; 1115 -> 440)\n  - added the evidence-backed a0=0 argument to func_800527A0: 340 (attempt 184683623661; 440 -> 340)\n  - old_time assigned before osGetTime then updated in place: 718 (attempt 184683623663; frame grew to 0x20)\n  - separate now, old_time and elapsed snapshots a",
+  "by": "manual-521961ed29ee48e5",
+  "created_at": 1796991413.171722,
+  "score_before": 3137,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
+ },
+ {
+  "function": "func_800527D0",
+  "text": "handed off at 340: see the note (10 approaches tried)",
+  "by": "manual-521961ed29ee48e5",
+  "created_at": 1796991413.180668,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
+ },
+ {
+  "function": "func_800527D0",
+  "text": "Stopped at the saved 340 (revision ea07838a387228ea53e1, 90.5%). This exact source has been reached 5 times already, so I did not spend more compiles. Remaining diff: register allocation for the 64-bit subtract/shift/or sequence. The target computes the high-word subu into a1 (from v1 - a1) and keeps v0/a0 for the low word, then sll a0,a0,6 and srl v0,a1,0x1a, while ours reuses v1 and a2. Next step (untested): write the 64-bit delta as explicit hi/lo u32 temporaries (hi = now_hi - base_hi, lo = now_lo - base_lo with borrow, then (hi<<6)|(lo>>26)) so the compiler allocates a1 for the high difference.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197843.984672,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
  }
 ]
