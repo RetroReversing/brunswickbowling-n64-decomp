@@ -20,7 +20,7 @@ void func_80021EFC(void *); /* matched callee */
 void func_800375C0(void *, s32); /* matched callee */
 extern M2C_UNK D_8008C864;
 
-s32 func_80021F18(void *arg0, s32 arg2) {
+s32 func_80021F18(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK (*temp_v0)();
     s32 var_s1;
     void *var_s0;
@@ -29,16 +29,15 @@ s32 func_80021F18(void *arg0, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 0x3C) > 0) {
         var_s0 = arg0;
         do {
-            if (arg2 == M2C_FIELD(var_s0, s32 *, 0x24)) {
+            if (arg2 == M2C_FIELD(var_s0, s32 *, var_s1 * 4 + 0x24)) {
                 func_800375C0(&D_8008C864, 1);
                 func_80021EFC(arg0);
-                temp_v0 = M2C_FIELD(var_s0, M2C_UNK (**)(), 0x30);
+                temp_v0 = M2C_FIELD(var_s0, M2C_UNK (**)(), var_s1 * 4 + 0x30);
                 if (temp_v0 != NULL) {
                     temp_v0();
                 }
             }
             var_s1 += 1;
-            var_s0 += 4;
         } while (var_s1 < M2C_FIELD(arg0, s32 *, 0x3C));
     }
     return 0;
