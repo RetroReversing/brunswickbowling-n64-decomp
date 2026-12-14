@@ -12422,15 +12422,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
  },
  {
-  "function": "func_80057FA0",
-  "text": "IMPORTANT retained-best source defect: `var_a1`/`var_a3` are u8 pointers, but the saved source forms `*var_a3 = (u16)*var_a1` in two halfword paths and `*var_a3 = (s32)*var_a1` in the aligned word loop. These expressions only read/write one byte; target 0x80057FA0 uses `lhu/sh` for halfwords at 0x80058024\u20130x80058034 and 0x80058074\u20130x80058080, and `lw/sw` in the aligned word loop at 0x80058050\u20130x80058060. Candidate with correctly aligned `*(u16*)dst=*(u16*)src` / `*(u32*)dst=*(u32*)src` accesses is `/tmp/dd-br-dec12-p3-09/start/candidate-width-correct.c`; isolated trial scored 3085 versus current rechecked baseline 3025 (retained historical best score 2650), so it was not promoted. Neighbor func_80057E60 uses aligned u16/u32 casts for chunk operations; this routine is memcpy-like forward copy. Address/count guards ensure the full halfword/word ranges fit. Preserve the corrected candidate as a semantic diagnostic, not the saved best.",
-  "by": "manual-539924d132e546a6",
-  "created_at": 1797062961.568501,
-  "score_before": 3000,
-  "score_after": 3000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
- },
- {
   "function": "func_80030EF8",
   "text": "Mapped-profile diagnostic on corrected current continuation revision 3a7ed5882c680f99aeab (row byte-offset correction plus matched-sibling A08 char[] declaration/raw-u32 accesses): SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scored 15335, diagnostic-only trial 56663447acee10469499. Not exact, not applied. This is better than the prior 15915 SN trial on unfaithful saved best 1a796...; compiler setting remains unchanged.",
   "by": "manual-26e10f24f697449f",
@@ -12499,15 +12490,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
  },
  {
-  "function": "func_80057FA0",
-  "text": "New bounded target-backed trial: `/tmp/dd-br-dec12-p3-09/start/candidate-byte-loop-count-reuse.c` uses the existing u32 `var_a2` as the misaligned byte-loop counter instead of separate `s32 var_a2_2`. The byte accesses, pointer advances and branch order are unchanged; after the misaligned branch the count is not used, and aligned branch still sees the original value. This improves the current trial 3085\u21922915 (12 target mismatch sites removed, 3 introduced) but remains worse than saved historical best 2650; it is not promoted. Target itself decrements/tests `$a2` at 57FB8\u201357FDC. Exact copy widths remain defective in the retained source as described in the prior warning.",
-  "by": "manual-539924d132e546a6",
-  "created_at": 1797063564.411375,
-  "score_before": 3000,
-  "score_after": 2915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
- },
- {
   "function": "func_80030EF8",
   "text": "Case-1\u20133 loop-shape diagnostic 184683624698 from corrected revision 1498b0828334643c16f5 changed only guarded `if (i<0x64) ... pointer/index increments ... goto loop; break;` into a `for` loop with the same body and update order. Calls, row read, conditional count increment, and exit semantics are preserved. Score 21530 (worse than 20645); not promoted. Current candidate revision 8a9501f9a97e8737bbb includes this diagnostic on the corrected row/A08/E4 source; saved-best remains unfaithful 1a796...",
   "by": "manual-26e10f24f697449f",
@@ -12515,15 +12497,6 @@
   "score_before": 17810,
   "score_after": 17810,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
- },
- {
-  "function": "func_80057FA0",
-  "text": "Combined width-correct chunk copies + misaligned-loop count reuse + explicit `goto copy_done` diagnostic scored 2975 (worse than count-reuse-only 2915 and saved historical 2650). The explicit goto did not produce target `j func_80057FA0+0xF8`; KMC still emitted `jr ra`. Candidate `/tmp/dd-br-dec12-p3-09/start/candidate-width-count-goto.c` is preserved but not promoted. Do not repeat this combination; the remaining discrepancy is chiefly control/register allocation.",
-  "by": "manual-539924d132e546a6",
-  "created_at": 1797063664.158769,
-  "score_before": 2915,
-  "score_after": 2915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
  },
  {
   "function": "func_80030B14",
@@ -12647,24 +12620,6 @@
   "created_at": 1797067491.366045,
   "score_before": 1235,
   "score_after": 1235
- },
- {
-  "function": "func_80057FA0",
-  "text": "Clock-authorized notes-only handoff (clock.py: 45.3+ min worked and since improvement; app move-on threshold 6/6). Function remains open, best historical score 2650 (source attempt 184683602524), not reverified with current inputs. Current saved-baseline source rechecked at 3025; this differs from historical saved best. Exact historical C and target evidence: /tmp/br-func_80057FA0-saved-best.c, /tmp/br-func_80057FA0-target.s, /tmp/br-func_80057FA0-evidence.md.\n\nTarget is a 64-insn memcpy-like forward copy. Retained saved source uses u8 pointers and casts only the loaded byte to u16/s32; target has lhu/sh halfword copies at 0x80058024-0x80058034 and 0x80058074-0x80058080, and lw/sw words at 0x80058050-0x80058060. Width-correct source scored 3085, not promoted. It remains the semantically faithful width form for any next trial.\n\nTrials on current rechecked inputs: count reuse in misaligned byte loop 2915; width + count reuse + goto shared epilogue 2975; misaligned-arm early return 2745; also convert outer count guard to zero-count early return 2730. All remain worse than historical 2650; no exact match. The early-return variation improves against goto but misses target entry branch/delay slot and sentinel loop shape. Candidate files are preserved under /tmp/dd-br-dec12-p3-09/start/.\n\nRead-only similar search found matched neighbors func_800580A0 (memset-like aligned chunk pattern) and func_80057E60 (memcmp-like aligned u16/u32 pattern). The latter uses integer pointer casts for its byte-difference alignment test. Untested semantic candidate /tmp/dd-br-dec12-p3-09/start/candidate-integer-align-difference.c changes (src-dst)&3 pointer subtraction to ((u32)src-(u32)dst)&3 to avoid undefined subtraction across unrelated objects; do not treat this as tested. No compiler/judge was run for this handoff.",
-  "by": "manual-539924d132e546a6",
-  "created_at": 1797068258.854414,
-  "score_before": 2915,
-  "score_after": 2730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
- },
- {
-  "function": "func_80057FA0",
-  "text": "Clock-authorized handoff; full evidence and trial outcomes are on func_80057FA0. Historical best 2650; no exact match. Saved-best source and target evidence are preserved under /tmp/br-func_80057FA0-*. App move-on threshold was 6/6; no candidate source is supplied for compilation. Untested next idea: replace pointer subtraction in the alignment check with integer u32 subtraction, matching func_80057E60, and assess exact profile when a judge slot is available.",
-  "by": "manual-539924d132e546a6",
-  "created_at": 1797068301.589477,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
  },
  {
   "function": "func_8004D60C",
@@ -15946,14 +15901,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:48debcb1ae4ac0bf048d0199f0bb6dae8ac272b5caaeab725ed1179f3a469273"
  },
  {
-  "function": "func_80057FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session: claimed while the session was ending, so I released it unchanged. Prior handoff's untested idea stands: replace the pointer subtraction in the alignment check with u32 integer subtraction (as in func_80057E60) and compile.",
-  "by": "claude-haiku-68",
-  "created_at": 1797198805.326752,
-  "score_before": 2650,
-  "score_after": 2650
- },
- {
   "function": "func_8002B2EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Possible start boundary problem: the first word 0x8002B2EC is an anomalous jal before the RA save; the caller func_8002B32C enters at +4 (0x8002B2F0). Per the brief, no C was compiled. Boundary review needed; start-boundary decision left to review.",
   "by": "claude-haiku-68",
@@ -16127,15 +16074,6 @@
   "score_before": 10,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f11e3de77577b754ed394092f864c35bec05adb7d83473ee52e88be33fd0828"
- },
- {
-  "function": "func_80057FA0",
-  "text": "Best this claim: revision 80c4bc0a452b5f25c69b at score 1900 (70.3%). Shape: `dst = dst0; if (count == 0) return dst0; if (((u32)src - (u32)dst) & 3) { while (count-- != 0) *dst++ = *src++; return dst0; } if ((u32)dst & 1) {byte; count -= 1;} if (count >= 2 && ((u32)dst & 2)) {halfword} remainder = count; n = remainder >> 2; while (n-- != 0) {word copy} if (remainder & 2) {half} if (remainder & 1) {byte} return dst0;` Returning dst0 (not the moved dst) was the key fix (2550 -> 1900). Wrapping the whole body in `if (count != 0)` with a shared return scored 1980; local repairs on that (conjunct mirror, pointer cast, typed temp, declaration order, signedness) all stayed at 1980. Target differs at the entry: `beqz a2` jumps to a shared return at the end, and the unaligned byte loop is `addiu a2,-1` twice with `beq a2,-1` exit, which suggests a do-while with a pre-decrement. Next step: write the unaligned path as `do { ... } while (--count != 0)` guarded by `if (count != 0)` and check whether the exit becomes the shared return.",
-  "by": "claude-haiku-69",
-  "created_at": 1797205301.029849,
-  "score_before": 2730,
-  "score_after": 1900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
  },
  {
   "function": "func_8001D7E8",
@@ -16790,14 +16728,6 @@
   "created_at": 1797267920.911245,
   "score_before": 2540,
   "score_after": 1075
- },
- {
-  "function": "func_80057FA0",
-  "text": "Profile probe: this saved C scores 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (58 functions of this project were built with it), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267923.2366421,
-  "score_before": 1900,
-  "score_after": 175
  },
  {
   "function": "func_80024124",
@@ -18224,5 +18154,75 @@
   "score_before": 8595,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:348639034ec8d1b6c8495d91ff606abd2606e148abf497e33761a4fdd6a00456"
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "IMPORTANT retained-best source defect: `var_a1`/`var_a3` are u8 pointers, but the saved source forms `*var_a3 = (u16)*var_a1` in two halfword paths and `*var_a3 = (s32)*var_a1` in the aligned word loop. These expressions only read/write one byte; target 0x80057FA0 uses `lhu/sh` for halfwords at 0x80058024\u20130x80058034 and 0x80058074\u20130x80058080, and `lw/sw` in the aligned word loop at 0x80058050\u20130x80058060. Candidate with correctly aligned `*(u16*)dst=*(u16*)src` / `*(u32*)dst=*(u32*)src` accesses is `/tmp/dd-br-dec12-p3-09/start/candidate-width-correct.c`; isolated trial scored 3085 versus current rechecked baseline 3025 (retained historical best score 2650), so it was not promoted. Neighbor func_80057E60 uses aligned u16/u32 casts for chunk operations; this routine is memcpy-like forward copy. Address/count guards ensure the full halfword/word ranges fit. Preserve the corrected candidate as a semantic diagnostic, not the saved best.",
+  "by": "manual-539924d132e546a6",
+  "created_at": 1797062961.568501,
+  "score_before": 3000,
+  "score_after": 3000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "New bounded target-backed trial: `/tmp/dd-br-dec12-p3-09/start/candidate-byte-loop-count-reuse.c` uses the existing u32 `var_a2` as the misaligned byte-loop counter instead of separate `s32 var_a2_2`. The byte accesses, pointer advances and branch order are unchanged; after the misaligned branch the count is not used, and aligned branch still sees the original value. This improves the current trial 3085\u21922915 (12 target mismatch sites removed, 3 introduced) but remains worse than saved historical best 2650; it is not promoted. Target itself decrements/tests `$a2` at 57FB8\u201357FDC. Exact copy widths remain defective in the retained source as described in the prior warning.",
+  "by": "manual-539924d132e546a6",
+  "created_at": 1797063564.411375,
+  "score_before": 3000,
+  "score_after": 2915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "Combined width-correct chunk copies + misaligned-loop count reuse + explicit `goto copy_done` diagnostic scored 2975 (worse than count-reuse-only 2915 and saved historical 2650). The explicit goto did not produce target `j func_80057FA0+0xF8`; KMC still emitted `jr ra`. Candidate `/tmp/dd-br-dec12-p3-09/start/candidate-width-count-goto.c` is preserved but not promoted. Do not repeat this combination; the remaining discrepancy is chiefly control/register allocation.",
+  "by": "manual-539924d132e546a6",
+  "created_at": 1797063664.158769,
+  "score_before": 2915,
+  "score_after": 2915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "Clock-authorized notes-only handoff (clock.py: 45.3+ min worked and since improvement; app move-on threshold 6/6). Function remains open, best historical score 2650 (source attempt 184683602524), not reverified with current inputs. Current saved-baseline source rechecked at 3025; this differs from historical saved best. Exact historical C and target evidence: /tmp/br-func_80057FA0-saved-best.c, /tmp/br-func_80057FA0-target.s, /tmp/br-func_80057FA0-evidence.md.\n\nTarget is a 64-insn memcpy-like forward copy. Retained saved source uses u8 pointers and casts only the loaded byte to u16/s32; target has lhu/sh halfword copies at 0x80058024-0x80058034 and 0x80058074-0x80058080, and lw/sw words at 0x80058050-0x80058060. Width-correct source scored 3085, not promoted. It remains the semantically faithful width form for any next trial.\n\nTrials on current rechecked inputs: count reuse in misaligned byte loop 2915; width + count reuse + goto shared epilogue 2975; misaligned-arm early return 2745; also convert outer count guard to zero-count early return 2730. All remain worse than historical 2650; no exact match. The early-return variation improves against goto but misses target entry branch/delay slot and sentinel loop shape. Candidate files are preserved under /tmp/dd-br-dec12-p3-09/start/.\n\nRead-only similar search found matched neighbors func_800580A0 (memset-like aligned chunk pattern) and func_80057E60 (memcmp-like aligned u16/u32 pattern). The latter uses integer pointer casts for its byte-difference alignment test. Untested semantic candidate /tmp/dd-br-dec12-p3-09/start/candidate-integer-align-difference.c changes (src-dst)&3 pointer subtraction to ((u32)src-(u32)dst)&3 to avoid undefined subtraction across unrelated objects; do not treat this as tested. No compiler/judge was run for this handoff.",
+  "by": "manual-539924d132e546a6",
+  "created_at": 1797068258.854414,
+  "score_before": 2915,
+  "score_after": 2730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "Clock-authorized handoff; full evidence and trial outcomes are on func_80057FA0. Historical best 2650; no exact match. Saved-best source and target evidence are preserved under /tmp/br-func_80057FA0-*. App move-on threshold was 6/6; no candidate source is supplied for compilation. Untested next idea: replace pointer subtraction in the alignment check with integer u32 subtraction, matching func_80057E60, and assess exact profile when a judge slot is available.",
+  "by": "manual-539924d132e546a6",
+  "created_at": 1797068301.589477,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session: claimed while the session was ending, so I released it unchanged. Prior handoff's untested idea stands: replace the pointer subtraction in the alignment check with u32 integer subtraction (as in func_80057E60) and compile.",
+  "by": "claude-haiku-68",
+  "created_at": 1797198805.326752,
+  "score_before": 2650,
+  "score_after": 2650
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "Best this claim: revision 80c4bc0a452b5f25c69b at score 1900 (70.3%). Shape: `dst = dst0; if (count == 0) return dst0; if (((u32)src - (u32)dst) & 3) { while (count-- != 0) *dst++ = *src++; return dst0; } if ((u32)dst & 1) {byte; count -= 1;} if (count >= 2 && ((u32)dst & 2)) {halfword} remainder = count; n = remainder >> 2; while (n-- != 0) {word copy} if (remainder & 2) {half} if (remainder & 1) {byte} return dst0;` Returning dst0 (not the moved dst) was the key fix (2550 -> 1900). Wrapping the whole body in `if (count != 0)` with a shared return scored 1980; local repairs on that (conjunct mirror, pointer cast, typed temp, declaration order, signedness) all stayed at 1980. Target differs at the entry: `beqz a2` jumps to a shared return at the end, and the unaligned byte loop is `addiu a2,-1` twice with `beq a2,-1` exit, which suggests a do-while with a pre-decrement. Next step: write the unaligned path as `do { ... } while (--count != 0)` guarded by `if (count != 0)` and check whether the exit becomes the shared return.",
+  "by": "claude-haiku-69",
+  "created_at": 1797205301.029849,
+  "score_before": 2730,
+  "score_after": 1900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3aa2a527277625134b9b5cd23cca738903069465df99efbd4f452826748a09b9"
+ },
+ {
+  "function": "func_80057FA0",
+  "text": "Profile probe: this saved C scores 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (58 functions of this project were built with it), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267923.2366421,
+  "score_before": 1900,
+  "score_after": 175
  }
 ]
