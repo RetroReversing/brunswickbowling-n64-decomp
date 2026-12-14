@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -57,4 +57,3 @@ void func_80032238(void) {
     (*(s32 *)((s8 *)(D_8008B334) + (0x20))) = (s32) (((View_D_8008B130 *) D_8008B130)->mE0);
     { func_8002FE38(D_8008B3A4, (((View_D_8008B130 *) D_8008B130)->m38), (((View_D_8008B130 *) D_8008B130)->m54), (((View_D_8008B130 *) D_8008B130)->m70)); }
 }
-

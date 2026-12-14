@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594746.h"
+
 typedef struct Node { u32 base; struct Node *next; s32 pad8; s32 size; } Node;
 typedef struct Blk { u32 addr; s32 pad4; s32 pad8; s32 size; u16 gen; s16 pad12; void *owner; } Blk;
 typedef struct Heap { s32 pad; Node *next; } Heap;
@@ -49,4 +49,3 @@ found:
     }
     return NULL;
 }
-

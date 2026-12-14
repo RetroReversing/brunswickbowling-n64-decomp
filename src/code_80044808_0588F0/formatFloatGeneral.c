@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594964.h"
+
 /* identical to formatFloatGeneral in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 extern s8 D_800A58F4;
 extern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);
@@ -59,4 +59,3 @@ expFormat:
     }
     return outBuf;
 }
-

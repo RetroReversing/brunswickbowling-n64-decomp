@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __rmonGetBranchTarget in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 u32 __rmonReadWordAt(u32 *addr);
 u32 __rmonGetRegisterContents(int method, int threadNumber, int regNumber);
@@ -68,5 +68,3 @@ u32 __rmonGetBranchTarget(int method, int thread, char *addr) {
     }
     return -1;
 }
-
-

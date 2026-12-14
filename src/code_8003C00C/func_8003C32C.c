@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800235F0();
 s32 func_80023634();
 s32 func_8003C090();
@@ -52,4 +52,3 @@ void func_8003C32C(s32 arg0) {
     ((D_8008D8EC_entry *)&D_8008D8EC)[1].field0 = 7;
     func_8003C1EC(arg0);
 }
-

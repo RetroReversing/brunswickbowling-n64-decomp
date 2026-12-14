@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8003E490 in SUPER BOWLING (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800D0BDC in HOT WHEELS TURBO (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #90194314955 in project #21; rechecked locally. */
@@ -27,4 +27,3 @@ typedef struct {
     actor->f20 = offset;
     return data;
 }
-

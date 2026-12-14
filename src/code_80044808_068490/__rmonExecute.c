@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800780A0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonExecute in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D570 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
@@ -43,5 +43,3 @@ void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
     }
     return retval;
 }
-
-

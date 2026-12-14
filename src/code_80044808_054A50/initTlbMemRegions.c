@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8003C840 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initTlbMemRegions in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;

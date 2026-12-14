@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8007B41C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonSetSingleStep in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002C57C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -71,4 +71,3 @@ s32 __rmonSetSingleStep(s32 thread, u32 *instptr) {
     }
     return 1;
 }
-

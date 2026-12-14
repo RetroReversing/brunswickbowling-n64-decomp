@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to appendString in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern void strcpy(s8 *, s8 *);
 #ifdef PORT

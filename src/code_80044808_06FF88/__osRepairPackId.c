@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osRepairPackId in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024038 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osRepairPackId in TARZAN (local match library) (matched), with its names changed by decompdecomp */
@@ -194,4 +194,3 @@ static inline static u16 inline_fn(u16 *arg0)
 
   return 0;
 }
-

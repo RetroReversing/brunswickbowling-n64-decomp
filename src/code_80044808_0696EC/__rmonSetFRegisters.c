@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dd242db1e8ee81f4e393.h"
-#line 1 "func.c"
+#include "common_local_source_184683595298.h"
+
 /* identical to __rmonSetFRegisters in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 extern void func_80068FF0(void* dst, void* src, s32 n);
 typedef struct {
@@ -56,5 +56,3 @@ s32 __rmonSetFRegisters(RmonMsg91FC *req0) {
     __rmonSendReply(&reply.header, sizeof(reply), 1);
     return 0;
 }
-
-

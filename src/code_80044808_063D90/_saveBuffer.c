@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80102DD0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -8211,4 +8211,3 @@ f32 _doModFunc(ALDelay *d, s32 count);
     return ptr;
 
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80070B20 in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8009DA90 in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to shell_sort in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -55,4 +55,3 @@ void func_80059F80(u8 *base, u32 n, u32 size, s32 (*cmp)(u8 *, u8 *))
         gap = half;
     }
 }
-

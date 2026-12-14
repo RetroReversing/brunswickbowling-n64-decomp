@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in __rmonSetVRegs in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef s32 TVid;
 typedef struct KKHeader {
@@ -81,6 +81,3 @@ extern u32 D_800AC6D4;
     __rmonSendReply(&reply.header, 0x10, 1);
     return 0;
 }
-
-
-

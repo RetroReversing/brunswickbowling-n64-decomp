@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 inline static int inline_fn(u32 arg0, int arg1)
 {
   return arg0 & arg1;
@@ -33,4 +33,3 @@ void func_80036EB4(s32 arg0, u16 *arg1, s32 arg2)
     while (var_t0 < arg2);
   }
 }
-

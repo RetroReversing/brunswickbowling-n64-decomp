@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __rmonWriteMem in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 length;
@@ -107,6 +107,3 @@ s32 __rmonWriteMem(KKHeader *req) {
     __rmonSendReply(&reply.header, sizeof(reply), 1);
     return 0;
 }
-
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80102A48 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800689D4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009E714 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
@@ -8251,4 +8251,3 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 
     return ptr;
 }
-

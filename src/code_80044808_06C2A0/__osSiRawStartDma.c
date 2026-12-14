@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80105680 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071770 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020EA0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -49,4 +49,3 @@ s32 __osSiRawStartDma(s32 dir, void *buf) {
     }
     return 0;
 }
-

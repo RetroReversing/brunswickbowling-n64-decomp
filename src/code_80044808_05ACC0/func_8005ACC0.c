@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Partial candidate from function #1477468750537 in project #344; rechecked locally. */
 /* adapted from similar verified C in copyString in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Copies the NUL-terminated string src to dst and returns dst. Copies a word
@@ -66,4 +66,3 @@ bytes:
     n &= 3;
     goto bytes;
 }
-

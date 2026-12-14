@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in rmonGetRegions in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 length;
@@ -72,5 +72,3 @@ void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
     __rmonSendReply(&reply->header, numBytes, 1);
     return 0;
 }
-
-

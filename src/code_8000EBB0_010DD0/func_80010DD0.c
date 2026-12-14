@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 s32 func_80010DD0(s32 arg0) {
     s32 temp_v0;
@@ -24,4 +24,3 @@ s32 __repair_phase_var_a1;
     }
     return __repair_phase_var_a1 < 6;
 }
-

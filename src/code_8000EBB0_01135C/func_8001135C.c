@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683593765.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK ;
@@ -35,4 +35,3 @@ if ( ( u32 ) ( D_8008E9E0 % 1000U ) < 0x1F4U ) {
 func_80039738 ( & D_8008CEEC , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
 }
 }
-

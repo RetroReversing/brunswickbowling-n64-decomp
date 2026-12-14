@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800FF960 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80057880 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006A1B0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
@@ -55,4 +55,3 @@ void osSetThreadPri(void *arg0, s32 arg1)
   }
   func_8005FF60(temp_s2);
 }
-

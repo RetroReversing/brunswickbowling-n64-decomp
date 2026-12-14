@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b129682452ea3af7d7ca.h"
-#line 1 "func.c"
+#include "common_local_source_184683595287.h"
+
 /* identical to __rmonListProcesses in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 s32 __rmonListProcesses(KKHeader* req) {
     KKHeader* p = req;
@@ -18,4 +18,3 @@ s32 __rmonListProcesses(KKHeader* req) {
     __rmonSendReply(&reply, sizeof(KKObjsEvent), KK_TYPE_REPLY);
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800132BC(s32);
 void func_80024818(void *);
 s32 func_80016550(s32 *, s32);
@@ -45,5 +45,3 @@ void func_80024DE8(void *arg0, s32 arg1)
   D_8008F098 = inline_fn();
   func_8002E428(&D_8008ABE0, -0xA0);
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_800527A0(s32);
 u64 func_800570C0(u64, u64);
 u64 osGetTime(void);
@@ -14,4 +14,3 @@ void func_800527D0(void)
     D_800A2100 = osGetTime();
     D_8009DB84 = D_8009DE10;
 }
-

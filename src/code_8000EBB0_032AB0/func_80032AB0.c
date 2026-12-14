@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594423.h"
+
 extern s32 D_8008E9E0[];
 typedef struct 
 {
@@ -20,5 +20,3 @@ void func_80032AB0(void *arg0, s16 arg1)
   ((PtrRec_arg0 *) arg0)->f2FA = arg1;
   ((PtrRec_arg0 *) arg0)->f2E4 = (s32) (D_8008E9E0[0] - inline_fn((((s32) (arg1 * ((PtrRec_arg0 *) arg0)->f2E0)) / ((s32) ((PtrRec_arg0 *) arg0)->f2DC)) + 8));
 }
-
-

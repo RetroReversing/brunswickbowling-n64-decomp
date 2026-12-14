@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } CursorCommand;
 extern CursorCommand *D_8009CC60;
 
@@ -13,4 +13,3 @@ void func_8004DE50(void) {
     b->w1 = 0;
     D_8009CC60 = cursor;
 }
-

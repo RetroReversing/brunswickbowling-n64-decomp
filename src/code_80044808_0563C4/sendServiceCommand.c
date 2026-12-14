@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common_local_source_184683594929.h"
+
 /* identical to func_8003E32C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sendServiceCommand in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_800971C4;
@@ -45,4 +45,3 @@ typedef struct {
     }
     return result;
 }
-

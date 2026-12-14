@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80108FD0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060FC0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -7514,4 +7514,3 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
 
     return ptr;
 }
-

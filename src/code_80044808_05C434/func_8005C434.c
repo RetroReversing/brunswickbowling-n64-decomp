@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80092224 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to stepChannelSequence in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {

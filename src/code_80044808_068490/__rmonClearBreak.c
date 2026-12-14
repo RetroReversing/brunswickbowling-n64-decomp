@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_97214a3bc5187144eb21.h"
-#line 1 "func.c"
+#include "common_local_source_184683595272.h"
+
 /* identical to __rmonClearBreak in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 length;
@@ -76,5 +76,3 @@ void osInvalICache(void *, s32);
     __rmonSendReply(&reply.header, sizeof(reply), 1);
     return 0;
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_335d59123af91ca8aeed.h"
-#line 1 "func.c"
+#include "common_local_source_184683595314.h"
+
 /* Same-name source lead: __rmonThreadStatus in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
 /* Same-name source lead: __rmonThreadStatus in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */
 s32 __rmonThreadStatus(KKObjectRequest* req) {
@@ -13,4 +13,3 @@ s32 __rmonThreadStatus(KKObjectRequest* req) {
     __rmonSendReply(&reply, sizeof(KKStatusEvent), KK_TYPE_REPLY);
     return 0;
 }
-

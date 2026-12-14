@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80108664 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alRaw16Pull in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F9A4 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -8029,4 +8029,3 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
     }
     return cmd;
 }
-

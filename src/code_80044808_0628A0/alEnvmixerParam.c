@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80101D20 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerParam in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060680 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -75,4 +75,3 @@ s32 alEnvmixerParam(char *arg0, s32 arg1, s32 *arg2)
     }
     return 0;
 }
-

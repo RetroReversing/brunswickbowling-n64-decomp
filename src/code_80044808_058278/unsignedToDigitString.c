@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_336c6f7cbfdac4c19d77.h"
-#line 1 "func.c"
+#include "common_local_source_184683594959.h"
+
 extern u8 *D_800A58F0;
 extern u8 D_800A5A20[];
 
@@ -13,4 +13,3 @@ u8 *unsignedToDigitString(u64 number, s32 radix) {
     } while (number != 0);
     return writePos;
 }
-
