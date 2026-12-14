@@ -12712,15 +12712,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a2c7f2bfcee27321ead475e9d57b8284c52ab54503d7094bf9f4b14ec0f68be"
  },
  {
-  "function": "func_8002E4A8",
-  "text": "Historical saved SN270 source computes the second func_80037264 argument from the incremented *arg0, but target reloads old value after the optional first call and passes old*7+15, so historical result is seven too high. Matched void/six-argument prototype and modular old*7+15 and old+1 correction is recorded as attempt 184683624830, SN400; target and candidate differ only pure computation versus store scheduling. App retains wrong historical best. Sources /tmp/dd-8002e4a8-evidence.",
-  "by": "manual-55d79173d7454872",
-  "created_at": 1797122166.22251,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
- },
- {
   "function": "func_8005A420",
   "text": "WARNING saved 1360 source is semantically invalid: sets incoming angle to zero, reads uninitialized var_fv0_2 and temp, and passes a 4-byte s32 object to CORDIC as an 8-byte f64 output. Target uses original f64 input, selects D_8007A140 when 0<=input else D_8007A138, truncates the quotient plus bias, passes two f64 stack output slots, and negates cosine only when truncated index is odd. IEEE NaN/out-of-range conversion needs separate handling. Do not treat saved score as fidelity.",
   "by": "manual-48ac7afa647f4d6a",
@@ -12790,24 +12781,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
- },
- {
-  "function": "func_8002E4A8",
-  "text": "Hand-off of func_8002E4A8: best 400 (4 differing rows) in /tmp/dd-8002e4a8-evidence/corrected.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | addu $v0, $v1, $a2\n  > |  | sw $v0, ($s0)\n  < | addu $v1, $v1, $a2 | \n  < | sw $v1, ($s0) | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - correct old-value second argument and modular increment: SN400 attempt 184683624830\n  - direct old-value expression: SN400\n  - unsigned post-increment: SN505\n  - corrected source -fno-schedule-insns2: SN610 diagnostic only\n\nFindings:\nHistorical retained SN270 source passes (old+1)*7+15 to second func_80037264 call; target passes old*7+15 after reloading old following optional first call. Corrected attempt uses modulo 32 arithmetic and matched void six-argument contract. Remaining diff is scheduling of pure old-value arithmetic relative to store. Evidence /tmp/dd-8002e4a8-evidence.",
-  "by": "manual-55d79173d7454872",
-  "created_at": 1797124834.79736,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
- },
- {
-  "function": "func_8002E4A8",
-  "text": "handed off at 400: see the note (4 approaches tried)",
-  "by": "manual-55d79173d7454872",
-  "created_at": 1797124834.828491,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
  },
  {
   "function": "func_8005A420",
@@ -15515,15 +15488,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:58dc85d01e7203e0a856fc4fc8bb643c59d46473ccc89424fbb10d9639ff157a"
  },
  {
-  "function": "func_8002E4A8",
-  "text": "Separate s32 for the new value (temp_v1_2 = *arg0 + 1; store; call with (temp_v1_2*7)+0xF): 270, best. Precomputing the 5th argument into temp_v1 before the store: 310. Re-tried the best with the store after the stack argument: 270 again, no change.\nBest 270 (93.4%) at this revision. Remaining diff: the target stores the incremented value to (s0) after the 5th stack argument is written (sw v0,0x10 then sw v1,(s0)); ours stores the increment one step earlier.",
-  "by": "claude-haiku-69",
-  "created_at": 1797205987.983127,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
- },
- {
   "function": "func_80032CE8",
   "text": "sn-n64-281 try_compiler: best 205 (95.5%). Halfword read as *(u16*)((u8*)&D_8007B210 + 2) fixes the lui of D_8007B212 (260 -> 205 with one return var_s0^1). Remaining diff: target has xori v0,s0,1 in the beq delay slot (computed before the call, again after); ours uses beql and move. Registers a3/t0 and a2/s0 swapped. Next: compute var_v0 = s0^1 before the if and again after the call.",
   "by": "claude-haiku-69",
@@ -16337,5 +16301,41 @@
   "score_before": 1605,
   "score_after": 275,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d87826d77426eac40b92daf221a0aae9ad361673df805adce0eef310cf972508"
+ },
+ {
+  "function": "func_8002E4A8",
+  "text": "Historical saved SN270 source computes the second func_80037264 argument from the incremented *arg0, but target reloads old value after the optional first call and passes old*7+15, so historical result is seven too high. Matched void/six-argument prototype and modular old*7+15 and old+1 correction is recorded as attempt 184683624830, SN400; target and candidate differ only pure computation versus store scheduling. App retains wrong historical best. Sources /tmp/dd-8002e4a8-evidence.",
+  "by": "manual-55d79173d7454872",
+  "created_at": 1797122166.22251,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
+ },
+ {
+  "function": "func_8002E4A8",
+  "text": "Hand-off of func_8002E4A8: best 400 (4 differing rows) in /tmp/dd-8002e4a8-evidence/corrected.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | addu $v0, $v1, $a2\n  > |  | sw $v0, ($s0)\n  < | addu $v1, $v1, $a2 | \n  < | sw $v1, ($s0) | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - correct old-value second argument and modular increment: SN400 attempt 184683624830\n  - direct old-value expression: SN400\n  - unsigned post-increment: SN505\n  - corrected source -fno-schedule-insns2: SN610 diagnostic only\n\nFindings:\nHistorical retained SN270 source passes (old+1)*7+15 to second func_80037264 call; target passes old*7+15 after reloading old following optional first call. Corrected attempt uses modulo 32 arithmetic and matched void six-argument contract. Remaining diff is scheduling of pure old-value arithmetic relative to store. Evidence /tmp/dd-8002e4a8-evidence.",
+  "by": "manual-55d79173d7454872",
+  "created_at": 1797124834.79736,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
+ },
+ {
+  "function": "func_8002E4A8",
+  "text": "handed off at 400: see the note (4 approaches tried)",
+  "by": "manual-55d79173d7454872",
+  "created_at": 1797124834.828491,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
+ },
+ {
+  "function": "func_8002E4A8",
+  "text": "Separate s32 for the new value (temp_v1_2 = *arg0 + 1; store; call with (temp_v1_2*7)+0xF): 270, best. Precomputing the 5th argument into temp_v1 before the store: 310. Re-tried the best with the store after the stack argument: 270 again, no change.\nBest 270 (93.4%) at this revision. Remaining diff: the target stores the incremented value to (s0) after the 5th stack argument is written (sw v0,0x10 then sw v1,(s0)); ours stores the increment one step earlier.",
+  "by": "claude-haiku-69",
+  "created_at": 1797205987.983127,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d3b9f39cfa9fc1df0679e17d9bff243fac7127863e52f02e0671aab571abb1b"
  }
 ]
