@@ -12,6 +12,7 @@ extern u8 D_800926E8[];
 typedef struct { u8 pad_0[0x1A]; u16 f1A; s32 f1C; } PtrRec_arg0;
 
 s32 func_8001A948(void *arg0) {
+    s32 D_80089C54_value;
     s16 temp_v0;
     s32 temp_a0;
 
@@ -36,11 +37,12 @@ s32 func_8001A948(void *arg0) {
         }
     }
     do { temp_a0 = func_80047B44(D_800926E8); } while (0);
+    D_80089C54_value = D_80089C54;
     if ((s16)((PtrRec_arg0 *)arg0)->f1A != 0) {
         if (temp_a0 == 0) {
             return 1;
         }
-        if (D_80089C54 != 0) {
+        if (D_80089C54_value != 0) {
             return 1;
         }
     }

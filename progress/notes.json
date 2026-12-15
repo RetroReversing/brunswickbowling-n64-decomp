@@ -2606,14 +2606,6 @@
   "score_after": 180
  },
  {
-  "function": "func_8001A948",
-  "text": "Profile probe: this saved C scores 975 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345588.944732,
-  "score_before": 2235,
-  "score_after": 975
- },
- {
   "function": "func_8007178C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1275 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (219 functions of this project were built with it), the saved C scores 1625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14181,15 +14173,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4909af82dbac62f4c7f23e01004e22a04914f942c990d3102812263d4bba21a8"
  },
  {
-  "function": "func_8001A948",
-  "text": "Not matched. Best 2090 (63.3%) under the function's own profile, revision 737d2a61759a4051a720. Facts: struct field f1A must be u16 (target does lhu + addiu 2 + sll/sra 16 to form the s16 switch value), and the later test is (s16)f1A != 0. f1C is an s32 flag cleared at entry. Switch on temp_v0 has cases 0,1 (func_80037DCC), 3,4 (func_80037F38), 5 (func_80037E40), default empty, through a jump table at D_80074720; the tail calls func_80016868(D_800827A4) and returns 2. Under -mfp64 via try_compiler a lh variant scored 1380 (signed load differs). Remaining diff: switch lowering (target builds the table index with lui/addu, we get an lui at / sll order and a different branch-to-exit layout), and the return-1 path (target returns 1 through a shared exit, we have two separate returns: the target merges them into one 'addiu v0,zero,1' block). Next step: merge the two 'return 1' paths into one exit variable (var_v0 = 1 then goto) and check the switch index is computed as (u16)f1A + 2 with s16 cast after.",
-  "by": "claude-haiku-69",
-  "created_at": 1797187989.8763242,
-  "score_before": 2235,
-  "score_after": 2090,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:79ab6308c92d032f61238db1decefd808b64e54d052060dc0ec845e94c8e76b1"
- },
- {
   "function": "func_80020704",
   "text": "No match after 5 compiles. Best remains saved 1310 (m2c-shaped, revision 3bce6b1a021ff9291238). Clean rewrites score 3020-3950 under sn-n64-281 and the function's profile. Tried: early-return for e[0]==0&&e[1]==0; hoisted n=D_8007DA40; ok-flag form for the first test (sn-n64-281 3031, worse). Target facts: arg0 is the only argument read and stays live across the call in s3; D_8007DA40 address is kept in s2 across the loop; inner loop is p += 0x1C4 with compare e[0]==p[8] then e[1]==p[9]; the saved set is s0,s1,s2,s3,ra with frame 0x28. Our compiles always save s4 or drop s3, so the register and stack layout is the main gap. Next step: write the inner match so both e[0] and e[1] reads sit inside one flag variable (found = (e[0]==p[8]) & (e[1]==p[9])) and keep arg0 in a named local that is read after the call, to force s3; then compare stack layout first.",
   "by": "claude-haiku-68",
@@ -16607,14 +16590,6 @@
   "score_after": 585
  },
  {
-  "function": "func_8001A948",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 975 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2090 under its own settings, so func_8001A948 now builds with it (this function only; score 975). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267916.5745401,
-  "score_before": 2090,
-  "score_after": 975
- },
- {
   "function": "func_80021DD0",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 500 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 730 under its own settings, so func_80021DD0 now builds with it (this function only; score 500). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -17948,14 +17923,6 @@
   "score_after": 7338
  },
  {
-  "function": "func_8001A948",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 860 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1115 under its own settings (the saved C: 335); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797269488.6822,
-  "score_before": 335,
-  "score_after": 860
- },
- {
   "function": "func_8004F5EC",
   "text": "Profile probe: this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -18258,5 +18225,38 @@
   "created_at": 1797284706.133088,
   "score_before": 505,
   "score_after": 425
+ },
+ {
+  "function": "func_8001A948",
+  "text": "Profile probe: this saved C scores 975 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345588.944732,
+  "score_before": 2235,
+  "score_after": 975
+ },
+ {
+  "function": "func_8001A948",
+  "text": "Not matched. Best 2090 (63.3%) under the function's own profile, revision 737d2a61759a4051a720. Facts: struct field f1A must be u16 (target does lhu + addiu 2 + sll/sra 16 to form the s16 switch value), and the later test is (s16)f1A != 0. f1C is an s32 flag cleared at entry. Switch on temp_v0 has cases 0,1 (func_80037DCC), 3,4 (func_80037F38), 5 (func_80037E40), default empty, through a jump table at D_80074720; the tail calls func_80016868(D_800827A4) and returns 2. Under -mfp64 via try_compiler a lh variant scored 1380 (signed load differs). Remaining diff: switch lowering (target builds the table index with lui/addu, we get an lui at / sll order and a different branch-to-exit layout), and the return-1 path (target returns 1 through a shared exit, we have two separate returns: the target merges them into one 'addiu v0,zero,1' block). Next step: merge the two 'return 1' paths into one exit variable (var_v0 = 1 then goto) and check the switch index is computed as (u16)f1A + 2 with s16 cast after.",
+  "by": "claude-haiku-69",
+  "created_at": 1797187989.8763242,
+  "score_before": 2235,
+  "score_after": 2090,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:79ab6308c92d032f61238db1decefd808b64e54d052060dc0ec845e94c8e76b1"
+ },
+ {
+  "function": "func_8001A948",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 975 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2090 under its own settings, so func_8001A948 now builds with it (this function only; score 975). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267916.5745401,
+  "score_before": 2090,
+  "score_after": 975
+ },
+ {
+  "function": "func_8001A948",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 860 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1115 under its own settings (the saved C: 335); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797269488.6822,
+  "score_before": 335,
+  "score_after": 860
  }
 ]
