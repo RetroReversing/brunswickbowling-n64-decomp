@@ -3582,14 +3582,6 @@
   "score_after": 4654
  },
  {
-  "function": "convertNumberToDigits",
-  "text": "Profile probe: this saved C scores 4285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (58 functions of this project were built with it), 7780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345805.642068,
-  "score_before": 7780,
-  "score_after": 4285
- },
- {
   "function": "atan2",
   "text": "Profile probe: this saved C scores 2684 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (58 functions of this project were built with it), 6546 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8117,15 +8109,6 @@
   "score_before": 18487,
   "score_after": 18385,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb5d2849c724ac6cf8062a804991cf0281fb61187e827bba322b8ff47aa87671"
- },
- {
-  "function": "convertNumberToDigits",
-  "text": "Profile probe: this saved C scores 4285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (60 functions of this project were built with it), 7780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002789.915391,
-  "score_before": 7780,
-  "score_after": 4285,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
  },
  {
   "function": "func_8004EC84",
@@ -15155,14 +15138,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d2e1dff77a7c2fa37f681ea1bb7064ae0b5c3746c230fb43e43e01a4d1d290b"
  },
  {
-  "function": "convertNumberToDigits",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best from my own C (written from the assembly, not from the matched-neighbour text): 7405 (62.6%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 via try_compiler. Structure confirmed from the asm: args value=f12, ndigit=a2, decpt=a3->s4, sign=stack 0x58; value<0 sets sign; cond D_80079F98 <= value chooses the first 9-step table loop (test D_80097478[i], multiply D_800974C0[i], exp10 += bit), else the second loop (test D_800974C0[i] < value, multiply D_80097478[i], exp10 -= bit) followed by value *= D_80079FA0 and exp10 -= 1; the x fixup is `again:` with FA8/FB0 (exp10++) and FB8/FC0 (exp10--); digits loop uses FC8 as ten and (s32)ip + '0' with while(--n >= 0). Remaining diffs: prologue register/order (target saves ra first, n=s2=ndigit copy), and the bit pattern read: target does mfc1 directly from $f12/$f13 while the union bits.d = value forces a stack round trip (lw 0x20/0x24 and sdc1). Also the zero path and the NaN/inf memcpy use lwl/lwr in target.\nNext step: try reading the high and low words without a union (e.g. take the hi/lo words via a u32 pair on value's address after a volatile copy is NOT allowed to change order) or move the switch on bits before the sign test; check whether the zero-path loop (blez ndigit) is hoisted before the switch.",
-  "by": "claude-haiku-69",
-  "created_at": 1797194525.904984,
-  "score_before": 7728,
-  "score_after": 7728
- },
- {
   "function": "func_800432AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under try_compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), the m2c draft with a `s32 pad[12];` local scores 10 (100%). The frame now matches (0x58, saves s0-s4 and ra), and all calls and stores match. The only remaining difference: the target loads D_80079818 via `lui $at, %hi(D_80079818)` / `lwc1 $f0, %lo(...)($at)`, while mine uses `$v0`. Tried: a local `f32 scale = D_80079818;` used for both stores (still $v0). Not tried: keeping the two float stores as direct reads of D_80079818 with the M2C_FIELD casts changed, or a different declared type for D_80079818. The saved C (score 2315 under the function's own profile) is a different, worse source and was not used. The sn-n64-281 result is not applied, because it is not exact.\nm2c draft under sn-n64-281 with s32 pad[12] local (score 10); same with f32 scale local (score 10)\nframe matched (0x58); only the float constant load register differs ($at expected, $v0 produced)",
   "by": "claude-haiku-68",
@@ -17531,14 +17506,6 @@
   "score_after": 5433
  },
  {
-  "function": "convertNumberToDigits",
-  "text": "Profile probe: this saved C scores 3385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 6590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268950.187364,
-  "score_before": 6590,
-  "score_after": 3385
- },
- {
   "function": "func_800330A4",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 9405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10455 under its own settings, so func_800330A4 now builds with it (this function only; score 9405). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18258,5 +18225,64 @@
   "created_at": 1797269488.6822,
   "score_before": 335,
   "score_after": 860
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "Profile probe: this saved C scores 4285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (58 functions of this project were built with it), 7780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345805.642068,
+  "score_before": 7780,
+  "score_after": 4285
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "Profile probe: this saved C scores 4285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (60 functions of this project were built with it), 7780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002789.915391,
+  "score_before": 7780,
+  "score_after": 4285,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best from my own C (written from the assembly, not from the matched-neighbour text): 7405 (62.6%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 via try_compiler. Structure confirmed from the asm: args value=f12, ndigit=a2, decpt=a3->s4, sign=stack 0x58; value<0 sets sign; cond D_80079F98 <= value chooses the first 9-step table loop (test D_80097478[i], multiply D_800974C0[i], exp10 += bit), else the second loop (test D_800974C0[i] < value, multiply D_80097478[i], exp10 -= bit) followed by value *= D_80079FA0 and exp10 -= 1; the x fixup is `again:` with FA8/FB0 (exp10++) and FB8/FC0 (exp10--); digits loop uses FC8 as ten and (s32)ip + '0' with while(--n >= 0). Remaining diffs: prologue register/order (target saves ra first, n=s2=ndigit copy), and the bit pattern read: target does mfc1 directly from $f12/$f13 while the union bits.d = value forces a stack round trip (lw 0x20/0x24 and sdc1). Also the zero path and the NaN/inf memcpy use lwl/lwr in target.\nNext step: try reading the high and low words without a union (e.g. take the hi/lo words via a u32 pair on value's address after a volatile copy is NOT allowed to change order) or move the switch on bits before the sign test; check whether the zero-path loop (blez ndigit) is hoisted before the switch.",
+  "by": "claude-haiku-69",
+  "created_at": 1797194525.904984,
+  "score_before": 7728,
+  "score_after": 7728
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "Profile probe: this saved C scores 3385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 6590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268950.187364,
+  "score_before": 6590,
+  "score_after": 3385
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "Not matched. Best this lease: 6210 (68.6%). Findings: the target's constant compares use D_80079FA8 (which is 0x80079F94+0x14), so the source should read D_80079FA8 directly, not D_80079FA0; changing that to D_80079FA0 scored 6510 and pulled a stray ldc1 from the wrong symbol. A link-time diagnostic remains: our data at D_80079FA0 is zeros, ROM has 40 24 00 00 00 00 00 00. That appears to come from how the project's data unit covers 0x80079FA0..A2 (a data-region question for the reviewer, not something the C can set). Remaining diffs: prologue register order (target saves $ra at 0x3c, frame 0x48, s1..s4), and the 0x8 index arithmetic (target uses addu with $a3 rather than addiu -8). Next step: report D_80079FA0 to the data region owner (report_data_region), then reorder the saved registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281614.4706812,
+  "score_before": 6590,
+  "score_after": 6210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "Profile probe: this saved C scores 3135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 6210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284670.7920718,
+  "score_before": 6210,
+  "score_after": 3135
+ },
+ {
+  "function": "convertNumberToDigits",
+  "text": "Matched with convertNumberToDigits in NFL BLITZ 2001's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
+  "by": "autopilot",
+  "created_at": 1797693994.615329,
+  "score_before": 6210,
+  "score_after": 0,
+  "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
  }
 ]
