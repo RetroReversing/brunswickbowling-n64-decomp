@@ -65,6 +65,7 @@ s32 func_8003DCE4(void *arg0_in) {
     void *temp_v1;
     void *temp_v1_2;
     void *temp_v1_3;
+    s32 temp_copy;
   arg0 = arg0_in;
 
     temp_s4 = func_8004FC3C();
@@ -143,8 +144,9 @@ block_22:
     }
     temp_v0_4 = (1 * 0x10); temp_v1_3 = temp_v0_4 + D_8009C170;
     M2C_FIELD(temp_v1_3, M2C_UNK **, 8) = &D_8003DCDC;
+    temp_copy = (s32) M2C_FIELD(arg0, s32 *, 0x54);
     M2C_FIELD(temp_v1_3, s32 *, 0xC) = 0xC;
-    M2C_FIELD(temp_v1_3, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x54);
+    M2C_FIELD(temp_v1_3, s32 *, 4) = temp_copy;
     temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x50) - 2;
     if ((u32) temp_v0_3 < 5) {
         goto *D_80078CF0[temp_v0_3];

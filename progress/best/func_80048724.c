@@ -104,16 +104,15 @@ void func_80048724(void) {
                     temp_t0_3 = temp_t0_2 + 1;
                     temp_t0_2->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 0x18);
                     temp_t0_2[1].w0 = 0x038A0010;
-                    var_t0 = temp_t0_3 + 1;
+                    var_a1 = temp_t0_3 + 1;
                     temp_t0_3->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 0x28);
-                    var_a1 = var_t0;
                     temp_t0_3[1].w0 = 0x038C0010;
                     goto block_18;
                 default:
                     goto offset_update;
                 }
 block_18:
-                D_8009CC60 = var_t0 + 1;
+                D_8009CC60 = var_a1 + 1;
                 var_a1->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38));
 offset_update:
                 var_s2 += 0x6C;

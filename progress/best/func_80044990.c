@@ -144,6 +144,7 @@ struct __rows_D_80081AD0_4 { struct { s32 m0; } e[1]; };
 struct __rows_D_8007C3F4_48 { struct { s32 m0; char p4[0x44]; } e[1]; };
 void func_80044990(void *arg0) {
     s32 temp_v1;
+s32 __repair_phase_temp_v1;
     s16 var_v0;
     s32 temp_s1;
     s32 temp_v1_2;
@@ -166,16 +167,16 @@ void func_80044990(void *arg0) {
         }
         D_8008ED84 = 2;
         func_80051240(&D_8008F210, 2);
-        D_8008C510.m12 = 0;
         D_8008C510.m10 = (u16) (((Rec_func_80044990_arg0 *) arg0)->m318);
+        D_8008C510.m12 = 0;
         func_80037310((s32) &D_8008C510);
         D_8008C550.m10 = (u16) (((Rec_func_80044990_arg0 *) arg0)->m318);
         D_8008C550.m12 = (s16) (0xF0 - D_8008C550.m18);
         func_80037310((s32) &D_8008C550);
         func_80045050(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9A, 0, 0, 2, 0xF0, 0xA8, 0, 0xFF, 0, 0);
         func_80045050(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9C, 0, 0, 2, 0xF0, 0x60, 0x20, 0x80, 0, 0);
-        D_8008C310.m12 = 0xE;
         D_8008C310.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x2D);
+        D_8008C310.m12 = 0xE;
         func_80037310((s32) &D_8008C310);
         D_8008C490.m12 = 0xE;
         D_8008C490.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x1D);
@@ -184,24 +185,26 @@ void func_80044990(void *arg0) {
         D_8008C4D0.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x73);
         func_80037310((s32) &D_8008C4D0);
         temp_v1 = (s16) (((Rec_func_80044990_arg0 *) arg0)->m318);
-        if (M2C_FIELD((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), s32 *, 0x24) == 0) { D_8008C410.m10 = (s16) (temp_v1 + 0x43); } else { D_8008C410.m10 = (s16) (temp_v1 + 0x2F); }
-        D_8008C410.m12 = 0xBB;
-        func_80037310((s32) &D_8008C410);
+        if (M2C_FIELD((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), s32 *, 0x24) == 0) { D_8008C410.m10 = (s16) (temp_v1 + 0x43);
+            D_8008C410.m12 = 0xBB;
+            func_80037310((s32) &D_8008C410); } else { D_8008C410.m10 = (s16) (temp_v1 + 0x2F);
+            D_8008C410.m12 = 0xBB;
+            func_80037310((s32) &D_8008C410); }
         func_80037310((s32) &D_8008C0D0);
         func_80039738(&D_8008CF28, 0, 1, (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x50), 0xD9, *(s32 *)((M2C_FIELD((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), u8 *, 0x1F) << 5) + D_8007D940));
         var_s2 = D_8007B214;
-        temp_v1 = 0;
+        __repair_phase_temp_v1 = 0;
         for (;;) {{ s32 __repair_value; __repair_value = var_s2 * 2; temp_v0_2 = __repair_value; }
-            if (temp_v1 >= 0xA) {
+            if (__repair_phase_temp_v1 >= 0xA) {
                 break;
             }
             var_s2 = temp_v0_2;
             if (temp_v0_2 & 0x8000) {
-                D_8008C350.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + *((u16 *) (&D_8008F1D4) + temp_v1 * 1));
-                D_8008C350.m12 = (u16) *((u16 *) (&D_8008F1E8) + temp_v1 * 1);
+                D_8008C350.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + *((u16 *) (&D_8008F1D4) + __repair_phase_temp_v1 * 1));
+                D_8008C350.m12 = (u16) *((u16 *) (&D_8008F1E8) + __repair_phase_temp_v1 * 1);
                 func_80037310((s32) &D_8008C350);
             }
-            temp_v1 += 1;
+            __repair_phase_temp_v1 += 1;
         }
         D_8008C450.m12 = 0x8F;
         D_8008C450.m10 = (s16) ((s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x30);

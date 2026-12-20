@@ -53,7 +53,8 @@ extern s32 D_80083BA0;
 extern s32 D_80083BA4;
 extern M2C_UNK D_80083BA8;
 extern s32 D_8008906C;
-extern s32 D_80089070;
+typedef struct { s32 value; } __repair_global_s32;
+extern __repair_global_s32 D_80089070;
 extern s32 D_8008BB30;
 extern M2C_UNK D_8008CEB0;
 extern M2C_UNK D_8008CEEC;
@@ -239,7 +240,7 @@ block_21:
                     if (temp_s0 == 0)
                     {
                         D_8008BB30 = 1;
-                        D_80089070 = 0;
+                        D_80089070.value = 0;
                         return 1;
                     }
                     var_s3 = 1;
@@ -274,7 +275,7 @@ block_21:
                     func_80020578(&D_80083BA8);
                     func_80020D48(&D_80083BA8);
                     D_80083AF0.mA0 = 1;
-                    D_80089070 = 0;
+                    D_80089070.value = 0;
                     D_8008BB30 = 1;
                     return 1;
                 }
@@ -311,7 +312,7 @@ loop_40:
                     {
                         func_80020578(&D_80083BA8);
                         D_8008BB30 = 0;
-                        D_80089070 = 1;
+                        D_80089070.value = 1;
                         return 0;
                     }
                     if (D_8009D5B0 & 4)
@@ -344,7 +345,7 @@ block_56:
                 goto loop_17;
             }
             D_8008BB30 = 0;
-            D_80089070 = 2;
+            D_80089070.value = 2;
             return 0;
         }
         dead_count_1++;
@@ -357,6 +358,6 @@ block_56:
     if (!((D_80083BA4 == 5) && (D_8008906C == 0) && (sp58[1] != 0))) {
         var_v0 = 3;
     }
-    D_80089070 = var_v0;
+    D_80089070.value = var_v0;
     return 0;
 }

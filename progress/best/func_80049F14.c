@@ -227,10 +227,9 @@ void func_80049F14(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, f32 a
         }
         temp_s0 = temp_v0 & func_800482C4(spE4, spDC);
         var_s1 = arg7 & 0x7FFF;
-        /*__repair_loop_weight*/do {do {do { var_s5 = 0; } while (0);} while (0);} while (0);
         if ((temp_s0 == 0) || (temp_s0_2 = temp_s0 & func_800482C4(spE4, spE8), (temp_s0_2 == 0)) || !(temp_s0_2 & func_800482C4(spD8, spE8))) {
 block_10:
-            do { func_800580A0(&D_8009C730, -1, 0x40); } while (0);
+            func_800580A0(&D_8009C730, -1, 0x40);
             spF0 = D_8009CD80;
             var_s0 = D_8009CC60;
             M2C_FIELD(&D_8009C770, s16 *, 0) = 0;
@@ -290,7 +289,7 @@ block_10:
                     M2C_FIELD(temp_v1_6, M2C_UNK **, 4) = &D_80095BA0;
                 }
             }
-            
+            var_s5 = 0;
             if (M2C_FIELD(arg0, u32 *, 0x14) != 0) {
                 var_v1 = 0;
                 do {
@@ -299,8 +298,8 @@ block_10:
                     var_v1 += 0xA0;
                 } while (var_s5 < (u32) M2C_FIELD(arg0, u32 *, 0x14));
             }
+            var_s5_2 = 0;
             if (M2C_FIELD(arg0, u32 *, 8) != 0) {
-                var_s5_2 = 0;
                 var_s1_2 = 0;
                 do {
                     temp_t4 = *(s32 *)(var_s1_2 + M2C_FIELD(arg0, s32 *, 0x28));
@@ -344,7 +343,7 @@ block_10:
                             temp_v1_8 = *var_a0;
                             var_a2 += 1;
                             if (temp_v1_8 != -1) {
-                                *(s32 *)(D_8009C640 + temp_v1_8) = 0xFF;
+                                * ( s8 * ) ( D_8009C640 + temp_v1_8 ) = 0xFF ;
                                 *var_a0 = -1;
                             }
                             var_a0 += 1;
@@ -846,7 +845,7 @@ loop_187:
                                 }
                                 temp_v1_17 = (&D_8009C730)[M2C_FIELD(&D_8009C770, s16 *, 0)];
                                 if (temp_v1_17 != -1) {
-                                    *(s32 *)(D_8009C640 + temp_v1_17) = 0xFF;
+                                    * ( s8 * ) ( D_8009C640 + temp_v1_17 ) = 0xFF ;
                                 }
                                 var_t1 += 8;
                                 var_t3 += 8;
@@ -888,7 +887,7 @@ loop_187:
                 temp_v1_18 = *var_a0_2;
                 var_a2_3 += 1;
                 if (temp_v1_18 != -1) {
-                    *(s32 *)(D_8009C640 + temp_v1_18) = 0xFF;
+                    * ( s8 * ) ( D_8009C640 + temp_v1_18 ) = 0xFF ;
                 }
                 var_a0_2 += 1;
             } while (var_a2_3 < 0x20);

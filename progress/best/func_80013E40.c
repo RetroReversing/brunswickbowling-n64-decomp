@@ -30,6 +30,7 @@ extern void *D_8009CC60;
 
 typedef struct { int field_0; unsigned char pad_4[4]; int field_8; } __repair_record_D_8009CC60;
 void func_80013E40(void *arg0) {
+  int __repair_temp_s0_arm;
 void *__repair_cached_pointer = D_8009CC60;
 
     int temp_s0 ;
@@ -84,6 +85,7 @@ void *__repair_cached_pointer = D_8009CC60;
 
     { long long phantom_wide2 = temp_s0; }
     { long long phantom_wide = temp_s0; }
+
     temp_t7 = (void *)((char *)((void *)(D_8009CC60)) + (s32)(8));
     ((__repair_record_D_8009CC60*)D_8009CC60)->field_0 = 0x06000000;
     M2C_FIELD(__repair_cached_pointer, M2C_UNK **, 4) = D_80081FE8;
@@ -176,16 +178,16 @@ void *__repair_cached_pointer = D_8009CC60;
     M2C_FIELD(temp_t7_8, s32 *, 4) = 0;
     temp_t7_14 = temp_t7_13 + 8;
     M2C_FIELD(temp_t7_8, s32 *, 8) = (s32) (((M2C_FIELD(arg0, u16 *, 0xA) - 1) & 0xFFF) | 0xFD480000);
-    M2C_FIELD(temp_t7_9, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(temp_t7, s32 *, 4) = 0x07000000;
+    M2C_FIELD(temp_t7_9, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(temp_t7_9, s32 *, 8) = (s32) (((((s32) (M2C_FIELD(arg0, u16 *, 0xA) + 7) >> 3) & 0x1FF) << 9) | 0xF5480000);
     M2C_FIELD(temp_t7, s32 *, 8) = 0xE6000000;
     M2C_FIELD(temp_t7_11, s32 *, 4) = 0;
     temp_t7_15 = temp_t7_14 + 8;
     M2C_FIELD(temp_t7_11, s32 *, 8) = 0xF4000000;
     temp_t7_16 = temp_t7_15 + 8;
-    M2C_FIELD(temp_t7_12, s32 *, 4) = (s32) ((((((M2C_FIELD(arg0, u16 *, 0xA) - 1) * 4) & 0xFFF) << 0xC) | (((M2C_FIELD(arg0, u16 *, 0xC) - 1) * 4) & 0xFFF)) | 0x07000000);
     M2C_FIELD(temp_t7_12, s32 *, 8) = 0xE7000000;
+    M2C_FIELD(temp_t7_12, s32 *, 4) = (s32) ((((((M2C_FIELD(arg0, u16 *, 0xA) - 1) * 4) & 0xFFF) << 0xC) | (((M2C_FIELD(arg0, u16 *, 0xC) - 1) * 4) & 0xFFF)) | 0x07000000);
     M2C_FIELD(temp_t7_13, s32 *, 4) = 0;
     M2C_FIELD(temp_t7_14, s32 *, 4) = 0;
     M2C_FIELD(temp_t7_13, s32 *, 8) = (s32) (((((s32) (M2C_FIELD(arg0, u16 *, 0xA) + 7) >> 3) & 0x1FF) << 9) | 0xF5480000);
@@ -203,6 +205,7 @@ void *__repair_cached_pointer = D_8009CC60;
     }
     if (var_s1 != 0)
     {
+__repair_temp_s0_arm = temp_s0;
         temp_v0 = temp_a3 * 4;
         temp_t7_17 = temp_t7_16 + 8;
         if ((temp_a3 * 4) > 0)
@@ -237,7 +240,7 @@ void *__repair_cached_pointer = D_8009CC60;
         }
         M2C_FIELD(temp_t7_16, s32 *, 4) = var_v1_3;
         M2C_FIELD(temp_t7_16, s32 *, 8) = 0xB4000000;
-        temp_v1_2 = temp_s0 * 4;
+        temp_v1_2 = __repair_temp_s0_arm * 4;
         var_t7_3 = temp_t7_17 + 8;
         if (temp_v1_2 < 0)
         {

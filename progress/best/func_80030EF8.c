@@ -78,7 +78,7 @@ s32 __repair_result_temp_v0;
         sp18 = (s32) (&D_800827A4);
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);
-        sp38 = &D_8008BA90 + 8;
+        sp38 = (u8 *)&D_8008BA90 + 8;
         func_8001C210((&D_800827A4), &sp38);
     } else {
         if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
@@ -88,7 +88,7 @@ s32 __repair_result_temp_v0;
                 }
                 D_8007DA44 = D_8007DA40;
                 /*__repair_loop_weight*/do {do {do { var_s1 = 1; } while (0);} while (0);} while (0);
-                var_s0_2 = &D_8007F618 + 0x5C;
+                var_s0_2 = (u8 *)&D_8007F618 + 0x5C;
 for (;;)
 {
                 if (var_s1 < 4) {
@@ -103,7 +103,7 @@ for (;;)
                             if (var_a3 < D_8007DA44) {
                                 temp_v1 = M2C_FIELD(var_a1, u8 *, 0x19);
                                 var_a1 += 23;
-                                if (temp_v1 != (*(u8 *)((u32)&D_8007E4E4 + (u32)temp_a2 * 0x18U + 4U) - 1)) {
+                                if (temp_v1 != (*(u8 *)((u32)(u8 *)&D_8007E4E4 + (u32)temp_a2 * 0x18U + 4U) - 1)) {
                                     var_a3 += 1;
                                     continue;
                                 }
@@ -113,7 +113,7 @@ for (;;)
                         }
                         var_a0_a1 = temp_a2 + 1;
                     } while (var_t0 != 0);
-                    func_80012B50((s32) var_s0_2, (s32)((u32)&D_8007E4E4 + (u32)temp_a2 * 0x18U));
+                    func_80012B50((s32) var_s0_2, (s32)((u32)(u8 *)&D_8007E4E4 + (u32)temp_a2 * 0x18U));
                     M2C_FIELD(var_s0_2, s32 *, 0x50) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x4C) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x48) = 0;
@@ -159,9 +159,9 @@ loop_27:
             case 4:
                 var_s0_5 = 0;
 loop_32:
-                temp_s2 = (u32)&D_80081A6C + (u32)var_s0_5;
+                temp_s2 = (u32)(u8 *)&D_80081A6C + (u32)var_s0_5;
                 if (var_s0_5 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-                    temp_v1_2 = (void *)((u32)&D_8007F618 + (u32)*(u8 *)temp_s2 * 0x5CU);
+                    temp_v1_2 = (void *)((u32)(u8 *)&D_8007F618 + (u32)*(u8 *)temp_s2 * 0x5CU);
                     var_a0 = 0;
                     if (((__repair_field_28 *)temp_v1_2)->value != 0) {
                         var_a0 = M2C_FIELD(arg0, u8 *, 0x49) == M2C_FIELD(temp_v1_2, u8 *, 0x42);
@@ -174,7 +174,7 @@ loop_32:
                     temp_s0 = (temp_v0 + var_s0_5) & 1;
                     func_8003051C(arg0, (s32)*(u8 *)temp_s2, temp_s0, 1);
                     join_arg = arg0;
-                    var_a1_2 = *(u8 *)((u32)&D_80081A6C + (u32)temp_v0);
+                    var_a1_2 = *(u8 *)((u32)(u8 *)&D_80081A6C + (u32)temp_v0);
                     var_a2 = temp_s0 ^ 1;
 block_44:
                     func_8003051C(join_arg, (s32) var_a1_2, var_a2, 1);
@@ -185,8 +185,8 @@ block_44:
                 var_s0_6 = 0;
 loop_38:
                 if (var_s0_6 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-                    temp_a1 = *(u8 *)(var_s0_6 + &D_80081A08);
-                    temp_a0 = (void *)((u32)&D_8007F618 + (u32)temp_a1 * 0x5CU);
+                    temp_a1 = *(u8 *)(var_s0_6 + (u8 *)&D_80081A08);
+                    temp_a0 = (void *)((u32)(u8 *)&D_8007F618 + (u32)temp_a1 * 0x5CU);
                     var_v1 = 0;
                     if (((__repair_field_28 *)temp_a0)->value != 0) {
                         var_v1 = M2C_FIELD(arg0, u8 *, 0x49) == M2C_FIELD(temp_a0, u8 *, 0x42);
@@ -198,7 +198,7 @@ loop_38:
                     func_8003051C(arg0, (s32) temp_a1, 0, 1);
                     join_arg = arg0;
                     var_a2 = 1;
-                    var_a1_2 = *(u8 *)((var_s0_6 ^ 1) + &D_80081A08);
+                    var_a1_2 = *(u8 *)((var_s0_6 ^ 1) + (u8 *)&D_80081A08);
                     goto block_44;
                 }
                 break;
@@ -206,10 +206,10 @@ loop_38:
             case 7:
             case 8:
             case 9:
-                func_8003051C(arg0, (s32) M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + &D_80081A08), u8 *, -2), 0, 1);
+                func_8003051C(arg0, (s32) M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + (u8 *)&D_80081A08), u8 *, -2), 0, 1);
                 join_arg = arg0;
                 var_a2 = 1;
-                var_a1_2 = M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + &D_80081A08), u8 *, -1);
+                var_a1_2 = M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + (u8 *)&D_80081A08), u8 *, -1);
                 goto block_44;
             }
         }
@@ -219,7 +219,7 @@ loop_38:
         sp18 = (s32) (&D_800827A4);
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);
-        sp38 = &D_8008BA90 + 8;
+        sp38 = (u8 *)&D_8008BA90 + 8;
         func_8001C210((&D_800827A4), &sp38);
     }
     sp20 = sp28;

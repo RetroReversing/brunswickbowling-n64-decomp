@@ -26,7 +26,7 @@ void func_8001FBDC(s32 arg0, s16 arg1, s16 arg2) {
     do { temp_v1 = temp; } while (0);
     do { if (arg2 >= M2C_FIELD(temp_v1, s16 *, 0x14)) {
         do {
-            func_8001FCF0(arg0, __p_tail, M2C_FIELD(temp_v1, s16 *, 0x14), 1);
+            func_8001FCF0(__p_tail, arg1, M2C_FIELD(temp_v1, s16 *, 0x14), 1);
             temp_v0 = (u16) M2C_FIELD(temp_v1, s16 *, 0x14) + 1;
             M2C_FIELD(temp_v1, s16 *, 0x14) = temp_v0;
         } while (arg2 >= temp_v0);

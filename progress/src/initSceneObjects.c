@@ -56,7 +56,7 @@ extern M2C_UNK D_80090240;
 extern M2C_UNK D_8009030C;
 extern M2C_UNK D_800903D8;
 
-void func_8003ED40(void *arg0) {
+void initSceneObjects(void *arg0) {
     Blk6 sp;
     f32 temp_fs0;
     f32 temp_fs1;

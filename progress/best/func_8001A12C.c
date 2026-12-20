@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8001A028();          /* extern */
-s32 func_8002BD80(s16, s32, s32, s16);              /* extern */
+s32 func_8002BD80(s16);              /* extern */
 M2C_UNK func_80037DCC(M2C_UNK *);                   /* extern */
 M2C_UNK func_80037E40(M2C_UNK *);                   /* extern */
 M2C_UNK func_80037EC4(M2C_UNK *);                   /* extern */
@@ -25,6 +25,7 @@ extern s16 D_80082D54;
 extern s32 D_8008AA60;
 extern M2C_UNK D_8008C9CC;
 
+static inline int repair_nonzero(int value) { return value != 0; }
 void func_8001A12C(void *arg0) {
     M2C_UNK *hoist_D_800827A4;
     s16 var_s1;
@@ -50,7 +51,7 @@ func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
                 func_80037E40(&D_8008C9CC);
                 return;
             }
-            goto block_23;
+            { func_80037DCC(&D_8008C9CC); return; }
         }
     } else {
         var_a2 = 1;
@@ -60,31 +61,35 @@ func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
         }
         var_s1 = 0;
         /*__repair_loop_weight*/{ var_s2 = 0; }
-        do { var_a1 = 0; } while (0);
+        { var_a1 = 0; }
         do { var_v1 = 0xE; } while (0);
         var_a0 = &D_8007C404;
-        __repair_rows: {
-            if (((s16) M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0) >> var_v1) & 1) {
-                if (*var_a0 == 0) {
-                    var_a2 -= 1;
+        for (;;) {
+            {
+                if (((s16) M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0) >> var_v1) & 1) {
+                    if (*var_a0 == 0) {
+                        var_a2 -= 1;
+                    }
+                    var_s1 += 1;
                 }
-                var_s1 += 1;
+                if (((s16) M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE) >> var_v1) & 1) {
+                    do { do { old = var_s2; } while (0); } while (0); var_s2 = old + 1;
+                }
+                do { var_v1 -= 1; } while (0);
+                do { var_a1 += 1; } while (0);
+                do { var_a0 += 1; } while (0);
             }
-            if (((s16) M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE) >> var_v1) & 1) {
-                do { do { old = var_s2; } while (0); } while (0); var_s2 = old + 1;
+            if (var_a1 >= 0xA) {
+                break;
             }
-            do { var_v1 -= 1; } while (0);
-            do { var_a1 += 1; } while (0);
-            do { var_a0 += 1; } while (0);
         }
-if (var_a1 < 0xA) goto __repair_rows;
-        if (var_a2 != 0) {
-            func_8001A028(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
+        if (repair_nonzero(var_a2)) {
+            do { func_8001A028(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
             M2C_FIELD(arg0, s16 *, 0x18) = -2;
-            func_80037EC4(&D_8008C9CC);
+            func_80037EC4(&D_8008C9CC); } while (0);
             return;
         }
-        if (D_8008AA60 != 0) {
+        if (repair_nonzero(D_8008AA60)) {
             func_8001A028(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
             if (M2C_FIELD(arg0, s16 *, 0x16) < 2) {
             goto block_23;
@@ -92,7 +97,7 @@ if (var_a1 < 0xA) goto __repair_rows;
             else {
                 goto block_22;
             }}
-        if ((func_8002BD80(D_80082D52, var_a1, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0)) == 0) && (var_s1 == 1) && ((u32) ((var_s2 - 2) & 0xFFFF) < 3U)) {
+        if ((func_8002BD80(D_80082D52) == 0) && (var_s1 == 1) && ((u32) ((var_s2 - 2) & 0xFFFF) < 3U)) {
 block_22:
             M2C_FIELD(arg0, s16 *, 0x18) = -1;
             func_80037EC4(&D_8008C9CC);

@@ -93,12 +93,11 @@ s32 __repair_phase_temp_s2;
     void *temp_v0_4;
     void *temp_v0_5;
     void *temp_v1_2;
-    void *temp_v1_6;
     void *temp_v1_7;
     void *var_v0;
+    void *var_v0_entry;
 
 
-    { long long phantom_wide = temp_a3; }
     sp15C = D_8008D8E8;
     D_8008D8E8 = 1;
     sp158 = (*(&D_8008ED84));
@@ -129,11 +128,11 @@ s32 __repair_phase_temp_s2;
     sp144 = D_8007643C;
     temp_a0 = __repair_slot(D_80081AD0, D_8007E4E0[0]);
     temp_v1_2 = M2C_FIELD(*temp_a0, void **, 0x50);
-    var_v0 = NULL;
+    var_v0_entry = NULL;
     do { if (temp_v1_2 != NULL) {
         var_v0 = temp_v1_2;
     } } while (0);
-    sp150 = var_v0;
+    do { do { sp150 = var_v0; } while (0); } while (0);
     __repair_phase_temp_s2 = M2C_FIELD(*temp_a0, s32 *, 0x4C);
     temp_s2 = 0;
     if (__repair_phase_temp_s2 != 0) {
@@ -236,9 +235,9 @@ s32 __repair_phase_temp_s2;
                 func_80039738(D_8008CF28, 1, 0, var_a3, 0xA50000 >> 0x10, &D_800764D0);
             }
             func_80039738(D_8008CF28, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0xA50000 >> 0x10, &sp30);
-            temp_v1_6 = *var_s2;
-            temp_v0_6 = M2C_FIELD(temp_v1_6, u16 *, 0x1E);
-            func_80024FDC(&sp30, temp_v0_6 * 0x64, temp_v0_6 + M2C_FIELD(temp_v1_6, u16 *, 0x20));
+            temp_v1_2 = *var_s2;
+            temp_v0_6 = M2C_FIELD(temp_v1_2, u16 *, 0x1E);
+            func_80024FDC(&sp30, temp_v0_6 * 0x64, temp_v0_6 + M2C_FIELD(temp_v1_2, u16 *, 0x20));
             if (var_s4 == 0) {
                 func_80039738(D_8008CF28, 1, 0, var_a3, 0xAF0000 >> 0x10, &D_800764DC);
             }

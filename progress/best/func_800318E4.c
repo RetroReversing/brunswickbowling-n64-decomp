@@ -91,8 +91,8 @@ __repair_literal = 4;
     __repair_narrow_0 = (u16) M2C_FIELD(((M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + arg2), u8 *, -2) * 0x5C) + __base_D_8007F618), u16 *, 0x3A);
     M2C_FIELD((arg0 + ((M2C_FIELD(arg0, s32 *, 0x44) - 6) * __repair_literal)), u16 *, 0x4C) = __repair_narrow_0;
     __repair_narrow_1 = (u16) M2C_FIELD(((M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + arg2), u8 *, -1) * 0x5C) + __base_D_8007F618), u16 *, 0x3A);
-    M2C_FIELD((arg0 + ((M2C_FIELD(arg0, s32 *, 0x44) - 6) * 4)), u16 *, 0x4E) = __repair_narrow_1;
-    M2C_FIELD((arg0 + ((M2C_FIELD(arg0, s32 *, 0x44) - 6) * 2)), u8 *, 0x5C) = (u8) M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + arg2), u8 *, -2);
+    M2C_FIELD((arg0 + (((M2C_FIELD(arg0, s32 *, 0x44) - 6) << 2))), u16 *, 0x4E) = __repair_narrow_1;
+    M2C_FIELD((arg0 + (((M2C_FIELD(arg0, s32 *, 0x44) - 6) << 1))), u8 *, 0x5C) = (u8) M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + arg2), u8 *, -2);
     __repair_narrow_3 = (u8) M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + arg2), u8 *, -1);
     M2C_FIELD((arg0 + ((M2C_FIELD(arg0, s32 *, 0x44) - 6) * 2)), u8 *, 0x5D) = __repair_narrow_3;
 }

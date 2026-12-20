@@ -49,7 +49,11 @@ __repair_addr = (char *)(*(s32 *)(void * *)((*(&D_800891B0)) + 4));
             func_80022EF0(arg0, 1);
             break;
         case 0x20F:
-            temp_a1 = M2C_FIELD(D_80082780, void **, 4);
+            do
+            {
+              temp_a1 = M2C_FIELD(D_80082780, void **, 4);
+            }
+            while (0);
             sp18 = D_80082780;
             sp10 = D_80082780;
             sp10 = temp_a1;

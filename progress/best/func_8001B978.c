@@ -37,6 +37,48 @@ extern M2C_UNK D_8008ED80;
 
 #define sp18 (*(u8 *)(sp + 0x0))
 #define sp58 (*(u8 *)(sp + 0x40))
+typedef struct {
+    char pad0[0x14];
+    void *m14;
+    char pad18[0x4];
+    void *m1C;
+    char pad20[0x10];
+    s32 m30;
+    char pad34[0x8];
+    s32 m3C;
+} Rec_func_8001B978_arg0;
+typedef struct {
+    char pad0[0x30];
+    void *m30;
+} Rec_func_8001B978_var_v0;
+typedef struct {
+    char pad0[0x18];
+    s32 m18;
+    u32 m1C;
+} Rec_func_8001B978_temp_v1_2;
+typedef struct {
+    char pad0[0x14];
+    void *m14;
+    char pad18[0x1C];
+    void *m34;
+} Rec_func_8001B978_temp_s0;
+typedef struct {
+    char pad0[0x8];
+    s16 m8;
+} Rec_func_8001B978_temp_v0;
+typedef struct {
+    char pad0[0x34];
+    void *m34;
+} Rec_func_8001B978_temp_v1_4;
+typedef struct {
+    char pad0[0x30];
+    void *m30;
+} Rec_func_8001B978_var_s0_2;
+typedef struct {
+    char pad0[0x14];
+    void *m14;
+} Rec_func_8001B978_temp_s2;
+
 void func_8001B978(void *arg0) {
     u8 sp[128];
     M2C_UNK *var_a1_2;
@@ -68,10 +110,10 @@ s32 __repair_phase_temp_v1;
 
     func_8004217C(&D_8008ED80, 5);
     func_80044FB0(&D_8008ED80, 1);
-    do { var_v0 = M2C_FIELD(arg0, void **, 0x1C); } while (0);
+    do { var_v0 = (((Rec_func_8001B978_arg0 *) arg0)->m1C); } while (0);
     var_s2 = NULL;
-    if ((var_v0 != NULL) || (var_v0 = M2C_FIELD(arg0, void **, 0x14), (var_v0 != NULL))) {
-        var_s2 = M2C_FIELD(var_v0, u8 **, 0x30);
+    if ((var_v0 != NULL) || (var_v0 = (((Rec_func_8001B978_arg0 *) arg0)->m14), (var_v0 != NULL))) {
+        var_s2 = (((Rec_func_8001B978_var_v0 *) var_v0)->m30);
     }
     var_s1 = 0;
     if (var_s2 != NULL) {
@@ -126,16 +168,16 @@ s32 __repair_phase_temp_v1;
         }
     }
     var_s0_2 = NULL;
-    if (M2C_FIELD(arg0, void **, 0x1C) != NULL) {
+    if ((((Rec_func_8001B978_arg0 *) arg0)->m1C) != NULL) {
         sprintfToBuffer(&sp18, &D_800748B0);
         func_80039738(&D_8008CF28, 0, 0, 0x2D, 0xD4, &sp18);
-        M2C_FIELD(arg0, s32 *, 0x3C) = func_80039BC4(&D_8008CF28, &sp18);
+        (((Rec_func_8001B978_arg0 *) arg0)->m3C) = func_80039BC4(&D_8008CF28, &sp18);
         temp_v1 = 0;
-        temp_v1_2 = M2C_FIELD(arg0, void **, 0x1C);
+        temp_v1_2 = (((Rec_func_8001B978_arg0 *) arg0)->m1C);
         if (temp_v1_2 != NULL) {
             var_a0 = 0;
-            if (M2C_FIELD(temp_v1_2, s32 *, 0x18) != 0) {
-                var_a0 = (u32) M2C_FIELD(temp_v1_2, u32 *, 0x1C) > 0U;
+            if ((((Rec_func_8001B978_temp_v1_2 *) temp_v1_2)->m18) != 0) {
+                var_a0 = (u32) (((Rec_func_8001B978_temp_v1_2 *) temp_v1_2)->m1C) > 0U;
             }
             if (var_a0 != 0) {
                 temp_v1 = 1;
@@ -143,15 +185,15 @@ s32 __repair_phase_temp_v1;
         }
         if (temp_v1 == 0) {
             temp_s0 = D_80082780;
-            temp_v1_3 = M2C_FIELD(temp_s0, void ***, 0x34);
+            temp_v1_3 = (((Rec_func_8001B978_temp_s0 *) temp_s0)->m34);
             temp_v0 = *temp_v1_3;
-            if (M2C_FIELD(temp_v0, s32 (**)(void *), 0xC)(temp_v1_3 + M2C_FIELD(temp_v0, s16 *, 8)) != 0) {
+            if (M2C_FIELD(temp_v0, s32 (**)(void *), 0xC)(((((Rec_func_8001B978_temp_s0 *) temp_s0)->m34)) + (((Rec_func_8001B978_temp_v0 *) temp_v0)->m8)) != 0) {
                 var_a1_2 = &D_800748BC;
-              sprintfToBuffer(&sp18, var_a1_2, M2C_FIELD(temp_s0, u8 **, 0x14));
+              sprintfToBuffer(&sp18, var_a1_2, (((Rec_func_8001B978_temp_s0 *) temp_s0)->m14));
                 func_80039738(&D_8008CF28, 0, 1, 0x140, 0xD4, &sp18);
             } else {
                 __repair_phase_var_a1_2 = &D_800748C8;
-              { M2C_UNK *__fence___repair_phase_var_a1_2; do { __fence___repair_phase_var_a1_2 = __repair_phase_var_a1_2; } while (0); sprintfToBuffer(&sp18, __fence___repair_phase_var_a1_2, M2C_FIELD(temp_s0, u8 **, 0x14)); }
+              { M2C_UNK *__fence___repair_phase_var_a1_2; do { __fence___repair_phase_var_a1_2 = __repair_phase_var_a1_2; } while (0); sprintfToBuffer(&sp18, __fence___repair_phase_var_a1_2, (((Rec_func_8001B978_temp_s0 *) temp_s0)->m14)); }
                 func_80039738(&D_8008CF28, 0, 1, 0x140, 0xD4, &sp18);
             }
         }
@@ -159,18 +201,18 @@ s32 __repair_phase_temp_v1;
         func_80039738(&D_8008CF28, 0, 2, 0x253, 0xD4, &sp18);
         return;
     }
-    temp_v1_4 = M2C_FIELD(arg0, void **, 0x14);
+    temp_v1_4 = (((Rec_func_8001B978_arg0 *) arg0)->m14);
     temp_s2 = D_80082780;
     if (temp_v1_4 != NULL) {
-        var_s0_2 = M2C_FIELD(temp_v1_4, void **, 0x34);
+        var_s0_2 = (((Rec_func_8001B978_temp_v1_4 *) temp_v1_4)->m34);
     }
     if (var_s0_2 == NULL) {
-        if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+        if ((((Rec_func_8001B978_arg0 *) arg0)->m30) != 0) {
             sprintfToBuffer(&sp18, &D_800748F4);
             goto block_55;
         }
     } else {
-        temp_v1_5 = M2C_FIELD(var_s0_2, u8 **, 0x30);
+        temp_v1_5 = (((Rec_func_8001B978_var_s0_2 *) var_s0_2)->m30);
         var_a1_3 = 0;
         if (temp_v1_5 != NULL) {
             if (*temp_v1_5 != 0) {
@@ -201,11 +243,11 @@ block_55:
             D_8008D8E8 = 1;
         }
         func_80039738(&D_8008CF28, 0, 0, 0x2D, 0xD4, &sp18);
-        M2C_FIELD(arg0, s32 *, 0x3C) = func_80039BC4(&D_8008CF28, &sp18);
+        (((Rec_func_8001B978_arg0 *) arg0)->m3C) = func_80039BC4(&D_8008CF28, &sp18);
     }
     if (temp_s2 != NULL) {
         if (D_8008E6D0 == 0) {
-            sprintfToBuffer(&sp18, &D_80074908, M2C_FIELD(temp_s2, u8 **, 0x14));
+            sprintfToBuffer(&sp18, &D_80074908, (((Rec_func_8001B978_temp_s2 *) temp_s2)->m14));
             func_80039738(&D_8008CF28, 0, 2, 0x253, 0xD4, &sp18);
         }
         D_8008E6D0 = 0;

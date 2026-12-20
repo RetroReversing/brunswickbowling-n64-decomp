@@ -24,7 +24,8 @@ extern s32 D_8007F618;
 extern s32 D_80081AD0[];
 extern s32 D_80082F00;
 extern s32 D_800898C8;
-extern s32 D_80089930;
+typedef struct { char pad0[0x14]; s32 m14; char pad18[0x24]; u32 m3C; } D_80089930_rec;
+extern volatile D_80089930_rec D_80089930;
 extern s32 D_8008B3A4;
 extern s32 D_8008B3BC;
 extern s32 D_8008B470;
@@ -126,9 +127,9 @@ void func_800244FC(void *arg0, s32 arg1) {
         (*(u16 *)((s8 *)arg0 + 0x14)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x14)) - 1);
     }
     var_v1_2 = 0;
-    if ((*(s32 *)((s8 *)D_80089930 + 0x14)) != 0)
+    if ((D_80089930.m14) != 0)
     {
-        var_v1_2 = (u32) (*(u32 *)((s8 *)D_80089930 + 0x3C)) > 0U;
+        var_v1_2 = (u32) (D_80089930.m3C) > 0U;
     }
     if (var_v1_2 != 0)
     {

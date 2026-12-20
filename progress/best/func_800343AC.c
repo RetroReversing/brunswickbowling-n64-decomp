@@ -7,7 +7,7 @@ s32 func_80022560();
 s32 func_80022B18();
 s32 func_80036B64();
 s32 func_800375C0();
-s32 func_8003ED40();
+s32 initSceneObjects();
 s32 func_8003F2F0();
 s32 func_8003F6FC();
 s32 func_8004217C();
@@ -26,7 +26,7 @@ extern s32 D_8007D704;
 extern s32 D_8007F618;
 extern s32 D_80081AD0;
 extern s32 D_800825D8;
-extern s32 D_800827A4;
+extern s32 D_800827A4[];
 extern s32 D_80082F00;
 extern s32 D_80082F78;
 extern s32 D_800833B0;
@@ -43,7 +43,7 @@ extern s32 D_800927B0;
 extern s32 D_80095CF0;
 extern s32 D_8009CC40;
 extern s32 D_8009CE10;
-void func_800343AC(void *arg0_in, s32 *arg1)
+void func_800343AC(void *arg0_in)
 {
   void * arg0;
   s32 *sp18;
@@ -69,7 +69,7 @@ s32 *__repair_phase_var_a1;
 void **__repair_phase_var_v1;
   void *var_v0;
   arg0 = arg0_in;
-  var_s4 = arg1;
+  var_s4 = var_a1;
   func_800527A0();
   func_80048718();
   if (D_8007D704 != 0)
@@ -104,7 +104,7 @@ void **__repair_phase_var_v1;
     if (__repair_phase_sp18 != temp_a0)
     {
       var_v0_3 = 1;
-      if (__repair_phase_sp18 != (&D_800827A4))
+      if (__repair_phase_sp18 != (&D_800827A4[0]))
       {
         var_v0_2 = *__repair_phase_sp18;
         sp20 = __repair_phase_sp18;
@@ -120,10 +120,9 @@ void **__repair_phase_var_v1;
 
   if (var_v0_3 != 0)
   {
-    do
+    *((void ***) (((s8 *) (*((void **) (((s8 *) D_800827A4[0]) + 0)))) + 4)) = (void **) (*((void ***) (((s8 *) D_800827A4[0]) + 4))); do
     {
-      *((void ***) (((s8 *) (*((void **) (((s8 *) D_800827A4) + 0)))) + 4)) = (void **) (*((void ***) (((s8 *) D_800827A4) + 4)));
-      *(*((void ***) (((s8 *) D_800827A4) + 4))) = *((void **) (((s8 *) D_800827A4) + 0));
+      *(*((void ***) (((s8 *) D_800827A4[0]) + 4))) = *((void **) (((s8 *) D_800827A4[0]) + 0));
     }
     while (0);
   }
@@ -174,7 +173,7 @@ void **__repair_phase_var_v1;
   func_800432AC(&D_8008ED80);
   func_800431F4(&D_8008ED80);
   func_80022B18(&D_800891B0);
-  func_8003ED40(&D_80083AF0);
+  initSceneObjects(&D_80083AF0);
   func_800149E4(&D_800825D8);
   D_8008CBAC = 0;
   D_800927B0 = 0;

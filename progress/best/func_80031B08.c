@@ -105,7 +105,7 @@ u8 *__repair_phase_temp_s0;
                     temp_s2 = *var_v0_a1;
                 } else {
                     u8 *var_v0_a2;
-                    var_s0 = *(var_s3 + index_base);
+                    var_s0 = *((u8 *)(var_s3 + (int) index_base));
                     var_v0_a2 = (void *) (((var_s3 ^ 1)) + (s32) index_base);
                     temp_s2 = *var_v0_a2;
                 }

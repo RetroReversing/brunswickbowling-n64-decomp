@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -82,13 +81,13 @@ void func_8002C64C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
                     var_v0 = 0x2D;
                 }
                 *(u8 *)var_a0 = var_v0;
+                var_s2 += 1;
                 if (M2C_FIELD(var_a2, u8 *, 6) & 1) {
                     var_v1_2 = 8;
                 }
                 *(s32 *)var_a1 = var_v1_2;
-                var_a1 += 4;
                 var_a0 += 1;
-                var_s2 += 1;
+                var_a1 += 4;
                 var_a2 += 1;
 block_19:
                 var_s0 += 1;

@@ -36,16 +36,16 @@ void func_8004E304(void *arg0, void *arg1, s32 arg2) {
     temp_a3 = ((UnalignedWord *) arg1)->word;
     *(ByteRecord8 *) ((s8 *) arg0 + 0x74) = *(ByteRecord8 *) arg1;
     M2C_FIELD(arg0, s16 *, 0x94) = (s16) ((s32) (M2C_FIELD(arg1, u16 *, 4) << 0x10) >> 0x11);
+    M2C_FIELD(arg0, s16 *, 0x96) = (s16) ((s32) (M2C_FIELD(arg1, u16 *, 6) << 0x10) >> 0x11);
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
     M2C_FIELD(arg0, s32 *, 0x9C) = 0x10001;
-    temp_v0 = M2C_FIELD(arg1, u16 *, 4) * 2;
-    M2C_FIELD(arg0, s16 *, 0x96) = (s16) ((s32) (M2C_FIELD(arg1, u16 *, 6) << 0x10) >> 0x11);
+    temp_v0 = 2 * M2C_FIELD(arg1, u16 *, 4);
     M2C_FIELD(arg0, s16 *, 0x88) = temp_v0;
     M2C_FIELD(arg0, s16 *, 0x80) = temp_v0;
     M2C_FIELD(arg0, s16 *, 0x8C) = 0x1FF;
-    M2C_FIELD(arg0, s16 *, 0x84) = 0x1FF;
     temp_v0_2 = M2C_FIELD(arg1, u16 *, 6) * 2;
     M2C_FIELD(arg0, s16 *, 0x8A) = temp_v0_2;
+    M2C_FIELD(arg0, s16 *, 0x84) = 0x1FF;
     M2C_FIELD(arg0, s16 *, 0x82) = temp_v0_2;
     var_a2 = 0;
     for (;;) {

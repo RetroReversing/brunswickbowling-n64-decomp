@@ -51,6 +51,7 @@ extern M2C_UNK D_80092484;
 extern s32 D_80092524;
 extern s32 D_800925F0;
 
+typedef struct { s32 w[4]; } __repair_words4;
 s32 func_8001AFD8(void *arg0) {
     s32 __repair_store_0;
     s32 __repair_store_1;
@@ -108,14 +109,7 @@ s32 func_8001AFD8(void *arg0) {
         D_800925F0 = 1;
         M2C_FIELD(hoist_D_8008B470, u16 *, 0x330) = (u16) D_80082D52;
         loop_0: {
-            __repair_store_0 = (s32) M2C_FIELD(var_a1, s32 *, 0);
-            __repair_store_1 = (s32) M2C_FIELD(var_a1, s32 *, 4);
-            __repair_store_2 = (s32) M2C_FIELD(var_a1, s32 *, 8);
-            __repair_store_3 = (s32) M2C_FIELD(var_a1, s32 *, 0xC);
-            M2C_FIELD(temp_a3, s32 *, 0) = __repair_store_0;
-            M2C_FIELD(temp_a3, s32 *, 4) = __repair_store_1;
-            M2C_FIELD(temp_a3, s32 *, 8) = __repair_store_2;
-            M2C_FIELD(temp_a3, s32 *, 0xC) = __repair_store_3;
+            *(__repair_words4 *) ((s8 *) temp_a3 + 0x0) = *(__repair_words4 *) ((s8 *) var_a1 + 0x0);
             { s32 old, add, sum; do { do { do { do { old = var_a1; } while (0); } while (0); } while (0); } while (0);add = 0x10;sum = old + add;do { do { var_a1 = sum; } while (0); } while (0); }
             var_a2 += 0x10;
         } if (var_a1 != temp_a3) { goto loop_0; }

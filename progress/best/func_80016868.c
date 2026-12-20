@@ -53,7 +53,7 @@ extern char D_8008BA90[];
 extern s32 D_8008E9CC;
 extern char D_8008ED80[];
 
-typedef struct { s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
+typedef struct { s32 *sp10; u32 pad10; s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
 void func_80016868(void *arg0) {
     char *__base_D_8008BA90;
     s32 *var_a1;
@@ -164,6 +164,7 @@ s32 __repair_phase_temp_s3;
         frame.sp38 = __base_D_8008BA90 + 8;
         func_8001C210(D_8008B3A4, &frame.sp38);
         frame.sp20 = frame.sp28;
+        frame.sp10 = frame.sp18;
         M2C_FIELD(M2C_FIELD(D_800827A4, s32 **, 0), void ***, 4) = (void **) M2C_FIELD(D_800827A4, void ***, 4);
         *M2C_FIELD(D_800827A4, void ***, 4) = M2C_FIELD(D_800827A4, s32 **, 0);
         return;

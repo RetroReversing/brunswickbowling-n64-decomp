@@ -18,6 +18,7 @@ extern f32 D_80079B74;
 extern char D_8009C690[];
 extern char D_8009C6D0[];
 
+typedef struct { unsigned char pad_0[64]; float field_40; float field_44; float field_48; float field_4C; float field_50; float field_54; } __repair_record_arg1;
 void func_80049C50(s32 arg0, void *arg1, f32 *arg2, f32 *arg3, f32 * arg4_in, f32 * arg5_in, f32 * arg6_in, f32 * arg7_in) {
     int arg2_flag;
     f32 sp18;
@@ -65,12 +66,10 @@ void func_80049C50(s32 arg0, void *arg1, f32 *arg2, f32 *arg3, f32 * arg4_in, f3
     arg6 = arg6_in;
     arg7 = arg7_in;
 
-    temp_fs5 = M2C_FIELD(arg1, f32 *, 0x40) * 4.0f;
-    temp_fs1 = M2C_FIELD(arg1, f32 *, 0x48) * 4.0f;
-    temp_fs0 = M2C_FIELD(arg1, f32 *, 0x50) * 4.0f;
-    temp_fs2 = M2C_FIELD(arg1, f32 *, 0x44) * 4.0f;
-    temp_fs4 = M2C_FIELD(arg1, f32 *, 0x4C) * 4.0f;
-    temp_fs3 = M2C_FIELD(arg1, f32 *, 0x54) * 4.0f;
+    temp_fs5 = ((__repair_record_arg1*)arg1)->field_40 * 4.0f;
+    temp_fs1 = ((__repair_record_arg1*)arg1)->field_48 * 4.0f;
+    temp_fs0 = ((__repair_record_arg1*)arg1)->field_50 * 4.0f;
+    temp_fs3 = ((__repair_record_arg1*)arg1)->field_54 * 4.0f; temp_fs4 = ((__repair_record_arg1*)arg1)->field_4C * 4.0f; temp_fs2 = ((__repair_record_arg1*)arg1)->field_44 * 4.0f;
     guMtxCatF(arg0, D_8009C6D0, D_8009C690);
     func_80048324(temp_fs5, temp_fs1, temp_fs0, &sp18, &sp1C, &sp20);
     func_80048324(temp_fs2, temp_fs1, temp_fs0, sp24, &sp24[1], &sp24[2]);

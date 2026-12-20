@@ -19,7 +19,7 @@ void func_8004FE94(void *, f32);              /* extern */
 void func_8004FF8C(void *, f32);              /* extern */
 void func_800503F8(void *, void *, void *); /* extern */
 void guMtxF2L(void *, s32 *);           /* extern */
-M2C_UNK func_80071430(M2C_UNK *, M2C_UNK, void *, void *); /* extern */
+M2C_UNK func_80071430(M2C_UNK *, M2C_UNK, void *); /* extern */
 M2C_UNK osWritebackDCache(void **, M2C_UNK);        /* extern */
 extern f32 D_80079BFC;
 extern M2C_UNK D_80095E60;
@@ -47,15 +47,12 @@ u32 __repair_phase_index;
     M2C_UNK *var_v0;
     M2C_UNK *var_v1;
     f32 temp_fs0;
-    void *temp_a2;
     u8 *temp_s0;
-    u8 *temp_s0_10;
     u8 *temp_s0_2;
     u8 *temp_s0_3;
     u8 *temp_s0_4;
     u8 *temp_s0_5;
     u8 *temp_s0_6;
-    u8 *temp_s0_7;
     u8 *temp_s0_8;
     u8 *temp_s0_9;
     
@@ -66,8 +63,8 @@ u32 __repair_phase_index;
     void *second_node;
     u8 *var_s0;
 
-    temp_a2 = D_8009CDD8;
-    sp60 = temp_a2;
+    __repair_phase_index = (u32) (D_8009CDD8);
+    sp60 = ((void *) __repair_phase_index);
     func_8004DBC4();
     temp_v0_2 = M2C_FIELD(sp60, void **, 4);
     sp60 = temp_v0_2;
@@ -125,8 +122,8 @@ __repair_literal = 2U;
                     M2C_FIELD(var_s0, s32 *, 8) = 0xBA001402;
                     M2C_FIELD(temp_s0_4, s32 *, 4) = 0x300000;
                     M2C_FIELD(temp_s0_4, s32 *, 8) = 0xF7000000;
-                    temp_s0_7 = temp_s0_6 + 8;
-                    temp_s0_8 = temp_s0_7 + 8;
+                    temp_s0_4 = temp_s0_6 + 8;
+                    temp_s0_8 = temp_s0_4 + 8;
                     {
                         u16 width = D_8009CBD0;
                         index = M2C_FIELD(second_node, s32 *, 0x9C);
@@ -139,26 +136,30 @@ __repair_literal = 2U;
                     }
                     M2C_FIELD(temp_s0_6, s32 *, 8) = (s32) (((((M2C_FIELD(second_node, s16 *, 0x74) + M2C_FIELD(second_node, s16 *, 0x78)) - 1) & 0x3FF) << 0xE) | (((((M2C_FIELD(second_node, s16 *, 0x76) + M2C_FIELD(second_node, s16 *, 0x7A)) - 1) & 0x3FF) * 4) | 0xF6000000));
                     var_s0 = temp_s0_8 + 8;
-                    M2C_FIELD(temp_s0_7, s32 *, 4) = (s32) ((((u16) M2C_FIELD(second_node, s16 *, 0x74) & 0x3FF) << 0xE) | (((u16) M2C_FIELD(second_node, s16 *, 0x76) & 0x3FF) * 4));
-                    M2C_FIELD(temp_s0_7, s32 *, 8) = 0xE7000000;
+                    M2C_FIELD(temp_s0_4, s32 *, 4) = (s32) ((((u16) M2C_FIELD(second_node, s16 *, 0x74) & 0x3FF) << 0xE) | (((u16) M2C_FIELD(second_node, s16 *, 0x76) & 0x3FF) * 4));
+                    M2C_FIELD(temp_s0_4, s32 *, 8) = 0xE7000000;
                     M2C_FIELD(temp_s0_8, s32 *, 4) = 0;
+                  temp_s0_9 = var_s0 + 8;
                 }
-                temp_s0_9 = var_s0 + 8;
-                temp_s0_10 = temp_s0_9 + 8;
+                else
+                {
+                  temp_s0_9 = var_s0 + 8;
+                }
+                
                 M2C_FIELD(var_s0, s32 *, 0) = 0x01030040;
                 {
                     u32 display_index = (u32)D_8009CD84;
                     void *node = sp60;
                     __repair_phase_index = (u32)D_8009CC48;
-                    D_8009CC60 = temp_s0_10 + 8;
+                    D_8009CC60 = (temp_s0_9 + 8) + 8;
                     first_node = node + ((__repair_phase_index <<= 6) + 0x120);
                     M2C_FIELD(var_s0, void **, 4) = (void *) (node + ((display_index << 6) + 0xA0));
                 }
                 M2C_FIELD(var_s0, s32 *, 8) = 0x01010040;
                 M2C_FIELD(temp_s0_9, void **, 4) = first_node;
                 M2C_FIELD(temp_s0_9, s32 *, 8) = 0x01020040;
-                M2C_FIELD(temp_s0_10, M2C_UNK **, 4) = &D_80095E60;
-                func_80071430(&D_8009CDE0, 0, first_node, var_s0);
+                M2C_FIELD((temp_s0_9 + 8), M2C_UNK **, 4) = &D_80095E60;
+                func_80071430(&D_8009CDE0, 0, M2C_FIELD(temp_s0_9, void **, 4));
                 osWritebackDCache(&sp60, 0x1A8);
             } } while (0); } while (0);
             temp_v0_3 = M2C_FIELD(sp60, void **, 4);

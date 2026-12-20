@@ -82,20 +82,24 @@ char *__repair_addr;
     s32 var_v1_2;
 
     u32 old;
+    s32 kind;
+    s32 kind1;
     do { do { temp_a3 = func_80023DC0(arg0); } while (0); } while (0);
     /*__repair_loop_weight*/do { var_a1 = 0; } while (0);
-    var_v1 = (u32)D_8008D8EC;
+    kind = 5;
+    kind1 = 1;
     var_a0 = (u32)D_8008D9EC;
     table_text_base = D_8008CEB0;
+    var_v1 = (u32)D_8008D8EC;
     do {
         *(char **)(var_v1 + 0xC) = (char *)var_a0;
-        *(s32 *)(var_v1 + 0x0) = 5;
-        *(s32 *)(var_v1 + 0x4) = 1;
+        *(s32 *)(var_v1 + 0x0) = kind;
+        *(s32 *)(var_v1 + 0x4) = kind1;
         *(char **)(var_v1 + 0x8) = table_text_base;
-        do { do { old = var_v1; } while (0);
-        var_v1 = old + 0x10; } while (0);
-        do { var_a1 += 1; } while (0);
-        var_a0 += 0x20;
+        do { old = var_v1; } while (0);
+        var_v1 = old + 0x10;
+        var_a1 += 1;
+        /*__repair_update_run*/var_a0 += 0x20;
     } while (var_a1 < 7);
     if (temp_a3 == 1) {
         if ((((Rec_func_8003C628_arg0 *) arg0)->m54) == 0) {
@@ -131,7 +135,7 @@ block_6:
             (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m48) = D_8008CF28;
             (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m58) = D_8008CF28;
             D_8008D91C = 7;
-            D_8008D92C = 7;
+            (*(int *)((char *)D_8008D8EC + 0x40)) = 7;
             D_8008D93C = 7;
         }
     } else {

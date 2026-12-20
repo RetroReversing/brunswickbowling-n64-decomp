@@ -15,6 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80013B4C(s32 *, s32, void *, s32, s32 *); /* extern */
 s32 func_800162E0(s32 *, s32 **, s32); /* extern */
 s32 func_8001C210();       /* extern */
+extern s32 * data_80081CE8;
 extern s32 *D_80081CE8;
 extern s32 D_80082780;
 extern s32 D_800891B0;
@@ -28,7 +29,10 @@ extern s32 func_800136FC;
 extern s32 func_80013758;
 
 void func_80022D08(s32 *arg0) {
-s32 __repair_literal;
+    s32 __p_tail = arg0;
+  s32 D_80089D20_stage;
+s32 __repair_phase_D_80089D20_stage;
+
 
     s32 *__base_D_800891B0;
     s32 *sp20;
@@ -40,19 +44,21 @@ s32 __repair_literal;
     s32 var_s3;
     s32 var_s5;
 
+    { long long phantom_wide2 = D_80089D20_stage; }
+    { long long phantom_wide = (D_80089D20_stage = 4); }
     var_s5 = 0;
-    /*__repair_loop_weight*/ do { do { var_s3 = 0; } while (0); } while (0); 
+    /*__repair_loop_weight*/ { { var_s3 = 0; } } 
     sp20 = arg0;
     sp38 = arg0;
     sp30 = arg0;
     sp40 = D_8008BA98;
-    do { func_8001C210(&sp40); } while (0);
+    { do { do { func_8001C210(arg0, &sp40); } while (0); } while (0); }
     sp28 = sp30;
-    var_s2 = &D_80081CE8;
-    do { __base_D_800891B0 = &D_800891B0;
- (*(s32 *)((s8 *)__base_D_800891B0 + 0)) = (*(s32 (**)(void *, s32 *, s32, s32 *))((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 0xC))((*(s16 *)((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 8)) + __base_D_800891B0, __base_D_800891B0, 0, sp20); } while (0);
-    func_80013B4C(&D_80081CE8, D_80089D20, (s32 *) ((s8 *) __base_D_800891B0 + 8), -1, &func_80013758);
-    __repair_literal = 4;
+    var_s2 = &data_80081CE8;
+    { __base_D_800891B0 = &D_800891B0;
+ (*(s32 *)((s8 *)__base_D_800891B0 + 0)) = (*(s32 (**)(void *, s32 *, s32, s32 *))((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 0xC))((*(s16 *)((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 8)) + __base_D_800891B0, __base_D_800891B0, 0, sp20); }
+    __repair_phase_D_80089D20_stage = D_80089D20;
+    func_80013B4C(&D_80081CE8, __repair_phase_D_80089D20_stage, (s32 *) ((s8 *) __base_D_800891B0 + 8), -1, &func_80013758);
     func_80013B4C(&D_80081CE8 + 0x40, D_80089D2C, (s32 *) ((s8 *) __base_D_800891B0 + 0x28), -1, &func_800136FC);
     func_80013B4C(&D_80081CE8 + 0x80, D_80089D30, (s32 *) ((s8 *) __base_D_800891B0 + 0x48), -1, &func_800136C0);
     func_80013B4C(&D_80081CE8 + 0xC0, D_80089DC4, (s32 *) ((s8 *) __base_D_800891B0 + 0x78), -1, NULL);
@@ -60,21 +66,24 @@ s32 __repair_literal;
 (*(s16 *)((s8 *)arg0 + 0x16)) = 0x49;
 
 loop_1:
-    if (var_s5 < __repair_literal) {
+    { s8 *__loop_base = (s8 *)arg0 + 8;
+    if (var_s5 < D_80089D20_stage) {
         sp20 = var_s2;
         sp38 = var_s2;
         sp30 = var_s2;
-        sp40 = (s32 *) ((s8 *) arg0 + 8);
+        sp40 = (s32 *) (__loop_base);
         func_8001C210(var_s2, &sp40);
+        D_80089D20_stage = var_s3 + (*(s16 *)((s8 *)__p_tail + 0x16)) + 0x18;
+        (*(s16 *)((s8 *)var_s2 + 0x1A)) = D_80089D20_stage;
         sp28 = sp30;
-        var_s5 += 1;
+        var_s5 += 2;
+        var_s5--;
         (*(s16 *)((s8 *)var_s2 + 0x18)) = 0xA4;
+        { { { { var_s3 += 0xA; } } } }
         (*(s16 *)((s8 *)var_s2 + 0x3A)) = 0x138;
-        __repair_literal = var_s3 + (*(s16 *)((s8 *)arg0 + 0x16)) + 0x18;
-        do { do { do { do { var_s3 += 0xA; } while (0); } while (0); } while (0); } while (0);
-        (*(s16 *)((s8 *)var_s2 + 0x1A)) = __repair_literal;
-        do { var_s2 += 16; } while (0);
+        { var_s2 += 16; }
         goto loop_1;
     }
     func_800162E0(&D_80082780, &D_80081CE8, 0);
 }
+ }

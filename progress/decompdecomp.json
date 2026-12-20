@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797751112.3121438,
- "revision": 4974,
+ "saved_at": 1797808497.351768,
+ "revision": 5015,
  "title": "BRUNSWICKBOWLING",
  "platform": "n64",
  "game": {
@@ -5600,8 +5600,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "145900:2147629548": {
    "vram": 2147629548,
@@ -6083,7 +6082,7 @@
   },
   "377908:2147861556": {
    "vram": 2147861556,
-   "function": "func_8005C434",
+   "function": "stepChannelSequence",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -6623,14 +6622,13 @@
   },
   "257344:2147740992": {
    "vram": 2147740992,
-   "function": "func_8003ED40",
+   "function": "initSceneObjects",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "313768:2147797416": {
    "vram": 2147797416,
@@ -7620,8 +7618,7 @@
     "-G0",
     "-mips3",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "325428:2147809076": {
    "vram": 2147809076,
@@ -7880,8 +7877,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "139240:2147622888": {
    "vram": 2147622888,
@@ -7923,15 +7919,16 @@
   "207636:2147691284": {
    "vram": 2147691284,
    "function": "func_80032B14",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
     "-O2",
-    "-fno-schedule-insns",
-    "-fno-schedule-insns2"
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "148732:2147632380": {
@@ -8158,15 +8155,16 @@
   "351408:2147835056": {
    "vram": 2147835056,
    "function": "func_80055CB0",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
     "-O2",
-    "-fno-schedule-insns",
-    "-fno-schedule-insns2"
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "342224:2147825872": {
@@ -8289,25 +8287,31 @@
   "206660:2147690308": {
    "vram": 2147690308,
    "function": "func_80032744",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "106796:2147590444": {
    "vram": 2147590444,
    "function": "func_8001A12C",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "256700:2147740348": {
@@ -9584,8 +9588,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "316032:2147799680": {
    "vram": 2147799680,
@@ -10136,13 +10139,16 @@
   "238016:2147721664": {
    "vram": 2147721664,
    "function": "func_8003A1C0",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "70752:2147554400": {
@@ -10163,15 +10169,16 @@
   "142600:2147626248": {
    "vram": 2147626248,
    "function": "func_80022D08",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
     "-O2",
-    "-fno-schedule-insns",
-    "-fno-schedule-insns2"
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "290092:2147773740": {
@@ -10319,13 +10326,16 @@
   "340792:2147824440": {
    "vram": 2147824440,
    "function": "func_80053338",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "128412:2147612060": {
@@ -10382,8 +10392,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "191968:2147675616": {
    "vram": 2147675616,
@@ -10515,8 +10524,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "173432:2147657080": {
    "vram": 2147657080,
@@ -10782,13 +10790,16 @@
   "302868:2147786516": {
    "vram": 2147786516,
    "function": "func_80049F14",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "356544:2147840192": {
@@ -10939,8 +10950,7 @@
     "-G0",
     "-mips3",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "205368:2147689016": {
    "vram": 2147689016,
@@ -12782,8 +12792,7 @@
     "-mfp32",
     "-O1",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "462336:2147945984": {
    "vram": 2147945984,
@@ -12797,22 +12806,6 @@
     "-O2"
    ]
   },
-  "184196:2147667844": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8002CF84",
-   "vram": 2147667844
-  },
   "361772:2147845420": {
    "function": "convertNumberToDigits",
    "vram": 2147845420,
@@ -12823,24 +12816,7 @@
     "-mgp32",
     "-mfp32",
     "-O1"
-   ],
-   "timeout": 20
-  },
-  "432060:2147915708": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_800697BC",
-   "vram": 2147915708
+   ]
   },
   "273588:2147757236": {
    "vram": 2147757236,
@@ -12855,8 +12831,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -12911,6 +12886,7 @@
   "local_source_184683593875": "common_local_source_184683593875.h",
   "local_source_184683593876": "common_local_source_184683593876.h",
   "local_source_184683593878": "common_local_source_184683593878.h",
+  "local_source_184683593886": "common_local_source_184683593886.h",
   "local_source_184683593895": "common_local_source_184683593895.h",
   "local_source_184683593896": "common_local_source_184683593896.h",
   "local_source_184683593909": "common_local_source_184683593909.h",
@@ -12977,6 +12953,7 @@
   "local_source_184683594163": "common_local_source_184683594163.h",
   "local_source_184683594170": "common_local_source_184683594170.h",
   "local_source_184683594176": "common_local_source_184683594176.h",
+  "local_source_184683594189": "common_local_source_184683594189.h",
   "local_source_184683594190": "common_local_source_184683594190.h",
   "local_source_184683594191": "common_local_source_184683594191.h",
   "local_source_184683594192": "common_local_source_184683594192.h",
@@ -13042,6 +13019,7 @@
   "local_source_184683594407": "common_local_source_184683594407.h",
   "local_source_184683594408": "common_local_source_184683594408.h",
   "local_source_184683594413": "common_local_source_184683594413.h",
+  "local_source_184683594419": "common_local_source_184683594419.h",
   "local_source_184683594423": "common_local_source_184683594423.h",
   "local_source_184683594431": "common_local_source_184683594431.h",
   "local_source_184683594435": "common_local_source_184683594435.h",
@@ -13085,6 +13063,7 @@
   "local_source_184683594575": "common_local_source_184683594575.h",
   "local_source_184683594577": "common_local_source_184683594577.h",
   "local_source_184683594581": "common_local_source_184683594581.h",
+  "local_source_184683594582": "common_local_source_184683594582.h",
   "local_source_184683594583": "common_local_source_184683594583.h",
   "local_source_184683594589": "common_local_source_184683594589.h",
   "local_source_184683594591": "common_local_source_184683594591.h",
@@ -13100,6 +13079,7 @@
   "local_source_184683594618": "common_local_source_184683594618.h",
   "local_source_184683594620": "common_local_source_184683594620.h",
   "local_source_184683594623": "common_local_source_184683594623.h",
+  "local_source_184683594637": "common_local_source_184683594637.h",
   "local_source_184683594639": "common_local_source_184683594639.h",
   "local_source_184683594641": "common_local_source_184683594641.h",
   "local_source_184683594642": "common_local_source_184683594642.h",
@@ -13129,6 +13109,7 @@
   "local_source_184683594700": "common_local_source_184683594700.h",
   "local_source_184683594701": "common_local_source_184683594701.h",
   "local_source_184683594702": "common_local_source_184683594702.h",
+  "local_source_184683594706": "common_local_source_184683594706.h",
   "local_source_184683594707": "common_local_source_184683594707.h",
   "local_source_184683594708": "common_local_source_184683594708.h",
   "local_source_184683594709": "common_local_source_184683594709.h",
@@ -13243,19 +13224,7 @@
   "local_source_184683595314": "common_local_source_184683595314.h",
   "local_source_184683595316": "common_local_source_184683595316.h",
   "local_source_184683595317": "common_local_source_184683595317.h",
-  "local_source_184683595318": "common_local_source_184683595318.h",
-  "local_source_184683593886": "common_local_source_184683593886.h",
-  "code_80044808_0558C4": "common_code_80044808_0558C4.h",
-  "code_8000EBB0_02CF84": "common_code_8000EBB0_02CF84.h",
-  "local_source_184683594189": "common_local_source_184683594189.h",
-  "code_8000EBB0_022250": "common_code_8000EBB0_022250.h",
-  "local_source_184683594582": "common_local_source_184683594582.h",
-  "code_8000EBB0_01A444": "common_code_8000EBB0_01A444.h",
-  "code_80044808_05852C": "common_code_80044808_05852C.h",
-  "code_80044808_0696EC": "common_code_80044808_0696EC.h",
-  "local_source_184683594637": "common_local_source_184683594637.h",
-  "local_source_184683594706": "common_local_source_184683594706.h",
-  "local_source_184683594419": "common_local_source_184683594419.h"
+  "local_source_184683595318": "common_local_source_184683595318.h"
  },
  "functions": {
   "func_80003390": {
@@ -13265,13 +13234,13 @@
   },
   "func_8000359C": {
    "vram": 2147497372,
-   "best_score": 38167,
+   "best_score": 37281,
    "best_by": ""
   },
   "func_8000436C": {
    "vram": 2147500908,
-   "best_score": 27800,
-   "best_by": ""
+   "best_score": 27635,
+   "best_by": "permuter"
   },
   "func_80007408": {
    "vram": 2147513352,
@@ -13280,8 +13249,8 @@
   },
   "func_800077A4": {
    "vram": 2147514276,
-   "best_score": 12498,
-   "best_by": ""
+   "best_score": 12467,
+   "best_by": "permuter"
   },
   "func_80007D34": {
    "vram": 2147515700,
@@ -13295,8 +13264,8 @@
   },
   "func_8000DD04": {
    "vram": 2147540228,
-   "best_score": 36269,
-   "best_by": ""
+   "best_score": 34034,
+   "best_by": "permuter"
   },
   "func_8000EBB0": {
    "vram": 2147543984,
@@ -13306,8 +13275,8 @@
   },
   "func_8000EC00": {
    "vram": 2147544064,
-   "best_score": 4660,
-   "best_by": ""
+   "best_score": 4500,
+   "best_by": "permuter"
   },
   "func_8000EF88": {
    "vram": 2147544968,
@@ -13781,7 +13750,7 @@
   },
   "func_800139FC": {
    "vram": 2147564028,
-   "best_score": 915,
+   "best_score": 55,
    "best_by": ""
   },
   "func_80013B4C": {
@@ -13804,12 +13773,12 @@
   },
   "func_80013CD8": {
    "vram": 2147564760,
-   "best_score": 920,
+   "best_score": 430,
    "best_by": ""
   },
   "func_80013E40": {
    "vram": 2147565120,
-   "best_score": 19527,
+   "best_score": 19372,
    "best_by": ""
   },
   "func_8001442C": {
@@ -14058,13 +14027,13 @@
   },
   "func_80016610": {
    "vram": 2147575312,
-   "best_score": 3347,
-   "best_by": ""
+   "best_score": 3247,
+   "best_by": "permuter"
   },
   "func_80016868": {
    "vram": 2147575912,
-   "best_score": 2216,
-   "best_by": ""
+   "best_score": 1837,
+   "best_by": "permuter"
   },
   "func_80016C40": {
    "vram": 2147576896,
@@ -14074,8 +14043,8 @@
   },
   "func_80016C70": {
    "vram": 2147576944,
-   "best_score": 775,
-   "best_by": ""
+   "best_score": 675,
+   "best_by": "permuter"
   },
   "func_80016CF0": {
    "vram": 2147577072,
@@ -14139,28 +14108,29 @@
   },
   "func_80016F8C": {
    "vram": 2147577740,
-   "best_score": 13284,
-   "best_by": ""
+   "best_score": 7580,
+   "best_by": "permuter"
   },
   "func_800177C0": {
    "vram": 2147579840,
-   "best_score": 2558,
+   "best_score": 1097,
    "best_by": ""
   },
   "func_80017B98": {
    "vram": 2147580824,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_017B98/func_80017B98.c"
   },
   "func_80017D3C": {
    "vram": 2147581244,
-   "best_score": 1030,
+   "best_score": 160,
    "best_by": ""
   },
   "func_80017E7C": {
    "vram": 2147581564,
-   "best_score": 2057,
-   "best_by": ""
+   "best_score": 1407,
+   "best_by": "permuter"
   },
   "func_80018370": {
    "vram": 2147582832,
@@ -14290,8 +14260,8 @@
   },
   "func_8001A12C": {
    "vram": 2147590444,
-   "best_score": 3110,
-   "best_by": ""
+   "best_score": 1580,
+   "best_by": "permuter"
   },
   "func_8001A318": {
    "vram": 2147590936,
@@ -14318,8 +14288,9 @@
   },
   "func_8001A948": {
    "vram": 2147592520,
-   "matched_by": "permuter-184683593916",
-   "readable": false
+   "matched_by": "",
+   "readable": false,
+   "build": "src/code_8000EBB0_01A444/func_8001A948.c"
   },
   "func_8001AA2C": {
    "vram": 2147592748,
@@ -14336,7 +14307,8 @@
   "func_8001AAB0": {
    "vram": 2147592880,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_01AAB0/func_8001AAB0.c"
   },
   "func_8001AC48": {
    "vram": 2147593288,
@@ -14375,8 +14347,8 @@
   },
   "func_8001AFD8": {
    "vram": 2147594200,
-   "best_score": 1796,
-   "best_by": ""
+   "best_score": 1766,
+   "best_by": "permuter"
   },
   "func_8001B3D8": {
    "vram": 2147595224,
@@ -14433,7 +14405,7 @@
   },
   "func_8001B978": {
    "vram": 2147596664,
-   "best_score": 1070,
+   "best_score": 970,
    "best_by": ""
   },
   "func_8001BDE4": {
@@ -14551,7 +14523,7 @@
   },
   "func_8001C39C": {
    "vram": 2147599260,
-   "best_score": 3014,
+   "best_score": 1420,
    "best_by": ""
   },
   "func_8001C690": {
@@ -14562,8 +14534,8 @@
   },
   "func_8001C6C0": {
    "vram": 2147600064,
-   "best_score": 3055,
-   "best_by": ""
+   "best_score": 305,
+   "best_by": "claude-haiku-69"
   },
   "func_8001C8C0": {
    "vram": 2147600576,
@@ -14623,6 +14595,11 @@
    "matched_by": "autopilot",
    "readable": false,
    "build": "src/code_8000EBB0_01C0BC/func_8001D0AC.c"
+  },
+  "func_8001D0DC": {
+   "vram": 2147602652,
+   "best_score": 300,
+   "best_by": "autopilot"
   },
   "func_8001D0E0": {
    "vram": 2147602656,
@@ -14719,6 +14696,11 @@
    "readable": false,
    "build": "src/code_8000EBB0_01C0BC/func_8001D7B8.c"
   },
+  "func_8001D7E8": {
+   "vram": 2147604456,
+   "best_score": 1200,
+   "best_by": "claude-haiku-69"
+  },
   "func_8001D818": {
    "vram": 2147604504,
    "matched_by": "",
@@ -14780,8 +14762,7 @@
   "func_8001DD9C": {
    "vram": 2147605916,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_8000EBB0_01DAD8/func_8001DD9C.c"
+   "readable": false
   },
   "func_8001DDFC": {
    "vram": 2147606012,
@@ -14882,7 +14863,8 @@
   "func_8001EE44": {
    "vram": 2147610180,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_01EE44/func_8001EE44.c"
   },
   "func_8001F098": {
    "vram": 2147610776,
@@ -14955,8 +14937,8 @@
   },
   "func_8001FBDC": {
    "vram": 2147613660,
-   "best_score": 650,
-   "best_by": ""
+   "best_score": 620,
+   "best_by": "permuter"
   },
   "func_8001FC78": {
    "vram": 2147613816,
@@ -15141,7 +15123,7 @@
   },
   "func_80020BA8": {
    "vram": 2147617704,
-   "best_score": 6019,
+   "best_score": 5700,
    "best_by": "autopilot"
   },
   "func_80020D48": {
@@ -15190,8 +15172,8 @@
   },
   "func_800215AC": {
    "vram": 2147620268,
-   "best_score": 945,
-   "best_by": ""
+   "best_score": 350,
+   "best_by": "permuter"
   },
   "func_800218BC": {
    "vram": 2147621052,
@@ -15312,7 +15294,7 @@
   },
   "func_80021FE8": {
    "vram": 2147622888,
-   "best_score": 1635,
+   "best_score": 410,
    "best_by": ""
   },
   "func_800221EC": {
@@ -15341,8 +15323,9 @@
   },
   "func_80022250": {
    "vram": 2147623504,
-   "matched_by": "permuter-184683594094",
-   "readable": false
+   "matched_by": "",
+   "readable": false,
+   "build": "src/code_8000EBB0_022250/func_80022250.c"
   },
   "func_80022328": {
    "vram": 2147623720,
@@ -15541,7 +15524,7 @@
   },
   "func_80022D08": {
    "vram": 2147626248,
-   "best_score": 6444,
+   "best_score": 3486,
    "best_by": ""
   },
   "func_80022EF0": {
@@ -15552,7 +15535,7 @@
   },
   "func_80022F78": {
    "vram": 2147626872,
-   "best_score": 2103,
+   "best_score": 2088,
    "best_by": ""
   },
   "func_800230A8": {
@@ -15639,7 +15622,7 @@
   },
   "func_80023634": {
    "vram": 2147628596,
-   "best_score": 1084,
+   "best_score": 60,
    "best_by": ""
   },
   "func_80023780": {
@@ -15817,8 +15800,8 @@
   },
   "func_800244FC": {
    "vram": 2147632380,
-   "best_score": 2112,
-   "best_by": ""
+   "best_score": 1912,
+   "best_by": "permuter"
   },
   "func_80024818": {
    "vram": 2147633176,
@@ -15886,8 +15869,9 @@
   },
   "func_80024FDC": {
    "vram": 2147635164,
-   "matched_by": "permuter-184683594189",
-   "readable": false
+   "matched_by": "",
+   "readable": false,
+   "build": "src/code_8000EBB0_024FDC/func_80024FDC.c"
   },
   "func_80025084": {
    "vram": 2147635332,
@@ -15925,7 +15909,7 @@
   },
   "func_800256F0": {
    "vram": 2147636976,
-   "best_score": 3223,
+   "best_score": 2850,
    "best_by": ""
   },
   "func_800260E8": {
@@ -15935,7 +15919,7 @@
   },
   "func_800263F0": {
    "vram": 2147640304,
-   "best_score": 10945,
+   "best_score": 5935,
    "best_by": ""
   },
   "func_80026C78": {
@@ -15962,7 +15946,7 @@
   },
   "func_8002744C": {
    "vram": 2147644492,
-   "best_score": 2649,
+   "best_score": 2050,
    "best_by": ""
   },
   "func_80027C44": {
@@ -15977,7 +15961,7 @@
   },
   "func_80028BB8": {
    "vram": 2147650488,
-   "best_score": 12260,
+   "best_score": 12013,
    "best_by": ""
   },
   "func_8002949C": {
@@ -16057,8 +16041,8 @@
   },
   "func_80029FE4": {
    "vram": 2147655652,
-   "best_score": 6459,
-   "best_by": ""
+   "best_score": 6424,
+   "best_by": "permuter"
   },
   "func_8002A28C": {
    "vram": 2147656332,
@@ -16175,7 +16159,8 @@
   "func_8002B078": {
    "vram": 2147659896,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_02B078/func_8002B078.c"
   },
   "func_8002B2A0": {
    "vram": 2147660448,
@@ -16232,7 +16217,7 @@
   },
   "func_8002BA18": {
    "vram": 2147662360,
-   "best_score": 1030,
+   "best_score": 310,
    "best_by": ""
   },
   "func_8002BB70": {
@@ -16296,7 +16281,8 @@
   "func_8002C0DC": {
    "vram": 2147664092,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_02C0DC/func_8002C0DC.c"
   },
   "func_8002C478": {
    "vram": 2147665016,
@@ -16317,7 +16303,7 @@
   },
   "func_8002C64C": {
    "vram": 2147665484,
-   "best_score": 1685,
+   "best_score": 1640,
    "best_by": ""
   },
   "func_8002C8A4": {
@@ -16407,7 +16393,8 @@
   "func_8002CF84": {
    "vram": 2147667844,
    "matched_by": "claude-haiku-69",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_02CF84/func_8002CF84.c"
   },
   "func_8002D1A8": {
    "vram": 2147668392,
@@ -16967,8 +16954,8 @@
   },
   "func_8002F7B0": {
    "vram": 2147678128,
-   "best_score": 650,
-   "best_by": ""
+   "best_score": 105,
+   "best_by": "permuter"
   },
   "func_8002FA24": {
    "vram": 2147678756,
@@ -17065,8 +17052,8 @@
   },
   "func_8003051C": {
    "vram": 2147681564,
-   "best_score": 1350,
-   "best_by": ""
+   "best_score": 1100,
+   "best_by": "permuter"
   },
   "func_80030688": {
    "vram": 2147681928,
@@ -17087,7 +17074,8 @@
   "func_80030B14": {
    "vram": 2147683092,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_030B14/func_80030B14.c"
   },
   "func_80030C18": {
    "vram": 2147683352,
@@ -17103,8 +17091,8 @@
   },
   "func_80030EF8": {
    "vram": 2147684088,
-   "best_score": 12501,
-   "best_by": ""
+   "best_score": 12241,
+   "best_by": "permuter"
   },
   "func_80031350": {
    "vram": 2147685200,
@@ -17155,13 +17143,13 @@
   },
   "func_800318E4": {
    "vram": 2147686628,
-   "best_score": 2055,
-   "best_by": ""
+   "best_score": 1525,
+   "best_by": "permuter"
   },
   "func_80031B08": {
    "vram": 2147687176,
-   "best_score": 730,
-   "best_by": ""
+   "best_score": 725,
+   "best_by": "permuter"
   },
   "func_80031F58": {
    "vram": 2147688280,
@@ -17212,11 +17200,12 @@
   "func_80032558": {
    "vram": 2147689816,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_032558/func_80032558.c"
   },
   "func_80032744": {
    "vram": 2147690308,
-   "best_score": 1929,
+   "best_score": 990,
    "best_by": ""
   },
   "func_80032870": {
@@ -17238,13 +17227,14 @@
   },
   "func_80032B14": {
    "vram": 2147691284,
-   "best_score": 3630,
-   "best_by": ""
+   "best_score": 1530,
+   "best_by": "permuter"
   },
   "func_80032CE8": {
    "vram": 2147691752,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8000EBB0_032CE8/func_80032CE8.c"
   },
   "func_80032DA0": {
    "vram": 2147691936,
@@ -17258,7 +17248,7 @@
   },
   "func_800330A4": {
    "vram": 2147692708,
-   "best_score": 6593,
+   "best_score": 465,
    "best_by": ""
   },
   "func_800333B8": {
@@ -17268,7 +17258,7 @@
   },
   "func_800338F4": {
    "vram": 2147694836,
-   "best_score": 1970,
+   "best_score": 80,
    "best_by": ""
   },
   "func_80033CBC": {
@@ -17331,7 +17321,7 @@
   },
   "func_800343AC": {
    "vram": 2147697580,
-   "best_score": 4976,
+   "best_score": 4932,
    "best_by": ""
   },
   "func_800346A0": {
@@ -17346,18 +17336,18 @@
   },
   "func_80034918": {
    "vram": 2147698968,
-   "best_score": 2355,
+   "best_score": 691,
    "best_by": ""
   },
   "func_800353F8": {
    "vram": 2147701752,
-   "best_score": 11502,
-   "best_by": ""
+   "best_score": 10389,
+   "best_by": "permuter"
   },
   "func_80035F18": {
    "vram": 2147704600,
-   "best_score": 13428,
-   "best_by": ""
+   "best_score": 13418,
+   "best_by": "permuter"
   },
   "func_80036830": {
    "vram": 2147706928,
@@ -17379,8 +17369,8 @@
   },
   "func_80036980": {
    "vram": 2147707264,
-   "best_score": 8145,
-   "best_by": "autopilot"
+   "best_score": 270,
+   "best_by": ""
   },
   "func_80036A8C": {
    "vram": 2147707532,
@@ -17824,7 +17814,7 @@
   },
   "func_80038924": {
    "vram": 2147715364,
-   "best_score": 770,
+   "best_score": 105,
    "best_by": ""
   },
   "func_80038A9C": {
@@ -17945,7 +17935,7 @@
   },
   "func_80039738": {
    "vram": 2147718968,
-   "best_score": 335,
+   "best_score": 5,
    "best_by": ""
   },
   "func_80039BC4": {
@@ -17956,7 +17946,7 @@
   },
   "func_80039C20": {
    "vram": 2147720224,
-   "best_score": 1495,
+   "best_score": 1210,
    "best_by": ""
   },
   "func_8003A0D8": {
@@ -17973,12 +17963,12 @@
   },
   "func_8003A1C0": {
    "vram": 2147721664,
-   "best_score": 58913,
-   "best_by": "autopilot"
+   "best_score": 43174,
+   "best_by": "permuter"
   },
   "func_8003AEBC": {
    "vram": 2147724988,
-   "best_score": 340,
+   "best_score": 110,
    "best_by": ""
   },
   "func_8003B130": {
@@ -18041,8 +18031,8 @@
   },
   "func_8003C628": {
    "vram": 2147730984,
-   "best_score": 5685,
-   "best_by": ""
+   "best_score": 4745,
+   "best_by": "permuter"
   },
   "func_8003C96C": {
    "vram": 2147731820,
@@ -18058,8 +18048,8 @@
   },
   "func_8003DCE4": {
    "vram": 2147736804,
-   "best_score": 35437,
-   "best_by": ""
+   "best_score": 35432,
+   "best_by": "permuter"
   },
   "func_8003E500": {
    "vram": 2147738880,
@@ -18126,11 +18116,6 @@
    "readable": false,
    "build": "src/code_8003C00C/func_8003ECB8.c"
   },
-  "func_8003ED40": {
-   "vram": 2147740992,
-   "matched_by": "autopilot",
-   "readable": false
-  },
   "func_8003F198": {
    "vram": 2147742104,
    "matched_by": "manual-b0e066cc5a244ff2",
@@ -18186,7 +18171,7 @@
   },
   "func_8003F8BC": {
    "vram": 2147743932,
-   "best_score": 3800,
+   "best_score": 3630,
    "best_by": ""
   },
   "func_8003FCC8": {
@@ -18382,7 +18367,7 @@
   },
   "func_80041858": {
    "vram": 2147752024,
-   "best_score": 39495,
+   "best_score": 38725,
    "best_by": ""
   },
   "func_800420C8": {
@@ -18440,13 +18425,14 @@
   },
   "func_80042B04": {
    "vram": 2147756804,
-   "best_score": 11350,
-   "best_by": "autopilot"
+   "best_score": 8675,
+   "best_by": ""
   },
   "func_80042CB4": {
    "vram": 2147757236,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": false,
+   "build": "src/code_8003C00C/func_80042CB4.c"
   },
   "func_80042D28": {
    "vram": 2147757352,
@@ -18461,7 +18447,7 @@
   },
   "func_80042E00": {
    "vram": 2147757568,
-   "best_score": 3267,
+   "best_score": 1692,
    "best_by": ""
   },
   "func_80042EE8": {
@@ -18530,8 +18516,8 @@
   },
   "func_80043A2C": {
    "vram": 2147760684,
-   "best_score": 16201,
-   "best_by": ""
+   "best_score": 16121,
+   "best_by": "permuter"
   },
   "func_80044808": {
    "vram": 2147764232,
@@ -18540,7 +18526,7 @@
   },
   "func_80044990": {
    "vram": 2147764624,
-   "best_score": 9540,
+   "best_score": 9285,
    "best_by": ""
   },
   "func_80044FB0": {
@@ -18558,7 +18544,8 @@
   "func_80045050": {
    "vram": 2147766352,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_80044808_045050/func_80045050.c"
   },
   "func_80045188": {
    "vram": 2147766664,
@@ -18579,8 +18566,8 @@
   },
   "func_800452EC": {
    "vram": 2147767020,
-   "best_score": 20730,
-   "best_by": ""
+   "best_score": 16930,
+   "best_by": "permuter"
   },
   "func_800457AC": {
    "vram": 2147768236,
@@ -18630,7 +18617,7 @@
   },
   "func_80045E84": {
    "vram": 2147769988,
-   "best_score": 355,
+   "best_score": 285,
    "best_by": ""
   },
   "func_8004600C": {
@@ -18752,7 +18739,7 @@
   },
   "func_800468F4": {
    "vram": 2147772660,
-   "best_score": 8353,
+   "best_score": 10125,
    "best_by": ""
   },
   "func_80046D2C": {
@@ -18774,8 +18761,8 @@
   },
   "func_80047128": {
    "vram": 2147774760,
-   "best_score": 290,
-   "best_by": "claude-haiku-69"
+   "best_score": 210,
+   "best_by": ""
   },
   "func_80047298": {
    "vram": 2147775128,
@@ -18839,7 +18826,8 @@
   "func_800475E8": {
    "vram": 2147775976,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": false,
+   "build": "src/code_80044808_0475E8/func_800475E8.c"
   },
   "func_80047898": {
    "vram": 2147776664,
@@ -18904,6 +18892,11 @@
    "matched_by": "autopilot",
    "readable": false,
    "build": "src/code_80044808_047D74/func_800481C4.c"
+  },
+  "func_800481CC": {
+   "vram": 2147779020,
+   "best_score": 300,
+   "best_by": "autopilot"
   },
   "func_800481D0": {
    "vram": 2147779024,
@@ -18971,8 +18964,8 @@
   },
   "func_80048724": {
    "vram": 2147780388,
-   "best_score": 6545,
-   "best_by": ""
+   "best_score": 6355,
+   "best_by": "permuter"
   },
   "func_80048A98": {
    "vram": 2147781272,
@@ -18987,8 +18980,8 @@
   },
   "func_80049A0C": {
    "vram": 2147785228,
-   "best_score": 565,
-   "best_by": ""
+   "best_score": 365,
+   "best_by": "permuter"
   },
   "func_80049BE8": {
    "vram": 2147785704,
@@ -18998,12 +18991,12 @@
   },
   "func_80049C50": {
    "vram": 2147785808,
-   "best_score": 818,
+   "best_score": 793,
    "best_by": ""
   },
   "func_80049F14": {
    "vram": 2147786516,
-   "best_score": 90538,
+   "best_score": 87352,
    "best_by": ""
   },
   "func_8004B368": {
@@ -19014,7 +19007,7 @@
   },
   "func_8004B5DC": {
    "vram": 2147792348,
-   "best_score": 75256,
+   "best_score": 74573,
    "best_by": ""
   },
   "func_8004C690": {
@@ -19227,7 +19220,7 @@
   },
   "func_8004DBC4": {
    "vram": 2147802052,
-   "best_score": 4080,
+   "best_score": 2475,
    "best_by": ""
   },
   "func_8004DE50": {
@@ -19264,12 +19257,12 @@
   },
   "func_8004E304": {
    "vram": 2147803908,
-   "best_score": 1045,
+   "best_score": 670,
    "best_by": ""
   },
   "func_8004E440": {
    "vram": 2147804224,
-   "best_score": 7005,
+   "best_score": 6475,
    "best_by": ""
   },
   "func_8004E814": {
@@ -19298,7 +19291,7 @@
   },
   "func_8004E954": {
    "vram": 2147805524,
-   "best_score": 752,
+   "best_score": 2,
    "best_by": "autopilot"
   },
   "func_8004E9C4": {
@@ -19333,8 +19326,8 @@
   },
   "func_8004EC84": {
    "vram": 2147806340,
-   "best_score": 4010,
-   "best_by": ""
+   "best_score": 3815,
+   "best_by": "permuter"
   },
   "func_8004F05C": {
    "vram": 2147807324,
@@ -19399,11 +19392,12 @@
   "func_8004F2A0": {
    "vram": 2147807904,
    "matched_by": "",
-   "readable": false
+   "readable": false,
+   "build": "src/code_80044808_04F2A0/func_8004F2A0.c"
   },
   "func_8004F380": {
    "vram": 2147808128,
-   "best_score": 865,
+   "best_score": 100,
    "best_by": ""
   },
   "func_8004F498": {
@@ -19564,8 +19558,8 @@
   },
   "func_80050774": {
    "vram": 2147813236,
-   "best_score": 2161,
-   "best_by": ""
+   "best_score": 2156,
+   "best_by": "permuter"
   },
   "func_8005087C": {
    "vram": 2147813500,
@@ -19690,8 +19684,8 @@
   },
   "func_800514B0": {
    "vram": 2147816624,
-   "best_score": 13535,
-   "best_by": ""
+   "best_score": 13350,
+   "best_by": "permuter"
   },
   "func_80051938": {
    "vram": 2147817784,
@@ -19710,8 +19704,8 @@
   },
   "func_80051D94": {
    "vram": 2147818900,
-   "best_score": 42028,
-   "best_by": ""
+   "best_score": 41858,
+   "best_by": "permuter"
   },
   "func_800526C0": {
    "vram": 2147821248,
@@ -19750,8 +19744,8 @@
   },
   "func_800528C0": {
    "vram": 2147821760,
-   "best_score": 5030,
-   "best_by": ""
+   "best_score": 5021,
+   "best_by": "permuter"
   },
   "func_80052A5C": {
    "vram": 2147822172,
@@ -19801,18 +19795,18 @@
   },
   "func_80053338": {
    "vram": 2147824440,
-   "best_score": 25266,
-   "best_by": ""
+   "best_score": 19180,
+   "best_by": "permuter"
   },
   "func_800538D0": {
    "vram": 2147825872,
-   "best_score": 930,
+   "best_score": 330,
    "best_by": ""
   },
   "func_80053B4C": {
    "vram": 2147826508,
-   "best_score": 3220,
-   "best_by": ""
+   "best_score": 3160,
+   "best_by": "permuter"
   },
   "func_80053D48": {
    "vram": 2147827016,
@@ -19845,8 +19839,8 @@
   },
   "func_800546B8": {
    "vram": 2147829432,
-   "best_score": 675,
-   "best_by": ""
+   "best_score": 560,
+   "best_by": "permuter"
   },
   "func_800548DC": {
    "vram": 2147829980,
@@ -19988,8 +19982,9 @@
   },
   "func_800558C4": {
    "vram": 2147834052,
-   "matched_by": "permuter-184683594918",
-   "readable": false
+   "matched_by": "",
+   "readable": false,
+   "build": "src/code_80044808_0558C4/func_800558C4.c"
   },
   "nameLengthWithNul": {
    "vram": 2147834612,
@@ -19999,8 +19994,8 @@
   },
   "initDriveThread": {
    "vram": 2147834644,
-   "best_score": 480,
-   "best_by": ""
+   "best_score": 300,
+   "best_by": "autopilot"
   },
   "func_80055BFC": {
    "vram": 2147834876,
@@ -20010,8 +20005,8 @@
   },
   "func_80055CB0": {
    "vram": 2147835056,
-   "best_score": 3967,
-   "best_by": ""
+   "best_score": 2100,
+   "best_by": "autopilot"
   },
   "requestDriveService": {
    "vram": 2147835576,
@@ -20132,8 +20127,9 @@
   },
   "func_80057FA0": {
    "vram": 2147844000,
-   "matched_by": "permuter-184683594954",
-   "readable": false
+   "matched_by": "",
+   "readable": false,
+   "build": "src/code_80044808_057FA0/func_80057FA0.c"
   },
   "func_800580A0": {
    "vram": 2147844256,
@@ -20180,7 +20176,8 @@
   "convertNumberToDigits": {
    "vram": 2147845420,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": false,
+   "build": "src/code_80044808_05852C/convertNumberToDigits.c"
   },
   "formatNumberToBuffer": {
    "vram": 2147846212,
@@ -20196,8 +20193,8 @@
   },
   "func_80058AF0": {
    "vram": 2147846896,
-   "best_score": 65438,
-   "best_by": "autopilot"
+   "best_score": 63673,
+   "best_by": "permuter"
   },
   "sprintfToBuffer": {
    "vram": 2147850124,
@@ -20283,7 +20280,7 @@
   },
   "func_8005A420": {
    "vram": 2147853344,
-   "best_score": 1315,
+   "best_score": 1310,
    "best_by": "autopilot"
   },
   "func_8005A4B8": {
@@ -20394,8 +20391,7 @@
   "func_8005B0BC": {
    "vram": 2147856572,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05B0BC/func_8005B0BC.c"
+   "readable": false
   },
   "func_8005B354": {
    "vram": 2147857236,
@@ -20412,8 +20408,7 @@
   "func_8005B3B0": {
    "vram": 2147857328,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_80044808_05B354/func_8005B3B0.c"
+   "readable": false
   },
   "func_8005B600": {
    "vram": 2147857920,
@@ -20622,50 +20617,23 @@
   "func_8005C13C": {
    "vram": 2147860796,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_80044808_05C0A4/func_8005C13C.c"
-  },
-  "func_8005C434": {
-   "vram": 2147861556,
-   "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05C434/func_8005C434.c"
-  },
-  "func_8005C9A0": {
-   "vram": 2147862944,
-   "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05C9A0/func_8005C9A0.c"
+   "readable": false
   },
   "func_8005CA2C": {
    "vram": 2147863084,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05CA2C/func_8005CA2C.c"
+   "readable": false
   },
   "func_8005CB90": {
    "vram": 2147863440,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05CB90/func_8005CB90.c"
-  },
-  "func_8005CCA4": {
-   "vram": 2147863716,
-   "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05CCA4/func_8005CCA4.c"
+   "readable": false
   },
   "func_8005CD14": {
    "vram": 2147863828,
    "matched_by": "autopilot",
    "readable": false,
    "build": "src/code_80044808_05CD14/func_8005CD14.c"
-  },
-  "func_8005CEF0": {
-   "vram": 2147864304,
-   "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05CEF0/func_8005CEF0.c"
   },
   "func_8005CF0C": {
    "vram": 2147864332,
@@ -21131,8 +21099,7 @@
   "func_8005F740": {
    "vram": 2147874624,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05F740/func_8005F740.c"
+   "readable": false
   },
   "func_8005F878": {
    "vram": 2147874936,
@@ -22022,6 +21989,12 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "func_800697BC": {
+   "vram": 2147915708,
+   "matched_by": "autopilot",
+   "readable": false,
+   "build": "src/code_80044808_0696EC/func_800697BC.c"
+  },
   "__rmonSetComm": {
    "vram": 2147915716,
    "matched_by": "autopilot",
@@ -22572,8 +22545,7 @@
   "osPfsChecker": {
    "vram": 2147939600,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_06F510/osPfsChecker.c"
+   "readable": true
   },
   "corrupted_init": {
    "vram": 2147940720,
@@ -22660,7 +22632,7 @@
   },
   "func_80070E00": {
    "vram": 2147945984,
-   "best_score": 10773,
+   "best_score": 6290,
    "best_by": ""
   },
   "func_8007113C": {
@@ -22709,8 +22681,28 @@
    "readable": false,
    "build": "src/code_80044808_0719DC/func_80071AA4.c"
   },
-  "func_800697BC": {
-   "vram": 2147915708,
+  "startChannelSweep": {
+   "vram": 2147864304,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "stepChannelSequence": {
+   "vram": 2147861556,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "restartChannelVoice": {
+   "vram": 2147862944,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "initChannelEnvelope": {
+   "vram": 2147863716,
+   "matched_by": "autopilot",
+   "readable": false
+  },
+  "initSceneObjects": {
+   "vram": 2147740992,
    "matched_by": "autopilot",
    "readable": false
   }
@@ -22758,6 +22750,7 @@
   "func_80016D80": "local_source_184683593875",
   "func_80016DB8": "local_source_184683593876",
   "func_80016DE4": "local_source_184683593878",
+  "func_80017B98": "local_source_184683593886",
   "func_80018F34": "local_source_184683593895",
   "func_80018F44": "local_source_184683593896",
   "func_8001A028": "local_source_184683593909",
@@ -22824,6 +22817,7 @@
   "func_800243CC": "local_source_184683594163",
   "func_8002444C": "local_source_184683594170",
   "func_800244DC": "local_source_184683594176",
+  "func_80024FDC": "local_source_184683594189",
   "func_80025084": "local_source_184683594190",
   "func_800251A0": "local_source_184683594191",
   "func_8002529C": "local_source_184683594192",
@@ -22889,6 +22883,7 @@
   "func_80031780": "local_source_184683594407",
   "func_800317F4": "local_source_184683594408",
   "func_80032214": "local_source_184683594413",
+  "func_80032558": "local_source_184683594419",
   "func_80032AB0": "local_source_184683594423",
   "func_80033CBC": "local_source_184683594431",
   "func_80034138": "local_source_184683594435",
@@ -22947,6 +22942,7 @@
   "func_80041690": "local_source_184683594618",
   "func_800416D0": "local_source_184683594620",
   "func_8004176C": "local_source_184683594623",
+  "func_80042CB4": "local_source_184683594637",
   "func_80042DA0": "local_source_184683594639",
   "func_80042EE8": "local_source_184683594641",
   "func_80042F80": "local_source_184683594642",
@@ -22976,6 +22972,7 @@
   "func_8004740C": "local_source_184683594700",
   "func_80047458": "local_source_184683594701",
   "func_800474A4": "local_source_184683594702",
+  "func_800475E8": "local_source_184683594706",
   "func_80047898": "local_source_184683594707",
   "func_800478C0": "local_source_184683594708",
   "func_80047948": "local_source_184683594709",
@@ -23090,7 +23087,8 @@
   "__rmonThreadStatus": "local_source_184683595314",
   "__rmonRunThread": "local_source_184683595316",
   "__rmonSendHeader": "local_source_184683595317",
-  "__rmonSendReply": "local_source_184683595318"
+  "__rmonSendReply": "local_source_184683595318",
+  "initSceneObjects": "local_source_184683594582"
  },
  "layout": [
   {
@@ -28226,12 +28224,6 @@
    "status": "open"
   },
   {
-   "name": "func_8003ED40",
-   "vram": 2147740992,
-   "size": 1112,
-   "status": "open"
-  },
-  {
    "name": "func_8003F198",
    "vram": 2147742104,
    "size": 288,
@@ -30969,18 +30961,6 @@
    "status": "open"
   },
   {
-   "name": "func_8005C434",
-   "vram": 2147861556,
-   "size": 1388,
-   "status": "open"
-  },
-  {
-   "name": "func_8005C9A0",
-   "vram": 2147862944,
-   "size": 140,
-   "status": "open"
-  },
-  {
    "name": "func_8005CA2C",
    "vram": 2147863084,
    "size": 356,
@@ -30993,21 +30973,9 @@
    "status": "open"
   },
   {
-   "name": "func_8005CCA4",
-   "vram": 2147863716,
-   "size": 112,
-   "status": "open"
-  },
-  {
    "name": "func_8005CD14",
    "vram": 2147863828,
    "size": 476,
-   "status": "open"
-  },
-  {
-   "name": "func_8005CEF0",
-   "vram": 2147864304,
-   "size": 28,
    "status": "open"
   },
   {
@@ -33440,6 +33408,36 @@
    "vram": 2147949220,
    "size": 8,
    "status": "open"
+  },
+  {
+   "name": "initSceneObjects",
+   "vram": 2147740992,
+   "size": 1112,
+   "status": "open"
+  },
+  {
+   "name": "stepChannelSequence",
+   "vram": 2147861556,
+   "size": 1388,
+   "status": "open"
+  },
+  {
+   "name": "restartChannelVoice",
+   "vram": 2147862944,
+   "size": 140,
+   "status": "open"
+  },
+  {
+   "name": "initChannelEnvelope",
+   "vram": 2147863716,
+   "size": 112,
+   "status": "open"
+  },
+  {
+   "name": "startChannelSweep",
+   "vram": 2147864304,
+   "size": 28,
+   "status": "open"
   }
  ],
  "symbols": [
@@ -35098,6 +35096,60 @@
    "address": 2147945360,
    "size": 516,
    "kind": "func"
+  },
+  {
+   "name": "initSceneObjects",
+   "address": 2147740992,
+   "size": 1112,
+   "kind": "func"
+  },
+  {
+   "name": "stepChannelSequence",
+   "address": 2147861556,
+   "size": 1388,
+   "kind": "func"
+  },
+  {
+   "name": "restartChannelVoice",
+   "address": 2147862944,
+   "size": 140,
+   "kind": "func"
+  },
+  {
+   "name": "initChannelEnvelope",
+   "address": 2147863716,
+   "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "startChannelSweep",
+   "address": 2147864304,
+   "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "seqCommandTable",
+   "address": 2148103696,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "voiceArray",
+   "address": 2148162136,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "voiceVolTime",
+   "address": 2148162152,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "alSynth",
+   "address": 2148162832,
+   "size": 0,
+   "kind": "data"
   }
  ],
  "global_types": [],
@@ -35270,7 +35322,27 @@
      "t": 1797224190.3665888
     }
    },
-   "asm_code": "you set it aside as library code: agent proposal (manual-b0e066cc5a244ff2), applied by manual-b0e066cc5a244ff2: libgcc __udivdi3 (64-bit unsigned division helper, called from func_800527D0); its closest source is libgcc2.c __udivmoddi4 with a NULL remainder. Runtime library code, not game code."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
+   "verified_assembly": {
+    "name": "__udivdi3",
+    "names": [
+     "__udivdi3"
+    ],
+    "corpus": "libgcc C runtime",
+    "bytes": 1412,
+    "target_sha256": "f904c76381ed08febcffb177e79c550fe4dbb78d61f30dbc5d43b25d2469ba95",
+    "reference": "",
+    "variant": "libgcc build A",
+    "from_c": true,
+    "linked_exact": true,
+    "evidence": "libgcc 64-bit division helper (libgcc2.c __udivmoddi4 inlined): the whole body matches a known build with exactly its fourteen relocations; runtime library code, excluded from C matching by the library setting.",
+    "verified": false,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "cafa91534252ab1dcac4de21d43e4c053f6f732dcd224385b740efe825a229c1",
+    "at": 1797807637.662049
+   }
   },
   {
    "name": "func_800598D0",
@@ -35282,7 +35354,27 @@
      "t": 1797224240.5540988
     }
    },
-   "asm_code": "you set it aside as library code: agent proposal (manual-b0e066cc5a244ff2), applied by manual-b0e066cc5a244ff2: libgcc __umoddi3: the closest saved source is libgcc2.c __udivmoddi4 returning the remainder (UDItype u, UDItype v). Runtime library code, the sibling of __udivdi3 at func_800570C0."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting.",
+   "verified_assembly": {
+    "name": "__umoddi3",
+    "names": [
+     "__umoddi3"
+    ],
+    "corpus": "libgcc C runtime",
+    "bytes": 1268,
+    "target_sha256": "386750f1f624a4f8a653547bd8cf1bdd05cf6e0f78b6edbea94f1b889b397c68",
+    "reference": "",
+    "variant": "libgcc build A",
+    "from_c": true,
+    "linked_exact": true,
+    "evidence": "libgcc 64-bit division helper (libgcc2.c __udivmoddi4 inlined): the whole body matches a known build with exactly its fourteen relocations; runtime library code, excluded from C matching by the library setting.",
+    "verified": false,
+    "kind": "sdk",
+    "verification_method": "builtin-sdk-digest",
+    "alias_schema": 1,
+    "fingerprint": "7dfb9b611848f3767ece3e99b9d3b2942f4d00fd77e8a6d3a1533b9cc83cf465",
+    "at": 1797807637.5722802
+   }
   },
   {
    "name": "func_8005AE00",
@@ -35324,7 +35416,7 @@
     "target_sha256": "7474bb82aeb4b2a002b7aeb39ec2fa2c481297acaa12ee41d9c224d57f3c507c",
     "bytes": 716,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267709.103693,
+    "at": 1797807640.782058,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -35357,7 +35449,7 @@
     "target_sha256": "e950cf29c20b4b8a7d6af554b50f52c1e267fbf0888705279090dc48ddeca330",
     "bytes": 460,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797270322.10902,
+    "at": 1797808452.6312551,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -35384,7 +35476,7 @@
     "fingerprint": "09c99fa45c979f2f0df8f9fc3fbb594f442c09eb34a928e9bc1e21d11b7c7f00",
     "target_sha256": "d1121c9f40282fb4ce42266459404c19c80da73a9e076f975b1fa041aa56d798",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267709.257289
+    "at": 1797807640.7847722
    }
   },
   {
@@ -35431,7 +35523,7 @@
     "fingerprint": "109b275beac371f6aea3f641ae7abdcba9091f17a8e74bc9916c4130a5b0c289",
     "target_sha256": "2bad043e6981f278b3148ddf183693467f937b19dbc1b36f57e3d710864a3c0b",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267709.278472
+    "at": 1797807640.7868428
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35456,7 +35548,7 @@
     "fingerprint": "7a26e04c5eaca6aa449141f0a7016c9e9c416d2fcd9030158aa731d76fb6b2dc",
     "target_sha256": "aed16db8f3a87bc2700de7dc327a897d762df76d1e886391147533b6143a21ea",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267709.297442
+    "at": 1797807640.8296661
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35481,7 +35573,7 @@
     "fingerprint": "151b06167cb52296f0371b62971b3173cbc966838195452e079556697e955619",
     "target_sha256": "129af84fa800167f0c1c2a4c8939f745eadb5912f93b5e74e0308732d5d5283f",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267709.313129
+    "at": 1797807640.83225
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35513,7 +35605,7 @@
     "target_sha256": "094f66e01f2fdc4fbcaf30490d1d0eef4f920701262d7aa89018536fa3860b58",
     "bytes": 1176,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267709.4297512,
+    "at": 1797807640.862987,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -35570,7 +35662,7 @@
     "target_sha256": "7c2c1f079e3036589fa73eb19cdc1092b143b062c9f7066dc19f6be96f545bb4",
     "bytes": 1280,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797270331.5914829,
+    "at": 1797807640.895725,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -35627,7 +35719,7 @@
     "target_sha256": "c964dfb87d302a480a5d78f6d9b665f20991aa923a1f011edd0197c8e505d74e",
     "bytes": 884,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267709.54582,
+    "at": 1797807640.9678998,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -35702,7 +35794,7 @@
     "fingerprint": "901dddb8ff855cc3447db5058318c1e259ac64c404c5de317ae845e32a5aca54",
     "target_sha256": "4ed359c308d8ac37cd1d450399befdc95377f9c4bc00a6bfd965aa16fc5cb9fe",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267709.562195
+    "at": 1797807640.970561
    }
   },
   {
@@ -35733,7 +35825,7 @@
     "target_sha256": "38c38fbc32ede578b1dac38483e825405e1aee3be7223eb16544e5825eb93ee7",
     "bytes": 144,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267709.596967,
+    "at": 1797807640.9844449,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -35759,7 +35851,7 @@
     "fingerprint": "596399f61ed82a265708fb83f12dac68666de6e7f86840f3d58c8f4f94e012c1",
     "target_sha256": "94d71b080c007a831e8999d00606693fb9ce8f9c7967bc55927c7b6a5d845609",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267709.622541,
+    "at": 1797807640.987825,
     "port_source": {
      "ultralib": "src/audio/synsetfxmix.c",
      "build": "2.0J/libgultra"
@@ -35857,7 +35949,7 @@
     "fingerprint": "c1bbe545626372641bd13f373cba1e7f78b4464f754e31aad688f2a9cc8ec712",
     "target_sha256": "05be89188302072776b782f827eed7125e579a2e30fa477d329d81f8ea4e55d6",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267709.647667
+    "at": 1797807640.990336
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -35889,7 +35981,7 @@
     "target_sha256": "dee7708e2122d093984af97548354682300be60d3bc83826058bf5c25f7381af",
     "bytes": 896,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267709.752536,
+    "at": 1797807641.0072598,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -35922,7 +36014,7 @@
     "target_sha256": "9e50ea30aae4cd385f6642b66a57233d913782d5f843bf4aa56c0e8627947692",
     "bytes": 900,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267709.814754,
+    "at": 1797807637.8370628,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -36003,7 +36095,7 @@
     "target_sha256": "b8caf1fbb1701f77e6176b4810401d527278c1884585e597981d274a2cdbb1fc",
     "bytes": 432,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267709.8811269,
+    "at": 1797807641.080321,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -36036,7 +36128,7 @@
     "target_sha256": "57cee15cac9921f73e28d04cde7ef4fb5a19df78990f6ba0bbc2d961aeb1cf4a",
     "bytes": 456,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267710.046307,
+    "at": 1797807638.241438,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -36096,7 +36188,7 @@
     "fingerprint": "3520f8e620e249f5765a75e2f46ddee4c1b79e25c31b3c167e372aa5a8df05d8",
     "target_sha256": "1b8b08f3649f345557fd85780b774cd9dcda8774891182f2ba2d395608de349a",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.061671
+    "at": 1797807641.098064
    }
   },
   {
@@ -36174,7 +36266,7 @@
     "fingerprint": "c764c76168acdf932b29d7dfcbe8e47ee3c28b12ecb7322117fc3fa5a11ff14d",
     "target_sha256": "8d9f01957ca210a8d682850422a97cb3d2362be91c97d817d0fcf75c031e74ae",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.078835
+    "at": 1797807641.148181
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36199,7 +36291,7 @@
     "fingerprint": "05605dd7ec23f92a68df46641907c0591b619df51ec4904629d1bd7be2eff9f1",
     "target_sha256": "cfca1f84e7f99be30f62d00567433175cfabeace16b71c55de880b0d1da8e14e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.1014779
+    "at": 1797807641.151385
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36318,7 +36410,7 @@
     "fingerprint": "f062f54eaad7ace5246f28e5d9d065ad87efab42c029f0791b618f7f678eca68",
     "target_sha256": "15193314b7ee508e94aecefcf4643c81c112e37f079de88699620db591f8727f",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.114458
+    "at": 1797807641.1548119
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36343,7 +36435,7 @@
     "fingerprint": "00d07c0ac89422f01327c466540f7e363016647fd16af7b53074b9ea924a7ba4",
     "target_sha256": "d966fc1144cc1d5a12a67a38cad45869e9a7e292de8700109b9d23c91363b367",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.133449
+    "at": 1797807641.1592882
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36483,7 +36575,7 @@
     "fingerprint": "9806416e9a8af830db544785e083d6ae808636dd9a4b8e779109262ed0ce8560",
     "target_sha256": "ba7a5e22a476daaa6b2ea215d2153e1f7e2f9ee81a799af6241cb910f2f33ac9",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.151509
+    "at": 1797807641.1754901
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36515,7 +36607,7 @@
     "target_sha256": "2a74cf88986fd2882b8bbfc96cd5ef54e43f3e3deb065e0a9377a296550de675",
     "bytes": 208,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267710.190069,
+    "at": 1797807641.2833972,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -36541,7 +36633,7 @@
     "fingerprint": "1c6dbb670d1d763075d17b8864adb9e7c31c180617ea8bcf3388485fd0dddacc",
     "target_sha256": "f031183abb664eb7c67a28bb9c18ec0164dd6245bab045b683ef9e915b8ce957",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.205495
+    "at": 1797807641.33461
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36573,7 +36665,7 @@
     "target_sha256": "4ed944955db2038825c5c544ce4592d8e4df8fea645893fac08624c0967c7ed9",
     "bytes": 280,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267710.262144,
+    "at": 1797807638.842776,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -36606,7 +36698,7 @@
     "target_sha256": "ab64836af74ac95365e17162737bfaf9e222cfa65d84f0fded685f3a5c46f7df",
     "bytes": 180,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267710.322593,
+    "at": 1797807641.480173,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -36639,7 +36731,7 @@
     "target_sha256": "4182b54531086794d74831dfbc03aabdd0340070fb2aa3e3ae08aa70685ee64b",
     "bytes": 132,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797267710.3783832,
+    "at": 1797807641.6625679,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -36692,7 +36784,7 @@
     "fingerprint": "bcc1549a0614177c8ddf5183783a632e57e6b9a6bd787013ce22df795aacdf91",
     "target_sha256": "3a2eb0dcb339dd8c7bd117099889be59d530ff525903fce18107cdff0215e92a",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.402326
+    "at": 1797807641.717403
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36720,7 +36812,7 @@
     "fingerprint": "4ce3eb6ec82abc280b6ef9715e9deb566d3c0e270460def9f23a5a652adcf18c",
     "target_sha256": "4588f406af2851e1bfa0f596366a9ce5356f2e23e2de577a4d20fa5d12a5d543",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.4292018
+    "at": 1797807641.8363898
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36791,7 +36883,7 @@
     "fingerprint": "262f3021d783a1c4b0aa782952e9aef91a856dc314725d477d2d794bcf83668d",
     "target_sha256": "93f676cfded5a1137b38bd1c95cc9224c710be81dcc72fb8707b3d93176eb1bc",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.451355
+    "at": 1797807641.914078
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36816,7 +36908,7 @@
     "fingerprint": "890c4bd74a6a97b94c362aa3843aa8f6969758fa1eb4110eb95e89e9b41123f2",
     "target_sha256": "48bc007623949ce0f0fd45903d681b75f839987a9838c5a12795871f7a8980d4",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.488155
+    "at": 1797807641.919016
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36841,7 +36933,7 @@
     "fingerprint": "90d4649a0585c5dd74df9610f583b73243995744b0b40f56ba4e7edb119bef2b",
     "target_sha256": "f9a717755400ba62b7358f46812202f8e54a7960bacb4ba569bb6b5705e14379",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.5124469
+    "at": 1797807641.924769
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36890,7 +36982,7 @@
     "fingerprint": "7ff2dcfd75ae3b3e6a1e4e43edb370760f82b23492a5a4a8b4aca064ad51179c",
     "target_sha256": "dfea7220f5b18d7cd5e8402a513f7029503bd21f95366a12f62bdd063e93a145",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.5336041
+    "at": 1797807641.931504
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36915,7 +37007,7 @@
     "fingerprint": "e6594a7921d87a9a11edeaf7f9ce09bc0db16891c4a6e9203e8a05913363255c",
     "target_sha256": "7926c3ece9c37fcd9d1a297c47c13645de42c1c2942c40f540bbcb9fd69d0f37",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.55993
+    "at": 1797807641.936834
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36940,7 +37032,7 @@
     "fingerprint": "c0217c85b23646b59ebd29fb2a90d916510fff1f14ee84a764c198b53210256f",
     "target_sha256": "3bcaf356edf44002eb58bebf0c082f7a484cc2288fc1fb23632bbbe29b0929d8",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.592641
+    "at": 1797807641.959821
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36969,7 +37061,7 @@
     "fingerprint": "d519da33394c1ca7a1a700845bd038f1d191a230ad65a0621bed83198d9da718",
     "target_sha256": "2e90aacf1f042e8d741776f604a4e555ac59164961e4ab3be71638e82b99b79f",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.616927
+    "at": 1797807642.054921
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -36994,7 +37086,7 @@
     "fingerprint": "f55d657d325ffb880c2eb006cb8a6f95588ef4b1cbf3748b9f234523b69f1788",
     "target_sha256": "aac296b114aaae871e88536f621897554a1432f95965f36ba44bec6e74927476",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.656116
+    "at": 1797807642.059639
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37019,7 +37111,7 @@
     "fingerprint": "6f25856bd7a35344228692d54855f41d70bbf42edb5d6f47dcdd7b0a69a8f63c",
     "target_sha256": "413717d407f02c929a1e15f59879f561b9315e4b36780f304e29f53f7dd3380e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.683288
+    "at": 1797807642.066022
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37044,7 +37136,7 @@
     "fingerprint": "0c11fd32a7639eca4b525b4ce188d460e75b8cffdff4f78469e2a0b08fce20ce",
     "target_sha256": "4a77db35460b2b400449e75c8476cce8f3e1e3568968407eb2e4d6ccd02aff70",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.705704
+    "at": 1797807642.068856
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37069,7 +37161,7 @@
     "fingerprint": "57d1de536050be7ee6fc096f2d3ae3571667f44055314afdc45caf7fc6a5cdc4",
     "target_sha256": "f5b972337bc6e703b669a08990a52601fe46e91592dc4014d68ff278617b967c",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.7319942
+    "at": 1797807642.0723488
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37117,7 +37209,7 @@
     "fingerprint": "a9bebd41123783b5a6eda016b4861330bc14ee58183f6a404c6463fc1476df2b",
     "target_sha256": "e7c84f61bbeefdec3631449f394816f66d318d67c64c98640a85a76f556c4329",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.759552
+    "at": 1797807642.0756092
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37142,7 +37234,7 @@
     "fingerprint": "669a94d335db6351d8dd426359032d7b271dfd2d45008b50cb1de64d3691d4f0",
     "target_sha256": "5f4ca7e2a39af44c3b1d65b3edf645c74e1b4ea69f610876cde059aa0d449d6d",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.7815292
+    "at": 1797807642.078689
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37167,7 +37259,7 @@
     "fingerprint": "9d8f4ffe786fed1ab019d4454e03862688c898139fe186facc930200065dbc51",
     "target_sha256": "dcb202d3ed1d9874797b23814eae98db6adf5dc6b02a041ae627bd4df6e58991",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.814864
+    "at": 1797807642.101001
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37192,7 +37284,7 @@
     "fingerprint": "e202d77a581e83fb3c2ea44be6794eacc475a407330893d315053c87888e9930",
     "target_sha256": "f7a8212157c385272afee272e3e9cc529abae3299cd4fb253275f42f5ad95abe",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.849269
+    "at": 1797807642.10406
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37241,7 +37333,7 @@
     "fingerprint": "9d06760e9934865fce83debbfc92ef5d66bad5275ab9c0131b3485064f9acb7c",
     "target_sha256": "77c8aef83c49a6bf21d7112e62073944887d00a636d4693bba88a602098fb57a",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.871562
+    "at": 1797807642.128292
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37266,7 +37358,7 @@
     "fingerprint": "e02210b75fd5bd2578e3293eb08ee9f3704a91dc743f87aed8abaf75001d7e13",
     "target_sha256": "892617c4803e1669b59915c2860df0844ed78f98a2989b7571d494691101148b",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.895127
+    "at": 1797807642.132309
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -37291,7 +37383,7 @@
     "fingerprint": "89938f8fb6fb39bd24282c1a3e7a9006552d9a34cb92a934f46a14d7c84aa40b",
     "target_sha256": "f92168d11acc4a8035883ef36ab9b61cfd091ced762a133e7f53776a12d59f3e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797267710.924271
+    "at": 1797807642.134849
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },

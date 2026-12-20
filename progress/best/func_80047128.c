@@ -3,7 +3,7 @@ s32 func_80046F80();
 s32 func_800474F0();
 s32 func_80047898();
 s32 func_80049A0C();
-void **func_80050988(s32, s32 *);
+void **func_80050988(s32, s32 *, s32, s32);
 s32 strcpy();
 extern char D_80079AB8[];
 extern char D_80079AC0[];
@@ -19,7 +19,7 @@ void **func_80047128(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 tmp20;
 
     *(s32 *)((s8 *)arg0 + 0xA4) = arg2;
-    temp_s0 = func_80050988(arg1, (s32 *)D_80079AB8);
+    temp_s0 = func_80050988(arg1, (s32 *)D_80079AB8, arg2, arg3);
     strcpy((s8 *)arg0 + 4, arg1);
     if (temp_s0 != NULL) {
         *(void **)((s8 *)arg0 + 0xC8) = *temp_s0;

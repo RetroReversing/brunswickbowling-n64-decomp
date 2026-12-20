@@ -24,12 +24,10 @@ extern u16 D_8009CBE4;
 extern s32 D_8009DB14;
 extern s32 D_8009DB18;
 
-void *func_80051D94(void *arg0_in, void *arg1, s32 arg2) {
-  void * arg0;
+void *func_80051D94(void *arg0, void *arg1, s32 arg2) {
     u8 dead_count = 0;
 int *__repair_home2 = &arg2;
     { long long phantom_wide2 = arg2; }
-  arg0 = arg0_in;
 
     { long long phantom_wide = arg2; }
     s32 sp0 ; s32 unset_t9 ;
@@ -178,7 +176,7 @@ int *__repair_home2 = &arg2;
                         var_a2_2 = (var_a2 * 4) & 0xFFF;
                         var_a0 = ((var_t3 * 4) & 0xFFF) << 0xC;
                         var_a3_2 = (var_a3 * 4) & 0xFFF;
-                        M2C_FIELD(temp_t0, s32 *, -4) = (s32) (((M2C_FIELD(arg0, u16 *, 0xA) - 1) & 0xFFF) | 0xFD480000);
+                        do { M2C_FIELD(temp_t0, s32 *, -4) = (s32) (((M2C_FIELD(arg0, u16 *, 0xA) - 1) & 0xFFF) | 0xFD480000); } while (0);
                         var_v1_3 = (((s32) ((var_t3 - var_t2) + 8) >> 3) & 0x1FF) << 9;
                         M2C_FIELD(var_t0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x10);
                         var_t0_2 = (void *) ((8) + (s32) temp_t0);

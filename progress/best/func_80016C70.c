@@ -37,10 +37,10 @@ loop_1:
     return 1;
 }
     else {
-        temp_v1 = M2C_FIELD(*var_s0, void ***, 0x44);
+        temp_v1 = (*(void ***)((s8 *)(*var_s0) + 0x44));
         temp_v0 = *temp_v1;
         do { var_s0 += 1; } while (0);
-        if (M2C_FIELD(temp_v0, s32 (**)(void *), 0x24)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x20)) == 0) {
+        if ((*(s32 (**)(void *))((s8 *)temp_v0 + 0x24))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0 + 0x20))) == 0) {
             return var_s1;
         }
         var_s1 += 1;

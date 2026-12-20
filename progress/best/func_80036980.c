@@ -1,59 +1,49 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern int D_800A202C;
 extern s32 D_8008BB78;
-extern char D_8009CBC0[];
-extern s32 D_8009CBE0;
 extern s32 D_8009DA7C;
+extern u32 D_8009CBC0[];
+extern s32 D_8009CBE0;
 extern char D_8009FE20[];
 
+typedef struct { s32 a, b, c, d; } Blk16;
+typedef struct { s32 a, b, c, d; } __attribute__((packed)) Blk16P;
+
 void func_80036980(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_a0;
-    s32 var_v1;
+    char *flag;
+    u8 *dst;
+    u8 *src;
+    u8 *end;
+    u32 base;
 
+    base = D_8009CBC0[D_8009CBE0 ^ 1];
+    flag = D_8009FE20;
     D_8008BB78 = D_8009DA7C;
-    if (D_800A202C != 0) {
+    if (*(volatile s32 *)(flag + 0x220C) != 0) {
+        char *p;
+        p = flag;
         do {
-
-        } while (D_800A202C != 0);
+        } while (*(volatile s32 *)(p + 0x220C) != 0);
     }
-    if (D_8008BB78 != 0) {
-        var_a0 = D_8008BB78;
-        var_v1 = *(((D_8009CBE0 ^ 1) * 4) + D_8009CBC0) + 0x3E800;
-        if ((var_v1 | var_a0) & 3) {
-            temp_v0 = var_v1 + 0xC800;
+    {
+        s32 cur;
+        cur = D_8008BB78;
+        dst = (u8 *)cur;
+    }
+    if (dst != 0) {
+        src = (u8 *)(base + 0x3E800);
+        if (((u32)src | (u32)dst) & 3) {
+            end = src + 0xC800;
             do {
-                M2C_FIELD(var_a0, s32 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1, s32 *, 0));
-                M2C_FIELD(var_a0, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1, s32 *, 4));
-                M2C_FIELD(var_a0, s32 *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_v1, s32 *, 8));
-                M2C_FIELD(var_a0, s32 *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_v1, s32 *, 0xC));
-                var_v1 += 0x10;
-                var_a0 += 0x10;
-            } while (var_v1 != temp_v0);
+                *(Blk16P *)dst = *(Blk16P *)src;
+                src += 16;
+                do { do { dst += 16; } while (0); } while (0);
+            } while (src != end);
         } else {
-            temp_v0_2 = var_v1 + 0xC800;
+            end = src + 0xC800;
             do {
-                M2C_FIELD(var_a0, s32 *, 0) = (s32) M2C_FIELD(var_v1, s32 *, 0);
-                M2C_FIELD(var_a0, s32 *, 4) = (s32) M2C_FIELD(var_v1, s32 *, 4);
-                M2C_FIELD(var_a0, s32 *, 8) = (s32) M2C_FIELD(var_v1, s32 *, 8);
-                M2C_FIELD(var_a0, s32 *, 0xC) = (s32) M2C_FIELD(var_v1, s32 *, 0xC);
-                var_v1 += 0x10;
-                var_a0 += 0x10;
-            } while (var_v1 != temp_v0_2);
+                *(Blk16 *)dst = *(Blk16 *)src;
+                src += 16;
+                do { do { do { dst += 16; } while (0); } while (0); } while (0);
+            } while (src != end);
         }
     }
 }

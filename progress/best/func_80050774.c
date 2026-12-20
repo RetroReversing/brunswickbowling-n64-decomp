@@ -36,7 +36,7 @@ s32 func_80050774(s32 arg0, s32 *arg1) {
     var_s2 = 0;
     __base_D_8009DA60 = D_8009DA60;
     if ((*__base_D_8009DA60) != 0) {
-        do { var_s0 = var_s1 + 0x18; } while (0);
+        var_s0 = var_s1 + 0x18;
 loop_2:
         if (M2C_FIELD(var_s0, s32 *, -8) != *arg1) {
             var_s2 += 1;
@@ -46,8 +46,8 @@ loop_2:
         do { do { if (strncmp(arg0, var_s1, 0x10) == 0) {
             D_8009DA74 = var_s1;
             if (M2C_FIELD(var_s0, s32 *, 8) & 7) {
-                do { do { func_800504D8(M2C_FIELD(var_s0, s32 *, -4) + __base_D_B0287D00, __base_D_8009DA68, 4); } while (0); } while (0);
-                do { M2C_FIELD(var_s0, s32 *, 0) = (s32) (*__base_D_8009DA68); } while (0);
+                func_800504D8(M2C_FIELD(var_s0, s32 *, -4) + __base_D_B0287D00, __base_D_8009DA68, 4);
+                M2C_FIELD(var_s0, s32 *, 0) = (s32) (*__base_D_8009DA68);
             }
             return var_s1;
         } } while (0); } while (0);

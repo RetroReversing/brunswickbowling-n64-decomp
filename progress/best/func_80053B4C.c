@@ -30,6 +30,7 @@ s32 func_80053B4C(void)
   s32 temp_v0_2_2;
   
   s32 __repair_phase_var_s1;
+  s32 kind;
   if (D_80097050 == 0)
   {
     do
@@ -99,22 +100,13 @@ s32 func_80053B4C(void)
     }
     if (__repair_phase_var_s1 < 0x120)
     {
+      kind = 8;
       var_v1_3 = &(&D_800A2ED0)[__repair_phase_var_s1];
-      do
-      {
-        *((s32 *) var_v1_3) = 8;
-        do
-        {
-          __repair_phase_var_s1 += 1;
-        }
-        while (0);
-        do
-        {
-          var_v1_3 += 4;
-        }
-        while (0);
-      }
-      while (__repair_phase_var_s1 < 0x120);
+      do {
+        *((s32 *) var_v1_3) = kind;
+        __repair_phase_var_s1 += 1;
+        var_v1_3 += 4;
+      } while (__repair_phase_var_s1 < 0x120);
     }
     __base_D_800A3878 = &D_800A3878;
     (*__base_D_800A3878) = 7;

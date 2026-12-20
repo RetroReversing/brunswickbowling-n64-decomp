@@ -67,13 +67,14 @@ typedef struct {
 } Rec_func_800256F0_temp_s0_2;
 
 void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 *arg7, s32 arg8) {
+    s32 sp48 ;
+    s16 key_copy;
     s32 __add_a;
     int named_sum;
     u8 sp30[0x10];
     u8 *sp40;
     u8 *sp44;
-    void **sp50; s32 sp4C ;
-    s32 sp48 ;
+    s32 sp4C ; void **sp50;
     M2C_UNK var_a3;
     M2C_UNK var_s0_2;
     s32 temp_s2;
@@ -166,14 +167,14 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     if (D_80089944 == 0) {
         var_v1 = D_8008AB10.m0 == 0;
     }
-    if (var_v1 != 0) {
+    do { if (var_v1 != 0) {
         temp_v1_3 = M2C_FIELD(*temp_s0, void ***, 0x44);
         temp_v0_3 = *temp_v1_3;
         if ((M2C_FIELD(temp_v0_3, s32 (**)(void *), 0x3C)(temp_v1_3 + (((Rec_func_800256F0_temp_v0_3 *) temp_v0_3)->m38)) >= 3) && (D_8007DA44 >= 2) && ((temp_v1_4 = M2C_FIELD(*temp_s0, void ***, 0x44), (arg7 != NULL)) || ((((Rec_func_800256F0_temp_v1_4 *) temp_v1_4)->mD6) == 0x20))) {
             sum = arg0 + arg2;
             func_80039738(&D_8008CF28, 5, 2, (s16) (sum - 0xA), (s32) temp_v0_2, (s8 *) temp_v1_4 + 0xD6);
         }
-    }
+    } } while (0);
     if (D_80089944 != 0) {
         func_8002CF84((arg6 * 0x18) + (u8 *)&D_8008A328, &arg7, &sp40, &sp44);
         func_80039738(&D_8008CF28, 5, 0, 0x172, (s32) (s16) (arg1 + 1), sp40);
@@ -229,14 +230,15 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                         }
                     }
                     func_80039738(&D_8008CEB0, var_s0_2, 1, var_s2, (s32) (s16) (arg1 - 2), sp30);
-                    var_s2 += 0x20;
+                    do { var_s2 += 0x20; } while (0);
                     var_s3 += 1;
                 } else {
                     break;
                 }
             }
             if (D_8008AB10.m0 != 0) {
-                func_80039738(&D_8008CF28, 0, 1, (s16) (var_s2 + 0x22), (s32) arg1, &D_800760B0);
+                key_copy = (s16) (var_s2 + 0x22);
+                do { do { do { func_80039738(&D_8008CF28, 0, 1, key_copy, (s32) arg1, &D_800760B0); } while (0); } while (0); } while (0);
             }
         }
     }

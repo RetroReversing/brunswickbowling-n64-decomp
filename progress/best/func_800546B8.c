@@ -30,6 +30,7 @@ extern u32 D_800A3880;
 extern s32 D_800A3884;
 
 s32 func_800546B8(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    s32 cmp_const0 = 2;
     s32 temp_v1_3;
     s32 var_s0;
 s32 __repair_phase_var_s0;
@@ -56,15 +57,12 @@ u32 __repair_phase_var_s0_2;
             var_s0 = D_800A3884;
             if (var_s0 == 0) {
                 do {
-                    if ((*(&D_800A3864)) != 0) {
+                    if ((*(&D_800A3864)) != 0 || (D_800A3860 -= 1, (D_800A3860 > 0))) {
                         temp_v1 = __repair_inline(*D_800A3850);
                         (D_800A3850) += 1;
                         var_s1 |= temp_v1 << var_s0;
-                    } else if (D_800A3860 -= 1, (D_800A3860 > 0)) {
-                        temp_v1 = __repair_inline(*D_800A3850);
-                        (D_800A3850) += 1;
-                        var_s1 |= temp_v1 << var_s0;
-                    } else {
+                    }
+                    else {
                         var_s1 |= (func_80054644() & 0xFF) << var_s0;
                     }
                     var_s0 += 8;
@@ -89,7 +87,7 @@ u32 __repair_phase_var_s0_2;
             D_800A3880 = var_s1_2 >> 2;
             D_800A3884 = __repair_phase_var_s0_2 - 2;
             do { } while (0);
-            if (temp_v1_3 == 2) {
+            if (cmp_const0 == temp_v1_3) {
                 var_s0_2 = func_80053D90();
             } else if (temp_v1_3 == 0) {
                 var_s0_2 = func_800538D0();

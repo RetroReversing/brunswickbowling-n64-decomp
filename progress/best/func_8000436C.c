@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8001092C(s32, void *, f64 *); /* extern */
-M2C_UNK func_80010C70(void *);                      /* extern */
+M2C_UNK func_80010C70(void *, s32);                      /* extern */
 extern f64 D_80071D88;
 extern f64 D_80071D90;
 extern f64 D_80071D98;
@@ -86,7 +86,7 @@ block_5:
     M2C_FIELD(arg6, f64 *, 0) = (f64) (M2C_FIELD(arg6, f64 *, 0) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x18)));
     M2C_FIELD(arg6, f64 *, 8) = (f64) (M2C_FIELD(arg6, f64 *, 8) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x20)));
     M2C_FIELD(arg6, f64 *, 0x10) = (f64) (M2C_FIELD(arg6, f64 *, 0x10) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x28)));
-    func_80010C70(arg6);
+    func_80010C70(arg6, arg2);
     temp_fa1 = (((((M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x78)) - (M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x70))) + M2C_FIELD(&D_8007C458, f64 *, 0x18)) - M2C_FIELD(temp_s0, f64 *, 0x50)) * M2C_FIELD(arg6, f64 *, 0)) + (((((M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x68)) - (M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x78))) + M2C_FIELD(&D_8007C458, f64 *, 0x20)) - M2C_FIELD(temp_s0, f64 *, 0x58)) * M2C_FIELD(arg6, f64 *, 8)) + (((((M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x70)) - (M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x68))) + M2C_FIELD(&D_8007C458, f64 *, 0x28)) - M2C_FIELD(temp_s0, f64 *, 0x60)) * M2C_FIELD(arg6, f64 *, 0x10));
     if (D_80071DA0 < temp_fa1) {
         temp_fv1 = arg4 - arg3;

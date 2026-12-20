@@ -45,9 +45,9 @@ void func_80016610(void) {
     void **var_v1;
     void *temp_v0;
 
-    temp_v1 = M2C_FIELD((&D_80081AD0)[D_8007E4E0], void ***, 0x44);
+    temp_v1 = (*(void ***)((s8 *)((&D_80081AD0)[D_8007E4E0]) + 0x44));
     temp_v0 = *temp_v1;
-    if (M2C_FIELD(temp_v0, s32 (**)(void *), 0x3C)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x38)) >= 4) {
+    if ((*(s32 (**)(void *))((s8 *)temp_v0 + 0x3C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0 + 0x38))) >= 4) {
         var_t0 = 0;
         do {
             var_a1 = 0xA;
@@ -60,7 +60,7 @@ void func_80016610(void) {
                 var_s3 = var_a1;
                 if (var_a2 < D_8007DA44) {
                     s32 temp;
-                    temp = M2C_FIELD(M2C_FIELD(*var_v1, void **, 0x44), s32 *, 0xD0);
+                    temp = (*(s32 *)((s8 *)(*(void **)((s8 *)(*var_v1) + 0x44)) + 0xD0));
                     temp_a0 = temp;
                     if (temp_a0 < var_a1) {
                         var_a1 = temp_a0;
@@ -84,7 +84,7 @@ void func_80016610(void) {
                 var_s2 = &D_80081AD0;
 while (1) {
     if (var_s0 < D_8007DA44) {
-                            temp_v0_2 = func_8002CC38(M2C_FIELD(*var_s2, s32 *, 0x44), var_s3);
+                            temp_v0_2 = func_8002CC38((*(s32 *)((s8 *)(*var_s2) + 0x44)), var_s3);
                             *(u16 *)var_s1 = temp_v0_2;
                             if ((s16) temp_v0_2 >= (s16) temp_s6[var_s4]) {
         do {
@@ -108,7 +108,7 @@ while (1) {
                     if (var_s3 < D_8007DA44) {
                                             if (var_s3 == var_s4) {
                                                 var_a2 = *(u16 *)var_s2_2; var_a3_2 = var_a2 - (&sp10[0])[var_s5];
-                                                var_s5 = M2C_FIELD(*var_s1_2, s32 *, 0x44);
+                                                var_s5 = (*(s32 *)((s8 *)(*var_s1_2) + 0x44));
                                                 var_a2 = 0x20;
                                                 if (var_a3_2 == 0) {
                                                 goto block_27;
@@ -117,7 +117,7 @@ while (1) {
                                                     goto block_28;
                                                 }}
                                             var_a2 = *(u16 *)var_s2_2; var_a3_2 = var_a2 - (&sp10[0])[var_s4];
-                                            var_s5 = M2C_FIELD(*var_s1_2, s32 *, 0x44);
+                                            var_s5 = (*(s32 *)((s8 *)(*var_s1_2) + 0x44));
                                             var_a2 = 0x20;
                                             if (var_a3_2 == 0) {
                         block_27:

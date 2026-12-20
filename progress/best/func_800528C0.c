@@ -27,6 +27,7 @@ inline static int inline_fn2(u32 arg0, u32 arg1)
 
 void func_800528C0(void)
 {
+    s32 cmp_const0 = 2;
   s32 *__base_D_800A1FD0;
   s16 *sp10;
   s16 temp_v1;
@@ -47,7 +48,7 @@ void func_800528C0(void)
     osRecvMesg(__base_D_800A1FD0, &sp10, 1);
 
     temp_v1 = *sp10;
-    if (temp_v1 == 2)
+    if (cmp_const0 == temp_v1)
     {
       temp_ret = osGetTime();
       ;

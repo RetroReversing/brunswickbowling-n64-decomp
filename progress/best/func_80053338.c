@@ -25,10 +25,10 @@ extern u32 D_800A3880;
 extern u32 D_800A3884;
 
 s32 func_80053338(s32 arg0, s32 arg1, u32 arg2, u32 arg3) {
+  s32 k;
   s32 sentinel_const1 = 99;
   s32 sentinel_const0 = 32768;
-    s32 sp10;
-    s32 sp14;
+    s32 sp10[2];
     s32 var_v0;
     u32 temp_s0_3;
     u32 temp_s0_4;
@@ -64,8 +64,9 @@ s32 func_80053338(s32 arg0, s32 arg1, u32 arg2, u32 arg3) {
     var_s2 = D_800A3880;
     var_s1 = D_800A3884;
     var_s4 = D_800A386C;
-    sp10 = (s32) *(u16 *)((arg2 * 2) + D_8009719C);
-    sp14 = (s32) *(u16 *)((arg3 * 2) + D_8009719C);
+    sp10[0] = (s32) *(u16 *)((arg2 * 2) + D_8009719C);
+    sp10[1] = (s32) *(u16 *)((arg3 * 2) + D_8009719C);
+    k = 0x8000;
     for (;;) {
         if (var_s1 < arg2) {
             do {
@@ -79,7 +80,7 @@ s32 func_80053338(s32 arg0, s32 arg1, u32 arg2, u32 arg3) {
                 var_s1 += 8;
             } while (var_s1 < arg2);
         }
-        var_s3 = arg0 + ((var_s2 & sp10) * 8);
+        var_s3 = arg0 + ((var_s2 & sp10[0]) * 8);
 loop_18:
         temp_s0 = M2C_FIELD(var_s3, u8 *, 0);
         if (temp_s0 < 0x11U) {
@@ -125,7 +126,7 @@ loop_18:
                         var_s1_2 += 8;
                     } while (var_s1_2 < arg3);
                 }
-                var_s3_2 = arg1 + ((var_s2_2 & sp14) * 8);
+                var_s3_2 = arg1 + ((var_s2_2 & sp10[1]) * 8);
 loop_49:
                 temp_s0_2 = M2C_FIELD(var_s3_2, u8 *, 0);
                 if (temp_s0_2 < 0x11U) {
@@ -152,7 +153,7 @@ loop_49:
                         if (var_s4 < var_s3_3) {
                             var_v1 = var_s3_3;
                         }
-                        var_s0 = 0x8000 - var_v1;
+                        var_s0 = k - var_v1;
                         if (var_s5 < var_s0) {
                             var_s0 = var_s5;
                         }

@@ -59,8 +59,8 @@ block_7:
             do { D_8008F35C = (temp_v0 = D_8008F34C - D_8008F348); } while (0);cmpFlag = temp_v0 <= 0; 
             if (!cmpFlag) {
                 do {
-                    *(var_a1 + D_8008F360) = (((__repair_view3_u8 *)&D_8008F354)->field) + var_a1;
-                    var_a1 += 1;
+                    do { *(var_a1 + D_8008F360) = (((__repair_view3_u8 *)&D_8008F354)->field) + var_a1;
+                    var_a1 += 1; } while (0);
                 } while (var_a1 < D_8008F35C);
             }
         }
