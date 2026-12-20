@@ -23959,6 +23959,38 @@
    "timeout": 20,
    "vram": 2147667844,
    "function": "func_8002CF84"
+  },
+  "273588:2147757236": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "vram": 2147757236,
+   "function": "func_80042CB4"
+  },
+  "432060:2147915708": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2147915708,
+   "function": "func_800697BC"
   }
  },
  "gp": 0,
@@ -24352,6 +24384,86 @@
    "rom_start": 498880,
    "rom_end": 498920,
    "vram": 2147982528
+  },
+  {
+   "rom_start": 476960,
+   "rom_end": 476984,
+   "vram": 2147960608
+  },
+  {
+   "rom_start": 495792,
+   "rom_end": 495796,
+   "vram": 2147979440
+  },
+  {
+   "rom_start": 495796,
+   "rom_end": 495800,
+   "vram": 2147979444
+  },
+  {
+   "rom_start": 495800,
+   "rom_end": 495804,
+   "vram": 2147979448
+  },
+  {
+   "rom_start": 495804,
+   "rom_end": 495808,
+   "vram": 2147979452
+  },
+  {
+   "rom_start": 498380,
+   "rom_end": 498384,
+   "vram": 2147982028
+  },
+  {
+   "rom_start": 498384,
+   "rom_end": 498392,
+   "vram": 2147982032
+  },
+  {
+   "rom_start": 499600,
+   "rom_end": 499604,
+   "vram": 2147983248
+  },
+  {
+   "rom_start": 499604,
+   "rom_end": 499608,
+   "vram": 2147983252
+  },
+  {
+   "rom_start": 499608,
+   "rom_end": 499616,
+   "vram": 2147983256
+  },
+  {
+   "rom_start": 499616,
+   "rom_end": 499624,
+   "vram": 2147983264
+  },
+  {
+   "rom_start": 499624,
+   "rom_end": 499632,
+   "vram": 2147983272
+  },
+  {
+   "rom_start": 499632,
+   "rom_end": 499640,
+   "vram": 2147983280
+  },
+  {
+   "rom_start": 499640,
+   "rom_end": 499648,
+   "vram": 2147983288
+  },
+  {
+   "rom_start": 499648,
+   "rom_end": 499656,
+   "vram": 2147983296
+  },
+  {
+   "rom_start": 499656,
+   "rom_end": 499664,
+   "vram": 2147983304
   }
  ],
  "assembly": [
@@ -33052,7 +33164,9 @@
    "seg": "code_8003C00C",
    "vram": 2147757236,
    "rom": 273588,
-   "asm": "asm/nonmatchings/code_8003C00C/func_80042CB4.s"
+   "asm": "asm/nonmatchings/code_8003C00C/func_80042CB4.s",
+   "c": "src/code_8003C00C/func_80042CB4.c",
+   "own": {}
   },
   {
    "name": "func_80042D28",
@@ -39332,7 +39446,9 @@
    "seg": "code_80044808_0696EC",
    "vram": 2147915708,
    "rom": 432060,
-   "asm": "asm/nonmatchings/code_80044808_0696EC/func_800697BC.s"
+   "asm": "asm/nonmatchings/code_80044808_0696EC/func_800697BC.s",
+   "c": "src/code_80044808_0696EC/func_800697BC.c",
+   "own": {}
   },
   {
    "name": "func_800697C4",
