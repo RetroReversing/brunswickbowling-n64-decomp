@@ -14830,14 +14830,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:554298c748dffe7381b44a2127ab0dfe8107aa56aef7b7b98bb4339fcc78e0d5"
  },
  {
-  "function": "func_80032558",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The handoff C is a raw m2c union draft (view_sp* fields, compiler-managed comments), not readable C. Its reads of arg1 (s16 at +0, +4, +6, +8, +0xA, +0xC) and the f64 constants D_80077858/60/68 are the usable parts. Next step: rewrite from scratch as a plain function: a local f64 array of 3 for the vector, the (arg1->0)*var_v0/160 scale, and the 0x338..0x358 field stores; then match the frame before tuning registers.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193571.614607,
-  "score_before": 3514,
-  "score_after": 3514
- },
- {
   "function": "func_800233FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 flags, a cleaned rewrite of the handoff C (M2C_FIELD kept, dead do-while wrappers removed) scores 3166 (74.7%); handoff saved 2748 is better. Target frame is 0x68 with saves s2@0x50, s5@0x5c, ra@0x60, s4@0x58, s3@0x54, s1@0x4c, s0@0x48; ours is 0x40. The frame needs the sp18..sp40 locals as one block of about 0x30 bytes (a struct with 4-byte fields at 0x18..0x40 plus 0x50 pointer). Next step: model those locals as one struct to reach frame 0x68, then fix s2 = arg0 and s3 = 0x53 allocation.",
   "by": "claude-haiku-69",
@@ -18317,5 +18309,47 @@
   "created_at": 1797286348.4206772,
   "score_before": 590,
   "score_after": 350
+ },
+ {
+  "function": "func_80032558",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The handoff C is a raw m2c union draft (view_sp* fields, compiler-managed comments), not readable C. Its reads of arg1 (s16 at +0, +4, +6, +8, +0xA, +0xC) and the f64 constants D_80077858/60/68 are the usable parts. Next step: rewrite from scratch as a plain function: a local f64 array of 3 for the vector, the (arg1->0)*var_v0/160 scale, and the 0x338..0x358 field stores; then match the frame before tuning registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193571.614607,
+  "score_before": 3514,
+  "score_after": 3514
+ },
+ {
+  "function": "func_80032558",
+  "text": "Not matched. Best 1975 (revision a8d7c1ad2494bdbd7a6d; frame already matches 0x68). Working model: V3 struct copy for w = *(V3*)v (lw/sw copies as in the target), v[3] declared after w, no loop index, no s16 local (use *(s16*)arg1 inline), fs1 = D_80077858 and fs2 = D_80077860 loaded before the fs0 chain. Remaining diffs: (1) D_80077858/D_80077860 register roles: target has D_80077858 in $f22 and D_80077860 in $f24, with the D_80077860 ldc1 right after the mult chain; mine has them swapped. Swapping declaration order (1975/1975) and splitting the fs0 expression (1985) did not help. (2) s0/s1 roles: target keeps arg0 in s1 and arg1 in s0; mine swaps them and saves ra/s2 at other offsets. Next step: add a local `void *p = arg0;` used for the 0x338..0x35A stores, or load fs1/fs2 as separate statements after func_800580A0.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280730.1039429,
+  "score_before": 4915,
+  "score_after": 1975,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8ab95d3bf83431c237a1fabbc46113a377cc69d2503fd5ce97be9d4f494e828a"
+ },
+ {
+  "function": "func_80032558",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 545 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1975 under its own settings, so func_80032558 now builds with it (this function only; score 545). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "",
+  "created_at": 1797284608.755127,
+  "score_before": 1975,
+  "score_after": 545
+ },
+ {
+  "function": "func_80032558",
+  "text": "Profile probe: this saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 95 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797284901.725476,
+  "score_before": 95,
+  "score_after": 60
+ },
+ {
+  "function": "func_80032558",
+  "text": "Profile probe: this saved C scores 50 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 85 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743815.983667,
+  "score_before": 85,
+  "score_after": 50,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8ab95d3bf83431c237a1fabbc46113a377cc69d2503fd5ce97be9d4f494e828a"
  }
 ]
