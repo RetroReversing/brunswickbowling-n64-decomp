@@ -3486,14 +3486,6 @@
   "score_after": 4313
  },
  {
-  "function": "func_800475E8",
-  "text": "Profile probe: this saved C scores 6585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345779.662445,
-  "score_before": 7771,
-  "score_after": 6585
- },
- {
   "function": "func_80029D3C",
   "text": "Profile probe: this saved C scores 3675 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11183,15 +11175,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
-  "function": "func_800475E8",
-  "text": "WARNING: saved-best revision 2f8548c28e07d3f5c326 (score 7133) has an uninitialized double in source: the true branch writes sp10, but later cross-product expressions read __repair_sp10_1; the compiler also warns this helper may be uninitialized. Do not treat the saved-best source as semantically verified. The target stores the branch value at $sp+0x10 on both paths and later loads that slot. A faithful correction replacing the separate variable with sp10 in the false branch and both expressions was preserved as /tmp/br-func_800475E8-sp10-lifetime.c, attempt 184683624553, score 7252 (worse; not promoted). The matrix candidate source underlying saved best is /tmp/br-func_800475E8-matrix-layout.c; target-backed 4x4 bounds, copied row 3 and callee 16-byte row stride were verified. Saved best still has the corrected three-pointer callee call and matrix types.",
-  "by": "manual-b4a80d260a9249ab",
-  "created_at": 1797051190.270427,
-  "score_before": 10710,
-  "score_after": 7133,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
   "function": "func_8001A4D0",
   "text": "On the new raw-table best (11821, revision 235c65effc3f8dcbebe9), one verified-callee diagnostic tested `u32 func_8002AB14(s32)` and removed the single extra var_a1 call argument. Explicit `(s32)` casts preserved target signed `slti` comparisons for both `func_8002AB14(3) >= 2` uses and signed consumers; unsigned addition retained target wrap for +2/+0xA. Trial d731b713bd1aad0eb943 scored 11831 (10 worse); no source applied. The old extra-arg/prototype family was already negative on the prior 12286 source (scores 12636 and 12296), and this rerun is also negative with raw pointer table fix. Keep current 11821 best.",
   "by": "manual-1785d7c8d0324033",
@@ -11217,15 +11200,6 @@
   "score_before": 17533,
   "score_after": 17533,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800475E8",
-  "text": "Additional semantic correction after prior warning: /tmp/br-func_800475E8-cross-products.c (attempt 184683624557, score 7252) also fixes uninitialized temp_ft1 by computing sp40 = sp18*sp38 - temp_fa1 and using f64 sp40/sp48/sp50 for the f32 output stores. This matches target multiply/subtract order, double stores at 0x40/0x48/0x50, conversions, and stores at 0xB8/0xBC/0xC0. Same assembly/score as sp10-only correction, still not promoted. This is the most complete preserved semantically corrected source. The saved-best source still has both uninitialized-double defects.",
-  "by": "manual-b4a80d260a9249ab",
-  "created_at": 1797051366.320444,
-  "score_before": 7133,
-  "score_after": 7133,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
  },
  {
   "function": "func_800468F4",
@@ -11336,15 +11310,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1870382a8b724f19298694fc98ed51de376f6331f3f40c3afbcb441ce9253277"
  },
  {
-  "function": "func_800475E8",
-  "text": "Addressing evidence: D_80079B10 has a 64-byte data-unit extent and the matched callee proves the copied local buffers are 4x4 f32 matrices with 16-byte rows. However, direct accesses to the global are raw word copies, so its effective C type is not established; keep its local declaration as char[] unless stronger evidence appears. Local-only f32 row-pointer cursors (preserving byte global cursors and all copy order/bounds) scored 7252, tying the corrected source; no gain. Preserve this as a diagnostic and do not infer the global type from the local callee view.",
-  "by": "manual-b4a80d260a9249ab",
-  "created_at": 1797052023.91615,
-  "score_before": 7133,
-  "score_after": 7133,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
   "function": "func_800468F4",
   "text": "Natural-search loop attempt 184683624568 (`/tmp/dd-br-dec12-p6f/natural_search_loop.c`) scored 15460 -> 15283, replacing saved best and reducing frame from -0x50 to -0x48. The while loop increments var_s0 immediately after every strncmp, including the match path; it increments var_s4 only on mismatch; dispatches under `var_s4<14`; on exhaustion returns arg1. This preserves all calls, byte reads, and match/mismatch cursor values. Target mismatch sites: 27 removed, 7 added. New linker warning: `.rodata+0x0 is used for two different ROM addresses`. Move-on reset to 0/10.",
   "by": "manual-33c94cdab841464f",
@@ -11363,15 +11328,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1870382a8b724f19298694fc98ed51de376f6331f3f40c3afbcb441ce9253277"
  },
  {
-  "function": "func_800475E8",
-  "text": "Update to earlier uninitialized-double warning: app saved best now promotes attempt 184683624569, score 6487, revision 3bb2583f01996e8a0c01. I verified saved_best C includes both corrections: sp10 is assigned on both branches and used in products; sp40 is assigned from the cross product, while sp48/sp50 are used for output conversions. The saved-best source no longer contains __repair_sp10_1 or temp_ft1. The earlier warning applies only to superseded revision 2f8548c28e07d3f5c326 (score 7133). Preserved exact promoted source: /tmp/br-func_800475E8-staged-products.c.",
-  "by": "manual-b4a80d260a9249ab",
-  "created_at": 1797052175.088724,
-  "score_before": 7133,
-  "score_after": 6487,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
   "function": "func_800468F4",
   "text": "Confirmed-map SN281 O1 profile on natural-search source c33bab172f12be2965fa scored 11195 (trial efed3b52f22c0ce5fef4), versus 10870 on the preceding corrected-source SN diagnostic, despite KMC exact-judge improvement to 15283. Diagnostic only; no profile applied. The KMC linker warns .rodata+0x0 is used for two different ROM addresses; target dispatch address 0x80079A78 remains unknown and unbacked in loaded ROM data.",
   "by": "manual-33c94cdab841464f",
@@ -11388,15 +11344,6 @@
   "score_before": 15283,
   "score_after": 15283,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800475E8",
-  "text": "Saved-best update after 6487: app now keeps attempt 184683624570, score 6455, revision ea3ad429c6c372c25a47. Verified via get_candidate(base=saved_best): both former uninitialized doubles remain corrected (sp10 assigned/used in both branches; temp_ft1 is assigned from sp18*sp38, then sp40/sp48/sp50 are used for the output casts), and the matching branch-arm FP temporaries are reused. Current saved source is /tmp/br-func_800475E8-branch-temp-reuse.c. Older warning applies only to superseded 7133 revision 2f8548c28e07d3f5c326.",
-  "by": "manual-b4a80d260a9249ab",
-  "created_at": 1797052272.176455,
-  "score_before": 6487,
-  "score_after": 6455,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
  },
  {
   "function": "func_800424D4",
@@ -11703,24 +11650,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:486aa367a51006f919a4d0bc513f94fd7890b254b2b7b4f33915046d46c4b73f"
- },
- {
-  "function": "func_800475E8",
-  "text": "Hand-off of func_800475E8: best 6165 (133 differing rows) in /tmp/brunswick-func_800475E8-handoff/saved-best-6165.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0xe8 | addiu $sp, $sp, -0xa0\n  s | sw $s0, 0xd8($sp) | sw $s0, 0x90($sp)\n  s | sw $s1, 0xdc($sp) | sw $s1, 0x94($sp)\n  i | addiu $v1, $sp, 0x58 | addiu $a3, $sp, 0x10\n  r | lui $v0, %hi(D_80079B10) | lui $a2, %hi(D_80079B10)\n  r | addiu $v0, $v0, %lo(D_80079B10) | addiu $a2, $a2, %lo(D_80079B10)\n  r | addiu $a0, $v0, 0x40 | addiu $t0, $a2, 0x40\n  s | sw $ra, 0xe0($sp) | sw $ra, 0x98($sp)\n  r | lw $a3, ($v0) | lw $v0, ($a2)\n  r | lw $t0, 4($v0) | lw $v1, 4($a2)\n  r | lw $t1, 8($v0) | lw $a0, 8($a2)\n  r | lw $t2, 0xc($v0) | lw $a1, 0xc($a2)\n  r | sw $a3, ($v1) | sw $v0, ($a3)\n  r | sw $t0, 4($v1) | sw $v1, 4($a3)\n  r | sw $t1, 8($v1) | sw $a0, 8($a3)\n  r | sw $t2, 0xc($v1) | sw $a1, 0xc($a3)\n  r | addiu $v0, $v0, 0x10 | addiu $a2, $a2, 0x10\n  r | bne $v0, $a0, 0x2c | bne $a2, $t0, 0x2c\n  r | addiu $v1, $v1, 0x10 | addiu $a3, $a3, 0x10\n  i | addiu $v1, $sp, 0x98 | addiu $a3, $sp, 0x50\n  i | lui $v0, %hi(D_80079B10) | lui $at, %hi(D_80079ACC)\n  o |  | lwc1 $f0, %lo(D_80079ACC)($at)\n  > |  | lui $a2, %hi(D_80079B10)\n  r | addiu $v0, $v0, %lo(D_80079B10) | addiu $a2, $a2, %lo(D_80079B10)\n  < | lui $at, %hi(D_80079ACC) | \n  o | lwc1 $f0, %lo(D_80079ACC)($at) | \n  r | addiu $a0, $v0, 0x40 | addiu $t0, $a2, 0x40\n  s | swc1 $f0, 0x6c($sp) | swc1 $f0, 0x24($sp)\n  > |  | swc1 $f0, 0x38($sp)\n  > |  | lwc1 $f0, ($a2)\n  i | swc1 $f0, 0x80($sp) | swc1 $f0, ($a3)\n  i | lw $a3, ($v0) | lw $v0, 4($a2)\n  i | lw $t0, 4($v0) | lw $v1, 8($a2)\n  i | lw $t1, 8($v0) | lw $a0, 0xc($a2)\n  < | lw $t2, 0xc($v0) | \n  < | sw $a3, ($v1) | \n  r | sw $t0, 4($v1) | sw $v0, 4($a3)\n  r | sw $t1, 8($v1) | sw $v1, 8($a3)\n  r | sw $t2, 0xc($v1) | sw $a0, 0xc($a3)\n  r | addiu $v0, $v0, 0x10 | addiu $a2, $a2, 0x10\n  ... 93 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (13 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $a3 where the target has $v1 (9 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $f4 where the target has $f0 (6 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: $f0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $f0.\n  $f10 where the target has $f0 (5 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its",
-  "by": "manual-b4a80d260a9249ab",
-  "created_at": 1797055429.387903,
-  "score_before": 6455,
-  "score_after": 6165,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
-  "function": "func_800475E8",
-  "text": "handed off at 6165: see the note (9 approaches tried)",
-  "by": "manual-b4a80d260a9249ab",
-  "created_at": 1797055429.398932,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
  },
  {
   "function": "func_8001FBDC",
@@ -17366,14 +17295,6 @@
   "score_after": 4129
  },
  {
-  "function": "func_800475E8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 13766 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15463 under its own settings (the saved C: 6165); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268890.847091,
-  "score_before": 6165,
-  "score_after": 13766
- },
- {
   "function": "func_80034918",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 2555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3716 under its own settings, so func_80034918 now builds with it (this function only; score 2555). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18284,5 +18205,117 @@
   "created_at": 1797267741.387152,
   "score_before": 900,
   "score_after": 714
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Profile probe: this saved C scores 6585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345779.662445,
+  "score_before": 7771,
+  "score_after": 6585
+ },
+ {
+  "function": "func_800475E8",
+  "text": "WARNING: saved-best revision 2f8548c28e07d3f5c326 (score 7133) has an uninitialized double in source: the true branch writes sp10, but later cross-product expressions read __repair_sp10_1; the compiler also warns this helper may be uninitialized. Do not treat the saved-best source as semantically verified. The target stores the branch value at $sp+0x10 on both paths and later loads that slot. A faithful correction replacing the separate variable with sp10 in the false branch and both expressions was preserved as /tmp/br-func_800475E8-sp10-lifetime.c, attempt 184683624553, score 7252 (worse; not promoted). The matrix candidate source underlying saved best is /tmp/br-func_800475E8-matrix-layout.c; target-backed 4x4 bounds, copied row 3 and callee 16-byte row stride were verified. Saved best still has the corrected three-pointer callee call and matrix types.",
+  "by": "manual-b4a80d260a9249ab",
+  "created_at": 1797051190.270427,
+  "score_before": 10710,
+  "score_after": 7133,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Additional semantic correction after prior warning: /tmp/br-func_800475E8-cross-products.c (attempt 184683624557, score 7252) also fixes uninitialized temp_ft1 by computing sp40 = sp18*sp38 - temp_fa1 and using f64 sp40/sp48/sp50 for the f32 output stores. This matches target multiply/subtract order, double stores at 0x40/0x48/0x50, conversions, and stores at 0xB8/0xBC/0xC0. Same assembly/score as sp10-only correction, still not promoted. This is the most complete preserved semantically corrected source. The saved-best source still has both uninitialized-double defects.",
+  "by": "manual-b4a80d260a9249ab",
+  "created_at": 1797051366.320444,
+  "score_before": 7133,
+  "score_after": 7133,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Addressing evidence: D_80079B10 has a 64-byte data-unit extent and the matched callee proves the copied local buffers are 4x4 f32 matrices with 16-byte rows. However, direct accesses to the global are raw word copies, so its effective C type is not established; keep its local declaration as char[] unless stronger evidence appears. Local-only f32 row-pointer cursors (preserving byte global cursors and all copy order/bounds) scored 7252, tying the corrected source; no gain. Preserve this as a diagnostic and do not infer the global type from the local callee view.",
+  "by": "manual-b4a80d260a9249ab",
+  "created_at": 1797052023.91615,
+  "score_before": 7133,
+  "score_after": 7133,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Update to earlier uninitialized-double warning: app saved best now promotes attempt 184683624569, score 6487, revision 3bb2583f01996e8a0c01. I verified saved_best C includes both corrections: sp10 is assigned on both branches and used in products; sp40 is assigned from the cross product, while sp48/sp50 are used for output conversions. The saved-best source no longer contains __repair_sp10_1 or temp_ft1. The earlier warning applies only to superseded revision 2f8548c28e07d3f5c326 (score 7133). Preserved exact promoted source: /tmp/br-func_800475E8-staged-products.c.",
+  "by": "manual-b4a80d260a9249ab",
+  "created_at": 1797052175.088724,
+  "score_before": 7133,
+  "score_after": 6487,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Saved-best update after 6487: app now keeps attempt 184683624570, score 6455, revision ea3ad429c6c372c25a47. Verified via get_candidate(base=saved_best): both former uninitialized doubles remain corrected (sp10 assigned/used in both branches; temp_ft1 is assigned from sp18*sp38, then sp40/sp48/sp50 are used for the output casts), and the matching branch-arm FP temporaries are reused. Current saved source is /tmp/br-func_800475E8-branch-temp-reuse.c. Older warning applies only to superseded 7133 revision 2f8548c28e07d3f5c326.",
+  "by": "manual-b4a80d260a9249ab",
+  "created_at": 1797052272.176455,
+  "score_before": 6487,
+  "score_after": 6455,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Hand-off of func_800475E8: best 6165 (133 differing rows) in /tmp/brunswick-func_800475E8-handoff/saved-best-6165.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0xe8 | addiu $sp, $sp, -0xa0\n  s | sw $s0, 0xd8($sp) | sw $s0, 0x90($sp)\n  s | sw $s1, 0xdc($sp) | sw $s1, 0x94($sp)\n  i | addiu $v1, $sp, 0x58 | addiu $a3, $sp, 0x10\n  r | lui $v0, %hi(D_80079B10) | lui $a2, %hi(D_80079B10)\n  r | addiu $v0, $v0, %lo(D_80079B10) | addiu $a2, $a2, %lo(D_80079B10)\n  r | addiu $a0, $v0, 0x40 | addiu $t0, $a2, 0x40\n  s | sw $ra, 0xe0($sp) | sw $ra, 0x98($sp)\n  r | lw $a3, ($v0) | lw $v0, ($a2)\n  r | lw $t0, 4($v0) | lw $v1, 4($a2)\n  r | lw $t1, 8($v0) | lw $a0, 8($a2)\n  r | lw $t2, 0xc($v0) | lw $a1, 0xc($a2)\n  r | sw $a3, ($v1) | sw $v0, ($a3)\n  r | sw $t0, 4($v1) | sw $v1, 4($a3)\n  r | sw $t1, 8($v1) | sw $a0, 8($a3)\n  r | sw $t2, 0xc($v1) | sw $a1, 0xc($a3)\n  r | addiu $v0, $v0, 0x10 | addiu $a2, $a2, 0x10\n  r | bne $v0, $a0, 0x2c | bne $a2, $t0, 0x2c\n  r | addiu $v1, $v1, 0x10 | addiu $a3, $a3, 0x10\n  i | addiu $v1, $sp, 0x98 | addiu $a3, $sp, 0x50\n  i | lui $v0, %hi(D_80079B10) | lui $at, %hi(D_80079ACC)\n  o |  | lwc1 $f0, %lo(D_80079ACC)($at)\n  > |  | lui $a2, %hi(D_80079B10)\n  r | addiu $v0, $v0, %lo(D_80079B10) | addiu $a2, $a2, %lo(D_80079B10)\n  < | lui $at, %hi(D_80079ACC) | \n  o | lwc1 $f0, %lo(D_80079ACC)($at) | \n  r | addiu $a0, $v0, 0x40 | addiu $t0, $a2, 0x40\n  s | swc1 $f0, 0x6c($sp) | swc1 $f0, 0x24($sp)\n  > |  | swc1 $f0, 0x38($sp)\n  > |  | lwc1 $f0, ($a2)\n  i | swc1 $f0, 0x80($sp) | swc1 $f0, ($a3)\n  i | lw $a3, ($v0) | lw $v0, 4($a2)\n  i | lw $t0, 4($v0) | lw $v1, 8($a2)\n  i | lw $t1, 8($v0) | lw $a0, 0xc($a2)\n  < | lw $t2, 0xc($v0) | \n  < | sw $a3, ($v1) | \n  r | sw $t0, 4($v1) | sw $v0, 4($a3)\n  r | sw $t1, 8($v1) | sw $v1, 8($a3)\n  r | sw $t2, 0xc($v1) | sw $a0, 0xc($a3)\n  r | addiu $v0, $v0, 0x10 | addiu $a2, $a2, 0x10\n  ... 93 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (13 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $a3 where the target has $v1 (9 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $f4 where the target has $f0 (6 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: $f0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $f0.\n  $f10 where the target has $f0 (5 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 79 (1.00), pseudo 83 (0.40)). Move it: change its",
+  "by": "manual-b4a80d260a9249ab",
+  "created_at": 1797055429.387903,
+  "score_before": 6455,
+  "score_after": 6165,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "handed off at 6165: see the note (9 approaches tried)",
+  "by": "manual-b4a80d260a9249ab",
+  "created_at": 1797055429.398932,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13766 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 15463 under its own settings (the saved C: 6165); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268890.847091,
+  "score_before": 6165,
+  "score_after": 13766
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Profile probe: this saved C scores 2870 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 3415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797273616.5605361,
+  "score_before": 3415,
+  "score_after": 2870
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Profile probe: this saved C scores 350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "",
+  "created_at": 1797273669.035684,
+  "score_before": 590,
+  "score_after": 350
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Best verified: revision 8970cae8d75e360683d5, score 590 (96.5%). Frame, call, and arithmetic all match. Source: W4-struct copy loops for m (sp58) and r (sp98), f64 dd[9] local array at 0x10..0x50, SRC(off) macro re-reading arg0+0xB0 per access, arg2 branch with the sign pattern, cross product into r[2], func_8004B368(m, r, arg0+0x4C) with 3 args, then scaling. Shared-tail variant of the arg2 branch: worse (3575 before the W4-copy change). Using s32 pointer copies instead of W4 structs: 6820. Moving the sw $v1 of 0x9C before the 0x84 store: 660 (worse). try_local_repairs on 8970: best variant equal (590) or worse (700-1705).\nRemaining diff: register allocation in the copy loops (target: dst in $v1, src in $v0, end in $a0, temps $a3/$t0-$t2; ours: dst $a3, src $a2) and one reload of arg0+0xB0 before the final ldc1 0x10 (target uses $v0, ours $v1).\nNext step: try declaring r before m (swap stack order would change offsets, so instead try a single shared src pointer declared after dst), or change the final expression to read the 0x10 value via a fresh local pointer `void *b = *(void **)((char *)arg0 + 0xB0);` placed right before the 0x84 store.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273683.4522,
+  "score_before": 6165,
+  "score_after": 590,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
+ },
+ {
+  "function": "func_800475E8",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 590 under its own settings, so func_800475E8 now builds with it (this function only; score 350). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "permuter",
+  "created_at": 1797286348.4206772,
+  "score_before": 590,
+  "score_after": 350
  }
 ]
