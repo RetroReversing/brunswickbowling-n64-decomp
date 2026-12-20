@@ -12150,15 +12150,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
  },
  {
-  "function": "func_800697BC",
-  "text": "Boundary triage: entry 0x800697BC is j 0x800697BC; nop, so the prologue at 0x800697C4 is unreachable from that entry. Read-only ROM search finds raw pointer 0x800697C4 at ROM 0x97D28, supporting a distinct entry. The following body reads a0+4 and calls __rmonSendReply; rmon neighborhood suggests SDK, but exact identity and table mapping are unverified. Recommend boundary review around 0x800697C4; no layout change or SDK classification made. Baseline recursive draft scores 1114 and does not model the separate body.",
-  "by": "manual-ab9dc198b78d4b81",
-  "created_at": 1797061450.273274,
-  "score_before": 1114,
-  "score_after": 1114,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
- },
- {
   "function": "func_80030EF8",
   "text": "New faithful isolated best: score 17810, revision 1a796bd02e3ffa5144b2 (attempt 184683624668). The case-4 post-helper A6C read now computes raw u32 `base + returned index`, matching target addu then lbu. Best includes this with the earlier A6C scan cursor, E4E4 row stride, and case-4/5 F618 row strides.",
   "by": "manual-26e10f24f697449f",
@@ -12166,15 +12157,6 @@
   "score_before": 17905,
   "score_after": 17810,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
- },
- {
-  "function": "func_800697BC",
-  "text": "Boundary triage: self-loop at 0x800697BC with nop delay slot; distinct prologue 0x800697C4 has a raw ROM pointer at 0x97D28. Review split and rmon SDK identity; no boundary or classification changed. Baseline 1114.",
-  "by": "manual-ab9dc198b78d4b81",
-  "created_at": 1797061468.327684,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
  },
  {
   "function": "func_80055CB0",
@@ -15610,15 +15592,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
  },
  {
-  "function": "func_800697BC",
-  "text": "Start-boundary problem; no C can match this extent. Target begins with `j func_800697BC; nop` (self-loop), so the 64-byte range includes dead entry code. The real body at 0x800697C4 is: addiu sp,-0x28; sw ra,0x20; lbu v0,4(a0); local struct at sp+0x10 {u8 @0x14 = v0, u16 @0x16 = 0, u32 @0x1C = 0}; a0=sp+0x10, a1=0x10, a2=1; jal __rmonSendReply; return 0. My compile of that body (scored 406) shows only the two-entry prefix difference plus stack layout (-0x28 frame vs -0x20). Next step: boundary review to start the function at 0x800697C4, then fix the frame to 0x28 (struct needs 0x10 bytes at sp+0x10 plus ra slot at 0x20). Raw pointer 0x800697C4 at ROM 0x97D28 supports the distinct entry.",
-  "by": "claude-haiku-68",
-  "created_at": 1797197570.806758,
-  "score_before": 1114,
-  "score_after": 406,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
- },
- {
   "function": "func_80045188",
   "text": "Best 370 (revision ea723a200802c2e126b7): u8 args arg5..arg7 at caller stack 0x14/0x18/0x1c, arg4 s32 at 0x10, arg8 s32 at 0x20; body: *(arg0+4)=9; func_80045050(arg0,arg1,arg2,D_8008F24C,arg3,arg4,arg5&0xff,arg6&0xff,arg7&0xff,arg8,0); *(arg0+4)=0. Remaining diff: target has three andi $x,$x,0xff right after the lbu loads, which the compiler drops with u8 args. Tried and worse: s32 args with &0xFF (1411), s8 args (680), temp variable (370, same). Next step (untested): find a source form that keeps the andi, e.g. the byte is read through a u8 struct field or bitfield rather than a parameter; also the target stores a3 to 0x10($sp) before loading D_8008F24C.",
   "by": "claude-haiku-68",
@@ -18284,5 +18257,32 @@
   "score_before": 6210,
   "score_after": 0,
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
+ },
+ {
+  "function": "func_800697BC",
+  "text": "Boundary triage: entry 0x800697BC is j 0x800697BC; nop, so the prologue at 0x800697C4 is unreachable from that entry. Read-only ROM search finds raw pointer 0x800697C4 at ROM 0x97D28, supporting a distinct entry. The following body reads a0+4 and calls __rmonSendReply; rmon neighborhood suggests SDK, but exact identity and table mapping are unverified. Recommend boundary review around 0x800697C4; no layout change or SDK classification made. Baseline recursive draft scores 1114 and does not model the separate body.",
+  "by": "manual-ab9dc198b78d4b81",
+  "created_at": 1797061450.273274,
+  "score_before": 1114,
+  "score_after": 1114,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
+ },
+ {
+  "function": "func_800697BC",
+  "text": "Boundary triage: self-loop at 0x800697BC with nop delay slot; distinct prologue 0x800697C4 has a raw ROM pointer at 0x97D28. Review split and rmon SDK identity; no boundary or classification changed. Baseline 1114.",
+  "by": "manual-ab9dc198b78d4b81",
+  "created_at": 1797061468.327684,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
+ },
+ {
+  "function": "func_800697BC",
+  "text": "Start-boundary problem; no C can match this extent. Target begins with `j func_800697BC; nop` (self-loop), so the 64-byte range includes dead entry code. The real body at 0x800697C4 is: addiu sp,-0x28; sw ra,0x20; lbu v0,4(a0); local struct at sp+0x10 {u8 @0x14 = v0, u16 @0x16 = 0, u32 @0x1C = 0}; a0=sp+0x10, a1=0x10, a2=1; jal __rmonSendReply; return 0. My compile of that body (scored 406) shows only the two-entry prefix difference plus stack layout (-0x28 frame vs -0x20). Next step: boundary review to start the function at 0x800697C4, then fix the frame to 0x28 (struct needs 0x10 bytes at sp+0x10 plus ra slot at 0x20). Raw pointer 0x800697C4 at ROM 0x97D28 supports the distinct entry.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197570.806758,
+  "score_before": 1114,
+  "score_after": 406,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
  }
 ]
