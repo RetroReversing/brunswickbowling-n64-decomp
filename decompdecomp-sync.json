@@ -1306,7 +1306,12 @@
     "src/code_8000EBB0_022250/func_80022250.c": "e12a94a16411c4028a0f033b796f8095c4a3b2e48ffa0d35b64deeeec1107279",
     "src/code_8000EBB0_024FDC/func_80024FDC.c": "c495af2181ca28b29444cdad0c6b225ad20c3624c7929426086c3b675884ac04",
     "src/code_8003C00C/func_80042CB4.c": "ec9a1a04b9166b07261aedf7374d1cdd961f07848341f93b4ea0d128fce522c3",
-    "src/code_80044808_0696EC/func_800697BC.c": "356ec11aa98ce5f6550de11018524e94900e4eaa38aabcabaac45e8f8d693c8d"
+    "src/code_80044808_0696EC/func_800697BC.c": "356ec11aa98ce5f6550de11018524e94900e4eaa38aabcabaac45e8f8d693c8d",
+    "src/code_8000EBB0_032558/func_80032558.c": "6d2e4664c50e91e9586be9501a9cedd17aa5e22a8b4177855562ac9273d8a24d",
+    "src/code_80044808_05852C/convertNumberToDigits.c": "e8f19b72b6140ad522fdc498308bc315bd0009f484d406cbae41ddd97ead534c",
+    "src/code_80044808_0475E8/func_800475E8.c": "9369c36a55201899b1a098d8ef18b291b28851ce1ff685d718029335b0347c6a",
+    "src/code_8003C00C/func_8003ED40.c": "800137cf94365cd89657f53ef57c104b15662cff8ddb582f581de34bc3c9add7",
+    "src/code_8000EBB0_01A444/func_8001A948.c": "db10e39ecd03cbfacfcc06b636e61ae1635288b50b6bbeb5d1ffb3e3ffc9f886"
   },
   "accepted": [
     "GotoMapByID",
@@ -1434,6 +1439,7 @@
     "atan",
     "atan2",
     "beginTextBuffer",
+    "convertNumberToDigits",
     "copyFromRomBytes",
     "copyFromRomDma",
     "copyRomBytes",
@@ -1582,6 +1588,7 @@
     "func_8001A318",
     "func_8001A444",
     "func_8001A938",
+    "func_8001A948",
     "func_8001AA2C",
     "func_8001AA60",
     "func_8001AAB0",
@@ -1981,6 +1988,7 @@
     "func_800322B0",
     "func_800322D4",
     "func_800322E0",
+    "func_80032558",
     "func_80032A74",
     "func_80032AB0",
     "func_80032CE8",
@@ -2104,6 +2112,7 @@
     "func_8003EBF0",
     "func_8003EC54",
     "func_8003ECB8",
+    "func_8003ED40",
     "func_8003F198",
     "func_8003F2B8",
     "func_8003F2F0",
@@ -2195,6 +2204,7 @@
     "func_800474A4",
     "func_80047588",
     "func_800475B8",
+    "func_800475E8",
     "func_80047898",
     "func_800478C0",
     "func_80047948",
@@ -2626,26 +2636,10 @@
     {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (D_800AC6A0). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
-    },
-    {
-      "function": "func_8001A948",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x1A98A (in or after func_8001A948); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "func_8003ED40",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x3EEA6 (in or after func_8003ED40); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "func_800475E8",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4764E (in or after func_800475E8); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "convertNumberToDigits",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x585FE (in or after convertNumberToDigits); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1311,
+  "matched_app": 1312,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
