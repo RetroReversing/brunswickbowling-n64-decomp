@@ -13578,15 +13578,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18ade03dde3ac4b0c516d223b4985be4fe4076fbdd3680f56d3f8f08265a5d39"
  },
  {
-  "function": "func_80042CB4",
-  "text": "Target (31 insns): frame 0x18. Args: arg0 (a0) = out pointer returned in v0; the first f64 (x) arrives in a2:a3 and is spilled (sw a2 0x20, sw a3 0x24) then ldc1 -> x/scale; y and z are f64 on the stack (ldc1 0x28, 0x30); scale is f32 at 0x38 (lwc1, cvt.d.s). Results: three doubles x/s, y/s, z/s stored as 0x0 (sdc1), 0x8, 0x10 of a 24-byte temp, then copied as 6 words to out+0..0x17. Best C scores 900 (68.9%): frame 0x20 instead of 0x18 and ldc1 of args from the wrong slots. Tried: struct-return copy (900). A u64 union for the first arg (a2:a3 integer pair) was submitted but the tool returned the stale 900 result (compile was interrupted by a progress change); unverified. Next step: make the first arg an integer pair (u64 union) so the spill of a2/a3 happens, and build the frame as a 24-byte local without the padding to get 0x18.",
-  "by": "claude-haiku-68",
-  "created_at": 1797180584.089487,
-  "score_before": 2875,
-  "score_after": 900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:31a31ef2b55a1b28da21689a0dd82584a27e0be61b195bdda02ae0cfc34cf9b3"
- },
- {
   "function": "func_80045200",
   "text": "Control flow matches: if (D_8008ED30==0) { D_8008F2C0 = arg1 (volatile); 3 byte stores 0x41,0x4E,0x68 to D_8008F0A8+0xC..0xE; func_8003732C(D_8008F17C, 9); func_80037310(D_8008F17C); D_8009C77C = 1; }. Problem: the compiler folds the byte stores into direct %lo(D_8008F0B4)-style symbol offsets; the target computes base &D_8008F0A8 in a register (lui/addiu v1) then sb 0xc/0xd/0xe(v1). Tried: char array index (1690), local char* p = D_8008F0A8 (1690, folded), struct with pad[0xC] (1690, folded), try_compiler sn-n64-281 (1540). Saved best 1150 is from older source. Next step: find a way to keep the base in a register (e.g. declare D_8008F0A8 with an opaque pointer or a larger struct type so the compiler does not fold the offset), and check the order of the sw to D_8008F2C0 vs the base load.",
   "by": "claude-haiku-69",
@@ -16378,14 +16369,6 @@
   "score_after": 515
  },
  {
-  "function": "func_80042CB4",
-  "text": "Profile probe: this saved C scores 714 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267741.387152,
-  "score_before": 900,
-  "score_after": 714
- },
- {
   "function": "func_8004E954",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 752 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1002 under its own settings, so func_8004E954 now builds with it (this function only; score 752). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18284,5 +18267,22 @@
   "score_before": 1114,
   "score_after": 406,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
+ },
+ {
+  "function": "func_80042CB4",
+  "text": "Target (31 insns): frame 0x18. Args: arg0 (a0) = out pointer returned in v0; the first f64 (x) arrives in a2:a3 and is spilled (sw a2 0x20, sw a3 0x24) then ldc1 -> x/scale; y and z are f64 on the stack (ldc1 0x28, 0x30); scale is f32 at 0x38 (lwc1, cvt.d.s). Results: three doubles x/s, y/s, z/s stored as 0x0 (sdc1), 0x8, 0x10 of a 24-byte temp, then copied as 6 words to out+0..0x17. Best C scores 900 (68.9%): frame 0x20 instead of 0x18 and ldc1 of args from the wrong slots. Tried: struct-return copy (900). A u64 union for the first arg (a2:a3 integer pair) was submitted but the tool returned the stale 900 result (compile was interrupted by a progress change); unverified. Next step: make the first arg an integer pair (u64 union) so the spill of a2/a3 happens, and build the frame as a 24-byte local without the padding to get 0x18.",
+  "by": "claude-haiku-68",
+  "created_at": 1797180584.089487,
+  "score_before": 2875,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:31a31ef2b55a1b28da21689a0dd82584a27e0be61b195bdda02ae0cfc34cf9b3"
+ },
+ {
+  "function": "func_80042CB4",
+  "text": "Profile probe: this saved C scores 714 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267741.387152,
+  "score_before": 900,
+  "score_after": 714
  }
 ]
