@@ -4356,7 +4356,7 @@
   },
   "345636:2147829284": {
    "vram": 2147829284,
-   "function": "func_80054624",
+   "function": "allocHeapBytes",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4367,7 +4367,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "228812:2147712460": {
    "vram": 2147712460,
@@ -21895,6 +21896,11 @@
   "clearScoreEntryDirty": {
    "vram": 2147807400,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "allocHeapBytes": {
+   "vram": 2147829284,
+   "matched_by": "",
    "readable": true
   }
  },
