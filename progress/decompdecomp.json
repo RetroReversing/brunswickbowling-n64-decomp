@@ -13905,6 +13905,22 @@
    "timeout": 20,
    "function": "setObjectShortFields",
    "vram": 2147566844
+  },
+  "90552:2147574200": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "advanceEntryCursor",
+   "vram": 2147574200
   }
  },
  "instructions": "",
@@ -23163,6 +23179,11 @@
   },
   "setObjectShortFields": {
    "vram": 2147566844,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "advanceEntryCursor": {
+   "vram": 2147574200,
    "matched_by": "autopilot",
    "readable": true
   }
