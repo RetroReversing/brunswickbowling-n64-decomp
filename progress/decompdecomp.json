@@ -14741,6 +14741,22 @@
    "timeout": 20,
    "function": "clearWord84PassValue",
    "vram": 2147869920
+  },
+  "390004:2147873652": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "getTranslateRomAddrPtr",
+   "vram": 2147873652
   }
  },
  "instructions": "",
@@ -15235,7 +15251,8 @@
   "code_80044808_0463E4": "common_code_80044808_0463E4.h",
   "code_80044808_05A114": "common_code_80044808_05A114.h",
   "code_80044808_05BC44": "common_code_80044808_05BC44.h",
-  "code_80044808_05BE0C": "common_code_80044808_05BE0C.h"
+  "code_80044808_05BE0C": "common_code_80044808_05BE0C.h",
+  "code_80044808_05F2A4": "common_code_80044808_05F2A4.h"
  },
  "functions": {
   "func_80003390": {
@@ -24564,6 +24581,11 @@
   },
   "clearWord84PassValue": {
    "vram": 2147869920,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getTranslateRomAddrPtr": {
+   "vram": 2147873652,
    "matched_by": "autopilot",
    "readable": true
   }
