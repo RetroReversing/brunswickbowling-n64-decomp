@@ -12360,7 +12360,7 @@
   },
   "415376:2147899024": {
    "vram": 2147899024,
-   "function": "func_80065690",
+   "function": "sqrtF32",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12369,7 +12369,8 @@
     "-mfp32",
     "-O1",
     "-ffast-math"
-   ]
+   ],
+   "timeout": 20
   },
   "138940:2147622588": {
    "vram": 2147622588,
@@ -26888,6 +26889,11 @@
   "incrementValueCallback": {
    "vram": 2147869932,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "sqrtF32": {
+   "vram": 2147899024,
+   "matched_by": "you",
    "readable": true
   }
  },
