@@ -14,6 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK readControllers();                            /* extern */
 
+/**
+ * Wrapper that polls all controllers.
+ */
 void pollControllers(void) {
     readControllers();
 }
