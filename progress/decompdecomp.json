@@ -14773,6 +14773,19 @@
    "timeout": 20,
    "function": "audHeapInit",
    "vram": 2147875668
+  },
+  "390544:2147874192": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "setAudioScheduler",
+   "vram": 2147874192
   }
  },
  "instructions": "",
@@ -15269,7 +15282,8 @@
   "code_80044808_05BC44": "common_code_80044808_05BC44.h",
   "code_80044808_05BE0C": "common_code_80044808_05BE0C.h",
   "code_80044808_05F2A4": "common_code_80044808_05F2A4.h",
-  "code_80044808_05FB54": "common_code_80044808_05FB54.h"
+  "code_80044808_05FB54": "common_code_80044808_05FB54.h",
+  "code_80044808_05F590": "common_code_80044808_05F590.h"
  },
  "functions": {
   "func_80003390": {
@@ -24603,6 +24617,11 @@
   },
   "getTranslateRomAddrPtr": {
    "vram": 2147873652,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "setAudioScheduler": {
+   "vram": 2147874192,
    "matched_by": "autopilot",
    "readable": true
   }
