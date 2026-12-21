@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK queueDrawRecord(s32);                         /* extern */
 
-void queueRecordDraw(s32 arg0) {
-    queueDrawRecord(arg0 + 0xC);
+/* Queues the draw record embedded at +0xC inside owner for drawing. */ void queueRecordDraw(s32 owner) {
+    queueDrawRecord(owner + 0xC);
 }
