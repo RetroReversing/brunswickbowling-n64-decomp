@@ -1822,7 +1822,7 @@
   },
   "90792:2147574440": {
    "vram": 2147574440,
-   "function": "func_800162A8",
+   "function": "getWordAt4",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1831,7 +1831,8 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "93656:2147577304": {
    "vram": 2147577304,
@@ -23712,6 +23713,11 @@
   },
   "getObjectShortAt38": {
    "vram": 2147566832,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getWordAt4": {
+   "vram": 2147574440,
    "matched_by": "autopilot",
    "readable": true
   }
