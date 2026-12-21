@@ -12778,7 +12778,7 @@
   },
   "265552:2147749200": {
    "vram": 2147749200,
-   "function": "func_80040D50",
+   "function": "setupControllerPakMenu",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -12790,7 +12790,8 @@
     "-mhard-float",
     "-mfp64",
     "-fno-strength-reduce"
-   ]
+   ],
+   "timeout": 20
   },
   "360352:2147844000": {
    "vram": 2147844000,
@@ -21990,6 +21991,11 @@
   "readStreamFlagLatch": {
    "vram": 2147868348,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "setupControllerPakMenu": {
+   "vram": 2147749200,
+   "matched_by": "manual-92be7720c5364c38",
    "readable": true
   }
  },
