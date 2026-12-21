@@ -13622,6 +13622,22 @@
    "timeout": 20,
    "function": "clearRecord",
    "vram": 2147710352
+  },
+  "225760:2147709408": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "setObjTableEntry",
+   "vram": 2147709408
   }
  },
  "instructions": "",
@@ -14056,7 +14072,8 @@
   "code_80044808_063050": "common_code_80044808_063050.h",
   "code_8000EBB0_0205E0": "common_code_8000EBB0_0205E0.h",
   "code_8000EBB0_02A868": "common_code_8000EBB0_02A868.h",
-  "code_8000EBB0_037590": "common_code_8000EBB0_037590.h"
+  "code_8000EBB0_037590": "common_code_8000EBB0_037590.h",
+  "code_8000EBB0_0371E0": "common_code_8000EBB0_0371E0.h"
  },
  "functions": {
   "func_80003390": {
@@ -22770,6 +22787,11 @@
   },
   "initObjectDefaults": {
    "vram": 2147657832,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "setObjTableEntry": {
+   "vram": 2147709408,
    "matched_by": "autopilot",
    "readable": true
   }
