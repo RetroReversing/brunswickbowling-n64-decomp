@@ -1865,7 +1865,7 @@
   },
   "104252:2147587900": {
    "vram": 2147587900,
-   "function": "func_8001973C",
+   "function": "getS16At24",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1874,7 +1874,8 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "115184:2147598832": {
    "vram": 2147598832,
@@ -23775,6 +23776,11 @@
   },
   "getObjectShortAt26": {
    "vram": 2147587888,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getS16At24": {
+   "vram": 2147587900,
    "matched_by": "autopilot",
    "readable": true
   }
