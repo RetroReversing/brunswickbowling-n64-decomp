@@ -2321,7 +2321,7 @@
   },
   "185788:2147669436": {
    "vram": 2147669436,
-   "function": "func_8002D5BC",
+   "function": "getObjectHalf0D4",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -2330,7 +2330,8 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "332960:2147816608": {
    "vram": 2147816608,
@@ -14995,7 +14996,8 @@
   "code_8000EBB0_02D480": "common_code_8000EBB0_02D480.h",
   "code_8000EBB0_02D574": "common_code_8000EBB0_02D574.h",
   "code_8000EBB0_02D580": "common_code_8000EBB0_02D580.h",
-  "code_8000EBB0_02DAA0": "common_code_8000EBB0_02DAA0.h"
+  "code_8000EBB0_02DAA0": "common_code_8000EBB0_02DAA0.h",
+  "code_8000EBB0_02D5BC": "common_code_8000EBB0_02D5BC.h"
  },
  "functions": {
   "func_80003390": {
@@ -24189,6 +24191,11 @@
   },
   "getObjectShortAt24": {
    "vram": 2147670688,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getObjectHalf0D4": {
+   "vram": 2147669436,
    "matched_by": "autopilot",
    "readable": true
   }
