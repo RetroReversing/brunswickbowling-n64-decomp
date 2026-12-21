@@ -45688,48 +45688,52 @@
     "platform": "n64",
     "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
    },
-   "symbols_sha256": "220fa8809bc5fccba9cc0591ad694f7ff9bf57e0600629c7bfbac113251eb806",
-   "recorded_at": 1795279601.858303,
-   "attempt_id": 184683593809,
-   "source_sha256": "6e521303fc06de4473d2097f3ce84dd632b62f9223cd941b6414fdb25af446ff",
+   "symbols_sha256": "9d38a43a2804e877c3b3e582d17e15be8a8a24400496877c2766dcf7f04457cd",
+   "recorded_at": 1797841145.6016068,
+   "attempt_id": 184683632377,
+   "source_sha256": "b526223c0063a58c884931c991be52e3e5450cfaec32e473d696d6d125234462",
    "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
    "context_version": 1,
    "compiler": {
-    "toolchain": "gcc-2.7.2-kmc",
+    "toolchain": "sn-n64-281",
     "flags": [
      "-G0",
      "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
     ],
     "timeout": 20
    },
    "compiler_identity": {
-    "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "026375ea53729911b8696bf22d865f456ada3f5f0f046cf526de08e2657cbf40",
-    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
-     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
-     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
-     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
     }
    },
    "settings": {
     "mode": "rom",
     "platform": "n64",
     "compiler": {
-     "toolchain": "gcc-2.7.2-kmc",
+     "toolchain": "sn-n64-281",
      "flags": [
       "-G0",
       "-mips3",
-      "-mgp32",
-      "-mfp32",
-      "-O2"
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -45738,23 +45742,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "15e8fb22810d7914188643b45b306dd8c980e892c87fc3b92ab66645816d394d",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
    },
    "target_sha256": "da88870fc1c0d7a09c0356b88169b3189df6b41517ec4b48926fa427716c04c2",
@@ -119386,7 +119375,8 @@
   "21e9d4a8879902369aa807685ef0e0279b21a89b8a0415377dadef9556dbe8c4": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Constant failure status.\n */\ns32 getFailureStatus(void) {\n    return -1;\n}\n",
   "6827fadb9decf2d67d2c13a1a111ad9ca152509711a7cffdd06dbbebb77c543d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Empty placeholder callback; does nothing. */ void noOpCallbackH(void) {\n\n}\n",
   "a3e4ffa9a73e8b729afabc17dac5f13fa3ead0f25cc23e6d77389e0eb0e4dcda": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Empty table callback.\n */\nvoid emptyCallbackJ(void) {\n\n}\n",
-  "0a665a1590fb81f4ecd6407ef3a213bede5a522b6ad6ad71ec12d7b0221e9ac4": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns 1. Likely used as an always-true callback through a function pointer table. */ s32 returnOneCallbackE(void) {\n    return 1;\n}\n"
+  "0a665a1590fb81f4ecd6407ef3a213bede5a522b6ad6ad71ec12d7b0221e9ac4": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns 1. Likely used as an always-true callback through a function pointer table. */ s32 returnOneCallbackE(void) {\n    return 1;\n}\n",
+  "b526223c0063a58c884931c991be52e3e5450cfaec32e473d696d6d125234462": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Name params for voice slot word setter.\n */\nvoid setVoiceSlotWord13C(void *voiceSlot, s32 value) {\n    M2C_FIELD(voiceSlot, s32 *, 0x13C) = value;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
