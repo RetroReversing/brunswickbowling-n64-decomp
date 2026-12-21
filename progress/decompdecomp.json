@@ -13923,6 +13923,22 @@
    "timeout": 20,
    "function": "advanceEntryCursor",
    "vram": 2147574200
+  },
+  "114908:2147598556": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "isObjectStateEqual",
+   "vram": 2147598556
   }
  },
  "instructions": "",
@@ -23197,6 +23213,11 @@
   "setPendingUpdateFlag": {
    "vram": 2147592504,
    "matched_by": "",
+   "readable": true
+  },
+  "isObjectStateEqual": {
+   "vram": 2147598556,
+   "matched_by": "autopilot",
    "readable": true
   }
  },
