@@ -13638,6 +13638,22 @@
    "timeout": 20,
    "function": "setObjTableEntry",
    "vram": 2147709408
+  },
+  "259968:2147743616": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "getAudioSettingEntry",
+   "vram": 2147743616
   }
  },
  "instructions": "",
@@ -22792,6 +22808,11 @@
   },
   "setObjTableEntry": {
    "vram": 2147709408,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getAudioSettingEntry": {
+   "vram": 2147743616,
    "matched_by": "autopilot",
    "readable": true
   }
