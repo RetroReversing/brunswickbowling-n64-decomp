@@ -12833,6 +12833,22 @@
     "-mhard-float",
     "-mfp32"
    ]
+  },
+  "121436:2147605084": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "gotoMapSpecial",
+   "vram": 2147605084
   }
  },
  "instructions": "",
@@ -13225,7 +13241,8 @@
   "local_source_184683595314": "common_local_source_184683595314.h",
   "local_source_184683595316": "common_local_source_184683595316.h",
   "local_source_184683595317": "common_local_source_184683595317.h",
-  "local_source_184683595318": "common_local_source_184683595318.h"
+  "local_source_184683595318": "common_local_source_184683595318.h",
+  "code_8000EBB0_01D920": "common_code_8000EBB0_01D920.h"
  },
  "functions": {
   "func_80003390": {
@@ -21667,6 +21684,11 @@
    "matched_by": "autopilot",
    "readable": false,
    "build": "src/code_80044808_0719DC/func_80071AA4.c"
+  },
+  "gotoMapSpecial": {
+   "vram": 2147605084,
+   "matched_by": "autopilot",
+   "readable": true
   }
  },
  "function_headers": {
