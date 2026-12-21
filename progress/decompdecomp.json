@@ -14378,6 +14378,22 @@
    "timeout": 20,
    "function": "setFlag12B8",
    "vram": 2147621952
+  },
+  "142364:2147626012": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "isObjectWord2CZero",
+   "vram": 2147626012
   }
  },
  "instructions": "",
@@ -23906,6 +23922,11 @@
   },
   "getObjectWord8C": {
    "vram": 2147626000,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "isObjectWord2CZero": {
+   "vram": 2147626012,
    "matched_by": "autopilot",
    "readable": true
   }
