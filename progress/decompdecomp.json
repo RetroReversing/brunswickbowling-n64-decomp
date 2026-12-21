@@ -11320,7 +11320,7 @@
   },
   "319488:2147803136": {
    "vram": 2147803136,
-   "function": "func_8004E000",
+   "function": "clearSystemInitFlag",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -11331,7 +11331,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "296728:2147780376": {
    "vram": 2147780376,
@@ -24270,6 +24271,11 @@
   },
   "clearRoundStartFlag": {
    "vram": 2147780376,
+   "matched_by": "",
+   "readable": true
+  },
+  "clearSystemInitFlag": {
+   "vram": 2147803136,
    "matched_by": "",
    "readable": true
   }
