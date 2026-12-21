@@ -13139,6 +13139,22 @@
    "timeout": 20,
    "function": "isObjectTargetActive",
    "vram": 2147598668
+  },
+  "115144:2147598792": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "isChildActive",
+   "vram": 2147598792
   }
  },
  "instructions": "",
@@ -22127,6 +22143,11 @@
   },
   "isObjectTargetActive": {
    "vram": 2147598668,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "isChildActive": {
+   "vram": 2147598792,
    "matched_by": "autopilot",
    "readable": true
   }
