@@ -102595,6 +102595,80 @@
    "vram": 2147633176,
    "unit": "code_8000EBB0_024818",
    "mode": "rom"
+  },
+  "armBlinkSprite": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "c3e91fa61682ccb81a5484edfbcb7883397c1ff54eac5ff0b1ef142ee173f552",
+   "recorded_at": 1797839329.15149,
+   "attempt_id": 184683632145,
+   "source_sha256": "8504612118d8087be9938f8ebd55bbd6f04943cf578ed45f2d1fd3caac5bd68b",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "6b65c8ea3b499ea0a281dbf9dfd32fbc4e10b743c88cef8c2ff397d27bb805f0",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147670036,
+   "unit": "code_8000EBB0_02D814",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -103954,7 +104028,8 @@
   "ad210ed505ce97b640ef1fc37cdb3d078b75d93cea03f4c86c982db6962361b2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns 1 if the blink cursor is active (+0x18) but its +0x1C flag is still clear, otherwise 0. */ s32 isBlinkObjectWaiting(void *cursor) {\n    s32 waiting;\n\n    waiting = 0;\n    if (M2C_FIELD(cursor, s32 *, 0x18) != 0) {\n        waiting = M2C_FIELD(cursor, s32 *, 0x1C) == 0;\n    }\n    return waiting;\n}\n",
   "9f3ef22b5ac5b809547f591887c91eb2450ddb9f12d602671727eb406877c2b5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns 1 if the blink cursor is active (+0x18) and its +0x1C flag is set, otherwise 0. */ s32 isBlinkCursorRunning(void *cursor) {\n    s32 running;\n\n    running = 0;\n    if (M2C_FIELD(cursor, s32 *, 0x18) != 0) {\n        running = (u32) M2C_FIELD(cursor, u32 *, 0x1C) > 0U;\n    }\n    return running;\n}\n",
   "b846e957d2d9e725ada31e9d35831825eb04bc2297a3a19b702e3b91cbdd23f9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns 1 if the blink object is active (+0x18) and its +0x1C flag is set, otherwise 0. */ s32 isBlinkObjectRunning(void *cursor) {\n    s32 running;\n\n    running = 0;\n    if (M2C_FIELD(cursor, s32 *, 0x18) != 0) {\n        running = (u32) M2C_FIELD(cursor, u32 *, 0x1C) > 0U;\n    }\n    return running;\n}\n",
-  "1d34e7589c77207852a94f8115dcdf7d64b70fde6b95658668ec7c6a487da5b1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Removes a node from a doubly linked list by joining its neighbours: next at +0, prev at +4. */ void unlinkMatchListNode(void *node) {\n    M2C_FIELD(M2C_FIELD(node, void **, 0), void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);\n    *M2C_FIELD(node, void ***, 4) = M2C_FIELD(node, void **, 0);\n}\n"
+  "1d34e7589c77207852a94f8115dcdf7d64b70fde6b95658668ec7c6a487da5b1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Removes a node from a doubly linked list by joining its neighbours: next at +0, prev at +4. */ void unlinkMatchListNode(void *node) {\n    M2C_FIELD(M2C_FIELD(node, void **, 0), void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);\n    *M2C_FIELD(node, void ***, 4) = M2C_FIELD(node, void **, 0);\n}\n",
+  "8504612118d8087be9938f8ebd55bbd6f04943cf578ed45f2d1fd3caac5bd68b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Arms a blink sprite: sets its two flags (+0x14, +0x18) to 1, sets its position at +0x1C to 240, and clears the counter at +0x20. */ void armBlinkSprite(void *sprite) {\n    M2C_FIELD(sprite, s32 *, 0x14) = 1;\n    M2C_FIELD(sprite, s32 *, 0x18) = 1;\n    M2C_FIELD(sprite, s32 *, 0x20) = 0;\n    M2C_FIELD(sprite, s16 *, 0x1C) = 0xF0;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
