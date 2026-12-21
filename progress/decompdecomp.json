@@ -13656,6 +13656,19 @@
    "timeout": 20,
    "function": "getAudioSettingEntry",
    "vram": 2147743616
+  },
+  "391996:2147875644": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "audHeapRemaining",
+   "vram": 2147875644
   }
  },
  "instructions": "",
@@ -14093,7 +14106,8 @@
   "code_8000EBB0_037590": "common_code_8000EBB0_037590.h",
   "code_8000EBB0_0371E0": "common_code_8000EBB0_0371E0.h",
   "code_8000EBB0_0375A8": "common_code_8000EBB0_0375A8.h",
-  "code_80044808_04F1F4": "common_code_80044808_04F1F4.h"
+  "code_80044808_04F1F4": "common_code_80044808_04F1F4.h",
+  "code_80044808_05FB3C": "common_code_80044808_05FB3C.h"
  },
  "functions": {
   "func_80003390": {
@@ -22823,6 +22837,11 @@
   "readIndexedU16": {
    "vram": 2147807812,
    "matched_by": "",
+   "readable": true
+  },
+  "audHeapRemaining": {
+   "vram": 2147875644,
+   "matched_by": "autopilot",
    "readable": true
   }
  },
