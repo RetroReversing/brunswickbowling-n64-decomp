@@ -14053,6 +14053,22 @@
    "timeout": 20,
    "function": "isScreenFadeActive",
    "vram": 2147809420
+  },
+  "385552:2147869200": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "clearFlagsAndReturn",
+   "vram": 2147869200
   }
  },
  "instructions": "",
@@ -23383,6 +23399,11 @@
   },
   "isScreenFadeActive": {
    "vram": 2147809420,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "clearFlagsAndReturn": {
+   "vram": 2147869200,
    "matched_by": "autopilot",
    "readable": true
   }
