@@ -14757,6 +14757,22 @@
    "timeout": 20,
    "function": "getTranslateRomAddrPtr",
    "vram": 2147873652
+  },
+  "392020:2147875668": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "audHeapInit",
+   "vram": 2147875668
   }
  },
  "instructions": "",
@@ -15252,7 +15268,8 @@
   "code_80044808_05A114": "common_code_80044808_05A114.h",
   "code_80044808_05BC44": "common_code_80044808_05BC44.h",
   "code_80044808_05BE0C": "common_code_80044808_05BE0C.h",
-  "code_80044808_05F2A4": "common_code_80044808_05F2A4.h"
+  "code_80044808_05F2A4": "common_code_80044808_05F2A4.h",
+  "code_80044808_05FB54": "common_code_80044808_05FB54.h"
  },
  "functions": {
   "func_80003390": {
@@ -22355,7 +22372,7 @@
   "audHeapInit": {
    "vram": 2147875668,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "clearMemory": {
    "vram": 2147875680,

@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK audHeap;
 
-M2C_UNK *audHeapInit(void) {
+/* Returns the address of the audio heap block (audHeap), set up by setupAudioDriver. */ M2C_UNK *audHeapInit(void) {
     return &audHeap;
 }
