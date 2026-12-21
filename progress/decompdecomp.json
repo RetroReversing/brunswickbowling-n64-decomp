@@ -14211,6 +14211,22 @@
    "timeout": 20,
    "function": "aiGetLength",
    "vram": 2147880272
+  },
+  "386944:2147870592": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "readStreamByteToD4",
+   "vram": 2147870592
   }
  },
  "instructions": "",
@@ -23599,6 +23615,11 @@
   "aiGetLength": {
    "vram": 2147880272,
    "matched_by": "",
+   "readable": true
+  },
+  "readStreamByteToD4": {
+   "vram": 2147870592,
+   "matched_by": "autopilot",
    "readable": true
   }
  },
