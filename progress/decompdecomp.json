@@ -12868,6 +12868,22 @@
    "timeout": 20,
    "function": "addPlayerByConfigId",
    "vram": 2147605116
+  },
+  "148488:2147632136": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "updateTempoPlayback",
+   "vram": 2147632136
   }
  },
  "instructions": "",
@@ -13261,7 +13277,8 @@
   "local_source_184683595316": "common_local_source_184683595316.h",
   "local_source_184683595317": "common_local_source_184683595317.h",
   "local_source_184683595318": "common_local_source_184683595318.h",
-  "code_8000EBB0_01D920": "common_code_8000EBB0_01D920.h"
+  "code_8000EBB0_01D920": "common_code_8000EBB0_01D920.h",
+  "code_8000EBB0_0243B0": "common_code_8000EBB0_0243B0.h"
  },
  "functions": {
   "func_80003390": {
@@ -21727,6 +21744,11 @@
   "runBlinkListMenuItem": {
    "vram": 2147632348,
    "matched_by": "",
+   "readable": true
+  },
+  "updateTempoPlayback": {
+   "vram": 2147632136,
+   "matched_by": "autopilot",
    "readable": true
   }
  },
