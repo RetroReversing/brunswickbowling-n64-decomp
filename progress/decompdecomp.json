@@ -11240,7 +11240,7 @@
   },
   "232092:2147715740": {
    "vram": 2147715740,
-   "function": "func_80038A9C",
+   "function": "resetSlotCounter",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -11251,7 +11251,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "296056:2147779704": {
    "vram": 2147779704,
@@ -24240,6 +24241,11 @@
   "getObjectWordAt1C": {
    "vram": 2147717868,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "resetSlotCounter": {
+   "vram": 2147715740,
+   "matched_by": "",
    "readable": true
   }
  },
