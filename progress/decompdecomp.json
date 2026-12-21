@@ -13029,6 +13029,19 @@
    "timeout": 20,
    "function": "osPiGetCmdQueue",
    "vram": 2147877600
+  },
+  "384700:2147868348": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "readStreamFlagLatch",
+   "vram": 2147868348
   }
  },
  "instructions": "",
@@ -21971,6 +21984,11 @@
   },
   "resetEntryCounters": {
    "vram": 2147868268,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "readStreamFlagLatch": {
+   "vram": 2147868348,
    "matched_by": "autopilot",
    "readable": true
   }
