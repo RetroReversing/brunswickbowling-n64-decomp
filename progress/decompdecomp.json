@@ -16409,6 +16409,19 @@
    "timeout": 20,
    "function": "getObjectWord4",
    "vram": 2147860112
+  },
+  "376516:2147860164": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "getObjectWord10",
+   "vram": 2147860164
   }
  },
  "instructions": "",
@@ -26806,6 +26819,11 @@
   },
   "getObjectWord4": {
    "vram": 2147860112,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getObjectWord10": {
+   "vram": 2147860164,
    "matched_by": "autopilot",
    "readable": true
   }
