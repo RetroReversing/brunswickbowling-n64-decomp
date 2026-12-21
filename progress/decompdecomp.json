@@ -1977,7 +1977,7 @@
   },
   "142352:2147626000": {
    "vram": 2147626000,
-   "function": "func_80022C10",
+   "function": "getObjectWord8C",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1986,7 +1986,8 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "142440:2147626088": {
    "vram": 2147626088,
@@ -23900,6 +23901,11 @@
   },
   "getObjectWord14Ptr": {
    "vram": 2147625204,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getObjectWord8C": {
+   "vram": 2147626000,
    "matched_by": "autopilot",
    "readable": true
   }
