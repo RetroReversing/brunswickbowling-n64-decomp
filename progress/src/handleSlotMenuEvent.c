@@ -16,7 +16,7 @@ s32 setSlotSelection();
 s32 func_80029C2C();
 s32 toggleSlotBit();
 s32 resetSlotMenu();
-s32 func_80029F84();
+s32 runSlotSetupEffects();
 extern u8 D_800899EC[];
 extern u8 D_800899F8[];
 extern u8 slotNextTable[];
@@ -53,7 +53,7 @@ extern u8 slotCycleIndex[];
         toggleSlotBit(menu, *(s32 *)((s8 *)menu + 0x40), 1);
         break;
     case 0x20B:
-        func_80029F84(menu);
+        runSlotSetupEffects(menu);
         break;
     }
     return 0;

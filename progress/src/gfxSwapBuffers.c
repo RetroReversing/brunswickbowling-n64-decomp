@@ -21,18 +21,18 @@ extern s32 viModeConfig;
 extern s32 gfxBufferStart[];
 extern s32 gfxDlCursor;
 extern s32 viModeChanged;
-extern volatile s32 D_8009DE10;
+extern volatile s32 spTaskFlag;
 typedef struct { char pad0[0x2208]; s32 m2208; s32 m220C; void *m2210; } R;
-extern volatile R D_8009FE20;
+extern volatile R spTaskState;
 
 /* Submits the current display list when it has commands, flips to the other buffer, and applies a pending VI mode change. */ void gfxSwapBuffers(void) {
     updateFrameTiming();
     if (((s32) (gfxDlCursor - gfxBufferStart[gfxBufferIndex]) >> 3) != 0) {
-        D_8009DE10 = 0;
+        spTaskFlag = 0;
         func_8004DE88();
         gfxFrameCount += 1;
         gfxBufferIndex ^= 1;
-        D_8009FE20.m220C = 1;
+        spTaskState.m220C = 1;
     }
     if (viModeChanged != 0) {
         osViSetMode(&viModeConfig);

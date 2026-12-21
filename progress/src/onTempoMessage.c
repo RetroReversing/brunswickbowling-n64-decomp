@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 queueItem();
 s32 queueSequenceNode();
 s32 func_8001C08C();
-s32 func_8002AAC0();
+s32 setRandomSeed();
 s32 startVoiceRequest();
 extern s32 tempoEventObj;
 extern char D_80082F78[];
@@ -30,7 +30,7 @@ extern char D_8008C8AC[];
 
     if (msgType == 0x20A) {
         if (tempoEventObj == obj) {
-            func_8002AAC0(-1);
+            setRandomSeed(-1);
             handled = 1;
             if (M2C_FIELD(obj, s32 *, 0x20) != 0) {
                 handled = 0;

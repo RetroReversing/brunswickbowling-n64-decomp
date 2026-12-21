@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 loadPlayerConfig();
 s32 randRange();
-extern char D_8007E58C[];
+extern char playerConfigTable[];
 
-void initRandomPlayerRec(void *arg0) {
-    loadPlayerConfig(arg0, (randRange(0x80) * 0x18) + D_8007E58C, 1);
-    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
+/* Loads a random entry from playerConfigTable into player, then clears its field at 0x19C. */ /* Loads a random entry from playerConfigTable (128 entries of 0x18 bytes) into player, then clears its field at 0x19C. */ void initRandomPlayerRec(void *player) {
+    loadPlayerConfig(player, (randRange(0x80) * 0x18) + playerConfigTable, 1);
+    M2C_FIELD(player, s32 *, 0x19C) = 0;
 }

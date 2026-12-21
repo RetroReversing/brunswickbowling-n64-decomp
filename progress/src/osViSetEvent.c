@@ -20,7 +20,7 @@ s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *viActiveContext;
 
-void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
+/* Stores the retrace message queue, message and retrace count into the active VI context, with interrupts off. */ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
     s32 saved;
 
     saved = __osDisableInt();

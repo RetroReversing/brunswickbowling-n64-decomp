@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013B4C(s32 *, s32, void *, s32, s32 *); /* extern */
+s32 initMenuItem(s32 *, s32, void *, s32, s32 *); /* extern */
 s32 setActiveObject(s32 *, s32 **, s32); /* extern */
 s32 listInsertAfter();       /* extern */
 extern s32 * data_80081CE8;
@@ -58,10 +58,10 @@ s32 __repair_phase_D_80089D20_stage;
     { __base_D_800891B0 = &D_800891B0;
  (*(s32 *)((s8 *)__base_D_800891B0 + 0)) = (*(s32 (**)(void *, s32 *, s32, s32 *))((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 0xC))((*(s16 *)((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 8)) + __base_D_800891B0, __base_D_800891B0, 0, sp20); }
     __repair_phase_D_80089D20_stage = D_80089D20;
-    func_80013B4C(&D_80081CE8, __repair_phase_D_80089D20_stage, (s32 *) ((s8 *) __base_D_800891B0 + 8), -1, &func_80013758);
-    func_80013B4C(&D_80081CE8 + 0x40, D_80089D2C, (s32 *) ((s8 *) __base_D_800891B0 + 0x28), -1, &func_800136FC);
-    func_80013B4C(&D_80081CE8 + 0x80, D_80089D30, (s32 *) ((s8 *) __base_D_800891B0 + 0x48), -1, &func_800136C0);
-    func_80013B4C(&D_80081CE8 + 0xC0, D_80089DC4, (s32 *) ((s8 *) __base_D_800891B0 + 0x78), -1, NULL);
+    initMenuItem(&D_80081CE8, __repair_phase_D_80089D20_stage, (s32 *) ((s8 *) __base_D_800891B0 + 8), -1, &func_80013758);
+    initMenuItem(&D_80081CE8 + 0x40, D_80089D2C, (s32 *) ((s8 *) __base_D_800891B0 + 0x28), -1, &func_800136FC);
+    initMenuItem(&D_80081CE8 + 0x80, D_80089D30, (s32 *) ((s8 *) __base_D_800891B0 + 0x48), -1, &func_800136C0);
+    initMenuItem(&D_80081CE8 + 0xC0, D_80089DC4, (s32 *) ((s8 *) __base_D_800891B0 + 0x78), -1, NULL);
     (*(s16 *)((s8 *)arg0 + 0x14)) = 0x5E;
 (*(s16 *)((s8 *)arg0 + 0x16)) = 0x49;
 

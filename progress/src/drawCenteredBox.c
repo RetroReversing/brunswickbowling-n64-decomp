@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
+M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_800827A4;
+extern M2C_UNK blinkListHead;
 extern M2C_UNK hudRec;
 
 /* Draws a box centered on the 320x240 screen: top and bottom edge strips with the edge color around a body of the body color. */ void drawCenteredBox(s32 width, s32 height, s32 bodyColor, s32 edgeColor) {
@@ -30,5 +30,5 @@ extern M2C_UNK hudRec;
     bottomEdgeY = top + height;
     drawHudRec(&hudRec, left, bottomEdgeY, 0, width, 1, 0, 0, 0xFF, edgeColor, 0);
     drawHudRec(&hudRec, left, bottomEdgeY + 1, 0, width, 4, 0x70, 0x80, 0xA0, edgeColor, 0);
-    func_80016604(&D_800827A4);
+    blinkListProcess(&blinkListHead);
 }

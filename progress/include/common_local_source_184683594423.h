@@ -21,3 +21,13 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct LaneRec
+{
+  u8 pad_0[0x2DC];
+  s32 frameSpan;
+  s32 frameScale;
+  s32 startTime;
+  u8 pad_2E8[0x12];
+  s16 frame;
+} LaneRec;

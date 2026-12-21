@@ -1,10 +1,10 @@
 extern s32 func_80016868(void *);
-extern s32 func_80037DCC(void *);
+extern s32 playVoiceCues(void *);
 extern s32 startVoiceCues(void *);
-extern s32 func_80037F38(void *);
+extern s32 playAnnouncementVoices(void *);
 extern s32 syncEntryTable(void *);
 extern s32 func_80047B44(void *);
-extern u8 D_800827A4[];
+extern u8 blinkListHead[];
 extern s32 D_80089C54;
 extern u8 voiceSlotBase[];
 extern u8 D_800926E8[];
@@ -24,14 +24,14 @@ s32 updateVoicePhase(void *voice) {
         switch (nextPhase) {
         case 3:
         case 4:
-            func_80037F38(voiceSlotBase);
+            playAnnouncementVoices(voiceSlotBase);
             break;
         case 5:
             startVoiceCues(voiceSlotBase);
             break;
         case 0:
         case 1:
-            func_80037DCC(voiceSlotBase);
+            playVoiceCues(voiceSlotBase);
             break;
         default:
             break;
@@ -47,6 +47,6 @@ s32 updateVoicePhase(void *voice) {
             return 1;
         }
     }
-    func_80016868(D_800827A4);
+    func_80016868(blinkListHead);
     return 2;
 }

@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80025438(void); /* matched callee */
+void showRoundTitle(void); /* matched callee */
 M2C_UNK collectAvailableEntries(M2C_UNK *, s32 *, u8 *); /* extern */
 M2C_UNK func_800307D4(M2C_UNK *, u8, s16 *, M2C_UNK **, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, M2C_UNK *, s32 *); /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
 void sprintfToBuffer(char *, const char *, ...);          /* matched callee */
@@ -103,31 +103,31 @@ void func_8002744C(s32 arg0) {
                 var_s0 = 6;
             }
             temp_s1 = var_s7 >> 0x10;
-            func_80039738(hoist_D_8008CF28, var_s0, 0, 0x64, temp_s1, sp50);
+            drawTextLine(hoist_D_8008CF28, var_s0, 0, 0x64, temp_s1, sp50);
             sprintfToBuffer(&sp40, &strFmtInt, sp4C + 1);
-            func_80039738(hoist_D_8008CF28, var_s0, 1, 0x50, temp_s1, &sp40);
+            drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x50, temp_s1, &sp40);
             if (arg0 != 0) {
                 if (sp5A >= 0) {
                     sprintfToBuffer(&sp40, &strFmtInt, sp5A);
-                    func_80039738(hoist_D_8008CF28, var_s0, 1, 0x13A, temp_s1, &sp40);
+                    drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x13A, temp_s1, &sp40);
                     sprintfToBuffer(&sp40, &strFmtInt, sp5C);
-                    func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19D, temp_s1, &sp40);
+                    drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x19D, temp_s1, &sp40);
                 }
                 var_a2 = sp5E;
                 goto block_18;
             }
             sprintfToBuffer(&sp40, &strFmtInt, sp54);
-            func_80039738(hoist_D_8008CF28, var_s0, 1, 0x13A, temp_s1, &sp40);
+            drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x13A, temp_s1, &sp40);
             if (sp56 >= 0) {
                 sprintfToBuffer(&sp40, &strFmtInt, sp56);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19D, temp_s1, &sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x19D, temp_s1, &sp40);
             }
             var_a2 = sp58;
             sp58 = var_a2;
             if (var_a2 >= 0) {
 block_18:
                 sprintfToBuffer(&sp40, &strFmtInt, var_a2);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x201, temp_s1, &sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x201, temp_s1, &sp40);
             }
         }
         var_s7 += 0x80000;
@@ -147,18 +147,18 @@ block_18:
     } else {
         drawHudRec(hudRec, 0x1CE, 0x4E, 0, 2, 0x7F, 8, 8, 8, 0, 0);
     }
-    func_80039738(&assignControllerText, 0, 0, 0x64, 0x4E, &D_80076304);
+    drawTextLine(&assignControllerText, 0, 0, 0x64, 0x4E, &D_80076304);
     if (arg0 != 0) {
-        func_80039738(&assignControllerText, 0, 1, 0x16A, 0x42, &D_8007630C);
-        func_80039738(&assignControllerText, 0, 1, 0x13A, 0x4E, &D_80076318);
-        func_80039738(&assignControllerText, 0, 1, 0x19D, 0x4E, &D_80076320);
-        func_80039738(&assignControllerText, 0, 1, 0x201, 0x42, &D_80076328);
+        drawTextLine(&assignControllerText, 0, 1, 0x16A, 0x42, &D_8007630C);
+        drawTextLine(&assignControllerText, 0, 1, 0x13A, 0x4E, &D_80076318);
+        drawTextLine(&assignControllerText, 0, 1, 0x19D, 0x4E, &D_80076320);
+        drawTextLine(&assignControllerText, 0, 1, 0x201, 0x42, &D_80076328);
     } else {
-        func_80039738(&assignControllerText, 0, 1, 0x19D, 0x42, &D_80076330);
-        func_80039738(&assignControllerText, 0, 1, 0x13A, 0x4E, &D_80076344);
-        func_80039738(&assignControllerText, 0, 1, 0x19D, 0x4E, &D_8007634C);
-        func_80039738(&assignControllerText, 0, 1, 0x201, 0x4E, &D_80076354);
+        drawTextLine(&assignControllerText, 0, 1, 0x19D, 0x42, &D_80076330);
+        drawTextLine(&assignControllerText, 0, 1, 0x13A, 0x4E, &D_80076344);
+        drawTextLine(&assignControllerText, 0, 1, 0x19D, 0x4E, &D_8007634C);
+        drawTextLine(&assignControllerText, 0, 1, 0x201, 0x4E, &D_80076354);
     }
     hudSuppressFlag[0] = sp68;
-    func_80025438();
+    showRoundTitle();
 }

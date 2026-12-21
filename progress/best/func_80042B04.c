@@ -1,7 +1,7 @@
 extern int D_800A202C;
 extern char D_8009CBC0[];
 extern s32 gfxBufferIndex;
-extern char D_8009FE20[];
+extern char spTaskState[];
 
 typedef struct { f32 x, y, z; } F32x3;
 void func_80042B04(void) {

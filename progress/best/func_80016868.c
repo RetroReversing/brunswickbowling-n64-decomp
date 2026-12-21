@@ -37,7 +37,7 @@ extern s32 D_8007D704;
 extern s32 playerCount;
 extern s32 currentPlayer;
 extern s32 playerNameTable[];
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern s32 D_80082D5C;
 extern char D_80082D70[];
 extern char D_80082ED0[];
@@ -107,7 +107,7 @@ s32 __repair_phase_temp_s3;
         }
         
         var_a1 = D_80082ED0;
-        { setActiveItem(D_800827A4, var_a1); return; }
+        { setActiveItem(blinkListHead, var_a1); return; }
     }
     temp_s3 = 0;
     do { if (D_80082D5C != 0) {
@@ -138,7 +138,7 @@ s32 __repair_phase_temp_s3;
             temp_v1_5 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
             temp_v0_5 = *temp_v1_5;
             if (M2C_FIELD(temp_v0_5, s32 (**)(void *), 0x24)(temp_v1_5 + M2C_FIELD(temp_v0_5, s16 *, 0x20)) != 0) {
-                var_s2 = playerValuesMatch(D_800827A4) == 0;
+                var_s2 = playerValuesMatch(blinkListHead) == 0;
             }
             var_v1_2 = 0;
             if (D_8007D704 != 0) {
@@ -165,15 +165,15 @@ s32 __repair_phase_temp_s3;
         listInsertAfter(matchModeState, &frame.sp38);
         frame.sp20 = frame.sp28;
         frame.sp10 = frame.sp18;
-        M2C_FIELD(M2C_FIELD(D_800827A4, s32 **, 0), void ***, 4) = (void **) M2C_FIELD(D_800827A4, void ***, 4);
-        *M2C_FIELD(D_800827A4, void ***, 4) = M2C_FIELD(D_800827A4, s32 **, 0);
+        M2C_FIELD(M2C_FIELD(blinkListHead, s32 **, 0), void ***, 4) = (void **) M2C_FIELD(blinkListHead, void ***, 4);
+        *M2C_FIELD(blinkListHead, void ***, 4) = M2C_FIELD(blinkListHead, s32 **, 0);
         return;
     }
     if ((playerCount == 1) || (D_80082D5C == 0)) {
         var_a1 = D_80082D70;
     
-    setActiveItem(D_800827A4, var_a1);} else {
+    setActiveItem(blinkListHead, var_a1);} else {
         var_a1 = D_80082F50;
     
-    setActiveItem(D_800827A4, var_a1);}
+    setActiveItem(blinkListHead, var_a1);}
 }

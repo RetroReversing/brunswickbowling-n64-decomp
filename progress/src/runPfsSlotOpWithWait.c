@@ -1,4 +1,4 @@
-s32 func_800223C4();
+s32 tickObjectChildren();
 s32 func_80034BD8();
 s32 updateSpriteSlots();
 s32 func_8003F358();
@@ -38,7 +38,7 @@ extern char controllerPaks[];
         opResult = func_8006E4A0(slotData, *slotSize, 1, 0, (useSmallBuf != 0) ? 0x500 : 0x3E00, opArg);
         slot = 0x3C;
         do {
-            func_800223C4(gameState);
+            tickObjectChildren(gameState);
             updateSpriteSlots(scoreScreenObj);
             func_8003F358(scoreScreenObj, 1);
             finishHudFrame(hudRec);

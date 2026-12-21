@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037310(s32);                         /* extern */
+M2C_UNK queueRecordDraw(s32);                         /* extern */
 M2C_UNK func_80043A2C(M2C_UNK *);                   /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 blinkFrameCount;
@@ -32,15 +32,15 @@ extern M2C_UNK hudRec;
 
     func_80043A2C(&hudRec);
     markerPos = (s32) (M2C_FIELD(lane, s16 *, 0x2FA) * 0xCC) / (s32) blinkFrameCount;
-    func_80037310(D_8008BA48);
-    func_80037310(D_8008BA50);
-    func_80037310(D_8008BA58);
-    func_80037310(D_8008BA60);
-    func_80037310(D_8008BA68);
-    func_80037310(D_8008BA70);
-    func_80037310(D_8008BA78);
-    func_80037310(D_8008BA80);
-    func_80037310(D_8008BA88);
+    queueRecordDraw(D_8008BA48);
+    queueRecordDraw(D_8008BA50);
+    queueRecordDraw(D_8008BA58);
+    queueRecordDraw(D_8008BA60);
+    queueRecordDraw(D_8008BA68);
+    queueRecordDraw(D_8008BA70);
+    queueRecordDraw(D_8008BA78);
+    queueRecordDraw(D_8008BA80);
+    queueRecordDraw(D_8008BA88);
     drawHudRec(&hudRec, 0xD0, 0xDE, 0, 0xD0, 5, 0x60, 0x60, 0x50, 0, 0);
     drawHudRec(&hudRec, 0xD2, 0xDF, 0, markerPos, 3, 0, 0xFF, 0, 0, 0);
 }

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 listInsertAfter();
 s32 initPlayerRoster();
-s32 func_80037744();
+s32 freeVoiceRecord();
 s32 initWarningObjects();
 s32 func_8003F2B8();
 s32 initMenuSprites();
 s32 setupScene();
 s32 func_80048718();
 s32 func_8004DAF8();
-s32 func_8004EA00();
+s32 setFillColor();
 extern s32 D_80082F78;
 extern s32 scoreScreenObj;
 extern s32 D_80083B90;
@@ -47,11 +47,11 @@ s32 *__repair_phase_sp20;
 
     { long long phantom_wide = var_a0; }
     func_80048718();
-    func_80037744(&D_8008C8F4);
+    freeVoiceRecord(&D_8008C8F4);
     func_8003F2B8(&scoreScreenObj);
     func_8004DAF8();
     setupScene(5, 2, 0x5000, 0x10);
-    func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
+    setFillColor(&D_8009CE10, 0, 0, 0, 1);
     D_80095CF0 = 0;
     (*(u16 *)((s8 *)&D_8009CE10 + 0x70)) = (u16) ((*(u16 *)((s8 *)&D_8009CE10 + 0x70)) & 0xBFFF);
     initMenuSprites(&hudRec);

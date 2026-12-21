@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_800149E4();
-s32 func_80037978();
+s32 resetVoiceSlot();
 s32 resetScoreState();
 s32 func_8004005C();
 s32 func_800424D4();
-s32 func_80045278();
+s32 flashRecordFlag();
 s32 func_80045D40();
 extern s32 D_800825D8;
 extern s32 voiceSlotBase;
@@ -31,8 +31,8 @@ extern u16 D_8009CE10[];
 /* Resets the HUD, voice, score, save and menu subsystems to their idle state, and clears the state's +0x14 field. */ void resetGameState(void *state) {
     (*(s32 *)((s8 *)state + 0x14)) = 0;
     func_800424D4(&hudRec);
-    func_80045278(&hudRec, 2);
-    func_80037978(&voiceSlotBase);
+    flashRecordFlag(&hudRec, 2);
+    resetVoiceSlot(&voiceSlotBase);
     resetScoreState(&D_8008E9B0);
     func_80045D40(&D_8008F2F0);
     func_8004005C(&pfsOpState);

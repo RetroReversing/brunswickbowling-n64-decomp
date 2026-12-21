@@ -16,7 +16,7 @@ s32 func_8000EF88();
 s32 copyMemory();
 extern u16 D_8007B212;
 extern char D_8007D940[];
-extern char D_800827A4[];
+extern char blinkListHead[];
 
 void func_80032744(void *arg0, s32 arg1, s32 arg2) {
     char *__base_D_800827A4;
@@ -39,7 +39,7 @@ void func_80032744(void *arg0, s32 arg1, s32 arg2) {
         }
     }
     if (arg1 != 0) {
-        __base_D_800827A4 = D_800827A4;/*__repair_call_balance*/if(var_s1){
+        __base_D_800827A4 = blinkListHead;/*__repair_call_balance*/if(var_s1){
         copyMemory(__base_D_800827A4 + 0x2E, arg0 + 0x1C, 0x2C0);}else{
         copyMemory(__base_D_800827A4 + 0x2E, arg0 + 0x1C, 0x2C0);}
     }

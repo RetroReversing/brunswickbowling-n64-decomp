@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037310(M2C_UNK *);                   /* extern */
+M2C_UNK queueRecordDraw(M2C_UNK *);                   /* extern */
 M2C_UNK func_80045200(M2C_UNK (**)(), M2C_UNK);     /* extern */
 M2C_UNK func_80048478(M2C_UNK);                     /* extern */
 M2C_UNK queueDrawRec(M2C_UNK *, M2C_UNK);          /* extern */
@@ -35,8 +35,8 @@ void drawDialogScreen(M2C_UNK (**callbackSlot)(), M2C_UNK value) {
         callback();
     }
     queueDrawRec(&D_8008F224, drawMode);
-    func_80037310(&D_8008F0BC);
-    func_80037310(&D_8008F0FC);
-    func_80037310(&D_8008F13C);
+    queueRecordDraw(&D_8008F0BC);
+    queueRecordDraw(&D_8008F0FC);
+    queueRecordDraw(&D_8008F13C);
     queueDrawRec(&D_8008F238, drawMode);
 }

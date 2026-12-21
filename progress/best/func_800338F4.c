@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80032A74(void *, s16, s16);
-void func_80032AB0(void *, s16);
+void setLaneFrame(void *, s16);
 void copyTileRun(void *, s32, s32, s32, s32, s32);
 s32 func_8003FD68(void *, s32, s32);
 void func_800473DC(void *, void *);
@@ -95,12 +95,12 @@ block_10:
                 case 0x20a:
                     var_a1 = -1;
                     func_80032A74(arg0, var_a1, 1);
-                    func_80032AB0(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
+                    setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                     break;
                 case 0x215:
                     var_a1 = 1;
                     func_80032A74(arg0, var_a1, 1);
-                    func_80032AB0(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
+                    setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                     break;
             }
             copyTileRun(M2C_FIELD(&D_8008BA48, M2C_UNK **, 0), 0, 1, 0, (s32) M2C_FIELD(&D_8008BA48, u8 *, 5), 4);
@@ -116,12 +116,12 @@ block_10:
                     if (temp_v1_5 == 0x20E) {
                         var_a1_2 = -1;
                         func_80032A74(arg0, var_a1_2, 6);
-                        func_80032AB0(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
+                        setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                     }
                 } else {
                     var_a1_2 = 1;
                     func_80032A74(arg0, var_a1_2, 6);
-                    func_80032AB0(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
+                    setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                 }
                 M2C_FIELD(arg0, s32 *, 0x31C) = 1;
             }

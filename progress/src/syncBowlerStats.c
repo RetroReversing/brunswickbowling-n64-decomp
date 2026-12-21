@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8001ED08(void *);                      /* extern */
 M2C_UNK buildBowlerStats(void *);                      /* extern */
 M2C_UNK func_80023B50(void *);                      /* extern */
-s32 func_80023DC0();                                /* extern */
+s32 getCurrentEventIndex();                                /* extern */
 
 /* Keeps a bowler's stats in step with the current selection: rebuilds them when the selected index changes, then refreshes the view when the stored value differs. */ void syncBowlerStats(void *bowler) {
     s16 value;
     s32 index;
 
-    index = func_80023DC0();
+    index = getCurrentEventIndex();
     if ((index >= 0) && (index != M2C_FIELD(bowler, s32 *, 0x50))) {
         M2C_FIELD(bowler, s32 *, 0x50) = index;
         buildBowlerStats(bowler);

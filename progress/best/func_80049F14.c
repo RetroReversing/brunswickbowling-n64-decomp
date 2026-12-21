@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800482C4(f32, f32);                        /* extern */
+s32 getScreenOutcode(f32, f32);                        /* extern */
 M2C_UNK func_80048C3C(void *, u16, M2C_UNK, s32, s32, s32, f32, s32); /* extern */
 M2C_UNK func_80049C50(M2C_UNK, void *, f32 *, f32 *, M2C_UNK *, f32 *, f32 *, f32 *); /* extern */
 M2C_UNK memsetBytes(s16 *, M2C_UNK, M2C_UNK);     /* extern */
@@ -220,14 +220,14 @@ void func_80049F14(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, f32 a
         goto block_10;
     }
     if (!(spEC < 0.0f)) {
-        temp_v0 = func_800482C4(spD8, spDC);
+        temp_v0 = getScreenOutcode(spD8, spDC);
         if (temp_v0 == 0) {
             var_s1 = arg7 & 0x7FFF;
             goto block_10;
         }
-        temp_s0 = temp_v0 & func_800482C4(spE4, spDC);
+        temp_s0 = temp_v0 & getScreenOutcode(spE4, spDC);
         var_s1 = arg7 & 0x7FFF;
-        if ((temp_s0 == 0) || (temp_s0_2 = temp_s0 & func_800482C4(spE4, spE8), (temp_s0_2 == 0)) || !(temp_s0_2 & func_800482C4(spD8, spE8))) {
+        if ((temp_s0 == 0) || (temp_s0_2 = temp_s0 & getScreenOutcode(spE4, spE8), (temp_s0_2 == 0)) || !(temp_s0_2 & getScreenOutcode(spD8, spE8))) {
 block_10:
             memsetBytes(&D_8009C730, -1, 0x40);
             spF0 = D_8009CD80;

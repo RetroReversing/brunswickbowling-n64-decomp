@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern unsigned char D_8008EB14;
+extern unsigned char pakHeaderBuffer;
 extern unsigned char D_8008EB15;
 s32 func_80021A94();
 s32 func_8005A0E0();
@@ -51,7 +51,7 @@ s32 func_80040650(void *arg0, s32 arg1) {
         *(u8 *)var_s0 = temp_v0;
         var_s0 += 1;
     } while (var_a3 != -1);
-    D_8008EB14 = sp20[0];
+    pakHeaderBuffer = sp20[0];
     do { D_8008EB15 = sp20[1]; } while (0);
     M2C_FIELD(arg0, s32 *, 4) = 1;
     return var_s1;

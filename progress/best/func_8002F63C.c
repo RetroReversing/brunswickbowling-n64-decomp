@@ -35,7 +35,7 @@ typedef struct {
     char pad0[0x30];
     s8 m30;
 } Rec_func_8002F63C_D_80089830;
-extern Rec_func_8002F63C_D_80089830 D_80089830;
+extern Rec_func_8002F63C_D_80089830 pendingVoice;
 typedef struct {
     char pad0[0x44];
     s32 m44;
@@ -59,8 +59,8 @@ s32 func_8002F63C(void *arg0, s32 arg1, s32 arg2) {
     if ((((Rec_func_8002F63C_arg0 *) arg0)->m18) < 0) {
         if (arg2 == 0x216) {
             if (D_8008B7A0 != 0) {
-                D_80089830.m30 = var_a1;
-                func_800244FC(&D_80089830, 1);
+                pendingVoice.m30 = var_a1;
+                func_800244FC(&pendingVoice, 1);
                 return 0;
             }
             /* Duplicate return node #28. Try simplifying control flow for better match */

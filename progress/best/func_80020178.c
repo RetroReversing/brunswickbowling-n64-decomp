@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 listInsertAfter();
-s32 func_800204F8();
+s32 cancelMatchStart();
 s32 func_800207E0();
 s32 findSlotForKey();
 s32 func_800218BC();
@@ -28,7 +28,7 @@ s32 func_80035F18();
 s32 func_8003F2F0();
 s32 func_8003F6FC();
 s32 func_80040780();
-s32 func_800407F0();
+s32 readControllerPakHeader();
 extern s32 D_8001FFF0;
 extern s32 D_800758B4;
 extern s32 D_80075950;
@@ -48,7 +48,7 @@ extern s32 D_8008E84C;
 extern s32 pfsOpState;
 extern s32 D_8008EBC0;
 extern s32 func_80020080;
-extern s32 func_80020090;
+extern s32 updateSavedBowlers;
 extern s32 func_800200EC;
 
 void func_80020178(void *arg0_in) {
@@ -77,7 +77,7 @@ void func_80020178(void *arg0_in) {
     (*(s32 *)((s8 *)arg0 + 0x5488)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x5490)) = 0;
     D_80083B90 = 1;
-    { D_80083BA4 = func_800407F0(&pfsOpState); }
+    { D_80083BA4 = readControllerPakHeader(&pfsOpState); }
     var_s0 = 0;
     if ((D_80083BA4 != 0) || (func_80040780(arg0_in, &pfsOpState, 0) == 0)) {
         var_s0 = 1;
@@ -122,11 +122,11 @@ block_7:
     } else {
         if (func_800207E0(arg0) != 0) {
             initOptionMenu(&confirmMenu, &D_80089064);
-            menuAddItem(&confirmMenu, 0x20A, (&D_80075950), &func_80020090);
+            menuAddItem(&confirmMenu, 0x20A, (&D_80075950), &updateSavedBowlers);
             menuAddItem(&confirmMenu, 0x20B, &D_80075958, &func_800200EC);
             return;
         }
 block_26:
-        func_800204F8(arg0);
+        cancelMatchStart(arg0);
     }
 }

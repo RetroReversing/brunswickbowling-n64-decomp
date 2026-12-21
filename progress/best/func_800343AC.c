@@ -1,10 +1,10 @@
 s32 func_800149E4();
-s32 func_8001AD28();
+s32 releaseVoiceSlots();
 s32 queueItem();
 s32 listInsertAfter();
 s32 func_80021480();
 s32 startLegalScreen();
-s32 func_80022B18();
+s32 applyAudioSettings();
 s32 runHudFrames();
 s32 startVoiceRequest();
 s32 initSceneObjects();
@@ -18,7 +18,7 @@ s32 stopActiveSoundVoice();
 s32 setupScene();
 s32 func_80048718();
 s32 func_8004DAF8();
-s32 func_8004EA00();
+s32 setFillColor();
 s32 func_800527A0();
 extern s32 D_80077924;
 extern s32 D_80077934;
@@ -26,7 +26,7 @@ extern s32 D_8007D704;
 extern s32 playerNames;
 extern s32 playerNameTable;
 extern s32 D_800825D8;
-extern s32 D_800827A4[];
+extern s32 blinkListHead[];
 extern s32 D_80082F00;
 extern s32 D_80082F78;
 extern s32 D_800833B0;
@@ -104,7 +104,7 @@ void **__repair_phase_var_v1;
     if (__repair_phase_sp18 != temp_a0)
     {
       var_v0_3 = 1;
-      if (__repair_phase_sp18 != (&D_800827A4[0]))
+      if (__repair_phase_sp18 != (&blinkListHead[0]))
       {
         var_v0_2 = *__repair_phase_sp18;
         sp20 = __repair_phase_sp18;
@@ -120,9 +120,9 @@ void **__repair_phase_var_v1;
 
   if (var_v0_3 != 0)
   {
-    *((void ***) (((s8 *) (*((void **) (((s8 *) D_800827A4[0]) + 0)))) + 4)) = (void **) (*((void ***) (((s8 *) D_800827A4[0]) + 4))); do
+    *((void ***) (((s8 *) (*((void **) (((s8 *) blinkListHead[0]) + 0)))) + 4)) = (void **) (*((void ***) (((s8 *) blinkListHead[0]) + 4))); do
     {
-      *(*((void ***) (((s8 *) D_800827A4[0]) + 4))) = *((void **) (((s8 *) D_800827A4[0]) + 0));
+      *(*((void ***) (((s8 *) blinkListHead[0]) + 4))) = *((void **) (((s8 *) blinkListHead[0]) + 0));
     }
     while (0);
   }
@@ -159,12 +159,12 @@ void **__repair_phase_var_v1;
     while (0);
   }
   stopActiveSoundVoice(&D_8008F2F0);
-  func_8001AD28(&D_80082F00);
+  releaseVoiceSlots(&D_80082F00);
   func_800431D4(&hudRec);
   func_8004DAF8();
   D_8009CC40 = 1;
   setupScene(5, 2, 0x5000, 0x10);
-  func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
+  setFillColor(&D_8009CE10, 0, 0, 0, 1);
   {
     __typeof__(((u16) ((*((u16 *) (((s8 *) D_8009CE10) + 0x70))) & 0xBFFF)) + 0) callArg = (u16) ((*((u16 *) (((s8 *) D_8009CE10) + 0x70))) & 0xBFFF);
     D_80095CF0 = 0;
@@ -172,7 +172,7 @@ void **__repair_phase_var_v1;
   }
   initMenuSprites(&hudRec);
   randomizeUiSprite(&hudRec);
-  func_80022B18(&D_800891B0);
+  applyAudioSettings(&D_800891B0);
   initSceneObjects(&scoreScreenObj);
   func_800149E4(&D_800825D8);
   D_8008CBAC = 0;

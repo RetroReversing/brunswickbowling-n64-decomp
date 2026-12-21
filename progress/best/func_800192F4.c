@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80083950;
-extern s32 D_8008AAA0;
+extern s32 blinkSprite;
 extern s32 D_80092788;
 
 void func_800192F4(void *arg0) {
@@ -23,7 +23,7 @@ void func_800192F4(void *arg0) {
   s32 *__base_D_80083950;
     s32 *__base_D_8008AAA0;
 
-    __base_D_8008AAA0 = &D_8008AAA0;
+    __base_D_8008AAA0 = &blinkSprite;
   D_80092788 = 1;
   { do {  } while (0); }
   __base_D_80083950 = &D_80083950;

@@ -8,18 +8,21 @@ extern u16 *viActiveContext;
 
 /* Turns the VI blank bit (0x20 in the VI control word at viActiveContext) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
-void osViBlack(s32 active)
+/**
+ * VI blank toggle.
+ */
+void osViBlack(s32 blank)
 {
-    s32 saved_int;
-    u16 *ctrl;
+    s32 savedInterruptState;
+    u16 *viControl;
 
-    saved_int = __osDisableInt(active);
-    if (active & 0xFF) {
-        ctrl = viActiveContext;
-        *ctrl = *ctrl | 0x20;
+    savedInterruptState = __osDisableInt(blank);
+    if (blank & 0xFF) {
+        viControl = viActiveContext;
+        *viControl = *viControl | 0x20;
     } else {
-        ctrl = viActiveContext;
-        *ctrl = *ctrl & 0xFFDF;
+        viControl = viActiveContext;
+        *viControl = *viControl & 0xFFDF;
     }
-    __osRestoreInt(saved_int);
+    __osRestoreInt(savedInterruptState);
 }

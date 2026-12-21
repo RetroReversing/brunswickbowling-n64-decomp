@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BE68(void *);                      /* extern */
+M2C_UNK resetSoundChannel(void *);                      /* extern */
 M2C_UNK resetFrame(void *);                      /* extern */
 
 /* Resets a player's ten frame records (0x14 bytes each, from +4) and sets the current frame to the first one that is not yet done. */ void resetPlayerFrames(void *player) {
@@ -35,7 +35,7 @@ M2C_UNK resetFrame(void *);                      /* extern */
     frameNo2 = 8;
     frameOff2 = 0xA4;
     do {
-        func_8002BE68(player + frameOff2);
+        resetSoundChannel(player + frameOff2);
         frameNo2 += 1;
         frameOff2 += 0x14;
     } while (frameNo2 < 0xA);

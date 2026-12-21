@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013B4C();
+s32 initMenuItem();
 s32 func_80023E08();
-s32 func_8003EC54();
+s32 showOilSprite();
 extern char D_80076710[];
 extern char practiceLocationPrompt[];
 extern char matchLocationPrompt[];
@@ -31,7 +31,7 @@ extern s32 func_8002B2EC;
     char *__base_D_8008B2A4;
     s32 *var_v0;
 
-    func_80013B4C(D_80081CE8, D_80076710, D_8008B3D8, 0x15, (char *)&func_8002B2EC + 4);
+    initMenuItem(D_80081CE8, D_80076710, D_8008B3D8, 0x15, (char *)&func_8002B2EC + 4);
     if (tallyDisabled != 0) {
       s32 *var_v0_1;
         var_v0_1 = practiceLocationPrompt;
@@ -52,5 +52,5 @@ extern s32 func_8002B2EC;
         goto loop_goto_1;
     }
     __base_D_8008B2A4 = D_8008B2A4;
-    func_8003EC54(scoreScreenObj, *(s32 *)((D_8008B3DC * 4) + __base_D_8008B2A4));
+    showOilSprite(scoreScreenObj, *(s32 *)((D_8008B3DC * 4) + __base_D_8008B2A4));
 }

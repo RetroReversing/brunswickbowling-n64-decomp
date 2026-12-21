@@ -17,8 +17,8 @@ s32 func_8004E194(s32, f32);
 s32 func_800661D0();
 s32 func_8007175C();
 extern s32 D_8009CC48;
-extern u16 D_8009CD90;
-extern s32 D_8009CDD8;
+extern u16 spriteFlagBits;
+extern s32 spritePool;
 
 void func_8004E304(void *arg0, void *arg1, s32 arg2) {
     typedef struct { u8 bytes[8]; } ByteRecord8;
@@ -50,9 +50,9 @@ void func_8004E304(void *arg0, void *arg1, s32 arg2) {
     var_a2 = 0;
     for (;;) {
         var_a2 += 1;
-        if (!(D_8009CD90 & var_a1)) {
+        if (!(spriteFlagBits & var_a1)) {
             M2C_FIELD(arg0, s16 *, 0x72) = var_a1;
-            D_8009CD90 |= var_a1;
+            spriteFlagBits |= var_a1;
         } else {
             var_a1 *= 2;
             if (var_a2 < 0x10U) {
@@ -63,5 +63,5 @@ void func_8004E304(void *arg0, void *arg1, s32 arg2) {
     }
     func_800661D0(arg0 + ((D_8009CC48 << 6) + 0x120), var_a1);
     func_8004E194(arg0, 25.0f);
-    func_8007175C(D_8009CDD8, arg0);
+    func_8007175C(spritePool, arg0);
 }

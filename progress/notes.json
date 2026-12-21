@@ -144,7 +144,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ac85446e84195391a7c939fc6535b9d1d45cf7fc5c04d7a29ce1fe658b490a02"
  },
  {
-  "function": "func_80060C04",
+  "function": "initCartRomLock",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097950;\nextern char D_800A76C0[];\nextern char D_800A76B0[];\n\nvoid func_80060C04(void)\n{\n    s32 sp10;\n\n    if (D_80097950 == 0) {\n        D_80097950 = 1;\n        func_80066C50(D_800A76C0, D_800A76B0, 1);\n        func_800680F0(D_800A76C0, 0, 0);\n    }\n    func_80067FC0(D_800A76C0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795621187.577991,
@@ -153,7 +153,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8f22bbef92e79baef9914db6907e5146bdbd4b4854dc5e9927152666c8d7033f"
  },
  {
-  "function": "func_80060C04",
+  "function": "initCartRomLock",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097950;\nextern char D_800A76C0[];\nextern char D_800A76B0[];\n\nvoid func_80060C04(void)\n{\n    s32 sp10;\n\n    if (D_80097950 == 0) {\n        D_80097950 = 1;\n        func_80066C50(D_800A76C0, D_800A76B0, 1);\n        func_800680F0(D_800A76C0, 0, 0);\n    }\n    func_80067FC0(D_800A76C0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795621188.036758,
@@ -339,7 +339,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9000b91abb69dedb953662df3d591d70c51cbd4aa9405990684b789b845d4311"
  },
  {
-  "function": "__rmonThreadStatus",
+  "function": "rmonThreadStatus",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 88-byte function fingerprint edcec65b1b6a216f445c77b39ef444ad8f87f723; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621209.779826,
@@ -992,7 +992,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:760e7b7904d377a827618e767a5c45a2955331753caff2ce4c541e8d368a8f50"
  },
  {
-  "function": "_collectPVoices",
+  "function": "collectPVoices",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 84-byte function fingerprint c2f18bddd16e806324e25708593239f8a51ef21d; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621232.9032488,
@@ -1019,7 +1019,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1b76a9c893e98dbd070f77005edb7bcb35a2165c180b4a8500f10e2ce195329a"
  },
  {
-  "function": "_timeToSamples",
+  "function": "timeToSamples",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 76-byte function fingerprint f8d98550dec1b8ba2c81d24eae5855ef41bbfb18; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621233.5588322,
@@ -1028,7 +1028,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fbe3b4f5f7cd668a6add2ecd0551e1bef97f40652e6dbded291c57957ded9af4"
  },
  {
-  "function": "__nextSampleTime",
+  "function": "getNextSampleTime",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 84-byte function fingerprint 6ae8850be241d6aefe0e55439c9e4b1e6a88c338; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621233.7855098,
@@ -1073,7 +1073,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:60e839f71274c1c064b104e4c85dc708e7629172bce35a8cd65a0bbfb2d33462"
  },
  {
-  "function": "func_8006C3A4",
+  "function": "waitForSyncMessage",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        func_80066C50(D_800ACBB0, D_800ACBA0, 1);\n        func_800680F0(D_800ACBB0, 0, 0);\n    }\n    func_80067FC0(D_800ACBB0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795621682.516727,
@@ -1082,7 +1082,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
  },
  {
-  "function": "func_8006C3A4",
+  "function": "waitForSyncMessage",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 func_80067FC0();\ns32 func_800680F0();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        func_80066C50(D_800ACBB0, D_800ACBA0, 1);\n        func_800680F0(D_800ACBB0, 0, 0);\n    }\n    func_80067FC0(D_800ACBB0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795621685.781142,
@@ -1099,7 +1099,7 @@
   "score_after": 60
  },
  {
-  "function": "func_8000EBB0",
+  "function": "getFrameRecActiveMask",
   "text": "Compiler detection: func_8000EBB0's saved C scores 90 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 230 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795622892.742322,
@@ -1163,7 +1163,7 @@
   "score_after": 130
  },
  {
-  "function": "func_8002D2D0",
+  "function": "addRackPins",
   "text": "Compiler detection: func_8002D2D0's saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 275 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795622960.1111512,
@@ -1171,7 +1171,7 @@
   "score_after": 5
  },
  {
-  "function": "func_80049BE8",
+  "function": "setListTint",
   "text": "Compiler detection: func_80049BE8's saved C scores 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 285 under its own settings. Evidence: 7 of 12 matched neighbours were judged with it; its code habits agree with that compiler better (+1 against -1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795622962.116008,
@@ -1251,7 +1251,7 @@
   "score_after": 930
  },
  {
-  "function": "func_8001EBE4",
+  "function": "initContainerLists",
   "text": "Profile probe: this saved C scores 2120 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 2610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795623147.751106,
@@ -1275,7 +1275,7 @@
   "score_after": 295
  },
  {
-  "function": "func_8004EA60",
+  "function": "openScoreWindow",
   "text": "Profile probe: this saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 524 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795623153.276905,
@@ -1500,7 +1500,7 @@
   "score_after": 0
  },
  {
-  "function": "__rmonSendFault",
+  "function": "rmonSendFault",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 92-byte function fingerprint 4ba3cef3bda0e9bd73c2cd3e4028099f21882aef; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795623895.0258482,
@@ -1541,7 +1541,7 @@
   "score_after": 255
  },
  {
-  "function": "func_80060C04",
+  "function": "initCartRomLock",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097950;\nextern char D_800A76C0[];\nextern char D_800A76B0[];\n\nvoid func_80060C04(void)\n{\n    s32 sp10;\n\n    if (D_80097950 == 0) {\n        D_80097950 = 1;\n        osCreateMesgQueue(D_800A76C0, D_800A76B0, 1);\n        osSendMesg(D_800A76C0, 0, 0);\n    }\n    osRecvMesg(D_800A76C0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795629102.968281,
@@ -1550,7 +1550,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8f22bbef92e79baef9914db6907e5146bdbd4b4854dc5e9927152666c8d7033f"
  },
  {
-  "function": "func_80060C04",
+  "function": "initCartRomLock",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097950;\nextern char D_800A76C0[];\nextern char D_800A76B0[];\n\nvoid func_80060C04(void)\n{\n    s32 sp10;\n\n    if (D_80097950 == 0) {\n        D_80097950 = 1;\n        osCreateMesgQueue(D_800A76C0, D_800A76B0, 1);\n        osSendMesg(D_800A76C0, 0, 0);\n    }\n    osRecvMesg(D_800A76C0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795629104.091883,
@@ -1559,7 +1559,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8f22bbef92e79baef9914db6907e5146bdbd4b4854dc5e9927152666c8d7033f"
  },
  {
-  "function": "func_8006C3A4",
+  "function": "waitForSyncMessage",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2; review compiler settings before accepting\nCandidate C:\n/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        osCreateMesgQueue(D_800ACBB0, D_800ACBA0, 1);\n        osSendMesg(D_800ACBB0, 0, 0);\n    }\n    osRecvMesg(D_800ACBB0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795629291.0940642,
@@ -1568,7 +1568,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ace4739608f592960f45faa7cfbd44fb8b3fee7ee8447d0f6c7c5ba3ed3ffd6c"
  },
  {
-  "function": "func_8006C3A4",
+  "function": "waitForSyncMessage",
   "text": "byte match with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns2; review compiler settings before accepting\nCandidate C:\ns32 func_80033A90();\ns32 osRecvMesg();\ns32 osSendMesg();\nextern s32 D_800A39A0;\nextern char D_80067C70[];\nextern char D_800677A8[];\nextern char D_800B6FF8[];\n\nextern s32 D_80097DB0;\nextern char D_800ACBB0[];\nextern char D_800ACBA0[];\n\nvoid func_8006C3A4(void)\n{\n    s32 sp10;\n\n    if (D_80097DB0 == 0) {\n        D_80097DB0 = 1;\n        osCreateMesgQueue(D_800ACBB0, D_800ACBA0, 1);\n        osSendMesg(D_800ACBB0, 0, 0);\n    }\n    osRecvMesg(D_800ACBB0, &sp10, 1);\n}",
   "by": "autopilot",
   "created_at": 1795629292.5694861,
@@ -1593,7 +1593,7 @@
   "score_after": 1635
  },
  {
-  "function": "func_8002FF50",
+  "function": "setPointsFromConfig",
   "text": "Profile probe: this saved C scores 1570 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795630763.505915,
@@ -1684,7 +1684,7 @@
   "score_after": 3392
  },
  {
-  "function": "func_80025438",
+  "function": "showRoundTitle",
   "text": "Range check #364: this function's C matches with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but its neighbours are built by the project's compiler (func_80025438's C matches the game with today's compiler too: it says nothing about the compiler). Look for C that matches with the project's compiler.",
   "by": "autopilot",
   "created_at": 1795641140.629168,
@@ -1733,7 +1733,7 @@
   "score_after": 272
  },
  {
-  "function": "func_80032AB0",
+  "function": "setLaneFrame",
   "text": "Range check #365: this function's C matches with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but its neighbours are built by the project's compiler (func_80032AB0's C matches the game with today's compiler too: it says nothing about the compiler). Look for C that matches with the project's compiler.",
   "by": "autopilot",
   "created_at": 1795641603.618902,
@@ -1750,15 +1750,7 @@
   "score_after": 160
  },
  {
-  "function": "func_80054FB4",
-  "text": "Compiler detection: func_80054FB4's saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2, 275 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1795641715.244687,
-  "score_before": 275,
-  "score_after": 60
- },
- {
-  "function": "func_8003EB8C",
+  "function": "showFaceSprite",
   "text": "Compiler detection: func_8003EB8C's saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 210 under its own settings. Evidence: 12 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795641838.921939,
@@ -1766,7 +1758,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8003EC54",
+  "function": "showOilSprite",
   "text": "Compiler detection: func_8003EC54's saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 210 under its own settings. Evidence: 12 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795641896.82081,
@@ -1782,7 +1774,7 @@
   "score_after": 60
  },
  {
-  "function": "func_8003EBF0",
+  "function": "loadControlSetEntry",
   "text": "Compiler detection: func_8003EBF0's saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 210 under its own settings. Evidence: 12 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795641898.433312,
@@ -1926,7 +1918,7 @@
   "score_after": 285
  },
  {
-  "function": "func_80015E04",
+  "function": "advanceFrame",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 170 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345438.67979,
@@ -2006,7 +1998,7 @@
   "score_after": 1789
  },
  {
-  "function": "func_8001FDE8",
+  "function": "slideChannelLevels",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 740 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 995 under its own settings (the saved C: 130); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345461.6104581,
@@ -2022,7 +2014,7 @@
   "score_after": 1770
  },
  {
-  "function": "func_80037978",
+  "function": "resetVoiceSlot",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 60 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 710 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345464.344539,
@@ -2078,7 +2070,7 @@
   "score_after": 1734
  },
  {
-  "function": "func_8002D2D0",
+  "function": "addRackPins",
   "text": "Profile probe: this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 275 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345480.6970189,
@@ -2094,7 +2086,7 @@
   "score_after": 350
  },
  {
-  "function": "func_80031640",
+  "function": "findTiebreakPartner",
   "text": "Profile probe: this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345484.299448,
@@ -2166,7 +2158,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8003EBF0",
+  "function": "loadControlSetEntry",
   "text": "Profile probe: this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345497.713359,
@@ -2174,7 +2166,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8003EB8C",
+  "function": "showFaceSprite",
   "text": "Profile probe: this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345499.698847,
@@ -2206,7 +2198,7 @@
   "score_after": 410
  },
  {
-  "function": "func_8003EC54",
+  "function": "showOilSprite",
   "text": "Profile probe: this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345503.4972649,
@@ -2238,7 +2230,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80046338",
+  "function": "queueVoiceObject",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 712 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 911 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345512.6501582,
@@ -2246,7 +2238,7 @@
   "score_after": 712
  },
  {
-  "function": "func_800118B8",
+  "function": "copyRecordKeepId",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1890 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3055 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345513.0263748,
@@ -2262,7 +2254,7 @@
   "score_after": 295
  },
  {
-  "function": "func_8004EA60",
+  "function": "openScoreWindow",
   "text": "Profile probe: this saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 518 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345516.419167,
@@ -2278,7 +2270,7 @@
   "score_after": 220
  },
  {
-  "function": "func_8003FE3C",
+  "function": "findFirstSetBitEntry",
   "text": "Profile probe: this saved C scores 450 under sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345518.875266,
@@ -2294,7 +2286,7 @@
   "score_after": 665
  },
  {
-  "function": "func_8001F540",
+  "function": "openDeleteGameConfirm",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345520.046727,
@@ -2334,7 +2326,7 @@
   "score_after": 1021
  },
  {
-  "function": "func_8004EA00",
+  "function": "setFillColor",
   "text": "Profile probe: this saved C scores 525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345530.218358,
@@ -2342,7 +2334,7 @@
   "score_after": 525
  },
  {
-  "function": "func_800223C4",
+  "function": "tickObjectChildren",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 873); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345530.5223548,
@@ -2374,7 +2366,7 @@
   "score_after": 220
  },
  {
-  "function": "func_8002EC80",
+  "function": "updateTallyPrompt",
   "text": "Profile probe: this saved C scores 500 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345542.88264,
@@ -2382,7 +2374,7 @@
   "score_after": 500
  },
  {
-  "function": "func_8002D4C0",
+  "function": "formatRackDifference",
   "text": "Profile probe: this saved C scores 470 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345543.137718,
@@ -2390,7 +2382,7 @@
   "score_after": 470
  },
  {
-  "function": "func_80022B80",
+  "function": "copyRecordKeepWord1",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 640); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345546.163349,
@@ -2566,7 +2558,7 @@
   "score_after": 1735
  },
  {
-  "function": "func_80054644",
+  "function": "refillStreamBuffer",
   "text": "Profile probe: this saved C scores 420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345583.06195,
@@ -3870,7 +3862,7 @@
   "score_after": 15062
  },
  {
-  "function": "func_80039738",
+  "function": "drawTextLine",
   "text": "Profile probe: this saved C scores 19256 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 23228 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345884.078631,
@@ -4078,7 +4070,7 @@
   "score_after": 12835
  },
  {
-  "function": "func_80039738",
+  "function": "drawTextLine",
   "text": "Profile probe: this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 18609 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796346056.59548,
@@ -4174,7 +4166,7 @@
   "score_after": 100
  },
  {
-  "function": "func_8001FDE8",
+  "function": "slideChannelLevels",
   "text": "Profile probe: this saved C scores 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (425 functions of this project were built with it), 130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796347560.663411,
@@ -4230,7 +4222,7 @@
   "score_after": 535
  },
  {
-  "function": "func_8001F540",
+  "function": "openDeleteGameConfirm",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796352115.625016,
@@ -4630,7 +4622,7 @@
   "score_after": 2129
  },
  {
-  "function": "func_8001161C",
+  "function": "streamBitsValue",
   "text": "One live faithful two-argument trial, s32 func_800114EC(void *arg0, s32 arg1); call func_800114EC(arg0, arg2), scored 325/18 target insns vs 19 candidate. Lower than historical saved score 5; current score baseline may differ. Target signature evidence remains: jal func_800114EC with a0=original arg0 and a1 copied from a2 in delay slot. Candidate differs in prologue save order and register/delay-slot allocation. No match.",
   "by": "manual-caed05e4fba54a56",
   "created_at": 1796580709.814692,
@@ -4639,7 +4631,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d2da0b396d34f1ded80b0ff407f959458b60c8817a2c7ec54f629a78ed714e1"
  },
  {
-  "function": "func_800116AC",
+  "function": "serializeValue",
   "text": "func_800116AC, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2; saved best score 5 rechecked exactly 5. Only mismatch: target `move $a1,$a2` in `jal func_800114EC` delay slot; saved draft emits `move $a0,$a2`. Target assembly shows `$a0` remains caller arg0, `$a1` gets arg2. Callee matched signature is 2 params but direct C `func_800114EC(arg0,arg2)` scored 325 and moved `move $s0,$a1` from branch delay into prologue; target call-slot move did not appear as the delay-slot instruction. Faithful variant with `temp_v0` and common store under original condition also scored 325 with same diff; inverted condition/shared output store scored 665 and inverted branch. Reusable gap: callee signature alone does not give a caller repair that preserves the live `$a0` and schedules arg2 into `$a1` at the call while keeping the arg1 pointer save in the branch delay. No exact source found; no scaffolding changes.",
   "by": "manual-f8131c553d6647ff",
   "created_at": 1796580872.297038,
@@ -4648,7 +4640,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a915b64da5923d3197b4e7143dd8bbfb139a5b7b8ad87cbae68edaba0731267a"
  },
  {
-  "function": "func_8001161C",
+  "function": "streamBitsValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Three serial local fast_judge trials; no live candidate submitted. Exact callee is s32 func_800114EC(void *, s32): bit reader, returns accumulated int; caller stores low 16 bits via sh. Repeated faithful two-arg source with result local and with explicit `u16 *out=arg1` both scored 325 (same assembly; extra early move s0,a1 before ra save, branches to 0x30 instead of 0x2c, and misses delay-slot move a1,a2). Reversed branch/common post-branch store form scored 665 with 8 reordered positions and bnez where target has beqz. No new match or improvement; saved historical 5 remains.",
   "by": "manual-106b5fcc9ca44b0a",
   "created_at": 1796580959.377909,
@@ -4701,7 +4693,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
  },
  {
-  "function": "func_800115D4",
+  "function": "streamBits",
   "text": "Focused slot experiment (one compile): changed only the prototype of func_800114EC from u8 to s32, score stayed 5 and produced the same known row-12 allocation mismatch (target move $a1,$a2; candidate move $a0,$a2). Prior history reports explicit func_800114EC(arg0,arg2) regressed to 325. Both current instructions otherwise match (18 total); investigate value lifetime/register allocation around the call, especially preserving $a0 and moving arg2 to $a1. No new repair family demonstrated.",
   "by": "manual-ed90a316dffd4562",
   "created_at": 1796587223.573316,
@@ -4768,7 +4760,7 @@
   "score_after": 1420
  },
  {
-  "function": "func_800115D4",
+  "function": "streamBits",
   "text": "Exact 18-instruction match confirmed by compile_and_diff. Correct both callee contracts: func_80011460 is void(void *, s32, s32), call with (arg0, *arg1, arg2); func_800114EC is s32(void *, s32), call with (arg0, arg2). The u8* destination yields the target lbu/sb behavior. This is the byte-width sibling of func_80011664/func_8001161C.",
   "by": "manual-f22f185145ec45ab",
   "created_at": 1796589702.974249,
@@ -4907,7 +4899,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
  },
  {
-  "function": "func_8005B9F0",
+  "function": "setVoiceParamByOwner",
   "text": "Matched with func_800726E0 in monopoly's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1796669964.199237,
@@ -5042,7 +5034,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5ff233339d755492ba5bd0b743f46f933877c65a12bf6a5c88fb968b096ea45b"
  },
  {
-  "function": "func_8002D4C0",
+  "function": "formatRackDifference",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 470 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 550 under its own settings, so func_8002D4C0 now builds with it (this function only; score 470). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670154.471303,
@@ -5050,7 +5042,7 @@
   "score_after": 470
  },
  {
-  "function": "func_8004EA00",
+  "function": "setFillColor",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 585 under its own settings, so func_8004EA00 now builds with it (this function only; score 525). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670155.464849,
@@ -5067,7 +5059,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:60e839f71274c1c064b104e4c85dc708e7629172bce35a8cd65a0bbfb2d33462"
  },
  {
-  "function": "func_8004EA60",
+  "function": "openScoreWindow",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 518 under its own settings, so func_8004EA60 now builds with it (this function only; score 60). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670174.574133,
@@ -5084,7 +5076,7 @@
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ec943dfd2ee8a7da40fc2fdad89218e5ea4e9c44568edd8d1650238aefcf004a"
  },
  {
-  "function": "func_8003EC54",
+  "function": "showOilSprite",
   "text": "Compiler detection: func_8003EC54's saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 65 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1796670319.81854,
@@ -5092,7 +5084,7 @@
   "score_after": 5
  },
  {
-  "function": "func_8003EC54",
+  "function": "showOilSprite",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 65 under its own settings, so func_8003EC54 now builds with it (this function only; score 5). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670321.833471,
@@ -5100,7 +5092,7 @@
   "score_after": 5
  },
  {
-  "function": "func_8003EB8C",
+  "function": "showFaceSprite",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 210 under its own settings, so func_8003EB8C now builds with it (this function only; score 150). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670322.638767,
@@ -5108,7 +5100,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8003EBF0",
+  "function": "loadControlSetEntry",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 150 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 210 under its own settings, so func_8003EBF0 now builds with it (this function only; score 150). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670342.981637,
@@ -5116,7 +5108,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8004D280",
+  "function": "allocScoreNodePool",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 440 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 450 under its own settings, so func_8004D280 now builds with it (this function only; score 440). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670345.158116,
@@ -5124,7 +5116,7 @@
   "score_after": 440
  },
  {
-  "function": "func_80022B80",
+  "function": "copyRecordKeepWord1",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796670348.273543,
@@ -5132,7 +5124,7 @@
   "score_after": 1690
  },
  {
-  "function": "func_800118B8",
+  "function": "copyRecordKeepId",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1890 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3055 under its own settings (the saved C: 455); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796670349.2211032,
@@ -5148,7 +5140,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800223C4",
+  "function": "tickObjectChildren",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 773); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796670485.180373,
@@ -5156,7 +5148,7 @@
   "score_after": 1063
  },
  {
-  "function": "func_80054644",
+  "function": "refillStreamBuffer",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1190 under its own settings, so func_80054644 now builds with it (this function only; score 420). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670511.276084,
@@ -5164,7 +5156,7 @@
   "score_after": 420
  },
  {
-  "function": "func_80046338",
+  "function": "queueVoiceObject",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 721 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 911 under its own settings, so func_80046338 now builds with it (this function only; score 721). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796670516.62401,
@@ -5524,7 +5516,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8003EB8C",
+  "function": "showFaceSprite",
   "text": "Best remains score 5 (target 25 insns, only row 14 differs): target `addu $v0,$s0,$v0`, saved source `addu $v0,$v0,$s0`. The target function is 25 instructions and project target C has `s32 func_8003E7FC()` call with (arg0,arg1), while matched callee takes one parameter; changing call/prototype to one arg was a faithful ABI cleanup but stayed score 5. Local prove_chain --families all judged 124 variants with no improvement, repeated under mfp32 flip (also no improvement). Compiler pass report for SN GCC 2.7.2 profile (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): pseudoregisters s0 priority .400 (4 refs/20 live), s1 .167 (3/18); no compiler source exists for SN passes. Single remaining mismatch is commutative add operand ordering; likely needs a source/typed-pointer restructuring and a targeted Rust repair gap, not established reusable rule yet. No permuter repair added.",
   "by": "manual-6bfedd9dbce54b97",
   "created_at": 1796672153.782784,
@@ -5557,7 +5549,7 @@
   "score_after": 535
  },
  {
-  "function": "func_80036EB4",
+  "function": "rotatePixelChannels",
   "text": "Explicit intermediates improve saved 45 -> 35, with exact target opcode order and only register assignment differences. Candidate: /tmp/dd-br-dec9-6/candidate-explicit.c. Change: compute full 0xFFFF value, top bits, shifted value, low bit, then F800/7C0 masks and compose; faithful to in-place u16 bit rotation. Current remaining diff starts at load: target lhu $a1 then preserves masked full color in $v1; candidate lhu $v1 then masked result $v0. Target also ORs shifted-top into $v0 before low bit; candidate has two ORs with $a0/$a1 swapped. No repair family found by prove_chain all (247 variants) or fp-flip (247). Next: use passes on explicit candidate; test source forms that keep original color in a1 and make widened value live through green extraction. No compiler source installed for SN 2.8.1.",
   "by": "manual-a34fa27e080c4d20",
   "created_at": 1796821993.016004,
@@ -5566,7 +5558,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20f67c70126eef14a1bd53654f431a2428b596eba7081b29e0c65f2c0b8852f5"
  },
  {
-  "function": "func_80036EB4",
+  "function": "rotatePixelChannels",
   "text": "Regrouped the final OR expression left associatively. This matches the target accumulator order: OR the doubled high bits into v0, then OR the low bit into v0. Score improved 35 to 25. Faithful change: only boolean OR association changed. Live candidate recorded by setup.py try at revision f515d996b5b95bff112c. Five register only differences remain; first is target load into a1 versus candidate load into v1. An overwrite in place low bit variant scored 40 and was not submitted.",
   "by": "manual-a34fa27e080c4d20",
   "created_at": 1796822309.110056,
@@ -6892,7 +6884,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9c8046e3887a73953c212e2c91da78a9be702b9df13c06a8142b16d7b43c23be"
  },
  {
-  "function": "func_80022B80",
+  "function": "copyRecordKeepWord1",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1690 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2720 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797001897.583662,
@@ -6919,7 +6911,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d941fbe06e4e3a8f8538ae3cb9bb20a18809ac09b532237605e196007a96a493"
  },
  {
-  "function": "func_800223C4",
+  "function": "tickObjectChildren",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1063 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1283 under its own settings (the saved C: 681); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797001945.991893,
@@ -8178,7 +8170,7 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af57b114367a9dac9f346d25c940191b008b078416bbeab520287aa6cfc8b2cc"
  },
  {
-  "function": "func_80039738",
+  "function": "drawTextLine",
   "text": "Profile probe: this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 18609 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797002862.92046,
@@ -8358,7 +8350,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ecc3b451be14b81a5d137eab4a185348b7b132bd5c8e4207ac05bf80f4a77b39"
  },
  {
-  "function": "func_8002FF50",
+  "function": "setPointsFromConfig",
   "text": "Fresh holder br-dec11-3f evidence: SN272 profile diagnostics on candidate 9eef3131391f0708009a: -G8 -mips2 -O2 score1570; -G0 -mips2 -O2 score500; -G0 -mips3 -O2 score500. Current SN281 profile remains best at 300. Target-backed D_8008B130 data unit is 252 bytes (9*0x1C); target indexes by idx*28 and loads +0x15/+0x16. Corrected the source view to nine 28-byte rows with fields at +0x15/+0x16; current-profile diagnostic unchanged score300. This fixes source extent/layout representation but not codegen. Bounded proof over expression_or_near_repair, temporary_hoist, temporary_hoist_block, address_temporary, run_weight_scope, single_field_record, expanded_field_record_view, inferred_record_layout and symbol_address_local judged 63 children, no child improved. No unsafe families were included. Output file was not saved because evidence directory did not exist; saved best unchanged.",
   "by": "manual-c4774cd163ab426d",
   "created_at": 1797003011.829686,
@@ -8366,7 +8358,7 @@
   "score_after": 300
  },
  {
-  "function": "func_8002FF50",
+  "function": "setPointsFromConfig",
   "text": "Exact match completed by holder br-dec11-3f. Trial 91cab2df89b8ad8a6ef3 was applied via suggest; summary now says matched, 28 instructions, score 0. Profile: SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. The faithful source change materializes `(field >= 6)` into an s32 local, then tests it; target `slti/xori/beqz` is matched exactly. Direct `>=`, `!(field<6)`, and `(field<6)^1` all stayed score300 / slti+bnez. Full before/after source and trial JSON at /tmp/br-dec11-3f-evidence/. Data checks: D_8008B130 is 252 bytes (9*0x1C), indexed at stride0x1C and fields +0x15/+0x16; correcting the row declaration extent was faithful but codegen unchanged (score300). Report example #184683593987 classified as other for review; no library code changed.",
   "by": "manual-c4774cd163ab426d",
   "created_at": 1797003340.801287,
@@ -9689,7 +9681,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
  },
  {
-  "function": "func_800223C4",
+  "function": "tickObjectChildren",
   "text": "WARNING: saved historical best 681 has a suspected link-field/base-offset defect. It does `arg0 += 8` then reads `M2C_FIELD(arg0, s32 *, 8)`, i.e. offset 0x10 from the original argument, and resets `sp10 = arg0` at each loop head, so the loop cursor does not advance. Target assembly keeps base in $s0, initializes cursor to base+8, loads link from base+8, compares cursor to that value, then advances cursor from cursor+4 before the indirect call. `guess_struct(arg0)` independently identifies a pointer field at offset 0x08. A corrected base/cursor source is preserved at `/tmp/brunswick_func_800223C4_candidate_1293.c` (app trial 184683624231, score 1293; higher score because GCC allocated cursor in $s0 and changed frame from target 0x28 to 0x20). The source-level pointer offsets, types and traversal are better supported, but stack/register shape remains unresolved; do not discard this semantic finding based on score alone.",
   "by": "manual-8cdf1169f1f84139",
   "created_at": 1797031104.102353,
@@ -9847,7 +9839,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
  },
  {
-  "function": "func_800223C4",
+  "function": "tickObjectChildren",
   "text": "Hand-off of func_800223C4: best 681 (15 differing rows) in /tmp/dd-br-dec11-6s/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x28 | addiu $sp, $sp, -0x18\n  s | sw $s0, 0x20($sp) | sw $s0, 0x10($sp)\n  s | sw $ra, 0x24($sp) | sw $ra, 0x14($sp)\n  r | addiu $v0, $s0, 8 | addiu $s0, $s0, 8\n  < | sw $v0, 0x10($sp) | \n  < | lw $v0, 8($s0) | \n  i | lw $v1, 0x10($sp) | lw $v0, 8($s0)\n  r | beq $v1, $v0, 0x60 | beq $s0, $v0, 0x54\n  | | sw $v0, 0x18($sp) | nop\n  r | lw $a0, 4($v1) | lw $a0, 4($s0)\n  < | sw $a0, 0x10($sp) | \n  i | j func_800223C4+0x2c | j func_800223C4+0x28\n  s | lw $ra, 0x24($sp) | lw $ra, 0x14($sp)\n  s | lw $s0, 0x20($sp) | lw $s0, 0x10($sp)\n  s | addiu $sp, $sp, 0x28 | addiu $sp, $sp, 0x18\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v0 (1 row):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 94 puts a value computed from pseudo 96 into $v0 (the function's result).\n  cause: return-value copy: insn 24 puts a value computed from pseudo 91 into $v0 (the function's result).\n\nTried (approach: score):\n  - faithful base/cursor traversal, saved candidate: app score 681 (baseline)\n  - base/cursor explicit locals, cursor initialized to base+8 and advanced from cursor+4: 1293\n  - stable-base alias spelling: 2034\n  - head-tested while form preserving cursor traversal: 1478\n  - typed void** cursor candidate: prepared only, not compiled because app move-on limit was reached\n\nFindings:\nSemantic warning: saved historical best 681 appears to traverse incorrectly: it offsets arg0 by 8, then reads offset 8 again (original +0x10), and resets the cursor at loop head. Target assembly instead holds base, initializes cursor to base+8, reloads link at base+8 each iteration, compares cursor, loads next from cursor+4 and advances before callback. guess_struct independently supports a link pointer at +8. Matched func_80022434 uses pointer-to-pointer link updates at offsets 0 and 4, supporting typed_cursor.c as a source hypothesis but not proving this function full node type. Corrected candidates and exact target evidence are preserved in /tmp/brunswick_func_800223C4_evidence/; the typed cursor candidate was not compiled due app move-on budget. Best remains 681; best corrected traversal score is 1293, while the latest faithful loop-shape trial scored 1478. Frame/register allocation remains the specific stall. No synthetic padding or volatile qualifiers used.",
   "by": "manual-8cdf1169f1f84139",
   "created_at": 1797033550.537067,
@@ -9856,7 +9848,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c315e8f0636c79c99247bde67ffd64b4672141e1c7d1a36349860f3bf9df4cd9"
  },
  {
-  "function": "func_800223C4",
+  "function": "tickObjectChildren",
   "text": "handed off at 681: see the note (5 approaches tried)",
   "by": "manual-8cdf1169f1f84139",
   "created_at": 1797033550.551274,
@@ -10588,7 +10580,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
  },
  {
-  "function": "func_80046338",
+  "function": "queueVoiceObject",
   "text": "Matched helper func_8001C210 takes a pointer-to-list-node pointer, so D_8008BA98 and local sp38 should be s32 * and the helper declared void(s32 *,s32 **). Corrected candidate attempt 184683624479 ties 712 with identical diff; /tmp/brunswick-terra3u-evidence/pointer-slot.c. Target writes additional local stack slots +0x18/+0x28/+0x30 before the helper and copies +0x28\u2192+0x20 and +0x18\u2192+0x10 after; only +0x38 escapes. Their source purpose is unknown; no evidence supports fabricating an escaped aggregate or volatile locals. SN281 -g also 712.",
   "by": "manual-bbf4e123f0cc432a",
   "created_at": 1797043988.624031,
@@ -10731,7 +10723,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a6ff794b7f8b911d898e7f09a69c3f3b30a17015503711648c236a6beb827afe"
  },
  {
-  "function": "func_80046338",
+  "function": "queueVoiceObject",
   "text": "Hand-off of func_80046338: best 712 (15 differing rows) in /tmp/brunswick-terra3u-evidence/pointer-slot.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x20\n  s | sw $s0, 0x40($sp) | sw $s0, 0x18($sp)\n  s | sw $ra, 0x44($sp) | sw $ra, 0x1c($sp)\n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  < | sw $s0, 0x18($sp) | \n  < | sw $s0, 0x30($sp) | \n  < | sw $s0, 0x28($sp) | \n  < | sw $v0, 0x38($sp) | \n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  < | sw $v0, 0x20($sp) | \n  r | sw $v1, 0x10($sp) | sw $v0, 0x10($sp)\n  s | lw $ra, 0x44($sp) | lw $ra, 0x1c($sp)\n  s | lw $s0, 0x40($sp) | lw $s0, 0x18($sp)\n  s | addiu $sp, $sp, 0x48 | addiu $sp, $sp, 0x20\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (1 row):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 98 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 98 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 98 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - correct list-node pointer slot and matched callee signature: 712 identical diff\n  - SN281 -g 712; SN272-0004 and -0006 each 1011\n\nFindings:\nTarget writes stack +18/+28/+30 then copies +28 to +20 and +18 to +10 across helper call. Only +38 escapes as pointer-to-list-node slot; matched helper has no apparent access to surrounding locals. No evidence justifies invented volatile or escaped aggregate. Tied corrected pointer source in /tmp/brunswick-terra3u-evidence/pointer-slot.c.",
   "by": "manual-bbf4e123f0cc432a",
   "created_at": 1797046636.380702,
@@ -10740,7 +10732,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:725b5c632b21ef704b31a9909c8fc7e8522701372eb56c1e7e231cef69b4ab3e"
  },
  {
-  "function": "func_80046338",
+  "function": "queueVoiceObject",
   "text": "handed off at 712: see the note (2 approaches tried)",
   "by": "manual-bbf4e123f0cc432a",
   "created_at": 1797046636.393896,
@@ -12482,7 +12474,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0b01361d6231515b4c55dc7fb5a547183852448f075143b377c103e11c8c7f42"
  },
  {
-  "function": "func_80032AB0",
+  "function": "setLaneFrame",
   "text": "Range check #367: this function's C matches with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but its neighbours are built by the project's compiler (func_80032AB0's C matches the game with today's compiler too: it says nothing about the compiler). Look for C that matches with the project's compiler.",
   "by": "autopilot",
   "created_at": 1797065838.045006,
@@ -12875,7 +12867,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80032AB0",
+  "function": "setLaneFrame",
   "text": "Range check #369: this function's C matches with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but its neighbours are built by the project's compiler (func_80032AB0's C matches the game with today's compiler too: it says nothing about the compiler). Look for C that matches with the project's compiler.",
   "by": "autopilot",
   "created_at": 1797116305.5822542,
@@ -13546,7 +13538,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d87826d77426eac40b92daf221a0aae9ad361673df805adce0eef310cf972508"
  },
  {
-  "function": "func_8004EA00",
+  "function": "setFillColor",
   "text": "Best C (score 305, 86%): temp=(arg3>>2)&0x3E; a1=((s8)arg1<<8)&~0x7FF; a2=(arg2<<3)&0x7C0; a1|=a2; temp|=a1; temp=(arg4&1)|temp; temp&=0xFFFF; both=(temp<<16)|temp; store (s32)both>>31 at +0x98 and both at +0x9C. Remaining diff: target loads arg4 (lw 0x10(sp)) after the a3 or-chain into $v1 and keeps the low word in $t1 via move (lo copy); compiler loads arg4 early into $v0 and returns the low word in $v1 instead. Tried: lo copy variable (305, no change), reordering a1/a2 (425->305 kept). Next step: force the arg4 read later (e.g. read it through a temp assigned after the a3 chain, or split the 'both' into a separate 'v0' temporary), and check that the sign store uses the copy in $t0.",
   "by": "claude-haiku-68",
   "created_at": 1797179733.810179,
@@ -13555,7 +13547,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d07776b15abcea1529d0a0780ede8a806545848371ec6e82b28e558023e15e4"
  },
  {
-  "function": "func_80052860",
+  "function": "startSpTask",
   "text": "Structure matches: D_8009DE10=0; load m2208 (off 0x2208); store arg0 to m2210 unconditionally (in the bnez delay slot); if m2208==0 {m220C=1; osSpTaskLoad(arg0); osSpTaskStartGo(arg0);}. Best is 560 (ae18d0ea90fe; local repair variant 2 gave 520 by changing osSpTaskLoad to no-arg prototype, which is not the true signature so not kept). Remaining diff: compiler saves s0 and does `move $s0,$a0` at function entry before the D store; target does the move after the lw of m2208 (in the delay slot of bnez). Tried: reordering with temp v loaded before store (560, same asm), local repairs (560-911). Not matched.\nReordered source: D=0; v=m2208; m2210=arg0; if(v==0){...}\nunchanged score 560; compiler still hoists move s0,a0 and sw s0 to the entry",
   "by": "claude-haiku-69",
   "created_at": 1797179739.411183,
@@ -13582,7 +13574,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18ade03dde3ac4b0c516d223b4985be4fe4076fbdd3680f56d3f8f08265a5d39"
  },
  {
-  "function": "func_80042CB4",
+  "function": "divVec3dByScalar",
   "text": "Target (31 insns): frame 0x18. Args: arg0 (a0) = out pointer returned in v0; the first f64 (x) arrives in a2:a3 and is spilled (sw a2 0x20, sw a3 0x24) then ldc1 -> x/scale; y and z are f64 on the stack (ldc1 0x28, 0x30); scale is f32 at 0x38 (lwc1, cvt.d.s). Results: three doubles x/s, y/s, z/s stored as 0x0 (sdc1), 0x8, 0x10 of a 24-byte temp, then copied as 6 words to out+0..0x17. Best C scores 900 (68.9%): frame 0x20 instead of 0x18 and ldc1 of args from the wrong slots. Tried: struct-return copy (900). A u64 union for the first arg (a2:a3 integer pair) was submitted but the tool returned the stale 900 result (compile was interrupted by a progress change); unverified. Next step: make the first arg an integer pair (u64 union) so the spill of a2/a3 happens, and build the frame as a 24-byte local without the padding to get 0x18.",
   "by": "claude-haiku-68",
   "created_at": 1797180584.089487,
@@ -13792,7 +13784,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:94844a8c21183372986f18da8ff13975e2da9cb14cf882a648563c0611822e40"
  },
  {
-  "function": "func_8002BE68",
+  "function": "resetSoundChannel",
   "text": "Not matched. Best saved 215 (earlier revision); current C reaches 220 (83%). Target: v1=i=0; sb arg0[9]; sh arg0[4]; v0 = arg0+v1; loop {v1++; sb v0[0xF]; sb v0[6]; v0 = arg0+v1} while v1<3; sb arg0[0xD]; sb arg0[0xE]. Candidates copy arg0 into a separate register (move $a1,$a0) and set the zero index as move $v1,$zero after the stores. Tried: void*/s8* arg0, pointer p with p = arg0+i before/after the stores. None beat 220. Next step: untested \u2014 write the loop with the index as the only live value (no pointer local), e.g. store through (arg0 + i - 1) with i as the loop counter, so the compiler keeps arg0 in $a0 and only one addu per iteration.\nvoid*/s8* arg0; pointer p = arg0+i before/after stores\n220, not better than saved 215",
   "by": "claude-haiku-69",
   "created_at": 1797182910.422625,
@@ -13864,7 +13856,7 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d4dfe711a644c9dcbec908217e7b9b254ccc16e68cff4ed9cfe47d622b1a08f4"
  },
  {
-  "function": "func_80037D08",
+  "function": "countVoicesForSlots",
   "text": "Target: 24 insns, pre-test loop with slti/beqz at top and duplicated test in the delay slot of the back-jump (j .L + slti); pointer in $s0 (+4 per iter), counter in $s1, loads 0x140($s0). Tried: (1) for loop with s32* arg0 and p[0x140/4] -> 490, emits bnez at bottom, wrong layout; (2) i=0; while (i<0x10) {call(p[0x140/4]); p++; i++;} -> 490, same diff; register assignment still puts $a0 into $s1. Saved best (200, revision 14cebae588804a118ae0) is the m2c-style goto loop with void *var_s0 and var_v0 flag. Next step: try_local_repairs on saved_best 14cebae588804a118ae0 with paired_integer_lifetimes / split_integer_lifetime, or declare p before the counter so the counter is allocated first.",
   "by": "claude-haiku-69",
   "created_at": 1797183400.283335,
@@ -13882,7 +13874,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a6d88f79cc8ce1a6f70c9c2af310cb984c8a8c0898e73626603de5d8e66dc099"
  },
  {
-  "function": "func_80022B80",
+  "function": "copyRecordKeepWord1",
   "text": "Semantics: if (arg2==NULL) arg2=D_80089110; saved=arg2[1]; copy 0xA0 bytes from arg1 to arg2 in 16-byte blocks (4 lw/4 sw per iter, loop end = arg1+0xA0); arg2[1]=saved; return arg2. Frame is 8 bytes, allocated in the bnez delay slot; saved word lives in 0($sp). My hand C (plain pointer loop, and the t0..t3 temporaries version) scored 2615 / 2160, worse than the m2c saved best 465. Target also loads 4($a2) right after the join, before the copy loop. Next step: write the loop with explicit `s32 saved` kept live across the loop so it spills to the stack slot, and make the NULL assignment a separate path (if (arg2==NULL) arg2 = ...; saved = arg2[1]) so the join is at the lw; or start from saved_best (465) and try_local_repairs with structured_backedge / guard_forward_jump.",
   "by": "claude-haiku-69",
   "created_at": 1797184112.110243,
@@ -13891,7 +13883,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:969ca325a1dd58a59bfeeee6b9708f536df430f2ff28083c5147eb4dcf7816b8"
  },
  {
-  "function": "func_800118B8",
+  "function": "copyRecordKeepId",
   "text": "Target (104 bytes): a2 defaults to &D_8007F218 when NULL; saves dst[1] into an 8-byte stack slot; copies src (a1) to dst in 16-byte blocks while a1 != a1+0x1C0 (end computed before loop); after loop copies one more word src[0x70] -> dst[0x70] (dst+0x1C0), restores dst[1] from the stack slot, returns dst. Frame is 8 (saved word on stack; use volatile). Tried: temporaries per word (a,b,c,e) with non-volatile saved (2405), volatile saved + direct copy (1895), volatile saved + w0..w3 temps (1935). Compiler unrolls or re-associates the loop; the target keeps the 4 loads grouped, then 4 stores, with the copy pointer as a1 and dst as v1. Saved best is 455 from an earlier attempt. Unfinished.\nvolatile saved + direct 4-word copy loop\nscore 1895, best of this claim but saved best is 455 from earlier",
   "by": "claude-haiku-68",
   "created_at": 1797184302.927176,
@@ -13972,7 +13964,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:186b9bf036d05959606768d231d5a4b6c526dc62d61ef6e1ed879e74fbd6b220"
  },
  {
-  "function": "func_80032AB0",
+  "function": "setLaneFrame",
   "text": "Range check #370: this function's C matches with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but its neighbours are built by the project's compiler (func_80032AB0's C matches the game with today's compiler too: it says nothing about the compiler). Look for C that matches with the project's compiler.",
   "by": "autopilot",
   "created_at": 1797185681.6180868,
@@ -14432,7 +14424,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:951615c00e72ec10bcceb6b3c9e02e3149aa32022ba8e99fbd3eb052a2aa434e"
  },
  {
-  "function": "func_80057BA0",
+  "function": "f64ToUnsignedFixed",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted by the claiming agent to stop cleanly within this session's effort budget. The auto-supplied partial candidate does not compile: func_80057AC0 is declared as f64 func_80057AC0() but is called with two args in lines 30 and 32 (\"too many arguments\"), so it needs a prototype fix first (check callers via get_callers). Next step: fix the func_80057AC0 prototype, then compile_and_diff.",
   "by": "claude-haiku-68",
   "created_at": 1797190774.748613,
@@ -15495,14 +15487,6 @@
   "score_after": 33400
  },
  {
-  "function": "func_80058AF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading. Target is a ~3.2 KB printf-style formatter (format-spec parsing, switch on conversion char, calls beginTextBuffer / func_80058234 / unsignedToDigitString / formatNumberToBuffer / convertNumberToDigits / func_800583CC / formatFloatGeneral). Best supplied draft scores 64838 (rechecked); the m2c draft's registers and stack frame (-0x80 vs target -0x90, $s6/$s3 arg homes vs $s7/$s2) are wrong from the first prologue, so it is far from a match. Brief says own profile is gcc-2.7.2-kmc -O1 -g while 9 of 12 neighbours use -O2 (draft at -O2 scored 73506). Next step: rewrite from the target assembly with a clean hand-written loop (arg0 in $s6, arg1 varargs pointer in $s3) under -O1 -g first, then check the prologue/frame size matches before tuning the switch.",
-  "by": "claude-haiku-69",
-  "created_at": 1797196269.46519,
-  "score_before": 65438,
-  "score_after": 65438
- },
- {
   "function": "drawScoreSheet",
   "text": "Stalled, not matched. Best saved C: revision 2bc656ed69b7dae96a2d, score 32072 (own profile). Measured compile of f7cd40c858d889ba97b0 (sp40 changed to s8*) is also 32072, 49.7% match, 670 insns vs target 638. Mismatch: our draft emits `sll/sra` sign-extension pairs (x13) and `lhu 0x7e($sp)` on s16 temporaries (var_s6, temp_s2 etc.), while the target uses `lw 0x9C($sp)` x13 (32-bit stack args) and no sign-extension. So the s16 typing of arg1/var_s6 and the temp_sN locals is likely wrong: retype them as s32. Also tried: loop_address_hoist (33698, worse), declaration_order and signedness (no change). Next step: change arg1 and var_s6/var_s2/temp_s2/temp_s3_2/temp_s4/temp_s6/temp_v0_2/temp_v0_4 from s16 to s32 in one compile, then check the prologue (target frame -0x80 with args loaded from 0x9C..) before register tuning.\ntry_local_repairs compare (loop_address_hoist, signedness, declaration_order); sp40 u8*->s8*\nloop_address_hoist 33698 (worse); the others 32072 (no change); instruction diff unchanged",
   "by": "claude-haiku-68",
@@ -16217,7 +16201,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:65f0881a8a2ab35e64d6c8b28dbbbd0e138fffe4a0d6704b1c35ae62cfdf7c0c"
  },
  {
-  "function": "func_80057BA0",
+  "function": "f64ToUnsignedFixed",
   "text": "Best under own profile: score 5245 (revision 72d69da4e81db5daee3d), from 5535. Two fixes: func_80057AC0 is f64 func_80057AC0(u32, s32) and func_80057D70 takes four args; the D_80079E10/18/20/28 externs cause a .rodata link error, so the constants are written as literals (2^-32 for the scale, 2^31 for the three compares; read_data shows these values). Still wrong: the target's 64-bit shift/compare tail is built from many `move $v1,$zero` / `or $v1,$v1,$v0` / `subu` steps, and our branch structure differs (blez/bc1f/bc1fl vs target bc1tl .L134 x2). Also the first multiply's constant load uses $f2 in the target (ldc1 $f2) but $f0 in ours, so the scale constant is loaded before the arg is copied. Next step: rewrite the tail as explicit 64-bit (hi,lo) unsigned ops using the two-word result of func_80057AC0 and compare the branch sequence with get_assembly(focus=mismatch) before tuning registers.",
   "by": "claude-haiku-69",
   "created_at": 1797216642.004459,
@@ -16346,7 +16330,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5fec7975a010b95bcd57b9d058f906ef4db11f9479ae9c8d686d36a6ab22c57f"
  },
  {
-  "function": "func_80022B80",
+  "function": "copyRecordKeepWord1",
   "text": "Matched (465 -> 0): struct assignment of a 0xA0-byte record between a volatile save/restore of word +4, stored back through a second pointer copy (the target $a3). Family: saved_word_block_copy (decomp-repair #3286, needs pinning).",
   "by": "manual-d4374cdb023b4b04",
   "created_at": 1797227936.817348,
@@ -16397,7 +16381,7 @@
   "score_after": 515
  },
  {
-  "function": "func_80042CB4",
+  "function": "divVec3dByScalar",
   "text": "Profile probe: this saved C scores 714 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797267741.387152,
@@ -17682,7 +17666,7 @@
   "score_after": 7545
  },
  {
-  "function": "func_80039738",
+  "function": "drawTextLine",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 18609 under its own settings, so func_80039738 now builds with it (this function only; score 14703). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797269097.8411,
@@ -18461,7 +18445,7 @@
   "score_after": 1070
  },
  {
-  "function": "func_80039738",
+  "function": "drawTextLine",
   "text": "Best is 305 (saved), down from the 335 draft. Written as a clean switch plus a per-entry loop, not m2c repairs. Remaining 3 rows, all in the switch-case layout: the target shares a store tail (lui v1 once, stores c,b,a from v0) for cases 0-3, and cases 4/6/9/10 share another tail (a,b,c order). My inline per-case stores don't reproduce that, so the two j targets differ (+0x154 vs +0xf4). Also one addu operand order (s2 + f5 at target insn 181) that is unchanged by swapping operands. Tried: goto-based shared tails for all cases (4920, worse), idx from *s4 (helped), temp for m18-4 (helped, 545->305), swapping f5 operand order (no effect).\ngoto shared tails for every case (4920, worse); tail only for cases 2/3 not yet tried\n305 saved; the case-layout rows remain",
   "by": "claude-haiku-69",
   "created_at": 1797277866.439085,
@@ -18978,15 +18962,6 @@
   "score_before": 13762,
   "score_after": 11317,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e9e3f3a0413848ee47d7e5190c4ef803d375764cb921e5d35d17f0e79a659db9"
- },
- {
-  "function": "func_80058AF0",
-  "text": "Compiled the saved candidate (rev d1c95428198ea76c6d5f) under the project profile: rechecked score 64838, not a match. The handoff's kmc try_compiler check scores 74715, so kmc is not the right profile. Main mismatch: target frame is addiu $sp,-0x90 with ra at 0x84 and fp at 0x80; candidate frame is -0x80. The target keeps the format string in $s6 (from $a1) and the arg pointer in $s3 (from $a2), so the signature probably needs a third argument. A one-trial repair variant that casts the D_80097510 class-table lookups scores 65548 (worse). Tried: a 4-byte-aligned va_arg-style pointer walk, which m2c emits as M2C_FIELD on s32. Next step: change the signature to take three args (arg1, arg2, arg3) and pick the arg pointer from $a2, then resize the local buffers so the frame becomes 0x90, before touching registers.",
-  "by": "claude-haiku-69",
-  "created_at": 1797282220.895354,
-  "score_before": 65438,
-  "score_after": 65438,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f94a909419be4a3fe2d5867737e2d6044e0766cc56da31f1009db28340669db"
  },
  {
   "function": "func_8003A1C0",
@@ -20743,6 +20718,39 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Library match (goto-based, __repair_literal). Its draft needs goto labels and repair locals kept for the match; the arguments' meaning (arg0 selects TCB vs RCP, arg2 register index) is not yet confirmed. Skipped for now.",
   "by": "claude-haiku-111",
   "created_at": 1797829040.708971,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "piWriteByteAt",
+  "text": "Compiler detection: func_80054FB4's saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2, 275 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795641715.244687,
+  "score_before": 275,
+  "score_after": 60
+ },
+ {
+  "function": "vformatToBuffer",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading. Target is a ~3.2 KB printf-style formatter (format-spec parsing, switch on conversion char, calls beginTextBuffer / func_80058234 / unsignedToDigitString / formatNumberToBuffer / convertNumberToDigits / func_800583CC / formatFloatGeneral). Best supplied draft scores 64838 (rechecked); the m2c draft's registers and stack frame (-0x80 vs target -0x90, $s6/$s3 arg homes vs $s7/$s2) are wrong from the first prologue, so it is far from a match. Brief says own profile is gcc-2.7.2-kmc -O1 -g while 9 of 12 neighbours use -O2 (draft at -O2 scored 73506). Next step: rewrite from the target assembly with a clean hand-written loop (arg0 in $s6, arg1 varargs pointer in $s3) under -O1 -g first, then check the prologue/frame size matches before tuning the switch.",
+  "by": "claude-haiku-69",
+  "created_at": 1797196269.46519,
+  "score_before": 65438,
+  "score_after": 65438
+ },
+ {
+  "function": "vformatToBuffer",
+  "text": "Compiled the saved candidate (rev d1c95428198ea76c6d5f) under the project profile: rechecked score 64838, not a match. The handoff's kmc try_compiler check scores 74715, so kmc is not the right profile. Main mismatch: target frame is addiu $sp,-0x90 with ra at 0x84 and fp at 0x80; candidate frame is -0x80. The target keeps the format string in $s6 (from $a1) and the arg pointer in $s3 (from $a2), so the signature probably needs a third argument. A one-trial repair variant that casts the D_80097510 class-table lookups scores 65548 (worse). Tried: a 4-byte-aligned va_arg-style pointer walk, which m2c emits as M2C_FIELD on s32. Next step: change the signature to take three args (arg1, arg2, arg3) and pick the arg pointer from $a2, then resize the local buffers so the frame becomes 0x90, before touching registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797282220.895354,
+  "score_before": 65438,
+  "score_after": 65438,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f94a909419be4a3fe2d5867737e2d6044e0766cc56da31f1009db28340669db"
+ },
+ {
+  "function": "updateEventIndex",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stores a tempo index (func_80023DC0) at 0x50 and calls func_8001F59C on change, then func_80023B50. Callees unnamed: func_8001F59C builds the select-menu entries (unmatched, score 12507), func_80023B50 not read. Name the callees first.",
+  "by": "claude-haiku-111",
+  "created_at": 1797832298.175915,
   "score_before": 0,
   "score_after": 0
  }

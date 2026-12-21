@@ -10,10 +10,10 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern M2C_UNK strConfirmDeleteGame;
+extern M2C_UNK deleteConfirmStrings;
 extern M2C_UNK D_80083280;
 extern M2C_UNK D_80083430;
-extern M2C_UNK D_800838A4;
+extern M2C_UNK messageObjB;
 extern M2C_UNK saveStream;
 extern s32 pendingDeleteSlot;
 extern M2C_UNK deletePendingSaveSlot;
@@ -31,9 +31,9 @@ s32 confirmDeleteSlot(s32 slot) {
     if (isEmpty != 0) {
         menu = &D_80083430;
     } else {
-        menu = &D_800838A4;
+        menu = &messageObjB;
     }
-    func_8001D190(&D_80083280, &strConfirmDeleteGame, &D_800838A4, menu, 0, &deletePendingSaveSlot);
+    func_8001D190(&D_80083280, &deleteConfirmStrings, &messageObjB, menu, 0, &deletePendingSaveSlot);
     pendingDeleteSlot = slot;
     return 1;
 }

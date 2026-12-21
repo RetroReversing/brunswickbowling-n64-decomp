@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 drawCenteredBox(s32, s32, s32, s32); /* extern */
-s32 func_80039738(s32 *, s32, s32, s32, s32, s32 *); /* extern */
-s32 func_8003FE3C(s32 *, u8);                   /* extern */
+s32 drawTextLine(s32 *, s32, s32, s32, s32, s32 *); /* extern */
+s32 findFirstSetBitEntry(s32 *, u8);                   /* extern */
 s32 sprintfToBuffer(s32 *, s32 *, s32, s32 *); /* extern */
 extern s32 fmtControllerStatus;
 extern s32 strAttached;
@@ -31,7 +31,7 @@ extern s32 D_8008E9B0;
     drawCenteredBox(0x190, 0x28, 0, 0);
     loop_goto_1:
     {
- portLabel = func_8003FE3C(&D_8008E9B0, (*(u8 *)((s8 *)pak + 0x14)));
+ portLabel = findFirstSetBitEntry(&D_8008E9B0, (*(u8 *)((s8 *)pak + 0x14)));
     }
     if (0)
     {
@@ -40,6 +40,6 @@ extern s32 D_8008E9B0;
     __repair_rows: { attached = *(s32 *)((s8 *)pak + 0x20); }
 if (0) goto __repair_rows;
     sprintfToBuffer(msg, &fmtControllerStatus, portLabel, (attached != 0) ? (s32 *) (&strAttached) : (s32 *) (&strRemoved));
-    func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x6A, msg);
-    func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x7A, &strPressToContinue);
+    drawTextLine(&D_8008CEB0, 0, 1, 0x140, 0x6A, msg);
+    drawTextLine(&D_8008CEB0, 0, 1, 0x140, 0x7A, &strPressToContinue);
 }

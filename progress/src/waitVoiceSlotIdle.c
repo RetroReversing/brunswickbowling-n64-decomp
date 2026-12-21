@@ -1,7 +1,7 @@
 extern u8 voiceSlotBase[];
 
-s32 func_8005B998(s32 a);
-s32 func_8005B9F0(s32 a, s32 b);
+s32 countVoiceChannelsForSound(s32 a);
+s32 setVoiceParamByOwner(s32 a, s32 b);
 s32 func_8005BD34(s32 a);
 void func_80052A5C(s32 a);
 
@@ -12,10 +12,10 @@ void func_80052A5C(s32 a);
         return;
     }
     slotTable = voiceSlotBase;
-    if (func_8005B998(*(s32 *)(slotTable + *(s16 *)((u8 *)voiceObj + 0xE) * 4 + 0x140)) == 0) {
+    if (countVoiceChannelsForSound(*(s32 *)(slotTable + *(s16 *)((u8 *)voiceObj + 0xE) * 4 + 0x140)) == 0) {
         return;
     }
-    while (func_8005B9F0(*(s32 *)(slotTable + *(s16 *)((u8 *)voiceObj + 0xE) * 4 + 0x140), 0) == 0) {
+    while (setVoiceParamByOwner(*(s32 *)(slotTable + *(s16 *)((u8 *)voiceObj + 0xE) * 4 + 0x140), 0) == 0) {
         func_80052A5C(1);
     }
     func_80052A5C(3);

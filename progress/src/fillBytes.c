@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 void piWriteWord(u8 *, u32);
-void func_80054FB4(u8 *, u8);
+void piWriteByteAt(u8 *, u8);
 
 /* Fills n bytes at dst with value c. Unaligned head and tail bytes go through
- * func_80054FB4; the aligned middle is written a word at a time with piWriteWord. */
+ * piWriteByteAt; the aligned middle is written a word at a time with piWriteWord. */
 /* Fills count bytes at dst with one byte value, byte-by-byte until aligned, then a word at a time. */ void fillBytes(u8 *dst, u8 fillByte, u32 remaining) {
     u32 word;
 
     while (remaining != 0 && ((u32) dst & 3) != 0) {
-        func_80054FB4(dst++, fillByte & 0xFF);
+        piWriteByteAt(dst++, fillByte & 0xFF);
         remaining--;
     }
     if (remaining >= 4) {
@@ -35,7 +35,7 @@ void func_80054FB4(u8 *, u8);
         } while (remaining >= 4);
     }
     while (remaining != 0) {
-        func_80054FB4(dst++, fillByte & 0xFF);
+        piWriteByteAt(dst++, fillByte & 0xFF);
         remaining--;
     }
 }

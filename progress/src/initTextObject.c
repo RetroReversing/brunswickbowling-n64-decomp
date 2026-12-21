@@ -13,18 +13,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK memsetBytes(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern f32 D_80077ED0;
-extern M2C_UNK D_80077ED8;
+extern f32 unitScale;
+extern M2C_UNK textObjectType;
 
-void * initTextObject(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_80077ED8;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    memsetBytes(arg0 + 0xC, 0, 0x30);
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) D_80077ED0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) D_80077ED0;
-    return arg0;
+/* Resets a text object to its defaults: type pointer, cleared state and block, and unit scale in both float fields. */ void * initTextObject(void *text) {
+    M2C_FIELD(text, M2C_UNK **, 0) = &textObjectType;
+    M2C_FIELD(text, s16 *, 6) = 0;
+    M2C_FIELD(text, s16 *, 4) = 0;
+    M2C_FIELD(text, s32 *, 0x3C) = 0;
+    M2C_FIELD(text, s32 *, 8) = 0;
+    memsetBytes(text + 0xC, 0, 0x30);
+    M2C_FIELD(text, f32 *, 0x2C) = (f32) unitScale;
+    M2C_FIELD(text, s32 *, 0x34) = 0;
+    M2C_FIELD(text, f32 *, 0x30) = (f32) unitScale;
+    return text;
 }

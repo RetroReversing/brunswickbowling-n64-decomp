@@ -11,8 +11,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037310(s32);                         /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK queueRecordDraw(s32);                         /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK moreString;
 extern M2C_UNK assignControllerText;
 
@@ -31,14 +31,14 @@ void drawListMoreIndicators(void *menu) {
         viewSize = M2C_FIELD(menu, s16 *, 0x4A);
         if (M2C_FIELD(owner, s32 (**)(void *), 0x74)(menu + M2C_FIELD(owner, s16 *, 0x70)) < viewSize) {
             if (M2C_FIELD(menu, s16 *, 0x4C) != 0) {
-                func_80037310(M2C_FIELD(menu, s32 *, 0x3C));
-                func_80039738(&assignControllerText, 5, 0, 0x38, 0x3F, &moreString);
+                queueRecordDraw(M2C_FIELD(menu, s32 *, 0x3C));
+                drawTextLine(&assignControllerText, 5, 0, 0x38, 0x3F, &moreString);
             }
             do { owner2 = M2C_FIELD(menu, void **, 0x10); } while (0);
             scrollOffset = M2C_FIELD(menu, s16 *, 0x4C);
             if ((scrollOffset + M2C_FIELD(owner2, s32 (**)(void *), 0x74)(menu + M2C_FIELD(owner2, s16 *, 0x70))) < M2C_FIELD(menu, s16 *, 0x4A)) {
-                func_80037310(M2C_FIELD(menu, s32 *, 0x40));
-                func_80039738(&assignControllerText, 5, 0, 0x38, 0xBC, &moreString);
+                queueRecordDraw(M2C_FIELD(menu, s32 *, 0x40));
+                drawTextLine(&assignControllerText, 5, 0, 0x38, 0xBC, &moreString);
             }
         }
     }

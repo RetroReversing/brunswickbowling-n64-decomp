@@ -22,7 +22,7 @@ s32 func_8004FC3C();
 extern char D_8001E3D0[];
 extern char playerRecs[];
 extern s32 currentPlayer;
-extern char D_80081B20[];
+extern char tempoEventTable[];
 extern void *tempoEventObj;
 extern char D_800836F0[];
 extern char saveStream[];
@@ -72,7 +72,7 @@ void func_8001E8CC(void *arg0) {
     if (arg0 == D_800836F0)
     {
         var_s6 = 0;
-        var_s0 = D_80081B20;
+        var_s0 = tempoEventTable;
         var_s4 = D_80099230;
 loop_4:
         if (var_s6 < M2C_FIELD(arg0, s16 *, 0x4A))
@@ -169,7 +169,7 @@ block_24:
                     {
                         var_a1_2 = D_8008AFCC;
                     }
-                    do { setTempoEventLayout(((s32 *)((u8 *)D_80081B20 + var_s1 * 76)), var_a1_2, -1, -1); } while (0);
+                    do { setTempoEventLayout(((s32 *)((u8 *)tempoEventTable + var_s1 * 76)), var_a1_2, -1, -1); } while (0);
                 } } while (0);
 }
     }

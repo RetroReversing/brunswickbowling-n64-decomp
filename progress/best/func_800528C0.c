@@ -10,7 +10,7 @@ extern s32 D_8009CBC0;
 extern s32 gfxBufferIndex;
 extern u32 D_8009DB68;
 extern u32 D_8009DB6C;
-extern u32 D_8009DE10;
+extern u32 spTaskFlag;
 extern s32 D_800A1FD0;
 extern unsigned char lastFrameTick;
 extern u32 D_800A2104;
@@ -65,7 +65,7 @@ void func_800528C0(void)
       }
       else
       {
-        D_8009DE10 += 1;
+        spTaskFlag += 1;
         do
         {
           D_800A2108 += 1;
@@ -73,7 +73,7 @@ void func_800528C0(void)
         while (0);
         if (((*((s32 *) (((s8 *) temp_s1) + 0x220C))) == 3) && (readPendingCounter() == (*(((gfxBufferIndex ^ 1) * 4) + __base_D_8009CBC0))))
         {
-          temp2 = (u32) D_8009DE10;
+          temp2 = (u32) spTaskFlag;
           if (temp2 >= ((u32) D_8009DB68))
           {
             *((s32 *) (((s8 *) temp_s1) + 0x220C)) = 0;

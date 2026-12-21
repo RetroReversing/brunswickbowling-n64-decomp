@@ -11,7 +11,7 @@ extern s32 D_80083BA0;
 extern s32 D_80083BA4;
 extern s32 D_80089070;
 extern s32 D_8008BB30;
-extern s32 D_8008E9E4;
+extern s32 bitEntryTable;
 extern char pfsOpState[];
 extern char D_80099230[];
 extern char D_80099260[];
@@ -19,7 +19,7 @@ extern s32 D_800992C0;
 
 s32 func_80035F18(s32, s32, s32);
 s32 func_80040780(void *, s32);
-s32 func_800407F0(s32, void *, s32);
+s32 readControllerPakHeader(s32, void *, s32);
 u8 func_8004FC3C(void);
 void sprintfToBuffer(char *dst, const char *fmt, ...);
 void func_8001E3D8(void);
@@ -33,7 +33,7 @@ s32 func_8001E4C0(s32 arg0) {
 
     r = func_8004FC3C();
     if (r & 1) {
-        t = func_800407F0(arg0, pfsOpState, 0);
+        t = readControllerPakHeader(arg0, pfsOpState, 0);
         D_80083BA4 = t;
         if (t != 0 || func_80040780(pfsOpState, 0) == 0) {
             if (r == D_80083798) {
@@ -45,7 +45,7 @@ s32 func_8001E4C0(s32 arg0) {
             }
             if (a0 == 1) {
 if (D_8008BB30 == 1) {
-                sprintfToBuffer(D_80099260, D_800754A4, D_8008E9E4);
+                sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);
                 ((Ent *)D_80099230)[0].f4 = (arg0 != (s32)D_80083744) ? (void *)D_80083060 : (void *)D_80083430;
                 ((Ent *)D_80099230)[0].f8 = (void *)func_8001E3E0;
                 ((Ent *)D_80099230)[0].fC = 0xB;
@@ -53,7 +53,7 @@ if (D_8008BB30 == 1) {
                 s0 = 1;
             }
 } else {
-                sprintfToBuffer(D_80099260, D_800754A4, D_8008E9E4);
+                sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);
                 ((Ent *)D_80099230)[0].f4 = (arg0 != (s32)D_80083744) ? (void *)D_80083060 : (void *)D_80083430;
                 s0 = 1;
                 ((Ent *)D_80099230)[0].f8 = (void *)func_8001E3D8;
@@ -61,7 +61,7 @@ if (D_8008BB30 == 1) {
                 ((Ent *)D_80099230)[0].f0 = D_80099260;
             }
         } else {
-            sprintfToBuffer(D_80099260, D_800754A4, D_8008E9E4);
+            sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);
             ((Ent *)D_80099230)[0].f4 = (arg0 != (s32)D_80083744) ? (void *)D_80083060 : (void *)D_80083430;
             ((Ent *)D_80099230)[0].f8 = (void *)func_8001E3E0;
             ((Ent *)D_80099230)[0].fC = 0xB;
@@ -69,7 +69,7 @@ if (D_8008BB30 == 1) {
             s0 = 1;
         }
     } else {
-        sprintfToBuffer(D_80099260, D_800754A4, D_8008E9E4);
+        sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);
         ((Ent *)D_80099230)[0].f4 = (arg0 != (s32)D_80083744) ? (void *)D_80083060 : (void *)D_80083430;
         ((Ent *)D_80099230)[0].f8 = (void *)D_8001E3D0;
         ((Ent *)D_80099230)[0].fC = 0xC;

@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawHudHeaderBars(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80037310(M2C_UNK *);                   /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK queueRecordDraw(M2C_UNK *);                   /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 statsEnabled;
 extern M2C_UNK D_8008C250;
@@ -32,13 +32,13 @@ extern M2C_UNK hudRec;
     drawHudHeaderBars(0, 0x38);
     drawHudRec(&hudRec, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
     if (rowOneValue != 0) {
-        func_80039738(&blankEntry, 0, 1, 0x140, 0x12, rowOneValue);
+        drawTextLine(&blankEntry, 0, 1, 0x140, 0x12, rowOneValue);
     }
     if (rowTwoValue != 0) {
-        func_80039738(&assignControllerText, 0, 1, 0x140, 0x22, rowTwoValue);
+        drawTextLine(&assignControllerText, 0, 1, 0x140, 0x22, rowTwoValue);
     }
     if (rowThreeValue != 0) {
-        func_80039738(&assignControllerText, 0, 1, 0x140, 0x2C, rowThreeValue);
+        drawTextLine(&assignControllerText, 0, 1, 0x140, 0x2C, rowThreeValue);
     }
     if (showTitle != 0) {
         if (statsEnabled != 0) {
@@ -48,7 +48,7 @@ extern M2C_UNK hudRec;
         }
         M2C_FIELD(text, s16 *, 0x10) = 0x2D;
         M2C_FIELD(text, s16 *, 0x12) = 0xD;
-        func_80037310(text);
+        queueRecordDraw(text);
     }
     drawHudRec(&hudRec, 0, 0xCE, 0, 0x280, 0x16, 0x20, 0x20, 0x40, 0, 0);
 }

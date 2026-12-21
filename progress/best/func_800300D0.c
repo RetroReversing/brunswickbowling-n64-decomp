@@ -1,6 +1,6 @@
 s32 getModeAdjustedPoints(s32 *);
 s32 func_80012BA4(s32 *);
-s32 func_8002AAC0(s32);
+s32 setRandomSeed(s32);
 s32 randRange(s32);
 s32 sortPlayerOrder(void *, u8, s32 *);
 extern s32 D_8007DA40;
@@ -21,7 +21,7 @@ void func_800300D0(void *arg0)
   var_s1 = 0;
   do
   {
-    func_8002AAC0(((((*((u8 *) (((char *) arg0) + 0x14))) << 8) + (*((u8 *) (((char *) arg0) + 0x15)))) * 0xC) & 0x7FFC);
+    setRandomSeed(((((*((u8 *) (((char *) arg0) + 0x14))) << 8) + (*((u8 *) (((char *) arg0) + 0x15)))) * 0xC) & 0x7FFC);
   }
   while (0);
   do

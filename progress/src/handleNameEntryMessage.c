@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
-void func_80016604();
+void blinkListProcess();
 void func_8002D814();
 s32 startVoiceRequest();
 s32 func_8003AEBC();
 extern s32 currentPlayer;
-extern char D_8008AAA0[];
+extern char blinkSprite[];
 extern char D_8008C864[];
 
 typedef struct {
@@ -48,7 +48,7 @@ typedef struct {
     s16 m2A;
     s16 m2C;
 } Rec_func_800183C4_D_800827A4;
-extern Rec_func_800183C4_D_800827A4 D_800827A4;
+extern Rec_func_800183C4_D_800827A4 blinkListHead;
 
 typedef struct {
     s32 m0;
@@ -120,15 +120,15 @@ extern IndexedRow playerNameTable[];
                 }
                 (((Rec_func_800183C4_temp_a1 *) temp_a1)->m20) = temp_a0;
                 temp_v0 = M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x20);
-                D_800827A4.m2C = (s16) temp_v0;
-                D_800827A4.m2A = (s16) temp_v0;
+                blinkListHead.m2C = (s16) temp_v0;
+                blinkListHead.m2A = (s16) temp_v0;
                 (((Rec_func_800183C4_arg0 *) entry)->m3C) = 1;
-                func_80016604(&D_800827A4);
+                blinkListProcess(&blinkListHead);
                 func_8003AEBC(M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x1F));
                 startVoiceRequest(D_8008C864, 0);
                 return 0;
             case 0x208:
-                func_8002D814(D_8008AAA0);
+                func_8002D814(blinkSprite);
                 (((Rec_func_800183C4_arg0 *) entry)->m48) = 1;
                 (((Rec_func_800183C4_arg0 *) entry)->m44) = 1;
                 return 0;

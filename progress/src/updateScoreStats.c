@@ -37,7 +37,7 @@ typedef struct {
     char pad0[0x5AE];
     s16 m5AE;
 } Rec_func_8001AAB0_D_800827A4;
-extern Rec_func_8001AAB0_D_800827A4 D_800827A4;
+extern Rec_func_8001AAB0_D_800827A4 blinkListHead;
 
 /* Fills a score-stats record from the 10 per-frame scores in D_8007C42C: min, max, scale top, count of scored frames, and the rank label. */ void updateScoreStats(void *stats) {
     s32 *var_a2;
@@ -59,7 +59,7 @@ extern Rec_func_8001AAB0_D_800827A4 D_800827A4;
     (((Rec_func_8001AAB0_arg0 *) stats)->m24) = startScore;
     (((Rec_func_8001AAB0_arg0 *) stats)->m28) = startScore;
     do {
-        if ((frame < (((Rec_func_8001AAB0_arg0 *) stats)->m34)) && (((s16) D_800827A4.m5AE >> (0xE - frame)) & 1)) {
+        if ((frame < (((Rec_func_8001AAB0_arg0 *) stats)->m34)) && (((s16) blinkListHead.m5AE >> (0xE - frame)) & 1)) {
             (((Rec_func_8001AAB0_arg0 *) stats)->m34) = frame;
         }
         if (*((s32 *) (&D_8007C42C) + frame * 1) != 0) {

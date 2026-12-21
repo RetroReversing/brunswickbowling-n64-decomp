@@ -14,7 +14,7 @@ extern s32 D_800244A0;
 extern s32 D_80075F84;
 extern s32 D_80075F8C;
 extern s32 D_80082760;
-extern s32 D_800827A4;
+extern s32 blinkListHead;
 extern s32 D_80082F78;
 extern s32 confirmMenu;
 extern s32 D_800892C0;
@@ -97,12 +97,12 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                 break;
             case 1:
                 func_80024818(arg0);
-                func_80032EC8(&D_8008B470, &D_800827A4);
+                func_80032EC8(&D_8008B470, &blinkListHead);
                 D_8008B470.m31A = arg1;
                 break;
             case 2:
                 func_80024818(arg0);
-                func_8002D664(&D_8008AA80, &D_800827A4);
+                func_8002D664(&D_8008AA80, &blinkListHead);
                 break;
             case 3:
                 func_80024818(arg0);
@@ -110,15 +110,15 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                 break;
             case 4:
                 func_80024818(arg0);
-                func_80029FE4(&D_80089930, &D_800827A4, 1);
+                func_80029FE4(&D_80089930, &blinkListHead, 1);
                 break;
             case 5:
                 func_80024818(arg0);
                 finishPendingVoice(arg0, 0);
                 {
-                    u8 *dst = (u8 *) &D_800827A4 + 0x2E;
-                    u8 *src = (u8 *) &D_800827A4 + 0x2EE;
-                    u8 *end = (u8 *) &D_800827A4 + 0x5AE;
+                    u8 *dst = (u8 *) &blinkListHead + 0x2E;
+                    u8 *src = (u8 *) &blinkListHead + 0x2EE;
+                    u8 *end = (u8 *) &blinkListHead + 0x5AE;
                     do {
                         var_v1 = 0;
                         while (1) {

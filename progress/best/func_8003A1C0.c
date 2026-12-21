@@ -18,11 +18,11 @@ s32 func_80016D80();
 s32 initTextObject();
 s32 initSprite();
 s32 setSpriteFlags();
-s32 func_800370C4();
+s32 setSpriteScaleFromSize();
 s32 func_80037110();
 s32 setSpriteMode();
 s32 *getScoreRecordBuffer();
-s32 func_80050DE8();
+s32 freeScoreRecordBuffer();
 s32 copyMemory();
 extern char D_80078194[];
 extern char D_8007819C[];
@@ -67,7 +67,7 @@ extern char D_800782DC[];
 extern char D_800782E8[];
 extern char D_800782F4[];
 extern char D_80078300[];
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern char D_80089A14[];
 extern char D_80089A54[];
 extern char D_80089A94[];
@@ -180,7 +180,7 @@ void func_8003A1C0(void) {
         var_a1 = D_800781D4;
     }
     initSprite(D_8008C310, var_a1, D_8007819C, 0);
-    func_800370C4(D_8008C310, 0x46, 0xA7);
+    setSpriteScaleFromSize(D_8008C310, 0x46, 0xA7);
     setSpriteMode(D_8008C310, 1);
     initSprite(D_8008C350, D_800781DC, D_8007819C, 0);
     setSpriteMode(D_8008C350, 1);
@@ -194,10 +194,10 @@ void func_8003A1C0(void) {
     setSpriteMode(D_8008C4D0, 1);
     initSprite(D_8008C590, D_80078200, D_8007819C, 0);
     initSprite(D_8008C510, D_8007820C, D_8007819C, 0);
-    func_800370C4(D_8008C510, 0x9E, D_8008C528);
+    setSpriteScaleFromSize(D_8008C510, 0x9E, D_8008C528);
     setSpriteMode(D_8008C510, 2);
     initSprite(D_8008C550, D_80078214, D_8007819C, 0);
-    func_800370C4(D_8008C550, 0x9E, D_8008C568);
+    setSpriteScaleFromSize(D_8008C550, 0x9E, D_8008C568);
     setSpriteMode(D_8008C550, 2);
     initSprite(D_8008B808, D_8007821C, D_8007819C, 0);
     initSprite(D_8008B848, D_80078224, D_8007819C, 0);
@@ -214,28 +214,28 @@ void func_8003A1C0(void) {
     initSprite(D_80089A94, D_8007827C, D_8007819C, 0);
     temp_s2 = matchModeState + 0x34;
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 0) {
-        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_80078284, D_8007828C), 0x2C0);
-        func_80016D80(D_800827A4);
+        copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_80078284, D_8007828C), 0x2C0);
+        func_80016D80(blinkListHead);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 1) {
-        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_80078294, D_8007828C), 0x2C0);
-        func_80016D80(D_800827A4);
+        copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_80078294, D_8007828C), 0x2C0);
+        func_80016D80(blinkListHead);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 2) {
-        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_8007829C, D_8007828C), 0x2C0);
-        func_80016D80(D_800827A4);
+        copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_8007829C, D_8007828C), 0x2C0);
+        func_80016D80(blinkListHead);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 3) {
-        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_800782A4, D_8007828C), 0x2C0);
-        func_80016D80(D_800827A4);
+        copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_800782A4, D_8007828C), 0x2C0);
+        func_80016D80(blinkListHead);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 4) {
-        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_800782AC, D_8007828C), 0x2C0);
-        func_80016D80(D_800827A4);
+        copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_800782AC, D_8007828C), 0x2C0);
+        func_80016D80(blinkListHead);
     }
-    var_a0 = D_800827A4 + 0x2E;
-    var_v1 = D_800827A4 + 0x2EE;
-    temp_v0 = D_800827A4 + 0x5AE;
+    var_a0 = blinkListHead + 0x2E;
+    var_v1 = blinkListHead + 0x2EE;
+    temp_v0 = blinkListHead + 0x5AE;
     if (((s32) var_v1 | (s32) var_a0) & 3) {
         do {
             __builtin_memcpy((char *) ((char *) (var_a0) + 0), (char *) ((char *) (var_v1) + 0), 4);
@@ -259,7 +259,7 @@ void func_8003A1C0(void) {
     initSprite(D_8008C010, D_800782DC, D_8007819C, 0);
     initSprite(D_8008BF90, D_800782E8, D_8007819C, 0);
     initSprite(&sp50, D_800782F4, D_8007819C, 0);
-    func_80050DE8(D_80078300, D_8007819C);
+    freeScoreRecordBuffer(D_80078300, D_8007819C);
     initSprite(&sp10, D_80078300, D_8007819C, 0);
     var_a3 = 0;
     var_a2 = sp2C;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setSlotLayout(void *, void *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK setupScene(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setFillColor(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern M2C_UNK D_8009CE10;
 
 void func_800424D4(void *arg0) {
@@ -32,7 +32,7 @@ void func_800424D4(void *arg0) {
     } while (var_a0 >= 0);
     M2C_FIELD(arg0, s32 *, 0x320) = 0;
     setupScene(5, 2, 0x5000, 0x10); } while (0);
-    func_8004EA00(&D_8009CE10, 0x10, 0x10, 0x10, 1);
+    setFillColor(&D_8009CE10, 0x10, 0x10, 0x10, 1);
     M2C_FIELD(&D_8009CE10, u16 *, 0x70) = (u16) (M2C_FIELD(&D_8009CE10, u16 *, 0x70) & 0xBFFF);
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;

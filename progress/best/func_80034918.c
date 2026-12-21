@@ -1,9 +1,9 @@
-s32 func_80039738();
+s32 drawTextLine();
 s32 finishHudFrame();
-s32 func_80045278();
+s32 flashRecordFlag();
 s32 waitFrames();
-s32 func_8004EA00();
-s32 func_8004FC64();
+s32 setFillColor();
+s32 initControllerPak();
 s32 osPfsRepairId();
 extern char D_80077968[];
 extern char D_8007797C[];
@@ -37,7 +37,7 @@ s32 func_80034918(s32 arg0) {
         } else if (fp != 0) {
             s1 = 1;
         } else {
-            r = func_8004FC64(arg0);
+            r = initControllerPak(arg0);
             if (r == 2) {
                 D_80083BA4 = r;
                 D_80083BA0 = 1;
@@ -49,20 +49,20 @@ s32 func_80034918(s32 arg0) {
             }
             return s3;
         }
-        func_8004EA00(D_8009CE10, 0, 0, 0, 1);
-        func_80045278(hudRec, 0);
+        setFillColor(D_8009CE10, 0, 0, 0, 1);
+        flashRecordFlag(hudRec, 0);
         s0 = 0;
         do {
             switch (s1) {
             case 0:
-                func_80039738(blankEntry, 7, 1, 0x140, 0x73, D_80077968);
-                func_80039738(blankEntry, 5, 0, 0x64, 0x87, D_8007797C);
+                drawTextLine(blankEntry, 7, 1, 0x140, 0x73, D_80077968);
+                drawTextLine(blankEntry, 5, 0, 0x64, 0x87, D_8007797C);
                 break;
             case 1:
-                func_80039738(blankEntry, 7, 1, 0x140, 0x73, D_80077994);
-                func_80039738(blankEntry, 5, 0, 0x64, 0x87, D_800779A4);
-                func_80039738(blankEntry, 5, 0, 0x64, 0x9B, D_8007797C);
-                func_80039738(D_8008CEB0, 7, 0, 0xA0, 0xAF, D_800779BC);
+                drawTextLine(blankEntry, 7, 1, 0x140, 0x73, D_80077994);
+                drawTextLine(blankEntry, 5, 0, 0x64, 0x87, D_800779A4);
+                drawTextLine(blankEntry, 5, 0, 0x64, 0x9B, D_8007797C);
+                drawTextLine(D_8008CEB0, 7, 0, 0xA0, 0xAF, D_800779BC);
                 break;
             }
             finishHudFrame(hudRec);

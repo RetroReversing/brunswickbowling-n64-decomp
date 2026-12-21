@@ -1,7 +1,7 @@
 s32 setTempoEventLayout();
 extern s32 D_8007DA40;
 extern char playerRecs[];
-extern char D_80081B20[];
+extern char tempoEventTable[];
 extern char D_800834E0[];
 extern char D_80083534[];
 extern char D_8008B038[];
@@ -58,7 +58,7 @@ scan:
         goto scan;
 scan_done:;
         current = *(s16 *) ((u32) arg0 + 0x4CU);
-        destination = (u32) D_80081B20 + ((u32) index - (u32) current) * 0x4CU;
+        destination = (u32) tempoEventTable + ((u32) index - (u32) current) * 0x4CU;
         do { { long long phantom_wide = dead_count_0; } setTempoEventLayout((void *) destination, found ? (void *) D_8008B038 : (void *) 0, 0x1F6, 0x9B, 0); } while (0);
         index = (s32) ((u32) index + 1U);
         dead_count_1++;

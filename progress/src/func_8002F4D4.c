@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_800770D8[];
 extern char rosterList[];
 
@@ -21,7 +21,7 @@ void func_8002F4D4(void) {
     void *temp_v0;
 
     do {
-    ((PtrRec_D_8008B0F0 *) rosterList)->f10 = D_80075A20;
+    ((PtrRec_D_8008B0F0 *) rosterList)->f10 = containerObjectType;
     temp_v0 = rosterList + 8;
     M2C_FIELD(temp_v0, void **, 4) = temp_v0;
     ((PtrRec_D_8008B0F0 *) rosterList)->f8 = temp_v0;

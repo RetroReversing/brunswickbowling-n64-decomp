@@ -10,13 +10,13 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* Starts match mode once the game is ready and no player-id clash or pending flag blocks it; otherwise cancels via func_800204F8. */
+/* Starts match mode once the game is ready and no player-id clash or pending flag blocks it; otherwise cancels via cancelMatchStart. */
 
-s32 func_80016604();
+s32 blinkListProcess();
 s32 func_8001B71C();
-s32 func_800204F8();
+s32 cancelMatchStart();
 s32 isPlayerIdFree();
-extern s32 D_800827A4;
+extern s32 blinkListHead;
 extern s32 D_80082F78;
 extern char matchModeState[];
 extern char D_8008E7F0[];
@@ -26,7 +26,7 @@ s32 startMatchIfReady(void *gameState) {
     s8 *modeState;
     s8 *startParams;
 
-    func_80016604(&D_800827A4);
+    blinkListProcess(&blinkListHead);
     modeState = (s8 *)matchModeState;
     if (((*(s32 *)(modeState + 0x18)) != 0) && ((*(s32 *)((s8 *)gameState + 0x12B8)) == 0) && ((*(s32 *)((s8 *)gameState + 0x548C)) == 0)) {
         playerFree = 0;
@@ -35,7 +35,7 @@ s32 startMatchIfReady(void *gameState) {
         }
         if ((playerFree != 0) || ((*(s32 *)((s8 *)gameState + 0x5490)) != 0) || ((*(s32 *)((s8 *)gameState + 0x5488)) != 0)) {
             {
-func_800204F8(gameState);
+cancelMatchStart(gameState);
 __shared_return_0:
     return 0;
 }
@@ -52,7 +52,7 @@ goto __shared_return_0;
 }
     }
 
-    func_800204F8(gameState);
+    cancelMatchStart(gameState);
 
     goto __shared_return_0;
 }

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 void writeBits(void *, s32, s32);
 s32 readBits(void *, s32);
 
-void serializeField(void *arg0, s32 *arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        writeBits(arg0, *arg1, arg2);
+/* Writes the field to the stream when its mode flag at 8 is set; otherwise reads bitCount bits into the field. */ void serializeField(void *stream, s32 *value, s32 bitCount) {
+    if (M2C_FIELD(stream, s32 *, 8) != 0) {
+        writeBits(stream, *value, bitCount);
         return;
     }
-    *arg1 = readBits(arg0, arg2);
+    *value = readBits(stream, bitCount);
 }

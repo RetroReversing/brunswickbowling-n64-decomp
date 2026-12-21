@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern unsigned char D_8008EB15;
-extern unsigned char D_8008EB14;
+extern unsigned char pakHeaderBuffer;
 extern unsigned char pakXferResult;
-s32 func_800407F0();
+s32 readControllerPakHeader();
 extern char saveStream[];
 
 s32 func_80040780(void) {
@@ -27,13 +27,13 @@ s32 func_80040780(void) {
     s32 var_v0;
 
     do { var_v0 = 0;
-    if (func_800407F0() != 0) {
+    if (readControllerPakHeader() != 0) {
         return var_v0;
     }
     var_a1 = 0;
-    __repair_frame.f10 = D_8008EB14;
+    __repair_frame.f10 = pakHeaderBuffer;
     __repair_frame.f11 = D_8008EB15; } while (0);
-    if ((D_8008EB14 & 0xFF) == pakXferResult) {
+    if ((pakHeaderBuffer & 0xFF) == pakXferResult) {
         var_a1 = M2C_FIELD(&__repair_frame, u8 *, 1) == M2C_FIELD((saveStream + 0x1680), u8 *, 1);
     }
     var_v0 = var_a1;

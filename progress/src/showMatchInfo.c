@@ -5,7 +5,7 @@ extern RecB3A4 matchModeState;
 typedef struct { s32 m0; char pad4[0xC0]; s32 *mC4; } RecAB10;
 extern RecAB10 pinScoringDisabled;
 
-extern void func_80025438(void);
+extern void showRoundTitle(void);
 extern void memsetBytes(void *, s32, s32);
 extern void drawInfoPanel(void *, void *, void *, void *);
 extern void sprintfToBuffer();
@@ -30,7 +30,7 @@ void showMatchInfo(void) {
     memsetBytes(lineTwo, 0, 0x80);
     memsetBytes(statusLine, 0, 0x80);
     memsetBytes(featuringLine, 0, 0x80);
-    func_80025438();
+    showRoundTitle();
     if ((u32) (playerCount - 1) < 6U) {
         switch (playerCount) {
         case 1:

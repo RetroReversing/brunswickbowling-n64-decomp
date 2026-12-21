@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern unsigned char D_8008B3B8;
 extern unsigned char D_8008B3B9;
-s32 func_8002AAC0();
+s32 setRandomSeed();
 s32 randRange();
 s32 func_8002E700();
 s32 stringLength();
@@ -51,7 +51,7 @@ loop_1:
         var_s1 += temp_v0;
         goto loop_1;
     }
-    func_8002AAC0(var_s1 + (D_8008B3B8 + (D_8008B3B8 * 0x10)) + (D_8008B3B9 * 0x9D));
+    setRandomSeed(var_s1 + (D_8008B3B8 + (D_8008B3B8 * 0x10)) + (D_8008B3B9 * 0x9D));
     temp_s1 = (*(u16 *)((s8 *)temp_s5 + 8)) * 0xB;
     temp_s0 = randRange((*(u8 *)((s8 *)arg0 + 0x2E)) * 0x14);
     temp_s2 = randRange((*(u8 *)((s8 *)arg0 + 0x2E)) * 0x14);
@@ -64,5 +64,5 @@ loop_1:
     temp_v0_3 = (temp_s2_2 * (temp_s0_2 + temp_s1_2 + randRange((*(u8 *)((s8 *)arg0 + 0x2E)) * 0x14) + 0x307)) / 1000;
     (*(s16 *)((s8 *)temp_s5 + 0x22)) = temp_v0_3;
     (*(s16 *)((s8 *)temp_s5 + 0x24)) = (s16) (temp_s2_2 - temp_v0_3);
-    func_8002AAC0(-1);
+    setRandomSeed(-1);
 }

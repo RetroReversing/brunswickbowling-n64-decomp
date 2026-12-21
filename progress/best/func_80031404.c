@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 extern int D_8007D704;
 s32 packPlayerRecord();
 s32 func_80011D9C();
-void func_80012B50(void *arg0, void *arg1);
+void buildPlayerRecord(void *arg0, void *arg1);
 extern char promptRec[];
 extern const s32 D_8007DA40;
 extern char playerRecs[];
 extern char playerConfigs[];
-extern char D_8007E58C[];
+extern char playerConfigTable[];
 extern char playerNames[];
 
 void func_80031404(void *arg0) {
@@ -81,7 +81,7 @@ for (;;)
 break;
 }
         if (var_t0 == 0) {
-            func_80012B50(var_s2_2, var_s0_2);
+            buildPlayerRecord(var_s2_2, var_s0_2);
             var_s2_2 += 0x5C;/*__repair_loop_weight*/do {
             var_s1 += 1;} while (0);
         }
@@ -95,7 +95,7 @@ break;
         { var_s2_3 = ((u8 *) playerNames) + var_s1 * 0x5C; }
         __repair_rows: {
             temp_s0 = var_a1_2 & 0xFF;
-            func_80012B50(var_s2_3, (void *)((temp_s0 * 0x18) + D_8007E58C));
+            buildPlayerRecord(var_s2_3, (void *)((temp_s0 * 0x18) + playerConfigTable));
             temp_v1 = temp_s0 + 1;
             var_v0 = temp_v1;
             if (temp_v1 < 0) {

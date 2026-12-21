@@ -5,7 +5,7 @@ s32 placeCountTile(s32 *, s32);
 s32 setActiveListItem(s32 *, s32);
 s32 func_800343AC(s32 *, s32);
 extern s32 D_80082760;
-extern s32 D_800827A4;
+extern s32 blinkListHead;
 extern s32 D_8008ABE0;
 extern s32 matchModeState;
 extern s32 D_8008E9CC;
@@ -38,7 +38,7 @@ inline static int inline_fn()
     resetPlayerTables(0);
   }
   func_800343AC(&gameState, 0);
-  setActiveItem(&D_800827A4, 0);
+  setActiveItem(&blinkListHead, 0);
   setActiveListItem(&matchModeState, 0);
   D_8008F098 = inline_fn();
   placeCountTile(&D_8008ABE0, -0xA0);

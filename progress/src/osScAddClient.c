@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 swapInterruptState(s32);                             /* extern */
 
-void osScAddClient(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
+/* Adds a client to the scheduler's client list with interrupts disabled. The client keeps its message queue and links in at the head of the list. */ void osScAddClient(void *sc, void *client, s32 msgQ) {
+    s32 savedInt;
 
-    temp_v0 = swapInterruptState(1);
-    M2C_FIELD(arg1, s32 *, 4) = arg2;
-    M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0x260);
-    M2C_FIELD(arg0, void **, 0x260) = arg1;
-    swapInterruptState(temp_v0);
+    savedInt = swapInterruptState(1);
+    M2C_FIELD(client, s32 *, 4) = msgQ;
+    M2C_FIELD(client, void **, 0) = (void *) M2C_FIELD(sc, void **, 0x260);
+    M2C_FIELD(sc, void **, 0x260) = client;
+    swapInterruptState(savedInt);
 }

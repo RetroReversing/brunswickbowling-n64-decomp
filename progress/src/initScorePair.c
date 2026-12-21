@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80071668(s32);                           /* extern */
+void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(void *, void *);              /* extern */
 extern u16 D_8009C790;
 extern s32 scoreHeap;
@@ -24,9 +24,9 @@ void initScorePair(void *pair, s32 valueA, s32 valueB) {
 
     M2C_FIELD(pair, s32 *, 4) = 0;
     M2C_FIELD(pair, s32 *, 8) = 0;
-    nodeA = func_80071668(scoreHeap);
+    nodeA = poolPop(scoreHeap);
     func_800716D8(pair, nodeA);
-    nodeB = func_80071668(scoreHeap);
+    nodeB = poolPop(scoreHeap);
     func_800716D8(pair, nodeB);
     M2C_FIELD(nodeA, s32 *, 0) = valueA;
     M2C_FIELD(nodeA, s32 *, 0xC) = 0;

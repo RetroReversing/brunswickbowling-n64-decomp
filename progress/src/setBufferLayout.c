@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A385C;
-extern s32 D_800A3860;
+extern s32 streamBuf;
+extern s32 streamBufLimit;
 extern s32 D_800A3868;
 extern s32 D_800A3870;
 extern s32 D_800A3874;
@@ -25,8 +25,8 @@ extern s32 D_800A3874;
         D_800A3870 = ((((size + 7) & ~7) + 0x8007) & ~7);
         D_800A3874 = ((((size + 7) & ~7) + 0x8007) & ~7);
     } else {
-        D_800A385C = ((((size + 7) & ~7) + 0x8007) & ~7);
-        D_800A3860 = 0;
+        streamBuf = ((((size + 7) & ~7) + 0x8007) & ~7);
+        streamBufLimit = 0;
         D_800A3870 = ((((((size + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
         D_800A3874 = ((((((size + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
     }

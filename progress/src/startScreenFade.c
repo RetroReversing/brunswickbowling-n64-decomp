@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004D53C(s32);                         /* extern */
+M2C_UNK releaseFadeTask(s32);                         /* extern */
 s32 func_8004E814(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
 extern M2C_UNK D_8009CE10;
 extern s32 fadeTask;
@@ -23,7 +23,7 @@ extern M2C_UNK func_8004F498;
 
 /* Starts a screen fade toward the 24-bit colour, taking duration in the fade's time units, and replaces any fade already running. */ /* Starts a screen fade toward the 24-bit colour over duration frames, replacing any fade already running. */ void startScreenFade(f32 duration, s32 color) {
     if (fadeTask != 0) {
-        func_8004D53C(fadeTask);
+        releaseFadeTask(fadeTask);
         fadeTask = 0;
     }
     fadeColor = color & 0xFFFFFF;

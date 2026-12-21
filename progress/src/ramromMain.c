@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 rmonWriteBytes(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_80060C04();                            /* extern */
+M2C_UNK initCartRomLock();                            /* extern */
 M2C_UNK func_80060C70();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
@@ -34,7 +34,7 @@ void ramromMain(void) {
 loop_1:
     osRecvMesg(&ramromStartQueue, 0, 1);
     result = 0;
-    func_80060C04();
+    initCartRomLock();
     do {
         result += rmonWriteBytes(&msg, 1, 9);
     } while (result == 0);

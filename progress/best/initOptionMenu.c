@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void listInsertAfter(s32 *arg0, s32 **arg1);
-s32 measureNameWidth(s32 *table, u8 *text);
+s32 measureTextWidth(s32 *table, u8 *text);
 extern s32 *D_8008BA98;
 extern s32 D_8008CEB0[];
 
@@ -39,7 +39,7 @@ void initOptionMenu(void *arg0, s32 arg1) {
 loop_1:
     temp_a1 = (u8 *)*(s32 *)(((*(s32 *)(((s8 *)arg0) + 0x40)) * 4) + (*(s32 *)((s8 *)arg0 + 0x14)));
     if (temp_a1 != 0) {
-        temp_v0 = measureNameWidth(table, temp_a1);
+        temp_v0 = measureTextWidth(table, temp_a1);
         var_v1 = (*(s32 *)((s8 *)arg0 + 0x44));
         if (var_v1 < temp_v0) {
             var_v1 = temp_v0;

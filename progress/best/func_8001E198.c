@@ -21,7 +21,7 @@ extern char D_800753E4[];
 extern char D_800753FC[];
 extern s32 D_8007DA40;
 extern char playerRecs[];
-extern char D_80081B20[];
+extern char tempoEventTable[];
 extern char D_80083060[];
 extern char D_800835F0[];
 extern char D_80083640[];
@@ -65,7 +65,7 @@ loop_4:
         } else {
             M2C_FIELD(var_s0, s32 **, 4) = D_80089CA8;
             M2C_FIELD(var_s0, s32 **, 8) = D_8001DF60;
-            __base_D_80081B20 = D_80081B20;
+            __base_D_80081B20 = tempoEventTable;
             M2C_FIELD((var_s3 + __base_D_80081B20), s32 *, 0x40) = 1;
         }
         if (M2C_FIELD(var_s2, u8 *, 0x1B9) == 0) {

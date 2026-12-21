@@ -24,11 +24,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8005B354(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8005BC44(s32, s32);                    /* extern */
 M2C_UNK relocateBankHeader(s32);                         /* extern */
-M2C_UNK func_8005BFC0(s32);                         /* extern */
+M2C_UNK initAudioRing(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_8005F590(s32);                         /* extern */
 M2C_UNK setupAudioDriver(void *, s32, M2C_UNK);        /* extern */
-M2C_UNK func_8005FAC0(s32, s32);                    /* extern */
+M2C_UNK initAudioHeap(s32, s32);                    /* extern */
 s32 audHeapAlloc(s32);                             /* extern */
 M2C_UNK func_8005FB3C();                            /* extern */
 M2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */
@@ -47,10 +47,10 @@ extern s32 nextBankHandle;
 extern s32 randomSeed;
 extern s32 seqDefaultBank;
 extern s32 seqFallbackBank;
-extern s32 D_800A5A84;
+extern s32 eventValue;
 extern s32 voiceBank;
 extern s32 queuedVoiceBank;
-extern s32 D_800A5A90;
+extern s32 actorCommandCallback;
 extern s32 D_800A5AB0;
 extern s32 D_800A5B30;
 extern M2C_UNK alSynth;
@@ -81,13 +81,13 @@ extern M2C_UNK updateAudioVoices;
         audioFrameRate = 0x3C;
     }
     voiceVolTime = 0xF4240 / (s32) audioFrameRate;
-    func_8005FAC0(M2C_FIELD(audioConfig, const s32 *, 0x10), M2C_FIELD(audioConfig, const s32 *, 0x14));
+    initAudioHeap(M2C_FIELD(audioConfig, const s32 *, 0x10), M2C_FIELD(audioConfig, const s32 *, 0x14));
     func_8005F590(M2C_FIELD(audioConfig, const s32 *, 8));
     voiceArray = audHeapAlloc((voiceChannelCount - 4) * 0x1C);
     voiceMemory = audHeapAlloc(voiceChannelCount * 0x13C);
     voiceChannels = voiceMemory;
     seqVoicePool = voiceMemory + 0x4F0;
-    func_8005BFC0(M2C_FIELD(audioConfig, const s32 *, 0x24));
+    initAudioRing(M2C_FIELD(audioConfig, const s32 *, 0x24));
     sampleTableA = M2C_FIELD(audioConfig, const s32 *, 0x18);
     seqDefaultBank = 0;
     seqFallbackBank = 0;
@@ -103,8 +103,8 @@ extern M2C_UNK updateAudioVoices;
     if (envelopeTable != 0) {
         relocateBankHeader(envelopeTable);
     }
-    D_800A5A90 = 0;
-    D_800A5A84 = 2;
+    actorCommandCallback = 0;
+    eventValue = 2;
     setupAudioDriver(audioConfig, audioFrameRate, 2);
     func_8005B354(3, 0x7FFF);
     nextBankHandle = 1;

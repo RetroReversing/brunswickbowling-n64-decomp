@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80073DA8;
 extern M2C_UNK D_80073DF0;
-extern M2C_UNK D_80075A20;
-extern M2C_UNK D_80081B20;
+extern M2C_UNK containerObjectType;
+extern M2C_UNK tempoEventTable;
 extern M2C_UNK D_80081CE8;
 
 /* Initialises two object pools at boot: five 0x4C-byte entries in the first pool and eleven 0x10-byte slots in the second, each pointing at a class descriptor and its own self-link. */ void initObjectPools(void) {
@@ -31,12 +31,12 @@ extern M2C_UNK D_80081CE8;
     void *var_v1;
     void *var_v1_2;
 
-    var_a0 = &D_80081B20;
+    var_a0 = &tempoEventTable;
     var_a1 = 5;
-    var_v1 = (void *)(&D_80081B20); var_v1 = (void *)((char *)var_v1 + (s32)(0x10));
+    var_v1 = (void *)(&tempoEventTable); var_v1 = (void *)((char *)var_v1 + (s32)(0x10));
     do {
         temp_v0 = (s8 *) var_a0 + 8;
-        { void *__fence_var_v1; do { __fence_var_v1 = var_v1; } while (0); M2C_FIELD(__fence_var_v1, M2C_UNK **, 0) = &D_80075A20; }
+        { void *__fence_var_v1; do { __fence_var_v1 = var_v1; } while (0); M2C_FIELD(__fence_var_v1, M2C_UNK **, 0) = &containerObjectType; }
         { void *__fence_var_v1; do { __fence_var_v1 = var_v1; } while (0); M2C_FIELD(__fence_var_v1, void **, -4) = temp_v0; }
         { void *__fence_var_v1; do { __fence_var_v1 = var_v1; } while (0); M2C_FIELD(__fence_var_v1, void **, -8) = temp_v0; }
         { void *__fence_var_v1; do { __fence_var_v1 = var_v1; } while (0); M2C_FIELD(__fence_var_v1, M2C_UNK **, 0) = &D_80073DF0; }
@@ -46,7 +46,7 @@ extern M2C_UNK D_80081CE8;
     } while (var_a1 != -1);
     var_a0_2 = &D_80081CE8;
     var_a1_2 = 0xB;
-    var_t0_2 = &D_80075A20;
+    var_t0_2 = &containerObjectType;
     var_a3_2 = &D_80073DA8;
     var_a2_2 = -1;
     var_v1_2 = (M2C_UNK *)((s8 *)&D_80081CE8 + 0x10);

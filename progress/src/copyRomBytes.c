@@ -12,8 +12,17 @@
 /* adapted from similar verified C in func_8000C460 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* identical to func_8000B140 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 s32 readRomByte(s32);
-void func_80054FB4(s32, s32);
+void piWriteByteAt(s32, s32);
 
-void copyRomBytes(s32 arg0, s32 arg1, s32 arg2) {
-    s32 n = arg2 - 1; if (arg2 != 0) { do { func_80054FB4(arg0++, readRomByte(arg1++) & 0xFF); do { n--; } while (0); } while (n != -1); }
+/* Copies count bytes from ROM address romAddr to RAM address dst, one byte at a time. */
+void copyRomBytes(s32 dst, s32 romAddr, s32 count) {
+    s32 n = count - 1;
+    if (count != 0) {
+        do {
+            piWriteByteAt(dst++, readRomByte(romAddr++) & 0xFF);
+            do {
+                n--;
+            } while (0);
+        } while (n != -1);
+    }
 }

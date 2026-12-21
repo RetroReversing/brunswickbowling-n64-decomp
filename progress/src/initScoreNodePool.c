@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void initScorePair(void *, s32, s32); /* matched callee */
-M2C_UNK func_800715C0(void *, s32, M2C_UNK);        /* extern */
+M2C_UNK initNodeFreeList(void *, s32, M2C_UNK);        /* extern */
 extern void *D_80071420;
 extern s32 D_80071424;
 extern void *scoreNodeList;
@@ -31,7 +31,7 @@ extern s32 scoreNodeCount;
 
     pair = D_80071420 + ((index * 4) + 0x10) + (index * 0x18);
     scoreHeap = D_80071420;
-    func_800715C0(D_80071420, index, 0x18);
+    initNodeFreeList(D_80071420, index, 0x18);
     heap = scoreHeap;
     initScorePair(heap, (s32) pair, D_80071424);
     do { scoreNodeCount = 1; } while (0);

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AAC0(M2C_UNK);                     /* extern */
+M2C_UNK setRandomSeed(M2C_UNK);                     /* extern */
 M2C_UNK resetGameState(M2C_UNK *);                   /* extern */
 M2C_UNK runMainLoop(M2C_UNK *);                   /* extern */
 s32 func_800353F8(M2C_UNK);                         /* extern */
@@ -42,7 +42,7 @@ extern u16 prevButtons;
     if (tvType == 0) {
         func_80036CA8();
     }
-    func_8002AAC0(-1);
+    setRandomSeed(-1);
     resetGameState(&gameState);
     menuState = &scoreScreenObj;
     M2C_FIELD(menuState, s32 *, 0x9C) = 0;

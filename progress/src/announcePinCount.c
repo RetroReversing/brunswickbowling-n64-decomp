@@ -27,23 +27,23 @@ extern char voiceSlotBase[];
         return;
     }
     if (pinCount < 0) {
-        func_80037DCC(voiceSlotBase);
+        playVoiceCues(voiceSlotBase);
         return;
     }
     if (pinCount <= 0) {
-        func_80037FAC(voiceSlotBase);
+        playPinCountVoices(voiceSlotBase);
         return;
     }
     if (pinCount < 3) {
-        func_80037FAC(voiceSlotBase);
-        func_80037DCC(voiceSlotBase);
+        playPinCountVoices(voiceSlotBase);
+        playVoiceCues(voiceSlotBase);
         return;
     }
     if (pinCount < 5) {
-        func_80037FAC(voiceSlotBase);
-        func_80037F38(voiceSlotBase);
+        playPinCountVoices(voiceSlotBase);
+        playAnnouncementVoices(voiceSlotBase);
         return;
     }
-    func_80037FAC(voiceSlotBase);
+    playPinCountVoices(voiceSlotBase);
     startVoiceCues(voiceSlotBase);
 }

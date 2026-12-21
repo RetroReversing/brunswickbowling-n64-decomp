@@ -21,7 +21,7 @@ extern u32 D_800ACBE8;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
-void __osSetTimerIntr(OSTime tim)
+/* Schedules the next timer interrupt: the compare value is the current count plus tim. Interrupts are masked while the compare register is written. */ void __osSetTimerIntr(OSTime tim)
 {
     OSTime newCompare;
     u32 savedMask;

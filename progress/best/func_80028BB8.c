@@ -16,7 +16,7 @@ extern int D_8008ED84;
 s32 formatDollarAmount();
 s32 formatAverage();
 s32 formatOrdinal();
-s32 func_80039738();
+s32 drawTextLine();
 s32 drawHudRec();
 s32 sprintfToBuffer();
 s32 stringLength();
@@ -105,7 +105,7 @@ s32 __repair_phase_temp_s2;
     drawHudRec(hudRec, 0x64, 0x23, 0, 0x1B8, 0xAA, 0, 0, 0, 2, 0);
     temp_v1 = *(s32 *)((currentPlayer[0] * 4) + playerNameTable);
     temp_s2 = M2C_FIELD(temp_v1, s8 *, 0x2F) + 1;
-    func_80039738(D_8008CEB0, 1, 1, 0x140, 0x29, temp_v1);
+    drawTextLine(D_8008CEB0, 1, 1, 0x140, 0x29, temp_v1);
     if (M2C_FIELD(*(s32 *)((currentPlayer[0] * 4) + playerNameTable), s32 *, 0x24) != 0) {
         var_a2 = D_80076404;
     } else {
@@ -116,7 +116,7 @@ s32 __repair_phase_temp_s2;
         formatOrdinal(&sp130, temp_s2 % 100000);
         sprintfToBuffer(&sp30 + stringLength(&sp30), D_80076420, &sp130);
     }
-    func_80039738(assignControllerText, 1, 1, 0x140, 0x37, &sp30);
+    drawTextLine(assignControllerText, 1, 1, 0x140, 0x37, &sp30);
     var_a3 = 0x78;
     sp138 = 0x172;
     sp13C = 0x1E0;
@@ -147,12 +147,12 @@ s32 __repair_phase_temp_s2;
     sp14C = sp154;
     while (1) {
         if (D_80082760[0] >= var_s4) {
-            func_80039738(assignControllerText, 1, 1, M2C_FIELD(var_s3, s16 *, 2), 0x4B, M2C_FIELD((sp + sp160), s32 **, 0x140));
+            drawTextLine(assignControllerText, 1, 1, M2C_FIELD(var_s3, s16 *, 2), 0x4B, M2C_FIELD((sp + sp160), s32 **, 0x140));
             formatDollarAmount(M2C_FIELD(*var_s2, s32 *, 0), &sp30);
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x55, &D_80076384);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x55, &D_80076384);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x55, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x55, &sp30);
             temp_a0_2 = *var_s2;
             temp_v1_3 = M2C_FIELD(temp_a0_2, u16 *, 0x26);
             switch (temp_v1_3) {                        /* switch 1; irregular */
@@ -169,36 +169,36 @@ s32 __repair_phase_temp_s2;
                 break;
             }
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x5F0000 >> 0x10, &D_8007644C);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x5F0000 >> 0x10, &D_8007644C);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x5F0000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x5F0000 >> 0x10, &sp30);
             sprintfToBuffer(&sp30, strFmtInt, (s32 *) M2C_FIELD(*var_s2, u16 *, 0xA));
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x690000 >> 0x10, &D_80076460);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x690000 >> 0x10, &D_80076460);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x690000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x690000 >> 0x10, &sp30);
             sprintfToBuffer(&sp30, strFmtInt, (s32 *) M2C_FIELD(*var_s2, u16 *, 0xC));
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x730000 >> 0x10, &D_80076474);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x730000 >> 0x10, &D_80076474);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x730000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x730000 >> 0x10, &sp30);
             sprintfToBuffer(&sp30, (D_80075030 + 0x1000), M2C_FIELD(*var_s2, u16 *, 0xE) + (tvRoundCounter >= 6));
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x7D0000 >> 0x10, &D_80076484);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x7D0000 >> 0x10, &D_80076484);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x7D0000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x7D0000 >> 0x10, &sp30);
             temp_v0_2 = *var_s2;
             sprintfToBuffer(&sp30, D_80076494, (s32 *) M2C_FIELD(temp_v0_2, u16 *, 0x10), M2C_FIELD(temp_v0_2, u16 *, 0x12), (s32) M2C_FIELD(temp_v0_2, u16 *, 0x14));
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x870000 >> 0x10, &D_800764A0);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x870000 >> 0x10, &D_800764A0);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x870000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x870000 >> 0x10, &sp30);
             temp_v0_3 = *var_s2;
             formatAverage(&sp30, M2C_FIELD(temp_v0_3, s32 *, 4), M2C_FIELD(temp_v0_3, u16 *, 8));
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x910000 >> 0x10, &D_800764B4);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x910000 >> 0x10, &D_800764B4);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x910000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x910000 >> 0x10, &sp30);
             temp_a1 = *var_s2;
             temp_v1_4 = M2C_FIELD(temp_a1, u16 *, 0x18);
             switch (temp_v1_4) {                        /* switch 2; irregular */
@@ -214,9 +214,9 @@ s32 __repair_phase_temp_s2;
                 break;
             }
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0x9B0000 >> 0x10, &D_800764C4);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0x9B0000 >> 0x10, &D_800764C4);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x9B0000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x9B0000 >> 0x10, &sp30);
             temp_a1_2 = *var_s2;
             temp_v1_5 = M2C_FIELD(temp_a1_2, u16 *, 0x1C);
             switch (temp_v1_5) {                        /* switch 3; irregular */
@@ -232,28 +232,28 @@ s32 __repair_phase_temp_s2;
                 break;
             }
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0xA50000 >> 0x10, &D_800764D0);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0xA50000 >> 0x10, &D_800764D0);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0xA50000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0xA50000 >> 0x10, &sp30);
             temp_v1_2 = *var_s2;
             temp_v0_6 = M2C_FIELD(temp_v1_2, u16 *, 0x1E);
             formatAverage(&sp30, temp_v0_6 * 0x64, temp_v0_6 + M2C_FIELD(temp_v1_2, u16 *, 0x20));
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0xAF0000 >> 0x10, &D_800764DC);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0xAF0000 >> 0x10, &D_800764DC);
             }
-            func_80039738(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0xAF0000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0xAF0000 >> 0x10, &sp30);
             temp_v1_7 = *var_s2;
             temp_v0_7 = M2C_FIELD(temp_v1_7, u16 *, 0x22);
             formatAverage(&sp30, temp_v0_7 * 0x64, temp_v0_7 + M2C_FIELD(temp_v1_7, u16 *, 0x24));
             if (var_s4 == 0) {
-                func_80039738(assignControllerText, 1, 0, var_a3, 0xB90000 >> 0x10, &D_800764E8);
+                drawTextLine(assignControllerText, 1, 0, var_a3, 0xB90000 >> 0x10, &D_800764E8);
             }
             { s32 old, add; do { do { do { do { old = var_s2; } while (0); } while (0); } while (0); } while (0);add = 1;do { do { var_s2 = (old + add); } while (0); } while (0); }
             temp_a3 = M2C_FIELD(var_s3, s16 *, 2);
             var_s3 += 4;
             var_s4 += 1;
             sp160 += 4;
-            func_80039738(assignControllerText, 6, 1, temp_a3, 0xB90000 >> 0x10, &sp30);
+            drawTextLine(assignControllerText, 6, 1, temp_a3, 0xB90000 >> 0x10, &sp30);
         } else {
             break;
         }

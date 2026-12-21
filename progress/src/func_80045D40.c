@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setVoiceVolume();
-s32 func_80045D84();
+s32 setSoundObjectVolume();
 extern char soundVoiceRequest[];
 extern s8 soundVariantPlaying;
 extern s32 D_8008F350;
@@ -23,6 +23,6 @@ void func_80045D40(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x15) = 0;
     soundVariantPlaying = 0;
     D_8008F350 = 0;
-    func_80045D84(arg0, 0x7F);
+    setSoundObjectVolume(arg0, 0x7F);
     setVoiceVolume(soundVoiceRequest, 0x7F);
 }

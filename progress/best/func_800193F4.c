@@ -28,7 +28,7 @@ s32 syncEntryTable();
 s32 func_80047B44();
 extern s32 currentPlayer;
 extern s32 playerNameTable[];
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern s8 D_80082D58;
 extern s32 D_80082D60;
 extern s32 D_80082EB8;
@@ -36,7 +36,7 @@ extern s32 D_80082EC0;
 extern char D_80082ED0[];
 extern char D_80082F00[];
 extern char D_80083950[];
-extern char D_8008AAA0[];
+extern char blinkSprite[];
 extern u32 blinkTimer;
 extern char D_800926E8[];
 
@@ -145,7 +145,7 @@ block_39:
         /* Duplicate return node #40. Try simplifying control flow for better match */
         return 1;
     }
-    __base_D_8008AAA0 = D_8008AAA0;
+    __base_D_8008AAA0 = blinkSprite;
     if ((*(int *)((char *)__base_D_8008AAA0 + 0x14)) == 0) {
         if (D_80082EB8 != 0) {
             D_80082EB8 = 0;
@@ -154,8 +154,8 @@ block_39:
         if (func_80047B44(D_800926E8) != 0) {
             func_8002D814(__base_D_8008AAA0);
 block_38:
-            (((__repair_view1E_s8 *)&D_800827A4)->field) = 0;
-            setActiveItem(D_800827A4, D_80082F00);
+            (((__repair_view1E_s8 *)&blinkListHead)->field) = 0;
+            setActiveItem(blinkListHead, D_80082F00);
             return 2;
         }
         /* Duplicate return node #40. Try simplifying control flow for better match */

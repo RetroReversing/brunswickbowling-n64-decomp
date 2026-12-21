@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013B4C();
+s32 initMenuItem();
 s32 func_80023E08();
 s32 setObjectPos();
 extern char videoSetupTitle[];
@@ -27,7 +27,7 @@ extern char D_8008FE44[];
     void *menuVtbl;
 
     setObjectPos(D_8008FE44, 0xC2960000, 0xC1F00000, 0);
-    func_80013B4C(D_80081CE8, D_80089DC4, D_80089228, 0xF, 0);
+    initMenuItem(D_80081CE8, D_80089DC4, D_80089228, 0xF, 0);
     M2C_FIELD(screen, s32 **, 0x30) = videoSetupTitle;
     M2C_FIELD(screen, s32 **, 0x34) = D_80083744;
     func_80023E08(screen, 0xA, 0x68, 0x14A, 1);

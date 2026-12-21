@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BE68(void *);                      /* extern */
+M2C_UNK resetSoundChannel(void *);                      /* extern */
 M2C_UNK recordBowlingRoll(void *, s16, s16, M2C_UNK);   /* extern */
 
 /* Records a roll for the player's current frame: frames 0-11 use that frame's slot, and rolls after that use the bonus slot. Sets the flag at +0x118 when the roll argument is zero. */ void recordRollForFrame(void *player, s16 arg1, s16 arg2, M2C_UNK arg3) {
@@ -26,7 +26,7 @@ M2C_UNK recordBowlingRoll(void *, s16, s16, M2C_UNK);   /* extern */
       recordBowlingRoll(slot, arg1, arg2, arg3);
     } else {
         bonusSlot = player + 0xF4;
-        func_8002BE68(bonusSlot);
+        resetSoundChannel(bonusSlot);
         slot = bonusSlot;
       recordBowlingRoll(slot, arg1, arg2, arg3);
     }

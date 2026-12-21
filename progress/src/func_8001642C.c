@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK resetMatchSession(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 promptRec;
-extern M2C_UNK D_80089830;
+extern M2C_UNK pendingVoice;
 
 s32 func_8001642C(void) {
     if (promptRec != 0)
     {
-    resetMatchSession(&D_80089830, 0);
+    resetMatchSession(&pendingVoice, 0);
     return 0;
     }
     return 1;

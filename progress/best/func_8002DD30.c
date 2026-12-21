@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002BE68(s32);                         /* extern */
-s32 func_8002DB9C(void *, s32);                     /* extern */
+s32 resetSoundChannel(s32);                         /* extern */
+s32 calcStrikeBonus(void *, s32);                     /* extern */
 extern s32 playerCount;
 extern void *playerNameTable;
 
@@ -69,11 +69,11 @@ loop_10:
             var_s1 += 1;
             if (var_s1 < (*__base_D_8007DA44)) {
                 temp_v0 = *__base_D_80081AD0;
-                do { __base_D_80081AD0 += 1; func_8002BE68((*(s32 *)((s8 *)temp_v0 + 0x44)) + 0xF4); } while (0);
+                do { __base_D_80081AD0 += 1; resetSoundChannel((*(s32 *)((s8 *)temp_v0 + 0x44)) + 0xF4); } while (0);
                 goto loop_10;
             }
             if ((*(s32 *)((s8 *)arg0_in + 8)) == 0) {
-                temp_v0_2 = func_8002DB9C(arg0_in, (*(s32 *)((s8 *)arg0_in + 0x2C)));
+                temp_v0_2 = calcStrikeBonus(arg0_in, (*(s32 *)((s8 *)arg0_in + 0x2C)));
                 temp_hi = (s32) ((*(s32 *)((s8 *)arg0_in + 0xC)) + 1) % (s32) (*__base_D_8007DA44);
                 do { (*(s32 *)((s8 *)arg0_in + 4)) = 0; (*(s32 *)((s8 *)arg0_in + 0x1C)) = (s32) ((*(s32 *)((s8 *)arg0_in + 0x1C)) + temp_v0_2);
                 (*(s32 *)((s8 *)arg0_in + 0x18)) = (s32) ((*(s32 *)((s8 *)arg0_in + 0x18)) + 1); } while (0);

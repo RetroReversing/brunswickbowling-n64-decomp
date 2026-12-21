@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setSpriteFlags(void *, M2C_UNK, M2C_UNK);    /* extern */
-s32 func_80037200(void *);                          /* extern */
+s32 getSpriteModeOffset(void *);                          /* extern */
 void **getScoreRecordBuffer(M2C_UNK, M2C_UNK);             /* extern */
-M2C_UNK func_80050A94(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK setupSpriteSlot(M2C_UNK, M2C_UNK, void *);    /* extern */
 
 /* Sets up a sprite from an animation record (looked up from arg1/arg2 when arg3 is NULL): copies its flags and frame size. */ s32 initSprite(void *arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3) {
     s32 flags;
@@ -39,7 +39,7 @@ M2C_UNK func_80050A94(M2C_UNK, M2C_UNK, void *);    /* extern */
             var_a2 = temp;
             goto block_7;
         }}
-    func_80050A94(arg1, arg2, arg3);
+    setupSpriteSlot(arg1, arg2, arg3);
     M2C_FIELD(arg0, void ***, 0x20) = NULL;
     var_a2 = arg3;
 block_7:
@@ -55,7 +55,7 @@ block_7:
         }
         temp_s0_2 = animData + 0x10;
         M2C_FIELD(arg0, void **, 0x24) = temp_s0_2;
-        frameData = temp_s0_2 + ((func_80037200(arg0) & 0xFFFF) * 2);
+        frameData = temp_s0_2 + ((getSpriteModeOffset(arg0) & 0xFFFF) * 2);
     } else {
         if ((flags & 0xF) == 5) {
             setSpriteFlags(arg0, 0x18, 5);

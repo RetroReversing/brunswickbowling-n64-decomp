@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80071668(s32);                           /* extern */
+void *poolPop(s32);                           /* extern */
 M2C_UNK func_8007175C(M2C_UNK, void *);             /* extern */
-extern s32 D_8009CBB8;
+extern s32 entryPool;
 
 /**
  * rename params, comment
@@ -22,7 +22,7 @@ extern s32 D_8009CBB8;
 void *addListEntry(s32 payload, M2C_UNK list, s32 key) {
     void *entry;
 
-    entry = func_80071668(D_8009CBB8);
+    entry = poolPop(entryPool);
     if (entry != NULL) {
         M2C_FIELD(entry, s32 *, 0) = key;
         M2C_FIELD(entry, s32 *, 0x1C) = payload;

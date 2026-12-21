@@ -19,7 +19,7 @@ typedef struct S0
   u8 pad[0x20];
   Ent *arr;
 } S0;
-extern u8 *D_80097C20;
+extern u8 *audioSynthBlock;
 extern f64 D_8007A440;
 extern f64 D_8007A448;
 void initLowPassFilter(void *);
@@ -48,7 +48,7 @@ s32 alFxParamHdl(S0 *arg0, s32 arg1, s32 *arg2)
       arg0->arr[arg1].fC = val;
       break;
     case 5:
-      arg0->arr[arg1].f10 = (f32) ((((f64) (((f32) val) / 1000.0f)) * 2.0) / ((f64) (*((s32 *) (D_80097C20 + 0x44)))));
+      arg0->arr[arg1].f10 = (f32) ((((f64) (((f32) val) / 1000.0f)) * 2.0) / ((f64) (*((s32 *) (audioSynthBlock + 0x44)))));
       break;
     case 6:
     {

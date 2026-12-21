@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 void updateVoiceState();
-void func_8001AA60();
+void replaceVoiceRequest();
 u32 randRange();
 s32 func_8000FB40();
 s32 func_800149E4();
@@ -28,7 +28,7 @@ s32 func_80032870();
 extern s32 currentPlayer;
 extern char playerNameTable[];
 extern char D_80082368[];
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern char D_800827C4[];
 extern char D_80082ED0[];
 extern s32 menuCursorMode;
@@ -80,8 +80,8 @@ void func_8001AD98(void *arg0) {
         do { var_a1 += 0x10; } while (0);
     } if (var_a0 != temp_a2) { goto loop_0; }
     var_a0_2 = D_8008B470 + 0x1C;
-    var_v1 = D_800827A4 + 0x2E;
-    temp_v0 = D_800827A4 + 0x2EE;
+    var_v1 = blinkListHead + 0x2E;
+    temp_v0 = blinkListHead + 0x2EE;
     if (((s32) var_v1 | (s32) var_a0_2) & 3) {
         loop_1: {
             var_a3 = M2C_UNALIGNED32(M2C_FIELD(var_v1, s32 *, 0));
@@ -110,7 +110,7 @@ void func_8001AD98(void *arg0) {
     D_8008F0A0 = 1;
     D_80092524 = 0;
     D_800925F0 = 0;
-    func_8001AA60(arg0, (s32) &D_8008C5F8);
+    replaceVoiceRequest(arg0, (s32) &D_8008C5F8);
     updateVoiceState(D_80082ED0);
     func_80032870(D_8008B470);
     if ((menuCursorMode ^ 1) == 0) {

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039738();
-s32 measureNameWidth();
+s32 drawTextLine();
+s32 measureTextWidth();
 s32 drawHudRec();
 extern char hudRec[];
 
@@ -36,7 +36,7 @@ void func_8002949C(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     var_s0 = arg2;
 loop_1:
     if (var_s2 < arg3) {
-        temp_v0 = measureNameWidth(arg0, *(s32 *)var_s0);
+        temp_v0 = measureTextWidth(arg0, *(s32 *)var_s0);
         if (var_s1 < temp_v0) {
             var_s1 = temp_v0;
         }
@@ -60,7 +60,7 @@ loop_1:
             var_s0_2 += temp_s4;
             var_s1_2 += 4;
             var_s2_2 += 1;
-            func_80039738(arg0, arg1, 1, 0x140, (s32) (s16) (__repair_temp_s3_1 + var_s0_2), temp_v0_2);
+            drawTextLine(arg0, arg1, 1, 0x140, (s32) (s16) (__repair_temp_s3_1 + var_s0_2), temp_v0_2);
         } while (var_s2_2 < arg3);
     }
 }

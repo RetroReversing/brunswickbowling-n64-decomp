@@ -23,7 +23,7 @@ typedef struct {
 extern u8 D_800A7760;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 __osSiRawStartDma(s32, void *);
-void func_8006C3A4(void);
+void waitForSyncMessage(void);
 void func_8006C410(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
@@ -39,7 +39,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         return 5;
     }
 
-    func_8006C3A4();
+    waitForSyncMessage();
     __MotorDataBuf[controller->channel].pifstatus = 1;
     blockBytes += controller->channel;
 

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_8008BAA4;
-s32 func_8001AC48();
+s32 waitVoiceSlots();
 void listInsertAfter(s32 *, s32 **);
 s32 loadVoiceTables();
 s32 func_8003FE98();
@@ -37,7 +37,7 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
         if ((*__base_D_8008BAA4) == 0) {
             (*__base_D_8008BAA4) = (s32) blinkTimer;
         }
-        func_8001AC48(D_80082F00);
+        waitVoiceSlots(D_80082F00);
         loadVoiceTables(voiceSlotBase);
         updateSoundVoice(D_8008F2F0);
     }

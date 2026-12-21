@@ -272,8 +272,8 @@ RMON_ASSERT(status_size, sizeof(KKStatusEvent) == 0x4C);
 extern void __rmonSendReply(void*, s32, s32);
 
 
-/* __rmonListProcesses (rmonmem.c): rmon dispatchTable[1] */
-s32 __rmonListProcesses(KKHeader* req) ;
+/* rmonListProcesses (rmonmem.c): rmon dispatchTable[1] */
+s32 rmonListProcesses(KKHeader* req) ;
                       
                       
                      

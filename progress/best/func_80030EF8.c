@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80012B50(s32, s32); /* matched callee */
+void buildPlayerRecord(s32, s32); /* matched callee */
 void func_80016C40(s32); /* matched callee */
 void listInsertAfter(void *, void **); /* matched callee */
 u32 randRange(s32); /* matched callee */
 M2C_UNK func_8002EA58(void);            /* extern */
 M2C_UNK func_8003051C(void *, s32, s32, M2C_UNK);   /* extern */
-s32 func_80031640(void *, s32); /* matched callee */
+s32 findTiebreakPartner(void *, s32); /* matched callee */
 extern s32 D_8007DA40;
 extern s32 playerCount;
 extern M2C_UNK playerConfigs;
 extern M2C_UNK playerNames;
 extern M2C_UNK playerOrder;
 extern M2C_UNK D_80081A6C;
-extern M2C_UNK D_800827A4;
+extern M2C_UNK blinkListHead;
 extern s32 pinScoringDisabled;
 extern M2C_UNK D_8008B060;
 extern M2C_UNK matchModeState;
@@ -72,14 +72,14 @@ s32 __repair_result_temp_v0;
     playerCount = 0;
     if (M2C_FIELD(&D_8008B060, s32 *, 0x14) != 0) {
         func_8002EA58();
-        func_80016C40((s32) (&D_800827A4));
+        func_80016C40((s32) (&blinkListHead));
         M2C_FIELD(M2C_FIELD(&matchModeState, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&matchModeState, void ***, 4);
         *M2C_FIELD(&matchModeState, void ***, 4) = M2C_FIELD(&matchModeState, M2C_UNK **, 0);
-        sp18 = (s32) (&D_800827A4);
-        sp30 = (s32) (&D_800827A4);
-        sp28 = (s32) (&D_800827A4);
+        sp18 = (s32) (&blinkListHead);
+        sp30 = (s32) (&blinkListHead);
+        sp28 = (s32) (&blinkListHead);
         sp38 = (u8 *)&gameState + 8;
-        listInsertAfter((&D_800827A4), &sp38);
+        listInsertAfter((&blinkListHead), &sp38);
     } else {
         if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
             if (pinScoringDisabled != 0) {
@@ -113,7 +113,7 @@ for (;;)
                         }
                         var_a0_a1 = temp_a2 + 1;
                     } while (var_t0 != 0);
-                    func_80012B50((s32) var_s0_2, (s32)((u32)(u8 *)&playerConfigs + (u32)temp_a2 * 0x18U));
+                    buildPlayerRecord((s32) var_s0_2, (s32)((u32)(u8 *)&playerConfigs + (u32)temp_a2 * 0x18U));
                     M2C_FIELD(var_s0_2, s32 *, 0x50) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x4C) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x48) = 0;
@@ -170,7 +170,7 @@ loop_32:
                         var_s0_5 += 1;
                         goto loop_32;
                     }
-                    temp_v0 = func_80031640(arg0, var_s0_5);
+                    temp_v0 = findTiebreakPartner(arg0, var_s0_5);
                     temp_s0 = (temp_v0 + var_s0_5) & 1;
                     func_8003051C(arg0, (s32)*(u8 *)temp_s2, temp_s0, 1);
                     join_arg = arg0;
@@ -213,14 +213,14 @@ loop_38:
                 goto block_44;
             }
         }
-        func_80016C40((s32) (&D_800827A4));
+        func_80016C40((s32) (&blinkListHead));
         M2C_FIELD(M2C_FIELD(&matchModeState, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&matchModeState, void ***, 4);
         *M2C_FIELD(&matchModeState, void ***, 4) = M2C_FIELD(&matchModeState, M2C_UNK **, 0);
-        sp18 = (s32) (&D_800827A4);
-        sp30 = (s32) (&D_800827A4);
-        sp28 = (s32) (&D_800827A4);
+        sp18 = (s32) (&blinkListHead);
+        sp30 = (s32) (&blinkListHead);
+        sp28 = (s32) (&blinkListHead);
         sp38 = (u8 *)&gameState + 8;
-        listInsertAfter((&D_800827A4), &sp38);
+        listInsertAfter((&blinkListHead), &sp38);
     }
     sp20 = sp28;
 }

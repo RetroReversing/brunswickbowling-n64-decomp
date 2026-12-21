@@ -21,11 +21,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK appendString();                 /* extern */
 s32 randRange(M2C_UNK);                         /* extern */
 s32 func_80034BD8(s32, M2C_UNK);                    /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *); /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *); /* extern */
 M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
-M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK flashRecordFlag(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK waitFrames(s32);                         /* extern */
-M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setFillColor(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK memsetBytes(s32 *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, u32);       /* extern */
 s32 stringLength();          /* extern */
@@ -190,15 +190,15 @@ block_9:
                 if (var_s1 >= sp2A4) {
                     if (osPfsFreeBlocks(sp2BC + (u8 *)&controllerPaks, &sp2A8) == 0) {
 loop_12:
-                        func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
+                        setFillColor(&D_8009CE10, 0, 0, 0, 1);
                         if (temp_s3 == sentinel_const0) {
-                            func_80045278(&hudRec, 0);
+                            flashRecordFlag(&hudRec, 0);
                         }
                         sp2C4 = 0;
                         while (__repair_inline(2, sp2C4)) {
-                            func_80039738(&blankEntry, 7, 1, 0x140, 0xA, &D_80077C1C);
-                            func_80039738(&D_8008CEB0, 7, 0, 0x57, 0x19, &D_80077C34);
-                            func_80039738(&D_8008CEB0, 7, 2, 0x253, 0x19, &D_80077C44);
+                            drawTextLine(&blankEntry, 7, 1, 0x140, 0xA, &D_80077C1C);
+                            drawTextLine(&D_8008CEB0, 7, 0, 0x57, 0x19, &D_80077C34);
+                            drawTextLine(&D_8008CEB0, 7, 2, 0x253, 0x19, &D_80077C44);
                             var_s4 = 0;
                             var_s7 = NULL;
                             var_s6 = 0x220000;
@@ -211,7 +211,7 @@ loop_17:
                                     var_s3_2 = 5;
                                 }
                                 sprintfToBuffer(&sp258, &D_80077C50, var_s4 + 1);
-                                func_80039738(&blankEntry, var_s3_2, 2, 0x55, var_s6 >> 0x10, &sp258);
+                                drawTextLine(&blankEntry, var_s3_2, 2, 0x55, var_s6 >> 0x10, &sp258);
                                 memsetBytes(&sp258, 0, 0x40);
                                 memsetBytes(sp298, 0, 8);
                                 var_a2 = 0;
@@ -289,34 +289,34 @@ block_36:
                                     appendString(&sp258, sp298);
                                 }
                                 temp_s0 = var_s6 >> 0x10;
-                                func_80039738(&blankEntry, var_s3_2, 0, 0x57, temp_s0, &sp258);
+                                drawTextLine(&blankEntry, var_s3_2, 0, 0x57, temp_s0, &sp258);
                                 temp_a2 = ((__repair_record_var_s1_2*)var_s1_2)->field_0;
                                 var_s1_2 += 8;
                                 var_s7 += 8;
                                 var_s5 += 1;
                                 var_s4 += 1;
                                 sprintfToBuffer(&sp258, &D_80077910, temp_a2 >> 8);
-                                func_80039738(&blankEntry, var_s3_2, 2, 0x253, temp_s0, &sp258);
+                                drawTextLine(&blankEntry, var_s3_2, 2, 0x253, temp_s0, &sp258);
                                 var_s6 += 0xA0000;
                                 goto loop_17;
                             }
-                            func_80039738(&assignControllerText, 7, 0, 0x2D, 0xCB, &D_80077C68);
+                            drawTextLine(&assignControllerText, 7, 0, 0x2D, 0xCB, &D_80077C68);
                             var_a2_2 = sp2A8;
                             if (__repair_inline(0, var_a2_2)) {
                                 var_a2_2 += 0xFF;
                             }
                             sprintfToBuffer(&sp258, &D_80077910, (u32) (var_a2_2 >> 8));
-                            func_80039738(&assignControllerText, 5, 0, 0xB4, 0xCB, &sp258);
+                            drawTextLine(&assignControllerText, 5, 0, 0xB4, 0xCB, &sp258);
                             sprintfToBuffer(&sp258, &D_80077910, 1U);
-                            func_80039738(&assignControllerText, 7, 1, 0x140, 0xCB, &D_80077C7C);
-                            func_80039738(&assignControllerText, 5, 1, 0x18C, 0xCB, &sp258);
+                            drawTextLine(&assignControllerText, 7, 1, 0x140, 0xCB, &D_80077C7C);
+                            drawTextLine(&assignControllerText, 5, 1, 0x18C, 0xCB, &sp258);
                             sprintfToBuffer(&sp258, &D_80077910, 0x3EU);
-                            func_80039738(&assignControllerText, 7, 2, 0x24B, 0xCB, &D_80077C90);
-                            func_80039738(&assignControllerText, 5, 2, 0x256, 0xCB, &sp258);
+                            drawTextLine(&assignControllerText, 7, 2, 0x24B, 0xCB, &D_80077C90);
+                            drawTextLine(&assignControllerText, 5, 2, 0x256, 0xCB, &sp258);
                             if (sp2B4 > 0) {
-                                func_80039738(&blankEntry, 7, 0, 0x2D, 0xD4, &D_80077CA4);
+                                drawTextLine(&blankEntry, 7, 0, 0x2D, 0xD4, &D_80077CA4);
                             }
-                            func_80039738(&blankEntry, 7, 2, 0x253, 0xD4, &D_80077CB0);
+                            drawTextLine(&blankEntry, 7, 2, 0x253, 0xD4, &D_80077CB0);
                             finishHudFrame(&hudRec);
                             sp2C4 += 1;
                         }
@@ -349,8 +349,8 @@ loop_54:
                         if ((pressedButtons & 0x4000) && (sp2C0[var_fp] != 0) && (sp2A4 > 0)) {
                             memsetBytes(&sp258, 0, 0x40);
                             memsetBytes(sp298, 0, 8);
-                            func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-                            func_80045278(&hudRec, 0);
+                            setFillColor(&D_8009CE10, 0, 0, 0, 1);
+                            flashRecordFlag(&hudRec, 0);
                             var_s4_2 = 0;
                             temp_s3 = var_fp << 5;
                             temp_s1 = (void *) ((temp_s3) + (s32) sp2C8);
@@ -404,11 +404,11 @@ loop_80:
                                     appendString(&sp258, &D_80077C64);
                                     appendString(&sp258, sp298);
                                 }
-                                func_80039738(&blankEntry, 7, 1, 0x140, 0x50, &sp258);
-                                func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077CB8);
-                                func_80039738(&blankEntry, 7, 1, 0x140, 0x73, &D_80077CD0);
-                                func_80039738(&blankEntry, 5, 0, 0x64, 0x87, &D_80077CEC);
-                                func_80039738(&blankEntry, 5, 0, 0x64, 0xA0, &D_80077CF4);
+                                drawTextLine(&blankEntry, 7, 1, 0x140, 0x50, &sp258);
+                                drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, &D_80077CB8);
+                                drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, &D_80077CD0);
+                                drawTextLine(&blankEntry, 5, 0, 0x64, 0x87, &D_80077CEC);
+                                drawTextLine(&blankEntry, 5, 0, 0x64, 0xA0, &D_80077CF4);
                                 finishHudFrame(&hudRec);
                                 var_s4_2 += 1;
                                 goto loop_68;
@@ -428,12 +428,12 @@ loop_80:
                             } while (var_s1_3 == 0);
                             var_s0_2 = 1;
                             if (var_s0_3 == sentinel_const0) {
-                                func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-                                func_80045278(&hudRec, 0);
+                                setFillColor(&D_8009CE10, 0, 0, 0, 1);
+                                flashRecordFlag(&hudRec, 0);
                                 var_s0_4 = 0;
                                 do {
-                                    func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077CFC);
-                                    func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
+                                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, &D_80077CFC);
+                                    drawTextLine(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                                     finishHudFrame(&hudRec);
                                     var_s0_4 += 1;
                                 } while (__repair_inline(2, var_s0_4));

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK serializeField(M2C_UNK *, s32, M2C_UNK);     /* extern */
-M2C_UNK func_80022B18(s32);                         /* extern */
+M2C_UNK applyAudioSettings(s32);                         /* extern */
 extern M2C_UNK saveStream;
 
-/* Serializes the eight save fields of a save state (at +0xC, then every 0x10 bytes) through saveStream, then calls func_80022B18 on the state. */ void registerSaveFields(s32 state) {
+/* Serializes the eight save fields of a save state (at +0xC, then every 0x10 bytes) through saveStream, then calls applyAudioSettings on the state. */ void registerSaveFields(s32 state) {
     serializeField(&saveStream, state + 0xC, 1);
     serializeField(&saveStream, state + 0x1C, 4);
     serializeField(&saveStream, state + 0x2C, 4);
@@ -25,5 +25,5 @@ extern M2C_UNK saveStream;
     serializeField(&saveStream, state + 0x6C, 1);
     serializeField(&saveStream, state + 0x7C, 2);
     serializeField(&saveStream, state + 0x8C, 2);
-    func_80022B18(state);
+    applyAudioSettings(state);
 }

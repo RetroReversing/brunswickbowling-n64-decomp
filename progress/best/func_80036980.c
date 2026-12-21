@@ -2,7 +2,7 @@ extern s32 D_8008BB78;
 extern s32 D_8009DA7C;
 extern u32 D_8009CBC0[];
 extern s32 gfxBufferIndex;
-extern char D_8009FE20[];
+extern char spTaskState[];
 
 typedef struct { s32 a, b, c, d; } Blk16;
 typedef struct { s32 a, b, c, d; } __attribute__((packed)) Blk16P;
@@ -15,7 +15,7 @@ void func_80036980(void) {
     u32 base;
 
     base = D_8009CBC0[gfxBufferIndex ^ 1];
-    flag = D_8009FE20;
+    flag = spTaskState;
     D_8008BB78 = D_8009DA7C;
     if (*(volatile s32 *)(flag + 0x220C) != 0) {
         char *p;

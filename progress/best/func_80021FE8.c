@@ -1,5 +1,5 @@
 void drawCenteredBox(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_80039738(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+void drawTextLine(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_80051120(void);
 extern char D_8008CEB0[];
 extern char assignControllerText[];
@@ -31,15 +31,15 @@ void func_80021FE8(void *arg0, void *arg1, void **arg2)
         i = 0;
         if (o[16] > 0) {
             do {
-                func_80039738(D_8008CEB0, 0, 1, 0x140, y, ((s32 *)o[5])[i]);
+                drawTextLine(D_8008CEB0, 0, 1, 0x140, y, ((s32 *)o[5])[i]);
                 y += 0xF;
                 i++;
             } while (i < o[16]);
         }
     }
-    func_80039738(assignControllerText, 0, 1, (s16)(0x140 - (o[17] >> 2)),
+    drawTextLine(assignControllerText, 0, 1, (s16)(0x140 - (o[17] >> 2)),
                   (s16)(((0xF0 - o[18]) >> 1) + (o[16] - 1) * 0xF + 0x1E), o[6]);
-    func_80039738(assignControllerText, 0, 1, (s16)((o[17] >> 2) + 0x140),
+    drawTextLine(assignControllerText, 0, 1, (s16)((o[17] >> 2) + 0x140),
                   (s16)(((0xF0 - o[18]) >> 1) + (o[16] - 1) * 0xF + 0x1E), o[7]);
     if (o[19] != -1) {
         D_8008ED84 = (void *)o[21];

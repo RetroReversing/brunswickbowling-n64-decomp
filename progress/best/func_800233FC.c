@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80013824(M2C_UNK *, M2C_UNK **, s32, M2C_UNK, s32); /* extern */
 M2C_UNK listInsertAfter(M2C_UNK *, void **);          /* extern */
 extern M2C_UNK D_80075CC4;
-extern M2C_UNK D_80081B20;
+extern M2C_UNK tempoEventTable;
 
 typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[4]; void * field_10; unsigned char pad_14[48]; int field_44; unsigned short field_48; short field_4A; short field_4C; } __repair_record_arg0;
 void func_800233FC(void *arg0, M2C_UNK arg1) {
@@ -62,7 +62,7 @@ void func_800233FC(void *arg0, M2C_UNK arg1) {
         ((__repair_record_arg0*)arg0)->field_4C = (s16) ((u16) ((__repair_record_arg0*)arg0)->field_4A - var_a1);
     }
     do { var_a1_2 = 0; } while (0);
-    var_a0 = &D_80081B20; } while (0);
+    var_a0 = &tempoEventTable; } while (0);
 loop_8:
     if (var_a1_2 < 0xC) {
         do { var_a1_2 += 1; } while (0);
@@ -77,7 +77,7 @@ loop_8:
     }
     do { do { do { var_s1 = 0; } while (0); } while (0); } while (0);
     if ((s16) ((__repair_record_arg0*)arg0)->field_48 > 0) {
-        var_s0 = &D_80081B20;
+        var_s0 = &tempoEventTable;
 loop_13:
         if (var_s1 < (s16) ((__repair_record_arg0*)arg0)->field_48) {
             sp20 = var_s0;
@@ -100,6 +100,6 @@ loop_13:
         sp1C = M2C_FIELD(&D_80075CC4, s32 *, 4);
         sp20 = M2C_FIELD(&D_80075CC4, M2C_UNK **, 8);
         sp24 = M2C_FIELD(&D_80075CC4, s32 *, 0xC);
-        func_80013824(&D_80081B20, &sp30, 0, arg1, var_s3);
+        func_80013824(&tempoEventTable, &sp30, 0, arg1, var_s3);
     }
 }

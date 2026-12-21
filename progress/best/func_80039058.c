@@ -28,7 +28,7 @@ extern char playerNames[];
 extern char playerNameTable[];
 extern s32 D_800827B8;
 extern char D_80082E90[];
-extern char D_80089830[];
+extern char pendingVoice[];
 extern char D_8008C864[];
 extern char D_8008E9B0[];
 

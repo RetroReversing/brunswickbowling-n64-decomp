@@ -39,7 +39,7 @@ typedef struct {
     s16 m10;
     s16 m12;
 } Rec_func_8003EABC_D_8008BC50;
-extern Rec_func_8003EABC_D_8008BC50 D_8008BC50;
+extern Rec_func_8003EABC_D_8008BC50 oilSprite;
 typedef struct {
     char pad0[0x10];
     s16 m10;
@@ -58,9 +58,9 @@ void initOilSprite(void *spriteSet) {
         (((Rec_func_8003EABC_arg0 *) spriteSet)->m64) = &D_80078FC8;
         (((Rec_func_8003EABC_arg0 *) spriteSet)->m0) = 3;
         (((Rec_func_8003EABC_arg0 *) spriteSet)->m68) = &D_80078FD4;
-        initSprite(&D_8008BC50, (((Rec_func_8003EABC_arg0 *) spriteSet)->m58), &spriteTag, 0);
-        D_8008BC50.m10 = 0xF9;
-        D_8008BC50.m12 = 0x5A;
+        initSprite(&oilSprite, (((Rec_func_8003EABC_arg0 *) spriteSet)->m58), &spriteTag, 0);
+        oilSprite.m10 = 0xF9;
+        oilSprite.m12 = 0x5A;
         D_8008BC90.m10 = 0x1F9;
         D_8008BC90.m12 = 0x5A;
     }

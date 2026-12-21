@@ -32,8 +32,8 @@ extern char *D_800898F0;
 extern char *D_800898F4;
 
 void drawDialogScreen(void *a, s32 b);
-void func_80037310(s32 a);
-void func_80039738(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+void queueRecordDraw(s32 a);
+void drawTextLine(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void sprintfToBuffer(char *dst, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
 
@@ -57,45 +57,45 @@ char *b;
         __base_D_8008B130 += 0x24;
         *(s16 *)(b + 0x12) = 0x38;
         idx = *(s32 *)(__base_D_8008B130 + 4);
-        func_80037310((s32)b);
+        queueRecordDraw((s32)b);
         __base_D_8008B130 = pointsConfigTable;
         rec = __base_D_8008B130 + idx * 0x1C;
         sprintfToBuffer(sp18, D_800760C4, *(s32 *)(rec + 0xC));
-        func_80039738(blankEntry, 0, 1, 0x140, 0x7D, (s32)sp18);
+        drawTextLine(blankEntry, 0, 1, 0x140, 0x7D, (s32)sp18);
         rec = __base_D_8008B130 + idx * 0x1C;
-        func_80039738(blankEntry, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
+        drawTextLine(blankEntry, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
         if (*(s32 *)(rec + 8) != 0) {
-            func_80039738(blankEntry, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
+            drawTextLine(blankEntry, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
         }
         sprintfToBuffer(sp18, D_800760D8);
-        func_80039738(D_8008CEB0, 5, 1, 0x140, 0xB1, (s32)sp18);
+        drawTextLine(D_8008CEB0, 5, 1, 0x140, 0xB1, (s32)sp18);
         sprintfToBuffer(sp18, D_80076108, *(s32 *)(D_8008B22C + rec[0x15] * 4));
-        func_80039738(D_8008CEB0, 5, 1, 0x140, 0xBD, (s32)sp18);
+        drawTextLine(D_8008CEB0, 5, 1, 0x140, 0xBD, (s32)sp18);
     } else if (pinScoringDisabled != 0) {
 char *b;
 
         b = D_8008C2D0;
         *(s16 *)(b + 0x10) = 0x100;
         *(s16 *)(b + 0x12) = 0x38;
-        func_80037310((s32)b);
+        queueRecordDraw((s32)b);
         rec = *(char **)((char *)&pinScoringDisabled + 0xC4);
         sprintfToBuffer(sp18, D_800760C4, *(s32 *)(rec + 0xC));
         if (*(s32 *)(rec + 8) != 0) {
-            func_80039738(blankEntry, 0, 1, 0x140, 0x7D, (s32)sp18);
-            func_80039738(blankEntry, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
-            func_80039738(blankEntry, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
+            drawTextLine(blankEntry, 0, 1, 0x140, 0x7D, (s32)sp18);
+            drawTextLine(blankEntry, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
+            drawTextLine(blankEntry, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
         } else {
-            func_80039738(blankEntry, 0, 1, 0x140, 0x84, (s32)sp18);
-            func_80039738(blankEntry, 0, 1, 0x140, 0x93, *(s32 *)(rec + 4));
+            drawTextLine(blankEntry, 0, 1, 0x140, 0x84, (s32)sp18);
+            drawTextLine(blankEntry, 0, 1, 0x140, 0x93, *(s32 *)(rec + 4));
         }
         v = 4;
         if (D_8007DA40 != 1) {
             v = D_8007DA40;
         }
         sprintfToBuffer(sp18, D_8007611C, v);
-        func_80039738(D_8008CEB0, 5, 1, 0x140, 0xB1, (s32)sp18);
+        drawTextLine(D_8008CEB0, 5, 1, 0x140, 0xB1, (s32)sp18);
         sprintfToBuffer(sp18, D_80076108, *(s32 *)(D_8008B22C + D_8008ABD4[0x15] * 4));
-        func_80039738(D_8008CEB0, 5, 1, 0x140, 0xBD, (s32)sp18);
+        drawTextLine(D_8008CEB0, 5, 1, 0x140, 0xBD, (s32)sp18);
     } else {
         if (tallyDisabled != 0) {
             s = D_800898F4;
@@ -105,50 +105,50 @@ char *b;
             s = D_800898F0;
         }
         strcpy(sp18, s);
-        func_80039738(blankEntry, 0, 1, 0x140, 0x46, (s32)sp18);
+        drawTextLine(blankEntry, 0, 1, 0x140, 0x46, (s32)sp18);
         __base_D_8008B130 = matchModeState + 0x34;
         sprintfToBuffer(sp18, D_80076148, *(s32 *)(D_8008B22C + *(s32 *)(__base_D_8008B130 + 4) * 4));
-        func_80039738(D_8008CEB0, 7, 1, 0x140, 0x68, (s32)sp18);
+        drawTextLine(D_8008CEB0, 7, 1, 0x140, 0x68, (s32)sp18);
         sprintfToBuffer(sp18, D_80076160, *(s32 *)(D_8008B268 + *(s32 *)(__base_D_8008B130 + 4) * 4));
-        func_80039738(D_8008CEB0, 7, 1, 0x140, 0x74, (s32)sp18);
+        drawTextLine(D_8008CEB0, 7, 1, 0x140, 0x74, (s32)sp18);
         switch (D_8007DA40) {
 case 0: break;
 
         case 1:
             sprintfToBuffer(sp18, D_80076178, playerNames);
-            func_80039738(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
             break;
         case 2:
             sprintfToBuffer(sp18, D_80076178, playerNames);
-            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_8007617C);
-            func_80039738(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
+            drawTextLine(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
             sprintfToBuffer(sp18, D_80076178, playerNames + 0x5C);
-            func_80039738(blankEntry, 5, 1, 0x140, 0xA0, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0xA0, (s32)sp18);
             break;
         case 3:
             sprintfToBuffer(sp18, D_80076180, playerNames, playerNames + 0x5C);
-            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_8007617C);
-            func_80039738(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
+            drawTextLine(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
             sprintfToBuffer(sp18, D_80076178, playerNames + 0xB8);
-            func_80039738(blankEntry, 5, 1, 0x140, 0xA0, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0xA0, (s32)sp18);
             break;
         case 4:
             sprintfToBuffer(sp18, D_80076188, playerNames, playerNames + 0x5C);
-            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_80076188, playerNames + 0xB8, playerNames + 0x114);
-            func_80039738(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
             sprintfToBuffer(sp18, D_8007619C, playerNames + 0x170);
-            func_80039738(blankEntry, 5, 1, 0x140, 0xA1, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0xA1, (s32)sp18);
             break;
         case 5:
             sprintfToBuffer(sp18, D_80076188, playerNames, playerNames + 0x5C);
-            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_80076188, playerNames + 0xB8, playerNames + 0x114);
-            func_80039738(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
             sprintfToBuffer(sp18, D_80076190, playerNames + 0x170, playerNames + 0x1CC);
-            func_80039738(blankEntry, 5, 1, 0x140, 0xA1, (s32)sp18);
+            drawTextLine(blankEntry, 5, 1, 0x140, 0xA1, (s32)sp18);
             break;
         }
         if (tallyDisabled != 0) {
@@ -156,6 +156,6 @@ case 0: break;
         } else {
             sprintfToBuffer(sp18, D_800761C8);
         }
-        func_80039738(D_8008CEB0, 7, 1, 0x140, 0xB2, (s32)sp18);
+        drawTextLine(D_8008CEB0, 7, 1, 0x140, 0xB2, (s32)sp18);
     }
 }

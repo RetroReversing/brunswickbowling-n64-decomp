@@ -1,7 +1,7 @@
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 extern volatile s32 gfxFrameCount;
 extern u32 D_8009DB68;
-extern volatile u32 D_8009DE10;
+extern volatile u32 spTaskFlag;
 
 void func_800527A0(void) {
     do {
@@ -9,5 +9,5 @@ void func_800527A0(void) {
     } while (gfxFrameCount != 0);
     do {
 
-    } while ((u32) D_8009DE10 < (u32) D_8009DB68);
+    } while ((u32) spTaskFlag < (u32) D_8009DB68);
 }

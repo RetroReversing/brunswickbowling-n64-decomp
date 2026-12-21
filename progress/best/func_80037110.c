@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003707C(void *, M2C_UNK);                 /* extern */
+s32 getObjFlagBits(void *, M2C_UNK);                 /* extern */
 s32 allocDataBlock(s32);                             /* extern */
 M2C_UNK memsetBytes(s32, M2C_UNK, s32);           /* extern */
 
@@ -29,7 +29,7 @@ s32 func_80037110(void *arg0, s16 arg1) {
     temp_s0 = temp;
     M2C_FIELD(arg0, s16 *, 6) = 0;
     if (temp_s0 != 0) {
-        temp_v1 = func_8003707C(arg0, 0x18) & 0xFFFF;
+        temp_v1 = getObjFlagBits(arg0, 0x18) & 0xFFFF;
         switch (temp_v1) {                          /* irregular */
         case 0:
             var_a0 = temp_s0 * 4;

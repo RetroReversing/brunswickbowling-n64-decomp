@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 packPlayerRecord();
-s32 func_80020A4C();
+s32 startBowlerStream();
 extern const s32 D_8007DA40;
 extern char playerRecs[];
 extern s32 currentPlayer;
@@ -41,7 +41,7 @@ s32 func_8001318C(s32 arg0) {
     D_8007DA40 += 1;
     loop_goto_1:
     {
- func_80020A4C(saveStream, arg0, temp_a2, *temp_t1);
+ startBowlerStream(saveStream, arg0, temp_a2, *temp_t1);
     }
     if (0)
     {

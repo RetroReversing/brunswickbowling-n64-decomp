@@ -1,5 +1,5 @@
 void **heapAllocAligned(s32, s32, s32);
-s32 func_8004CBA0();
+s32 freeFromScoreHeap();
 s32 sendDriveRequest();
 s32 sendCartRequest();
 s32 writeFileChunked();
@@ -125,7 +125,7 @@ void func_80050EA4(void)
       }
       sendCartRequest(temp_s6);
       D_80096FB0 += 1;
-      func_8004CBA0(scoreHeap, temp_v0_arm);
+      freeFromScoreHeap(scoreHeap, temp_v0_arm);
     }
   }
 }

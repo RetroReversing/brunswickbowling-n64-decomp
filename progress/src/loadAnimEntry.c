@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80038BD8(void *);                      /* extern */
 void **getScoreRecordBuffer(s32, s32 *);               /* extern */
-s32 func_80050DE8(s8 *, s32 *);             /* extern */
+s32 freeScoreRecordBuffer(s8 *, s32 *);             /* extern */
 s32 copyString(s8 *, void *, s32);          /* extern */
 extern s32 animTableDesc;
 extern void **currentAnimEntry;
@@ -25,7 +25,7 @@ extern s8 currentAnimName;
     void **entry;
 
     if (currentAnimEntry != NULL) {
-        func_80050DE8(&currentAnimName, &animTableDesc);
+        freeScoreRecordBuffer(&currentAnimName, &animTableDesc);
         currentAnimName = 0;
         currentAnimEntry = NULL;
     }

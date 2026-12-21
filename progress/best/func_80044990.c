@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037310(s32); /* matched callee */
+void queueRecordDraw(s32); /* matched callee */
 f64 func_8001266C(s32);                             /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, s16, s32, s32); /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, s16, s32, s32); /* extern */
 M2C_UNK drawHudRec(void *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK queueDrawRec(M2C_UNK *, M2C_UNK);          /* extern */
 extern f64 D_800798C0;
@@ -169,29 +169,29 @@ s32 __repair_phase_temp_v1;
         queueDrawRec(&D_8008F210, 2);
         D_8008C510.m10 = (u16) (((Rec_func_80044990_arg0 *) arg0)->m318);
         D_8008C510.m12 = 0;
-        func_80037310((s32) &D_8008C510);
+        queueRecordDraw((s32) &D_8008C510);
         D_8008C550.m10 = (u16) (((Rec_func_80044990_arg0 *) arg0)->m318);
         D_8008C550.m12 = (s16) (0xF0 - D_8008C550.m18);
-        func_80037310((s32) &D_8008C550);
+        queueRecordDraw((s32) &D_8008C550);
         drawHudRec(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9A, 0, 0, 2, 0xF0, 0xA8, 0, 0xFF, 0, 0);
         drawHudRec(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9C, 0, 0, 2, 0xF0, 0x60, 0x20, 0x80, 0, 0);
         D_8008C310.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x2D);
         D_8008C310.m12 = 0xE;
-        func_80037310((s32) &D_8008C310);
+        queueRecordDraw((s32) &D_8008C310);
         D_8008C490.m12 = 0xE;
         D_8008C490.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x1D);
-        func_80037310((s32) &D_8008C490);
+        queueRecordDraw((s32) &D_8008C490);
         D_8008C4D0.m12 = 0xE;
         D_8008C4D0.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x73);
-        func_80037310((s32) &D_8008C4D0);
+        queueRecordDraw((s32) &D_8008C4D0);
         temp_v1 = (s16) (((Rec_func_80044990_arg0 *) arg0)->m318);
         if (M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), s32 *, 0x24) == 0) { D_8008C410.m10 = (s16) (temp_v1 + 0x43);
             D_8008C410.m12 = 0xBB;
-            func_80037310((s32) &D_8008C410); } else { D_8008C410.m10 = (s16) (temp_v1 + 0x2F);
+            queueRecordDraw((s32) &D_8008C410); } else { D_8008C410.m10 = (s16) (temp_v1 + 0x2F);
             D_8008C410.m12 = 0xBB;
-            func_80037310((s32) &D_8008C410); }
-        func_80037310((s32) &countTileBuf);
-        func_80039738(&assignControllerText, 0, 1, (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x50), 0xD9, *(s32 *)((M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), u8 *, 0x1F) << 5) + D_8007D940));
+            queueRecordDraw((s32) &D_8008C410); }
+        queueRecordDraw((s32) &countTileBuf);
+        drawTextLine(&assignControllerText, 0, 1, (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x50), 0xD9, *(s32 *)((M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), u8 *, 0x1F) << 5) + D_8007D940));
         var_s2 = D_8007B214;
         __repair_phase_temp_v1 = 0;
         for (;;) {{ s32 __repair_value; __repair_value = var_s2 * 2; temp_v0_2 = __repair_value; }
@@ -202,52 +202,52 @@ s32 __repair_phase_temp_v1;
             if (temp_v0_2 & 0x8000) {
                 D_8008C350.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + *((u16 *) (&D_8008F1D4) + __repair_phase_temp_v1 * 1));
                 D_8008C350.m12 = (u16) *((u16 *) (&D_8008F1E8) + __repair_phase_temp_v1 * 1);
-                func_80037310((s32) &D_8008C350);
+                queueRecordDraw((s32) &D_8008C350);
             }
             __repair_phase_temp_v1 += 1;
         }
         D_8008C450.m12 = 0x8F;
         D_8008C450.m10 = (s16) ((s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x30);
-        func_80037310((s32) &D_8008C450);
+        queueRecordDraw((s32) &D_8008C450);
         D_8008C450.m12 = 0x8C;
         D_8008C450.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x3A);
-        func_80037310((s32) &D_8008C450);
+        queueRecordDraw((s32) &D_8008C450);
         D_8008C450.m12 = 0x89;
         D_8008C450.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x44);
-        func_80037310((s32) &D_8008C450);
+        queueRecordDraw((s32) &D_8008C450);
         D_8008C450.m12 = 0x86;
         D_8008C450.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x4E);
-        func_80037310((s32) &D_8008C450);
+        queueRecordDraw((s32) &D_8008C450);
         D_8008C450.m12 = 0x89;
         D_8008C450.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x58);
-        func_80037310((s32) &D_8008C450);
+        queueRecordDraw((s32) &D_8008C450);
         D_8008C450.m12 = 0x8C;
         D_8008C450.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x62);
-        func_80037310((s32) &D_8008C450);
+        queueRecordDraw((s32) &D_8008C450);
         D_8008C450.m12 = 0x8F;
         D_8008C450.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x6C);
-        func_80037310((s32) &D_8008C450);
+        queueRecordDraw((s32) &D_8008C450);
         D_8008C390.m12 = 0xAF;
         D_8008C390.m10 = (s16) ((s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x30);
-        func_80037310((s32) &D_8008C390);
+        queueRecordDraw((s32) &D_8008C390);
         D_8008C390.m12 = 0xAF;
         D_8008C390.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x3A);
-        func_80037310((s32) &D_8008C390);
+        queueRecordDraw((s32) &D_8008C390);
         D_8008C390.m12 = 0xAF;
         D_8008C390.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x44);
-        func_80037310((s32) &D_8008C390);
+        queueRecordDraw((s32) &D_8008C390);
         D_8008C390.m12 = 0xAF;
         D_8008C390.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x4E);
-        func_80037310((s32) &D_8008C390);
+        queueRecordDraw((s32) &D_8008C390);
         D_8008C390.m12 = 0xAF;
         D_8008C390.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x58);
-        func_80037310((s32) &D_8008C390);
+        queueRecordDraw((s32) &D_8008C390);
         D_8008C390.m12 = 0xAF;
         D_8008C390.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x62);
-        func_80037310((s32) &D_8008C390);
+        queueRecordDraw((s32) &D_8008C390);
         D_8008C390.m12 = 0xAF;
         D_8008C390.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x6C);
-        func_80037310((s32) &D_8008C390);
+        queueRecordDraw((s32) &D_8008C390);
         D_8008F1FC.m8 = 0x45;
         D_8008F1FC.m4 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x2D);
         queueDrawRec(&D_8008F1FC, 1);
@@ -264,7 +264,7 @@ s32 __repair_phase_temp_v1;
                         var_s3_2 += 1;
                         D_8008C390.m12 = (s16) (s32) ((D_800798D8 - ((((Rec_func_80044990_temp_v0_3 *) temp_v0_3)->m10) * D_800798C8)) - (f64) D_8008C390.m18);
                         D_8008C390.m10 = (s16) (s32) (((f64) (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + (((((Rec_func_80044990_temp_v0_3 *) temp_v0_3)->m0) * D_800798C0) + D_800798D0)) - (f64) ((u16) D_8008C390.m16 >> 1));
-                        func_80037310((s32) &D_8008C390);
+                        queueRecordDraw((s32) &D_8008C390);
                         var_v1 = var_s3_2 << 0x10;
                         continue;
                     }
@@ -274,6 +274,6 @@ s32 __repair_phase_temp_v1;
         }
         D_8008C3D0.m12 = 0xAD;
         D_8008C3D0.m10 = (s16) (s32) (((f64) (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + (((((struct __rows_D_8007C3F4_48 *)D_8007C3F4)->e[D_8007BB06].m0) * D_800798E0) + D_800798E8)) - D_800798F0);
-        func_80037310((s32) &D_8008C3D0);
+        queueRecordDraw((s32) &D_8008C3D0);
     }
 }

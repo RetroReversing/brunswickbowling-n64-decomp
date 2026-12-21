@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK releaseVoiceSlot(s32, s16);                    /* extern */
-s32 func_8005B998(s32);                        /* extern */
+s32 countVoiceChannelsForSound(s32);                        /* extern */
 
-s32 releaseIdleVoiceSlot(s32 arg0, s16 arg1) {
-    s32 temp_a0;
+/* Releases a voice slot when no channel is still playing its sound; returns 1 if the slot was released. */ s32 releaseIdleVoiceSlot(s32 voiceGroup, s16 slot) {
+    s32 soundId;
 
-    temp_a0 = M2C_FIELD((arg0 + (arg1 + (arg1 * 3))), s32 *, 0x140);
-    if (temp_a0 != 0) {
-        if (func_8005B998(temp_a0) == 0) {
-            do { releaseVoiceSlot(arg0, arg1); } while (0);
+    soundId = M2C_FIELD((voiceGroup + (slot + (slot * 3))), s32 *, 0x140);
+    if (soundId != 0) {
+        if (countVoiceChannelsForSound(soundId) == 0) {
+            do { releaseVoiceSlot(voiceGroup, slot); } while (0);
             return 1;
         }
     }

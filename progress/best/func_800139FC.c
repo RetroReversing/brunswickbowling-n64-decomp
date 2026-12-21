@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037310(s32); /* matched callee */
+void queueRecordDraw(s32); /* matched callee */
 void setSpriteMode(void *, s32); /* matched callee */
-M2C_UNK func_80039738(M2C_UNK *, s32, M2C_UNK, s16, s32, s32); /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, s32, M2C_UNK, s16, s32, s32); /* extern */
 extern s32 tempoEventObj;
 extern M2C_UNK D_8008BD50;
 extern M2C_UNK D_8008BE90;
@@ -75,7 +75,7 @@ void func_800139FC(void *arg0) {
           D_8008BD10.m10 = (u16) (((Rec_func_800139FC_arg0 *) arg0)->m18);
           D_8008BD10.m12 = callArg;
         }
-        func_80037310((s32) &D_8008BD10);
+        queueRecordDraw((s32) &D_8008BD10);
         var_a0 = &D_8008BE90;
         var_v0 = (((Rec_func_800139FC_arg0 *) arg0)->m18) + 0xA;
         var_v1 = (((Rec_func_800139FC_arg0 *) arg0)->m1A) + 4;
@@ -87,8 +87,8 @@ void func_800139FC(void *arg0) {
         do { (((Rec_func_800139FC_var_a0 *) var_a0)->m10) = var_v0; } while (0);
     }
     (((Rec_func_800139FC_var_a0 *) var_a0)->m12) = var_v1;
-    func_80037310((s32) var_a0);
-    func_80039738(&D_8008CEB0, var_s2, 0, (s16) ((((Rec_func_800139FC_arg0 *) arg0)->m18) + 0x1E), (s32) (s16) ((((Rec_func_800139FC_arg0 *) arg0)->m1A) + 1), (((Rec_func_800139FC_arg0 *) arg0)->m14));
+    queueRecordDraw((s32) var_a0);
+    drawTextLine(&D_8008CEB0, var_s2, 0, (s16) ((((Rec_func_800139FC_arg0 *) arg0)->m18) + 0x1E), (s32) (s16) ((((Rec_func_800139FC_arg0 *) arg0)->m1A) + 1), (((Rec_func_800139FC_arg0 *) arg0)->m14));
     if ((((Rec_func_800139FC_arg0 *) arg0)->m40) != -1) {
         hudSuppressFlag = (((Rec_func_800139FC_arg0 *) arg0)->m44);
     }

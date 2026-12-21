@@ -20,7 +20,7 @@ extern char D_8008C864[];
 extern char D_8008C87C[];
 extern char D_8008C894[];
 extern char D_8008C8AC[];
-extern char D_8008C8C4[];
+extern char sharedVoiceRequest[];
 extern char D_8008C8DC[];
 extern char D_8008C8F4[];
 extern char soundVoiceRequest[];
@@ -67,7 +67,7 @@ void initRecordTables(void) {
     initRecord(D_8008C87C, 0x17);
     initRecord(D_8008C894, 0x19);
     initRecord(D_8008C8AC, 0x18);
-    initRecord(D_8008C8C4, 0x1A);
+    initRecord(sharedVoiceRequest, 0x1A);
     initRecord(D_8008C8DC, 0x1B);
     initRecord(D_8008C8F4, 0x1C);
     initRecord(soundVoiceRequest, 0xC);

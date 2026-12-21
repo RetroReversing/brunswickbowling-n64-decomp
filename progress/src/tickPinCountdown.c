@@ -21,7 +21,7 @@ s32 initScoreState();
 s32 func_80038754();
 s32 func_8003875C();
 s32 func_8003FD68();
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern char D_80082D70[];
 extern char D_80089930[];
 extern s32 pinScoringDisabled;
@@ -55,9 +55,9 @@ block_8:
             if (pinScoringDisabled != 0) {
                 initScoreState(&pinScoringDisabled);
             }
-            setActiveItem(D_800827A4, D_80082D70);
+            setActiveItem(blinkListHead, D_80082D70);
             if ((((__repair_view14_s32 *)&D_80089930)->field) != 0) {
-                func_80029FE4(D_80089930, D_800827A4, 0);
+                func_80029FE4(D_80089930, blinkListHead, 0);
             }
             return 2;
         }

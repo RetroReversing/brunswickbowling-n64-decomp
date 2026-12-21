@@ -24,14 +24,14 @@ extern char D_800757AC[];
 extern char D_80083280[];
 extern char D_800833B0[];
 extern char D_80083430[];
-extern char D_80083850[];
-extern char D_800838A4[];
-extern char D_800838F8[];
+extern char messageObjA[];
+extern char messageObjB[];
+extern char messageObjC[];
 extern char saveStream[];
 extern char pointsConfigTable[];
 extern char D_800993E0[];
 extern s32 confirmDeleteSlot;
-extern s32 func_8001F540;
+extern s32 openDeleteGameConfirm;
 
 void func_8001F890(void *arg0) {
     void *arg0_2 = arg0;
@@ -51,21 +51,21 @@ void func_8001F890(void *arg0) {
     initMenuRecord();
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     func_8001F59C(arg0);
-    if (arg0 == D_80083850) {
+    if (arg0 == messageObjA) {
         var_s5 = D_8001F340;
         var_fp = D_80075780;
         var_s6 = D_800833B0;
         goto block_6;
     }
-    if (arg0 == D_800838A4) {
+    if (arg0 == messageObjB) {
         var_fp = D_80075794;
         var_s5 = &confirmDeleteSlot;
         var_s6 = D_80083430;
         goto block_6;
     }
-    if (arg0 == D_800838F8) {
+    if (arg0 == messageObjC) {
         var_fp = D_800757AC;
-        var_s5 = &func_8001F540;
+        var_s5 = &openDeleteGameConfirm;
         var_s6 = NULL;
 block_6:
     }
@@ -88,7 +88,7 @@ loop_8:
                 var_s3 = *(s32 *)((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + __base_D_8008B130);
             }
             M2C_FIELD(var_s0, s32 *, 0) = var_s3;
-            if (arg0_2 != D_80083850) {
+            if (arg0_2 != messageObjA) {
                 M2C_FIELD(var_s0, s32 **, 4) = D_80083280;
             } else {
                 M2C_FIELD(var_s0, s32 **, 4) = NULL;

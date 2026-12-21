@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002DB9C();
+s32 calcStrikeBonus();
 extern s32 playerCount;
 
 typedef struct { u8 pad_0[0x4]; s32 f4; s32 f8; s32 fC; u8 pad_10[0x8]; s32 f18; s32 f1C; u8 pad_20[0x8]; s32 f28; s32 f2C; s32 f30; } PtrRec_arg0;
 
-/* Resets a scoring state for a new game: clears its counters and per-player slots, records the player count, and stores a value computed by func_8002DB9C. */
+/* Resets a scoring state for a new game: clears its counters and per-player slots, records the player count, and stores a value computed by calcStrikeBonus. */
 void initScoreState(void *state) {
     s32 i;
     void *slot;
@@ -29,7 +29,7 @@ void initScoreState(void *state) {
     ((PtrRec_arg0 *) state)->f30 = 0;
     ((PtrRec_arg0 *) state)->f18 = 1;
     ((PtrRec_arg0 *) state)->f28 = (s32) playerCount;
-    ((PtrRec_arg0 *) state)->f1C = func_8002DB9C(state, 0);
+    ((PtrRec_arg0 *) state)->f1C = calcStrikeBonus(state, 0);
     i = 0;
     if (i < playerCount) {
         slot = state;

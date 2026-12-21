@@ -30,7 +30,7 @@ extern u16 D_8009CBE4;
 extern s32 D_8009CC48;
 extern void *gfxDlCursor;
 extern s32 D_8009CD84;
-extern void *D_8009CDD8;
+extern void *spritePool;
 extern void *D_8009CDDC;
 extern M2C_UNK D_8009CDE0;
 extern s32 D_8009CE08;
@@ -63,7 +63,7 @@ u32 __repair_phase_index;
     void *second_node;
     u8 *var_s0;
 
-    __repair_phase_index = (u32) (D_8009CDD8);
+    __repair_phase_index = (u32) (spritePool);
     sp60 = ((void *) __repair_phase_index);
     func_8004DBC4();
     temp_v0_2 = M2C_FIELD(sp60, void **, 4);

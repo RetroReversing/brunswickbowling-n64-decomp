@@ -19,12 +19,12 @@ extern s32 D_80074CD8;
 extern s32 currentPlayer;
 extern u8 D_8007F631;
 extern s32 playerNameTable;
-extern s32 D_80081B20;
+extern s32 tempoEventTable;
 extern s32 D_80083160;
 extern s32 D_80083210;
 extern s32 D_800833B0;
 extern s32 D_8008B044;
-extern s32 D_8008B3CC;
+extern s32 currentFrame;
 
 typedef struct { unsigned char pad[64]; int value; } __repair_field_40;
 void func_8001C920(s32 arg0) {
@@ -41,17 +41,17 @@ void func_8001C920(s32 arg0) {
     initMenuRecord(arg0);
     var_a1 = 0;
     __base_D_80081AD0 = &playerNameTable;
-    if (((*(s8 *)((s8 *)(((__base_D_80081AD0))[currentPlayer]) + 0x2F)) != 0) || (D_8008B3CC != 0)) {
+    if (((*(s8 *)((s8 *)(((__base_D_80081AD0))[currentPlayer]) + 0x2F)) != 0) || (currentFrame != 0)) {
         var_a1 = 1;
     }
     if (var_a1 != 0) {
         func_80023634(arg0, &D_80074CD8, &D_80083160, 3, (&D_800833B0), 0);
-        (((__repair_field_40 *)D_80081B20)->value) = 2;
-        temp_a0 = D_80081B20 + 0x4C;
+        (((__repair_field_40 *)tempoEventTable)->value) = 2;
+        temp_a0 = tempoEventTable + 0x4C;
     } else {
         func_80023634(arg0, &D_80074CD8, &D_80083160, 3, (&D_80083210), 0);
-        (((__repair_field_40 *)D_80081B20)->value) = 2;
-        temp_a0 = D_80081B20 + 0x4C;
+        (((__repair_field_40 *)tempoEventTable)->value) = 2;
+        temp_a0 = tempoEventTable + 0x4C;
     }
     (((__repair_field_40 *)temp_a0)->value) = 2;
     if ((u8) D_8007F631 < 7U) {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005B9F0();
+s32 setVoiceParamByOwner();
 extern char voiceSlotBase[];
 
 void setVoiceVolume(void *arg0, s16 arg1) {
@@ -24,6 +24,6 @@ void setVoiceVolume(void *arg0, s16 arg1) {
     temp_a0 = M2C_FIELD(arg0, s16 *, 0xE);
     if (temp_a0 != -1) {
         __base_D_8008C9CC = voiceSlotBase;
-        func_8005B9F0(M2C_FIELD(((temp_a0 * 4) + __base_D_8008C9CC), s32 *, 0x140));
+        setVoiceParamByOwner(M2C_FIELD(((temp_a0 * 4) + __base_D_8008C9CC), s32 *, 0x140));
     }
 }

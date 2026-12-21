@@ -13,18 +13,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8000EC00(s16, s32);                    /* extern */
-s32 func_8002AAC0(s16);                         /* extern */
+s32 setRandomSeed(s16);                         /* extern */
 s32 randRange(s32);                         /* extern */
-s32 func_8002BF68(s32);                             /* extern */
+s32 pinEntryBlocksTally(s32);                             /* extern */
 s32 func_80032870(s32 *);                   /* extern */
 extern s32 currentPlayer;
 extern s32 playerNameTable;
-extern s32 D_800827A4;
+extern s32 blinkListHead;
 extern struct { u8 pad0[0x35C]; s16 unk35C; u16 unk35E; } D_8008B470;
 
 typedef struct { unsigned char pad[104]; int value; } __repair_field_68;
 void func_80017D3C(void *arg0) {
-    s8 *symBase1 = (s8 *)&D_800827A4;
+    s8 *symBase1 = (s8 *)&blinkListHead;
     int arg0_flag;
     s16 temp_s0_2;
     s32 temp_s0;
@@ -42,12 +42,12 @@ void func_80017D3C(void *arg0) {
         do { do { ((__repair_field_68 *)arg0)->value = 1;
         temp_v1 = (*(void ***)((s8 *)((&playerNameTable)[currentPlayer]) + 0x44));
         temp_v0_2 = *temp_v1;
-        do { do { temp_v0_3 = func_8002BF68((*(s32 (**)(void *, s32, void **))((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))))) + 0x44))(((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))) + (*(s16 *)((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))))) + 0x40)), (*(s32 (**)(void *))((s8 *)temp_v0_2 + 0x3C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0_2 + 0x38))) - 1, ((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))))); } while (0); } while (0);
+        do { do { temp_v0_3 = pinEntryBlocksTally((*(s32 (**)(void *, s32, void **))((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))))) + 0x44))(((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))) + (*(s16 *)((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))))) + 0x40)), (*(s32 (**)(void *))((s8 *)temp_v0_2 + 0x3C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0_2 + 0x38))) - 1, ((void **)((*(void ***)((s8 *)(*(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable)) + 0x44)))))); } while (0); } while (0);
         if (temp_v0_3 != 0) {
             do { (D_8008B470.unk35E) = (u16) (*(u16 *)(symBase1 + 0x5AE));
             temp_s0 = randRange(0x40);
             temp_s0_2 = (temp_s0 << 8) + randRange(0x100);
-            func_8002AAC0(temp_s0_2); } while (0);
+            setRandomSeed(temp_s0_2); } while (0);
             (D_8008B470.unk35C) = temp_s0_2;
         } } while (0);
         func_8000EC00((s16) (*(u16 *)(symBase1 + 0x5AE)), temp_v0_3); } while (0);

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 getPakEntry(s32, s32); /* matched callee */
 s32 getSlotRecord(s32, s32); /* matched callee */
 void initMenuRecord(void *); /* matched callee */
-s32 func_800407F0(void *, s32, s32); /* caller reads the target's returned v0 */
+s32 readControllerPakHeader(void *, s32, s32); /* caller reads the target's returned v0 */
 u8 func_8004FC3C(void); /* matched callee */
 s32 func_80035F18(M2C_UNK, M2C_UNK, s32);           /* extern */
 s32 func_80040780(void *, M2C_UNK *, M2C_UNK);              /* extern */
@@ -36,15 +36,15 @@ extern void *D_80078CD8[];
 extern void *D_80078CF0[];
 extern M2C_UNK D_800837A0;
 extern M2C_UNK D_800837F8;
-extern M2C_UNK D_80083850;
-extern M2C_UNK D_800838A4;
+extern M2C_UNK messageObjA;
+extern M2C_UNK messageObjB;
 extern s32 D_80083BA0;
 extern s32 D_80083BA4;
 extern s32 D_80089070;
 extern s32 D_8008BB30;
 extern u8 D_8008E850;
 extern s32 D_8008E854;
-extern s32 D_8008E9E4;
+extern s32 bitEntryTable;
 extern M2C_UNK pfsOpState;
 extern u8 D_8009C170[];
 extern M2C_UNK D_8009C1A0;
@@ -72,7 +72,7 @@ s32 func_8003DCE4(void *arg0_in) {
     D_8008E854 = -1;
     var_s1 = 0;
     if (temp_s4 & 1) {
-        temp_v0_4 = func_800407F0(arg0_in, (s32) &pfsOpState, var_s1);
+        temp_v0_4 = readControllerPakHeader(arg0_in, (s32) &pfsOpState, var_s1);
         D_80083BA4 = temp_v0_4;
         var_s0 = 0;
         if ((temp_v0_4 != 0) || (func_80040780(arg0_in, &pfsOpState, var_s1) == 0)) {
@@ -89,7 +89,7 @@ s32 func_8003DCE4(void *arg0_in) {
             if (temp_a0 == 1) {
                 D_8008E854 = 0;
                 if (D_8008BB30 == temp_a0) {
-                    sprintfToBuffer(&D_8009C1A0, &D_80078C84, D_8008E9E4);
+                    sprintfToBuffer(&D_8009C1A0, &D_80078C84, bitEntryTable);
                     temp_v0 = M2C_FIELD(arg0, s32 *, 0x50) - 2;
                     if ((u32) temp_v0 < 5) {
                         goto *D_80078CC0[temp_v0];
@@ -97,16 +97,16 @@ s32 func_8003DCE4(void *arg0_in) {
                     goto block_22;
                 }
             }
-            sprintfToBuffer(&D_8009C1A0, &D_80078C84, D_8008E9E4);
+            sprintfToBuffer(&D_8009C1A0, &D_80078C84, bitEntryTable);
             var_s1 = 1;
             temp_v1 = (0 * 0x10) + D_8009C170;
-            M2C_FIELD(temp_v1, M2C_UNK **, 4) = &D_80083850;
+            M2C_FIELD(temp_v1, M2C_UNK **, 4) = &messageObjA;
             M2C_FIELD(temp_v1, M2C_UNK **, 8) = &D_8003DC30;
             M2C_FIELD(temp_v1, s32 *, 0xC) = 0xC;
             M2C_FIELD(temp_v1, M2C_UNK **, 0) = &D_8009C1A0;
         } else {
             D_8008E854 = 0;
-            sprintfToBuffer(&D_8009C1A0, &D_80078C84, D_8008E9E4);
+            sprintfToBuffer(&D_8009C1A0, &D_80078C84, bitEntryTable);
             temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x50) - 2;
             if ((u32) temp_v0_2 < 5) {
                 goto *D_80078CD8[temp_v0_2];
@@ -116,13 +116,13 @@ select_6:
             M2C_FIELD(((0 * 0x10) + D_8009C170), M2C_UNK **, 4) = &D_800837F8;
             goto block_22;
 select_5:
-            M2C_FIELD(((0 * 0x10) + D_8009C170), M2C_UNK **, 4) = &D_800838A4;
+            M2C_FIELD(((0 * 0x10) + D_8009C170), M2C_UNK **, 4) = &messageObjB;
             goto block_22;
 select_3:
             M2C_FIELD(((0 * 0x10) + D_8009C170), M2C_UNK **, 4) = &D_800837A0;
             goto block_22;
 select_4:
-            M2C_FIELD(((0 * 0x10) + D_8009C170), M2C_UNK **, 4) = &D_80083850;
+            M2C_FIELD(((0 * 0x10) + D_8009C170), M2C_UNK **, 4) = &messageObjA;
             goto block_22;
 select_2:
             M2C_FIELD(((0 * 0x10) + D_8009C170), s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x54);
@@ -136,8 +136,8 @@ block_22:
         }
     } else {
         var_s1 = 1;
-        sprintfToBuffer(&D_8009C1A0, &D_80078C84, D_8008E9E4);
-        M2C_FIELD(D_8009C170, M2C_UNK **, 4) = &D_80083850;
+        sprintfToBuffer(&D_8009C1A0, &D_80078C84, bitEntryTable);
+        M2C_FIELD(D_8009C170, M2C_UNK **, 4) = &messageObjA;
         M2C_FIELD(D_8009C170, M2C_UNK **, 8) = &D_8003DC30;
         M2C_FIELD(D_8009C170, s32 *, 0xC) = 0xC;
         M2C_FIELD(D_8009C170, M2C_UNK **, 0) = &D_8009C1A0;

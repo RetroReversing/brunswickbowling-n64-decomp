@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 s32 initBowler();
 s32 packPlayerRecord();
-s32 func_80020A4C();
+s32 startBowlerStream();
 s32 formatDollarAmount();
 s32 formatAverage();
-s32 func_80029B08();
+s32 layoutSelectMenu();
 s32 sprintfToBuffer();
 extern char D_800755CC[];
 extern char D_800755D0[];
@@ -55,7 +55,7 @@ extern char D_8008DAAC[];
 
     initBowler(&sp10);
     sp228 = &sp238;
-    func_80020A4C(saveStream, M2C_FIELD(arg0, s32 *, 0x50), &sp10, &sp1D8);
+    startBowlerStream(saveStream, M2C_FIELD(arg0, s32 *, 0x50), &sp10, &sp1D8);
     packPlayerRecord(&sp1D8, &sp10, 0);
     sprintfToBuffer(selectMenuText, D_800755CC, &sp24);
     formatDollarAmount(sp238, &sp268);
@@ -88,5 +88,5 @@ extern char D_8008DAAC[];
     temp_a2_2 = M2C_FIELD(stats, u16 *, 0x22);
     formatAverage(&sp268, temp_a2_2 * 0x64, temp_a2_2 + M2C_FIELD(stats, u16 *, 0x24));
     sprintfToBuffer(D_8008DAAC + 0x40, D_80075654, &sp268);
-    func_80029B08(D_80083A70, selectMenuEntries, 9);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, 9);
 }

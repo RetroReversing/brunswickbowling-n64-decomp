@@ -6,11 +6,11 @@ extern int D_80083BB0;
 s32 recordScoreEvent();
 s32 func_80020178();
 s32 func_8002110C();
-s32 func_80021324();
+s32 initPlayerBlock();
 s32 func_80030EF8();
 s32 setActiveListItem();
 s32 isPlayerIdFree();
-s32 func_80031780();
+s32 anyPlayerMatchesGroup();
 s32 awardPlacePoints();
 extern s32 D_8007D704;
 extern u8 playerCount[];
@@ -109,7 +109,7 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
           }
       }
 
-      func_80021324(saveStream);
+      initPlayerBlock(saveStream);
       var_a0 = 0;
     }
     if ((*(hoist_D_8008B3E8)) == 9)
@@ -119,7 +119,7 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
     if (var_a0 != 0)
     {
       awardPlacePoints(arg0);
-    } else if (func_80031780(matchModeState) != 0)
+    } else if (anyPlayerMatchesGroup(matchModeState) != 0)
     {
       func_80030EF8(matchModeState);
       return;

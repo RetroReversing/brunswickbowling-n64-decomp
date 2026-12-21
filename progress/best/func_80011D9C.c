@@ -74,7 +74,7 @@ void func_80011D9C(void *arg0) {
             break;
         }
     }
-    func_8002AAC0(var_s0);
+    setRandomSeed(var_s0);
     temp_v0_2 = randRange(0xCU);
     M2C_FIELD(arg0, s8 *, 0x2F) = temp_v0_2;
     if (temp_v0_2 != 9) {
@@ -254,5 +254,5 @@ block_12:
             break;
         }
     }
-    func_8002AAC0(-1);
+    setRandomSeed(-1);
 }

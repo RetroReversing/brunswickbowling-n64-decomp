@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002E330(M2C_UNK *);                   /* extern */
+M2C_UNK clearPinScoringDisabled(M2C_UNK *);                   /* extern */
 extern s8 D_80082D58;
 extern M2C_UNK pinScoringDisabled;
 
 void func_8001B45C(void) {
     D_80082D58 = 1;
-    func_8002E330(&pinScoringDisabled);
+    clearPinScoringDisabled(&pinScoringDisabled);
 }

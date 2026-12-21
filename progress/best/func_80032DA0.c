@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void func_80032A74(void *, s32, s32);    /* extern */
-void func_80032AB0(void *, s16);                 /* extern */
+void setLaneFrame(void *, s16);                 /* extern */
 void func_80032B14(void *, s32);                 /* extern */
 void func_800473DC(s32 *, s32 *);        /* extern */
 extern f64 D_80077878;
@@ -61,5 +61,5 @@ if (temp_s0 < temp_s3)
 loop_goto_end_1:;
     func_80032A74(arg0, 1, 1);
     var_s1 = (s16)temp_s0;
-func_80032AB0(arg0, var_s1);
+setLaneFrame(arg0, var_s1);
 }

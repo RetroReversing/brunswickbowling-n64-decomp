@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037310(s32);                         /* extern */
+M2C_UNK queueRecordDraw(s32);                         /* extern */
 M2C_UNK setSpriteMode();                            /* extern */
 
 void func_80037334(s32 arg0) {
     setSpriteMode();
-    func_80037310(arg0);
+    queueRecordDraw(arg0);
 }

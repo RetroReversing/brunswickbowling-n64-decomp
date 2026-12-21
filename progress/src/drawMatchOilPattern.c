@@ -1,5 +1,5 @@
 s32 func_80024124 ( ) ;
-s32 func_80039738 ( ) ;
+s32 drawTextLine ( ) ;
 s32 sprintfToBuffer ( ) ;
 extern char D_80076754 [ ] ;
 extern s32 D_80082790 [ ] ;
@@ -19,9 +19,9 @@ extern char assignControllerText [ ] ;
         modeState = matchModeState ;
         patternRef = ( s8 * ) modeState + 0x34 ;
         *(s32**)(label+0x40) = * ( s32 * * ) ( ( * ( s32 * ) ( patternRef + 0xC ) ) + ( * ( s32 * ) ( patternRef + 4 ) ) * 4 ) ;
-        func_80039738 ( D_8008CEB0 , 5 , 1 , 0x19F , 0x41 , *(s32**)(label+0x40) ) ;
-        func_80039738 ( assignControllerText , 7 , 1 , 0x19F , 0x4B , D_8008B22C [ * ( s32 * ) ( patternRef + 4 ) ] ) ;
+        drawTextLine ( D_8008CEB0 , 5 , 1 , 0x19F , 0x41 , *(s32**)(label+0x40) ) ;
+        drawTextLine ( assignControllerText , 7 , 1 , 0x19F , 0x4B , D_8008B22C [ * ( s32 * ) ( patternRef + 4 ) ] ) ;
         sprintfToBuffer ( label , D_80076754 , D_80082790 [ D_8008B2A4 [ * ( s32 * ) ( patternRef + 4 ) ] ] ) ;
-        func_80039738 ( assignControllerText , 7 , 1 , 0x19F , ( s32 ) ( s16 ) ( D_8008BCA8 + 0x5E ) , label ) ;
+        drawTextLine ( assignControllerText , 7 , 1 , 0x19F , ( s32 ) ( s16 ) ( D_8008BCA8 + 0x5E ) , label ) ;
     }
 }

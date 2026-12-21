@@ -24,12 +24,12 @@ extern short D_8008C220;
 extern short D_8008C222;
 extern short D_8008C1A2;
 extern short D_8008C1A0;
-void func_80025438();
-void func_80037310();
+void showRoundTitle();
+void queueRecordDraw();
 void formatDollarAmount(s32, s8 *);
 s32 loadPlayerRecord(void *, s32, u16 *, void **, s16 *, s16 *, s16 *, s16 *, s16 *, u16 *, s32 *, s32 *);
 s32 isPlayerIdFree();
-s32 func_80039738();
+s32 drawTextLine();
 s32 drawHudRec();
 s32 func_80045200();
 void sprintfToBuffer(char *, const char *, ...);
@@ -119,15 +119,15 @@ loop_5:
         drawHudRec(hudRec, 0, var_s3 + 2, 0, 0x7C, 1, 0, 0, 0, 0, 0);
         drawHudRec(hudRec, 0, var_s3 + 0x17, 0, 0x7C, 1, 0, 0, 0, 0, 0);
         if (0 != var_fp) {
-            func_80039738(assignControllerText, 4, 1, 0x51, D_80076364);
+            drawTextLine(assignControllerText, 4, 1, 0x51, D_80076364);
         } else {
-            func_80039738(assignControllerText, 4, 1, 0x51, D_8007635C);
+            drawTextLine(assignControllerText, 4, 1, 0x51, D_8007635C);
         }
         sprintfToBuffer(sp30, strFmtInt, 4 - var_fp);
         if (var_fp != 0) {
-            func_80039738(assignControllerText, 4, 1, 0x51, sp30);
+            drawTextLine(assignControllerText, 4, 1, 0x51, sp30);
         } else {
-            func_80039738(assignControllerText, 4, 1, 0x51, D_80076364);
+            drawTextLine(assignControllerText, 4, 1, 0x51, D_80076364);
         }
         drawHudRec(hudRec, 0x7C, var_s3, 0, 4, 0x1A, 0xF6, 0xAE, 0, 0, 0);
         temp_s0_2 = 0x1E6 - sp78;
@@ -140,13 +140,13 @@ loop_5:
         drawHudRec(hudRec, 0x80, temp_s1, 0, temp_s0_3, 0xB, (s32) M2C_FIELD(var_s7, u8 *, 0), (s32) M2C_FIELD(var_s7, u8 *, 1), (s32) M2C_FIELD(var_s7, u8 *, 2), 0, 0);
         
         D_8008C1E2 = var_s3;
-        { char *base = (char *)&D_8008C1D0; *(short *)(base + 0x10) = 0x7C; func_80037310((s32) base); }
+        { char *base = (char *)&D_8008C1D0; *(short *)(base + 0x10) = 0x7C; queueRecordDraw((s32) base); }
         
         D_8008C222 = temp_s2;
-        { char *base_ptr = (char *)&D_8008C210; *(short *)(base_ptr + 0x10) = 0x7C; func_80037310((s32) base_ptr); }
+        { char *base_ptr = (char *)&D_8008C210; *(short *)(base_ptr + 0x10) = 0x7C; queueRecordDraw((s32) base_ptr); }
         
         D_8008C1A0 = (s16) (0x262 - sp78);
-        { char *base_ptr = (char *)&D_8008C190; *(short *)(base_ptr + 0x12) = var_s3; func_80037310((s32) base_ptr); }
+        { char *base_ptr = (char *)&D_8008C190; *(short *)(base_ptr + 0x12) = var_s3; queueRecordDraw((s32) base_ptr); }
         temp_s5 = 9 - var_fp;
         if (sp84 >= temp_s5) {
             temp_s0_4 = temp_s5 - 6;
@@ -158,26 +158,26 @@ loop_5:
                 var_s2 = *sp8C;
             }
             temp_s6 = sp94 >> 0x10;
-            func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s6, (var_s2 * 0x5C) + playerNames);
+            drawTextLine(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s6, (var_s2 * 0x5C) + playerNames);
             temp_s4 = sp98 >> 0x10;
-            func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s4, (var_s1 * 0x5C) + playerNames);
+            drawTextLine(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s4, (var_s1 * 0x5C) + playerNames);
             if (sp84 != temp_s5) {
                 temp_s0_5 = (temp_s0_4 * 4) + matchModeState;
                 sprintfToBuffer(sp30, strFmtInt, M2C_FIELD(temp_s0_5, s16 *, 0x4C));
-                func_80039738(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s6, sp88);
+                drawTextLine(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s6, sp88);
                 sprintfToBuffer(sp88, strFmtInt, M2C_FIELD(temp_s0_5, s16 *, 0x4E));
-                func_80039738(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s4, sp88);
+                drawTextLine(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s4, sp88);
                 loadPlayerRecord(matchModeState, var_s1, &sp40, &sp44, &sp48, &sp4A, &sp4C, &sp4E, &sp50, &sp52, &sp54, &sp58);
                 formatDollarAmount(sp54, (s8 *) sp88);
-                func_80039738(D_8008CEB0, 4, 0, 0x1CA, (s32 *) temp_s4, sp88);
+                drawTextLine(D_8008CEB0, 4, 0, 0x1CA, (s32 *) temp_s4, sp88);
                 if (temp_s5 == 9) {
                     do { loadPlayerRecord(matchModeState, var_s2, &sp5C, &sp60, &sp64, &sp66, &sp68, &sp6A, &sp6C, &sp6E, &sp70, &sp74);
                     formatDollarAmount(sp70, (s8 *) sp88); } while (0);
-                    func_80039738(D_8008CEB0, 4, 0, 0x1CA);
+                    drawTextLine(D_8008CEB0, 4, 0, 0x1CA);
                 }
             }
         } else {
-            func_80039738(D_8008CEB0, 4, 0, 0x88);
+            drawTextLine(D_8008CEB0, 4, 0, 0x88);
         }
         var_s3 += 0x21;
         var_s7 += 3;
@@ -191,5 +191,5 @@ loop_5:
     }
     D_8008ED84 = sp80;
     hudSuppressFlag = sp7C;
-    func_80025438();
+    showRoundTitle();
 }

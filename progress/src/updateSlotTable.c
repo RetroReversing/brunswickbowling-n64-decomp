@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK initTextObject(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008BBD0;
 extern M2C_UNK faceSprite;
-extern M2C_UNK D_8008BC50;
+extern M2C_UNK oilSprite;
 extern M2C_UNK D_8008BC90;
 extern M2C_UNK D_8008BCD0;
 extern M2C_UNK D_8008BD10;
@@ -57,7 +57,7 @@ extern M2C_UNK D_8008C590;
 /* Calls initTextObject once for each of the 42 entries of the slot table (D_8008BBD0 to D_8008C590, 0x40 bytes apart). */ void updateSlotTable(void) {
     initTextObject(&D_8008BBD0);
     initTextObject(&faceSprite);
-    initTextObject(&D_8008BC50);
+    initTextObject(&oilSprite);
     initTextObject(&D_8008BC90);
     initTextObject(&D_8008BCD0);
     initTextObject(&D_8008BD10);

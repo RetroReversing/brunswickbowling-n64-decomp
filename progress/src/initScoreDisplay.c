@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 s32 func_8004E814(s32, s32, s32); /* matched callee */
 s32 *func_8004F05C(s32, s32); /* matched callee */
 s32 *heapAllocAligned(s32, s32, M2C_UNK);       /* extern */
-M2C_UNK func_8004EA60(s16 *);                       /* extern */
-M2C_UNK func_800715C0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK openScoreWindow(s16 *);                       /* extern */
+M2C_UNK initNodeFreeList(s32, s32, M2C_UNK);           /* extern */
 extern s32 scoreHeap;
 extern char D_8009CE10[];
 extern u16 D_8009CBD0;
 extern u16 D_8009CBE4;
-extern s32 D_8009CFC0;
+extern s32 activeScoreWindow;
 extern s32 *D_8009CFC4;
 extern s32 scoreTable;
 void drawScoreEntries(void);
@@ -51,10 +51,10 @@ typedef struct { s16 x, y, w, h; } Rect;
     sp18 = (Rect){0, D_8009CBE4 - 0x50, D_8009CBD0, 0x50};
     table = *heapAllocAligned(scoreHeap, (s32)tableSize, 0x10);
     scoreTable = table;
-    func_800715C0(table, playerCount, 0x40);
+    initNodeFreeList(table, playerCount, 0x40);
     func_8004E814((s32) &drawScoreEntries, (s32) D_8009CE10, 0x3FC3);
-    D_8009CFC0 = 0;
+    activeScoreWindow = 0;
     D_8009CFC4 = func_8004F05C((s32) &sp10, 1);
-    func_8004EA60((s16 *)&sp18);
+    openScoreWindow((s16 *)&sp18);
     }
 }

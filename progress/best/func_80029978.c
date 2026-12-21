@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80039738(s32, s32, s32, s16, s32, s32); /* extern */
+M2C_UNK drawTextLine(s32, s32, s32, s16, s32, s32); /* extern */
 M2C_UNK drawHudRecColored(M2C_UNK *, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK blankEntry;
 extern M2C_UNK hudRec;
@@ -68,7 +68,7 @@ block_12:
                 var_v0 = flag;
             }
             temp_v1_3 = var_s2 + M2C_FIELD(arg0, s32 *, 0xC);
-            func_80039738(M2C_FIELD(temp_v1_3, s32 *, 8), M2C_FIELD(temp_v1_3, s32 *, 0), M2C_FIELD(temp_v1_3, s32 *, 4), var_s3, var_v0 >> 0x10, M2C_FIELD((var_s2 + M2C_FIELD(arg0, s32 *, 0xC)), s32 *, 0xC));
+            drawTextLine(M2C_FIELD(temp_v1_3, s32 *, 8), M2C_FIELD(temp_v1_3, s32 *, 0), M2C_FIELD(temp_v1_3, s32 *, 4), var_s3, var_v0 >> 0x10, M2C_FIELD((var_s2 + M2C_FIELD(arg0, s32 *, 0xC)), s32 *, 0xC));
             temp_v1_4 = M2C_FIELD((var_s2 + M2C_FIELD(arg0, s32 *, 0xC)), void **, 8);
             do { temp_v0 = var_s0 + M2C_FIELD(temp_v1_4, s32 *, 8); } while (0);
             do { var_s0 = temp_v0; } while (0);

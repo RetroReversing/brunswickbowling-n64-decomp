@@ -10,8 +10,8 @@ typedef s32 M2C_UNK32 ;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_80037310 ( s32 ) ;
-s32 func_80039738 ( s32 * , s32 , s32 , s32 , s32 , s32 * ) ;
+s32 queueRecordDraw ( s32 ) ;
+s32 drawTextLine ( s32 * , s32 , s32 , s32 , s32 , s32 * ) ;
 extern s32 D_800734F4 ;
 extern s32 statsEnabled ;
 extern s32 D_8008C250 ;
@@ -30,8 +30,8 @@ box = & D_8008C2D0 ;
 }
 M2C_FIELD(box, s16 *, 0x10) = 0x1C ;
 M2C_FIELD(box, s16 *, 0x12) = 0xC ;
-func_80037310 ( box ) ;
+queueRecordDraw ( box ) ;
 if ( ( u32 ) ( blinkTimer % 1000U ) < 0x1F4U ) {
-func_80039738 ( & blankEntry , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
+drawTextLine ( & blankEntry , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
 }
 }

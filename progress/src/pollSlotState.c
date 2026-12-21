@@ -1,4 +1,4 @@
-s32 func_8004011C(void);
+s32 initPakSlot(void);
 s32 func_80040188(s32 arg0, s32 arg1, s32 arg2);
 
 /* Polls one slot's state machine: returns its state when busy, otherwise issues the next command and checks the expected tag. */ s32 pollSlotState(char *slots, s32 slot, s32 *cmdOut, u8 *expectTag) {
@@ -7,7 +7,7 @@ s32 func_80040188(s32 arg0, s32 arg1, s32 arg2);
     s32 tagMatches;
 
     if ((u32)(*(s32 *)(slots + (slot << 2) + 0x6C) + 2) >= 2) {
-        if (func_8004011C() != 0) {
+        if (initPakSlot() != 0) {
             return *(s32 *)(slots + (slot << 2) + 0x6C);
         }
     }

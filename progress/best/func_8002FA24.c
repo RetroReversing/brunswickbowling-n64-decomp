@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 extern int D_8008B3C4;
 extern int tvRoundCounter;
 extern int D_8008B3DC;
-extern int D_8008B3CC;
+extern int currentFrame;
 extern int D_8008903C;
 extern int D_80083BB0;
-s32 func_80015E04();
+s32 advanceFrame();
 s32 func_80020178();
-s32 func_8002FF50();
+s32 setPointsFromConfig();
 s32 tickPlayerTimer();
 s32 checkTiebreak();
 s32 func_80030EF8();
@@ -33,7 +33,7 @@ extern s32 currentPlayer;
 extern char playerNames[];
 extern char playerNameTable[];
 extern s32 D_80082760;
-extern char D_80083110[];
+extern char selectMenuListHead[];
 extern char saveStream[];
 extern s32 D_80084E60;
 extern char matchModeState[];
@@ -94,7 +94,7 @@ block_18:
             { func_80030EF8(__base_D_8008B3A4); }
         }
         if ((M2C_FIELD(arg0, s32 *, 0x14) == 1) && (allPlayersSettled(__base_D_8008B3A4) == 0)) {
-            { func_8002FF50(__base_D_8008B3A4); }
+            { setPointsFromConfig(__base_D_8008B3A4); }
             if (D_8008F068 != D_8008B3DC) {
                 M2C_FIELD(arg0, s32 *, 0x18) = 2;
             }
@@ -138,7 +138,7 @@ block_30:
                 { {
 do { __base_D_8007F618 = playerNames; var_a0_3 = __base_D_8007F618 + 0x1CC; } while (0);
 } }
-                *ptr = D_8008B3CC;
+                *ptr = currentFrame;
                 { D_800994E4 = (*(int *)((char *)__base_D_8008B3A4 + 0x38)); }
                 do {
                     *var_a1 = var_a0_3;
@@ -147,7 +147,7 @@ do { __base_D_8007F618 = playerNames; var_a0_3 = __base_D_8007F618 + 0x1CC; } wh
                     var_a0_3 -= 0x5C;
                 } while (var_a2 >= 0);
                 currentPlayer = 0;
-                func_80015E04(&D_80082760, var_a1, var_a2);
+                advanceFrame(&D_80082760, var_a1, var_a2);
             }
             
             D_80083BB0 = 1;
@@ -169,7 +169,7 @@ break;
     case 3:
         var_s2 = 0;
         if (D_80082760 != 0) {
-            var_a1_2 = (D_80084E60 == 0) ? D_80083110 : NULL;
+            var_a1_2 = (D_80084E60 == 0) ? selectMenuListHead : NULL;
           func_800343AC(gameState, var_a1_2);
         } else {
             var_a1_2 = NULL;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawListMoreIndicators();                            /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK assignControllerFmt;
@@ -30,6 +30,6 @@ extern M2C_UNK hudRec;
     drawHudRec(&hudRec, 0x140, 0xCE, 0, 0x140, 0x16, 0x20, 0x20, 0x40, 0, 0);
     sprintfToBuffer(title, &assignControllerFmt);
     hudSuppressFlag = 0;
-    func_80039738(&assignControllerText, 0, 2, 0x253, 0xD4, title);
+    drawTextLine(&assignControllerText, 0, 2, 0x253, 0xD4, title);
     hudSuppressFlag = savedSuppress;
 }

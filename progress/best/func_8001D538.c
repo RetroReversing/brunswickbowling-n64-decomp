@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern int D_8008EBC0;
 void *getSlotRecord();
 s32 func_80023B50();
-s32 func_80029B08();
+s32 layoutSelectMenu();
 s32 func_800416D0();
 s32 func_80041700();
 s32 *func_80041730();
@@ -117,6 +117,6 @@ block_14:
             break;
         }
     }
-    func_80029B08(D_80083A70, selectMenuEntries, var_a2);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, var_a2);
     func_80023B50(arg0);
 }

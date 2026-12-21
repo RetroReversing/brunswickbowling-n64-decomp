@@ -273,8 +273,8 @@ extern s32 __rmonGetThreadStatus(s32, s32, void*);
 extern void __rmonSendReply(void*, s32, s32);
 
 
-/* __rmonThreadStatus (rmontask.c): rmon dispatchTable[4] */
-s32 __rmonThreadStatus(KKObjectRequest* req) ;
+/* rmonThreadStatus (rmontask.c): rmon dispatchTable[4] */
+s32 rmonThreadStatus(KKObjectRequest* req) ;
                              
                         
                                                                                                 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80045B78();                            /* extern */
 M2C_UNK func_80045B98();                            /* extern */
-M2C_UNK func_80048690();                            /* extern */
+M2C_UNK setupCameraDisplayList();                            /* extern */
 M2C_UNK func_800486EC();                            /* extern */
 M2C_UNK func_80049F14(s32, void *, s32, s32, s32, f32, s32, s32); /* extern */
 extern s32 D_80095B20;
@@ -49,7 +49,7 @@ void func_80048724(void) {
     if (D_80095B20 != 0) {
         func_80045B98();
     }
-    func_80048690();
+    setupCameraDisplayList();
     temp_s6 = D_8009C788;
     if (temp_s6 != 0) {
         var_s0 = 0;

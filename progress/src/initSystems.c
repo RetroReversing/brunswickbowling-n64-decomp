@@ -17,8 +17,8 @@ M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
 M2C_UNK func_8004D5D0(s32, M2C_UNK);                /* extern */
 M2C_UNK setupDisplay(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8004E000();                            /* extern */
-M2C_UNK func_8004F8A0();                            /* extern */
-M2C_UNK func_80050490();                            /* extern */
+M2C_UNK initSiMesgQueue();                            /* extern */
+M2C_UNK initCartRomSystem();                            /* extern */
 M2C_UNK func_800526C0();                            /* extern */
 M2C_UNK initAudio(M2C_UNK);                     /* extern */
 M2C_UNK func_800713F0();                            /* extern */
@@ -30,11 +30,11 @@ M2C_UNK func_800713F0();                            /* extern */
     initScoreNodePool(0x100);
     modeArg = videoMode & 0xFFFF;
     func_800526C0();
-    func_80050490();
+    initCartRomSystem();
     initAudio(1);
     func_8004D5D0(modeArg, 0x4B000);
     func_8004E000();
     setupDisplay(modeArg, 1, 0, 0x80);
-    func_8004F8A0();
+    initSiMesgQueue();
     func_8003694C();
 }

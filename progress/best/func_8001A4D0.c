@@ -29,7 +29,7 @@ extern s32 playerNameTable[];
 extern s32 D_80082044;
 extern char D_800823A8[];
 extern char D_800824F8[];
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern s16 D_80082D52;
 extern s32 D_80082EF0;
 extern s32 tallyDisabled;
@@ -201,5 +201,5 @@ block_55:
         goto block_71;
     }
 block_71:
-    func_80016868(D_800827A4);
+    func_80016868(blinkListHead);
 }

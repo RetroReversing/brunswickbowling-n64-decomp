@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_80073F18;
-extern M2C_UNK D_80075A20;
+extern M2C_UNK containerObjectType;
 extern M2C_UNK D_800777B8;
 extern M2C_UNK D_8008B268;
 extern M2C_UNK D_8008B334;
@@ -32,9 +32,9 @@ extern M2C_UNK D_8008B398;
 
     listHead = state + 8;
     listHeadPtr = listHead;
-    M2C_FIELD(state, M2C_UNK **, 0x10) = &D_80075A20;
+    M2C_FIELD(state, M2C_UNK **, 0x10) = &containerObjectType;
     M2C_FIELD(listHeadPtr, void **, 4) = listHeadPtr;
-    M2C_FIELD(state, M2C_UNK **, 0x10) = &D_80075A20;
+    M2C_FIELD(state, M2C_UNK **, 0x10) = &containerObjectType;
     slot0 = state + 0x24;
     M2C_FIELD(state, void **, 8) = listHeadPtr;
     M2C_FIELD(state, M2C_UNK **, 0x24) = &D_80073F18;

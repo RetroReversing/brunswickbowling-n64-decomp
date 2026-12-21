@@ -19,7 +19,7 @@ extern s32 D_8008C864;
 extern s32 D_8008C87C;
 extern s32 D_8008C894;
 extern s32 D_8008C8AC;
-extern s32 D_8008C8C4;
+extern s32 sharedVoiceRequest;
 extern s32 D_8008C8DC;
 
 /* Scales the volume level in volumeSettings (0-11) to the 0-127 range and applies it to the six sound-effect voices. */ void applySfxVolume(void) {
@@ -31,7 +31,7 @@ extern s32 D_8008C8DC;
     scale = 11.545455f; setVoiceVolume(&D_8008C864, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
     setVoiceVolume(&D_8008C87C, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
     setVoiceVolume(&D_8008C894, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
-    setVoiceVolume(&D_8008C8C4, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
+    setVoiceVolume(&sharedVoiceRequest, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
     setVoiceVolume(&D_8008C8AC, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
     setVoiceVolume(&D_8008C8DC, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
 }

@@ -16,7 +16,7 @@ s32 func_8000EC00();
 s32 func_8000FB40();
 s32 updateMainFrame();
 s32 listInsertAfter();
-s32 func_8002AAC0();
+s32 setRandomSeed();
 s32 placeCountTile();
 s32 wrapMenuCursor();
 s32 func_80032744();
@@ -72,7 +72,7 @@ void func_80032EC8(void *arg0, void *arg1) {
     (*(s16 *)((s8 *)hudRec + 0x318)) = -0xA0;
     placeCountTile(&D_8008ABE0);
     func_8003AEBC((*(s16 *)((s8 *)arg0 + 0x38A)));
-    func_8002AAC0((*(s16 *)((s8 *)arg0 + 0x38C)));
+    setRandomSeed((*(s16 *)((s8 *)arg0 + 0x38C)));
     func_8000EC00((*(s16 *)((s8 *)arg0 + 0x38E)), 1);
     func_8000EC00((*(s16 *)((s8 *)arg0 + 0x330)), 0);
     func_80032870(arg0);

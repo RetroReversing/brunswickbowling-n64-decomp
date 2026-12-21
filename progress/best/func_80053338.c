@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80054644();
+s32 refillStreamBuffer();
 s32 copyMemory();
 extern char D_8009719C[];
-extern u8 *D_800A3850;
+extern u8 *streamReadPtr;
 extern s32 D_800A3854;
-extern s32 D_800A3860;
+extern s32 streamBufLimit;
 extern s32 D_800A3864;
 extern s32 D_800A3868;
 extern volatile u32 D_800A386C;
@@ -70,12 +70,12 @@ s32 func_80053338(s32 arg0, s32 arg1, u32 arg2, u32 arg3) {
     for (;;) {
         if (var_s1 < arg2) {
             do {
-                if ((D_800A3864 != 0) || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                    temp_v1 = *D_800A3850;
-                    D_800A3850 += 1;
+                if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                    temp_v1 = *streamReadPtr;
+                    streamReadPtr += 1;
                     var_s2 |= temp_v1 << var_s1;
                 } else {
-                    var_s2 |= (func_80054644() & 0xFF) << var_s1;
+                    var_s2 |= (refillStreamBuffer() & 0xFF) << var_s1;
                 }
                 var_s1 += 8;
             } while (var_s1 < arg2);
@@ -101,12 +101,12 @@ loop_18:
             if (temp_s0 != 0xF) {
                 if (var_s1 < temp_s0) {
                     do {
-                        if ((D_800A3864 != 0) || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                            temp_v1_2 = *D_800A3850;
-                            D_800A3850 += 1;
+                        if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                            temp_v1_2 = *streamReadPtr;
+                            streamReadPtr += 1;
                             var_s2 |= temp_v1_2 << var_s1;
                         } else {
-                            var_s2 |= (func_80054644() & 0xFF) << var_s1;
+                            var_s2 |= (refillStreamBuffer() & 0xFF) << var_s1;
                         }
                         var_s1 += 8;
                     } while (var_s1 < temp_s0);
@@ -116,12 +116,12 @@ loop_18:
                 var_s2_2 = var_s2 >> temp_s0;
                 if (var_s1_2 < arg3) {
                     do {
-                        if ((D_800A3864 != 0) || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                            temp_v1_3 = *D_800A3850;
-                            D_800A3850 += 1;
+                        if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                            temp_v1_3 = *streamReadPtr;
+                            streamReadPtr += 1;
                             var_s2_2 |= temp_v1_3 << var_s1_2;
                         } else {
-                            var_s2_2 |= (func_80054644() & 0xFF) << var_s1_2;
+                            var_s2_2 |= (refillStreamBuffer() & 0xFF) << var_s1_2;
                         }
                         var_s1_2 += 8;
                     } while (var_s1_2 < arg3);
@@ -135,12 +135,12 @@ loop_49:
                     var_s1_3 = var_s1_2 - temp_v0_3;
                     if (var_s1_3 < temp_s0_2) {
                         do {
-                            if ((D_800A3864 != 0) || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                                temp_v1_4 = *D_800A3850;
-                                D_800A3850 += 1;
+                            if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                                temp_v1_4 = *streamReadPtr;
+                                streamReadPtr += 1;
                                 var_s2_3 |= temp_v1_4 << var_s1_3;
                             } else {
-                                var_s2_3 |= (func_80054644() & 0xFF) << var_s1_3;
+                                var_s2_3 |= (refillStreamBuffer() & 0xFF) << var_s1_3;
                             }
                             var_s1_3 += 8;
                         } while (var_s1_3 < temp_s0_2);
@@ -185,12 +185,12 @@ loop_64:
                     temp_s0_3 = temp_s0_2 - 0x10;
                     if (var_s1_2 < temp_s0_3) {
                         do {
-                            if ((D_800A3864 != 0) || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                                temp_v1_6 = *D_800A3850;
-                                D_800A3850 += 1;
+                            if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                                temp_v1_6 = *streamReadPtr;
+                                streamReadPtr += 1;
                                 var_s2_2 |= temp_v1_6 << var_s1_2;
                             } else {
-                                var_s2_2 |= (func_80054644() & 0xFF) << var_s1_2;
+                                var_s2_2 |= (refillStreamBuffer() & 0xFF) << var_s1_2;
                             }
                             var_s1_2 += 8;
                         } while (var_s1_2 < temp_s0_3);
@@ -213,12 +213,12 @@ loop_64:
                 temp_s0_4 = temp_s0 - 0x10;
                 if (var_s1 < temp_s0_4) {
                     do {
-                        if ((D_800A3864 != 0) || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                            temp_v1_7 = *D_800A3850;
-                            D_800A3850 += 1;
+                        if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                            temp_v1_7 = *streamReadPtr;
+                            streamReadPtr += 1;
                             var_s2 |= temp_v1_7 << var_s1;
                         } else {
-                            var_s2 |= (func_80054644() & 0xFF) << var_s1;
+                            var_s2 |= (refillStreamBuffer() & 0xFF) << var_s1;
                         }
                         var_s1 += 8;
                     } while (var_s1 < temp_s0_4);

@@ -16,7 +16,7 @@ M2C_UNK gfxSwapBuffers();                            /* extern */
 M2C_UNK pollControllers();                            /* extern */
 M2C_UNK func_80071430(s32, M2C_UNK);                /* extern */
 extern struct { s32 value; } frameCounter;
-extern s32 D_8009CBB8;
+extern s32 entryPool;
 
 /* Waits for the given number of frames: each pass waits on the retrace queue, flips the display buffers, polls the controllers and bumps frameCounter. */ void waitFrames(s32 frames) {
     s32 thisPass;
@@ -26,7 +26,7 @@ extern s32 D_8009CBB8;
     framesLeft -= 1;
     if (frames != 0) {
         do {
-            func_80071430(D_8009CBB8, 0);
+            func_80071430(entryPool, 0);
             gfxSwapBuffers();
             do { pollControllers(); } while (0);
             thisPass = framesLeft;

@@ -1,5 +1,5 @@
 s32 func_80052A5C(s32);
-s32 func_8005B9F0(s32, s32);
+s32 setVoiceParamByOwner(s32, s32);
 s32 func_8005BD58(s32);
 extern char voiceSlotBase[];
 
@@ -20,6 +20,6 @@ char *__repair_phase_ent;
         __repair_phase_base = voiceSlotBase;
         __repair_phase_ent = (void *) ((*(s16 *)((char *)slot + 0xE) * 4) + (s32) __repair_phase_base);
         level = *(s16 *)((char *)slot + 0xA) + *(s16 *)((char *)slot + 0xC);
-        func_8005B9F0(*(s32 *)(__repair_phase_ent + 0x140), level / 2);
+        setVoiceParamByOwner(*(s32 *)(__repair_phase_ent + 0x140), level / 2);
     }
 }

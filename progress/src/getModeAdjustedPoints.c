@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int statsEnabled;
-extern int D_8008B3CC;
+extern int currentFrame;
 extern char pointsConfigTable[];
 extern char matchModeState[];
 

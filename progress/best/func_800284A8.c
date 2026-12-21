@@ -23,7 +23,7 @@ M2C_UNK formatAverage(M2C_UNK *, s16, s16);         /* extern */
 M2C_UNK func_80030940(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
 M2C_UNK loadPlayerRecord(M2C_UNK *, u8, s16 *, M2C_UNK **, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32 *, s32 *); /* extern */
 s32 isPlayerIdFree(M2C_UNK *);                       /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
@@ -97,15 +97,15 @@ void func_800284A8(s32 arg0) {
     drawHudRec(&hudRec, 0, 0x44, 0, 0x280, 8, 0x59, 0x63, 0x5C, 0, 0);
     drawHudRec(&hudRec, 0, 0x4C, 0, 0x280, 1, 0x2E, 0x35, 0x3B, 0, 0);
     hudSuppressFlag = 1;
-    func_80039738(&assignControllerText, 0, 0, 0x66, 0x43, &D_8007636C);
+    drawTextLine(&assignControllerText, 0, 0, 0x66, 0x43, &D_8007636C);
     if ((*(&arg0)) != 0) {
-        func_80039738(&assignControllerText, 0, 1, 0x134, 0x43, &D_80076374);
-        func_80039738(&assignControllerText, 0, 1, 0x19E, 0x43, &D_8007637C);
-        func_80039738(&assignControllerText, 0, 1, 0x208, 0x43, &D_80076384);
+        drawTextLine(&assignControllerText, 0, 1, 0x134, 0x43, &D_80076374);
+        drawTextLine(&assignControllerText, 0, 1, 0x19E, 0x43, &D_8007637C);
+        drawTextLine(&assignControllerText, 0, 1, 0x208, 0x43, &D_80076384);
     } else {
-        func_80039738(&assignControllerText, 0, 1, 0x134, 0x43, &D_80076390);
-        func_80039738(&assignControllerText, 0, 1, 0x19E, 0x43, &D_80076398);
-        func_80039738(&assignControllerText, 0, 1, 0x208, 0x43, &D_8007639C);
+        drawTextLine(&assignControllerText, 0, 1, 0x134, 0x43, &D_80076390);
+        drawTextLine(&assignControllerText, 0, 1, 0x19E, 0x43, &D_80076398);
+        drawTextLine(&assignControllerText, 0, 1, 0x208, 0x43, &D_8007639C);
     }
     var_s3 = 0;
     var_s5 = 0x4E;
@@ -128,22 +128,22 @@ for (;;)
             }
             sprintfToBuffer(sp40, &strFmtInt, spF4 + 1);
             temp_s1 = var_s6 >> 0x10;
-            func_80039738(hoist_D_8008CF28, var_s0, 1, 0x50, temp_s1, sp40);
-            func_80039738(hoist_D_8008CF28, var_s0, 0, 0x66, temp_s1, spF8);
+            drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x50, temp_s1, sp40);
+            drawTextLine(hoist_D_8008CF28, var_s0, 0, 0x66, temp_s1, spF8);
             if ((*(&arg0)) != 0) {
                 sprintfToBuffer(sp40, &strFmtInt, sp106);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
                 sprintfToBuffer(sp40, &strFmtInt, sp106 + spFE);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
                 formatDollarAmount(sp108, sp40);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
             } else {
                 sprintfToBuffer(sp40, &strFmtInt, spFE);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
                 formatAverage(sp40, spFE, spFC);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
                 sprintfToBuffer(sp40, &D_800763A4, sp100, sp102, (s32) sp104);
-                func_80039738(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
+                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
             }
         }
         var_s6 += 0x90000;

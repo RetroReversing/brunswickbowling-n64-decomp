@@ -1,5 +1,5 @@
 void removeNameChar(s32, s32);
-s32 measureNameWidth(s32 *, u8 *);
+s32 measureTextWidth(s32 *, u8 *);
 s32 stringLength(s32);
 
 /* Inserts ch at pos in a name entry's text, shifting the tail right. Rejects the insert (removing it again) when the name gets too wide; returns 1 if kept. */ s32 insertNameChar(s32 entry, s8 ch, s32 pos) {
@@ -21,7 +21,7 @@ s32 stringLength(s32);
             if (i >= pos) goto loop;
         }
         *(s8 *)(entry + pos + 8) = ch;
-        if (measureNameWidth(*(s32 **)(entry + 4), (u8 *)(entry + 8)) > (s32)*(u16 *)(entry + 0x108)) {
+        if (measureTextWidth(*(s32 **)(entry + 4), (u8 *)(entry + 8)) > (s32)*(u16 *)(entry + 0x108)) {
             removeNameChar(entry, pos);
             return 0;
         }

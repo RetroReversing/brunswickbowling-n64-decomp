@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80016604();
+s32 blinkListProcess();
 s32 placeCountTile();
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern char D_8008ABE0[];
 extern s16 D_8008F098;
 
@@ -24,5 +24,5 @@ void setBlinkValue(void *arg0, s32 arg1) {
     converted = (s16)arg1;
     D_8008F098 = converted;
     placeCountTile(D_8008ABE0, converted);
-    func_80016604(D_800827A4);
+    blinkListProcess(blinkListHead);
 }

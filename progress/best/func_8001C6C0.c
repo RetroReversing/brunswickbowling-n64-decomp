@@ -19,7 +19,7 @@ extern int D_8008D90C;
 s32 setTempoEventLayout();
 void initMenuRecord(void *arg0);
 s32 func_80023634();
-void func_80029B08(s32 arg0, s32 arg1, s32 arg2);
+void layoutSelectMenu(s32 arg0, s32 arg1, s32 arg2);
 extern char D_80074BF0[];
 extern char D_80074C00[];
 extern char D_80074C0C[];
@@ -27,7 +27,7 @@ extern char D_80074C18[];
 extern char D_80074C1C[];
 extern s32 D_8007DA40;
 extern char D_8007F504[];
-extern char D_80081B20[];
+extern char tempoEventTable[];
 extern char D_80081B6C[];
 extern char D_800830B0[];
 extern char D_80083300[];
@@ -95,9 +95,9 @@ loop_1:
         var_a2 += 1;
         goto loop_1;
     }
-    func_80029B08(D_80083A70, (s32)&selectMenuEntries, var_a2);
+    layoutSelectMenu(D_80083A70, (s32)&selectMenuEntries, var_a2);
     if (D_8007DA40 == 6) {
-        setTempoEventLayout(D_80081B20, D_8008AFB0, -1, -1, 2);
+        setTempoEventLayout(tempoEventTable, D_8008AFB0, -1, -1, 2);
     }
     if (D_8007DA40 == 0) {
         setTempoEventLayout(D_80081B6C, D_8008AFB0, 0x1B3, 0x82, 2);

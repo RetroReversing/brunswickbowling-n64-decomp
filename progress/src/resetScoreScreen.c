@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-M2C_UNK func_8002AAC0(M2C_UNK);                     /* extern */
+M2C_UNK setRandomSeed(M2C_UNK);                     /* extern */
 M2C_UNK resetGameState(M2C_UNK *);                   /* extern */
 M2C_UNK setObjectParams(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK initMenuSprites(M2C_UNK *);                   /* extern */
@@ -22,7 +22,7 @@ extern M2C_UNK hudRec;
 
 /* Resets the game state and the score screen object, sets up the menu sprites, and positions the score screen at (266, 60) before enabling it. */ void resetScoreScreen(void) {
     s8 *obj;
-    func_8002AAC0(-1);
+    setRandomSeed(-1);
     resetGameState(&gameState);
     obj = (s8 *)(&scoreScreenObj);
     (*(s32 *)(obj + (0x9C))) = 0;

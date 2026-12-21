@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_800891B0;
 s32 setActiveObject();
-s32 func_80022B18();
+s32 applyAudioSettings();
 s32 removeNodeAndDrainList();
 extern void *tempoEventObj;
 extern u8 D_80089860;
@@ -40,12 +40,12 @@ __repair_addr = (char *)(*(s32 *)(void * *)((*(&D_800891B0)) + 4));
 
         case 0x20B:
             M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(__repair_addr, s16 *, 8) + (s8 *)(&D_800891B0), (*(&D_800891B0)), (&D_800891B0));
-            func_80022B18((&D_800891B0));
+            applyAudioSettings((&D_800891B0));
             removeNodeAndDrainList(arg0, 1);
             break;
         case 0x209:
         case 0x20A:
-            func_80022B18((&D_800891B0));
+            applyAudioSettings((&D_800891B0));
             removeNodeAndDrainList(arg0, 1);
             break;
         case 0x20F:

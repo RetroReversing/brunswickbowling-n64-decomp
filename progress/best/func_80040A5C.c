@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80029B08();
+s32 layoutSelectMenu();
 s32 loadIndexedPair();
 s32 sprintfToBuffer();
 extern char D_8007920C[];
@@ -32,7 +32,7 @@ extern char assignControllerText[];
 extern char selectMenuEntries[];
 extern s32 D_8008D944;
 extern char selectMenuText[];
-extern char D_8008E9E4[];
+extern char bitEntryTable[];
 
 void func_80040A5C(void *arg0, s32 arg1, s32 arg2) {
 char *__repair_addr;
@@ -111,7 +111,7 @@ char *__repair_addr;
                 var_s2 = 9;
                 sprintfToBuffer(selectMenuText + 0xE0, D_80079220);
                 temp = var_s4 * 4;
-                sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + D_8008E9E4));
+                sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + bitEntryTable));
                 var_v0 = 9 * 0x10;
                 var_a0 = 9 << 5;
             }
@@ -127,7 +127,7 @@ char *__repair_addr;
                     var_s2 = 9;
                     sprintfToBuffer(selectMenuText + 0xE0, D_80079220);
                     temp = var_s4 * 4;
-                    sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + D_8008E9E4));
+                    sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + bitEntryTable));
                     var_v0 = 9 * 0x10;
                     var_a0 = 9 << 5;
                 }
@@ -137,7 +137,7 @@ char *__repair_addr;
                 var_s2 = 9;
                 sprintfToBuffer(selectMenuText + 0xE0, D_80079220);
                 temp = var_s4 * 4;
-                sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + D_8008E9E4));
+                sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + bitEntryTable));
                 var_v0 = 9 * 0x10;
                 var_a0 = 9 << 5;
             }
@@ -149,7 +149,7 @@ char *__repair_addr;
         var_s2 = 9;
         sprintfToBuffer(selectMenuText + 0xE0, D_80079220);
         temp = var_s4 * 4;
-        sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + D_8008E9E4));
+        sprintfToBuffer(selectMenuText + 0x100, D_80079234, *(s32 *)(temp + bitEntryTable));
         var_v0 = 9 * 0x10;
         var_a0 = 9 << 5;
     }
@@ -163,7 +163,7 @@ __repair_addr = (char *)((var_v0 + selectMenuEntries));
     sprintfToBuffer(temp2 + selectMenuText, D_8007927C);
     temp_s2_3 = arg1 + 1;
     do { sprintfToBuffer((arg1 << 5) + selectMenuText, D_80079298); } while (0);
-    sprintfToBuffer((temp_s2_3 << 5) + selectMenuText, D_800792B0, *(s32 *)((var_s4 * 4) + D_8008E9E4));
-    func_80029B08(D_80083A70, selectMenuEntries, temp_s2_3 + 1);
+    sprintfToBuffer((temp_s2_3 << 5) + selectMenuText, D_800792B0, *(s32 *)((var_s4 * 4) + bitEntryTable));
+    layoutSelectMenu(D_80083A70, selectMenuEntries, temp_s2_3 + 1);
     loadIndexedPair(scoreScreenObj, 0x18);
 }

@@ -18,7 +18,7 @@ extern int D_8007F660;
 s32 func_80011D9C();
 s32 func_80012414();
 s32 func_8002CDC4();
-s32 func_8002D26C();
+s32 initSfxChannels();
 extern s32 D_8007D704;
 extern char playerNames[];
 extern char playerNameTable[];
@@ -52,7 +52,7 @@ void func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (pinScoringDisabled != 0) {
         do { temp_a0_2 = (arg2 * 0x11C) + D_8008A3B8; } while (0);
         (*(void ***)((s8 *)temp_s0 + 0x44)) = temp_a0_2;
-        do { do { do { func_8002D26C(arg0, temp_a0_2); } while (0); } while (0); } while (0);
+        do { do { do { initSfxChannels(arg0, temp_a0_2); } while (0); } while (0); } while (0);
         return;
     }
     temp_a0_3 = (arg2 * 0xDC) + D_80089E00;

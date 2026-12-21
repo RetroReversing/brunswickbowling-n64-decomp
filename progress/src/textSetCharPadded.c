@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80015E60(s32, void *, u16);            /* extern */
+s32 trimTextToWidth(s32, void *, u16);            /* extern */
 s32 stringLength(void *);                          /* extern */
 
 /* Text object helper: if width is negative it uses the current string length. Pads the string with spaces up to pos, sets character ch at pos, terminates it, and refreshes the text. */ void textSetCharPadded(void *textObj, s8 ch, s32 width) {
@@ -55,7 +55,7 @@ s32 stringLength(void *);                          /* extern */
       (*(s8 *)((s8 *)(textObj + pos) + 8)) = ch;
     }
     (*(s8 *)((s8 *)(pos + (s32)textObj) + 9)) = 0;
-    func_80015E60((*(s32 *)((s8 *)textObj + 4)), textObj + 8, (*(u16 *)((s8 *)textObj + 0x108)));
+    trimTextToWidth((*(s32 *)((s8 *)textObj + 4)), textObj + 8, (*(u16 *)((s8 *)textObj + 0x108)));
   }
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_80082760[2];
 s32 getModeAdjustedPoints();
-s32 func_8002AAC0();
+s32 setRandomSeed();
 s32 randRange();
 extern char D_8007F598[];
 extern char D_8007F5A8[];
@@ -58,7 +58,7 @@ s16 func_80012700(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         var_a0 = var_a0 + (D_80082760[1] * 0x460B);
         var_a0 += D_8007F647 * 0xF0241;
     }
-    do { func_8002AAC0(var_a0); } while (0);
+    do { setRandomSeed(var_a0); } while (0);
     do { temp_v1_2 = M2C_FIELD(arg0, void ***, 0x44); } while (0);
     temp_v0_2 = *temp_v1_2;
     M2C_FIELD(temp_v0_2, s32 (**)(void *), 0xC)(temp_v1_2 + M2C_FIELD(temp_v0_2, s16 *, 8));
@@ -198,7 +198,7 @@ block_46:
         goto loop_5;
     }
 } while (0);
-    func_8002AAC0(-1);
+    setRandomSeed(-1);
     temp_v1 = M2C_FIELD(arg0, void ***, 0x44);
     temp_v0 = *temp_v1;
     return M2C_FIELD(M2C_FIELD(temp_v0, void *(**)(void *, s32), 0x44)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x40), 9), s16 *, 4);

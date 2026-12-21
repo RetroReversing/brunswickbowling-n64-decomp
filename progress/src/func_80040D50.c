@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029B08();
+void layoutSelectMenu();
 void loadIndexedPair();
 s32 sprintfToBuffer();
 extern char D_8007920C[];
@@ -65,7 +65,7 @@ extern char D_8008CEB0[];
 extern char assignControllerText[];
 extern char selectMenuEntries[];
 extern char selectMenuText[];
-extern char D_8008E9E4[];
+extern char bitEntryTable[];
 
 void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
     u8 *__base_D_8008D8EC;
@@ -121,7 +121,7 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800792C4);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800792D8);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800792F0);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079304, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079304, *(s32 *)((var_s3 * 4) + bitEntryTable));
         temp_v0 = (var_s4 * 0x10) + selectMenuEntries;
         M2C_FIELD(temp_v0, s32 **, 8) = assignControllerText;
         M2C_FIELD(temp_v0, s32 *, 0) = 8;
@@ -134,7 +134,7 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
     case 1:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007931C);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079334);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079304, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079304, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     default:
         break;
@@ -142,7 +142,7 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007934C);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079360);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800792F0);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079304, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079304, *(s32 *)((var_s3 * 4) + bitEntryTable));
         __index_D_8008D8EC = var_s4 * 0x10;
         __base_D_8008D8EC = selectMenuEntries;
         temp_v0_3 = __base_D_8008D8EC + __index_D_8008D8EC;
@@ -156,7 +156,7 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
         break;
     case 3:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007938C);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800793A0, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800793A0, *(s32 *)((var_s3 * 4) + bitEntryTable));
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800793B0);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800793C4);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800793DC);
@@ -164,12 +164,12 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
     case 6:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800793F0);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079404);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079418, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079418, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 7:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007942C);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079440);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         temp_v0_5 = (var_s4 * 0x10) + selectMenuEntries;
         M2C_FIELD(temp_v0_5, s32 **, 8) = assignControllerText;
         M2C_FIELD(temp_v0_5, s32 *, 0) = 8;
@@ -182,55 +182,55 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
     case 15:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079484);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079498);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800794B0, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800794B0, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 14:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800794C8);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800794D8);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 12:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800794EC);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079500);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 13:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079518);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079500);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 17:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007952C);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079540);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 16:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007952C);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079558);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 8:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800794EC);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079570);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 10:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079518);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079588);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007959C);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800795B0, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800795B0, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 9:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_8007952C);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800795C4);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     case 11:
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800795D8);
         sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_800794D8);
-        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + D_8008E9E4));
+        sprintfToBuffer((var_s4++ << 5) + selectMenuText, D_80079458, *(s32 *)((var_s3 * 4) + bitEntryTable));
         break;
     }
-    func_80029B08(D_80083A70, (s32) &selectMenuEntries, var_s4);
+    layoutSelectMenu(D_80083A70, (s32) &selectMenuEntries, var_s4);
     loadIndexedPair(scoreScreenObj, 0x18);
 }

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSlotTable(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80089110;
+extern M2C_UNK defaultRecord;
 extern M2C_UNK D_800891B0;
 
 void func_80022BE4(void) {
-    initSlotTable(&D_80089110);
+    initSlotTable(&defaultRecord);
     initSlotTable(&D_800891B0);
 }

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_800891B0;
 s32 func_80022AF4();
-s32 func_80022B18();
+s32 applyAudioSettings();
 s32 func_80023FBC();
 s32 setObjectPos();
 extern char D_80083430[];
@@ -29,12 +29,12 @@ void func_8002BC5C(void *arg0, u8 arg1, s32 arg2, s32 arg3) {
             if (arg2 == 0x20B) {
                 __base_D_800891B0 = &D_800891B0; do { } while (0);
                 M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s16 *, 8) + (s8 *)(&D_800891B0), (*(&D_800891B0)), (&D_800891B0));
-                func_80022B18((&D_800891B0));
+                applyAudioSettings((&D_800891B0));
                 goto block_6;
             }
         } else {
             __base_D_800891B0 = &D_800891B0;
-            func_80022B18(__base_D_800891B0);
+            applyAudioSettings(__base_D_800891B0);
             if (func_80022AF4(__base_D_800891B0) == 0) {
                 M2C_FIELD(arg0, s32 **, 0x34) = D_80083430;
             }

@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern signed char D_8008DA2C;
-s32 func_80023DC0();
-s32 func_80029B08();
-void *func_8003FE3C();
+s32 getCurrentEventIndex();
+s32 layoutSelectMenu();
+void *findFirstSetBitEntry();
 s32 sprintfToBuffer();
 extern char D_800786A4[];
 extern char D_800786A8[];
@@ -42,7 +42,7 @@ void func_8003C1EC(void) {
     void *temp_s0;
     s32 pad[8];
 
-    temp_s0 = (func_80023DC0() * 0x5C) + playerNames;
+    temp_s0 = (getCurrentEventIndex() * 0x5C) + playerNames;
     sprintfToBuffer(selectMenuText, D_800786A4, temp_s0);
     if ((M2C_FIELD(temp_s0, u8 *, 0x18) ^ 2) == 0) {
         sprintfToBuffer(selectMenuText + 0x20, D_800786A8);
@@ -57,7 +57,7 @@ void func_8003C1EC(void) {
       sprintfToBuffer(var_a0, var_a1);
     } else {
         
-        sprintfToBuffer((var_s0 = 6, selectMenuText + 0x20), D_800786F8, func_8003FE3C(D_8008E9B0, M2C_FIELD(temp_s0, u8 *, 0x2C)));
+        sprintfToBuffer((var_s0 = 6, selectMenuText + 0x20), D_800786F8, findFirstSetBitEntry(D_8008E9B0, M2C_FIELD(temp_s0, u8 *, 0x2C)));
         (*__base_D_8008DA2C) = 0;
         sprintfToBuffer(selectMenuText + 0x60, D_80078710);
         sprintfToBuffer(selectMenuText + 0x80, D_80078720);
@@ -65,5 +65,5 @@ void func_8003C1EC(void) {
         var_a1 = D_80078730;
       sprintfToBuffer(var_a0, var_a1);
     }
-    func_80029B08(D_80083A70, selectMenuEntries, var_s0);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, var_s0);
 }

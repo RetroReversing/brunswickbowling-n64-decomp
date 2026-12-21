@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK finishPendingVoice(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_80089830;
+extern M2C_UNK pendingVoice;
 
 void func_80022CE4(void) {
-    finishPendingVoice(&D_80089830, 1);
+    finishPendingVoice(&pendingVoice, 1);
 }

@@ -44,7 +44,7 @@ typedef struct OSThread_s {
 OSThread *__osGetActiveQueue(void);
 int __rmonGetThreadStatus(int method, int id, KKStatusEvent *reply);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
-void __rmonSendFault(OSThread *thread);
+void rmonSendFault(OSThread *thread);
 
 static inline void __rmonGetExceptionStatus_(KKStatusEvent *reply) {
     reply->status.flags = 1;
@@ -93,7 +93,7 @@ static inline void rmonSendBreakMessage(s32 whichThread, int breakNumber) {
                 }
             }
             if (tptr->flags & 2) {
-                __rmonSendFault(tptr);
+                rmonSendFault(tptr);
                 rmonSendBreakMessage(tptr->id, 15);
             }
         }

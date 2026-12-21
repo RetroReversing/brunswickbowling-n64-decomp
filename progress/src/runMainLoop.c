@@ -20,7 +20,7 @@ extern int D_8008EB3C;
 s32 func_80014530();
 s32 initPlayerList();
 s32 startLegalScreen();
-s32 func_80022B18();
+s32 applyAudioSettings();
 s32 func_800379D0();
 s32 func_80038EF0();
 s32 updateSpriteSlots();
@@ -29,22 +29,22 @@ s32 func_8003F2F0();
 s32 func_8003F358();
 s32 func_8003F8BC();
 s32 recordContPadSlot();
-s32 func_8003FF0C();
+s32 getChangedEntryMask();
 s32 func_80041690();
 s32 showLegalSprite();
 s32 finishHudFrame();
 s32 randomizeUiSprite();
-s32 func_80045278();
+s32 flashRecordFlag();
 s32 waitFrames();
 extern char D_80077944[];
 extern char D_80077950[];
 extern char D_8007795C[];
 extern s32 D_80082040;
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern char scoreScreenObj[];
 extern char D_800890E8[];
 extern char D_800891B0[];
-extern char D_80089830[];
+extern char pendingVoice[];
 extern char voiceSlotBase[];
 extern char D_8008CC80[];
 extern char D_8008E9B0[];
@@ -64,30 +64,30 @@ typedef struct { unsigned char head[0x8]; int field; } __repair_view8_s32;
 
     randomizeUiSprite(hudRec);
     initSceneObjects(scoreScreenObj);
-    func_80045278(hudRec, 0);
+    flashRecordFlag(hudRec, 0);
     showLegalSprite(hudRec, D_80077944);
     waitFrames(0x78);
-    func_80045278(hudRec, 1);
+    flashRecordFlag(hudRec, 1);
     showLegalSprite(hudRec, D_80077950);
     waitFrames(0x78);
-    func_80045278(hudRec, 1);
+    flashRecordFlag(hudRec, 1);
     showLegalSprite(hudRec, D_8007795C);
     waitFrames(0x78);
-    func_80045278(hudRec, 1);
-    func_80022B18(D_800891B0);
+    flashRecordFlag(hudRec, 1);
+    applyAudioSettings(D_800891B0);
     func_80041690(pfsOpState);
-    initPlayerList(D_800827A4);
+    initPlayerList(blinkListHead);
     func_8003F2F0(scoreScreenObj);
     startLegalScreen(D_800890E8);
     (((__repair_view9C_s32 *)&scoreScreenObj)->field) = 0;
     (((__repair_viewA0_s32 *)&scoreScreenObj)->field) = 0;
 for (;;)
 {
-    buttons = func_8003FF0C(D_8008E9B0) & 0xFF;
+    buttons = getChangedEntryMask(D_8008E9B0) & 0xFF;
     loop_goto_1:
     {
  do { if ((buttons != 0) && ((*(int *)((char *)(__base_D_8008CC80 = D_8008CC80) + 0x1c)) == 0)) {
-        func_80038EF0(__base_D_8008CC80, buttons, (((__repair_view34_s32 *)&D_80089830)->field) == 0);
+        func_80038EF0(__base_D_8008CC80, buttons, (((__repair_view34_s32 *)&pendingVoice)->field) == 0);
     } } while (0);
     }
     if (0)

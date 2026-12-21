@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_800538D0();                                /* extern */
 s32 func_80053B4C();                                /* extern */
-M2C_UNK func_80053D48();                            /* extern */
+M2C_UNK releaseStreamPair();                            /* extern */
 s32 func_80053D90();                                /* extern */
 s32 setBufferLayout(M2C_UNK, M2C_UNK, s32);           /* extern */
-s32 func_80054644();                                /* extern */
+s32 refillStreamBuffer();                                /* extern */
 M2C_UNK copyMemory(s32, s32, s32);               /* extern */
-extern u8 *D_800A3850;
+extern u8 *streamReadPtr;
 extern s32 D_800A3854;
-extern s32 D_800A3860;
+extern s32 streamBufLimit;
 extern s32 D_800A3864;
 extern s32 D_800A3868;
 extern s32 D_800A386C;
@@ -57,13 +57,13 @@ u32 __repair_phase_var_s0_2;
             var_s0 = D_800A3884;
             if (var_s0 == 0) {
                 do {
-                    if ((*(&D_800A3864)) != 0 || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                        temp_v1 = __repair_inline(*D_800A3850);
-                        (D_800A3850) += 1;
+                    if ((*(&D_800A3864)) != 0 || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                        temp_v1 = __repair_inline(*streamReadPtr);
+                        (streamReadPtr) += 1;
                         var_s1 |= temp_v1 << var_s0;
                     }
                     else {
-                        var_s1 |= (func_80054644() & 0xFF) << var_s0;
+                        var_s1 |= (refillStreamBuffer() & 0xFF) << var_s0;
                     }
                     var_s0 += 8;
                     var_s5 = var_s1 & 1;
@@ -73,12 +73,12 @@ u32 __repair_phase_var_s0_2;
             do { var_s1_2 = var_s1 >> 1; } while (0);
             do { do { if (__repair_phase_var_s0_2 < 2U) {
                 do {
-                    if (((*(&D_800A3864)) != 0) || (D_800A3860 -= 1, (D_800A3860 > 0))) {
-                        temp_v1_2 = *D_800A3850;
-                        (D_800A3850) += 1;
+                    if (((*(&D_800A3864)) != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                        temp_v1_2 = *streamReadPtr;
+                        (streamReadPtr) += 1;
                         __repair_phase_var_s0 = temp_v1_2 << __repair_phase_var_s0_2; var_s1_2 |= __repair_phase_var_s0;
                     } else {
-                        var_s1_2 |= (func_80054644() & 0xFF) << __repair_phase_var_s0_2;
+                        var_s1_2 |= (refillStreamBuffer() & 0xFF) << __repair_phase_var_s0_2;
                     }
                     __repair_phase_var_s0_2 += 8;
                 } while (__repair_phase_var_s0_2 < 2U);
@@ -106,7 +106,7 @@ u32 __repair_phase_var_s0_2;
         }
         do { copyMemory(D_800A3854, D_800A3868, D_800A386C); } while (0);
         D_800A3854 += D_800A386C;
-        func_80053D48();
+        releaseStreamPair();
         var_v0 = var_s0_2;
     }
     return var_v0;

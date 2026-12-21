@@ -1,9 +1,11 @@
-s64 func_80057BA0(f64 arg0);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s64 f64ToUnsignedFixed(f64 value);
 
-s64 f64ToFixedSigned(f64 arg0)
+/* Converts a double to a fixed-point integer; negative values are converted by magnitude and then negated. */
+s64 f64ToFixedSigned(f64 value)
 {
-    if (arg0 < 0.0) {
-        return -func_80057BA0(-arg0);
+    if (value < 0.0) {
+        return -f64ToUnsignedFixed(-value);
     }
-    return func_80057BA0(arg0);
+    return f64ToUnsignedFixed(value);
 }

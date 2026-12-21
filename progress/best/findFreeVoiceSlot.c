@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 claimVoiceSlot(s32, M2C_UNK, s16);               /* extern */
-s32 func_8005B998(s32);                             /* extern */
+s32 countVoiceChannelsForSound(s32);                             /* extern */
 extern s16 D_8008C9C8;
 extern s32 blinkTimer;
 
@@ -44,7 +44,7 @@ if (0) goto __repair_rows;
         temp_v1 = temp_v0 - ((var_v1 >>= 4) * 0x10);
         do { do { { temp_s0 = arg0 + (temp_v1 * 4); } } while (0);
         if (M2C_FIELD(temp_s0, void **, 4) != NULL) {
-            if (func_8005B998(M2C_FIELD(temp_s0, s32 *, 0x140)) != 0) {
+            if (countVoiceChannelsForSound(M2C_FIELD(temp_s0, s32 *, 0x140)) != 0) {
                 var_s2 += 1;
                 goto loop_1;
             }

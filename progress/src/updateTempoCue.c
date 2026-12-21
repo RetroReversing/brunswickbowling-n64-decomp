@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80024280();
 s32 startVoiceRequest();
-s32 func_80037744();
+s32 freeVoiceRecord();
 s32 playRandomSoundVariant();
 s32 stopActiveSoundVoice();
 extern char D_80081CE8[];
@@ -32,7 +32,7 @@ extern char D_8008F2F0[];
     if (tempoEvent != lastEvent) {
         cueThreshold = (M2C_FIELD(cue, s16 *, 0x3C) << 6) + D_80081CE8;
         if (tempoEvent == cueThreshold) {
-            func_80037744(D_8008C8F4);
+            freeVoiceRecord(D_8008C8F4);
             playRandomSoundVariant(D_8008F2F0, 3, 0xB);
             M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;
         } else {

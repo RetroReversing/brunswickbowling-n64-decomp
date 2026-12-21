@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 void drawCenteredBox(s32, s32, s32, s32); /* matched callee */
-void func_80037310(s32); /* matched callee */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+void queueRecordDraw(s32); /* matched callee */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 extern M2C_UNK D_800790C4;
@@ -32,7 +32,7 @@ extern M2C_UNK D_8008E8A0;
 extern M2C_UNK D_8008E8E0;
 extern M2C_UNK D_8008E960;
 extern s32 D_8008E9A4;
-extern M2C_UNK D_8008E9E4;
+extern M2C_UNK bitEntryTable;
 extern s32 D_8008EBC0;
 
 typedef struct {
@@ -116,19 +116,19 @@ block_16:
                 hudRec.m4 = var_v1_a1;
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x6B;
                 if (M2C_FIELD(arg0, M2C_UNK **, 0x78) != NULL) {
-                    func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x58, M2C_FIELD(arg0, M2C_UNK **, 0x78));
+                    drawTextLine(&D_8008CEB0, 0, 1, 0x140, 0x58, M2C_FIELD(arg0, M2C_UNK **, 0x78));
                 }
-                func_80039738(&assignControllerText, 7, 1, 0x140, 0x83, &D_800790C4);
-                sprintfToBuffer(sp30, &D_800790DC, *(s32 *)((D_8008EBC0) + &D_8008E9E4)); } while (0);
+                drawTextLine(&assignControllerText, 7, 1, 0x140, 0x83, &D_800790C4);
+                sprintfToBuffer(sp30, &D_800790DC, *(s32 *)((D_8008EBC0) + &bitEntryTable)); } while (0);
                 hudRec.m4 = var_v1_a1;
-                func_80039738(&assignControllerText, 7, 1, 0x140, 0x8D, sp30);
+                drawTextLine(&assignControllerText, 7, 1, 0x140, 0x8D, sp30);
                 drawHudRec(&hudRec, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
             } else {
                 drawCenteredBox(0x12C, 0x3C, 0, 0);
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x78;
                 hudSuppressFlag = 0;
                 if (M2C_FIELD(arg0, M2C_UNK **, 0x78) != NULL) {
-                    func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x64, M2C_FIELD(arg0, M2C_UNK **, 0x78));
+                    drawTextLine(&D_8008CEB0, 0, 1, 0x140, 0x64, M2C_FIELD(arg0, M2C_UNK **, 0x78));
                 }
                 goto block_26;
             }
@@ -141,34 +141,34 @@ block_26:
           (((Rec_func_8003F358_var_s4 *) var_s4)->m10) = (u16) M2C_FIELD(arg0, u16 *, 0x82);
           (((Rec_func_8003F358_var_s4 *) var_s4)->m12) = callArg;
         }
-        func_80037310((s32) var_s4);
+        queueRecordDraw((s32) var_s4);
         {
           __typeof__(((s16) (M2C_FIELD(arg0, u16 *, 0x86) + 3)) + 0) callArg1 = (s16) (M2C_FIELD(arg0, u16 *, 0x86) + 3);
           (((Rec_func_8003F358_var_s3 *) var_s3)->m10) = (s16) (M2C_FIELD(arg0, u16 *, 0x82) + 0x4C);
           (((Rec_func_8003F358_var_s3 *) var_s3)->m12) = callArg1;
         }
-        { M2C_UNK *__fence_var_s3; { __fence_var_s3 = var_s3; } func_80037310((s32) __fence_var_s3); }
+        { M2C_UNK *__fence_var_s3; { __fence_var_s3 = var_s3; } queueRecordDraw((s32) __fence_var_s3); }
         if (D_8008E9A4 >= 0xB) {
             {
               __typeof__(((s16) (M2C_FIELD(arg0, u16 *, 0x86) + 7)) + 0) callArg2 = (s16) (M2C_FIELD(arg0, u16 *, 0x86) + 7);
               D_8008E920.m10 = (s16) (M2C_FIELD(arg0, u16 *, 0x82) + 0x24);
               D_8008E920.m12 = callArg2;
             }
-            func_80037310((s32) &D_8008E920);
+            queueRecordDraw((s32) &D_8008E920);
             if (D_8008E9A4 >= 0x15) {
                 {
                   __typeof__(((s16) (M2C_FIELD(arg0, u16 *, 0x86) + 7)) + 0) callArg3 = (s16) (M2C_FIELD(arg0, u16 *, 0x86) + 7);
                   D_8008E920.m10 = (s16) (M2C_FIELD(arg0, u16 *, 0x82) + 0x30);
                   D_8008E920.m12 = callArg3;
                 }
-                func_80037310((s32) &D_8008E920);
+                queueRecordDraw((s32) &D_8008E920);
                 if (D_8008E9A4 >= 0x1F) {
                     {
                       __typeof__(((s16) (M2C_FIELD(arg0, u16 *, 0x86) + 7)) + 0) callArg4 = (s16) (M2C_FIELD(arg0, u16 *, 0x86) + 7);
                       D_8008E920.m10 = (s16) (M2C_FIELD(arg0, u16 *, 0x82) + 0x3C);
                       D_8008E920.m12 = callArg4;
                     }
-                    func_80037310((s32) &D_8008E920);
+                    queueRecordDraw((s32) &D_8008E920);
                 }
             }
         }

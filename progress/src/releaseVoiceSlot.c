@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setVoiceChannelsForOwner(s32, M2C_UNK);                /* extern */
 
-void releaseVoiceSlot(s32 arg0, s32 arg1) {
-    void *temp_s0;
-    void *temp_v1;
+/* Releases a voice slot: returns its channels for the slot's owner to idle and clears the record that pointed at the slot. */ void releaseVoiceSlot(s32 slotBase, s32 slotIndex) {
+    void *slot;
+    void *voiceRecord;
 
-    temp_s0 = arg0 + ((s32) (arg1 << 0x10) >> 0xE);
-    setVoiceChannelsForOwner(M2C_FIELD(temp_s0, s32 *, 0x140), 1);
-    temp_v1 = M2C_FIELD(temp_s0, void **, 4);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, s16 *, 0xE) = -1;
-        M2C_FIELD(temp_s0, void **, 4) = NULL;
-        M2C_FIELD(temp_s0, s32 *, 0x140) = 0;
+    slot = slotBase + ((s32) (slotIndex << 0x10) >> 0xE);
+    setVoiceChannelsForOwner(M2C_FIELD(slot, s32 *, 0x140), 1);
+    voiceRecord = M2C_FIELD(slot, void **, 4);
+    if (voiceRecord != NULL) {
+        M2C_FIELD(voiceRecord, s16 *, 0xE) = -1;
+        M2C_FIELD(slot, void **, 4) = NULL;
+        M2C_FIELD(slot, s32 *, 0x140) = 0;
     }
 }

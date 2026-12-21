@@ -32,7 +32,7 @@ typedef struct AudioFrameBuf {
     s32 unused;
 } AudioFrameBuf;
 
-s32 func_8005E850(void *, SynthParams *);
+s32 initAudioSynth(void *, SynthParams *);
 s32 initDmaPool(s32, s32);
 s32 computeAudioBufferSamples(s32, s32, s32, s32);
 s32 audHeapAlloc(s32);
@@ -60,7 +60,7 @@ void setupAudioDriver(AudioConfig *cfg, s32 arg1, s8 arg2) {
     b.flag = arg2;
     b.aiSetting = osAiSetFrequency(cfg->aiFrequency);
     b.heapRef = audHeapInit();
-    func_8005E850(alSynth, &a);
+    initAudioSynth(alSynth, &a);
     bufLen = computeAudioBufferSamples(cfg->sampleBufCount, b.aiSetting, arg1, 30);
     audCmdList = audHeapAlloc(cfg->cmdListCount * 8);
     audFrameBufs = (AudioFrameBuf *)audHeapAlloc(0x18);

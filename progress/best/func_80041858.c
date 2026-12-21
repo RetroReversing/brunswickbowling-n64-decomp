@@ -10,7 +10,7 @@ extern M2C_UNK D_8008C864;
 extern M2C_UNK D_8008C87C;
 extern M2C_UNK D_8008C894;
 extern M2C_UNK D_8008C8AC;
-extern M2C_UNK D_8008C8C4;
+extern M2C_UNK sharedVoiceRequest;
 extern s8 D_8008E9A0;
 extern u8 D_8008ECEC[];
 
@@ -36,7 +36,7 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
         D_8008E9A0 = 0;
         setPlayerName(arg0, ((Rec_func_80041858_arg0 *) arg0)->m14, (u8 *) arg0 + 0x18);
         func_8004183C(arg0);
-        startVoiceRequest(&D_8008C8C4, 1);
+        startVoiceRequest(&sharedVoiceRequest, 1);
         return 0;
     case 0x20E:
         temp_v1_2_0x20E = ((Rec_func_80041858_arg0 *) arg0)->m118;

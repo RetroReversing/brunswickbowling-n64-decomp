@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 extern char playerNames[];
 extern char playerOrder[];
 
-s32 isPlayerIdFree(void *arg0) {
-    s32 var_a1;
-    void *temp_v1;
+/* Returns 1 if no active player in session (count at 0x48) already uses the id at 0x49, which is looked up through playerOrder and playerNames; 0 otherwise. */ s32 isPlayerIdFree(void *session) {
+    s32 i;
+    void *player;
 
-    var_a1 = 0;
+    i = 0;
     for (;;) {
-        if (var_a1 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-            temp_v1 = (*(var_a1 + playerOrder) * 0x5C) + playerNames;
-            if (M2C_FIELD(temp_v1, u8 *, 0x42) == M2C_FIELD(arg0, u8 *, 0x49)) {
+        if (i < (s32) M2C_FIELD(session, u8 *, 0x48)) {
+            player = (*(i + playerOrder) * 0x5C) + playerNames;
+            if (M2C_FIELD(player, u8 *, 0x42) == M2C_FIELD(session, u8 *, 0x49)) {
                 return 0;
             }
-            var_a1 += 1;
+            i += 1;
             continue;
         }
         break;

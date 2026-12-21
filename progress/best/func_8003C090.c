@@ -1,13 +1,13 @@
 s32 setTempoEventLayout();
 s32 func_800233FC();
-void *func_8003FE3C();
+void *findFirstSetBitEntry();
 s32 sprintfToBuffer();
 extern char D_80078694[];
 extern char D_8007869C[];
 extern s32 D_8007DA40;
 extern char playerRecs[];
 extern char playerNames[];
-extern char D_80081B20[];
+extern char tempoEventTable[];
 extern char D_8008AFB0[];
 extern s32 D_8008E670;
 extern char D_8008E9B0[];
@@ -49,7 +49,7 @@ void func_8003C090(void *arg0)
       s32 var_v0_2;
       do
       {
-        sprintfToBuffer(arg0 + var_s0, D_8007869C, func_8003FE3C(D_8008E9B0, *((u8 *) (((char *) var_s1) + 0x2C))), var_s2 + 0x14);
+        sprintfToBuffer(arg0 + var_s0, D_8007869C, findFirstSetBitEntry(D_8008E9B0, *((u8 *) (((char *) var_s1) + 0x2C))), var_s2 + 0x14);
       }
       while (0);
       var_v0_2 = arg0 + var_s0;
@@ -64,7 +64,7 @@ void func_8003C090(void *arg0)
   }
 
   func_800233FC(arg0, *((s16 *) (((char *) arg0) + 0x20)));
-  var_s1 = D_80081B20;
+  var_s1 = tempoEventTable;
   var_s2_2 = 0;
   var_s0_2 = playerNames;
   while (1) {

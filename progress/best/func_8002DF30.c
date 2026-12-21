@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D2D0();
+s32 addRackPins();
 s32 allOtherPlayersDone();
 s32 sprintfToBuffer();
 extern char D_80076C14[];
@@ -97,7 +97,7 @@ __repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + playe
                 sprintfToBuffer(arg0 + (((((__repair_record_arg0*)arg0)->field_10) * 0x18) + 0x34), D_80076C20, (((__repair_record_arg0*)arg0)->field_18), var_a3);
                 var_a3 = ((__repair_record_arg0*)arg0)->field_18;
                 ((__repair_record_arg0*)arg0)->field_20 = var_a3;
-                func_8002D2D0(temp_s0_2, var_a3, ((__repair_record_arg0*)arg0)->field_14);
+                addRackPins(temp_s0_2, var_a3, ((__repair_record_arg0*)arg0)->field_14);
                 ((__repair_record_arg0*)arg0)->field_24 = (((__repair_record_arg0*)arg0)->field_1C);
                 M2C_FIELD(temp_s0_2, s32 *, 0x110) += ((__repair_record_arg0*)arg0)->field_24;
                 ((__repair_record_arg0*)arg0)->field_18 = 0;
@@ -124,7 +124,7 @@ __repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + playe
                     }
                     sprintfToBuffer(arg0 + ((currentPlayer * 0x18) + 0x34), D_80076C20, (((__repair_record_arg0*)arg0)->field_18), var_a3_3);
                     ((__repair_record_arg0*)arg0)->field_20 = (s32) ((__repair_record_arg0*)arg0)->field_18;
-                    { func_8002D2D0(var_s0, ((__repair_record_arg0*)arg0)->field_18, (((__repair_record_arg0*)arg0)->field_2C));
+                    { addRackPins(var_s0, ((__repair_record_arg0*)arg0)->field_18, (((__repair_record_arg0*)arg0)->field_2C));
                 ((__repair_record_arg0*)arg0)->field_24 = (((__repair_record_arg0*)arg0)->field_1C);
                 M2C_FIELD(var_s0, s32 *, 0x110) += ((__repair_record_arg0*)arg0)->field_24;
                 ((__repair_record_arg0*)arg0)->field_18 = 0;
@@ -147,7 +147,7 @@ __repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + playe
                 sprintfToBuffer(arg0 + ((((__repair_record_arg0*)arg0)->field_10 * 0x18) + 0x34), D_80076C20, (((__repair_record_arg0*)arg0)->field_18), var_a3_4);
                 var_s0 = M2C_FIELD(*(s32 *)((((__repair_record_arg0*)arg0)->field_10 * 4) + playerNameTable), s32 **, 0x44);
                 ((__repair_record_arg0*)arg0)->field_20 = (s32) ((__repair_record_arg0*)arg0)->field_18;
-                func_8002D2D0(var_s0, ((__repair_record_arg0*)arg0)->field_18, (((__repair_record_arg0*)arg0)->field_14));
+                addRackPins(var_s0, ((__repair_record_arg0*)arg0)->field_18, (((__repair_record_arg0*)arg0)->field_14));
                 ((__repair_record_arg0*)arg0)->field_24 = (((__repair_record_arg0*)arg0)->field_1C);
                 M2C_FIELD(var_s0, s32 *, 0x110) += ((__repair_record_arg0*)arg0)->field_24;
                 ((__repair_record_arg0*)arg0)->field_18 = 0;

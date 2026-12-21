@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void setActiveObject(void **, void *, s32); /* matched callee */
 void listInsertAfter(void *, void **); /* matched callee */
 s32 func_800233FC(void *, s32);             /* extern */
-extern u8 D_80081B20[];
+extern u8 tempoEventTable[];
 extern void *tempoEventObj;
 
 typedef struct { unsigned char pad_0[48]; int field_30; int field_34; int field_38; unsigned char pad_3C[8]; int field_44; unsigned short field_48; short field_4A; short field_4C; } __repair_record_arg0;
@@ -46,7 +46,7 @@ void func_80023634(void *arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5)
     }
     /*__repair_loop_weight*/do { var_s1 = 0; } while (0);
     list_head = (u8 *)arg0 + 8;
-    var_s0 = D_80081B20;
+    var_s0 = tempoEventTable;
 loop_4:
     if (var_s1 < (s16) ((__repair_record_arg0*)arg0)->field_48) {
         frame.sp18 = var_s0;
@@ -62,5 +62,5 @@ loop_4:
     }
     func_800233FC(arg0, -0x140);
     setActiveObject(&tempoEventObj, NULL, 0);
-    setActiveObject(&tempoEventObj, D_80081B20 + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
+    setActiveObject(&tempoEventObj, tempoEventTable + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
 }

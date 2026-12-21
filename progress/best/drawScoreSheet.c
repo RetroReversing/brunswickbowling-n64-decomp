@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 measureNameWidth(s32 *, u8 *); /* matched callee */
+s32 measureTextWidth(s32 *, u8 *); /* matched callee */
 M2C_UNK formatDollarAmount(s32, u8 *);                   /* extern */
 M2C_UNK func_8002C64C(s32, s32, s32, s32);          /* extern */
 M2C_UNK buildRackStatsText(void *, u8 **, u8 **, u8 **); /* extern */
-M2C_UNK func_80039738(s32 *, M2C_UNK, M2C_UNK, s32, s32, u8 *); /* extern */
+M2C_UNK drawTextLine(s32 *, M2C_UNK, M2C_UNK, s32, s32, u8 *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
 extern M2C_UNK strFmtInt;
@@ -162,7 +162,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     temp_s0 = (arg6 * 4) + (u8 *)&playerNameTable;
     temp_v0_2 = arg1 + 1;
     sum = arg0 + arg3;
-    func_80039738(&assignControllerText, 0, 0, (s16) sum, (s32) temp_v0_2, *temp_s0);
+    drawTextLine(&assignControllerText, 0, 0, (s16) sum, (s32) temp_v0_2, *temp_s0);
     var_v1 = 0;
     if (tallyDisabled == 0) {
         var_v1 = pinScoringDisabled.m0 == 0;
@@ -172,31 +172,31 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         temp_v0_3 = *temp_v1_3;
         if ((M2C_FIELD(temp_v0_3, s32 (**)(void *), 0x3C)(temp_v1_3 + (((Rec_func_800256F0_temp_v0_3 *) temp_v0_3)->m38)) >= 3) && (playerCount >= 2) && ((temp_v1_4 = M2C_FIELD(*temp_s0, void ***, 0x44), (arg7 != NULL)) || ((((Rec_func_800256F0_temp_v1_4 *) temp_v1_4)->mD6) == 0x20))) {
             sum = arg0 + arg2;
-            func_80039738(&assignControllerText, 5, 2, (s16) (sum - 0xA), (s32) temp_v0_2, (s8 *) temp_v1_4 + 0xD6);
+            drawTextLine(&assignControllerText, 5, 2, (s16) (sum - 0xA), (s32) temp_v0_2, (s8 *) temp_v1_4 + 0xD6);
         }
     } } while (0);
     if (tallyDisabled != 0) {
         buildRackStatsText((arg6 * 0x18) + (u8 *)&D_8008A328, &arg7, &sp40, &sp44);
-        func_80039738(&assignControllerText, 5, 0, 0x172, (s32) (s16) (arg1 + 1), sp40);
-        func_80039738(&assignControllerText, 5, 0, 0x172, (s32) (s16) (arg1 + 0xA), sp44);
+        drawTextLine(&assignControllerText, 5, 0, 0x172, (s32) (s16) (arg1 + 1), sp40);
+        drawTextLine(&assignControllerText, 5, 0, 0x172, (s32) (s16) (arg1 + 0xA), sp44);
     }
     if (arg7 != NULL) {
-        if (arg2 >= (measureNameWidth(&assignControllerText, arg7) + arg3)) {
-            func_80039738(&assignControllerText, 5, 0, (s16) (arg0 + arg3), (s32) (s16) (arg1 + 0xA), arg7);
+        if (arg2 >= (measureTextWidth(&assignControllerText, arg7) + arg3)) {
+            drawTextLine(&assignControllerText, 5, 0, (s16) (arg0 + arg3), (s32) (s16) (arg1 + 0xA), arg7);
         }
     }
     if (pinScoringDisabled.m0 != 0) {
         temp_s0_2 = M2C_FIELD(*(s32 *)((arg6 * 4) + (u8 *)&playerNameTable), M2C_UNK **, 0x44);
         formatDollarAmount((((Rec_func_800256F0_temp_s0_2 *) temp_s0_2)->m110), sp30);
         temp_v0_4 = var_s7 - 5;
-        func_80039738(&assignControllerText, 6, 2, temp_v0_4, (s32) (s16) (arg1 + 1), sp30);
+        drawTextLine(&assignControllerText, 6, 2, temp_v0_4, (s32) (s16) (arg1 + 1), sp30);
         var_a3 = 0;
         temp_v1_5 = (((Rec_func_800256F0_temp_s0_2 *) temp_s0_2)->m10C);
         if (temp_v1_5 != 1) {
             var_a3 = 0x73;
         }
         sprintfToBuffer(sp30, &D_80076098, temp_v1_5, var_a3);
-        func_80039738(&assignControllerText, 6, 2, temp_v0_4, (s32) (s16) (arg1 + 0xB), sp30);
+        drawTextLine(&assignControllerText, 6, 2, temp_v0_4, (s32) (s16) (arg1 + 0xB), sp30);
     }
     
     if (arg8 != 0) {
@@ -210,7 +210,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         drawHudRec(&hudRec, arg0, arg1 + 9, 0, temp_s5, 1, 0x30, 0x38, 0x30, 0, 0);
         drawHudRec(&hudRec, var_s7, temp_s3_2, 0, 2, 8, 0x30, 0x38, 0x30, 0, 0);
         if (tallyDisabled != 0) {
-            func_80039738(&assignControllerText, 0, 0, 0x172, (s32) arg1, &D_800760A4);
+            drawTextLine(&assignControllerText, 0, 0, 0x172, (s32) arg1, &D_800760A4);
         } else {
             var_s3 = 0;
             var_s2 = arg0 + arg2 + 0x10;
@@ -229,7 +229,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
                             sprintfToBuffer(sp30, &D_800760AC);
                         }
                     }
-                    func_80039738(&D_8008CEB0, var_s0_2, 1, var_s2, (s32) (s16) (arg1 - 2), sp30);
+                    drawTextLine(&D_8008CEB0, var_s0_2, 1, var_s2, (s32) (s16) (arg1 - 2), sp30);
                     do { var_s2 += 0x20; } while (0);
                     var_s3 += 1;
                 } else {
@@ -238,7 +238,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             }
             if (pinScoringDisabled.m0 != 0) {
                 key_copy = (s16) (var_s2 + 0x22);
-                do { do { do { func_80039738(&assignControllerText, 0, 1, key_copy, (s32) arg1, &D_800760B0); } while (0); } while (0); } while (0);
+                do { do { do { drawTextLine(&assignControllerText, 0, 1, key_copy, (s32) arg1, &D_800760B0); } while (0); } while (0); } while (0);
             }
         }
     }

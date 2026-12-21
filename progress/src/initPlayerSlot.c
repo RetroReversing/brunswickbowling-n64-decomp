@@ -24,7 +24,7 @@ typedef struct {
     Rec5C b;
 } Obj;
 s32 resetMatchState();
-s32 func_80013394();
+s32 initScoreScreen();
 s32 randRange(s32);
 s32 func_80034244();
 extern s32 D_8007DA40;
@@ -49,6 +49,6 @@ extern Pair D_8008B3D8;
     slot->unk0 = 0;
     slot->unk8 = 0;
     resetMatchState();
-    func_80013394(0);
+    initScoreScreen(0);
     func_80034244(gameState);
 }

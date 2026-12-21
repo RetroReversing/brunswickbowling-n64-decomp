@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *getSlotRecord(M2C_UNK *, s32);                /* extern */
 s32 func_80020620(M2C_UNK *, s32, s32);             /* extern */
-M2C_UNK func_80029B08(s32, M2C_UNK *, s32);         /* extern */
+M2C_UNK layoutSelectMenu(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK strcpy(void *, s32);                 /* extern */
 extern M2C_UNK D_80075758;
 extern M2C_UNK D_80075764;
@@ -91,5 +91,5 @@ void func_8001F59C(void *arg0) {
             var_s0 += 0x10;
         } while (var_s2_2 < 6);
     }
-    func_80029B08(D_80083A70, &selectMenuEntries, var_s3);
+    layoutSelectMenu(D_80083A70, &selectMenuEntries, var_s3);
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80012700();
 s32 recordScoreEvent();
 s32 func_8003051C();
-s32 func_80031640();
+s32 findTiebreakPartner();
 s32 sortPlayerOrder();
 extern s32 playerCount;
 extern char playerNames[];
@@ -101,7 +101,7 @@ u8 *__repair_phase_temp_s0;
                 if (M2C_FIELD(arg0, s32 *, 0x44) == 4) {
                     u8 *var_v0_a1;
                     var_s0 = *((u8 *)(var_s3 + (int) __repair_phase_temp_s0));
-                    var_v0_a1 = func_80031640(arg0, var_s3) + (s32)__repair_phase_temp_s0;
+                    var_v0_a1 = findTiebreakPartner(arg0, var_s3) + (s32)__repair_phase_temp_s0;
                     temp_s2 = *var_v0_a1;
                 } else {
                     u8 *var_v0_a2;

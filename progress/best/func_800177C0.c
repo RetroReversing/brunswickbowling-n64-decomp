@@ -39,7 +39,7 @@ extern M2C_UNK D_80074430;
 extern M2C_UNK D_80074440;
 extern s32 currentPlayer;
 extern M2C_UNK playerNameTable;
-extern M2C_UNK D_800827A4;
+extern M2C_UNK blinkListHead;
 extern M2C_UNK D_80089B40;
 extern M2C_UNK pinScoringDisabled;
 
@@ -128,6 +128,6 @@ void func_800177C0(void) {
         } } while (0);
     }
     if (var_s1 != 0) {
-        func_8002A890(&D_80089B40, &D_800827A4, 0x1388, sp40, sp80, spC0, sp100, 1);
+        func_8002A890(&D_80089B40, &blinkListHead, 0x1388, sp40, sp80, spC0, sp100, 1);
     }
 }

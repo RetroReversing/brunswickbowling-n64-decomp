@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern signed char D_80089860;
 s32 func_800244FC();
 extern u8 D_80082D58;
-extern char D_80089830[];
+extern char pendingVoice[];
 
 s32 func_80016468(void *arg0, s8 arg1_in, s32 arg2, s32 arg3) {
   s8 arg1;
@@ -28,7 +28,7 @@ s32 func_80016468(void *arg0, s8 arg1_in, s32 arg2, s32 arg3) {
         var_v0 = 1;
         if ((arg3 == 0x209) && ((temp_a0 = M2C_FIELD(arg0, u8 *, 0x1E), (temp_a0 == 0)) || (var_v0 = 1, (((u8) arg1) == temp_a0)))) {
             do { D_80089860 = arg1; } while (0);
-            do { func_800244FC(D_80089830, 0); } while (0);
+            do { func_800244FC(pendingVoice, 0); } while (0);
             var_v0 = 0;
         }
     }

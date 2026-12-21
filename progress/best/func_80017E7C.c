@@ -30,13 +30,13 @@ extern s32 currentPlayer[];
 extern u8 playerNameTable[];
 extern s32 D_80082418;
 extern s32 D_80082488;
-extern s32 D_800827A4;
+extern s32 blinkListHead;
 extern s32 D_80082E5C;
 extern s32 D_80082E90;
 extern s32 D_80082ED0;
 extern s32 D_800891DC;
 extern s32 D_8008920C;
-extern s32 D_800892F0;
+extern s32 blinkCursor;
 extern s32 D_8008ABE0;
 extern s32 D_8008CB50;
 extern s32 D_8008F09C[];
@@ -162,17 +162,17 @@ void func_80017E7C(void *arg0_in)
   func_80038924(&D_8008CB50, 2);
   func_80038924(&D_8008CB50, 1);
   syncEntryTable(&D_800926E8);
-  func_80023220(&D_800892F0);
+  func_80023220(&blinkCursor);
   ((Rec_func_80017E7C_arg0 *) arg0)->m48 = 1;
   ((Rec_func_80017E7C_arg0 *) arg0)->m44 = 0;
   if (D_80082E5C != 0)
   {
     D_80082E5C = 0;
-    sp18 = &D_800892F0;
-    sp30 = &D_800892F0;
-    sp28 = &D_800892F0;
+    sp18 = &blinkCursor;
+    sp30 = &blinkCursor;
+    sp28 = &blinkCursor;
     sp38 = arg0 + 8;
-    listInsertAfter(&D_800892F0, &sp38);
+    listInsertAfter(&blinkCursor, &sp38);
     sp20 = sp28;
   }
   temp_v0 = *((s32 *) ((currentPlayer[0] * 4) + playerNameTable));
@@ -211,13 +211,13 @@ void func_80017E7C(void *arg0_in)
       var_s4 = 0x19C;
     }
     temp_v0_2 = (currentPlayer[0] * 4) + playerNameTable;
-    hoist_D_800827A4_a1 = &D_800827A4;
+    hoist_D_800827A4_a1 = &blinkListHead;
     ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4_a1)->m2C = (s16) (*((u8 *) (((char *) (*temp_v0_2)) + 0x1F)));
     ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4_a1)->m2A = (s16) (*((u8 *) (((char *) (*temp_v0_2)) + 0x20)));
   }
   func_8003AEBC(*inline_fn(4, playerNameTable));
   temp_fv0 = (((f64) var_s1) / D_80074488) * D_80074490;
-  hoist_D_800827A4 = &D_800827A4;
+  hoist_D_800827A4 = &blinkListHead;
   ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4)->m28 = var_s4;
   ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4)->m26 = var_s1;
   ((Rec_func_80017E7C_arg0 *) arg0)->m58 = temp_fv0;
@@ -287,7 +287,7 @@ void func_80017E7C(void *arg0_in)
     }
     if (var_a0_2 != 0)
     {
-      hoist_D_800827A4 = &D_800827A4;
+      hoist_D_800827A4 = &blinkListHead;
       setActiveItem(hoist_D_800827A4, &D_80082E90);
     }
     var_v1 = 0;

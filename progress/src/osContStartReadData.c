@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK __osPackReadData();                            /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
-M2C_UNK func_8006C3A4();                            /* extern */
+M2C_UNK waitForSyncMessage();                            /* extern */
 M2C_UNK func_8006C410();                            /* extern */
 extern M2C_UNK __osContPifRam;
 extern u8 D_800A7760;
@@ -23,7 +23,7 @@ extern u8 D_800A7760;
 /* Starts a controller read: unless a read is already pending, packs the read request into the PIF RAM and waits on mq for the transfer, then starts the read DMA and marks the read pending. */ s32 osContStartReadData(s32 mq) {
     s32 result;
 
-    func_8006C3A4();
+    waitForSyncMessage();
     if (D_800A7760 != 1) {
         __osPackReadData();
         __osSiRawStartDma(1, &__osContPifRam);

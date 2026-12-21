@@ -18,17 +18,17 @@ M2C_UNK func_80020D48(M2C_UNK *);                   /* extern */
 s32 randRange(M2C_UNK);                         /* extern */
 s32 func_80034BD8(s32, s32);                        /* extern */
 s32 func_800353F8(M2C_UNK);                         /* extern */
-M2C_UNK func_80037310(M2C_UNK *);                   /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *); /* extern */
-s32 func_8003FF90(M2C_UNK *, s32);                  /* extern */
-s32 func_8003FFFC(M2C_UNK *, s32);                  /* extern */
+M2C_UNK queueRecordDraw(M2C_UNK *);                   /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *); /* extern */
+s32 findControllerPakSaveFile(M2C_UNK *, s32);                  /* extern */
+s32 getPakFileState(M2C_UNK *, s32);                  /* extern */
 s32 func_80040650(M2C_UNK *, s32);                  /* extern */
-M2C_UNK func_800407F0(M2C_UNK *, s32);              /* extern */
+M2C_UNK readControllerPakHeader(M2C_UNK *, s32);              /* extern */
 s32 readBowlerFromPak(M2C_UNK *, s32);                  /* extern */
 M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
-M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK flashRecordFlag(M2C_UNK *, M2C_UNK);          /* extern */
 s32 waitFrames(s32);                             /* extern */
-M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setFillColor(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK queueDrawRec(s32 *, M2C_UNK);              /* extern */
 M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, s32);       /* extern */
 extern s32 D_8007797C;
@@ -58,7 +58,7 @@ extern __repair_global_s32 D_80089070;
 extern s32 D_8008BB30;
 extern M2C_UNK D_8008CEB0;
 extern M2C_UNK blankEntry;
-extern M2C_UNK D_8008E9E4;
+extern M2C_UNK bitEntryTable;
 extern M2C_UNK pfsOpState;
 extern M2C_UNK hudRec;
 extern s32 D_8009C090;
@@ -135,13 +135,13 @@ s32 func_80035F18(s32 arg0, s32 arg1, s32 arg2) {
     {
         if (pakInserted == 0)
         {
-            func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-            func_80045278(&hudRec, 0);
+            setFillColor(&D_8009CE10, 0, 0, 0, 1);
+            flashRecordFlag(&hudRec, 0);
             var_s0 = 0;
             for (; var_s0 < 2; var_s0++) {
-                func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077D34);
-                sprintfToBuffer(sp18, &D_80077D4C, (&D_8008E9E4)[(*(&arg0))]);
-                func_80039738(&blankEntry, 7, 1, 0x140, 0x73, sp18);
+                drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, &D_80077D34);
+                sprintfToBuffer(sp18, &D_80077D4C, (&bitEntryTable)[(*(&arg0))]);
+                drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, sp18);
                 finishHudFrame(&hudRec);
             }
 loop_4:
@@ -156,7 +156,7 @@ loop_4:
             sp18[3] = D_80077D68.mC;
             sp18[4] = D_80077D68.m10;
             sp58[2] = temp_v0_2 + 0x64;
-            func_80045278(&hudRec, 0);
+            flashRecordFlag(&hudRec, 0);
             do {
 var_s2 = 0;
 loop_7:
@@ -164,26 +164,26 @@ loop_7:
             {
                 D_8008E8A0.m10 = 0x104;
                 D_8008E8A0.m12 = 0xA0;
-                func_80037310(&D_8008E8A0);
+                queueRecordDraw(&D_8008E8A0);
                 D_8008E860.m10 = 0x150;
                 D_8008E860.m12 = 0xA0;
-                func_80037310(&D_8008E860);
+                queueRecordDraw(&D_8008E860);
                 queueDrawRec(sp18, 0);
                 if (var_s1 >= 0xB)
                 {
                     D_8008E920.m10 = 0x128;
                     D_8008E920.m12 = 0xA4;
-                    func_80037310(&D_8008E920);
+                    queueRecordDraw(&D_8008E920);
                     if (var_s1 >= 0x15)
                     {
                         D_8008E920.m10 = 0x134;
                         D_8008E920.m12 = 0xA4;
-                        func_80037310(&D_8008E920);
+                        queueRecordDraw(&D_8008E920);
                         if (var_s1 >= 0x1F)
                         {
                             D_8008E920.m10 = 0x140;
                             D_8008E920.m12 = 0xA4;
-                            func_80037310(&D_8008E920);
+                            queueRecordDraw(&D_8008E920);
                         } else {
                             dead_count_0++;
                         }
@@ -194,10 +194,10 @@ loop_7:
                 {
                     var_s1 = 0;
                 }
-                func_80039738(&blankEntry, 7, 1, 0x140, 0x55, &D_80077D7C);
-                func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077D9C);
-                func_80039738(&blankEntry, 7, 1, 0x140, 0x73, &D_80077DBC);
-                func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x82, &D_80077D14);
+                drawTextLine(&blankEntry, 7, 1, 0x140, 0x55, &D_80077D7C);
+                drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, &D_80077D9C);
+                drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, &D_80077DBC);
+                drawTextLine(&D_8008CEB0, 7, 1, 0x140, 0x82, &D_80077D14);
                 finishHudFrame(&hudRec);
                 var_s2 += 1;
                 goto loop_7;
@@ -220,23 +220,23 @@ loop_17:
 block_21:
         if (func_80034BD8((*(&arg0)), arg1) == sentinel_const0)
         {
-            temp_v0_3 = func_8003FF90(&pfsOpState, (*(&arg0)));
+            temp_v0_3 = findControllerPakSaveFile(&pfsOpState, (*(&arg0)));
             if (temp_v0_3 == 0)
             {
-                if (func_8003FFFC(&pfsOpState, (*(&arg0))) == 0)
+                if (getPakFileState(&pfsOpState, (*(&arg0))) == 0)
                 {
-                    func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-                    func_80045278(&hudRec, 0);
+                    setFillColor(&D_8009CE10, 0, 0, 0, 1);
+                    flashRecordFlag(&hudRec, 0);
                     var_s0_2 = 0;
                     for (; var_s0_2 < 2; var_s0_2++) {
-                        func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077DD8);
-                        func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
+                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, &D_80077DD8);
+                        drawTextLine(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                         finishHudFrame(&hudRec);
                     }
                     waitFrames(randRange(0x14) + 0x41);
                     temp_s0 = readBowlerFromPak(&pfsOpState, (*(&arg0)));
                     func_80020540(&saveStream);
-                    func_800407F0(&pfsOpState, (*(&arg0)));
+                    readControllerPakHeader(&pfsOpState, (*(&arg0)));
                     if (temp_s0 == 0)
                     {
                         D_8008BB30 = 1;
@@ -262,12 +262,12 @@ block_21:
                 temp_v0_4 = func_80040650(&pfsOpState, (*(&arg0)));
                 if (temp_v0_4 == 0)
                 {
-                    func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-                    func_80045278(&hudRec, 0);
+                    setFillColor(&D_8009CE10, 0, 0, 0, 1);
+                    flashRecordFlag(&hudRec, 0);
                     var_s0_3 = 0;
                     for (; var_s0_3 < 2; var_s0_3++) {
-                        func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077DF0);
-                        func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
+                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, &D_80077DF0);
+                        drawTextLine(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                         finishHudFrame(&hudRec);
                     }
                     waitFrames(randRange(0x14) + 0x41);
@@ -281,23 +281,23 @@ block_21:
                 }
                 if ((u32) (temp_v0_4 - 7) < 2U)
                 {
-                    func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-                    func_80045278(&hudRec, 0);
+                    setFillColor(&D_8009CE10, 0, 0, 0, 1);
+                    flashRecordFlag(&hudRec, 0);
                     var_s1_2 = 0;
                     for (; var_s1_2 < 2; var_s1_2++) {
-                        func_80039738(&blankEntry, 7, 1, 0x140, 0x37, &D_80077E0C);
-                        func_80039738(&blankEntry, 7, 1, 0x140, 0x46, &D_80077E2C);
-                        sprintfToBuffer(sp18, &D_80077E48, (&D_8008E9E4)[(*(&arg0))]);
-                        func_80039738(&blankEntry, 7, 1, 0x140, 0x55, sp18);
+                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x37, &D_80077E0C);
+                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x46, &D_80077E2C);
+                        sprintfToBuffer(sp18, &D_80077E48, (&bitEntryTable)[(*(&arg0))]);
+                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x55, sp18);
                         sprintfToBuffer(sp18, &D_80077E64, 0x3E);
-                        func_80039738(&blankEntry, 7, 1, 0x140, 0x64, sp18);
-                        func_80039738(&blankEntry, 7, 1, 0x140, 0x73, &D_80077E78);
-                        func_80039738(&blankEntry, 5, 0, 0x64, 0x87, &D_800779A4);
-                        func_80039738(&D_8008CEB0, 7, 0, 0xA0, 0x94, &D_80077E88);
+                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, sp18);
+                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, &D_80077E78);
+                        drawTextLine(&blankEntry, 5, 0, 0x64, 0x87, &D_800779A4);
+                        drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0x94, &D_80077E88);
                         __base_D_8007797C = &D_8007797C;
-                        func_80039738(&blankEntry, 5, 0, 0x64, 0xA3, __base_D_8007797C);
-                        func_80039738(&D_8008CEB0, 7, 0, 0xA0, 0xB0, &D_800779BC);
-                        func_80039738(&blankEntry, 5, 0, 0x64, 0xBF, &D_80077EAC);
+                        drawTextLine(&blankEntry, 5, 0, 0x64, 0xA3, __base_D_8007797C);
+                        drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0xB0, &D_800779BC);
+                        drawTextLine(&blankEntry, 5, 0, 0x64, 0xBF, &D_80077EAC);
                         finishHudFrame(&hudRec);
                     }
                     var_s0_4 = 0;

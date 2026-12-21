@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_80016C70(M2C_UNK *);                       /* extern */
 s32 playerValuesMatch(M2C_UNK *);                       /* extern */
-M2C_UNK func_80025438();                            /* extern */
+M2C_UNK showRoundTitle();                            /* extern */
 M2C_UNK drawScoreSheet(s32, s32, s32, s32, s32, s32, s32, M2C_UNK8 *, s32); /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-s32 measureNameWidth(M2C_UNK *, M2C_UNK *);            /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+s32 measureTextWidth(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_800762EC;
 extern s32 playerCount;
-extern M2C_UNK D_800827A4;
+extern M2C_UNK blinkListHead;
 extern M2C_UNK D_80089930;
 extern M2C_UNK pinScoringDisabled;
 extern M2C_UNK blankEntry;
@@ -82,27 +82,27 @@ loop_1:
         goto loop_1;
     }
     var_s0_2 = 0;
-    if (func_80016C70(&D_800827A4) != 0) {
-        var_s0_2 = playerValuesMatch(&D_800827A4) != 0;
+    if (func_80016C70(&blinkListHead) != 0) {
+        var_s0_2 = playerValuesMatch(&blinkListHead) != 0;
     }
     if (var_s0_2 != 0) {
-        temp_s0 = 0x122 - (measureNameWidth(&blankEntry, &D_800762EC) >> 1);
+        temp_s0 = 0x122 - (measureTextWidth(&blankEntry, &D_800762EC) >> 1);
         drawHudRec(&hudRec, temp_s0, 0xA3, 0,
-                      measureNameWidth(&blankEntry, &D_800762EC) + 0x3C,
+                      measureTextWidth(&blankEntry, &D_800762EC) + 0x3C,
                       M2C_FIELD(&blankEntry, s32 *, 8) + 0x14, 0x20, 0x20, 0x40, 2, 0);
-        func_80039738(&blankEntry, 0, 1, 0x140, 0xAD, &D_800762EC);
+        drawTextLine(&blankEntry, 0, 1, 0x140, 0xAD, &D_800762EC);
     }
     /*__repair_pointer_balance*/if ((unsigned long)__base_D_8008AB10 & 0x10000) {
 if ((unsigned long)__base_D_8008AB10 & 0x100) {
-func_80025438();
+showRoundTitle();
 } else {
-func_80025438();
+showRoundTitle();
 }
 } else {
 if ((unsigned long)__base_D_8008AB10 & 0x100) {
-func_80025438();
+showRoundTitle();
 } else {
-func_80025438();
+showRoundTitle();
 }
 }
 }

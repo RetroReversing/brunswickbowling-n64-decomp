@@ -25,7 +25,7 @@ typedef struct {
 } KKObjectEvent;
 
 u32 osVirtualToPhysical(void *);
-s32 func_8006AFD0(u32 devAddr, u32 *data);
+s32 rmonReadWordUncached(u32 devAddr, u32 *data);
 s32 func_8006B040(u32 devAddr, u32 data);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
@@ -33,7 +33,7 @@ static __inline__ u32 __rmonReadWordAt(u32 *addr) {
     u32 data;
 
     if ((u32)addr >= 0x04000000 && (u32)addr < 0x05000000) {
-        func_8006AFD0((u32)addr, &data);
+        rmonReadWordUncached((u32)addr, &data);
         return data;
     }
     return 0;

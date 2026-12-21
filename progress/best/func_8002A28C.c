@@ -1,16 +1,16 @@
 extern unsigned short D_80082D52;
 s32 func_8000EC00();
 s32 func_800149E4();
-s32 func_80016604();
+s32 blinkListProcess();
 s32 listInsertAfter();
 s32 finishPendingVoice();
 s32 func_8002CDEC();
 s32 placeCountTile();
 s32 setupObjectFromRecord();
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern char D_800827C4[];
 extern s32 D_80082DAC;
-extern char D_80089830[];
+extern char pendingVoice[];
 extern char D_8008A328[];
 extern char D_8008ABE0[];
 extern char D_8008B470[];
@@ -18,7 +18,7 @@ extern char gameState[];
 extern s16 D_8008F098;
 extern s32 D_80092524;
 extern s32 D_800925F0;
-extern s32 D_800926BC;
+extern s32 blinkActive;
 extern s32 D_80092788;
 extern s32 D_80092854;
 typedef struct { unsigned char head[0x5AE]; unsigned short field; } __repair_view5AE_u16;
@@ -49,7 +49,7 @@ void func_8002A28C(void *arg0)
   var_s1_entry = sp28;
   sp28 = var_s1_entry;
   temp_a0 = var_s1_entry;
-  (((__repair_view5AE_u16 *)&D_800827A4)->field) = (u16) (*((u16 *) (((char *) arg0) + 0x18)));
+  (((__repair_view5AE_u16 *)&blinkListHead)->field) = (u16) (*((u16 *) (((char *) arg0) + 0x18)));
   do
   {
     do
@@ -65,7 +65,7 @@ void func_8002A28C(void *arg0)
   while (0);
   if (((s16) (*((u16 *) (((char *) arg0) + 0x18)))) != (*((s16 *) (((char *) arg0) + 0x1A))))
   {
-    func_80016604(D_800827A4);
+    blinkListProcess(blinkListHead);
     do
     {
       func_8000EC00((s16) (*((u16 *) (((char *) arg0) + 0x18))), 0);
@@ -97,7 +97,7 @@ void func_8002A28C(void *arg0)
   }
   if ((*((s32 *) (((char *) arg0) + 0x30))) == 0)
   {
-    D_800926BC = 0;
+    blinkActive = 0;
   }
   D_80092854 = 1;
   func_800149E4(*((s32 *) (((char *) arg0) + 0x38)));
@@ -107,7 +107,7 @@ void func_8002A28C(void *arg0)
   placeCountTile(D_8008ABE0, __repair_narrow_temp_v1);
   if ((*((s32 *) (((char *) arg0) + 0x24))) != 0)
   {
-    finishPendingVoice(D_80089830, 1);
+    finishPendingVoice(pendingVoice, 1);
   }
-  func_80016604(D_800827C4 - 0x20);
+  blinkListProcess(D_800827C4 - 0x20);
 }

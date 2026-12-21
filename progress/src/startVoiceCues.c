@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 startVoiceRequest();
-s32 addToSlotList();
+s32 addVoiceCue();
 extern char D_8008C6FC[];
 extern char D_8008C728[];
 
 /* Starts the voice requests in the shared tables; when obj's flag at 0x13C is set, the second request of the first table is queued on obj's slot list instead of started. */ /* Starts the two voice cues from the shared request tables; when obj's flag at 0x13C is set, the first cue is queued on obj's slot list instead of started. */ void startVoiceCues(void *obj) {
     startVoiceRequest(D_8008C6FC, 0);
     if (M2C_FIELD(obj, s32 *, 0x13C) != 0) {
-        addToSlotList(obj, D_8008C6FC + 0x16);
+        addVoiceCue(obj, D_8008C6FC + 0x16);
     } else {
         startVoiceRequest(D_8008C6FC + 0x16, 0);
     }

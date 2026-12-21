@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037744();
+s32 freeVoiceRecord();
 extern char D_8008C6B8[];
 extern char D_8008C6FC[];
 extern char D_8008C754[];
@@ -24,24 +24,24 @@ extern char D_8008C820[];
     s32 i;
     void *field;
 
-    func_80037744(D_8008C6B8);
-    func_80037744(D_8008C6B8 + 0x16);
-    func_80037744(D_8008C6B8 + 0x2C);
-    func_80037744(D_8008C6FC);
-    func_80037744(D_8008C6FC + 0x16);
-    func_80037744(D_8008C6FC + 0x2C);
-    func_80037744(D_8008C6FC + 0x42);
-    func_80037744(D_8008C754);
-    func_80037744(D_8008C754 + 0x16);
-    func_80037744(D_8008C754 + 0x2C);
-    func_80037744(D_8008C798);
-    func_80037744(D_8008C798 + 0x16);
-    func_80037744(D_8008C798 + 0x2C);
-    func_80037744(D_8008C7DC);
-    func_80037744(D_8008C7DC + 0x16);
-    func_80037744(D_8008C7DC + 0x2C);
-    func_80037744(D_8008C820);
-    func_80037744(D_8008C820 + 0x16);
+    freeVoiceRecord(D_8008C6B8);
+    freeVoiceRecord(D_8008C6B8 + 0x16);
+    freeVoiceRecord(D_8008C6B8 + 0x2C);
+    freeVoiceRecord(D_8008C6FC);
+    freeVoiceRecord(D_8008C6FC + 0x16);
+    freeVoiceRecord(D_8008C6FC + 0x2C);
+    freeVoiceRecord(D_8008C6FC + 0x42);
+    freeVoiceRecord(D_8008C754);
+    freeVoiceRecord(D_8008C754 + 0x16);
+    freeVoiceRecord(D_8008C754 + 0x2C);
+    freeVoiceRecord(D_8008C798);
+    freeVoiceRecord(D_8008C798 + 0x16);
+    freeVoiceRecord(D_8008C798 + 0x2C);
+    freeVoiceRecord(D_8008C7DC);
+    freeVoiceRecord(D_8008C7DC + 0x16);
+    freeVoiceRecord(D_8008C7DC + 0x2C);
+    freeVoiceRecord(D_8008C820);
+    freeVoiceRecord(D_8008C820 + 0x16);
     i = 0xB;
     field = arg0 + 0x2C;
     do {

@@ -4,7 +4,7 @@ typedef s32 M2C_UNK;
 M2C_UNK func_800149E4(s32);
 M2C_UNK wrapMenuCursor(void *, M2C_UNK, M2C_UNK);
 M2C_UNK func_80032A74(void *, M2C_UNK, M2C_UNK);
-M2C_UNK func_80032AB0(void *, s16);
+M2C_UNK setLaneFrame(void *, s16);
 M2C_UNK func_80032B14(void *, s32);
 M2C_UNK copyTileRun();
 M2C_UNK func_800473DC(M2C_UNK *, M2C_UNK *);
@@ -141,7 +141,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                             return var_a3;
                         }
                         func_80032A74(arg0, 2, 1);
-                        func_80032AB0(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
+                        setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
                         var_a3 = 0;
                         (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 1;
                         (((Rec_func_800333B8_arg0 *) arg0)->m304) = 0;
@@ -150,7 +150,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                         return var_a3;
                     }
                     func_80032A74(arg0, -2, 1);
-                    func_80032AB0(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
+                    setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
                     var_a3 = 0;
                     (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 1;
                     (((Rec_func_800333B8_arg0 *) arg0)->m304) = 0;
@@ -181,7 +181,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                     }
                     if ((((Rec_func_800333B8_arg0 *) arg0)->m308) == 0) {
                         func_80032A74(arg0, -1, 1);
-                        func_80032AB0(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
+                        setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
                     }
                     var_a0_2 = D_8008BA50.m0;
                     goto shared_tail_1;
@@ -196,7 +196,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
             }
             if ((((Rec_func_800333B8_arg0 *) arg0)->m308) == 0) {
                 func_80032A74(arg0, 1, 1);
-                func_80032AB0(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
+                setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
             }
             var_a0_2 = D_8008BA70.m0;
             var_a3 = 0;

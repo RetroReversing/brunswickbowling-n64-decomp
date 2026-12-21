@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005FB8C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK memMoveBytes(s32, s32, M2C_UNK);           /* extern */
 extern s32 ringReadIndex;
 extern s32 ringWriteIndex;
 extern s32 ringCapacity;
@@ -25,7 +25,7 @@ s32 ringBufferPush(s32 entry) {
     if (nextWrite == ringReadIndex) {
         return 0;
     }
-    func_8005FB8C(ringEntries + (ringWriteIndex * 8), entry, 8);
+    memMoveBytes(ringEntries + (ringWriteIndex * 8), entry, 8);
     ringWriteIndex = nextWrite;
     return 1;
 }

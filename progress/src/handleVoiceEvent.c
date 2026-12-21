@@ -16,7 +16,7 @@ s32 queueItem();
 s32 startVoiceRequest();
 extern char D_8008C87C[];
 extern char D_8008C894[];
-extern char D_8008C8C4[];
+extern char sharedVoiceRequest[];
 extern char D_8008C8DC[];
 
 /* Maps an event id to a voice request and starts it; event 0x209 starts it only when owner's flag at 0x30 is set, and unknown ids return 1 (no voice). */ s32 handleVoiceEvent(void *owner, s32 arg1, s32 eventId) {
@@ -33,7 +33,7 @@ extern char D_8008C8DC[];
         }
         return 1;
     case 0x211:
-        voiceRequest = D_8008C8C4;
+        voiceRequest = sharedVoiceRequest;
         {
 startVoiceRequest(voiceRequest, 1);
 return 0;

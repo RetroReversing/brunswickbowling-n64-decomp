@@ -16,9 +16,9 @@ extern int tvRoundCounter;
 extern volatile int rosterInitialized;
 extern int statsEnabled;
 s32 func_8002110C();
-s32 func_80021324();
+s32 initPlayerBlock();
 s32 func_80021378();
-s32 func_80022B18();
+s32 applyAudioSettings();
 s32 tickPlayerTimer();
 s32 func_80030EF8();
 s32 setActiveListItem();
@@ -53,7 +53,7 @@ s32 func_8002F2B8(void *arg0) {
     if (temp_v0 == 0) {
         func_80043290(hudRec);
         setupGameRound(hudRec, D_8008B3DC);
-        func_80022B18(D_800891B0);
+        applyAudioSettings(D_800891B0);
         return 1;
     }
     var_v0 = 1;
@@ -94,7 +94,7 @@ block_13:
             func_8002110C(saveStream);
             func_80021378(saveStream);
         } else if ((*(int *)((char *)matchModeState + 0x18)) != 0) {
-            func_80021324(saveStream);
+            initPlayerBlock(saveStream);
             func_80021378(saveStream);
         }
         if ((statsEnabled != 0) && (isPlayerIdFree(matchModeState) != 0)) {

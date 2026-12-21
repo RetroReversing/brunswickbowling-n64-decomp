@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 D_80097C20;
+extern s32 audioSynthBlock;
 
 void alInit(s32 arg0) {
-    if (D_80097C20 == 0) {
-        D_80097C20 = arg0;
+    if (audioSynthBlock == 0) {
+        audioSynthBlock = arg0;
         alSynNew();
     }
 }

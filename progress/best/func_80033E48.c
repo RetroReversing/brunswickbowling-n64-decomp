@@ -38,7 +38,7 @@ extern signed char D_8008BA8C;
 extern signed char D_8008BA8D;
 extern signed char D_8008BA8E;
 s32 initObjectAtPos();
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_800778D0[];
 extern char D_8008B470[];
 extern char D_8008B808[];
@@ -64,7 +64,7 @@ void func_80033E48(void) {
     s32 k0, k1;
     void *temp_v0;
 
-    (*(s32 **)((s8 *)D_8008B470 + 0x10)) = D_80075A20;
+    (*(s32 **)((s8 *)D_8008B470 + 0x10)) = containerObjectType;
     temp_v0 = D_8008B470 + 8;
     (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;
     (*(void **)((s8 *)D_8008B470 + 8)) = temp_v0;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8001AC48();
+s32 waitVoiceSlots();
 s32 listInsertAfter();
 s32 func_80032EC8();
 s32 startVoiceRequest();
@@ -78,7 +78,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     {
         (((Rec_func_800244FC_D_8008BA90 *) base_D_8008BA90)->m14) = (s32) blinkTimer;
     }
-    func_8001AC48(&D_80082F00);
+    waitVoiceSlots(&D_80082F00);
     loadVoiceTables(&voiceSlotBase);
     updateSoundVoice(&D_8008F2F0);
     startVoiceRequest(&D_8008C864, 1);

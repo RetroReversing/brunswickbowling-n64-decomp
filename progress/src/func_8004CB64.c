@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004CBA0(s32, s32 *);                  /* extern */
+M2C_UNK freeFromScoreHeap(s32, s32 *);                  /* extern */
 extern s32 scoreHeap;
 
 void func_8004CB64(void *arg0) {
@@ -20,7 +20,7 @@ void func_8004CB64(void *arg0) {
 
     temp_s0 = M2C_FIELD(arg0, s32 **, -0x10);
     if (*temp_s0 != 0) {
-        func_8004CBA0(scoreHeap, temp_s0);
+        freeFromScoreHeap(scoreHeap, temp_s0);
     }
     *temp_s0 = 0;
 }

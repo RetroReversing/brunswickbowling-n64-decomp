@@ -5,7 +5,7 @@ extern char D_80076A40[];
 extern char D_80076A48[];
 extern char D_80076A50[];
 extern char D_80076A5C[];
-extern s16 D_80089948;
+extern s16 frameStartPins;
 extern char D_80099450[];
 extern char D_80099480[];
 extern char D_800994B0[];
@@ -20,7 +20,7 @@ extern char D_800994B0[];
     *spareText = D_80099480;
     **rackText = 0;
     memcpy(*rackText, D_80076A34, 12);
-    if (D_80089948 == 0x7FE0) {
+    if (frameStartPins == 0x7FE0) {
         sprintfToBuffer(sp10, D_80076A40, stats[3], stats[2]);
     } else {
         sprintfToBuffer(sp10, D_80076A40, stats[5], stats[4]);

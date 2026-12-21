@@ -7,10 +7,10 @@ extern char voiceSlotBase[];
 extern char legalScreenName[];
 s32 loadPlayerSave();
 s32 listInsertAfter();
-s32 func_80037D08();
+s32 countVoicesForSlots();
 s32 func_8003F2F0();
 s32 showLegalSprite();
-s32 func_80045278();
+s32 flashRecordFlag();
 
 typedef struct { void *p0; s32 pad0; void *p1; s32 pad1; } __pair_s;
 typedef struct { unsigned char head[0x9C]; int field; } __repair_view9C_s32;
@@ -29,9 +29,9 @@ typedef struct { unsigned char head[0x9C]; int field; } __repair_view9C_s32;
     listNodes[1].p0 = listNodes[1].p1;
     listNodes[0].p0 = listNodes[0].p1;
     *(s32 *)((char *)screen + 0x14) = 1;
-    func_80045278(hudRec, 0);
+    flashRecordFlag(hudRec, 0);
     (((__repair_view9C_s32 *)&scoreScreenObj)->field) = 0;
     func_8003F2F0(scoreScreenObj);
-    func_80037D08(voiceSlotBase);
+    countVoicesForSlots(voiceSlotBase);
     showLegalSprite(hudRec, legalScreenName);
 }

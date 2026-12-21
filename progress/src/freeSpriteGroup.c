@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80050DE8();
+s32 freeScoreRecordBuffer();
 extern char spriteTag[];
 
 /* Frees every sprite in a group's active list and clears the list pointer; the list is one of four inline arrays in the group. */ void freeSpriteGroup(void *group) {
@@ -40,7 +40,7 @@ extern char spriteTag[];
                 sprite = *(s32 *)entry;
                 entry += 4;
                 i += 1;
-                func_80050DE8(sprite, spriteTag);
+                freeScoreRecordBuffer(sprite, spriteTag);
             } while (i < count);
         }
         M2C_FIELD(group, s32 **, 4) = NULL;

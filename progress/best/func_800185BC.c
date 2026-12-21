@@ -20,7 +20,7 @@ extern int D_80092784;
 extern float D_80092764[];
 void lookupTablePair();
 void setActiveItem();
-void func_80016604();
+void blinkListProcess();
 void announcePinCount();
 void func_80023254();
 void func_8002D7E0();
@@ -38,16 +38,16 @@ extern f64 D_800744D0;
 extern f64 D_800744D8;
 extern s32 currentPlayer;
 extern char playerNameTable[];
-extern char D_800827A4[];
+extern char blinkListHead[];
 extern s16 D_800827CC;
 extern s32 D_80082DE0[][2];
 extern s32 D_80082E60;
 extern char D_80082E90[];
 extern char D_80082ED0[];
 extern s32 D_8008923C;
-extern char D_800892F0[];
+extern char blinkCursor[];
 extern s32 D_80089308;
-extern char D_8008AAA0[];
+extern char blinkSprite[];
 extern s32 D_8008AAB4;
 extern s32 D_8008ABE0;
 extern char D_8008B470[];
@@ -121,14 +121,14 @@ char *__repair_addr;
         if ((((Rec_func_800185BC_arg0 *) arg0)->m48) != 0) {
             if (D_8008AAB4 == 0) {
                 (((Rec_func_800185BC_arg0 *) arg0)->m48) = 0;
-                func_80023254(D_800892F0);
+                func_80023254(blinkCursor);
                 return 1;
             }
             /* Duplicate return node #93. Try simplifying control flow for better match */
             return 1;
         }
         if (D_80089308 == 0) {
-            setActiveItem(D_800827A4, D_80082E90);
+            setActiveItem(blinkListHead, D_80082E90);
             return 2;
         }
         /* Duplicate return node #93. Try simplifying control flow for better match */
@@ -137,7 +137,7 @@ char *__repair_addr;
     if ((((Rec_func_800185BC_arg0 *) arg0)->m48) != 0) {
         if (D_80089308 == 0) {
             (((Rec_func_800185BC_arg0 *) arg0)->m48) = 0;
-            func_8002D7E0(D_8008AAA0);
+            func_8002D7E0(blinkSprite);
         }
     }
 __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
@@ -275,7 +275,7 @@ block_70:
           (((__repair_view9C_s32 *)&D_800926E8)->field) = 1;
           D_80092764[0] = callArg;
         }
-        (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m26) = (u16) (s32) (((((Rec_func_800185BC_arg0 *) arg0)->m60) * 4.0 * D_800744D0) + D_800744D8);
+        (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m26) = (u16) (s32) (((((Rec_func_800185BC_arg0 *) arg0)->m60) * 4.0 * D_800744D0) + D_800744D8);
         (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 1;
         if ((((Rec_func_800185BC_arg0 *) arg0)->m56) >= 0x1C) {
             (((Rec_func_800185BC_arg0 *) arg0)->m4C) = 0;
@@ -284,7 +284,7 @@ block_70:
             if ((((Rec_func_800185BC_arg0 *) arg0)->m50) == 0) {
                 temp_fv1_4 = (((Rec_func_800185BC_arg0 *) arg0)->m58);
                 (((Rec_func_800185BC_arg0 *) arg0)->m60) = temp_fv1_4;
-                (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m26) = (u16) (s32) ((temp_fv1_4 * 4.0 * D_800744D0) + D_800744D8);
+                (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m26) = (u16) (s32) ((temp_fv1_4 * 4.0 * D_800744D0) + D_800744D8);
                 (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 1;
             }
             syncEntryTable(D_800926E8);
@@ -295,15 +295,15 @@ block_70:
     temp_s0 = pollBlinkDelay(temp_s2_2, arg0 + 0x1C, arg0 + 0x2C);
     if ((temp_s0 != pollBlinkDelay(temp_s1_3, arg0 + 0x20, arg0 + 0x30)) && (temp_s2_2 != temp_s1_3)) {
         if (temp_s0 != 0) {
-            if (((((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28) - 5) >= 2) {
-                var_v0 = (u16) (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28) - 5;
+            if (((((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m28) - 5) >= 2) {
+                var_v0 = (u16) (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m28) - 5;
                 goto block_85;
             }
         } else {
-            var_v0 = (u16) (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28) + 5;
-            if (((((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28) + 5) < 0x19D) {
+            var_v0 = (u16) (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m28) + 5;
+            if (((((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m28) + 5) < 0x19D) {
 block_85:
-                (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28) = var_v0;
+                (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m28) = var_v0;
             }
         }
         func_800479A0(D_8009261C, (f32) D_800827CC);
@@ -311,20 +311,20 @@ block_85:
     }
     if ((((Rec_func_800185BC_arg0 *) arg0)->m3C) != 0) {
         temp_a0 = (D_8008ABE0 * 0x3E8) / 34;
-        (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m24) = temp_a0;
+        (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m24) = temp_a0;
         { u8 *bp = playerNameTable; temp_v1_2 = bp + currentPlayer * 4; }
         if (M2C_FIELD(*temp_v1_2, s32 *, 0x24) == 0) {
-            (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m24) = (s16) -temp_a0;
+            (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m24) = (s16) -temp_a0;
         }
-        (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m2A) = (s16) M2C_FIELD(*temp_v1_2, u8 *, 0x20);
-        (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m2C) = (s16) M2C_FIELD(*temp_v1_2, u8 *, 0x1F);
-        setupObjectFromRecord(D_8008B470, D_800827A4 + 0x20, 0);
+        (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m2A) = (s16) M2C_FIELD(*temp_v1_2, u8 *, 0x20);
+        (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m2C) = (s16) M2C_FIELD(*temp_v1_2, u8 *, 0x1F);
+        setupObjectFromRecord(D_8008B470, blinkListHead + 0x20, 0);
         (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 0;
-        func_80016604(D_800827A4);
+        blinkListProcess(blinkListHead);
         { u8 *bp = playerNameTable; temp_v0 = bp + currentPlayer * 4; }
         M2C_FIELD(*temp_v0, s16 *, 0x58) = (s16) D_8008ABE0;
-        M2C_FIELD(*temp_v0, u16 *, 0x54) = (u16) (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m26);
-        M2C_FIELD(*temp_v0, u16 *, 0x56) = (u16) (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28);
+        M2C_FIELD(*temp_v0, u16 *, 0x54) = (u16) (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m26);
+        M2C_FIELD(*temp_v0, u16 *, 0x56) = (u16) (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m28);
     }
     return 1;
 }

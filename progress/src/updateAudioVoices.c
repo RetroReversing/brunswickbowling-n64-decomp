@@ -14,8 +14,8 @@ s32 updateVoiceVolumePan(s32 *, s32);
 s32 updateVoicePitch(s32 *, s32, f32);
 s32 stepVoiceEnvelope(s32 *);
 s32 advanceVoiceEnvelope(s32 *);
-f32 func_8005CFC4(s32 *);
-f32 func_8005D01C(s32 *);
+f32 updateVoiceSquareLevel(s32 *);
+f32 updateVoiceSineLevel(s32 *);
 s32 stepVoiceTimer(s32 *);
 s32 advanceVolumeSequence(s32 *);
 extern s32 voiceChannelCount;
@@ -144,11 +144,11 @@ inline static int inline_fn(int arg0)
               gain = *((f32 *) (((s8 *) voiceState) + inline_fn(0x7A)));
               if ((*((u8 *) (((s8 *) voiceState) + 0x2B))) != 0)
               {
-                gain += func_8005D01C(voice);
+                gain += updateVoiceSineLevel(voice);
               }
               if ((*((u8 *) (((s8 *) voiceState) + 0x24))) != 0)
               {
-                gain += func_8005CFC4(voice);
+                gain += updateVoiceSquareLevel(voice);
               }
               if ((*((s32 *) (((s8 *) voiceState) + inline_fn(0xA2)))) == 0)
               {

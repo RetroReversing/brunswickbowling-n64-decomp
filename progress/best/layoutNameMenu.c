@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 measureNameWidth();
+s32 measureTextWidth();
 extern s32 *D_800898FC;
 extern s32 D_80089918;
 extern s32 D_8008991C;
@@ -37,8 +37,8 @@ void layoutNameMenu(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             do {
                 D_8008991C += 0xC;
                 var_v1 = D_80089920;
-                do { if (var_v1 < (measureNameWidth(D_8008CEB0, *(s32 *)var_s0) + 0x10)) {
-                    var_v1 = measureNameWidth(D_8008CEB0, *(s32 *)var_s0) + 0x10;
+                do { if (var_v1 < (measureTextWidth(D_8008CEB0, *(s32 *)var_s0) + 0x10)) {
+                    var_v1 = measureTextWidth(D_8008CEB0, *(s32 *)var_s0) + 0x10;
                 } } while (0);
                 do { var_s0 += 4; } while (0);
                 D_80089920 = var_v1;

@@ -18,9 +18,9 @@ extern char D_8008BE90[];
 extern char assignControllerText[];
 extern char D_80073D70[];
 
-s32 func_80037310(void *);
+s32 queueRecordDraw(void *);
 s32 setSpriteMode(void *);
-s32 func_80039738(void *, s32, s32, s32, s32, void *);
+s32 drawTextLine(void *, s32, s32, s32, s32, void *);
 s32 sprintfToBuffer(void *, void *, s32);
 
 void func_80013CD8(Rec *arg0) {
@@ -46,17 +46,17 @@ void func_80013CD8(Rec *arg0) {
         base = D_8008BE90;
         *(u16 *)(base + 0x10) = arg0->field_18;
         *(s16 *)(base + 0x12) = arg0->field_1A + 2;
-        do { func_80037310(D_8008BE90); } while (0);
+        do { queueRecordDraw(D_8008BE90); } while (0);
         s1 += 0x10;
     }
     sprintfToBuffer(sp18, D_80073D70, arg0->field_14);
     a1 = (tempoEventObj == (s32)arg0) ? 2 : 7;
-    func_80039738(assignControllerText, a1, 0, (s16)s1, (s16)arg0->field_1A, sp18);
+    drawTextLine(assignControllerText, a1, 0, (s16)s1, (s16)arg0->field_1A, sp18);
     obj = arg0->field_34;
     vt = *(char **)obj;
     ((void (*)(void *, s32 **))(*(void **)(vt + 0x14)))(obj + *(s16 *)(vt + 0x10), &sp98);
     a1 = (tempoEventObj == (s32)arg0) ? 2 : 5;
-    func_80039738(assignControllerText, a1, 2, (s16)(arg0->field_18 + arg0->field_3A), (s16)arg0->field_1A, sp98);
+    drawTextLine(assignControllerText, a1, 2, (s16)(arg0->field_18 + arg0->field_3A), (s16)arg0->field_1A, sp98);
     if (arg0->field_28 != -1) {
         hudSuppressFlag = arg0->field_2C;
     }

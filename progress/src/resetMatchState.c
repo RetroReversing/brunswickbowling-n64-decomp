@@ -9,7 +9,7 @@ extern s32 D_8008B074;
 extern char matchModeState[];
 
 typedef struct { unsigned char head[0x18]; int field; } __repair_view18_s32;
-void resetMatchState(void) {
+/* Clears the per-match counters and flags: current player, scoring and tally disable flags, and the match mode state. */ void resetMatchState(void) {
     { currentPlayer = 0; }
     D_80082760 = 0;
     (((__repair_view18_s32 *)&matchModeState)->field) = 0;

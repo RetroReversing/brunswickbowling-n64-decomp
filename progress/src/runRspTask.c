@@ -30,8 +30,8 @@ s32 *func_8006B8F0(s32);
 s32 osRecvMesg(s32 *, void *, s32);
 s32 osSendMesg(s32 *, void *, s32);
 extern u8 D_80001140[];
-extern s32 D_800A5B40;
-extern u8 *D_800A5B44;
+extern s32 audioScheduler;
+extern u8 *audioManager;
 extern u8 D_80001064[];
 
 /* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */
@@ -41,7 +41,7 @@ void runRspTask(RspTaskArgs *args) {
     void *msg[8];
 
     task.next = 0;
-    task.msgQ = (s32 *)(D_800A5B44 + 0x30);
+    task.msgQ = (s32 *)(audioManager + 0x30);
     task.msg = msg;
     task.flags = 2;
     task.t.data_ptr = args->data;
@@ -60,6 +60,6 @@ void runRspTask(RspTaskArgs *args) {
     task.t.output_buff_size = 0;
     task.t.yield_data_ptr = 0;
     task.t.yield_data_size = 0;
-    osSendMesg(func_8006B8F0(D_800A5B40), &task, 1);
-    osRecvMesg((s32 *)(D_800A5B44 + 0x30), 0, 1);
+    osSendMesg(func_8006B8F0(audioScheduler), &task, 1);
+    osRecvMesg((s32 *)(audioManager + 0x30), 0, 1);
 }

@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK beginTextBuffer(M2C_UNK);                     /* extern */
-s32 func_80058AF0(M2C_UNK *, s32, s32 *);           /* extern */
+s32 vformatToBuffer(M2C_UNK *, s32, s32 *);           /* extern */
 extern s32 textCharsLeft;
 extern s32 textBufMode;
 extern M2C_UNK *textBufWritePtr;
 extern M2C_UNK *textBufSource;
 
-s32 startFormattedTextBlock(s32 arg0, ...) {
+/* Formats a printf-style string into a local 128-byte buffer and starts a text block from it. */ s32 startFormattedTextBlock(s32 fmt, ...) {
     char *__repair_ap;
-    char sp10[0x80];
-    s32 temp_s0;
+    char textBuf[0x80];
+    s32 written;
 
     textCharsLeft = 0x80;
     textBufMode = 2;
-    textBufSource = sp10;
-    textBufWritePtr = sp10;
-    __repair_ap = (char *) __builtin_next_arg(arg0);
-    temp_s0 = func_80058AF0(sp10, arg0, __repair_ap);
+    textBufSource = textBuf;
+    textBufWritePtr = textBuf;
+    __repair_ap = (char *) __builtin_next_arg(fmt);
+    written = vformatToBuffer(textBuf, fmt, __repair_ap);
     beginTextBuffer(0);
-    return temp_s0;
+    return written;
 }

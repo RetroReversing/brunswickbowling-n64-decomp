@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015F18(s32, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+M2C_UNK initTextBox(s32, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 extern M2C_UNK D_80073CC4;
 extern M2C_UNK D_80073CF0;
 extern M2C_UNK D_80073D08;
@@ -43,7 +43,7 @@ void * initBowler(void *bowler) {
     void *attr9;
 
     M2C_FIELD(bowler, M2C_UNK **, 4) = &D_80073CF0;
-    func_80015F18(bowler + 0xC, 0x96, 0x18, &D_80073CC4, 0);
+    initTextBox(bowler + 0xC, 0x96, 0x18, &D_80073CC4, 0);
     attr0 = bowler + 0x118;
     M2C_FIELD(bowler, M2C_UNK **, 0x118) = &D_80073F18;
     M2C_FIELD(attr0, s32 *, 8) = 2;

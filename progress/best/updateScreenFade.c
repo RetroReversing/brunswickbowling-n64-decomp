@@ -1,4 +1,4 @@
-void func_8004D53C(void *);
+void releaseFadeTask(void *);
 s32 func_8004F380(void *, s32);
 extern f64 D_80079C28;
 extern f64 D_80079C30;
@@ -44,7 +44,7 @@ void updateScreenFade(void) {
     }
     func_8004F380(&dst, fadeColor | ((s32) ft << 0x18));
     if (fadeElapsed == fadeDuration) {
-        func_8004D53C(fadeTask);
+        releaseFadeTask(fadeTask);
         fadeTask = NULL;
     }
 }

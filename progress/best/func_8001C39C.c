@@ -33,7 +33,7 @@ extern char D_80074B00[];
 void *getPakEntry();
 s32 func_80020704();
 s32 func_80023B50();
-s32 func_80029B08();
+s32 layoutSelectMenu();
 s32 func_800416D0();
 s32 func_80041700();
 s32 func_80041730();
@@ -110,6 +110,6 @@ void func_8001C39C(s32 arg0) {
             }
         }
     }
-    func_80029B08(D_80083A70, selectMenuEntries, a2);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, a2);
     func_80023B50(arg0);
 }

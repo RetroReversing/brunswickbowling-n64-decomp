@@ -20,10 +20,10 @@ M2C_UNK setupDisplay(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 M2C_UNK func_8004E00C(M2C_UNK);                     /* extern */
 M2C_UNK initScoreDisplay(M2C_UNK);                     /* extern */
 M2C_UNK loadRomRecordTable(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80051128();                            /* extern */
+M2C_UNK initDrawQueue();                            /* extern */
 M2C_UNK func_80051204(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 fallbackDataBuf;
-extern M2C_UNK func_8003A0D8;
+extern M2C_UNK drawMenuTextRecords;
 
 /* Sets up the scene's displays and score, then loads its record table into a heap block, or the fallback buffer if the heap is full. */ void setupScene(u16 sceneId, u16 sceneMode, M2C_UNK sceneParam, M2C_UNK sceneFlags) {
     M2C_UNK dataSize;
@@ -36,11 +36,11 @@ extern M2C_UNK func_8003A0D8;
     func_8004E00C(1);
     initScoreDisplay(8);
     allocScoreBuffers();
-    func_80051128();
-    func_80051204(&func_8003A0D8, 0, 1);
-    func_80051204(&func_8003A0D8, 1, 1);
-    func_80051204(&func_8003A0D8, 2, 1);
-    func_80051204(&func_8003A0D8, 3, 1);
+    initDrawQueue();
+    func_80051204(&drawMenuTextRecords, 0, 1);
+    func_80051204(&drawMenuTextRecords, 1, 1);
+    func_80051204(&drawMenuTextRecords, 2, 1);
+    func_80051204(&drawMenuTextRecords, 3, 1);
     dataBlock = allocDataBlock(0x3D090);
     dataBuf = dataBlock;
     if (dataBlock == 0) {

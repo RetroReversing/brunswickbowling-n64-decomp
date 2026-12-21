@@ -18,8 +18,8 @@ extern int D_8008D94C;
 extern int D_8008D91C;
 s32 dispatchChildMessage();
 s32 func_80023B50();
-s32 func_80023DC0(void *);
-s32 func_80029B08();
+s32 getCurrentEventIndex(void *);
+s32 layoutSelectMenu();
 s32 *func_80041730();
 s32 sprintfToBuffer();
 extern char D_80078838[];
@@ -41,7 +41,7 @@ extern char D_8008CEB0[];
 extern char assignControllerText[];
 extern char selectMenuEntries[];
 extern char selectMenuText[];
-extern char D_8008E9E4[];
+extern char bitEntryTable[];
 extern char pfsOpState[];
 
 typedef struct {
@@ -84,7 +84,7 @@ char *__repair_addr;
     u32 old;
     s32 kind;
     s32 kind1;
-    do { do { temp_a3 = func_80023DC0(arg0); } while (0); } while (0);
+    do { do { temp_a3 = getCurrentEventIndex(arg0); } while (0); } while (0);
     /*__repair_loop_weight*/do { var_a1 = 0; } while (0);
     kind = 5;
     kind1 = 1;
@@ -128,7 +128,7 @@ block_6:
             sprintfToBuffer(selectMenuText + 0x40, D_80078848);
             sprintfToBuffer(selectMenuText + 0x60, D_8007884C);
             sprintfToBuffer(selectMenuText + 0x80, D_8007885C);
-            sprintfToBuffer(selectMenuText + 0xA0, D_80078870, *(s32 *)(((((Rec_func_8003C628_arg0 *) arg0)->m50) * 4) + D_8008E9E4));
+            sprintfToBuffer(selectMenuText + 0xA0, D_80078870, *(s32 *)(((((Rec_func_8003C628_arg0 *) arg0)->m50) * 4) + bitEntryTable));
             var_a2 = 6;
             (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m28) = assignControllerText;
             (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m38) = assignControllerText;
@@ -144,7 +144,7 @@ block_6:
         sprintfToBuffer(selectMenuText + 0x40, D_80078878, func_80041730(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
         var_a2 = 3;
     }
-    func_80029B08(D_80083A70, selectMenuEntries, var_a2);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, var_a2);
     var_a0_2 = 0;
     var_v1_2 = 0;
     if ((((Rec_func_8003C628_arg0 *) arg0)->m18) != 0) {

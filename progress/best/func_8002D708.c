@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
+M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
 M2C_UNK listInsertAfter(s32, void **);                /* extern */
 M2C_UNK finishPendingVoice(M2C_UNK *, M2C_UNK);     /* extern */
 M2C_UNK placeCountTile(M2C_UNK *, s16);              /* extern */
-extern M2C_UNK D_800827A4;
-extern M2C_UNK D_80089830;
+extern M2C_UNK blinkListHead;
+extern M2C_UNK pendingVoice;
 extern M2C_UNK D_8008ABE0;
 extern M2C_UNK gameState;
 extern s16 D_8008F098;
@@ -42,9 +42,9 @@ s32 __repair_result_temp_a0;
     sp28 = __repair_result_temp_a0;
     listInsertAfter(__repair_result_temp_a0, &sp38);
     sp20 = sp28;
-    finishPendingVoice(&D_80089830, 1);
+    finishPendingVoice(&pendingVoice, 1);
     temp_a0 = (s16)(M2C_FIELD(arg0, const s16 *, 0x18));
     D_8008F098 = temp_a0;
     placeCountTile(&D_8008ABE0, temp_a0);
-    func_80016604(&D_800827A4);
+    blinkListProcess(&blinkListHead);
 }

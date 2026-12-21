@@ -16,7 +16,7 @@ s32 setTempoEventLayout();
 void *getPakEntry();
 extern s32 D_8007DA40;
 extern char playerRecs[];
-extern char D_80081B20[];
+extern char tempoEventTable[];
 extern char D_800837A0[];
 extern char saveStream[];
 extern char D_8008B038[];
@@ -74,7 +74,7 @@ break;
             {
                 var_a1_2 = D_8008B038;
             }
-            do { setTempoEventLayout(((var_s1 - (*(s16 *)((s8 *)arg0 + 0x4C))) * 0x4C) + D_80081B20, var_a1_2, -1, -1, 1); } while (0);
+            do { setTempoEventLayout(((var_s1 - (*(s16 *)((s8 *)arg0 + 0x4C))) * 0x4C) + tempoEventTable, var_a1_2, -1, -1, 1); } while (0);
             var_s1 += 1;
             continue;
         }

@@ -34,7 +34,7 @@ typedef struct DmaBuf {
 } DmaBuf;
 s32 osCartRomInit(void);
 s32 audHeapAlloc(s32);
-void func_8005FB60(DmaBuf *, s32, s32);
+void clearMemory(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
 s32 func_8005F374(void);
 extern s32 dmaActiveHead;
@@ -54,7 +54,7 @@ extern s32 dmaPiHandle;
     D_800A5AFC = audHeapAlloc(blockCount * 48);
     dmaMsgBuf = audHeapAlloc(blockCount * 8);
     dmaBlocks = (DmaBuf *)audHeapAlloc(blockCount * sizeof(DmaBuf));
-    func_8005FB60(dmaBlocks, 0, blockCount * sizeof(DmaBuf));
+    clearMemory(dmaBlocks, 0, blockCount * sizeof(DmaBuf));
     for (i = 0; i < blockCount - 1; i++) {
         dmaBlocks[i].f4 = &dmaBlocks[i] + 1;
         dmaBlocks[i + 1].f0 = &dmaBlocks[i];

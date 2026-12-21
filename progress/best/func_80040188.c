@@ -19,7 +19,7 @@ extern M2C_UNK D_800791A4;
 extern M2C_UNK D_800791B4;
 extern M2C_UNK D_800791C8;
 extern s32 blinkTimer;
-extern M2C_UNK D_8008E9E4;
+extern M2C_UNK bitEntryTable;
 
 typedef struct { unsigned char pad[108]; int value; } __repair_field_6C;
 s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
@@ -44,7 +44,7 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
         var_v1 = temp;
         break;
     case 1:
-        do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_8007918C, (&D_8008E9E4)[arg1]); } while (0);
+        do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_8007918C, (&bitEntryTable)[arg1]); } while (0);
         temp2 = M2C_FIELD(arg0, s32 *, 0x8C);
         var_s1 = 0;
         var_v1 = 1;
@@ -53,7 +53,7 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
         }
         break;
     case 10:
-        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791A4, (&D_8008E9E4)[arg1]);
+        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791A4, (&bitEntryTable)[arg1]);
     default:
         var_s1 = -2;
         var_v1 = 1;
@@ -70,7 +70,7 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
         var_v1 = 0;
         break;
     case 5:
-        do { do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&D_8008E9E4)[arg1]); } while (0); } while (0);
+        do { do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&bitEntryTable)[arg1]); } while (0); } while (0);
         var_s1 = 3;
         var_v1 = 1;
         if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
@@ -79,11 +79,11 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
         break;
     case 9:
         var_s1 = 4;
-        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&D_8008E9E4)[arg1]);
+        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&bitEntryTable)[arg1]);
         var_v1 = 1;
         break;
     case 7:
-        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791C8, (&D_8008E9E4)[arg1]);
+        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791C8, (&bitEntryTable)[arg1]);
         do { var_s1 = 1;
         var_v1 = 1;
         if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {

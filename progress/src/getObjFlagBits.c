@@ -1,0 +1,25 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+/* Returns the flag bit at bitIndex in the object's flags word at +0xC; indexes 0x18 and 0x1C return a two-bit field. */ u32 getObjFlagBits(void *obj, s32 bitIndex) {
+    s32 bit;
+
+    bit = bitIndex & 0xFFFF;
+    switch (bit) {
+        case 0x18:
+        case 0x1c:
+            return (u32) (M2C_FIELD(obj, s32 *, 0xC) & (3 << bit)) >> bit;
+    }
+    return (u32) (M2C_FIELD(obj, s32 *, 0xC) & (1 << bit)) >> bit;
+}

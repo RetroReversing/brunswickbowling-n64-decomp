@@ -27,7 +27,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK __scAppendList(void *, s32);                /* extern */
+M2C_UNK scAppendList(void *, s32);                /* extern */
 M2C_UNK __scExec(void *, s32, s32);                 /* extern */
 s32 __scSchedule(void *, s32 *, s32 *, s32);        /* extern */
 M2C_UNK __scYield(void *);                          /* extern */
@@ -47,7 +47,7 @@ typedef struct { unsigned char pad[636]; int value; } __repair_field_27C;
     taskB = 0;
     ((__repair_field_27C *)sched)->value = (s32) (((__repair_field_27C *)sched)->value + 1);
     while (osRecvMesg((msgQueue = sched + 0x78), &msg, 0) != -1) {
-        __scAppendList(sched, msg);
+        scAppendList(sched, msg);
         msgQueue = sched + 0x78;
     }
     if (M2C_FIELD(sched, s32 *, 0x280) != 0) {

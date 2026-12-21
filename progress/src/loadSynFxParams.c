@@ -43,7 +43,7 @@ typedef struct {
     u8 pad2[0x44 - 0x38];
     s32 outputRate;
 } ALSynth;
-extern ALSynth *D_800A5AC0;
+extern ALSynth *audioSynth;
 typedef struct { ALDelay *delay; s16 *base; ALResampler *rs; s32 *rsState; ALLowPass *lp; s32 *lpState; } FxBuffers;
 extern FxBuffers D_800A5AD0;
 void initLowPassFilter(void *);
@@ -54,7 +54,7 @@ void loadSynFxParams(s32 *params) {
     ALFx *fx;
     ALDelay *delay;
 
-    fx = &D_800A5AC0->auxBus->fx[0];
+    fx = &audioSynth->auxBus->fx[0];
     j = 0;
     fx->section_count = params[j++];
     fx->length = params[j++];
@@ -74,7 +74,7 @@ void loadSynFxParams(s32 *params) {
         delay->gain = params[j++];
 
         if (params[j]) {
-            delay->rsinc = ((((f32)params[j++]) / 1000) * 2.0) / D_800A5AC0->outputRate;
+            delay->rsinc = ((((f32)params[j++]) / 1000) * 2.0) / audioSynth->outputRate;
             delay->rsgain = (((f32)params[j++]) / 173123.404906676) * (delay->output - delay->input);
             delay->rsval = 1.0;
             delay->rsdelta = 0.0;

@@ -10,7 +10,7 @@ void __rmonSendData(char *buf, int byteCount) {
     if (!((unsigned int)buf & 3)) {
         while (wordCount--) {
             if ((unsigned int)wordPtr >= 0x04000000U && (unsigned int)wordPtr < 0x05000000U) {
-                func_8006AFD0(wordPtr++, &rspWord);
+                rmonReadWordUncached(wordPtr++, &rspWord);
                 __rmonIOputw(rspWord);
             } else {
                 __rmonIOputw(*wordPtr++);

@@ -20,7 +20,7 @@ s32 startVoiceRequest(s32 *, s32);          /* extern */
 extern void *tempoEventObj;
 extern s32 D_80082F78;
 extern s32 D_8008C894;
-extern s32 D_8008C8C4;
+extern s32 sharedVoiceRequest;
 
 s32 func_80023FBC(void *arg0, s32 arg1, s32 arg2) {
     void *sp10_1;
@@ -38,7 +38,7 @@ s32 func_80023FBC(void *arg0, s32 arg1, s32 arg2) {
 
     switch (arg2) {
     case 0x20B:
-        startVoiceRequest(&D_8008C8C4, 1);
+        startVoiceRequest(&sharedVoiceRequest, 1);
         func_8001C08C(&D_80082F78, 0);
 
         queueSequenceNode(&D_80082F78, 0);

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039738();
-s32 measureNameWidth();
+s32 drawTextLine();
+s32 measureTextWidth();
 s32 drawHudRec();
 extern char assignControllerText[];
 extern char hudRec[];
@@ -46,7 +46,7 @@ void drawInfoPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (var_fp < 4) {
             temp_a1 = *(s32 *)var_s0;
             if (temp_a1 != 0) {
-                temp_v1 = measureNameWidth(assignControllerText, temp_a1) + 0x14;
+                temp_v1 = measureTextWidth(assignControllerText, temp_a1) + 0x14;
                 if (var_s7 < temp_v1) {
                     var_s7 = temp_v1;
                 }
@@ -74,7 +74,7 @@ void drawInfoPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 var_a1 = 5;
             }
             temp_v0 = var_s2;
-            func_80039738(assignControllerText, var_a1, 1, 0x140, temp_v0, (*(s32 *)var_s1));
+            drawTextLine(assignControllerText, var_a1, 1, 0x140, temp_v0, (*(s32 *)var_s1));
             var_s2 += 0xC; var_s1 += 4; var_s0_2 += 1;
             var_v0 = var_s0_2 < var_fp;
         } else {

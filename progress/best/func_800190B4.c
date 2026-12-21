@@ -33,7 +33,7 @@ extern s32 D_80082EC0;
 extern u8 D_80082950[];
 extern char D_80083950[];
 extern char D_800891B0[];
-extern char D_8008AAA0[];
+extern char blinkSprite[];
 extern char D_8008CB50[];
 extern char D_800926E8[];
 
@@ -95,7 +95,7 @@ loop_2:
         M2C_FIELD(arg0, s16 *, 0x22) = 0;
         initBoundsGrid((D_80082950 + 0x1000), 4, 4, 0x10);
     } else {
-        func_8002D7E0(D_8008AAA0);
+        func_8002D7E0(blinkSprite);
     }
     func_80047D74(D_800926E8, &sp50, &sp51);
     var_s0 = 0;

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK memsetBytes(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern f32 D_80077ED4;
-extern M2C_UNK D_80077ED8;
+extern M2C_UNK textObjectType;
 
 /* Resets an object and places it at (x, y): sets its default-state pointer, clears its state block, and sets its scale to 1.0. */ void * initObjectAtPos(void *obj, s16 x, s16 y) {
     M2C_UNK *__base_D_80077ED8;
 
-    __base_D_80077ED8 = &D_80077ED8;
+    __base_D_80077ED8 = &textObjectType;
     __repair_rows: {
     M2C_FIELD(obj, M2C_UNK **, 0) = __base_D_80077ED8;
     M2C_FIELD(obj, s16 *, 6) = 0;

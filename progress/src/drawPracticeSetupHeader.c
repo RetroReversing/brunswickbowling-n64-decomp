@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #endif
 
 void drawHudHeaderBars(s32, s32);
-void func_80037310(s32);
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *);
+void queueRecordDraw(s32);
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *);
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32);
 extern M2C_UNK practiceSetupTitle;
 extern s32 statsEnabled;
@@ -48,7 +48,7 @@ void drawPracticeSetupHeader(void) {
     drawHudHeaderBars(0, 0x38);
     drawHudRec(&hudRec, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
     hudSuppressFlag = 0;
-    func_80039738(&blankEntry, 0, 1, 0x140, (s32) (s16) (0x24 - ((s32) blankEntry.m8 >> 1)), &practiceSetupTitle);
+    drawTextLine(&blankEntry, 0, 1, 0x140, (s32) (s16) (0x24 - ((s32) blankEntry.m8 >> 1)), &practiceSetupTitle);
     hudSuppressFlag = savedFlag;
     if (statsEnabled != 0) {
         statsRec = &D_8008C250;
@@ -57,5 +57,5 @@ void drawPracticeSetupHeader(void) {
     }
     (((Rec_func_80029600_var_a0 *) statsRec)->m10) = 0x2D;
     (((Rec_func_80029600_var_a0 *) statsRec)->m12) = 0xB;
-    func_80037310((s32) statsRec);
+    queueRecordDraw((s32) statsRec);
 }

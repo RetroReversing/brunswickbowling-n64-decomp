@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK streamBytes(); /* extern */
-M2C_UNK func_800115D4(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK streamBits(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK serializeField(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK func_8002E8F0(s32);                         /* extern */
 extern M2C_UNK saveStream;
@@ -36,13 +36,13 @@ extern M2C_UNK saveStream;
     serializeField(&saveStream, bowler + 0x18C, 2);
     serializeField(&saveStream, bowler + 0x19C, 2);
     serializeField(&saveStream, bowler + 0x1AC, 1);
-    func_800115D4(&saveStream, bowler + 0x1B9, 4);
-    func_800115D4(&saveStream, bowler + 0x1BA, 6);
-    func_800115D4(&saveStream, bowler + 0x1BB, 3);
-    func_800115D4(&saveStream, bowler + 0x1BC, 2);
-    func_800115D4(&saveStream, bowler + 0x1BD, 8);
-    func_800115D4(&saveStream, team + 0x20, 3);
-    do { do { func_800115D4(&saveStream, team + 0x1F, 3); } while (0); } while (0);
+    streamBits(&saveStream, bowler + 0x1B9, 4);
+    streamBits(&saveStream, bowler + 0x1BA, 6);
+    streamBits(&saveStream, bowler + 0x1BB, 3);
+    streamBits(&saveStream, bowler + 0x1BC, 2);
+    streamBits(&saveStream, bowler + 0x1BD, 8);
+    streamBits(&saveStream, team + 0x20, 3);
+    do { do { streamBits(&saveStream, team + 0x1F, 3); } while (0); } while (0);
     child = M2C_FIELD((team + ((index << 2))), s32 *, 0x48);
     if (child != 0) {
         func_8002E8F0(child);

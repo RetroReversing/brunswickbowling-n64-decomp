@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 extern int D_8008B080;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8002EB74();
-s32 func_80039738();
+s32 loadTableEntryFields();
+s32 drawTextLine();
 s32 drawDialogScreen();
 s32 drawHudRec();
 void func_8005978C(char *, const char *, ...);
@@ -88,14 +88,14 @@ var_v0 = __repair_inline(6, var_s4);
         var_s0_a1 = temp_s0 + var_s5;
         drawHudRec(hudRec, var_s0_a1, temp_s3, 0, 0xBE, 0xB, 0x58, 0, 0x80, 1, 0);
         drawHudRec(hudRec, var_s0_a1, temp_s3 + 0xC, 0, 0xBE, 0xB, 0x68, 0, 0, 1, 0);
-        func_8002EB74(D_8008B060, var_s4, &sp30.data.outputs[0], &sp30.data.outputs[1], &sp30.data.outputs[2], &sp30.data.outputs[3], &sp30.data.outputs[4], &sp30.data.outputs[5]);
+        loadTableEntryFields(D_8008B060, var_s4, &sp30.data.outputs[0], &sp30.data.outputs[1], &sp30.data.outputs[2], &sp30.data.outputs[3], &sp30.data.outputs[4], &sp30.data.outputs[5]);
         term = var_s5 + 4;
         temp_s1_2 = temp_s1 + term;
         { { var_s4 += 1; } }
         __index_D_8007F618 = ((s16)sp30.data.outputs[2]) * 0x5C;
         __base_D_8007F618 = playerNames;
-        func_80039738(assignControllerText, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 1), __base_D_8007F618 + __index_D_8007F618);
-        func_80039738(assignControllerText, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 0xD), (((s16)sp30.data.outputs[3]) * 0x5C) + playerNames);
+        drawTextLine(assignControllerText, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 1), __base_D_8007F618 + __index_D_8007F618);
+        drawTextLine(assignControllerText, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 0xD), (((s16)sp30.data.outputs[3]) * 0x5C) + playerNames);
         continue;
     }
 break;
@@ -109,7 +109,7 @@ loop_8:
         temp_v1 = *(s16 *)var_s1;
         { { var_s1 += 2; } }
         { { var_s0 += 1; } }
-        func_80039738(D_8008CEB0, 0, 1, (s16) (*((temp_v1 * 2) + __base_D_80076518) + var_s5 + 0x5F), 0x46, sp30.text);
+        drawTextLine(D_8008CEB0, 0, 1, (s16) (*((temp_v1 * 2) + __base_D_80076518) + var_s5 + 0x5F), 0x46, sp30.text);
         __repair_var_v0_2_1 = __repair_inline(3, var_s0);
         goto loop_8;
     }

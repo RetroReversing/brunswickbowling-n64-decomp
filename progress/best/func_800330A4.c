@@ -5,10 +5,10 @@
 
 s32 func_8000EC00();
 s32 func_800149E4();
-s32 func_80016604();
+s32 blinkListProcess();
 s32 listInsertAfter();
 s32 finishPendingVoice();
-s32 func_8002AAC0();
+s32 setRandomSeed();
 s32 placeCountTile();
 s32 func_80032744();
 s32 func_80032870();
@@ -17,8 +17,8 @@ s32 func_8003AEBC();
 s32 func_800452EC();
 extern s32 currentPlayer;
 extern char playerNameTable[];
-extern char D_800827A4[];
-extern char D_80089830[];
+extern char blinkListHead[];
+extern char pendingVoice[];
 extern char D_8008ABE0[];
 extern char D_8008B470[];
 extern char D_8008BA48[];
@@ -35,7 +35,7 @@ extern char hudRec[];
 extern s16 D_8008F098;
 extern s32 D_80092524;
 extern s32 D_800925F0;
-extern s32 D_800926BC;
+extern s32 blinkActive;
 extern s32 D_80092788;
 
 typedef struct {
@@ -72,9 +72,9 @@ void func_800330A4(void *arg0) {
     copyTileRun(WORD(D_8008BA88), 0, 1, 0, BYTE(D_8008BA88, 5), 4);
     func_8003AEBC(BYTE(FLD(playerNameTable, currentPlayer * 4), 0x1F));
     b = D_8008B470;
-    func_8002AAC0(HALF(b, 0x35C));
+    setRandomSeed(HALF(b, 0x35C));
     func_8000EC00(HALF(b, 0x35E), 1);
-    c = D_800827A4;
+    c = blinkListHead;
     func_8000EC00(HALF(c, 0x5AE), 1);
     func_80032870(arg0);
     func_80032744(arg0, 0, 0);
@@ -86,7 +86,7 @@ void func_800330A4(void *arg0) {
         D_80092788 = 0;
     }
     if (FLD(arg0, 0x328) == 0) {
-        D_800926BC = 0;
+        blinkActive = 0;
     }
     if (FLD(arg0, 0x32C) != 0) {
         func_800452EC(hudRec);
@@ -97,6 +97,6 @@ void func_800330A4(void *arg0) {
         D_8008F098 = v;
         placeCountTile(D_8008ABE0, v);
     }
-    finishPendingVoice(D_80089830, 1);
-    func_80016604(D_800827A4);
+    finishPendingVoice(pendingVoice, 1);
+    blinkListProcess(blinkListHead);
 }

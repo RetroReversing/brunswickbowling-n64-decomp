@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 *heapAllocAligned(s32, M2C_UNK, M2C_UNK);          /* extern */
 M2C_UNK func_8004CBD8(s32 *);                       /* extern */
 M2C_UNK func_8004F088(void *);                      /* extern */
-void *func_80071668(s32);                           /* extern */
+void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(s32, void *);                 /* extern */
 extern s32 scoreHeap;
 extern s32 scoreTable;
@@ -36,7 +36,7 @@ extern s32 scoreTable;
     }
     if (buffer != NULL) {
         poolHandle = &scoreTable;
-        window = func_80071668((*poolHandle));
+        window = poolPop((*poolHandle));
         if (window != NULL) {
             do { func_800716D8((*poolHandle), window); } while (0);
             M2C_FIELD(window, s32 **, 0x20) = buffer;

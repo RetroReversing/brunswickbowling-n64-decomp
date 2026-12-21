@@ -1,6 +1,6 @@
 void normalizeVec3d(s32, void *);
 s32 randRange(s32);
-void func_800439CC();
+void rollRandomDelayTable();
 s32 func_8000F784(void);
 s32 orthonormalizeFrames(void);
 extern f64 D_800731D0;
@@ -53,7 +53,7 @@ void func_8000EC00(s32 arg0, s32 arg1) {
     idleTimedOut = 0;
     if (arg1 != 0)
     {
-        func_800439CC(hudRec);
+        rollRandomDelayTable(hudRec);
     }
     var_s3 = &D_8007C404;
     /*__repair_loop_weight*/do { var_s7 = 0; } while (0);

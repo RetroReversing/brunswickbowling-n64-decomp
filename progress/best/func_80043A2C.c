@@ -16,7 +16,7 @@ s32 func_8004217C();
 s32 mirrorSpritePose();
 s32 func_80043620();
 s32 func_800437E0();
-s32 func_80047370();
+s32 stepSpriteMotion();
 s32 func_80048478();
 s32 func_80048484();
 extern f64 D_800798A0;
@@ -44,7 +44,7 @@ extern s32 D_8008ED6C;
 extern s32 D_8008ED70;
 extern s32 D_8008ED74;
 extern s32 D_8008ED78;
-extern s32 D_8008F2C4;
+extern s32 randomDelayTable;
 extern char D_800904A4[];
 extern char D_80090C9C[];
 extern char D_80091494[];
@@ -156,7 +156,7 @@ void func_80043A2C(void *arg0) {
                     var_s0 = 0;
                     if (var_s0 < D_80095B04) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80093078 + var_s0 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80093078 + var_s0 * 204)));
                             var_s0 += 1;
                         } while (var_s0 < D_80095B04);
                     }
@@ -165,7 +165,7 @@ void func_80043A2C(void *arg0) {
                     var_s0_2 = 0;
                     if (var_s0_2 < D_80095B0C) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80095784 + var_s0_2 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80095784 + var_s0_2 * 204)));
                             var_s0_2 += 1;
                         } while (var_s0_2 < D_80095B0C);
                     }
@@ -174,12 +174,12 @@ void func_80043A2C(void *arg0) {
                 var_s0_3 = 9;
                 var_s2 = (s32 *)__base_D_80091C8C;
                 var_s2 = (s32 *)((u8 *)var_s2 + 0x72C);
-                var_s1_3 = D_8008F2C4 + 0x24;
+                var_s1_3 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
                         func_8004217C(arg0, *(s32 *)var_s1_3);
                     }
-                    func_80047370(var_s2);
+                    stepSpriteMotion(var_s2);
                     var_s2 -= 51;
                     var_s0_3 -= 1;
                     var_s1_3 -= 4;
@@ -190,17 +190,17 @@ void func_80043A2C(void *arg0) {
                 var_s0_4 = 0;
                 if (var_s0_4 < (D_80095B04 - 1)) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_800942CC + var_s0_4 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_800942CC + var_s0_4 * 204)));
                         var_s0_4 += 1;
                     } while (var_s0_4 < (D_80095B04 - 1));
                 }
-                func_80047370(D_80095454);
-                func_80047370(D_80092550);
+                stepSpriteMotion(D_80095454);
+                stepSpriteMotion(D_80092550);
                 func_80048478(0x30);
                 var_s0_5 = 0;
                 if (var_s0_5 < D_80095B04) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_80093540 + var_s0_5 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_80093540 + var_s0_5 * 204)));
                         var_s0_5 += 1;
                     } while (var_s0_5 < D_80095B04);
                 }
@@ -209,7 +209,7 @@ void func_80043A2C(void *arg0) {
                     var_s0_6 = 0;
                     if (D_80095B04 >= 0) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80093870 + var_s0_6 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80093870 + var_s0_6 * 204)));
                             var_s0_6 += 1;
                         } while (D_80095B04 >= var_s0_6);
                     }
@@ -219,27 +219,27 @@ void func_80043A2C(void *arg0) {
                     var_s0_7 = 0;
                     if (var_s0_7 < D_80095B0C) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_8009591C + var_s0_7 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_8009591C + var_s0_7 * 204)));
                             var_s0_7 += 1;
                         } while (var_s0_7 < D_80095B0C);
                     }
                 }
                 if (var_s3 != 0) {
                     if (D_8008ED3C != 0) {
-                        func_80047370(D_80095124);
+                        stepSpriteMotion(D_80095124);
                     }
                 }
                 if (D_8008ED54 != 0) {
-                    func_80047370(D_80094C5C);
+                    stepSpriteMotion(D_80094C5C);
                 }
                 if (D_8008ED38 != 0) {
-                    func_80047370(D_800951F0);
+                    stepSpriteMotion(D_800951F0);
                 }
                 if (D_8008ED50 != 0) {
                     var_s0_8 = 0;
                     if (D_80095B04 >= 0) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80093C6C + var_s0_8 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80093C6C + var_s0_8 * 204)));
                             var_s0_8 += 1;
                         } while (D_80095B04 >= var_s0_8);
                     }
@@ -251,7 +251,7 @@ void func_80043A2C(void *arg0) {
                 } while (0);
                 if (D_8008ED58 != 0) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_80094860 + var_s0_9 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_80094860 + var_s0_9 * 204)));
                         var_s0_9 += 1;
                     } while (var_s0_9 < 3);
                 }
@@ -259,7 +259,7 @@ void func_80043A2C(void *arg0) {
                     var_s0_10 = 0;
                     if (var_s0_10 < (D_80095B04 - 1)) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80094068 + var_s0_10 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80094068 + var_s0_10 * 204)));
                             var_s0_10 += 1;
                         } while (var_s0_10 < (D_80095B04 - 1));
                     }
@@ -267,32 +267,32 @@ void func_80043A2C(void *arg0) {
                 func_80048478(0x20);
                 func_80048484(0xFF);
                 if (D_8008ED44 != 0) {
-                    func_80047370(D_800946C8);
+                    stepSpriteMotion(D_800946C8);
                 }
                 if (D_8008ED70 != 0) {
-                    func_80047370(D_80094530);
-                    func_80047370(D_80094530 + 0xCC);
+                    stepSpriteMotion(D_80094530);
+                    stepSpriteMotion(D_80094530 + 0xCC);
                 }
                 func_80048478(0x30);
                 func_80048484(0);
                 var_s0_11 = 0;
                 if (var_s0_11 < D_80095B04) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_80094D28 + var_s0_11 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_80094D28 + var_s0_11 * 204)));
                         var_s0_11 += 1;
                     } while (var_s0_11 < D_80095B04);
                 }
                 func_80048484(0xFF);
                 func_80048478(0x10);
                 if (D_8008ED4C != 0) {
-                    func_80047370(D_80095058);
+                    stepSpriteMotion(D_80095058);
                 }
                 func_80048484(0);
                 if (D_8008ED78 != 0) {
                     var_s0_12 = 0;
                     if (var_s0_12 < D_80095B08) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_800955EC + var_s0_12 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_800955EC + var_s0_12 * 204)));
                             var_s0_12 += 1;
                         } while (var_s0_12 < D_80095B08);
                     }
@@ -300,12 +300,12 @@ void func_80043A2C(void *arg0) {
                 func_80048484(0xFF);
                 var_s0_3 = 9;
                 { char *__fence___base_D_80091494; do { __fence___base_D_80091494 = __base_D_80091494; } while (0); var_s2_2 = __fence___base_D_80091494 + 0x72C; }
-                var_s1_13 = D_8008F2C4 + 0x24;
+                var_s1_13 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
                         func_8004217C(arg0, *(s32 *)var_s1_13);
                     }
-                    func_80047370(var_s2_2);
+                    stepSpriteMotion(var_s2_2);
                     var_s2_2 -= 51;
                     var_s0_3 -= 1;
                     var_s1_13 -= 4;
@@ -314,20 +314,20 @@ void func_80043A2C(void *arg0) {
                     func_8004217C(arg0, 0);
                 }
                 if (D_8008ED74 != 0) {
-                    func_80047370(D_800952BC);
+                    stepSpriteMotion(D_800952BC);
                     if (D_80082688 == 0) {
-                        func_80047370(D_80095388);
+                        stepSpriteMotion(D_80095388);
                     }
                 }
                 func_80048484(0);
                 if (D_8008ED34 != 0) {
-                    func_80047370(D_800926E8);
+                    stepSpriteMotion(D_800926E8);
                 }
                 func_80048484(0xFF);
                 if (D_8008ED48 == 0) {
                     var_a0 = D_80092484;
                 } else {
-                    func_80047370(D_8009261C);
+                    stepSpriteMotion(D_8009261C);
                     var_a0 = (s32 *)0x80090000;
                 }
                 var_a0_2 = var_a0;
@@ -335,17 +335,17 @@ void func_80043A2C(void *arg0) {
                 func_80048478(0x10);
                 func_80048484(0);
                 if (D_8008ED38 != 0) {
-                    func_80047370(D_800951F0);
+                    stepSpriteMotion(D_800951F0);
                 }
                 if (D_8008ED54 != 0) {
-                    func_80047370(D_80094C5C);
+                    stepSpriteMotion(D_80094C5C);
                 }
                 do {
                     var_s0 = 0;
                 } while (0);
                 if (D_8008ED58 != 0) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_80094860 + var_s0 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_80094860 + var_s0 * 204)));
                         var_s0 += 1;
                     } while (var_s0 < 3);
                 }
@@ -355,7 +355,7 @@ void func_80043A2C(void *arg0) {
                     var_s0_10 = 0;
                     if (var_s0_10 < D_80095B04) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80093078 + var_s0_10 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80093078 + var_s0_10 * 204)));
                             var_s0_10 += 1;
                         } while (var_s0_10 < D_80095B04);
                     }
@@ -363,12 +363,12 @@ void func_80043A2C(void *arg0) {
                 func_80048478(0x40);
                 var_s0_16 = 9;
                 var_s2_3 = __base_D_80091C8C + 0x72C;
-                var_s1_16 = D_8008F2C4 + 0x24;
+                var_s1_16 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
                         func_8004217C(arg0, *(s32 *)var_s1_16);
                     }
-                    func_80047370(var_s2_3);
+                    stepSpriteMotion(var_s2_3);
                     var_s2_3 -= 51;
                     var_s0_16 -= 1;
                     var_s1_16 -= 4;
@@ -379,17 +379,17 @@ void func_80043A2C(void *arg0) {
                 var_s0_11 = 0;
                 if (var_s0_11 < (D_80095B04 - 1)) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_800942CC + var_s0_11 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_800942CC + var_s0_11 * 204)));
                         var_s0_11 += 1;
                     } while (var_s0_11 < (D_80095B04 - 1));
                 }
-                func_80047370(D_80095454);
-                func_80047370(D_80092550);
+                stepSpriteMotion(D_80095454);
+                stepSpriteMotion(D_80092550);
                 func_80048478(0x30);
                 var_s0_12 = 0;
                 if (var_s0_12 < D_80095B04) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_80093540 + var_s0_12 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_80093540 + var_s0_12 * 204)));
                         var_s0_12 += 1;
                     } while (var_s0_12 < D_80095B04);
                 }
@@ -398,7 +398,7 @@ void func_80043A2C(void *arg0) {
                     var_s0_2 = 0;
                     if (D_80095B04 >= 0) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80093870 + var_s0_2 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80093870 + var_s0_2 * 204)));
                             var_s0_2 += 1;
                         } while (D_80095B04 >= var_s0_2);
                     }
@@ -408,21 +408,21 @@ void func_80043A2C(void *arg0) {
                     var_s0_4 = 0;
                     if (var_s0_4 < D_80095B0C) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_8009591C + var_s0_4 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_8009591C + var_s0_4 * 204)));
                             var_s0_4 += 1;
                         } while (var_s0_4 < D_80095B0C);
                     }
                 }
                 if (var_s3 != 0) {
                     if (D_8008ED3C != 0) {
-                        func_80047370(D_80095124);
+                        stepSpriteMotion(D_80095124);
                     }
                 }
                 if (D_8008ED50 != 0) {
                     var_s0_5 = 0;
                     if (D_80095B04 >= 0) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80093C6C + var_s0_5 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80093C6C + var_s0_5 * 204)));
                             var_s0_5 += 1;
                         } while (D_80095B04 >= var_s0_5);
                     }
@@ -433,7 +433,7 @@ void func_80043A2C(void *arg0) {
                     var_s0_6 = 0;
                     if (var_s0_6 < (D_80095B04 - 1)) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_80094068 + var_s0_6 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_80094068 + var_s0_6 * 204)));
                             var_s0_6 += 1;
                         } while (var_s0_6 < (D_80095B04 - 1));
                     }
@@ -441,28 +441,28 @@ void func_80043A2C(void *arg0) {
                 func_80048478(0x20);
                 func_80048484(0xFF);
                 if (D_8008ED44 != 0) {
-                    func_80047370(D_800946C8);
+                    stepSpriteMotion(D_800946C8);
                 }
                 func_80048478(0x30);
                 func_80048484(0);
                 var_s0_7 = 0;
                 if (var_s0_7 < D_80095B04) {
                     do {
-                        func_80047370(((s32 *)((u8 *)D_80094D28 + var_s0_7 * 204)));
+                        stepSpriteMotion(((s32 *)((u8 *)D_80094D28 + var_s0_7 * 204)));
                         var_s0_7 += 1;
                     } while (var_s0_7 < D_80095B04);
                 }
                 func_80048484(0xFF);
                 func_80048478(0x10);
                 if (D_8008ED4C != 0) {
-                    func_80047370(D_80095058);
+                    stepSpriteMotion(D_80095058);
                 }
                 func_80048484(0);
                 if (D_8008ED78 != 0) {
                     var_s0_8 = 0;
                     if (var_s0_8 < D_80095B08) {
                         do {
-                            func_80047370(((s32 *)((u8 *)D_800955EC + var_s0_8 * 204)));
+                            stepSpriteMotion(((s32 *)((u8 *)D_800955EC + var_s0_8 * 204)));
                             var_s0_8 += 1;
                         } while (var_s0_8 < D_80095B08);
                     }
@@ -470,12 +470,12 @@ void func_80043A2C(void *arg0) {
                 func_80048484(0xFF);
                 var_s0_16 = 9;
                 var_s2_4 = __base_D_80091494 + 0x72C;
-                var_s1_25 = D_8008F2C4 + 0x24;
+                var_s1_25 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
                         func_8004217C(arg0, *(s32 *)var_s1_25);
                     }
-                    func_80047370(var_s2_4);
+                    stepSpriteMotion(var_s2_4);
                     var_s2_4 -= 51;
                     var_s0_16 -= 1;
                     var_s1_25 -= 4;
@@ -484,14 +484,14 @@ void func_80043A2C(void *arg0) {
                     func_8004217C(arg0, 0);
                 }
                 if (D_8008ED74 != 0) {
-                    func_80047370(D_800952BC);
+                    stepSpriteMotion(D_800952BC);
                     if (D_80082688 == 0) {
-                        func_80047370(D_80095388);
+                        stepSpriteMotion(D_80095388);
                     }
                 }
                 func_80048484(0);
                 if (D_8008ED34 != 0) {
-                    func_80047370(D_800926E8);
+                    stepSpriteMotion(D_800926E8);
                 }
                 func_80048484(0xFF);
                 if (D_8008ED48 == 0) {
@@ -500,7 +500,7 @@ void func_80043A2C(void *arg0) {
                   var_a0_2 = var_a0_3_1;
                 } else {
                   s32 *var_a0_3_2;
-                    func_80047370(D_8009261C);
+                    stepSpriteMotion(D_8009261C);
                     var_a0_3_2 = (s32 *)0x80090000;
                   var_a0_2 = var_a0_3_2;
                 }
@@ -509,11 +509,11 @@ void func_80043A2C(void *arg0) {
         }
         func_80048478(0x10);
         func_80048484(0);
-        func_80047370(D_800933A8);
-        func_80047370(D_800933A8 + 0xCC);
+        stepSpriteMotion(D_800933A8);
+        stepSpriteMotion(D_800933A8 + 0xCC);
         func_80048484(0xFF);
         var_s4 = 0;
-        var_s3_2 = &D_8008F2C4;
+        var_s3_2 = &randomDelayTable;
         var_s0_26 = &sp10;
         var_s2_5 = D_80090C9C;
         var_s1_26 = D_800904A4;
@@ -535,7 +535,7 @@ loop_152:
                 }
                 var_s3_2 += 4;
                 mirrorSpritePose(arg0, var_a1);
-                func_80047370(var_s2_5);
+                stepSpriteMotion(var_s2_5);
             }
             } else {
                 var_s3_2 += 4;
@@ -550,22 +550,22 @@ loop_152:
             temp_fv1 = M2C_FIELD(D_80092534, f64 *, 0);
             if ((temp_fv1 >= 0.0) && (temp_fv1 < D_800798B0)) {
                 mirrorSpritePose(arg0, 0);
-                func_80047370(D_80092550);
+                stepSpriteMotion(D_80092550);
             }
         }
         func_80048478(0x50);
         func_8004217C(arg0, 0);
         if (D_8008ED5C != 0) {
-            func_80047370(D_80093144);
-            func_80047370(D_80093144 + 0xCC);
+            stepSpriteMotion(D_80093144);
+            stepSpriteMotion(D_80093144 + 0xCC);
         }
         func_80048478(0x30);
         if (D_8008ED6C != 0) {
             func_80048484(0);
-            func_80047370(D_80093870);
-            func_80047370(D_80093870 + 0xCC);
-            func_80047370(D_80093870 + 0x198);
-            func_80047370(D_80093870 + 0x264);
+            stepSpriteMotion(D_80093870);
+            stepSpriteMotion(D_80093870 + 0xCC);
+            stepSpriteMotion(D_80093870 + 0x198);
+            stepSpriteMotion(D_80093870 + 0x264);
             func_80048484(0xFF);
         }
         func_80048478(0x10);
@@ -573,7 +573,7 @@ loop_152:
             var_s0_27 = 0;
             if (D_80095B04 >= 0) {
                 do {
-                    func_80047370(((s32 *)((u8 *)D_80093C6C + var_s0_27 * 204)));
+                    stepSpriteMotion(((s32 *)((u8 *)D_80093C6C + var_s0_27 * 204)));
                     var_s0_27 += 1;
                 } while (D_80095B04 >= var_s0_27);
             }
@@ -581,11 +581,11 @@ loop_152:
         func_80048478(0x10);
         var_s3_3 = 0;
         if (D_8008ED74 != 0) {
-            func_80047370(D_800952BC);
-            func_80047370(D_80095388);
+            stepSpriteMotion(D_800952BC);
+            stepSpriteMotion(D_80095388);
             var_s3_3 = 0;
         }
-        var_s2_6 = &D_8008F2C4;
+        var_s2_6 = &randomDelayTable;
         var_s1_28 = &sp10;
         var_s0_28 = D_800904A4;
 loop_182:
@@ -594,7 +594,7 @@ loop_182:
                 if (temp_s5 != 0) {
                     func_8004217C(arg0, *(s32 *)var_s2_6);
                 }
-                func_80047370(var_s0_28);
+                stepSpriteMotion(var_s0_28);
             }
             var_s2_6 += 4;
             var_s1_28 += 4;
@@ -608,7 +608,7 @@ loop_182:
         var_a0_2 = D_80092484;
         if (M2C_FIELD(M2C_FIELD(D_80092484, void **, 0xB0), f64 *, 8) < D_800798B8) {
 block_191:
-            func_80047370(var_a0_2);
+            stepSpriteMotion(var_a0_2);
         }
     }
 }
