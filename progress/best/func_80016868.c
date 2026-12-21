@@ -35,7 +35,7 @@ s32 func_80032870();
 s32 func_800452EC();
 extern s32 D_8007D704;
 extern s32 playerCount;
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern s32 playerNameTable[];
 extern char D_800827A4[];
 extern s32 D_80082D5C;
@@ -81,26 +81,26 @@ s32 __repair_phase_temp_s3;
     { long long phantom_wide = temp_s3; }
     var_s2 = 0;
     if (M2C_FIELD(arg0, s32 *, 0x14) == D_80082F00) {
-        temp_v1 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
+        temp_v1 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
         temp_v0 = *temp_v1;
         var_v1 = M2C_FIELD(temp_v0, s32 (**)(void *), 0x3C)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x38));
-        func_80012B0C(playerNameTable[D_8007E4E0]);
+        func_80012B0C(playerNameTable[currentPlayer]);
         func_8000EC00(D_80082D54, 0);
         func_80032870(D_8008B470);
         if (pinScoringDisabled != 0) {
             func_8002DF30(&pinScoringDisabled);
-            temp_v1_2 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
+            temp_v1_2 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
             temp_v0_2 = *temp_v1_2;
             var_v0 = M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x2C)(temp_v1_2 + M2C_FIELD(temp_v0_2, s16 *, 0x28));
         } else if (tallyDisabled != 0) {
           s32 var_v0_1;
-            { u8 *bp = D_8008A328; temp_a0 = bp + D_8007E4E0 * 0x18; }
+            { u8 *bp = D_8008A328; temp_a0 = bp + currentPlayer * 0x18; }
             temp_v0_3 = *temp_a0;
             var_v0_1 = M2C_FIELD(temp_v0_3, s32 (**)(void *), 0x2C)(temp_a0 + M2C_FIELD(temp_v0_3, s16 *, 0x28));
           D_80082D5C = var_v0_1;
         } else {
           s32 var_v0_2;
-            temp_v1_3 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
+            temp_v1_3 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
             temp_v0_4 = *temp_v1_3;
             var_v0_2 = func_8002C4E0(M2C_FIELD(temp_v0_4, s32 (**)(void *, s32), 0x44)(temp_v1_3 + M2C_FIELD(temp_v0_4, s16 *, 0x40), var_v1 - 1));
           D_80082D5C = var_v0_2;
@@ -114,15 +114,15 @@ s32 __repair_phase_temp_s3;
         if (pinScoringDisabled != 0) {
             var_s2 = D_8008AB38 == 1;
             if (var_s2 == 0) {
-                temp_s3 = func_8002DC80(&pinScoringDisabled, D_8007E4E0);
-                D_8007E4E0 = func_8002DD30(&pinScoringDisabled, D_8007E4E0);
+                temp_s3 = func_8002DC80(&pinScoringDisabled, currentPlayer);
+                currentPlayer = func_8002DD30(&pinScoringDisabled, currentPlayer);
             }
         } else {
-            temp_v1_4 = D_8007E4E0 + 1;
-            D_8007E4E0 = temp_v1_4;
+            temp_v1_4 = currentPlayer + 1;
+            currentPlayer = temp_v1_4;
             if (temp_v1_4 >= playerCount) {
                 var_v1 = 0;
-                D_8007E4E0 = 0;
+                currentPlayer = 0;
                 if (tallyDisabled == 0) {
                     var_v1 = statsEnabled == 0;
                 }
@@ -135,14 +135,14 @@ s32 __repair_phase_temp_s3;
             if (tallyDisabled == 0) {
                 func_80016610(arg0);
             }
-            temp_v1_5 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
+            temp_v1_5 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
             temp_v0_5 = *temp_v1_5;
             if (M2C_FIELD(temp_v0_5, s32 (**)(void *), 0x24)(temp_v1_5 + M2C_FIELD(temp_v0_5, s16 *, 0x20)) != 0) {
                 var_s2 = func_80016CF0(D_800827A4) == 0;
             }
             var_v1_2 = 0;
             if (D_8007D704 != 0) {
-                temp_v1_6 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
+                temp_v1_6 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
                 temp_v0_6 = *temp_v1_6;
                 var_v1_2 = M2C_FIELD(temp_v0_6, s32 (**)(void *), 0x3C)(temp_v1_6 + M2C_FIELD(temp_v0_6, s16 *, 0x38)) >= 4;
             }

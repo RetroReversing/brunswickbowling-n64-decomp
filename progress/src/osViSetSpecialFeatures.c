@@ -67,7 +67,7 @@ void __osRestoreInt(u32);
 /* Turns VI special features on or off (bit set = on, bit clear = off) in the current
    VI context's control word, then marks the context as changed. Interrupts are
    disabled while the context is edited. */
-void osViSetSpecialFeatures(u32 features) {
+/* Turns VI special features on or off (bit set = on, bit clear = off) in the current VI context's control word, then marks the context as changed. Interrupts are disabled while the context is edited. */ void osViSetSpecialFeatures(u32 features) {
     register u32 saveMask;
 
     saveMask = __osDisableInt();

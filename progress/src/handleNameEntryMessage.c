@@ -20,7 +20,7 @@ void func_80016604();
 void func_8002D814();
 s32 startVoiceRequest();
 s32 func_8003AEBC();
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char D_8008AAA0[];
 extern char D_8008C864[];
 
@@ -64,7 +64,7 @@ extern IndexedRow playerNameTable[];
     s32 playerSlot;
 
     playerSlot = playerMsgId & 0xFF;
-    if (playerSlot == M2C_FIELD(playerNameTable[D_8007E4E0].m0, u8 *, 0x2C)) {
+    if (playerSlot == M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x2C)) {
         if ((((Rec_func_800183C4_arg0 *) entry)->m44) == 0) {
             switch (msgId) {
             case 0x202:
@@ -103,7 +103,7 @@ extern IndexedRow playerNameTable[];
                 return 1;
             case 0x206:
             case 0x207:
-                temp_a1 = playerNameTable[D_8007E4E0].m0;
+                temp_a1 = playerNameTable[currentPlayer].m0;
                 { void *m = temp_a1;
                 temp_v1 = (((Rec_func_800183C4_temp_a1 *) m)->m20);
                 if (msgId == 0x206) {
@@ -119,12 +119,12 @@ extern IndexedRow playerNameTable[];
                 (((Rec_func_800183C4_temp_a1 *) m)->m1F) = temp_a0;
                 }
                 (((Rec_func_800183C4_temp_a1 *) temp_a1)->m20) = temp_a0;
-                temp_v0 = M2C_FIELD(playerNameTable[D_8007E4E0].m0, u8 *, 0x20);
+                temp_v0 = M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x20);
                 D_800827A4.m2C = (s16) temp_v0;
                 D_800827A4.m2A = (s16) temp_v0;
                 (((Rec_func_800183C4_arg0 *) entry)->m3C) = 1;
                 func_80016604(&D_800827A4);
-                func_8003AEBC(M2C_FIELD(playerNameTable[D_8007E4E0].m0, u8 *, 0x1F));
+                func_8003AEBC(M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x1F));
                 startVoiceRequest(D_8008C864, 0);
                 return 0;
             case 0x208:

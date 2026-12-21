@@ -2,7 +2,7 @@
 /* draft from the matched look-alike func_80055CB0 (91% similar), tried by autopilot */
 /* identical to func_80055CB0 in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
 extern s32 D_800971C0;
-extern u8 D_800A4B50[];
+extern u8 ioRequestQueue[];
 extern u8 D_800A38A0[];
 
 void osRecvMesg(void *, void *, s32);
@@ -17,7 +17,7 @@ void copyToCartDma(u32, u8 *, u32);
     s32 romSize;
 
     for (;;) {
-        osRecvMesg(D_800A4B50, &request, 1);
+        osRecvMesg(ioRequestQueue, &request, 1);
         if (*(u32 *)((s8 *)request + 4) != 0) {
             if (*(s32 *)((s8 *)request + 8) == 1) {
                 if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {

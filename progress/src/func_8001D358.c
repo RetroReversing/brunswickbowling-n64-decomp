@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80013348();                            /* extern */
-s32 func_8002AB14(M2C_UNK);                         /* extern */
+s32 randRange(M2C_UNK);                         /* extern */
 extern M2C_UNK pinScoringDisabled;
 extern M2C_UNK D_8008B2E0;
 
@@ -21,6 +21,6 @@ s32 func_8001D358(void) {
     func_80013348();
     M2C_FIELD(&pinScoringDisabled, s32 *, 0) = 1;
     M2C_FIELD(&pinScoringDisabled, M2C_UNK **, 0xC4) = &D_8008B2E0;
-    M2C_FIELD(M2C_FIELD(&pinScoringDisabled, M2C_UNK **, 0xC4), s8 *, 0x15) = (s8) (func_8002AB14(9) + 5);
+    M2C_FIELD(M2C_FIELD(&pinScoringDisabled, M2C_UNK **, 0xC4), s8 *, 0x15) = (s8) (randRange(9) + 5);
     return 1;
 }

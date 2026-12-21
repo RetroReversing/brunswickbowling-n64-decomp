@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 func_80024280();
 s32 startVoiceRequest();
 s32 func_80037744();
-s32 func_80046014();
-s32 func_80046188();
+s32 playRandomSoundVariant();
+s32 stopActiveSoundVoice();
 extern char D_80081CE8[];
 extern s32 D_80082780;
 extern char D_8008C8F4[];
@@ -33,11 +33,11 @@ void func_8002B7B8(void *arg0) {
         temp_v1 = (M2C_FIELD(arg0, s16 *, 0x3C) << 6) + D_80081CE8;
         if (temp_s0 == temp_v1) {
             func_80037744(D_8008C8F4);
-            func_80046014(D_8008F2F0, 3, 0xB);
+            playRandomSoundVariant(D_8008F2F0, 3, 0xB);
             M2C_FIELD(arg0, s32 *, 0x38) = temp_s0;
         } else {
             if (temp_a0 == temp_v1) {
-                func_80046188(D_8008F2F0);
+                stopActiveSoundVoice(D_8008F2F0);
                 startVoiceRequest(D_8008C8F4, 0);
             }
             M2C_FIELD(arg0, s32 *, 0x38) = temp_s0;

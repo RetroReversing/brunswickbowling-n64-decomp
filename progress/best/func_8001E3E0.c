@@ -21,7 +21,7 @@ s32 func_80040A5C();
 s32 func_80041690();
 s32 func_800416B4();
 extern char D_8007DA48[];
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char playerNameTable[];
 extern s32 D_80082F8C;
 extern char D_800836F0[];
@@ -36,7 +36,7 @@ s32 func_8001E3E0(void) {
     func_80040A5C(D_8008EB34, 0, -1);
     func_800416B4(D_8008EB34);
     if (D_80082F8C == D_800836F0) {
-        func_8002094C(D_80083BA8, (D_8007E4E0 * 0x1C4) + D_8007DA48, *(s32 *)((D_8007E4E0 * 4) + __base_D_80081AD0), D_8007E4E0);
+        func_8002094C(D_80083BA8, (currentPlayer * 0x1C4) + D_8007DA48, *(s32 *)((currentPlayer * 4) + __base_D_80081AD0), currentPlayer);
     } else {
         func_800233FC(D_80083744);
         func_80020578(D_80083BA8);

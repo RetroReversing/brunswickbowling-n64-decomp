@@ -276,7 +276,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e3c8bf85f8ed61b8260f0007c47bc22d0691a7db76f5f956a03cd15da51c151a"
  },
  {
-  "function": "__rmonSetSRegs",
+  "function": "rmonSetSRegs",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 364-byte function fingerprint 2ac4266751ddf9ac111085161dc231fb22d8c025; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621207.515033,
@@ -698,7 +698,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1e168e9077ca0ef65e7213f7b162ee9c4e44f2b2befa42f76b404ece6f8d9616"
  },
  {
-  "function": "__osEPiRawReadIo",
+  "function": "piReadDomainWord",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 360-byte function fingerprint 4ae277e5a5c48256abd81b1d9a3182fa30b55c1f; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / libultra 2.0D. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621224.2216299,
@@ -706,7 +706,7 @@
   "score_after": 0
  },
  {
-  "function": "__osEPiRawWriteIo",
+  "function": "piRawWriteIo",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 356-byte function fingerprint 52bb25df48eced7b1b7400db39e9745aea11b1a9; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / libultra 2.0D. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621224.458154,
@@ -807,7 +807,7 @@
   "score_after": 0
  },
  {
-  "function": "_decodeChunk",
+  "function": "decodeAdpcmChunk",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 376-byte function fingerprint 9bcc493cfdc339b97f15a8385841b45f2cdf9edf; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621227.5990632,
@@ -881,7 +881,7 @@
   "score_after": 0
  },
  {
-  "function": "_loadBuffer",
+  "function": "queueRingBufferDma",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 368-byte function fingerprint e9559f9918311d029f006efbed5d9cdce1ec465e; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621229.702503,
@@ -889,7 +889,7 @@
   "score_after": 0
  },
  {
-  "function": "_saveBuffer",
+  "function": "saveFxBuffer",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 368-byte function fingerprint 160a18ebe6427dad3837579f1a8e8a5ab79a5e23; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795621229.9243982,
@@ -2662,7 +2662,7 @@
   "score_after": 425
  },
  {
-  "function": "func_80046188",
+  "function": "stopActiveSoundVoice",
   "text": "Profile probe: this saved C scores 928 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1409 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345599.8754659,
@@ -2742,7 +2742,7 @@
   "score_after": 205
  },
  {
-  "function": "func_8001CE3C",
+  "function": "initTextPanel",
   "text": "Profile probe: this saved C scores 510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345633.970679,
@@ -3302,7 +3302,7 @@
   "score_after": 3032
  },
  {
-  "function": "func_80046014",
+  "function": "playRandomSoundVariant",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2155 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 4393 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345740.6013598,
@@ -3750,7 +3750,7 @@
   "score_after": 24944
  },
  {
-  "function": "func_800256F0",
+  "function": "drawScoreSheet",
   "text": "Profile probe: this saved C scores 18014 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 33314 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345844.682584,
@@ -3982,7 +3982,7 @@
   "score_after": 26985
  },
  {
-  "function": "func_80059F80",
+  "function": "shellSortRecords",
   "text": "Profile probe: this saved C scores 1975 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345979.094904,
@@ -4166,7 +4166,7 @@
   "score_after": 23501
  },
  {
-  "function": "func_800256F0",
+  "function": "drawScoreSheet",
   "text": "Profile probe: this saved C scores 18298 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 32072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796346087.369248,
@@ -4366,7 +4366,7 @@
   "score_after": 1130
  },
  {
-  "function": "func_8001CE3C",
+  "function": "initTextPanel",
   "text": "Profile probe: this saved C scores 510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796362830.193037,
@@ -5436,7 +5436,7 @@
   "score_after": 1225
  },
  {
-  "function": "func_80046188",
+  "function": "stopActiveSoundVoice",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 638 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1119 under its own settings, so func_80046188 now builds with it (this function only; score 638). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1796671578.542934,
@@ -5693,7 +5693,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
  },
  {
-  "function": "func_80046188",
+  "function": "stopActiveSoundVoice",
   "text": "Claim br-dec11-2b (random replacement). Current m2c draft freshly judged once with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 638, 40 candidate vs 42 target instructions. First mismatch is frame/stack: target allocates 0x30, saves s1/s0/ra at +0x24/+0x20/+0x28; draft allocates 0x20 and saves at +0x14/+0x10/+0x18. Target loop has stores at sp+0x10 and sp+0x18, with a reload from +0x10 into v1 before comparisons. Target pointer setup retains D_8008BA90 base then adds 8; direct Node field syntax folds address to D_8008BA98. Isolated fast_judge probes: struct rewrite retaining base local scored 1158; direct constant-offset struct version 1833; volatile cursor/limit 1780; making draft sp10/sp18 pointer locals volatile 1213; removing inner base alias block from draft scored 933. All are regressions, saved 638 remains best; no source submitted. Hypothesis only: a source shape or compiler allocation behavior must preserve loop-carried stack temporaries/frame; these tests do not establish a reusable repair. Existing neighbor func_80046014 calls this function with the arg0 structure; target unlink writes through offsets 0 and 4, while clearing bytes at 0x14/0x15. No report_repair: no matched case.",
   "by": "manual-2b7b186af4c94788",
   "created_at": 1796952034.911161,
@@ -7616,7 +7616,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:491a6515bae519dcb92aaea6eaf944d43055e41fb786f13b8eb060a916f3c034"
  },
  {
-  "function": "func_80059F80",
+  "function": "shellSortRecords",
   "text": "Profile probe: this saved C scores 1860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns -fno-schedule-insns2 (8 of its 12 nearest matched neighbours were built with it), 2955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797002387.401781,
@@ -8363,7 +8363,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:842a80a8ccc23bca7d0a43cf6f60ea1ec916c9d07d4f3b7197fdce04fb4f011a"
  },
  {
-  "function": "func_800256F0",
+  "function": "drawScoreSheet",
   "text": "Profile probe: this saved C scores 18298 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 32072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797002962.7552488,
@@ -13711,7 +13711,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a661b11c10c1753143a0b212347946c28d03d7eb53793d896137366af61ebd19"
  },
  {
-  "function": "func_80046188",
+  "function": "stopActiveSoundVoice",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved draft scores 638 under sn-n64-281 -G0 -mips3 -O2 (the profile neighbours use). First mismatch is the frame: target allocates 0x30 with s1/s0/ra saved at +0x24/+0x20/+0x28 and loop stores at sp+0x10/+0x18; draft allocates 0x20. Next step: rewrite the loop as a clean list-walk with the locals that the frame needs, then compare the frame first.",
   "by": "claude-haiku-68",
   "created_at": 1797181507.161818,
@@ -13764,7 +13764,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:465d84b20ba9e7724d9c34a206ca23218d289307ea74f52c205a9f3f24feb31e"
  },
  {
-  "function": "func_80059F80",
+  "function": "shellSortRecords",
   "text": "Matched with func_80070B20 in Monaco Grand Prix's C under its own profile, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
   "created_at": 1797182052.833428,
@@ -14726,7 +14726,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd129d08e76b0675b798edbbe31c4946b7baab301e27e1941f019dd806f8115b"
  },
  {
-  "function": "func_8002B8C0",
+  "function": "initTournamentMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claim released unworked when the session was stopped. The machine draft is the only candidate; no compile was run on it.",
   "by": "claude-haiku-69",
   "created_at": 1797192433.427375,
@@ -15562,7 +15562,7 @@
   "score_after": 65438
  },
  {
-  "function": "func_800256F0",
+  "function": "drawScoreSheet",
   "text": "Stalled, not matched. Best saved C: revision 2bc656ed69b7dae96a2d, score 32072 (own profile). Measured compile of f7cd40c858d889ba97b0 (sp40 changed to s8*) is also 32072, 49.7% match, 670 insns vs target 638. Mismatch: our draft emits `sll/sra` sign-extension pairs (x13) and `lhu 0x7e($sp)` on s16 temporaries (var_s6, temp_s2 etc.), while the target uses `lw 0x9C($sp)` x13 (32-bit stack args) and no sign-extension. So the s16 typing of arg1/var_s6 and the temp_sN locals is likely wrong: retype them as s32. Also tried: loop_address_hoist (33698, worse), declaration_order and signedness (no change). Next step: change arg1 and var_s6/var_s2/temp_s2/temp_s3_2/temp_s4/temp_s6/temp_v0_2/temp_v0_4 from s16 to s32 in one compile, then check the prologue (target frame -0x80 with args loaded from 0x9C..) before register tuning.\ntry_local_repairs compare (loop_address_hoist, signedness, declaration_order); sp40 u8*->s8*\nloop_address_hoist 33698 (worse); the others 32072 (no change); instruction diff unchanged",
   "by": "claude-haiku-68",
   "created_at": 1797196302.529529,
@@ -15926,7 +15926,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3859a91887cee18bf434ab0774562f97693ba3631e926703e27277d543eda8b8"
  },
  {
-  "function": "func_80046188",
+  "function": "stopActiveSoundVoice",
   "text": "Best remains the saved draft at 638 under sn-n64-281 -G0 -mips3 -O2. My sentinel-list rewrite scored 1828 (worse): its frame is -0x20 where the target is -0x30 (s0/s1/ra at 0x20/0x24/0x28), and the target spills cursor to sp+0x10 and prev to sp+0x18 inside the loop, which my version does not do. The spill pattern points to address-taken or volatile-like locals, which I did not find in the time available, so I am stopping here on this function.\nSentinel list-walk rewrite with unlink on match\nScored 1828, worse than saved 638; frame -0x20 instead of -0x30, no loop spills",
   "by": "claude-haiku-69",
   "created_at": 1797203898.247326,
@@ -17943,7 +17943,7 @@
   "score_after": 27477
  },
  {
-  "function": "func_800256F0",
+  "function": "drawScoreSheet",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 14329 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 31502 under its own settings, so func_800256F0 now builds with it (this function only; score 14329). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
   "created_at": 1797269366.163012,
@@ -20623,6 +20623,14 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Still not readable. The body must keep the m2c goto block_7 and __repair_addr. Callee findings: func_8005B8E4 is the voice-channel helper (owner-matching loop over voicePool, same as setVoiceChannelsForOwner in BLUES BROTHERS 2000), and func_80037A58 is a 0x11-slot allocator over D_8008C9C8 that returns an s16 index. Its candidate is at score 1380, not matched. Next: rename func_8005B8E4 to setVoiceChannelsForOwner, then look at func_80037B94, func_80037BC8 and func_80037C2C.",
   "by": "claude-haiku-111",
   "created_at": 1797818325.508896,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "readFileChunked",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Already has a descriptive name, the IoMsg struct and a comment. Still needs a readable-marking pass: polish_function timed out and then failed with 'Progress changed while this attempt compiled'. Retry polish_function with description only, or with a rename of the D_800971C4/D_800A4B50/D_800A4D20 globals once read_data shows what they hold.",
+  "by": "claude-haiku-111",
+  "created_at": 1797819377.373846,
   "score_before": 0,
   "score_after": 0
  }

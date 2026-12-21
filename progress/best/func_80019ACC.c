@@ -21,7 +21,7 @@ s32 func_8002C8E8(void *); /* matched callee */
 s32 func_8002DC00(void *, s32); /* matched callee */
 s16 func_8002BFC8();         /* extern */
 extern s32 playerCount;
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern void *playerNameTable;
 extern s16 D_80082D52;
 extern s32 tallyDisabled;
@@ -118,7 +118,7 @@ void func_80019ACC(void *arg0) {
     do { do { var_v0 = -1U; } while (0); } while (0);
     if (tallyDisabled == 0) {
         if (pinScoringDisabled.m0 != 0) {
-            temp_a1 = M2C_FIELD((&playerNameTable)[D_8007E4E0], M2C_UNK **, 0x44);
+            temp_a1 = M2C_FIELD((&playerNameTable)[currentPlayer], M2C_UNK **, 0x44);
             var_a0 = 0;
             if ((pinScoringDisabled.m4 != 0) || (pinScoringDisabled.m8 != 0)) {
                 var_a0 = 1;
@@ -147,7 +147,7 @@ void func_80019ACC(void *arg0) {
             var_s1 = 0;
             if (pinScoringDisabled.m8 != 0) {
                 (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) (temp_v1 + 1);
-                if (func_8002DC00(&pinScoringDisabled, D_8007E4E0) != 0) {
+                if (func_8002DC00(&pinScoringDisabled, currentPlayer) != 0) {
                     var_s1 = (u32) (pinScoringDisabled.m30 ^ 1) > 0U;
                 }
                 if (var_s1 != 0) {
@@ -165,7 +165,7 @@ void func_80019ACC(void *arg0) {
             var_s1_2 = &playerNameTable;
             var_s2 = 0 ;
             var_s6 = 0x12C;
-            temp_s4 = M2C_FIELD((&playerNameTable)[D_8007E4E0], void ***, 0x44);
+            temp_s4 = M2C_FIELD((&playerNameTable)[currentPlayer], void ***, 0x44);
             temp_s0 = (s8 *) temp_s4 + 0xB8;
             temp_s7 = func_8002BFC8(temp_s0, 1);
             temp_s0_2 = func_8002BFC8(temp_s0, 0);
@@ -173,7 +173,7 @@ void func_80019ACC(void *arg0) {
             sp16 = func_8002BE9C(M2C_FIELD(temp_v1_2, s32 (**)(void *, M2C_UNK), 0x44)((s8 *) temp_s4 + (((Rec_func_80019ACC_temp_v1_2 *) temp_v1_2)->m40), -1), (s32) D_80082D52, 0);
 loop_19:
             if (var_s2 < playerCount) {
-                if (var_s2 != D_8007E4E0) {
+                if (var_s2 != currentPlayer) {
                     temp_v0 = func_8002BFC8((s8 *) M2C_FIELD(*var_s1_2, void **, 0x44) + 0xB8, 1);
                     if (var_s5 < temp_v0) {
                         var_s5 = temp_v0;

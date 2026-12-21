@@ -1,5 +1,5 @@
 void func_80010BCC(s32, void *);
-s32 func_8002AB14(s32);
+s32 randRange(s32);
 void func_800439CC();
 s32 func_8000F784(void);
 s32 func_800107E0(void);
@@ -86,10 +86,10 @@ loop_3:
             {
                 *(s32 *)(var_s0 + 0x38) = 0;
                 *(s32 *)(var_s0 + 0x3C) = 0;
-                if (func_8002AB14(2) != 0)
+                if (randRange(2) != 0)
                 {
-                    *(f64 *)(var_s0 + 0x30) = temp_fs0 - ((f64) func_8002AB14(0x10) * temp_fs2);
-                    if (func_8002AB14(2) != 0)
+                    *(f64 *)(var_s0 + 0x30) = temp_fs0 - ((f64) randRange(0x10) * temp_fs2);
+                    if (randRange(2) != 0)
                     {
                         var_fv0 = temp_fs0;
                     }
@@ -100,7 +100,7 @@ loop_3:
                 }
                 else
                 {
-                    if (func_8002AB14(2) != 0)
+                    if (randRange(2) != 0)
                     {
                         var_fv0_2 = D_800731E8;
                     }
@@ -109,7 +109,7 @@ loop_3:
                       var_fv0_2 = temp_fs1;
                     }
                     *(f64 *)(var_s0 + 0x30) = var_fv0_2;
-                    var_fv0 = temp_fs0 - ((f64) func_8002AB14(0x10) * temp_fs2);
+                    var_fv0 = temp_fs0 - ((f64) randRange(0x10) * temp_fs2);
                 }
                 *(f64 *)(var_s0 + 0x40) = var_fv0;
                 func_80010BCC(arg0, var_s5 + 0x18);

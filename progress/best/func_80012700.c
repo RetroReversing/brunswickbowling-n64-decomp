@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern int D_80082760[2];
 s32 func_8001268C();
 s32 func_8002AAC0();
-s32 func_8002AB14();
+s32 randRange();
 extern char D_8007F598[];
 extern char D_8007F5A8[];
 extern char D_8007F5B8[];
@@ -95,12 +95,12 @@ loop_5:
                     }
                     else
                     {
-                        if (func_8002AB14(0x3E8) < *temp_s3)
+                        if (randRange(0x3E8) < *temp_s3)
                         {
                             var_s0 = 0;
                             goto block_46;
                         }
-                        if (func_8002AB14(0x3E8) < *temp_s2)
+                        if (randRange(0x3E8) < *temp_s2)
                         {
                             var_s0 = 0x200;
                         }
@@ -108,7 +108,7 @@ loop_5:
                 }
                 else
                 {
-                    if (func_8002AB14(0x3E8) < *temp_s2)
+                    if (randRange(0x3E8) < *temp_s2)
                     {
                         var_s0 = 0;
                     }
@@ -118,18 +118,18 @@ loop_5:
             {
                 if (var_s0 == 0x7FE0)
                 {
-                    if (func_8002AB14(temp_s6 << 0x10) < *temp_s7)
+                    if (randRange(temp_s6 << 0x10) < *temp_s7)
                     {
                         var_s0 = 0;
                     }
                     else
                     {
-                        if (func_8002AB14(0x3E8) >= *(s16 *)(temp_s1 + D_8007F5E8))
+                        if (randRange(0x3E8) >= *(s16 *)(temp_s1 + D_8007F5E8))
                         {
                             var_s0 = 0x300;
-                            if (func_8002AB14(0x3E8) >= *(s16 *)(temp_s1 + D_8007F5F8))
+                            if (randRange(0x3E8) >= *(s16 *)(temp_s1 + D_8007F5F8))
                             {
-                                var_v0 = func_8002AB14(0x3E8);
+                                var_v0 = randRange(0x3E8);
                                 var_v1 = *(s16 *)(temp_s1 + D_8007F608);
                                 var_s0 = 0x3C0;
                                 if (var_v0 < var_v1)
@@ -148,21 +148,21 @@ loop_5:
             }
             else
             {
-                if (func_8002AB14(0x3E8) < *(s16 *)(temp_s1 + D_8007F5D8))
+                if (randRange(0x3E8) < *(s16 *)(temp_s1 + D_8007F5D8))
                 {
                     var_s0 = 0;
                 }
-                else if (func_8002AB14(0x3E8) < *temp_s5)
+                else if (randRange(0x3E8) < *temp_s5)
                 {
                     var_s0 = 0x200;
                 }
-                else if (func_8002AB14(0x3E8) < *temp_s3)
+                else if (randRange(0x3E8) < *temp_s3)
                 {
                     var_s0 = 0x300;
                 }
                 else
                 {
-                    var_v0 = func_8002AB14(0x3E8);
+                    var_v0 = randRange(0x3E8);
                     var_v1 = *temp_s2;
                     if (var_v0 < var_v1)
                     {
@@ -174,19 +174,19 @@ loop_5:
         }
         else
         {
-            if (func_8002AB14(0x3E8) < *temp_s5)
+            if (randRange(0x3E8) < *temp_s5)
             {
                 var_s0 = 0;
                 goto block_46;
             }
-            if (func_8002AB14(0x3E8) < *temp_s3)
+            if (randRange(0x3E8) < *temp_s3)
             {
                 var_s0 = 0x200;
 block_46:
             }
             else
             {
-                if (func_8002AB14(0x3E8) < *temp_s2)
+                if (randRange(0x3E8) < *temp_s2)
                 {
                     var_s0 = 0x300;
                 }

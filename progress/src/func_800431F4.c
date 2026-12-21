@@ -1,5 +1,5 @@
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-s32 func_8002AB14();
+s32 randRange();
 s32 initSprite();
 extern char uiSpriteBank[];
 extern char D_80079754[];
@@ -15,7 +15,7 @@ void func_800431F4(s32 arg0, s8 arg1) {
     do {
         do
         {
-          temp_a0 = func_8002AB14(4);
+          temp_a0 = randRange(4);
         }
         while (0);
         var_a1 = temp_a0;

@@ -16,12 +16,12 @@ extern int D_80089248;
 s32 func_800149E4();
 s32 func_8001C210();
 s32 func_8001FAD0();
-u8 func_8002AB14();
+u8 randRange();
 s32 func_8002D7E0();
 s32 func_80038924();
 s32 func_80047A68();
 s32 func_80047D74();
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char playerNameTable[];
 extern s32 D_80082044;
 extern char D_800823A8[];
@@ -58,7 +58,7 @@ void func_800190B4(void *arg0_in) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
     D_80082EC0 = 2;
     func_80038924(D_8008CB50, 2);
-    temp_v1 = __repair_slot(playerNameTable, D_8007E4E0);
+    temp_v1 = __repair_slot(playerNameTable, currentPlayer);
     if ((M2C_FIELD(*temp_v1, u8 *, 0x18) ^ 1) == 0) {
         D_800827C2 = M2C_FIELD(*temp_v1, u8 *, 0x2C);
         D_80082D58 = 0;
@@ -103,12 +103,12 @@ loop_2:
     for (;;) {
         if (var_s0 < 0xA) {
             if (((((__repair_view98_s32 *)&D_800891B0)->field) ^ 1) == 0) {
-                var_s2 = func_8002AB14((sp51));
+                var_s2 = randRange((sp51));
             } else {
                 if (((((__repair_view98_s32 *)&D_800891B0)->field) ^ 2) == 0) {
-                    var_s2 = sp51 + func_8002AB14(temp_s1 & 0xFF);
+                    var_s2 = sp51 + randRange(temp_s1 & 0xFF);
                 } else {
-                    var_s2 = func_8002AB14((sp51 + (temp_s1 & 0xFF)));
+                    var_s2 = randRange((sp51 + (temp_s1 & 0xFF)));
                 }
             }
             var_s0 += 1;

@@ -5,7 +5,7 @@ s32 sendCartRequest();
 s32 writeFileChunked();
 s32 memsetBytes();
 s32 sprintfToBuffer();
-s32 func_80059F80();
+s32 shellSortRecords();
 s32 string_length_8003aea0();
 extern char D_80079C60[];
 extern char D_80079C84[];
@@ -93,7 +93,7 @@ void func_80050EA4(void)
         }
         while (var_s1 < ((u32) (*(u32 *)((char *)D_8009DA80 - 0x20))));
       }
-      func_80059F80(temp_s3, var_s4, 4, &func_80050E68);
+      shellSortRecords(temp_s3, var_s4, 4, &func_80050E68);
       var_s1_3 = 0;
       if (var_s4 != 0)
       {

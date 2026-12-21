@@ -32,19 +32,19 @@ typedef struct C908D0 {
 } C908D0;
 
 s32 func_8005E850(void *, A908D0 *);
-s32 func_8005F130(s32, s32);
+s32 initDmaPool(s32, s32);
 s32 func_8005FA00(s32, s32, s32, s32);
 s32 func_8005FB0C(s32);
 s32 func_8005FB54(void);
 s32 osAiSetFrequency(s32);
 void osCreateThread(void *, s32, void (*)(void *), void *, void *, s32);
 void osStartThread(void *);
-void func_8005F878(void *);
+void audioThreadLoop(void *);
 extern char D_800A5B50[];
 extern s32 D_800A5D00;
-extern C908D0 *D_800A5D04;
-extern s32 D_800A5D08;
-extern char D_800A5D10[];
+extern C908D0 *audFrameBufs;
+extern s32 audCmdList;
+extern char alSynth[];
 
 /* Sets up the audio driver from its config: allocates the synth memory pools and sample buffers, sets the AI frequency, then creates and starts the audio thread. */ void func_8005F740(Cfg908D0 *cfg, s32 arg1, s8 arg2) {
     A908D0 a;
@@ -54,18 +54,18 @@ extern char D_800A5D10[];
 
     a.a = a.b = cfg->f4;
     a.c = cfg->f28;
-    b.a = func_8005F130(cfg->f38, cfg->f3C);
+    b.a = initDmaPool(cfg->f38, cfg->f3C);
     b.d = arg2;
     b.c = osAiSetFrequency(cfg->f2C);
     b.b = func_8005FB54();
-    func_8005E850(D_800A5D10, &a);
+    func_8005E850(alSynth, &a);
     bufLen = func_8005FA00(cfg->f34, b.c, arg1, 30);
-    D_800A5D08 = func_8005FB0C(cfg->f30 * 8);
-    D_800A5D04 = (C908D0 *)func_8005FB0C(0x18);
+    audCmdList = func_8005FB0C(cfg->f30 * 8);
+    audFrameBufs = (C908D0 *)func_8005FB0C(0x18);
     for (poolIdx = 0; poolIdx < 3; poolIdx++) {
-        D_800A5D04[poolIdx].p = func_8005FB0C(bufLen * 4);
+        audFrameBufs[poolIdx].p = func_8005FB0C(bufLen * 4);
     }
     D_800A5D00 = func_8005FB0C(0x2000);
-    osCreateThread(D_800A5B50, 3, func_8005F878, 0, (void *)(D_800A5D00 + 0x2000), cfg->fC);
+    osCreateThread(D_800A5B50, 3, audioThreadLoop, 0, (void *)(D_800A5D00 + 0x2000), cfg->fC);
     osStartThread(D_800A5B50);
 }

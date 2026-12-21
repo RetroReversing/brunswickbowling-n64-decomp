@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
 s32 setSpriteFlags();
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern s32 playerNameTable[];
 
 typedef struct {
@@ -31,7 +31,7 @@ void func_8002E428(s32 arg0, s32 arg1) {
     s32 once_0;
     s16 var_v0;
 
-    if (M2C_FIELD(playerNameTable[D_8007E4E0], s32 *, 0x24) != 0) {
+    if (M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24) != 0) {
         var_v0 = arg1 + 0x2E;
     } else {
         var_v0 = arg1 + 0x31;
@@ -39,6 +39,6 @@ void func_8002E428(s32 arg0, s32 arg1) {
 join_0:
     D_8008C0D0.m10 = var_v0;
     do { D_8008C0D0.m12 = 0xBA;
-    setSpriteFlags(&D_8008C0D0, 0x17, M2C_FIELD(playerNameTable[D_8007E4E0], s32 *, 0x24) == 0);
+    setSpriteFlags(&D_8008C0D0, 0x17, M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24) == 0);
     do { once_0 = 0; } while (0); } while (0); if (once_0) goto join_0;
 }

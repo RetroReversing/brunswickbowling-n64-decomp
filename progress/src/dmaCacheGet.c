@@ -26,12 +26,12 @@ typedef struct DmaBlock {
 
 extern u32 D_800A5AB0;
 extern DmaBlock *D_800A5AF0;
-extern DmaBlock *D_800A5AF4;
+extern DmaBlock *dmaFreeHead;
 extern OSIoMesg *D_800A5AFC;
-extern u32 D_800A5B04;
+extern u32 dmaBufSize;
 extern s32 D_800A5B08;
-extern OSMesgQueue D_800A5B10;
-extern OSPiHandle *D_800A5B28;
+extern OSMesgQueue dmaMsgQueue;
+extern OSPiHandle *dmaPiHandle;
 extern OSPiHandle *D_800A5B30;
 
 /* Returns the cache block holding the ROM range at addr, queuing a DMA into a free block when it is not cached.
@@ -52,7 +52,7 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
         if (D_800A5AB0 & 1) {
             return 0;
         }
-        devHandle = D_800A5B28;
+        devHandle = dmaPiHandle;
     }
     endAddr = addr + len;
     prevBlock = 0;
@@ -60,17 +60,17 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
         if (addr < block->addr) {
             break;
         }
-        if (block->addr + D_800A5B04 >= endAddr) {
+        if (block->addr + dmaBufSize >= endAddr) {
             block->state = 2;
             return block;
         }
         prevBlock = block;
     }
-    newBlock = D_800A5AF4;
+    newBlock = dmaFreeHead;
     if (newBlock == 0) {
         return D_800A5AF0;
     }
-    D_800A5AF4 = newBlock->next;
+    dmaFreeHead = newBlock->next;
     if (prevBlock != 0) {
         newBlock->next = prevBlock->next;
         if (newBlock->next != 0) {
@@ -90,10 +90,10 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
     newBlock->state = 2;
     dmaMsg = &D_800A5AFC[D_800A5B08++];
     dmaMsg->hdr.pri = 0;
-    dmaMsg->hdr.retQueue = &D_800A5B10;
+    dmaMsg->hdr.retQueue = &dmaMsgQueue;
     dmaMsg->dramAddr = newBlock->buf;
     dmaMsg->devAddr = newBlock->addr;
-    dmaMsg->size = D_800A5B04;
+    dmaMsg->size = dmaBufSize;
     osEPiStartDma(devHandle, dmaMsg, 0);
     return newBlock;
 }

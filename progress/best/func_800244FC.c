@@ -19,7 +19,7 @@ s32 startVoiceRequest();
 s32 func_8003812C();
 s32 func_80046230();
 extern const s32 D_8007DA40;
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern s32 D_8007F618;
 extern s32 playerNameTable[];
 extern s32 D_80082F00;
@@ -110,7 +110,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     temp = var_a2 + 1;
      arg1_late = temp; 
     (*(s16 *)((s8 *)(arg0 + ((s32) (var_a2 <<= 0x10) >> 0xF)) + 0x16)) = 2;
-    temp_a1 = playerNameTable[D_8007E4E0];
+    temp_a1 = playerNameTable[currentPlayer];
     var_a2_2 = arg1_late;
     do { var_v1 = 0; } while (0);
     if ((*(s32 *)((s8 *)temp_a1 + 0x28)) != 0)

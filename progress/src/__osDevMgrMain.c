@@ -30,8 +30,8 @@ extern s32      osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern s32      osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern void     __osSetGlobalIntMask(u32);
 extern void     __osResetGlobalIntMask(u32);
-extern s32 __osEPiRawWriteIo (struct OSPiHandle_s *, u32 , u32);
-extern s32 __osEPiRawReadIo (struct OSPiHandle_s *, u32 , u32 *);
+extern s32 piRawWriteIo (struct OSPiHandle_s *, u32 , u32);
+extern s32 piReadDomainWord (struct OSPiHandle_s *, u32 , u32 *);
 
 typedef struct {
     u32      errStatus;
@@ -147,7 +147,7 @@ typedef struct {
 
             osRecvMesg(devMgr->acsQueue, &acsMsg, 1);
             __osResetGlobalIntMask(LEO_INTR_MASK);
-            __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
+            piRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, (info->bmCtlShadow | LEO_BM_CTL_FAST));
 
         readblock1:
             osRecvMesg(devMgr->evtQueue, &eventMsg, 1);
@@ -156,12 +156,12 @@ typedef struct {
 
             if (blockInfo->errStatus == LEO_ERR_SECTOR_SKIP) {
                 u32 piStat;
-                __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
-                __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
-                __osEPiRawReadIo(ioMsg->piHandle, LEO_STATUS_REG, &piStat);
+                piRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_RESET);
+                piRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow);
+                piReadDomainWord(ioMsg->piHandle, LEO_STATUS_REG, &piStat);
 
                 if (piStat & LEO_BM_STAT_BUSY) {
-                    __osEPiRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
+                    piRawWriteIo(ioMsg->piHandle, LEO_BM_CTL_REG, info->bmCtlShadow | LEO_BM_CTL_STOP);
                 }
 
                 blockInfo->errStatus = 4;

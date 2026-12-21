@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80016C70(M2C_UNK *);                       /* extern */
 s32 func_80016CF0(M2C_UNK *);                       /* extern */
 M2C_UNK func_80025438();                            /* extern */
-M2C_UNK func_800256F0(s32, s32, s32, s32, s32, s32, s32, M2C_UNK8 *, s32); /* extern */
+M2C_UNK drawScoreSheet(s32, s32, s32, s32, s32, s32, s32, M2C_UNK8 *, s32); /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 s32 func_80039BC4(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK func_80045050(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -52,7 +52,7 @@ loop_1:
         if (M2C_FIELD(__base_D_80089930, s32 *, 0x14) != 0) {
             s32 var_v0_a1;
             var_v0_a1 = var_s0 == 0;
-            func_800256F0(0, var_s1, 0x25C, 0x28, 0, var_s3, var_s0, 0, var_v0_a1);
+            drawScoreSheet(0, var_s1, 0x25C, 0x28, 0, var_s3, var_s0, 0, var_v0_a1);
         } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
             s32 var_v0_a2;
             var_v1 = M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C);
@@ -65,12 +65,12 @@ loop_1:
                 var_a2 = var_s3;
             }
             var_v0_a2 = var_s0 == 0;
-            func_800256F0(0, var_s1, 0x108, 0x28, var_s4, var_a2, var_s0,
+            drawScoreSheet(0, var_s1, 0x108, 0x28, var_s4, var_a2, var_s0,
                           (M2C_UNK8 *)((s8 *)__base_D_8008AB10 + var_s2), var_v0_a2);
         } else {
             s32 var_v0_a3;
             var_v0_a3 = var_s0 == 0;
-            func_800256F0(0, var_s1, 0x108, 0x28, var_s4, var_s3, var_s0, 0, var_v0_a3);
+            drawScoreSheet(0, var_s1, 0x108, 0x28, var_s4, var_s3, var_s0, 0, var_v0_a3);
         }
         if (var_s0 == 0) {
             var_s1 += 0x1E;

@@ -15,11 +15,11 @@ extern M2C_UNK D_800746A8;
 extern M2C_UNK D_800746BC;
 extern M2C_UNK D_800746D4;
 extern M2C_UNK D_800746F4;
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern M2C_UNK D_8007F618;
 extern M2C_UNK D_800827A4;
 extern M2C_UNK D_80089B40;
-extern M2C_UNK D_8008AB10;
+extern M2C_UNK pinScoringDisabled;
 
 void func_80019750(void) {
     u8 sp20[0x20];
@@ -38,13 +38,13 @@ void func_80019750(void) {
     u8 *ab;
 
     var_s1 = 0;
-    if ((func_8002DC80((ab = (u8 *)&D_8008AB10), D_8007E4E0) != 0) || (*(s32 *)(ab + 0x30) == 2))
+    if ((func_8002DC80((ab = (u8 *)&pinScoringDisabled), currentPlayer) != 0) || (*(s32 *)(ab + 0x30) == 2))
     {
         var_s1 = 1;
     }
     if (var_s1 != 0)
     {
-        ab = (u8 *)&D_8008AB10;
+        ab = (u8 *)&pinScoringDisabled;
         if (*(s32 *)(ab + 0x30) == 1)
         {
             var_v1 = 0;
@@ -95,7 +95,7 @@ void func_80019750(void) {
                 if (*(s32 *)(ab + 0x30) == 2)
                 {
                 func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
-                sprintfToBuffer(sp40, &D_800746A8, (s32) ((D_8007E4E0 * 0x5C) + (u8 *)&D_8007F618));
+                sprintfToBuffer(sp40, &D_800746A8, (s32) ((currentPlayer * 0x5C) + (u8 *)&D_8007F618));
                 sprintfToBuffer(sp80, &D_8007463C);
                 if (*(s32 *)(ab + 0x18) >= 2)
                 {

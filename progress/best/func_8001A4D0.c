@@ -19,12 +19,12 @@ s32 func_800149E4();
 s32 func_80016868();
 s32 func_80019750();
 s32 func_8001A028();
-s32 func_8002AB14();
+s32 randRange();
 s32 func_8002DC80();
 s32 func_80038924();
 s32 func_80047A68();
 s32 func_80047D74();
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern s32 playerNameTable[];
 extern s32 D_80082044;
 extern char D_800823A8[];
@@ -59,7 +59,7 @@ void func_8001A4D0(void *arg0) {
     void *temp_s0;
     void *temp_v0_2;
 
-    temp_s2 = func_8002AB14(2);
+    temp_s2 = randRange(2);
     func_8001A028(arg0, D_80082D52);
     if (pinScoringDisabled[0] != 0) {
         func_80019750();
@@ -68,8 +68,8 @@ void func_8001A4D0(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x1A) = 0;
     if (pinScoringDisabled[0] != 0) {
         var_s2 = 0;
-        temp_s0 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[D_8007E4E0], void **, 0x44);
-        if ((func_8002DC80(&pinScoringDisabled[0], D_8007E4E0) != 0) || (D_8008AB40 == 2)) {
+        temp_s0 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[currentPlayer], void **, 0x44);
+        if ((func_8002DC80(&pinScoringDisabled[0], currentPlayer) != 0) || (D_8008AB40 == 2)) {
             var_s2 = 1;
         }
         if (var_s2 != 0) {
@@ -79,7 +79,7 @@ void func_8001A4D0(void *arg0) {
                     var_a1 = 1;
                 }
                 if (var_a1 != 0) {
-                    M2C_FIELD(arg0, s16 *, 0x1A) = (s16) (func_8002AB14(2, var_a1) + 2);
+                    M2C_FIELD(arg0, s16 *, 0x1A) = (s16) (randRange(2, var_a1) + 2);
                 } else {
                     goto block_19;
                 }
@@ -92,7 +92,7 @@ void func_8001A4D0(void *arg0) {
                 var_v1 = 1;
             }
             if (var_v1 == 0) {
-                M2C_FIELD(arg0, s16 *, 0x1A) = (s16) (func_8002AB14(3) >= 2);
+                M2C_FIELD(arg0, s16 *, 0x1A) = (s16) (randRange(3) >= 2);
             } else {
 block_19:
                 M2C_FIELD(arg0, s16 *, 0x1A) = 1;
@@ -104,7 +104,7 @@ block_19:
             }
             if (var_v1_2 == 0) {
                 
-                if (func_8002AB14(3) >= 2) {
+                if (randRange(3) >= 2) {
                     var_v1_3 = -1;
                 } else { var_v1_3=0; }
                 goto block_47;
@@ -134,7 +134,7 @@ block_32:
                 }
             }
             if (M2C_FIELD(arg0, s16 *, 0x1A) < 3) {
-                temp_v1_2 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[D_8007E4E0], void ***, 0x44);
+                temp_v1_2 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[currentPlayer], void ***, 0x44);
                 temp_v0_2 = *temp_v1_2;
                 if (M2C_FIELD(M2C_FIELD(temp_v0_2, void *(**)(void *, s32), 0x44)(temp_v1_2 + M2C_FIELD(temp_v0_2, s16 *, 0x40), -1), s16 *, 4) == 0x12C) {
                     M2C_FIELD(arg0, s16 *, 0x1A) = 3;
@@ -162,7 +162,7 @@ block_55:
     if (M2C_FIELD(arg0, s16 *, 0x1A) != 0) {
         switch (temp_v0_3) {
         case 3:
-            var_s0 = func_8002AB14(5);
+            var_s0 = randRange(5);
             if (var_s0 == D_80082EF0) {
                 var_s0 = (var_s0 + 1) % 5;
             }
@@ -178,7 +178,7 @@ block_55:
             func_80038924(D_8008CB50, var_a1_2);
             break;
         case 1:
-            var_a1_2 = func_8002AB14(2) + 0xA;
+            var_a1_2 = randRange(2) + 0xA;
             func_80038924(D_8008CB50, var_a1_2);
             break;
         case 0:

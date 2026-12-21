@@ -8138,8 +8138,8 @@ extern ALGlobals *alGlobals;
 
 
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
-Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *saveFxBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 f32  _doModFunc(ALDelay *d, s32 count);
 
@@ -8164,14 +8164,14 @@ s32 alFxParamHdl(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
  
 
 
 
 
 
-Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *saveFxBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
@@ -8212,7 +8212,7 @@ f32 _doModFunc(ALDelay *d, s32 count);
         outPtr = &r->input[-(d->output - d->rsdelta)];
         alignOffset = ((s32)outPtr & 0x7) >> 1;
 
-        cmdPtr = _loadBuffer(r, outPtr - alignOffset, resampleLen, count + alignOffset, cmdPtr);
+        cmdPtr = queueRingBufferDma(r, outPtr - alignOffset, resampleLen, count + alignOffset, cmdPtr);
 
         ratio = (s32)(ratioF * 0x8000);
         {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   resampleLen + (alignOffset<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   incount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
@@ -8222,7 +8222,7 @@ f32 _doModFunc(ALDelay *d, s32 count);
         d->rsdelta += count - incount;
     } else {
         outPtr = &r->input[-d->output];
-        cmdPtr = _loadBuffer(r, outPtr, buff, incount, cmdPtr);
+        cmdPtr = queueRingBufferDma(r, outPtr, buff, incount, cmdPtr);
     }
 
     return cmdPtr;

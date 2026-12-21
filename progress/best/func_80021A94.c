@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_800205E0(void *, s32);                   /* extern */
 void *func_800205F8(void *, s32);                   /* extern */
 void *func_80020620(void *, s32, s32);              /* extern */
-u8 func_8002AB14(M2C_UNK);                          /* extern */
+u8 randRange(M2C_UNK);                          /* extern */
 
 void func_80021A94(void *arg0, void *arg1) {
     s32 var_a0;
@@ -34,8 +34,8 @@ void func_80021A94(void *arg0, void *arg1) {
     void *temp_v0_4;
 
 loop_1:
-    M2C_FIELD(arg1, u8 *, 0) = func_8002AB14(0x100);
-    temp_v0 = func_8002AB14(0x100);
+    M2C_FIELD(arg1, u8 *, 0) = randRange(0x100);
+    temp_v0 = randRange(0x100);
     temp_a2 = M2C_FIELD(arg1, u8 *, 0);
     M2C_FIELD(arg1, u8 *, 1) = temp_v0;
     if (temp_a2 == 0) {

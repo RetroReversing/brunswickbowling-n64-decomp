@@ -30,7 +30,7 @@ extern M2C_UNK *D_8008ED80;
 extern M2C_UNK D_8008F0BC;
 extern M2C_UNK D_8008F0FC;
 
-void func_8001CE3C(void *arg0) {
+/* Sets up a text panel: resets the sprite modes, splits the text buffer into lines at CR/LF (each line ends with a NUL), and gives the three rows their start positions from y=10 in steps of 5. */ void initTextPanel(void *arg0) {
     M2C_UNK *__base_D_8001CB70;
     s32 var_a0;
     

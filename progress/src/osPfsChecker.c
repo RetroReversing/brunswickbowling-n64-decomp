@@ -72,7 +72,7 @@ typedef struct {
 } __OSInodeCache;
 
 extern s32 corrupted_init(OSPfs *pfs, __OSInodeCache *cache);
-extern s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
+extern s32 pfsCountInodeCopies(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
 extern s32 __osCheckId(OSPfs *pfs);
 extern s32 __osGetId(OSPfs *pfs);
 extern s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
@@ -137,7 +137,7 @@ extern void bzero(void *, int);
                         }
                     }
 
-                    if ((chainDiff = corrupted(pfs, page, &cache) - expectedChain) != 0) {
+                    if ((chainDiff = pfsCountInodeCopies(pfs, page, &cache) - expectedChain) != 0) {
                         break;
                     }
 

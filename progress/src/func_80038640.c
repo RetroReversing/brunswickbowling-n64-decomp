@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 s32 strcpy();
 extern char D_80078030[];
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern s32 playerNameTable[];
 
 void func_80038640(s32 arg0, void *arg1, s32 *arg2, s32 *arg3) {
     s32 temp;
 
-    *arg3 = M2C_FIELD(playerNameTable[D_8007E4E0], s32 *, 0x24);
+    *arg3 = M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24);
     if (arg0 < 7) {
         *arg2 = 1;
         temp = arg0 * 3;

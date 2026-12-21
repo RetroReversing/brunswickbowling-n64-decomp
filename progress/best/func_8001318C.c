@@ -16,7 +16,7 @@ s32 func_80011CA4();
 s32 func_80020A4C();
 extern const s32 D_8007DA40;
 extern char D_8007DA48[];
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char D_8007F618[];
 extern char playerNameTable[];
 extern char D_80083BA8[];
@@ -37,7 +37,7 @@ s32 func_8001318C(s32 arg0) {
     *temp_t1 = temp_a3;
     { M2C_FIELD(temp_a3, void **, 0x50) = (void *) ((D_8007DA40 * 0x2C) + D_8008AD48); }
     temp_a2 = (D_8007DA40 * 0x1C4) + __base_D_8007DA48;
-    D_8007E4E0 = D_8007DA40;
+    currentPlayer = D_8007DA40;
     D_8007DA40 += 1;
     loop_goto_1:
     {
@@ -48,7 +48,7 @@ s32 func_8001318C(s32 arg0) {
         goto loop_goto_1;
     }
     __repair_narrow_0 = (u8) D_8008E9D0;
-    M2C_FIELD(((D_8007E4E0 * 0x1C4) + __base_D_8007DA48), u8 *, 0x1B8) = __repair_narrow_0;
-    func_80011CA4((D_8007E4E0 * 0x5C) + D_8007F618, (D_8007E4E0 * 0x1C4) + __base_D_8007DA48, 1);
+    M2C_FIELD(((currentPlayer * 0x1C4) + __base_D_8007DA48), u8 *, 0x1B8) = __repair_narrow_0;
+    func_80011CA4((currentPlayer * 0x5C) + D_8007F618, (currentPlayer * 0x1C4) + __base_D_8007DA48, 1);
     return 1;
 }

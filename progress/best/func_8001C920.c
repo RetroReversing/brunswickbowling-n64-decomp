@@ -16,7 +16,7 @@ s32 func_800137B0();
 s32 func_800235F0();
 s32 func_80023634();
 extern s32 D_80074CD8;
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern u8 D_8007F631;
 extern s32 playerNameTable;
 extern s32 D_80081B20;
@@ -41,7 +41,7 @@ void func_8001C920(s32 arg0) {
     func_800235F0(arg0);
     var_a1 = 0;
     __base_D_80081AD0 = &playerNameTable;
-    if (((*(s8 *)((s8 *)(((__base_D_80081AD0))[D_8007E4E0]) + 0x2F)) != 0) || (D_8008B3CC != 0)) {
+    if (((*(s8 *)((s8 *)(((__base_D_80081AD0))[currentPlayer]) + 0x2F)) != 0) || (D_8008B3CC != 0)) {
         var_a1 = 1;
     }
     if (var_a1 != 0) {

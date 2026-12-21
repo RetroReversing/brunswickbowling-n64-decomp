@@ -3,7 +3,7 @@ extern int D_8008AB40;
 s32 func_80024EE0();
 s32 func_80024FDC();
 s32 func_80025084();
-u32 func_8002AB14();
+u32 randRange();
 s32 func_8002DC00();
 s32 sprintfToBuffer();
 extern u8 D_80073FE4;
@@ -47,7 +47,7 @@ extern char D_80074250[];
 extern char D_8007426C[];
 extern char D_80074284[];
 extern char D_80074294[];
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char playerNameTable[];
 extern u32 D_80082E58;
 extern u8 D_8008AAC8;
@@ -74,7 +74,7 @@ u32 __repair_result___repair_result_r;
     s32 k;
     u8 cls;
 
-    rec = *(u8 **)(playerNameTable + D_8007E4E0 * 4);
+    rec = *(u8 **)(playerNameTable + currentPlayer * 4);
     s0 = *(u8 **)(rec + 0x50);
     if (pinScoringDisabled[0] != 0) {
         v = 0;
@@ -84,12 +84,12 @@ u32 __repair_result___repair_result_r;
         if (v != 0) {
             if ((((__repair_view4_s32 *)&pinScoringDisabled)->field) == 1) {
                 s1 = &D_80073FE4;
-            } else if (func_8002DC00(&pinScoringDisabled[0], D_8007E4E0) != 0) {
+            } else if (func_8002DC00(&pinScoringDisabled[0], currentPlayer) != 0) {
                 s1 = &D_80073FEC;
             } else {
                 s1 = &D_80073FF4;
             }
-            if (func_8002AB14(2) != 0) {
+            if (randRange(2) != 0) {
                 k = 0;
                 if (D_8008AB28 >= 2) {
                     k = 0x73;
@@ -101,7 +101,7 @@ u32 __repair_result___repair_result_r;
             sprintfToBuffer(&D_8008AAC8, D_80074010, (s32) s1, (u16) sp18);
             return;
         }
-        r = func_8002AB14(2);
+        r = randRange(2);
         switch (r) {
         case 0:
             func_80024EE0(D_8008AB2C, sp18);
@@ -126,7 +126,7 @@ u32 __repair_result___repair_result_r;
             D_8008AAC8 = 0;
             symBase = &D_8008AAC8;
             do {
-                r = func_8002AB14(0xD);
+                r = randRange(0xD);
                 switch (r) {
 __repair_addr = (char *)(ent + 0);
 
@@ -204,8 +204,8 @@ __repair_addr = (char *)(ent + 0);
             return;
         }
         s0 = NULL;
-        if (func_8002AB14(3) == 2) {
-            v = *(s32 *)(*(u8 **)(playerNameTable + D_8007E4E0 * 4) + 0x4C);
+        if (randRange(3) == 2) {
+            v = *(s32 *)(*(u8 **)(playerNameTable + currentPlayer * 4) + 0x4C);
             if (v != 0) {
                 s0 = (u8 *) v;
             }
@@ -213,8 +213,8 @@ __repair_addr = (char *)(ent + 0);
             s1 = &D_80074188;
         }
         if (s0 == NULL) {
-            if (func_8002AB14(2) == 1) {
-                v = *(s32 *)(*(u8 **)(playerNameTable + D_8007E4E0 * 4) + 0x48);
+            if (randRange(2) == 1) {
+                v = *(s32 *)(*(u8 **)(playerNameTable + currentPlayer * 4) + 0x48);
                 if (v != 0) {
                     s0 = (u8 *) v;
                 }
@@ -231,7 +231,7 @@ __repair_addr = (char *)(ent + 0);
 block_85:
             if (s0 == NULL) {
 block_87:
-                v = *(s32 *)(*(u8 **)(playerNameTable + D_8007E4E0 * 4) + 0x50);
+                v = *(s32 *)(*(u8 **)(playerNameTable + currentPlayer * 4) + 0x50);
                 s0 = NULL;
                 if (v != 0) {
                     s0 = (u8 *) v;
@@ -241,7 +241,7 @@ block_87:
             }
         }
         do {
-            __repair_result_r = func_8002AB14(s3);
+            __repair_result_r = randRange(s3);
         } while (__repair_result_r == D_80082E58);
         D_80082E58 = __repair_result_r;
         switch (__repair_result_r) {
@@ -293,7 +293,7 @@ block_87:
             sprintfToBuffer(&D_8008AAC8, D_80074284, *(u16 *)(s0 + 0xC), (u16) s1);
             return;
         default:
-            sprintfToBuffer(&D_8008AAC8, D_80074294, func_8002AB14(0x32) + 0xA);
+            sprintfToBuffer(&D_8008AAC8, D_80074294, randRange(0x32) + 0xA);
             return;
         }
     }

@@ -1,4 +1,4 @@
-void func_8002AB14(s32);
+void randRange(s32);
 void func_8003A1C0(void);
 void func_8003B130(void);
 void func_8003B244(s32);
@@ -16,7 +16,7 @@ void func_80043108(void *arg0, s32 arg1) {
 
     *(s32 *)((char *) arg0 + 0x31C) = 0;
     *(s32 *)((char *) arg0 + 0x2E8) = arg1;
-    func_8002AB14(3);
+    randRange(3);
     v = 0;
     if ((D_8007D704 != 0) || (statsEnabled != 0) || (pinScoringDisabled != 0)) {
         v = 1;

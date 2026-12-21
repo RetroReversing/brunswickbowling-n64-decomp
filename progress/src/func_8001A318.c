@@ -1,4 +1,4 @@
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern void *playerNameTable[];
 extern s32 pinScoringDisabled;
 extern char D_8008C9CC[];
@@ -13,7 +13,7 @@ void func_8001A318(void *arg0) {
     if (pinScoringDisabled != 0) {
         var_s0 = 1;
     } else {
-        temp_v0 = *(void ***)((char *)playerNameTable[D_8007E4E0] + 0x44);
+        temp_v0 = *(void ***)((char *)playerNameTable[currentPlayer] + 0x44);
         temp_v1 = *temp_v0;
         if (((u8 *)(*(void *(**)(void *, s32))((char *)temp_v1 + 0x44))((char *)temp_v0 + *(s16 *)((char *)temp_v1 + 0x40), -1))[0xD] == 0) {
             var_s0 = 1;

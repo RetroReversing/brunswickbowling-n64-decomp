@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_80089B1C;
 extern unsigned char D_80089B21;
-s32 func_8002AB14();
+s32 randRange();
 s32 func_80037264();
 s32 startVoiceRequest();
 extern s32 D_80089B38;
@@ -64,7 +64,7 @@ extern char D_80092880[];
     }
     if ((s16) M2C_FIELD(slotState, u16 *, 0x18) == 0) {
         do {
-            nextSlot = func_8002AB14(0xA);
+            nextSlot = randRange(0xA);
         } while (nextSlot == slot);
         toggleSlotBit(slotState, nextSlot, 1);
     }

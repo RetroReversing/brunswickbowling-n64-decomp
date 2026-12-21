@@ -44,7 +44,7 @@ extern s32 D_800764C4;
 extern s32 D_800764D0;
 extern s32 D_800764DC;
 extern s32 D_800764E8;
-extern s32 D_8007E4E0[];
+extern s32 currentPlayer[];
 extern char playerNameTable[];
 extern s32 D_80082760[];
 extern s32 tvRoundCounter;
@@ -103,10 +103,10 @@ s32 __repair_phase_temp_s2;
     sp158 = (*(&D_8008ED84));
     (*(&D_8008ED84)) = 1;
     func_80045050(D_8008ED80, 0x64, 0x23, 0, 0x1B8, 0xAA, 0, 0, 0, 2, 0);
-    temp_v1 = *(s32 *)((D_8007E4E0[0] * 4) + playerNameTable);
+    temp_v1 = *(s32 *)((currentPlayer[0] * 4) + playerNameTable);
     temp_s2 = M2C_FIELD(temp_v1, s8 *, 0x2F) + 1;
     func_80039738(D_8008CEB0, 1, 1, 0x140, 0x29, temp_v1);
-    if (M2C_FIELD(*(s32 *)((D_8007E4E0[0] * 4) + playerNameTable), s32 *, 0x24) != 0) {
+    if (M2C_FIELD(*(s32 *)((currentPlayer[0] * 4) + playerNameTable), s32 *, 0x24) != 0) {
         var_a2 = D_80076404;
     } else {
         var_a2 = D_8007640C;
@@ -126,7 +126,7 @@ s32 __repair_phase_temp_s2;
     }
     sp140 = D_80076430;
     sp144 = D_8007643C;
-    temp_a0 = __repair_slot(playerNameTable, D_8007E4E0[0]);
+    temp_a0 = __repair_slot(playerNameTable, currentPlayer[0]);
     temp_v1_2 = M2C_FIELD(*temp_a0, void **, 0x50);
     var_v0_entry = NULL;
     do { if (temp_v1_2 != NULL) {

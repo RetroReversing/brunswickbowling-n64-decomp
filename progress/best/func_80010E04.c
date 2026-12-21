@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_8002AB14();
+u32 randRange();
 s32 func_80010DD0();
 extern f64 D_8007D6C0;
 extern char D_8007D6C8[];
@@ -164,14 +164,14 @@ block_35:
             }
         }
     temp_s1 = *(s32 *)((arg2 * 4) + D_8007D6C8);
-    temp_call = func_8002AB14(temp_s1);
+    temp_call = randRange(temp_s1);
     temp_s2 = temp_s1 / 2;
     temp_s0 = var_s3 * 0x28;
     *arg3 = M2C_FIELD((*arg0 + temp_s0), f64 *, 0x10) + (D_8007D6C0 * (f64) (s32) (temp_call - (u32) temp_s2));
-    temp_call = func_8002AB14(temp_s1);
+    temp_call = randRange(temp_s1);
     *arg4 = M2C_FIELD((*arg0 + temp_s0), f64 *, 0x18) + (D_8007D6C0 * (f64) (s32) (temp_call - (u32) temp_s2));
-    temp_call = func_8002AB14(temp_s1);
+    temp_call = randRange(temp_s1);
     *arg5 = M2C_FIELD((*arg0 + temp_s0), f64 *, 0x20) + (D_8007D6C0 * (f64) (s32) (temp_call * 10U - ((u32) temp_s1 * 5U)));
-    temp_call = func_8002AB14(temp_s1);
+    temp_call = randRange(temp_s1);
     *arg6 = M2C_FIELD((*arg0 + temp_s0), f64 *, 0x28) + (D_8007D6C0 * (f64) (s32) (temp_call - (u32) temp_s2));
 }

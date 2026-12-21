@@ -8,7 +8,7 @@ volatile unsigned int copyFromRomBytes(u32, u32, u32);
 s32 storeBytes(u32, u32, u32);
 s32 fillBytes(u32, s32, u32);
 s32 copyRomBytes(u32, u32, u32);
-extern MemRegion D_800A4910[];
+extern MemRegion memRegions[];
 extern u8 D_8F0A4D40[];
 /* Copies a block between the cart buffer at 0xB1FE0000 and the mapped memory at remoteAddr: direction 1 loads memory into the buffer (zero-filling unmapped parts), any other value writes the buffer back. */ /* Copies a block between the cart buffer at 0xB1FE0000 and the mapped memory region at remoteAddr: direction 1 loads memory into the buffer (zero-filling unmapped parts), any other value writes the buffer back. */ void transferCartBlock(s32 direction)
 {
@@ -32,7 +32,7 @@ extern u8 D_8F0A4D40[];
   while (bytesLeft != 0)
   {
     i = 0;
-    while (remoteAddr < D_800A4910[i].start || D_800A4910[i].end < remoteAddr)
+    while (remoteAddr < memRegions[i].start || memRegions[i].end < remoteAddr)
     {
       i++;
     }
@@ -43,10 +43,10 @@ extern u8 D_8F0A4D40[];
     }
     else
     {
-      flags = D_800A4910[i].flags;
+      flags = memRegions[i].flags;
       {
         u32 last = remoteAddr - 1;
-        chunkSize = D_800A4910[i].end - last;
+        chunkSize = memRegions[i].end - last;
       }
     }
     if (bytesLeft < chunkSize)

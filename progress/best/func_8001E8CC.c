@@ -21,7 +21,7 @@ s32 func_80023B50();
 s32 func_8004FC3C();
 extern char D_8001E3D0[];
 extern char D_8007DA48[];
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char D_80081B20[];
 extern void *D_80082780;
 extern char D_800836F0[];
@@ -88,7 +88,7 @@ loop_4:
                     temp_v0_3 = M2C_FIELD(temp_v0_2, u8 *, 1) == 0;
                 }
                 __base_D_8007DA48 = D_8007DA48;
-                if ((temp_v0_3 == 0) && (func_800208B0(D_80083BA8, (D_8007E4E0 * 0x1C4) + __base_D_8007DA48 + 8) == 0))
+                if ((temp_v0_3 == 0) && (func_800208B0(D_80083BA8, (currentPlayer * 0x1C4) + __base_D_8007DA48 + 8) == 0))
                 {
                     var_s1 = 1;
                 }

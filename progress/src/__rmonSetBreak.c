@@ -41,6 +41,9 @@ extern void osInvalICache(void*, s32);
  * Uses a free slot in the break table (method 1 selects the safe table, which
  * writes through __rmonWriteWordTo), patches the instruction with a BREAK code
  * encoding the slot index, and replies with the slot number and saved instruction. */
+/**
+ * Comment only; the name and locals already read clearly.
+ */
 s32 __rmonSetBreak(KKHeader* header) {
     register KKSetBkptRequest* request = (KKSetBkptRequest*)header;
     register BreakInfo* breakBase;

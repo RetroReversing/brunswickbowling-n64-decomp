@@ -66,7 +66,7 @@ typedef struct {
     s32 m110;
 } Rec_func_800256F0_temp_s0_2;
 
-void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 *arg7, s32 arg8) {
+void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 *arg7, s32 arg8) {
     s32 sp48 ;
     s16 key_copy;
     s32 __add_a;

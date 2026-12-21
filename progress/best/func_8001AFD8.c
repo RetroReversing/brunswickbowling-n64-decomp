@@ -20,7 +20,7 @@ M2C_UNK func_8001A0C4(M2C_UNK *);                   /* extern */
 M2C_UNK func_8001A12C(M2C_UNK *);                   /* extern */
 M2C_UNK func_8001AA60(); /* extern */
 M2C_UNK updateScoreStats(void *);                      /* extern */
-s32 func_8002AB14(M2C_UNK);                         /* extern */
+s32 randRange(M2C_UNK);                         /* extern */
 M2C_UNK func_80032A74(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80032AB0(M2C_UNK *, M2C_UNK);          /* extern */
 s32 func_80032CE8(M2C_UNK *);                       /* extern */
@@ -136,7 +136,7 @@ s32 func_8001AFD8(void *arg0) {
         temp_v1 = M2C_FIELD(arg0, s32 *, 0x3C);
         if (temp_v1 == 0)
         {
-            func_800149E4(D_80082198[(func_8002AB14(3) >= 2)]);
+            func_800149E4(D_80082198[(randRange(3) >= 2)]);
         }
         else if (temp_v1 == 3)
         {

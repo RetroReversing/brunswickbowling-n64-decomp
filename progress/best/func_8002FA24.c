@@ -29,7 +29,7 @@ s32 func_800316AC();
 s32 func_80031F58();
 s32 func_800343AC();
 s32 startVoiceRequest();
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char D_8007F618[];
 extern char playerNameTable[];
 extern s32 D_80082760;
@@ -146,7 +146,7 @@ do { __base_D_8007F618 = D_8007F618; var_a0_3 = __base_D_8007F618 + 0x1CC; } whi
                     var_a2 -= 1;
                     var_a0_3 -= 0x5C;
                 } while (var_a2 >= 0);
-                D_8007E4E0 = 0;
+                currentPlayer = 0;
                 func_80015E04(&D_80082760, var_a1, var_a2);
             }
             

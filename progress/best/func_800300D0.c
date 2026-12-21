@@ -1,14 +1,14 @@
 s32 func_8001268C(s32 *);
 s32 func_80012BA4(s32 *);
 s32 func_8002AAC0(s32);
-s32 func_8002AB14(s32);
+s32 randRange(s32);
 s32 func_800318E4(void *, u8, s32 *);
 extern s32 D_8007DA40;
 extern s32 D_8007F618;
 extern s32 D_80081A08;
 inline static int inline_fn(u16 arg0, s32 arg1)
 {
-  return arg0 + func_8002AB14(arg1);
+  return arg0 + randRange(arg1);
 }
 
 void func_800300D0(void *arg0)

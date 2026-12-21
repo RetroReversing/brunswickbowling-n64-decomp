@@ -1,4 +1,4 @@
-/* adapted from similar verified C in __rmonSetSRegs in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in rmonSetSRegs in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 length;
     u8 code;
@@ -41,7 +41,7 @@ extern u32 rmonSavedSpPc;
 extern u32 rmonSavedImemWord;
 extern u32 rmonSavedDmem0;
 
-/* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ s32 __rmonSetSRegs(KKHeader *req) {
+/* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ /* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ s32 rmonSetSRegs(KKHeader *req) {
     register KKCpScalarRegsetRequest *request = (KKCpScalarRegsetRequest *)req;
     KKObjectEvent replyEvent;
     int sregIndex;

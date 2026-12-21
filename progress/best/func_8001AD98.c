@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 
 void func_8001A444();
 void func_8001AA60();
-u32 func_8002AB14();
+u32 randRange();
 s32 func_8000FB40();
 s32 func_800149E4();
 s32 setupObjectFromRecord();
 s32 func_80032744();
 s32 func_80032870();
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char playerNameTable[];
 extern char D_80082368[];
 extern char D_800827A4[];
@@ -101,7 +101,7 @@ void func_8001AD98(void *arg0) {
     }
     D_8008996C = 0;
     __base_D_80081AD0 = playerNameTable;
-    if ((M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
+    if ((M2C_FIELD(*(s32 *)((currentPlayer * 4) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
         setupObjectFromRecord(D_8008B470, D_800827C4, 1, M2C_FIELD(var_a0_2, s32 *, 0x0));
     } else {
         func_80032744(D_8008B470, 0, 1);
@@ -115,13 +115,13 @@ void func_8001AD98(void *arg0) {
     func_80032870(D_8008B470);
     if ((D_80089248 ^ 1) == 0) {
         var_a0_3 = 2;
-        var_v0 = func_8002AB14(var_a0_3);
+        var_v0 = randRange(var_a0_3);
     } else {
         var_a0_3_b1 = 4;
         if ((D_80089248 ^ 2) == 0) {
-            var_v0 = func_8002AB14(2) + 2;
+            var_v0 = randRange(2) + 2;
         } else {
-            var_v0 = func_8002AB14(var_a0_3_b1);
+            var_v0 = randRange(var_a0_3_b1);
         }
     }
     func_800149E4(*(s32 *)((var_v0 * 4) + D_80082368));

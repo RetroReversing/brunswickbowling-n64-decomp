@@ -4,7 +4,7 @@ typedef struct { s32 w[11]; } S2C;
 
 extern s32 D_8007DA40;
 extern S1C4 D_8007DA48[];
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern S5C D_8007F618[];
 extern S2C D_8008AD48[];
 extern S2C D_8008AE7C[];
@@ -28,7 +28,7 @@ s32 func_8001DF70(s32 arg0) {
     S5C *d5;
     S5C *s5;
 
-    D_8007E4E0 = 0;
+    currentPlayer = 0;
     D_8007DA40 = D_8007DA40 - 1;
     i = arg0; do { if (arg0 < D_8007DA40) {
         tab1 = D_8008AE7C;

@@ -5,7 +5,7 @@ s32 func_8002E8F0();
 s32 func_80031FD4();
 extern s32 D_8007DA40;
 extern char D_8007DA48[];
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char D_8007F618[];
 extern s32 D_80082760;
 extern char D_8008AD1C[];
@@ -61,7 +61,7 @@ void func_800215AC(void *arg0)
   void *temp;
   void *temp2;
   __base_D_8007DA48 = 0;
-  temp_fp = D_8007E4E0;
+  temp_fp = currentPlayer;
   if (((Rec_func_800215AC_arg0 *) arg0)->m8 != 0)
   {
     var_s0_2_entry = D_80082760;
@@ -75,7 +75,7 @@ void func_800215AC(void *arg0)
     s32 __block_temp_v1;
     ((Rec_func_800215AC_D_8007F618 *) D_8007F618)->m50 = D_8008AD48;
     ((Rec_func_800215AC_D_8007F618 *) D_8007F618)->m4C = D_8008AD1C;
-    D_8007E4E0 = 0;
+    currentPlayer = 0;
     ((Rec_func_800215AC_D_8007F618 *) D_8007F618)->m48 = D_8008AE7C;
     var_v0_2 = 0 < 3;
     var_s0 = 0;
@@ -89,7 +89,7 @@ void func_800215AC(void *arg0)
         var_s0 += 1;
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0_1;
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
-        __index_D_8007DA48 = D_8007E4E0 * 0x1C4;
+        __index_D_8007DA48 = currentPlayer * 0x1C4;
         __repair_phase___base_D_8007DA48 = D_8007DA48;
         streamBowler(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, D_8007F618, var_s0);
         var_v0_2 = var_s0 < 3;
@@ -104,26 +104,26 @@ void func_800215AC(void *arg0)
   }
   else
   {
-    D_8007E4E0 = 0;
+    currentPlayer = 0;
     while (1)
     {
-      if (D_8007E4E0 < D_8007DA40)
+      if (currentPlayer < D_8007DA40)
       {
-        temp2 = (void *) ((D_8007E4E0 * 0x50) + ((s32) arg0));
+        temp2 = (void *) ((currentPlayer * 0x50) + ((s32) arg0));
         temp_v0 = (void *) temp2; temp_v0 = (void *) (((char *) temp_v0) + ((s32) 0x20));
-        temp_a1 = (D_8007E4E0 * 0x5C) + D_8007F618;
-        temp_v1 = D_8007E4E0 * 0x2C;
+        temp_a1 = (currentPlayer * 0x5C) + D_8007F618;
+        temp_v1 = currentPlayer * 0x2C;
         ((Rec_func_800215AC_temp_a1 *) temp_a1)->m50 = (void *) (temp_v1 + D_8008AD48);
         ((Rec_func_800215AC_temp_a1 *) temp_a1)->m4C = 0;
         ((Rec_func_800215AC_temp_a1 *) temp_a1)->m48 = (void *) (temp_v1 + D_8008AE7C);
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0;
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
-        streamBowler((D_8007E4E0 * 0x1C4) + D_8007DA48, temp_a1, 2, temp_v0);
+        streamBowler((currentPlayer * 0x1C4) + D_8007DA48, temp_a1, 2, temp_v0);
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
-        ((Rec_func_800215AC_arg0 *) arg0)->m0 = inline_fn(((D_8007E4E0 * 0x50) + ((s32) arg0)) + 0x12BC);
-        streamBowler((D_8007E4E0 * 0x1C4) + D_8007DA48, (D_8007E4E0 * 0x5C) + D_8007F618, 2);
-        func_80011CA4((D_8007E4E0 * 0x5C) + D_8007F618, (D_8007E4E0 * 0x1C4) + D_8007DA48, 1);
-        D_8007E4E0 += 1;
+        ((Rec_func_800215AC_arg0 *) arg0)->m0 = inline_fn(((currentPlayer * 0x50) + ((s32) arg0)) + 0x12BC);
+        streamBowler((currentPlayer * 0x1C4) + D_8007DA48, (currentPlayer * 0x5C) + D_8007F618, 2);
+        func_80011CA4((currentPlayer * 0x5C) + D_8007F618, (currentPlayer * 0x1C4) + D_8007DA48, 1);
+        currentPlayer += 1;
       }
       else
       {
@@ -161,6 +161,6 @@ void func_800215AC(void *arg0)
     var_s1_3 += 0x2C;
   }
   while (var_s0_2 < 7);
-  D_8007E4E0 = temp_fp;
+  currentPlayer = temp_fp;
 }
 

@@ -15,7 +15,7 @@ s32 func_80032870();
 s32 func_80037264();
 s32 func_8003AEBC();
 s32 func_800452EC();
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern char playerNameTable[];
 extern char D_800827A4[];
 extern char D_80089830[];
@@ -70,7 +70,7 @@ void func_800330A4(void *arg0) {
     func_80037264(WORD(D_8008BA80), 0, 1, 0, BYTE(D_8008BA80, 5), 4);
     func_80037264(WORD(D_8008BA80), 0, 1, 0, BYTE(D_8008BA80, 6), 4);
     func_80037264(WORD(D_8008BA88), 0, 1, 0, BYTE(D_8008BA88, 5), 4);
-    func_8003AEBC(BYTE(FLD(playerNameTable, D_8007E4E0 * 4), 0x1F));
+    func_8003AEBC(BYTE(FLD(playerNameTable, currentPlayer * 4), 0x1F));
     b = D_8008B470;
     func_8002AAC0(HALF(b, 0x35C));
     func_8000EC00(HALF(b, 0x35E), 1);

@@ -7916,14 +7916,14 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 static
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 
 s32
 alLoadParam(void *filter, s32 paramID, void *param);
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *decodeAdpcmChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 
@@ -7970,7 +7970,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
     byteCount =  frameCount* 9 ;
 
     if (isLooped){
-        cmd = _decodeChunk(cmd, f, decodeSamples, byteCount, *outp, inp, f->first);
+        cmd = decodeAdpcmChunk(cmd, f, decodeSamples, byteCount, *outp, inp, f->first);
 
         if (f->lastsam)
             *outp += (f->lastsam<<1);
@@ -7996,7 +7996,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
             if (decodeSamples<0) decodeSamples = 0;
             frameCount = (decodeSamples+ 16 -1)>> 4 ;
             byteCount =  frameCount* 9 ;
-            cmd = _decodeChunk(cmd, f, decodeSamples, byteCount, op, inp, f->first | 0x02 );
+            cmd = decodeAdpcmChunk(cmd, f, decodeSamples, byteCount, op, inp, f->first | 0x02 );
             {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   op+(f->lastsam<<1)  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   endAddr  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   sampleCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
         }
 
@@ -8020,7 +8020,7 @@ Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s
 
     if ((overSamples - (overSamples & 0xf))< outCount){
         wasDecoded = 1;
-        cmd = _decodeChunk(cmd, f, sampleCount - overSamples, byteCount, *outp, inp, f->first);
+        cmd = decodeAdpcmChunk(cmd, f, sampleCount - overSamples, byteCount, *outp, inp, f->first);
 
         if (f->lastsam)
             *outp += (f->lastsam<<1);

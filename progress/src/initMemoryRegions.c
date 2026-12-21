@@ -11,12 +11,12 @@ void restoreInterrupts();
 void piWriteWord();
 void func_80056680();
 extern u32 D_800971F0[];
-extern Region D_800A4910[];
+extern Region memRegions[];
 extern u8 D_800A5060;
 extern u8 D_800A5062;
 
-/* Rebuilds D_800A4910 from the RDRAM map table, trimming the top entries for expansion-pak sizes, with interrupts masked. */
-void initMemoryRegions(void) {
+/* Rebuilds memRegions from the RDRAM map table, trimming the top entries for expansion-pak sizes, with interrupts masked. */
+/* Rebuilds memRegions from the RDRAM map table, trimming the top entries for expansion-pak sizes, with interrupts masked. */ void initMemoryRegions(void) {
     u32 *mapEntry;
     u32 regionStart;
     u32 count;
@@ -41,15 +41,15 @@ void initMemoryRegions(void) {
     }
     count = 0;
     do {
-        D_800A4910[count].start = regionStart;
-        D_800A4910[count].end = *mapEntry++;
-        D_800A4910[count].attr = *mapEntry++;
-        regionStart = D_800A4910[count].end + 1;
+        memRegions[count].start = regionStart;
+        memRegions[count].end = *mapEntry++;
+        memRegions[count].attr = *mapEntry++;
+        regionStart = memRegions[count].end + 1;
         count++;
     } while (regionStart != 0);
     for (; count < 0x10; count++) {
-        D_800A4910[count].start = -1;
-        D_800A4910[count].attr = 0;
+        memRegions[count].start = -1;
+        memRegions[count].attr = 0;
     }
     restoreInterrupts(savedInt);
 }

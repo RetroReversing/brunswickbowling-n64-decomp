@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 s32 func_80037744();
 extern char D_8008BA90[];
-extern char D_8008C90C[];
-extern u8 D_8008F340;
+extern char soundVoiceRequest[];
+extern u8 soundVariantPlaying;
 
-void func_80046188(void *arg0) {
+void stopActiveSoundVoice(void *arg0) {
     char *__base_D_8008BA90;
     s32 *sp10;
     s32 *sp18;
@@ -26,8 +26,8 @@ void func_80046188(void *arg0) {
     s32 var_a1;
     s32 temp;
 
-    if (D_8008F340 != 0) {
-        func_80037744(D_8008C90C);
+    if (soundVariantPlaying != 0) {
+        func_80037744(soundVoiceRequest);
         __base_D_8008BA90 = D_8008BA90;
         do { do { temp_a0 = __base_D_8008BA90 + 8; } while (0); } while (0);
         (*(s8 *)((s8 *)arg0 + 0x14)) = 0;
@@ -39,7 +39,7 @@ void func_80046188(void *arg0) {
         while (0);
         sp10 = var_v0;
         var_a1 = 1;
-D_8008F340 = 0;
+soundVariantPlaying = 0;
 loop_2:
         sp18 = temp_a0;
         { s8 *__loop_base = (s8 *)arg0 + 0;

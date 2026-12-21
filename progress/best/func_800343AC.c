@@ -14,7 +14,7 @@ s32 func_8004217C();
 s32 func_800431D4();
 s32 func_800431F4();
 s32 initMenuSprites();
-s32 func_80046188();
+s32 stopActiveSoundVoice();
 s32 func_80046730();
 s32 func_80048718();
 s32 func_8004DAF8();
@@ -158,7 +158,7 @@ void **__repair_phase_var_v1;
     }
     while (0);
   }
-  func_80046188(&D_8008F2F0);
+  stopActiveSoundVoice(&D_8008F2F0);
   func_8001AD28(&D_80082F00);
   func_800431D4(&D_8008ED80);
   func_8004DAF8();

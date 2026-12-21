@@ -17,7 +17,7 @@ s32 func_8005978C();
 extern char D_80073F54[];
 extern char D_80073F5C[];
 extern s32 playerCount;
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern void *playerNameTable;
 
 #define sp10 ((s32 *)(sp + 0x10))
@@ -45,7 +45,7 @@ void func_80016610(void) {
     void **var_v1;
     void *temp_v0;
 
-    temp_v1 = (*(void ***)((s8 *)((&playerNameTable)[D_8007E4E0]) + 0x44));
+    temp_v1 = (*(void ***)((s8 *)((&playerNameTable)[currentPlayer]) + 0x44));
     temp_v0 = *temp_v1;
     if ((*(s32 (**)(void *))((s8 *)temp_v0 + 0x3C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0 + 0x38))) >= 4) {
         var_t0 = 0;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_80012B50(s32, s32); /* matched callee */
 void func_80016C40(s32); /* matched callee */
 void func_8001C210(void *, void **); /* matched callee */
-u32 func_8002AB14(s32); /* matched callee */
+u32 randRange(s32); /* matched callee */
 M2C_UNK func_8002EA58(void);            /* extern */
 M2C_UNK func_8003051C(void *, s32, s32, M2C_UNK);   /* extern */
 s32 func_80031640(void *, s32); /* matched callee */
@@ -93,7 +93,7 @@ for (;;)
 {
                 if (var_s1 < 4) {
                     s32 var_a0_a1;
-                    var_a0_a1 = func_8002AB14(7) + 1;
+                    var_a0_a1 = randRange(7) + 1;
                     do {
                         var_t0 = 0;
                         var_a3 = 0;

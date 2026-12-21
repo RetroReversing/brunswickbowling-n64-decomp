@@ -1,32 +1,8 @@
-/* identical to func_80108BAC in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005FEEC in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80015E5C in Forsaken (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001B97C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80010ECC in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000E8AC in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007244C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003D32C in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80067E3C in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003910C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004645C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _decodeChunk in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to func_80102DD0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to saveFxBuffer in Glover (local match library) (matched), with its names changed by decompdecomp */
+/* identical to saveFxBuffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+/* identical to saveFxBuffer in V-RALLY (matched), with its names changed by decompdecomp */
  
-
-
 
 
 
@@ -3001,7 +2977,7 @@ typedef struct ALLink_s {
 } ALLink;
 
 void    alUnlink(ALLink *element);
-void    alLink(ALLink *element, ALLink *after);
+void    al_link_push(ALLink *element, ALLink *after);
 
 typedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);
 typedef ALDMAproc (*ALDMANew)(void *state);
@@ -3839,6 +3815,168 @@ s32             alSndpGetState(ALSndPlayer *sndp);
 
 
 
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+typedef	void (*OSErrorHandler)(s16, s16, ...);
+
+OSErrorHandler	osSetErrorHandler(OSErrorHandler);
 
 
 
@@ -5239,7 +5377,7 @@ extern void		osViExtendVStart(u32);
 extern void		osViSetSpecialFeatures(u32);
 extern void		osViSetMode(OSViMode *);
 extern void		osViSetEvent(OSMesgQueue *, OSMesg, u32);
-extern void		osViSwapBuffer(void *);
+extern void		viSetSwapBuffer(void *);
 extern void		osViBlack(u8);
 extern void		osViFade(u8, u16);
 extern void		osViRepeatLine(u8);
@@ -7521,85 +7659,11 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
- 
-
-
-
-
-
-
-
 
 
 
 
  
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -7628,116 +7692,26 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
-
-
+ 
+extern u32  __osGetCause(void);
+extern void __osSetCause(u32);
+extern u32  __osGetCompare(void);
+extern void __osSetCompare(u32);
+extern u32  __osGetConfig(void);
+extern void __osSetConfig(u32);
+extern void __osSetCount(u32);
+extern u32  __osGetSR(void);
+extern void __osSetSR(u32);
+extern u32  __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern u32  __osGetWatchLo(void);
+extern void __osSetWatchLo(u32);
 
  
+extern u32  __osSetFpcCsr(u32);
+extern u32  __osGetFpcCsr(void);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
- 
-
-
-
- 
 
 
 
@@ -7766,35 +7740,6 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -7804,16 +7749,15 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
  
 
+extern void 		__osSetHWIntrRoutine(OSHWIntr interrupt,
+					     s32 (*handler)(void));
+extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
+					     s32 (**handler)(void));
 
 
-
-
-
-
-
-
-
-
+ 
+extern void		__osSetGlobalIntMask(OSHWIntr);
+extern void		__osResetGlobalIntMask(OSHWIntr);
 
 
 
@@ -7823,25 +7767,6 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
 
 
 
@@ -7870,10 +7795,22 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
+ 
+
+extern u32		__osGetTLBASID(void);
+extern u32		__osGetTLBPageMask(s32);
+extern u32		__osGetTLBHi(s32);
+extern u32		__osGetTLBLo0(s32);
+extern u32		__osGetTLBLo1(s32);
 
 
 
 
+
+
+
+
+ 
 
 
 
@@ -7902,6 +7839,33 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
+ 
+
+extern u32 		__osSiGetStatus(void);
+extern s32		__osSiRawWriteIo(u32, u32);
+extern s32		__osSiRawReadIo(u32, u32 *);
+extern s32		__osSiRawStartDma(s32, void *);
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
 
 
 
@@ -7918,50 +7882,330 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
+ 
+
+extern u32 		__osSpGetStatus(void);
+extern void		__osSpSetStatus(u32);
+extern s32		__osSpSetPc(u32);
+extern s32		__osSpRawWriteIo(u32, u32);
+extern s32		__osSpRawReadIo(u32, u32 *);
+extern s32		__osSpRawStartDma(s32, u32, void *, u32);
 
 
 
 
-static
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
-
-Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-
-s32
-alLoadParam(void *filter, s32 paramID, void *param);
 
 
 
 
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags)
+ 
 
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+extern void		__osError(s16, s16, ...);
+extern OSThread *	__osGetCurrFaultedThread(void);
+extern OSThread *	__osGetNextFaultedThread(OSThread *);
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+extern void		__osGIOInit(s32);
+extern void		__osGIOInterrupt(s32);
+extern void		__osGIORawInterrupt(s32);
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+extern OSThread *	__osGetActiveQueue(void);
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+extern void		__osSyncPutChars(int, int, const char *);
+extern int		__osAtomicDec(unsigned int *p);
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+extern u32             __osRdbSend(u8 *buf, u32 size, u32 type);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+extern void __assert(const char *, const char *, int);
+
+
+
+extern ALGlobals *alGlobals;
+
+
+
+ 
+
+
+
+
+
+Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *saveFxBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
+f32  _doModFunc(ALDelay *d, s32 count);
+
+static s32 L_INC[] = { 8192 /4 /128 , 8192 /4 /128 , 8192 /2 /128  };
+
+ 
+
+
+Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
+                     Acmd *p);
+s32 alFxParam(void *filter, s32 paramID, void *param);
+ 
+
+
+
+
+s32 alFxParamHdl(void *filter, s32 paramID, void *param);
+Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p); 
+
+
+
+
+
+
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+ 
+
+
+
+
+
+
+Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
+
+
+ 
+
+
+
+
+
+
+
+f32 _doModFunc(ALDelay *d, s32 count);
+
+
+
+/* Copies count samples from the FX delay line at curr_ptr into DMEM at buff, splitting the copy where the line wraps, and appends the audio commands to p; returns the next free command slot. */ /* Copies sampleCount samples from the FX delay line at currPtr into DMEM at buff, splitting the copy where the line wraps, and appends the audio commands to p; returns the next free command slot. */ /* Copies count samples from the delay line at curr_ptr into DMEM at buff, splitting the copy where the line wraps, and appends the matching audio commands to p. Returns the next free command slot. */ Acmd *saveFxBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
 {
-
-    s32
-        dramAlign,
-        dramLoc;
-
-    if (nbytes > 0){
-        dramLoc = (f->dma)(f->memin, nbytes, f->dmaState);
-         
+    Acmd    *ptr = p;
+    s32     after_end, before_end;
+    s16     *updated_ptr, *delay_end;
 
 
 
-        dramAlign = dramLoc & 0x7;
-        nbytes += dramAlign;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nbytes + 8 - (nbytes & 0x7)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  dramLoc - dramAlign );	} ;
-    } else
-        dramAlign = 0;
+    delay_end = &r->base[r->length];
+    if (curr_ptr < r->base)       
+        curr_ptr += r->length;    
+    updated_ptr = curr_ptr + count;
 
-    if (flags & 0x02 ){
-        { Acmd *_a = (Acmd *) ptr++ ; _a->words.w0 = ((unsigned int) (((unsigned int)( 15  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ; _a->words.w1 = (unsigned int)(  ((u32)( f->lstate )&0x1FFFFFFF)  ); } ;
+    if (updated_ptr > delay_end) {  
+        after_end = updated_ptr - delay_end;
+        before_end = delay_end - curr_ptr;
+
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   before_end<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(curr_ptr) );	} ;
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff+(before_end<<1)  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   after_end<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(r->base) );	} ;
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   count<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+    } else {
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   count<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  osVirtualToPhysical(curr_ptr) );	} ;
     }
 
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp + dramAlign  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   tsam<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 1  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   flags  ) & ((0x01 << (  8 )) - 1)) << (  16 ))) ; _a->words.w1 = (unsigned int)(  ((u32)( f->state )&0x1FFFFFFF)  );	} ;
-    f->first = 0;
 
     return ptr;
+
 }

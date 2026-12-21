@@ -23,7 +23,7 @@ extern char D_8008C8AC[];
 extern char D_8008C8C4[];
 extern char D_8008C8DC[];
 extern char D_8008C8F4[];
-extern char D_8008C90C[];
+extern char soundVoiceRequest[];
 /* Fills the static record tables with their ids. Each table entry is a 0x16-byte record;
  * the second and third entries of a table are the same record shape at +0x16 and +0x2C. */
 void initRecordTables(void) {
@@ -70,5 +70,5 @@ void initRecordTables(void) {
     initRecord(D_8008C8C4, 0x1A);
     initRecord(D_8008C8DC, 0x1B);
     initRecord(D_8008C8F4, 0x1C);
-    initRecord(D_8008C90C, 0xC);
+    initRecord(soundVoiceRequest, 0xC);
 }
