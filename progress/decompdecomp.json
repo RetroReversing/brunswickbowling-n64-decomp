@@ -16124,6 +16124,22 @@
    "timeout": 20,
    "function": "noOpCallbackM",
    "vram": 2147717940
+  },
+  "242244:2147725892": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "emptyRoundModeHook",
+   "vram": 2147725892
   }
  },
  "instructions": "",
@@ -16676,7 +16692,8 @@
   "code_8000EBB0_038754": "common_code_8000EBB0_038754.h",
   "code_8000EBB0_038EE4": "common_code_8000EBB0_038EE4.h",
   "code_8000EBB0_0391EC": "common_code_8000EBB0_0391EC.h",
-  "code_8000EBB0_039334": "common_code_8000EBB0_039334.h"
+  "code_8000EBB0_039334": "common_code_8000EBB0_039334.h",
+  "code_8003AEBC": "common_code_8003AEBC.h"
  },
  "functions": {
   "func_80003390": {
@@ -26420,6 +26437,11 @@
   },
   "noOpCallbackM": {
    "vram": 2147717940,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "emptyRoundModeHook": {
+   "vram": 2147725892,
    "matched_by": "autopilot",
    "readable": true
   }
