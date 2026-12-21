@@ -11102,7 +11102,7 @@
   },
   "148428:2147632076": {
    "vram": 2147632076,
-   "function": "func_800243CC",
+   "function": "isBlinkCursorRunning",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -11113,7 +11113,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "114972:2147598620": {
    "vram": 2147598620,
@@ -22323,6 +22324,11 @@
   "isBlinkObjectWaiting": {
    "vram": 2147632176,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "isBlinkCursorRunning": {
+   "vram": 2147632076,
+   "matched_by": "",
    "readable": true
   }
  },
