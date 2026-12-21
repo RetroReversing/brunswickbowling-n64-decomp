@@ -14799,6 +14799,19 @@
    "timeout": 20,
    "function": "__osGetActiveQueue",
    "vram": 2147928400
+  },
+  "447456:2147931104": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "viGetContext",
+   "vram": 2147931104
   }
  },
  "instructions": "",
@@ -15297,7 +15310,8 @@
   "code_80044808_05F2A4": "common_code_80044808_05F2A4.h",
   "code_80044808_05FB54": "common_code_80044808_05FB54.h",
   "code_80044808_05F590": "common_code_80044808_05F590.h",
-  "code_80044808_06C950": "common_code_80044808_06C950.h"
+  "code_80044808_06C950": "common_code_80044808_06C950.h",
+  "code_80044808_06D3E0": "common_code_80044808_06D3E0.h"
  },
  "functions": {
   "func_80003390": {
@@ -23510,7 +23524,7 @@
   "viGetContext": {
    "vram": 2147931104,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osViSetEvent": {
    "vram": 2147931120,
