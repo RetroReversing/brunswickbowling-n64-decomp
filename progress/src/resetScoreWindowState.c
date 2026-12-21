@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearScoreEntryDirty();                            /* extern */
 
-/* Clears the window's scroll offsets (+0x24, +0x26) and its dirty flag so it redraws from a clean state. */ void resetScoreWindowState(void *window) {
+/* Zeroes two s16 fields at +0x24 and +0x26, then clears the entry's dirty state, for a newly allocated score window. */ /* Clears the window's scroll offsets (+0x24, +0x26) and its dirty flag so it redraws from a clean state. */ void resetScoreWindowState(void *window) {
     M2C_FIELD(window, s16 *, 0x24) = 0;
     M2C_FIELD(window, s16 *, 0x26) = 0;
     clearScoreEntryDirty();
