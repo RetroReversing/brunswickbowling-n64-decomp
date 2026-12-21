@@ -1,8 +1,8 @@
 s32 func_80038640();
 s32 func_800386FC();
-s32 func_80047128();
+s32 loadObject();
 s32 func_8004740C();
-s32 func_80047948(s32, f32, f32, f32);
+s32 setObjectPos(s32, f32, f32, f32);
 s32 func_80050EA4();
 s32 func_8005A7B0();
 s32 func_8005A970();
@@ -38,10 +38,10 @@ void func_8003875C(s32 arg0, s32 arg1)
     func_8005A7B0(sp18, D_80077FF8);
   }
   __base_D_800926E8 = D_800926E8;
-  func_80047128(__base_D_800926E8, sp18, 1, 1, 1);
+  loadObject(__base_D_800926E8, sp18, 1, 1, 1);
   if (arg1 != 0)
   {
-    func_80047948(__base_D_800926E8, -365.0f, 380.0f, 800.0f);
+    setObjectPos(__base_D_800926E8, -365.0f, 380.0f, 800.0f);
     func_8004740C(__base_D_800926E8, 0x3FC90FDB);
   }
   else

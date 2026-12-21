@@ -18,7 +18,7 @@ M2C_UNK func_80025438();                            /* extern */
 M2C_UNK drawScoreSheet(s32, s32, s32, s32, s32, s32, s32, M2C_UNK8 *, s32); /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 s32 func_80039BC4(M2C_UNK *, M2C_UNK *);            /* extern */
-M2C_UNK func_80045050(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_800762EC;
 extern s32 playerCount;
 extern M2C_UNK D_800827A4;
@@ -87,7 +87,7 @@ loop_1:
     }
     if (var_s0_2 != 0) {
         temp_s0 = 0x122 - (func_80039BC4(&D_8008CEEC, &D_800762EC) >> 1);
-        func_80045050(&D_8008ED80, temp_s0, 0xA3, 0,
+        drawHudRec(&D_8008ED80, temp_s0, 0xA3, 0,
                       func_80039BC4(&D_8008CEEC, &D_800762EC) + 0x3C,
                       M2C_FIELD(&D_8008CEEC, s32 *, 8) + 0x14, 0x20, 0x20, 0x40, 2, 0);
         func_80039738(&D_8008CEEC, 0, 1, 0x140, 0xAD, &D_800762EC);

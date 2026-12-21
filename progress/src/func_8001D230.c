@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int statsEnabled;
-s32 func_80013348();
+s32 resetMatchState();
 s32 func_80032214();
 extern char matchModeState[];
 
 typedef struct { unsigned char head[0x18]; int field; } __repair_view18_s32;
 s32 func_8001D230(s32 arg0) {
-    do { func_80013348(arg0); } while (0);
+    do { resetMatchState(arg0); } while (0);
     (((__repair_view18_s32 *)&matchModeState)->field) = 1;
     func_80032214(matchModeState);
     return 1;

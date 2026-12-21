@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
-M2C_UNK func_8001C210(s32, void **);                /* extern */
+M2C_UNK listInsertAfter(s32, void **);                /* extern */
 M2C_UNK func_80024834(M2C_UNK *, M2C_UNK);     /* extern */
 M2C_UNK func_8002E428(M2C_UNK *, s16);              /* extern */
 extern M2C_UNK D_800827A4;
@@ -40,7 +40,7 @@ s32 __repair_result_temp_a0;
     sp18 = __repair_result_temp_a0;
     sp30 = __repair_result_temp_a0;
     sp28 = __repair_result_temp_a0;
-    func_8001C210(__repair_result_temp_a0, &sp38);
+    listInsertAfter(__repair_result_temp_a0, &sp38);
     sp20 = sp28;
     func_80024834(&D_80089830, 1);
     temp_a0 = (s16)(M2C_FIELD(arg0, const s16 *, 0x18));

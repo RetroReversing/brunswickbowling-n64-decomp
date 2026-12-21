@@ -30,13 +30,13 @@ void func_80024EE0(s32, s8 *);
 s32 func_80030B14(void *, s32, u16 *, void **, s16 *, s16 *, s16 *, s16 *, s16 *, u16 *, s32 *, s32 *);
 s32 func_800315E0();
 s32 func_80039738();
-s32 func_80045050();
+s32 drawHudRec();
 s32 func_80045200();
 void sprintfToBuffer(char *, const char *, ...);
 extern char D_80076030[];
 extern char D_8007635C[];
 extern char D_80076364[];
-extern char D_8007F618[];
+extern char playerNames[];
 extern u8 D_80081A08[100];
 extern char D_80089900[];
 extern u8 D_8008990C[];
@@ -103,7 +103,7 @@ void func_80027C44(void) {
     }
     func_80045200(D_8008ED80, 1);
     D_8008ED84 = 2;
-    func_80045050(D_8008ED80, 0x32, 0, 0, 0x3E, 0xF0, 8, 0, 0x60, 2, 0);
+    drawHudRec(D_8008ED80, 0x32, 0, 0, 0x3E, 0xF0, 8, 0, 0x60, 2, 0);
     var_fp = 0;
     var_s7 = D_8008990C;
     sp88 = sp30;
@@ -113,11 +113,11 @@ void func_80027C44(void) {
     D_8008D8E8 = 1;
 loop_5:
     if (var_fp < 4) {
-        func_80045050(D_8008ED80, 0, var_s3, 0, 0x32, 0x1A, (D_8008ED84 = 2, temp_s0 = sp90 + D_80089900, (s32) M2C_FIELD(temp_s0, u8 *, 0)), (s32) M2C_FIELD(temp_s0, u8 *, 1), (s32) M2C_FIELD(temp_s0, u8 *, 2), 0, 0);
-        func_80045050(D_8008ED80, 0x32, var_s3, 0, 0x3E, 0x1A, (s32) M2C_FIELD(var_s7, u8 *, 0), (s32) M2C_FIELD(var_s7, u8 *, 1), (s32) M2C_FIELD(var_s7, u8 *, 2), 0, 0);
-        func_80045050(D_8008ED80, 0x70, var_s3, 0, 0xC, 0x1A, (s32) M2C_FIELD(temp_s0, u8 *, 0), (s32) M2C_FIELD(temp_s0, u8 *, 1), (s32) M2C_FIELD(temp_s0, u8 *, 2), 0, 0);
-        func_80045050(D_8008ED80, 0, var_s3 + 2, 0, 0x7C, 1, 0, 0, 0, 0, 0);
-        func_80045050(D_8008ED80, 0, var_s3 + 0x17, 0, 0x7C, 1, 0, 0, 0, 0, 0);
+        drawHudRec(D_8008ED80, 0, var_s3, 0, 0x32, 0x1A, (D_8008ED84 = 2, temp_s0 = sp90 + D_80089900, (s32) M2C_FIELD(temp_s0, u8 *, 0)), (s32) M2C_FIELD(temp_s0, u8 *, 1), (s32) M2C_FIELD(temp_s0, u8 *, 2), 0, 0);
+        drawHudRec(D_8008ED80, 0x32, var_s3, 0, 0x3E, 0x1A, (s32) M2C_FIELD(var_s7, u8 *, 0), (s32) M2C_FIELD(var_s7, u8 *, 1), (s32) M2C_FIELD(var_s7, u8 *, 2), 0, 0);
+        drawHudRec(D_8008ED80, 0x70, var_s3, 0, 0xC, 0x1A, (s32) M2C_FIELD(temp_s0, u8 *, 0), (s32) M2C_FIELD(temp_s0, u8 *, 1), (s32) M2C_FIELD(temp_s0, u8 *, 2), 0, 0);
+        drawHudRec(D_8008ED80, 0, var_s3 + 2, 0, 0x7C, 1, 0, 0, 0, 0, 0);
+        drawHudRec(D_8008ED80, 0, var_s3 + 0x17, 0, 0x7C, 1, 0, 0, 0, 0, 0);
         if (0 != var_fp) {
             func_80039738(D_8008CF28, 4, 1, 0x51, D_80076364);
         } else {
@@ -129,15 +129,15 @@ loop_5:
         } else {
             func_80039738(D_8008CF28, 4, 1, 0x51, D_80076364);
         }
-        func_80045050(D_8008ED80, 0x7C, var_s3, 0, 4, 0x1A, 0xF6, 0xAE, 0, 0, 0);
+        drawHudRec(D_8008ED80, 0x7C, var_s3, 0, 4, 0x1A, 0xF6, 0xAE, 0, 0, 0);
         temp_s0_2 = 0x1E6 - sp78;
-        func_80045050(D_8008ED80, 0x7C, var_s3, 0, temp_s0_2, 2, 0xFF, 0xE0, 0x94, 0, 0);
+        drawHudRec(D_8008ED80, 0x7C, var_s3, 0, temp_s0_2, 2, 0xFF, 0xE0, 0x94, 0, 0);
         temp_s2 = var_s3 + 0x18;
-        func_80045050(D_8008ED80, 0x7C, temp_s2, 0, temp_s0_2, 2, 0x78, 0x55, 0, 0, 0);
+        drawHudRec(D_8008ED80, 0x7C, temp_s2, 0, temp_s0_2, 2, 0x78, 0x55, 0, 0, 0);
         temp_s1 = var_s3 + 2;
         temp_s0_3 = 0x1E2 - sp78;
-        func_80045050(D_8008ED80, 0x80, temp_s1, 0, temp_s0_3, 0x16, 0xC8, 0x90, 0, 0, 0);
-        func_80045050(D_8008ED80, 0x80, temp_s1, 0, temp_s0_3, 0xB, (s32) M2C_FIELD(var_s7, u8 *, 0), (s32) M2C_FIELD(var_s7, u8 *, 1), (s32) M2C_FIELD(var_s7, u8 *, 2), 0, 0);
+        drawHudRec(D_8008ED80, 0x80, temp_s1, 0, temp_s0_3, 0x16, 0xC8, 0x90, 0, 0, 0);
+        drawHudRec(D_8008ED80, 0x80, temp_s1, 0, temp_s0_3, 0xB, (s32) M2C_FIELD(var_s7, u8 *, 0), (s32) M2C_FIELD(var_s7, u8 *, 1), (s32) M2C_FIELD(var_s7, u8 *, 2), 0, 0);
         
         D_8008C1E2 = var_s3;
         { char *base = (char *)&D_8008C1D0; *(short *)(base + 0x10) = 0x7C; func_80037310((s32) base); }
@@ -158,9 +158,9 @@ loop_5:
                 var_s2 = *sp8C;
             }
             temp_s6 = sp94 >> 0x10;
-            func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s6, (var_s2 * 0x5C) + D_8007F618);
+            func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s6, (var_s2 * 0x5C) + playerNames);
             temp_s4 = sp98 >> 0x10;
-            func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s4, (var_s1 * 0x5C) + D_8007F618);
+            func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s4, (var_s1 * 0x5C) + playerNames);
             if (sp84 != temp_s5) {
                 temp_s0_5 = (temp_s0_4 * 4) + matchModeState;
                 sprintfToBuffer(sp30, D_80076030, M2C_FIELD(temp_s0_5, s16 *, 0x4C));

@@ -20,7 +20,7 @@ s32 func_800233FC();
 s32 func_80023B50();
 s32 func_8004FC3C();
 extern char D_8001E3D0[];
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern s32 currentPlayer;
 extern char D_80081B20[];
 extern void *D_80082780;
@@ -87,7 +87,7 @@ loop_4:
                 {
                     temp_v0_3 = M2C_FIELD(temp_v0_2, u8 *, 1) == 0;
                 }
-                __base_D_8007DA48 = D_8007DA48;
+                __base_D_8007DA48 = playerRecs;
                 if ((temp_v0_3 == 0) && (func_800208B0(D_80083BA8, (currentPlayer * 0x1C4) + __base_D_8007DA48 + 8) == 0))
                 {
                     var_s1 = 1;

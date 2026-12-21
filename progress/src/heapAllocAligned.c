@@ -1,0 +1,49 @@
+typedef struct Node { u32 base; struct Node *next; s32 pad8; s32 size; } Node;
+typedef struct Blk { u32 addr; s32 pad4; s32 pad8; s32 size; u16 gen; s16 pad12; void *owner; } Blk;
+typedef struct Heap { s32 pad; Node *next; } Heap;
+
+s32 func_80050EA4();
+void *func_80071668(s32);
+s32 func_8007169C(s32, void *);
+s32 func_800716BC(Node *, void *, u32);
+extern u16 D_8009C790;
+extern s32 D_8009C898;
+extern s32 D_8009DB00;
+
+/* Allocates size bytes from heap at the given alignment: finds a free gap in the node list, or returns NULL. */ void *heapAllocAligned(Heap *heap, s32 size, s32 align) {
+    Node *node = heap->next;
+    s32 alignMask = -align;
+    Blk *blk = func_80071668(D_8009C898);
+    u32 addr;
+
+    if (blk != NULL) {
+        while (node->next != NULL) {
+            if (alignMask == -0x100) {
+                addr = node->next->base - size;
+                if ((addr & alignMask) != ((addr + size - 1) & alignMask)) {
+                    addr = ((addr + size) & alignMask) - size;
+                }
+            } else {
+                addr = (node->next->base - size) & alignMask;
+            }
+            if (addr >= node->base + node->size) {
+                goto found;
+            }
+            node = node->next;
+        }
+        if ((s32)heap == D_8009C898) {
+            D_8009DB00 = -1;
+            func_80050EA4();
+        }
+        func_8007169C(D_8009C898, blk);
+        return NULL;
+found:
+        blk->addr = addr;
+        blk->size = size;
+        blk->owner = heap;
+        blk->gen = D_8009C790;
+        func_800716BC(node, blk, addr);
+        return blk;
+    }
+    return NULL;
+}

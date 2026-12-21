@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80042FC4(M2C_UNK *);    /* extern */
+M2C_UNK updateCameraMatrix(M2C_UNK *);    /* extern */
 extern f64 D_80073E50;
 extern f64 D_80073E58;
 extern f64 D_80073E60;
@@ -152,6 +152,6 @@ join_0:
             D_80082698 = D_80073E68;
             D_8008EDC0 = D_80073E68;
         }
-        func_80042FC4(&D_8008ED80);
+        updateCameraMatrix(&D_8008ED80);
     }
 }

@@ -1,8 +1,8 @@
-void func_80010BCC(s32, void *);
+void normalizeVec3d(s32, void *);
 s32 randRange(s32);
 void func_800439CC();
 s32 func_8000F784(void);
-s32 func_800107E0(void);
+s32 orthonormalizeFrames(void);
 extern f64 D_800731D0;
 extern f64 D_800731D8;
 extern f64 D_800731E0;
@@ -19,7 +19,7 @@ extern s32 D_8007B210;
 extern s32 D_8007C404;
 extern s32 D_8007C42C;
 extern s32 D_8007C4EC;
-extern s32 D_8007C4F0;
+extern s32 frameRecs;
 extern s32 D_8007CCD8;
 extern s32 D_8007CCDC;
 extern u16 D_80099140;
@@ -57,9 +57,9 @@ void func_8000EC00(s32 arg0, s32 arg1) {
     }
     var_s3 = &D_8007C404;
     /*__repair_loop_weight*/do { var_s7 = 0; } while (0);
-    var_s0 = (u8 *) &D_8007C4F0;
+    var_s0 = (u8 *) &frameRecs;
     var_s6 = jtbl_800731F0;
-    var_s5 = (u8 *) &D_8007C4F0 + 0x18;
+    var_s5 = (u8 *) &frameRecs + 0x18;
     temp_fs1 = D_800731D0;
     temp_fs2 = D_800731D8;
     temp_fs0 = D_800731E0;
@@ -112,7 +112,7 @@ loop_3:
                     var_fv0 = temp_fs0 - ((f64) randRange(0x10) * temp_fs2);
                 }
                 *(f64 *)(var_s0 + 0x40) = var_fv0;
-                func_80010BCC(arg0, var_s5 + 0x18);
+                normalizeVec3d(arg0, var_s5 + 0x18);
             }
             *(s32 *)(var_s0 + 0x50) = 0;
             *(s32 *)(var_s0 + 0x54) = 0;
@@ -201,5 +201,5 @@ loop_3:
     D_8007C4EC = 0;
     func_8000F784();
     D_80099142 = D_80099140;
-    func_800107E0();
+    orthonormalizeFrames();
 }

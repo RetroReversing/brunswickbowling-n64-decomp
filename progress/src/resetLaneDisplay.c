@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80037310(s32);                         /* extern */
 M2C_UNK func_80043A2C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80045050(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 D_8007B210;
 extern s32 D_8008BA48;
 extern s32 D_8008BA50;
@@ -41,6 +41,6 @@ extern M2C_UNK D_8008ED80;
     func_80037310(D_8008BA78);
     func_80037310(D_8008BA80);
     func_80037310(D_8008BA88);
-    func_80045050(&D_8008ED80, 0xD0, 0xDE, 0, 0xD0, 5, 0x60, 0x60, 0x50, 0, 0);
-    func_80045050(&D_8008ED80, 0xD2, 0xDF, 0, markerPos, 3, 0, 0xFF, 0, 0, 0);
+    drawHudRec(&D_8008ED80, 0xD0, 0xDE, 0, 0xD0, 5, 0x60, 0x60, 0x50, 0, 0);
+    drawHudRec(&D_8008ED80, 0xD2, 0xDF, 0, markerPos, 3, 0, 0xFF, 0, 0, 0);
 }

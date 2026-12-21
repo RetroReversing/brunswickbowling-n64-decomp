@@ -20,7 +20,7 @@ s32 func_8003F2B8();
 extern char D_80075304[];
 extern char D_8007531C[];
 extern char D_80075334[];
-extern s32 D_8007E4E4;
+extern s32 playerConfigs;
 extern char D_800834E0[];
 extern char D_80083534[];
 extern char D_80083588[];
@@ -59,7 +59,7 @@ void func_8001DBF4(void *arg0) {
     (((Rec_func_8001DBF4_arg0 *) arg0)->m50) = -1;
     D_800835E0 = -1;
     do {
-        (((Rec_func_8001DBF4_var_a0 *) var_a0)->m0) = (s32) *(s32 *)((char *) (&D_8007E4E4) + var_a2 * 0x18);
+        (((Rec_func_8001DBF4_var_a0 *) var_a0)->m0) = (s32) *(s32 *)((char *) (&playerConfigs) + var_a2 * 0x18);
         if (arg0 == D_80083588) {
             (((Rec_func_8001DBF4_var_a0 *) var_a0)->m4) = -1;
         } else {

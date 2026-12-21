@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013348();                            /* extern */
+M2C_UNK resetMatchState();                            /* extern */
 s32 randRange(M2C_UNK);                         /* extern */
 extern M2C_UNK pinScoringDisabled;
 extern M2C_UNK D_8008B2E0;
 
 s32 func_8001D358(void) {
-    func_80013348();
+    resetMatchState();
     M2C_FIELD(&pinScoringDisabled, s32 *, 0) = 1;
     M2C_FIELD(&pinScoringDisabled, M2C_UNK **, 0xC4) = &D_8008B2E0;
     M2C_FIELD(M2C_FIELD(&pinScoringDisabled, M2C_UNK **, 0xC4), s8 *, 0x15) = (s8) (randRange(9) + 5);

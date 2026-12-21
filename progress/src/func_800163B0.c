@@ -1,5 +1,5 @@
-void func_8001C210(s32 *, s32 **);
-extern s32 D_8007F618;
+void listInsertAfter(s32 *, s32 **);
+extern s32 playerNames;
 extern s32 playerNameTable;
 extern s32 D_8008AAA0;
 inline static int inline_fn(s32 arg0)
@@ -19,7 +19,7 @@ void func_800163B0(s32 arg0)
     var_a0 = 5;
     __base_D_80081AD0 = &playerNameTable;
     var_v1 = ((s8 *)__base_D_80081AD0) + 0x14;
-    __base_D_8007F618 = &D_8007F618;
+    __base_D_8007F618 = &playerNames;
     var_v0 = ((s8 *)__base_D_8007F618) + 0x1CC;
     do {
         *var_v1 = var_v0;
@@ -32,7 +32,7 @@ void func_800163B0(s32 arg0)
     stack_slots[8] = &D_8008AAA0;
     stack_slots[6] = &D_8008AAA0;
     stack_slots[10] = (s32 *)inline_fn(arg0);
-    func_8001C210(&D_8008AAA0, &stack_slots[10]);
+    listInsertAfter(&D_8008AAA0, &stack_slots[10]);
     stack_slots[4] = stack_slots[6];
     stack_slots[0] = stack_slots[2];
 }

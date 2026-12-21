@@ -18,7 +18,7 @@ extern int D_8008AAB4;
 extern signed char D_800827C2;
 s32 func_80016550();
 s32 func_80019090();
-s32 func_8001A318();
+s32 announcePinCount();
 s32 func_8001FBC0();
 s32 func_8001FBDC();
 s32 func_8001FC78();
@@ -62,7 +62,7 @@ s32 func_800193F4(void *arg0) {
         ((__repair_field_1C *)arg0)->value = 0;
         temp2 = M2C_FIELD(playerNameTable[currentPlayer], u8 *, 0x18) ^ 1;
         if (temp2 != 0) {
-            func_8001A318(D_80082ED0);
+            announcePinCount(D_80082ED0);
         }
     } else if ((M2C_FIELD((*(s32 *)((currentPlayer * 4) + (u8 *)playerNameTable)), u8 *, 0x18) ^ 1) == 0) {
         temp = D_80082EC0 - 1;

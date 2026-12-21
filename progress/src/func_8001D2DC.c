@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int statsEnabled;
-s32 func_80013348();
+s32 resetMatchState();
 s32 func_80015DD0();
 s32 func_80032214();
 extern u8 D_80082760[];
 extern char matchModeState[];
 
 s32 func_8001D2DC(void) {
-    func_80013348();
+    resetMatchState();
     { char *base = (char *)&matchModeState; *(int *)(base + 0x18) = 1; func_80032214(base); }
     func_80015DD0(D_80082760);
     return 1;

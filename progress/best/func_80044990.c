@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 void func_80037310(s32); /* matched callee */
 f64 func_8001266C(s32);                             /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, s16, s32, s32); /* extern */
-M2C_UNK func_80045050(void *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_80051240(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK drawHudRec(void *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK queueDrawRec(M2C_UNK *, M2C_UNK);          /* extern */
 extern f64 D_800798C0;
 extern f64 D_800798C8;
 extern f64 D_800798D0;
@@ -166,15 +166,15 @@ s32 __repair_phase_temp_v1;
             D_8008F210.m8 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9F);
         }
         D_8008ED84 = 2;
-        func_80051240(&D_8008F210, 2);
+        queueDrawRec(&D_8008F210, 2);
         D_8008C510.m10 = (u16) (((Rec_func_80044990_arg0 *) arg0)->m318);
         D_8008C510.m12 = 0;
         func_80037310((s32) &D_8008C510);
         D_8008C550.m10 = (u16) (((Rec_func_80044990_arg0 *) arg0)->m318);
         D_8008C550.m12 = (s16) (0xF0 - D_8008C550.m18);
         func_80037310((s32) &D_8008C550);
-        func_80045050(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9A, 0, 0, 2, 0xF0, 0xA8, 0, 0xFF, 0, 0);
-        func_80045050(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9C, 0, 0, 2, 0xF0, 0x60, 0x20, 0x80, 0, 0);
+        drawHudRec(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9A, 0, 0, 2, 0xF0, 0xA8, 0, 0xFF, 0, 0);
+        drawHudRec(arg0, (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + 0x9C, 0, 0, 2, 0xF0, 0x60, 0x20, 0x80, 0, 0);
         D_8008C310.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x2D);
         D_8008C310.m12 = 0xE;
         func_80037310((s32) &D_8008C310);
@@ -250,7 +250,7 @@ s32 __repair_phase_temp_v1;
         func_80037310((s32) &D_8008C390);
         D_8008F1FC.m8 = 0x45;
         D_8008F1FC.m4 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x2D);
-        func_80051240(&D_8008F1FC, 1);
+        queueDrawRec(&D_8008F1FC, 1);
         var_s3_2 = 1;
         if ((s16) (((Rec_func_80044990_arg0 *) arg0)->m318) >= 0) {
             var_v1 = 1 << 0x10;

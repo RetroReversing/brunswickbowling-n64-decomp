@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80054644();
-s32 func_80057FA0();
+s32 copyMemory();
 extern char D_8009719C[];
 extern u8 *D_800A3850;
 extern s32 D_800A3854;
@@ -92,7 +92,7 @@ loop_18:
                 var_s4 += 1;
                 *temp_v0_2 = M2C_FIELD(var_s3, u8 *, 5);
                 if (var_s4 == sentinel_const0) {
-                    func_80057FA0(D_800A3854, D_800A3868, 0x8000);
+                    copyMemory(D_800A3854, D_800A3868, 0x8000);
                     D_800A3854 += var_s4;
                     var_s4 = 0;
                 }
@@ -169,7 +169,7 @@ loop_64:
                             goto loop_64;
                         }
                         if (var_s4 == sentinel_const0) {
-                            func_80057FA0(D_800A3854, D_800A3868, 0x8000);
+                            copyMemory(D_800A3854, D_800A3868, 0x8000);
                             D_800A3854 += var_s4;
                             var_s4 = 0;
                         }

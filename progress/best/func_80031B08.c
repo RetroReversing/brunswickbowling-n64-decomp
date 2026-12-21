@@ -18,7 +18,7 @@ s32 func_8003051C();
 s32 func_80031640();
 s32 func_800318E4();
 extern s32 playerCount;
-extern char D_8007F618[];
+extern char playerNames[];
 extern char D_80081A08[];
 extern char D_80081A6C[];
 
@@ -36,7 +36,7 @@ static inline void func_80031B08_step(void *arg0, u8 *temp_s0, void *temp_a1_in)
       *flag_addr = 1;
       func_8003051C(arg0, *temp_s0, 0, 0);
       temp_v0_2 = *temp_s0;
-      recordScoreEvent((*temp_s0 * 0x5C) + D_8007F618, M2C_FIELD(arg0, s32 *, 0x44), func_80012700((temp_v0_2 * 0x5C) + D_8007F618, arg0 + 0x14, M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, u8 *, 0x49), (s32) temp_v0_2, 0), -1);
+      recordScoreEvent((*temp_s0 * 0x5C) + playerNames, M2C_FIELD(arg0, s32 *, 0x44), func_80012700((temp_v0_2 * 0x5C) + playerNames, arg0 + 0x14, M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, u8 *, 0x49), (s32) temp_v0_2, 0), -1);
   }
 }
 
@@ -73,7 +73,7 @@ u8 *__repair_phase_temp_s0;
         char *record_base;
         s32 *flag_addr;
         /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0); index_base = D_80081A08; } while (0);
-        record_base = D_8007F618;
+        record_base = playerNames;
         flag_addr = &playerCount;
         while (1) {
             temp_s0 = (void *) ((var_s1) + (s32) index_base);
@@ -94,7 +94,7 @@ u8 *__repair_phase_temp_s0;
         var_s3 = 0;
         __repair_phase_temp_s0 = D_80081A6C;
         index_base = D_80081A08;
-        record_base = D_8007F618;
+        record_base = playerNames;
         temp_s6 = (void *) ((0x14) + (s32) arg0);
         while (1) {
             if (var_s3 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
@@ -145,12 +145,12 @@ u8 *__repair_phase_temp_s0;
         sp18 = temp_s0_3 * 0x5C;
         temp_s6_2 = (void *) ((0x14) + (s32) arg0);
         do {
-            temp_v0_4 = func_80012700(sp18 + D_8007F618, temp_s6_2, M2C_FIELD(arg0, s32 *, 0x44), 1U, (s32) temp_s0_3, var_s2);
-            temp_v0_5 = func_80012700((temp_s3 * 0x5C) + D_8007F618, temp_s6_2, M2C_FIELD(arg0, s32 *, 0x44), 1U, (s32) temp_s3, var_s2);
+            temp_v0_4 = func_80012700(sp18 + playerNames, temp_s6_2, M2C_FIELD(arg0, s32 *, 0x44), 1U, (s32) temp_s0_3, var_s2);
+            temp_v0_5 = func_80012700((temp_s3 * 0x5C) + playerNames, temp_s6_2, M2C_FIELD(arg0, s32 *, 0x44), 1U, (s32) temp_s3, var_s2);
             var_s2 += 1;
         } while (temp_v0_4 == temp_v0_5);
-        recordScoreEvent((temp_s0_3 * 0x5C) + D_8007F618, M2C_FIELD(arg0, s32 *, 0x44), temp_v0_4, temp_v0_5);
-        recordScoreEvent((temp_s3 * 0x5C) + D_8007F618, M2C_FIELD(arg0, s32 *, 0x44), temp_v0_5, temp_v0_4);
+        recordScoreEvent((temp_s0_3 * 0x5C) + playerNames, M2C_FIELD(arg0, s32 *, 0x44), temp_v0_4, temp_v0_5);
+        recordScoreEvent((temp_s3 * 0x5C) + playerNames, M2C_FIELD(arg0, s32 *, 0x44), temp_v0_5, temp_v0_4);
         break;
     }
     func_800318E4(arg0, M2C_FIELD(arg0, u8 *, 0x48), D_80081A08);

@@ -1,5 +1,5 @@
 s32 func_800315E0();
-extern char D_8007F618[];
+extern char playerNames[];
 extern u8 D_80081A08[];
 void func_80030940(void *arg0, s32 *arg1, s32 arg2)
 {
@@ -20,7 +20,7 @@ s32 __repair_phase_var_a1;
   s32 temp_a0;
     char *__base_D_8007F618;
 
-    __base_D_8007F618 = D_8007F618;
+    __base_D_8007F618 = playerNames;
   var_s1 = 0;
   do { var_s0 = 0x64; } while (0);
   var_a0 = 0;

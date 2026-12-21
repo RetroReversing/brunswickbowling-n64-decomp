@@ -24,7 +24,7 @@ M2C_UNK func_80030940(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
 M2C_UNK func_80030B14(M2C_UNK *, u8, s16 *, M2C_UNK **, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32 *, s32 *); /* extern */
 s32 func_800315E0(M2C_UNK *);                       /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_80045050(M2C_UNK *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
 extern M2C_UNK D_80076030;
@@ -90,12 +90,12 @@ void func_800284A8(s32 arg0) {
     func_80030940(&matchModeState, &spF0, sp30);
     func_80045200(&D_8008ED80, 1);
     D_8008ED80.m4 = 2;
-    func_80045050(&D_8008ED80, 0, 0x42, 0, 0x280, 1, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, 0, 0x4D, 0, 0x280, 1, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, 0, 0xCC, 0, 0x280, 1, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, 0, 0x43, 0, 0x280, 1, 0x7F, 0x93, 0x86, 0, 0);
-    func_80045050(&D_8008ED80, 0, 0x44, 0, 0x280, 8, 0x59, 0x63, 0x5C, 0, 0);
-    func_80045050(&D_8008ED80, 0, 0x4C, 0, 0x280, 1, 0x2E, 0x35, 0x3B, 0, 0);
+    drawHudRec(&D_8008ED80, 0, 0x42, 0, 0x280, 1, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, 0, 0x4D, 0, 0x280, 1, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, 0, 0xCC, 0, 0x280, 1, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, 0, 0x43, 0, 0x280, 1, 0x7F, 0x93, 0x86, 0, 0);
+    drawHudRec(&D_8008ED80, 0, 0x44, 0, 0x280, 8, 0x59, 0x63, 0x5C, 0, 0);
+    drawHudRec(&D_8008ED80, 0, 0x4C, 0, 0x280, 1, 0x2E, 0x35, 0x3B, 0, 0);
     D_8008D8E8 = 1;
     func_80039738(&D_8008CF28, 0, 0, 0x66, 0x43, &D_8007636C);
     if ((*(&arg0)) != 0) {
@@ -115,9 +115,9 @@ for (;;)
 {
     if (var_s3 < 0xE) {
         if (var_s3 & 1) {
-            func_80045050(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xA8, 0x70, 0, 1, 0);
+            drawHudRec(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xA8, 0x70, 0, 1, 0);
         } else {
-            func_80045050(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xFF, 0x70, 0xE8, 1, 0);
+            drawHudRec(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xFF, 0x70, 0xE8, 1, 0);
         }
         if (var_s3 < spF0) {
       u8 sp[256];
@@ -153,10 +153,10 @@ for (;;)
     }
 break;
 }
-    func_80045050(&D_8008ED80, 0x5E, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, 0x5E, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80030EBC(&matchModeState);
     var_v1 = 0;
     if (matchModeState.m44 == 9) {

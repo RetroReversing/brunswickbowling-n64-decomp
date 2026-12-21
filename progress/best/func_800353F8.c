@@ -55,7 +55,7 @@ extern M2C_UNK D_8008CEEC;
 extern M2C_UNK D_8008CF28;
 extern M2C_UNK D_8008ED80;
 extern M2C_UNK D_8009CE10;
-extern u16 D_8009D5B0;
+extern u16 pressedButtons;
 extern M2C_UNK D_8009D630;
 
 typedef struct { unsigned int field_0; unsigned char pad_4[6]; unsigned char field_A; unsigned char field_B; unsigned char field_C; unsigned char field_D; } __repair_record_var_s1_2;
@@ -323,7 +323,7 @@ block_36:
                         temp_s3 = 1;
                         var_s0_2 = 0;
 loop_54:
-                        if (D_8009D5B0 & 0x800) {
+                        if (pressedButtons & 0x800) {
                             var_fp -= 1;
                             if (__repair_inline(0, var_fp)) {
                                 var_fp = 0;
@@ -332,7 +332,7 @@ loop_54:
                             temp_s3 = 0;
                             sp2B8 = 1;
                         }
-                        if (D_8009D5B0 & 0x400) {
+                        if (pressedButtons & 0x400) {
                             var_fp += 1;
                             if (var_fp == sp2A4) {
                                 var_fp -= 1;
@@ -341,12 +341,12 @@ loop_54:
                             temp_s3 = 0;
                             sp2B8 = 1;
                         }
-                        if (D_8009D5B0 & 0x8000) {
+                        if (pressedButtons & 0x8000) {
                             var_s0_2 = 1;
                             sp2B0 = 1;
                             sp2B8 = 0;
                         }
-                        if ((D_8009D5B0 & 0x4000) && (sp2C0[var_fp] != 0) && (sp2A4 > 0)) {
+                        if ((pressedButtons & 0x4000) && (sp2C0[var_fp] != 0) && (sp2A4 > 0)) {
                             memsetBytes(&sp258, 0, 0x40);
                             memsetBytes(sp298, 0, 8);
                             func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
@@ -416,11 +416,11 @@ loop_80:
                             var_s1_3 = 0;
                             var_s0_3 = 0;
                             do {
-                                if (D_8009D5B0 & 0x8000) {
+                                if (pressedButtons & 0x8000) {
                                     var_s1_3 = 1;
                                     var_s0_3 = 1;
                                 }
-                                if (D_8009D5B0 & 0x4000) {
+                                if (pressedButtons & 0x4000) {
                                     var_s1_3 = 1;
                                     var_s0_3 = 0;
                                 }

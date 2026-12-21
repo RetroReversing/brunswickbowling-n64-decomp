@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_800205E0(s32, s32); /* matched callee */
 extern s32 D_8007DA40;
-extern M2C_UNK D_8007DA48;
+extern M2C_UNK playerRecs;
 
 void func_80020BA8(s32 arg0) {
     M2C_UNK *var_s3;
@@ -38,7 +38,7 @@ void func_80020BA8(s32 arg0) {
     var_s6 = 0;
     var_s4 = arg0;
     temp_fp = D_8007DA40;
-    var_s3 = &D_8007DA48;
+    var_s3 = &playerRecs;
 loop_1:
     var_s0 = 0;
     if (var_s6 < temp_fp) {

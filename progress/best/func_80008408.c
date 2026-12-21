@@ -347,7 +347,7 @@ extern f64 D_80073148;
 extern f64 D_80073150;
 extern f64 D_80073158;
 extern f64 D_80073160;
-extern M2C_UNK D_8007C4F0;
+extern M2C_UNK frameRecs;
 extern M2C_UNK D_8007CD00;
 extern M2C_UNK D_8007CF00;
 
@@ -1282,13 +1282,13 @@ void func_80008408(s32 arg0, s32 arg1) {
 
     var_s3 = arg1;
     var_s2 = arg0;
-    if ((u32) (M2C_FIELD(((var_s3 * 0xC8) + &D_8007C4F0), s32 *, 0x48) - 1) < 2U) {
-        if (M2C_FIELD(((var_s2 * 0xC8) + &D_8007C4F0), s32 *, 0x48) != 1) {
+    if ((u32) (M2C_FIELD(((var_s3 * 0xC8) + &frameRecs), s32 *, 0x48) - 1) < 2U) {
+        if (M2C_FIELD(((var_s2 * 0xC8) + &frameRecs), s32 *, 0x48) != 1) {
             var_s2 = var_s3;
             var_s3 = arg0;
         }
     }
-    temp_v1 = M2C_FIELD(((var_s2 * 0xC8) + &D_8007C4F0), s32 *, 0x48);
+    temp_v1 = M2C_FIELD(((var_s2 * 0xC8) + &frameRecs), s32 *, 0x48);
     var_fs3 = D_80072720;
     if (temp_v1 != 1) {
         var_fs3 = D_80072728;
@@ -1297,12 +1297,12 @@ void func_80008408(s32 arg0, s32 arg1) {
         }
     }
     var_fv0 = D_80072738;
-    if (M2C_FIELD(((var_s3 * 0xC8) + &D_8007C4F0), s32 *, 0x48) == 2) {
+    if (M2C_FIELD(((var_s3 * 0xC8) + &frameRecs), s32 *, 0x48) == 2) {
         var_fv0 = D_80072740;
     }
     temp_fs3 = var_fs3 + var_fv0;
-    temp_s1 = (var_s3 * 0xC8) + &D_8007C4F0;
-    temp_s0 = (var_s2 * 0xC8) + &D_8007C4F0;
+    temp_s1 = (var_s3 * 0xC8) + &frameRecs;
+    temp_s0 = (var_s2 * 0xC8) + &frameRecs;
     temp_fa0 = M2C_FIELD(temp_s1, f64 *, 0) - M2C_FIELD(temp_s0, f64 *, 0);
     sp30[0] = temp_fa0;
     temp_fv0 = func_80057DC0(temp_fa0);
@@ -1356,8 +1356,8 @@ block_20:
                             sp60[2] = sp30[2] * D_80072798;
                             func_8000DD04(temp_fa0_5, D_80072788, var_s2, var_s3, var_fs2f, var_fs2_2, D_80072788, sp30, sp48, sp60, &D_8007CF00, &D_8007CF00);
                         }
-                        temp_s1_2 = (var_s2 * 0xC8) + &D_8007C4F0;
-                        temp_s0_2 = (var_s3 * 0xC8) + &D_8007C4F0;
+                        temp_s1_2 = (var_s2 * 0xC8) + &frameRecs;
+                        temp_s0_2 = (var_s3 * 0xC8) + &frameRecs;
                         var_s4 = 1;
                         if (!(((M2C_FIELD(temp_s1_2, f64 *, 0x18) * sp30[0]) + (M2C_FIELD(temp_s1_2, f64 *, 0x20) * sp30[1]) + (M2C_FIELD(temp_s1_2, f64 *, 0x28) * sp30[2])) > 0.0)) {
                             var_s4 = 0;
@@ -1420,7 +1420,7 @@ block_48:
                                                                 temp_ft0 = sp30[0] * D_80072800;
                                                                 temp_ft1 = sp30[1] * D_80072800;
                                                                 temp_ft2 = sp30[2] * D_80072800;
-                                                                temp_v0 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_fa0_10;
                                                                 sp48[1] = sp30[1] * D_800727F8;
                                                                 sp48[2] = sp30[2] * D_800727F8;
@@ -1441,8 +1441,8 @@ block_48:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_3 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_3 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_3 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_3 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_11 = M2C_FIELD(temp_s1_3, f64 *, 0) - M2C_FIELD(temp_s0_3, f64 *, 0x80);
                                                 sp30[0] = temp_fa0_11;
                                                 temp_fv0_5 = func_80057DC0(temp_fa0_11);
@@ -1490,7 +1490,7 @@ block_61:
                                                                 temp_ft1_3 = sp30[1] * D_80072848;
                                                                 temp_fv1 = sp30[2] * D_80072848;
                                                                 temp_fa0_15 = sp30[0] * D_80072850;
-                                                                temp_v0_2 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_2 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_3;
                                                                 sp48[1] = temp_ft1_3;
                                                                 sp48[2] = temp_fv1;
@@ -1511,8 +1511,8 @@ block_61:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_4 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_4 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_4 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_4 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_16 = M2C_FIELD(temp_s1_4, f64 *, 0xB0) - M2C_FIELD(temp_s0_4, f64 *, 0x80);
                                                 sp30[0] = temp_fa0_16;
                                                 temp_fv0_7 = func_80057DC0(temp_fa0_16);
@@ -1562,7 +1562,7 @@ block_74:
                                                                 temp_ft2_3 = sp30[0] * D_800728A0;
                                                                 temp_ft3 = sp30[1] * D_800728A0;
                                                                 temp_fa0_20 = sp30[2] * D_800728A0;
-                                                                temp_v0_3 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_3 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_5;
                                                                 sp48[1] = temp_ft1_5;
                                                                 sp48[2] = temp_fv1_3;
@@ -1574,7 +1574,7 @@ block_74:
                                                                 sp48[2] = temp_fv1_4;
                                                                 sp48[0] = temp_ft0_6 - M2C_FIELD(temp_v0_3, f64 *, 0);
                                                                 sp48[1] = temp_ft1_6 - M2C_FIELD(temp_v0_3, f64 *, 8);
-                                                                temp_v0_4 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_4 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp60[0] = temp_ft2_3;
                                                                 sp60[1] = temp_ft3;
                                                                 sp60[2] = temp_fa0_20;
@@ -1594,8 +1594,8 @@ block_74:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_5 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_5 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_5 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_5 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_23 = M2C_FIELD(temp_s1_5, f64 *, 0x98) - M2C_FIELD(temp_s0_5, f64 *, 0x80);
                                                 sp30[0] = temp_fa0_23;
                                                 temp_fv0_9 = func_80057DC0(temp_fa0_23);
@@ -1645,7 +1645,7 @@ block_87:
                                                                 temp_ft2_5 = sp30[0] * D_800728F0;
                                                                 temp_ft3_3 = sp30[1] * D_800728F0;
                                                                 temp_fa0_27 = sp30[2] * D_800728F0;
-                                                                temp_v0_5 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_5 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_7;
                                                                 sp48[1] = temp_ft1_7;
                                                                 sp48[2] = temp_fv1_5;
@@ -1657,7 +1657,7 @@ block_87:
                                                                 sp48[2] = temp_fv1_6;
                                                                 sp48[0] = temp_ft0_8 - M2C_FIELD(temp_v0_5, f64 *, 0);
                                                                 sp48[1] = temp_ft1_8 - M2C_FIELD(temp_v0_5, f64 *, 8);
-                                                                temp_v0_6 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_6 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp60[0] = temp_ft2_5;
                                                                 sp60[1] = temp_ft3_3;
                                                                 sp60[2] = temp_fa0_27;
@@ -1677,8 +1677,8 @@ block_87:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_6 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_6 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_6 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_6 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_30 = M2C_FIELD(temp_s1_6, f64 *, 0x80) - M2C_FIELD(temp_s0_6, f64 *, 0xB0);
                                                 sp30[0] = temp_fa0_30;
                                                 temp_fv0_11 = func_80057DC0(temp_fa0_30);
@@ -1728,7 +1728,7 @@ block_100:
                                                                 temp_ft2_7 = sp30[0] * D_80072940;
                                                                 temp_ft3_5 = sp30[1] * D_80072940;
                                                                 temp_fa0_34 = sp30[2] * D_80072940;
-                                                                temp_v0_7 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_7 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_9;
                                                                 sp48[1] = temp_ft1_9;
                                                                 sp48[2] = temp_fv1_7;
@@ -1740,7 +1740,7 @@ block_100:
                                                                 sp48[2] = temp_fv1_8;
                                                                 sp48[0] = temp_ft0_10 - M2C_FIELD(temp_v0_7, f64 *, 0);
                                                                 sp48[1] = temp_ft1_10 - M2C_FIELD(temp_v0_7, f64 *, 8);
-                                                                temp_v0_8 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_8 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp60[0] = temp_ft2_7;
                                                                 sp60[1] = temp_ft3_5;
                                                                 sp60[2] = temp_fa0_34;
@@ -1760,8 +1760,8 @@ block_100:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_7 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_7 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_7 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_7 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_37 = M2C_FIELD(temp_s1_7, f64 *, 0x80) - M2C_FIELD(temp_s0_7, f64 *, 0x98);
                                                 sp30[0] = temp_fa0_37;
                                                 temp_fv0_13 = func_80057DC0(temp_fa0_37);
@@ -1811,7 +1811,7 @@ block_113:
                                                                 temp_ft2_9 = sp30[0] * D_80072990;
                                                                 temp_ft3_7 = sp30[1] * D_80072990;
                                                                 temp_fa0_41 = sp30[2] * D_80072990;
-                                                                temp_v0_9 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_9 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_11;
                                                                 sp48[1] = temp_ft1_11;
                                                                 sp48[2] = temp_fv1_9;
@@ -1823,7 +1823,7 @@ block_113:
                                                                 sp48[2] = temp_fv1_10;
                                                                 sp48[0] = temp_ft0_12 - M2C_FIELD(temp_v0_9, f64 *, 0);
                                                                 sp48[1] = temp_ft1_12 - M2C_FIELD(temp_v0_9, f64 *, 8);
-                                                                temp_v0_10 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_10 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp60[0] = temp_ft2_9;
                                                                 sp60[1] = temp_ft3_7;
                                                                 sp60[2] = temp_fa0_41;
@@ -1897,7 +1897,7 @@ block_190:
                                                                 temp_ft2_11 = sp30[0] * D_80072B70;
                                                                 temp_ft3_9 = sp30[1] * D_80072B70;
                                                                 temp_fa0_48 = sp30[2] * D_80072B70;
-                                                                temp_v0_11 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_11 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_13;
                                                                 sp48[1] = temp_ft1_13;
                                                                 sp48[2] = temp_fv1_11;
@@ -1909,7 +1909,7 @@ block_190:
                                                                 sp48[2] = temp_fv1_12;
                                                                 sp48[0] = temp_ft0_14 - M2C_FIELD(temp_v0_11, f64 *, 0);
                                                                 sp48[1] = temp_ft1_14 - M2C_FIELD(temp_v0_11, f64 *, 8);
-                                                                temp_v0_12 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_12 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp60[0] = temp_ft2_11;
                                                                 sp60[1] = temp_ft3_9;
                                                                 sp60[2] = temp_fa0_48;
@@ -1929,8 +1929,8 @@ block_190:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_8 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_8 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_8 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_8 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_51 = M2C_FIELD(temp_s1_8, f64 *, 0x98) - M2C_FIELD(temp_s0_8, f64 *, 0x98);
                                                 sp30[0] = temp_fa0_51;
                                                 temp_fs5_10 = D_80072B78;
@@ -2019,7 +2019,7 @@ block_159:
                                                             temp_ft1_15 = sp30[1] * D_80072AA8;
                                                             temp_fv1_13 = sp30[2] * D_80072AA8;
                                                             temp_fa0_59 = sp30[0] * D_80072AB0;
-                                                            temp_v0_13 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                            temp_v0_13 = (var_s2 * 0xC8) + &frameRecs;
                                                             sp48[0] = temp_ft0_15;
                                                             sp48[1] = temp_ft1_15;
                                                             sp48[2] = temp_fv1_13;
@@ -2040,8 +2040,8 @@ block_159:
                                                     }
                                                 }
                                             }
-                                            temp_s1_9 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                            temp_s0_9 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                            temp_s1_9 = (var_s3 * 0xC8) + &frameRecs;
+                                            temp_s0_9 = (var_s2 * 0xC8) + &frameRecs;
                                             temp_fa0_60 = M2C_FIELD(temp_s1_9, f64 *, 0x80) - M2C_FIELD(temp_s0_9, f64 *, 0x80);
                                             sp30[0] = temp_fa0_60;
                                             temp_fv0_20 = func_80057DC0(temp_fa0_60);
@@ -2091,7 +2091,7 @@ block_172:
                                                             temp_ft2_13 = sp30[0] * D_80072B00;
                                                             temp_ft3_11 = sp30[1] * D_80072B00;
                                                             temp_fa0_64 = sp30[2] * D_80072B00;
-                                                            temp_v0_14 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                            temp_v0_14 = (var_s2 * 0xC8) + &frameRecs;
                                                             sp48[0] = temp_ft0_17;
                                                             sp48[1] = temp_ft1_17;
                                                             sp48[2] = temp_fv1_15;
@@ -2103,7 +2103,7 @@ block_172:
                                                             sp48[2] = temp_fv1_16;
                                                             sp48[0] = temp_ft0_18 - M2C_FIELD(temp_v0_14, f64 *, 0);
                                                             sp48[1] = temp_ft1_18 - M2C_FIELD(temp_v0_14, f64 *, 8);
-                                                            temp_v0_15 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                            temp_v0_15 = (var_s3 * 0xC8) + &frameRecs;
                                                             sp60[0] = temp_ft2_13;
                                                             sp60[1] = temp_ft3_11;
                                                             sp60[2] = temp_fa0_64;
@@ -2123,8 +2123,8 @@ block_172:
                                                     }
                                                 }
                                             }
-                                            var_s1 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                            var_s0 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                            var_s1 = (var_s3 * 0xC8) + &frameRecs;
+                                            var_s0 = (var_s2 * 0xC8) + &frameRecs;
                                             temp_fa0_67 = M2C_FIELD(var_s1, f64 *, 0x98) - M2C_FIELD(var_s0, f64 *, 0x98);
                                             sp30[0] = temp_fa0_67;
                                             var_fs5 = D_80072B08;
@@ -2202,7 +2202,7 @@ block_125:
                                                         temp_ft0_19 = sp30[0] * D_800729E0;
                                                         temp_ft1_19 = sp30[1] * D_800729E0;
                                                         temp_ft2_15 = sp30[2] * D_800729E0;
-                                                        temp_v0_16 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                        temp_v0_16 = (var_s3 * 0xC8) + &frameRecs;
                                                         sp48[0] = temp_fa0_74;
                                                         sp48[1] = sp30[1] * D_800729D8;
                                                         sp48[2] = sp30[2] * D_800729D8;
@@ -2223,8 +2223,8 @@ block_125:
                                                 }
                                             }
                                         }
-                                        temp_s1_10 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                        temp_s0_10 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                        temp_s1_10 = (var_s3 * 0xC8) + &frameRecs;
+                                        temp_s0_10 = (var_s2 * 0xC8) + &frameRecs;
                                         temp_fa0_75 = M2C_FIELD(temp_s1_10, f64 *, 0x80) - M2C_FIELD(temp_s0_10, f64 *, 0x80);
                                         sp30[0] = temp_fa0_75;
                                         temp_fv0_25 = func_80057DC0(temp_fa0_75);
@@ -2274,7 +2274,7 @@ block_138:
                                                         temp_ft2_17 = sp30[0] * D_80072A30;
                                                         temp_ft3_13 = sp30[1] * D_80072A30;
                                                         temp_fa0_79 = sp30[2] * D_80072A30;
-                                                        temp_v0_17 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                        temp_v0_17 = (var_s2 * 0xC8) + &frameRecs;
                                                         sp48[0] = temp_ft0_21;
                                                         sp48[1] = temp_ft1_21;
                                                         sp48[2] = temp_fv1_17;
@@ -2286,7 +2286,7 @@ block_138:
                                                         sp48[2] = temp_fv1_18;
                                                         sp48[0] = temp_ft0_22 - M2C_FIELD(temp_v0_17, f64 *, 0);
                                                         sp48[1] = temp_ft1_22 - M2C_FIELD(temp_v0_17, f64 *, 8);
-                                                        temp_v0_18 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                        temp_v0_18 = (var_s3 * 0xC8) + &frameRecs;
                                                         sp60[0] = temp_ft2_17;
                                                         sp60[1] = temp_ft3_13;
                                                         sp60[2] = temp_fa0_79;
@@ -2306,8 +2306,8 @@ block_138:
                                                 }
                                             }
                                         }
-                                        var_s1 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                        var_s0 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                        var_s1 = (var_s3 * 0xC8) + &frameRecs;
+                                        var_s0 = (var_s2 * 0xC8) + &frameRecs;
                                         temp_fa0_82 = M2C_FIELD(var_s1, f64 *, 0x98) - M2C_FIELD(var_s0, f64 *, 0x98);
                                         sp30[0] = temp_fa0_82;
                                         var_fs5 = D_80072A38;
@@ -2360,7 +2360,7 @@ block_203:
                                                         temp_ft2_19 = sp30[0] * D_80072BC0;
                                                         temp_ft3_15 = sp30[1] * D_80072BC0;
                                                         temp_fa0_86 = sp30[2] * D_80072BC0;
-                                                        temp_v0_19 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                        temp_v0_19 = (var_s2 * 0xC8) + &frameRecs;
                                                         sp48[0] = temp_ft0_23;
                                                         sp48[1] = temp_ft1_23;
                                                         sp48[2] = temp_fv1_19;
@@ -2372,7 +2372,7 @@ block_203:
                                                         sp48[2] = temp_fv1_20;
                                                         sp48[0] = temp_ft0_24 - M2C_FIELD(temp_v0_19, f64 *, 0);
                                                         sp48[1] = temp_ft1_24 - M2C_FIELD(temp_v0_19, f64 *, 8);
-                                                        temp_v0_20 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                        temp_v0_20 = (var_s3 * 0xC8) + &frameRecs;
                                                         sp60[0] = temp_ft2_19;
                                                         sp60[1] = temp_ft3_15;
                                                         sp60[2] = temp_fa0_86;
@@ -2400,8 +2400,8 @@ block_203:
                                             if (var_s4 != 3) {
 
                                             } else {
-                                                temp_s1_11 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_11 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_11 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_11 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_89 = M2C_FIELD(temp_s1_11, f64 *, 0x98) - M2C_FIELD(temp_s0_11, f64 *, 0);
                                                 sp30[0] = temp_fa0_89;
                                                 temp_fv0_28 = func_80057DC0(temp_fa0_89);
@@ -2449,7 +2449,7 @@ block_271:
                                                                 temp_ft0_25 = sp30[0] * D_80072D50;
                                                                 temp_ft1_25 = sp30[1] * D_80072D50;
                                                                 temp_ft2_21 = sp30[2] * D_80072D50;
-                                                                temp_v0_21 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_21 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_fa0_93;
                                                                 sp48[1] = sp30[1] * D_80072D48;
                                                                 sp48[2] = sp30[2] * D_80072D48;
@@ -2470,8 +2470,8 @@ block_271:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_12 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_12 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_12 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_12 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_94 = M2C_FIELD(temp_s1_12, f64 *, 0) - M2C_FIELD(temp_s0_12, f64 *, 0x98);
                                                 sp30[0] = temp_fa0_94;
                                                 temp_fv0_30 = func_80057DC0(temp_fa0_94);
@@ -2519,7 +2519,7 @@ block_284:
                                                                 temp_ft1_27 = sp30[1] * D_80072D98;
                                                                 temp_fv1_21 = sp30[2] * D_80072D98;
                                                                 temp_fa0_98 = sp30[0] * D_80072DA0;
-                                                                temp_v0_22 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_22 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_27;
                                                                 sp48[1] = temp_ft1_27;
                                                                 sp48[2] = temp_fv1_21;
@@ -2540,8 +2540,8 @@ block_284:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_13 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_13 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_13 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_13 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_99 = M2C_FIELD(temp_s1_13, f64 *, 0x98) - M2C_FIELD(temp_s0_13, f64 *, 0x80);
                                                 sp30[0] = temp_fa0_99;
                                                 temp_fv0_32 = func_80057DC0(temp_fa0_99);
@@ -2591,7 +2591,7 @@ block_297:
                                                                 temp_ft2_23 = sp30[0] * D_80072DF0;
                                                                 temp_ft3_17 = sp30[1] * D_80072DF0;
                                                                 temp_fa0_103 = sp30[2] * D_80072DF0;
-                                                                temp_v0_23 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_23 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_29;
                                                                 sp48[1] = temp_ft1_29;
                                                                 sp48[2] = temp_fv1_23;
@@ -2603,7 +2603,7 @@ block_297:
                                                                 sp48[2] = temp_fv1_24;
                                                                 sp48[0] = temp_ft0_30 - M2C_FIELD(temp_v0_23, f64 *, 0);
                                                                 sp48[1] = temp_ft1_30 - M2C_FIELD(temp_v0_23, f64 *, 8);
-                                                                temp_v0_24 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_24 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp60[0] = temp_ft2_23;
                                                                 sp60[1] = temp_ft3_17;
                                                                 sp60[2] = temp_fa0_103;
@@ -2623,8 +2623,8 @@ block_297:
                                                         }
                                                     }
                                                 }
-                                                temp_s1_14 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                                temp_s0_14 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_s1_14 = (var_s3 * 0xC8) + &frameRecs;
+                                                temp_s0_14 = (var_s2 * 0xC8) + &frameRecs;
                                                 temp_fa0_106 = M2C_FIELD(temp_s1_14, f64 *, 0x80) - M2C_FIELD(temp_s0_14, f64 *, 0x98);
                                                 sp30[0] = temp_fa0_106;
                                                 temp_fv0_34 = func_80057DC0(temp_fa0_106);
@@ -2674,7 +2674,7 @@ block_310:
                                                                 temp_ft2_25 = sp30[0] * D_80072E40;
                                                                 temp_ft3_19 = sp30[1] * D_80072E40;
                                                                 temp_fa0_110 = sp30[2] * D_80072E40;
-                                                                temp_v0_25 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_25 = (var_s2 * 0xC8) + &frameRecs;
                                                                 sp48[0] = temp_ft0_31;
                                                                 sp48[1] = temp_ft1_31;
                                                                 sp48[2] = temp_fv1_25;
@@ -2686,7 +2686,7 @@ block_310:
                                                                 sp48[2] = temp_fv1_26;
                                                                 sp48[0] = temp_ft0_32 - M2C_FIELD(temp_v0_25, f64 *, 0);
                                                                 sp48[1] = temp_ft1_32 - M2C_FIELD(temp_v0_25, f64 *, 8);
-                                                                temp_v0_26 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                                temp_v0_26 = (var_s3 * 0xC8) + &frameRecs;
                                                                 sp60[0] = temp_ft2_25;
                                                                 sp60[1] = temp_ft3_19;
                                                                 sp60[2] = temp_fa0_110;
@@ -2708,8 +2708,8 @@ block_310:
                                                 }
                                             }
                                         } else {
-                                            temp_s1_15 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                            temp_s0_15 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                            temp_s1_15 = (var_s3 * 0xC8) + &frameRecs;
+                                            temp_s0_15 = (var_s2 * 0xC8) + &frameRecs;
                                             temp_fa0_113 = M2C_FIELD(temp_s1_15, f64 *, 0x98) - M2C_FIELD(temp_s0_15, f64 *, 0);
                                             sp30[0] = temp_fa0_113;
                                             temp_fv0_36 = func_80057DC0(temp_fa0_113);
@@ -2757,7 +2757,7 @@ block_246:
                                                             temp_ft0_33 = sp30[0] * D_80072CB0;
                                                             temp_ft1_33 = sp30[1] * D_80072CB0;
                                                             temp_ft2_27 = sp30[2] * D_80072CB0;
-                                                            temp_v0_27 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                            temp_v0_27 = (var_s3 * 0xC8) + &frameRecs;
                                                             sp48[0] = temp_fa0_117;
                                                             sp48[1] = sp30[1] * D_80072CA8;
                                                             sp48[2] = sp30[2] * D_80072CA8;
@@ -2778,8 +2778,8 @@ block_246:
                                                     }
                                                 }
                                             }
-                                            temp_s1_16 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                            temp_s0_16 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                            temp_s1_16 = (var_s3 * 0xC8) + &frameRecs;
+                                            temp_s0_16 = (var_s2 * 0xC8) + &frameRecs;
                                             temp_fa0_118 = M2C_FIELD(temp_s1_16, f64 *, 0x98) - M2C_FIELD(temp_s0_16, f64 *, 0xB0);
                                             sp30[0] = temp_fa0_118;
                                             temp_fv0_38 = func_80057DC0(temp_fa0_118);
@@ -2829,7 +2829,7 @@ block_259:
                                                             temp_ft2_29 = sp30[0] * D_80072D00;
                                                             temp_ft3_21 = sp30[1] * D_80072D00;
                                                             temp_fa0_122 = sp30[2] * D_80072D00;
-                                                            temp_v0_28 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                            temp_v0_28 = (var_s2 * 0xC8) + &frameRecs;
                                                             sp48[0] = temp_ft0_35;
                                                             sp48[1] = temp_ft1_35;
                                                             sp48[2] = temp_fv1_27;
@@ -2841,7 +2841,7 @@ block_259:
                                                             sp48[2] = temp_fv1_28;
                                                             sp48[0] = temp_ft0_36 - M2C_FIELD(temp_v0_28, f64 *, 0);
                                                             sp48[1] = temp_ft1_36 - M2C_FIELD(temp_v0_28, f64 *, 8);
-                                                            temp_v0_29 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                            temp_v0_29 = (var_s3 * 0xC8) + &frameRecs;
                                                             sp60[0] = temp_ft2_29;
                                                             sp60[1] = temp_ft3_21;
                                                             sp60[2] = temp_fa0_122;
@@ -2864,8 +2864,8 @@ block_259:
                                         }
                                     }
                                 } else {
-                                    temp_s1_17 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                    temp_s0_17 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                    temp_s1_17 = (var_s3 * 0xC8) + &frameRecs;
+                                    temp_s0_17 = (var_s2 * 0xC8) + &frameRecs;
                                     temp_fa0_125 = M2C_FIELD(temp_s1_17, f64 *, 0) - M2C_FIELD(temp_s0_17, f64 *, 0x98);
                                     sp30[0] = temp_fa0_125;
                                     temp_fv0_40 = func_80057DC0(temp_fa0_125);
@@ -2913,7 +2913,7 @@ block_221:
                                                     temp_ft1_37 = sp30[1] * D_80072C08;
                                                     temp_fv1_29 = sp30[2] * D_80072C08;
                                                     temp_fa0_129 = sp30[0] * D_80072C10;
-                                                    temp_v0_30 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_30 = (var_s2 * 0xC8) + &frameRecs;
                                                     sp48[0] = temp_ft0_37;
                                                     sp48[1] = temp_ft1_37;
                                                     sp48[2] = temp_fv1_29;
@@ -2934,8 +2934,8 @@ block_221:
                                             }
                                         }
                                     }
-                                    temp_s1_18 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                    temp_s0_18 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                    temp_s1_18 = (var_s3 * 0xC8) + &frameRecs;
+                                    temp_s0_18 = (var_s2 * 0xC8) + &frameRecs;
                                     temp_fa0_130 = M2C_FIELD(temp_s1_18, f64 *, 0xB0) - M2C_FIELD(temp_s0_18, f64 *, 0x98);
                                     sp30[0] = temp_fa0_130;
                                     temp_fv0_42 = func_80057DC0(temp_fa0_130);
@@ -2985,7 +2985,7 @@ block_234:
                                                     temp_ft2_31 = sp30[0] * D_80072C60;
                                                     temp_ft3_23 = sp30[1] * D_80072C60;
                                                     temp_fa0_134 = sp30[2] * D_80072C60;
-                                                    temp_v0_31 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_31 = (var_s2 * 0xC8) + &frameRecs;
                                                     sp48[0] = temp_ft0_39;
                                                     sp48[1] = temp_ft1_39;
                                                     sp48[2] = temp_fv1_31;
@@ -2997,7 +2997,7 @@ block_234:
                                                     sp48[2] = temp_fv1_32;
                                                     sp48[0] = temp_ft0_40 - M2C_FIELD(temp_v0_31, f64 *, 0);
                                                     sp48[1] = temp_ft1_40 - M2C_FIELD(temp_v0_31, f64 *, 8);
-                                                    temp_v0_32 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_32 = (var_s3 * 0xC8) + &frameRecs;
                                                     sp60[0] = temp_ft2_31;
                                                     sp60[1] = temp_ft3_23;
                                                     sp60[2] = temp_fa0_134;
@@ -3024,8 +3024,8 @@ block_234:
                                     if (var_s4 != 0) {
 
                                     } else {
-                                        temp_s1_19 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                        temp_s0_19 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                        temp_s1_19 = (var_s3 * 0xC8) + &frameRecs;
+                                        temp_s0_19 = (var_s2 * 0xC8) + &frameRecs;
                                         temp_fa0_137 = M2C_FIELD(temp_s1_19, f64 *, 0x80) - M2C_FIELD(temp_s0_19, f64 *, 0x80);
                                         sp30[0] = temp_fa0_137;
                                         temp_fv0_44 = func_80057DC0(temp_fa0_137);
@@ -3075,7 +3075,7 @@ block_330:
                                                         temp_ft2_33 = sp30[0] * D_80072E90;
                                                         temp_ft3_25 = sp30[1] * D_80072E90;
                                                         temp_fa0_141 = sp30[2] * D_80072E90;
-                                                        temp_v0_33 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                        temp_v0_33 = (var_s2 * 0xC8) + &frameRecs;
                                                         sp48[0] = temp_ft0_41;
                                                         sp48[1] = temp_ft1_41;
                                                         sp48[2] = temp_fv1_33;
@@ -3087,7 +3087,7 @@ block_330:
                                                         sp48[2] = temp_fv1_34;
                                                         sp48[0] = temp_ft0_42 - M2C_FIELD(temp_v0_33, f64 *, 0);
                                                         sp48[1] = temp_ft1_42 - M2C_FIELD(temp_v0_33, f64 *, 8);
-                                                        temp_v0_34 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                        temp_v0_34 = (var_s3 * 0xC8) + &frameRecs;
                                                         sp60[0] = temp_ft2_33;
                                                         sp60[1] = temp_ft3_25;
                                                         sp60[2] = temp_fa0_141;
@@ -3112,8 +3112,8 @@ block_330:
                                     if (var_s4 != 3) {
 
                                     } else {
-                                        temp_s1_20 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                        temp_s0_20 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                        temp_s1_20 = (var_s3 * 0xC8) + &frameRecs;
+                                        temp_s0_20 = (var_s2 * 0xC8) + &frameRecs;
                                         temp_fa0_144 = M2C_FIELD(temp_s1_20, f64 *, 0xB0) - M2C_FIELD(temp_s0_20, f64 *, 0xB0);
                                         sp30[0] = temp_fa0_144;
                                         temp_fv0_46 = func_80057DC0(temp_fa0_144);
@@ -3164,7 +3164,7 @@ block_366:
                                                         var_ft2 = sp30[0] * D_80072F80;
                                                         var_ft3 = sp30[1] * D_80072F80;
                                                         var_fa0 = sp30[2] * D_80072F80;
-                                                        var_v0 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                        var_v0 = (var_s2 * 0xC8) + &frameRecs;
                                                         sp48[0] = temp_ft0_43;
                                                         sp48[1] = temp_ft1_43;
                                                         sp48[2] = temp_fv1_35;
@@ -3180,8 +3180,8 @@ block_366:
                                         }
                                     }
                                 } else {
-                                    temp_s1_21 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                    temp_s0_21 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                    temp_s1_21 = (var_s3 * 0xC8) + &frameRecs;
+                                    temp_s0_21 = (var_s2 * 0xC8) + &frameRecs;
                                     temp_fa0_148 = M2C_FIELD(temp_s1_21, f64 *, 0xB0) - M2C_FIELD(temp_s0_21, f64 *, 0x80);
                                     sp30[0] = temp_fa0_148;
                                     temp_fv0_48 = func_80057DC0(temp_fa0_148);
@@ -3232,7 +3232,7 @@ block_354:
                                                     var_ft2 = sp30[0] * D_80072F30;
                                                     var_ft3 = sp30[1] * D_80072F30;
                                                     var_fa0 = sp30[2] * D_80072F30;
-                                                    var_v0 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                    var_v0 = (var_s2 * 0xC8) + &frameRecs;
                                                     sp48[0] = temp_ft0_44;
                                                     sp48[1] = temp_ft1_44;
                                                     sp48[2] = temp_fv1_36;
@@ -3245,7 +3245,7 @@ block_368:
                                                     sp48[2] = var_fv1_24;
                                                     sp48[0] = var_ft0 - M2C_FIELD(var_v0, f64 *, 0);
                                                     sp48[1] = var_ft1 - M2C_FIELD(var_v0, f64 *, 8);
-                                                    temp_v0_35 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_35 = (var_s3 * 0xC8) + &frameRecs;
                                                     sp60[0] = var_ft2;
                                                     sp60[1] = var_ft3;
                                                     sp60[2] = var_fa0;
@@ -3267,8 +3267,8 @@ block_368:
                                     }
                                 }
                             } else {
-                                temp_s1_22 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                temp_s0_22 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                temp_s1_22 = (var_s3 * 0xC8) + &frameRecs;
+                                temp_s0_22 = (var_s2 * 0xC8) + &frameRecs;
                                 temp_fa0_154 = M2C_FIELD(temp_s1_22, f64 *, 0x80) - M2C_FIELD(temp_s0_22, f64 *, 0xB0);
                                 sp30[0] = temp_fa0_154;
                                 temp_fv0_50 = func_80057DC0(temp_fa0_154);
@@ -3318,7 +3318,7 @@ block_342:
                                                 temp_ft2_36 = sp30[0] * D_80072EE0;
                                                 temp_ft3_28 = sp30[1] * D_80072EE0;
                                                 temp_fa0_158 = sp30[2] * D_80072EE0;
-                                                temp_v0_36 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                temp_v0_36 = (var_s2 * 0xC8) + &frameRecs;
                                                 sp48[0] = temp_ft0_45;
                                                 sp48[1] = temp_ft1_45;
                                                 sp48[2] = temp_fv1_37;
@@ -3330,7 +3330,7 @@ block_342:
                                                 sp48[2] = temp_fv1_38;
                                                 sp48[0] = temp_ft0_46 - M2C_FIELD(temp_v0_36, f64 *, 0);
                                                 sp48[1] = temp_ft1_46 - M2C_FIELD(temp_v0_36, f64 *, 8);
-                                                temp_v0_37 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                temp_v0_37 = (var_s3 * 0xC8) + &frameRecs;
                                                 sp60[0] = temp_ft2_36;
                                                 sp60[1] = temp_ft3_28;
                                                 sp60[2] = temp_fa0_158;
@@ -3358,8 +3358,8 @@ block_342:
                                     if (var_s4 != 3) {
                                         return;
                                     }
-                                    temp_s1_23 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                    temp_s0_23 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                    temp_s1_23 = (var_s3 * 0xC8) + &frameRecs;
+                                    temp_s0_23 = (var_s2 * 0xC8) + &frameRecs;
                                     temp_fa0_161 = M2C_FIELD(temp_s1_23, f64 *, 0x98) - M2C_FIELD(temp_s0_23, f64 *, 0x98);
                                     sp30[0] = temp_fa0_161;
                                     temp_fv0_52 = func_80057DC0(temp_fa0_161);
@@ -3409,7 +3409,7 @@ block_409:
                                                     temp_ft2_38 = sp30[0] * D_80073070;
                                                     temp_ft3_30 = sp30[1] * D_80073070;
                                                     temp_fa0_165 = sp30[2] * D_80073070;
-                                                    temp_v0_38 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_38 = (var_s2 * 0xC8) + &frameRecs;
                                                     sp48[0] = temp_ft0_47;
                                                     sp48[1] = temp_ft1_47;
                                                     sp48[2] = temp_fv1_39;
@@ -3421,7 +3421,7 @@ block_409:
                                                     sp48[2] = temp_fv1_40;
                                                     sp48[0] = temp_ft0_48 - M2C_FIELD(temp_v0_38, f64 *, 0);
                                                     sp48[1] = temp_ft1_48 - M2C_FIELD(temp_v0_38, f64 *, 8);
-                                                    temp_v0_39 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_39 = (var_s3 * 0xC8) + &frameRecs;
                                                     sp60[0] = temp_ft2_38;
                                                     sp60[1] = temp_ft3_30;
                                                     sp60[2] = temp_fa0_165;
@@ -3441,8 +3441,8 @@ block_409:
                                             }
                                         }
                                     }
-                                    temp_s1_24 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                    temp_s0_24 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                    temp_s1_24 = (var_s3 * 0xC8) + &frameRecs;
+                                    temp_s0_24 = (var_s2 * 0xC8) + &frameRecs;
                                     temp_fa0_168 = M2C_FIELD(temp_s1_24, f64 *, 0xB0) - M2C_FIELD(temp_s0_24, f64 *, 0x98);
                                     sp30[0] = temp_fa0_168;
                                     temp_fv0_54 = func_80057DC0(temp_fa0_168);
@@ -3492,7 +3492,7 @@ block_422:
                                                     temp_ft2_40 = sp30[0] * D_800730C0;
                                                     temp_ft3_32 = sp30[1] * D_800730C0;
                                                     temp_fa0_172 = sp30[2] * D_800730C0;
-                                                    temp_v0_40 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_40 = (var_s2 * 0xC8) + &frameRecs;
                                                     sp48[0] = temp_ft0_49;
                                                     sp48[1] = temp_ft1_49;
                                                     sp48[2] = temp_fv1_41;
@@ -3504,7 +3504,7 @@ block_422:
                                                     sp48[2] = temp_fv1_42;
                                                     sp48[0] = temp_ft0_50 - M2C_FIELD(temp_v0_40, f64 *, 0);
                                                     sp48[1] = temp_ft1_50 - M2C_FIELD(temp_v0_40, f64 *, 8);
-                                                    temp_v0_41 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_41 = (var_s3 * 0xC8) + &frameRecs;
                                                     sp60[0] = temp_ft2_40;
                                                     sp60[1] = temp_ft3_32;
                                                     sp60[2] = temp_fa0_172;
@@ -3524,8 +3524,8 @@ block_422:
                                             }
                                         }
                                     }
-                                    temp_s1_25 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                    temp_s0_25 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                    temp_s1_25 = (var_s3 * 0xC8) + &frameRecs;
+                                    temp_s0_25 = (var_s2 * 0xC8) + &frameRecs;
                                     temp_fa0_175 = M2C_FIELD(temp_s1_25, f64 *, 0x98) - M2C_FIELD(temp_s0_25, f64 *, 0xB0);
                                     sp30[0] = temp_fa0_175;
                                     temp_fv0_56 = func_80057DC0(temp_fa0_175);
@@ -3575,7 +3575,7 @@ block_435:
                                                     temp_ft2_42 = sp30[0] * D_80073110;
                                                     temp_ft3_34 = sp30[1] * D_80073110;
                                                     temp_fa0_179 = sp30[2] * D_80073110;
-                                                    temp_v0_42 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_42 = (var_s2 * 0xC8) + &frameRecs;
                                                     sp48[0] = temp_ft0_51;
                                                     sp48[1] = temp_ft1_51;
                                                     sp48[2] = temp_fv1_43;
@@ -3587,7 +3587,7 @@ block_435:
                                                     sp48[2] = temp_fv1_44;
                                                     sp48[0] = temp_ft0_52 - M2C_FIELD(temp_v0_42, f64 *, 0);
                                                     sp48[1] = temp_ft1_52 - M2C_FIELD(temp_v0_42, f64 *, 8);
-                                                    temp_v0_43 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_43 = (var_s3 * 0xC8) + &frameRecs;
                                                     sp60[0] = temp_ft2_42;
                                                     sp60[1] = temp_ft3_34;
                                                     sp60[2] = temp_fa0_179;
@@ -3608,8 +3608,8 @@ block_435:
                                         }
                                     }
                                 } else {
-                                    temp_s1_26 = (var_s3 * 0xC8) + &D_8007C4F0;
-                                    temp_s0_26 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                    temp_s1_26 = (var_s3 * 0xC8) + &frameRecs;
+                                    temp_s0_26 = (var_s2 * 0xC8) + &frameRecs;
                                     temp_fa0_182 = M2C_FIELD(temp_s1_26, f64 *, 0x98) - M2C_FIELD(temp_s0_26, f64 *, 0x80);
                                     sp30[0] = temp_fa0_182;
                                     temp_fv0_58 = func_80057DC0(temp_fa0_182);
@@ -3659,7 +3659,7 @@ block_397:
                                                     temp_ft2_44 = sp30[0] * D_80073020;
                                                     temp_ft3_36 = sp30[1] * D_80073020;
                                                     temp_fa0_186 = sp30[2] * D_80073020;
-                                                    temp_v0_44 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_44 = (var_s2 * 0xC8) + &frameRecs;
                                                     sp48[0] = temp_ft0_53;
                                                     sp48[1] = temp_ft1_53;
                                                     sp48[2] = temp_fv1_45;
@@ -3671,7 +3671,7 @@ block_397:
                                                     sp48[2] = temp_fv1_46;
                                                     sp48[0] = temp_ft0_54 - M2C_FIELD(temp_v0_44, f64 *, 0);
                                                     sp48[1] = temp_ft1_54 - M2C_FIELD(temp_v0_44, f64 *, 8);
-                                                    temp_v0_45 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                                    temp_v0_45 = (var_s3 * 0xC8) + &frameRecs;
                                                     sp60[0] = temp_ft2_44;
                                                     sp60[1] = temp_ft3_36;
                                                     sp60[2] = temp_fa0_186;
@@ -3694,8 +3694,8 @@ block_397:
                                 }
                             }
                         } else {
-                            temp_s1_27 = (var_s3 * 0xC8) + &D_8007C4F0;
-                            temp_s0_27 = (var_s2 * 0xC8) + &D_8007C4F0;
+                            temp_s1_27 = (var_s3 * 0xC8) + &frameRecs;
+                            temp_s0_27 = (var_s2 * 0xC8) + &frameRecs;
                             temp_fa0_189 = M2C_FIELD(temp_s1_27, f64 *, 0x80) - M2C_FIELD(temp_s0_27, f64 *, 0x98);
                             sp30[0] = temp_fa0_189;
                             temp_fv0_60 = func_80057DC0(temp_fa0_189);
@@ -3745,7 +3745,7 @@ block_385:
                                             temp_ft2_46 = sp30[0] * D_80072FD0;
                                             temp_ft3_38 = sp30[1] * D_80072FD0;
                                             temp_fa0_193 = sp30[2] * D_80072FD0;
-                                            temp_v0_46 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                            temp_v0_46 = (var_s2 * 0xC8) + &frameRecs;
                                             sp48[0] = temp_ft0_55;
                                             sp48[1] = temp_ft1_55;
                                             sp48[2] = temp_fv1_47;
@@ -3757,7 +3757,7 @@ block_385:
                                             sp48[2] = temp_fv1_48;
                                             sp48[0] = temp_ft0_56 - M2C_FIELD(temp_v0_46, f64 *, 0);
                                             sp48[1] = temp_ft1_56 - M2C_FIELD(temp_v0_46, f64 *, 8);
-                                            temp_v0_47 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                            temp_v0_47 = (var_s3 * 0xC8) + &frameRecs;
                                             sp60[0] = temp_ft2_46;
                                             sp60[1] = temp_ft3_38;
                                             sp60[2] = temp_fa0_193;
@@ -3779,8 +3779,8 @@ block_385:
                             }
                         }
                     } else {
-                        temp_s1_28 = (var_s3 * 0xC8) + &D_8007C4F0;
-                        temp_s0_28 = (var_s2 * 0xC8) + &D_8007C4F0;
+                        temp_s1_28 = (var_s3 * 0xC8) + &frameRecs;
+                        temp_s0_28 = (var_s2 * 0xC8) + &frameRecs;
                         temp_fa0_196 = M2C_FIELD(temp_s1_28, f64 *, 0x98) - M2C_FIELD(temp_s0_28, f64 *, 0x98);
                         sp30[0] = temp_fa0_196;
                         temp_fv0_62 = func_80057DC0(temp_fa0_196);
@@ -3830,7 +3830,7 @@ block_447:
                                         temp_ft2_48 = sp30[0] * D_80073160;
                                         temp_ft3_40 = sp30[1] * D_80073160;
                                         temp_fa0_200 = sp30[2] * D_80073160;
-                                        temp_v0_48 = (var_s2 * 0xC8) + &D_8007C4F0;
+                                        temp_v0_48 = (var_s2 * 0xC8) + &frameRecs;
                                         sp48[0] = temp_ft0_57;
                                         sp48[1] = temp_ft1_57;
                                         sp48[2] = temp_fv1_49;
@@ -3842,7 +3842,7 @@ block_447:
                                         sp48[2] = temp_fv1_50;
                                         sp48[0] = temp_ft0_58 - M2C_FIELD(temp_v0_48, f64 *, 0);
                                         sp48[1] = temp_ft1_58 - M2C_FIELD(temp_v0_48, f64 *, 8);
-                                        temp_v0_49 = (var_s3 * 0xC8) + &D_8007C4F0;
+                                        temp_v0_49 = (var_s3 * 0xC8) + &frameRecs;
                                         sp60[0] = temp_ft2_48;
                                         sp60[1] = temp_ft3_40;
                                         sp60[2] = temp_fa0_200;

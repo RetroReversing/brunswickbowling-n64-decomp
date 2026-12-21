@@ -31,7 +31,7 @@ extern f64 D_80072700;
 extern f64 D_80072708;
 extern f64 D_80072710;
 extern f64 D_80072718;
-extern u8 D_8007C4F0[];
+extern u8 frameRecs[];
 
 static inline void func_80007D34_step(f64 *sp48, f64 *sp50, void *temp_v0)
 {
@@ -82,7 +82,7 @@ void func_80007D34(s32 arg0, M2C_UNK arg2, f64 arg3, f64 arg4, f64 arg6, f64 arg
 
     { long long phantom_wide2 = arg0; }
     { long long phantom_wide = arg0; }
-    { u8 *bp = D_8007C4F0; temp_v0 = bp + arg0 * 0xC8; }
+    { u8 *bp = frameRecs; temp_v0 = bp + arg0 * 0xC8; }
     temp_ft1 = (M2C_FIELD(temp_v0, f64 *, 0x70) * M2C_FIELD(arg12, f64 *, 0x10)) - (M2C_FIELD(temp_v0, f64 *, 0x78) * M2C_FIELD(arg12, f64 *, 8));
     sp10 = temp_ft1;
     temp_ft2 = (M2C_FIELD(temp_v0, f64 *, 0x78) * M2C_FIELD(arg12, f64 *, 0)) - (M2C_FIELD(temp_v0, f64 *, 0x68) * M2C_FIELD(arg12, f64 *, 0x10));
@@ -178,7 +178,7 @@ void func_80007D34(s32 arg0, M2C_UNK arg2, f64 arg3, f64 arg4, f64 arg6, f64 arg
             sp38[0] = -(sp20 * temp_ft0_5);
         
         func_80010A28(arg0, arg12, sp28);}
-        { u8 *bp = D_8007C4F0; temp_v0 = bp + arg0 * 0xC8; }
+        { u8 *bp = frameRecs; temp_v0 = bp + arg0 * 0xC8; }
         temp_ft2_5 = (M2C_FIELD(temp_v0, f64 *, 0x70) * M2C_FIELD(temp_v0, f64 *, 0x28)) - (M2C_FIELD(temp_v0, f64 *, 0x78) * M2C_FIELD(temp_v0, f64 *, 0x20));
         M2C_FIELD(temp_v0, f64 *, 0) = (f64) (M2C_FIELD(temp_v0, f64 *, 0) + (var_fs2 * M2C_FIELD(temp_v0, f64 *, 0x50)));
         M2C_FIELD(temp_v0, f64 *, 0x10) = (f64) (M2C_FIELD(temp_v0, f64 *, 0x10) + (var_fs2 * M2C_FIELD(temp_v0, f64 *, 0x60)));

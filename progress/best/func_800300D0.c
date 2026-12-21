@@ -4,7 +4,7 @@ s32 func_8002AAC0(s32);
 s32 randRange(s32);
 s32 func_800318E4(void *, u8, s32 *);
 extern s32 D_8007DA40;
-extern s32 D_8007F618;
+extern s32 playerNames;
 extern s32 D_80081A08;
 inline static int inline_fn(u16 arg0, s32 arg1)
 {
@@ -26,7 +26,7 @@ void func_800300D0(void *arg0)
   while (0);
   do
   {
-    var_s0 = &D_8007F618;
+    var_s0 = &playerNames;
   }
   while (0);
   loop_1:
@@ -84,7 +84,7 @@ void func_800300D0(void *arg0)
   do
   {
     temp = var_s1_2 * 92;
-    func_80012BA4((s32 *) (((u8 *) (&D_8007F618)) + temp));
+    func_80012BA4((s32 *) (((u8 *) (&playerNames)) + temp));
     var_s1_2 += 1;
   }
   while (var_s1_2 < 0x64);

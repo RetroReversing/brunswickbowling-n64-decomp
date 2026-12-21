@@ -1,7 +1,7 @@
 s32 func_800149E4();
 s32 func_8001AD28();
 s32 func_8001BDE4();
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_80021480();
 s32 func_80022560();
 s32 func_80022B18();
@@ -23,7 +23,7 @@ s32 func_800527A0();
 extern s32 D_80077924;
 extern s32 D_80077934;
 extern s32 D_8007D704;
-extern s32 D_8007F618;
+extern s32 playerNames;
 extern s32 playerNameTable;
 extern s32 D_800825D8;
 extern s32 D_800827A4[];
@@ -86,7 +86,7 @@ void **__repair_phase_var_v1;
   var_a0 = 5;
   var_v1 = (s32)&playerNameTable;
   { s32 old, add, sum; do { do { do { do { old = var_v1; } while (0); } while (0); } while (0); } while (0);add = 0x14;sum = old + add;do { do { __repair_phase_var_v1 = sum; } while (0); } while (0); }
-  var_v0 = D_8007F618 + 0x1CC;
+  var_v0 = playerNames + 0x1CC;
   do
   {
     *__repair_phase_var_v1 = var_v0;
@@ -192,7 +192,7 @@ void **__repair_phase_var_v1;
   sp50 = arg0 + 8;
   sp48 = &D_80082F78;
   sp40 = &D_80082F78;
-  func_8001C210(&sp50);
+  listInsertAfter(&sp50);
   sp38 = sp40;
   sp28 = sp30;
   func_8001BDE4(&D_80082F78, var_s4);

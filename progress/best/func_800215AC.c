@@ -4,9 +4,9 @@ s32 streamBowlerRecord();
 s32 func_8002E8F0();
 s32 func_80031FD4();
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern s32 currentPlayer;
-extern char D_8007F618[];
+extern char playerNames[];
 extern s32 D_80082760;
 extern char D_8008AD1C[];
 extern char D_8008AD48[];
@@ -73,10 +73,10 @@ void func_800215AC(void *arg0)
   if (var_s0_2_entry != 0)
   {
     s32 __block_temp_v1;
-    ((Rec_func_800215AC_D_8007F618 *) D_8007F618)->m50 = D_8008AD48;
-    ((Rec_func_800215AC_D_8007F618 *) D_8007F618)->m4C = D_8008AD1C;
+    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m50 = D_8008AD48;
+    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m4C = D_8008AD1C;
     currentPlayer = 0;
-    ((Rec_func_800215AC_D_8007F618 *) D_8007F618)->m48 = D_8008AE7C;
+    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m48 = D_8008AE7C;
     var_v0_2 = 0 < 3;
     var_s0 = 0;
     while (1)
@@ -90,8 +90,8 @@ void func_800215AC(void *arg0)
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0_1;
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
         __index_D_8007DA48 = currentPlayer * 0x1C4;
-        __repair_phase___base_D_8007DA48 = D_8007DA48;
-        streamBowler(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, D_8007F618, var_s0);
+        __repair_phase___base_D_8007DA48 = playerRecs;
+        streamBowler(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, playerNames, var_s0);
         var_v0_2 = var_s0 < 3;
       }
       else
@@ -100,7 +100,7 @@ void func_800215AC(void *arg0)
       }
     }
 
-    func_80011CA4(D_8007F618, D_8007DA48, 1);
+    func_80011CA4(playerNames, playerRecs, 1);
   }
   else
   {
@@ -111,18 +111,18 @@ void func_800215AC(void *arg0)
       {
         temp2 = (void *) ((currentPlayer * 0x50) + ((s32) arg0));
         temp_v0 = (void *) temp2; temp_v0 = (void *) (((char *) temp_v0) + ((s32) 0x20));
-        temp_a1 = (currentPlayer * 0x5C) + D_8007F618;
+        temp_a1 = (currentPlayer * 0x5C) + playerNames;
         temp_v1 = currentPlayer * 0x2C;
         ((Rec_func_800215AC_temp_a1 *) temp_a1)->m50 = (void *) (temp_v1 + D_8008AD48);
         ((Rec_func_800215AC_temp_a1 *) temp_a1)->m4C = 0;
         ((Rec_func_800215AC_temp_a1 *) temp_a1)->m48 = (void *) (temp_v1 + D_8008AE7C);
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0;
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
-        streamBowler((currentPlayer * 0x1C4) + D_8007DA48, temp_a1, 2, temp_v0);
+        streamBowler((currentPlayer * 0x1C4) + playerRecs, temp_a1, 2, temp_v0);
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = inline_fn(((currentPlayer * 0x50) + ((s32) arg0)) + 0x12BC);
-        streamBowler((currentPlayer * 0x1C4) + D_8007DA48, (currentPlayer * 0x5C) + D_8007F618, 2);
-        func_80011CA4((currentPlayer * 0x5C) + D_8007F618, (currentPlayer * 0x1C4) + D_8007DA48, 1);
+        streamBowler((currentPlayer * 0x1C4) + playerRecs, (currentPlayer * 0x5C) + playerNames, 2);
+        func_80011CA4((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
         currentPlayer += 1;
       }
       else
@@ -140,7 +140,7 @@ void func_800215AC(void *arg0)
     var_s0_2 = 0;
   }
   while (0);
-  var_s1_2 = D_8007F618;
+  var_s1_2 = playerNames;
   do
   {
     streamBowlerRecord(var_s1_2);

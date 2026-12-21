@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80057FA0();
+s32 copyMemory();
 s32 beginTextBuffer();
 u8 *formatUnsignedBackward();
 u8 *unsignedToDigitString();
@@ -444,12 +444,12 @@ block_55:
                     *(u8 *)var_s0_4 = 0;
                 }
             } else if ((var_s5 + sp18) < 0x28) {
-                func_80057FA0(&D_800A5921, var_s1_3, sp18);
+                copyMemory(&D_800A5921, var_s1_3, sp18);
                 var_s0_5 = &(&D_800A5921)[sp18];
                 if (var_s5 != 0) {
                     *(u8 *)var_s0_5 = 0x2E;
                     temp_s0 = var_s0_5 + 1;
-                    func_80057FA0(temp_s0, var_s1_3 + sp18, var_s5);
+                    copyMemory(temp_s0, var_s1_3 + sp18, var_s5);
                     var_v0_2 = &temp_s0[var_s5];
                 } else {
                     if (keepTrailingZeros != 0) {

@@ -51,10 +51,10 @@ typedef struct Bank {
 } Bank;
 
 s32 allocSeqVoice(Bank *, s32);
-void func_8005D618(Voice *);
+void resetSeqChannel(Voice *);
 extern Voice *voicePool;
 extern s32 nextBankHandle;
-extern s32 D_800A5A78;
+extern s32 seqDefaultBank;
 
 static inline void relocate(s32 *list, s32 n, s32 base) {
     s32 offset = base;
@@ -86,7 +86,7 @@ static inline void relocate(s32 *list, s32 n, s32 base) {
     }
     handle = nextBankHandle++;
     voice = &voicePool[allocSeqVoice(bank, -1)];
-    func_8005D618(voice);
+    resetSeqChannel(voice);
     voice->unkD2 = 1;
     voice->bank = bank;
     voice->flags |= 3;
@@ -95,7 +95,7 @@ static inline void relocate(s32 *list, s32 n, s32 base) {
     for (i = 0; i < count; i++) {
         if (bank->tables[0][i] != 0) {
             voice = &voicePool[allocSeqVoice(bank, i)];
-            func_8005D618(voice);
+            resetSeqChannel(voice);
             voice->unkD2 = 1;
             voice->bank = bank;
             voice->flags |= 1;
@@ -105,6 +105,6 @@ static inline void relocate(s32 *list, s32 n, s32 base) {
             voice->unk44 = handle;
         }
     }
-    D_800A5A78 = 0;
+    seqDefaultBank = 0;
     return handle;
 }

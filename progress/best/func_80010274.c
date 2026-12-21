@@ -1,4 +1,4 @@
-extern u8 D_8007C458[];
+extern u8 cameraFrame[];
 
 void func_80010274(void) {
     u8 *b;
@@ -10,7 +10,7 @@ void func_80010274(void) {
     f64 t_fv1;
     f64 t_ft0;
 
-    b = D_8007C458; do { } while (0);
+    b = cameraFrame; do { } while (0);
     t_ft1 = -(*(f64 *)(b + 0x58) * *(f64 *)(b + 0x68));
     t_fa0 = (*(f64 *)(b + 0x58) * *(f64 *)(b + 0x60)) - (*(f64 *)(b + 0x48) * *(f64 *)(b + 0x70));
     t_fs2 = *(f64 *)(b + 0x48) * *(f64 *)(b + 0x68);

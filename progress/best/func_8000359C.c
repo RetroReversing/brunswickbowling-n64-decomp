@@ -72,8 +72,8 @@ extern f64 D_80071D78;
 extern f64 D_80071D80;
 extern s32 D_8007B210;
 extern u8 D_8007C404[];
-extern M2C_UNK D_8007C458;
-extern M2C_UNK D_8007C4F0;
+extern M2C_UNK cameraFrame;
+extern M2C_UNK frameRecs;
 extern volatile s32 D_8007CCD8;
 extern M2C_UNK D_8007CD00;
 extern M2C_UNK D_8007CF00;
@@ -178,9 +178,9 @@ void func_8000359C(s32 arg0) {
 
     { long long phantom_wide = arg0; }
     arg0_late = arg0;
-    temp_s0 = (void *)((arg0 * 0xC8)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&D_8007C4F0));
+    temp_s0 = (void *)((arg0 * 0xC8)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&frameRecs));
     if (M2C_FIELD(temp_s0, s32 *, 0x48) == 1) {
-        hoist_D_8007C458 = &D_8007C458;
+        hoist_D_8007C458 = &cameraFrame;
         if ((M2C_FIELD(hoist_D_8007C458, f64 *, 0) >= 0.0) && (M2C_FIELD(hoist_D_8007C458, f64 *, 0) <= D_80071BF0)) {
             temp_fa0 = M2C_FIELD(temp_s0, f64 *, 0);
             temp_fa0 = temp_fa0 - M2C_FIELD(hoist_D_8007C458, f64 *, 0);
@@ -268,7 +268,7 @@ block_13:
                                 spA0[1] = D_80071C60;
                                 {
                                     u8 *base;
-                                    do { base = (u8 *) &D_8007C458; } while (0);
+                                    do { base = (u8 *) &cameraFrame; } while (0);
                                 M2C_FIELD(base, f64 *, 0) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 0) - (spA0[7] * spA0[4]));
                                 M2C_FIELD(base, f64 *, 0x10) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 0x10) - (spA0[7] * spA0[6]));
                                 M2C_FIELD(base, f64 *, 8) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 8) - (spA0[7] * spA0[5]));
@@ -285,7 +285,7 @@ block_13:
                                 sp58[1] = temp_fv1_3 * temp_fs5_3;
                                 sp58[2] = spA0[9];
                                 func_8001092C(temp_fa0_3, temp_fa1, arg0, spA0, sp58);
-                                temp_a1 = (arg0 * 50) + &D_8007C4F0;
+                                temp_a1 = (arg0 * 50) + &frameRecs;
                                 M2C_FIELD(hoist_D_8007C458, f64 *, 0) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 0) + (spA0[7] * M2C_FIELD(hoist_D_8007C458, f64 *, 0x18)));
                                 M2C_FIELD(hoist_D_8007C458, f64 *, 8) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 8) + (spA0[7] * M2C_FIELD(hoist_D_8007C458, f64 *, 0x20)));
                                 M2C_FIELD(hoist_D_8007C458, f64 *, 0x10) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 0x10) + (spA0[7] * M2C_FIELD(hoist_D_8007C458, f64 *, 0x28)));
@@ -337,7 +337,7 @@ block_13:
         }
     } else {
 block_22:
-        temp_s0_2 = (arg0 * 50) + &D_8007C4F0;
+        temp_s0_2 = (arg0 * 50) + &frameRecs;
         temp_fa0_4 = M2C_FIELD(temp_s0_2, f64 *, 0);
         temp_fa0_4 = temp_fa0_4 - M2C_FIELD(hoist_D_8007C458, f64 *, 0);
         sp28[0] = temp_fa0_4;
@@ -390,7 +390,7 @@ block_32:
                                 sp40[2] = sp28[2] * D_80071CF0;
                                 func_8000436C(arg0, D_80071CE8, sp28, sp40, &D_8007CF00);
                             }
-                            temp_s0_3 = (arg0 * 50) + &D_8007C4F0;
+                            temp_s0_3 = (arg0 * 50) + &frameRecs;
                             temp_fa0_8 = M2C_FIELD(temp_s0_3, f64 *, 0x80);
                             temp_fa0_8 = temp_fa0_8 - M2C_FIELD(hoist_D_8007C458, f64 *, 0);
                             sp28[0] = temp_fa0_8;
@@ -439,7 +439,7 @@ block_46:
                                             temp_fv1_4 = sp28[0] * D_80071D38;
                                             temp_ft0_2 = sp28[1] * D_80071D38;
                                             temp_ft1_3 = sp28[2] * D_80071D38;
-                                            temp_v0 = (arg0 * 50) + &D_8007C4F0;
+                                            temp_v0 = (arg0 * 50) + &frameRecs;
                                             sp40[0] = temp_fv1_4;
                                             sp40[1] = temp_ft0_2;
                                             sp40[2] = temp_ft1_3;
@@ -458,7 +458,7 @@ block_46:
                                 }
                             }
                         }
-                        temp_s0_4 = (arg0 * 50) + &D_8007C4F0;
+                        temp_s0_4 = (arg0 * 50) + &frameRecs;
                         temp_fa0_12 = M2C_FIELD(temp_s0_4, f64 *, 0x98);
                         temp_fa0_12 = temp_fa0_12 - M2C_FIELD(hoist_D_8007C458, f64 *, 0);
                         sp28[0] = temp_fa0_12;
@@ -507,7 +507,7 @@ block_59:
                                         temp_fv1_6 = sp28[0] * D_80071D80;
                                         temp_ft0_4 = sp28[1] * D_80071D80;
                                         temp_ft1_5 = sp28[2] * D_80071D80;
-                                        temp_v0_2 = (arg0 * 50) + &D_8007C4F0;
+                                        temp_v0_2 = (arg0 * 50) + &frameRecs;
                                         sp40[0] = temp_fv1_6;
                                         sp40[1] = temp_ft0_4;
                                         sp40[2] = temp_ft1_5;

@@ -1,5 +1,5 @@
 typedef struct { f64 d[3]; } V3;
-void func_80010BCC(f64 *);
+void normalizeVec3d(f64 *);
 void func_80032374(void *, void *);
 void * func_80032744(void *, s32, s32);
 void memsetBytes(f64 *, s32, s32);
@@ -35,7 +35,7 @@ extern f64 D_80077868;
     vel[0] = ((f64)(*(s16 *)((char *)rec + 8) - *(s16 *)((char *)rec + 6)) / divisor) * unitScale;
     vel[2] = D_80077868;
     dir = *(V3 *)vel;
-    func_80010BCC(dir.d);
+    normalizeVec3d(dir.d);
     dir.d[0] = dir.d[0] * posScale;
     dir.d[1] = dir.d[1] * posScale;
     dir.d[2] = dir.d[2] * posScale;

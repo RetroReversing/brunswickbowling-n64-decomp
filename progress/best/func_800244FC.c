@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8001AC48();
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_80032EC8();
 s32 startVoiceRequest();
 s32 func_8003812C();
 s32 func_80046230();
 extern const s32 D_8007DA40;
 extern s32 currentPlayer;
-extern s32 D_8007F618;
+extern s32 playerNames;
 extern s32 playerNameTable[];
 extern s32 D_80082F00;
 extern s32 D_800898C8;
@@ -93,7 +93,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     sp30 = arg0;
     sp28 = arg0;
     sp38 = (((Rec_func_800244FC_D_8008BA90 *) base_D_8008BA90)->m8);
-    func_8001C210(arg0, &sp38);
+    listInsertAfter(arg0, &sp38);
     sp20 = sp28;
     (*(u16 *)((s8 *)arg0 + 0x14)) = 0xAU;
     (*(s16 *)((s8 *)arg0 + 0x2A)) = 0;
@@ -146,7 +146,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     var_a1 = 0;
     var_a2_3 = var_a2_2 + 1;
     var_t0 = 0;
-    var_a0 = &D_8007F618;
+    var_a0 = &playerNames;
     (*(s16 *)((s8 *)(arg0 + ((s32) (var_a2_2 << 0x10) >> 0xF)) + 0x16)) = 6;
 for (;;)
 {

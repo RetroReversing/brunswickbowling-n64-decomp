@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, s16, s32, s32); /* extern */
-M2C_UNK func_80045050(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 *D_800898FC;
 extern s32 D_80089918;
 extern s32 D_8008991C;
@@ -49,7 +49,7 @@ void func_80025568(void) {
         if (var_s1 < 0) {
             var_s1 = 0x82;
         }
-        func_80045050(&D_8008ED80, var_s3 - ((s32) D_80089920 >> 1), var_s1 - ((s32) D_8008991C >> 1), 0, D_80089920, D_8008991C, 8, 8, 8, 2, 0);
+        drawHudRec(&D_8008ED80, var_s3 - ((s32) D_80089920 >> 1), var_s1 - ((s32) D_8008991C >> 1), 0, D_80089920, D_8008991C, 8, 8, 8, 2, 0);
         var_v1 = D_800898FC;
         var_s2 = 0;
         if (*var_v1 != 0) {

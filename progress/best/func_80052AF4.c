@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 *func_8004CDEC();
-s32 func_800504D8();
+s32 dmaReadUnaligned();
 s32 initAudioDriver();
 s32 func_8005B354();
 s32 func_8005BD80();
@@ -35,9 +35,9 @@ void func_80052AF4(void) {
         sp10[4] = (s32) (func_8004CDEC(0x29810, 0x40));
         D_800A2110.value = func_8004CDEC(0x2000, 0x10);
     }
-    func_800504D8(D_B0099200, D_800A2110.value, D_B009A704 - D_B0099200);
+    dmaReadUnaligned(D_B0099200, D_800A2110.value, D_B009A704 - D_B0099200);
     sp10[1] = 0x10;
-    do { func_800504D8(D_B0287900, D_800A2118, D_B0287C3E - D_B0287900); } while (0);
+    do { dmaReadUnaligned(D_B0287900, D_800A2118, D_B0287C3E - D_B0287900); } while (0);
     sp10[9] = 0x40;
     sp10[2] = (s32) (D_8009DB88);
     sp10[3] = 0x28;

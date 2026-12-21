@@ -37,7 +37,7 @@ typedef struct {
     char pad50[0x8];
     f64 m58;
 } Rec_func_800100C8_D_8007C458;
-extern Rec_func_800100C8_D_8007C458 D_8007C458;
+extern Rec_func_800100C8_D_8007C458 cameraFrame;
 
 void func_800100C8(f64 arg0, f64 arg1) {
     f64 sp10;
@@ -53,12 +53,12 @@ void func_800100C8(f64 arg0, f64 arg1) {
     f64 var_ft0;
 
     {
-    temp_fa0 = D_8007C458.m18;
-    temp_fa0 += D_8007C458.m30;
+    temp_fa0 = cameraFrame.m18;
+    temp_fa0 += cameraFrame.m30;
     sp18 = 0;
     sp1C = 0;
     sp10 = temp_fa0;
-    sp20 = D_8007C458.m40 + D_8007C458.m28;
+    sp20 = cameraFrame.m40 + cameraFrame.m28;
     }
     sp10 = func_80057DC0(temp_fa0);
     temp_fv0 = func_80057DC0(sp20);
@@ -80,12 +80,12 @@ void func_800100C8(f64 arg0, f64 arg1) {
     }
     temp_fa0_2 = sp10 * D_8007CCE0;
     temp_ft2 = sp20 * D_8007CCE0;
-    D_8007C458.m18 = (f64) (D_8007C458.m18 + sp10);
-    D_8007C458.m28 = (f64) (D_8007C458.m28 + sp20);
+    cameraFrame.m18 = (f64) (cameraFrame.m18 + sp10);
+    cameraFrame.m28 = (f64) (cameraFrame.m28 + sp20);
     sp10 = temp_fa0_2;
     sp20 = temp_ft2;
-    D_8007C458.m30 = (f64) (D_8007C458.m30 + temp_fa0_2);
-    D_8007C458.m40 = (f64) (D_8007C458.m40 + temp_ft2);
-    D_8007C458.m48 = (f64) (D_8007C458.m48 + (temp_ft2 * D_80073420));
-    D_8007C458.m58 = (f64) (D_8007C458.m58 - (temp_fa0_2 * D_80073420));
+    cameraFrame.m30 = (f64) (cameraFrame.m30 + temp_fa0_2);
+    cameraFrame.m40 = (f64) (cameraFrame.m40 + temp_ft2);
+    cameraFrame.m48 = (f64) (cameraFrame.m48 + (temp_ft2 * D_80073420));
+    cameraFrame.m58 = (f64) (cameraFrame.m58 - (temp_fa0_2 * D_80073420));
 }

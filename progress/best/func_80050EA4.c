@@ -1,4 +1,4 @@
-void **func_8004C9A8(s32, s32, s32);
+void **heapAllocAligned(s32, s32, s32);
 s32 func_8004CBA0();
 s32 sendDriveRequest();
 s32 sendCartRequest();
@@ -62,7 +62,7 @@ void func_80050EA4(void)
       }
       while (var_s1 < ((u32) D_8009DA60));
     }
-    temp_v0 = func_8004C9A8(D_8009C898, var_s4 * 4, 4);
+    temp_v0 = heapAllocAligned(D_8009C898, var_s4 * 4, 4);
     do
     {
       var_s1 = 0;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800162E0(void **, void *, s32); /* matched callee */
-void func_8001C210(void *, void **); /* matched callee */
+void listInsertAfter(void *, void **); /* matched callee */
 s32 func_800233FC(void *, s32);             /* extern */
 extern u8 D_80081B20[];
 extern void *D_80082780;
@@ -53,7 +53,7 @@ loop_4:
         frame.sp30 = var_s0;
         frame.sp28 = var_s0;
         frame.sp38 = list_head;
-        func_8001C210(var_s0, &frame.sp38);
+        listInsertAfter(var_s0, &frame.sp38);
         do { var_s0 += 0x4C; } while (0);
         do { var_s1 += 1; } while (0);
         frame.sp20 = frame.sp28;

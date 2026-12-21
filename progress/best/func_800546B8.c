@@ -19,7 +19,7 @@ M2C_UNK func_80053D48();                            /* extern */
 s32 func_80053D90();                                /* extern */
 s32 func_80054574(M2C_UNK, M2C_UNK, s32);           /* extern */
 s32 func_80054644();                                /* extern */
-M2C_UNK func_80057FA0(s32, s32, s32);               /* extern */
+M2C_UNK copyMemory(s32, s32, s32);               /* extern */
 extern u8 *D_800A3850;
 extern s32 D_800A3854;
 extern s32 D_800A3860;
@@ -104,7 +104,7 @@ u32 __repair_phase_var_s0_2;
             }
             break;
         }
-        do { func_80057FA0(D_800A3854, D_800A3868, D_800A386C); } while (0);
+        do { copyMemory(D_800A3854, D_800A3868, D_800A386C); } while (0);
         D_800A3854 += D_800A386C;
         func_80053D48();
         var_v0 = var_s0_2;

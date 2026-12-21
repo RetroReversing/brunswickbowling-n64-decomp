@@ -52,7 +52,7 @@ typedef struct {
     u8 padB2[0x8A];
 } SeqVoice;
 
-void func_8005D618(SeqVoice *voice);
+void resetSeqChannel(SeqVoice *voice);
 extern s32 voiceCount;
 extern SeqVoice *seqVoicePool;
 extern s32 nextBankHandle;
@@ -69,7 +69,7 @@ extern s32 nextBankHandle;
     lowestPriority = priority + 1;
     for (i = 4, voice = seqVoicePool; i < voiceCount; i++, voice++) {
         if (voice->f4 == 0) {
-            func_8005D618(voice);
+            resetSeqChannel(voice);
             voice->fA6 = index;
             voice->f78 = bank;
             voice->f9E = volume;
@@ -88,7 +88,7 @@ extern s32 nextBankHandle;
         }
     }
     if (lowestPriority < priority) {
-        func_8005D618(victim);
+        resetSeqChannel(victim);
         victim->fA6 = index;
         victim->f78 = bank;
         victim->f9E = volume;

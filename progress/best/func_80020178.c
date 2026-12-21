@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_800204F8();
 s32 func_800207E0();
 s32 func_8002113C();
@@ -71,7 +71,7 @@ void func_80020178(void *arg0_in) {
     sp18 = temp_a0;
     sp30 = temp_a0;
     sp28 = temp_a0;
-    func_8001C210(temp_a0, &sp38);
+    listInsertAfter(temp_a0, &sp38);
     sp20 = sp28;
     (*(s32 *)((s8 *)arg0 + 0x548C)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x5488)) = 0;

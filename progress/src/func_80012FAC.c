@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initBowler(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8007DA48;
+extern M2C_UNK playerRecs;
 extern M2C_UNK D_8007F218;
 
 void func_80012FAC(void) {
     M2C_UNK *var_s1;
     s32 var_s0;
 
-    var_s1 = &D_8007DA48;
+    var_s1 = &playerRecs;
     var_s0 = 5;
     do {
         initBowler(var_s1);

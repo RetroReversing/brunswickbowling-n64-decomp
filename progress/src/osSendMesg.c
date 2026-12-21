@@ -25,40 +25,40 @@ typedef struct OSMesgQueue_s {
     OSMesg      *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80097DD0;
+extern OSThread *__osRunningThread;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern void func_800678C4(OSThread **);
+extern void __osBlockOnQueue(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Sends msg to mq. If the queue is full, OS_MESG_BLOCK (flags == 1) sleeps the
  * running thread until there is room; otherwise returns -1. Wakes a thread
  * waiting to receive. Returns 0 on success. */
-/* Sends a message to a queue, blocking or failing when it is full, and wakes a waiting receiver. */ s32 osSendMesg(OSMesgQueue* mq, OSMesg msg, s32 flags) {
-    register u32 saveMask;
-    register s32 writeIndex;
+/* Sends a message to a queue, blocking or failing when it is full, and wakes a waiting receiver. */ /* Sends a message to a queue, blocking or failing when it is full, and wakes a waiting receiver. */ s32 osSendMesg(OSMesgQueue* mq, OSMesg msg, s32 flags) {
+    register u32 savedInt;
+    register s32 slot;
 
-    saveMask = __osDisableInt();
+    savedInt = __osDisableInt();
 
     while ((((  mq  )->validCount)  >= ( mq )->msgCount) ) {
         if (flags == 1 ) {
-            D_80097DD0->state = (1 << 3) ;
-            func_800678C4(&mq->fullqueue);
+            __osRunningThread->state = (1 << 3) ;
+            __osBlockOnQueue(&mq->fullqueue);
         } else {
-            __osRestoreInt(saveMask);
+            __osRestoreInt(savedInt);
             return -1;
         }
     }
 
-    writeIndex = (mq->first + mq->validCount) % mq->msgCount;
-    mq->msg[writeIndex] = msg;
+    slot = (mq->first + mq->validCount) % mq->msgCount;
+    mq->msg[slot] = msg;
     mq->validCount++;
 
     if (mq->mtqueue->next != 0 ) {
         osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    __osRestoreInt(saveMask);
+    __osRestoreInt(savedInt);
     return 0;
 }

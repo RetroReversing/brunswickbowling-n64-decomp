@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80016044(void **, M2C_UNK *);          /* extern */
-M2C_UNK func_8001C210(void *, s32 *);               /* extern */
+M2C_UNK listInsertAfter(void *, s32 *);               /* extern */
 M2C_UNK sprintfToBuffer(void *, M2C_UNK *, s32);      /* extern */
 extern M2C_UNK D_80079640;
 extern M2C_UNK D_80079644;
@@ -41,6 +41,6 @@ void func_800417A0(void *arg0_in, void **arg1) {
     sp30 = arg0;
     sp28 = arg0;
     sp38 = D_8008BA98;
-    func_8001C210(arg0, &sp38);
+    listInsertAfter(arg0, &sp38);
     sp20 = sp28;
 }

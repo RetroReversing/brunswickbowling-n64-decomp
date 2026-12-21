@@ -24,9 +24,9 @@ void func_80011994(void *, void *, s8); /* matched callee */
 extern u8 D_80073D54;
 extern s32 D_8007D704;
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern s32 currentPlayer;
-extern char D_8007E4E4[];
+extern char playerConfigs[];
 extern u8 D_8008E9D0;
 
 void func_80013070(void) {
@@ -39,14 +39,14 @@ void func_80013070(void) {
     if (D_8007D704 != 0) {
         result = randRange(7);
         index = currentPlayer;
-        func_80011994((index * 0x1C4) + D_8007DA48, (result * 0x18) + D_8007E4E4, 2);
+        func_80011994((index * 0x1C4) + playerRecs, (result * 0x18) + playerConfigs, 2);
         return;
     }
-    func_80011944(D_8007DA48);
-    func_80016044((currentPlayer * 0x1C4) + (D_8007DA48 + 0xC), &D_80073D54);
+    func_80011944(playerRecs);
+    func_80016044((currentPlayer * 0x1C4) + (playerRecs + 0xC), &D_80073D54);
     source_byte = &D_8008E9D0;
     destination = currentPlayer * 0x1C4;
-    destination += (s32)D_8007DA48;
+    destination += (s32)playerRecs;
     M2C_FIELD((void *)destination, u8 *, 0x1B8) = *source_byte;
-    func_80011BEC((s32) ((currentPlayer * 0x1C4) + D_8007DA48));
+    func_80011BEC((s32) ((currentPlayer * 0x1C4) + playerRecs));
 }

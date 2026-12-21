@@ -17,7 +17,7 @@ s32 func_80004B64();
 s32 func_80007408();
 s32 func_80008408();
 extern s32 D_8007C4EC;
-extern char D_8007C4F0[];
+extern char frameRecs[];
 
 void func_80003390(void) {
     char *__base_D_8007C4F0;
@@ -35,7 +35,7 @@ void func_80003390(void) {
     void *var_s1;
     void *var_s1_2;
 
-    __base_D_8007C4F0 = D_8007C4F0;
+    __base_D_8007C4F0 = frameRecs;
     var_s4 = __base_D_8007C4F0;
     var_s2 = 0;
     for (; var_s2 < 9; var_s2++) {
@@ -81,7 +81,7 @@ block_16:
     }
     var_s2 = 0;
     if (D_8007C4EC != 0) {
-        var_s0_3 = D_8007C4F0;
+        var_s0_3 = frameRecs;
 for (;;)
 {
         if ((*(s32 *)((s8 *)var_s0_3 + 0x48)) != 0) {

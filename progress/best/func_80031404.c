@@ -18,10 +18,10 @@ s32 func_80011D9C();
 void func_80012B50(void *arg0, void *arg1);
 extern char D_8007D700[];
 extern const s32 D_8007DA40;
-extern char D_8007DA48[];
-extern char D_8007E4E4[];
+extern char playerRecs[];
+extern char playerConfigs[];
 extern char D_8007E58C[];
-extern char D_8007F618[];
+extern char playerNames[];
 
 void func_80031404(void *arg0) {
     s32 once_0;
@@ -42,8 +42,8 @@ void func_80031404(void *arg0) {
     void *var_s2_3;
 
     var_s1 = 0;
-    __repair_entry_var_s0_2 = D_8007DA48;
-    var_s0 = D_8007F618;
+    __repair_entry_var_s0_2 = playerRecs;
+    var_s0 = playerNames;
 loop_1:
     if (var_s1 < D_8007DA40) {
         func_80011CA4(var_s0, __repair_entry_var_s0_2, 1);
@@ -57,14 +57,14 @@ loop_1:
         goto loop_1;
     }
 join_0:
-    var_s0_2 = D_8007E4E4;
-    { u8 *bp = D_8007F618; var_s2_2 = (void *)(bp); var_s2_2 = (void *)((char *)var_s2_2 + (s32)(var_s1 * 0x5C)); }
+    var_s0_2 = playerConfigs;
+    { u8 *bp = playerNames; var_s2_2 = (void *)(bp); var_s2_2 = (void *)((char *)var_s2_2 + (s32)(var_s1 * 0x5C)); }
 for (;;)
 {
     var_t0 = 0;
-    if ((s32) var_s0_2 < (s32) (D_8007E4E4 + 0xA8)) {
+    if ((s32) var_s0_2 < (s32) (playerConfigs + 0xA8)) {
         var_a1 = 0;
-        var_a0 = D_8007F618;
+        var_a0 = playerNames;
 do {
         __repair_entry_var_s0_2 = var_s0_2;
     } while (0);
@@ -92,7 +92,7 @@ break;
 }
     var_a1_2 = M2C_FIELD(arg0, u8 *, 0x4B);
     if (var_s1 < 0x64) {
-        { var_s2_3 = ((u8 *) D_8007F618) + var_s1 * 0x5C; }
+        { var_s2_3 = ((u8 *) playerNames) + var_s1 * 0x5C; }
         __repair_rows: {
             temp_s0 = var_a1_2 & 0xFF;
             func_80012B50(var_s2_3, (void *)((temp_s0 * 0x18) + D_8007E58C));

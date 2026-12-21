@@ -5,7 +5,7 @@ extern s32 D_8008EB34;
 void *func_800205F8(void *, s32);
 s32 func_80020BA8(void *);
 s32 func_80021378();
-s32 func_80040914(s32 *, void *, s32, s32);
+s32 runPfsSlotOpWithWait(s32 *, void *, s32, s32);
 
 s32 func_800218BC(u8 *arg0) {
     s32 i = 0;
@@ -51,5 +51,5 @@ s32 func_800218BC(u8 *arg0) {
         *(Blk *)(arg0 + ((i * 595) << 2) + 0x1B3A) = *(Blk *)(arg0 + 0x20);
     }
     func_80020BA8(arg0);
-    return func_80040914(&D_8008EB34, arg0 + 0x1680, 0, -1);
+    return runPfsSlotOpWithWait(&D_8008EB34, arg0 + 0x1680, 0, -1);
 }

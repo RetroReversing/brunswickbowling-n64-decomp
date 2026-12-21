@@ -1,4 +1,4 @@
-s32 func_80010BCC();
+s32 normalizeVec3d();
 extern f64 D_800734A0;
 extern f64 D_800734A8;
 extern char D_8007C508[];
@@ -16,7 +16,7 @@ void func_80010A28(s32 arg0, void *arg1, void *arg2)
     a1 = (char *)arg1;
     a2 = (char *)arg2;
     off = arg0 * 0xC8;
-    do { func_80010BCC(off + (s32)D_8007C508); } while (0);
+    do { normalizeVec3d(off + (s32)D_8007C508); } while (0);
     cc[0] = (*(f64 *)(a1 + 8) * *(f64 *)(a2 + 0x10)) - (*(f64 *)(a2 + 8) * *(f64 *)(a1 + 0x10));
     cc[1] = (*(f64 *)(a1 + 0x10) * *(f64 *)(a2 + 0)) - (*(f64 *)(a1 + 0) * *(f64 *)(a2 + 0x10));
     rec = (char *)D_8007C508 - 0x18 + off;

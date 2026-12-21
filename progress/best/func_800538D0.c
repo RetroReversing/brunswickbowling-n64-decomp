@@ -1,5 +1,5 @@
 s32 func_80054644();
-s32 func_80057FA0(s8 *, s8 *, s32);
+s32 copyMemory(s8 *, s8 *, s32);
 extern u8 *D_800A3850;
 extern s8 *D_800A3854;
 extern s32 D_800A3860;
@@ -76,7 +76,7 @@ s32 func_800538D0(void) {
                 var_s3 += 1;
                 *temp_v0 = (s8) var_s1;
                 if (var_s3 == 0x8000) {
-                    do { do { func_80057FA0(D_800A3854, D_800A3868, var_s3); } while (0);
+                    do { do { copyMemory(D_800A3854, D_800A3868, var_s3); } while (0);
                     D_800A3854 += var_s3; } while (0);
                     var_s3 = 0;
                 }

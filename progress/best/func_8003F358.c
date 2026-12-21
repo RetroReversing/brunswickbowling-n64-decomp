@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void drawCenteredBox(s32, s32, s32, s32); /* matched callee */
 void func_80037310(s32); /* matched callee */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_80045050(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
 extern M2C_UNK D_800790C4;
 extern M2C_UNK D_800790DC;
@@ -122,7 +122,7 @@ block_16:
                 sprintfToBuffer(sp30, &D_800790DC, *(s32 *)((D_8008EBC0) + &D_8008E9E4)); } while (0);
                 D_8008ED80.m4 = var_v1_a1;
                 func_80039738(&D_8008CF28, 7, 1, 0x140, 0x8D, sp30);
-                func_80045050(&D_8008ED80, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
+                drawHudRec(&D_8008ED80, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
             } else {
                 drawCenteredBox(0x12C, 0x3C, 0, 0);
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x78;
@@ -134,7 +134,7 @@ block_16:
             }
         } else {
 block_26:
-            func_80045050(&D_8008ED80, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
+            drawHudRec(&D_8008ED80, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
         }
         {
           __typeof__(((s16) (M2C_FIELD(arg0, u16 *, 0x86) + 3)) + 0) callArg = (s16) (M2C_FIELD(arg0, u16 *, 0x86) + 3);

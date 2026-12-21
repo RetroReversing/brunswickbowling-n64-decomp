@@ -24,7 +24,7 @@ extern f64 D_80072680;
 extern f64 D_80072688;
 extern s32 D_8007B210;
 extern char D_8007C42C[];
-extern char D_8007C4F0[];
+extern char frameRecs[];
 extern char D_8007D508[];
 extern char D_8007D5E0[];
 
@@ -59,7 +59,7 @@ f64 __repair_var_fa0_1;
     void *temp_v1;
 
     var_fa0 = arg0;
-    temp_v1 = (s32)(arg0 * 0xC8) + (s32)&D_8007C4F0;
+    temp_v1 = (s32)(arg0 * 0xC8) + (s32)&frameRecs;
     temp_fv1 = M2C_FIELD(temp_v1, f64 *, 0x20);
     if (D_80072618 <= temp_fv1)
     {
@@ -76,7 +76,7 @@ f64 __repair_var_fa0_1;
     }
     temp_a1 = var_a1 * 8;
     temp_v1_2 = temp_a1 + D_8007D508;
-    temp_a0 = (s32)(arg0 * 0xC8) + (s32)&D_8007C4F0;
+    temp_a0 = (s32)(arg0 * 0xC8) + (s32)&frameRecs;
     __repair_var_fa0_1 = *temp_v1_2 * M2C_FIELD(temp_a0, f64 *, 0x18);
     sp28[0] = __repair_var_fa0_1;
     temp_ft0 = *temp_v1_2 * M2C_FIELD(temp_a0, f64 *, 0x20);
@@ -95,7 +95,7 @@ f64 __repair_var_fa0_1;
     var_fa1 = 0.0;
     if ((temp_ft0_2 < D_80072638) || (var_fa1 = 0.0, (temp_fv1_2 < 0.0)) || (D_80072640 < temp_fv1_2) || (D_80072648 < temp_ft3))
     {
-        M2C_FIELD(((s32)(arg0 * 0xC8) + (s32)&D_8007C4F0), s32 *, 0x48) = 3;
+        M2C_FIELD(((s32)(arg0 * 0xC8) + (s32)&frameRecs), s32 *, 0x48) = 3;
 block_9:
         *(s32 *)((s32)(arg0 * 4) + (s32)&D_8007C42C) = D_8007B210;
         func_80004B64(__repair_var_fa0_1,  var_fa1);
@@ -134,7 +134,7 @@ block_9:
             sp10[2] = var_fv0;
             func_80010A28(arg0, sp28, sp10);
         }
-        temp_v0 = (s32)(arg0 * 0xC8) + (s32)&D_8007C4F0; } while (0);
+        temp_v0 = (s32)(arg0 * 0xC8) + (s32)&frameRecs; } while (0);
         M2C_FIELD(temp_v0, f64 *, 8) -= sp28[4];
     }
 }

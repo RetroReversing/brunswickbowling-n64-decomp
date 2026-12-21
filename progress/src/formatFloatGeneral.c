@@ -2,7 +2,7 @@
 extern s8 keepTrailingZeros;
 extern u8 *convertNumberToDigits(s32, s32, s32, s32 *, s32 *);
 extern s32 strcpy(u8 *, u8 *);
-extern s32 func_80057FA0(u8 *, u8 *, s32);
+extern s32 copyMemory(u8 *, u8 *, s32);
 extern void formatExponentDigits(u8 *, s32, s32, u8 *);
 
 /* Formats a number into outBuf in %g style: numDigits significant digits, a leading '-' for negatives, trailing zeros stripped unless the flag at D_8007EA70+0x6b24 is set, and exponent form for large or small magnitudes. Returns outBuf. */
@@ -24,7 +24,7 @@ extern void formatExponentDigits(u8 *, s32, s32, u8 *);
             *writePtr++ = '.';
             zeroFillPtr = writePtr;
             if (decimalPos) do { *zeroFillPtr++ = '0'; decimalPos = decimalPos + 1; } while (decimalPos);
-            func_80057FA0(zeroFillPtr, digitBuf, numDigits);
+            copyMemory(zeroFillPtr, digitBuf, numDigits);
             writePtr = zeroFillPtr + numDigits;
 stripZeros:
             if (keepTrailingZeros) *writePtr = 0;
@@ -47,7 +47,7 @@ stripZeros:
         } while (numDigits != -1);
         goto stripZeros;
     } else if (numDigits + 1 >= decimalPos) {
-        func_80057FA0(writePtr, digitBuf, decimalPos);
+        copyMemory(writePtr, digitBuf, decimalPos);
         writePtr[numDigits] = '0';
         if (!keepTrailingZeros) writePtr[decimalPos] = 0;
         else { writePtr[decimalPos] = '.'; (writePtr + decimalPos)[1] = 0; }

@@ -21,7 +21,7 @@ M2C_UNK func_80024EE0(s32, u8 *);                   /* extern */
 M2C_UNK func_8002C64C(s32, s32, s32, s32);          /* extern */
 M2C_UNK buildRackStatsText(void *, u8 **, u8 **, u8 **); /* extern */
 M2C_UNK func_80039738(s32 *, M2C_UNK, M2C_UNK, s32, s32, u8 *); /* extern */
-M2C_UNK func_80045050(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
 extern M2C_UNK D_80076030;
 extern M2C_UNK D_80076098;
@@ -114,8 +114,8 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         arg2 -= 0x64;
     }
     temp_s2 = arg1 + 2;
-    func_80045050(&D_8008ED80, arg0, temp_s2, 0, arg2, 9, 0x58, 0, 0x80, 2, 0);
-    func_80045050(&D_8008ED80, arg0, arg1 + 0xB, 0, arg2, 9, 0x68, 0, 0, 2, 0);
+    drawHudRec(&D_8008ED80, arg0, temp_s2, 0, arg2, 9, 0x58, 0, 0x80, 2, 0);
+    drawHudRec(&D_8008ED80, arg0, arg1 + 0xB, 0, arg2, 9, 0x68, 0, 0, 2, 0);
     var_s7 = arg0 + arg2;
     var_s1 = arg5;
     key = temp_s2;
@@ -125,13 +125,13 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     var_s0 = var_s7 + 2;
     while (1) {
         if (var_s1 < (arg5 + arg4)) {
-            func_80045050(&D_8008ED80, var_s7, key, 0, 2, 0x12, 8, 8, 8, 0, 0);
+            drawHudRec(&D_8008ED80, var_s7, key, 0, 2, 0x12, 8, 8, 8, 0, 0);
             if ((arg5 + var_s1) & 1) {
-                func_80045050(&D_8008ED80, var_s0, key, 0, 0x1E, 8, 0x58, 0, 0x80, 2, 0);
-                func_80045050(&D_8008ED80, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0xB0, 0x38, 0x38, 2, 0);
+                drawHudRec(&D_8008ED80, var_s0, key, 0, 0x1E, 8, 0x58, 0, 0x80, 2, 0);
+                drawHudRec(&D_8008ED80, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0xB0, 0x38, 0x38, 2, 0);
             } else {
-                func_80045050(&D_8008ED80, var_s0, key, 0, 0x1E, 8, 0x98, 0x50, 0xC0, 2, 0);
-                func_80045050(&D_8008ED80, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0x68, 0, 0, 2, 0);
+                drawHudRec(&D_8008ED80, var_s0, key, 0, 0x1E, 8, 0x98, 0x50, 0xC0, 2, 0);
+                drawHudRec(&D_8008ED80, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0x68, 0, 0, 2, 0);
             }
             var_v1 = var_s1 - 1;
             temp_v1 = M2C_FIELD(*sp50, void ***, 0x44);
@@ -146,19 +146,19 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     }
     if (arg4 != 0) {
         temp_v1_2 = arg0 + arg2;
-        func_80045050(&D_8008ED80, temp_v1_2 + 2, arg1 + 0xA, 0, (named_sum = var_s7 - 2) - temp_v1_2, 1, 8, 8, 8, 0, 0);
+        drawHudRec(&D_8008ED80, temp_v1_2 + 2, arg1 + 0xA, 0, (named_sum = var_s7 - 2) - temp_v1_2, 1, 8, 8, 8, 0, 0);
     }
     if (pinScoringDisabled.m0 != 0) {
         temp_s4 = arg1 + 2;
-        func_80045050(&D_8008ED80, var_s7, temp_s4, 0, 0x64, 9, 0x58, 0, 0x80, 2, 0);
-        func_80045050(&D_8008ED80, var_s7, arg1 + 0xB, 0, 0x64, 9, 0x68, 0, 0, 2, 0);
-        func_80045050(&D_8008ED80, var_s7, temp_s4, 0, 2, 0x12, 8, 8, 8, 0, 0);
+        drawHudRec(&D_8008ED80, var_s7, temp_s4, 0, 0x64, 9, 0x58, 0, 0x80, 2, 0);
+        drawHudRec(&D_8008ED80, var_s7, arg1 + 0xB, 0, 0x64, 9, 0x68, 0, 0, 2, 0);
+        drawHudRec(&D_8008ED80, var_s7, temp_s4, 0, 2, 0x12, 8, 8, 8, 0, 0);
         var_s7 += 0x64;
     }
     temp_s3 = var_s7 - arg0;
-    func_80045050(&D_8008ED80, arg0, arg1, 0, temp_s3, 2, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, arg0, arg1 + 0x14, 0, temp_s3, 2, 8, 8, 8, 0, 0);
-    func_80045050(&D_8008ED80, var_s7, arg1, 0, 4, 0x16, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, arg0, arg1, 0, temp_s3, 2, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, arg0, arg1 + 0x14, 0, temp_s3, 2, 8, 8, 8, 0, 0);
+    drawHudRec(&D_8008ED80, var_s7, arg1, 0, 4, 0x16, 8, 8, 8, 0, 0);
     temp_s0 = (arg6 * 4) + (u8 *)&playerNameTable;
     temp_v0_2 = arg1 + 1;
     sum = arg0 + arg3;
@@ -204,11 +204,11 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         var_s7 = var_s7 + 2;
         temp_s0_3 = var_s7 - arg0;
         temp_s5 = temp_s0_3 + 2;
-        func_80045050(&D_8008ED80, arg0, arg1, 0, temp_s5, 1, 0x80, 0x90, 0x92, 0, 0);
+        drawHudRec(&D_8008ED80, arg0, arg1, 0, temp_s5, 1, 0x80, 0x90, 0x92, 0, 0);
         temp_s3_2 = arg1 + 1;
-        func_80045050(&D_8008ED80, arg0, temp_s3_2, 0, temp_s0_3, 8, 0x58, 0x60, 0x60, 0, 0);
-        func_80045050(&D_8008ED80, arg0, arg1 + 9, 0, temp_s5, 1, 0x30, 0x38, 0x30, 0, 0);
-        func_80045050(&D_8008ED80, var_s7, temp_s3_2, 0, 2, 8, 0x30, 0x38, 0x30, 0, 0);
+        drawHudRec(&D_8008ED80, arg0, temp_s3_2, 0, temp_s0_3, 8, 0x58, 0x60, 0x60, 0, 0);
+        drawHudRec(&D_8008ED80, arg0, arg1 + 9, 0, temp_s5, 1, 0x30, 0x38, 0x30, 0, 0);
+        drawHudRec(&D_8008ED80, var_s7, temp_s3_2, 0, 2, 8, 0x30, 0x38, 0x30, 0, 0);
         if (tallyDisabled != 0) {
             func_80039738(&D_8008CF28, 0, 0, 0x172, (s32) arg1, &D_800760A4);
         } else {

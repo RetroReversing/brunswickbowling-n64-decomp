@@ -19,7 +19,7 @@ extern int D_800891B0;
 s32 func_80022AF4();
 s32 func_80022B18();
 s32 func_80023FBC();
-s32 func_80047948();
+s32 setObjectPos();
 extern char D_80083430[];
 extern char D_8008FD78[];
 
@@ -40,7 +40,7 @@ void func_8002B6C4(void *arg0, u8 arg1, s32 arg2, s32 arg3) {
                 M2C_FIELD(arg0, s32 **, 0x34) = D_80083430;
             }
 block_6:
-            func_80047948(D_8008FD78, 0, 0);
+            setObjectPos(D_8008FD78, 0, 0);
         }
     }
     func_80023FBC(arg0, arg1, arg2, arg3);

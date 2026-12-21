@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_8008BAA4;
 s32 func_8001AC48();
-void func_8001C210(s32 *, s32 **);
+void listInsertAfter(s32 *, s32 **);
 s32 func_8003812C();
 s32 func_8003FE98();
 s32 func_80046230();
@@ -45,7 +45,7 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
     stack_slots[8] = arg0;
     stack_slots[6] = arg0;
     stack_slots[10] = D_8008BA98;
-    func_8001C210(arg0, &stack_slots[10]);
+    listInsertAfter(arg0, &stack_slots[10]);
     __base_D_8008E9B0 = D_8008E9B0;
     stack_slots[4] = stack_slots[6];
     stack_slots[0] = stack_slots[2];

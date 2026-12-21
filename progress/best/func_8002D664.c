@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C210(void *arg0, void **);                     /* extern */
+s32 listInsertAfter(void *arg0, void **);                     /* extern */
 s32 func_8002E428(s32 *, void *);  /* extern */
 extern s32 D_8008ABE0;
 extern s32 D_8008BA90;
@@ -28,7 +28,7 @@ void func_8002D664(void *arg0, void *arg1) {
     frame.sp28 = arg0;
     frame.sp30 = arg0;
     frame.sp38 = &D_8008BA90 + 8;
-    func_8001C210(arg0, &frame.sp38);
+    listInsertAfter(arg0, &frame.sp38);
     (*(void **)((s8 *)arg0 + 0x14)) = arg1;
     frame.sp20 = frame.sp28;
     do { (*(s16 *)((s8 *)arg0 + 0x18)) = (s16) (*(s16 *)((s8 *)&D_8008ED80 + 0x318)); } while (0);

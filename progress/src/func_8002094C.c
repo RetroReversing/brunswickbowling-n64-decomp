@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK streamBowler(void *, M2C_UNK, M2C_UNK);    /* extern */
 void *func_800205E0(void *, s32);                   /* extern */
-M2C_UNK func_80040914(M2C_UNK *, void *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK runPfsSlotOpWithWait(M2C_UNK *, void *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_8008EB34;
 
 void func_8002094C(void *arg0, void *arg1, M2C_UNK arg2) {
@@ -61,5 +61,5 @@ loop_1:
     M2C_FIELD(arg0, void **, 0) = p; }
     M2C_FIELD(arg0, s32 *, 4) = 8;
     streamBowler(arg1, arg2, 2);
-    func_80040914(&D_8008EB34, (s8 *)arg0 + 0x1680, 1, -1);
+    runPfsSlotOpWithWait(&D_8008EB34, (s8 *)arg0 + 0x1680, 1, -1);
 }

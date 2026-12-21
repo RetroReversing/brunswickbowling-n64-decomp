@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern double D_8007C468;
 extern int D_8007C4E8;
-extern double D_8007C458;
+extern double cameraFrame;
 s32 func_8000FD5C();
 s32 func_800100C8();
 s32 func_80010348();
@@ -26,7 +26,7 @@ extern f64 D_80073470;
 extern f64 D_80073478;
 extern s32 D_8007B210;
 extern s32 D_8007C3FC;
-extern char D_8007C4F0[];
+extern char frameRecs[];
 extern f64 D_8007CCC8;
 
 void func_800103D4(void) {
@@ -41,14 +41,14 @@ void func_800103D4(void) {
         D_8007C3FC = D_8007B210;
         func_80010348(&D_8007C3FC);
         var_a0 = NULL;
-    } else if ((D_8007C4E8 != 0) && (D_8007C458 >= 0.0) && (D_8007C458 <= D_80073458)) {
+    } else if ((D_8007C4E8 != 0) && (cameraFrame >= 0.0) && (cameraFrame <= D_80073458)) {
         func_800100C8(D_8007CCC8, D_80073460, &D_8007C3FC);
         var_a0 = NULL;
-    } else if ((D_8007C458 < 0.0) || (var_a0 = NULL, (D_80073468 < D_8007C458))) {
+    } else if ((cameraFrame < 0.0) || (var_a0 = NULL, (D_80073468 < cameraFrame))) {
         func_8000FD5C(D_80073470, var_a0);
         var_a0 = NULL;
     }
-    var_v1 = D_8007C4F0;
+    var_v1 = frameRecs;
     do {
         var_a0 += 1;
         if ((u32) (M2C_FIELD(var_v1, s32 *, 0x48) - 2) < 2U) {

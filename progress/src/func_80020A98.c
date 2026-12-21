@@ -1,7 +1,7 @@
 typedef struct { u32 w[4] __attribute__((packed)); } PackedQ;
 typedef struct { u32 w[4]; } Quad;
 
-s32 func_80040914(void *, s32, s32, s32);
+s32 runPfsSlotOpWithWait(void *, s32, s32, s32);
 s32 memsetBytes(s32, s32, s32);
 extern s32 D_8008EB34;
 
@@ -30,5 +30,5 @@ void func_80020A98(char *arg0, s32 arg1) {
         }
     }
     memsetBytes((s32) (arg0 + 0x1AEA), 0, 0x50);
-    func_80040914(&D_8008EB34, (s32) (arg0 + 0x1680), 0, -1);
+    runPfsSlotOpWithWait(&D_8008EB34, (s32) (arg0 + 0x1680), 0, -1);
 }

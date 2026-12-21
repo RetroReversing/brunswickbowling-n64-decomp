@@ -29,7 +29,7 @@ M2C_UNK func_80042A1C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 s32 func_8004684C(s32);                             /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_80051240(s32 *, M2C_UNK);              /* extern */
+M2C_UNK queueDrawRec(s32 *, M2C_UNK);              /* extern */
 M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, s32);       /* extern */
 extern s32 D_8007797C;
 extern s32 D_800779A4;
@@ -63,7 +63,7 @@ extern M2C_UNK D_8008EB34;
 extern M2C_UNK D_8008ED80;
 extern s32 D_8009C090;
 extern M2C_UNK D_8009CE10;
-extern u16 D_8009D5B0;
+extern u16 pressedButtons;
 extern s32 D_8009D618;
 
 typedef struct {
@@ -168,7 +168,7 @@ loop_7:
                 D_8008E860.m10 = 0x150;
                 D_8008E860.m12 = 0xA0;
                 func_80037310(&D_8008E860);
-                func_80051240(sp18, 0);
+                queueDrawRec(sp18, 0);
                 if (var_s1 >= 0xB)
                 {
                     D_8008E920.m10 = 0x128;
@@ -302,20 +302,20 @@ block_21:
                     }
                     var_s0_4 = 0;
 loop_40:
-                    if (D_8009D5B0 & 0x8000)
+                    if (pressedButtons & 0x8000)
                     {
                         var_s0_4 = 1;
                         var_s7 = 5;
                         var_s3 = 1;
                     }
-                    if (D_8009D5B0 & 0x4000)
+                    if (pressedButtons & 0x4000)
                     {
                         func_80020578(&D_80083BA8);
                         D_8008BB30 = 0;
                         D_80089070.value = 1;
                         return 0;
                     }
-                    if (D_8009D5B0 & 4)
+                    if (pressedButtons & 4)
                     {
                         temp_v0_5 = func_800353F8(0);
                         sp58[0] = temp_v0_5;

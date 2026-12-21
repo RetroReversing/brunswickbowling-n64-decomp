@@ -1,9 +1,9 @@
-void func_8001C210(void *, void **);
+void listInsertAfter(void *, void **);
 void func_80023220(void *);
 u32 randRange(s32);
 void func_8002E54C(s32 *);
 void func_8003FEDC(void *);
-void func_80047948(void *, f32, f32, f32);
+void setObjectPos(void *, f32, f32, f32);
 void func_80047A68(void *);
 s32 func_80011C10(s32, s32, f64 *, f64 *);
 s32 func_800149E4(s32 *);
@@ -172,7 +172,7 @@ void func_80017E7C(void *arg0_in)
     sp30 = &D_800892F0;
     sp28 = &D_800892F0;
     sp38 = arg0 + 8;
-    func_8001C210(&D_800892F0, &sp38);
+    listInsertAfter(&D_800892F0, &sp38);
     sp20 = sp28;
   }
   temp_v0 = *((s32 *) ((currentPlayer[0] * 4) + playerNameTable));
@@ -247,14 +247,14 @@ void func_80017E7C(void *arg0_in)
   ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4)->m22 = 0x80;
   ((Rec_func_80017E7C_arg0 *) arg0)->m3C = 1;
   D_8009261C.mA0 = 0;
-  func_80047948(&D_8009261C, (f32) ((s16) ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4)->m28), 0.0f, 1680.0f);
+  setObjectPos(&D_8009261C, (f32) ((s16) ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4)->m28), 0.0f, 1680.0f);
   D_800926E8.mA0 = 0;
   {
     s32 *__fence_hoist_D_800827A4;
     {
       __fence_hoist_D_800827A4 = hoist_D_800827A4;
     }
-    func_80047948(&D_800926E8, (f32) ((Rec_func_80017E7C_hoist_D_800827A4 *) __fence_hoist_D_800827A4)->m26, 0.0f, 0.0f);
+    setObjectPos(&D_800926E8, (f32) ((Rec_func_80017E7C_hoist_D_800827A4 *) __fence_hoist_D_800827A4)->m26, 0.0f, 0.0f);
   }
   {
     typeof(((f32) (((Rec_func_80017E7C_arg0 *) arg0)->m58 * D_80074498)) + 0) callArg = (f32) (((Rec_func_80017E7C_arg0 *) arg0)->m58 * D_80074498);

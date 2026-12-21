@@ -16,7 +16,7 @@ extern char D_8008CEB0[];
 extern char D_8008CEEC[];
 extern char D_8008ED80[];
 extern char D_8009CE10[];
-extern u16 D_8009D5B0;
+extern u16 pressedButtons;
 extern char D_8009D630[];
 
 s32 func_80034918(s32 arg0) {
@@ -72,17 +72,17 @@ s32 func_80034918(s32 arg0) {
         do {
             switch (s1) {
             case 0:
-                s0 = 1; if (D_8009D5B0 & 0x4000) {
+                s0 = 1; if (pressedButtons & 0x4000) {
                     s4 = 0;
                 }
                 break;
             case 1:
-                if (D_8009D5B0 & 0x8000) {
+                if (pressedButtons & 0x8000) {
                     s0 = 1;
                     s4 = 1;
                     s3 = 0;
                 }
-                if (D_8009D5B0 & 0x4000) {
+                if (pressedButtons & 0x4000) {
                     s0 = 1;
                     s4 = 0;
                     s3 = 0;

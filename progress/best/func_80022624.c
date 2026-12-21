@@ -3,7 +3,7 @@ extern int D_80083B8C;
 extern int D_80083B90;
 s32 func_800149E4();
 s32 func_8001BDE4();
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 startVoiceRequest();
 s32 func_8004217C();
 extern char D_800825D8[];
@@ -35,7 +35,7 @@ s32 func_80022624(void *arg0, s32 arg1, s32 arg2) {
     loc[3].p = D_80082F78;
     __base_D_8008BA90 = D_8008BA90;
     sp38 = (void *)((s8 *)__base_D_8008BA90 + 8);
-    func_8001C210(D_80082F78, &sp38);
+    listInsertAfter(D_80082F78, &sp38);
     loc[2].p = loc[3].p;
     func_8001BDE4(D_80082F78, D_800833B0);
     

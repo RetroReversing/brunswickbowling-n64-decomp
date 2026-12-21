@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_80089248;
 s32 func_800149E4();
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_8001FAD0();
 u8 randRange();
 s32 func_8002D7E0();
@@ -83,7 +83,7 @@ loop_2:
             do { frame.sp48 = arg0 + 8; } while (0);
             frame.sp40 = D_80083950;
             frame.sp38 = D_80083950;
-            func_8001C210(D_80083950, &frame.sp48);
+            listInsertAfter(D_80083950, &frame.sp48);
             frame.sp30 = frame.sp38;
             frame.sp20 = frame.sp28;
         }

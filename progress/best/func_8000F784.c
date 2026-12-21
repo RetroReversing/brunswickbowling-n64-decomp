@@ -16,7 +16,7 @@ extern s32 D_8007B210;
 extern M2C_UNK D_8007B214;
 extern M2C_UNK D_8007BB04;
 extern s32 D_8007C3F4;
-extern M2C_UNK D_8007C4F0;
+extern M2C_UNK frameRecs;
 extern s32 D_8007CCD8;
 extern s32 D_8007CCDC;
 extern u16 D_80099140;
@@ -58,7 +58,7 @@ typedef struct {
     char pad90[0x4];
     s32 m94;
 } Rec_func_8000F784_D_8007C458;
-extern Rec_func_8000F784_D_8007C458 D_8007C458;
+extern Rec_func_8000F784_D_8007C458 cameraFrame;
 typedef struct {
     f64 m0;
     f64 m8;
@@ -72,7 +72,7 @@ typedef struct {
 } Rec_func_8000F784_temp_v0_2;
 
 void func_8000F784(void) {
-    u8 *symBase = (u8 *)&D_8007C4F0;
+    u8 *symBase = (u8 *)&frameRecs;
     M2C_UNK *var_a1;
     s32 temp_v0_3;
     s32 var_a2;
@@ -82,7 +82,7 @@ void func_8000F784(void) {
     u16 *d_8007b214_base;
 
     var_a3 = 0xB;
-    do { var_a1 = &D_8007C4F0; } while (0);
+    do { var_a1 = &frameRecs; } while (0);
     d_8007b214_base = (u16 *)&D_8007B214;
     { u16 *__fence_d_8007b214_base; do { __fence_d_8007b214_base = d_8007b214_base; } while (0); __fence_d_8007b214_base[D_8007B210] = (s16) ((s32) D_8007CCD8 >> 0x10); }
     ((u16 *) &D_8007BB04)[D_8007B210] = D_80099140;
@@ -119,20 +119,20 @@ var_a2 = D_8007CCD8 * 2;
     }
 if ((s32) var_a1 < (s32) (symBase + 0x7D0)) goto __repair_rows;
 } while (0);
-    if (D_8007C458.m94 != 0) {
+    if (cameraFrame.m94 != 0) {
         temp_v1 = (D_8007B210 * 2) + (u8 *)&D_8007B214;
         *temp_v1 |= 0x10;
         temp_v0 = (D_80099140 * 0x48) + D_8007C3F4;
-        do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m0) = (f64) D_8007C458.m0;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m8) = (f64) D_8007C458.m8;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m10) = (f64) D_8007C458.m10;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m18) = (f64) D_8007C458.m60;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m20) = (f64) D_8007C458.m68;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m28) = (f64) D_8007C458.m70;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m30) = (f64) D_8007C458.m78;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m38) = (f64) D_8007C458.m80; } while (0); } while (0);
+        do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m0) = (f64) cameraFrame.m0;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m8) = (f64) cameraFrame.m8;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m10) = (f64) cameraFrame.m10;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m18) = (f64) cameraFrame.m60;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m20) = (f64) cameraFrame.m68;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m28) = (f64) cameraFrame.m70;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m30) = (f64) cameraFrame.m78;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m38) = (f64) cameraFrame.m80; } while (0); } while (0);
         D_80099140 += 1;
-        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m40) = (f64) D_8007C458.m88;
+        (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m40) = (f64) cameraFrame.m88;
     } else {
         var_a3 -= 1;
     }

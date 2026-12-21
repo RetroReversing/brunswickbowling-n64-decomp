@@ -6,7 +6,7 @@
 s32 func_8000EC00();
 s32 func_800149E4();
 s32 func_80016604();
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_80024834();
 s32 func_8002AAC0();
 s32 func_8002E428();
@@ -58,7 +58,7 @@ void func_800330A4(void *arg0) {
     sp40 = q;
     sp40 = (char *)sp40 + 8;
     slot[0].p = t; slot[3].p = t; slot[2].p = t;
-    func_8001C210(t, &sp40);
+    listInsertAfter(t, &sp40);
     slot[1].p = slot[0].p;
     func_80037264(WORD(D_8008BA48), 0, 1, 0, BYTE(D_8008BA48, 5), 4, slot[2].p);
     func_80037264(WORD(D_8008BA50), 0, 1, 0, BYTE(D_8008BA50, 5), 4);

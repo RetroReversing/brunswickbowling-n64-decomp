@@ -16,13 +16,13 @@ extern f32 m2c_fbits ;
 #endif
 s32 func_8000EC00 ( ) ;
 s32 func_800149E4 ( ) ;
-s32 func_8001C210 ( ) ;
+s32 listInsertAfter ( ) ;
 s32 func_80029B70 ( ) ;
 s32 func_80029C2C ( ) ;
 s32 func_8002E428 ( ) ;
 s32 func_80032870 ( ) ;
 s32 func_80037264 ( ) ;
-s32 func_80047948 ( s32 * , f32 , f32 , f32 ) ;
+s32 setObjectPos ( s32 * , f32 , f32 , f32 ) ;
 extern u16 D_8007B214 ;
 extern s32 D_80082040 ;
 extern s32 D_80082648 ;
@@ -65,7 +65,7 @@ sp20 = arg0 ;
 sp38 = arg0 ;
 sp30 = arg0 ; } while (0);
 sp40 = D_8008BA90 + 8 ;
-func_8001C210 ( arg0 , & sp40 ) ;
+listInsertAfter ( arg0 , & sp40 ) ;
 sp28 = sp30 ;
 ( * ( void * * ) ( ( s8 * ) arg0 + 0x20 ) ) = arg1 ;
 if ( arg2 != 0 ) {
@@ -92,7 +92,7 @@ var_s4 = 0 ;
 D_800925F0 = 1 ;
 ( * ( s32 * ) ( ( s8 * ) D_800926E8 + 0xA0 ) ) = 1 ;
 loop_4 : if ( var_s4 < 0xA ) {
-func_80047948 ( var_s0 , ( f32 ) ( * ( s32 * ) ( ( s8 * ) var_s1 + 0 ) ) , ( f32 ) ( * ( s32 * ) ( ( s8 * ) var_s1 + 4 ) ) , ( f32 ) ( * ( s32 * ) ( ( s8 * ) var_s1 + 8 ) ) ) ;
+setObjectPos ( var_s0 , ( f32 ) ( * ( s32 * ) ( ( s8 * ) var_s1 + 0 ) ) , ( f32 ) ( * ( s32 * ) ( ( s8 * ) var_s1 + 4 ) ) , ( f32 ) ( * ( s32 * ) ( ( s8 * ) var_s1 + 8 ) ) ) ;
 if ( ( * ( s32 * ) ( ( s8 * ) var_s2 + 0xA0 ) ) == 0 ) {
 ( * ( s32 * ) ( ( s8 * ) var_s0 + 0xA0 ) ) = 1 ;
 var_s2 += 0xCC ;

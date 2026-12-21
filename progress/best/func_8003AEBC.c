@@ -1,9 +1,9 @@
-s32 func_80036F08();
+s32 initSprite();
 s32 func_800370C4();
-s32 func_8003732C();
+s32 setSpriteMode();
 s32 *func_80050988();
 s32 func_80050DE8();
-s32 func_80057FA0();
+s32 copyMemory();
 s32 strncmp();
 extern char D_8007819C[];
 extern char D_80078428[];
@@ -29,16 +29,16 @@ void func_8003AEBC(s32 arg0) {
 
     if (D_8008B3DC == 0xE) {
         { u8 *bp = D_8008DC50; temp_s1 = bp + arg0 * 8; }
-        func_80036F08(D_8008C410, (*(s32 *)((s8 *)temp_s1 + 4)), D_8007819C, D_8008DC80);
-        func_80036F08(D_8008C3D0, ((*(s32 *)((s8 *)temp_s1 + 4))), D_8007819C, D_8008DC80);
+        initSprite(D_8008C410, (*(s32 *)((s8 *)temp_s1 + 4)), D_8007819C, D_8008DC80);
+        initSprite(D_8008C3D0, ((*(s32 *)((s8 *)temp_s1 + 4))), D_8007819C, D_8008DC80);
     } else {
         { u8 *bp = D_8008DC50; temp_s1_2 = bp + arg0 * 8; }
-        func_80036F08(D_8008C410, *temp_s1_2, D_8007819C, D_8008DC80);
-        func_80036F08(D_8008C3D0, (*temp_s1_2), D_8007819C, D_8008DC80);
+        initSprite(D_8008C410, *temp_s1_2, D_8007819C, D_8008DC80);
+        initSprite(D_8008C3D0, (*temp_s1_2), D_8007819C, D_8008DC80);
     }
-    func_8003732C(D_8008C410, 1);
+    setSpriteMode(D_8008C410, 1);
     func_800370C4(D_8008C3D0, 0x14, 0xA);
-    func_8003732C(D_8008C3D0, 1);
+    setSpriteMode(D_8008C3D0, 1);
     var_s2 = 0;
     base1 = D_80092484;
     do {
@@ -46,7 +46,7 @@ void func_8003AEBC(s32 arg0) {
         temp_s1_3 = (*(s32 *)((s8 *)(*(void **)(base1 + 0xC8)) + 0x30)) + temp_s0;
         func_80050DE8(temp_s1_3, D_80078428);
         (*(s8 *)((s8 *)temp_s1_3 + 4)) = (s8) (arg0 + 0x61);
-        func_80057FA0((*(s32 *)((s8 *)(*(void **)(base1 + 0xC8)) + 0x30)) + temp_s0 + 0x10, *func_80050988(temp_s1_3, D_80078428), 0x10);
+        copyMemory((*(s32 *)((s8 *)(*(void **)(base1 + 0xC8)) + 0x30)) + temp_s0 + 0x10, *func_80050988(temp_s1_3, D_80078428), 0x10);
         var_s2 += 1;
     } while (var_s2 < 2);
     var_s2 = 0;
@@ -63,7 +63,7 @@ void func_8003AEBC(s32 arg0) {
             do { do { if (var_s0 != 0) {
                 func_80050DE8(temp_s1_3, D_80078428);
                 (*(s8 *)((s8 *)temp_s1_3 + 4)) = (s8) (arg0 + 0x61);
-                func_80057FA0((*(s32 *)((s8 *)(*(void **)((s8 *)__base_D_800926E8 + 0xC8)) + 0x30)) + ((s32) (var_s2 << 5)) + 0x10, *func_80050988(temp_s1_3, D_80078428), 0x10);
+                copyMemory((*(s32 *)((s8 *)(*(void **)((s8 *)__base_D_800926E8 + 0xC8)) + 0x30)) + ((s32) (var_s2 << 5)) + 0x10, *func_80050988(temp_s1_3, D_80078428), 0x10);
             } } while (0); } while (0);
             var_s2 += 1;
         } while (var_s2 < (u32) (*(u32 *)((s8 *)(*(void **)((s8 *)__base_D_800926E8 + 0xC8)) + 0x10)));

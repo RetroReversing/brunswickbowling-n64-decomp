@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 
 void func_80012B50(s32, s32); /* matched callee */
 void func_80016C40(s32); /* matched callee */
-void func_8001C210(void *, void **); /* matched callee */
+void listInsertAfter(void *, void **); /* matched callee */
 u32 randRange(s32); /* matched callee */
 M2C_UNK func_8002EA58(void);            /* extern */
 M2C_UNK func_8003051C(void *, s32, s32, M2C_UNK);   /* extern */
 s32 func_80031640(void *, s32); /* matched callee */
 extern s32 D_8007DA40;
 extern s32 playerCount;
-extern M2C_UNK D_8007E4E4;
-extern M2C_UNK D_8007F618;
+extern M2C_UNK playerConfigs;
+extern M2C_UNK playerNames;
 extern M2C_UNK D_80081A08;
 extern M2C_UNK D_80081A6C;
 extern M2C_UNK D_800827A4;
@@ -79,7 +79,7 @@ s32 __repair_result_temp_v0;
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);
         sp38 = (u8 *)&D_8008BA90 + 8;
-        func_8001C210((&D_800827A4), &sp38);
+        listInsertAfter((&D_800827A4), &sp38);
     } else {
         if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
             if (pinScoringDisabled != 0) {
@@ -88,7 +88,7 @@ s32 __repair_result_temp_v0;
                 }
                 playerCount = D_8007DA40;
                 /*__repair_loop_weight*/do {do {do { var_s1 = 1; } while (0);} while (0);} while (0);
-                var_s0_2 = (u8 *)&D_8007F618 + 0x5C;
+                var_s0_2 = (u8 *)&playerNames + 0x5C;
 for (;;)
 {
                 if (var_s1 < 4) {
@@ -97,13 +97,13 @@ for (;;)
                     do {
                         var_t0 = 0;
                         var_a3 = 0;
-                        var_a1 = &D_8007F618;
+                        var_a1 = &playerNames;
                         temp_a2 = var_a0_a1 % 7;
                         for (;;) {
                             if (var_a3 < playerCount) {
                                 temp_v1 = M2C_FIELD(var_a1, u8 *, 0x19);
                                 var_a1 += 23;
-                                if (temp_v1 != (*(u8 *)((u32)(u8 *)&D_8007E4E4 + (u32)temp_a2 * 0x18U + 4U) - 1)) {
+                                if (temp_v1 != (*(u8 *)((u32)(u8 *)&playerConfigs + (u32)temp_a2 * 0x18U + 4U) - 1)) {
                                     var_a3 += 1;
                                     continue;
                                 }
@@ -113,7 +113,7 @@ for (;;)
                         }
                         var_a0_a1 = temp_a2 + 1;
                     } while (var_t0 != 0);
-                    func_80012B50((s32) var_s0_2, (s32)((u32)(u8 *)&D_8007E4E4 + (u32)temp_a2 * 0x18U));
+                    func_80012B50((s32) var_s0_2, (s32)((u32)(u8 *)&playerConfigs + (u32)temp_a2 * 0x18U));
                     M2C_FIELD(var_s0_2, s32 *, 0x50) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x4C) = 0;
                     M2C_FIELD(var_s0_2, s32 *, 0x48) = 0;
@@ -143,7 +143,7 @@ block_17:
             case 3:
                 var_s2 = 0;
                 var_s0_4 = 0;
-                var_s1_2 = &D_8007F618;
+                var_s1_2 = &playerNames;
                 playerCount = D_8007DA40;
 loop_27:
                 if (var_s0_4 < 0x64) {
@@ -161,7 +161,7 @@ loop_27:
 loop_32:
                 temp_s2 = (u32)(u8 *)&D_80081A6C + (u32)var_s0_5;
                 if (var_s0_5 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-                    temp_v1_2 = (void *)((u32)(u8 *)&D_8007F618 + (u32)*(u8 *)temp_s2 * 0x5CU);
+                    temp_v1_2 = (void *)((u32)(u8 *)&playerNames + (u32)*(u8 *)temp_s2 * 0x5CU);
                     var_a0 = 0;
                     if (((__repair_field_28 *)temp_v1_2)->value != 0) {
                         var_a0 = M2C_FIELD(arg0, u8 *, 0x49) == M2C_FIELD(temp_v1_2, u8 *, 0x42);
@@ -186,7 +186,7 @@ block_44:
 loop_38:
                 if (var_s0_6 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
                     temp_a1 = *(u8 *)(var_s0_6 + (u8 *)&D_80081A08);
-                    temp_a0 = (void *)((u32)(u8 *)&D_8007F618 + (u32)temp_a1 * 0x5CU);
+                    temp_a0 = (void *)((u32)(u8 *)&playerNames + (u32)temp_a1 * 0x5CU);
                     var_v1 = 0;
                     if (((__repair_field_28 *)temp_a0)->value != 0) {
                         var_v1 = M2C_FIELD(arg0, u8 *, 0x49) == M2C_FIELD(temp_a0, u8 *, 0x42);
@@ -220,7 +220,7 @@ loop_38:
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);
         sp38 = (u8 *)&D_8008BA90 + 8;
-        func_8001C210((&D_800827A4), &sp38);
+        listInsertAfter((&D_800827A4), &sp38);
     }
     sp20 = sp28;
 }

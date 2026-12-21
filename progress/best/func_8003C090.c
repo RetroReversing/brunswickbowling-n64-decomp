@@ -5,8 +5,8 @@ s32 sprintfToBuffer();
 extern char D_80078694[];
 extern char D_8007869C[];
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
-extern char D_8007F618[];
+extern char playerRecs[];
+extern char playerNames[];
 extern char D_80081B20[];
 extern char D_8008AFB0[];
 extern s32 D_8008E670;
@@ -33,10 +33,10 @@ void func_8003C090(void *arg0)
   }
   var_s3 = &D_8008E670;
   var_s0 = 0x50;
-  var_s2 = D_8007DA48;
-  var_s1 = D_8007F618;
+  var_s2 = playerRecs;
+  var_s1 = playerNames;
   loop_1:
-  if (var_s4 < (*(s32 *)((char *)D_8007DA48 - 0x8)))
+  if (var_s4 < (*(s32 *)((char *)playerRecs - 0x8)))
   {
     if (((*((u8 *) (((char *) var_s1) + 0x18))) ^ 2) == 0)
     {
@@ -66,7 +66,7 @@ void func_8003C090(void *arg0)
   func_800233FC(arg0, *((s16 *) (((char *) arg0) + 0x20)));
   var_s1 = D_80081B20;
   var_s2_2 = 0;
-  var_s0_2 = D_8007F618;
+  var_s0_2 = playerNames;
   while (1) {
       if (var_s2_2 < D_8007DA40) {
           if (((*((u8 *) (((char *) var_s0_2) + 0x18))) ^ 2) == 0)

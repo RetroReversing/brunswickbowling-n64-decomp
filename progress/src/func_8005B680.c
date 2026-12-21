@@ -10,7 +10,7 @@ typedef struct Entry {
 
 extern s32 voiceCount;
 extern Entry *seqVoicePool;
-extern s32 D_800A5A78;
+extern s32 seqDefaultBank;
 extern u8 *D_800A5A88;
 extern u8 *D_800A5A8C;
 s32 func_8005D954(Entry *e, u8 *obj, s32 a, s32 b, s32 c, s32 d);
@@ -29,12 +29,12 @@ s32 func_8005B680(s32 slot, s32 p1, s32 p2, s32 useDyn, s32 param) {
     } else {
         bank = D_800A5A88;
         if (bank == NULL) {
-            D_800A5A78 = 0;
+            seqDefaultBank = 0;
             return 0;
         }
     }
-    if (D_800A5A78 == 0) {
-        D_800A5A78 = *(s32 *)(bank + 0x10);
+    if (seqDefaultBank == 0) {
+        seqDefaultBank = *(s32 *)(bank + 0x10);
     }
     if (useDyn != 0) {
         dynVoice = seqVoicePool;
@@ -44,12 +44,12 @@ s32 func_8005B680(s32 slot, s32 p1, s32 p2, s32 useDyn, s32 param) {
                     param = *(s32 *)(bank + (slot << 3) + 0x1C);
                 }
                 result = func_8005D954(dynVoice, bank, slot, p1, p2, param);
-                D_800A5A78 = 0;
+                seqDefaultBank = 0;
                 return result;
             }
         }
     }
     result = allocSeqSlotVoice(bank, slot, p1, p2, param);
-    D_800A5A78 = 0;
+    seqDefaultBank = 0;
     return result;
 }

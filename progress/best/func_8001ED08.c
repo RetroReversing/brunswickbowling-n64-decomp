@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_800137B0();
 void *func_800205E0();
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern char D_80081B20[];
 extern char D_800837A0[];
 extern char D_80083BA8[];
@@ -44,7 +44,7 @@ for (;;)
         {
             temp_t0 = func_800205E0(D_80083BA8, var_s1);
             do { var_t2 = 0; } while (0);
-            var_a2 = D_8007DA48;
+            var_a2 = playerRecs;
             /*__repair_loop_weight*/do {do {do { var_a3 = 0; } while (0);} while (0);} while (0);
 for (;;)
 {

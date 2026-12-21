@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s8 * appendString(s8 *, s8 *); /* matched callee */
 s8 *func_800468F4(void *, s32, M2C_UNK **, void **);   /* extern */
 s32 *func_80050988(s8 *, M2C_UNK *);                /* extern */
-M2C_UNK func_80057FA0(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK copyMemory(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK strcpy(s8 *, s8 *);                  /* extern */
 extern M2C_UNK assetTypeTable;
 extern s8 D_80095AB4;
@@ -59,7 +59,7 @@ typedef struct { char bytes[16]; } func_80046D2C_byte_record16;
                 strcpy((s8 *)M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset, candidate);
             }
             if (match != NULL) {
-                func_80057FA0(M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset + 0x10, *match, 0x10);
+                copyMemory(M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset + 0x10, *match, 0x10);
                 if (hiRec != NULL) {
                     entryHi = M2C_FIELD((entryOffset + M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30)), M2C_UNK **, 0x14);
                     M2C_FIELD(entryHi, func_80046D2C_byte_record16 *, 0x10) = M2C_FIELD(hiRec, func_80046D2C_byte_record16 *, 0);

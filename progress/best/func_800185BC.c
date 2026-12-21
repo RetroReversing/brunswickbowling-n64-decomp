@@ -21,7 +21,7 @@ extern float D_80092764[];
 void func_80011C10();
 void func_80016550();
 void func_80016604();
-void func_8001A318();
+void announcePinCount();
 void func_80023254();
 void func_8002D7E0();
 void func_8002E4A8();
@@ -114,7 +114,7 @@ char *__repair_addr;
 
     if ((((Rec_func_800185BC_arg0 *) arg0)->m40) != 0) {
         (((Rec_func_800185BC_arg0 *) arg0)->m40) = 0;
-        func_8001A318(D_80082ED0);
+        announcePinCount(D_80082ED0);
     }
     var_s6 = 0;
     if ((((Rec_func_800185BC_arg0 *) arg0)->m44) != 0) {

@@ -1,6 +1,6 @@
 s32 func_800137B0();
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern char D_80081B20[];
 extern char D_800834E0[];
 extern char D_80083534[];
@@ -40,7 +40,7 @@ void func_8001DAD8(void *arg0_in) {
         found -= 1;
         i = 0;
         count = D_8007DA40;
-        cursor = (u32) D_8007DA48;
+        cursor = (u32) playerRecs;
 scan:
         if (i >= count)
             goto scan_done;

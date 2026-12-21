@@ -7,7 +7,7 @@ typedef struct {
 } rdbPacket;
 extern u8 D_800A7770[12];
 extern u32 D_80097C80;
-extern u8 *D_80097DD0;
+extern u8 *__osRunningThread;
 void rdbSend(u8 *s, u32 n);
 
 static u32 string_to_u32(u8 *s) {
@@ -34,7 +34,7 @@ void kdebugserver(rdbPacket packet) {
     }
 
     if (D_800A7770[0] == 2) {
-        rdbSend(D_80097DD0 + 0x20, 0x190);
+        rdbSend(__osRunningThread + 0x20, 0x190);
         D_80097C80 = 0;
     } else if (D_80097C80 >= 9 && D_800A7770[0] == 1) {
         addr = (u8 *)string_to_u32(&D_800A7770[1]);

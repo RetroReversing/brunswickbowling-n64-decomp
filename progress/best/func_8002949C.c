@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80039738();
 s32 func_80039BC4();
-s32 func_80045050();
+s32 drawHudRec();
 extern char D_8008ED80[];
 
 void func_8002949C(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
@@ -48,7 +48,7 @@ loop_1:
     temp_s4 = M2C_FIELD(arg0, s32 *, 8) + 4;
     temp_s3 = (arg3 * temp_s4); temp_t0 = temp_s3 + 0x14;
     __repair_temp_s3_1 = 0x78 - (temp_t0 >> 1);
-    func_80045050(D_8008ED80, 0x140 - (var_s1 >> 1), __repair_temp_s3_1, 0, var_s1, temp_t0, 8, 8, 8, 1, 0);
+    drawHudRec(D_8008ED80, 0x140 - (var_s1 >> 1), __repair_temp_s3_1, 0, var_s1, temp_t0, 8, 8, 8, 1, 0);
     var_s2_2 = 0;
     do {
         var_s0_2 = 0xA;

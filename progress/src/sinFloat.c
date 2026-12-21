@@ -3401,7 +3401,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_8007A5D0;
+extern float	floatNaN;
 
 
 
@@ -3486,7 +3486,7 @@ sinFloat(float angle)
     }
 
     if (angle != angle) {
-        return (D_8007A5D0);
+        return (floatNaN);
     }
 
     return (zero.f);

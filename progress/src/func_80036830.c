@@ -28,7 +28,7 @@ extern M2C_UNK D_80083AF0;
 extern M2C_UNK D_8008BA90;
 extern M2C_UNK D_8008ED80;
 extern s32 D_8009C090;
-extern u16 D_8009D5F8;
+extern u16 prevButtons;
 
 void func_80036830(void) {
     M2C_UNK *__base_D_80083AF0;
@@ -51,7 +51,7 @@ void func_80036830(void) {
     func_8003F328(__base_D_80083AF0, 0x10A, 0x3C, 0, 0, 0, 0);
     M2C_FIELD(__base_D_80083AF0, s32 *, 0xA0) = 1;
     M2C_FIELD(__base_D_80083AF0, s32 *, 0x9C) = 1;
-    if (D_8009D5F8 & 0x1000) {
+    if (prevButtons & 0x1000) {
         var_v0 = func_800353F8(0);
     } else {
         var_v0 = 1;

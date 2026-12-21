@@ -23,7 +23,7 @@ extern char D_80076190[];
 extern char D_8007619C[];
 extern char D_800761A4[];
 extern char D_800761C8[];
-extern char D_8007F618[];
+extern char playerNames[];
 extern s32 D_8007D704;
 extern s32 D_8007DA40;
 extern s32 tallyDisabled;
@@ -115,39 +115,39 @@ char *b;
 case 0: break;
 
         case 1:
-            sprintfToBuffer(sp18, D_80076178, D_8007F618);
+            sprintfToBuffer(sp18, D_80076178, playerNames);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0x92, (s32)sp18);
             break;
         case 2:
-            sprintfToBuffer(sp18, D_80076178, D_8007F618);
+            sprintfToBuffer(sp18, D_80076178, playerNames);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_8007617C);
             func_80039738(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
-            sprintfToBuffer(sp18, D_80076178, D_8007F618 + 0x5C);
+            sprintfToBuffer(sp18, D_80076178, playerNames + 0x5C);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA0, (s32)sp18);
             break;
         case 3:
-            sprintfToBuffer(sp18, D_80076180, D_8007F618, D_8007F618 + 0x5C);
+            sprintfToBuffer(sp18, D_80076180, playerNames, playerNames + 0x5C);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_8007617C);
             func_80039738(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
-            sprintfToBuffer(sp18, D_80076178, D_8007F618 + 0xB8);
+            sprintfToBuffer(sp18, D_80076178, playerNames + 0xB8);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA0, (s32)sp18);
             break;
         case 4:
-            sprintfToBuffer(sp18, D_80076188, D_8007F618, D_8007F618 + 0x5C);
+            sprintfToBuffer(sp18, D_80076188, playerNames, playerNames + 0x5C);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
-            sprintfToBuffer(sp18, D_80076188, D_8007F618 + 0xB8, D_8007F618 + 0x114);
+            sprintfToBuffer(sp18, D_80076188, playerNames + 0xB8, playerNames + 0x114);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0x92, (s32)sp18);
-            sprintfToBuffer(sp18, D_8007619C, D_8007F618 + 0x170);
+            sprintfToBuffer(sp18, D_8007619C, playerNames + 0x170);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA1, (s32)sp18);
             break;
         case 5:
-            sprintfToBuffer(sp18, D_80076188, D_8007F618, D_8007F618 + 0x5C);
+            sprintfToBuffer(sp18, D_80076188, playerNames, playerNames + 0x5C);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
-            sprintfToBuffer(sp18, D_80076188, D_8007F618 + 0xB8, D_8007F618 + 0x114);
+            sprintfToBuffer(sp18, D_80076188, playerNames + 0xB8, playerNames + 0x114);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0x92, (s32)sp18);
-            sprintfToBuffer(sp18, D_80076190, D_8007F618 + 0x170, D_8007F618 + 0x1CC);
+            sprintfToBuffer(sp18, D_80076190, playerNames + 0x170, playerNames + 0x1CC);
             func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA1, (s32)sp18);
             break;
         }

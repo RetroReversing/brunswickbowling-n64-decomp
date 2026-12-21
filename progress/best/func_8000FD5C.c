@@ -24,12 +24,12 @@ extern f64 D_800733F0;
 extern f64 D_800733F8;
 extern const s32 D_8007B210;
 extern s32 D_8007C3F8;
-extern s32 D_8007C458;
+extern s32 cameraFrame;
 
 void func_8000FD5C(f64 arg0) {
     f64 temp;
     f64 t1, t2, t3, v;
-    u8 *s = (u8 *)&D_8007C458;
+    u8 *s = (u8 *)&cameraFrame;
 
     temp = *(f64 *)(s + 8);
     if (D_80073340 < temp) {

@@ -17,8 +17,8 @@ extern f64 D_80073480;
 extern f64 D_80073488;
 extern f64 D_80073490;
 extern s32 D_8007C3FC;
-extern s32 D_8007C458;
-extern s32 D_8007C4F0;
+extern s32 cameraFrame;
+extern s32 frameRecs;
 
 void func_80010524(void) {
     s32 *__base_D_8007C458;
@@ -30,7 +30,7 @@ f64 __repair_phase_sp20;
     f64 temp_fv0;
     s32 var_a0;
 
-    __base_D_8007C458 = &D_8007C458;
+    __base_D_8007C458 = &cameraFrame;
     if ((*(s32 *)((s8 *)__base_D_8007C458 + 0x94)) != 0) {
         if (D_8007C3FC != 0) {
             temp_fv0 = (*(f64 *)((s8 *)__base_D_8007C458 + 8)) + (*(f64 *)((s8 *)__base_D_8007C458 + 0x20));
@@ -44,7 +44,7 @@ f64 __repair_phase_sp20;
         func_80010274();
     }
     var_a0 = 0;
-    var_v1 = &D_8007C4F0;
+    var_v1 = &frameRecs;
 loop_8:
     if (var_a0 < 0xA) {
         if ((u32) ((*(s32 *)((s8 *)var_v1 + 0x48)) - 2) < 2U) {

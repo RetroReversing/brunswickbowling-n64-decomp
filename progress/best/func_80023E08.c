@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800162E0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_8001C210(M2C_UNK *, void **);          /* extern */
+M2C_UNK listInsertAfter(M2C_UNK *, void **);          /* extern */
 extern M2C_UNK D_80081CE8;
 extern M2C_UNK D_80082780;
 
@@ -78,7 +78,7 @@ loop_6:
         sp30 = var_s0;
         sp28 = var_s0;
         sp38 = arg0 + 8;
-        func_8001C210(var_s0, &sp38);
+        listInsertAfter(var_s0, &sp38);
         sp20 = sp28;
         var_s1 += 1;
         M2C_FIELD(var_s0, s16 *, 0x3A) = temp2;

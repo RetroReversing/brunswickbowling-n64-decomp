@@ -2,8 +2,8 @@ s32 func_80012DA8();
 s32 func_8002FDB0();
 s32 func_800300D0();
 s32 func_800318E4();
-s32 func_80057FA0();
-extern char D_8007F618[];
+s32 copyMemory();
+extern char playerNames[];
 extern char D_80081A08[];
 extern char D_80081A6C[];
 extern char D_8008B130[];
@@ -64,7 +64,7 @@ void func_800301F8(void *arg0)
     case 4:
       __index_D_8007F618 = (u8)(((*((s32 *) (((char *) arg0) + 0x78))) * 2) + 6);
       *((u8 *) (((char *) arg0) + 0x48)) = __index_D_8007F618;
-      func_80057FA0(D_80081A6C, D_80081A08, __index_D_8007F618 & 0xFF);
+      copyMemory(D_80081A6C, D_80081A08, __index_D_8007F618 & 0xFF);
       if (((*((s32 *) (((char *) arg0) + 0x88))) ^ 2) != 0)
     {
       var_v0 = (*((u8 *) (((char *) arg0) + 0x48))) - 1;
@@ -110,7 +110,7 @@ void func_800301F8(void *arg0)
       temp = temp_v1_2 * 0x5C;
       var_s0 += 1;
       temp_v0 = temp;
-      __base_D_8007F618_a1 = D_8007F618;
+      __base_D_8007F618_a1 = playerNames;
       do
       {
         do
@@ -131,8 +131,8 @@ void func_800301F8(void *arg0)
   {
     if (((s32) var_s0) < ((s32) temp_s5))
     {{ s32 __repair_value; temp_s2 = __repair_value = var_s0 + 1; }
-      func_80012DA8(((*(temp_s0 = var_s0 + D_80081A08)) * 0x5C) + D_8007F618, temp_s2, func_8002FDB0((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + D_8008B130), 0x10))));
-      do { if ((*((s32 *) inline_fn((char *) (((*temp_s0) * 0x5C) + D_8007F618), 0x28))) != 0)
+      func_80012DA8(((*(temp_s0 = var_s0 + D_80081A08)) * 0x5C) + playerNames, temp_s2, func_8002FDB0((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + D_8008B130), 0x10))));
+      do { if ((*((s32 *) inline_fn((char *) (((*temp_s0) * 0x5C) + playerNames), 0x28))) != 0)
       {
         *((s32 *) inline_fn((char *) __p_tail, 0x20)) = 1;
       } } while (0);

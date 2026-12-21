@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK *func_80042FC4(M2C_UNK *);                  /* extern */
+M2C_UNK *updateCameraMatrix(M2C_UNK *);                  /* extern */
 M2C_UNK func_800473DC(s32, f64 *);                  /* extern */
 M2C_UNK func_80047C24(M2C_UNK *, u8, f64 *, f64 *, f64 *); /* extern */
 extern f64 D_80073E40;
@@ -160,7 +160,7 @@ f64 __repair_phase_var_fv0_2;
         }
     }
     if (var_s0 != 0) {
-        var_v0 = func_80042FC4(&D_8008ED80);
+        var_v0 = updateCameraMatrix(&D_8008ED80);
     }
     return var_v0;
 }

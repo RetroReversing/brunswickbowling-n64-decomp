@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK relocateSoundBank();                            /* extern */
-extern s32 D_800A5A7C;
+extern s32 seqFallbackBank;
 
 void func_8005BC44(s32 arg0) {
     relocateSoundBank();
-    if (D_800A5A7C == 0) {
-        D_800A5A7C = arg0;
+    if (seqFallbackBank == 0) {
+        seqFallbackBank = arg0;
     }
 }

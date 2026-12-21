@@ -31,15 +31,15 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80097DD0;
+extern OSThread *__osRunningThread;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern void func_800678C4(OSThread **);
+extern void __osBlockOnQueue(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Receives the next message from a queue. If the queue is empty, flag 0 returns -1 at once; otherwise the thread blocks until a message arrives. Copies the message to *msg if msg is non-null, then wakes the first blocked sender. */
-/* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
+/* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty; wakes the first blocked sender afterwards. */ /* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
     register u32 savedInt;
 
     savedInt = __osDisableInt();
@@ -49,8 +49,8 @@ extern void osStartThread(OSThread *);
             __osRestoreInt(savedInt);
             return -1;
         } else {
-            D_80097DD0->state = (1 << 3);
-            func_800678C4(&mq->mtqueue);
+            __osRunningThread->state = (1 << 3);
+            __osBlockOnQueue(&mq->mtqueue);
         }
     }
 

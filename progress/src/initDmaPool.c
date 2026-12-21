@@ -33,7 +33,7 @@ typedef struct DmaBuf {
     s32 f10;
 } DmaBuf;
 s32 osCartRomInit(void);
-s32 func_8005FB0C(s32);
+s32 audHeapAlloc(s32);
 void func_8005FB60(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
 s32 func_8005F374(void);
@@ -51,17 +51,17 @@ extern s32 dmaPiHandle;
     s32 i;
 
     dmaPiHandle = osCartRomInit();
-    D_800A5AFC = func_8005FB0C(blockCount * 48);
-    dmaMsgBuf = func_8005FB0C(blockCount * 8);
-    dmaBlocks = (DmaBuf *)func_8005FB0C(blockCount * sizeof(DmaBuf));
+    D_800A5AFC = audHeapAlloc(blockCount * 48);
+    dmaMsgBuf = audHeapAlloc(blockCount * 8);
+    dmaBlocks = (DmaBuf *)audHeapAlloc(blockCount * sizeof(DmaBuf));
     func_8005FB60(dmaBlocks, 0, blockCount * sizeof(DmaBuf));
     for (i = 0; i < blockCount - 1; i++) {
         dmaBlocks[i].f4 = &dmaBlocks[i] + 1;
         dmaBlocks[i + 1].f0 = &dmaBlocks[i];
-        dmaBlocks[i].f10 = func_8005FB0C(bufSize);
+        dmaBlocks[i].f10 = audHeapAlloc(bufSize);
         dmaBlocks[i].fC = -1;
     }
-    dmaBlocks[i].f10 = func_8005FB0C(bufSize);
+    dmaBlocks[i].f10 = audHeapAlloc(bufSize);
     dmaBlocks[i].fC = -1;
     dmaBufSize = bufSize;
     D_800A5B08 = 0;

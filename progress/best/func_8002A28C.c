@@ -2,7 +2,7 @@ extern unsigned short D_80082D52;
 s32 func_8000EC00();
 s32 func_800149E4();
 s32 func_80016604();
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_80024834();
 s32 func_8002CDEC();
 s32 func_8002E428();
@@ -43,7 +43,7 @@ void func_8002A28C(void *arg0)
   sp38 += 8;
   sp18 = temp_a0;
   sp30 = temp_a0;
-  func_8001C210(temp_a0, &sp38);
+  listInsertAfter(temp_a0, &sp38);
   sp28 = temp_a0;
   __repair_temp_a0_1 = sp28;
   var_s1_entry = sp28;

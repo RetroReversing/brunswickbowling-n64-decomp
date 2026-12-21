@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *func_800205E0();
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
+extern char playerRecs[];
 
 s32 func_80020704(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
   void *__repair_entry_temp_v0;
@@ -41,7 +41,7 @@ for (;;)
         if (var_a0 == 0) {
             __repair_entry_temp_v0 = temp_v0;
             var_a3 = 0;
-            do { var_a2 = D_8007DA48; } while (0);
+            do { var_a2 = playerRecs; } while (0);
 loop_6:
             var_a0 = 0;
             if (var_a3 < D_8007DA40) {

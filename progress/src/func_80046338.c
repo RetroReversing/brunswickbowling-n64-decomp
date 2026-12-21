@@ -1,6 +1,6 @@
 extern s32 D_8008BA98;
 extern u8 soundVariantPlaying;
-void func_8001C210(void *arg0, s32 *arg1);
+void listInsertAfter(void *arg0, s32 *arg1);
 
 void func_80046338(void *arg0) {
     struct {
@@ -21,7 +21,7 @@ void func_80046338(void *arg0) {
         loc.s30 = arg0;
         loc.s28 = arg0;
         loc.s38 = D_8008BA98;
-        func_8001C210(arg0, &loc.s38);
+        listInsertAfter(arg0, &loc.s38);
         loc.s20 = loc.s28;
         loc.pad0[0] = (s32)loc.s18;
         *((u8 *)arg0 + 0x15) = 1;

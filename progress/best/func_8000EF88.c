@@ -70,7 +70,7 @@ typedef struct {
     s32 m90;
     s32 m94;
 } Rec_func_8000EF88_D_8007C458;
-extern Rec_func_8000EF88_D_8007C458 D_8007C458;
+extern Rec_func_8000EF88_D_8007C458 cameraFrame;
 
 s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f64 arg8, f64 arg10, f64 arg12, f64 arg14, s32 arg15, s32 arg16, u16 arg17, s32 arg18, s32 arg19, s32 arg20) {
     u16 copy_arg17;
@@ -79,34 +79,34 @@ s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f6
     do { do {
         copy_arg17 = arg17;
     D_8007B210 = 1;
-    D_8007C458.m0 = arg0;
-    D_8007C458.m10 = arg1;
-    D_8007C458.m20 = 0;
-    D_8007C458.m24 = 0;
-    D_8007C458.m60 = 0;
-    D_8007C458.m64 = 0;
-    D_8007C458.m70 = 0;
-    D_8007C458.m74 = 0;
-    D_8007C458.m80 = 0;
-    D_8007C458.m84 = 0;
-    D_8007C458.m88 = 0;
-    D_8007C458.m8C = 0;
-    D_8007C458.m94 = 1;
-    D_8007C458.m90 = 1;
-    D_8007C458.m38 = 0;
-    D_8007C458.m3C = 0;
-    D_8007C458.m50 = 0;
-    D_8007C458.m54 = 0;
+    cameraFrame.m0 = arg0;
+    cameraFrame.m10 = arg1;
+    cameraFrame.m20 = 0;
+    cameraFrame.m24 = 0;
+    cameraFrame.m60 = 0;
+    cameraFrame.m64 = 0;
+    cameraFrame.m70 = 0;
+    cameraFrame.m74 = 0;
+    cameraFrame.m80 = 0;
+    cameraFrame.m84 = 0;
+    cameraFrame.m88 = 0;
+    cameraFrame.m8C = 0;
+    cameraFrame.m94 = 1;
+    cameraFrame.m90 = 1;
+    cameraFrame.m38 = 0;
+    cameraFrame.m3C = 0;
+    cameraFrame.m50 = 0;
+    cameraFrame.m54 = 0;
     D_80099140[0] = D_80099142;
-    D_8007C458.m8 = (f64) D_80073258;
-    D_8007C458.m18 = (f64) (arg4 / D_80073260);
-    D_8007C458.m28 = (f64) (arg6 / D_80073260);
-    D_8007C458.m68 = (f64) D_80073270;
-    D_8007C458.m40 = arg10;
-    D_8007C458.m78 = (f64) D_80073268;
-    D_8007C458.m48 = (f64) (arg10 / D_80073278);
-    D_8007C458.m58 = (f64) -(arg8 / D_80073278);
-    D_8007C458.m30 = arg8;
+    cameraFrame.m8 = (f64) D_80073258;
+    cameraFrame.m18 = (f64) (arg4 / D_80073260);
+    cameraFrame.m28 = (f64) (arg6 / D_80073260);
+    cameraFrame.m68 = (f64) D_80073270;
+    cameraFrame.m40 = arg10;
+    cameraFrame.m78 = (f64) D_80073268;
+    cameraFrame.m48 = (f64) (arg10 / D_80073278);
+    cameraFrame.m58 = (f64) -(arg8 / D_80073278);
+    cameraFrame.m30 = arg8;
     D_8007CCD0 = arg19;
     D_8007CCD4.value = arg20;
     D_8007C3F8 = 0;
@@ -125,11 +125,11 @@ s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f6
         return 0;
     }
     D_8009913C = 1;
-    D_8007C458.m18 = (f64) (D_8007C458.m18 * D_80073280);
-    D_8007C458.m28 = (f64) (D_8007C458.m28 * D_80073280);
-    D_8007C458.m30 = (f64) (D_8007C458.m30 * D_80073280);
-    D_8007C458.m40 = (f64) (D_8007C458.m40 * D_80073280);
-    D_8007C458.m48 = (f64) (D_8007C458.m48 * D_80073280);
-    D_8007C458.m58 = (f64) (D_8007C458.m58 * D_80073280);
+    cameraFrame.m18 = (f64) (cameraFrame.m18 * D_80073280);
+    cameraFrame.m28 = (f64) (cameraFrame.m28 * D_80073280);
+    cameraFrame.m30 = (f64) (cameraFrame.m30 * D_80073280);
+    cameraFrame.m40 = (f64) (cameraFrame.m40 * D_80073280);
+    cameraFrame.m48 = (f64) (cameraFrame.m48 * D_80073280);
+    cameraFrame.m58 = (f64) (cameraFrame.m58 * D_80073280);
     return 1;
 }

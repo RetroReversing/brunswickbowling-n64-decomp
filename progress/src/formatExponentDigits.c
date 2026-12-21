@@ -1,5 +1,5 @@
 /* identical to formatExponentDigits in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
-extern void func_80057FA0(void *, void *, s32);
+extern void copyMemory(void *, void *, s32);
 extern u8 D_80097476;
 extern s8 keepTrailingZeros;
 
@@ -19,7 +19,7 @@ extern s8 keepTrailingZeros;
     *cursor++ = '.';
     src++;
     fracDigits = digitCount - 1;
-    func_80057FA0(cursor, src, fracDigits);
+    copyMemory(cursor, src, fracDigits);
     cursor += fracDigits;
     if (keepTrailingZeros == 0) {
         if (cursor[-1] == '0') {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800504D8();
+s32 dmaReadUnaligned();
 s32 memsetBytes();
 extern u32 D_8009DA60;
 extern s32 D_8009DA68;
@@ -66,7 +66,7 @@ loop_5:
                 if ((*(s32 *)(temp2 + 4)) == (*(s32 *)((s8 *)var_s0 + (-0x14)))) {
                 D_8009DA74 = var_s1;
                 if ((((__repair_record_var_s0*)var_s0)->field_8) & 7) {
-                    { func_800504D8((*(s32 *)((s8 *)var_s0 + (-4))) + D_B0287D00, &D_8009DA68, 4); }
+                    { dmaReadUnaligned((*(s32 *)((s8 *)var_s0 + (-4))) + D_B0287D00, &D_8009DA68, 4); }
                     { { { (((__repair_record_var_s0*)var_s0)->field_0) = D_8009DA68; } } }
                 }
                 return var_s1;

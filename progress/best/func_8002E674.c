@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8001C210();
+s32 listInsertAfter();
 extern s32 D_8008BA98;
 
 void func_8002E674(s32 arg0) {
@@ -23,7 +23,7 @@ void func_8002E674(s32 arg0) {
     { sp18 = arg0; }
     sp30 = arg0;
     { sp30 = D_8008BA98; }
-    do { func_8001C210(arg0, &sp30); } while (0);
+    do { listInsertAfter(arg0, &sp30); } while (0);
     sp18 = arg0;
     sp30 = sp18;
 }

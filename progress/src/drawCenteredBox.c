@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
-M2C_UNK func_80045050(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_800827A4;
 extern M2C_UNK D_8008ED80;
 
@@ -24,11 +24,11 @@ extern M2C_UNK D_8008ED80;
 
     left = 0x140 - (width >> 1);
     top = 0x78 - (height >> 1);
-    func_80045050(&D_8008ED80, left, top - 5, 0, width, 4, 0x70, 0x80, 0xA0, edgeColor, 0);
-    func_80045050(&D_8008ED80, left, top - 1, 0, width, 1, 0, 0, 0xFF, edgeColor, 0);
-    func_80045050(&D_8008ED80, left, top, 0, width, height, 0x20, 0x20, 0x40, bodyColor, 0);
+    drawHudRec(&D_8008ED80, left, top - 5, 0, width, 4, 0x70, 0x80, 0xA0, edgeColor, 0);
+    drawHudRec(&D_8008ED80, left, top - 1, 0, width, 1, 0, 0, 0xFF, edgeColor, 0);
+    drawHudRec(&D_8008ED80, left, top, 0, width, height, 0x20, 0x20, 0x40, bodyColor, 0);
     bottomEdgeY = top + height;
-    func_80045050(&D_8008ED80, left, bottomEdgeY, 0, width, 1, 0, 0, 0xFF, edgeColor, 0);
-    func_80045050(&D_8008ED80, left, bottomEdgeY + 1, 0, width, 4, 0x70, 0x80, 0xA0, edgeColor, 0);
+    drawHudRec(&D_8008ED80, left, bottomEdgeY, 0, width, 1, 0, 0, 0xFF, edgeColor, 0);
+    drawHudRec(&D_8008ED80, left, bottomEdgeY + 1, 0, width, 4, 0x70, 0x80, 0xA0, edgeColor, 0);
     func_80016604(&D_800827A4);
 }

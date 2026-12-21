@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80013824(M2C_UNK *, M2C_UNK **, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_8001C210(M2C_UNK *, void **);          /* extern */
+M2C_UNK listInsertAfter(M2C_UNK *, void **);          /* extern */
 extern M2C_UNK D_80075CC4;
 extern M2C_UNK D_80081B20;
 
@@ -85,7 +85,7 @@ loop_13:
             sp30 = var_s0;
             sp40 = arg0 + 8;
             var_s3 += 0x13;
-            func_8001C210(var_s0, &sp40);
+            listInsertAfter(var_s0, &sp40);
             temp_a0 = var_s0;
             sp28 = sp30;
             sp30 = sp20;

@@ -20,7 +20,7 @@ extern char D_8001DF60[];
 extern char D_800753E4[];
 extern char D_800753FC[];
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern char D_80081B20[];
 extern char D_80083060[];
 extern char D_800835F0[];
@@ -52,7 +52,7 @@ void func_8001E198(s32 arg0) {
     }
     var_s4 = 0;
     var_s0 = D_80083690;
-    var_s2 = D_8007DA48;
+    var_s2 = playerRecs;
     var_s3 = 0;
     var_s1 = D_8008D9EC;
 loop_4:
@@ -84,7 +84,7 @@ loop_4:
     var_s2_2 = 0;
     if (arg0 == D_800835F0) {
         var_s1_2 = __base_D_80081B20;
-        var_s0_2 = D_8007DA48;
+        var_s0_2 = playerRecs;
         for (;;) {
             if (var_s2_2 < D_8007DA40) {
                 var_a1 = NULL;

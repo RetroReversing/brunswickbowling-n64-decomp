@@ -24,7 +24,7 @@ extern void *D_80082780;
 extern void *D_80082F94;
 extern u8 D_8008E9A0;
 extern M2C_UNK D_800900A8;
-extern M2C_UNK D_80090174;
+extern M2C_UNK donotObj;
 extern M2C_UNK D_800926E8;
 
 /* Updates the two sprite slots (+0x6C and +0x70) of an owner: runs each slot's update callback and frees or releases the slot according to its result, then checks the tempo event. */ void updateSpriteSlots(void *owner) {
@@ -72,7 +72,7 @@ extern M2C_UNK D_800926E8;
                 switch (temp_v0_4) {                /* switch 2; irregular */
                 case 0:                             /* switch 2 */
                     temp_a0_2 = M2C_FIELD(owner, void **, 0x70);
-                    if ((temp_a0_2 != &D_80090174) && (temp_a0_2 != &D_800900A8)) {
+                    if ((temp_a0_2 != &donotObj) && (temp_a0_2 != &D_800900A8)) {
                         func_80047458(temp_a0_2, (f32) ((f64) M2C_FIELD(temp_a0_2, f32 *, 0x90) + D_80078EF0));
                     }
                     func_80047370(M2C_FIELD(owner, void **, 0x70));

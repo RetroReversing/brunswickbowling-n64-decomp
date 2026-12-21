@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 s32 func_80011CA4();
 s32 func_80020A4C();
 extern const s32 D_8007DA40;
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern s32 currentPlayer;
-extern char D_8007F618[];
+extern char playerNames[];
 extern char playerNameTable[];
 extern char D_80083BA8[];
 extern char D_8008AD48[];
@@ -30,10 +30,10 @@ s32 func_8001318C(s32 arg0) {
     void *temp_a3;
     char *__base_D_8007DA48;
 
-    __base_D_8007DA48 = D_8007DA48;
+    __base_D_8007DA48 = playerRecs;
 
     temp_t1 = (D_8007DA40 * 4) + playerNameTable;
-    temp_a3 = (D_8007DA40 * 0x5C) + D_8007F618;
+    temp_a3 = (D_8007DA40 * 0x5C) + playerNames;
     *temp_t1 = temp_a3;
     { M2C_FIELD(temp_a3, void **, 0x50) = (void *) ((D_8007DA40 * 0x2C) + D_8008AD48); }
     temp_a2 = (D_8007DA40 * 0x1C4) + __base_D_8007DA48;
@@ -49,6 +49,6 @@ s32 func_8001318C(s32 arg0) {
     }
     __repair_narrow_0 = (u8) D_8008E9D0;
     M2C_FIELD(((currentPlayer * 0x1C4) + __base_D_8007DA48), u8 *, 0x1B8) = __repair_narrow_0;
-    func_80011CA4((currentPlayer * 0x5C) + D_8007F618, (currentPlayer * 0x1C4) + __base_D_8007DA48, 1);
+    func_80011CA4((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + __base_D_8007DA48, 1);
     return 1;
 }

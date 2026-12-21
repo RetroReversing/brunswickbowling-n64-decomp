@@ -1,7 +1,7 @@
 extern s32 D_8008E9E0;
 extern char D_800765C0[];
 void sprintfToBuffer(void *, char *, s32);
-void func_8001C210(void *, s32 *);
+void listInsertAfter(void *, s32 *);
 
 struct Rec { void *p; s32 q; };
 
@@ -21,7 +21,7 @@ void func_8002A890(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg
     loc[1].p = arg0;
     loc[4].p = arg0;
     loc[3].p = arg0;
-    func_8001C210(arg0, &sp38);
+    listInsertAfter(arg0, &sp38);
     loc[2].p = loc[3].p;
     loc[0].p = loc[1].p;
     *(s32 *)((s8 *)arg0 + 0x118) = arg7;

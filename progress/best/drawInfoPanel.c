@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80039738();
 s32 func_80039BC4();
-s32 func_80045050();
+s32 drawHudRec();
 extern char D_8008CF28[];
 extern char D_8008ED80[];
 
@@ -58,11 +58,11 @@ void drawInfoPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         break;
     }
     temp_s1 = 0x140 - (var_s7 >> 1);
-    func_80045050(D_8008ED80, temp_s1, 0x57, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
-    func_80045050(D_8008ED80, temp_s1, 0x5B, 0, var_s7, 1, 8, 8, 8, 0, 0);
-    func_80045050(D_8008ED80, temp_s1, 0x5C, 0, var_s7, 0x38, 0, 0x10, 0x58, 1, 0);
-    func_80045050(D_8008ED80, temp_s1, 0x94, 0, var_s7, 1, 8, 8, 8, 0, 0);
-    func_80045050(D_8008ED80, temp_s1, 0x95, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
+    drawHudRec(D_8008ED80, temp_s1, 0x57, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
+    drawHudRec(D_8008ED80, temp_s1, 0x5B, 0, var_s7, 1, 8, 8, 8, 0, 0);
+    drawHudRec(D_8008ED80, temp_s1, 0x5C, 0, var_s7, 0x38, 0, 0x10, 0x58, 1, 0);
+    drawHudRec(D_8008ED80, temp_s1, 0x94, 0, var_s7, 1, 8, 8, 8, 0, 0);
+    drawHudRec(D_8008ED80, temp_s1, 0x95, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
     var_s2 = 0x78 - ((s32) (var_fp * 0xC) >> 1);
     var_s0_2 = 0;
     var_s1 = sp30;

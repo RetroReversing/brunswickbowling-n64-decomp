@@ -27,7 +27,7 @@ extern char D_800786F8[];
 extern char D_80078710[];
 extern char D_80078720[];
 extern char D_80078730[];
-extern char D_8007F618[];
+extern char playerNames[];
 extern s32 D_80083A70;
 extern char D_8008D8EC[];
 extern char D_8008D9EC[];
@@ -42,7 +42,7 @@ void func_8003C1EC(void) {
     void *temp_s0;
     s32 pad[8];
 
-    temp_s0 = (func_80023DC0() * 0x5C) + D_8007F618;
+    temp_s0 = (func_80023DC0() * 0x5C) + playerNames;
     sprintfToBuffer(D_8008D9EC, D_800786A4, temp_s0);
     if ((M2C_FIELD(temp_s0, u8 *, 0x18) ^ 2) == 0) {
         sprintfToBuffer(D_8008D9EC + 0x20, D_800786A8);

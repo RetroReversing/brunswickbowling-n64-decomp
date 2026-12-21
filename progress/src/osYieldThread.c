@@ -5,14 +5,14 @@
 /* identical to osYieldThread in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_80095C90 in V-RALLY (matched), with its names changed by decompdecomp */
 
-s32 func_800678C4();
+s32 __osBlockOnQueue();
 s32 __osDisableInt();
 s32 __osRestoreInt();
 extern char D_80097DC8[];
-extern void *D_80097DD0;
+extern void *__osRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_80097DD0) + 0x10;
+  return ((char *) __osRunningThread) + 0x10;
 }
 
 void osYieldThread(void)
@@ -22,6 +22,6 @@ void osYieldThread(void)
   temp_s0 = __osDisableInt();
   new_var = 2;
   *((s16 *) inline_fn()) = new_var;
-  func_800678C4(&D_80097DC8, 2);
+  __osBlockOnQueue(&D_80097DC8, 2);
   __osRestoreInt(temp_s0);
 }

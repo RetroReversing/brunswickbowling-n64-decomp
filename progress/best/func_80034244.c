@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_80030464();
 s32 func_80037744();
-s32 func_8003F198();
+s32 initWarningObjects();
 s32 func_8003F2B8();
 s32 initMenuSprites();
 s32 func_80046730();
@@ -55,14 +55,14 @@ s32 *__repair_phase_sp20;
     D_80095CF0 = 0;
     (*(u16 *)((s8 *)&D_8009CE10 + 0x70)) = (u16) ((*(u16 *)((s8 *)&D_8009CE10 + 0x70)) & 0xBFFF);
     initMenuSprites(&D_8008ED80);
-    func_8003F198(&D_80083AF0);
+    initWarningObjects(&D_80083AF0);
     func_80030464(&matchModeState);
     temp_s0 = arg0 + 8;
     __repair_phase_sp20 = &matchModeState;
     sp38 = &matchModeState;
     sp30 = &matchModeState;
     
-    func_8001C210(&matchModeState, &(temp_s0));
+    listInsertAfter(&matchModeState, &(temp_s0));
     sp28 = sp30;
     sp18 = __repair_phase_sp20;
     var_a0 = 1;

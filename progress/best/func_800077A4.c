@@ -23,7 +23,7 @@ extern f64 D_800726A0;
 extern f64 D_800726A8;
 extern f64 D_800726B0;
 extern f64 D_800726B8;
-extern M2C_UNK D_8007C4F0;
+extern M2C_UNK frameRecs;
 
 void func_800077A4(s32 arg0, s32 arg1, M2C_UNK arg2, f64 arg3, f64 arg4, s32 arg5, f64 arg6, void *arg8, void *arg9) { void * temp_s0_new;
     f64 sp28[9];
@@ -40,7 +40,7 @@ void func_800077A4(s32 arg0, s32 arg1, M2C_UNK arg2, f64 arg3, f64 arg4, s32 arg
     f64 var_fs0;
     void *temp_s0;
 
-    temp_s0 = (void *)(((s8 *)&D_8007C4F0)); temp_s0_new = (void *)((char *)temp_s0 + (s32)((arg0 * 0xC8)));
+    temp_s0 = (void *)(((s8 *)&frameRecs)); temp_s0_new = (void *)((char *)temp_s0 + (s32)((arg0 * 0xC8)));
     temp_fa1 = ((((M2C_FIELD(temp_s0_new, f64 *, 0x70) * M2C_FIELD(arg9, f64 *, 0x10)) - (M2C_FIELD(temp_s0_new, f64 *, 0x78) * M2C_FIELD(arg9, f64 *, 8))) + M2C_FIELD(temp_s0_new, f64 *, 0x50)) * M2C_FIELD(arg8, f64 *, 0)) + ((((M2C_FIELD(temp_s0_new, f64 *, 0x78) * M2C_FIELD(arg9, f64 *, 0)) - (M2C_FIELD(temp_s0_new, f64 *, 0x68) * M2C_FIELD(arg9, f64 *, 0x10))) + M2C_FIELD(temp_s0_new, f64 *, 0x58)) * M2C_FIELD(arg8, f64 *, 8)) + ((((M2C_FIELD(temp_s0_new, f64 *, 0x68) * M2C_FIELD(arg9, f64 *, 8)) - (M2C_FIELD(temp_s0_new, f64 *, 0x70) * M2C_FIELD(arg9, f64 *, 0))) + M2C_FIELD(temp_s0_new, f64 *, 0x60)) * M2C_FIELD(arg8, f64 *, 0x10));
     if (D_80072690 < temp_fa1) {
         arg4 -= arg3;

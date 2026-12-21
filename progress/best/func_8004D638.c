@@ -20,7 +20,7 @@ void func_80052794(s32); /* matched callee */
 void osViBlack(s32); /* matched callee */
 void osViSetMode(void *); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
-s32 *func_8004C9A8();   /* extern */
+s32 *heapAllocAligned();   /* extern */
 s32 func_80065110();                                /* extern */
 extern s32 osTvType;
 extern f32 D_80079BB0;
@@ -35,7 +35,7 @@ extern M2C_UNK D_80095CF4;
 extern M2C_UNK D_80095D24;
 extern M2C_UNK D_80095D3C;
 extern M2C_UNK D_80095D84;
-extern M2C_UNK D_80097E80;
+extern M2C_UNK osViModeTable;
 extern s32 D_8009C898;
 extern f32 D_8009CBC8;
 extern u16 D_8009CBD0;
@@ -173,7 +173,7 @@ block_13:
 block_14:
         var_a1 = &D_8009CBE8;
         var_v0_2 = (void *)(((((Rec_func_8004D638_var_s0 *) var_s0)->m8) * 0x50));
-    } var_v0_2 = (void *)((char *)var_v0_2 + (s32)(&D_80097E80));
+    } var_v0_2 = (void *)((char *)var_v0_2 + (s32)(&osViModeTable));
     temp_v1 = (void *) ((0x50) + (s32) var_v0_2);
     loop_0: {
         (((Rec_func_8004D638_var_a1 *) var_a1)->m0) = (s32) (((Rec_func_8004D638_var_v0_2 *) var_v0_2)->m0);
@@ -228,7 +228,7 @@ block_14:
     D_8009CC40 = 0;
     osViSetSpecialFeatures(2U);
     temp_s1 = D_8009CBD0 * D_8009CBE4 * 2;
-    temp_v0 = func_8004C9A8(D_8009C898, temp_s1 * (((Rec_func_8004D638_var_s0 *) var_s0)->m4), 0x40);
+    temp_v0 = heapAllocAligned(D_8009C898, temp_s1 * (((Rec_func_8004D638_var_s0 *) var_s0)->m4), 0x40);
     if (temp_v0 == NULL) {
         goto block_31;
     }
@@ -239,21 +239,21 @@ block_14:
     } else {
         D_8009CBC0.m4 = temp_a1 + temp_s1;
     }
-    temp_v0 = func_8004C9A8(D_8009C898, 0x400, 0x10);
+    temp_v0 = heapAllocAligned(D_8009C898, 0x400, 0x10);
     if (temp_v0 != NULL) {
         D_8009CC38 = (M2C_UNK *)0x10000;
         D_80095D90.m20 = (s32) *temp_v0;
-        temp_v0 = func_8004C9A8(D_8009C898, 0x10008, 0x10);
+        temp_v0 = heapAllocAligned(D_8009C898, 0x10008, 0x10);
         if (temp_v0 != NULL) {
             D_80095D90.m28 = (s32) *temp_v0;
             D_8009CC64 = temp_v0;
             D_80095D90.m2C = (void *) (*temp_v0 + D_8009CC38);
-            temp_v0 = func_8004C9A8(D_8009C898, arg2 * 0x10, 0x10, D_8009CC38);
+            temp_v0 = heapAllocAligned(D_8009C898, arg2 * 0x10, 0x10, D_8009CC38);
             if (temp_v0 != NULL) {
                 temp_v0_5 = *temp_v0;
                 D_8009CC58.m0 = temp_v0_5;
                 D_8009CC58.m4 = (s32) (temp_v0_5 + (arg2 * 8));
-                temp_v0 = func_8004C9A8(D_8009C898, 0xAF00, 0x10, &D_8009CC58);
+                temp_v0 = heapAllocAligned(D_8009C898, 0xAF00, 0x10, &D_8009CC58);
                 if (temp_v0 != NULL) {
                     temp_a1_2 = *temp_v0;
                     D_8009CBE0 = 0;

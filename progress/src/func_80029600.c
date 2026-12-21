@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_800251A0(s32, s32); /* matched callee */
 void func_80037310(s32); /* matched callee */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_80045050(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_800764F4;
 extern s32 statsEnabled;
 extern M2C_UNK D_8008C250;
@@ -45,7 +45,7 @@ void func_80029600(void) {
     temp_s1 = D_8008D8E8;
     func_800251A0(1, 0xD);
     func_800251A0(0, 0x38);
-    func_80045050(&D_8008ED80, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
+    drawHudRec(&D_8008ED80, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
     D_8008D8E8 = 0;
     func_80039738(&D_8008CEEC, 0, 1, 0x140, (s32) (s16) (0x24 - ((s32) D_8008CEEC.m8 >> 1)), &D_800764F4);
     D_8008D8E8 = temp_s1;

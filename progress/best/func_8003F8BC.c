@@ -26,7 +26,7 @@ extern M2C_UNK D_8008BA90;
 extern u32 D_8008E9E0;
 extern s32 D_8008EAB4[];
 extern u8 D_8009C220[];
-extern u16 D_8009C240[];
+extern u16 playerScores[];
 extern s32 D_8009C430[];
 extern u16 D_8009C528;
 extern s32 D_8009DB84;
@@ -99,7 +99,7 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
     var_t7 = D_8009C430;
     var_t1 = &D_8009C528;
     var_t0 = 1;
-    var_t2 = (s32 *) D_8009C240; } while (0);
+    var_t2 = (s32 *) playerScores; } while (0);
     var_t6 = D_8008EAB4;
     var_t4 = &D_8007D700;
     do { do { sp10 = D_8008E9E0 - M2C_FIELD(arg0, u32 *, 0x28); } while (0); } while (0);

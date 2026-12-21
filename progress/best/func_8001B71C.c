@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_800149E4(M2C_UNK *);                   /* extern */
 M2C_UNK func_8001BDE4(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8001C210(M2C_UNK *, M2C_UNK **);       /* extern */
+M2C_UNK listInsertAfter(M2C_UNK *, M2C_UNK **);       /* extern */
 M2C_UNK func_8002E428(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8004217C(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_80082040;
@@ -93,7 +93,7 @@ for (;;)
         stack.p4 = stack.p0;
         loop_goto_1:
         {
- func_8001C210(stack.p0, &stack.p6);
+ listInsertAfter(stack.p0, &stack.p6);
         }
         if (0)
         {
@@ -109,7 +109,7 @@ break;
     stack.p11 = arg0;
     stack.p10 = arg0;
     stack.p12 = __base_D_8008BA98;
-    func_8001C210(arg0, &stack.p12);
+    listInsertAfter(arg0, &stack.p12);
     stack.p9 = stack.p10;
     stack.p7 = stack.p8;
     (((Rec_func_8001B71C_arg0 *) arg0)->m30) = 1;

@@ -32,8 +32,8 @@ extern f64 D_80071DD8;
 extern f64 D_80071DE0;
 extern s32 D_8007B210;
 extern u8 D_8007C404[];
-extern M2C_UNK D_8007C458;
-extern M2C_UNK D_8007C4F0;
+extern M2C_UNK cameraFrame;
+extern M2C_UNK frameRecs;
 extern s32 D_8007CCD8;
 
 typedef struct { unsigned char pad[72]; int value; } __repair_field_48;
@@ -68,7 +68,7 @@ s32 __repair_result_temp_a1;
     s32 sep_upd1;
     
 
-    temp_a1 = ((s8 *)&D_8007C4F0); temp_s0 = temp_a1 + (arg0 * 0xC8);
+    temp_a1 = ((s8 *)&frameRecs); temp_s0 = temp_a1 + (arg0 * 0xC8);
     temp_ft5 = (s32) ((((M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x18)) + (M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x20)) + (M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x28)) + D_80071D88 + D_80071D90) - D_80071D88) * D_80071D98);
     var_a0 = 0;
     if (temp_ft5 >= 0) {
@@ -82,12 +82,12 @@ block_5:
         var_a0_2 = var_a0 * 8;
     }
     temp_a0 = (f64 *)((s8 *)arg8 + var_a0_2);
-    { s32 __add_a = ((s8 *)&D_8007C4F0); s32 __add_b = (arg0 * 0xC8); temp_s0 = __add_b + __add_a; }
+    { s32 __add_a = ((s8 *)&frameRecs); s32 __add_b = (arg0 * 0xC8); temp_s0 = __add_b + __add_a; }
     M2C_FIELD(arg6, f64 *, 0) = (f64) (M2C_FIELD(arg6, f64 *, 0) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x18)));
     M2C_FIELD(arg6, f64 *, 8) = (f64) (M2C_FIELD(arg6, f64 *, 8) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x20)));
     M2C_FIELD(arg6, f64 *, 0x10) = (f64) (M2C_FIELD(arg6, f64 *, 0x10) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x28)));
     func_80010C70(arg6, arg2);
-    temp_fa1 = (((((M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x78)) - (M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x70))) + M2C_FIELD(&D_8007C458, f64 *, 0x18)) - M2C_FIELD(temp_s0, f64 *, 0x50)) * M2C_FIELD(arg6, f64 *, 0)) + (((((M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x68)) - (M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x78))) + M2C_FIELD(&D_8007C458, f64 *, 0x20)) - M2C_FIELD(temp_s0, f64 *, 0x58)) * M2C_FIELD(arg6, f64 *, 8)) + (((((M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x70)) - (M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x68))) + M2C_FIELD(&D_8007C458, f64 *, 0x28)) - M2C_FIELD(temp_s0, f64 *, 0x60)) * M2C_FIELD(arg6, f64 *, 0x10));
+    temp_fa1 = (((((M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x78)) - (M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x70))) + M2C_FIELD(&cameraFrame, f64 *, 0x18)) - M2C_FIELD(temp_s0, f64 *, 0x50)) * M2C_FIELD(arg6, f64 *, 0)) + (((((M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x68)) - (M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x78))) + M2C_FIELD(&cameraFrame, f64 *, 0x20)) - M2C_FIELD(temp_s0, f64 *, 0x58)) * M2C_FIELD(arg6, f64 *, 8)) + (((((M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x70)) - (M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x68))) + M2C_FIELD(&cameraFrame, f64 *, 0x28)) - M2C_FIELD(temp_s0, f64 *, 0x60)) * M2C_FIELD(arg6, f64 *, 0x10));
     if (D_80071DA0 < temp_fa1) {
         temp_fv1 = arg4 - arg3;
         var_fs0 = D_80071DA8;
@@ -96,10 +96,10 @@ block_5:
         }
         {
             u8 *base;
-            do { do { base = (u8 *) &D_8007C458; } while (0);
-        M2C_FIELD(base, f64 *, 0) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 0) - (var_fs0 * M2C_FIELD(&D_8007C458, f64 *, 0x18)));
-        M2C_FIELD(base, f64 *, 8) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 8) - (var_fs0 * M2C_FIELD(&D_8007C458, f64 *, 0x20))); } while (0);
-        M2C_FIELD(base, f64 *, 0x10) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 0x10) - (var_fs0 * M2C_FIELD(&D_8007C458, f64 *, 0x28)));
+            do { do { base = (u8 *) &cameraFrame; } while (0);
+        M2C_FIELD(base, f64 *, 0) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0) - (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x18)));
+        M2C_FIELD(base, f64 *, 8) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 8) - (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x20))); } while (0);
+        M2C_FIELD(base, f64 *, 0x10) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0x10) - (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x28)));
         }
         temp_ft2 = (M2C_FIELD(temp_s0, f64 *, 0x70) * M2C_FIELD(temp_s0, f64 *, 0x28)) - (M2C_FIELD(temp_s0, f64 *, 0x78) * M2C_FIELD(temp_s0, f64 *, 0x20));
         temp_fa0 = var_fs0 * M2C_FIELD(temp_s0, f64 *, 0x60);
@@ -133,16 +133,16 @@ block_5:
         sp28[1] = temp_ft1_3 * M2C_FIELD(arg6, f64 *, 8);
         temp_ft0_3 = temp_ft1_3 * M2C_FIELD(arg6, f64 *, 0x10);
         temp_ft3 = temp_ft3 * D_80071DD0;
-        M2C_FIELD(&D_8007C458, f64 *, 0x18) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 0x18) + temp_fv1_2);
+        M2C_FIELD(&cameraFrame, f64 *, 0x18) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0x18) + temp_fv1_2);
         sp28[2] = temp_ft0_3;
-        M2C_FIELD(&D_8007C458, f64 *, 0x28) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 0x28) + temp_ft0_3);
+        M2C_FIELD(&cameraFrame, f64 *, 0x28) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0x28) + temp_ft0_3);
         sp28[0] = temp_ft3 * M2C_FIELD(arg6, f64 *, 0);
         sp28[1] = temp_ft3 * M2C_FIELD(arg6, f64 *, 8);
         sp28[2] = temp_ft3 * M2C_FIELD(arg6, f64 *, 0x10);
         func_8001092C(arg0, arg7, sp28);
-        M2C_FIELD(&D_8007C458, f64 *, 0) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 0) + (var_fs0 * M2C_FIELD(&D_8007C458, f64 *, 0x18)));
-        M2C_FIELD(&D_8007C458, f64 *, 8) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 8) + (var_fs0 * M2C_FIELD(&D_8007C458, f64 *, 0x20)));
-        M2C_FIELD(&D_8007C458, f64 *, 0x10) = (f64) (M2C_FIELD(&D_8007C458, f64 *, 0x10) + (var_fs0 * M2C_FIELD(&D_8007C458, f64 *, 0x28)));
+        M2C_FIELD(&cameraFrame, f64 *, 0) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0) + (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x18)));
+        M2C_FIELD(&cameraFrame, f64 *, 8) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 8) + (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x20)));
+        M2C_FIELD(&cameraFrame, f64 *, 0x10) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0x10) + (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x28)));
         temp_ft2_3 = (M2C_FIELD(temp_s0, f64 *, 0x70) * M2C_FIELD(temp_s0, f64 *, 0x28)) - (M2C_FIELD(temp_s0, f64 *, 0x78) * M2C_FIELD(temp_s0, f64 *, 0x20));
         M2C_FIELD(temp_s0, f64 *, 0) = (f64) (M2C_FIELD(temp_s0, f64 *, 0) + (var_fs0 * M2C_FIELD(temp_s0, f64 *, 0x50)));
         M2C_FIELD(temp_s0, f64 *, 0x10) = (f64) (M2C_FIELD(temp_s0, f64 *, 0x10) + (var_fs0 * M2C_FIELD(temp_s0, f64 *, 0x60)));
@@ -170,7 +170,7 @@ block_5:
         M2C_FIELD(temp_s0, f64 *, 0xC0) = (f64) (M2C_FIELD(temp_s0, f64 *, 0x10) + M2C_FIELD(temp_s0, f64 *, 0x28));
         M2C_FIELD(temp_s0, f64 *, 0xA0) = (f64) (M2C_FIELD(temp_s0, f64 *, 8) + (M2C_FIELD(temp_s0, f64 *, 0x20) * D_80071DE0));
         M2C_FIELD(temp_s0, f64 *, 0xA8) = (f64) (M2C_FIELD(temp_s0, f64 *, 0x10) + (M2C_FIELD(temp_s0, f64 *, 0x28) * D_80071DE0));
-        M2C_FIELD(&D_8007C458, s32 *, 0x90) = 1;
+        M2C_FIELD(&cameraFrame, s32 *, 0x90) = 1;
         __repair_result_temp_a1 = ((__repair_field_48 *)temp_s0)->value;
         if (__repair_result_temp_a1 == 1) {
             temp_a1 = D_8007CCD8;

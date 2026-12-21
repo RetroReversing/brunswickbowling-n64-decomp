@@ -3,9 +3,9 @@ typedef struct { s32 w[113]; } S1C4;
 typedef struct { s32 w[11]; } S2C;
 
 extern s32 D_8007DA40;
-extern S1C4 D_8007DA48[];
+extern S1C4 playerRecs[];
 extern s32 currentPlayer;
-extern S5C D_8007F618[];
+extern S5C playerNames[];
 extern S2C D_8008AD48[];
 extern S2C D_8008AE7C[];
 
@@ -40,14 +40,14 @@ s32 func_8001DF70(s32 arg0) {
         d2 = tab3 + i;
         tab4 = D_8008AD48;
         s2 = tab4 + (i + 1);
-        tab5 = D_8007DA48;
+        tab5 = playerRecs;
         s3 = tab2 + (i + 1);
         d1 = tab5 + i;
-        tab6 = D_8007DA48;
+        tab6 = playerRecs;
         s1 = tab6 + (i + 1);
-        tab7 = D_8007F618;
+        tab7 = playerNames;
         d5 = tab7 + i;
-        tab8 = D_8007F618;
+        tab8 = playerNames;
         s5 = tab8 + (i + 1);
         do {
             *d5 = *s5;

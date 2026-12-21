@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8007F618[];
+extern char playerNames[];
 
 void func_800318E4(void *arg0, s32 arg1, u8 *arg2) {
     u16 __repair_narrow_0;
@@ -38,7 +38,7 @@ s32 __repair_phase_temp_a1;
     void *temp_t1;
     void *var_t0;
 
-    __base_D_8007F618 = D_8007F618; do { } while (0);
+    __base_D_8007F618 = playerNames; do { } while (0);
     if (M2C_FIELD(arg0, s32 *, 0x44) < 6) {
         var_t5 = 0;
         do {

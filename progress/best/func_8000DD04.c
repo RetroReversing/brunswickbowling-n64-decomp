@@ -33,7 +33,7 @@ extern f64 D_800731C0;
 extern f64 D_800731C8;
 extern s32 D_8007B210;
 extern u8 D_8007C404[];
-extern u8 D_8007C4F0[];
+extern u8 frameRecs[];
 extern s32 D_8007CCD8;
 
 typedef struct {
@@ -266,7 +266,7 @@ void func_8000DD04(s32 arg0, s32 arg1, M2C_UNK arg2, f64 arg3, f64 arg4, void *a
 
     sp28[3] = (((Rec_func_8000DD04_arg6 *) arg6)->m0);
     sp28[4] = (((Rec_func_8000DD04_arg6 *) arg6)->m8);
-    { u8 *bp = D_8007C4F0; temp_a2_entry = bp + arg0 * 0xC8; }
+    { u8 *bp = frameRecs; temp_a2_entry = bp + arg0 * 0xC8; }
     sp28[5] = (((Rec_func_8000DD04_arg6 *) arg6)->m10);
     temp_fs2 = (s32) (((((((Rec_func_8000DD04_arg7 *) arg7)->m0) * (((Rec_func_8000DD04_temp_v0 *) temp_a2_entry)->m18)) + ((((Rec_func_8000DD04_arg7 *) arg7)->m8) * (((Rec_func_8000DD04_temp_v0 *) temp_a2_entry)->m20)) + ((((Rec_func_8000DD04_arg7 *) arg7)->m10) * (((Rec_func_8000DD04_temp_v0 *) temp_a2_entry)->m28)) + D_80073168 + D_80073170) - D_80073168) * D_80073178);
     if (temp_fs2 >= 0) {
@@ -282,10 +282,10 @@ block_6:
     }
     temp_fa1 = arg3 / arg4;
     temp_ft1 = *(s32 *)(var_v0 + arg9) * temp_fa1;
-    { u8 *bp = D_8007C4F0; temp_v0_2 = bp + arg0 * 0xC8; }
+    { u8 *bp = frameRecs; temp_v0_2 = bp + arg0 * 0xC8; }
     (((Rec_func_8000DD04_arg6 *) arg6)->m0) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m0) + (temp_ft1 * (((Rec_func_8000DD04_temp_v0_2 *) temp_v0_2)->m18)));
     (((Rec_func_8000DD04_arg6 *) arg6)->m8) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m8) + (temp_ft1 * (((Rec_func_8000DD04_temp_v0_2 *) temp_v0_2)->m20)));
-    { u8 *bp = D_8007C4F0; temp_v0_3 = bp + arg1 * 0xC8; }
+    { u8 *bp = frameRecs; temp_v0_3 = bp + arg1 * 0xC8; }
     (((Rec_func_8000DD04_arg6 *) arg6)->m10) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m10) + (temp_ft1 * (((Rec_func_8000DD04_temp_v0_2 *) temp_v0_2)->m28)));
     temp_a1 = (s32) (((((((Rec_func_8000DD04_arg8 *) arg8)->m0) * (((Rec_func_8000DD04_temp_v0_3 *) temp_v0_3)->m18)) + ((((Rec_func_8000DD04_arg8 *) arg8)->m8) * (((Rec_func_8000DD04_temp_v0_3 *) temp_v0_3)->m20)) + ((((Rec_func_8000DD04_arg8 *) arg8)->m10) * (((Rec_func_8000DD04_temp_v0_3 *) temp_v0_3)->m28)) + D_80073180 + D_80073188) - D_80073180) * D_80073190);
     if (temp_a1 >= 0) {
@@ -300,7 +300,7 @@ block_13:
         var_v0_2 = var_v1_2 * 8;
     }
     temp_ft1_2 = *(s32 *)(var_v0_2 + arg10) * temp_fa1;
-    { u8 *bp = D_8007C4F0; temp_a2 = bp + arg1 * 0xC8; }
+    { u8 *bp = frameRecs; temp_a2 = bp + arg1 * 0xC8; }
     (((Rec_func_8000DD04_arg6 *) arg6)->m0) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m0) - (temp_ft1_2 * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m18)));
     (((Rec_func_8000DD04_arg6 *) arg6)->m8) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m8) - (temp_ft1_2 * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m20)));
     (((Rec_func_8000DD04_arg6 *) arg6)->m10) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m10) - (temp_ft1_2 * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m28)));
@@ -316,7 +316,7 @@ block_13:
     { void *__fence_temp_a2; do { __fence_temp_a2 = temp_a2; } while (0); temp_ft1_4 = temp_ft1_3 - (((Rec_func_8000DD04_temp_s0 *) __fence_temp_a2)->m58); }
     sp18_2 = temp_ft1_4;
     temp_ft3_2 = temp_ft3 - (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m60);
-    { u8 *bp = D_8007C4F0; temp_v0_4 = bp + arg0 * 0xC8; }
+    { u8 *bp = frameRecs; temp_v0_4 = bp + arg0 * 0xC8; }
     sp20 = temp_ft3_2;
     temp_fa1_2 = ((((Rec_func_8000DD04_arg7 *) arg7)->m8) * (((Rec_func_8000DD04_temp_v0_4 *) temp_v0_4)->m78)) - ((((Rec_func_8000DD04_arg7 *) arg7)->m10) * (((Rec_func_8000DD04_temp_v0_4 *) temp_v0_4)->m70));
     sp28[0] = temp_fa1_2;
@@ -361,7 +361,7 @@ block_13:
                 goto block_25;
             }
 block_24:
-            { u8 *bp = D_8007C4F0; temp_v0_5 = bp + arg0 * 0xC8; }
+            { u8 *bp = frameRecs; temp_v0_5 = bp + arg0 * 0xC8; }
             temp_ft2_5 = ((((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m70) * (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m28)) - ((((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m78) * (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m20));
             (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m0) = (f64) ((((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m0) - (var_fs0 * (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m50)));
             (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m10) = (f64) ((((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m10) - (var_fs0 * (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m60)));
@@ -380,7 +380,7 @@ block_24:
             (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m30) = (f64) ((((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m30) - (var_fs0 * temp_ft1_9));
             (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m38) = (f64) ((((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m38) - (var_fs0 * sp28[7]));
             (((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m40) = (f64) ((((Rec_func_8000DD04_temp_v0_5 *) temp_v0_5)->m40) - (var_fs0 * sp28[8]));
-            { u8 *bp = D_8007C4F0; temp_v0_6 = bp + arg1 * 0xC8; }
+            { u8 *bp = frameRecs; temp_v0_6 = bp + arg1 * 0xC8; }
             temp_ft2_6 = ((((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m70) * (((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m28)) - ((((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m78) * (((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m20));
             (((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m0) = (f64) ((((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m0) - (var_fs0 * (((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m50)));
             (((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m10) = (f64) ((((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m10) - (var_fs0 * (((Rec_func_8000DD04_temp_v0_6 *) temp_v0_6)->m60)));
@@ -426,36 +426,36 @@ block_25:
         if (arg0 != 0) temp_a1 = *(s32 *)arg0;
         func_8001092C(arg0, arg7, sp28);
         if (var_fs0 > 0.0) {
-            temp_ft2_9 = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m28)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m20));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m0) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m50)));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m10) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m10) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m60)));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m8) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m8) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m58)));
+            temp_ft2_9 = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m28)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m20));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m0) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m50)));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m10) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m10) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m60)));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m8) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m8) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m58)));
             sp28[6] = temp_ft2_9;
-            sp28[7] = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m18)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m28));
-            temp_ft0_6 = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m20)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m18));
+            sp28[7] = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m18)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m28));
+            temp_ft0_6 = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m20)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m18));
             sp28[8] = temp_ft0_6;
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m18) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m18) + (var_fs0 * temp_ft2_9));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m20) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m20) + (var_fs0 * sp28[7]));
-            temp_ft1_12 = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m40)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m38));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m28) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m28) + (var_fs0 * temp_ft0_6));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m18) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m18) + (var_fs0 * temp_ft2_9));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m20) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m20) + (var_fs0 * sp28[7]));
+            temp_ft1_12 = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m40)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m38));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m28) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m28) + (var_fs0 * temp_ft0_6));
             sp28[6] = temp_ft1_12;
-            sp28[7] = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m30)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m40));
-            sp28[8] = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m38)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m30));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m30) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m30) + (var_fs0 * temp_ft1_12));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m38) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m38) + (var_fs0 * sp28[7]));
-            temp_ft2_10 = (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m20);
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m80) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m0) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m18) * D_800731C0));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m88) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m8) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m20) * D_800731C0));
-            temp_fa0_3 = (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m28);
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m90) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m10) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m28) * D_800731C0));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->mB0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m0) + (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m18));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->mB8) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m8) + temp_ft2_10);
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m40) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m40) + (var_fs0 * sp28[8]));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->mC0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m10) + temp_fa0_3);
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m98) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m0) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m18) * D_800731C8));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->mA0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m8) + (temp_ft2_10 * D_800731C8));
-            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->mA8) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + D_8007C4F0))->m10) + (temp_fa0_3 * D_800731C8));
-            { u8 *bp = D_8007C4F0; temp_v0_8 = bp + arg1 * 0xC8; }
+            sp28[7] = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m30)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m40));
+            sp28[8] = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m68) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m38)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m30));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m30) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m30) + (var_fs0 * temp_ft1_12));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m38) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m38) + (var_fs0 * sp28[7]));
+            temp_ft2_10 = (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m20);
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m80) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m0) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m18) * D_800731C0));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m88) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m8) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m20) * D_800731C0));
+            temp_fa0_3 = (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m28);
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m90) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m10) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m28) * D_800731C0));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->mB0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m0) + (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m18));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->mB8) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m8) + temp_ft2_10);
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m40) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m40) + (var_fs0 * sp28[8]));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->mC0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m10) + temp_fa0_3);
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m98) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m0) + ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m18) * D_800731C8));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->mA0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m8) + (temp_ft2_10 * D_800731C8));
+            (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->mA8) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m10) + (temp_fa0_3 * D_800731C8));
+            { u8 *bp = frameRecs; temp_v0_8 = bp + arg1 * 0xC8; }
             temp_ft2_11 = ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m70) * (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m28)) - ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m78) * (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m20));
             (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m0) = (f64) ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m0) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m50)));
             (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m10) = (f64) ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m10) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m60)));
@@ -484,7 +484,7 @@ block_25:
             (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->mA0) = (f64) ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m8) + ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m20) * D_800731C8));
             (((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->mA8) = (f64) ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m10) + ((((Rec_func_8000DD04_temp_v0_8 *) temp_v0_8)->m28) * D_800731C8));
         }
-        { u8 *bp = D_8007C4F0; temp_a2_a1 = bp + arg0 * 0xC8; }
+        { u8 *bp = frameRecs; temp_a2_a1 = bp + arg0 * 0xC8; }
         temp_a1 = (((Rec_func_8000DD04_temp_a2 *) temp_a2_a1)->m48);
         if (temp_a1 == 1) {
             D_8007CCD8 |= temp_a1 << (0x1E - arg0);

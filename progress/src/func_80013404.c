@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 s32 func_80011CA4();
 s32 func_8003875C();
 s32 func_80038924();
-extern char D_8007DA48[];
+extern char playerRecs[];
 extern s32 currentPlayer;
-extern char D_8007F618[];
+extern char playerNames[];
 extern char D_8008CB50[];
 
 void func_80013404(void) {
-    func_80011CA4((currentPlayer * 0x5C) + D_8007F618, (currentPlayer * 0x1C4) + D_8007DA48, 1);
+    func_80011CA4((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
     func_8003875C(D_8008CB50, 1);
     func_80038924(D_8008CB50, 0);
 }

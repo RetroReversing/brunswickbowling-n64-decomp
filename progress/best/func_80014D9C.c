@@ -4,7 +4,7 @@ extern f64 D_80073E90, D_80073E98, D_80073EA0, D_80073EA8, D_80073EB0, D_8008269
 extern s32 D_8008268C;
 extern u8 D_800826D0[];
 s32 memsetBytes(s32, s32, u32);
-void func_80010BCC(Vec3 *);
+void normalizeVec3d(Vec3 *);
 void func_80014C08(void *, Vec3, Vec3, Vec3);
 void func_80014D9C(void) {
     Vec3 up, delta, a, b, base, p, q, p1, p2, q1, q2;
@@ -17,12 +17,12 @@ void func_80014D9C(void) {
     a.z = D_800826A0.z - D_800826B8.z;
     delta = a;
     do {
-        func_80010BCC(&delta);
+        normalizeVec3d(&delta);
     } while (0);
     a.x = delta.y * up.z - delta.z * up.y;
     a.y = delta.z * up.x - delta.x * up.z;
     a.z = delta.x  * up.x * up.y - delta.y;
-    func_80010BCC(&a);
+    normalizeVec3d(&a);
     scale = D_80082698;
     factor = D_80073E90;
     scale = factor / scale;
@@ -30,7 +30,7 @@ void func_80014D9C(void) {
     b.x = a.y * delta.z - a.z * delta.y;
     b.y = a.z * delta.x - a.x * delta.z;
     b.z = a.x * delta.y - a.y * delta.x;
-    func_80010BCC(&b);
+    normalizeVec3d(&b);
     scale = factor / D_80082698;
     b.x *= scale; b.y *= scale; b.z *= scale;
     base.x = delta.x * factor + D_800826B8.x;

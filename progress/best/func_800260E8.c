@@ -17,13 +17,13 @@ extern int D_8008B080;
 s32 func_8002EB74();
 s32 func_80039738();
 s32 func_80044FB0();
-s32 func_80045050();
+s32 drawHudRec();
 void func_8005978C(char *, const char *, ...);
 extern char D_800760B8[];
 extern char D_80076518[];
 extern char D_80076524[];
 extern char D_80077004[];
-extern char D_8007F618[];
+extern char playerNames[];
 extern char D_8008B060[];
 extern char D_8008CEB0[];
 extern char D_8008CF28[];
@@ -86,16 +86,16 @@ var_v0 = __repair_inline(6, var_s4);
         temp_s0 = (s16) *(u16 *)var_s6;
         { { var_s6 += 2; } }
         var_s0_a1 = temp_s0 + var_s5;
-        func_80045050(D_8008ED80, var_s0_a1, temp_s3, 0, 0xBE, 0xB, 0x58, 0, 0x80, 1, 0);
-        func_80045050(D_8008ED80, var_s0_a1, temp_s3 + 0xC, 0, 0xBE, 0xB, 0x68, 0, 0, 1, 0);
+        drawHudRec(D_8008ED80, var_s0_a1, temp_s3, 0, 0xBE, 0xB, 0x58, 0, 0x80, 1, 0);
+        drawHudRec(D_8008ED80, var_s0_a1, temp_s3 + 0xC, 0, 0xBE, 0xB, 0x68, 0, 0, 1, 0);
         func_8002EB74(D_8008B060, var_s4, &sp30.data.outputs[0], &sp30.data.outputs[1], &sp30.data.outputs[2], &sp30.data.outputs[3], &sp30.data.outputs[4], &sp30.data.outputs[5]);
         term = var_s5 + 4;
         temp_s1_2 = temp_s1 + term;
         { { var_s4 += 1; } }
         __index_D_8007F618 = ((s16)sp30.data.outputs[2]) * 0x5C;
-        __base_D_8007F618 = D_8007F618;
+        __base_D_8007F618 = playerNames;
         func_80039738(D_8008CF28, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 1), __base_D_8007F618 + __index_D_8007F618);
-        func_80039738(D_8008CF28, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 0xD), (((s16)sp30.data.outputs[3]) * 0x5C) + D_8007F618);
+        func_80039738(D_8008CF28, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 0xD), (((s16)sp30.data.outputs[3]) * 0x5C) + playerNames);
         continue;
     }
 break;

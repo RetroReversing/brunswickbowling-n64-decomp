@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_8004C9A8();
+s32 *heapAllocAligned();
 s32 func_8004E814();
 s32 memsetBytes();
 extern s32 D_8009C640;
@@ -32,20 +32,20 @@ void func_80048490(void) {
     s32 temp;
 
     D_8009C788 = 0;
-    temp_v0 = func_8004C9A8(D_8009C898, 0x2E68, 8);
+    temp_v0 = heapAllocAligned(D_8009C898, 0x2E68, 8);
     if (temp_v0 != NULL) {
         temp = *temp_v0;
         D_8009C778 = temp;
     }
     var_s1 = 0;
     do {
-        temp_v0_2 = func_8004C9A8(D_8009C898, 0x700, 8);
+        temp_v0_2 = heapAllocAligned(D_8009C898, 0x700, 8);
         if (temp_v0_2 != NULL) {
             D_8009C780[var_s1] = *temp_v0_2;
         }
         var_s1 += 1;
     } while (var_s1 < 2);
-    temp_v0_3 = func_8004C9A8(D_8009C898, 0xBB8, 8);
+    temp_v0_3 = heapAllocAligned(D_8009C898, 0xBB8, 8);
     if (temp_v0_3 != NULL) {
         D_8009C640 = *temp_v0_3;
     }

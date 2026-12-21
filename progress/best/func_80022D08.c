@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80013B4C(s32 *, s32, void *, s32, s32 *); /* extern */
 s32 func_800162E0(s32 *, s32 **, s32); /* extern */
-s32 func_8001C210();       /* extern */
+s32 listInsertAfter();       /* extern */
 extern s32 * data_80081CE8;
 extern s32 *D_80081CE8;
 extern s32 D_80082780;
@@ -52,7 +52,7 @@ s32 __repair_phase_D_80089D20_stage;
     sp38 = arg0;
     sp30 = arg0;
     sp40 = D_8008BA98;
-    { do { do { func_8001C210(arg0, &sp40); } while (0); } while (0); }
+    { do { do { listInsertAfter(arg0, &sp40); } while (0); } while (0); }
     sp28 = sp30;
     var_s2 = &data_80081CE8;
     { __base_D_800891B0 = &D_800891B0;
@@ -72,7 +72,7 @@ loop_1:
         sp38 = var_s2;
         sp30 = var_s2;
         sp40 = (s32 *) (__loop_base);
-        func_8001C210(var_s2, &sp40);
+        listInsertAfter(var_s2, &sp40);
         D_80089D20_stage = var_s3 + (*(s16 *)((s8 *)__p_tail + 0x16)) + 0x18;
         (*(s16 *)((s8 *)var_s2 + 0x1A)) = D_80089D20_stage;
         sp28 = sp30;

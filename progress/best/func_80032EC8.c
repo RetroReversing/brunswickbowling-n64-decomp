@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8000EC00();
 s32 func_8000FB40();
 s32 func_8000FCD0();
-s32 func_8001C210();
+s32 listInsertAfter();
 s32 func_8002AAC0();
 s32 func_8002E428();
 s32 func_800322E0();
@@ -49,7 +49,7 @@ void func_80032EC8(void *arg0, void *arg1) {
     sp38 = arg0;
     sp30 = arg0;
     sp40 = D_8008BA90 + 8;
-    func_8001C210(arg0, &sp40);
+    listInsertAfter(arg0, &sp40);
     sp28 = sp30;
     temp_copy = (s32) (*(s32 *)((s8 *)D_80092484 + 0xA0));
     (*(void **)((s8 *)arg0 + 0x14)) = arg1;
