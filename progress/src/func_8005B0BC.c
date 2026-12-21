@@ -38,11 +38,11 @@ extern s32 D_800A5A40;
 extern s32 *D_800A5A44;
 extern M2C_UNK *D_800A5A48;
 extern s32 D_800A5A54;
-extern s32 D_800A5A58;
+extern s32 voiceArray;
 extern s32 D_800A5A5C;
 extern s32 D_800A5A60;
 extern s32 D_800A5A64;
-extern s32 D_800A5A68;
+extern s32 voiceVolTime;
 extern s32 D_800A5A70;
 extern s32 D_800A5A74;
 extern s32 D_800A5A78;
@@ -53,8 +53,8 @@ extern s32 D_800A5A8C;
 extern s32 D_800A5A90;
 extern s32 D_800A5AB0;
 extern s32 D_800A5B30;
-extern M2C_UNK D_800A5D10;
-extern M2C_UNK func_8005C13C;
+extern M2C_UNK alSynth;
+extern M2C_UNK updateAudioVoices;
 
 /* Sets up the audio driver from a config block: voice pools, master volume, and the synth player. */
 void func_8005B0BC(void *config) {
@@ -80,10 +80,10 @@ void func_8005B0BC(void *config) {
     } else {
         D_800A5A64 = 0x3C;
     }
-    D_800A5A68 = 0xF4240 / (s32) D_800A5A64;
+    voiceVolTime = 0xF4240 / (s32) D_800A5A64;
     func_8005FAC0(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
     func_8005F590(M2C_FIELD(config, const s32 *, 8));
-    D_800A5A58 = func_8005FB0C((D_800A5A54 - 4) * 0x1C);
+    voiceArray = func_8005FB0C((D_800A5A54 - 4) * 0x1C);
     voiceBlock = func_8005FB0C(D_800A5A54 * 0x13C);
     D_800A5A5C = voiceBlock;
     D_800A5A60 = voiceBlock + 0x4F0;
@@ -111,10 +111,10 @@ void func_8005B0BC(void *config) {
     D_800A5A74 = 0x12345678;
     playerHandle = &D_800A5A40;
     (*playerHandle) = 0;
-    D_800A5A48 = &func_8005C13C;
+    D_800A5A48 = &updateAudioVoices;
     D_800A5A44 = playerHandle;
     voiceIndex = 0;
-    alSynAddPlayer(&D_800A5D10, playerHandle);
+    alSynAddPlayer(&alSynth, playerHandle);
     if (voiceIndex < D_800A5A54) {
         synVoiceOffset = -0x70;
         voiceOffset = 0;
@@ -125,7 +125,7 @@ void func_8005B0BC(void *config) {
             __repair_frame.f10 = (s16) M2C_FIELD(config, const s32 *, 0xC);
             __repair_frame.f12 = 0;
             if (voiceIndex >= 4) {
-                alSynAllocVoice(&D_800A5D10, D_800A5A58 + synVoiceOffset, &__repair_frame);
+                alSynAllocVoice(&alSynth, voiceArray + synVoiceOffset, &__repair_frame);
             }
             synVoiceOffset += 0x1C;
             voiceIndex += 1;

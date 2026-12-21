@@ -1,4 +1,4 @@
-s32 func_800475E8();
+s32 objBuildPoseMatrix();
 extern f64 D_80077870;
 extern u16 D_8007B214;
 extern u16 D_8007BB04;
@@ -54,13 +54,13 @@ void func_80032870(void *arg0)
     {
       do
       {
-        do { do { func_800475E8(var_s1, D_8007C3F4 + var_s0, 0, temp_a3); } while (0); } while (0); ((__repair_field_A0 *)var_s1)->value = 0; }
+        do { do { objBuildPoseMatrix(var_s1, D_8007C3F4 + var_s0, 0, temp_a3); } while (0); } while (0); ((__repair_field_A0 *)var_s1)->value = 0; }
       while (0);
       do
       {
         do
         {
-          func_800475E8(var_s2, D_8007C3F4 + var_s0, 1);
+          objBuildPoseMatrix(var_s2, D_8007C3F4 + var_s0, 1);
         }
         while (0);
       }
@@ -97,10 +97,10 @@ void func_80032870(void *arg0)
       sp50[0] = 0;
       sp50[1] = 0;
       sp40 = D_80077870;
-      func_800475E8(var_s4, sp10, 0, (u16) temp_a3_2);
+      objBuildPoseMatrix(var_s4, sp10, 0, (u16) temp_a3_2);
       var_s0 += 0x48;
       ((__repair_field_A0 *)var_s4)->value = 0;
-      func_800475E8(var_s5, sp10, 1);
+      objBuildPoseMatrix(var_s5, sp10, 1);
       ((__repair_field_A0 *)var_s5)->value = 0;
       *((s8 *) (((s8 *) var_s3) + 0x310)) = (s8) var_s6;
       var_s6 += 1;
@@ -122,6 +122,6 @@ void func_80032870(void *arg0)
     goto loop_1;
   }
 
-  func_800475E8(&D_80092484, D_8007C3F4 + (D_8007BB06 * 0x48), 1);
+  objBuildPoseMatrix(&D_80092484, D_8007C3F4 + (D_8007BB06 * 0x48), 1);
 }
 

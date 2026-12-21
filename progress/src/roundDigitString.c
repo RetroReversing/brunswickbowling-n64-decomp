@@ -1,9 +1,9 @@
-/* adapted from similar verified C in func_80058348 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in roundDigitString in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Rounds the decimal digit string buf to len digits. The digit at buf[len] decides it: below
    '5' the string is cut there and value is returned. Otherwise the last kept digit is
    incremented, carrying leftwards through any '9's. If every digit carries, the string
    becomes "10" and value + 1 is returned. */
-/* Rounds the decimal digit string digits to keepDigits digits. The digit at digits[keepDigits] decides it: below '5' the string is cut there and intPart is returned. Otherwise the last kept digit is incremented, carrying leftwards through any '9's. If every digit carries, the string becomes "10" and intPart + 1 is returned. */ s32 func_80058348(s8 *digits, s32 intPart, s32 keepDigits)
+/* Rounds the decimal digit string digits to keepDigits digits. The digit at digits[keepDigits] decides it: below '5' the string is cut there and intPart is returned. Otherwise the last kept digit is incremented, carrying leftwards through any '9's. If every digit carries, the string becomes "10" and intPart + 1 is returned. */ s32 roundDigitString(s8 *digits, s32 intPart, s32 keepDigits)
 {
   s8 *cut;
   s8 *cutTail;

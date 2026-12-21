@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8002529C(M2C_UNK, s32, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_80030C18(M2C_UNK *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK buildRoundTitle(M2C_UNK *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
 extern M2C_UNK matchModeState;
 
 void func_80025438(void) {
@@ -21,6 +21,6 @@ void func_80025438(void) {
     char sp60[0x50];
     s32 spB0;
 
-    func_80030C18(&matchModeState, &spB0, sp10, sp60);
+    buildRoundTitle(&matchModeState, &spB0, sp10, sp60);
     func_8002529C(1, spB0, sp10, sp60);
 }

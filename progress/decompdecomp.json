@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797812175.362348,
- "revision": 5042,
+ "saved_at": 1797814872.114932,
+ "revision": 5050,
  "title": "BRUNSWICKBOWLING",
  "platform": "n64",
  "game": {
@@ -8142,7 +8142,7 @@
   },
   "388436:2147872084": {
    "vram": 2147872084,
-   "function": "func_8005ED54",
+   "function": "loadSynFxParams",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -8472,7 +8472,7 @@
   },
   "308072:2147791720": {
    "vram": 2147791720,
-   "function": "func_8004B368",
+   "function": "mtxMultiply",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -10381,7 +10381,7 @@
   },
   "292328:2147775976": {
    "vram": 2147775976,
-   "function": "func_800475E8",
+   "function": "objBuildPoseMatrix",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -12524,7 +12524,7 @@
   },
   "377148:2147860796": {
    "vram": 2147860796,
-   "function": "func_8005C13C",
+   "function": "updateAudioVoices",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -17028,16 +17028,10 @@
    "readable": false,
    "build": "src/code_8000EBB0_030B14/func_80030B14.c"
   },
-  "func_80030C18": {
-   "vram": 2147683352,
-   "matched_by": "manual-8a3ae7d2fedf494c",
-   "readable": false
-  },
   "func_80030EBC": {
    "vram": 2147684028,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_8000EBB0_030EBC/func_80030EBC.c"
+   "readable": false
   },
   "func_80030EF8": {
    "vram": 2147684088,
@@ -18752,11 +18746,10 @@
    "readable": false,
    "build": "src/code_80044808_047588/func_800475B8.c"
   },
-  "func_800475E8": {
+  "objBuildPoseMatrix": {
    "vram": 2147775976,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_0475E8/func_800475E8.c"
+   "readable": true
   },
   "func_80047898": {
    "vram": 2147776664,
@@ -18926,11 +18919,10 @@
    "best_score": 87352,
    "best_by": ""
   },
-  "func_8004B368": {
+  "mtxMultiply": {
    "vram": 2147791720,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_80044808_04B368/func_8004B368.c"
+   "readable": false
   },
   "func_8004B5DC": {
    "vram": 2147792348,
@@ -20086,7 +20078,7 @@
    "readable": false,
    "build": "src/code_80044808_058278/unsignedToDigitString.c"
   },
-  "func_80058348": {
+  "roundDigitString": {
    "vram": 2147844936,
    "matched_by": "autopilot",
    "readable": false
@@ -20100,13 +20092,12 @@
   "convertNumberToDigits": {
    "vram": 2147845420,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "formatNumberToBuffer": {
    "vram": 2147846212,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_058844/formatNumberToBuffer.c"
+   "readable": false
   },
   "formatFloatGeneral": {
    "vram": 2147846384,
@@ -20524,11 +20515,10 @@
    "readable": false,
    "build": "src/code_80044808_05BFC0/func_8005BFC0.c"
   },
-  "func_8005C024": {
+  "processAudioEvent": {
    "vram": 2147860516,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05C024/func_8005C024.c"
+   "readable": false
   },
   "func_8005C0A4": {
    "vram": 2147860644,
@@ -20536,10 +20526,10 @@
    "readable": false,
    "build": "src/code_80044808_05C0A4/func_8005C0A4.c"
   },
-  "func_8005C13C": {
+  "updateAudioVoices": {
    "vram": 2147860796,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "stepChannelSequence": {
    "vram": 2147861556,
@@ -20951,14 +20941,12 @@
   "func_8005EC08": {
    "vram": 2147871752,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05EC08/func_8005EC08.c"
+   "readable": false
   },
-  "func_8005ED54": {
+  "loadSynFxParams": {
    "vram": 2147872084,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_05ED54/func_8005ED54.c"
+   "readable": true
   },
   "func_8005F034": {
    "vram": 2147872820,
@@ -20981,8 +20969,7 @@
   "func_8005F0D4": {
    "vram": 2147872980,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_80044808_05F0D4/func_8005F0D4.c"
+   "readable": false
   },
   "func_8005F130": {
    "vram": 2147873072,
@@ -21302,8 +21289,7 @@
   "_pullSubFrame": {
    "vram": 2147887476,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_062974/_pullSubFrame.c"
+   "readable": true
   },
   "_frexpf": {
    "vram": 2147888200,
@@ -21418,8 +21404,7 @@
   "alInit": {
    "vram": 2147893504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_0640D8/alInit.c"
+   "readable": false
   },
   "alClose": {
    "vram": 2147893548,
@@ -21456,11 +21441,10 @@
    "best_score": 220,
    "best_by": "autopilot"
   },
-  "func_80064280": {
+  "alSynNew": {
    "vram": 2147893888,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_064280/func_80064280.c"
+   "readable": true
   },
   "alAudioFrame": {
    "vram": 2147894604,
@@ -22523,8 +22507,7 @@
   "__osRepairPackId": {
    "vram": 2147942280,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80044808_06FF88/__osRepairPackId.c"
+   "readable": true
   },
   "__osCheckPackId": {
    "vram": 2147943028,
@@ -22609,6 +22592,11 @@
    "matched_by": "autopilot",
    "readable": false,
    "build": "src/code_80044808_0719DC/func_80071AA4.c"
+  },
+  "buildRoundTitle": {
+   "vram": 2147683352,
+   "matched_by": "manual-8a3ae7d2fedf494c",
+   "readable": false
   }
  },
  "function_headers": {
@@ -22877,7 +22865,7 @@
   "func_8004740C": "local_source_184683594700",
   "func_80047458": "local_source_184683594701",
   "func_800474A4": "local_source_184683594702",
-  "func_800475E8": "local_source_184683594706",
+  "objBuildPoseMatrix": "local_source_184683594706",
   "func_80047898": "local_source_184683594707",
   "func_800478C0": "local_source_184683594708",
   "func_80047948": "local_source_184683594709",
@@ -22976,7 +22964,7 @@
   "func_8005B3B0": "local_source_184683595002",
   "func_8005B8E4": "local_source_184683595007",
   "func_8005BF3C": "local_source_184683595032",
-  "func_8005C13C": "local_source_184683595037",
+  "updateAudioVoices": "local_source_184683595037",
   "func_80060C04": "local_source_184683595148",
   "func_80065690": "local_source_184683595230",
   "__rmonClearBreak": "local_source_184683595272",
@@ -27024,12 +27012,6 @@
    "status": "open"
   },
   {
-   "name": "func_80030C18",
-   "vram": 2147683352,
-   "size": 676,
-   "status": "open"
-  },
-  {
    "name": "func_80030EBC",
    "vram": 2147684028,
    "size": 60,
@@ -28872,7 +28854,7 @@
    "status": "open"
   },
   {
-   "name": "func_800475E8",
+   "name": "objBuildPoseMatrix",
    "vram": 2147775976,
    "size": 688,
    "status": "open"
@@ -29065,7 +29047,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004B368",
+   "name": "mtxMultiply",
    "vram": 2147791720,
    "size": 628,
    "status": "open"
@@ -30403,7 +30385,7 @@
    "status": "open"
   },
   {
-   "name": "func_80058348",
+   "name": "roundDigitString",
    "vram": 2147844936,
    "size": 132,
    "status": "open"
@@ -30853,7 +30835,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005C024",
+   "name": "processAudioEvent",
    "vram": 2147860516,
    "size": 128,
    "status": "open"
@@ -30865,7 +30847,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005C13C",
+   "name": "updateAudioVoices",
    "vram": 2147860796,
    "size": 760,
    "status": "open"
@@ -31291,7 +31273,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005ED54",
+   "name": "loadSynFxParams",
    "vram": 2147872084,
    "size": 736,
    "status": "open"
@@ -31837,7 +31819,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80064280",
+   "name": "alSynNew",
    "vram": 2147893888,
    "size": 716,
    "status": "open"
@@ -33342,6 +33324,12 @@
    "vram": 2147949220,
    "size": 8,
    "status": "open"
+  },
+  {
+   "name": "buildRoundTitle",
+   "vram": 2147683352,
+   "size": 676,
+   "status": "open"
   }
  ],
  "symbols": [
@@ -33448,9 +33436,21 @@
    "kind": "func"
   },
   {
+   "name": "objBuildPoseMatrix",
+   "address": 2147775976,
+   "size": 688,
+   "kind": "func"
+  },
+  {
    "name": "initSoundSlots",
    "address": 2147777956,
    "size": 1056,
+   "kind": "func"
+  },
+  {
+   "name": "mtxMultiply",
+   "address": 2147791720,
+   "size": 628,
    "kind": "func"
   },
   {
@@ -33652,6 +33652,12 @@
    "kind": "func"
   },
   {
+   "name": "roundDigitString",
+   "address": 2147844936,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "convertNumberToDigits",
    "address": 2147845420,
    "size": 792,
@@ -33766,6 +33772,18 @@
    "kind": "func"
   },
   {
+   "name": "processAudioEvent",
+   "address": 2147860516,
+   "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "updateAudioVoices",
+   "address": 2147860796,
+   "size": 760,
+   "kind": "func"
+  },
+  {
    "name": "stepChannelSequence",
    "address": 2147861556,
    "size": 1388,
@@ -33787,6 +33805,12 @@
    "name": "startChannelSweep",
    "address": 2147864304,
    "size": 28,
+   "kind": "func"
+  },
+  {
+   "name": "loadSynFxParams",
+   "address": 2147872084,
+   "size": 736,
    "kind": "func"
   },
   {
@@ -34069,6 +34093,12 @@
    "name": "alHeapDBAlloc",
    "address": 2147893744,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "alSynNew",
+   "address": 2147893888,
+   "size": 716,
    "kind": "func"
   },
   {
@@ -35128,6 +35158,12 @@
    "kind": "data"
   },
   {
+   "name": "identityMtx",
+   "address": 2147982096,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "playerCount",
    "address": 2147998276,
    "size": 4,
@@ -35194,6 +35230,12 @@
    "kind": "data"
   },
   {
+   "name": "panGainTable",
+   "address": 2148104960,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "viPendingContext",
    "address": 2148105808,
    "size": 0,
@@ -35226,11 +35268,76 @@
   {
    "name": "alSynth",
    "address": 2148162832,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "buildRoundTitle",
+   "address": 2147683352,
+   "size": 676,
+   "kind": "func"
+  },
+  {
+   "name": "strQualifyingRound",
+   "address": 2147972816,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strMatchPlay",
+   "address": 2147972836,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strPositioningRound",
+   "address": 2147972848,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strTvFinals",
+   "address": 2147972868,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strChampionshipRound",
+   "address": 2147972880,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strRoundNumber",
+   "address": 2147972900,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strGameOfTotal",
+   "address": 2147972912,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strPractice",
+   "address": 2148054088,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "strExhibitionGame",
+   "address": 2148054100,
    "size": 0,
    "kind": "data"
   }
  ],
  "global_types": [
+  {
+   "address": 2147982096,
+   "type": "char[]",
+   "source": "match"
+  },
   {
    "address": 2147998276,
    "type": "s32",
@@ -35267,8 +35374,28 @@
    "source": "match"
   },
   {
+   "address": 2148103288,
+   "type": "f64[]",
+   "source": "match"
+  },
+  {
+   "address": 2148103360,
+   "type": "f64[]",
+   "source": "match"
+  },
+  {
    "address": 2148103696,
    "type": "SeqCommand[]",
+   "source": "match"
+  },
+  {
+   "address": 2148104960,
+   "type": "s16[]",
+   "source": "match"
+  },
+  {
+   "address": 2148161784,
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -35283,7 +35410,7 @@
   },
   {
    "address": 2148162832,
-   "type": "char[]",
+   "type": "s32",
    "source": "match"
   }
  ],

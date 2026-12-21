@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 f64 func_8005A340(f64);                             /* extern */
 f64 func_8005A420(f64);                             /* extern */
-extern u8 D_80079B10[];
+extern u8 identityMtx[];
 extern f32 D_80079B7C[7];
 
 typedef struct { s32 w[3]; } __repair_words3;
@@ -301,13 +301,13 @@ f32 __repair_var_fs4_1;
     if (arg1 != 0) {
       f32 sp370[2];
         var_v1 = &sp10;
-        var_v0 = D_80079B10;
+        var_v0 = identityMtx;
         do {
             M2C_FIELD(var_v1, s32 *, 0) = M2C_FIELD(var_v0, s32 *, 0);
             M2C_FIELD(var_v1, __repair_words3 *, 0x4) = *(__repair_words3 *) ((s8 *) var_v0 + 0x4);
             var_v0 += 4;
             var_v1 += 4;
-        } while (var_v0 != (D_80079B10 + 0x40));
+        } while (var_v0 != (identityMtx + 0x40));
         if (arg2 != 0) {
             sp24 = D_80079B7C[2];
             sp38 = D_80079B7C[2];

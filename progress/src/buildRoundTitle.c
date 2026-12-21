@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 
 void func_8005978C(char *dst, const char *fmt, ...);  /* extern */
 char *func_8005A970(char *, const char *);  /* extern */
-extern char D_800776D0[];
-extern s8 D_800776E4[];
-extern s8 D_800776F0[];
-extern s8 D_80077704[];
-extern s8 D_80077710[];
-extern char D_80077724[];
-extern char D_80077730[];
+extern char strQualifyingRound[];
+extern s8 strMatchPlay[];
+extern s8 strPositioningRound[];
+extern s8 strTvFinals[];
+extern s8 strChampionshipRound[];
+extern char strRoundNumber[];
+extern char strGameOfTotal[];
 extern s32 tallyDisabled;
 extern M2C_UNK pinScoringDisabled;
-extern M2C_UNK D_8008B448;
-extern M2C_UNK D_8008B454;
+extern M2C_UNK strPractice;
+extern M2C_UNK strExhibitionGame;
 
 typedef struct { unsigned char pad_0[24]; int field_18; unsigned char pad_1C[40]; int field_44; unsigned char pad_48[1]; unsigned char field_49; unsigned char field_4A; } __repair_record_arg0;
-void func_80030C18(void *arg0, M2C_UNK **arg1, void *arg2, void *arg3) {
+void buildRoundTitle(void *arg0, M2C_UNK **arg1, void *arg2, void *arg3) {
     const char *temp_a1;
     s32 temp_v0;
 s32 __repair_phase_temp_v0;
@@ -53,39 +53,39 @@ void *__repair_phase_temp_v1;
         case 1:
         case 2:
         case 3:
-            func_8005978C(arg2, D_800776D0, ((__repair_record_arg0*)arg0)->field_44);
+            func_8005978C(arg2, strQualifyingRound, ((__repair_record_arg0*)arg0)->field_44);
 block_10:
             temp_a3 = ((__repair_record_arg0*)arg0)->field_4A;
-            func_8005978C(arg3, D_80077730, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3);
+            func_8005978C(arg3, strGameOfTotal, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3);
             return;
         case 4:
-            __builtin_memcpy((char *)arg2, (char *)D_800776E4, 11);
+            __builtin_memcpy((char *)arg2, (char *)strMatchPlay, 11);
             goto block_10;
         case 5:
-            __builtin_memcpy((char *)arg2, (char *)D_800776F0, 18);
+            __builtin_memcpy((char *)arg2, (char *)strPositioningRound, 18);
             goto block_10;
         case 6:
         case 7:
         case 8:
         case 9:
-            __builtin_memcpy((char *)arg2, (char *)D_80077704, 10);
+            __builtin_memcpy((char *)arg2, (char *)strTvFinals, 10);
             __repair_phase_temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
             if (__repair_phase_temp_v0 == 9) {
-                __builtin_memcpy((char *)arg3, (char *)D_80077710, 19);
+                __builtin_memcpy((char *)arg3, (char *)strChampionshipRound, 19);
                 return;
             }
-            func_8005978C(arg3, D_80077724, __repair_phase_temp_v0 - 5);
+            func_8005978C(arg3, strRoundNumber, __repair_phase_temp_v0 - 5);
             return;
         default:
-            { temp_a3 = ((__repair_record_arg0*)arg0)->field_4A; func_8005978C(arg3, D_80077730, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3); return; }
+            { temp_a3 = ((__repair_record_arg0*)arg0)->field_4A; func_8005978C(arg3, strGameOfTotal, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3); return; }
         }
     } else {
         if (tallyDisabled != 0) {
-            *arg1 = &D_8008B448;
+            *arg1 = &strPractice;
         } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
             *arg1 = *M2C_FIELD(&pinScoringDisabled, M2C_UNK ***, 0xC4);
         } else {
-            *arg1 = &D_8008B454;
+            *arg1 = &strExhibitionGame;
         }
         __repair_phase_temp_v1 = arg0 + 0x34;
         loc.name = *(const char **)((M2C_FIELD(__repair_phase_temp_v1, s32 *, 4) * 4) + M2C_FIELD(__repair_phase_temp_v1, s32 *, 0xC));
