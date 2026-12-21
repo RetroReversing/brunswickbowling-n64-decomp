@@ -13285,6 +13285,22 @@
    "timeout": 20,
    "function": "isBlinkObjectWaiting",
    "vram": 2147632176
+  },
+  "149528:2147633176": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "unlinkMatchListNode",
+   "vram": 2147633176
   }
  },
  "instructions": "",
@@ -13700,7 +13716,8 @@
   "code_8000EBB0_022250": "common_code_8000EBB0_022250.h",
   "code_8000EBB0_023254": "common_code_8000EBB0_023254.h",
   "code_8000EBB0_023FBC": "common_code_8000EBB0_023FBC.h",
-  "code_8000EBB0_0239EC": "common_code_8000EBB0_0239EC.h"
+  "code_8000EBB0_0239EC": "common_code_8000EBB0_0239EC.h",
+  "code_8000EBB0_024818": "common_code_8000EBB0_024818.h"
  },
  "functions": {
   "func_80003390": {
@@ -22335,6 +22352,11 @@
   "isBlinkObjectRunning": {
    "vram": 2147632204,
    "matched_by": "",
+   "readable": true
+  },
+  "unlinkMatchListNode": {
+   "vram": 2147633176,
+   "matched_by": "autopilot",
    "readable": true
   }
  },
