@@ -12,7 +12,7 @@ s32 stepChannelSequence(s32 *, s32);
 s32 restartChannelVoice(s32 *, s32);
 s32 func_8005CA2C(s32 *, s32);
 s32 func_8005CB90(s32 *, s32, f32);
-s32 func_8005CD14(s32 *);
+s32 stepVoiceEnvelope(s32 *);
 s32 func_8005CF0C(s32 *);
 f32 func_8005CFC4(s32 *);
 f32 func_8005D01C(s32 *);
@@ -135,7 +135,7 @@ inline static int inline_fn(int arg0)
             {
               if ((*((u8 *) (((s8 *) voiceState) + 0x19))) != 0)
               {
-                func_8005CD14(voice);
+                stepVoiceEnvelope(voice);
               }
               if (((*((u8 *) (((s8 *) voiceState) + 0x2A))) != 0) && (((*((s32 *) (((s8 *) voiceState) + inline_fn(0x16)))) - (*((s32 *) (((s8 *) voiceState) + (-0x9E))))) < 0))
               {

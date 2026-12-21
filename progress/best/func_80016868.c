@@ -47,7 +47,7 @@ extern s32 tallyDisabled;
 extern char D_8008A328[];
 extern char D_8008B0D0[];
 extern char matchModeState[];
-extern s32 D_8008B3BC;
+extern s32 statsEnabled;
 extern char D_8008B470[];
 extern char D_8008BA90[];
 extern s32 D_8008E9CC;
@@ -124,12 +124,12 @@ s32 __repair_phase_temp_s3;
                 var_v1 = 0;
                 D_8007E4E0 = 0;
                 if (tallyDisabled == 0) {
-                    var_v1 = D_8008B3BC == 0;
+                    var_v1 = statsEnabled == 0;
                 }
                 if (var_v1 != 0) {
                     temp_s3 = 1;
                 }
-            } else if (D_8008B3BC != 0) {
+            } else if (statsEnabled != 0) {
                 temp_s3 = 1;
             }
             if (tallyDisabled == 0) {

@@ -55,11 +55,11 @@ typedef struct { unsigned char head[0x9C]; int field; } __repair_view9C_s32;
 typedef struct { unsigned char head[0xA0]; int field; } __repair_viewA0_s32;
 typedef struct { unsigned char head[0x34]; int field; } __repair_view34_s32;
 typedef struct { unsigned char head[0x8]; int field; } __repair_view8_s32;
-void func_800346A0(void *arg0) {
+/* Runs the title/logo setup, then loops forever: polls input, updates the scene and sprites, and draws each frame. */ void runMainLoop(void *task) {
     char *__base_D_8008CC80;
-    s32 temp_a1;
-    void *temp_v0;
-    void *temp_v0_2;
+    s32 buttons;
+    void *taskFuncs;
+    void *taskFuncsLate;
     s32 pad[16];
 
     func_800431F4(D_8008ED80);
@@ -83,11 +83,11 @@ void func_800346A0(void *arg0) {
     (((__repair_viewA0_s32 *)&D_80083AF0)->field) = 0;
 for (;;)
 {
-    temp_a1 = func_8003FF0C(D_8008E9B0) & 0xFF;
+    buttons = func_8003FF0C(D_8008E9B0) & 0xFF;
     loop_goto_1:
     {
- do { if ((temp_a1 != 0) && ((*(int *)((char *)(__base_D_8008CC80 = D_8008CC80) + 0x1c)) == 0)) {
-        func_80038EF0(__base_D_8008CC80, temp_a1, (((__repair_view34_s32 *)&D_80089830)->field) == 0);
+ do { if ((buttons != 0) && ((*(int *)((char *)(__base_D_8008CC80 = D_8008CC80) + 0x1c)) == 0)) {
+        func_80038EF0(__base_D_8008CC80, buttons, (((__repair_view34_s32 *)&D_80089830)->field) == 0);
     } } while (0);
     }
     if (0)
@@ -96,13 +96,13 @@ for (;;)
     }
     func_8003F8BC(D_8008E9B0, 1);
     func_800379D0(D_8008C9CC);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x10);
-    M2C_FIELD(temp_v0, s32 (**)(void *), 0x14)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x10));
+    taskFuncs = M2C_FIELD(task, void **, 0x10);
+    M2C_FIELD(taskFuncs, s32 (**)(void *), 0x14)(task + M2C_FIELD(taskFuncs, s16 *, 0x10));
     if (D_80082040 != 0) {
         func_80014530(D_80082040);
     }
-    temp_v0_2 = M2C_FIELD(arg0, void **, 0x10);
-    M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x3C)(arg0 + M2C_FIELD(temp_v0_2, s16 *, 0x38));
+    taskFuncsLate = M2C_FIELD(task, void **, 0x10);
+    M2C_FIELD(taskFuncsLate, s32 (**)(void *), 0x3C)(task + M2C_FIELD(taskFuncsLate, s16 *, 0x38));
     updateSpriteSlots(D_80083AF0);
     if ((((__repair_view8_s32 *)&D_8008EB34)->field) != 0) {
         func_8003F358(D_80083AF0, 0);

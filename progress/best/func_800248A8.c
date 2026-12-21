@@ -25,11 +25,11 @@ extern s32 D_800898B0;
 extern s32 D_800898BC;
 extern s32 D_800898C8;
 extern s32 D_80089930;
-extern s32 D_80089944;
+extern s32 tallyDisabled;
 extern s32 D_8008AA80;
-extern s32 D_8008AB10;
+extern s32 pinScoringDisabled;
 extern s32 D_8008AD08;
-extern s32 D_8008B3BC;
+extern s32 statsEnabled;
 extern s32 D_8008C864;
 extern s32 D_8008C87C;
 extern s32 D_8008E560;
@@ -151,11 +151,11 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
             case 9:
                 if (D_80082760 != 0) {
                     func_80021DD0(&D_80089080, &D_80089890);
-                } else if (D_8008B3BC != 0) {
+                } else if (statsEnabled != 0) {
                     func_80021DD0(&D_80089080, &D_8008989C);
-                } else if (D_8008AB10 != 0) {
+                } else if (pinScoringDisabled != 0) {
                     func_80021DD0(&D_80089080, &D_800898B0);
-                } else if (D_80089944 != 0) {
+                } else if (tallyDisabled != 0) {
                     func_80021DD0(&D_80089080, &D_800898A8);
                 } else {
                     func_80021DD0(&D_80089080, &D_800898BC);

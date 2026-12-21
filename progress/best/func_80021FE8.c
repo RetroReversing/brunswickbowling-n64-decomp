@@ -1,4 +1,4 @@
-void func_80029704(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void drawCenteredBox(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_80039738(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_80051120(void);
 extern char D_8008CEB0[];
@@ -26,7 +26,7 @@ void func_80021FE8(void *arg0, void *arg1, void **arg2)
     if (o[5] != 0) {
         func_80051120();
         t = o[18];
-        func_80029704(o[17], t, 0, 0);
+        drawCenteredBox(o[17], t, 0, 0);
         y = ((0xF0 - t) >> 1) + 0xA;
         i = 0;
         if (o[16] > 0) {

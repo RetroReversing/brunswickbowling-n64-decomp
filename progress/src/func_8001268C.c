@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_8008B3BC;
+extern int statsEnabled;
 extern int D_8008B3CC;
 extern char D_8008B130[];
 extern char matchModeState[];

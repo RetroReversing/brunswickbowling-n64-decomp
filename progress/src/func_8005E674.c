@@ -45,7 +45,7 @@ typedef struct {
     s16 hB0;
 } Obj;
 
-s32 func_8005DA04(s32, s32, s32, s32, s32);
+s32 allocSeqSlotVoice(s32, s32, s32, s32, s32);
 extern s32 voiceCount;
 extern Rec *voicePool;
 
@@ -61,7 +61,7 @@ extern Rec *voicePool;
         value = ((value & 0x7F) << 8) + *script++;
     }
     seq->depth48++;
-    channelId = func_8005DA04(seq->i78, value, seq->h9E, seq->hB0, seq->depth48);
+    channelId = allocSeqSlotVoice(seq->i78, value, seq->h9E, seq->hB0, seq->depth48);
     seq->depth48--;
     if (channelId != 0) {
         channel = voicePool;

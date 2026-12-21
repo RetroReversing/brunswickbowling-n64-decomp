@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011700();
+s32 initBowler();
 s32 func_80011CA4();
 s32 func_80020A4C();
 s32 func_80024EE0();
@@ -53,7 +53,7 @@ extern char D_8008DAAC[];
     u16 temp_a2;
     u16 temp_a2_2;
 
-    func_80011700(&sp10);
+    initBowler(&sp10);
     sp228 = &sp238;
     func_80020A4C(D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), &sp10, &sp1D8);
     func_80011CA4(&sp1D8, &sp10, 0);

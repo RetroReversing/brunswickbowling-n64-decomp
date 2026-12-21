@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern int D_8008B3BC;
+extern int statsEnabled;
 s32 func_80032214();
 extern s32 D_8007E4E0;
 extern s32 D_80082760;

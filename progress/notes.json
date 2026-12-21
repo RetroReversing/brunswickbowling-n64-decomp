@@ -2222,7 +2222,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8002E798",
+  "function": "recordStatSample",
   "text": "Profile probe: this saved C scores 15 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345505.800731,
@@ -3454,7 +3454,7 @@
   "score_after": 5660
  },
  {
-  "function": "func_800346A0",
+  "function": "runMainLoop",
   "text": "Profile probe: this saved C scores 2146 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3996 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345772.8484569,
@@ -3510,7 +3510,7 @@
   "score_after": 6585
  },
  {
-  "function": "func_80029D3C",
+  "function": "toggleSlotBit",
   "text": "Profile probe: this saved C scores 3675 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345781.042445,
@@ -5915,7 +5915,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
  },
  {
-  "function": "func_80029D3C",
+  "function": "toggleSlotBit",
   "text": "br-dec11-5e: preserve this semantic warning. Saved best 4825 (KMC). SN64 2.8.1 trial under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scored 3675, but no exact profile change applied. Bounded prove_chain under KMC and under SN reached score 4650 and 1620 respectively via same_line_store_reverse / symbol_address_local, but both children are unfaithful UB and were not submitted. The baseline already declares __base_D_800904A4 and __base_D_80092880 without initialization on the else path; both are dereferenced there. symbol_address_local further creates __base_D_80091494, __base_D_80090C9C, __base_D_80091C8C assigned only in the true arm and dereferenced in else. same_line_store_reverse moves __base_D_800904A4 assignment after its first dereference in the true arm. Keep these outputs only as evidence, not candidates. Private sources for Rust research were saved under /tmp/dd-br-dec11-5e: prove_all_best.c and prove_sn_best.c; exact diff/defect of same_line_store_reverse in same_line_store_reverse-evidence.txt.",
   "by": "manual-9745a16c6eec4ba5",
   "created_at": 1796963811.01318,
@@ -7840,7 +7840,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49cdfbfc26735134cdaa5f898decc32ef21fbaf61aea298ec5768d121013fdf9"
  },
  {
-  "function": "func_800346A0",
+  "function": "runMainLoop",
   "text": "Profile probe: this saved C scores 115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3996 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797002560.642582,
@@ -14941,7 +14941,7 @@
   "score_after": 3517
  },
  {
-  "function": "func_80012BD4",
+  "function": "recordScoreEvent",
   "text": "My rewrite with byte/halfword pointer arithmetic scores 2170 under the function's own profile, worse than saved best 820. Linker diagnostic: the switch jump table at D_80073CC8 differs from ROM (ours 80 01 2c 90..., ROM 80 01 2c 8c...), so the case-to-label mapping of the 1..9 switch is wrong, which shifts the table entries. Target keeps arg0 in $s0 and copies args into $s5/$s3/$s4 before the call loop, and loads D_8008B3BC after the loop. Next step: restore saved best 820 and fix the switch case grouping so the jump table matches ROM before tuning registers.\nrewrite using char-pointer arithmetic for fields with a for-loop over the three callee slots\nscore 2170 (81.4%), worse than saved 820; jump table at D_80073CC8 differs from ROM",
   "by": "claude-haiku-68",
   "created_at": 1797193370.355307,
@@ -17182,7 +17182,7 @@
   "score_after": 480
  },
  {
-  "function": "func_800346A0",
+  "function": "runMainLoop",
   "text": "Profile probe: this saved C scores 115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 3996 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797268598.219753,
@@ -20526,5 +20526,64 @@
   "score_before": 85,
   "score_after": 50,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8ab95d3bf83431c237a1fabbc46113a377cc69d2503fd5ce97be9d4f494e828a"
+ },
+ {
+  "function": "alFxParamHdl",
+  "text": "Polish with local renames is rejected: the judge reports a jump-table data mismatch at D_8007A420 (entries 0x8007A42B-0x8007A430 differ in order), not a code difference. Candidate revision d875d09d1da3035e9262 shows recheck score 1. Do not retry polish until the jump table/candidate is settled.\n\n[Released without compiling it once; notes not checked by a compile.] Claim keeps returning this function, so it is probably the only readable candidate left for now. Do not retry polish with renames until the jump-table data at D_8007A420 is confirmed to match the ROM.",
+  "by": "claude-haiku-110",
+  "created_at": 1797817141.383808,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bff5bfa93e1498187b63c8e84adf5785077b53fab94c202ab3af0438ed097277"
+ },
+ {
+  "function": "alFxParamHdl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Any rename or restructure (polish, make_readable with reused locals or a new entryIndex local) changes the switch jump table at D_8007A420 (case 2/3 entries swap). Leave as is unless the jump-table order is understood.\n\n[Released without compiling it once; notes not checked by a compile.] Tried polish renames and a make_readable rewrite (locals, paramId reassign). Each change shifts the switch jump table at D_8007A420 (case 2/3 entries swap), so it never matches.\n\n[Released without compiling it once; notes not checked by a compile.] Same as previous release: renames and make_readable both break the jump table at D_8007A420. Skip unless the table order is understood.",
+  "by": "claude-haiku-111",
+  "created_at": 1797817243.591112,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bff5bfa93e1498187b63c8e84adf5785077b53fab94c202ab3af0438ed097277"
+ },
+ {
+  "function": "alFxParamHdl",
+  "text": "Blocked, not readability: a no-op comment-only polish fails with the same jump-table diff. Your data for D_8007A420 has case entries 2 and 3 swapped against the ROM (0x80063868/8C/B0/CC order), so the current candidate does not match the ROM. Renames were never judged. Fix the switch/table match first, then retry the readability pass.",
+  "by": "claude-haiku-110",
+  "created_at": 1797817292.33676,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bff5bfa93e1498187b63c8e84adf5785077b53fab94c202ab3af0438ed097277"
+ },
+ {
+  "function": "recordScoreEvent",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still an m2c draft with M2C_FIELD accesses and do-while wrappers that must stay. Needs a struct for the fields at 0x30-0x48 (three u16 timers, u8 counters at 0x3E-0x42, pointer table at 0x48) before a readable rewrite. Not attempted.",
+  "by": "claude-haiku-111",
+  "created_at": 1797817337.953851,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "recordScoreEvent",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: the draft needs a make_readable rewrite that keeps the do{}while(0) wrappers and the goto-free switch shape. Findings: arg0 is a per-item stats struct (0x48 holds 3 child pointers, each updated via func_8002E798, which keeps a sum at +4, sample count at +8, below/equal/above bins at +0x10/+0x12/+0x14, and running min/max at +0x16..+0x1C). arg1 is a kind selector 1..9, arg2 is the delta, arg3 is a limit. Callers are func_8002EDE0 and func_80031B08 (scoring code). Need a confirmed meaning for the kind values before naming.",
+  "by": "claude-haiku-110",
+  "created_at": 1797817370.931345,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "runMainLoop",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Main loop with goto/do-while and __repair_* locals that must stay. Most callees are still unnamed (func_80014530, func_800163B0, func_80022560, func_800379D0, func_8003F8BC...). Name those first, then retry.\n\n[Released without compiling it once; notes not checked by a compile.] Skipped: the goto and __repair_* structure has to stay, and most callees are unnamed. Name them first.",
+  "by": "claude-haiku-111",
+  "created_at": 1797817391.76914,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "recordScoreEvent",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release and handed back unchanged. Still not started. Needs a make_readable pass that keeps the do{}while(0) wrappers. See the earlier release notes for what the fields mean.",
+  "by": "claude-haiku-110",
+  "created_at": 1797817418.377575,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

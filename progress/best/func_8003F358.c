@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029704(s32, s32, s32, s32); /* matched callee */
+void drawCenteredBox(s32, s32, s32, s32); /* matched callee */
 void func_80037310(s32); /* matched callee */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK func_80045050(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -111,7 +111,7 @@ block_16:
                 s32 var_v1_a1;
                 do { var_v1_a1 = D_8008ED80.m4;
                 D_8008ED80.m4 = 0;
-                func_80029704(0x140, 0x50, 0, 0);
+                drawCenteredBox(0x140, 0x50, 0, 0);
                 D_8008D8E8 = 0;
                 D_8008ED80.m4 = var_v1_a1;
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x6B;
@@ -124,7 +124,7 @@ block_16:
                 func_80039738(&D_8008CF28, 7, 1, 0x140, 0x8D, sp30);
                 func_80045050(&D_8008ED80, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
             } else {
-                func_80029704(0x12C, 0x3C, 0, 0);
+                drawCenteredBox(0x12C, 0x3C, 0, 0);
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x78;
                 D_8008D8E8 = 0;
                 if (M2C_FIELD(arg0, M2C_UNK **, 0x78) != NULL) {

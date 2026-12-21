@@ -54,10 +54,10 @@ typedef struct {
 
 void func_8005D618(SeqVoice *voice);
 extern s32 voiceCount;
-extern SeqVoice *D_800A5A60;
+extern SeqVoice *seqVoicePool;
 extern s32 nextBankHandle;
 
-/* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ s32 func_8005DA04(SeqBank *bank, s32 index, s16 arg2, s16 arg3, s32 priority) {
+/* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ s32 allocSeqSlotVoice(SeqBank *bank, s32 index, s16 arg2, s16 arg3, s32 priority) {
     SeqVoice *voice;
     SeqVoice *best;
     s32 lowestPriority;
@@ -67,7 +67,7 @@ extern s32 nextBankHandle;
         priority = bank->slots[index].priority;
     }
     lowestPriority = priority + 1;
-    for (i = 4, voice = D_800A5A60; i < voiceCount; i++, voice++) {
+    for (i = 4, voice = seqVoicePool; i < voiceCount; i++, voice++) {
         if (voice->f4 == 0) {
             func_8005D618(voice);
             voice->fA6 = index;

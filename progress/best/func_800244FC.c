@@ -27,7 +27,7 @@ extern s32 D_800898C8;
 typedef struct { char pad0[0x14]; s32 m14; char pad18[0x24]; u32 m3C; } D_80089930_rec;
 extern volatile D_80089930_rec D_80089930;
 extern s32 matchModeState;
-extern s32 D_8008B3BC;
+extern s32 statsEnabled;
 extern s32 D_8008B470;
 extern s16 D_8008B7A0;
 extern u8 D_8008BA90[];
@@ -175,7 +175,7 @@ break;
     {
         (*(u16 *)((s8 *)arg0 + 0x14)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x14)) - 1);
     }
-    if (D_8008B3BC != 0)
+    if (statsEnabled != 0)
     {
         temp_v0_3 = var_a2_3;
         var_a2_3 += 1;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_8008B3BC;
+extern int statsEnabled;
 s32 func_80013348();
 s32 func_80015DD0();
 s32 func_80032214();

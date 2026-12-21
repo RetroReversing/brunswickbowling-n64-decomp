@@ -6,7 +6,7 @@
 /* identical to func_80098490 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800083E0 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80007D70 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006C160 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osDpSetNextBuffer in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043CD0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098070 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003BD90 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
@@ -14,14 +14,14 @@
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 func_8005FEF0(void);
 void func_8005FF60(s32);
-extern s32 *D_80097E50;
+extern s32 *viPendingContext;
 
-s32 func_8006CF10(void) {
+s32 readPendingCounter(void) {
     s32 temp_s0;
     s32 temp_v0;
 
     temp_v0 = func_8005FEF0();
-    temp_s0 = D_80097E50[1];
+    temp_s0 = viPendingContext[1];
     func_8005FF60(temp_v0);
     return temp_s0;
 }

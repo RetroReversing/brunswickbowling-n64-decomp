@@ -6,7 +6,7 @@ void func_8003B24C(s32);
 extern s32 D_8007D704;
 extern s32 tallyDisabled;
 extern s32 pinScoringDisabled;
-extern s32 D_8008B3BC;
+extern s32 statsEnabled;
 extern volatile s32 D_8008B3DC;
 extern s8 D_8008F307;
 
@@ -18,7 +18,7 @@ void func_80043108(void *arg0, s32 arg1) {
     *(s32 *)((char *) arg0 + 0x2E8) = arg1;
     func_8002AB14(3);
     v = 0;
-    if ((D_8007D704 != 0) || (D_8008B3BC != 0) || (pinScoringDisabled != 0)) {
+    if ((D_8007D704 != 0) || (statsEnabled != 0) || (pinScoringDisabled != 0)) {
         v = 1;
     }
     if (v != 0) {

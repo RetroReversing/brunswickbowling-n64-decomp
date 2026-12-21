@@ -1,9 +1,9 @@
-extern int D_8008B3BC;
+extern int statsEnabled;
 extern int D_80089028;
 extern int tvRoundCounter;
 extern int D_8008903C;
 extern int D_80083BB0;
-s32 func_80012BD4();
+s32 recordScoreEvent();
 s32 func_80020178();
 s32 func_8002110C();
 s32 func_80021324();
@@ -27,7 +27,7 @@ inline static int inline_fn(s32 arg0)
 
 void func_8002EDE0(void *arg0)
 {
-    __typeof__(D_8008B3BC) mode;
+    __typeof__(statsEnabled) mode;
     int *hoist_D_8008B3E8;
   int pad;
   s32 *var_a1;
@@ -57,7 +57,7 @@ void func_8002EDE0(void *arg0)
     { long long phantom_wide = pad; }
     __base_D_80081AD0 = &playerNameTable;
   var_a1 = matchModeState;
-  do { do { mode = D_8008B3BC; } while (0); } while (0);
+  do { do { mode = statsEnabled; } while (0); } while (0);
   if (mode != 0)
   {
     s32 var_s1_2_arm;
@@ -100,9 +100,9 @@ void func_8002EDE0(void *arg0)
               var_s0 += 1;
               var_s1_arm += 1;
               /*__repair_pointer_balance*/if ((unsigned long)hoist_D_8008B3E8 & 0x100) {
-func_80012BD4(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
+recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
 } else {
-func_80012BD4(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
+recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
 }
           } else {
               break;
@@ -155,7 +155,7 @@ func_80012BD4(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
             }
             temp_a0_2 = *var_s0_2;
             var_s0_2 += 4;
-            func_80012BD4(temp_a0_2, *(hoist_D_8008B3E8), var_s1, var_a3_2);
+            recordScoreEvent(temp_a0_2, *(hoist_D_8008B3E8), var_s1, var_a3_2);
             var_s1_2 += 1;
         } else {
             break;

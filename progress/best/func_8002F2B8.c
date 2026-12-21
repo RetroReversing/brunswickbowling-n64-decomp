@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int tvRoundCounter;
 extern volatile int D_80089028;
-extern int D_8008B3BC;
+extern int statsEnabled;
 s32 func_8002110C();
 s32 func_80021324();
 s32 func_80021378();
@@ -97,7 +97,7 @@ block_13:
             func_80021324(D_80083BA8);
             func_80021378(D_80083BA8);
         }
-        if ((D_8008B3BC != 0) && (func_800315E0(matchModeState) != 0)) {
+        if ((statsEnabled != 0) && (func_800315E0(matchModeState) != 0)) {
             func_8002FFC0(matchModeState);
         }
         func_80030EF8(matchModeState);

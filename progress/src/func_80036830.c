@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8002AAC0(M2C_UNK);                     /* extern */
 M2C_UNK func_800341B0(M2C_UNK *);                   /* extern */
-M2C_UNK func_800346A0(M2C_UNK *);                   /* extern */
+M2C_UNK runMainLoop(M2C_UNK *);                   /* extern */
 s32 func_800353F8(M2C_UNK);                         /* extern */
 M2C_UNK func_80035F18(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_80036924();                            /* extern */
@@ -61,7 +61,7 @@ void func_80036830(void) {
         func_80035F18(0, 1, 1);
         D_8009C090 = 0;
     }
-    func_800346A0(&D_8008BA90);
+    runMainLoop(&D_8008BA90);
 loop_8:
     goto loop_8;
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80029704();
+s32 drawCenteredBox();
 s32 func_80039738();
 extern char D_80075FE0[];
 extern char D_80089868[];
@@ -31,7 +31,7 @@ void func_80024CD0(void *arg0) {
 
     var_s1 = 0;
     var_s2 = M2C_FIELD(arg0, u16 *, 0x2E) + 0x16;
-    func_80029704(0x12C, M2C_FIELD(arg0, s16 *, 0x2C), 2);
+    drawCenteredBox(0x12C, M2C_FIELD(arg0, s16 *, 0x2C), 2);
     func_80039738(D_8008CEEC, 0, 1, 0x140, (s32) (s16) (M2C_FIELD(arg0, u16 *, 0x2E) + 4), D_80075FE0);
     do { var_v1 = 0 << 0x10; } while (0);
 for (;;)
