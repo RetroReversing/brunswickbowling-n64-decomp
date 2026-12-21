@@ -2074,7 +2074,7 @@
   },
   "148608:2147632256": {
    "vram": 2147632256,
-   "function": "func_80024480",
+   "function": "getWordAt30B",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -2083,7 +2083,8 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "234220:2147717868": {
    "vram": 2147717868,
@@ -24020,6 +24021,11 @@
   },
   "getWordAt18": {
    "vram": 2147632232,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getWordAt30B": {
+   "vram": 2147632256,
    "matched_by": "autopilot",
    "readable": true
   }
