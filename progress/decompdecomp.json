@@ -14240,6 +14240,19 @@
    "timeout": 20,
    "function": "aiGetStatus",
    "vram": 2147880288
+  },
+  "439792:2147923440": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "writeSpStatus",
+   "vram": 2147923440
   }
  },
  "instructions": "",
@@ -14699,7 +14712,8 @@
   "code_80044808_04F380": "common_code_80044808_04F380.h",
   "code_80044808_0514A0": "common_code_80044808_0514A0.h",
   "code_80044808_060D50": "common_code_80044808_060D50.h",
-  "code_80044808_060D60": "common_code_80044808_060D60.h"
+  "code_80044808_060D60": "common_code_80044808_060D60.h",
+  "code_80044808_06B5F0": "common_code_80044808_06B5F0.h"
  },
  "functions": {
   "func_80003390": {
@@ -22695,7 +22709,7 @@
   "writeSpStatus": {
    "vram": 2147923440,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "__osSpSetPc": {
    "vram": 2147923456,
