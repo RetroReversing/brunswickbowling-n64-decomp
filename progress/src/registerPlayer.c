@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80021A94(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_80083BA8;
+extern M2C_UNK saveStream;
 
 void registerPlayer(s32 arg0) {
-    func_80021A94(&D_80083BA8, arg0 + 8);
+    func_80021A94(&saveStream, arg0 + 8);
 }

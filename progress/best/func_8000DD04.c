@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void accumulateFrameStep(s32, void *, void *); /* matched callee */
-void func_80010C70(void *); /* matched callee */
+void normalizeVec3dIfNonZero(void *); /* matched callee */
 extern f64 D_80073168;
 extern f64 D_80073170;
 extern f64 D_80073178;
@@ -31,7 +31,7 @@ extern f64 D_800731B0;
 extern f64 D_800731B8;
 extern f64 D_800731C0;
 extern f64 D_800731C8;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern u8 D_8007C404[];
 extern u8 frameRecs[];
 extern s32 D_8007CCD8;
@@ -304,7 +304,7 @@ block_13:
     (((Rec_func_8000DD04_arg6 *) arg6)->m0) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m0) - (temp_ft1_2 * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m18)));
     (((Rec_func_8000DD04_arg6 *) arg6)->m8) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m8) - (temp_ft1_2 * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m20)));
     (((Rec_func_8000DD04_arg6 *) arg6)->m10) = (f64) ((((Rec_func_8000DD04_arg6 *) arg6)->m10) - (temp_ft1_2 * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m28)));
-    func_80010C70(arg6);
+    normalizeVec3dIfNonZero(arg6);
     temp_ft2 = ((((Rec_func_8000DD04_arg8 *) arg8)->m8) * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m78)) - ((((Rec_func_8000DD04_arg8 *) arg8)->m10) * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m70));
     sp10_1 = temp_ft2;
     temp_ft1_3 = ((((Rec_func_8000DD04_arg8 *) arg8)->m10) * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m68)) - ((((Rec_func_8000DD04_arg8 *) arg8)->m0) * (((Rec_func_8000DD04_temp_s0 *) temp_a2)->m78));
@@ -488,7 +488,7 @@ block_25:
         temp_a1 = (((Rec_func_8000DD04_temp_a2 *) temp_a2_a1)->m48);
         if (temp_a1 == 1) {
             D_8007CCD8 |= temp_a1 << (0x1E - arg0);
-            *(s32 *)((arg0 * 4) + D_8007C404) = D_8007B210;
+            *(s32 *)((arg0 * 4) + D_8007C404) = blinkFrameCount;
             (((Rec_func_8000DD04_temp_a2 *) temp_a2_a1)->m48) = 2;
         }
     }

@@ -1,4 +1,4 @@
-s32 func_800235F0();
+s32 initMenuRecord();
 s32 func_80023634();
 s32 func_8003C090();
 s32 func_8003C1EC();
@@ -6,8 +6,8 @@ extern char selectBowlerPrompt[];
 extern s32 D_8007DA40;
 extern char D_80083060[];
 extern char D_8008CEB0[];
-extern char D_8008CEEC[];
-extern char D_8008D9EC[];
+extern char blankEntry[];
+extern char selectMenuText[];
 extern char D_8008E560[];
 extern char D_8008E670[];
 extern s32 selectMenuEntries;
@@ -26,7 +26,7 @@ typedef struct {
     D_8008D8EC_entry *entry;
     s32 i;
 
-    func_800235F0();
+    initMenuRecord();
     promptText = selectBowlerPrompt;
     if (slot == (s32)D_8008E560) {
         extraTable = NULL;
@@ -38,13 +38,13 @@ typedef struct {
     entry = (D_8008D8EC_entry *)&selectMenuEntries;
     i = 0;
     do {
-        entry[i].fieldC = (s32 *)(D_8008D9EC + i * 32);
+        entry[i].fieldC = (s32 *)(selectMenuText + i * 32);
         entry[i].field0 = 5;
         entry[i].field4 = 1;
         entry[i].field8 = (s32 *)D_8008CEB0;
         i += 1;
     } while (i < 9);
-    ((D_8008D8EC_entry *)&selectMenuEntries)->field8 = (s32 *)D_8008CEEC;
+    ((D_8008D8EC_entry *)&selectMenuEntries)->field8 = (s32 *)blankEntry;
     ((D_8008D8EC_entry *)&selectMenuEntries)[1].field8 = (s32 *)D_8008CEB0;
     selectMenuEntries = 0;
     ((D_8008D8EC_entry *)&selectMenuEntries)[1].field0 = 7;

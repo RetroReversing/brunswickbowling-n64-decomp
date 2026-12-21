@@ -1,7 +1,7 @@
 extern s32 currentPlayer;
 extern void *playerNameTable[];
 extern s32 pinScoringDisabled;
-extern char D_8008C9CC[];
+extern char voiceSlotBase[];
 
 /* Plays the voice line for the pin count of the current player's frame, unless pin scoring is disabled or the player's pin object reports no pins. */ void announcePinCount(void *pinState) {
     void **playerObj;
@@ -27,23 +27,23 @@ extern char D_8008C9CC[];
         return;
     }
     if (pinCount < 0) {
-        func_80037DCC(D_8008C9CC);
+        func_80037DCC(voiceSlotBase);
         return;
     }
     if (pinCount <= 0) {
-        func_80037FAC(D_8008C9CC);
+        func_80037FAC(voiceSlotBase);
         return;
     }
     if (pinCount < 3) {
-        func_80037FAC(D_8008C9CC);
-        func_80037DCC(D_8008C9CC);
+        func_80037FAC(voiceSlotBase);
+        func_80037DCC(voiceSlotBase);
         return;
     }
     if (pinCount < 5) {
-        func_80037FAC(D_8008C9CC);
-        func_80037F38(D_8008C9CC);
+        func_80037FAC(voiceSlotBase);
+        func_80037F38(voiceSlotBase);
         return;
     }
-    func_80037FAC(D_8008C9CC);
-    func_80037E40(D_8008C9CC);
+    func_80037FAC(voiceSlotBase);
+    func_80037E40(voiceSlotBase);
 }

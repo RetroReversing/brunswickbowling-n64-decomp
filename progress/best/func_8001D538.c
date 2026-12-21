@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_8008EBC0;
-void *func_800205F8();
+void *getSlotRecord();
 s32 func_80023B50();
 s32 func_80029B08();
 s32 func_800416D0();
@@ -41,10 +41,10 @@ extern char D_8007514C[];
 extern char D_80075158[];
 extern char D_8007516C[];
 extern s32 D_80083A70;
-extern char D_80083BA8[];
-extern s32 D_8008D8E8;
+extern char saveStream[];
+extern s32 hudSuppressFlag;
 extern char selectMenuEntries[];
-extern char D_8008D9EC[];
+extern char selectMenuText[];
 extern char D_8008DA4C[];
 extern char pfsOpState[];
 extern s32 D_800991A0;
@@ -63,28 +63,28 @@ void func_8001D538(s32 arg0) {
     __base_D_8008DA4C = D_8008DA4C;
 
     if ((((__repair_view8C_s32 *)&pfsOpState)->field) >= 0) {
-      D_8008D8E8 = 1;
-        do { do { var_a2 = (u32) (func_800205F8(D_80083BA8, 0)); } while (0); } while (0);
+      hudSuppressFlag = 1;
+        do { do { var_a2 = (u32) (getSlotRecord(saveStream, 0)); } while (0); } while (0);
         var_v1 = 0;
         if (M2C_FIELD(((void *) var_a2), u8 *, 0) == 0) {
             var_v1 = M2C_FIELD(((void *) var_a2), u8 *, 1) == 0;
         }
         if (var_v1 != 0) {
-            sprintfToBuffer(D_8008D9EC, D_80075068);
-            var_a0 = D_8008D9EC + 0x20;
+            sprintfToBuffer(selectMenuText, D_80075068);
+            var_a0 = selectMenuText + 0x20;
             sprintfToBuffer(var_a0, D_80075078);
-            sprintfToBuffer(D_8008D9EC + 0x40, D_80075084, func_80041730(pfsOpState, -1));
+            sprintfToBuffer(selectMenuText + 0x40, D_80075084, func_80041730(pfsOpState, -1));
         } else {
-            sprintfToBuffer(D_8008D9EC, D_80075088);
-            var_a0 = D_8008D9EC + 0x20;
+            sprintfToBuffer(selectMenuText, D_80075088);
+            var_a0 = selectMenuText + 0x20;
             sprintfToBuffer(var_a0, D_80075098);
-            sprintfToBuffer(D_8008D9EC + 0x40, D_80075084, func_80041730(pfsOpState, -1));
+            sprintfToBuffer(selectMenuText + 0x40, D_80075084, func_80041730(pfsOpState, -1));
         }
         var_a2 = 3;
     } else {
         if (func_80041700(pfsOpState) != 0) {
-            sprintfToBuffer(D_8008D9EC, D_800750A4);
-            var_a0_2 = D_8008D9EC + 0x20;
+            sprintfToBuffer(selectMenuText, D_800750A4);
+            var_a0_2 = selectMenuText + 0x20;
             var_a1_2 = D_800750B4;
             goto block_14;
         }
@@ -92,24 +92,24 @@ void func_8001D538(s32 arg0) {
         D_800991A0 = temp_v0_2;
         switch (temp_v0_2) {                        /* irregular */
         case 0:
-            sprintfToBuffer(D_8008D9EC, D_800750C4);
-            sprintfToBuffer(D_8008D9EC + 0x20, D_800750D4);
-            sprintfToBuffer(D_8008D9EC + 0x40, D_800750E4);
-            sprintfToBuffer(D_8008D9EC + 0x60, D_800750F4);
+            sprintfToBuffer(selectMenuText, D_800750C4);
+            sprintfToBuffer(selectMenuText + 0x20, D_800750D4);
+            sprintfToBuffer(selectMenuText + 0x40, D_800750E4);
+            sprintfToBuffer(selectMenuText + 0x60, D_800750F4);
             var_a2 = 4;
             break;
         case 4:
-            sprintfToBuffer(D_8008D9EC, D_80075104);
-            var_a0_2 = D_8008D9EC + 0x20;
+            sprintfToBuffer(selectMenuText, D_80075104);
+            var_a0_2 = selectMenuText + 0x20;
             var_a1_2 = D_80075114;
 block_14:
             sprintfToBuffer(var_a0_2, var_a1_2);
             var_a2 = 2;
             break;
         default:
-            sprintfToBuffer(D_8008D9EC, D_800750C4);
-            sprintfToBuffer(D_8008D9EC + 0x20, D_800750D4);
-            sprintfToBuffer(D_8008D9EC + 0x40, D_80075124);
+            sprintfToBuffer(selectMenuText, D_800750C4);
+            sprintfToBuffer(selectMenuText + 0x20, D_800750D4);
+            sprintfToBuffer(selectMenuText + 0x40, D_80075124);
             sprintfToBuffer(D_8007514C, func_8004176C(pfsOpState) >= 2 ? D_8007513C : D_80075144);
             sprintfToBuffer(__base_D_8008DA4C + 0x20, D_80075158);
             sprintfToBuffer(__base_D_8008DA4C + 0x40, D_8007516C);

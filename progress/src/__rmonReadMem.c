@@ -40,14 +40,14 @@ typedef struct KKBufferEvent {
     TVid object;
     u8 buffer[1];
 } KKBufferEvent;
-extern char D_800A8390[];
+extern char rmonReplyPkt[];
 extern u32 osVirtualToPhysical(u32);
-extern s32 func_8005FEB0(u8*, u32, u32);
+extern s32 rmonWriteBytes(u8*, u32, u32);
 extern void __rmonSendHeader(KKHeader*, s32, s32);
 extern void __rmonSendData(char*, u32);
 
 /* Handles an RMON read-memory request: validates the address range, then sends the reply header and the requested bytes back to the debugger. */ /* Handles an RMON read-memory request: validates the address range, then sends the reply header and the requested bytes back to the debugger. */ s32 __rmonReadMem(KKReadRequest* request) {
-    KKBufferEvent* replyEvent = (KKBufferEvent*)D_800A8390;
+    KKBufferEvent* replyEvent = (KKBufferEvent*)rmonReplyPkt;
     char* srcData;
     s32 sentBytes;
     s32 lengthField;
@@ -77,7 +77,7 @@ extern void __rmonSendData(char*, u32);
     lengthField = request->nbytes + 0x10;
     sentBytes = 0;
     do {
-        sentBytes += func_8005FEB0(lengthPtr + sentBytes, 4 - sentBytes, 8);
+        sentBytes += rmonWriteBytes(lengthPtr + sentBytes, 4 - sentBytes, 8);
     } while (sentBytes < 4);
     __rmonSendHeader(&replyEvent->header, 0x10, 1);
     __rmonSendData(srcData, request->nbytes);

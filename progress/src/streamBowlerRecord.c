@@ -15,35 +15,35 @@ typedef s32 M2C_UNK32;
 s32 func_800115D4();
 s32 func_8001161C();
 s32 func_800116AC();
-extern char D_80083BA8[];
+extern char saveStream[];
 extern char D_8008AE50[];
 extern char D_8008AE7C[];
 
-/* Streams the second half of a bowler's fields via D_80083BA8, and re-links the record pointer at +0x48 to its index in the D_8008AE50 table. */ void streamBowlerRecord(void *bowler) {
+/* Streams the second half of a bowler's fields via saveStream, and re-links the record pointer at +0x48 to its index in the D_8008AE50 table. */ void streamBowlerRecord(void *bowler) {
     s32 recordIndex;
     void *record;
     void *recordPtr;
 
-    func_8001161C(D_80083BA8, bowler + 0x30, 0xB);
-    func_8001161C(D_80083BA8, bowler + 0x32, 0xB);
-    func_8001161C(D_80083BA8, bowler + 0x34, 0xB);
-    func_8001161C(D_80083BA8, bowler + 0x36, 0xD);
-    func_8001161C(D_80083BA8, bowler + 0x38, 0xE);
-    func_8001161C(D_80083BA8, bowler + 0x3A, 9);
-    func_8001161C(D_80083BA8, bowler + 0x3C, 0xA);
-    func_800115D4(D_80083BA8, bowler + 0x3E, 6);
-    func_800115D4(D_80083BA8, bowler + 0x3F, 5);
-    func_800115D4(D_80083BA8, bowler + 0x40, 5);
-    func_800115D4(D_80083BA8, bowler + 0x41, 5);
-    func_800115D4(D_80083BA8, bowler + 0x42, 5);
-    func_800116AC(D_80083BA8, bowler + 0x28, 1);
+    func_8001161C(saveStream, bowler + 0x30, 0xB);
+    func_8001161C(saveStream, bowler + 0x32, 0xB);
+    func_8001161C(saveStream, bowler + 0x34, 0xB);
+    func_8001161C(saveStream, bowler + 0x36, 0xD);
+    func_8001161C(saveStream, bowler + 0x38, 0xE);
+    func_8001161C(saveStream, bowler + 0x3A, 9);
+    func_8001161C(saveStream, bowler + 0x3C, 0xA);
+    func_800115D4(saveStream, bowler + 0x3E, 6);
+    func_800115D4(saveStream, bowler + 0x3F, 5);
+    func_800115D4(saveStream, bowler + 0x40, 5);
+    func_800115D4(saveStream, bowler + 0x41, 5);
+    func_800115D4(saveStream, bowler + 0x42, 5);
+    func_800116AC(saveStream, bowler + 0x28, 1);
     record = M2C_FIELD(bowler, void **, 0x48);
     if (record != NULL) {
         recordIndex = ((s32) -(((s32)record - (s32)&D_8008AE7C) * 0x45D1745D) >> 2) + 1;
     } else {
         recordIndex = 0;
     }
-    func_800116AC(D_80083BA8, &recordIndex, 5);
+    func_800116AC(saveStream, &recordIndex, 5);
     if (recordIndex != 0) {
         recordPtr = (recordIndex * 0x2C) + D_8008AE50;
     } else {

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK initSprite(M2C_UNK *, s32, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_8003E99C();                            /* extern */
-extern M2C_UNK D_80078EF8;
+extern M2C_UNK spriteTag;
 extern M2C_UNK D_8008BCD0;
 extern M2C_UNK D_8008C250;
 
@@ -29,6 +29,6 @@ void func_8003ECB8(s32 *arg0, s32 arg1) {
         func_8003E99C();
     }
     temp_s0 = (void *) ((s32) arg0 + ((arg1 * 4)));
-    initSprite(&D_8008C250, M2C_FIELD(temp_s0, s32 *, 0x34), &D_80078EF8, 0);
-    initSprite(&D_8008BCD0, M2C_FIELD(temp_s0, s32 *, 0x34), &D_80078EF8, 0);
+    initSprite(&D_8008C250, M2C_FIELD(temp_s0, s32 *, 0x34), &spriteTag, 0);
+    initSprite(&D_8008BCD0, M2C_FIELD(temp_s0, s32 *, 0x34), &spriteTag, 0);
 }

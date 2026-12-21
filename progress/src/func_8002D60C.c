@@ -16,11 +16,11 @@ M2C_UNK func_800271F8();                            /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_80076B50;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK assignControllerText;
 extern M2C_UNK hudRec;
 
 void func_8002D60C(void) {
     func_80045200(&hudRec, 1);
     func_800271F8();
-    func_80039738(&D_8008CF28, 0, 2, 0x253, 0xD4, &D_80076B50);
+    func_80039738(&assignControllerText, 0, 2, 0x253, 0xD4, &D_80076B50);
 }

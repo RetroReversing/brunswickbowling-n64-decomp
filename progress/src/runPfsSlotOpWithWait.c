@@ -7,7 +7,7 @@ s32 func_8006E4A0();
 extern char D_80083AF0[];
 extern char D_8008BA90[];
 extern char hudRec[];
-extern char D_8009C540[];
+extern char pakFileHandles[];
 extern char controllerPaks[];
 
 /* Runs one save-slot operation, idles 60 frames while the screen updates, then returns 0, -2 or -1 from the operation's result. */ s32 runPfsSlotOpWithWait(void *state, s32 opArg, s32 smallBuf, s32 slotArg) {
@@ -32,7 +32,7 @@ extern char controllerPaks[];
     }
     if (func_80034BD8(slot, 1) != 0) {
         slotData = (void *) ((u32) controllerPaks + (u32) slot * 0x68U);
-        __base_D_8009C540 = D_8009C540;
+        __base_D_8009C540 = pakFileHandles;
         slotOffset = (u32) slot * 4U;
         slotSize = (s32 *) ((u32) __base_D_8009C540 + slotOffset);
         opResult = func_8006E4A0(slotData, *slotSize, 1, 0, (useSmallBuf != 0) ? 0x500 : 0x3E00, opArg);

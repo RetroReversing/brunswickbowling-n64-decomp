@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80036F08(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_8003E740();                            /* extern */
-extern M2C_UNK D_80078EF8;
+M2C_UNK initSprite(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK freeSpriteGroup();                            /* extern */
+extern M2C_UNK spriteTag;
 extern M2C_UNK D_80078F5C;
 extern M2C_UNK D_80078F64;
 extern M2C_UNK D_80078F6C;
@@ -34,7 +34,7 @@ void func_8003E99C(void *arg0) {
     s16 __repair_narrow_1;
     __repair_hoisted = M2C_FIELD(arg0, M2C_UNK **, 0x34);
     if (M2C_FIELD(arg0, s32 *, 0) != 2) {
-        func_8003E740();
+        freeSpriteGroup();
         M2C_FIELD(arg0, s32 *, 0) = 2;
         __repair_hoisted = &D_80078F5C;
         M2C_FIELD(arg0, void **, 4) = (void *) (arg0 + 0x34);
@@ -46,8 +46,8 @@ void func_8003E99C(void *arg0) {
         M2C_FIELD(arg0, M2C_UNK **, 0x4C) = &D_80078F8C;
         M2C_FIELD(arg0, M2C_UNK **, 0x50) = &D_80078F94;
         M2C_FIELD(arg0, M2C_UNK **, 0x54) = &D_80078F9C;
-        func_80036F08(&D_8008C250, &D_80078F5C, &D_80078EF8, 0);
-        do { func_80036F08(&D_8008BCD0, M2C_FIELD(arg0, M2C_UNK **, 0x34), &D_80078EF8, 0); } while (0);
+        initSprite(&D_8008C250, &D_80078F5C, &spriteTag, 0);
+        do { initSprite(&D_8008BCD0, M2C_FIELD(arg0, M2C_UNK **, 0x34), &spriteTag, 0); } while (0);
         __repair_narrow_0 = (s16) (0x19F - ((u16) M2C_FIELD(&D_8008BCD0, u16 *, 0x16) >> 1));
         M2C_FIELD(&D_8008BCD0, s16 *, 0x10) = __repair_narrow_0;
         __repair_narrow_1 = (s16) (0x64 - ((u16) M2C_FIELD(&D_8008BCD0, u16 *, 0x18) >> 1));

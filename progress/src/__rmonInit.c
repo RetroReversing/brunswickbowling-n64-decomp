@@ -709,7 +709,7 @@ extern OSTime osThreadProfileReadTime(OSId);
 extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
-extern void *D_80000308;
+extern void *osRomBase;
 extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
@@ -920,21 +920,21 @@ int func_80066C90(KKHeader* req) {
     return 0;
 }
 OSMesgQueue rmonEventQueue __attribute__((aligned(0x8)));
-static OSThread D_800A8490 __attribute__((aligned(0x8)));
+static OSThread rmonIOThread __attribute__((aligned(0x8)));
 static OSMesg D_800A8640[8] __attribute__((aligned(0x8)));
 static u64 D_800B3DB0[(((0x4000) + 7) & ~7) / sizeof(u64)] __attribute__((aligned(0x10)));
 static OSMesg D_800AC660[8] __attribute__((aligned(0x8)));
 static OSMesgQueue D_800AC680 __attribute__((aligned(0x8)));
-void __rmonInit(void) {
+/* Sets up the remote-monitor event queue and event masks, starts the I/O thread, and hooks up the monitor's message queue. */ void __rmonInit(void) {
     osCreateMesgQueue(&rmonEventQueue, D_800A8640, ((s32)(sizeof(D_800A8640) / sizeof(D_800A8640[0]))));
     osSetEventMesg(10, &rmonEventQueue, (OSMesg)2);
     osSetEventMesg(11, &rmonEventQueue, (OSMesg)4);
     osSetEventMesg(12, &rmonEventQueue, (OSMesg)8);
     osSetEventMesg(13, &rmonEventQueue, 0);
-    osCreateThread(&D_800A8490, 0, (void (*)(void*))__rmonIOhandler, 0, ((u8*)(D_800B3DB0) + sizeof(D_800B3DB0)),
+    osCreateThread(&rmonIOThread, 0, (void (*)(void*))__rmonIOhandler, 0, ((u8*)(D_800B3DB0) + sizeof(D_800B3DB0)),
                    255);
     func_8005FC00(150, &D_800AC680, D_800AC660, ((s32)(sizeof(D_800AC660) / sizeof(D_800AC660[0]))));
-    osStartThread(&D_800A8490);
+    osStartThread(&rmonIOThread);
 }
 void func_80066D9C(void) {
     ((void)(("PANIC!!\n")));

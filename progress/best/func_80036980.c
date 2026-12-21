@@ -1,7 +1,7 @@
 extern s32 D_8008BB78;
 extern s32 D_8009DA7C;
 extern u32 D_8009CBC0[];
-extern s32 D_8009CBE0;
+extern s32 gfxBufferIndex;
 extern char D_8009FE20[];
 
 typedef struct { s32 a, b, c, d; } Blk16;
@@ -14,7 +14,7 @@ void func_80036980(void) {
     u8 *end;
     u32 base;
 
-    base = D_8009CBC0[D_8009CBE0 ^ 1];
+    base = D_8009CBC0[gfxBufferIndex ^ 1];
     flag = D_8009FE20;
     D_8008BB78 = D_8009DA7C;
     if (*(volatile s32 *)(flag + 0x220C) != 0) {

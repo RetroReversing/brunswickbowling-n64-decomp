@@ -11,7 +11,7 @@ extern u8 D_8009C620[];
 
 s32 sprintfToBuffer(char *dst, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
-s32 string_length_8003aea0();
+s32 stringLength();
 s32 strncmp(u8 *str1, u8 *str2, u32 n);
 
 u8 *func_800468F4(void *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
@@ -40,7 +40,7 @@ u8 *func_800468F4(void *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
     *s1++ = '_';
 
     for (i = 0; __repair_inline(14, i); i++) {
-        n = string_length_8003aea0(arg0, D_8008F3DC[i], arg1);
+        n = stringLength(arg0, D_8008F3DC[i], arg1);
         if (strncmp(s2, D_8008F3DC[i], n) == 0) {
             break;
         }
@@ -112,7 +112,7 @@ u8 *func_800468F4(void *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
             }
             sprintfToBuffer(D_8009C620, D_80079A6C, ((i == 12) ? 0x66 : 0x6C), a3v, ((D_8008B3DC == 0xE) ? 0x32 : 0x31));
         }
-        s1 = D_8009C620 + string_length_8003aea0(D_8009C620);
+        s1 = D_8009C620 + stringLength(D_8009C620);
         break;
     }
     *s1 = 0;

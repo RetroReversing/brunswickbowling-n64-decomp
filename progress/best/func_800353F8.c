@@ -28,7 +28,7 @@ M2C_UNK func_8004684C(s32);                         /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK memsetBytes(s32 *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, u32);       /* extern */
-s32 string_length_8003aea0();          /* extern */
+s32 stringLength();          /* extern */
 s32 func_8006F030(void *, M2C_UNK *, s32 *);        /* extern */
 s32 osPfsDeleteFile(void *, u16, s32, void *, void *); /* extern */
 s32 osPfsFileState(void *, s32, M2C_UNK *);         /* extern */
@@ -51,8 +51,8 @@ extern s32 D_80077CF4;
 extern s32 D_80077CFC;
 extern s32 D_80077D14;
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CEEC;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK blankEntry;
+extern M2C_UNK assignControllerText;
 extern M2C_UNK hudRec;
 extern M2C_UNK D_8009CE10;
 extern u16 pressedButtons;
@@ -196,7 +196,7 @@ loop_12:
                         }
                         sp2C4 = 0;
                         while (__repair_inline(2, sp2C4)) {
-                            func_80039738(&D_8008CEEC, 7, 1, 0x140, 0xA, &D_80077C1C);
+                            func_80039738(&blankEntry, 7, 1, 0x140, 0xA, &D_80077C1C);
                             func_80039738(&D_8008CEB0, 7, 0, 0x57, 0x19, &D_80077C34);
                             func_80039738(&D_8008CEB0, 7, 2, 0x253, 0x19, &D_80077C44);
                             var_s4 = 0;
@@ -211,7 +211,7 @@ loop_17:
                                     var_s3_2 = 5;
                                 }
                                 sprintfToBuffer(&sp258, &D_80077C50, var_s4 + 1);
-                                func_80039738(&D_8008CEEC, var_s3_2, 2, 0x55, var_s6 >> 0x10, &sp258);
+                                func_80039738(&blankEntry, var_s3_2, 2, 0x55, var_s6 >> 0x10, &sp258);
                                 memsetBytes(&sp258, 0, 0x40);
                                 memsetBytes(sp298, 0, 8);
                                 var_a2 = 0;
@@ -284,39 +284,39 @@ block_36:
                                         } while (__repair_pointer_bits(var_a1_a1) < 4);
                                     }
                                 }
-                                if (string_length_8003aea0(sp298) != 0) {
+                                if (stringLength(sp298) != 0) {
                                     appendString(&sp258, &D_80077C64, var_s5);
                                     appendString(&sp258, sp298);
                                 }
                                 temp_s0 = var_s6 >> 0x10;
-                                func_80039738(&D_8008CEEC, var_s3_2, 0, 0x57, temp_s0, &sp258);
+                                func_80039738(&blankEntry, var_s3_2, 0, 0x57, temp_s0, &sp258);
                                 temp_a2 = ((__repair_record_var_s1_2*)var_s1_2)->field_0;
                                 var_s1_2 += 8;
                                 var_s7 += 8;
                                 var_s5 += 1;
                                 var_s4 += 1;
                                 sprintfToBuffer(&sp258, &D_80077910, temp_a2 >> 8);
-                                func_80039738(&D_8008CEEC, var_s3_2, 2, 0x253, temp_s0, &sp258);
+                                func_80039738(&blankEntry, var_s3_2, 2, 0x253, temp_s0, &sp258);
                                 var_s6 += 0xA0000;
                                 goto loop_17;
                             }
-                            func_80039738(&D_8008CF28, 7, 0, 0x2D, 0xCB, &D_80077C68);
+                            func_80039738(&assignControllerText, 7, 0, 0x2D, 0xCB, &D_80077C68);
                             var_a2_2 = sp2A8;
                             if (__repair_inline(0, var_a2_2)) {
                                 var_a2_2 += 0xFF;
                             }
                             sprintfToBuffer(&sp258, &D_80077910, (u32) (var_a2_2 >> 8));
-                            func_80039738(&D_8008CF28, 5, 0, 0xB4, 0xCB, &sp258);
+                            func_80039738(&assignControllerText, 5, 0, 0xB4, 0xCB, &sp258);
                             sprintfToBuffer(&sp258, &D_80077910, 1U);
-                            func_80039738(&D_8008CF28, 7, 1, 0x140, 0xCB, &D_80077C7C);
-                            func_80039738(&D_8008CF28, 5, 1, 0x18C, 0xCB, &sp258);
+                            func_80039738(&assignControllerText, 7, 1, 0x140, 0xCB, &D_80077C7C);
+                            func_80039738(&assignControllerText, 5, 1, 0x18C, 0xCB, &sp258);
                             sprintfToBuffer(&sp258, &D_80077910, 0x3EU);
-                            func_80039738(&D_8008CF28, 7, 2, 0x24B, 0xCB, &D_80077C90);
-                            func_80039738(&D_8008CF28, 5, 2, 0x256, 0xCB, &sp258);
+                            func_80039738(&assignControllerText, 7, 2, 0x24B, 0xCB, &D_80077C90);
+                            func_80039738(&assignControllerText, 5, 2, 0x256, 0xCB, &sp258);
                             if (sp2B4 > 0) {
-                                func_80039738(&D_8008CEEC, 7, 0, 0x2D, 0xD4, &D_80077CA4);
+                                func_80039738(&blankEntry, 7, 0, 0x2D, 0xD4, &D_80077CA4);
                             }
-                            func_80039738(&D_8008CEEC, 7, 2, 0x253, 0xD4, &D_80077CB0);
+                            func_80039738(&blankEntry, 7, 2, 0x253, 0xD4, &D_80077CB0);
                             finishHudFrame(&hudRec);
                             sp2C4 += 1;
                         }
@@ -400,15 +400,15 @@ loop_80:
                                         *temp_v1_7 = 0;
                                     } while (__repair_inline(4, (temp_v0_6)));
                                 }
-                                if (string_length_8003aea0(sp298) != 0) {
+                                if (stringLength(sp298) != 0) {
                                     appendString(&sp258, &D_80077C64);
                                     appendString(&sp258, sp298);
                                 }
-                                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x50, &sp258);
-                                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077CB8);
-                                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x73, &D_80077CD0);
-                                func_80039738(&D_8008CEEC, 5, 0, 0x64, 0x87, &D_80077CEC);
-                                func_80039738(&D_8008CEEC, 5, 0, 0x64, 0xA0, &D_80077CF4);
+                                func_80039738(&blankEntry, 7, 1, 0x140, 0x50, &sp258);
+                                func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077CB8);
+                                func_80039738(&blankEntry, 7, 1, 0x140, 0x73, &D_80077CD0);
+                                func_80039738(&blankEntry, 5, 0, 0x64, 0x87, &D_80077CEC);
+                                func_80039738(&blankEntry, 5, 0, 0x64, 0xA0, &D_80077CF4);
                                 finishHudFrame(&hudRec);
                                 var_s4_2 += 1;
                                 goto loop_68;
@@ -432,7 +432,7 @@ loop_80:
                                 func_80045278(&hudRec, 0);
                                 var_s0_4 = 0;
                                 do {
-                                    func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077CFC);
+                                    func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077CFC);
                                     func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                                     finishHudFrame(&hudRec);
                                     var_s0_4 += 1;

@@ -21,7 +21,7 @@ s32 func_80046230();
 extern char D_80082F00[];
 extern char D_8008BA90[];
 extern s32 *D_8008BA98;
-extern char D_8008C9CC[];
+extern char voiceSlotBase[];
 extern char D_8008E9B0[];
 extern s32 blinkTimer;
 extern char D_8008F2F0[];
@@ -38,7 +38,7 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
             (*__base_D_8008BAA4) = (s32) blinkTimer;
         }
         func_8001AC48(D_80082F00);
-        loadVoiceTables(D_8008C9CC);
+        loadVoiceTables(voiceSlotBase);
         func_80046230(D_8008F2F0);
     }
     stack_slots[2] = arg0;

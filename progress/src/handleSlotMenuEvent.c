@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80029B70();
+s32 setSlotSelection();
 s32 func_80029C2C();
 s32 toggleSlotBit();
 s32 func_80029EE8();
 s32 func_80029F84();
 extern u8 D_800899EC[];
 extern u8 D_800899F8[];
-extern u8 D_80089A04[];
-extern u8 D_80089A08[];
+extern u8 slotNextTable[];
+extern u8 slotCycleIndex[];
 
 /* Handles a slot-menu event code (0x20A-0x216) for the menu object: steps the selected slot through its lookup tables, updates the slot's state, or runs its handler. Returns 0. */ s32 handleSlotMenuEvent(void *menu, s32 unusedArg, s32 event) {
     s32 selected;
@@ -29,22 +29,22 @@ extern u8 D_80089A08[];
     case 0x20D:
         selected = *(s32 *)((s8 *)menu + 0x40);
         if (selected != 0) {
-            func_80029B70(menu, D_800899F8[selected], 1);
+            setSlotSelection(menu, D_800899F8[selected], 1);
             func_80029C2C(menu);
         }
         break;
     case 0x20E:
         selected = *(s32 *)((s8 *)menu + 0x40);
         if (selected != 0) {
-            func_80029B70(menu, D_800899EC[selected], 1);
+            setSlotSelection(menu, D_800899EC[selected], 1);
             func_80029C2C(menu);
         }
         break;
     case 0x20F:
-        func_80029B70(menu, D_80089A04[(D_80089A08[*(s32 *)((s8 *)menu + 0x40)] + 1) % 4], 1);
+        setSlotSelection(menu, slotNextTable[(slotCycleIndex[*(s32 *)((s8 *)menu + 0x40)] + 1) % 4], 1);
         break;
     case 0x210:
-        func_80029B70(menu, D_80089A04[(D_80089A08[*(s32 *)((s8 *)menu + 0x40)] + 3) % 4], 1);
+        setSlotSelection(menu, slotNextTable[(slotCycleIndex[*(s32 *)((s8 *)menu + 0x40)] + 3) % 4], 1);
         break;
     case 0x216:
         func_80029EE8(menu);

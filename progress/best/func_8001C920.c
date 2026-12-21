@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
 s32 func_800137B0();
-s32 func_800235F0();
+s32 initMenuRecord();
 s32 func_80023634();
 extern s32 D_80074CD8;
 extern s32 currentPlayer;
@@ -38,7 +38,7 @@ void func_8001C920(s32 arg0) {
         var_a1 = 9;
     }
     (*(s32 *)((s8 *)D_80083160 + 0x1C)) = var_a1;
-    func_800235F0(arg0);
+    initMenuRecord(arg0);
     var_a1 = 0;
     __base_D_80081AD0 = &playerNameTable;
     if (((*(s8 *)((s8 *)(((__base_D_80081AD0))[currentPlayer]) + 0x2F)) != 0) || (D_8008B3CC != 0)) {

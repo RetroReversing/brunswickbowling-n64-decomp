@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK accumulateFrameStep(s32, void *, f64 *); /* extern */
-M2C_UNK func_80010C70(void *, s32);                      /* extern */
+M2C_UNK normalizeVec3dIfNonZero(void *, s32);                      /* extern */
 extern f64 D_80071D88;
 extern f64 D_80071D90;
 extern f64 D_80071D98;
@@ -30,7 +30,7 @@ extern f64 D_80071DC8;
 extern f64 D_80071DD0;
 extern f64 D_80071DD8;
 extern f64 D_80071DE0;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern u8 D_8007C404[];
 extern M2C_UNK cameraFrame;
 extern M2C_UNK frameRecs;
@@ -86,7 +86,7 @@ block_5:
     M2C_FIELD(arg6, f64 *, 0) = (f64) (M2C_FIELD(arg6, f64 *, 0) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x18)));
     M2C_FIELD(arg6, f64 *, 8) = (f64) (M2C_FIELD(arg6, f64 *, 8) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x20)));
     M2C_FIELD(arg6, f64 *, 0x10) = (f64) (M2C_FIELD(arg6, f64 *, 0x10) + (*temp_a0 * M2C_FIELD(temp_s0, f64 *, 0x28)));
-    func_80010C70(arg6, arg2);
+    normalizeVec3dIfNonZero(arg6, arg2);
     temp_fa1 = (((((M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x78)) - (M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x70))) + M2C_FIELD(&cameraFrame, f64 *, 0x18)) - M2C_FIELD(temp_s0, f64 *, 0x50)) * M2C_FIELD(arg6, f64 *, 0)) + (((((M2C_FIELD(arg7, f64 *, 0x10) * M2C_FIELD(temp_s0, f64 *, 0x68)) - (M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x78))) + M2C_FIELD(&cameraFrame, f64 *, 0x20)) - M2C_FIELD(temp_s0, f64 *, 0x58)) * M2C_FIELD(arg6, f64 *, 8)) + (((((M2C_FIELD(arg7, f64 *, 0) * M2C_FIELD(temp_s0, f64 *, 0x70)) - (M2C_FIELD(arg7, f64 *, 8) * M2C_FIELD(temp_s0, f64 *, 0x68))) + M2C_FIELD(&cameraFrame, f64 *, 0x28)) - M2C_FIELD(temp_s0, f64 *, 0x60)) * M2C_FIELD(arg6, f64 *, 0x10));
     if (D_80071DA0 < temp_fa1) {
         temp_fv1 = arg4 - arg3;
@@ -176,7 +176,7 @@ block_5:
             temp_a1 = D_8007CCD8;
             sep_upd1 = (__repair_result_temp_a1 << (0x1E - arg0)) | temp_a1; temp_a1 = sep_upd1;
             D_8007CCD8 = temp_a1;
-            *(s32 *)((arg0 * 4) + D_8007C404) = D_8007B210;
+            *(s32 *)((arg0 * 4) + D_8007C404) = blinkFrameCount;
             ((__repair_field_48 *)temp_s0)->value = 2;
         }
     }

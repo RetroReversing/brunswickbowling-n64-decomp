@@ -16,7 +16,7 @@ M2C_UNK func_80023B50(void *);                      /* extern */
 s32 func_80023DC0();                                /* extern */
 M2C_UNK func_80037900(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80037908(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8003E740(M2C_UNK *);                   /* extern */
+M2C_UNK freeSpriteGroup(M2C_UNK *);                   /* extern */
 M2C_UNK func_8003EB8C(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_800835DC;
@@ -32,7 +32,7 @@ void updateHudRecord(void *hudRecord) {
 
     currentValue = func_80023DC0();
     if (D_800835E0 >= 0) {
-        func_8003E740(&D_80083AF0);
+        freeSpriteGroup(&D_80083AF0);
         func_80037900(&D_8008C8F4, 0x19, 0x4E2);
         func_80045278(&hudRec, 0);
         func_80037908(&D_8008C8F4, 0x4E2);

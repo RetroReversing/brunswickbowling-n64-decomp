@@ -22,7 +22,7 @@ s32 func_80015E04();
 s32 func_80020178();
 s32 func_8002FF50();
 s32 func_8002FFC0();
-s32 func_80030018();
+s32 checkTiebreak();
 s32 func_80030EF8();
 s32 isPlayerIdFree();
 s32 func_800316AC();
@@ -34,7 +34,7 @@ extern char playerNames[];
 extern char playerNameTable[];
 extern s32 D_80082760;
 extern char D_80083110[];
-extern char D_80083BA8[];
+extern char saveStream[];
 extern s32 D_80084E60;
 extern char matchModeState[];
 extern char D_8008BA90[];
@@ -151,9 +151,9 @@ do { __base_D_8007F618 = playerNames; var_a0_3 = __base_D_8007F618 + 0x1CC; } wh
             }
             
             D_80083BB0 = 1;
-            { char *base = (char *)&D_80083BA8; *(int *)(base + 0x5494) = 0; func_80020178(base); }
+            { char *base = (char *)&saveStream; *(int *)(base + 0x5494) = 0; func_80020178(base); }
         } else {
-            { func_80030018(__base_D_8008B3A4); }
+            { checkTiebreak(__base_D_8008B3A4); }
 for (;;)
 {
             if (isPlayerIdFree(__base_D_8008B3A4) != 0) {

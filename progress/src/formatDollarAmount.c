@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-s32 string_length_8003aea0(M2C_UNK *);                       /* extern */
+s32 stringLength(M2C_UNK *);                       /* extern */
 M2C_UNK copyString(void *, M2C_UNK *, s32);      /* extern */
 extern M2C_UNK strFmtInt;
 
@@ -34,7 +34,7 @@ extern M2C_UNK strFmtInt;
     outPtr = out;
     digitsPtr = digits;
     sprintfToBuffer(digitsPtr, &strFmtInt, value);
-    digitCount = string_length_8003aea0(digitsPtr);
+    digitCount = stringLength(digitsPtr);
     groupIdx = 0;
     temp3 = ((digitCount - 1) / 3) + 1;
     temp = temp3;

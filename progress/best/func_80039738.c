@@ -4,7 +4,7 @@ typedef struct { char p0[0x10]; s16 m10; s16 m12; char p14[2]; u16 m16; u16 m18;
 typedef struct { char p0[0x28]; u8 a; u8 b; u8 c; } Tbl1;
 typedef struct { char p0[2]; u16 m2; } D8E8T;
 extern Tbl1 currentFont;
-extern D8E8T D_8008D8E8;
+extern D8E8T hudSuppressFlag;
 extern s32 D_8008C5D0;
 extern Slot D_8008CD70, D_8008CDF0, D_8008CE30, D_8008CDB0, D_8008CCF0, D_8008CD30, D_8008CE70;
 extern s32 measureNameWidth(s32 *, u8 *);
@@ -133,7 +133,7 @@ void func_80039738(s32 *arg0, u32 arg1, s32 arg2, s32 arg3, u16 arg4, u8 *arg5) 
                     OUTR.b12 = currentFont.b;
                     OUTR.b13 = currentFont.c;
                     OUTR.sel = s3;
-                    OUTR.z = D_8008D8E8.m2;
+                    OUTR.z = hudSuppressFlag.m2;
                     A0U16(0x38) = A0U16(0x38) + 1;
                 }
                 if ((s3 & 1) != 0) {

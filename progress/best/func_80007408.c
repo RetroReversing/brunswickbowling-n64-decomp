@@ -22,7 +22,7 @@ extern f64 D_80072670;
 extern f64 D_80072678;
 extern f64 D_80072680;
 extern f64 D_80072688;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern char D_8007C42C[];
 extern char frameRecs[];
 extern char D_8007D508[];
@@ -97,7 +97,7 @@ f64 __repair_var_fa0_1;
     {
         M2C_FIELD(((s32)(arg0 * 0xC8) + (s32)&frameRecs), s32 *, 0x48) = 3;
 block_9:
-        *(s32 *)((s32)(arg0 * 4) + (s32)&D_8007C42C) = D_8007B210;
+        *(s32 *)((s32)(arg0 * 4) + (s32)&D_8007C42C) = blinkFrameCount;
         func_80004B64(__repair_var_fa0_1,  var_fa1);
         return;
     }

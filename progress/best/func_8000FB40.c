@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 averageFrames();
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern char D_8007BB04[];
 extern s32 D_8007C3F4;
 
@@ -33,7 +33,7 @@ int __repair_literal;
     var_s4 = 1;
 __repair_literal = 1;
 
-    if ((D_8007B210 - 1) > __repair_literal) {
+    if ((blinkFrameCount - 1) > __repair_literal) {
         var_s1 = 1 * 2;
         for (;;)
         {
@@ -49,7 +49,7 @@ __repair_literal = 1;
             var_s4 = var_s1;
             var_s1 = var_s4 * 2;
         }
-        if (var_s4 < (D_8007B210 - 1))
+        if (var_s4 < (blinkFrameCount - 1))
         {
             continue;
         }

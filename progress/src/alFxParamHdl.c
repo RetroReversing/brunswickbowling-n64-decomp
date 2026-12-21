@@ -22,7 +22,7 @@ typedef struct S0
 extern u8 *D_80097C20;
 extern f64 D_8007A440;
 extern f64 D_8007A448;
-void func_80060F50(void *);
+void initLowPassFilter(void *);
 s32 alFxParamHdl(S0 *arg0, s32 arg1, s32 *arg2)
 {
   s32 n = arg1 - 2;
@@ -66,7 +66,7 @@ s32 alFxParamHdl(S0 *arg0, s32 arg1, s32 *arg2)
       if (arg0->arr[arg1].f20 != NULL)
       {
         *((s16 *) arg0->arr[arg1].f20) = val;
-        func_80060F50(arg0->arr[arg1].f20);
+        initLowPassFilter(arg0->arr[arg1].f20);
       }
       break;
   }

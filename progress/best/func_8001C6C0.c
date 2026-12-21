@@ -17,7 +17,7 @@ extern int D_8008D8F0;
 extern int D_8008D8FC;
 extern int D_8008D90C;
 s32 func_800137B0();
-void func_800235F0(void *arg0);
+void initMenuRecord(void *arg0);
 s32 func_80023634();
 void func_80029B08(s32 arg0, s32 arg1, s32 arg2);
 extern char D_80074BF0[];
@@ -34,7 +34,7 @@ extern char D_80083300[];
 extern s32 D_80083A70;
 extern char D_8008AFB0[];
 extern char D_8008CEB0[];
-extern char D_8008CF28[];
+extern char assignControllerText[];
 
 void func_8001C6C0(void *arg0) {
     char *var_t0;
@@ -50,7 +50,7 @@ void func_8001C6C0(void *arg0) {
     s32 var_t4;
     void *temp_v0;
 
-    func_800235F0(arg0);
+    initMenuRecord(arg0);
     func_80023634(arg0, D_80074BF0, D_800830B0, 6, D_80083300, 0);
     var_a2 = 1;
     var_a0 = (void *)&selectMenuEntries;
@@ -77,7 +77,7 @@ void func_8001C6C0(void *arg0) {
     { M2C_FIELD(temp_a0, s32 **, 0xC) = D_80074C0C; }
     M2C_FIELD(var_a0, s32 *, 0x20) = 0;
     temp_v1 = (s8 *)var_a0 + 0x20;
-    M2C_FIELD(temp_v1, s32 **, 8) = D_8008CF28;
+    M2C_FIELD(temp_v1, s32 **, 8) = assignControllerText;
     M2C_FIELD(temp_v1, s32 *, 4) = 1;
     M2C_FIELD(temp_v1, s32 **, 0xC) = D_80074C18;
 loop_1:

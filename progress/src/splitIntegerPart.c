@@ -2,27 +2,27 @@
 /* identical to splitIntegerPart in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef union { f64 d; u32 w[2]; u8 b[8]; } U;
 
-f64 splitIntegerPart(f64 x, U *p) {
-    s32 e;
-    s32 i;
+/* Returns the fractional part of x (modf-style); bits receives x's integer part with the fraction bits cleared. */ f64 splitIntegerPart(f64 x, U *bits) {
+    s32 exponent;
+    s32 byteIndex;
 
-    p->d = x;
-    e = ((p->w[0] >> 20) & 0x7FF) - 0x3FF;
-    if (e < 0) {
-        p->w[0] = 0;
-        p->w[1] = 0;
+    bits->d = x;
+    exponent = ((bits->w[0] >> 20) & 0x7FF) - 0x3FF;
+    if (exponent < 0) {
+        bits->w[0] = 0;
+        bits->w[1] = 0;
         return x;
     }
-    if (e >= 52) {
-        p->d = x;
+    if (exponent >= 52) {
+        bits->d = x;
         return 0.0;
     }
-    e += 12;
-    i = e >> 3;
-    p->b[i] &= 0xFF << (8 - (e & 7));
-    while (i < 7) {
-        i++;
-        p->b[i] = 0;
+    exponent += 12;
+    byteIndex = exponent >> 3;
+    bits->b[byteIndex] &= 0xFF << (8 - (exponent & 7));
+    while (byteIndex < 7) {
+        byteIndex++;
+        bits->b[byteIndex] = 0;
     }
-    return x - p->d;
+    return x - bits->d;
 }

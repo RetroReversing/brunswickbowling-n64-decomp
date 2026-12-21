@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK dispatchChildMessage(M2C_UNK *, s32, s32, s32);    /* extern */
-M2C_UNK func_8003FD9C(void *, s32, M2C_UNK);        /* extern */
+M2C_UNK resetScoreTracking(void *, s32, M2C_UNK);        /* extern */
 extern f64 D_80079128;
 extern f32 D_80079130;
 extern f32 D_80079134;
@@ -25,10 +25,10 @@ extern M2C_UNK D_8007D700;
 extern M2C_UNK D_8008BA90;
 extern u32 blinkTimer;
 extern s32 D_8008EAB4[];
-extern u8 D_8009C220[];
+extern u8 scoreBitmap[];
 extern u16 playerScores[];
-extern s32 D_8009C430[];
-extern u16 D_8009C528;
+extern s32 scoreSlotFlags[];
+extern u16 scoreQueueHead;
 extern s32 D_8009DB84;
 
 void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
@@ -83,7 +83,7 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
     var_a1 = arg1;
     var_a2 = arg2;
     var_t8 = var_a1;
-    temp = (D_8009C528 + 0x3D) % 62;
+    temp = (scoreQueueHead + 0x3D) % 62;
     do { var_t5 = temp;
     if ((u32) blinkTimer >= (u32) M2C_FIELD(arg0, u32 *, 0x2C)) {
         var_ft0 = (f64) D_8009DB84;
@@ -96,8 +96,8 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
         var_a0 = (u32) temp_fv0;
         blinkTimer += var_a0;
     }
-    var_t7 = D_8009C430;
-    var_t1 = &D_8009C528;
+    var_t7 = scoreSlotFlags;
+    var_t1 = &scoreQueueHead;
     var_t0 = 1;
     var_t2 = (s32 *) playerScores; } while (0);
     var_t6 = D_8008EAB4;
@@ -148,11 +148,11 @@ __repair_temp_s2_arm = temp_s2;
                                                         var_s0 += 1;
                                                     } else {
                                                         if (temp_a3 != 0) {
-                                                            temp_v1_4 = D_8009C220 + temp_a3 - 0x200;
+                                                            temp_v1_4 = scoreBitmap + temp_a3 - 0x200;
                                                             *temp_v1_4 |= __repair_temp_s2_arm;
                                                         }
                                                         if (temp_a2 != 0) {
-                                                            temp_v1_5 = D_8009C220 + temp_a2 - 0x200;
+                                                            temp_v1_5 = scoreBitmap + temp_a2 - 0x200;
                                                             *temp_v1_5 |= __repair_temp_s2_arm;
                                                         }
                                                         if (var_t8 == NULL) {
@@ -177,12 +177,12 @@ __repair_temp_s2_arm = temp_s2;
                                                 } else {
                                                     if (temp_a3 != 0) {
 do {
-                                                        temp_v1_6 = D_8009C220 + temp_a3 - 0x200;
+                                                        temp_v1_6 = scoreBitmap + temp_a3 - 0x200;
                                                         *temp_v1_6 &= temp_s3;
 } while (0);
 }
                                                     if (temp_a2 != 0) {
-                                                        temp_v1_7 = D_8009C220 + temp_a2 - 0x200;
+                                                        temp_v1_7 = scoreBitmap + temp_a2 - 0x200;
                                                         *temp_v1_7 &= temp_s3;
                                                     }
                                                     goto block_39;
@@ -215,7 +215,7 @@ do {
             M2C_FIELD(arg0, u32 *, 0x24) = 0U;
             return;
         }
-        func_8003FD9C(arg0, (s32) var_a1, var_a2);
+        resetScoreTracking(arg0, (s32) var_a1, var_a2);
     } else {
         M2C_FIELD(arg0, u32 *, 0x24) = 0U;
     }

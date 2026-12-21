@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016550(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setActiveItem(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_80016610(M2C_UNK *);                   /* extern */
 s32 func_80016C70(M2C_UNK *);                       /* extern */
 s32 func_80016CF0(M2C_UNK *);                       /* extern */
@@ -25,7 +25,7 @@ extern M2C_UNK playerNameTable;
 extern M2C_UNK D_800827A4;
 extern M2C_UNK D_80082D70;
 extern s32 D_80082DD8;
-extern M2C_UNK D_8008C9CC;
+extern M2C_UNK voiceSlotBase;
 extern M2C_UNK D_8008CB50;
 extern M2C_UNK D_8008E9B0;
 extern s32 blinkTimer;
@@ -47,7 +47,7 @@ extern s32 blinkTimer;
     if (remaining == 0) {
         func_8003875C(&D_8008CB50, 0);
         func_80038924(&D_8008CB50, 2);
-        resetTimedWaitState(&D_8008C9CC);
+        resetTimedWaitState(&voiceSlotBase);
         return 1;
     }
     if (skipPressed == 0) {
@@ -69,7 +69,7 @@ block_7:
             }
         }
         func_8003FF5C(&D_8008E9B0, 0x5DC);
-        func_80016550(&D_800827A4, &D_80082D70);
+        setActiveItem(&D_800827A4, &D_80082D70);
         return 2;
     }
     return 1;

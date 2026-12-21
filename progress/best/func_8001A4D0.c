@@ -20,7 +20,7 @@ s32 func_80016868();
 s32 func_80019750();
 s32 func_8001A028();
 s32 randRange();
-s32 func_8002DC80();
+s32 nextTurnWraps();
 s32 func_80038924();
 s32 syncEntryTable();
 s32 func_80047D74();
@@ -69,7 +69,7 @@ void func_8001A4D0(void *arg0) {
     if (pinScoringDisabled[0] != 0) {
         var_s2 = 0;
         temp_s0 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[currentPlayer], void **, 0x44);
-        if ((func_8002DC80(&pinScoringDisabled[0], currentPlayer) != 0) || (D_8008AB40 == 2)) {
+        if ((nextTurnWraps(&pinScoringDisabled[0], currentPlayer) != 0) || (D_8008AB40 == 2)) {
             var_s2 = 1;
         }
         if (var_s2 != 0) {

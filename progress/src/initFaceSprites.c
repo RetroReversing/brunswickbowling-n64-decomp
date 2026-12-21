@@ -25,9 +25,9 @@ typedef struct FaceSet {
     char *namesBuf[7];      /* 0x0C: portrait and frame names */
 } FaceSet;
 
-void func_8003E740(void *); /* matched callee */
+void freeSpriteGroup(void *); /* matched callee */
 M2C_UNK initSprite(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_80078EF8;
+extern M2C_UNK spriteTag;
 extern M2C_UNK D_80078F00;
 extern M2C_UNK D_80078F08;
 extern M2C_UNK D_80078F10;
@@ -41,7 +41,7 @@ extern M2C_UNK faceSprite;
  * sprite on screen using its width and height. */
 void initFaceSprites(FaceSet *faces) {
     if (faces->initialized != 1) {
-        func_8003E740(faces);
+        freeSpriteGroup(faces);
         faces->names = faces->namesBuf;
         faces->namesBuf[0] = (char *) &D_80078F00;
         faces->namesBuf[1] = (char *) &D_80078F08;
@@ -51,7 +51,7 @@ void initFaceSprites(FaceSet *faces) {
         faces->namesBuf[5] = (char *) &D_80078F28;
         faces->initialized = 1;
         faces->namesBuf[6] = (char *) &D_80078F30;
-        initSprite(&faceSprite, (M2C_UNK *) faces->namesBuf[0], &D_80078EF8, 0);
+        initSprite(&faceSprite, (M2C_UNK *) faces->namesBuf[0], &spriteTag, 0);
         M2C_FIELD(&faceSprite, s16 *, 0x10) = (s16) (0x1E0 - ((u16) M2C_FIELD(&faceSprite, u16 *, 0x16) >> 1));
         M2C_FIELD(&faceSprite, s16 *, 0x12) = (s16) (0x82 - ((u16) M2C_FIELD(&faceSprite, u16 *, 0x18) >> 1));
     }

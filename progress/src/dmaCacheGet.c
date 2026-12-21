@@ -25,11 +25,11 @@ typedef struct DmaBlock {
 } DmaBlock;
 
 extern u32 D_800A5AB0;
-extern DmaBlock *D_800A5AF0;
+extern DmaBlock *dmaActiveHead;
 extern DmaBlock *dmaFreeHead;
 extern OSIoMesg *D_800A5AFC;
 extern u32 dmaBufSize;
-extern s32 D_800A5B08;
+extern s32 dmaPendingMsgs;
 extern OSMesgQueue dmaMsgQueue;
 extern OSPiHandle *dmaPiHandle;
 extern OSPiHandle *D_800A5B30;
@@ -56,7 +56,7 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
     }
     endAddr = addr + len;
     prevBlock = 0;
-    for (block = D_800A5AF0; block != 0; block = block->next) {
+    for (block = dmaActiveHead; block != 0; block = block->next) {
         if (addr < block->addr) {
             break;
         }
@@ -68,7 +68,7 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
     }
     newBlock = dmaFreeHead;
     if (newBlock == 0) {
-        return D_800A5AF0;
+        return dmaActiveHead;
     }
     dmaFreeHead = newBlock->next;
     if (prevBlock != 0) {
@@ -80,15 +80,15 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
         prevBlock->next = newBlock;
     } else {
         newBlock->prev = 0;
-        newBlock->next = D_800A5AF0;
-        if (D_800A5AF0 != 0) {
-            D_800A5AF0->prev = newBlock;
+        newBlock->next = dmaActiveHead;
+        if (dmaActiveHead != 0) {
+            dmaActiveHead->prev = newBlock;
         }
-        D_800A5AF0 = newBlock;
+        dmaActiveHead = newBlock;
     }
     newBlock->addr = addr & ~1;
     newBlock->state = 2;
-    dmaMsg = &D_800A5AFC[D_800A5B08++];
+    dmaMsg = &D_800A5AFC[dmaPendingMsgs++];
     dmaMsg->hdr.pri = 0;
     dmaMsg->hdr.retQueue = &dmaMsgQueue;
     dmaMsg->dramAddr = newBlock->buf;

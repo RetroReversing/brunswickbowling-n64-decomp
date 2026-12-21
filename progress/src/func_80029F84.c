@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037264(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK copyTileRun(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_80089B2C;
 extern s32 D_80089B3C;
@@ -24,7 +24,7 @@ extern M2C_UNK D_8008C894;
 extern s32 blinkTimer;
 
 void func_80029F84(void) {
-    func_80037264(M2C_FIELD(&D_80089B2C, s32 *, 0), 0, 5, 0, (s32) M2C_FIELD(&D_80089B2C, u8 *, 5), 4);
+    copyTileRun(M2C_FIELD(&D_80089B2C, s32 *, 0), 0, 5, 0, (s32) M2C_FIELD(&D_80089B2C, u8 *, 5), 4);
     D_80089B3C = blinkTimer;
     startVoiceRequest(&D_8008C894, 0);
 }

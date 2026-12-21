@@ -1,20 +1,20 @@
 void listInsertAfter(void *, void **);
 void func_80023220(void *);
 u32 randRange(s32);
-void func_8002E54C(s32 *);
+void decrementCountDisplay(s32 *);
 void func_8003FEDC(void *);
 void setObjectPos(void *, f32, f32, f32);
 void syncEntryTable(void *);
 s32 func_80011C10(s32, s32, f64 *, f64 *);
 s32 func_800149E4(s32 *);
-s32 func_80016550(s32 *, s32 *);
+s32 setActiveItem(s32 *, s32 *);
 s32 func_80016F8C();
 s32 func_800177C0(void *);
 s16 applyThrowResult(void *, s32);
 s32 func_80017D3C(void *);
 s32 func_80019ACC(s32 *);
 s32 func_8002E3A0(s32 *);
-s32 func_8002E4A8(s32 *);
+s32 advanceCountDisplay(s32 *);
 s32 func_80038924(s32 *, s32);
 s32 func_8003AEBC(u8);
 s32 func_8004600C(s32 *);
@@ -230,11 +230,11 @@ void func_80017E7C(void *arg0_in)
     {
       if (D_8008ABE0 < __repair_narrow_temp_s7)
       {
-        func_8002E4A8(&D_8008ABE0);
+        advanceCountDisplay(&D_8008ABE0);
       }
       else
       {
-        func_8002E54C(&D_8008ABE0);
+        decrementCountDisplay(&D_8008ABE0);
       }
     }
     else
@@ -288,7 +288,7 @@ void func_80017E7C(void *arg0_in)
     if (var_a0_2 != 0)
     {
       hoist_D_800827A4 = &D_800827A4;
-      func_80016550(hoist_D_800827A4, &D_80082E90);
+      setActiveItem(hoist_D_800827A4, &D_80082E90);
     }
     var_v1 = 0;
     if (((*((u8 *) (((char *) (*((s32 *) ((currentPlayer[0] * 4) + playerNameTable)))) + 0x18))) ^ 2) != 0)

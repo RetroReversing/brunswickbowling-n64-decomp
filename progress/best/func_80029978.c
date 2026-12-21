@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80039738(s32, s32, s32, s16, s32, s32); /* extern */
 M2C_UNK func_80045188(M2C_UNK *, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_8008CEEC;
+extern M2C_UNK blankEntry;
 extern M2C_UNK hudRec;
 
 void func_80029978(void *arg0) {
@@ -33,7 +33,7 @@ void func_80029978(void *arg0) {
 
     var_s4 = 0;
 
-    __base_D_8008CEEC = &D_8008CEEC;
+    __base_D_8008CEEC = &blankEntry;
     var_s2 = 0;
     func_80045188(&hudRec, M2C_FIELD(arg0, s16 *, 0), M2C_FIELD(arg0, s16 *, 2), M2C_FIELD(arg0, s16 *, 4), (s32) M2C_FIELD(arg0, s16 *, 6), (s32) M2C_FIELD(arg0, u8 *, 8), (s32) M2C_FIELD(arg0, u8 *, 9), (s32) M2C_FIELD(arg0, u8 *, 0xA), 1);
     var_s0 = M2C_FIELD(arg0, u16 *, 0x14);

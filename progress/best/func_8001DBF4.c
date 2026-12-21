@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8001DAD8();
-s32 func_800235F0();
+s32 initMenuRecord();
 s32 func_80023634();
 s32 initFaceSprites();
 s32 func_8003F2B8();
@@ -23,11 +23,11 @@ extern char D_80075334[];
 extern s32 playerConfigs;
 extern char D_800834E0[];
 extern char D_80083534[];
-extern char D_80083588[];
+extern char selectMenuList[];
 extern s32 D_800835DC;
 extern s32 D_800835E0;
-extern s32 D_800835E4;
-extern s32 D_800835E8;
+extern s32 selectMenuListPtr;
+extern s32 selectMenuOwner;
 extern char D_80083AF0[];
 extern char D_800991C0[];
 extern s32 GotoMapSpecial;
@@ -52,7 +52,7 @@ void func_8001DBF4(void *arg0) {
     s32 var_a2;
 
     s32 *old;
-    func_800235F0();
+    initMenuRecord();
     var_a2 = 0;
     var_a0 = D_800991C0;
     D_800835DC = -2;
@@ -60,16 +60,16 @@ void func_8001DBF4(void *arg0) {
     D_800835E0 = -1;
     do {
         (((Rec_func_8001DBF4_var_a0 *) var_a0)->m0) = (s32) *(s32 *)((char *) (&playerConfigs) + var_a2 * 0x18);
-        if (arg0 == D_80083588) {
+        if (arg0 == selectMenuList) {
             (((Rec_func_8001DBF4_var_a0 *) var_a0)->m4) = -1;
         } else {
-            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m4) = (s32) D_800835E4;
+            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m4) = (s32) selectMenuListPtr;
         }
         if (arg0 == D_800834E0) {
             (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &GotoMapSpecial;
         } else if (arg0 == D_80083534) {
             (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &GotoMapByID;
-        } else if (arg0 == D_80083588) {
+        } else if (arg0 == selectMenuList) {
             (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &func_8001DA9C;
         }
         do { old = var_a0; } while (0);
@@ -79,13 +79,13 @@ void func_8001DBF4(void *arg0) {
     } while (var_a2 < 7);
     if (arg0 == D_800834E0) {
         var_a1_2 = D_80075304;
-        func_80023634(arg0, var_a1_2, D_800991C0, 7, D_800835E8, 0);
+        func_80023634(arg0, var_a1_2, D_800991C0, 7, selectMenuOwner, 0);
     } else {
         if (arg0 == D_80083534) {
             var_a1_2 = D_8007531C;
-            func_80023634(arg0, var_a1_2, D_800991C0, 7, D_800835E8, 0);
-        } else if (arg0 == D_80083588) {
-            func_80023634(arg0, D_80075334, D_800991C0, 7, D_800835E8, 0);
+            func_80023634(arg0, var_a1_2, D_800991C0, 7, selectMenuOwner, 0);
+        } else if (arg0 == selectMenuList) {
+            func_80023634(arg0, D_80075334, D_800991C0, 7, selectMenuOwner, 0);
             func_8003F2B8(D_80083AF0);
             initFaceSprites(D_80083AF0);
         }

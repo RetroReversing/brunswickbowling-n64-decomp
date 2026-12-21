@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800162E0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800235F0(void *);                      /* extern */
+M2C_UNK initMenuRecord(void *);                      /* extern */
 M2C_UNK func_80023634(void *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8003E500(M2C_UNK *, M2C_UNK);          /* extern */
@@ -41,7 +41,7 @@ extern M2C_UNK D_8008F0FC;
 
     setSpriteMode(&D_8008F0BC, 1);
     setSpriteMode(&D_8008F0FC, 1);
-    func_800235F0(arg0);
+    initMenuRecord(arg0);
     func_80023634(arg0, &D_80074D70, 0, 0, &D_80083430, 0);
     D_80083200 = 1;
     hudRec = (__base_D_8001CB70 = &D_8001CB70);

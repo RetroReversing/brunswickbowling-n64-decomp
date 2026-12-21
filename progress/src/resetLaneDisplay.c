@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80037310(s32);                         /* extern */
 M2C_UNK func_80043A2C(M2C_UNK *);                   /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8008BA48;
 extern s32 D_8008BA50;
 extern s32 D_8008BA58;
@@ -31,7 +31,7 @@ extern M2C_UNK hudRec;
     s32 markerPos;
 
     func_80043A2C(&hudRec);
-    markerPos = (s32) (M2C_FIELD(lane, s16 *, 0x2FA) * 0xCC) / (s32) D_8007B210;
+    markerPos = (s32) (M2C_FIELD(lane, s16 *, 0x2FA) * 0xCC) / (s32) blinkFrameCount;
     func_80037310(D_8008BA48);
     func_80037310(D_8008BA50);
     func_80037310(D_8008BA58);

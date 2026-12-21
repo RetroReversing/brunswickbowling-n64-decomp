@@ -24,7 +24,7 @@ extern M2C_UNK D_80076918;
 extern s32 currentPlayer;
 extern s32 playerNameTable[];
 extern s32 D_80082760;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK assignControllerText;
 
 typedef struct {
     char pad0[0x18];
@@ -56,10 +56,10 @@ void func_8002BA18(void *arg0) {
         temp_s0 = D_8008B3C8.m4;
         temp_v1 = *(s32 *)((temp_s0 * 4) + D_8008B3C8.mC);
         sp78 = temp_v1;
-        func_80039738(&D_8008CF28, 7, 1, 0x19F, 0x83, temp_v1);
+        func_80039738(&assignControllerText, 7, 1, 0x19F, 0x83, temp_v1);
         formatOrdinal(sp58, temp_s0 + 1);
         formatOrdinal(sp68, (M2C_FIELD(playerNameTable[currentPlayer], s8 *, 0x2F) + 1) % 100000);
         sprintfToBuffer(sp18, &D_80076918, sp58, sp68);
-        func_80039738(&D_8008CF28, 7, 1, 0x19F, 0x8E, sp18);
+        func_80039738(&assignControllerText, 7, 1, 0x19F, 0x8E, sp18);
     }
 }

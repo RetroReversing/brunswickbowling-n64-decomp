@@ -6,7 +6,7 @@ extern s32 syncEntryTable(void *);
 extern s32 func_80047B44(void *);
 extern u8 D_800827A4[];
 extern s32 D_80089C54;
-extern u8 D_8008C9CC[];
+extern u8 voiceSlotBase[];
 extern u8 D_800926E8[];
 
 typedef struct { u8 pad_0[0x1A]; u16 phase; s32 restartPending; } VoiceState;
@@ -24,14 +24,14 @@ s32 updateVoicePhase(void *voice) {
         switch (nextPhase) {
         case 3:
         case 4:
-            func_80037F38(D_8008C9CC);
+            func_80037F38(voiceSlotBase);
             break;
         case 5:
-            func_80037E40(D_8008C9CC);
+            func_80037E40(voiceSlotBase);
             break;
         case 0:
         case 1:
-            func_80037DCC(D_8008C9CC);
+            func_80037DCC(voiceSlotBase);
             break;
         default:
             break;

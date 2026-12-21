@@ -19,7 +19,7 @@ extern int D_80089864;
 extern int D_8008EB3C;
 s32 func_80014530();
 s32 func_800163B0();
-s32 func_80022560();
+s32 startLegalScreen();
 s32 func_80022B18();
 s32 func_800379D0();
 s32 func_80038EF0();
@@ -28,10 +28,10 @@ s32 initSceneObjects();
 s32 func_8003F2F0();
 s32 func_8003F358();
 s32 func_8003F8BC();
-s32 func_8003FCC8();
+s32 recordContPadSlot();
 s32 func_8003FF0C();
 s32 func_80041690();
-s32 func_800420C8();
+s32 showLegalSprite();
 s32 finishHudFrame();
 s32 func_800431F4();
 s32 func_80045278();
@@ -45,7 +45,7 @@ extern char D_80083AF0[];
 extern char D_800890E8[];
 extern char D_800891B0[];
 extern char D_80089830[];
-extern char D_8008C9CC[];
+extern char voiceSlotBase[];
 extern char D_8008CC80[];
 extern char D_8008E9B0[];
 extern char pfsOpState[];
@@ -65,20 +65,20 @@ typedef struct { unsigned char head[0x8]; int field; } __repair_view8_s32;
     func_800431F4(hudRec);
     initSceneObjects(D_80083AF0);
     func_80045278(hudRec, 0);
-    func_800420C8(hudRec, D_80077944);
+    showLegalSprite(hudRec, D_80077944);
     func_8004684C(0x78);
     func_80045278(hudRec, 1);
-    func_800420C8(hudRec, D_80077950);
+    showLegalSprite(hudRec, D_80077950);
     func_8004684C(0x78);
     func_80045278(hudRec, 1);
-    func_800420C8(hudRec, D_8007795C);
+    showLegalSprite(hudRec, D_8007795C);
     func_8004684C(0x78);
     func_80045278(hudRec, 1);
     func_80022B18(D_800891B0);
     func_80041690(pfsOpState);
     func_800163B0(D_800827A4);
     func_8003F2F0(D_80083AF0);
-    func_80022560(D_800890E8);
+    startLegalScreen(D_800890E8);
     (((__repair_view9C_s32 *)&D_80083AF0)->field) = 0;
     (((__repair_viewA0_s32 *)&D_80083AF0)->field) = 0;
 for (;;)
@@ -95,7 +95,7 @@ for (;;)
         goto loop_goto_1;
     }
     func_8003F8BC(D_8008E9B0, 1);
-    func_800379D0(D_8008C9CC);
+    func_800379D0(voiceSlotBase);
     taskFuncs = M2C_FIELD(task, void **, 0x10);
     M2C_FIELD(taskFuncs, s32 (**)(void *), 0x14)(task + M2C_FIELD(taskFuncs, s16 *, 0x10));
     if (D_80082040 != 0) {
@@ -108,7 +108,7 @@ for (;;)
         func_8003F358(D_80083AF0, 0);
     }
     finishHudFrame(hudRec);
-    func_8003FCC8();
+    recordContPadSlot();
     continue;
 break;
 }

@@ -1,5 +1,5 @@
 extern int statsEnabled;
-extern int D_80089028;
+extern int rosterInitialized;
 extern int tvRoundCounter;
 extern int D_8008903C;
 extern int D_80083BB0;
@@ -8,14 +8,14 @@ s32 func_80020178();
 s32 func_8002110C();
 s32 func_80021324();
 s32 func_80030EF8();
-s32 func_80031350();
+s32 setActiveListItem();
 s32 isPlayerIdFree();
 s32 func_80031780();
 s32 awardPlacePoints();
 extern s32 D_8007D704;
 extern u8 playerCount[];
 extern void *playerNameTable;
-extern char D_80083BA8[];
+extern char saveStream[];
 extern s32 tallyDisabled;
 extern s32 pinScoringDisabled;
 extern char D_8008B110[];
@@ -63,7 +63,7 @@ void func_8002EDE0(void *arg0)
     s32 var_s1_2_arm;
     s32 var_s1_arm;
     var_s1_arm = 0;
-    if (D_80089028 != 0)
+    if (rosterInitialized != 0)
     {
       func_8002110C();
       var_a0 = 0;
@@ -109,7 +109,7 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
           }
       }
 
-      func_80021324(D_80083BA8);
+      func_80021324(saveStream);
       var_a0 = 0;
     }
     if ((*(hoist_D_8008B3E8)) == 9)
@@ -124,7 +124,7 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
       func_80030EF8(matchModeState);
       return;
     }
-    func_80031350(matchModeState, D_8008B110);
+    setActiveListItem(matchModeState, D_8008B110);
     return;
   }
   var_v1 = 0;
@@ -173,7 +173,7 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
     {
       
       D_80083BB0 = 1;
-      { char *base = (char *)&D_80083BA8; *(int *)(base + 0x5494) = 0; func_80020178(base); }
+      { char *base = (char *)&saveStream; *(int *)(base + 0x5494) = 0; func_80020178(base); }
     }
   }
   *((s32 *) (((char *) arg0) + 0x14)) = 1;

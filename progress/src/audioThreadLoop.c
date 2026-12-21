@@ -41,7 +41,7 @@ typedef struct {
 } AudBuf;
 void osAiSetNextBuffer(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
-void func_8005F2A4(void);
+void dmaRetireRequests(void);
 s32 func_8005FA78(u32);
 u32 func_80060D50(void);
 s32 func_80060D60(void);
@@ -77,7 +77,7 @@ void audioThreadLoop(void) {
             audStatus = func_80060D60();
             frameLen = func_80060D50() >> 2;
         } while (audStatus & 0x80000000);
-        func_8005F2A4();
+        dmaRetireRequests();
         if (audPrevFrameBuf != NULL && cmdBytes != 0) {
             osAiSetNextBuffer(audPrevFrameBuf->addr, audPrevFrameBuf->len << 2);
         }

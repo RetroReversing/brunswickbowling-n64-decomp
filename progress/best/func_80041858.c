@@ -5,7 +5,7 @@ void removeNameChar(void *, s32);
 void func_8004183C(void *);
 s32 insertNameChar(void *, u8, u32);
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);
-u32 string_length_8003aea0(s32);
+u32 stringLength(s32);
 extern M2C_UNK D_8008C864;
 extern M2C_UNK D_8008C87C;
 extern M2C_UNK D_8008C894;
@@ -75,16 +75,16 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
         startVoiceRequest(&D_8008C87C, 1);
         return 0;
     case 0x216:
-        if (string_length_8003aea0(sp10) != 0) {
-            removeNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, string_length_8003aea0(sp10) - 1);
+        if (stringLength(sp10) != 0) {
+            removeNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, stringLength(sp10) - 1);
             startVoiceRequest(&D_8008C864, 1);
         } else {
             startVoiceRequest(&D_8008C8AC, 1);
         }
         return 0;
     case 0x20A:
-        if (string_length_8003aea0(sp10) < 7) {
-            if (insertNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, D_8008ECEC[((Rec_func_80041858_arg0 *) arg0)->m118], string_length_8003aea0(sp10)) != 0) {
+        if (stringLength(sp10) < 7) {
+            if (insertNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, D_8008ECEC[((Rec_func_80041858_arg0 *) arg0)->m118], stringLength(sp10)) != 0) {
                 startVoiceRequest(&D_8008C864, 1);
                 return 0;
             }

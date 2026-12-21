@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 dmaReadUnaligned();
 s32 strncmp();
-extern u32 D_8009DA60;
+extern u32 scoreRecordCount;
 extern s32 D_8009DA68;
-extern s32 D_8009DA70;
+extern s32 scoreRecords;
 extern s32 D_8009DA74;
-extern char D_B0287D00[];
+extern char scoreRecordsRom[];
 
 s32 func_80050774(s32 arg0, s32 *arg1) {
     u32 *__base_D_8009DA60;
@@ -28,13 +28,13 @@ s32 func_80050774(s32 arg0, s32 *arg1) {
     char *__base_D_B0287D00;
     s32 *__base_D_8009DA68;
 
-    __base_D_B0287D00 = D_B0287D00;
+    __base_D_B0287D00 = scoreRecordsRom;
 
     __base_D_8009DA68 = &D_8009DA68;
 
-    var_s1 = D_8009DA70;
+    var_s1 = scoreRecords;
     var_s2 = 0;
-    __base_D_8009DA60 = D_8009DA60;
+    __base_D_8009DA60 = scoreRecordCount;
     if ((*__base_D_8009DA60) != 0) {
         var_s0 = var_s1 + 0x18;
 loop_2:

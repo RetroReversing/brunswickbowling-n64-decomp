@@ -5,35 +5,35 @@ s32 convertNumberToDigits(s32, s32, s32, s32 *, s32);
 
 /* Formats a number into a 40-digit buffer: converts it to 20 digits, then either pads the fraction with zeros or
  * rounds the digits and returns the shared result string in D_8009EDD0. */
-void *formatNumberToBuffer(s32 value, s32 ndigits, s32 scale, s32 *decpt, s32 sign)
+void *formatNumberToBuffer(s32 value, s32 ndigits, s32 decimals, s32 *decpt, s32 sign)
 {
-    s8 *digits;
-    s32 exponent;
-    s32 pad;
+    s8 *digitStr;
+    s32 decExp;
+    s32 digitsWanted;
 
 #ifdef PORT
-    digits = (s8 *)(unsigned long)(u32)convertNumberToDigits(value, ndigits, 0x14, decpt, sign);
+    digitStr = (s8 *)(unsigned long)(u32)convertNumberToDigits(value, ndigits, 0x14, decpt, sign);
 #else
-    digits = (s8 *) convertNumberToDigits(value, ndigits, 0x14, decpt, sign);
+    digitStr = (s8 *) convertNumberToDigits(value, ndigits, 0x14, decpt, sign);
 #endif
-    exponent = *decpt;
-    if (exponent != 0x7FFFFFFF) {
-        pad = exponent + scale;
-        if (pad >= 0) {
-            if (pad < 0x14) {
-                *decpt = roundDigitString(&D_8009EDD0[0x6B28], exponent, pad);
+    decExp = *decpt;
+    if (decExp != 0x7FFFFFFF) {
+        digitsWanted = decExp + decimals;
+        if (digitsWanted >= 0) {
+            if (digitsWanted < 0x14) {
+                *decpt = roundDigitString(&D_8009EDD0[0x6B28], decExp, digitsWanted);
             } else {
-                if (pad >= 0x29) {
-                    pad = 0x28;
+                if (digitsWanted >= 0x29) {
+                    digitsWanted = 0x28;
                 }
-                pad -= 0x14;
-                digits += 0x14;
-                if (pad > 0) {
+                digitsWanted -= 0x14;
+                digitStr += 0x14;
+                if (digitsWanted > 0) {
                     do {
-                        *digits = 0x30;
-                        pad -= 1;
-                        digits += 1;
-                    } while (pad > 0);
+                        *digitStr = 0x30;
+                        digitsWanted -= 1;
+                        digitStr += 1;
+                    } while (digitsWanted > 0);
                 }
             }
         }

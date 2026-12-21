@@ -1,6 +1,6 @@
-s32 func_80038640(int a, s8 *buf, s32 *p1, s32 *p2);
+s32 getSlotLabel(int a, s8 *buf, s32 *p1, s32 *p2);
 void copyString(s32 a, s32 b, s32 c);
-void func_800479C8(char *a, s32 b);
+void reloadAnimTable(char *a, s32 b);
 extern s32 currentPlayer;
 extern volatile u32 playerNameTable[];
 extern s32 D_8008CBC0[];
@@ -45,9 +45,9 @@ void func_80038924(s32 arg0, s32 arg1)
         tab1 = D_8008CC3C;
         temp_s0 = tab1 + var_s0;
         copyString(*temp_s0, D_8008CC20[temp], 2);
-        func_800479C8(D_800926E8, *temp_s0);
+        reloadAnimTable(D_800926E8, *temp_s0);
     } else {
-        func_80038640(temp_a0, sp10, &sp18, &sp1C);
+        getSlotLabel(temp_a0, sp10, &sp18, &sp1C);
         if (sp1C != 0) {
             temp_s0_2 = D_8008CBF0[var_s0];
         } else {
@@ -55,6 +55,6 @@ void func_80038924(s32 arg0, s32 arg1)
         }
         sp10[0] = 0x76;
         copyString(temp_s0_2, (s32)sp10, 2);
-        func_800479C8(D_800926E8, temp_s0_2);
+        reloadAnimTable(D_800926E8, temp_s0_2);
     }
 }

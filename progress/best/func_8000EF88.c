@@ -23,7 +23,7 @@ extern f64 D_80073268;
 extern f64 D_80073270;
 extern f64 D_80073278;
 extern f64 D_80073280;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8007C3F8;
 extern s32 D_8007C3FC;
 extern s32 D_8007C400;
@@ -78,7 +78,7 @@ s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f6
 
     do { do {
         copy_arg17 = arg17;
-    D_8007B210 = 1;
+    blinkFrameCount = 1;
     cameraFrame.m0 = arg0;
     cameraFrame.m10 = arg1;
     cameraFrame.m20 = 0;

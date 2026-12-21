@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8007B214;
 extern s32 D_8007BB04;
 extern s32 D_8007C3F4;
@@ -38,7 +38,7 @@ char *__repair_addr;
         var_a2 = m - 0x48;
         temp_a3 = m - 8;
         d_8007bb04_base = (u16 *)&D_8007BB04;
-        __base_D_8007B210 = &D_8007B210;
+        __base_D_8007B210 = &blinkFrameCount;
         d_8007bb04_base[(*__base_D_8007B210)] = D_80099140;
         ((u16 *) &D_8007B214)[(*__base_D_8007B210)] = 0x10;
 __repair_addr = (char *)((s8 *)m + 0);

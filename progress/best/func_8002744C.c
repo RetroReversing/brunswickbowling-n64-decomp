@@ -35,8 +35,8 @@ extern M2C_UNK D_80076344;
 extern M2C_UNK D_8007634C;
 extern M2C_UNK D_80076354;
 extern M2C_UNK matchModeState;
-extern M2C_UNK D_8008CF28;
-extern s32 D_8008D8E8[];
+extern M2C_UNK assignControllerText;
+extern s32 hudSuppressFlag[];
 extern M2C_UNK hudRec[];
 
 typedef struct {
@@ -70,7 +70,7 @@ void func_8002744C(s32 arg0) {
 
     { long long phantom_wide = arg0; }
     sp48 = 0xE;
-    sp68 = D_8008D8E8[0];
+    sp68 = hudSuppressFlag[0];
     temp_fp = (((Rec_func_8002744C_ed80 *) hudRec)->m4);
     collectAvailableEntries(&matchModeState, &sp48, sp30);
     { func_80045200(hudRec, 1);
@@ -84,10 +84,10 @@ void func_8002744C(s32 arg0) {
         drawHudRec(hudRec, 0x10A, 0x43, 0, 0x176, 8, 0x90, 0x30, 0, 0, 0);
     }
     /*__repair_loop_weight*/do {do {do { var_s5 = 0x5B; } while (0);} while (0);} while (0);
-    D_8008D8E8[0] = 1;
+    hudSuppressFlag[0] = 1;
     (((Rec_func_8002744C_ed80 *) hudRec)->m4) = temp_fp;
     var_s7 = 0x5A0000;
-    hoist_D_8008CF28 = &D_8008CF28;
+    hoist_D_8008CF28 = &assignControllerText;
     for (temp_s1 = 0; __repair_inline(temp_s1, 0xE); temp_s1++) {
         (((Rec_func_8002744C_ed80 *) hudRec)->m4) = 2;
         if (temp_s1 & 1) {
@@ -147,18 +147,18 @@ block_18:
     } else {
         drawHudRec(hudRec, 0x1CE, 0x4E, 0, 2, 0x7F, 8, 8, 8, 0, 0);
     }
-    func_80039738(&D_8008CF28, 0, 0, 0x64, 0x4E, &D_80076304);
+    func_80039738(&assignControllerText, 0, 0, 0x64, 0x4E, &D_80076304);
     if (arg0 != 0) {
-        func_80039738(&D_8008CF28, 0, 1, 0x16A, 0x42, &D_8007630C);
-        func_80039738(&D_8008CF28, 0, 1, 0x13A, 0x4E, &D_80076318);
-        func_80039738(&D_8008CF28, 0, 1, 0x19D, 0x4E, &D_80076320);
-        func_80039738(&D_8008CF28, 0, 1, 0x201, 0x42, &D_80076328);
+        func_80039738(&assignControllerText, 0, 1, 0x16A, 0x42, &D_8007630C);
+        func_80039738(&assignControllerText, 0, 1, 0x13A, 0x4E, &D_80076318);
+        func_80039738(&assignControllerText, 0, 1, 0x19D, 0x4E, &D_80076320);
+        func_80039738(&assignControllerText, 0, 1, 0x201, 0x42, &D_80076328);
     } else {
-        func_80039738(&D_8008CF28, 0, 1, 0x19D, 0x42, &D_80076330);
-        func_80039738(&D_8008CF28, 0, 1, 0x13A, 0x4E, &D_80076344);
-        func_80039738(&D_8008CF28, 0, 1, 0x19D, 0x4E, &D_8007634C);
-        func_80039738(&D_8008CF28, 0, 1, 0x201, 0x4E, &D_80076354);
+        func_80039738(&assignControllerText, 0, 1, 0x19D, 0x42, &D_80076330);
+        func_80039738(&assignControllerText, 0, 1, 0x13A, 0x4E, &D_80076344);
+        func_80039738(&assignControllerText, 0, 1, 0x19D, 0x4E, &D_8007634C);
+        func_80039738(&assignControllerText, 0, 1, 0x201, 0x4E, &D_80076354);
     }
-    D_8008D8E8[0] = sp68;
+    hudSuppressFlag[0] = sp68;
     func_80025438();
 }

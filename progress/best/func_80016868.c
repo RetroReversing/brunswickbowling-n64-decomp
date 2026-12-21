@@ -23,14 +23,14 @@ extern int D_8008AB38;
 void listInsertAfter();
 s32 func_8000EC00();
 s32 func_80012B0C();
-s32 func_80016550();
+s32 setActiveItem();
 s32 func_80016610();
 s32 func_80016CF0();
 s32 isFrameOver();
-s32 func_8002DC80();
+s32 nextTurnWraps();
 s32 func_8002DD30();
 s32 func_8002DF30();
-s32 func_80031350();
+s32 setActiveListItem();
 s32 func_80032870();
 s32 func_800452EC();
 extern s32 D_8007D704;
@@ -107,14 +107,14 @@ s32 __repair_phase_temp_s3;
         }
         
         var_a1 = D_80082ED0;
-        { func_80016550(D_800827A4, var_a1); return; }
+        { setActiveItem(D_800827A4, var_a1); return; }
     }
     temp_s3 = 0;
     do { if (D_80082D5C != 0) {
         if (pinScoringDisabled != 0) {
             var_s2 = D_8008AB38 == 1;
             if (var_s2 == 0) {
-                temp_s3 = func_8002DC80(&pinScoringDisabled, currentPlayer);
+                temp_s3 = nextTurnWraps(&pinScoringDisabled, currentPlayer);
                 currentPlayer = func_8002DD30(&pinScoringDisabled, currentPlayer);
             }
         } else {
@@ -156,7 +156,7 @@ s32 __repair_phase_temp_s3;
     } } while (0);
     D_8008E9CC = 0;
     if (var_s2 != 0) {
-        func_80031350(matchModeState, D_8008B0D0);
+        setActiveListItem(matchModeState, D_8008B0D0);
         frame.sp18 = matchModeState;
         frame.sp30 = matchModeState;
         frame.sp28 = matchModeState;
@@ -172,8 +172,8 @@ s32 __repair_phase_temp_s3;
     if ((playerCount == 1) || (D_80082D5C == 0)) {
         var_a1 = D_80082D70;
     
-    func_80016550(D_800827A4, var_a1);} else {
+    setActiveItem(D_800827A4, var_a1);} else {
         var_a1 = D_80082F50;
     
-    func_80016550(D_800827A4, var_a1);}
+    setActiveItem(D_800827A4, var_a1);}
 }

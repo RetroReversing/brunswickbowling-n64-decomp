@@ -4,7 +4,7 @@ extern char D_8008B268[];
 extern char matchModeState[];
 extern char D_8008C250[];
 extern char D_8008CEB0[];
-extern char D_8008CEEC[];
+extern char blankEntry[];
 extern char hudRec[];
 extern s32 pinScoringDisabled;
 extern char *D_8008ABD4;
@@ -61,11 +61,11 @@ char *b;
         __base_D_8008B130 = pointsConfigTable;
         rec = __base_D_8008B130 + idx * 0x1C;
         sprintfToBuffer(sp18, D_800760C4, *(s32 *)(rec + 0xC));
-        func_80039738(D_8008CEEC, 0, 1, 0x140, 0x7D, (s32)sp18);
+        func_80039738(blankEntry, 0, 1, 0x140, 0x7D, (s32)sp18);
         rec = __base_D_8008B130 + idx * 0x1C;
-        func_80039738(D_8008CEEC, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
+        func_80039738(blankEntry, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
         if (*(s32 *)(rec + 8) != 0) {
-            func_80039738(D_8008CEEC, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
+            func_80039738(blankEntry, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
         }
         sprintfToBuffer(sp18, D_800760D8);
         func_80039738(D_8008CEB0, 5, 1, 0x140, 0xB1, (s32)sp18);
@@ -81,12 +81,12 @@ char *b;
         rec = *(char **)((char *)&pinScoringDisabled + 0xC4);
         sprintfToBuffer(sp18, D_800760C4, *(s32 *)(rec + 0xC));
         if (*(s32 *)(rec + 8) != 0) {
-            func_80039738(D_8008CEEC, 0, 1, 0x140, 0x7D, (s32)sp18);
-            func_80039738(D_8008CEEC, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
-            func_80039738(D_8008CEEC, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
+            func_80039738(blankEntry, 0, 1, 0x140, 0x7D, (s32)sp18);
+            func_80039738(blankEntry, 0, 1, 0x140, 0x8C, *(s32 *)(rec + 4));
+            func_80039738(blankEntry, 0, 1, 0x140, 0x9B, *(s32 *)(rec + 8));
         } else {
-            func_80039738(D_8008CEEC, 0, 1, 0x140, 0x84, (s32)sp18);
-            func_80039738(D_8008CEEC, 0, 1, 0x140, 0x93, *(s32 *)(rec + 4));
+            func_80039738(blankEntry, 0, 1, 0x140, 0x84, (s32)sp18);
+            func_80039738(blankEntry, 0, 1, 0x140, 0x93, *(s32 *)(rec + 4));
         }
         v = 4;
         if (D_8007DA40 != 1) {
@@ -105,7 +105,7 @@ char *b;
             s = D_800898F0;
         }
         strcpy(sp18, s);
-        func_80039738(D_8008CEEC, 0, 1, 0x140, 0x46, (s32)sp18);
+        func_80039738(blankEntry, 0, 1, 0x140, 0x46, (s32)sp18);
         __base_D_8008B130 = matchModeState + 0x34;
         sprintfToBuffer(sp18, D_80076148, *(s32 *)(D_8008B22C + *(s32 *)(__base_D_8008B130 + 4) * 4));
         func_80039738(D_8008CEB0, 7, 1, 0x140, 0x68, (s32)sp18);
@@ -116,39 +116,39 @@ case 0: break;
 
         case 1:
             sprintfToBuffer(sp18, D_80076178, playerNames);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0x92, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
             break;
         case 2:
             sprintfToBuffer(sp18, D_80076178, playerNames);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_8007617C);
             func_80039738(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
             sprintfToBuffer(sp18, D_80076178, playerNames + 0x5C);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA0, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0xA0, (s32)sp18);
             break;
         case 3:
             sprintfToBuffer(sp18, D_80076180, playerNames, playerNames + 0x5C);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_8007617C);
             func_80039738(D_8008CEB0, 5, 1, 0x140, 0x94, (s32)sp18);
             sprintfToBuffer(sp18, D_80076178, playerNames + 0xB8);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA0, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0xA0, (s32)sp18);
             break;
         case 4:
             sprintfToBuffer(sp18, D_80076188, playerNames, playerNames + 0x5C);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_80076188, playerNames + 0xB8, playerNames + 0x114);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0x92, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
             sprintfToBuffer(sp18, D_8007619C, playerNames + 0x170);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA1, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0xA1, (s32)sp18);
             break;
         case 5:
             sprintfToBuffer(sp18, D_80076188, playerNames, playerNames + 0x5C);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0x84, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0x84, (s32)sp18);
             sprintfToBuffer(sp18, D_80076188, playerNames + 0xB8, playerNames + 0x114);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0x92, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0x92, (s32)sp18);
             sprintfToBuffer(sp18, D_80076190, playerNames + 0x170, playerNames + 0x1CC);
-            func_80039738(D_8008CEEC, 5, 1, 0x140, 0xA1, (s32)sp18);
+            func_80039738(blankEntry, 5, 1, 0x140, 0xA1, (s32)sp18);
             break;
         }
         if (tallyDisabled != 0) {

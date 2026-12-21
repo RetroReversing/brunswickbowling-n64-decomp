@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 measureNameWidth(s32, s32);                        /* extern */
-s32 string_length_8003aea0(s32);                             /* extern */
+s32 stringLength(s32);                             /* extern */
 
 void func_80015E60(s32 arg0, s32 arg1, s32 arg2) {
 loop_1:
     if (arg2 < measureNameWidth(arg0, arg1)) {
-        M2C_FIELD((string_length_8003aea0(arg1) + arg1), s8 *, -1) = 0;
+        M2C_FIELD((stringLength(arg1) + arg1), s8 *, -1) = 0;
         goto loop_1;
     }
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 initSprite(s32 *, s32, s32 *, s32); /* extern */
 s32 initFaceSprites();                            /* extern */
-extern s32 D_80078EF8;
+extern s32 spriteTag;
 extern s32 faceSprite;
 
 typedef struct { u8 pad[0xc]; struct { u8 b[0x4]; } r[1]; } func_8003EB8C_view1;
@@ -26,5 +26,5 @@ void func_8003EB8C(s32 *arg0, s32 arg1) {
         initFaceSprites(arg0, arg1);
     }
     temp2 = (s32 *) ((u8 *) arg0 + (arg1 * 4) + 0xC);
-    initSprite(&faceSprite, (*temp2), &D_80078EF8, 0);
+    initSprite(&faceSprite, (*temp2), &spriteTag, 0);
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8002A28C(s32);                         /* extern */
-M2C_UNK func_80037264(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK copyTileRun(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_80089B14;
 extern M2C_UNK D_80089B1C;
 extern M2C_UNK D_80089B2C;
@@ -28,15 +28,15 @@ extern s32 blinkTimer;
 
 /* Closes any slot whose timestamp is 0xFB or more frames old, then returns 1. */ s32 updateSlotTimeouts(s32 arg0) {
     if ((D_80089B34 != 0) && ((u32) (blinkTimer - D_80089B34) >= 0xFBU)) {
-        func_80037264(M2C_FIELD(&D_80089B14, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B14, u8 *, 5), 4);
+        copyTileRun(M2C_FIELD(&D_80089B14, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B14, u8 *, 5), 4);
         D_80089B34 = 0;
     }
     if ((D_80089B38 != 0) && ((u32) (blinkTimer - D_80089B38) >= 0xFBU)) {
-        func_80037264(M2C_FIELD(&D_80089B1C, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
+        copyTileRun(M2C_FIELD(&D_80089B1C, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
         D_80089B38 = 0;
     }
     if ((D_80089B3C != 0) && ((u32) (blinkTimer - D_80089B3C) >= 0xFBU)) {
-        func_80037264(M2C_FIELD(&D_80089B2C, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B2C, u8 *, 5), 4);
+        copyTileRun(M2C_FIELD(&D_80089B2C, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B2C, u8 *, 5), 4);
         D_80089B3C = 0;
         func_8002A28C(arg0);
     }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8002FFC0(void *);                      /* extern */
 s32 isPlayerIdFree(void *);                          /* extern */
-M2C_UNK func_80031B08(void *);                      /* extern */
+M2C_UNK resolveTiebreakRolls(void *);                      /* extern */
 
 void func_80031F58(void *arg0) {
     s32 var_v1;
@@ -29,7 +29,7 @@ for (;;)
         if (isPlayerIdFree(arg0) != 0) {
             func_8002FFC0(arg0);
         } else {
-            func_80031B08(arg0);
+            resolveTiebreakRolls(arg0);
         }
         continue;
     }

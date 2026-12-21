@@ -1,0 +1,47 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 func_80024280();
+s32 startVoiceRequest();
+s32 func_80037744();
+s32 playRandomSoundVariant();
+s32 stopActiveSoundVoice();
+extern char D_80081CE8[];
+extern s32 tempoEventObj;
+extern char D_8008C8F4[];
+extern char D_8008F2F0[];
+
+/* Plays this cue's sound when the tempo event reaches its threshold, switches sounds when it leaves, and then records the current tempo event. */ void updateTempoCue(void *cue) {
+    s32 lastEvent;
+    s32 tempoEvent;
+    void *cueThreshold;
+
+    tempoEvent = tempoEventObj;
+    lastEvent = M2C_FIELD(cue, s32 *, 0x38);
+    if (tempoEvent != lastEvent) {
+        cueThreshold = (M2C_FIELD(cue, s16 *, 0x3C) << 6) + D_80081CE8;
+        if (tempoEvent == cueThreshold) {
+            func_80037744(D_8008C8F4);
+            playRandomSoundVariant(D_8008F2F0, 3, 0xB);
+            M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;
+        } else {
+            if (lastEvent == cueThreshold) {
+                stopActiveSoundVoice(D_8008F2F0);
+                startVoiceRequest(D_8008C8F4, 0);
+            }
+            M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;
+        }
+    }
+    func_80024280(cue);
+}

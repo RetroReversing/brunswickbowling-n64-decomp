@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8005B9F0();
-extern char D_8008C9CC[];
+extern char voiceSlotBase[];
 
 void setVoiceVolume(void *arg0, s16 arg1) {
     char *__base_D_8008C9CC;
@@ -23,7 +23,7 @@ void setVoiceVolume(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0xA) = arg1;
     temp_a0 = M2C_FIELD(arg0, s16 *, 0xE);
     if (temp_a0 != -1) {
-        __base_D_8008C9CC = D_8008C9CC;
+        __base_D_8008C9CC = voiceSlotBase;
         func_8005B9F0(M2C_FIELD(((temp_a0 * 4) + __base_D_8008C9CC), s32 *, 0x140));
     }
 }

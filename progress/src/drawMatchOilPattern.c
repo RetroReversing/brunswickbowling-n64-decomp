@@ -8,7 +8,7 @@ extern s32 D_8008B2A4 [ ] ;
 extern char matchModeState [ ] ;
 extern u16 D_8008BCA8 ;
 extern char D_8008CEB0 [ ] ;
-extern char D_8008CF28 [ ] ;
+extern char assignControllerText [ ] ;
 /* Draws the match-mode oil pattern label and its pattern and slot numbers when the owner's state is 0. */ void drawMatchOilPattern ( void * arg0 ) {
     char * modeState ;
     char label [ 0x48 ] ;
@@ -20,8 +20,8 @@ extern char D_8008CF28 [ ] ;
         patternRef = ( s8 * ) modeState + 0x34 ;
         *(s32**)(label+0x40) = * ( s32 * * ) ( ( * ( s32 * ) ( patternRef + 0xC ) ) + ( * ( s32 * ) ( patternRef + 4 ) ) * 4 ) ;
         func_80039738 ( D_8008CEB0 , 5 , 1 , 0x19F , 0x41 , *(s32**)(label+0x40) ) ;
-        func_80039738 ( D_8008CF28 , 7 , 1 , 0x19F , 0x4B , D_8008B22C [ * ( s32 * ) ( patternRef + 4 ) ] ) ;
+        func_80039738 ( assignControllerText , 7 , 1 , 0x19F , 0x4B , D_8008B22C [ * ( s32 * ) ( patternRef + 4 ) ] ) ;
         sprintfToBuffer ( label , D_80076754 , D_80082790 [ D_8008B2A4 [ * ( s32 * ) ( patternRef + 4 ) ] ] ) ;
-        func_80039738 ( D_8008CF28 , 7 , 1 , 0x19F , ( s32 ) ( s16 ) ( D_8008BCA8 + 0x5E ) , label ) ;
+        func_80039738 ( assignControllerText , 7 , 1 , 0x19F , ( s32 ) ( s16 ) ( D_8008BCA8 + 0x5E ) , label ) ;
     }
 }

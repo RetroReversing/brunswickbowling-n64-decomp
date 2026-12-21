@@ -21,7 +21,7 @@ extern f64 D_80073430;
 extern f64 D_80073438;
 extern f64 D_80073440[];
 extern f64 D_80073448;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8007C400;
 extern u8 cameraFrame[];
 void func_80010348(void) {
@@ -42,7 +42,7 @@ void func_80010348(void) {
 k = D_80073440[0];
 do { temp_ft0 -= threshold; delta = (*(f64 *)(base_D_8007C458 + 0x28)) * k; } while (0);
 temp_ft0 *= k;
-D_8007C400 = D_8007B210;
+D_8007C400 = blinkFrameCount;
 (*(f64 *)(base_D_8007C458 + 0x28)) = -delta;
 (*(f64 *)(base_D_8007C458 + 0x10)) = D_80073448 - temp_ft0;
     } } while (0);

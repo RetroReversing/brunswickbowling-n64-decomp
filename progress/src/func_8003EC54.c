@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initSprite(s32 *, s32, s32 *, s32); /* extern */
-s32 func_8003EABC();                            /* extern */
-extern s32 D_80078EF8;
+s32 initOilSprite();                            /* extern */
+extern s32 spriteTag;
 extern s32 D_8008BC50;
 
 typedef struct { u8 pad[0x58]; struct { u8 b[0x4]; } r[1]; } func_8003EC54_view1;
@@ -23,8 +23,8 @@ void func_8003EC54(s32 *arg0, s32 arg1) {
   s32 *temp2;
     do { temp = *arg0; } while (0);
     if (temp != 3) {
-        func_8003EABC(arg0, arg1);
+        initOilSprite(arg0, arg1);
     }
     temp2 = (s32 *) ((s32) arg0 + (arg1 * 4));
-    initSprite(&D_8008BC50, M2C_FIELD(temp2, s32 *, 0x58), &D_80078EF8, 0);
+    initSprite(&D_8008BC50, M2C_FIELD(temp2, s32 *, 0x58), &spriteTag, 0);
 }

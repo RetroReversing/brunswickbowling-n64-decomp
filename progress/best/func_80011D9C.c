@@ -66,7 +66,7 @@ void func_80011D9C(void *arg0) {
     func_8002E700((var_s0 = 0, temp_s4));
     var_s3 = 0;
     while (1) {
-        if (var_s3 < string_length_8003aea0(arg0)) {
+        if (var_s3 < stringLength(arg0)) {
             temp_v0 = *(u8 *)(arg0 + var_s3);
             var_s3 += 1;
             var_s0 += temp_v0;

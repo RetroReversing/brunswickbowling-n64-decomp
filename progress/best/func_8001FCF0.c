@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037264(s32, M2C_UNK, s32, s32, s32, s32); /* extern */
+M2C_UNK copyTileRun(s32, M2C_UNK, s32, s32, s32, s32); /* extern */
 extern u8 D_80083980[];
 
 void func_8001FCF0(void *arg0, s32 arg1_in, s32 arg2_in, s32 arg3) {
@@ -59,5 +59,5 @@ char *__repair_addr;
     }
 __repair_addr = (char *)(((((s32) (arg2 << 0x10) >> 0x14) * 8) + (arg1 * 0x50) + D_80083980));
 
-    func_80037264(M2C_FIELD(temp_v1, s32 *, 0), 0, var_a2, M2C_FIELD(__repair_addr, s32 *, 4), (arg2 & 0xF) * 0x10, 0x10);
+    copyTileRun(M2C_FIELD(temp_v1, s32 *, 0), 0, var_a2, M2C_FIELD(__repair_addr, s32 *, 4), (arg2 & 0xF) * 0x10, 0x10);
 }

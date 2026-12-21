@@ -23,7 +23,7 @@ extern s32 tempoEventObj;
 extern M2C_UNK D_8008BD50;
 extern M2C_UNK D_8008BE90;
 extern M2C_UNK D_8008CEB0;
-extern s32 D_8008D8E8;
+extern s32 hudSuppressFlag;
 
 typedef struct {
     char pad0[0x14];
@@ -62,9 +62,9 @@ void func_800139FC(void *arg0) {
         var_s2 = 9;
     }
     if (((((Rec_func_800139FC_arg0 *) arg0)->m40)) != -1) {
-        temp_v0_2 = D_8008D8E8;
+        temp_v0_2 = hudSuppressFlag;
         (((Rec_func_800139FC_arg0 *) arg0)->m44) = temp_v0_2;
-        D_8008D8E8 = ((((Rec_func_800139FC_arg0 *) arg0)->m40));
+        hudSuppressFlag = ((((Rec_func_800139FC_arg0 *) arg0)->m40));
         setSpriteMode(&D_8008BD10, ((((Rec_func_800139FC_arg0 *) arg0)->m40)));
         setSpriteMode(&D_8008BE90, (((Rec_func_800139FC_arg0 *) arg0)->m40));
         setSpriteMode(&D_8008BD50, (((Rec_func_800139FC_arg0 *) arg0)->m40));
@@ -90,6 +90,6 @@ void func_800139FC(void *arg0) {
     func_80037310((s32) var_a0);
     func_80039738(&D_8008CEB0, var_s2, 0, (s16) ((((Rec_func_800139FC_arg0 *) arg0)->m18) + 0x1E), (s32) (s16) ((((Rec_func_800139FC_arg0 *) arg0)->m1A) + 1), (((Rec_func_800139FC_arg0 *) arg0)->m14));
     if ((((Rec_func_800139FC_arg0 *) arg0)->m40) != -1) {
-        D_8008D8E8 = (((Rec_func_800139FC_arg0 *) arg0)->m44);
+        hudSuppressFlag = (((Rec_func_800139FC_arg0 *) arg0)->m44);
     }
 }

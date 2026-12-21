@@ -17,7 +17,7 @@ s32 func_800538D0();                                /* extern */
 s32 func_80053B4C();                                /* extern */
 M2C_UNK func_80053D48();                            /* extern */
 s32 func_80053D90();                                /* extern */
-s32 func_80054574(M2C_UNK, M2C_UNK, s32);           /* extern */
+s32 setBufferLayout(M2C_UNK, M2C_UNK, s32);           /* extern */
 s32 func_80054644();                                /* extern */
 M2C_UNK copyMemory(s32, s32, s32);               /* extern */
 extern u8 *D_800A3850;
@@ -46,7 +46,7 @@ u32 __repair_phase_var_s0_2;
 
 
     D_800A3854 = arg0;
-    var_v0 = func_80054574(arg1, arg2, (*(&D_800A3864)));
+    var_v0 = setBufferLayout(arg1, arg2, (*(&D_800A3864)));
     if (var_v0 == 0) {
         D_800A386C = 0;
         D_800A3884 = 0;

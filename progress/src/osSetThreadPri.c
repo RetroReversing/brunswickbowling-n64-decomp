@@ -19,27 +19,27 @@ s32 __osEnqueueThread();
 s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_80097DC8;
+extern void *__osRunQueue;
 extern void *__osRunningThread;
 static inline s32 *inline_fn(int arg0)
 {
-  return (s32 *) (((char *) D_80097DC8) + arg0);
+  return (s32 *) (((char *) __osRunQueue) + arg0);
 }
 
-void osSetThreadPri(void *arg0, s32 arg1)
+/* libultra osSetThreadPri: sets a thread's priority (NULL means the running thread), requeues it if it is ready, and yields the CPU when the running thread has become lower priority than the head of the run queue. */ void osSetThreadPri(void *arg0, s32 priority)
 {
   int new_var;
-  s32 temp_s2;
+  s32 savedInt;
   arg0 = arg0;
-  temp_s2 = __osDisableInt();
+  savedInt = __osDisableInt();
   if (arg0 == NULL)
   {
     arg0 = __osRunningThread;
   }
-  if ((*((s32 *) (((char *) arg0) + 4))) != arg1)
+  if ((*((s32 *) (((char *) arg0) + 4))) != priority)
   {
     new_var = arg0 != __osRunningThread;
-    *((s32 *) (((char *) arg0) + 4)) = arg1;
+    *((s32 *) (((char *) arg0) + 4)) = priority;
     if (new_var && ((*((u16 *) (((char *) arg0) + 0x10))) != 1))
     {
       __osDequeueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
@@ -48,8 +48,8 @@ void osSetThreadPri(void *arg0, s32 arg1)
     if ((*((s32 *) (((char *) __osRunningThread) + 4))) < (*inline_fn(4)))
     {
       *((s16 *) (((char *) __osRunningThread) + 0x10)) = 2;
-      __osBlockOnQueue(&D_80097DC8);
+      __osBlockOnQueue(&__osRunQueue);
     }
   }
-  __osRestoreInt(temp_s2);
+  __osRestoreInt(savedInt);
 }

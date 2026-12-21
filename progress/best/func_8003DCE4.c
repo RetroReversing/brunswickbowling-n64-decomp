@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getPakEntry(s32, s32); /* matched callee */
-s32 func_800205F8(s32, s32); /* matched callee */
-void func_800235F0(void *); /* matched callee */
+s32 getSlotRecord(s32, s32); /* matched callee */
+void initMenuRecord(void *); /* matched callee */
 s32 func_800407F0(void *, s32, s32); /* caller reads the target's returned v0 */
 u8 func_8004FC3C(void); /* matched callee */
 s32 func_80035F18(M2C_UNK, M2C_UNK, s32);           /* extern */

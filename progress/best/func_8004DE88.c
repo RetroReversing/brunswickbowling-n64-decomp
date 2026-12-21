@@ -7,9 +7,9 @@ extern char D_8007A750[];
 extern char D_80095D90[];
 extern char D_8009CBC0[];
 extern const s32 D_8009CBCC;
-extern s32 D_8009CBE0;
+extern s32 gfxBufferIndex;
 extern s32 D_8009CC44;
-extern char D_8009CC58[];
+extern char gfxBufferStart[];
 extern const s32 gfxDlCursor;
 extern char D_8009CC70[];
 extern char D_8009DB88[];
@@ -28,13 +28,13 @@ void func_8004DE88(void) {
     s32 a3;
     s32 t;
 
-    tbl = D_8009CC58;
-    a2 = D_8009CBE0 * 4;
+    tbl = gfxBufferStart;
+    a2 = gfxBufferIndex * 4;
     a1_1 = D_8009CC70;
     a3 = *(s32 *) (tbl + a2);
     tab = D_80095D90;
     v1 = (char *) &func_80001068 + 0x8;
-    s0 = (D_8009CBE0 * 0x88) + a1_1;
+    s0 = (gfxBufferIndex * 0x88) + a1_1;
     F(s0, 0x10) = 1;
     F(s0, 0x1C) = (s32) ((char *) &func_80001068 + 0xD8) - (s32) v1;
     F(s0, 0x20) = (s32) ((char *) &func_80001068 + 0xD8);

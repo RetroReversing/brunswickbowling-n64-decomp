@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 extern int D_80092784;
 extern float D_80092764[];
 void func_80011C10();
-void func_80016550();
+void setActiveItem();
 void func_80016604();
 void announcePinCount();
 void func_80023254();
 void func_8002D7E0();
-void func_8002E4A8();
-void func_8002E54C();
+void advanceCountDisplay();
+void decrementCountDisplay();
 s32 func_8003FD68();
 void func_800479A0(void *, f32); /* matched callee */
 void syncEntryTable();
@@ -128,7 +128,7 @@ char *__repair_addr;
             return 1;
         }
         if (D_80089308 == 0) {
-            func_80016550(D_800827A4, D_80082E90);
+            setActiveItem(D_800827A4, D_80082E90);
             return 2;
         }
         /* Duplicate return node #93. Try simplifying control flow for better match */
@@ -157,9 +157,9 @@ __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
                     var_s0 = var_s0 == 0;
                 }
                 if (var_s0 != 0) {
-                    func_8002E4A8(&D_8008ABE0);
+                    advanceCountDisplay(&D_8008ABE0);
                 } else {
-                    func_8002E54C(&D_8008ABE0);
+                    decrementCountDisplay(&D_8008ABE0);
                 }
                 (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 1;
             }

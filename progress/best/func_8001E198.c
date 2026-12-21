@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_800137B0();
-s32 func_800235F0();
+s32 initMenuRecord();
 s32 func_80023634();
 s32 strcpy();
 extern char D_8001DF60[];
@@ -28,7 +28,7 @@ extern char D_80083640[];
 extern char D_80083690[];
 extern char D_80089CA8[];
 extern char D_8008B044[];
-extern char D_8008D9EC[];
+extern char selectMenuText[];
 extern s32 func_8001DF70;
 
 void func_8001E198(s32 arg0) {
@@ -44,7 +44,7 @@ void func_8001E198(s32 arg0) {
     s32 var_s3;
     s32 var_s4;
 
-    do { func_800235F0(); } while (0);
+    do { initMenuRecord(); } while (0);
     if (arg0 == D_800835F0) {
         var_s6 = D_800753E4;
     } else {
@@ -54,7 +54,7 @@ void func_8001E198(s32 arg0) {
     var_s0 = D_80083690;
     var_s2 = playerRecs;
     var_s3 = 0;
-    var_s1 = D_8008D9EC;
+    var_s1 = selectMenuText;
 loop_4:
     if (var_s4 < D_8007DA40) {
         strcpy(var_s1, var_s2 + 0x14);

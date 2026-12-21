@@ -22,7 +22,7 @@ void releaseVoiceSlot();
 s32 startVoiceFromBank();
 s32 setVoiceChannelsForOwner();
 s16 findFreeVoiceSlot();
-extern char D_8008C9CC[];
+extern char voiceSlotBase[];
 
 struct __rows_D_8008C9CC_4 { char pad[0x140]; struct { s32 m0; } e[1]; };
 /* Assigns a voice slot to a request, starts its voice and releases the slot if the voice fails to start. */ void startVoiceRequest(void *request, s32 noReuse) {
@@ -41,31 +41,31 @@ char *__repair_addr;
         if (startTick < 0) {
             goto block_7;
         }
-        if ((noReuse == 0) && (releaseIdleVoiceSlot((s32) &D_8008C9CC, startTick) == 0)) {
+        if ((noReuse == 0) && (releaseIdleVoiceSlot((s32) &voiceSlotBase, startTick) == 0)) {
             oldSlot = M2C_FIELD(request, s16 *, 0xE);
-            releaseVoiceSlot((s32) &D_8008C9CC, (s32) oldSlot);
-            M2C_FIELD(request, s16 *, 0xE) = claimVoiceSlot((s32) &D_8008C9CC, request, oldSlot);
+            releaseVoiceSlot((s32) &voiceSlotBase, (s32) oldSlot);
+            M2C_FIELD(request, s16 *, 0xE) = claimVoiceSlot((s32) &voiceSlotBase, request, oldSlot);
         } else {
 block_7:
-            M2C_FIELD(request, s16 *, 0xE) = findFreeVoiceSlot(D_8008C9CC, request);
+            M2C_FIELD(request, s16 *, 0xE) = findFreeVoiceSlot(voiceSlotBase, request);
         }
         if (M2C_FIELD(request, s16 *, 0xE) != -1) {
             midTick = M2C_FIELD(request, s16 *, 0xA) + M2C_FIELD(request, s16 *, 0xC);
             status = startVoiceFromBank((s32) M2C_FIELD(request, s16 *, 0), (s32) (midTick + (midTick >> 0x1F)) >> 1, 0x80, 0, (s32) M2C_FIELD(request, s16 *, 0x12));
             if (status == 0) {
-__repair_addr = (char *)(((M2C_FIELD(request, s16 *, 0xE) * 4) + D_8008C9CC));
+__repair_addr = (char *)(((M2C_FIELD(request, s16 *, 0xE) * 4) + voiceSlotBase));
 
                 setVoiceChannelsForOwner(M2C_FIELD(__repair_addr, s32 *, 0x140), 1);
                 midTick2 = M2C_FIELD(request, s16 *, 0xA) + M2C_FIELD(request, s16 *, 0xC);
                 status = startVoiceFromBank((s32) M2C_FIELD(request, s16 *, 0), (s32) (midTick2 + (midTick2 >> 0x1F)) >> 1, 0x80, 0, (s32) M2C_FIELD(request, s16 *, 0x12));
                 if (status == 0) {
-                    releaseVoiceSlot((s32) &D_8008C9CC, (s32) M2C_FIELD(request, s16 *, 0xE));
+                    releaseVoiceSlot((s32) &voiceSlotBase, (s32) M2C_FIELD(request, s16 *, 0xE));
                     M2C_FIELD(request, s16 *, 0xE) = -1;
                 }
             }
             slot = M2C_FIELD(request, s16 *, 0xE);
             if (slot != -1) {
-                (((struct __rows_D_8008C9CC_4 *)D_8008C9CC)->e[slot].m0) = status;
+                (((struct __rows_D_8008C9CC_4 *)voiceSlotBase)->e[slot].m0) = status;
             }
         }
     }

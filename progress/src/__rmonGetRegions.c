@@ -27,7 +27,7 @@ typedef struct {
     KKRegion regions[1];
 } KKRegionEvent;
 
-extern u8 D_800A8390[];
+extern u8 rmonReplyPkt[];
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
 /* Answers an rmon request for the memory map: fills the region table (two regions for method 1, six otherwise) into the reply buffer and sends it. */
@@ -35,7 +35,7 @@ s32 __rmonGetRegions(KKHeader *reqHeader) {
     KKObjectRequest *objRequest = (KKObjectRequest *)reqHeader;
     int numRegions;
     int numBytes;
-    KKRegionEvent *reply = (KKRegionEvent *)D_800A8390;
+    KKRegionEvent *reply = (KKRegionEvent *)rmonReplyPkt;
 
     numRegions = (reqHeader->method == 1) ? 2 : 6;
     numBytes = sizeof(KKRegionEvent) + numRegions * sizeof(KKRegion);

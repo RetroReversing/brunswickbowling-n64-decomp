@@ -27,7 +27,7 @@ extern M2C_UNK D_8008C670;
 extern M2C_UNK D_8008C688;
 extern M2C_UNK D_8008C6A0;
 extern M2C_UNK D_8008C84C;
-extern M2C_UNK D_8008C9CC;
+extern M2C_UNK voiceSlotBase;
 extern M2C_UNK D_8008F2F0;
 
 /* Scales the master volume (0-11) to the 0-127 voice range and applies it to every voice and voice group. */ void applyMasterVolume(void) {
@@ -44,6 +44,6 @@ extern M2C_UNK D_8008F2F0;
     setVoiceVolume(&D_8008C670, scaledVolume);
     setVoiceVolume(&D_8008C688, scaledVolume);
     setVoiceVolume(&D_8008C6A0, scaledVolume);
-    setVoiceGroupVolumes(&D_8008C9CC, scaledVolume);
+    setVoiceGroupVolumes(&voiceSlotBase, scaledVolume);
     func_80045DE0(&D_8008F2F0, scaledVolume);
 }

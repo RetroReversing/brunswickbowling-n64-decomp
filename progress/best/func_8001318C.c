@@ -19,7 +19,7 @@ extern char playerRecs[];
 extern s32 currentPlayer;
 extern char playerNames[];
 extern char playerNameTable[];
-extern char D_80083BA8[];
+extern char saveStream[];
 extern char D_8008AD48[];
 extern u8 D_8008E9D0;
 
@@ -41,7 +41,7 @@ s32 func_8001318C(s32 arg0) {
     D_8007DA40 += 1;
     loop_goto_1:
     {
- func_80020A4C(D_80083BA8, arg0, temp_a2, *temp_t1);
+ func_80020A4C(saveStream, arg0, temp_a2, *temp_t1);
     }
     if (0)
     {

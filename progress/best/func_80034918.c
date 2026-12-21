@@ -13,7 +13,7 @@ extern char D_800779BC[];
 extern s32 D_80083BA0;
 extern s32 D_80083BA4;
 extern char D_8008CEB0[];
-extern char D_8008CEEC[];
+extern char blankEntry[];
 extern char hudRec[];
 extern char D_8009CE10[];
 extern u16 pressedButtons;
@@ -55,13 +55,13 @@ s32 func_80034918(s32 arg0) {
         do {
             switch (s1) {
             case 0:
-                func_80039738(D_8008CEEC, 7, 1, 0x140, 0x73, D_80077968);
-                func_80039738(D_8008CEEC, 5, 0, 0x64, 0x87, D_8007797C);
+                func_80039738(blankEntry, 7, 1, 0x140, 0x73, D_80077968);
+                func_80039738(blankEntry, 5, 0, 0x64, 0x87, D_8007797C);
                 break;
             case 1:
-                func_80039738(D_8008CEEC, 7, 1, 0x140, 0x73, D_80077994);
-                func_80039738(D_8008CEEC, 5, 0, 0x64, 0x87, D_800779A4);
-                func_80039738(D_8008CEEC, 5, 0, 0x64, 0x9B, D_8007797C);
+                func_80039738(blankEntry, 7, 1, 0x140, 0x73, D_80077994);
+                func_80039738(blankEntry, 5, 0, 0x64, 0x87, D_800779A4);
+                func_80039738(blankEntry, 5, 0, 0x64, 0x9B, D_8007797C);
                 func_80039738(D_8008CEB0, 7, 0, 0xA0, 0xAF, D_800779BC);
                 break;
             }

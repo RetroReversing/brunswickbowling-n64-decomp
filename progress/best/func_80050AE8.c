@@ -18,7 +18,7 @@ s32 func_800548DC();
 extern volatile s32 D_80095CF0;
 extern s32 D_8009DA78;
 extern s32 D_8009DA7C[];
-extern char D_B0287D00[];
+extern char scoreRecordsRom[];
 
 void func_80050AE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     int named_sum;
@@ -30,14 +30,14 @@ void func_80050AE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     temp_v1 = temp;
     switch ((u32)temp_v1) {                              /* irregular */
     case 1:
-        dmaReadUnaligned(arg0 + D_B0287D00, arg2, arg3);
+        dmaReadUnaligned(arg0 + scoreRecordsRom, arg2, arg3);
         break;
     case 0:
-        dmaReadUnaligned(arg0 + D_B0287D00, arg2, arg3);
+        dmaReadUnaligned(arg0 + scoreRecordsRom, arg2, arg3);
         break;
     case 2:
         temp_s2 = (D_80095CF0);
-        dmaReadUnaligned(arg0 + D_B0287D00, (D_8009DA7C[0]), (arg1 + 0xF) & ~0xF);
+        dmaReadUnaligned(arg0 + scoreRecordsRom, (D_8009DA7C[0]), (arg1 + 0xF) & ~0xF);
         func_800548DC((D_8009DA7C[0]) + 4, arg2, (D_8009DA7C[0]) + (named_sum = D_8009DA78 + 0xFFFF0000), 0x10000);
         D_80095CF0 = temp_s2;
         D_80095CF0 = 0;

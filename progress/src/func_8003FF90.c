@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 s32 osPfsFindFile();
 extern char D_8008EB00[];
 extern char D_8008EB10[];
-extern char D_8009C540[];
+extern char pakFileHandles[];
 extern char controllerPaks[];
 
 void func_8003FF90(s32 arg0, s32 arg1) {
-    osPfsFindFile((arg1 * 0x68) + controllerPaks, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, (arg1 * 4) + D_8009C540);
+    osPfsFindFile((arg1 * 0x68) + controllerPaks, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, (arg1 * 4) + pakFileHandles);
 }

@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setPlayerName(void *, s32);                 /* extern */
 
-void loadPlayerConfig(void *arg0, void *arg1, s8 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x1C0) = 0;
-    M2C_FIELD(arg0, s8 *, 0x1BC) = arg2;
-    M2C_FIELD(arg0, s8 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 9) = 1;
-    { M2C_FIELD(arg0, u8 *, 0x1B9) = (u8) M2C_FIELD(arg1, u8 *, 4); }
-    M2C_FIELD(arg0, u8 *, 0x1BA) = (u8) M2C_FIELD(arg1, u8 *, 0xC);
-    M2C_FIELD(arg0, u8 *, 0x1BB) = (u8) M2C_FIELD(arg1, u8 *, 0xD);
-    setPlayerName(arg0 + 0xC, M2C_FIELD(arg1, s32 *, 0));
-    M2C_FIELD(arg0, s32 *, 0x11C) = (s32) M2C_FIELD(arg1, u8 *, 0xE);
-    M2C_FIELD(arg0, s32 *, 0x12C) = (s32) M2C_FIELD(arg1, u8 *, 0xF);
-    M2C_FIELD(arg0, s32 *, 0x13C) = (s32) M2C_FIELD(arg1, u8 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x14C) = (s32) M2C_FIELD(arg1, u8 *, 0x11);
-    M2C_FIELD(arg0, s32 *, 0x15C) = (s32) M2C_FIELD(arg1, u8 *, 0x12);
-    M2C_FIELD(arg0, s32 *, 0x16C) = (s32) M2C_FIELD(arg1, u8 *, 0x13);
-    { { M2C_FIELD(arg0, s32 *, 0x17C) = (s32) M2C_FIELD(arg1, u8 *, 0x14); } }
-    { { M2C_FIELD(arg0, s32 *, 0x18C) = (s32) M2C_FIELD(arg1, u8 *, 0x15); } }
-    M2C_FIELD(arg0, s32 *, 0x19C) = 2;
-    { { M2C_FIELD(arg0, s32 *, 0x1AC) = (s32) M2C_FIELD(arg1, s32 *, 8); } }
-    M2C_FIELD(arg0, s8 *, 0x1BD) = 0;
+/* Fills a player record from a saved config record: the name, bowling options and stats, and the player's index; the fields are stored at the record's usual offsets. */ void loadPlayerConfig(void *player, void *record, s8 index) {
+    M2C_FIELD(player, s32 *, 0x1C0) = 0;
+    M2C_FIELD(player, s8 *, 0x1BC) = index;
+    M2C_FIELD(player, s8 *, 8) = 0;
+    M2C_FIELD(player, s8 *, 9) = 1;
+    { M2C_FIELD(player, u8 *, 0x1B9) = (u8) M2C_FIELD(record, u8 *, 4); }
+    M2C_FIELD(player, u8 *, 0x1BA) = (u8) M2C_FIELD(record, u8 *, 0xC);
+    M2C_FIELD(player, u8 *, 0x1BB) = (u8) M2C_FIELD(record, u8 *, 0xD);
+    setPlayerName(player + 0xC, M2C_FIELD(record, s32 *, 0));
+    M2C_FIELD(player, s32 *, 0x11C) = (s32) M2C_FIELD(record, u8 *, 0xE);
+    M2C_FIELD(player, s32 *, 0x12C) = (s32) M2C_FIELD(record, u8 *, 0xF);
+    M2C_FIELD(player, s32 *, 0x13C) = (s32) M2C_FIELD(record, u8 *, 0x10);
+    M2C_FIELD(player, s32 *, 0x14C) = (s32) M2C_FIELD(record, u8 *, 0x11);
+    M2C_FIELD(player, s32 *, 0x15C) = (s32) M2C_FIELD(record, u8 *, 0x12);
+    M2C_FIELD(player, s32 *, 0x16C) = (s32) M2C_FIELD(record, u8 *, 0x13);
+    { { M2C_FIELD(player, s32 *, 0x17C) = (s32) M2C_FIELD(record, u8 *, 0x14); } }
+    { { M2C_FIELD(player, s32 *, 0x18C) = (s32) M2C_FIELD(record, u8 *, 0x15); } }
+    M2C_FIELD(player, s32 *, 0x19C) = 2;
+    { { M2C_FIELD(player, s32 *, 0x1AC) = (s32) M2C_FIELD(record, s32 *, 8); } }
+    M2C_FIELD(player, s8 *, 0x1BD) = 0;
 }

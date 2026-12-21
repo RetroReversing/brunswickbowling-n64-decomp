@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 M2C_UNK formatDollarAmount(s32, M2C_UNK *);
 M2C_UNK func_8002A890(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32);
-s32 func_8002DC80(M2C_UNK *, s32);
+s32 nextTurnWraps(M2C_UNK *, s32);
 M2C_UNK sprintfToBuffer();
 extern M2C_UNK D_80074624;
 extern M2C_UNK D_8007463C;
@@ -38,7 +38,7 @@ void func_80019750(void) {
     u8 *ab;
 
     var_s1 = 0;
-    if ((func_8002DC80((ab = (u8 *)&pinScoringDisabled), currentPlayer) != 0) || (*(s32 *)(ab + 0x30) == 2))
+    if ((nextTurnWraps((ab = (u8 *)&pinScoringDisabled), currentPlayer) != 0) || (*(s32 *)(ab + 0x30) == 2))
     {
         var_s1 = 1;
     }

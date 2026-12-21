@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 osPfsReadWriteFile();
 extern s32 D_8008EB14;
-extern s32 D_8009C540;
+extern s32 pakFileHandles;
 extern u8 controllerPaks[];
 
 void func_800407F0(s32 arg0, s32 arg1) {
-    osPfsReadWriteFile((arg1 * 0x68) + controllerPaks, (&D_8009C540)[arg1], 0, 0, 0x20, &D_8008EB14);
+    osPfsReadWriteFile((arg1 * 0x68) + controllerPaks, (&pakFileHandles)[arg1], 0, 0, 0x20, &D_8008EB14);
 }

@@ -25,14 +25,14 @@ extern M2C_UNK practiceSetupTitle;
 extern s32 statsEnabled;
 extern M2C_UNK D_8008C250;
 extern M2C_UNK D_8008C2D0;
-extern s32 D_8008D8E8;
+extern s32 hudSuppressFlag;
 extern M2C_UNK hudRec;
 
 typedef struct {
     char pad0[0x8];
     s32 m8;
 } Rec_func_80029600_D_8008CEEC;
-extern Rec_func_80029600_D_8008CEEC D_8008CEEC;
+extern Rec_func_80029600_D_8008CEEC blankEntry;
 typedef struct {
     char pad0[0x10];
     s16 m10;
@@ -43,13 +43,13 @@ void drawPracticeSetupHeader(void) {
     M2C_UNK *statsRec;
     s32 savedFlag;
 
-    savedFlag = D_8008D8E8;
+    savedFlag = hudSuppressFlag;
     drawHudHeaderBars(1, 0xD);
     drawHudHeaderBars(0, 0x38);
     drawHudRec(&hudRec, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
-    D_8008D8E8 = 0;
-    func_80039738(&D_8008CEEC, 0, 1, 0x140, (s32) (s16) (0x24 - ((s32) D_8008CEEC.m8 >> 1)), &practiceSetupTitle);
-    D_8008D8E8 = savedFlag;
+    hudSuppressFlag = 0;
+    func_80039738(&blankEntry, 0, 1, 0x140, (s32) (s16) (0x24 - ((s32) blankEntry.m8 >> 1)), &practiceSetupTitle);
+    hudSuppressFlag = savedFlag;
     if (statsEnabled != 0) {
         statsRec = &D_8008C250;
     } else {

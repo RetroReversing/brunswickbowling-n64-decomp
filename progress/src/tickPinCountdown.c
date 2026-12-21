@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int tallyDisabled;
-s32 func_80016550();
+s32 setActiveItem();
 s32 func_80029FE4();
 s32 func_8002DB14();
 s32 func_80038754();
@@ -55,7 +55,7 @@ block_8:
             if (pinScoringDisabled != 0) {
                 func_8002DB14(&pinScoringDisabled);
             }
-            func_80016550(D_800827A4, D_80082D70);
+            setActiveItem(D_800827A4, D_80082D70);
             if ((((__repair_view14_s32 *)&D_80089930)->field) != 0) {
                 func_80029FE4(D_80089930, D_800827A4, 0);
             }

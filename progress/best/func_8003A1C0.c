@@ -92,7 +92,7 @@ extern char D_8008BFD0[];
 extern char D_8008C010[];
 extern char D_8008C050[];
 extern char D_8008C090[];
-extern char D_8008C0D0[];
+extern char countTileBuf[];
 extern s32 D_8008C0F4;
 extern char D_8008C190[];
 extern char D_8008C1D0[];
@@ -165,13 +165,13 @@ void func_8003A1C0(void) {
     spA0 = func_80037110(D_8008BFD0, 2);
     setSpriteFlags(D_8008C010, 0x18, 1);
     spA4 = func_80037110(D_8008C010, 9);
-    setSpriteFlags(D_8008C0D0, 0x18, 1);
-    spA8 = func_80037110(D_8008C0D0, 1);
+    setSpriteFlags(countTileBuf, 0x18, 1);
+    spA8 = func_80037110(countTileBuf, 1);
     initSprite(D_8008C190, D_80078194, D_8007819C, 0);
     initSprite(D_8008C1D0, D_800781A4, D_8007819C, 0);
     initSprite(D_8008C210, D_800781AC, D_8007819C, 0);
-    initSprite(D_8008C0D0, D_800781B4, D_8007819C, 0);
-    setSpriteMode(D_8008C0D0, 1);
+    initSprite(countTileBuf, D_800781B4, D_8007819C, 0);
+    setSpriteMode(countTileBuf, 1);
     initSprite(D_8008C090, D_800781BC, D_8007819C, 0);
     initSprite(D_8008C050, D_800781C4, D_8007819C, 0);
     if (D_8008B3DC == 0xE) {

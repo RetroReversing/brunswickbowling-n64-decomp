@@ -20,7 +20,7 @@ s32 func_800424D4();
 s32 func_80045278();
 s32 func_80045D40();
 extern s32 D_800825D8;
-extern s32 D_8008C9CC;
+extern s32 voiceSlotBase;
 extern s32 D_8008E9B0;
 extern s32 pfsOpState;
 extern s32 hudRec;
@@ -32,7 +32,7 @@ void func_800341B0(void *arg0) {
     (*(s32 *)((s8 *)arg0 + 0x14)) = 0;
     func_800424D4(&hudRec);
     func_80045278(&hudRec, 2);
-    func_80037978(&D_8008C9CC);
+    func_80037978(&voiceSlotBase);
     resetScoreState(&D_8008E9B0);
     func_80045D40(&D_8008F2F0);
     func_8004005C(&pfsOpState);

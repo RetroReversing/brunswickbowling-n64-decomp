@@ -26,7 +26,7 @@ extern char playerNameTable[];
 extern s32 D_80082F8C;
 extern char D_800836F0[];
 extern char D_80083744[];
-extern char D_80083BA8[];
+extern char saveStream[];
 extern char pfsOpState[];
 
 s32 func_8001E3E0(void) {
@@ -36,11 +36,11 @@ s32 func_8001E3E0(void) {
     func_80040A5C(pfsOpState, 0, -1);
     func_800416B4(pfsOpState);
     if (D_80082F8C == D_800836F0) {
-        saveBowlerToPak(D_80083BA8, (currentPlayer * 0x1C4) + playerRecs, *(s32 *)((currentPlayer * 4) + __base_D_80081AD0), currentPlayer);
+        saveBowlerToPak(saveStream, (currentPlayer * 0x1C4) + playerRecs, *(s32 *)((currentPlayer * 4) + __base_D_80081AD0), currentPlayer);
     } else {
         func_800233FC(D_80083744);
-        func_80020578(D_80083BA8);
-        func_800205B4(D_80083BA8);
+        func_80020578(saveStream);
+        func_800205B4(saveStream);
     }
     func_80041690(pfsOpState);
     return 1;

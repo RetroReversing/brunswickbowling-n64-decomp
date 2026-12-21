@@ -38,7 +38,7 @@ extern f64 D_8008EDA8;
 extern f64 D_8008EDB0;
 extern f64 D_8008EDC0;
 extern s32 D_8008F09C;
-extern volatile s32 D_80097030;
+extern volatile s32 gfxFrameCount;
 
 void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 once_0;
@@ -55,7 +55,7 @@ void func_800149E4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((arg0 == &D_800821D8) || (arg0 == &D_80082248)) {
         do {
 
-        } while (D_80097030 != 0);
+        } while (gfxFrameCount != 0);
         D_80082688 = 1;
     } else {
         D_80082688 = 0;

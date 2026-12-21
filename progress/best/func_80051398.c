@@ -22,7 +22,7 @@ extern u16 D_8009CC3C;
 extern u16 D_8009CC4C;
 extern u16 D_8009CC4E;
 extern s32 *gfxDlCursor;
-extern s32 D_8009DB20;
+extern s32 drawQueueCount;
 
 void func_80051398(void) {
     s32 *__repair_phase_storage_pointer;
@@ -61,5 +61,5 @@ block_6:
         do { var_s0 -= 1; } while (0);
         __repair_phase_storage_value = var_s0;
     } while (var_s0 >= 0);
-    D_8009DB20 = 0;
+    drawQueueCount = 0;
 }

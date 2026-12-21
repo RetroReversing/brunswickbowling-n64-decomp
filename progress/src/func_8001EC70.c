@@ -18,7 +18,7 @@ extern M2C_UNK D_800755B4;
 extern M2C_UNK D_80083280;
 extern M2C_UNK D_80083430;
 extern M2C_UNK D_800837F8;
-extern M2C_UNK D_80083BA8;
+extern M2C_UNK saveStream;
 extern s32 D_800992D0;
 extern M2C_UNK func_8001EC30;
 
@@ -27,7 +27,7 @@ s32 func_8001EC70(s32 arg0) {
     s32 var_v1;
     void *temp_v0;
 
-    temp_v0 = getPakEntry(&D_80083BA8, 1);
+    temp_v0 = getPakEntry(&saveStream, 1);
     var_v1 = 0;
     if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
         var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == 0;

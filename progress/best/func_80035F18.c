@@ -24,7 +24,7 @@ s32 func_8003FF90(M2C_UNK *, s32);                  /* extern */
 s32 func_8003FFFC(M2C_UNK *, s32);                  /* extern */
 s32 func_80040650(M2C_UNK *, s32);                  /* extern */
 M2C_UNK func_800407F0(M2C_UNK *, s32);              /* extern */
-s32 func_80040858(M2C_UNK *, s32);                  /* extern */
+s32 readBowlerFromPak(M2C_UNK *, s32);                  /* extern */
 M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 s32 func_8004684C(s32);                             /* extern */
@@ -51,13 +51,13 @@ extern s32 D_80077E88;
 extern s32 D_80077EAC;
 extern s32 D_80083BA0;
 extern s32 D_80083BA4;
-extern M2C_UNK D_80083BA8;
+extern M2C_UNK saveStream;
 extern s32 D_8008906C;
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 D_80089070;
 extern s32 D_8008BB30;
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CEEC;
+extern M2C_UNK blankEntry;
 extern M2C_UNK D_8008E9E4;
 extern M2C_UNK pfsOpState;
 extern M2C_UNK hudRec;
@@ -139,9 +139,9 @@ s32 func_80035F18(s32 arg0, s32 arg1, s32 arg2) {
             func_80045278(&hudRec, 0);
             var_s0 = 0;
             for (; var_s0 < 2; var_s0++) {
-                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077D34);
+                func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077D34);
                 sprintfToBuffer(sp18, &D_80077D4C, (&D_8008E9E4)[(*(&arg0))]);
-                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x73, sp18);
+                func_80039738(&blankEntry, 7, 1, 0x140, 0x73, sp18);
                 finishHudFrame(&hudRec);
             }
 loop_4:
@@ -194,9 +194,9 @@ loop_7:
                 {
                     var_s1 = 0;
                 }
-                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x55, &D_80077D7C);
-                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077D9C);
-                func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x73, &D_80077DBC);
+                func_80039738(&blankEntry, 7, 1, 0x140, 0x55, &D_80077D7C);
+                func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077D9C);
+                func_80039738(&blankEntry, 7, 1, 0x140, 0x73, &D_80077DBC);
                 func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x82, &D_80077D14);
                 finishHudFrame(&hudRec);
                 var_s2 += 1;
@@ -229,13 +229,13 @@ block_21:
                     func_80045278(&hudRec, 0);
                     var_s0_2 = 0;
                     for (; var_s0_2 < 2; var_s0_2++) {
-                        func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077DD8);
+                        func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077DD8);
                         func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                         finishHudFrame(&hudRec);
                     }
                     func_8004684C(randRange(0x14) + 0x41);
-                    temp_s0 = func_80040858(&pfsOpState, (*(&arg0)));
-                    func_80020540(&D_80083BA8);
+                    temp_s0 = readBowlerFromPak(&pfsOpState, (*(&arg0)));
+                    func_80020540(&saveStream);
                     func_800407F0(&pfsOpState, (*(&arg0)));
                     if (temp_s0 == 0)
                     {
@@ -266,14 +266,14 @@ block_21:
                     func_80045278(&hudRec, 0);
                     var_s0_3 = 0;
                     for (; var_s0_3 < 2; var_s0_3++) {
-                        func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077DF0);
+                        func_80039738(&blankEntry, 7, 1, 0x140, 0x64, &D_80077DF0);
                         func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                         finishHudFrame(&hudRec);
                     }
                     func_8004684C(randRange(0x14) + 0x41);
                     D_80083AF0.mA0 = 0;
-                    func_80020578(&D_80083BA8);
-                    func_80020D48(&D_80083BA8);
+                    func_80020578(&saveStream);
+                    func_80020D48(&saveStream);
                     D_80083AF0.mA0 = 1;
                     D_80089070.value = 0;
                     D_8008BB30 = 1;
@@ -285,19 +285,19 @@ block_21:
                     func_80045278(&hudRec, 0);
                     var_s1_2 = 0;
                     for (; var_s1_2 < 2; var_s1_2++) {
-                        func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x37, &D_80077E0C);
-                        func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x46, &D_80077E2C);
+                        func_80039738(&blankEntry, 7, 1, 0x140, 0x37, &D_80077E0C);
+                        func_80039738(&blankEntry, 7, 1, 0x140, 0x46, &D_80077E2C);
                         sprintfToBuffer(sp18, &D_80077E48, (&D_8008E9E4)[(*(&arg0))]);
-                        func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x55, sp18);
+                        func_80039738(&blankEntry, 7, 1, 0x140, 0x55, sp18);
                         sprintfToBuffer(sp18, &D_80077E64, 0x3E);
-                        func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, sp18);
-                        func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x73, &D_80077E78);
-                        func_80039738(&D_8008CEEC, 5, 0, 0x64, 0x87, &D_800779A4);
+                        func_80039738(&blankEntry, 7, 1, 0x140, 0x64, sp18);
+                        func_80039738(&blankEntry, 7, 1, 0x140, 0x73, &D_80077E78);
+                        func_80039738(&blankEntry, 5, 0, 0x64, 0x87, &D_800779A4);
                         func_80039738(&D_8008CEB0, 7, 0, 0xA0, 0x94, &D_80077E88);
                         __base_D_8007797C = &D_8007797C;
-                        func_80039738(&D_8008CEEC, 5, 0, 0x64, 0xA3, __base_D_8007797C);
+                        func_80039738(&blankEntry, 5, 0, 0x64, 0xA3, __base_D_8007797C);
                         func_80039738(&D_8008CEB0, 7, 0, 0xA0, 0xB0, &D_800779BC);
-                        func_80039738(&D_8008CEEC, 5, 0, 0x64, 0xBF, &D_80077EAC);
+                        func_80039738(&blankEntry, 5, 0, 0x64, 0xBF, &D_80077EAC);
                         finishHudFrame(&hudRec);
                     }
                     var_s0_4 = 0;
@@ -310,7 +310,7 @@ loop_40:
                     }
                     if (pressedButtons & 0x4000)
                     {
-                        func_80020578(&D_80083BA8);
+                        func_80020578(&saveStream);
                         D_8008BB30 = 0;
                         D_80089070.value = 1;
                         return 0;

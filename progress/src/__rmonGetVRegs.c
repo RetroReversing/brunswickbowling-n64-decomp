@@ -33,7 +33,7 @@ extern void __rmonSendReply(KKHeader*, s32, s32);
 typedef KKObjectRequest KKObjectEvent;
 extern u32 __rmonReadWordAt(u32);
 extern void __rmonWriteWordTo(u32, u32);
-extern s32 func_8005FEB0(u8*, u32, u32);
+extern s32 rmonWriteBytes(u8*, u32, u32);
 extern void __rmonSendHeader(KKHeader*, s32, s32);
 extern void __rmonSendData(char*, u32);
 extern s32 rmonIsRspRunning(void);
@@ -65,7 +65,7 @@ extern u32 rmonSavedDmem3;
     sizeBytes = (u8*)&payloadSize;
     sent = 0;
     do {
-        sent += func_8005FEB0(sizeBytes + sent, 4 - sent, 8);
+        sent += rmonWriteBytes(sizeBytes + sent, 4 - sent, 8);
     } while (sent < 4);
     __rmonSendHeader(&reply.header, 0x10, 1);
     rmonSavedSpPc = __rmonReadWordAt(0x04080000);

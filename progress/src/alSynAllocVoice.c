@@ -8123,10 +8123,10 @@ void            func_800978E0 (ALLowPass *lp);
 
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 /* Allocates a physical voice for a virtual voice; if the voice was stolen, ramps its volume to zero and stops it so the old sound is cut off. Returns nonzero on success. */ /* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
 {
@@ -8144,7 +8144,7 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
     voice->state        = 0 ;
     voice->pvoice       = 0;
 
-    stolen = _allocatePVoice(synth, &pvoice, config->priority);
+    stolen = allocatePVoice(synth, &pvoice, config->priority);
 
     if (pvoice) {     
 

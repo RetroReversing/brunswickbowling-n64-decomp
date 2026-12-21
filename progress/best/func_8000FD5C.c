@@ -22,7 +22,7 @@ extern f64 D_800733E0[];
 extern f64 D_800733E8;
 extern f64 D_800733F0;
 extern f64 D_800733F8;
-extern const s32 D_8007B210;
+extern const s32 blinkFrameCount;
 extern s32 D_8007C3F8;
 extern s32 cameraFrame;
 
@@ -36,7 +36,7 @@ void func_8000FD5C(f64 arg0) {
         *(f64 *)(s + 8) = D_80073340;
         *(s32 *)(s + 0x20) = 0;
         *(s32 *)(s + 0x24) = 0;
-        D_8007C3F8 = D_8007B210;
+        D_8007C3F8 = blinkFrameCount;
     }
     if (D_8007C3F8 != 0) {
         if (*(f64 *)(s + 0) < 0.0) {

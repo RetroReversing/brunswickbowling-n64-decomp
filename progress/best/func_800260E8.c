@@ -26,7 +26,7 @@ extern char D_80077004[];
 extern char playerNames[];
 extern char D_8008B060[];
 extern char D_8008CEB0[];
-extern char D_8008CF28[];
+extern char assignControllerText[];
 extern char hudRec[];
 
 void func_800260E8(void) {
@@ -94,8 +94,8 @@ var_v0 = __repair_inline(6, var_s4);
         { { var_s4 += 1; } }
         __index_D_8007F618 = ((s16)sp30.data.outputs[2]) * 0x5C;
         __base_D_8007F618 = playerNames;
-        func_80039738(D_8008CF28, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 1), __base_D_8007F618 + __index_D_8007F618);
-        func_80039738(D_8008CF28, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 0xD), (((s16)sp30.data.outputs[3]) * 0x5C) + playerNames);
+        func_80039738(assignControllerText, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 1), __base_D_8007F618 + __index_D_8007F618);
+        func_80039738(assignControllerText, 0, 0, temp_s1_2, (s32) (s16) (temp_s2 + 0xD), (((s16)sp30.data.outputs[3]) * 0x5C) + playerNames);
         continue;
     }
 break;

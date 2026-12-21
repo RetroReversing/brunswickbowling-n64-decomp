@@ -23,8 +23,8 @@ extern M2C_UNK D_8008CDF0;
 extern M2C_UNK D_8008CE30;
 extern M2C_UNK D_8008CE70;
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CEEC;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK blankEntry;
+extern M2C_UNK assignControllerText;
 
 void func_8003A128(void) {
     func_80036DA4(&currentFont);
@@ -36,6 +36,6 @@ void func_8003A128(void) {
     func_80036DA4(&D_8008CE30);
     func_80036DA4(&D_8008CE70);
     func_80039300(&D_8008CEB0);
-    func_80039300(&D_8008CEEC);
-    func_80039300(&D_8008CF28);
+    func_80039300(&blankEntry);
+    func_80039300(&assignControllerText);
 }

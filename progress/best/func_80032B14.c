@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 objBuildPoseMatrix();
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern char D_8007B214[];
 extern char D_8007BB04[];
 extern s32 D_8007C3F4;
@@ -47,7 +47,7 @@ void func_80032B14(void *arg0, u16 arg1) {
     temp_v1 = arg1 & 0xFFFF;
     if (temp_v1 != 0) {
         var_s2 = 0;
-        if (temp_v1 < D_8007B210) {
+        if (temp_v1 < blinkFrameCount) {
             temp_v1_2 = temp_v1 * 2;
             sp14 = temp_v1_2 + D_8007B214;
             var_s5 = &D_8007C42C;

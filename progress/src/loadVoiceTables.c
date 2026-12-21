@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800377A0();
+s32 waitVoiceSlotIdle();
 extern char D_8008C6B8[];
 extern char D_8008C6FC[];
 extern char D_8008C754[];
@@ -20,21 +20,21 @@ extern char D_8008C7DC[];
 
 /* Queues the voice clip tables (five groups, each with three entries 0x16 bytes apart) and marks the voice state as loaded. */
 void loadVoiceTables(void *voiceState) {
-    func_800377A0(D_8008C6B8);
-    func_800377A0(D_8008C6B8 + 0x16);
-    func_800377A0(D_8008C6B8 + 0x2C);
-    func_800377A0(D_8008C6FC);
-    func_800377A0(D_8008C6FC + 0x16);
-    func_800377A0(D_8008C6FC + 0x2C);
-    func_800377A0(D_8008C6FC + 0x42);
-    func_800377A0(D_8008C754);
-    func_800377A0(D_8008C754 + 0x16);
-    func_800377A0(D_8008C754 + 0x2C);
-    func_800377A0(D_8008C798);
-    func_800377A0(D_8008C798 + 0x16);
-    func_800377A0(D_8008C798 + 0x2C);
-    func_800377A0(D_8008C7DC);
-    func_800377A0(D_8008C7DC + 0x16);
-    func_800377A0(D_8008C7DC + 0x2C);
+    waitVoiceSlotIdle(D_8008C6B8);
+    waitVoiceSlotIdle(D_8008C6B8 + 0x16);
+    waitVoiceSlotIdle(D_8008C6B8 + 0x2C);
+    waitVoiceSlotIdle(D_8008C6FC);
+    waitVoiceSlotIdle(D_8008C6FC + 0x16);
+    waitVoiceSlotIdle(D_8008C6FC + 0x2C);
+    waitVoiceSlotIdle(D_8008C6FC + 0x42);
+    waitVoiceSlotIdle(D_8008C754);
+    waitVoiceSlotIdle(D_8008C754 + 0x16);
+    waitVoiceSlotIdle(D_8008C754 + 0x2C);
+    waitVoiceSlotIdle(D_8008C798);
+    waitVoiceSlotIdle(D_8008C798 + 0x16);
+    waitVoiceSlotIdle(D_8008C798 + 0x2C);
+    waitVoiceSlotIdle(D_8008C7DC);
+    waitVoiceSlotIdle(D_8008C7DC + 0x16);
+    waitVoiceSlotIdle(D_8008C7DC + 0x2C);
     M2C_FIELD(voiceState, s32 *, 0x138) = 1;
 }

@@ -19,26 +19,26 @@ M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32
 extern s32 statsEnabled;
 extern M2C_UNK D_8008C250;
 extern M2C_UNK D_8008C2D0;
-extern M2C_UNK D_8008CEEC;
-extern M2C_UNK D_8008CF28;
-extern s32 D_8008D8E8;
+extern M2C_UNK blankEntry;
+extern M2C_UNK assignControllerText;
+extern s32 hudSuppressFlag;
 extern M2C_UNK hudRec;
 
 /* Resets the HUD counter, draws the fixed panel labels, then up to three value rows and an optional stats title. */ void drawHudLabels(s32 showTitle, s32 rowOneValue, s32 rowTwoValue, s32 rowThreeValue) {
     M2C_UNK *text;
 
-    D_8008D8E8 = 0;
+    hudSuppressFlag = 0;
     drawHudHeaderBars(1, 0xD);
     drawHudHeaderBars(0, 0x38);
     drawHudRec(&hudRec, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
     if (rowOneValue != 0) {
-        func_80039738(&D_8008CEEC, 0, 1, 0x140, 0x12, rowOneValue);
+        func_80039738(&blankEntry, 0, 1, 0x140, 0x12, rowOneValue);
     }
     if (rowTwoValue != 0) {
-        func_80039738(&D_8008CF28, 0, 1, 0x140, 0x22, rowTwoValue);
+        func_80039738(&assignControllerText, 0, 1, 0x140, 0x22, rowTwoValue);
     }
     if (rowThreeValue != 0) {
-        func_80039738(&D_8008CF28, 0, 1, 0x140, 0x2C, rowThreeValue);
+        func_80039738(&assignControllerText, 0, 1, 0x140, 0x2C, rowThreeValue);
     }
     if (showTitle != 0) {
         if (statsEnabled != 0) {

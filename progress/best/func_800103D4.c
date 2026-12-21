@@ -24,7 +24,7 @@ extern f64 D_80073460;
 extern f64 D_80073468;
 extern f64 D_80073470;
 extern f64 D_80073478;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8007C3FC;
 extern char frameRecs[];
 extern f64 D_8007CCC8;
@@ -38,7 +38,7 @@ void func_800103D4(void) {
         func_80010348(&D_8007C3FC);
         var_a0 = NULL;
     } else if (D_80073450 < D_8007C468) {
-        D_8007C3FC = D_8007B210;
+        D_8007C3FC = blinkFrameCount;
         func_80010348(&D_8007C3FC);
         var_a0 = NULL;
     } else if ((D_8007C4E8 != 0) && (cameraFrame >= 0.0) && (cameraFrame <= D_80073458)) {

@@ -41,7 +41,7 @@ extern f32 D_8009CBC8;
 extern u16 D_8009CBD0;
 extern f32 D_8009CBD4;
 extern s32 D_8009CBDC;
-extern s32 D_8009CBE0;
+extern s32 gfxBufferIndex;
 extern u16 D_8009CBE4;
 extern M2C_UNK *D_8009CC38;
 extern u16 D_8009CC3C;
@@ -82,7 +82,7 @@ typedef struct {
     char pad30[0x10];
     s32 m40;
 } Rec_func_8004D638_D_8009CBE8;
-extern Rec_func_8004D638_D_8009CBE8 D_8009CBE8;
+extern Rec_func_8004D638_D_8009CBE8 viModeConfig;
 typedef struct {
     s32 m0;
     s32 m4;
@@ -100,7 +100,7 @@ typedef struct {
     s32 m0;
     s32 m4;
 } Rec_func_8004D638_D_8009CC58;
-extern Rec_func_8004D638_D_8009CC58 D_8009CC58;
+extern Rec_func_8004D638_D_8009CC58 gfxBufferStart;
 typedef struct {
     s32 m0;
     s32 m4;
@@ -130,7 +130,7 @@ s32 func_8004D638(s32 arg0, s32 arg1, s32 arg2) {
     if (osTvType != 1) {
         if (osTvType < 2) {
             if (osTvType != 0) {
-                var_a1 = &D_8009CBE8;
+                var_a1 = &viModeConfig;
             } else {
                 var_s0 = &D_80095D84;
                 goto block_14;
@@ -171,7 +171,7 @@ s32 func_8004D638(s32 arg0, s32 arg1, s32 arg2) {
         }
 block_13:
 block_14:
-        var_a1 = &D_8009CBE8;
+        var_a1 = &viModeConfig;
         var_v0_2 = (void *)(((((Rec_func_8004D638_var_s0 *) var_s0)->m8) * 0x50));
     } var_v0_2 = (void *)((char *)var_v0_2 + (s32)(&osViModeTable));
     temp_v1 = (void *) ((0x50) + (s32) var_v0_2);
@@ -188,15 +188,15 @@ block_14:
         D_8009CBC8 = 1.0f;
         D_8009CBD4 = 1.0f;
     } else {
-        D_8009CBE8.m20 = 0x400;
+        viModeConfig.m20 = 0x400;
         D_8009CBD4 = D_80079BB4;
-        D_8009CBE8.m2C = 0x400;
+        viModeConfig.m2C = 0x400;
         temp_fv1 = D_80079BB4 * D_80079BBC;
         D_8009CBC8 = D_80079BC0;
         if (!(D_80079BB8 <= temp_fv1)) {
-            D_8009CBE8.m40 = (s32) temp_fv1;
+            viModeConfig.m40 = (s32) temp_fv1;
         } else {
-            D_8009CBE8.m40 = (s32) ((s32) (temp_fv1 - D_80079BB8) | 0x80000000);
+            viModeConfig.m40 = (s32) ((s32) (temp_fv1 - D_80079BB8) | 0x80000000);
         }
     }
     temp_fv1 = (f32) (((Rec_func_8004D638_var_s0 *) var_s0)->m0) * D_8009CBC8;
@@ -220,7 +220,7 @@ block_14:
     D_8009CC4C = 0;
     D_8009CC3C = D_8009CBD0;
     D_8009CC50 = D_8009CBE4;
-    osViSetMode(&D_8009CBE8);
+    osViSetMode(&viModeConfig);
     if (D_8009CC40 == 0) {
         osViBlack(1);
         D_8009CC44 = 2;
@@ -251,17 +251,17 @@ block_14:
             temp_v0 = heapAllocAligned(scoreHeap, arg2 * 0x10, 0x10, D_8009CC38);
             if (temp_v0 != NULL) {
                 temp_v0_5 = *temp_v0;
-                D_8009CC58.m0 = temp_v0_5;
-                D_8009CC58.m4 = (s32) (temp_v0_5 + (arg2 * 8));
-                temp_v0 = heapAllocAligned(scoreHeap, 0xAF00, 0x10, &D_8009CC58);
+                gfxBufferStart.m0 = temp_v0_5;
+                gfxBufferStart.m4 = (s32) (temp_v0_5 + (arg2 * 8));
+                temp_v0 = heapAllocAligned(scoreHeap, 0xAF00, 0x10, &gfxBufferStart);
                 if (temp_v0 != NULL) {
                     temp_a1_2 = *temp_v0;
-                    D_8009CBE0 = 0;
+                    gfxBufferIndex = 0;
                     D_8009CD84 = 0;
                     D_8009CC48 = 0;
                     D_8009CC68.m0 = temp_a1_2;
                     D_8009CC68.m4 = (s32) (temp_a1_2 + 0x5780);
-                    gfxDlCursor = D_8009CC58.m0;
+                    gfxDlCursor = gfxBufferStart.m0;
                     D_8009CD80 = temp_a1_2;
                     func_80052794(arg1 & 0xFFFF);
                     return func_80065110();

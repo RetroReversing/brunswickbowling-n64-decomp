@@ -17,7 +17,7 @@ M2C_UNK stopVoiceBanks(M2C_UNK *);                   /* extern */
 M2C_UNK func_800462AC(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082F00;
 extern M2C_UNK D_8008BA90;
-extern M2C_UNK D_8008C9CC;
+extern M2C_UNK voiceSlotBase;
 extern s32 blinkTimer;
 extern M2C_UNK D_8008F2F0;
 
@@ -29,7 +29,7 @@ void func_80038FD0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x18) = 0;
         func_800462AC(&D_8008F2F0);
         func_8001ACB8(&D_80082F00);
-        stopVoiceBanks(&D_8008C9CC);
+        stopVoiceBanks(&voiceSlotBase);
         __base_D_8008BA90 = &D_8008BA90;
         temp_v1 = M2C_FIELD(__base_D_8008BA90, s32 *, 0x14);
         M2C_FIELD(__base_D_8008BA90, s32 *, 0x14) = 0;

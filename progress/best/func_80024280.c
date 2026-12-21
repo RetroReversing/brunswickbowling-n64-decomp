@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BFE4(s32 *);                   /* extern */
+s32 promotePendingItem(s32 *);                   /* extern */
 s32 func_80057660(s32);                             /* extern */
 extern s32 D_80082F78;
 extern s32 blinkTimer;
@@ -73,7 +73,7 @@ loop_9:
                 {
                     temp_v0 = (*(void **)((s8 *)arg0 + 0x10));
                     (*(s32 (**)(void *, void *))((s8 *)temp_v0 + 0x54))(arg0 + (*(s16 *)((s8 *)temp_v0 + 0x50)), temp_a1);
-                    func_8001BFE4(&D_80082F78);
+                    promotePendingItem(&D_80082F78);
                 }
                 (*(s32 *)((s8 *)arg0 + 0x18)) = 0;
             }

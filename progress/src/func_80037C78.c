@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK releaseVoiceSlot(void *, s16);                 /* extern */
-M2C_UNK func_8005B798(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
 extern s32 blinkTimer;
 
 void func_80037C78(void *arg0) {
@@ -22,7 +22,7 @@ void func_80037C78(void *arg0) {
     void *var_s1;
     void *var_v0;
     M2C_FIELD(arg0, s32 *, 0x134) = (s32) blinkTimer;
-    func_8005B798(3, 1);
+    fadeVoiceChannels(3, 1);
     var_s1 = arg0;
     var_s0 = 0;
     do {

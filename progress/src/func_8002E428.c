@@ -25,7 +25,7 @@ typedef struct {
     s16 m10;
     s16 m12;
 } Rec_func_8002E428_D_8008C0D0;
-extern Rec_func_8002E428_D_8008C0D0 D_8008C0D0;
+extern Rec_func_8002E428_D_8008C0D0 countTileBuf;
 
 void func_8002E428(s32 arg0, s32 arg1) {
     s32 once_0;
@@ -37,8 +37,8 @@ void func_8002E428(s32 arg0, s32 arg1) {
         var_v0 = arg1 + 0x31;
     }
 join_0:
-    D_8008C0D0.m10 = var_v0;
-    do { D_8008C0D0.m12 = 0xBA;
-    setSpriteFlags(&D_8008C0D0, 0x17, M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24) == 0);
+    countTileBuf.m10 = var_v0;
+    do { countTileBuf.m12 = 0xBA;
+    setSpriteFlags(&countTileBuf, 0x17, M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24) == 0);
     do { once_0 = 0; } while (0); } while (0); if (once_0) goto join_0;
 }

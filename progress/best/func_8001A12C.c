@@ -22,8 +22,8 @@ extern s32 D_8007C404;
 extern M2C_UNK D_800827A4;
 extern s16 D_80082D52;
 extern s16 D_80082D54;
-extern s32 D_8008AA60;
-extern M2C_UNK D_8008C9CC;
+extern s32 rollTallyPending;
+extern M2C_UNK voiceSlotBase;
 
 static inline int repair_nonzero(int value) { return value != 0; }
 void func_8001A12C(void *arg0) {
@@ -45,13 +45,13 @@ func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
 }
     if (M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0) == 0) {
         M2C_FIELD(arg0, s16 *, 0x18) = 1;
-        func_80037F38(&D_8008C9CC);
+        func_80037F38(&voiceSlotBase);
         if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
             if (((s16) M2C_FIELD(arg0, s32 *, 0x14) + M2C_FIELD(arg0, s16 *, 0x16)) >= 3) {
-                func_80037E40(&D_8008C9CC);
+                func_80037E40(&voiceSlotBase);
                 return;
             }
-            { func_80037DCC(&D_8008C9CC); return; }
+            { func_80037DCC(&voiceSlotBase); return; }
         }
     } else {
         var_a2 = 1;
@@ -86,10 +86,10 @@ func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
         if (repair_nonzero(var_a2)) {
             do { func_8001A028(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
             M2C_FIELD(arg0, s16 *, 0x18) = -2;
-            func_80037EC4(&D_8008C9CC); } while (0);
+            func_80037EC4(&voiceSlotBase); } while (0);
             return;
         }
-        if (repair_nonzero(D_8008AA60)) {
+        if (repair_nonzero(rollTallyPending)) {
             func_8001A028(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
             if (M2C_FIELD(arg0, s16 *, 0x16) < 2) {
             goto block_23;
@@ -100,10 +100,10 @@ func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
         if ((func_8002BD80(D_80082D52) == 0) && (var_s1 == 1) && ((u32) ((var_s2 - 2) & 0xFFFF) < 3U)) {
 block_22:
             M2C_FIELD(arg0, s16 *, 0x18) = -1;
-            func_80037EC4(&D_8008C9CC);
+            func_80037EC4(&voiceSlotBase);
             return;
         }
 block_23:
-        func_80037DCC(&D_8008C9CC);
+        func_80037DCC(&voiceSlotBase);
     }
 }

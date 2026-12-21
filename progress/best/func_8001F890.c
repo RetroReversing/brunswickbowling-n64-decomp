@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8001F59C();
-void *func_800205F8();
+void *getSlotRecord();
 s32 func_80020620();
-s32 func_800235F0();
+s32 initMenuRecord();
 s32 func_80023634();
 extern char D_8001F340[];
 extern char D_80075780[];
@@ -27,7 +27,7 @@ extern char D_80083430[];
 extern char D_80083850[];
 extern char D_800838A4[];
 extern char D_800838F8[];
-extern char D_80083BA8[];
+extern char saveStream[];
 extern char pointsConfigTable[];
 extern char D_800993E0[];
 extern s32 func_8001F4A8;
@@ -48,7 +48,7 @@ void func_8001F890(void *arg0) {
 
     { __base_D_8008B130 = pointsConfigTable; }
 
-    func_800235F0();
+    initMenuRecord();
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     func_8001F59C(arg0);
     if (arg0 == D_80083850) {
@@ -74,7 +74,7 @@ block_6:
     var_s0 = D_800993E0;
 loop_8:
     if (var_s1 < 6) {
-        temp_v0 = func_800205F8(D_80083BA8, var_s1);
+        temp_v0 = getSlotRecord(saveStream, var_s1);
         do { var_v1 = 0; } while (0);
         if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
             var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
@@ -83,7 +83,7 @@ loop_8:
             var_s1 += 1;
         } else {
             if (M2C_FIELD(temp_v0, u8 *, 2) != 0) {
-                var_v0 = func_80020620(D_80083BA8, var_s1, 0) + 2;
+                var_v0 = func_80020620(saveStream, var_s1, 0) + 2;
             } else {
                 var_s3 = *(s32 *)((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + __base_D_8008B130);
             }

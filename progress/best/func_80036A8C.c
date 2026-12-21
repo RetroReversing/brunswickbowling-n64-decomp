@@ -1,6 +1,6 @@
 extern u32 D_8008BB78;
 extern u32 D_8009CBC0[];
-extern u32 D_8009CBE0;
+extern u32 gfxBufferIndex;
 
 typedef struct { u32 v; } __attribute__((packed)) PU32;
 
@@ -9,7 +9,7 @@ void func_80036A8C(void) {
     u8 *dst;
     u8 *end;
 
-    dst = (u8 *)D_8009CBC0[D_8009CBE0 ^ 1] + 0x3E800;
+    dst = (u8 *)D_8009CBC0[gfxBufferIndex ^ 1] + 0x3E800;
     src = (u8 *)D_8008BB78;
     if (((u32)src | (u32)dst) & 3) {
         end = src + 0xC800;

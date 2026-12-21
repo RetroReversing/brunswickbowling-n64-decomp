@@ -3,9 +3,9 @@ s32 func_8001AD28();
 s32 func_8001BDE4();
 s32 listInsertAfter();
 s32 func_80021480();
-s32 func_80022560();
+s32 startLegalScreen();
 s32 func_80022B18();
-s32 func_80036B64();
+s32 runHudFrames();
 s32 startVoiceRequest();
 s32 initSceneObjects();
 s32 func_8003F2F0();
@@ -31,7 +31,7 @@ extern s32 D_80082F00;
 extern s32 D_80082F78;
 extern s32 D_800833B0;
 extern s32 D_80083AF0;
-extern s32 D_80083BA8;
+extern s32 saveStream;
 extern s32 D_800890E8;
 extern s32 D_800891B0;
 extern s32 matchModeState;
@@ -82,7 +82,7 @@ void **__repair_phase_var_v1;
     __repair_phase_var_a1 = &D_80077934;
     func_8003F6FC(&D_80083AF0, __repair_phase_var_a1);
   }
-  func_80036B64(0x78);
+  runHudFrames(0x78);
   var_a0 = 5;
   var_v1 = (s32)&playerNameTable;
   { s32 old, add, sum; do { do { do { do { old = var_v1; } while (0); } while (0); } while (0); } while (0);add = 0x14;sum = old + add;do { do { __repair_phase_var_v1 = sum; } while (0); } while (0); }
@@ -177,11 +177,11 @@ void **__repair_phase_var_v1;
   func_800149E4(&D_800825D8);
   D_8008CBAC = 0;
   D_800927B0 = 0;
-  func_80021480(&D_80083BA8);
+  func_80021480(&saveStream);
   func_8003F2F0(&D_80083AF0);
   if ((*((s32 *) (((s8 *) D_800890E8) + 0x14))) != 0)
   {
-    func_80022560();
+    startLegalScreen();
     return;
   }
   if (var_s4 == NULL)

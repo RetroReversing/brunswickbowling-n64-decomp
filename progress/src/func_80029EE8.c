@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern int D_80089B14;
 extern unsigned char D_80089B19;
 s32 toggleSlotBit();
-s32 func_80037264();
+s32 copyTileRun();
 s32 startVoiceRequest();
 extern s32 D_80089B34;
 extern char D_8008C8C4[];
@@ -29,7 +29,7 @@ typedef struct {
 void func_80029EE8(void *arg0) {
     s32 var_s0;
 
-    { func_80037264(D_80089B14, 0, 5, 0, (s32) (*(unsigned char *)((s8 *)&D_80089B14 + 0x5)), 4);
+    { copyTileRun(D_80089B14, 0, 5, 0, (s32) (*(unsigned char *)((s8 *)&D_80089B14 + 0x5)), 4);
  var_s0 = 0; }
     { (((Rec_func_80029EE8_arg0 *) arg0)->m18) = 0; }
     D_80089B34 = blinkTimer;

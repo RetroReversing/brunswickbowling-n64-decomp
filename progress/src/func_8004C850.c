@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004C8E8(void *, s32, s32); /* matched callee */
+void initScorePair(void *, s32, s32); /* matched callee */
 M2C_UNK func_800715C0(void *, s32, M2C_UNK);        /* extern */
 extern void *D_80071420;
 extern s32 D_80071424;
-extern void *D_8009C798;
+extern void *scoreNodeList;
 extern void *scoreHeap;
 extern s32 D_8009C89C;
-extern s32 D_8009C8A0;
+extern s32 scoreNodeCount;
 
 s32 func_8004C850(s32 arg0) {
     void *p8009C898;
@@ -33,10 +33,10 @@ s32 func_8004C850(s32 arg0) {
     scoreHeap = D_80071420;
     func_800715C0(D_80071420, arg0, 0x18);
     p8009C898 = scoreHeap;
-    func_8004C8E8(p8009C898, (s32) temp_s0, D_80071424);
-    do { D_8009C8A0 = 1; } while (0);
+    initScorePair(p8009C898, (s32) temp_s0, D_80071424);
+    do { scoreNodeCount = 1; } while (0);
     do { D_8009C89C = 0; } while (0);
     p8009C898 = scoreHeap;
-    D_8009C798 = p8009C898;
-    return D_8009C798;
+    scoreNodeList = p8009C898;
+    return scoreNodeList;
 }

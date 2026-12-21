@@ -18,7 +18,7 @@ extern s32 D_8007DA40;
 extern char playerRecs[];
 extern char D_80081B20[];
 extern char D_800837A0[];
-extern char D_80083BA8[];
+extern char saveStream[];
 extern char D_8008B038[];
 
 void func_8001ED08(void *arg0) {
@@ -42,7 +42,7 @@ for (;;)
         do { do { do { temp_s0 = (*(s16 *)((s8 *)arg0 + 0x4C)); } while (0); } while (0); } while (0);
         if (var_s1 < (temp_s0 + (*(s32 (**)(void *))((s8 *)temp_v0 + 0x74))(arg0 + (*(s16 *)((s8 *)temp_v0 + 0x70)))))
         {
-            temp_t0 = getPakEntry(D_80083BA8, var_s1);
+            temp_t0 = getPakEntry(saveStream, var_s1);
             do { var_t2 = 0; } while (0);
             var_a2 = playerRecs;
             /*__repair_loop_weight*/do {do {do { var_a3 = 0; } while (0);} while (0);} while (0);

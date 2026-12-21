@@ -47,7 +47,7 @@ typedef struct {
     char padC[0x5488];
     s32 m5494;
 } Rec_func_8002F63C_D_80083BA8;
-extern Rec_func_8002F63C_D_80083BA8 D_80083BA8;
+extern Rec_func_8002F63C_D_80083BA8 saveStream;
 
 s32 func_8002F63C(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_v1;
@@ -79,9 +79,9 @@ s32 func_8002F63C(void *arg0, s32 arg1, s32 arg2) {
             }
             if (var_s1 != 0) {
                 startVoiceRequest(&D_8008C864, 0);
-                D_80083BA8.m5494 = 0;
-                D_80083BA8.m8 = 1;
-                func_80020178(&D_80083BA8);
+                saveStream.m5494 = 0;
+                saveStream.m8 = 1;
+                func_80020178(&saveStream);
                 return 0;
             }
             goto block_13;

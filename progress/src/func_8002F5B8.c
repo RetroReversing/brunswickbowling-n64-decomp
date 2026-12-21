@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8002FA24();                            /* extern */
-M2C_UNK func_80031B08(M2C_UNK *);                   /* extern */
-M2C_UNK func_80043108(M2C_UNK *, s32);              /* extern */
+M2C_UNK resolveTiebreakRolls(M2C_UNK *);                   /* extern */
+M2C_UNK setupGameRound(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_800431D4(M2C_UNK *);                   /* extern */
 extern M2C_UNK matchModeState;
 extern s32 D_8008B3DC;
@@ -30,13 +30,13 @@ s32 func_8002F5B8(void *arg0) {
             func_8002FA24();
         }
     } else {
-        func_80031B08(&matchModeState);
+        resolveTiebreakRolls(&matchModeState);
     }
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x18) - 1;
     M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
     if (temp_v0 == 0) {
         func_800431D4(&hudRec);
-        func_80043108(&hudRec, D_8008B3DC);
+        setupGameRound(&hudRec, D_8008B3DC);
     }
     return 1;
 }

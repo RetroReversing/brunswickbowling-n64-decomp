@@ -55,7 +55,7 @@ typedef struct {
     char padC[0x5488];
     s32 m5494;
 } Rec_func_800248A8_D_80083BA8;
-extern Rec_func_800248A8_D_80083BA8 D_80083BA8;
+extern Rec_func_800248A8_D_80083BA8 saveStream;
 
 s32 func_800248A8(void *arg0, s32 arg1, s32 arg2) {
 char *__repair_addr;
@@ -144,9 +144,9 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                 break;
             case 8:
                 func_80024818(arg0);
-                D_80083BA8.m5494 = 1;
-                D_80083BA8.m8 = 1;
-                func_80020178(&D_80083BA8);
+                saveStream.m5494 = 1;
+                saveStream.m8 = 1;
+                func_80020178(&saveStream);
                 break;
             case 9:
                 if (D_80082760 != 0) {

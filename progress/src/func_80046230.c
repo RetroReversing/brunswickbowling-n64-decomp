@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800377A0(M2C_UNK *);                   /* extern */
+M2C_UNK waitVoiceSlotIdle(M2C_UNK *);                   /* extern */
 M2C_UNK stopActiveSoundVoice();                            /* extern */
 extern M2C_UNK soundVoiceRequest;
 extern u8 soundVariantPlaying;
@@ -25,7 +25,7 @@ void func_80046230(void *arg0) {
     }
     if ((soundVariantPlaying != 0) && (M2C_FIELD(arg0, u8 *, 0x14) == 0)) {
         D_8009C5E0 = M2C_FIELD(arg0, u8 *, 0x21);
-        func_800377A0(&soundVoiceRequest);
+        waitVoiceSlotIdle(&soundVoiceRequest);
         soundVariantPlaying = 0;
         M2C_FIELD(arg0, u8 *, 0x14) = 1U;
     }

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 extern unsigned char D_8008EB15;
 extern unsigned char D_8008EB14;
-extern unsigned char D_80085228;
+extern unsigned char pakXferResult;
 s32 func_800407F0();
-extern char D_80083BA8[];
+extern char saveStream[];
 
 s32 func_80040780(void) {
     struct {
@@ -33,8 +33,8 @@ s32 func_80040780(void) {
     var_a1 = 0;
     __repair_frame.f10 = D_8008EB14;
     __repair_frame.f11 = D_8008EB15; } while (0);
-    if ((D_8008EB14 & 0xFF) == D_80085228) {
-        var_a1 = M2C_FIELD(&__repair_frame, u8 *, 1) == M2C_FIELD((D_80083BA8 + 0x1680), u8 *, 1);
+    if ((D_8008EB14 & 0xFF) == pakXferResult) {
+        var_a1 = M2C_FIELD(&__repair_frame, u8 *, 1) == M2C_FIELD((saveStream + 0x1680), u8 *, 1);
     }
     var_v0 = var_a1;
     return var_v0;

@@ -6,7 +6,7 @@ s32 writeFileChunked();
 s32 memsetBytes();
 s32 sprintfToBuffer();
 s32 shellSortRecords();
-s32 string_length_8003aea0();
+s32 stringLength();
 extern char D_80079C60[];
 extern char D_80079C84[];
 extern char D_80079C90[];
@@ -14,8 +14,8 @@ extern char D_80079C98[];
 extern char D_80079CA4[];
 extern s32 D_80096FB0;
 extern s32 scoreHeap;
-extern u32 D_8009DA60;
-extern void *D_8009DA70;
+extern u32 scoreRecordCount;
+extern void *scoreRecords;
 extern char D_8009DA80[];
 extern s32 D_8009DB00;
 extern s32 func_80050E68;
@@ -42,14 +42,14 @@ void func_80050EA4(void)
   void *var_s0;
     void **__base_D_8009DA70;
 
-    __base_D_8009DA70 = &D_8009DA70;
+    __base_D_8009DA70 = &scoreRecords;
   var_s4 = 0;
   if (D_8009DB00 != 0)
   {
     var_a0 = p8009DA70;
     p8009DA70 = (*__base_D_8009DA70);
     var_s1 = 0 ;
-    if (((u32) D_8009DA60) > 0U)
+    if (((u32) scoreRecordCount) > 0U)
     {
       do
       {
@@ -60,7 +60,7 @@ void func_80050EA4(void)
         var_s1 += 1;
         var_a0 += 0x28;
       }
-      while (var_s1 < ((u32) D_8009DA60));
+      while (var_s1 < ((u32) scoreRecordCount));
     }
     temp_v0 = heapAllocAligned(scoreHeap, var_s4 * 4, 4);
     do
@@ -119,7 +119,7 @@ void func_80050EA4(void)
           do { do { temp_v0_2 = *(*((s32 **) (((char *) temp_v1) + 0x1C))); } while (0); } while (0);
           *((s8 *) (((char *) (sprintfToBuffer(__base_D_8009DA80 + 0x28, D_80079C98, temp_v0_2 + temp_a2) + (s32)__base_D_8009DA80)) + 0x28)) = 0x20;
           sprintfToBuffer(__base_D_8009DA80 + 0x38, D_80079CA4, var_s3);
-          writeFileChunked(temp_s6, __base_D_8009DA80, string_length_8003aea0(__base_D_8009DA80));
+          writeFileChunked(temp_s6, __base_D_8009DA80, stringLength(__base_D_8009DA80));
         }
         while (var_s1_3 < var_s4);
       }

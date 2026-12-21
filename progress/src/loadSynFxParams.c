@@ -46,7 +46,7 @@ typedef struct {
 extern ALSynth *D_800A5AC0;
 typedef struct { ALDelay *delay; s16 *base; ALResampler *rs; s32 *rsState; ALLowPass *lp; s32 *lpState; } FxBuffers;
 extern FxBuffers D_800A5AD0;
-void func_80060F50(void *);
+void initLowPassFilter(void *);
 
 /* Loads a synth effect's parameters: section count and buffer length, then for each delay section its gains, optional resampler and optional low-pass filter, using the shared FX buffers. */
 void loadSynFxParams(s32 *params) {
@@ -91,7 +91,7 @@ void loadSynFxParams(s32 *params) {
             delay->lp = D_800A5AD0.lp;
             delay->lp->fstate = D_800A5AD0.lpState;
             delay->lp->fc = params[j++];
-            func_80060F50(delay->lp);
+            initLowPassFilter(delay->lp);
         } else {
             delay->lp = 0;
             j++;

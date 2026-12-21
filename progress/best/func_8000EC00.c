@@ -15,7 +15,7 @@ extern f64 D_80073238;
 extern f64 D_80073240;
 extern f64 D_80073248;
 extern f64 D_80073250;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8007C404;
 extern s32 D_8007C42C;
 extern s32 D_8007C4EC;
@@ -48,7 +48,7 @@ void func_8000EC00(s32 arg0, s32 arg1) {
     f64 temp_copy;
 
     var_fp = arg0;
-    D_8007B210 = 0;
+    blinkFrameCount = 0;
     D_80099140 = 0;
     D_8007CCDC = 0;
     if (arg1 != 0)

@@ -17,7 +17,7 @@ M2C_UNK func_8000F784();                            /* extern */
 M2C_UNK func_800103D4();                            /* extern */
 M2C_UNK func_80010524();                            /* extern */
 M2C_UNK orthonormalizeFrames();                            /* extern */
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8007C400;
 extern s32 D_8007CCDC;
 extern s32 D_8009913C;
@@ -32,7 +32,7 @@ s32 func_8000FCD0(void) {
     temp_v0 = D_8009913C - 1;
     D_8009913C = temp_v0;
     if ((temp_v0 == 0) && (func_8000F784(), D_8009913C = 1, (D_8007C400 != 0))) {
-        if ((D_8007B210 - D_8007C400) >= 0x1E0) {
+        if ((blinkFrameCount - D_8007C400) >= 0x1E0) {
             D_8007CCDC = 1;
         }
     }

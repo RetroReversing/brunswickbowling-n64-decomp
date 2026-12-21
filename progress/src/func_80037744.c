@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 releaseIdleVoiceSlot(s32, s16);                  /* extern */
 M2C_UNK releaseVoiceSlot(M2C_UNK *, s16);              /* extern */
-extern M2C_UNK D_8008C9CC;
+extern M2C_UNK voiceSlotBase;
 
 void func_80037744(void *arg0) {
     s32 temp_a1;
 
     do { temp_a1 = M2C_FIELD(arg0, s16 *, 0xE); } while (0);
     do { M2C_FIELD(arg0, s16 *, 0x10) = -1; } while (0);
-    if ((temp_a1 >= 0) && (releaseIdleVoiceSlot(&D_8008C9CC, temp_a1) == 0)) {
-        do { releaseVoiceSlot(&D_8008C9CC, M2C_FIELD(arg0, s16 *, 0xE)); } while (0);
+    if ((temp_a1 >= 0) && (releaseIdleVoiceSlot(&voiceSlotBase, temp_a1) == 0)) {
+        do { releaseVoiceSlot(&voiceSlotBase, M2C_FIELD(arg0, s16 *, 0xE)); } while (0);
     }
 }

@@ -25,8 +25,8 @@ extern M2C_UNK D_800790C4;
 extern M2C_UNK D_800790DC;
 extern s32 D_80082FB4;
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CF28;
-extern s32 D_8008D8E8;
+extern M2C_UNK assignControllerText;
+extern s32 hudSuppressFlag;
 extern M2C_UNK D_8008E860;
 extern M2C_UNK D_8008E8A0;
 extern M2C_UNK D_8008E8E0;
@@ -112,21 +112,21 @@ block_16:
                 do { var_v1_a1 = hudRec.m4;
                 hudRec.m4 = 0;
                 drawCenteredBox(0x140, 0x50, 0, 0);
-                D_8008D8E8 = 0;
+                hudSuppressFlag = 0;
                 hudRec.m4 = var_v1_a1;
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x6B;
                 if (M2C_FIELD(arg0, M2C_UNK **, 0x78) != NULL) {
                     func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x58, M2C_FIELD(arg0, M2C_UNK **, 0x78));
                 }
-                func_80039738(&D_8008CF28, 7, 1, 0x140, 0x83, &D_800790C4);
+                func_80039738(&assignControllerText, 7, 1, 0x140, 0x83, &D_800790C4);
                 sprintfToBuffer(sp30, &D_800790DC, *(s32 *)((D_8008EBC0) + &D_8008E9E4)); } while (0);
                 hudRec.m4 = var_v1_a1;
-                func_80039738(&D_8008CF28, 7, 1, 0x140, 0x8D, sp30);
+                func_80039738(&assignControllerText, 7, 1, 0x140, 0x8D, sp30);
                 drawHudRec(&hudRec, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
             } else {
                 drawCenteredBox(0x12C, 0x3C, 0, 0);
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x78;
-                D_8008D8E8 = 0;
+                hudSuppressFlag = 0;
                 if (M2C_FIELD(arg0, M2C_UNK **, 0x78) != NULL) {
                     func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x64, M2C_FIELD(arg0, M2C_UNK **, 0x78));
                 }

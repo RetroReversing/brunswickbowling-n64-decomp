@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 listInsertAfter();
-s32 func_80030464();
+s32 initPlayerRoster();
 s32 func_80037744();
 s32 initWarningObjects();
 s32 func_8003F2B8();
@@ -56,7 +56,7 @@ s32 *__repair_phase_sp20;
     (*(u16 *)((s8 *)&D_8009CE10 + 0x70)) = (u16) ((*(u16 *)((s8 *)&D_8009CE10 + 0x70)) & 0xBFFF);
     initMenuSprites(&hudRec);
     initWarningObjects(&D_80083AF0);
-    func_80030464(&matchModeState);
+    initPlayerRoster(&matchModeState);
     temp_s0 = arg0 + 8;
     __repair_phase_sp20 = &matchModeState;
     sp38 = &matchModeState;

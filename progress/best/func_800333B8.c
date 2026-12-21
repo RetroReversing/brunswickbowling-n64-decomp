@@ -6,7 +6,7 @@ M2C_UNK func_800322E0(void *, M2C_UNK, M2C_UNK);
 M2C_UNK func_80032A74(void *, M2C_UNK, M2C_UNK);
 M2C_UNK func_80032AB0(void *, s16);
 M2C_UNK func_80032B14(void *, s32);
-M2C_UNK func_80037264();
+M2C_UNK copyTileRun();
 M2C_UNK func_800473DC(M2C_UNK *, M2C_UNK *);
 extern f64 D_800778B8;
 extern f64 D_800778C0;
@@ -96,7 +96,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
             var_a3 = 0;
             (((Rec_func_800333B8_arg0 *) arg0)->m2F0) = (s32) blinkTimer;
             var_a0_2 = D_8008BA80.m0;
-            func_80037264(var_a0_2, 0, 5, var_a3);
+            copyTileRun(var_a0_2, 0, 5, var_a3);
             return var_a3;
         case 0x211:
             func_800473DC(&D_80092484, &sp18);
@@ -113,7 +113,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
             (((Rec_func_800333B8_arg0 *) arg0)->m2EC) = (s32) blinkTimer;
             var_a0_2 = D_8008BA80.m0;
             var_a3 = 0;
-            func_80037264(var_a0_2, 0, 5, var_a3);
+            copyTileRun(var_a0_2, 0, 5, var_a3);
             return var_a3;
         case 0x20D:
         case 0x20E:
@@ -133,7 +133,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                         (((Rec_func_800333B8_arg0 *) arg0)->m304) = 0xFA;
                         (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 4;
                         var_a0_2 = ((struct { s32 a; } *)&D_8008BA68)->a;
-                        func_80037264(var_a0_2, 0, 5, var_a3);
+                        copyTileRun(var_a0_2, 0, 5, var_a3);
                         return var_a3;
                     }
                     if (arg2 != 0x213) {
@@ -146,7 +146,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                         (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 1;
                         (((Rec_func_800333B8_arg0 *) arg0)->m304) = 0;
                         var_a0_2 = D_8008BA78;
-                        func_80037264(var_a0_2, 0, 5, var_a3);
+                        copyTileRun(var_a0_2, 0, 5, var_a3);
                         return var_a3;
                     }
                     func_80032A74(arg0, -2, 1);
@@ -155,7 +155,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                     (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 1;
                     (((Rec_func_800333B8_arg0 *) arg0)->m304) = 0;
                     var_a0_2 = D_8008BA48;
-                    func_80037264(var_a0_2, 0, 5, var_a3);
+                    copyTileRun(var_a0_2, 0, 5, var_a3);
                     return var_a3;
                 }
                 func_80032B14(arg0, ((((Rec_func_800333B8_arg0 *) arg0)->m2FA) - 1) & 0xFFFF);
@@ -163,16 +163,16 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                 (((Rec_func_800333B8_arg0 *) arg0)->m304) = 0xFA;
                 (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 0;
                 var_a0_2 = D_8008BA58;
-                func_80037264(var_a0_2, 0, 5, var_a3);
+                copyTileRun(var_a0_2, 0, 5, var_a3);
                 return var_a3;
             } } while (0);
             return var_v0;
         case 0x20A:
         case 0x215:
         case 0x216:
-            func_80037264(D_8008BA70.m0, 0, 1, 0, (s32) D_8008BA70.m5, 4);
-            func_80037264(D_8008BA60.m0, 0, 1, 0, (s32) D_8008BA60.m5, 4);
-            func_80037264(D_8008BA50.m0, 0, 1, 0, (s32) D_8008BA50.m5, 4);
+            copyTileRun(D_8008BA70.m0, 0, 1, 0, (s32) D_8008BA70.m5, 4);
+            copyTileRun(D_8008BA60.m0, 0, 1, 0, (s32) D_8008BA60.m5, 4);
+            copyTileRun(D_8008BA50.m0, 0, 1, 0, (s32) D_8008BA50.m5, 4);
             (((Rec_func_800333B8_arg0 *) arg0)->m30C) = arg2;
             if (arg2 != 0x215) {
                 if (arg2 < 0x216) {
@@ -191,7 +191,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                 }
                 var_a0_2 = D_8008BA60.m0;
                 shared_tail_1: var_a3 = 0;
-                func_80037264(var_a0_2, 0, 5, var_a3);
+                copyTileRun(var_a0_2, 0, 5, var_a3);
                 return var_a3;
             }
             if ((((Rec_func_800333B8_arg0 *) arg0)->m308) == 0) {
@@ -200,14 +200,14 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
             }
             var_a0_2 = D_8008BA70.m0;
             var_a3 = 0;
-            func_80037264(var_a0_2, 0, 5, var_a3);
+            copyTileRun(var_a0_2, 0, 5, var_a3);
             return var_a3;
         case 0x209:
         case 0x20B:
             var_a3 = 0;
             (((Rec_func_800333B8_arg0 *) arg0)->m2F4) = (s32) blinkTimer;
             var_a0_2 = D_8008BA88;
-            func_80037264(var_a0_2, 0, 5, var_a3);
+            copyTileRun(var_a0_2, 0, 5, var_a3);
             return var_a3;
         default:
             var_v0 = 1;

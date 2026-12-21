@@ -18,11 +18,11 @@ extern M2C_UNK strCancel;
 extern M2C_UNK strDone;
 extern M2C_UNK *D_80089880;
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK assignControllerText;
 
 /* Draws the Done and Cancel buttons under a centered box; arg0 holds the panel's y offset (+0x14) and height (+0x16). */ void drawDoneCancelFooter(void *arg0) {
     drawCenteredBox(0x168, M2C_FIELD(arg0, s16 *, 0x14), 2, 0);
     func_80039738(&D_8008CEB0, 0, 1, 0x140, (s32) (s16) (M2C_FIELD(arg0, u16 *, 0x16) + 4), D_80089880);
-    func_80039738(&D_8008CF28, 0, 0, 0xBC, (s32) (s16) ((M2C_FIELD(arg0, u16 *, 0x16) + (u16) M2C_FIELD(arg0, s16 *, 0x14)) - 0x12), &strCancel);
-    func_80039738(&D_8008CF28, 0, 2, 0x1C4, (s32) (s16) ((M2C_FIELD(arg0, u16 *, 0x16) + (u16) M2C_FIELD(arg0, s16 *, 0x14)) - 0x12), &strDone);
+    func_80039738(&assignControllerText, 0, 0, 0xBC, (s32) (s16) ((M2C_FIELD(arg0, u16 *, 0x16) + (u16) M2C_FIELD(arg0, s16 *, 0x14)) - 0x12), &strCancel);
+    func_80039738(&assignControllerText, 0, 2, 0x1C4, (s32) (s16) ((M2C_FIELD(arg0, u16 *, 0x16) + (u16) M2C_FIELD(arg0, s16 *, 0x14)) - 0x12), &strDone);
 }

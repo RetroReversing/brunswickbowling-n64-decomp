@@ -17,7 +17,7 @@ extern unsigned char D_8008B3B9;
 s32 func_8002AAC0();
 s32 randRange();
 s32 func_8002E700();
-s32 string_length_8003aea0();
+s32 stringLength();
 extern char matchModeState[];
 
 void func_80012414(void *arg0) {
@@ -45,7 +45,7 @@ void func_80012414(void *arg0) {
     var_s0 = 0;
     (*(s32 *)((s8 *)temp_s5 + 4)) = (s32) ((*(u16 *)((s8 *)arg0 + 0x38)) - (*(u16 *)((s8 *)arg0 + 0x3C)));
 loop_1:
-    if (var_s0 < string_length_8003aea0(arg0)) {
+    if (var_s0 < stringLength(arg0)) {
         temp_v0 = *(u8 *)(arg0 + var_s0);
         var_s0 += 1;
         var_s1 += temp_v0;

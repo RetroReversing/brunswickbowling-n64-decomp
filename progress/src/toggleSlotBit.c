@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern int D_80089B1C;
 extern unsigned char D_80089B21;
 s32 randRange();
-s32 func_80037264();
+s32 copyTileRun();
 s32 startVoiceRequest();
 extern s32 D_80089B38;
 extern char D_8008C864[];
@@ -70,7 +70,7 @@ extern char D_80092880[];
     }
     if (flush != 0) {
         startVoiceRequest(D_8008C864, 0);
-        func_80037264(D_80089B1C, 0, 5, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
+        copyTileRun(D_80089B1C, 0, 5, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
         D_80089B38 = blinkTimer;
     }
 }

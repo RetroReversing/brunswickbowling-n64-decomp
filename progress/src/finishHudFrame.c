@@ -21,7 +21,7 @@ M2C_UNK func_80036A8C();                            /* extern */
 M2C_UNK func_8004684C(M2C_UNK);                     /* extern */
 extern s32 D_80082D60;
 extern s32 D_8008C5D0;
-extern s32 D_8008D8E8;
+extern s32 hudSuppressFlag;
 extern s16 D_8009CC3C;
 extern s16 D_8009CC4C;
 extern s16 D_8009CC4E;
@@ -58,5 +58,5 @@ extern s16 D_8009CC50;
     func_8004684C(1);
     D_8008C5D0 = 0xFFFF;
     M2C_FIELD(hud, s32 *, 0x324) = 0;
-    D_8008D8E8 = 2;
+    hudSuppressFlag = 2;
 }

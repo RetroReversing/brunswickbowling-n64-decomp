@@ -24,7 +24,7 @@ extern s32 playerCount;
 extern M2C_UNK D_800827A4;
 extern M2C_UNK D_80089930;
 extern M2C_UNK pinScoringDisabled;
-extern M2C_UNK D_8008CEEC;
+extern M2C_UNK blankEntry;
 extern M2C_UNK hudRec;
 
 void func_800271F8(void) {
@@ -86,11 +86,11 @@ loop_1:
         var_s0_2 = func_80016CF0(&D_800827A4) != 0;
     }
     if (var_s0_2 != 0) {
-        temp_s0 = 0x122 - (measureNameWidth(&D_8008CEEC, &D_800762EC) >> 1);
+        temp_s0 = 0x122 - (measureNameWidth(&blankEntry, &D_800762EC) >> 1);
         drawHudRec(&hudRec, temp_s0, 0xA3, 0,
-                      measureNameWidth(&D_8008CEEC, &D_800762EC) + 0x3C,
-                      M2C_FIELD(&D_8008CEEC, s32 *, 8) + 0x14, 0x20, 0x20, 0x40, 2, 0);
-        func_80039738(&D_8008CEEC, 0, 1, 0x140, 0xAD, &D_800762EC);
+                      measureNameWidth(&blankEntry, &D_800762EC) + 0x3C,
+                      M2C_FIELD(&blankEntry, s32 *, 8) + 0x14, 0x20, 0x20, 0x40, 2, 0);
+        func_80039738(&blankEntry, 0, 1, 0x140, 0xAD, &D_800762EC);
     }
     /*__repair_pointer_balance*/if ((unsigned long)__base_D_8008AB10 & 0x10000) {
 if ((unsigned long)__base_D_8008AB10 & 0x100) {

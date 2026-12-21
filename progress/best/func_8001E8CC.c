@@ -25,7 +25,7 @@ extern s32 currentPlayer;
 extern char D_80081B20[];
 extern void *tempoEventObj;
 extern char D_800836F0[];
-extern char D_80083BA8[];
+extern char saveStream[];
 extern char D_8008AFB0[];
 extern char D_8008AFCC[];
 extern char D_8008AFDC[];
@@ -81,14 +81,14 @@ loop_4:
             {
                 __repair_entry_var_s3 = var_s3;
                 var_s1 = 0;
-                do { temp_v0_2 = getPakEntry(D_80083BA8, 0xE); } while (0);
+                do { temp_v0_2 = getPakEntry(saveStream, 0xE); } while (0);
                 do { temp_v0_3 = 0; } while (0);
                 if (M2C_FIELD(temp_v0_2, u8 *, 0) == 0)
                 {
                     temp_v0_3 = M2C_FIELD(temp_v0_2, u8 *, 1) == 0;
                 }
                 __base_D_8007DA48 = playerRecs;
-                if ((temp_v0_3 == 0) && (func_800208B0(D_80083BA8, (currentPlayer * 0x1C4) + __base_D_8007DA48 + 8) == 0))
+                if ((temp_v0_3 == 0) && (func_800208B0(saveStream, (currentPlayer * 0x1C4) + __base_D_8007DA48 + 8) == 0))
                 {
                     var_s1 = 1;
                 }

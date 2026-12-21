@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 __osPfsGetStatus(s32, s32);                        /* extern */
 s32 __osPfsSelectBank(void *, M2C_UNK);                 /* extern */
-s32 __osCheckId(void *);                          /* extern */
+s32 checkPakId(void *);                          /* extern */
 s32 __osContRamRead(s32, s32, s32, s32 *);            /* extern */
 
 /* Counts the used file entries in a controller pak's directory and writes the max and used counts to the out parameters. */
@@ -33,7 +33,7 @@ s32 osPfsNumFiles(void *pfs, s32 *maxFiles, s32 *filesUsed) {
     if (!(M2C_FIELD(pfs, s32 *, 0) & 1)) {
         return 5;
     }
-    ret = __osCheckId(pfs);
+    ret = checkPakId(pfs);
     if ((ret == 0) && ((M2C_FIELD(pfs, u8 *, 0x65) == 0) || (ret = __osPfsSelectBank(pfs, 0), (ret == 0)))) {
         entryIdx = 0;
         if (M2C_FIELD(pfs, s32 *, 0x50) > 0) {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern s32 D_8007C42C;
 extern M2C_UNK D_8008C610;
 extern M2C_UNK D_8008C628;
@@ -55,7 +55,7 @@ extern Rec_func_8001AAB0_D_800827A4 D_800827A4;
     (((Rec_func_8001AAB0_arg0 *) stats)->m34) = 0xA;
     (((Rec_func_8001AAB0_arg0 *) stats)->m2C) = 0;
     (((Rec_func_8001AAB0_arg0 *) stats)->m38) = 0;
-    startScore = 1 + D_8007B210;
+    startScore = 1 + blinkFrameCount;
     (((Rec_func_8001AAB0_arg0 *) stats)->m24) = startScore;
     (((Rec_func_8001AAB0_arg0 *) stats)->m28) = startScore;
     do {
@@ -87,7 +87,7 @@ extern Rec_func_8001AAB0_D_800827A4 D_800827A4;
         scorePtr += 1;
     } while (frame < 0xA);
     if ((((Rec_func_8001AAB0_arg0 *) stats)->m28) < ((((Rec_func_8001AAB0_arg0 *) stats)->m24) + 0x78)) {
-        (((Rec_func_8001AAB0_arg0 *) stats)->m28) = (s32) (D_8007B210 + 0x2D);
+        (((Rec_func_8001AAB0_arg0 *) stats)->m28) = (s32) (blinkFrameCount + 0x2D);
     } else {
         (((Rec_func_8001AAB0_arg0 *) stats)->m1C) = &D_8008C688;
     }

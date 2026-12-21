@@ -22,24 +22,24 @@ typedef struct {
     void *reply;
 } Msg8000B0FC;
 
-/* Sends service command 0x707 with a handle, destination and parameter, via the service queue when the service thread runs, or as a direct call otherwise. */ s32 sendServiceCommand(s32 objHandle, s32 destId, s32 param) {
+/* Sends service command 0x707 for an object handle and destination, through the IO request queue when the IO thread is running, or as a direct call with interrupts masked otherwise. Returns the reply. */ /* Sends service command 0x707 with a handle, destination and parameter, via the service queue when the service thread runs, or as a direct call otherwise. */ s32 sendServiceCommand(s32 objHandle, s32 destId, s32 arg) {
     Msg8000B0FC msg;
-    s32 result;
-    s32 mask;
+    s32 replyValue;
+    s32 savedInterrupts;
 
     if (ioMode == 2) {
         msg.handle = 0;
         msg.command = 0x80000707;
         msg.handle2 = objHandle;
         msg.dst = destId;
-        msg.unk18 = param;
+        msg.unk18 = arg;
         msg.reply = ioReplyQueue;
         osSendMesg(ioRequestQueue, &msg, 1);
-        osRecvMesg(ioReplyQueue, &result, 1);
+        osRecvMesg(ioReplyQueue, &replyValue, 1);
     } else {
-        mask = disableInterrupts();
-        result = sendDdCommand(0x707, objHandle, destId, param);
-        restoreInterrupts(mask);
+        savedInterrupts = disableInterrupts();
+        replyValue = sendDdCommand(0x707, objHandle, destId, arg);
+        restoreInterrupts(savedInterrupts);
     }
-    return result;
+    return replyValue;
 }

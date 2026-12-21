@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern M2C_UNK D_8007B214;
 extern M2C_UNK D_8007BB04;
 extern s32 D_8007C3F4;
@@ -84,8 +84,8 @@ void func_8000F784(void) {
     var_a3 = 0xB;
     do { var_a1 = &frameRecs; } while (0);
     d_8007b214_base = (u16 *)&D_8007B214;
-    { u16 *__fence_d_8007b214_base; do { __fence_d_8007b214_base = d_8007b214_base; } while (0); __fence_d_8007b214_base[D_8007B210] = (s16) ((s32) D_8007CCD8 >> 0x10); }
-    ((u16 *) &D_8007BB04)[D_8007B210] = D_80099140;
+    { u16 *__fence_d_8007b214_base; do { __fence_d_8007b214_base = d_8007b214_base; } while (0); __fence_d_8007b214_base[blinkFrameCount] = (s16) ((s32) D_8007CCD8 >> 0x10); }
+    ((u16 *) &D_8007BB04)[blinkFrameCount] = D_80099140;
     do {
 var_a2 = D_8007CCD8 * 2;
     __repair_rows: {
@@ -120,7 +120,7 @@ var_a2 = D_8007CCD8 * 2;
 if ((s32) var_a1 < (s32) (symBase + 0x7D0)) goto __repair_rows;
 } while (0);
     if (cameraFrame.m94 != 0) {
-        temp_v1 = (D_8007B210 * 2) + (u8 *)&D_8007B214;
+        temp_v1 = (blinkFrameCount * 2) + (u8 *)&D_8007B214;
         *temp_v1 |= 0x10;
         temp_v0 = (D_80099140 * 0x48) + D_8007C3F4;
         do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m0) = (f64) cameraFrame.m0;
@@ -136,8 +136,8 @@ if ((s32) var_a1 < (s32) (symBase + 0x7D0)) goto __repair_rows;
     } else {
         var_a3 -= 1;
     }
-    temp_v0_3 = D_8007B210 + 1;
-    D_8007B210 = temp_v0_3;
+    temp_v0_3 = blinkFrameCount + 1;
+    blinkFrameCount = temp_v0_3;
     if ((temp_v0_3 >= 0x478) || ((D_80099140 + var_a3) >= 0x8F0)) {
         D_8007CCDC = 1;
     }

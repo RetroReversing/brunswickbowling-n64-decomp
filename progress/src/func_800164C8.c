@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001135C(M2C_UNK *);                   /* extern */
+M2C_UNK drawBlinkingPrompt(M2C_UNK *);                   /* extern */
 M2C_UNK func_80043A2C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80044990(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082E70;
@@ -41,7 +41,7 @@ void func_800164C8(void *arg0) {
     if (D_8007D700.m4 != 0) {
         temp_v1 = (((Rec_func_800164C8_arg0 *) arg0)->m14);
         if ((temp_v1 != &D_80082E70) && (temp_v1 != &D_80082F50)) {
-            func_8001135C(&D_8007D700);
+            drawBlinkingPrompt(&D_8007D700);
         }
     }
     if ((((Rec_func_800164C8_arg0 *) arg0)->m18) != 0) {

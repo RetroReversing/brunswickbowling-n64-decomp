@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *getPakEntry(void *, s32);                   /* extern */
-void *func_800205F8(void *, s32);                   /* extern */
+void *getSlotRecord(void *, s32);                   /* extern */
 void *func_80020620(void *, s32, s32);              /* extern */
 u8 randRange(M2C_UNK);                          /* extern */
 
@@ -70,7 +70,7 @@ loop_7:
     var_s1 = 0;
 loop_13:
     if (var_s1 < 6) {
-        temp_v0_3 = func_800205F8(arg0, var_s1);
+        temp_v0_3 = getSlotRecord(arg0, var_s1);
         var_a0_2 = 0;
         if (M2C_FIELD(arg1, u8 *, 0) == M2C_FIELD(temp_v0_3, u8 *, 0)) {
             var_a0_2 = M2C_FIELD(arg1, u8 *, 1) == M2C_FIELD(temp_v0_3, u8 *, 1);

@@ -73,7 +73,7 @@ typedef struct {
 
 extern s32 corrupted_init(OSPfs *pfs, __OSInodeCache *cache);
 extern s32 pfsCountInodeCopies(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
-extern s32 __osCheckId(OSPfs *pfs);
+extern s32 checkPakId(OSPfs *pfs);
 extern s32 __osGetId(OSPfs *pfs);
 extern s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
 extern s32 __osContRamWrite(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
@@ -97,7 +97,7 @@ extern void bzero(void *, int);
     s32 expectedChain;
     int keepCount;
 
-    result = __osCheckId(pfs);
+    result = checkPakId(pfs);
     if (result == 2) {
         result = __osGetId(pfs);
     }

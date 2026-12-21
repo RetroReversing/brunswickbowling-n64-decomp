@@ -16,7 +16,7 @@ extern short D_80083978[2];
 extern int D_8008397C;
 extern int D_8008AAB4;
 extern signed char D_800827C2;
-s32 func_80016550();
+s32 setActiveItem();
 s32 func_80019090();
 s32 announcePinCount();
 s32 func_8001FBC0();
@@ -155,7 +155,7 @@ block_39:
             func_8002D814(__base_D_8008AAA0);
 block_38:
             (((__repair_view1E_s8 *)&D_800827A4)->field) = 0;
-            func_80016550(D_800827A4, D_80082F00);
+            setActiveItem(D_800827A4, D_80082F00);
             return 2;
         }
         /* Duplicate return node #40. Try simplifying control flow for better match */

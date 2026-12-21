@@ -21,7 +21,7 @@ extern s32 D_80089920;
 extern s32 D_80089924;
 extern s32 D_80089928;
 extern M2C_UNK D_8008CEB0;
-extern s32 D_8008D8E8;
+extern s32 hudSuppressFlag;
 extern M2C_UNK hudRec;
 extern s32 D_8008ED84;
 
@@ -37,8 +37,8 @@ void func_80025568(void) {
     s32 var_s3;
 
     temp_s7 = M2C_FIELD(&hudRec, s32 *, 4);
-    temp_s6 = D_8008D8E8;
-    D_8008D8E8 = D_80089918;
+    temp_s6 = hudSuppressFlag;
+    hudSuppressFlag = D_80089918;
     M2C_FIELD(&hudRec, s32 *, 4) = (s32) D_80089918;
     if ((D_800898FC != NULL) && (*D_800898FC != 0)) {
         var_s3 = D_80089928;
@@ -70,6 +70,6 @@ void func_80025568(void) {
             } while (var_s0 < var_s2);
         }
     }
-    D_8008D8E8 = temp_s6;
+    hudSuppressFlag = temp_s6;
     D_8008ED84 = temp_s7;
 }

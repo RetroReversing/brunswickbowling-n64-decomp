@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void drawHudLabels(s32, s32, s32, s32); /* matched callee */
 void func_80030EBC(void *); /* matched callee */
 M2C_UNK formatDollarAmount(s32, M2C_UNK *);              /* extern */
-M2C_UNK func_80024FDC(M2C_UNK *, s16, s16);         /* extern */
+M2C_UNK formatAverage(M2C_UNK *, s16, s16);         /* extern */
 M2C_UNK func_80030940(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
 M2C_UNK loadPlayerRecord(M2C_UNK *, u8, s16 *, M2C_UNK **, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32 *, s32 *); /* extern */
 s32 isPlayerIdFree(M2C_UNK *);                       /* extern */
@@ -38,8 +38,8 @@ extern M2C_UNK D_8007639C;
 extern M2C_UNK D_800763A4;
 extern M2C_UNK D_800763B0;
 extern M2C_UNK D_800763CC;
-extern M2C_UNK D_8008CF28;
-extern s32 D_8008D8E8;
+extern M2C_UNK assignControllerText;
+extern s32 hudSuppressFlag;
 extern s32 D_8008ED84;
 
 typedef struct {
@@ -85,7 +85,7 @@ void func_800284A8(s32 arg0) {
     s32 var_v1_2;
 
     spF0 = 0xE;
-    sp114 = D_8008D8E8;
+    sp114 = hudSuppressFlag;
     sp118 = hudRec.m4;
     func_80030940(&matchModeState, &spF0, sp30);
     func_80045200(&hudRec, 1);
@@ -96,20 +96,20 @@ void func_800284A8(s32 arg0) {
     drawHudRec(&hudRec, 0, 0x43, 0, 0x280, 1, 0x7F, 0x93, 0x86, 0, 0);
     drawHudRec(&hudRec, 0, 0x44, 0, 0x280, 8, 0x59, 0x63, 0x5C, 0, 0);
     drawHudRec(&hudRec, 0, 0x4C, 0, 0x280, 1, 0x2E, 0x35, 0x3B, 0, 0);
-    D_8008D8E8 = 1;
-    func_80039738(&D_8008CF28, 0, 0, 0x66, 0x43, &D_8007636C);
+    hudSuppressFlag = 1;
+    func_80039738(&assignControllerText, 0, 0, 0x66, 0x43, &D_8007636C);
     if ((*(&arg0)) != 0) {
-        func_80039738(&D_8008CF28, 0, 1, 0x134, 0x43, &D_80076374);
-        func_80039738(&D_8008CF28, 0, 1, 0x19E, 0x43, &D_8007637C);
-        func_80039738(&D_8008CF28, 0, 1, 0x208, 0x43, &D_80076384);
+        func_80039738(&assignControllerText, 0, 1, 0x134, 0x43, &D_80076374);
+        func_80039738(&assignControllerText, 0, 1, 0x19E, 0x43, &D_8007637C);
+        func_80039738(&assignControllerText, 0, 1, 0x208, 0x43, &D_80076384);
     } else {
-        func_80039738(&D_8008CF28, 0, 1, 0x134, 0x43, &D_80076390);
-        func_80039738(&D_8008CF28, 0, 1, 0x19E, 0x43, &D_80076398);
-        func_80039738(&D_8008CF28, 0, 1, 0x208, 0x43, &D_8007639C);
+        func_80039738(&assignControllerText, 0, 1, 0x134, 0x43, &D_80076390);
+        func_80039738(&assignControllerText, 0, 1, 0x19E, 0x43, &D_80076398);
+        func_80039738(&assignControllerText, 0, 1, 0x208, 0x43, &D_8007639C);
     }
     var_s3 = 0;
     var_s5 = 0x4E;
-    hoist_D_8008CF28 = &D_8008CF28;
+    hoist_D_8008CF28 = &assignControllerText;
     var_s6 = 0x4E0000;
 for (;;)
 {
@@ -140,7 +140,7 @@ for (;;)
             } else {
                 sprintfToBuffer(sp40, &strFmtInt, spFE);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
-                func_80024FDC(sp40, spFE, spFC);
+                formatAverage(sp40, spFE, spFC);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
                 sprintfToBuffer(sp40, &D_800763A4, sp100, sp102, (s32) sp104);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
@@ -176,5 +176,5 @@ break;
     }
     drawHudLabels(1, sp110, (s32) sp50, (s32) var_a3);
     D_8008ED84 = sp118;
-    D_8008D8E8 = sp114;
+    hudSuppressFlag = sp114;
 }

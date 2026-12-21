@@ -13,7 +13,7 @@ extern Entry *seqVoicePool;
 extern s32 seqDefaultBank;
 extern u8 *voiceBank;
 extern u8 *queuedVoiceBank;
-s32 func_8005D954(Entry *e, u8 *obj, s32 a, s32 b, s32 c, s32 d);
+s32 setupBankVoice(Entry *e, u8 *obj, s32 a, s32 b, s32 c, s32 d);
 s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
 
 /* Plays a voice clip from the pending or current voice bank; reuses a matching dynamic voice slot when one exists. */
@@ -43,7 +43,7 @@ s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
                 if (extraParam == -1) {
                     extraParam = *(s32 *)(bank + (slot << 3) + 0x1C);
                 }
-                result = func_8005D954(dynVoice, bank, slot, p1, p2, extraParam);
+                result = setupBankVoice(dynVoice, bank, slot, p1, p2, extraParam);
                 seqDefaultBank = 0;
                 return result;
             }

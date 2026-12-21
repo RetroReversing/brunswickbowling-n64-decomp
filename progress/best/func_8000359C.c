@@ -70,7 +70,7 @@ extern f64 D_80071D68;
 extern f64 D_80071D70;
 extern f64 D_80071D78;
 extern f64 D_80071D80;
-extern s32 D_8007B210;
+extern s32 blinkFrameCount;
 extern u8 D_8007C404[];
 extern M2C_UNK cameraFrame;
 extern M2C_UNK frameRecs;
@@ -324,7 +324,7 @@ block_13:
                                 upd1 = D_8007CCD8;
                                 sep_upd1 = (temp_a2 << (0x1E - arg0)) | upd1; upd1 = sep_upd1;
                                 D_8007CCD8 = upd1;
-                                *(s32 *)((arg0 * 4) + D_8007C404) = D_8007B210;
+                                *(s32 *)((arg0 * 4) + D_8007C404) = blinkFrameCount;
                                 M2C_FIELD(temp_a1, s32 *, 0x48) = 2;
                                 M2C_FIELD(hoist_D_8007C458, s32 *, 0x90) = 1;
                             }

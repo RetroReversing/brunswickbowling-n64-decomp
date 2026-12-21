@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8001154C(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK func_800115D4(M2C_UNK *, u8 *, M2C_UNK);    /* extern */
 M2C_UNK func_8001161C(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK func_80011664(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK serializeField(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK func_800116AC(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK playerCount;
 extern u8 playerOrder[];
@@ -26,7 +26,7 @@ typedef struct {
     char pad0[0x8];
     s32 m8;
 } Rec_func_80031FD4_D_80083BA8;
-extern Rec_func_80031FD4_D_80083BA8 D_80083BA8;
+extern Rec_func_80031FD4_D_80083BA8 saveStream;
 typedef struct {
     char pad0[0x18];
     s32 m18;
@@ -43,35 +43,35 @@ void func_80031FD4(void *arg0) {
     u32 var_s1_2;
     void *var_s1_3;
 
-    if (D_80083BA8.m8 == 0) {
+    if (saveStream.m8 == 0) {
         (((Rec_func_80031FD4_arg0 *) arg0)->m18) = 1;
     }
-    func_8001154C(&D_80083BA8, arg0 + 0x14, 2);
-    func_800116AC(&D_80083BA8, &D_80082760, 8);
-    func_80011664(&D_80083BA8, arg0 + 0x28, 8);
-    func_800116AC(&D_80083BA8, arg0 + 0x44, 8);
+    func_8001154C(&saveStream, arg0 + 0x14, 2);
+    func_800116AC(&saveStream, &D_80082760, 8);
+    serializeField(&saveStream, arg0 + 0x28, 8);
+    func_800116AC(&saveStream, arg0 + 0x44, 8);
     sp10 = M2C_FIELD(&D_80082760, u8 *, 7);
-    func_800115D4(&D_80083BA8, &sp10, 8);
+    func_800115D4(&saveStream, &sp10, 8);
     M2C_FIELD(&D_80082760, s32 *, 4) = (s32) (s8) sp10;
-    func_80011664(&D_80083BA8, arg0 + 0x38, 4);
-    func_800116AC(&D_80083BA8, arg0 + 0x20, 1);
-    func_800115D4(&D_80083BA8, arg0 + 0x48, 7);
-    func_800115D4(&D_80083BA8, arg0 + 0x49, 5);
-    func_800115D4(&D_80083BA8, arg0 + 0x4A, 5);
-    func_800115D4(&D_80083BA8, arg0 + 0x4B, 8);
-    func_80011664(&D_80083BA8, arg0 + 0x68, 3);
-    func_80011664(&D_80083BA8, arg0 + 0x78, 4);
-    func_80011664(&D_80083BA8, arg0 + 0x88, 2);
-    func_800116AC(&D_80083BA8, &playerCount, 3);
+    serializeField(&saveStream, arg0 + 0x38, 4);
+    func_800116AC(&saveStream, arg0 + 0x20, 1);
+    func_800115D4(&saveStream, arg0 + 0x48, 7);
+    func_800115D4(&saveStream, arg0 + 0x49, 5);
+    func_800115D4(&saveStream, arg0 + 0x4A, 5);
+    func_800115D4(&saveStream, arg0 + 0x4B, 8);
+    serializeField(&saveStream, arg0 + 0x68, 3);
+    serializeField(&saveStream, arg0 + 0x78, 4);
+    serializeField(&saveStream, arg0 + 0x88, 2);
+    func_800116AC(&saveStream, &playerCount, 3);
     for (var_s1_2 = 0; var_s1_2 < 0x64U; var_s1_2++) {
-        func_800115D4(&D_80083BA8, &playerOrder[var_s1_2], 7);
+        func_800115D4(&saveStream, &playerOrder[var_s1_2], 7);
     }
     var_s1_2 = 0;
     do {
-        func_800115D4(&D_80083BA8, &D_80081A6C[var_s1_2], 7);
+        func_800115D4(&saveStream, &D_80081A6C[var_s1_2], 7);
         var_s1_2 += 1;
     } while (var_s1_2 < 0x64U);
-D_80083BA8_arg = &D_80083BA8;
+D_80083BA8_arg = &saveStream;
     var_s5 = 0;
     /*__repair_loop_weight*/do {do {do { var_s4 = 0x4C; } while (0);} while (0); var_s3 = 0x5C; } while (0);
 for (;;)

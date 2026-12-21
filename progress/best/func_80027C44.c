@@ -45,8 +45,8 @@ extern char D_8008C190[];
 extern char D_8008C1D0[];
 extern char D_8008C210[];
 extern char D_8008CEB0[];
-extern char D_8008CF28[];
-extern s32 D_8008D8E8;
+extern char assignControllerText[];
+extern s32 hudSuppressFlag;
 extern char hudRec[];
 
 void func_80027C44(void) {
@@ -93,7 +93,7 @@ void func_80027C44(void) {
     var_v1 = 0;
     sp78 = 0;
     sp84 = tvRoundCounter;
-    sp7C = D_8008D8E8;
+    sp7C = hudSuppressFlag;
     sp80 = D_8008ED84;
     if (sp84 == 9) {
         var_v1 = isPlayerIdFree() != 0;
@@ -110,7 +110,7 @@ void func_80027C44(void) {
     sp8C = playerOrder;
     sp98 = 0x540000;
     sp94 = 0x490000;
-    D_8008D8E8 = 1;
+    hudSuppressFlag = 1;
 loop_5:
     if (var_fp < 4) {
         drawHudRec(hudRec, 0, var_s3, 0, 0x32, 0x1A, (D_8008ED84 = 2, temp_s0 = sp90 + D_80089900, (s32) M2C_FIELD(temp_s0, u8 *, 0)), (s32) M2C_FIELD(temp_s0, u8 *, 1), (s32) M2C_FIELD(temp_s0, u8 *, 2), 0, 0);
@@ -119,15 +119,15 @@ loop_5:
         drawHudRec(hudRec, 0, var_s3 + 2, 0, 0x7C, 1, 0, 0, 0, 0, 0);
         drawHudRec(hudRec, 0, var_s3 + 0x17, 0, 0x7C, 1, 0, 0, 0, 0, 0);
         if (0 != var_fp) {
-            func_80039738(D_8008CF28, 4, 1, 0x51, D_80076364);
+            func_80039738(assignControllerText, 4, 1, 0x51, D_80076364);
         } else {
-            func_80039738(D_8008CF28, 4, 1, 0x51, D_8007635C);
+            func_80039738(assignControllerText, 4, 1, 0x51, D_8007635C);
         }
         sprintfToBuffer(sp30, strFmtInt, 4 - var_fp);
         if (var_fp != 0) {
-            func_80039738(D_8008CF28, 4, 1, 0x51, sp30);
+            func_80039738(assignControllerText, 4, 1, 0x51, sp30);
         } else {
-            func_80039738(D_8008CF28, 4, 1, 0x51, D_80076364);
+            func_80039738(assignControllerText, 4, 1, 0x51, D_80076364);
         }
         drawHudRec(hudRec, 0x7C, var_s3, 0, 4, 0x1A, 0xF6, 0xAE, 0, 0, 0);
         temp_s0_2 = 0x1E6 - sp78;
@@ -190,6 +190,6 @@ loop_5:
         goto loop_5;
     }
     D_8008ED84 = sp80;
-    D_8008D8E8 = sp7C;
+    hudSuppressFlag = sp7C;
     func_80025438();
 }

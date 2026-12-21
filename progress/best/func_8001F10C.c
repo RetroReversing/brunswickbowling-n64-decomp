@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8001ED08();
 s32 buildBowlerStats();
 void *getPakEntry();
-s32 func_800235F0();
+s32 initMenuRecord();
 s32 func_80023634();
 extern s32 D_80075668;
 extern s32 D_8007568C;
@@ -23,12 +23,12 @@ extern s32 D_80083060;
 extern s32 D_80083280;
 extern s32 D_80083430;
 extern s32 D_800837A0;
-extern s32 D_80083BA8;
+extern s32 saveStream;
 extern s32 D_8008CEB0;
-extern s32 D_8008CEEC;
-extern s32 D_8008CF28;
+extern s32 blankEntry;
+extern s32 assignControllerText;
 extern s32 selectMenuEntries;
-extern s32 D_8008D9EC;
+extern s32 selectMenuText;
 extern s32 D_800992E0;
 extern s32 func_8001318C;
 extern s32 func_8001EC70;
@@ -49,10 +49,10 @@ s32 __repair_phase_var_s1;
     
     void *temp_v0;
 
-    func_800235F0();
+    initMenuRecord();
     var_s1 = 0;
     var_v1 = &selectMenuEntries;
-    var_a0 = &D_8008D9EC;
+    var_a0 = &selectMenuText;
     (*(s32 *)((s8 *)arg0 + 0x50)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x54)) = -1;
     loop_goto_1:
@@ -69,8 +69,8 @@ s32 __repair_phase_var_s1;
     {
         goto loop_goto_1;
     }
-    (*(s32 **)((s8 *)selectMenuEntries + 8)) = &D_8008CEEC;
-    (*(s32 **)((s8 *)selectMenuEntries + 0x18)) = &D_8008CF28;
+    (*(s32 **)((s8 *)selectMenuEntries + 8)) = &blankEntry;
+    (*(s32 **)((s8 *)selectMenuEntries + 0x18)) = &assignControllerText;
     (((__repair_field_0 *)selectMenuEntries)->value) = 0;
     (*(s32 *)((s8 *)selectMenuEntries + 0x10)) = 0;
     buildBowlerStats(arg0,  &selectMenuEntries);
@@ -90,7 +90,7 @@ s32 __repair_phase_var_s1;
     var_s0 = &D_800992E0;
 loop_6:
     if (var_s1 < 0xF) {
-        temp_v0 = getPakEntry(&D_80083BA8, var_s1);
+        temp_v0 = getPakEntry(&saveStream, var_s1);
         if ((*(u8 *)((s8 *)temp_v0 + 0)) != 0) { var_a0_2 = 0; } else { var_a0_2 = (*(u8 *)((s8 *)temp_v0 + 1)) == 0; }
         do { if (0 == var_a0_2) {
             (((__repair_field_0 *)var_s0)->value) = (void *) (temp_v0 + 2);

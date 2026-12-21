@@ -1,4 +1,4 @@
-s32 func_80038640();
+s32 getSlotLabel();
 s32 func_800386FC();
 s32 loadObject();
 s32 func_8004740C();
@@ -31,7 +31,7 @@ void func_8003875C(s32 arg0, s32 arg1)
   u32 var_t4;
   void *temp_v0;
   do { func_800386FC(); } while (0);
-  func_80038640(*((u8 *) (((s8 *) (*(s32 *)((currentPlayer * 4) + held_D_80081AD0))) + 0x19)), sp28, &sp30, &sp34);
+  getSlotLabel(*((u8 *) (((s8 *) (*(s32 *)((currentPlayer * 4) + held_D_80081AD0))) + 0x19)), sp28, &sp30, &sp34);
   func_8005A970(sp18, sp28);
   if (arg1 != 0)
   {

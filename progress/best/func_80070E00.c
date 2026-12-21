@@ -5,7 +5,7 @@ extern void bzero(void *, u32);
 extern u32 func_80071200();
 extern void func_80071210(u32);
 extern void func_80071220(u32);
-extern void func_8007113C();
+extern void savePiTimingRegs();
 extern s32 func_80071230(u32, u32 *);
 extern s32 func_800712A0(u32, u32);
 extern s32 func_800A2A30(u32, u32 *);
@@ -45,7 +45,7 @@ void func_80070E00(void) {
     *(Vec4 *) 0x80000180 = func_80066DC0;
     osWritebackDCache((void *) 0x80000000, 0x190);
     osInvalICache((void *) 0x80000000, 0x190);
-    func_8007113C();
+    savePiTimingRegs();
     ;
     cycles &= ~0xF;
     if (cycles != 0) {

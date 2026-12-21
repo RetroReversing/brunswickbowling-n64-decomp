@@ -1,7 +1,7 @@
 extern int pinScoringDisabled[3];
 extern int D_8008AB40;
 s32 formatDollarAmount();
-s32 func_80024FDC();
+s32 formatAverage();
 s32 formatOrdinal();
 u32 randRange();
 s32 func_8002DC00();
@@ -170,7 +170,7 @@ __repair_addr = (char *)(ent + 0);
                     break;
                 case 8:
                     if (*(u16 *)(ent + 0x14) != 0) {
-                        func_80024FDC(sp18, *(u16 *)(ent + 0x14), ent[0x11] + ent[0x12]);
+                        formatAverage(sp18, *(u16 *)(ent + 0x14), ent[0x11] + ent[0x12]);
                         sprintfToBuffer(symBase - 0x5538, D_80074114, (s32) sp18);
                     }
                     break;
@@ -250,7 +250,7 @@ block_87:
                 sprintfToBuffer(&D_8008AAC8, D_800741A8, (s32) s1);
                 return;
             }
-            func_80024FDC(sp18, *(s32 *)(s0 + 4), *(u16 *)(s0 + 8));
+            formatAverage(sp18, *(s32 *)(s0 + 4), *(u16 *)(s0 + 8));
             sprintfToBuffer(&D_8008AAC8, D_800741C0, (s32) s1, (u16) sp18);
             return;
         case 1:
@@ -258,12 +258,12 @@ block_87:
             return;
         case 2:
             k = *(u16 *)(s0 + 0x1E);
-            func_80024FDC(sp18, k * 0x64, k + *(u16 *)(s0 + 0x20));
+            formatAverage(sp18, k * 0x64, k + *(u16 *)(s0 + 0x20));
             sprintfToBuffer(&D_8008AAC8, D_800741E4, sp18, (u16) s1);
             return;
         case 3:
             k = *(u16 *)(s0 + 0x22);
-            func_80024FDC(sp18, k * 0x64, k + *(u16 *)(s0 + 0x24));
+            formatAverage(sp18, k * 0x64, k + *(u16 *)(s0 + 0x24));
             sprintfToBuffer(&D_8008AAC8, D_800741F8, sp18, (u16) s1);
             return;
         case 4:

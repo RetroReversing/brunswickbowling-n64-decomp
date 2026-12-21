@@ -2,7 +2,7 @@ typedef struct { u8 b[0x94C]; } Blk;
 
 extern s32 matchModeState;
 extern s32 pfsOpState;
-void *func_800205F8(void *, s32);
+void *getSlotRecord(void *, s32);
 s32 func_80020BA8(void *);
 s32 func_80021378();
 s32 runPfsSlotOpWithWait(s32 *, void *, s32, s32);
@@ -26,7 +26,7 @@ s32 func_800218BC(u8 *arg0) {
             if (i >= 6) {
                 goto loop_goto_end_1;
             }
-            ent = func_800205F8(arg0, i);
+            ent = getSlotRecord(arg0, i);
             found = 0;
             if (g[0x14] == ent[0]) {
                 found = (h[1] == ent[1]);

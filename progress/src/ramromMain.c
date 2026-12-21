@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FEB0(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+s32 rmonWriteBytes(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_80060C04();                            /* extern */
 M2C_UNK func_80060C70();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -36,7 +36,7 @@ loop_1:
     result = 0;
     func_80060C04();
     do {
-        result += func_8005FEB0(&msg, 1, 9);
+        result += rmonWriteBytes(&msg, 1, 9);
     } while (result == 0);
     osRecvMesg(&ramromEndQueue, 0, 1);
     func_80060C70();

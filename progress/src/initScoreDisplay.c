@@ -28,7 +28,7 @@ extern u16 D_8009CBE4;
 extern s32 D_8009CFC0;
 extern s32 *D_8009CFC4;
 extern s32 scoreTable;
-void func_8004EBD0(void);
+void drawScoreEntries(void);
 
 typedef struct { s16 x, y, w, h; } Rect;
 
@@ -52,7 +52,7 @@ typedef struct { s16 x, y, w, h; } Rect;
     table = *heapAllocAligned(scoreHeap, (s32)tableSize, 0x10);
     scoreTable = table;
     func_800715C0(table, playerCount, 0x40);
-    func_8004E814((s32) &func_8004EBD0, (s32) D_8009CE10, 0x3FC3);
+    func_8004E814((s32) &drawScoreEntries, (s32) D_8009CE10, 0x3FC3);
     D_8009CFC0 = 0;
     D_8009CFC4 = func_8004F05C((s32) &sp10, 1);
     func_8004EA60((s16 *)&sp18);
