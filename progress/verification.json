@@ -110849,6 +110849,78 @@
    "vram": 2147697052,
    "unit": "code_8000EBB0_03419C",
    "mode": "rom"
+  },
+  "getObjectWordAt1C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "a865f0e711fc0f33e58b593eaad83246e383afb5cd760414b4c679fa3213e6c8",
+   "recorded_at": 1797840173.983072,
+   "attempt_id": 184683632279,
+   "source_sha256": "f0bffbdec58f5e9b9eb5f45f7620d81d6eae798320c5b5c0498d19cfdc1963ef",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "030bc4a240d61c189ffe0bf5d3113db2ea2ef01b7feffc03c2818f2506c7668a",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147717868,
+   "unit": "code_8000EBB0_0392EC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -112335,7 +112407,8 @@
   "521e516fe9dcd2c4264fb2b5076567fcb876a62ce6ab3addc4125f96db6f5b13": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns the signed halfword stored at offset 0xD4 of the object. */ s16 getObjectHalf0D4(void *obj) {\n    return M2C_FIELD(obj, s16 *, 0xD4);\n}\n",
   "87a97de52b9c02c5bd48d68de2b90e540b27138919d454bdb8aca7d4d041a5e3": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns TRUE when the word at offset 0x14 of an object is zero. */ s32 objectWordAt14IsZero(void *obj) {\n    return M2C_FIELD(obj, s32 *, 0x14) == 0;\n}\n",
   "06423895aa0e758c3cadf678046da00f319a60806d8d4791dec61d52d5da80e5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns the signed 16-bit value at offset 0x330 of an object. */ s16 getObjectShortAt330(void *obj) {\n    return M2C_FIELD(obj, s16 *, 0x330);\n}\n",
-  "8e19298f77ff2253a803d972148d688a3b771db5094cd5ea3a7df9f40e1b158f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns the signed halfword stored at offset 0x2FE of the object. */ s16 getObjectHalf2FE(void *obj) {\n    return M2C_FIELD(obj, s16 *, 0x2FE);\n}\n"
+  "8e19298f77ff2253a803d972148d688a3b771db5094cd5ea3a7df9f40e1b158f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns the signed halfword stored at offset 0x2FE of the object. */ s16 getObjectHalf2FE(void *obj) {\n    return M2C_FIELD(obj, s16 *, 0x2FE);\n}\n",
+  "f0bffbdec58f5e9b9eb5f45f7620d81d6eae798320c5b5c0498d19cfdc1963ef": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns the 32-bit word at offset 0x1C of an object. */ s32 getObjectWordAt1C(void *obj) {\n    return M2C_FIELD(obj, s32 *, 0x1C);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
