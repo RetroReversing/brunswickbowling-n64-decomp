@@ -13857,6 +13857,22 @@
    "timeout": 20,
    "function": "readStateByte",
    "vram": 2147869800
+  },
+  "386172:2147869820": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "readStreamHalfByte",
+   "vram": 2147869820
   }
  },
  "instructions": "",
@@ -23104,6 +23120,11 @@
   "readStateByte": {
    "vram": 2147869800,
    "matched_by": "",
+   "readable": true
+  },
+  "readStreamHalfByte": {
+   "vram": 2147869820,
+   "matched_by": "autopilot",
    "readable": true
   }
  },
