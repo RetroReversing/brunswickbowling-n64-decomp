@@ -15,16 +15,16 @@ typedef struct {
     f32 fDC;
 } Obj;
 
-/* Reads three script bytes for an actor's sine motion: a byte at +0xB6, a period byte at +0xD5 (omega = 2*pi/period goes to +0xDC), and an offset byte stored negated/50 at +0x20; returns the position after them. */ /* Reads four script bytes for an actor's sine motion: two bytes at +0xB6 and +0xD5, then the offset (negated, /50) at +0x20 and 2*pi/period at +0xDC; returns the position after them. */ u8 *func_8005E19C(Obj *actor, u8 *data) {
+/* Reads the sine-motion script bytes for an actor: two flag/period bytes, then an offset stored negated and divided by 50. Stores the offset and omega = 2*pi/period on the actor and returns the script position after the bytes. */ /* Reads three script bytes for an actor's sine motion: a byte at +0xB6, a period byte at +0xD5 (omega = 2*pi/period goes to +0xDC), and an offset byte stored negated/50 at +0x20; returns the position after them. */ /* Reads four script bytes for an actor's sine motion: two bytes at +0xB6 and +0xD5, then the offset (negated, /50) at +0x20 and 2*pi/period at +0xDC; returns the position after them. */ u8 *func_8005E19C(Obj *actor, u8 *script) {
     f32 omega;
     f32 offset;
 
-    actor->bB6 = *data++;
-    actor->bD5 = *data++;
+    actor->bB6 = *script++;
+    actor->bD5 = *script++;
     omega = 6.2831852 / (f32)actor->bD5;
-    offset = -(f32)*data++ / 50.0;
+    offset = -(f32)*script++ / 50.0;
     actor->fDC = omega;
     actor->f20 = offset;
-    return data;
+    return script;
 }
 

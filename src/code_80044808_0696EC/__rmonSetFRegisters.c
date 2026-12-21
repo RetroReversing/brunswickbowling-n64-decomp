@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_dd242db1e8ee81f4e393.h"
 #line 1 "func.c"
 /* identical to __rmonSetFRegisters in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-extern void func_80068FF0(void* dst, void* src, s32 n);
+extern void __rmonCopyWords(void* dst, void* src, s32 n);
 typedef struct {
     s32 length;
     s8 code;
@@ -29,25 +29,25 @@ typedef struct {
     s32 object;
 } KKObjectEvent;
 
-s32 __rmonSetFRegisters(RmonMsg91FC *req0) {
-    register KKFPRegsetRequest *request = (KKFPRegsetRequest *)req0;
-    OSThread *tptr;
+/* Handles a remote debugger request to set a thread's floating-point registers and FPU control word, then sends the reply. */ s32 __rmonSetFRegisters(RmonMsg91FC *msg) {
+    register KKFPRegsetRequest *request = (KKFPRegsetRequest *)msg;
+    OSThread *thread;
     KKObjectEvent reply;
     volatile float f;
 
-    if (((KKHeader *)req0)->method != 0) {
+    if (((KKHeader *)msg)->method != 0) {
         return -2;
     }
 
     f = 0.0f;
 
-    tptr = (OSThread *)__rmonGetTCB(request->tid);
-    if (tptr == NULL) {
+    thread = (OSThread *)__rmonGetTCB(request->tid);
+    if (thread == NULL) {
         return -2;
     }
 
-    func_80068FF0((u32 *)&tptr->context.fp0, (u32 *)request->registers.fpregs.regs, 32);
-    tptr->context.fpcsr = request->registers.fpcsr;
+    __rmonCopyWords((u32 *)&thread->context.fp0, (u32 *)request->registers.fpregs.regs, 32);
+    thread->context.fpcsr = request->registers.fpcsr;
 
     reply.object = request->tid;
     reply.header.code = request->header.code;

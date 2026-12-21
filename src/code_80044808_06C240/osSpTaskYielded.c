@@ -26,15 +26,15 @@
 /* identical to osSpTaskYielded in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-u32 func_8006C290();
+u32 getSpStatus();
 
 /* Reads the SP status register. If the task yielded (bit 0x80), copies the signal bit (bit 8)
  * into bit 0 of the task's flags at +4 and clears bit 1. Returns the signal bit. */
-s32 osSpTaskYielded(void *task)
+/* Reads the RSP status; if the task yielded, copies the signal bit into the task's flags and clears the yield-pending bit. Returns the signal bit. */ s32 osSpTaskYielded(void *task)
 {
   s32 signal;
   u32 status;
-  status = func_8006C290();
+  status = getSpStatus();
   signal = status >> 8;
   signal = signal & 1;
   if (status & 0x80)

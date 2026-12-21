@@ -47,30 +47,30 @@ typedef struct {
     s16 hB0;
 } Obj;
 
-s32 func_8005DA04(s32, s32, s32, s32, s32);
-extern s32 D_800A5A54;
-extern Rec *D_800A5A5C;
+s32 allocSeqSlotVoice(s32, s32, s32, s32, s32);
+extern s32 voiceChannelCount;
+extern Rec *voiceChannels;
 
-/* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *func_8005E674(Obj *seq, u8 *script) {
-    s32 value;
-    s32 channelId;
-    s32 voiceIdx;
+/* Reads a variable-length operand from the sequence script, allocates a voice for it, and copies the sequence's i44/i7C into each voice channel with that id. Returns the advanced script pointer. */ /* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *func_8005E674(Obj *seq, u8 *script) {
+    s32 operand;
+    s32 voiceId;
+    s32 i;
     s32 unusedCount;
-    Rec *channel;
+    Rec *voice;
 
-    value = *script++;
-    if (value >= 0x80) {
-        value = ((value & 0x7F) << 8) + *script++;
+    operand = *script++;
+    if (operand >= 0x80) {
+        operand = ((operand & 0x7F) << 8) + *script++;
     }
     seq->depth48++;
-    channelId = func_8005DA04(seq->i78, value, seq->h9E, seq->hB0, seq->depth48);
+    voiceId = allocSeqSlotVoice(seq->i78, operand, seq->h9E, seq->hB0, seq->depth48);
     seq->depth48--;
-    if (channelId != 0) {
-        channel = D_800A5A5C;
-        for (voiceIdx = 0; voiceIdx < D_800A5A54; voiceIdx++, channel++) {
-            if (channel->i44 == channelId) {
-                channel->i44 = seq->i44;
-                channel->i7C = seq->i7C;
+    if (voiceId != 0) {
+        voice = voiceChannels;
+        for (i = 0; i < voiceChannelCount; i++, voice++) {
+            if (voice->i44 == voiceId) {
+                voice->i44 = seq->i44;
+                voice->i7C = seq->i7C;
             }
         }
     }

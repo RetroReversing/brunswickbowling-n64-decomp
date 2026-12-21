@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003ECB8(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_80083AF0;
+M2C_UNK initGroupSprite(M2C_UNK *, s32);              /* extern */
+extern M2C_UNK scoreScreenObj;
 
-void func_8002FF2C(void *arg0) {
-    func_8003ECB8(&D_80083AF0, M2C_FIELD(arg0, s32 *, 0x28));
+/* Initialises the score screen object's sprite group, using the group id stored at +0x28 of the menu. */ void func_8002FF2C(void *menu) {
+    initGroupSprite(&scoreScreenObj, M2C_FIELD(menu, s32 *, 0x28));
 }
 

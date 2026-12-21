@@ -1,29 +1,29 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 /* identical to formatExponentDigits in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
-extern void func_80057FA0(void *, void *, s32);
+extern void copyMemory(void *, void *, s32);
 extern u8 D_80097476;
-extern s8 D_800A58F4;
+extern s8 keepTrailingZeros;
 
-/* Writes a value as d.ddd followed by D_80097476 and a signed exponent; trailing fraction zeros are dropped unless D_800A58F4 is set. */ /* Writes a value as d.ddd followed by D_80097476 and a signed exponent, dropping trailing fraction zeros when D_800A58F4 is zero. */ void func_800583CC(u8 *digits, s32 digitCount, s32 exponent, s8 *out)
+/* Writes a value as d.ddd, then the exponent marker (D_80097476), then a signed exponent; trailing fraction zeros are dropped unless keepTrailingZeros is set. */ /* Writes a value as d.ddd followed by D_80097476 and a signed exponent, dropping trailing fraction zeros unless keepTrailingZeros is set. */ /* Writes a value as d.ddd followed by D_80097476 and a signed exponent; trailing fraction zeros are dropped unless keepTrailingZeros is set. */ /* Writes a value as d.ddd followed by D_80097476 and a signed exponent, dropping trailing fraction zeros when keepTrailingZeros is zero. */ void func_800583CC(u8 *digits, s32 digitCount, s32 exponent, s8 *out)
 {
-    s32 fracLen;
-    s32 absExp;
+    s32 fracDigits;
+    s32 absExponent;
     s8 *cursor;
     u8 *src;
     u8 lead;
 
     src = digits;
-    absExp = exponent;
+    absExponent = exponent;
     cursor = out;
     lead = *src;
     *cursor++ = lead;
     *cursor++ = '.';
     src++;
-    fracLen = digitCount - 1;
-    func_80057FA0(cursor, src, fracLen);
-    cursor += fracLen;
-    if (D_800A58F4 == 0) {
+    fracDigits = digitCount - 1;
+    copyMemory(cursor, src, fracDigits);
+    cursor += fracDigits;
+    if (keepTrailingZeros == 0) {
         if (cursor[-1] == '0') {
             do {
                 cursor--;
@@ -34,19 +34,19 @@ extern s8 D_800A58F4;
         }
     }
     *cursor++ = D_80097476;
-    if (absExp < 0) {
-        absExp = -absExp;
+    if (absExponent < 0) {
+        absExponent = -absExponent;
         *cursor++ = '-';
     } else {
         *cursor++ = '+';
     }
-    if (absExp >= 100) {
-        *cursor++ = absExp / 100 + '0';
-        absExp %= 100;
+    if (absExponent >= 100) {
+        *cursor++ = absExponent / 100 + '0';
+        absExponent %= 100;
     }
-    *cursor++ = absExp / 10 + '0';
-    absExp %= 10;
-    cursor[0] = absExp + '0';
+    *cursor++ = absExponent / 10 + '0';
+    absExponent %= 10;
+    cursor[0] = absExponent + '0';
     cursor[1] = 0;
 }
 

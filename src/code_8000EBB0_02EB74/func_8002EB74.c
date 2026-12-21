@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002EB74(s32 arg0, s32 arg1, u16 *arg2, u16 *arg3, u16 *arg4, u16 *arg5, u16 *arg6, u16 *arg7) {
-    void *temp_a0;
-    void *temp_v1;
+/* Loads six 16-bit fields for the given index: four from the 4-byte-stride entry and two from the 2-byte-stride entry. */ /* Loads six 16-bit fields for the given index from a table: two from the 4-byte-stride entry, two more from it at offsets 0x3C and 0x3E, and two from the 2-byte-stride entry. */ void func_8002EB74(s32 table, s32 index, u16 *outA, u16 *outB, u16 *outC, u16 *outD, u16 *outE, u16 *outF) {
+    void *entry2;
+    void *entry4;
 
-    temp_v1 = arg0 + (arg1 * 4);
-    *arg2 = M2C_FIELD(temp_v1, u16 *, 0x24);
-    *arg3 = M2C_FIELD(temp_v1, u16 *, 0x26);
-    *arg4 = M2C_FIELD(temp_v1, u16 *, 0x3C);
-    temp_a0 = arg0 + (arg1 * 2);
-    *arg5 = M2C_FIELD(temp_v1, u16 *, 0x3E);
-    *arg6 = M2C_FIELD(temp_a0, u16 *, 0x54);
-    *arg7 = M2C_FIELD(temp_a0, u16 *, 0x60);
+    entry4 = table + (index * 4);
+    *outA = M2C_FIELD(entry4, u16 *, 0x24);
+    *outB = M2C_FIELD(entry4, u16 *, 0x26);
+    *outC = M2C_FIELD(entry4, u16 *, 0x3C);
+    entry2 = table + (index * 2);
+    *outD = M2C_FIELD(entry4, u16 *, 0x3E);
+    *outE = M2C_FIELD(entry2, u16 *, 0x54);
+    *outF = M2C_FIELD(entry2, u16 *, 0x60);
 }
 

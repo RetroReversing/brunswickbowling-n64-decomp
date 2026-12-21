@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009CC60;
+extern s32 gfxDlCursor;
 
-s32 func_800514A0(void) {
-    return D_8009CC60;
+/* Returns the current position of the display list cursor (gfxDlCursor). */ s32 func_800514A0(void) {
+    return gfxDlCursor;
 }
 

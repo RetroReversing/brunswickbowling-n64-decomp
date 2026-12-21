@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004F230(u32 *arg0) {
-    return (((u32) *arg0 >> 2) ^ 1) & 1;
+/* Returns 1 if bit 0x4 of *flags is clear, else 0. */ s32 func_8004F230(u32 *flags) {
+    return (((u32) *flags >> 2) ^ 1) & 1;
 }
 

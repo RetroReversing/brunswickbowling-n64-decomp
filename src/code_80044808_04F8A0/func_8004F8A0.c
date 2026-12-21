@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_8009CFE0;
-extern M2C_UNK D_8009CFF8;
+extern M2C_UNK siMesgQueue;
+extern M2C_UNK siMesgBuf;
 
-void func_8004F8A0(void) {
-    osCreateMesgQueue(&D_8009CFE0, &D_8009CFF8, 1);
-    osSetEventMesg(5, &D_8009CFE0, 1);
+/* Creates the serial interface message queue (siMesgQueue, one slot in siMesgBuf) and subscribes it to SI completion events (event 5). */ void func_8004F8A0(void) {
+    osCreateMesgQueue(&siMesgQueue, &siMesgBuf, 1);
+    osSetEventMesg(5, &siMesgQueue, 1);
 }
 

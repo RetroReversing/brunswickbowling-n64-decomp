@@ -14,53 +14,53 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800205E0(s32, s32);                      /* extern */
+void *getPakEntry(s32, s32);                      /* extern */
 
-s32 func_800208B0(s32 arg0, void *arg1) {
-    s32 var_s0;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v1;
-    void *temp_v0;
+/* Searches up to 15 entries of a pak bank for one whose type and second byte match key; stops early at an empty entry and returns 1 if found, 0 otherwise. */ s32 func_800208B0(s32 bank, void *key) {
+    s32 index;
+    s32 found;
+    s32 entryEmpty;
+    s32 keyMatches;
+    void *entry;
 
-    var_s0 = 0;
+    index = 0;
 for (;;)
 {
-    if (var_s0 < 0xF)
+    if (index < 0xF)
     {
-      u8 temp_a1;
-        temp_v0 = func_800205E0(arg0, var_s0);
-        temp_a1 = M2C_FIELD(temp_v0, u8 *, 0);
-        do { var_v0_2 = 0; } while (0);
-        if (temp_a1 == 0)
+      u8 entryType;
+        entry = getPakEntry(bank, index);
+        entryType = M2C_FIELD(entry, u8 *, 0);
+        do { entryEmpty = 0; } while (0);
+        if (entryType == 0)
         {
-            var_v0_2 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
+            entryEmpty = M2C_FIELD(entry, u8 *, 1) == 0;
         }
-        if (var_v0_2 == 0)
+        if (entryEmpty == 0)
         {
-            var_v1 = 0;
-            if (temp_a1 == M2C_FIELD(arg1, u8 *, 0))
+            keyMatches = 0;
+            if (entryType == M2C_FIELD(key, u8 *, 0))
             {
-                var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == M2C_FIELD(arg1, u8 *, 1);
+                keyMatches = M2C_FIELD(entry, u8 *, 1) == M2C_FIELD(key, u8 *, 1);
             }
-            var_v0 = 1;
-            if (var_v1 == 0)
+            found = 1;
+            if (keyMatches == 0)
             {
-                var_s0 += 1;
+                index += 1;
                 continue;
             }
         }
         else
         {
-          var_v0 = 0;
+          found = 0;
         }
     }
     else
     {
-        var_v0 = 0;
+        found = 0;
     }
 break;
 }
-    return var_v0;
+    return found;
 }
 

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80082D58;
+extern s8 pinScoringResetFlag;
 
-void func_80018F34(void) {
-    D_80082D58 = 1;
+/* Sets pinScoringResetFlag so the pin scoring state is reset on the next update. */ void func_80018F34(void) {
+    pinScoringResetFlag = 1;
 }
 

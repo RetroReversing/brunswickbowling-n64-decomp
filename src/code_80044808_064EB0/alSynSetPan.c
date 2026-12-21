@@ -1,73 +1,37 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to alSynSetPan in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800587D0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80018650 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80073B70 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A1610 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80048B40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-void *__allocParam();
+/* Layouts used by alSynSetPan (audio synth, libaudio). */
+#define AL_EVT_PAN       0xC
+#define AL_EVT_TYPE_ADD  3
 
-/* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
- * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
- * (+0x1C) plus the voice object's +0xD8 field, and no next link. The voice's object at +0xC
- * then gets it through its handler (msg 3). */
-void alSynSetPan(void *synth, void *voice, s32 pan)
-{
-  s32 (*handler)(void *, s32, void *);
-  s32 time;
-  s32 panValue;
-  void *param;
-  void *obj;
-  void *voicePtr;
-  void *synthPtr;
+typedef struct AlEvent { struct AlEvent *next; s32 time; s16 type; s16 vel; s32 param; } AlEvent;
+typedef s32 (*AlHandler)(void *self, s32 type, AlEvent *evt);
+typedef struct AlOwner { u8 pad00[8]; AlHandler handler; } AlOwner;
+typedef struct AlUnit { u8 pad00[0xC]; AlOwner *owner; u8 pad10[0xC8]; s32 timeOffset; } AlUnit;
+typedef struct AlVoice { u8 pad00[8]; AlUnit *unit; } AlVoice;
+typedef struct AlSynth { u8 pad00[0x1C]; s32 now; } AlSynth;
 
-  voicePtr = voice;
-  handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-  synthPtr = synth;
-  panValue = pan;
-  if (handler != NULL)
-  {
-    param = __allocParam();
-    if (param != NULL)
-    {
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      time = *((s32 *) (((char *) synthPtr) + 0x1C));
-      obj = *((void **) (((char *) handler) + 0xD8));
-      handler = (s32 (*)(void *, s32, void *)) 0xC;
-      *((s16 *) (((char *) param) + 8)) = 0xC;
-      do
-      {
-#ifdef PORT
-        *((s32 *) (((char *) param) + 0xC)) = panValue & 0xFF;
-        *((s32 *) (((char *) param) + 0)) = 0;
-        time += *((s32 *) (((char *) handler) + 0xD8));
-#else
-        handler = (s32 (*)(void *, s32, void *)) (panValue & 0xFF);
-        do { *((s32 (**)(void *, s32, void *)) (((char *) param) + 0xC)) = handler; *((s32 *) (((char *) param) + 0)) = 0; } while (0);
-        time += obj;
-#endif
-        *((s32 *) (((char *) param) + 4)) = time;
-      }
-      while (0);
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      obj = *((void **) (((char *) handler) + 0xC));
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) obj) + 8));
-      handler(obj, 3, param);
+void *allocSynthParam();
+
+/* Queues a pan change for a voice. If the voice has a unit and a parameter block can be
+ * allocated, the block gets the pan event type, the pan value (low byte), and a time of the
+ * synth's current time plus the unit's time offset. The unit's owner then receives it. */
+void alSynSetPan(AlSynth *synth, AlVoice *voice, s32 pan) {
+    AlEvent *event;
+    AlOwner *unitOwner;
+    s32 startTime;
+
+    if (voice->unit != NULL) {
+        event = allocSynthParam();
+        if (event != NULL) {
+            startTime = synth->now + voice->unit->timeOffset;
+            event->type = AL_EVT_PAN;
+            event->param = pan & 0xFF;
+            event->next = NULL;
+            event->time = startTime;
+            unitOwner = voice->unit->owner;
+            unitOwner->handler(unitOwner, AL_EVT_TYPE_ADD, event);
+        }
     }
-  }
 }
 

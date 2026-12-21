@@ -12,27 +12,28 @@ typedef s32 M2C_UNK32 ;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_80037310 ( s32 ) ;
-s32 func_80039738 ( s32 * , s32 , s32 , s32 , s32 , s32 * ) ;
+s32 queueRecordDraw ( s32 ) ;
+s32 drawTextLine ( s32 * , s32 , s32 , s32 , s32 , s32 * ) ;
 extern s32 D_800734F4 ;
-extern s32 D_8008B3BC ;
+extern s32 statsEnabled ;
 extern s32 D_8008C250 ;
 extern s32 D_8008C2D0 ;
-extern s32 D_8008CEEC ;
-extern s32 D_8008E9E0 ;
+extern s32 blankEntry ;
+extern s32 blinkTimer ;
+
+/* Sets the info box position, then draws the blank prompt at (46, 62) during the first half of each 1000-tick blink cycle. */
 void func_8001135C ( void ) {
-s32 * var_a0 ;
-if ( D_8008B3BC != 0 ) {
-var_a0 = & D_8008C250 ;
+s32 * box ;
+if ( statsEnabled != 0 ) {
+box = & D_8008C250 ;
 }
 else {
-var_a0 = & D_8008C2D0 ;
+box = & D_8008C2D0 ;
 }
-( * ( s16 * ) ( ( s8 * ) var_a0 + 0x10 ) ) = 0x1C ;
-( * ( s16 * ) ( ( s8 * ) var_a0 + 0x12 ) ) = 0xC ;
-func_80037310 ( var_a0 ) ;
-if ( ( u32 ) ( D_8008E9E0 % 1000U ) < 0x1F4U ) {
-func_80039738 ( & D_8008CEEC , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
+M2C_FIELD(box, s16 *, 0x10) = 0x1C ;
+M2C_FIELD(box, s16 *, 0x12) = 0xC ;
+queueRecordDraw ( box ) ;
+if ( ( u32 ) ( blinkTimer % 1000U ) < 0x1F4U ) {
+drawTextLine ( & blankEntry , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
 }
 }
-

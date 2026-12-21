@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_8005A340(f64);                             /* extern */
-f64 func_8005A420(f64);                             /* extern */
-extern f32 D_80079BA0;
+f64 sinF64(f64);                             /* extern */
+f64 cosF64(f64);                             /* extern */
+extern f32 f32One2;
 
 typedef struct {
     f32 m0;
@@ -37,34 +37,34 @@ typedef struct {
     f32 m3C;
 } Rec_func_8004C7B8_arg1;
 
-void func_8004C7B8(f32 arg0, void *arg1) {
-    f32 temp_fs0_2;
-    f32 temp_fv0;
-    f64 temp_fs0;
-    float temp;
+/* Fills mtx with a rotation about the Z axis for angle (radians), from its sine and cosine. */ void func_8004C7B8(f32 angle, void *mtx) {
+    f32 sinAngle;
+    f32 cosAngle;
+    f64 angleD;
+    float zero;
     f32 one;
 
-    temp_fs0 = (f64) arg0;
-    temp_fs0_2 = (f32) func_8005A340(temp_fs0);
-    temp_fv0 = (f32) func_8005A420(temp_fs0);
-    do { (((Rec_func_8004C7B8_arg1 *) arg1)->m14) = temp_fv0; } while (0);
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m0) = temp_fv0;
-    temp = 0.0f;
-    one = D_80079BA0;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m4) = temp_fs0_2;
+    angleD = (f64) angle;
+    sinAngle = (f32) sinF64(angleD);
+    cosAngle = (f32) cosF64(angleD);
+    do { (((Rec_func_8004C7B8_arg1 *) mtx)->m14) = cosAngle; } while (0);
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m0) = cosAngle;
+    zero = 0.0f;
+    one = f32One2;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m4) = sinAngle;
     do { } while (0);
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m10) = (f32) -temp_fs0_2;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m38) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m34) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m30) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m2C) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m24) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m20) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m1C) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m18) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->mC) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m8) = temp;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m3C) = one;
-    (((Rec_func_8004C7B8_arg1 *) arg1)->m28) = one;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m10) = (f32) -sinAngle;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m38) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m34) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m30) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m2C) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m24) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m20) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m1C) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m18) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->mC) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m8) = zero;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m3C) = one;
+    (((Rec_func_8004C7B8_arg1 *) mtx)->m28) = one;
 }
 

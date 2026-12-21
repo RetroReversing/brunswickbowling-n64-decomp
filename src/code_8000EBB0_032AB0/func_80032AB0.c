@@ -1,24 +1,17 @@
-#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#include "decompdecomp_sync_8d6b1730b4b8ee879a9b.h"
 #line 1 "func.c"
-extern s32 D_8008E9E0[];
-typedef struct 
-{
-  u8 pad_0[0x2DC];
-  s32 f2DC;
-  s32 f2E0;
-  s32 f2E4;
-  u8 pad_2E8[0x12];
-  s16 f2FA;
-} PtrRec_arg0;
+extern s32 blinkTimer[];
+
 inline static int inline_fn(int arg0)
 {
   return arg0;
 }
 
-void func_80032AB0(void *arg0, s16 arg1)
+/* Stores a lane's frame, then sets its start time so the lane's
+ * position in blinkTimer ticks matches the frame. */
+void func_80032AB0(LaneRec *lane, s16 frame)
 {
-  ((PtrRec_arg0 *) arg0)->f2FA = arg1;
-  ((PtrRec_arg0 *) arg0)->f2E4 = (s32) (D_8008E9E0[0] - inline_fn((((s32) (arg1 * ((PtrRec_arg0 *) arg0)->f2E0)) / ((s32) ((PtrRec_arg0 *) arg0)->f2DC)) + 8));
+  lane->frame = frame;
+  lane->startTime = (s32) (blinkTimer[0] - inline_fn((((s32) (frame * lane->frameScale)) / ((s32) lane->frameSpan)) + 8));
 }
-
 

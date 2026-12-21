@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_800A5A6C;
-extern s16 D_800A5A6E;
+extern s16 audioMixLevelA;
+extern s16 audioMixLevelB;
 
-void func_8005B354(s32 arg0, s16 arg1) {
-    if (arg0 & 1) {
-        D_800A5A6C = arg1;
+/* Sets audioMixLevelA if bit 0 of levelMask is set, and audioMixLevelB if bit 1 is set, both to level. */ void func_8005B354(s32 levelMask, s16 level) {
+    if (levelMask & 1) {
+        audioMixLevelA = level;
     }
-    if (arg0 & 2) {
-        D_800A5A6E = arg1;
+    if (levelMask & 2) {
+        audioMixLevelB = level;
     }
 }
 

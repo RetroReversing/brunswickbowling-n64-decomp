@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80021C2C(s32 arg0) {
-    return arg0 + 0x1680;
+/* Returns the address of the field at offset 0x1680 inside obj. */ s32 func_80021C2C(s32 obj) {
+    return obj + 0x1680;
 }
 

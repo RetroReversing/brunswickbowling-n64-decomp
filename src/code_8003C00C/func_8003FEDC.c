@@ -16,21 +16,21 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8009C530;
 
-void func_8003FEDC(void *arg0) {
-    char *var_v1;
-    s32 temp_v0;
-    s32 var_a1;
-    void *var_a0;
+/* Copies four words from the shared table at D_8009C530 into obj starting at offset 0xC. */ void func_8003FEDC(void *obj) {
+    char *src;
+    s32 word;
+    s32 i;
+    void *dst;
 
-    var_a0 = arg0;
-    var_a1 = 0;
-    var_v1 = &D_8009C530;
+    dst = obj;
+    i = 0;
+    src = &D_8009C530;
     do {
-        temp_v0 = *(s32 *)var_v1;
-        var_v1 += 4;
-        var_a1 += 1;
-        M2C_FIELD(var_a0, s32 *, 0xC) = temp_v0;
-        var_a0 += 4;
-    } while (var_a1 < 4);
+        word = *(s32 *)src;
+        src += 4;
+        i += 1;
+        M2C_FIELD(dst, s32 *, 0xC) = word;
+        dst += 4;
+    } while (i < 4);
 }
 

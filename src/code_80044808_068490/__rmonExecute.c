@@ -27,21 +27,21 @@ typedef struct {
 extern s32 (*D_80097CB0[])(KKHeader *);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
-/* Dispatches a debugger request to its command handler by code; on a negative result it sends an error reply with the same code. */ s32 __rmonExecute(KKHeader *request) {
-    int retval;
+/* Dispatches a debugger request to its command handler by code; on a negative result it sends an error reply with the same code. */ /* Dispatches a debugger request to its command handler by code; on a negative result it sends an error reply with the same code. */ s32 __rmonExecute(KKHeader *request) {
+    int result;
     KKHeader reply;
 
     if (request->code >= 0x35) {
         return -1;
     }
 
-    retval = D_80097CB0[(int)request->code](request);
-    if (retval < 0) {
+    result = D_80097CB0[(int)request->code](request);
+    if (result < 0) {
         reply.code = request->code;
-        reply.error = retval;
+        reply.error = result;
         __rmonSendReply(&reply, sizeof(reply), 1);
     }
-    return retval;
+    return result;
 }
 
 

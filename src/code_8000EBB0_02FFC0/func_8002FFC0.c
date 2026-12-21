@@ -14,20 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030018(void *);                      /* extern */
+M2C_UNK checkTiebreak(void *);                      /* extern */
 M2C_UNK func_800301F8();                            /* extern */
 
-void func_8002FFC0(void *arg0) {
-    u8 temp_v0;
+/**
+ * Tick a player's countdown timer.
+ */
+/* Clears the flag at 0x20, counts down the timer byte at 0x49, runs the timeout handler on expiry, then checks for a tiebreak if the flag is still clear. */ void func_8002FFC0(void *player) {
+    u8 timeLeft;
 
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x49) - 1;
-    M2C_FIELD(arg0, u8 *, 0x49) = temp_v0;
-    if (!(temp_v0 & 0xFF)) {
+    M2C_FIELD(player, s32 *, 0x20) = 0;
+    timeLeft = M2C_FIELD(player, u8 *, 0x49) - 1;
+    M2C_FIELD(player, u8 *, 0x49) = timeLeft;
+    if (!(timeLeft & 0xFF)) {
         func_800301F8();
     }
-    if (M2C_FIELD(arg0, s32 *, 0x20) == 0) {
-        func_80030018(arg0);
+    if (M2C_FIELD(player, s32 *, 0x20) == 0) {
+        checkTiebreak(player);
     }
 }
 

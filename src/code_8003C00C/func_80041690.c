@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8009C5D0;
 
-void func_80041690(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
-        M2C_FIELD(arg0, s32 *, 0) = 1;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+/* If the controller-pak op state is idle (0), marks it active and clears its counter and the global flag D_8009C5D0. */ void func_80041690(void *opState) {
+    if (M2C_FIELD(opState, s32 *, 0) == 0) {
+        M2C_FIELD(opState, s32 *, 0) = 1;
+        M2C_FIELD(opState, s32 *, 8) = 0;
         D_8009C5D0 = 0;
     }
 }

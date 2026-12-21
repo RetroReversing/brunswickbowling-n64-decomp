@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/* Returns 2. */
 s32 func_80029B68(void) {
     return 2;
 }

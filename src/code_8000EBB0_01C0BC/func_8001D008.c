@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_8008C8C4;
+M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK sharedVoiceRequest;
 
-s32 func_8001D008(void *arg0) {
-    void *temp_v0;
+/* Starts a voice request on the shared request block, then calls the owner's handler for this object and returns 2. */ s32 func_8001D008(void *object) {
+    void *owner;
 
-    func_800375C0(&D_8008C8C4, 0);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x10);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x54)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x50));
+    startVoiceRequest(&sharedVoiceRequest, 0);
+    owner = M2C_FIELD(object, void **, 0x10);
+    M2C_FIELD(owner, M2C_UNK (**)(void *), 0x54)(object + M2C_FIELD(owner, s16 *, 0x50));
     return 2;
 }
 

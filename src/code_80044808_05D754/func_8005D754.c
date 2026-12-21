@@ -28,7 +28,7 @@
 /* identical to func_80089518 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80067564 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005D754 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocSeqVoice in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct Voice {
     /* 0x000 */ s32 f0;
     /* 0x004 */ s32 active;
@@ -45,55 +45,55 @@ typedef struct {
     u8 pad0[0xC];
     s32 *ids;
 } Owner;
-extern s32 D_800A5A54;
-extern Voice *D_800A5A5C;
-extern Voice *D_800A5A60;
+extern s32 voiceChannelCount;
+extern Voice *voiceChannels;
+extern Voice *seqVoicePool;
 
 /* Chooses a synth voice for a sequence channel. Voices 0-3 are reserved for
  * fixed channels (negative slot requests use them). Otherwise it prefers an inactive
  * voice, then steals the busy voice with the lowest priority, then a voice not owned
  * by this owner, then one this owner already used for the slot. Falls back to a
  * slot spread across the dynamic voices. */
-s32 func_8005D754(Owner *owner, s32 slot) {
-    Voice *v;
-    s32 i;
-    s32 best;
-    s32 min;
+/* Chooses a synth voice for a sequence channel: reserved voices 0-3 for fixed slots, else an inactive voice, else steal the lowest-priority busy voice, else a voice not owned by this owner, else the owner's previous voice for the slot. */ s32 func_8005D754(Owner *owner, s32 slot) {
+    Voice *voice;
+    s32 voiceIdx;
+    s32 bestIdx;
+    s32 minPrio;
 
     if (slot < 0) {
-        for (i = 0, v = D_800A5A5C; i < 4; i++, v++) {
-            if (v->active == 0) {
-                return i;
+        for (voiceIdx = 0, voice = voiceChannels; voiceIdx < 4; voiceIdx++, voice++) {
+            if (voice->active == 0) {
+                return voiceIdx;
             }
         }
     }
-    for (i = 4, v = D_800A5A60; i < D_800A5A54; i++, v++) {
-        if (v->active == 0) {
-            return i;
+    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceChannelCount; voiceIdx++, voice++) {
+        if (voice->active == 0) {
+            return voiceIdx;
         }
     }
-    i = 4;
-    v = D_800A5A60;
-    min = 0x7FFFFFFF;
-    best = 3;
-    for (; i < D_800A5A54; i++, v++) {
-        if (v->busy != 0 && v->prio <= min) {
-            min = v->prio;
-            best = i;
+    voiceIdx = 4;
+    voice = seqVoicePool;
+    minPrio = 0x7FFFFFFF;
+    bestIdx = 3;
+    for (; voiceIdx < voiceChannelCount; voiceIdx++, voice++) {
+        if (voice->busy != 0 && voice->prio <= minPrio) {
+            minPrio = voice->prio;
+            bestIdx = voiceIdx;
         }
     }
-    if (best >= 4) {
-        return best;
+    if (bestIdx >= 4) {
+        return bestIdx;
     }
-    for (i = 4, v = D_800A5A60; i < D_800A5A54; i++) {
-        if (v->busy == 0 && v->owner != owner) {
-            return i;
+    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceChannelCount; voiceIdx++) {
+        if (voice->busy == 0 && voice->owner != owner) {
+            return voiceIdx;
         }
     }
-    for (i = 4, v = D_800A5A60; i < D_800A5A54; i++, v++) {
-        if (v->owner == owner && owner->ids[slot] == v->id) {
-            return i;
+    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceChannelCount; voiceIdx++, voice++) {
+        if (voice->owner == owner && owner->ids[slot] == voice->id) {
+            return voiceIdx;
         }
     }
-    return slot % (D_800A5A54 - 4) + 4;
+    return slot % (voiceChannelCount - 4) + 4;
 }

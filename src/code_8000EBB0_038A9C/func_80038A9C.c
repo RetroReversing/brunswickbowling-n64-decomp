@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8008CBAC;
 
-void func_80038A9C(void) {
+/* Resets the global counter at D_8008CBAC to zero; its meaning is not yet confirmed. */ void func_80038A9C(void) {
     D_8008CBAC = 0;
 }
 

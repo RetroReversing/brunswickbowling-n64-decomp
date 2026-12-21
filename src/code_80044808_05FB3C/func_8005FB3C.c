@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5D70;
+extern s32 audHeap;
 extern s32 D_800A5D74;
 
-s32 func_8005FB3C(void) {
-    return D_800A5D74 - D_800A5D70;
+/* Returns the bytes left in the audio heap: the end address (D_800A5D74) minus the current allocation pointer (audHeap). */ s32 func_8005FB3C(void) {
+    return D_800A5D74 - audHeap;
 }
 

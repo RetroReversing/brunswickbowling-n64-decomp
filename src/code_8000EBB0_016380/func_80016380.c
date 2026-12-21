@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_80073F90;
-extern M2C_UNK D_80075A20;
+extern M2C_UNK containerObjectType;
 
-void * func_80016380(void *arg0) {
-    void *temp_v1;
+/* Initializes an empty blink list head: sets its type, makes its embedded link point to itself, and clears the byte at +0x1E. */ void * func_80016380(void *head) {
+    void *link;
 
-    do { M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_80075A20; } while (0);
-    do { temp_v1 = arg0 + 8; } while (0);
-    M2C_FIELD(temp_v1, void **, 4) = temp_v1;
-    M2C_FIELD(arg0, void **, 8) = temp_v1;
-    do { do { do { M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_80073F90; } while (0); } while (0); } while (0);
-    do { do { do { M2C_FIELD(arg0, s8 *, 0x1E) = 0; } while (0); } while (0); } while (0);
-    return arg0;
+    do { M2C_FIELD(head, M2C_UNK **, 0x10) = &containerObjectType; } while (0);
+    do { link = head + 8; } while (0);
+    M2C_FIELD(link, void **, 4) = link;
+    M2C_FIELD(head, void **, 8) = link;
+    do { do { do { M2C_FIELD(head, M2C_UNK **, 0x10) = &D_80073F90; } while (0); } while (0); } while (0);
+    do { do { do { M2C_FIELD(head, s8 *, 0x1E) = 0; } while (0); } while (0); } while (0);
+    return head;
 }
 

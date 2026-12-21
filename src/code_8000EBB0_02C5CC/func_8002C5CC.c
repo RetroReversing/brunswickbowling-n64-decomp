@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BEE0(void *);                      /* extern */
-M2C_UNK func_8002C478(s32, u8);                     /* extern */
+M2C_UNK updateFrameScore(void *);                      /* extern */
+M2C_UNK addFrameRoll(s32, u8);                     /* extern */
 
-void func_8002C5CC(void *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
+/* Clears a frame's score and roll count, then replays its stored rolls into the frame chain. */ void func_8002C5CC(void *frame) {
+    s32 prevFrame;
+    s32 rollNo;
 
-    var_s1 = 0;
-    M2C_FIELD(arg0, u8 *, 0xD) = 0U;
-    M2C_FIELD(arg0, s8 *, 9) = 0;
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    if (M2C_FIELD(arg0, u8 *, 0xE) != 0) {
+    rollNo = 0;
+    M2C_FIELD(frame, u8 *, 0xD) = 0U;
+    M2C_FIELD(frame, s8 *, 9) = 0;
+    M2C_FIELD(frame, s16 *, 4) = 0;
+    if (M2C_FIELD(frame, u8 *, 0xE) != 0) {
         do {
-            temp_a0 = M2C_FIELD(arg0, s32 *, 0);
-            M2C_FIELD(arg0, u8 *, 0xD) = (u8) (M2C_FIELD(arg0, u8 *, 0xD) + 1);
-            if (temp_a0 != 0) {
-                func_8002C478(temp_a0, M2C_FIELD((arg0 + var_s1), u8 *, 0xF));
+            prevFrame = M2C_FIELD(frame, s32 *, 0);
+            M2C_FIELD(frame, u8 *, 0xD) = (u8) (M2C_FIELD(frame, u8 *, 0xD) + 1);
+            if (prevFrame != 0) {
+                addFrameRoll(prevFrame, M2C_FIELD((frame + rollNo), u8 *, 0xF));
             }
-            func_8002BEE0(arg0);
-            var_s1 += 1;
-        } while (var_s1 < (s32) M2C_FIELD(arg0, u8 *, 0xE));
+            updateFrameScore(frame);
+            rollNo += 1;
+        } while (rollNo < (s32) M2C_FIELD(frame, u8 *, 0xE));
     }
 }
 

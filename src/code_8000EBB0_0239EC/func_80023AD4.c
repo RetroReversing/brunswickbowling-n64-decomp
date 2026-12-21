@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800162E0(s32 *, s32, s32);     /* extern */
-extern s32 D_80082780;
+s32 setActiveObject(s32 *, s32, s32);     /* extern */
+extern s32 tempoEventObj;
 
-void func_80023AD4(void *arg0, s32 arg1) {
+/* Copies the pending value to +0x2C; if one was set, activates the tempo event and resets its state, otherwise stores newValue as pending and forwards the update through the handler table. */ /* Stores newValue on the tempo event; if a previous value was pending it activates the tempo event, otherwise forwards the update through the event's handler table. */ void func_80023AD4(void *evt, s32 newValue) {
     s32 temp_v0;
-  s32 key;
-    void *temp_v0_2;
+  s32 prevValue;
+    void *handler;
 
     
-    (*(s32 *)((s8 *)arg0 + 0x2C)) = ((*(s32 *)((s8 *)arg0 + 0x28)));
-    key = ((*(s32 *)((s8 *)arg0 + 0x28)));
-    do { if (key != 0) {
-        func_800162E0(&D_80082780, key, 1);
-        (*(s32 *)((s8 *)arg0 + 0x18)) = 1;
-        (*(s32 *)((s8 *)arg0 + 0x28)) = 0;
-        (*(s32 *)((s8 *)arg0 + 0x1C)) = 0;
-        (*(s32 *)((s8 *)arg0 + 0x24)) = 0;
-        (*(s16 *)((s8 *)arg0 + 0x20)) = 0x1A;
+    (*(s32 *)((s8 *)evt + 0x2C)) = ((*(s32 *)((s8 *)evt + 0x28)));
+    prevValue = ((*(s32 *)((s8 *)evt + 0x28)));
+    do { if (prevValue != 0) {
+        setActiveObject(&tempoEventObj, prevValue, 1);
+        (*(s32 *)((s8 *)evt + 0x18)) = 1;
+        (*(s32 *)((s8 *)evt + 0x28)) = 0;
+        (*(s32 *)((s8 *)evt + 0x1C)) = 0;
+        (*(s32 *)((s8 *)evt + 0x24)) = 0;
+        (*(s16 *)((s8 *)evt + 0x20)) = 0x1A;
         return;
     } } while (0);
-    do { temp_v0_2 = (*(void **)((s8 *)arg0 + 0x10)); } while (0);
-    (*(s32 *)((s8 *)arg0 + 0x28)) = arg1;
-    (*(s32 (**)(void *, s32))((s8 *)temp_v0_2 + 0x5C))(arg0 + (*(s16 *)((s8 *)temp_v0_2 + 0x58)), key);
+    do { handler = (*(void **)((s8 *)evt + 0x10)); } while (0);
+    (*(s32 *)((s8 *)evt + 0x28)) = newValue;
+    (*(s32 (**)(void *, s32))((s8 *)handler + 0x5C))(evt + (*(s16 *)((s8 *)handler + 0x58)), prevValue);
 }
 

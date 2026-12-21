@@ -20,62 +20,62 @@ extern f32 m2c_fbits;
 
 s8 * appendString(s8 *, s8 *); /* matched callee */
 s8 *func_800468F4(void *, s32, M2C_UNK **, void **);   /* extern */
-s32 *func_80050988(s8 *, M2C_UNK *);                /* extern */
-M2C_UNK func_80057FA0(s32, s32, M2C_UNK);           /* extern */
+s32 *getScoreRecordBuffer(s8 *, M2C_UNK *);                /* extern */
+M2C_UNK copyMemory(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK strcpy(s8 *, s8 *);                  /* extern */
-extern M2C_UNK D_80079AB0;
+extern M2C_UNK assetTypeTable;
 extern s8 D_80095AB4;
 
 typedef struct { char bytes[16]; } func_80046D2C_byte_record16;
 
-void func_80046D2C(void *arg0) {
-    u8 sp10[0x40];
-    void *sp50;
-    void *sp54;
-    s32 *var_s0;
-    s32 var_s1;
-    s8 *temp_s2;
-    u32 var_s4;
-    void *container;
-    void *temp_v0;
-    void *temp_v0_2;
-    M2C_UNK *search_table;
+/* Resolves each asset entry's name against the type table and copies the matched entry's 16-byte records into the entry. */ void func_80046D2C(void *owner) {
+    u8 candidate[0x40];
+    void *hiRec;
+    void *loRec;
+    s32 *match;
+    s32 entryOffset;
+    s8 *altName;
+    u32 entryIndex;
+    void *assetTable;
+    void *entryHi;
+    void *entryLo;
+    M2C_UNK *typeTable;
 
-    container = M2C_FIELD(arg0, M2C_UNK **, 0xC8);
-    if (M2C_FIELD(container, u32 *, 0x10) != 0) {
-        var_s4 = 0;
-        search_table = &D_80079AB0;
-        var_s1 = var_s4;
+    assetTable = M2C_FIELD(owner, M2C_UNK **, 0xC8);
+    if (M2C_FIELD(assetTable, u32 *, 0x10) != 0) {
+        entryIndex = 0;
+        typeTable = &assetTypeTable;
+        entryOffset = entryIndex;
         do {
-            temp_s2 = func_800468F4(arg0, M2C_FIELD(container, s32 *, 0x30) + var_s1, &sp50, &sp54);
-            strcpy(sp10, &D_80095AB4);
-            appendString(sp10, M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1);
-            var_s0 = func_80050988(sp10, search_table);
-            if (var_s0 == NULL) {
-                var_s0 = func_80050988(temp_s2, search_table);
-                if (var_s0 == NULL) {
+            altName = func_800468F4(owner, M2C_FIELD(assetTable, s32 *, 0x30) + entryOffset, &hiRec, &loRec);
+            strcpy(candidate, &D_80095AB4);
+            appendString(candidate, M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset);
+            match = getScoreRecordBuffer(candidate, typeTable);
+            if (match == NULL) {
+                match = getScoreRecordBuffer(altName, typeTable);
+                if (match == NULL) {
                     goto block_7;
                 }
-                strcpy((s8 *)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1, temp_s2);
+                strcpy((s8 *)M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset, altName);
             } else {
-                strcpy((s8 *)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1, sp10);
+                strcpy((s8 *)M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset, candidate);
             }
-            if (var_s0 != NULL) {
-                func_80057FA0(M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30) + var_s1 + 0x10, *var_s0, 0x10);
-                if (sp50 != NULL) {
-                    temp_v0 = M2C_FIELD((var_s1 + M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30)), M2C_UNK **, 0x14);
-                    M2C_FIELD(temp_v0, func_80046D2C_byte_record16 *, 0x10) = M2C_FIELD(sp50, func_80046D2C_byte_record16 *, 0);
+            if (match != NULL) {
+                copyMemory(M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset + 0x10, *match, 0x10);
+                if (hiRec != NULL) {
+                    entryHi = M2C_FIELD((entryOffset + M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30)), M2C_UNK **, 0x14);
+                    M2C_FIELD(entryHi, func_80046D2C_byte_record16 *, 0x10) = M2C_FIELD(hiRec, func_80046D2C_byte_record16 *, 0);
                 }
-                if (sp54 != NULL) {
-                    temp_v0_2 = M2C_FIELD((var_s1 + M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC8), s32 *, 0x30)), M2C_UNK **, 0x14);
-                    M2C_FIELD(temp_v0_2, func_80046D2C_byte_record16 *, 0) = M2C_FIELD(sp54, func_80046D2C_byte_record16 *, 0);
+                if (loRec != NULL) {
+                    entryLo = M2C_FIELD((entryOffset + M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30)), M2C_UNK **, 0x14);
+                    M2C_FIELD(entryLo, func_80046D2C_byte_record16 *, 0) = M2C_FIELD(loRec, func_80046D2C_byte_record16 *, 0);
                 }
             }
 block_7:;
-            var_s1 += 0x20;
-            container = M2C_FIELD(arg0, M2C_UNK **, 0xC8);
-            var_s4 += 1;
-        } while (var_s4 < (u32) M2C_FIELD(container, u32 *, 0x10));
+            entryOffset += 0x20;
+            assetTable = M2C_FIELD(owner, M2C_UNK **, 0xC8);
+            entryIndex += 1;
+        } while (entryIndex < (u32) M2C_FIELD(assetTable, u32 *, 0x10));
     }
 }
 

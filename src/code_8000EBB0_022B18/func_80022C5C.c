@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80022C5C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x98) == 0;
+/* Returns TRUE when the word at offset 0x98 of obj is zero. Field meaning not yet known. */ s32 func_80022C5C(void *obj) {
+    return M2C_FIELD(obj, s32 *, 0x98) == 0;
 }
 

@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_80078778[];
 extern char D_8008E450[];
 extern char D_8008E560[];
 
-void func_8003C524(void) {
-    char *__base_D_8008E560;
-    char *__base_D_8008E450;
-    void *temp_v0;
-    void *temp_v0_2;
-    s32 **temp;
+/* Sets up two empty object containers: each gets an empty circular child list and the default object type. */ void func_8003C524(void) {
+    char *secondContainer;
+    char *firstContainer;
+    void *firstListHead;
+    void *secondListHead;
+    s32 **secondTypeSlot;
 
-    __base_D_8008E450 = D_8008E450;
-    temp_v0 = __base_D_8008E450 + 8;
-    (*(s32 **)((s8 *)__base_D_8008E450 + 0x10)) = D_80075A20;
-    (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;
-    (*(void **)((s8 *)__base_D_8008E450 + 8)) = temp_v0;
-    (*(s32 **)((s8 *)__base_D_8008E450 + 0x10)) = D_80078778;
-    __base_D_8008E560 = D_8008E560;
-    temp_v0_2 = __base_D_8008E560 + 8;
-    temp = (s32 **)((s8 *)__base_D_8008E560 + 0x10);
-    (*temp) = D_80075A20;
-    (*(void **)((s8 *)temp_v0_2 + 4)) = temp_v0_2;
-    (*(void **)((s8 *)__base_D_8008E560 + 8)) = temp_v0_2;
-    (*(s32 **)((s8 *)__base_D_8008E560 + 0x10)) = D_80078778;
+    firstContainer = D_8008E450;
+    firstListHead = firstContainer + 8;
+    (*(s32 **)((s8 *)firstContainer + 0x10)) = containerObjectType;
+    (*(void **)((s8 *)firstListHead + 4)) = firstListHead;
+    (*(void **)((s8 *)firstContainer + 8)) = firstListHead;
+    (*(s32 **)((s8 *)firstContainer + 0x10)) = D_80078778;
+    secondContainer = D_8008E560;
+    secondListHead = secondContainer + 8;
+    secondTypeSlot = (s32 **)((s8 *)secondContainer + 0x10);
+    (*secondTypeSlot) = containerObjectType;
+    (*(void **)((s8 *)secondListHead + 4)) = secondListHead;
+    (*(void **)((s8 *)secondContainer + 8)) = secondListHead;
+    (*(s32 **)((s8 *)secondContainer + 0x10)) = D_80078778;
 }
 

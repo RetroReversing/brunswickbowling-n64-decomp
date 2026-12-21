@@ -23,17 +23,17 @@ typedef struct {
     char pad[0x15];
     CastRow_D_8008B130 rows[1];
 } CastRow_D_8008B130Table;
-extern CastRow_D_8008B130Table D_8008B130;
+extern CastRow_D_8008B130Table pointsConfigTable;
 
-void func_8002FF50(void *arg0) {
+/* When the state's flag is set, looks up its points value in pointsConfigTable by the state's index, using the second column once the count reaches 6. */ void func_8002FF50(void *state) {
 
-        if ((*(s32 *)((s8 *)arg0 + 0x18)) != 0) {
-        s32 temp_cond = ((*(s32 *)((s8 *)arg0 + 0x44)) >= 6);
+        if ((*(s32 *)((s8 *)state + 0x18)) != 0) {
+        s32 temp_cond = ((*(s32 *)((s8 *)state + 0x44)) >= 6);
         if (temp_cond) {
-            (*(s32 *)((s8 *)arg0 + 0x38)) = (s32) (D_8008B130.rows[(*(s32 *)((s8 *)arg0 + 0x28))].m1);
+            (*(s32 *)((s8 *)state + 0x38)) = (s32) (pointsConfigTable.rows[(*(s32 *)((s8 *)state + 0x28))].m1);
             return;
         }
-        __repair_rows: { do {   (*(s32 *)((s8 *)arg0 + 0x38)) = (s32) (D_8008B130.rows[(*(s32 *)((s8 *)arg0 + 0x28))].m0); } while (0); }
+        __repair_rows: { do {   (*(s32 *)((s8 *)state + 0x38)) = (s32) (pointsConfigTable.rows[(*(s32 *)((s8 *)state + 0x28))].m0); } while (0); }
 if (0) goto __repair_rows;
     }
 }

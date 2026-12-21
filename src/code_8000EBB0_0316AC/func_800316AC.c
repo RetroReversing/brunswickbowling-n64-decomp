@@ -14,35 +14,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8007F618[];
-extern char D_80081A08[];
+extern char playerNames[];
+extern char playerOrder[];
 
-s32 func_800316AC(void *arg0) {
-    s32 __index_D_8007F618;
-    s32 var_a0;
-    s32 var_a1;
-    void *temp_v1;
+/**
+ * rename locals, comment
+ */
+s32 func_800316AC(void *session) {
+    s32 recOffset;
+    s32 unsettled;
+    s32 i;
+    void *rec;
 
 
-    var_a1 = 0;
+    i = 0;
 for (;;)
 {
-    if (var_a1 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-        __index_D_8007F618 = *(var_a1 + D_80081A08) * 0x5C;
+    if (i < (s32) M2C_FIELD(session, u8 *, 0x48)) {
+        recOffset = *(i + playerOrder) * 0x5C;
         loop_goto_1:
         {
- temp_v1 = D_8007F618 + __index_D_8007F618;
+ rec = playerNames + recOffset;
         }
         if (0)
         {
             goto loop_goto_1;
         }
-        var_a0 = 0;
-        if ((M2C_FIELD(temp_v1, u8 *, 0x18) != 2) || (M2C_FIELD(temp_v1, s32 *, 0x28) != 0)) {
-            var_a0 = 1;
+        unsettled = 0;
+        if ((M2C_FIELD(rec, u8 *, 0x18) != 2) || (M2C_FIELD(rec, s32 *, 0x28) != 0)) {
+            unsettled = 1;
         }
-        var_a1 += 1;
-        if (var_a0 != 0) {
+        i += 1;
+        if (unsettled != 0) {
             return 0;
         }
         continue;

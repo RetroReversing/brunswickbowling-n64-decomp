@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800580A0(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK memsetBytes(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-void func_80020154(s32 arg0) {
-    func_800580A0(arg0 + 0x1680, 0, 0x3E00);
+/* Zeroes the 0x3E00-byte buffer stored at offset 0x1680 inside a container object. */ void func_80020154(s32 container) {
+    memsetBytes(container + 0x1680, 0, 0x3E00);
 }
 

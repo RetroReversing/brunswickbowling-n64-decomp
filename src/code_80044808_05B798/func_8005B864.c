@@ -49,25 +49,25 @@ typedef struct E8D594 {
     s32 f78;
     u8 pad7C[0x13C - 0x7C];
 } E8D594;
-extern s32 D_800A5A54;
-extern E8D594 *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern E8D594 *voiceChannels;
 
-/* Counts the voice channels that are in use and match the mask: bit 1 for channels whose f78 is set, bit 2 for the rest. */ s32 func_8005B864(s32 mask) {
+/* Counts the in-use voice channels that match the filter: bit 1 for channels with f78 set, bit 2 for the rest. */ /* Counts the voice channels that are in use and match the mask: bit 1 for channels whose f78 is set, bit 2 for the rest. */ s32 func_8005B864(s32 filter) {
     E8D594 *channel;
-    s32 index;
-    s32 count;
+    s32 i;
+    s32 matches;
 
-    count = 0;
-    index = 0;
-    channel = D_800A5A5C;
-    for (; index < D_800A5A54; index++, channel++) {
+    matches = 0;
+    i = 0;
+    channel = voiceChannels;
+    for (; i < voiceChannelCount; i++, channel++) {
         if (channel->f4 == 0) {
             continue;
         }
-        if (channel->f78 != 0 ? (mask & 1) : (mask & 2)) {
-            count++;
+        if (channel->f78 != 0 ? (filter & 1) : (filter & 2)) {
+            matches++;
         }
     }
-    return count;
+    return matches;
 }
 

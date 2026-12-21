@@ -13,40 +13,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800757E0[];
-extern char D_80075A20[];
-extern char D_80083850[];
-extern char D_800838A4[];
-extern char D_800838F8[];
+extern char leafObjectType[];
+extern char containerObjectType[];
+extern char messageObjA[];
+extern char messageObjB[];
+extern char messageObjC[];
 
-void func_8001FA64(void) {
-    char *__base_D_80083850;
-    char *__base_D_800838A4;
-    char *__base_D_800838F8;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
+/* Sets up the three message objects: each gets an empty self-linked child list at +0x8 and the leaf object type at +0x10. */ void func_8001FA64(void) {
+    char *objA;
+    char *objB;
+    char *objC;
+    void *listHeadA;
+    void *listHeadB;
+    void *listHeadC;
 
-    { __base_D_80083850 = D_80083850;
-      { { { temp_v0 = __base_D_80083850 + 8; } } }
+    { objA = messageObjA;
+      { { { listHeadA = objA + 8; } } }
     }
-    M2C_FIELD(__base_D_80083850, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    M2C_FIELD(__base_D_80083850, void **, 8) = temp_v0;
-    M2C_FIELD(__base_D_80083850, s32 **, 0x10) = D_800757E0;
+    M2C_FIELD(objA, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(listHeadA, void **, 4) = listHeadA;
+    M2C_FIELD(objA, void **, 8) = listHeadA;
+    M2C_FIELD(objA, s32 **, 0x10) = leafObjectType;
 
-    __base_D_800838A4 = D_800838A4;
-    temp_v0_2 = __base_D_800838A4 + 8;
-    M2C_FIELD(__base_D_800838A4, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0_2, void **, 4) = temp_v0_2;
-    M2C_FIELD(__base_D_800838A4, void **, 8) = temp_v0_2;
-    M2C_FIELD(__base_D_800838A4, s32 **, 0x10) = D_800757E0;
+    objB = messageObjB;
+    listHeadB = objB + 8;
+    M2C_FIELD(objB, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(listHeadB, void **, 4) = listHeadB;
+    M2C_FIELD(objB, void **, 8) = listHeadB;
+    M2C_FIELD(objB, s32 **, 0x10) = leafObjectType;
 
-    __base_D_800838F8 = D_800838F8;
-    temp_v0_3 = __base_D_800838F8 + 8;
-    M2C_FIELD(__base_D_800838F8, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0_3, void **, 4) = temp_v0_3;
-    M2C_FIELD(__base_D_800838F8, void **, 8) = temp_v0_3;
-    M2C_FIELD(__base_D_800838F8, s32 **, 0x10) = D_800757E0;
+    objC = messageObjC;
+    listHeadC = objC + 8;
+    M2C_FIELD(objC, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(listHeadC, void **, 4) = listHeadC;
+    M2C_FIELD(objC, void **, 8) = listHeadC;
+    M2C_FIELD(objC, s32 **, 0x10) = leafObjectType;
 }
 

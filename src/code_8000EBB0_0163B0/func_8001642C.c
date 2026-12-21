@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80024DE8(M2C_UNK *, M2C_UNK);          /* extern */
-extern s32 D_8007D700;
-extern M2C_UNK D_80089830;
+M2C_UNK resetMatchSession(M2C_UNK *, M2C_UNK);          /* extern */
+extern s32 promptRec;
+extern M2C_UNK pendingVoice;
 
-s32 func_8001642C(void) {
-    if (D_8007D700 != 0)
+/* If a prompt record is active, resets the match session and returns 0. Otherwise returns 1. */ s32 func_8001642C(void) {
+    if (promptRec != 0)
     {
-    func_80024DE8(&D_80089830, 0);
+    resetMatchSession(&pendingVoice, 0);
     return 0;
     }
     return 1;

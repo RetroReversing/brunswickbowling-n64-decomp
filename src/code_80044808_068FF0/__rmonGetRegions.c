@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* adapted from similar verified C in rmonGetRegions in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 length;
     u8 code;
@@ -10,30 +9,35 @@ typedef struct {
     u8 method;
     s16 notused;
 } KKHeader;
+
 typedef struct {
     KKHeader header;
     s32 object;
 } KKObjectRequest;
+
 typedef struct {
     u32 vaddr;
     u32 size;
     s16 flags;
     u32 paddr;
 } KKRegion;
+
 typedef struct {
     KKHeader header;
     s32 object;
     s32 number;
     KKRegion regions[1];
 } KKRegionEvent;
-extern u8 D_800A8390[];
+
+extern u8 rmonReplyPkt[];
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
-/* Answers an rmon request for the memory map: fills the region table (two regions for method 1, six otherwise) into the reply buffer and sends it. */ s32 __rmonGetRegions(KKHeader *reqHeader) {
+/* Answers an rmon request for the memory map: fills the region table (two regions for method 1, six otherwise) into the reply buffer and sends it. */
+s32 __rmonGetRegions(KKHeader *reqHeader) {
     KKObjectRequest *objRequest = (KKObjectRequest *)reqHeader;
     int numRegions;
     int numBytes;
-    KKRegionEvent *reply = (KKRegionEvent *)D_800A8390;
+    KKRegionEvent *reply = (KKRegionEvent *)rmonReplyPkt;
 
     numRegions = (reqHeader->method == 1) ? 2 : 6;
     numBytes = sizeof(KKRegionEvent) + numRegions * sizeof(KKRegion);
@@ -44,8 +48,15 @@ void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
     reply->object = objRequest->object;
     reply->number = numRegions;
 
-    reply->regions[1].vaddr = 0x04001000; reply->regions[1].size = 0x1000; reply->regions[1].flags = 7; reply->regions[1].paddr = 0x04001000;
-    reply->regions[0].vaddr = 0x04000000; reply->regions[0].size = 0x1000; reply->regions[0].flags = 3; reply->regions[0].paddr = 0x04000000;
+    reply->regions[1].vaddr = 0x04001000;
+    reply->regions[1].size = 0x1000;
+    reply->regions[1].flags = 7;
+    reply->regions[1].paddr = 0x04001000;
+
+    reply->regions[0].vaddr = 0x04000000;
+    reply->regions[0].size = 0x1000;
+    reply->regions[0].flags = 3;
+    reply->regions[0].paddr = 0x04000000;
 
     if (numRegions > 2) {
         reply->regions[2].vaddr = 0x88200000;
@@ -72,5 +83,3 @@ void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
     __rmonSendReply(&reply->header, numBytes, 1);
     return 0;
 }
-
-

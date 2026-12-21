@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004C8E8(void *, s32, M2C_UNK);        /* extern */
-extern void *D_8009C798[];
-extern s32 D_8009C8A0;
-extern M2C_UNK D_8009C8A8;
+M2C_UNK initScorePair(void *, s32, M2C_UNK);        /* extern */
+extern void *scoreNodeList[];
+extern s32 scoreNodeCount;
+extern M2C_UNK scoreNodePool;
 
-void *func_8004CD00(s32 arg0, M2C_UNK arg1) {
-    void *temp_s0;
-    u32 index;
-    void **slot;
+/* Takes the next node from the score node pool, initialises it with the two values, and appends it to scoreNodeList. */ void *func_8004CD00(s32 first, M2C_UNK second) {
+    void *node;
+    u32 count;
+    void **listSlot;
     u32 byte_offset;
 
-    temp_s0 = (void *)((D_8009C8A0 * 0xC)); temp_s0 = (void *)((char *)temp_s0 + (s32)(&D_8009C8A8));
-    func_8004C8E8(temp_s0, arg0, arg1);
-    index = D_8009C8A0;
-    byte_offset = index * 4U;
-    index++;
-    slot = (void **)((char *)D_8009C798 + byte_offset);
-    *slot = temp_s0;
-    D_8009C8A0 = index;
-    return temp_s0;
+    node = (void *)((scoreNodeCount * 0xC)); node = (void *)((char *)node + (s32)(&scoreNodePool));
+    initScorePair(node, first, second);
+    count = scoreNodeCount;
+    byte_offset = count * 4U;
+    count++;
+    listSlot = (void **)((char *)scoreNodeList + byte_offset);
+    *listSlot = node;
+    scoreNodeCount = count;
+    return node;
 }
 

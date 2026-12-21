@@ -16,78 +16,78 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80025568();                            /* extern */
 M2C_UNK func_80029978(void *);                      /* extern */
-M2C_UNK func_80037310(void *);                      /* extern */
-M2C_UNK func_80047370(void *);                      /* extern */
-M2C_UNK func_80047458(void *, f32);                 /* extern */
-M2C_UNK func_80051120();                            /* extern */
+M2C_UNK queueRecordDraw(void *);                      /* extern */
+M2C_UNK stepSpriteMotion(void *);                      /* extern */
+M2C_UNK setSpriteTime(void *, f32);                 /* extern */
+M2C_UNK emptySpriteHook();                            /* extern */
 extern f64 D_80078EE8;
 extern f64 D_80078EF0;
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern void *D_80082F94;
 extern u8 D_8008E9A0;
 extern M2C_UNK D_800900A8;
-extern M2C_UNK D_80090174;
+extern M2C_UNK donotObj;
 extern M2C_UNK D_800926E8;
 
-void func_8003E544(void *arg0) {
+/* Updates the two sprite slots (+0x6C and +0x70) of an owner: runs each slot's update callback and frees or releases the slot according to its result, then checks the tempo event. */ void func_8003E544(void *owner) {
     s32 temp_v0_2;
     s32 temp_v0_4;
     s32 var_v0;
     void *temp_a0;
     void *temp_a0_2;
-    void *temp_a1;
+    void *slotA;
     void *temp_v0;
     void *temp_v0_3;
-    void *temp_v1;
+    void *slotB;
 
-    temp_a1 = M2C_FIELD(arg0, void **, 0x6C);
-    if (temp_a1 != NULL) {
+    slotA = M2C_FIELD(owner, void **, 0x6C);
+    if (slotA != NULL) {
         var_v0 = 0;
         if (D_80082F94 != NULL) {
             var_v0 = M2C_FIELD(D_80082F94, s32 *, 0x18) != 0;
         }
         if (var_v0 == 0) {
-            temp_v0 = M2C_FIELD(temp_a1, void **, 0);
-            temp_v0_2 = M2C_FIELD(temp_v0, s32 (**)(void *, void *), 0xC)(temp_a1 + M2C_FIELD(temp_v0, s16 *, 8), temp_a1);
+            temp_v0 = M2C_FIELD(slotA, void **, 0);
+            temp_v0_2 = M2C_FIELD(temp_v0, s32 (**)(void *, void *), 0xC)(slotA + M2C_FIELD(temp_v0, s16 *, 8), slotA);
             switch (temp_v0_2) {                    /* switch 1; irregular */
             case 0:                                 /* switch 1 */
                 if (D_8008E9A0 == 0) {
-                    temp_a0 = M2C_FIELD(arg0, void **, 0x6C);
+                    temp_a0 = M2C_FIELD(owner, void **, 0x6C);
                     if (temp_a0 != &D_800926E8) {
-                        func_80047458(temp_a0, (f32) ((f64) M2C_FIELD(temp_a0, f32 *, 0x90) + D_80078EE8));
+                        setSpriteTime(temp_a0, (f32) ((f64) M2C_FIELD(temp_a0, f32 *, 0x90) + D_80078EE8));
                     }
-                    func_80047370(M2C_FIELD(arg0, void **, 0x6C));
-                    func_80051120();
+                    stepSpriteMotion(M2C_FIELD(owner, void **, 0x6C));
+                    emptySpriteHook();
                 }
                 break;
             case 1:                                 /* switch 1 */
-                func_80037310(M2C_FIELD(arg0, void **, 0x6C));
+                queueRecordDraw(M2C_FIELD(owner, void **, 0x6C));
                 break;
             case 2:                                 /* switch 1 */
-                func_80029978(M2C_FIELD(arg0, void **, 0x6C) + 4);
+                func_80029978(M2C_FIELD(owner, void **, 0x6C) + 4);
                 break;
             }
-            temp_v1 = M2C_FIELD(arg0, void **, 0x70);
-            if (temp_v1 != NULL) {
-                temp_v0_3 = M2C_FIELD(temp_v1, void **, 0);
-                temp_v0_4 = M2C_FIELD(temp_v0_3, s32 (**)(void *), 0xC)(temp_v1 + M2C_FIELD(temp_v0_3, s16 *, 8));
+            slotB = M2C_FIELD(owner, void **, 0x70);
+            if (slotB != NULL) {
+                temp_v0_3 = M2C_FIELD(slotB, void **, 0);
+                temp_v0_4 = M2C_FIELD(temp_v0_3, s32 (**)(void *), 0xC)(slotB + M2C_FIELD(temp_v0_3, s16 *, 8));
                 switch (temp_v0_4) {                /* switch 2; irregular */
                 case 0:                             /* switch 2 */
-                    temp_a0_2 = M2C_FIELD(arg0, void **, 0x70);
-                    if ((temp_a0_2 != &D_80090174) && (temp_a0_2 != &D_800900A8)) {
-                        func_80047458(temp_a0_2, (f32) ((f64) M2C_FIELD(temp_a0_2, f32 *, 0x90) + D_80078EF0));
+                    temp_a0_2 = M2C_FIELD(owner, void **, 0x70);
+                    if ((temp_a0_2 != &donotObj) && (temp_a0_2 != &D_800900A8)) {
+                        setSpriteTime(temp_a0_2, (f32) ((f64) M2C_FIELD(temp_a0_2, f32 *, 0x90) + D_80078EF0));
                     }
-                    func_80047370(M2C_FIELD(arg0, void **, 0x70));
+                    stepSpriteMotion(M2C_FIELD(owner, void **, 0x70));
                     break;
                 case 1:                             /* switch 2 */
-                    func_80037310(M2C_FIELD(arg0, void **, 0x70));
+                    queueRecordDraw(M2C_FIELD(owner, void **, 0x70));
                     break;
                 case 2:                             /* switch 2 */
-                    func_80029978(M2C_FIELD(arg0, void **, 0x70) + 4);
+                    func_80029978(M2C_FIELD(owner, void **, 0x70) + 4);
                     break;
                 }
             }
-            if (M2C_FIELD(D_80082780, s32 *, 0x20) != 0) {
+            if (M2C_FIELD(tempoEventObj, s32 *, 0x20) != 0) {
                 func_80025568();
             }
         }

@@ -14,50 +14,50 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80015E60(s32, void *, u16);            /* extern */
-s32 string_length_8003aea0(void *);                          /* extern */
+s32 trimTextToWidth(s32, void *, u16);            /* extern */
+s32 stringLength(void *);                          /* extern */
 
-void func_80015F7C(void *arg0, s8 arg1, s32 arg2) {
-  s32 var_s0;
-  s32 lit_20;
-  s32 var_v1;
-  void *temp_s2;
-  var_s0 = arg2;
-  if (var_s0 < 0)
+/* Text object helper: if width is negative it uses the current string length. Pads the string with spaces up to pos, sets character ch at pos, terminates it, and refreshes the text. */ void func_80015F7C(void *textObj, s8 ch, s32 width) {
+  s32 pos;
+  s32 space;
+  s32 i;
+  void *text;
+  pos = width;
+  if (pos < 0)
   {
-    var_s0 = string_length_8003aea0(arg0 + 8);
+    pos = stringLength(textObj + 8);
   }
   loop_goto_1:
   {
-    temp_s2 = arg0 + 8;
+    text = textObj + 8;
   }
   if (0)
   {
       goto loop_goto_1;
   }
-  if (var_s0 < ((*(u16 *)((s8 *)arg0 + 0x10A)) - 1))
+  if (pos < ((*(u16 *)((s8 *)textObj + 0x10A)) - 1))
   {
-    if (string_length_8003aea0(temp_s2) < var_s0)
+    if (stringLength(text) < pos)
     {
-      var_v1 = string_length_8003aea0(temp_s2);
-      if (var_v1 < var_s0)
+      i = stringLength(text);
+      if (i < pos)
       {
-        lit_20 = 0x20;
+        space = 0x20;
         do
         {
-          (*(s8 *)((s8 *)(arg0 + var_v1) + 8)) = lit_20;
-          var_v1 += 1;
+          (*(s8 *)((s8 *)(textObj + i) + 8)) = space;
+          i += 1;
         }
-        while (var_v1 < var_s0);
+        while (i < pos);
       }
-      (*(s8 *)((s8 *)(arg0 + var_s0) + 8)) = arg1;
+      (*(s8 *)((s8 *)(textObj + pos) + 8)) = ch;
     }
     else
     {
-      (*(s8 *)((s8 *)(arg0 + var_s0) + 8)) = arg1;
+      (*(s8 *)((s8 *)(textObj + pos) + 8)) = ch;
     }
-    (*(s8 *)((s8 *)(var_s0 + (s32)arg0) + 9)) = 0;
-    func_80015E60((*(s32 *)((s8 *)arg0 + 4)), arg0 + 8, (*(u16 *)((s8 *)arg0 + 0x108)));
+    (*(s8 *)((s8 *)(pos + (s32)textObj) + 9)) = 0;
+    trimTextToWidth((*(s32 *)((s8 *)textObj + 4)), textObj + 8, (*(u16 *)((s8 *)textObj + 0x108)));
   }
 }
 

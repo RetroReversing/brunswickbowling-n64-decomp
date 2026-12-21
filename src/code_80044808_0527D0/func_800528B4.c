@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A2034;
+extern s32 settingWord;
 
-void func_800528B4(s32 arg0) {
-    D_800A2034 = arg0;
+/* Stores value in the global settingWord. */ void func_800528B4(s32 value) {
+    settingWord = value;
 }
 

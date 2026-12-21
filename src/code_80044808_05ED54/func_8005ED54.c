@@ -1,12 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_8009AB84 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80067F54 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002CD44 in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80098AF4 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80074D04 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80068EB4 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to loadSynFxParams in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct ALLowPass_s {
     s16 fc;
     s16 fgain;
@@ -52,57 +45,58 @@ typedef struct {
     u8 pad2[0x44 - 0x38];
     s32 outputRate;
 } ALSynth;
-extern ALSynth *D_800A5AC0;
+extern ALSynth *audioSynth;
 typedef struct { ALDelay *delay; s16 *base; ALResampler *rs; s32 *rsState; ALLowPass *lp; s32 *lpState; } FxBuffers;
 extern FxBuffers D_800A5AD0;
-void func_80060F50(void *);
-/* Loads a synth effect's parameters: section count and buffer length, then for each delay section its gains, optional resampler and optional low-pass filter, using the shared FX buffers. */ void func_8005ED54(s32 *params) {
+void initLowPassFilter(void *);
+
+/* Loads a synth effect's parameters: section count and buffer length, then for each delay section its gains, optional resampler and optional low-pass filter, using the shared FX buffers. */
+void func_8005ED54(s32 *params) {
     u16 i, j;
-    ALFx *f;
-    ALDelay *d;
+    ALFx *fx;
+    ALDelay *delay;
 
-    f = &D_800A5AC0->auxBus->fx[0];
+    fx = &audioSynth->auxBus->fx[0];
     j = 0;
-    f->section_count = params[j++];
-    f->length = params[j++];
-    f->delay = D_800A5AD0.delay;
-    f->base = D_800A5AD0.base;
-    f->input = f->base;
+    fx->section_count = params[j++];
+    fx->length = params[j++];
+    fx->delay = D_800A5AD0.delay;
+    fx->base = D_800A5AD0.base;
+    fx->input = fx->base;
 
-    for (i = 0; i < f->length; i++)
-        f->base[i] = 0;
+    for (i = 0; i < fx->length; i++)
+        fx->base[i] = 0;
 
-    for (i = 0; i < f->section_count; i++) {
-        d = &f->delay[i];
-        d->input = params[j++];
-        d->output = params[j++];
-        d->fbcoef = params[j++];
-        d->ffcoef = params[j++];
-        d->gain = params[j++];
+    for (i = 0; i < fx->section_count; i++) {
+        delay = &fx->delay[i];
+        delay->input = params[j++];
+        delay->output = params[j++];
+        delay->fbcoef = params[j++];
+        delay->ffcoef = params[j++];
+        delay->gain = params[j++];
 
         if (params[j]) {
-            d->rsinc = ((((f32)params[j++]) / 1000) * 2.0) / D_800A5AC0->outputRate;
-            d->rsgain = (((f32)params[j++]) / 173123.404906676) * (d->output - d->input);
-            d->rsval = 1.0;
-            d->rsdelta = 0.0;
-            d->rs = D_800A5AD0.rs;
-            d->rs->state = D_800A5AD0.rsState;
-            d->rs->delta = 0.0;
-            d->rs->first = 1;
+            delay->rsinc = ((((f32)params[j++]) / 1000) * 2.0) / audioSynth->outputRate;
+            delay->rsgain = (((f32)params[j++]) / 173123.404906676) * (delay->output - delay->input);
+            delay->rsval = 1.0;
+            delay->rsdelta = 0.0;
+            delay->rs = D_800A5AD0.rs;
+            delay->rs->state = D_800A5AD0.rsState;
+            delay->rs->delta = 0.0;
+            delay->rs->first = 1;
         } else {
-            d->rs = 0;
+            delay->rs = 0;
             j += 2;
         }
 
         if (params[j]) {
-            d->lp = D_800A5AD0.lp;
-            d->lp->fstate = D_800A5AD0.lpState;
-            d->lp->fc = params[j++];
-            func_80060F50(d->lp);
+            delay->lp = D_800A5AD0.lp;
+            delay->lp->fstate = D_800A5AD0.lpState;
+            delay->lp->fc = params[j++];
+            initLowPassFilter(delay->lp);
         } else {
-            d->lp = 0;
+            delay->lp = 0;
             j++;
         }
     }
 }
-

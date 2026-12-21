@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_8009DA60;
-extern void *D_8009DA70;
+extern u32 scoreRecordCount;
+extern void *scoreRecords;
 
-void func_80050E30(void) {
-    u32 var_a0;
-    void *var_v1;
+/* Called after the score record table loads: zeroes the word at +0x1C of every 0x28-byte score record. */ void func_80050E30(void) {
+    u32 recordIndex;
+    void *record;
 
-    var_v1 = D_8009DA70;
-    var_a0 = 0;
-    if (D_8009DA60 != 0) {
+    record = scoreRecords;
+    recordIndex = 0;
+    if (scoreRecordCount != 0) {
         do {
-            var_a0 += 1;
-            M2C_FIELD(var_v1, s32 *, 0x1C) = 0;
-            var_v1 += 0x28;
-        } while (var_a0 < (u32) D_8009DA60);
+            recordIndex += 1;
+            M2C_FIELD(record, s32 *, 0x1C) = 0;
+            record += 0x28;
+        } while (recordIndex < (u32) scoreRecordCount);
     }
 }
 

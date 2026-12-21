@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037C2C(void *, s16);                 /* extern */
-M2C_UNK func_8005B798(M2C_UNK, M2C_UNK);            /* extern */
-extern s32 D_8008E9E0;
+M2C_UNK releaseVoiceSlot(void *, s16);                 /* extern */
+M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
+extern s32 blinkTimer;
 
-void func_80037C78(void *arg0) {
-    s32 var_s0;
-    s32 var_v1;
-    void *var_s1;
-    void *var_v0;
-    M2C_FIELD(arg0, s32 *, 0x134) = (s32) D_8008E9E0;
-    func_8005B798(3, 1);
-    var_s1 = arg0;
-    var_s0 = 0;
+/* Resets the voice manager: stores the blink timer, fades the voice channels, releases the 16 voice slots and clears their tables. */ void func_80037C78(void *manager) {
+    s32 slotIndex;
+    s32 entryIndex;
+    void *slotPtr;
+    void *entryPtr;
+    M2C_FIELD(manager, s32 *, 0x134) = (s32) blinkTimer;
+    fadeVoiceChannels(3, 1);
+    slotPtr = manager;
+    slotIndex = 0;
     do {
-        func_80037C2C(arg0, var_s0);
-        M2C_FIELD(var_s1, s32 *, 0xB4) = 0;
-        var_s0 += 1;
-        var_s1 += 4;
-    } while (var_s0 < 0x10);
-    var_v1 = 0xB;
-    var_v0 = arg0 + 0x2C;
+        releaseVoiceSlot(manager, slotIndex);
+        M2C_FIELD(slotPtr, s32 *, 0xB4) = 0;
+        slotIndex += 1;
+        slotPtr += 4;
+    } while (slotIndex < 0x10);
+    entryIndex = 0xB;
+    entryPtr = manager + 0x2C;
     do {
-        M2C_FIELD(var_v0, s32 *, 0x44) = 0;
-        var_v1 -= 1;
-        var_v0 -= 4;
-    } while (var_v1 >= 0);
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
+        M2C_FIELD(entryPtr, s32 *, 0x44) = 0;
+        entryIndex -= 1;
+        entryPtr -= 4;
+    } while (entryIndex >= 0);
+    M2C_FIELD(manager, s32 *, 0x138) = 0;
 }
 

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004D314(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0x7FFF;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+/* Resets a three-word record to its empty state: 0x7FFF at +0 (a lower bound that any value will beat), then zeros at +4 and +8. */ void func_8004D314(void *record) {
+    M2C_FIELD(record, s32 *, 0) = 0x7FFF;
+    M2C_FIELD(record, s32 *, 4) = 0;
+    M2C_FIELD(record, s32 *, 8) = 0;
 }
 

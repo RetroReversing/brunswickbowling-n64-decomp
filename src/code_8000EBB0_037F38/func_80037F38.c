@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800375C0();
-s32 func_80037A10();
+s32 startVoiceRequest();
+s32 addVoiceCue();
 extern char D_8008C798[];
 extern char D_8008C7C4[];
 
-void func_80037F38(void *arg0) {
-    func_800375C0(D_8008C798, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x13C) != 0) {
-        func_80037A10(arg0, D_8008C798 + 0x16);
+/* Plays the opening announcement voice, then either queues the second voice on the announcer's slot list or plays it directly, and ends with the closing voice. */ void func_80037F38(void *announcer) {
+    startVoiceRequest(D_8008C798, 0);
+    if (M2C_FIELD(announcer, s32 *, 0x13C) != 0) {
+        addVoiceCue(announcer, D_8008C798 + 0x16);
     } else {
-        func_800375C0(D_8008C798 + 0x16, 0);
+        startVoiceRequest(D_8008C798 + 0x16, 0);
     }
-    func_800375C0(D_8008C7C4, 0);
+    startVoiceRequest(D_8008C7C4, 0);
 }
 

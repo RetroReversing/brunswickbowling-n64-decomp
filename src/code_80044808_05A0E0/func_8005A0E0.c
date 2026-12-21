@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A20;
+extern s32 rngState;
 
-s32 func_8005A0E0(void) {
-    s32 temp_lo;
+/* Advances the rngState linear congruential generator and returns its 15 high bits. */ s32 func_8005A0E0(void) {
+    s32 next;
 
-    temp_lo = D_800A5A20 * 0x41C64E6D;
-    D_800A5A20 = temp_lo + 0x3039;
-    return ((s32) (temp_lo + 0x303A) >> 0x10) & 0x7FFF;
+    next = rngState * 0x41C64E6D;
+    rngState = next + 0x3039;
+    return ((s32) (next + 0x303A) >> 0x10) & 0x7FFF;
 }
 

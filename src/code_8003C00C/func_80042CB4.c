@@ -2,15 +2,15 @@
 #line 1 "func.c"
 typedef struct { f64 a; f64 b; f64 c; } Vec3d_func80042CB4;
 
-void *func_80042CB4(void *arg0, Vec3d_func80042CB4 rec0, f32 arg8)
+/* Divides each component of v by divisor, stores the result at out, and returns out. */ void *func_80042CB4(void *out, Vec3d_func80042CB4 v, f32 divisor)
 {
-    Vec3d_func80042CB4 r;
-    f64 s;
+    Vec3d_func80042CB4 result;
+    f64 divisorD;
 
-    s = (f64)arg8;
-    r.a = rec0.a / s;
-    { r.b = rec0.b / s; }
-    r.c = rec0.c / s;
-    *(Vec3d_func80042CB4 *)arg0 = r;
-    return arg0;
+    divisorD = (f64)divisor;
+    result.a = v.a / divisorD;
+    { result.b = v.b / divisorD; }
+    result.c = v.c / divisorD;
+    *(Vec3d_func80042CB4 *)out = result;
+    return out;
 }

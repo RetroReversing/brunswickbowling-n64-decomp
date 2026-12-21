@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void func_800379D0(void *arg0) {
-    void *temp_v1;
-    void *var_a0;
-    var_a0 = arg0;
-    if (M2C_FIELD(var_a0, s32 *, 0x138) == 0) {
-        do { temp_v1 = var_a0 + 0x30; } while (0);
-        if (M2C_FIELD(var_a0, s32 *, 0x44) != 0) {
+/* When the object's +0x138 field is zero, clears the run of words starting at +0x44 (up to +0x74) until it reaches a zero word. */ void func_800379D0(void *arg0) {
+    void *end;
+    void *cursor;
+    cursor = arg0;
+    if (M2C_FIELD(cursor, s32 *, 0x138) == 0) {
+        do { end = cursor + 0x30; } while (0);
+        if (M2C_FIELD(cursor, s32 *, 0x44) != 0) {
 loop_3:
-            if ((s32) var_a0 < (s32) temp_v1) {
-                M2C_FIELD(var_a0, s32 *, 0x44) = 0;
-                var_a0 += 4;
-                if (M2C_FIELD(var_a0, s32 *, 0x44) != 0) {
+            if ((s32) cursor < (s32) end) {
+                M2C_FIELD(cursor, s32 *, 0x44) = 0;
+                cursor += 4;
+                if (M2C_FIELD(cursor, s32 *, 0x44) != 0) {
                     goto loop_3;
                 }
             }

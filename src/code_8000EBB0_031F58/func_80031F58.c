@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FFC0(void *);                      /* extern */
-s32 func_800315E0(void *);                          /* extern */
-M2C_UNK func_80031B08(void *);                      /* extern */
+M2C_UNK tickPlayerTimer(void *);                      /* extern */
+s32 isPlayerIdFree(void *);                          /* extern */
+M2C_UNK resolveTiebreakRolls(void *);                      /* extern */
 
-void func_80031F58(void *arg0) {
-    s32 var_v1;
+/* Keeps working on a player until it holds a free slot: ticks its timer while the slot is free, otherwise resolves tiebreak rolls. */ void func_80031F58(void *player) {
+    s32 done;
 
 for (;;)
 {
-    var_v1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x44) == 9) {
-        var_v1 = func_800315E0(arg0) != 0;
+    done = 0;
+    if (M2C_FIELD(player, s32 *, 0x44) == 9) {
+        done = isPlayerIdFree(player) != 0;
     }
-    if (var_v1 == 0) {
-        if (func_800315E0(arg0) != 0) {
-            func_8002FFC0(arg0);
+    if (done == 0) {
+        if (isPlayerIdFree(player) != 0) {
+            tickPlayerTimer(player);
         } else {
-            func_80031B08(arg0);
+            resolveTiebreakRolls(player);
         }
         continue;
     }

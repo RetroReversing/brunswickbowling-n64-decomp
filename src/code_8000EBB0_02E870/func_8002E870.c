@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002E870(void *arg0, s32 arg1, s32 arg2) {
-  s32 wide_sum;
-    u16 var_v0;
-    u8 temp_v1;
+/* Adds amount to the record's total, tracks the current run of the same event kind, and bumps per-kind counters. */ void func_8002E870(void *rec, s32 kind, s32 amount) {
+  s32 eventCount;
+    u16 streak;
+    u8 lastKind;
 
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + arg2);
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x28);
-    if (temp_v1 == arg1) {
-        var_v0 = M2C_FIELD(arg0, u16 *, 0x26) + 1;
+    M2C_FIELD(rec, s32 *, 0) = (s32) (M2C_FIELD(rec, s32 *, 0) + amount);
+    lastKind = M2C_FIELD(rec, u8 *, 0x28);
+    if (lastKind == kind) {
+        streak = M2C_FIELD(rec, u16 *, 0x26) + 1;
         goto block_5;
     }
-    if ((temp_v1 == 0) || (arg1 < (s32) temp_v1)) {
-        var_v0 = 1;
-        M2C_FIELD(arg0, u8 *, 0x28) = (u8) arg1;
+    if ((lastKind == 0) || (kind < (s32) lastKind)) {
+        streak = 1;
+        M2C_FIELD(rec, u8 *, 0x28) = (u8) kind;
 block_5:
-        M2C_FIELD(arg0, u16 *, 0x26) = var_v0;
+        M2C_FIELD(rec, u16 *, 0x26) = streak;
     }
-    wide_sum = M2C_FIELD(arg0, u16 *, 0xA) + 1;
-    M2C_FIELD(arg0, u16 *, 0xA) = (u16) wide_sum;
-    if (arg1 == 1) {
-        do { M2C_FIELD(arg0, u16 *, 0xC) = (u16) (M2C_FIELD(arg0, u16 *, 0xC) + 1); } while (0);
+    eventCount = M2C_FIELD(rec, u16 *, 0xA) + 1;
+    M2C_FIELD(rec, u16 *, 0xA) = (u16) eventCount;
+    if (kind == 1) {
+        do { M2C_FIELD(rec, u16 *, 0xC) = (u16) (M2C_FIELD(rec, u16 *, 0xC) + 1); } while (0);
     }
-    if ((arg1 < 6) != 0) {
-        M2C_FIELD(arg0, u16 *, 0xE) = (u16) (M2C_FIELD(arg0, u16 *, 0xE) + 1);
+    if ((kind < 6) != 0) {
+        M2C_FIELD(rec, u16 *, 0xE) = (u16) (M2C_FIELD(rec, u16 *, 0xE) + 1);
     }
 }
 

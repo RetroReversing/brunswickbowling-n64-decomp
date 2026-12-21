@@ -19,49 +19,49 @@
 extern u16 D_800ACC30;
 extern u32 D_800ACBD4, D_800ACBD0;
 extern u64 D_800ACBE0;
-void *func_8006D3E0(void);
+void *viGetContext(void);
 void __osViSwapContext(void);
-u32 func_8006C9F0(void);
+u32 osGetCount(void);
 void __osTimerInterrupt(void);
 void osRecvMesg(s32, void *, s32);
 void osSendMesg(s32, s32, s32);
 
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
-void viMgrMain(void *arg0) {
-    u16 *msg = NULL;
+/* VI manager thread: waits on the retrace message queue, applies the VI context every frame, posts the vertical-retrace message every few frames, and tracks frame counts. */ void viMgrMain(void *arg0) {
+    u16 *msgPtr = NULL;
     s32 first = 0;
     u32 count;
-    void *ctx;
-    void *q;
+    void *viCtx;
+    void *retraceQueue;
 
-    ctx = arg0;
-    D_800ACC30 = F(func_8006D3E0(), u16, 2);
+    viCtx = arg0;
+    D_800ACC30 = F(viGetContext(), u16, 2);
     if (!D_800ACC30) {
         D_800ACC30 = 1;
     }
     first = 0;
-    q = ctx;
+    retraceQueue = viCtx;
     for (;;) {
-        osRecvMesg(F(q, s32, 12), &msg, 1);
-        switch (*msg) {
+        osRecvMesg(F(retraceQueue, s32, 12), &msgPtr, 1);
+        switch (*msgPtr) {
         case 13:
             __osViSwapContext();
             if (--D_800ACC30 == 0) {
-                ctx = func_8006D3E0();
-                if (F(ctx, s32, 16)) {
-                    osSendMesg(F(ctx, s32, 16), F(ctx, s32, 20), 0);
+                viCtx = viGetContext();
+                if (F(viCtx, s32, 16)) {
+                    osSendMesg(F(viCtx, s32, 16), F(viCtx, s32, 20), 0);
                 }
-                D_800ACC30 = F(ctx, u16, 2);
+                D_800ACC30 = F(viCtx, u16, 2);
             }
             D_800ACBD4++;
             if (first) {
                 first = 0;
-                count = func_8006C9F0();
+                count = osGetCount();
                 D_800ACBE0 = count;
             }
             count = D_800ACBD0;
-            D_800ACBD0 = func_8006C9F0();
+            D_800ACBD0 = osGetCount();
             count = D_800ACBD0 - count;
             D_800ACBE0 += count;
             break;

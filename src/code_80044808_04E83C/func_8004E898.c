@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007169C();
-s32 func_80071700();
-extern u16 D_8009CD90;
-extern s32 D_8009CDD8;
+s32 poolPush();
+s32 listRemoveNode();
+extern u16 spriteFlagBits;
+extern s32 spritePool;
 
-void func_8004E898(void *arg0) {
-    D_8009CD90 &= ~M2C_FIELD(arg0, u16 *, 0x72);
-    func_80071700(arg0);
-    func_8007169C(D_8009CDD8, arg0);
+/* Clears the sprite's bits (+0x72) from the global sprite flag word, then runs the two release calls on it. */ void func_8004E898(void *sprite) {
+    spriteFlagBits &= ~M2C_FIELD(sprite, u16 *, 0x72);
+    listRemoveNode(sprite);
+    poolPush(spritePool, sprite);
 }
 

@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037BC8(s32, s16);                  /* extern */
-M2C_UNK func_80037C2C(M2C_UNK *, s16);              /* extern */
-extern M2C_UNK D_8008C9CC;
+s32 releaseIdleVoiceSlot(s32, s16);                  /* extern */
+M2C_UNK releaseVoiceSlot(M2C_UNK *, s16);              /* extern */
+extern M2C_UNK voiceSlotBase;
 
-void func_80037744(void *arg0) {
-    s32 temp_a1;
+/* Clears the record's handle and, for a valid voice slot index, releases the slot unless releaseIdleVoiceSlot already handled it. */ /* Clears the record's handle and releases its voice slot, unless the slot is idle and already freed. */ void func_80037744(void *arg0) {
+    s32 slotIndex;
 
-    do { temp_a1 = M2C_FIELD(arg0, s16 *, 0xE); } while (0);
+    do { slotIndex = M2C_FIELD(arg0, s16 *, 0xE); } while (0);
     do { M2C_FIELD(arg0, s16 *, 0x10) = -1; } while (0);
-    if ((temp_a1 >= 0) && (func_80037BC8(&D_8008C9CC, temp_a1) == 0)) {
-        do { func_80037C2C(&D_8008C9CC, M2C_FIELD(arg0, s16 *, 0xE)); } while (0);
+    if ((slotIndex >= 0) && (releaseIdleVoiceSlot(&voiceSlotBase, slotIndex) == 0)) {
+        do { releaseVoiceSlot(&voiceSlotBase, M2C_FIELD(arg0, s16 *, 0xE)); } while (0);
     }
 }
 

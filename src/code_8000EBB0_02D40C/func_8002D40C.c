@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002D40C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x108) = (s32) (M2C_FIELD(arg0, s32 *, 0x108) + 1);
+/* Adds one to the 32-bit counter at the object's +0x108 field. */ void func_8002D40C(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x108) = (s32) (M2C_FIELD(obj, s32 *, 0x108) + 1);
 }
 

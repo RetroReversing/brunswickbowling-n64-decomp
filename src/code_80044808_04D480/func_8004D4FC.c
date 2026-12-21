@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80071668();                                /* extern */
+s32 poolPop();                                /* extern */
 
-s32 func_8004D4FC(s32 arg0, void *arg1) {
-    s32 temp_v0;
+/* Takes a slot from the pool into obj; records owner at +0x14 when a slot was available. Returns the slot. */ s32 func_8004D4FC(s32 owner, void *obj) {
+    s32 slot;
 
-    temp_v0 = func_80071668();
-    M2C_FIELD(arg1, s32 *, 0x18) = temp_v0;
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg1, s32 *, 0x14) = arg0;
+    slot = poolPop();
+    M2C_FIELD(obj, s32 *, 0x18) = slot;
+    if (slot != 0) {
+        M2C_FIELD(obj, s32 *, 0x14) = owner;
     }
-    return M2C_FIELD(arg1, s32 *, 0x18);
+    return M2C_FIELD(obj, s32 *, 0x18);
 }
 

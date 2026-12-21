@@ -1,17 +1,17 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-void func_8005B998(s32);
-void func_80037D08(s32 *arg0) {
-    s32 i;
-    s32 *p;
+void countVoiceChannelsForSound(s32);
+/* Counts the voices playing each of the 16 sound ids stored at +0x140 of the slot block. The counts are not returned. */ void func_80037D08(s32 *slotBlock) {
+    s32 index;
+    s32 *slot;
 
-    i = 0;
-    p = arg0;
+    index = 0;
+    slot = slotBlock;
 loop:
-    if (i < 16) {
-        func_8005B998(p[0x50]);
-        p++;
-        i++;
+    if (index < 16) {
+        countVoiceChannelsForSound(slot[0x50]);
+        slot++;
+        index++;
         goto loop;
     }
 }

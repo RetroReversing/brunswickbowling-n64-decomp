@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800243CC(void *arg0) {
-    s32 var_v1;
+/* Returns 1 if the blink cursor is active (+0x18) and its +0x1C flag is set, otherwise 0. */ s32 func_800243CC(void *cursor) {
+    s32 running;
 
-    var_v1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        var_v1 = (u32) M2C_FIELD(arg0, u32 *, 0x1C) > 0U;
+    running = 0;
+    if (M2C_FIELD(cursor, s32 *, 0x18) != 0) {
+        running = (u32) M2C_FIELD(cursor, u32 *, 0x1C) > 0U;
     }
-    return var_v1;
+    return running;
 }
 

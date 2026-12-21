@@ -14,60 +14,60 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8009C220[];
-extern char D_8009C240[];
-extern char D_8009C430[];
-extern s16 D_8009C528;
+extern char scoreBitmap[];
+extern char playerScores[];
+extern char scoreSlotFlags[];
+extern s16 scoreQueueHead;
 extern s16 D_8009C52A;
 
-void func_8003FD9C(void) {
-    char *__base_D_8009C220;
-    char *var_v1_1;
-    char *var_v1_2_;
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 var_a1;
-    s32 var_a2;
+/* Resets score tracking: marks all 62 queue slots as on, clears the queue head, and zeroes the four player score rows and the score bitmap. */ void func_8003FD9C(void) {
+    char *bitmapBase;
+    char *slotFlagsBase;
+    char *slotFlagPtr;
+    s32 slotIndex;
+    s32 playerIndex;
+    s32 rowOffset;
+    s32 playerRow;
     s32 var_v1_2;
-    s32 var_v1_3;
-    char *var_v0;
-    s32 var_one;
-    s32 base;
+    s32 byteIndex;
+    char *bytePtr;
+    s32 flagOn;
+    s32 scoreBase;
 
-    var_one = 1;
-    var_a0 = 0x3D;
-    var_v1_1 = D_8009C430;
-    var_v1_2_ = var_v1_1 + (0xF4);
-    D_8009C528 = 0;
+    flagOn = 1;
+    slotIndex = 0x3D;
+    slotFlagsBase = scoreSlotFlags;
+    slotFlagPtr = slotFlagsBase + (0xF4);
+    scoreQueueHead = 0;
     D_8009C52A = 0;
     do {
-        *(s32 *)var_v1_2_ = var_one;
-        var_a0 -= 1;
-        var_v1_2_ -= 4;
-    } while (var_a0 >= 0);
-    var_a2 = 0;
-    base = (s32)D_8009C240;
-    var_a1 = 0;
+        *(s32 *)slotFlagPtr = flagOn;
+        slotIndex -= 1;
+        slotFlagPtr -= 4;
+    } while (slotIndex >= 0);
+    playerRow = 0;
+    scoreBase = (s32)playerScores;
+    rowOffset = 0;
 for (;;)
 {
-    var_a0_2 = 0;
-    if (var_a2 < 4) {
-        for (; var_a0_2 < 62; var_a0_2++) {
-            *(s16 *)((var_a1 + var_a0_2 * 2) + base) = 0;
+    playerIndex = 0;
+    if (playerRow < 4) {
+        for (; playerIndex < 62; playerIndex++) {
+            *(s16 *)((rowOffset + playerIndex * 2) + scoreBase) = 0;
         }
-        var_a1 += 0x7C;
-        var_a2 += 1;
+        rowOffset += 0x7C;
+        playerRow += 1;
         continue;
     }
 break;
 }
-    var_v1_3 = 0x16;
-    __base_D_8009C220 = D_8009C220;
-    var_v0 = __base_D_8009C220 + 0x16;
+    byteIndex = 0x16;
+    bitmapBase = scoreBitmap;
+    bytePtr = bitmapBase + 0x16;
     do {
-        *(s8 *)var_v0 = 0;
-        var_v1_3 -= 1;
-        var_v0 -= 1;
-    } while (var_v1_3 >= 0);
+        *(s8 *)bytePtr = 0;
+        byteIndex -= 1;
+        bytePtr -= 1;
+    } while (byteIndex >= 0);
 }
 

@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001ACB8(M2C_UNK *);                   /* extern */
-M2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80038204(M2C_UNK *);                   /* extern */
-M2C_UNK func_800462AC(M2C_UNK *);                   /* extern */
+M2C_UNK finishVoiceSlots(M2C_UNK *);                   /* extern */
+M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK stopVoiceBanks(M2C_UNK *);                   /* extern */
+M2C_UNK triggerPendingVoice(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082F00;
-extern M2C_UNK D_8008BA90;
+extern M2C_UNK gameState;
 extern M2C_UNK D_8008C864;
-extern M2C_UNK D_8008C9CC;
-extern s32 D_8008E9E0;
-extern M2C_UNK D_8008F2F0;
+extern M2C_UNK voiceSlotBase;
+extern s32 blinkTimer;
+extern M2C_UNK emptyRootObject7;
 
-void func_80024834(void *arg0, s32 arg1) {
+/* If voiceObj has its pending flag set, clears it, optionally starts a voice request, finishes the voice slots and banks, and moves the game-state blink timer into blinkTimer. */ void func_80024834(void *voiceObj, s32 playNow) {
     M2C_UNK *__base_D_8008BA90;
-    int arg1_flag;
-    s32 temp_v1;
+    int playFlag;
+    s32 savedTimer;
 
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
-        do { arg1_flag = arg1; } while (0);
-        if (arg1_flag != 0) {
-            func_800375C0(&D_8008C864, 0);
+    if (M2C_FIELD(voiceObj, s32 *, 0x34) != 0) {
+        M2C_FIELD(voiceObj, s32 *, 0x34) = 0;
+        do { playFlag = playNow; } while (0);
+        if (playFlag != 0) {
+            startVoiceRequest(&D_8008C864, 0);
         }
-        func_800462AC(&D_8008F2F0);
-        func_8001ACB8(&D_80082F00);
-        func_80038204(&D_8008C9CC);
-        __base_D_8008BA90 = &D_8008BA90;
-        temp_v1 = M2C_FIELD(__base_D_8008BA90, s32 *, 0x14);
+        triggerPendingVoice(&emptyRootObject7);
+        finishVoiceSlots(&D_80082F00);
+        stopVoiceBanks(&voiceSlotBase);
+        __base_D_8008BA90 = &gameState;
+        savedTimer = M2C_FIELD(__base_D_8008BA90, s32 *, 0x14);
         M2C_FIELD(__base_D_8008BA90, s32 *, 0x14) = 0;
-        D_8008E9E0 = temp_v1;
+        blinkTimer = savedTimer;
     }
 }
 

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800A5D70;
+extern M2C_UNK audHeap;
 
-M2C_UNK *func_8005FB54(void) {
-    return &D_800A5D70;
+/* Returns the address of the audio heap block (audHeap), set up by setupAudioDriver. */ M2C_UNK *func_8005FB54(void) {
+    return &audHeap;
 }
 

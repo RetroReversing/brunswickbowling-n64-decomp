@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
-s32 func_8005BE90(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+/* Returns the word at offset 4 of an object; called through a function table. */
+s32 func_8005BE90(void *object) {
+    return M2C_FIELD(object, s32 *, 4);
 }
 

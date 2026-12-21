@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FEB0(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+s32 rmonWriteBytes(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_80066C50(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_80067FC0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK __rmonExecute(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800A7A40;
-extern M2C_UNK D_800A7A58;
-extern M2C_UNK *D_800A7A60;
-extern M2C_UNK D_800A7A68;
+extern M2C_UNK rmonIOQueue;
+extern M2C_UNK rmonIOMsgBuf;
+extern M2C_UNK *rmonCmdBufPtr;
+extern M2C_UNK rmonCmdBuf;
 
-void __rmonIOhandler(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
+/* Thread loop for the rmon debug I/O: waits for a message, runs the pending command, then writes the reply. */ void __rmonIOhandler(void) {
+    M2C_UNK ioStatus;
+    s32 written;
 
-    func_80066C50(&D_800A7A40, &D_800A7A58, 1);
-    osSetEventMesg(0x14, &D_800A7A40, 0);
-    D_800A7A60 = &D_800A7A68;
+    func_80066C50(&rmonIOQueue, &rmonIOMsgBuf, 1);
+    osSetEventMesg(0x14, &rmonIOQueue, 0);
+    rmonCmdBufPtr = &rmonCmdBuf;
 for (;;)
 {
-    func_80067FC0(&D_800A7A40, 0, 1);
-    __rmonExecute(&D_800A7A68);
-    D_800A7A60 = &D_800A7A68;
-    var_s0 = 0;
+    func_80067FC0(&rmonIOQueue, 0, 1);
+    __rmonExecute(&rmonCmdBuf);
+    rmonCmdBufPtr = &rmonCmdBuf;
+    written = 0;
     do {
-        var_s0 += func_8005FEB0(&sp10, 1, 0xB);
-    } while (var_s0 <= 0);
+        written += rmonWriteBytes(&ioStatus, 1, 0xB);
+    } while (written <= 0);
     continue;
 break;
 }

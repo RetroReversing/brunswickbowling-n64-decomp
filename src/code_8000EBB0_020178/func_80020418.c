@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80020418(void) {
+/* Stub for a callback slot that always returns 0, meaning the request was not handled. */ s32 func_80020418(void) {
     return 0;
 }
 

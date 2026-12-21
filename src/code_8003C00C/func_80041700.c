@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80041700(const void *arg0) {
+/* Returns 1 if any of the first four slot values at +0x6C of obj is -1, otherwise 0. */ s32 func_80041700(const void *obj) {
     u8 dead_count_0 = 0;
     u8 dead_count_1 = 0;
     u8 dead_count_2 = 0;
     u8 dead_count_3 = 0;
     u8 dead_count_4 = 0;
-    s32 var_v1;
-    void *var_a0;
+    s32 count;
+    void *slot;
 
-    var_a0 = arg0;
-    var_v1 = 0;
+    slot = obj;
+    count = 0;
 for (;;)
 {
-    var_v1 += 1;
-    if (M2C_FIELD(var_a0, const s32 *, 0x6C) == -1) {
+    count += 1;
+    if (M2C_FIELD(slot, const s32 *, 0x6C) == -1) {
         return 1;
     }
-    var_a0 += 4;
-    if (var_v1 >= 4) {
+    slot += 4;
+    if (count >= 4) {
         return 0;
     } else {
         dead_count_0++;

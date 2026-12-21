@@ -2,15 +2,15 @@
 #line 1 "func.c"
 /* identical to func_8003DE40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sendDriveCommand303 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_800971C4;
-extern u8 D_800A4B50[];
-extern u8 D_800A4D20[];
+extern s32 ioMode;
+extern u8 ioRequestQueue[];
+extern u8 ioReplyQueue[];
 s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
 s32 disableInterrupts(void);
 void storeBytes(u32, s32, s32);
-s32 func_80055BFC(s32, s32, s32, s32);
+s32 sendDdCommand(s32, s32, s32, s32);
 void restoreInterrupts(s32);
 
 typedef struct {
@@ -26,14 +26,14 @@ typedef struct {
 
 /* Sends drive command 0x80000303 from src to dst and returns the signed 16-bit result.
  * Uses the message queue when the drive thread is up (mode 2), otherwise calls the drive directly. */
-s32 sendDriveCommand303(s32 src, s32 dst) {
+/* Sends drive command 0x80000303 from src to dst and returns the signed 16-bit result; uses the IO message queue in mode 2, otherwise calls the drive directly. */ s32 sendDriveCommand303(s32 src, s32 dst) {
     Msg8000AC10 msg;
     s32 result;
     s32 handle;
     s32 savedMask;
 
     handle = nameLengthWithNul();
-    if (D_800971C4 == 2) {
+    if (ioMode == 2) {
         msg.src = src;
         msg.handle = handle;
         msg.type = 1;
@@ -41,16 +41,16 @@ s32 sendDriveCommand303(s32 src, s32 dst) {
         msg.handle2 = handle;
         msg.dst = dst;
         msg.unk18 = 0;
-        msg.reply = D_800A4D20;
-        osSendMesg(D_800A4B50, &msg, 1);
-        osRecvMesg(D_800A4D20, &result, 1);
+        msg.reply = ioReplyQueue;
+        osSendMesg(ioRequestQueue, &msg, 1);
+        osRecvMesg(ioReplyQueue, &result, 1);
         if (result & 0x8000) {
             result |= 0xFFFF0000;
         }
     } else {
         savedMask = disableInterrupts();
         storeBytes(0xB1FF0000, src, handle);
-        result = func_80055BFC(0x303, handle, dst, 0);
+        result = sendDdCommand(0x303, handle, dst, 0);
         if (result & 0x8000) {
             result |= 0xFFFF0000;
         }

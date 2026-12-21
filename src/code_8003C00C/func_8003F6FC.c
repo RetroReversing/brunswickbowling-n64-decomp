@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003F6FC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x80) = 0x10A;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0x20;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0x20;
-    M2C_FIELD(arg0, s32 *, 0x90) = 0x40;
-    M2C_FIELD(arg0, s32 *, 0x78) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA8) = 1;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
+/* Sets the panel's size and position fields, stores source at +0x78, and clears its flags. */ void func_8003F6FC(void *panel, s32 source) {
+    M2C_FIELD(panel, s32 *, 0x80) = 0x10A;
+    M2C_FIELD(panel, s32 *, 0x88) = 0x20;
+    M2C_FIELD(panel, s32 *, 0x8C) = 0x20;
+    M2C_FIELD(panel, s32 *, 0x90) = 0x40;
+    M2C_FIELD(panel, s32 *, 0x78) = source;
+    M2C_FIELD(panel, s32 *, 0x94) = 0;
+    M2C_FIELD(panel, s32 *, 0xA8) = 1;
+    M2C_FIELD(panel, s32 *, 0xA4) = 0;
 }
 

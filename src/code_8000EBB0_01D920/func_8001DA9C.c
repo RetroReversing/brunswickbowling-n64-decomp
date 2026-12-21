@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_800835E0;
 extern M2C_UNK D_8008C894;
 
-s32 func_8001DA9C(s32 arg0) {
-    func_800375C0(&D_8008C894, 0);
-    D_800835E0 = arg0;
+/* Stores a value in the pending voice slot global (D_800835E0), restarts the voice request D_8008C894, and returns TRUE. */ s32 func_8001DA9C(s32 value) {
+    startVoiceRequest(&D_8008C894, 0);
+    D_800835E0 = value;
     return 1;
 }
 

@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,17 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800827A4;
-extern u32 D_8008E9E0;
+M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
+extern M2C_UNK blinkListHead;
+extern u32 blinkTimer;
 
-s32 func_8002A984(void *arg0) {
-    if ((u32) (M2C_FIELD(arg0, s32 *, 0x120) + M2C_FIELD(arg0, s32 *, 0x11C)) < (u32) D_8008E9E0) {
-        M2C_FIELD(arg0, s32 *, 0x114) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-        *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
+/* Checks whether a blink entry has timed out. If so, unlinks it from its list. Runs the blink list, then returns 1 when the entry's count is zero. */
+s32 func_8002A984(void *entry) {
+    if ((u32) (M2C_FIELD(entry, s32 *, 0x120) + M2C_FIELD(entry, s32 *, 0x11C)) < (u32) blinkTimer) {
+        M2C_FIELD(entry, s32 *, 0x114) = 0;
+        M2C_FIELD(M2C_FIELD(entry, void **, 0), void ***, 4) = (void **) M2C_FIELD(entry, void ***, 4);
+        *M2C_FIELD(entry, void ***, 4) = M2C_FIELD(entry, void **, 0);
     }
-    func_80016604(&D_800827A4);
-    return M2C_FIELD(arg0, s32 *, 0x118) == 0;
+    blinkListProcess(&blinkListHead);
+    return M2C_FIELD(entry, s32 *, 0x118) == 0;
 }
-

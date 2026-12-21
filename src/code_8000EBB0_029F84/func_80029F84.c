@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037264(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_80089B2C;
+M2C_UNK copyTileRun(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK setupPanelD;
 extern s32 D_80089B3C;
 extern M2C_UNK D_8008C894;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
-void func_80029F84(void) {
-    func_80037264(M2C_FIELD(&D_80089B2C, s32 *, 0), 0, 5, 0, (s32) M2C_FIELD(&D_80089B2C, u8 *, 5), 4);
-    D_80089B3C = D_8008E9E0;
-    func_800375C0(&D_8008C894, 0);
+/* Handles the slot-setup event: copies the setup panel's tile run, saves the current blink timer, and starts the setup voice request. */ void func_80029F84(void) {
+    copyTileRun(M2C_FIELD(&setupPanelD, s32 *, 0), 0, 5, 0, (s32) M2C_FIELD(&setupPanelD, u8 *, 5), 4);
+    D_80089B3C = blinkTimer;
+    startVoiceRequest(&D_8008C894, 0);
 }

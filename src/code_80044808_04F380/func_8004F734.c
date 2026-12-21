@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004D53C(s32);                         /* extern */
-s32 func_8004E814(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
+M2C_UNK releaseFadeTask(s32);                         /* extern */
+s32 addTypeTwoListEntry(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
 extern M2C_UNK D_8009CE10;
-extern s32 D_8009CFD0;
-extern s32 D_8009CFD4;
-extern s32 D_8009CFD8;
-extern f32 D_8009CFDC;
-extern M2C_UNK func_8004F5EC;
+extern s32 fadeTask;
+extern s32 fadeColor;
+extern s32 fadeElapsed;
+extern f32 fadeDuration;
+extern M2C_UNK updateScreenFade;
 
-void func_8004F734(f32 arg0, s32 arg1) {
-    if (D_8009CFD0 != 0) {
-        func_8004D53C(D_8009CFD0);
-        D_8009CFD0 = 0;
+/* Starts a screen fade toward the 24-bit colour over duration frames, replacing any fade already running. */ void func_8004F734(f32 duration, s32 color) {
+    if (fadeTask != 0) {
+        releaseFadeTask(fadeTask);
+        fadeTask = 0;
     }
-    D_8009CFD4 = arg1 & 0xFFFFFF;
-    D_8009CFDC = arg0;
-    D_8009CFD8 = 0;
-    D_8009CFD0 = func_8004E814(&func_8004F5EC, &D_8009CE10, 0);
+    fadeColor = color & 0xFFFFFF;
+    fadeDuration = duration;
+    fadeElapsed = 0;
+    fadeTask = addTypeTwoListEntry(&updateScreenFade, &D_8009CE10, 0);
 }
 

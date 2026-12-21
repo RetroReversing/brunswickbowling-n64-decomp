@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80025484(s32 *, s16, s16, s32);        /* extern */
-s32 func_8003E500(s32 *, s32);              /* extern */
-extern s32 D_80083AF0;
+s32 layoutNameMenu(s32 *, s16, s16, s32);        /* extern */
+s32 loadIndexedPair(s32 *, s32);              /* extern */
+extern s32 scoreScreenObj;
 
-void func_80013864(void *arg0, s32 arg1) {
-  s32 temp_s2;
-  s32 temp_s3;
-  s32 *var_s0;
-  if (arg1 != 0)
+/* When active, loads the object's name list and position, then lays out the name menu. */ void func_80013864(void *obj, s32 active) {
+  s32 posX;
+  s32 posY;
+  s32 *nameList;
+  if (active != 0)
   {
-    var_s0 = (*(s32 **)((s8 *)arg0 + 0x20));
-    temp_s2 = (*(s16 *)((s8 *)arg0 + 0x24));
-    temp_s3 = (*(s16 *)((s8 *)arg0 + 0x26));
-    func_8003E500(&D_80083AF0, (*(s32 *)((s8 *)arg0 + 0x1C)));
-    if (var_s0 != NULL)
+    nameList = (*(s32 **)((s8 *)obj + 0x20));
+    posX = (*(s16 *)((s8 *)obj + 0x24));
+    posY = (*(s16 *)((s8 *)obj + 0x26));
+    loadIndexedPair(&scoreScreenObj, (*(s32 *)((s8 *)obj + 0x1C)));
+    if (nameList != NULL)
     {
-      if (*var_s0 == 0)
+      if (*nameList == 0)
       {
-        var_s0 = NULL;
+        nameList = NULL;
       }
     }
-    func_80025484(var_s0, temp_s2, temp_s3, (*(s32 *)((s8 *)arg0 + 0x40)));
+    layoutNameMenu(nameList, posX, posY, (*(s32 *)((s8 *)obj + 0x40)));
   }
 }
 

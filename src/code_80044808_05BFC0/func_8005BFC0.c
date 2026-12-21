@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FB0C(s32);                             /* extern */
-extern s32 D_800A5A94;
-extern s32 D_800A5A98;
-extern s32 D_800A5A9C;
-extern s32 D_800A5AA0;
+s32 audHeapAlloc(s32);                             /* extern */
+extern s32 ringReadIndex;
+extern s32 ringWriteIndex;
+extern s32 ringCapacity;
+extern s32 ringEntries;
 
-void func_8005BFC0(s32 arg0) {
-    s32 var_s0;
+/* Allocates the audio ring buffer for a clamped entry count (64..1024, 8 bytes each) and resets its read and write indices. */ void func_8005BFC0(s32 count) {
+    s32 capacity;
 
-    var_s0 = arg0;
-    if (var_s0 < 0x40) {
-        var_s0 = 0x40;
-    } else if (var_s0 >= 0x401) {
-        var_s0 = 0x400;
+    capacity = count;
+    if (capacity < 0x40) {
+        capacity = 0x40;
+    } else if (capacity >= 0x401) {
+        capacity = 0x400;
     }
-    D_800A5AA0 = func_8005FB0C(var_s0 * 8);
-    D_800A5A9C = var_s0;
-    D_800A5A98 = 0;
-    D_800A5A94 = 0;
+    ringEntries = audHeapAlloc(capacity * 8);
+    ringCapacity = capacity;
+    ringWriteIndex = 0;
+    ringReadIndex = 0;
 }
 

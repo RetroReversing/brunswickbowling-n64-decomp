@@ -14,12 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80079AD8;
+extern f64 positionScale;
 
-void func_80047948(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    M2C_FIELD(arg0, f32 *, 0x7C) = (f32) ((f64) arg1 / D_80079AD8);
-    M2C_FIELD(arg0, s32 *, 0x9C) = 1;
-    M2C_FIELD(arg0, f32 *, 0x80) = (f32) ((f64) -arg2 / D_80079AD8);
-    M2C_FIELD(arg0, f32 *, 0x84) = (f32) ((f64) -arg3 / D_80079AD8);
+/**
+ * Set scaled object position.
+ */
+void func_80047948(void *object, f32 x, f32 y, f32 z) {
+    M2C_FIELD(object, f32 *, 0x7C) = (f32) ((f64) x / positionScale);
+    M2C_FIELD(object, s32 *, 0x9C) = 1;
+    M2C_FIELD(object, f32 *, 0x80) = (f32) ((f64) -y / positionScale);
+    M2C_FIELD(object, f32 *, 0x84) = (f32) ((f64) -z / positionScale);
 }
 

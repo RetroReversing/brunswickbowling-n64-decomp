@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A385C;
-extern s32 D_800A3860;
+extern s32 streamBuf;
+extern s32 streamBufLimit;
 extern s32 D_800A3868;
 extern s32 D_800A3870;
-extern s32 D_800A3874;
+extern s32 heapCursor;
 
-s32 func_80054574(s32 arg0, u32 arg1, s32 arg2) {
-    if (arg0 == 0 || (arg2 == 0 ? arg1 <= 0x15DBF : arg1 <= 0xDDBF)) return 1;
-    D_800A3868 = ((arg0 + 7) & ~7);
-    if (arg2 != 0) {
-        D_800A3870 = ((((arg0 + 7) & ~7) + 0x8007) & ~7);
-        D_800A3874 = ((((arg0 + 7) & ~7) + 0x8007) & ~7);
+/* Checks that a buffer of size fits under maxSize, then lays out the 8-byte aligned buffer offsets (secondary selects the second layout). Returns 1 if it does not fit. */ s32 func_80054574(s32 size, u32 maxSize, s32 secondary) {
+    if (size == 0 || (secondary == 0 ? maxSize <= 0x15DBF : maxSize <= 0xDDBF)) return 1;
+    D_800A3868 = ((size + 7) & ~7);
+    if (secondary != 0) {
+        D_800A3870 = ((((size + 7) & ~7) + 0x8007) & ~7);
+        heapCursor = ((((size + 7) & ~7) + 0x8007) & ~7);
     } else {
-        D_800A385C = ((((arg0 + 7) & ~7) + 0x8007) & ~7);
-        D_800A3860 = 0;
-        D_800A3870 = ((((((arg0 + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
-        D_800A3874 = ((((((arg0 + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
+        streamBuf = ((((size + 7) & ~7) + 0x8007) & ~7);
+        streamBufLimit = 0;
+        D_800A3870 = ((((((size + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
+        heapCursor = ((((((size + 7) & ~7) + 0x8007) & ~7) + 0x8007) & ~7);
     }
     return 0;
 }

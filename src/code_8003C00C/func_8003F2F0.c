@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003F2F0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x80) = 0x2D;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0xCE;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0x20;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0x20;
-    M2C_FIELD(arg0, s32 *, 0x90) = 0x40;
-    M2C_FIELD(arg0, s32 *, 0x94) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 1;
+/* Sets the default layout and state values of the score screen object (fields at +0x80 to +0xA8). */ void func_8003F2F0(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x80) = 0x2D;
+    M2C_FIELD(obj, s32 *, 0x84) = 0xCE;
+    M2C_FIELD(obj, s32 *, 0x88) = 0x20;
+    M2C_FIELD(obj, s32 *, 0x8C) = 0x20;
+    M2C_FIELD(obj, s32 *, 0x90) = 0x40;
+    M2C_FIELD(obj, s32 *, 0x94) = 0;
+    M2C_FIELD(obj, s32 *, 0xA8) = 0;
+    M2C_FIELD(obj, s32 *, 0xA4) = 1;
 }
 

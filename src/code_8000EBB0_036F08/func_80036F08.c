@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037034(void *, M2C_UNK, M2C_UNK);    /* extern */
-s32 func_80037200(void *);                          /* extern */
-void **func_80050988(M2C_UNK, M2C_UNK);             /* extern */
-M2C_UNK func_80050A94(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK setSpriteFlags(void *, M2C_UNK, M2C_UNK);    /* extern */
+s32 getSpriteModeOffset(void *);                          /* extern */
+void **getScoreRecordBuffer(M2C_UNK, M2C_UNK);             /* extern */
+M2C_UNK setupSpriteSlot(M2C_UNK, M2C_UNK, void *);    /* extern */
 
-s32 func_80036F08(void *arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3) {
-    s32 temp_v1;
-    s32 var_s2;
+/* Sets up a sprite from an animation record (looked up from arg1/arg2 when arg3 is NULL): copies its flags and frame size. */ s32 func_80036F08(void *arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3) {
+    s32 flags;
+    s32 shift;
     void **temp_v0;
-    void *temp_s0;
+    void *animData;
     void *temp_s0_2;
-    void *var_a0;
+    void *frameData;
     void *var_a2;
     void *temp;
 
-    var_s2 = 0;
+    shift = 0;
     if (arg3 == NULL) {
-        temp_v0 = func_80050988(arg1, arg2);
+        temp_v0 = getScoreRecordBuffer(arg1, arg2);
         if (temp_v0 == NULL) {
         return 0;
     }
@@ -41,35 +41,35 @@ s32 func_80036F08(void *arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3) {
             var_a2 = temp;
             goto block_7;
         }}
-    func_80050A94(arg1, arg2, arg3);
+    setupSpriteSlot(arg1, arg2, arg3);
     M2C_FIELD(arg0, void ***, 0x20) = NULL;
     var_a2 = arg3;
 block_7:
-    temp_s0 = M2C_FIELD(var_a2, void **, 4);
-    temp_v1 = M2C_FIELD(temp_s0, s32 *, 4);
-    if (temp_v1 & 8) {
-        if (temp_v1 & 1) {
-            func_80037034(arg0, 0x18, 1);
-            var_s2 = 1;
+    animData = M2C_FIELD(var_a2, void **, 4);
+    flags = M2C_FIELD(animData, s32 *, 4);
+    if (flags & 8) {
+        if (flags & 1) {
+            setSpriteFlags(arg0, 0x18, 1);
+            shift = 1;
         } else {
-            func_80037034(arg0, 0x18, 0);
-            var_s2 = 2;
+            setSpriteFlags(arg0, 0x18, 0);
+            shift = 2;
         }
-        temp_s0_2 = temp_s0 + 0x10;
+        temp_s0_2 = animData + 0x10;
         M2C_FIELD(arg0, void **, 0x24) = temp_s0_2;
-        var_a0 = temp_s0_2 + ((func_80037200(arg0) & 0xFFFF) * 2);
+        frameData = temp_s0_2 + ((getSpriteModeOffset(arg0) & 0xFFFF) * 2);
     } else {
-        if ((temp_v1 & 0xF) == 5) {
-            func_80037034(arg0, 0x18, 5);
-            var_s2 = 1;
+        if ((flags & 0xF) == 5) {
+            setSpriteFlags(arg0, 0x18, 5);
+            shift = 1;
         } else {
-            func_80037034(arg0, 0x18, 2);
+            setSpriteFlags(arg0, 0x18, 2);
         }
-        var_a0 = temp_s0 + 8;
+        frameData = animData + 8;
     }
-    M2C_FIELD(arg0, u16 *, 0x18) = (u16) M2C_FIELD(var_a0, u16 *, 6);
-    M2C_FIELD(arg0, s16 *, 0x16) = (s16) (M2C_FIELD(var_a0, s16 *, 4) << var_s2);
-    M2C_FIELD(arg0, void **, 0x1C) = (void *) (var_a0 + 8);
+    M2C_FIELD(arg0, u16 *, 0x18) = (u16) M2C_FIELD(frameData, u16 *, 6);
+    M2C_FIELD(arg0, s16 *, 0x16) = (s16) (M2C_FIELD(frameData, s16 *, 4) << shift);
+    M2C_FIELD(arg0, void **, 0x1C) = (void *) (frameData + 8);
     return -1;
 }
 

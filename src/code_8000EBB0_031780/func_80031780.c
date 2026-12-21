@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8007F618[];
-extern char D_80081A08[];
+extern char playerNames[];
+extern char playerOrder[];
 
-s32 func_80031780(void *arg0) {
-    s32 var_a2;
-    s32 var_v1;
-    void *temp_a1;
+/* Returns 1 if any player in the group's player order is active and has the group's slot id, otherwise 0. */ s32 func_80031780(void *group) {
+    s32 i;
+    s32 matched;
+    void *entry;
 
-    var_a2 = 0;
+    i = 0;
 for (;;)
 {
-    if (var_a2 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-        temp_a1 = (*(var_a2 + D_80081A08) * 0x5C) + D_8007F618;
-        var_v1 = 0;
-        if (M2C_FIELD(temp_a1, s32 *, 0x28) != 0) {
-            var_v1 = M2C_FIELD(temp_a1, u8 *, 0x42) == M2C_FIELD(arg0, u8 *, 0x49);
+    if (i < (s32) M2C_FIELD(group, u8 *, 0x48)) {
+        entry = (*(i + playerOrder) * 0x5C) + playerNames;
+        matched = 0;
+        if (M2C_FIELD(entry, s32 *, 0x28) != 0) {
+            matched = M2C_FIELD(entry, u8 *, 0x42) == M2C_FIELD(group, u8 *, 0x49);
         }
-        var_a2 += 1;
-        if (var_v1 != 0) {
+        i += 1;
+        if (matched != 0) {
             return 1;
         }
         continue;

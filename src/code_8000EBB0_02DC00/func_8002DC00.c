@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007DA44;
-extern M2C_UNK D_80081AD0;
+extern s32 playerCount;
+extern M2C_UNK playerNameTable;
 
-s32 func_8002DC00(void *arg0, s32 arg1) {
-    s32 var_a1;
-    s32 limit;
-    s32 var_a3;
-    void *temp_a2;
-    M2C_UNK *__base_D_80081AD0;
+/* Walks the other players in turn order from playerIdx and returns 1 once each one has finished or is waiting on the turn; returns 0 as soon as one is still busy. */ s32 func_8002DC00(void *turn, s32 playerIdx) {
+    s32 nextIdx;
+    s32 count;
+    s32 done;
+    void *other;
+    M2C_UNK *players;
 
-    limit = D_8007DA44;
-    __base_D_80081AD0 = &D_80081AD0;
+    count = playerCount;
+    players = &playerNameTable;
 
-    var_a1 = arg1 + 1;
+    nextIdx = playerIdx + 1;
 for (;;)
 {
-    if (var_a1 >= limit) {
-        var_a1 = 0;
+    if (nextIdx >= count) {
+        nextIdx = 0;
     }
-    if (var_a1 == M2C_FIELD(arg0, s32 *, 0xC)) {
+    if (nextIdx == M2C_FIELD(turn, s32 *, 0xC)) {
         return 1;
     }
-    temp_a2 = M2C_FIELD((__base_D_80081AD0)[var_a1], void **, 0x44);
-    var_a3 = 0;
-    if (((M2C_FIELD(arg0, s32 *, 4) != 0) && (M2C_FIELD(temp_a2, s32 *, 0x118) == 0) && (M2C_FIELD(arg0, s32 *, 8) == 0)) || (M2C_FIELD(temp_a2, s32 *, 0x114) != 0)) {
-        var_a3 = 1;
+    other = M2C_FIELD((players)[nextIdx], void **, 0x44);
+    done = 0;
+    if (((M2C_FIELD(turn, s32 *, 4) != 0) && (M2C_FIELD(other, s32 *, 0x118) == 0) && (M2C_FIELD(turn, s32 *, 8) == 0)) || (M2C_FIELD(other, s32 *, 0x114) != 0)) {
+        done = 1;
     }
-    var_a1 += 1;
-    if (var_a3 == 0) {
+    nextIdx += 1;
+    if (done == 0) {
         return 0;
     }
     continue;

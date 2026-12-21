@@ -15,11 +15,11 @@ typedef struct {
 } Rec_func_8004FB38_D_8009D5E0;
 extern Rec_func_8004FB38_D_8009D5E0 D_8009D5E0;
 
-void func_8004FB38(s16 arg0, s16 arg1) {
-    D_8009D884 = arg0;
-    D_8009D838 = arg1;
-    D_8009D608.m2 = arg0;
-    D_8009D608.m0 = arg0;
+/* Sets the scroll value and limit globals, sets one state record to the value and clears the other record; purpose of the globals is not yet known. */ void func_8004FB38(s16 value, s16 limit) {
+    D_8009D884 = value;
+    D_8009D838 = limit;
+    D_8009D608.m2 = value;
+    D_8009D608.m0 = value;
     D_8009D5E0.m2 = 0;
     D_8009D5E0.m0 = 0;
 }

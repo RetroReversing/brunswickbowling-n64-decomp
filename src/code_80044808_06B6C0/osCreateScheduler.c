@@ -25,36 +25,36 @@ s32 osStartThread();
 s32 osViBlack();
 s32 osViSetEvent();
 s32 osViSetMode();
-extern char D_80097E80[];
+extern char osViModeTable[];
 extern s32 __scMain;
 
 typedef struct { short field_0; unsigned char pad_2[30]; short field_20; unsigned char pad_22[574]; int field_260; int field_264; int field_268; int field_26C; int field_270; int field_274; int field_278; int field_27C; } __repair_record_arg0;
-void osCreateScheduler(void *arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
-    void *temp_s1;
-    void *temp_s2;
+/* Initialises the scheduler at sched: sets its message queues and event messages, sets the video mode for tvType, starts the video retrace event, and creates and starts the scheduler thread. */ void osCreateScheduler(void *sched, s32 stackTop, s32 stackSize, u8 tvType, u8 retraceCount) {
+    void *schedThread;
+    void *eventQueue;
 
-    temp_s2 = arg0 + 0x40;
-    ((__repair_record_arg0*)arg0)->field_0 = 1;
-    ((__repair_record_arg0*)arg0)->field_274 = 0;
-    ((__repair_record_arg0*)arg0)->field_278 = 0;
-    ((__repair_record_arg0*)arg0)->field_260 = 0;
-    ((__repair_record_arg0*)arg0)->field_27C = 0;
-    ((__repair_record_arg0*)arg0)->field_264 = 0;
-    ((__repair_record_arg0*)arg0)->field_268 = 0;
-    ((__repair_record_arg0*)arg0)->field_26C = 0;
-    ((__repair_record_arg0*)arg0)->field_270 = 0;
-    ((__repair_record_arg0*)arg0)->field_20 = 4;
-    osCreateMesgQueue(temp_s2, arg0 + 0x58, 8);
-    osCreateMesgQueue(arg0 + 0x78, arg0 + 0x90, 8);
+    eventQueue = sched + 0x40;
+    ((__repair_record_arg0*)sched)->field_0 = 1;
+    ((__repair_record_arg0*)sched)->field_274 = 0;
+    ((__repair_record_arg0*)sched)->field_278 = 0;
+    ((__repair_record_arg0*)sched)->field_260 = 0;
+    ((__repair_record_arg0*)sched)->field_27C = 0;
+    ((__repair_record_arg0*)sched)->field_264 = 0;
+    ((__repair_record_arg0*)sched)->field_268 = 0;
+    ((__repair_record_arg0*)sched)->field_26C = 0;
+    ((__repair_record_arg0*)sched)->field_270 = 0;
+    ((__repair_record_arg0*)sched)->field_20 = 4;
+    osCreateMesgQueue(eventQueue, sched + 0x58, 8);
+    osCreateMesgQueue(sched + 0x78, sched + 0x90, 8);
     osCreateViManager(0xFE);
-    osViSetMode((arg3 * 0x50) + D_80097E80);
+    osViSetMode((tvType * 0x50) + osViModeTable);
     osViBlack(1);
-    osSetEventMesg(4, temp_s2, 0x29B);
-    osSetEventMesg(9, temp_s2, 0x29C);
-    osSetEventMesg(0xE, temp_s2, 0x29D);
-    osViSetEvent(temp_s2, 0x29A, arg4);
-    temp_s1 = arg0 + 0xB0;
-    osCreateThread(temp_s1, 4, &__scMain, arg0, arg1, arg2);
-    osStartThread(temp_s1);
+    osSetEventMesg(4, eventQueue, 0x29B);
+    osSetEventMesg(9, eventQueue, 0x29C);
+    osSetEventMesg(0xE, eventQueue, 0x29D);
+    osViSetEvent(eventQueue, 0x29A, retraceCount);
+    schedThread = sched + 0xB0;
+    osCreateThread(schedThread, 4, &__scMain, sched, stackTop, stackSize);
+    osStartThread(schedThread);
 }
 

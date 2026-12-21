@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007169C(s32, s32);                    /* extern */
-M2C_UNK func_80071700();                            /* extern */
-extern s32 D_8009C898;
+M2C_UNK poolPush(s32, s32);                    /* extern */
+M2C_UNK listRemoveNode();                            /* extern */
+extern s32 scoreHeap;
 
-void func_8004CBD8(s32 arg0) {
-    func_80071700();
-    func_8007169C(D_8009C898, arg0);
+/* Unlinks a score entry from its list and returns it to the scoreHeap pool. */ void func_8004CBD8(s32 entry) {
+    listRemoveNode();
+    poolPush(scoreHeap, entry);
 }
 

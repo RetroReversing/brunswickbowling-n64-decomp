@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,10 +16,10 @@ typedef s32 M2C_UNK32;
 s32 osPfsFindFile();
 extern char D_8008EB00[];
 extern char D_8008EB10[];
-extern char D_8009C540[];
-extern char D_8009D630[];
+extern char pakFileHandles[];
+extern char controllerPaks[];
 
-void func_8003FF90(s32 arg0, s32 arg1) {
-    osPfsFindFile((arg1 * 0x68) + D_8009D630, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, (arg1 * 4) + D_8009C540);
+/* Looks up the save file on the controller pak in the given slot, using the game's file id and extension. The first argument is unused. */
+void func_8003FF90(s32 unused, s32 pakSlot) {
+    osPfsFindFile((pakSlot * 0x68) + controllerPaks, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, (pakSlot * 4) + pakFileHandles);
 }
-

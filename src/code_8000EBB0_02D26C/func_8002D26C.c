@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BE68(void *);                      /* extern */
+M2C_UNK resetSoundChannel(void *);                      /* extern */
 
-void func_8002D26C(void *arg0) {
-    s32 var_s0;
-    s32 var_s1;
+/* Clears the sound object's state fields, then resets its thirteen 0x14-byte channel records. */ void func_8002D26C(void *sound) {
+    s32 channelOffset;
+    s32 channelIndex;
 
-    var_s1 = 0;
-    var_s0 = 4;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    channelIndex = 0;
+    channelOffset = 4;
+    M2C_FIELD(sound, s32 *, 0x108) = 0;
+    M2C_FIELD(sound, s32 *, 0x114) = 0;
+    M2C_FIELD(sound, s32 *, 0x118) = 0;
+    M2C_FIELD(sound, s32 *, 0x10C) = 0;
+    M2C_FIELD(sound, s32 *, 0x110) = 0;
     do {
-        func_8002BE68(arg0 + var_s0);
-        var_s1 += 1;
-        var_s0 += 0x14;
-    } while (var_s1 < 0xD);
+        resetSoundChannel(sound + channelOffset);
+        channelIndex += 1;
+        channelOffset += 0x14;
+    } while (channelIndex < 0xD);
 }
 

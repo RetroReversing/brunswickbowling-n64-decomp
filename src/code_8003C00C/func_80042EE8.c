@@ -2,13 +2,13 @@
 #line 1 "func.c"
 typedef struct { f64 x; f64 y; f64 z; } Vec3d;
 
-Vec3d *func_80042EE8(Vec3d *out, Vec3d a, Vec3d b) {
-    Vec3d tmp;
+/* Writes the cross product lhs x rhs into result and returns it. */ Vec3d *func_80042EE8(Vec3d *result, Vec3d lhs, Vec3d rhs) {
+    Vec3d cross;
 
-    tmp.x = a.y * b.z - a.z * b.y;
-    tmp.y = a.z * b.x - a.x * b.z;
-    tmp.z = a.x * b.y - a.y * b.x;
-    *out = tmp;
-    return out;
+    cross.x = lhs.y * rhs.z - lhs.z * rhs.y;
+    cross.y = lhs.z * rhs.x - lhs.x * rhs.z;
+    cross.z = lhs.x * rhs.y - lhs.y * rhs.x;
+    *result = cross;
+    return result;
 }
 

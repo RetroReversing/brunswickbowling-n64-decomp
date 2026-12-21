@@ -38,29 +38,29 @@ typedef struct {
 } SeqEnvelope;
 
 /* Reads one envelope's header from the sequence bytes: a divisor, then three (length, level) segments, each with its slope. Returns the byte after the header. */
-u8 *func_8005DEE8(SeqEnvelope *env, u8 *bytes) {
-    u8 count;
+/* Reads one envelope's header from the sequence bytes: a divisor, then three (length, level) segments with their slopes. Returns the byte after the header. */ u8 *func_8005DEE8(SeqEnvelope *envelope, u8 *seqBytes) {
+    u8 segCount;
     s32 level;
 
-    count = *bytes++;
-    if (count == 0) {
-        count = 1;
+    segCount = *seqBytes++;
+    if (segCount == 0) {
+        segCount = 1;
     }
-    env->divisor = count;
-    env->stepTicks = 0x400 / count;
-    env->level[0] = *bytes++;
-    count = *bytes++;
-    env->length[0] = count;
-    level = *bytes++;
-    env->level[1] = level;
-    env->slope[0] = (1.0 / (f32)count) * (f32)(level - env->level[0]);
-    count = *bytes++;
-    env->length[1] = count;
-    level = *bytes++;
-    env->level[2] = level;
-    env->slope[1] = (1.0 / (f32)count) * (f32)(level - env->level[1]);
-    count = *bytes++;
-    env->length[2] = count;
-    env->slope[2] = 1.0 / (f32)count;
-    return bytes;
+    envelope->divisor = segCount;
+    envelope->stepTicks = 0x400 / segCount;
+    envelope->level[0] = *seqBytes++;
+    segCount = *seqBytes++;
+    envelope->length[0] = segCount;
+    level = *seqBytes++;
+    envelope->level[1] = level;
+    envelope->slope[0] = (1.0 / (f32)segCount) * (f32)(level - envelope->level[0]);
+    segCount = *seqBytes++;
+    envelope->length[1] = segCount;
+    level = *seqBytes++;
+    envelope->level[2] = level;
+    envelope->slope[1] = (1.0 / (f32)segCount) * (f32)(level - envelope->level[1]);
+    segCount = *seqBytes++;
+    envelope->length[2] = segCount;
+    envelope->slope[2] = 1.0 / (f32)segCount;
+    return seqBytes;
 }

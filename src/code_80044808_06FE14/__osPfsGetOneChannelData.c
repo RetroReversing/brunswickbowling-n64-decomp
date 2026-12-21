@@ -16,22 +16,22 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800ADF50;
 
-void __osPfsGetOneChannelData(s32 arg0, void *arg1) {
+/* Copies one channel's 6-byte entry from the pak channel table into info; the type comes from the top bits of byte 1, and the rest is only copied for type 0. */ void __osPfsGetOneChannelData(s32 channel, void *info) {
     struct { u8 bytes[6]; } __repair_channel;
-    u8 *var_a2;
-    s32 var_v1;
-    u32 temp_v0;
+    u8 *entry;
+    s32 entryIdx;
+    u32 channelType;
 
-    var_a2 = (u8 *)&D_800ADF50;
-    for (var_v1 = 0; var_v1 < arg0; var_v1++) {
-        var_a2++;
+    entry = (u8 *)&D_800ADF50;
+    for (entryIdx = 0; entryIdx < channel; entryIdx++) {
+        entry++;
     }
-    __repair_channel = *(typeof(__repair_channel) *)var_a2;
-    temp_v0 = (u32) (__repair_channel.bytes[1] & 0xC0) >> 4;
-    M2C_FIELD(arg1, s8 *, 3) = (s8) temp_v0;
-    if (temp_v0 == 0) {
-        M2C_FIELD(arg1, s16 *, 0) = (s16) (__repair_channel.bytes[3] | ((u8) __repair_channel.bytes[4] << 8));
-        M2C_FIELD(arg1, u8 *, 2) = __repair_channel.bytes[5];
+    __repair_channel = *(typeof(__repair_channel) *)entry;
+    channelType = (u32) (__repair_channel.bytes[1] & 0xC0) >> 4;
+    M2C_FIELD(info, s8 *, 3) = (s8) channelType;
+    if (channelType == 0) {
+        M2C_FIELD(info, s16 *, 0) = (s16) (__repair_channel.bytes[3] | ((u8) __repair_channel.bytes[4] << 8));
+        M2C_FIELD(info, u8 *, 2) = __repair_channel.bytes[5];
     }
 }
 

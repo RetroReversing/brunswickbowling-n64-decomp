@@ -1,44 +1,44 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-void func_8002AB14(s32);
+void randRange(s32);
 void func_8003A1C0(void);
-void func_8003B130(void);
-void func_8003B244(s32);
+void initAiIndexTable(void);
+void emptyRoundModeHook(s32);
 void func_8003B24C(s32);
 extern s32 D_8007D704;
-extern s32 D_80089944;
-extern s32 D_8008AB10;
-extern s32 D_8008B3BC;
-extern volatile s32 D_8008B3DC;
+extern s32 tallyDisabled;
+extern s32 playerPinRecords;
+extern s32 statsEnabled;
+extern volatile s32 oilPatternIndex;
 extern s8 D_8008F307;
 
-void func_80043108(void *arg0, s32 arg1) {
-    s32 v;
-    s32 flag;
+/* Starts a new round: clears the round counter, stores the mode, rolls a random value, sets the scoring flag from the stats and tally settings, then sets up the AI and bowler tables. */ void func_80043108(void *game, s32 mode) {
+    s32 scoringOff;
+    s32 tallyOff;
 
-    *(s32 *)((char *) arg0 + 0x31C) = 0;
-    *(s32 *)((char *) arg0 + 0x2E8) = arg1;
-    func_8002AB14(3);
-    v = 0;
-    if ((D_8007D704 != 0) || (D_8008B3BC != 0) || (D_8008AB10 != 0)) {
-        v = 1;
+    *(s32 *)((char *) game + 0x31C) = 0;
+    *(s32 *)((char *) game + 0x2E8) = mode;
+    randRange(3);
+    scoringOff = 0;
+    if ((D_8007D704 != 0) || (statsEnabled != 0) || (playerPinRecords != 0)) {
+        scoringOff = 1;
     }
-    if (v != 0) {
+    if (scoringOff != 0) {
         D_8008F307 = 1;
     } else {
-        flag = 0;
-        if ((D_80089944 != 0) || (D_8008B3DC == 0xE)) {
-            flag = 1;
+        tallyOff = 0;
+        if ((tallyDisabled != 0) || (oilPatternIndex == 0xE)) {
+            tallyOff = 1;
         }
-        if (flag != 0) {
+        if (tallyOff != 0) {
             D_8008F307 = 0;
         } else {
             D_8008F307 = 0;
         }
     }
     func_8003A1C0();
-    func_8003B130();
-    func_8003B244(arg1);
-    func_8003B24C(arg1);
+    initAiIndexTable();
+    emptyRoundModeHook(mode);
+    func_8003B24C(mode);
 }
 

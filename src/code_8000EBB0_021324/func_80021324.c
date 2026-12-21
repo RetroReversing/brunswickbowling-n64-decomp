@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800215AC(void *);                      /* extern */
-M2C_UNK func_800580A0(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK);    /* extern */
 
-void func_80021324(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x167C) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 1;
-    func_800580A0(arg0 + 0x20, 0, 0x94C);
-    func_800580A0(arg0 + 0x12BC, 0, 0x1E0);
-    func_800215AC(arg0);
+/* Clears the player block's state word and its two data areas, then loads the player records from it. */ void func_80021324(void *block) {
+    M2C_FIELD(block, s32 *, 0x167C) = 0;
+    M2C_FIELD(block, s32 *, 8) = 1;
+    memsetBytes(block + 0x20, 0, 0x94C);
+    memsetBytes(block + 0x12BC, 0, 0x1E0);
+    func_800215AC(block);
 }
 

@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800A76C0;
+extern M2C_UNK cartRomLockQueue;
 
-void func_80060C70(void) {
-    osSendMesg(&D_800A76C0, 0, 0);
+/* Posts a null message to cartRomLockQueue without blocking, releasing the cart ROM lock. */ void func_80060C70(void) {
+    osSendMesg(&cartRomLockQueue, 0, 0);
 }
 

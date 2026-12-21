@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800371E0(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(((arg1 & 0xFFFF) * 4) + M2C_FIELD(arg0, s32 *, 8)) = arg2;
+/* Stores value at slot index (masked to 16 bits) of the table pointed to by obj+8. */ void func_800371E0(void *obj, s32 index, s32 value) {
+    *(s32 *)(((index & 0xFFFF) * 4) + M2C_FIELD(obj, s32 *, 8)) = value;
 }
 

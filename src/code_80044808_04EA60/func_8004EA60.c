@@ -1,21 +1,21 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s32 *func_8004F05C(s32, s32);
-s32 func_8004F1B0(s32 *);
-extern s32 *D_8009CFC0;
-void func_8004EA60(s32 arg0)
+s32 *allocDefaultScoreWindow(s32, s32);
+s32 freeScoreWindow(s32 *);
+extern s32 *activeScoreWindow;
+/* Opens the score window for id, freeing the previously active window first, and sets its flags 0x6 (bits 1 and 2). */ void func_8004EA60(s32 id)
 {
-  s32 *temp_v0;
+  s32 *window;
   s32 flags;
-  if (D_8009CFC0 != NULL)
+  if (activeScoreWindow != NULL)
   {
-    func_8004F1B0(D_8009CFC0);
+    freeScoreWindow(activeScoreWindow);
   }
-  temp_v0 = func_8004F05C(arg0, 0);
-  flags = *temp_v0;
-  D_8009CFC0 = temp_v0;
+  window = allocDefaultScoreWindow(id, 0);
+  flags = *window;
+  activeScoreWindow = window;
   flags |= 6;
-  *temp_v0 = flags;
+  *window = flags;
 }
 
 

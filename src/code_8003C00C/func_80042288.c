@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* Target-shaped stack cursor, guided by matched func_800421A8. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,38 +13,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048B3C(u8 *, s32, u8 *);
+M2C_UNK pushSlotRecord(u8 *, s32, u8 *);
 
 typedef struct { s32 w[4]; } __repair_words4;
 typedef struct { s32 w[2]; } __repair_words2;
 
-void func_80042288(s32 arg0, s32 arg1) {
-    u8 sp10[0x38];
-    u8 *var_a2;
+/* Copies entry `index` of the 0x38-byte table at `table` into a local buffer, sets three levels to 100 and queues the buffer. */
+void func_80042288(s32 table, s32 index) {
+    u8 entryBuf[0x38];
+    u8 *dst;
     u32 base;
-    u8 *var_v1;
+    u8 *src;
     u8 *end;
-    s32 var_a0;
-    s32 var_a1;
+    s32 i;
+    s32 level;
 
-    var_a2 = sp10;
-    base = (u32)arg1 * 0x38U + (u32)arg0;
-    var_v1 = (u8 *)(base + 0x48U);
+    dst = entryBuf;
+    base = (u32)index * 0x38U + (u32)table;
+    src = (u8 *)(base + 0x48U);
     end = (u8 *)(base + 0x78U);
     do {
-        *(__repair_words4 *)var_a2 = *(__repair_words4 *)var_v1;
-        var_v1 += 0x10;
-        var_a2 += 0x10;
-    } while (var_v1 != end);
-    *(__repair_words2 *)var_a2 = *(__repair_words2 *)var_v1;
+        *(__repair_words4 *)dst = *(__repair_words4 *)src;
+        src += 0x10;
+        dst += 0x10;
+    } while (src != end);
+    *(__repair_words2 *)dst = *(__repair_words2 *)src;
 
-    var_a0 = 0;
-    var_a1 = 100;
+    i = 0;
+    level = 100;
     do {
-        ((u8 *) (sp10) + var_a0 * 0x10)[0x10] = 0;
-        ((u8 *) (sp10) + var_a0 * 0x10)[0x11] = (u8)var_a1;
-        var_a0 += 1;
-    } while (var_a0 < 3);
-    func_80048B3C(sp10, var_a1, var_a2);
+        ((u8 *) (entryBuf) + i * 0x10)[0x10] = 0;
+        ((u8 *) (entryBuf) + i * 0x10)[0x11] = (u8)level;
+        i += 1;
+    } while (i < 3);
+    pushSlotRecord(entryBuf, level, dst);
 }
-

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80095B24;
+extern s8 currentDrawPass;
 
-void func_80048478(s8 arg0) {
-    D_80095B24 = arg0;
+/* Sets the global draw pass that later sprite draws use. */ void func_80048478(s8 pass) {
+    currentDrawPass = pass;
 }
 

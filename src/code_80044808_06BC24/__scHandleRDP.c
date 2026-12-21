@@ -18,24 +18,24 @@ s32 __scTaskComplete();
 s32 __scExec();
 s32 __scSchedule();
 
-void __scHandleRDP(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 var_s0;
-    void *temp_a1;
+/* RDP-done handler: detaches the finished RDP task and marks it done, then reschedules the next RSP/RDP tasks and runs them if the schedule changed. */ void __scHandleRDP(void *sched) {
+    s32 nextRspTask;
+    s32 nextRdpTask;
+    s32 updateMask;
+    void *doneTask;
 
-    temp_a1 = M2C_FIELD(arg0, void **, 0x278);
-    sp10 = 0;
-    sp14 = 0;
-    M2C_FIELD(arg0, void **, 0x278) = NULL;
-    M2C_FIELD(temp_a1, s32 *, 4) &= ~1;
-    __scTaskComplete(arg0, temp_a1);
-    var_s0 = (M2C_FIELD(arg0, s32 *, 0x274) == 0) * 2;
-    if (M2C_FIELD(arg0, void **, 0x278) == NULL) {
-        var_s0 |= 1;
+    doneTask = M2C_FIELD(sched, void **, 0x278);
+    nextRspTask = 0;
+    nextRdpTask = 0;
+    M2C_FIELD(sched, void **, 0x278) = NULL;
+    M2C_FIELD(doneTask, s32 *, 4) &= ~1;
+    __scTaskComplete(sched, doneTask);
+    updateMask = (M2C_FIELD(sched, s32 *, 0x274) == 0) * 2;
+    if (M2C_FIELD(sched, void **, 0x278) == NULL) {
+        updateMask |= 1;
     }
-    if (__scSchedule(arg0, &sp10, &sp14, var_s0) != var_s0) {
-        __scExec(arg0, sp10, sp14);
+    if (__scSchedule(sched, &nextRspTask, &nextRdpTask, updateMask) != updateMask) {
+        __scExec(sched, nextRspTask, nextRdpTask);
     }
 }
 

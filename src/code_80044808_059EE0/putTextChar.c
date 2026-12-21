@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK echoTextChar(s32);                         /* extern */
 
-s32 putTextChar(s32 arg0) {
-    if (arg0 == 0xA) {
+/* Writes one character to the text output, sending a carriage return before each line feed so lines start at column 0. */ s32 putTextChar(s32 ch) {
+    if (ch == 0xA) {
         echoTextChar(0xD);
     }
-    echoTextChar(arg0);
-    return arg0;
+    echoTextChar(ch);
+    return ch;
 }
 

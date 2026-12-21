@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015E60(s32, void *, u16, void *);    /* extern */
+M2C_UNK trimTextToWidth(s32, void *, u16, void *);    /* extern */
 
-void func_80016044(void *arg0, u8 *arg1) {
-    s32 var_a0;
-    u8 *var_a1;
-    u8 temp_v0;
+/* Copies up to 255 characters of name into the player's name buffer, then trims it to the player's name width. */ void func_80016044(void *player, u8 *name) {
+    s32 len;
+    u8 *src;
+    u8 ch;
 
-    var_a1 = arg1;
-    var_a0 = 0;
-    if (*var_a1 != 0) {
+    src = name;
+    len = 0;
+    if (*src != 0) {
 loop_1:
-        if (var_a0 < 0xFF) {
-            temp_v0 = *var_a1;
-            var_a1 += 1;
-            M2C_FIELD((arg0 + var_a0), u8 *, 8) = temp_v0;
-            var_a0 += 1;
-            if (*var_a1 != 0) {
+        if (len < 0xFF) {
+            ch = *src;
+            src += 1;
+            M2C_FIELD((player + len), u8 *, 8) = ch;
+            len += 1;
+            if (*src != 0) {
                 goto loop_1;
             }
         }
     }
-    M2C_FIELD((arg0 + var_a0), s8 *, 8) = 0;
-    func_80015E60(M2C_FIELD(arg0, s32 *, 4), arg0 + 8, M2C_FIELD(arg0, u16 *, 0x108), arg0);
+    M2C_FIELD((player + len), s8 *, 8) = 0;
+    trimTextToWidth(M2C_FIELD(player, s32 *, 4), player + 8, M2C_FIELD(player, u16 *, 0x108), player);
 }
 

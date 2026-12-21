@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_335d59123af91ca8aeed.h"
+#include "decompdecomp_sync_12b1712c72e769b32877.h"
 #line 1 "func.c"
-/* Same-name source lead: __rmonThreadStatus in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
-/* Same-name source lead: __rmonThreadStatus in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */
-s32 __rmonThreadStatus(KKObjectRequest* req) {
-    KKObjectRequest* p = req;
-    KKStatusEvent reply;
-    if (__rmonGetThreadStatus(p->header.method, p->object, &reply) != 0) {   /* __rmonGetThreadStatus */
+/* Same-name source lead: rmonThreadStatus in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
+/* Same-name source lead: rmonThreadStatus in 1080 SNOWBOARDING; verified ROM source. Destination verification required. */
+/* Debug monitor handler for a thread status request: fills the thread's status and sends it back, or returns an invalid-id error. */ s32 __rmonThreadStatus(KKObjectRequest* request) {
+    KKObjectRequest* reqHeader = request;
+    KKStatusEvent statusEvent;
+    if (__rmonGetThreadStatus(reqHeader->header.method, reqHeader->object, &statusEvent) != 0) {   /* __rmonGetThreadStatus */
         return TV_ERROR_INVALID_ID;
     }
-    reply.header.code = p->header.code;
-    reply.header.error = TV_ERROR_NO_ERROR;
-    __rmonSendReply(&reply, sizeof(KKStatusEvent), KK_TYPE_REPLY);
+    statusEvent.header.code = reqHeader->header.code;
+    statusEvent.header.error = TV_ERROR_NO_ERROR;
+    __rmonSendReply(&statusEvent, sizeof(KKStatusEvent), KK_TYPE_REPLY);
     return 0;
 }
 

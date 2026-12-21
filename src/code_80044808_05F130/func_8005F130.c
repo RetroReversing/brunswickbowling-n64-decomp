@@ -35,41 +35,41 @@ typedef struct DmaBuf {
     s32 f10;
 } DmaBuf;
 s32 osCartRomInit(void);
-s32 func_8005FB0C(s32);
-void func_8005FB60(DmaBuf *, s32, s32);
+s32 audHeapAlloc(s32);
+void clearMemory(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
-s32 func_8005F374(void);
-extern s32 D_800A5AF0;
-extern DmaBuf *D_800A5AF4;
-extern DmaBuf *D_800A5AF8;
+s32 getTranslateRomAddrPtr(void);
+extern s32 dmaActiveHead;
+extern DmaBuf *dmaFreeHead;
+extern DmaBuf *dmaBlocks;
 extern s32 D_800A5AFC;
-extern s32 D_800A5B00;
-extern s32 D_800A5B04;
-extern s32 D_800A5B08;
-extern u8 D_800A5B10[];
-extern s32 D_800A5B28;
+extern s32 dmaMsgBuf;
+extern s32 dmaBufSize;
+extern s32 dmaPendingMsgs;
+extern u8 dmaMsgQueue[];
+extern s32 dmaPiHandle;
 
-/* Sets up the DMA block pool: allocates blockCount blocks, each with its own bufSize buffer, links them into the free list, and creates the DMA message queue. Returns the DMA read function. */ void *func_8005F130(s32 blockCount, s32 bufSize) {
+/* Sets up the DMA block pool: allocates blockCount blocks, each with its own bufSize buffer, links them into the free list, and creates the DMA message queue. Returns the DMA read function. */ /* Sets up the DMA block pool: allocates blockCount blocks, each with its own bufSize buffer, links them into the free list, and creates the DMA message queue. Returns the DMA read function. */ void *func_8005F130(s32 blockCount, s32 bufSize) {
     s32 i;
 
-    D_800A5B28 = osCartRomInit();
-    D_800A5AFC = func_8005FB0C(blockCount * 48);
-    D_800A5B00 = func_8005FB0C(blockCount * 8);
-    D_800A5AF8 = (DmaBuf *)func_8005FB0C(blockCount * sizeof(DmaBuf));
-    func_8005FB60(D_800A5AF8, 0, blockCount * sizeof(DmaBuf));
+    dmaPiHandle = osCartRomInit();
+    D_800A5AFC = audHeapAlloc(blockCount * 48);
+    dmaMsgBuf = audHeapAlloc(blockCount * 8);
+    dmaBlocks = (DmaBuf *)audHeapAlloc(blockCount * sizeof(DmaBuf));
+    clearMemory(dmaBlocks, 0, blockCount * sizeof(DmaBuf));
     for (i = 0; i < blockCount - 1; i++) {
-        D_800A5AF8[i].f4 = &D_800A5AF8[i] + 1;
-        D_800A5AF8[i + 1].f0 = &D_800A5AF8[i];
-        D_800A5AF8[i].f10 = func_8005FB0C(bufSize);
-        D_800A5AF8[i].fC = -1;
+        dmaBlocks[i].f4 = &dmaBlocks[i] + 1;
+        dmaBlocks[i + 1].f0 = &dmaBlocks[i];
+        dmaBlocks[i].f10 = audHeapAlloc(bufSize);
+        dmaBlocks[i].fC = -1;
     }
-    D_800A5AF8[i].f10 = func_8005FB0C(bufSize);
-    D_800A5AF8[i].fC = -1;
-    D_800A5B04 = bufSize;
-    D_800A5B08 = 0;
-    D_800A5AF0 = 0;
-    D_800A5AF4 = D_800A5AF8;
-    osCreateMesgQueue(D_800A5B10, D_800A5B00, blockCount * 2);
-    return func_8005F374;
+    dmaBlocks[i].f10 = audHeapAlloc(bufSize);
+    dmaBlocks[i].fC = -1;
+    dmaBufSize = bufSize;
+    dmaPendingMsgs = 0;
+    dmaActiveHead = 0;
+    dmaFreeHead = dmaBlocks;
+    osCreateMesgQueue(dmaMsgQueue, dmaMsgBuf, blockCount * 2);
+    return getTranslateRomAddrPtr;
 }
 

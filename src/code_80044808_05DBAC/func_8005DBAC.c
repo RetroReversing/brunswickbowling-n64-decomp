@@ -52,11 +52,11 @@ typedef struct Bank {
     s32 loaded;
 } Bank;
 
-s32 func_8005D754(Bank *, s32);
-void func_8005D618(Voice *);
-extern Voice *D_800A5A5C;
-extern s32 D_800A5A70;
-extern s32 D_800A5A78;
+s32 allocSeqVoice(Bank *, s32);
+void resetSeqChannel(Voice *);
+extern Voice *voiceChannels;
+extern s32 nextBankHandle;
+extern s32 seqDefaultBank;
 
 static inline void relocate(s32 *list, s32 n, s32 base) {
     s32 offset = base;
@@ -70,10 +70,10 @@ static inline void relocate(s32 *list, s32 n, s32 base) {
 }
 
 /* Starts a sequence bank: on first use relocates its table pointers, allocates a master voice and one voice per active table entry, and returns the bank handle. */
-s32 func_8005DBAC(Bank *bank) {
+/* Starts a sequence bank: on first use relocates its table pointers, allocates a master voice and one voice per active table entry, and returns the bank handle. */ s32 func_8005DBAC(Bank *bank) {
     Voice *voice;
     s32 count;
-    s32 bankHandle;
+    s32 handle;
     s32 i;
     s32 bankBase;
 
@@ -86,27 +86,27 @@ s32 func_8005DBAC(Bank *bank) {
         relocate(bank->tables[1], count, bankBase);
         relocate(bank->tables[2], count, bankBase);
     }
-    bankHandle = D_800A5A70++;
-    voice = &D_800A5A5C[func_8005D754(bank, -1)];
-    func_8005D618(voice);
+    handle = nextBankHandle++;
+    voice = &voiceChannels[allocSeqVoice(bank, -1)];
+    resetSeqChannel(voice);
     voice->unkD2 = 1;
     voice->bank = bank;
     voice->flags |= 3;
     voice->unk4 = voice->unk80 = bank->unk24;
-    voice->unk44 = bankHandle;
+    voice->unk44 = handle;
     for (i = 0; i < count; i++) {
         if (bank->tables[0][i] != 0) {
-            voice = &D_800A5A5C[func_8005D754(bank, i)];
-            func_8005D618(voice);
+            voice = &voiceChannels[allocSeqVoice(bank, i)];
+            resetSeqChannel(voice);
             voice->unkD2 = 1;
             voice->bank = bank;
             voice->flags |= 1;
             voice->unk38 = voice->unk8C = bank->tables[1][i];
             voice->unk34 = voice->unk88 = bank->tables[2][i];
             voice->unk4 = voice->unk80 = bank->tables[0][i];
-            voice->unk44 = bankHandle;
+            voice->unk44 = handle;
         }
     }
-    D_800A5A78 = 0;
-    return bankHandle;
+    seqDefaultBank = 0;
+    return handle;
 }

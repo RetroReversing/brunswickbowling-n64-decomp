@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037034(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setSpriteFlags(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80037110(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_8008CCB0;
+extern M2C_UNK currentFont;
 
-void func_80039500(void) {
-    func_80037034(&D_8008CCB0, 0x18, 0);
-    func_80037110(&D_8008CCB0, 4);
+/* Resets the current font sprite: sets its flags to 0x18 with a cleared value, then sets up its data for four entries. */ void func_80039500(void) {
+    setSpriteFlags(&currentFont, 0x18, 0);
+    func_80037110(&currentFont, 4);
 }
 

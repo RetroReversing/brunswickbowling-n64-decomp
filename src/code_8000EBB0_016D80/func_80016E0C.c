@@ -4,7 +4,7 @@ typedef struct {
     unsigned char data[0x2C0];
 } Block;
 
-void func_80016E0C(s32 arg0) {
-    *(Block *)(arg0 + 0x2E) = *(Block *)(arg0 + 0x2EE);
+/* Copies the 0x2C0-byte block at offset 0x2EE of base down to offset 0x2E. */ void func_80016E0C(s32 base) {
+    *(Block *)(base + 0x2E) = *(Block *)(base + 0x2EE);
 }
 

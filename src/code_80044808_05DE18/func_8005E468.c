@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8005E468(void *arg0, u8 *arg1) {
+/* Clears state+0xD2, stores the next byte of src at state+0xD3, and returns src advanced by one byte. */ void *func_8005E468(void *state, u8 *src) {
     u8 __repair_narrow_0;
-    __repair_narrow_0 = (u8) *arg1;
-    M2C_FIELD(arg0, s8 *, 0xD2) = 0;
-    M2C_FIELD(arg0, u8 *, 0xD3) = __repair_narrow_0;
-    return arg1 + 1;
+    __repair_narrow_0 = (u8) *src;
+    M2C_FIELD(state, s8 *, 0xD2) = 0;
+    M2C_FIELD(state, u8 *, 0xD3) = __repair_narrow_0;
+    return src + 1;
 }
 

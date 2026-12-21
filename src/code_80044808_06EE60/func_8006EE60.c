@@ -1,7 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_80034E70 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContGetInitData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct {
     u16 type;
     u8 status;
@@ -20,31 +18,30 @@ typedef struct {
 } __OSContRequesFormat;
 
 extern u32 D_800ADF50[16];
-extern u8 D_800A771C;
+extern u8 __osMaxControllers;
 
-void func_8006EE60(u8 *pattern, OSContStatus *data) {
+/* Reads each channel's init/query response from the PIF RAM. Fills status[i]
+   with type and status for every channel that answered, and stores a bitmask
+   of the connected channels in *connectMask. */
+void func_8006EE60(u8 *connectMask, OSContStatus *status) {
     u8 *pifEntry;
     __OSContRequesFormat resp;
     int i;
     u8 bits = 0;
 
-    /* Reads each channel's init/query response from the PIF RAM. Fills data[i]
-       with type and status for every channel that answered, and stores a bitmask
-       of the connected channels in *pattern. */
     pifEntry = (u8*)&D_800ADF50;
 
-    for (i = 0; i < D_800A771C; i++, pifEntry += sizeof(resp), data++) {
+    for (i = 0; i < __osMaxControllers; i++, pifEntry += sizeof(resp), status++) {
         resp = *((__OSContRequesFormat*)pifEntry);
-        data->errno = (resp.rxsize & 0xC0) >> 4;
+        status->errno = (resp.rxsize & 0xC0) >> 4;
 
-        if (data->errno != 0) {
+        if (status->errno != 0) {
             continue;
         }
 
-        data->type = ((resp.typel << 8) | resp.typeh);
-        data->status = resp.status;
+        status->type = ((resp.typel << 8) | resp.typeh);
+        status->status = resp.status;
         bits |= (1 << i);
     }
-    *pattern = bits;
+    *connectMask = bits;
 }
-

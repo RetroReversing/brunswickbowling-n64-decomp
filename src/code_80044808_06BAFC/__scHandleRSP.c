@@ -25,36 +25,36 @@ extern void __scTaskComplete(OSSched*, OSScTask*);
 extern s32 __scSchedule(OSSched*, OSScTask**, OSScTask**, s32);
 extern void __scExec(OSSched*, OSScTask*, OSScTask*);
 
-void __scHandleRSP(OSSched* sc) {
-    OSScTask* t;
+/* Handles the RSP-done interrupt: a yielded task goes back on the gfx list, a finished one is completed, then the next tasks are scheduled and executed. */ void __scHandleRSP(OSSched* sched) {
+    OSScTask* task;
     OSScTask* sp = 0;
     OSScTask* dp = 0;
     s32 state;
 
-    t = sc->curRSPTask;
-    sc->curRSPTask = 0;
+    task = sched->curRSPTask;
+    sched->curRSPTask = 0;
 
-    if ((t->state & 0x10) && osSpTaskYielded(&t->list)) {
-        t->state |= 0x20;
-        t->totalTime += osGetTime() - t->startTime;
-        if ((t->flags & 7) == 3) {
-            t->next = sc->gfxListHead;
-            sc->gfxListHead = t;
-            if (sc->gfxListTail == 0) {
-                sc->gfxListTail = t;
+    if ((task->state & 0x10) && osSpTaskYielded(&task->list)) {
+        task->state |= 0x20;
+        task->totalTime += osGetTime() - task->startTime;
+        if ((task->flags & 7) == 3) {
+            task->next = sched->gfxListHead;
+            sched->gfxListHead = task;
+            if (sched->gfxListTail == 0) {
+                sched->gfxListTail = task;
             }
         }
     } else {
-        t->state &= ~2;
-        __scTaskComplete(sc, t);
+        task->state &= ~2;
+        __scTaskComplete(sched, task);
     }
 
-    state = (sc->curRSPTask == 0) << 1;
-    if (sc->curRDPTask == 0) {
+    state = (sched->curRSPTask == 0) << 1;
+    if (sched->curRDPTask == 0) {
         state |= 1;
     }
-    if (__scSchedule(sc, &sp, &dp, state) != state) {
-        __scExec(sc, sp, dp);
+    if (__scSchedule(sched, &sp, &dp, state) != state) {
+        __scExec(sched, sp, dp);
     }
 }
 

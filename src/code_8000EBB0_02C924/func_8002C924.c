@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8002C924(void *arg0, s32 arg1) {
-    s32 var_a1;
-    s32 var_v0;
+/* Returns the entry for a slot (0x14 bytes each, 10 slots from +0x4). A negative index uses the stored slot at +0xCC; out-of-range slots are clamped to 9. */ void *func_8002C924(void *obj, s32 index) {
+    s32 slot;
+    s32 inRange;
 
-    var_a1 = arg1;
-    var_v0 = var_a1 < 0xA;
-    if (var_a1 < 0) {
-        var_a1 = M2C_FIELD(arg0, s32 *, 0xCC);
-        var_v0 = var_a1 < 0xA;
+    slot = index;
+    inRange = slot < 0xA;
+    if (slot < 0) {
+        slot = M2C_FIELD(obj, s32 *, 0xCC);
+        inRange = slot < 0xA;
     }
-    if (var_v0 == 0) {
-        var_a1 = 9;
+    if (inRange == 0) {
+        slot = 9;
     }
-    return arg0 + ((var_a1 * 0x14) + 4);
+    return obj + ((slot * 0x14) + 4);
 }
 

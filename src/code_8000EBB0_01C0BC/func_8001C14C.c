@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C14C(void *arg0) {
-    s32 var_v0;
-    void *temp_v1;
+/* Returns TRUE when obj's target record (at +0x14) exists and its +0x18 field is non-zero. */ s32 func_8001C14C(void *obj) {
+    s32 active;
+    void *target;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x14);
-    var_v0 = 0;
-    if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, 0x18) != 0;
+    target = M2C_FIELD(obj, void **, 0x14);
+    active = 0;
+    if (target != NULL) {
+        active = M2C_FIELD(target, s32 *, 0x18) != 0;
     }
-    return var_v0;
+    return active;
 }
 

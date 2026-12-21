@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003694C();                            /* extern */
-M2C_UNK func_8004C850(M2C_UNK);                     /* extern */
-M2C_UNK func_8004D5D0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8004D638(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8004E000();                            /* extern */
-M2C_UNK func_8004F8A0();                            /* extern */
-M2C_UNK func_80050490();                            /* extern */
+M2C_UNK allocWorkBuffer();                            /* extern */
+M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
+M2C_UNK initHeapBuffers(s32, M2C_UNK);                /* extern */
+M2C_UNK setupDisplay(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK clearSystemInitFlag();                            /* extern */
+M2C_UNK initSiMesgQueue();                            /* extern */
+M2C_UNK initCartRomSystem();                            /* extern */
 M2C_UNK func_800526C0();                            /* extern */
-M2C_UNK func_80052AF4(M2C_UNK);                     /* extern */
+M2C_UNK initAudio(M2C_UNK);                     /* extern */
 M2C_UNK func_800713F0();                            /* extern */
 
-void func_800466B0(s32 arg0) {
-    s32 temp_s0;
+/* Boot-time setup: score node pool, display for the given video mode, audio, then the remaining subsystems. */ /* Boot-time setup: score node pool, display for the given video mode, then audio and the menu/data buffers. */ void func_800466B0(s32 videoMode) {
+    s32 modeArg;
 
     func_800713F0();
-    func_8004C850(0x100);
-    temp_s0 = arg0 & 0xFFFF;
+    initScoreNodePool(0x100);
+    modeArg = videoMode & 0xFFFF;
     func_800526C0();
-    func_80050490();
-    func_80052AF4(1);
-    func_8004D5D0(temp_s0, 0x4B000);
-    func_8004E000();
-    func_8004D638(temp_s0, 1, 0, 0x80);
-    func_8004F8A0();
-    func_8003694C();
+    initCartRomSystem();
+    initAudio(1);
+    initHeapBuffers(modeArg, 0x4B000);
+    clearSystemInitFlag();
+    setupDisplay(modeArg, 1, 0, 0x80);
+    initSiMesgQueue();
+    allocWorkBuffer();
 }
 

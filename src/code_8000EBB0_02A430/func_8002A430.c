@@ -14,48 +14,48 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80029B70();
+s32 setSlotSelection();
 s32 func_80029C2C();
-s32 func_80029D3C();
-s32 func_80029EE8();
-s32 func_80029F84();
+s32 toggleSlotBit();
+s32 resetSlotMenu();
+s32 runSlotSetupEffects();
 extern u8 D_800899EC[];
 extern u8 D_800899F8[];
-extern u8 D_80089A04[];
-extern u8 D_80089A08[];
+extern u8 slotNextTable[];
+extern u8 slotCycleIndex[];
 
-s32 func_8002A430(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_a1;
-    u8 *var_v0;
-    switch (arg2) {
+/* Handles a slot-menu event code (0x20A-0x216) for the menu object: steps the selected slot through its lookup tables, updates the slot's state, or runs its handler. Returns 0. */ s32 func_8002A430(void *menu, s32 unusedArg, s32 event) {
+    s32 selected;
+    u8 *unusedPtr;
+    switch (event) {
     case 0x20D:
-        var_a1 = *(s32 *)((s8 *)arg0 + 0x40);
-        if (var_a1 != 0) {
-            func_80029B70(arg0, D_800899F8[var_a1], 1);
-            func_80029C2C(arg0);
+        selected = *(s32 *)((s8 *)menu + 0x40);
+        if (selected != 0) {
+            setSlotSelection(menu, D_800899F8[selected], 1);
+            func_80029C2C(menu);
         }
         break;
     case 0x20E:
-        var_a1 = *(s32 *)((s8 *)arg0 + 0x40);
-        if (var_a1 != 0) {
-            func_80029B70(arg0, D_800899EC[var_a1], 1);
-            func_80029C2C(arg0);
+        selected = *(s32 *)((s8 *)menu + 0x40);
+        if (selected != 0) {
+            setSlotSelection(menu, D_800899EC[selected], 1);
+            func_80029C2C(menu);
         }
         break;
     case 0x20F:
-        func_80029B70(arg0, D_80089A04[(D_80089A08[*(s32 *)((s8 *)arg0 + 0x40)] + 1) % 4], 1);
+        setSlotSelection(menu, slotNextTable[(slotCycleIndex[*(s32 *)((s8 *)menu + 0x40)] + 1) % 4], 1);
         break;
     case 0x210:
-        func_80029B70(arg0, D_80089A04[(D_80089A08[*(s32 *)((s8 *)arg0 + 0x40)] + 3) % 4], 1);
+        setSlotSelection(menu, slotNextTable[(slotCycleIndex[*(s32 *)((s8 *)menu + 0x40)] + 3) % 4], 1);
         break;
     case 0x216:
-        func_80029EE8(arg0);
+        resetSlotMenu(menu);
         break;
     case 0x20A:
-        func_80029D3C(arg0, *(s32 *)((s8 *)arg0 + 0x40), 1);
+        toggleSlotBit(menu, *(s32 *)((s8 *)menu + 0x40), 1);
         break;
     case 0x20B:
-        func_80029F84(arg0);
+        runSlotSetupEffects(menu);
         break;
     }
     return 0;

@@ -1,9 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_80068304 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008CA48 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* Partial candidate from function #408021895441 in project #95; rechecked locally. */
-/* adapted from similar verified C in func_80088008 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct S8CA48 {
     u8 pad00[0x34];
     s32 pos_z;
@@ -18,26 +14,26 @@ typedef struct S8CA48 {
     s16 dirty_z;
 } S8CA48;
 
+/* Reads a 6-byte packed position record from the data stream. The x, y and z values are 16-bit offsets from base_x, base_y and base_z. Marks y and z dirty, stores the new y and z, and returns the new x. */
 s32 func_8005E4F4(S8CA48 *obj, u8 *data)
 {
-    s32 x, y, hi_x, lo_x, hi_y, lo_y, hi_z, lo_z;
+    s32 x, y, xLow, yHigh, yLow, zHigh, zLow;
 
     x = *data++;
-    hi_x = *data++;
-    hi_y = *data++;
-    lo_y = *data++;
+    xLow = *data++;
+    yHigh = *data++;
+    yLow = *data++;
     obj->dirty_y = 1;
-    y = hi_y << 8;
-    y += lo_y;
+    y = yHigh << 8;
+    y += yLow;
     obj->pos_y = obj->base_y + y;
-    hi_z = *data++;
-    lo_z = *data++;
-    y = hi_z << 8;
-    y += lo_z;
+    zHigh = *data++;
+    zLow = *data++;
+    y = zHigh << 8;
+    y += zLow;
     obj->dirty_z = 1;
     obj->pos_z = obj->base_z + y;
     x <<= 8;
-    x += hi_x;
+    x += xLow;
     return obj->base_x + x;
 }
-

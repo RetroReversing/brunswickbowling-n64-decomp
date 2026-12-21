@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80020620(s32 arg0, s32 arg1, s32 arg2) {
-  s32 temp;
-    temp = (arg1 * 0x94C) + 0x1B3A;
-    return arg0 + temp + (arg2 * 0x50);
+/* Returns the address of a slot: base + 0x1B3A + entryIndex * 0x94C + slotIndex * 0x50. */ s32 func_80020620(s32 base, s32 entryIndex, s32 slotIndex) {
+  s32 entryOffset;
+    entryOffset = (entryIndex * 0x94C) + 0x1B3A;
+    return base + entryOffset + (slotIndex * 0x50);
 }
 

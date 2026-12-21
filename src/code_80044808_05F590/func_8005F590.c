@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5B40;
+extern s32 audioScheduler;
 
-void func_8005F590(s32 arg0) {
-    D_800A5B40 = arg0;
+/* Stores the audio scheduler handle used by the audio driver. */ void func_8005F590(s32 scheduler) {
+    audioScheduler = scheduler;
 }
 

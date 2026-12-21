@@ -21,7 +21,7 @@ extern M2C_UNK D_8009D8A8;
 extern M2C_UNK D_8009D8C8;
 extern M2C_UNK D_8009D9E0;
 
-void func_80050490(void) {
+/* Starts the cart ROM manager (func_8005FC00, arg 0x96) and creates its one-slot message queue D_8009D890. */ /* Starts the cart ROM manager via func_8005FC00 (timeout 0x96) and creates the one-slot message queue D_8009D890 for it. */ void func_80050490(void) {
     func_8005FC00(0x96, &D_8009D8C8, &D_8009D9E0, 0x20);
     osCreateMesgQueue(&D_8009D890, &D_8009D8A8, 1);
 }

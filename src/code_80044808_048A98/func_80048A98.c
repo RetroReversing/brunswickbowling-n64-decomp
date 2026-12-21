@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050380(void *, void *, void *);      /* extern */
-M2C_UNK func_800503F8(void *, f32 *, s32);          /* extern */
+M2C_UNK multiplyMatrix3x3(void *, void *, void *);      /* extern */
+M2C_UNK mtxMulVec3(void *, f32 *, s32);          /* extern */
 
-void func_80048A98(void *arg0, void *arg1) {
-    f32 sp10[3];
+/* Updates a sibling chain of nodes under parent: computes each node's offset, stores its world position at +0x70, then recurses into its children at +0x88. */ void func_80048A98(void *node, void *parent) {
+    f32 localOffset[3];
 
              
-    void *temp_s0;
+    void *nodeMatrix;
     
-    if (arg0 != NULL) {
+    if (node != NULL) {
         do {
-            func_800503F8(arg1, sp10, arg0 + 0x30);
-            temp_s0 = arg0 + 0x40;
-            func_80050380(arg1, arg0, temp_s0);
-            M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg1, f32 *, 0x30) + sp10[0]);
-            M2C_FIELD(arg0, f32 *, 0x74) = (f32) (M2C_FIELD(arg1, f32 *, 0x34) + sp10[1]);
-            M2C_FIELD(arg0, f32 *, 0x78) = (f32) (M2C_FIELD(arg1, f32 *, 0x38) + sp10[2]);
-            func_80048A98(M2C_FIELD(arg0, void **, 0x88), temp_s0);
-            arg0 = M2C_FIELD(arg0, void **, 0x84);
-        } while (arg0 != NULL);
+            mtxMulVec3(parent, localOffset, node + 0x30);
+            nodeMatrix = node + 0x40;
+            multiplyMatrix3x3(parent, node, nodeMatrix);
+            M2C_FIELD(node, f32 *, 0x70) = (f32) (M2C_FIELD(parent, f32 *, 0x30) + localOffset[0]);
+            M2C_FIELD(node, f32 *, 0x74) = (f32) (M2C_FIELD(parent, f32 *, 0x34) + localOffset[1]);
+            M2C_FIELD(node, f32 *, 0x78) = (f32) (M2C_FIELD(parent, f32 *, 0x38) + localOffset[2]);
+            func_80048A98(M2C_FIELD(node, void **, 0x88), nodeMatrix);
+            node = M2C_FIELD(node, void **, 0x84);
+        } while (node != NULL);
     }
 }
 

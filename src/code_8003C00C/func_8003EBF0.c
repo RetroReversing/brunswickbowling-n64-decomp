@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80036F08(s32 *, s32, s32 *, s32); /* extern */
-s32 func_8003E8E8();                            /* extern */
-extern s32 D_80078EF8;
-extern s32 D_8008C290;
+s32 initSprite(s32 *, s32, s32 *, s32); /* extern */
+s32 initControlSetSprite();                            /* extern */
+extern s32 spriteTag;
+extern s32 controlSetSprite;
 
 typedef struct { u8 pad[0x28]; struct { u8 b[0x4]; } r[1]; } func_8003EBF0_view1;
-void func_8003EBF0(s32 *arg0, s32 arg1) {
-  s32 temp;
-  s32 *temp2;
-    do { temp = *arg0; } while (0);
-    if (temp != 4) {
-        func_8003E8E8(arg0, arg1);
+/* Loads entry index of the control set: runs its setup unless the set is already in state 4, then points the control set sprite at the entry. */ void func_8003EBF0(s32 *controlSet, s32 index) {
+  s32 state;
+  s32 *entry;
+    do { state = *controlSet; } while (0);
+    if (state != 4) {
+        initControlSetSprite(controlSet, index);
     }
-    temp2 = (s32 *)((s32)arg0 + arg1 * 4);
-    func_80036F08(&D_8008C290, (*(s32 *)((s8 *)temp2 + 0x28)), &D_80078EF8, 0);
+    entry = (s32 *)((s32)controlSet + index * 4);
+    initSprite(&controlSetSprite, (*(s32 *)((s8 *)entry + 0x28)), &spriteTag, 0);
 }
 

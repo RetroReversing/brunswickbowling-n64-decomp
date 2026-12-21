@@ -15,54 +15,54 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-s32 string_length_8003aea0(M2C_UNK *);                       /* extern */
-M2C_UNK func_8005ACC0(void *, M2C_UNK *, s32);      /* extern */
-extern M2C_UNK D_80076030;
+s32 stringLength(M2C_UNK *);                       /* extern */
+M2C_UNK copyString(void *, M2C_UNK *, s32);      /* extern */
+extern M2C_UNK strFmtInt;
 
-void func_80024EE0(s32 arg0, s8 *arg1) {
-    char sp10[0x20];
-    M2C_UNK *var_s3;
+/* Writes value as a dollar amount with commas every three digits (for example $1,234) into out. */ void func_80024EE0(s32 value, s8 *out) {
+    char digits[0x20];
+    M2C_UNK *digitsPtr;
     s32 temp_s4;
     s32 temp_s5;
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_s2;
-    s8 *var_s1;
-    void *var_s1_2;
+    s32 digitCount;
+    s32 groupLen;
+    s32 groupIdx;
+    s8 *outPtr;
+    void *groupDst;
     s32 temp;
     s32 temp2;
     s32 temp3;
 
-    var_s1 = arg1;
-    var_s3 = sp10;
-    sprintfToBuffer(var_s3, &D_80076030, arg0);
-    temp_v0 = string_length_8003aea0(var_s3);
-    var_s2 = 0;
-    temp3 = ((temp_v0 - 1) / 3) + 1;
+    outPtr = out;
+    digitsPtr = digits;
+    sprintfToBuffer(digitsPtr, &strFmtInt, value);
+    digitCount = stringLength(digitsPtr);
+    groupIdx = 0;
+    temp3 = ((digitCount - 1) / 3) + 1;
     temp = temp3;
     temp_s5 = temp;
-    temp2 = (temp_v0 - 1) % 3;
+    temp2 = (digitCount - 1) % 3;
     temp_s4 = temp2;
 for (;;)
 {
-    if (var_s2 < temp_s5) {
-        if (var_s2 == 0) {
-            *var_s1 = 0x24;
-            var_s1_2 = var_s1 + 1;
-            var_s0 = temp_s4 + 1;
+    if (groupIdx < temp_s5) {
+        if (groupIdx == 0) {
+            *outPtr = 0x24;
+            groupDst = outPtr + 1;
+            groupLen = temp_s4 + 1;
         } else {
-            *var_s1 = 0x2C;
-            var_s1_2 = var_s1 + 1;
-            var_s0 = 3;
+            *outPtr = 0x2C;
+            groupDst = outPtr + 1;
+            groupLen = 3;
         }
-        func_8005ACC0(var_s1_2, var_s3, var_s0);
-        var_s1 = var_s1_2 + var_s0;
-        (s8 *)var_s3 += var_s0;
-        var_s2 += 1;
+        copyString(groupDst, digitsPtr, groupLen);
+        outPtr = groupDst + groupLen;
+        (s8 *)digitsPtr += groupLen;
+        groupIdx += 1;
         continue;
     }
 break;
 }
-    *var_s1 = 0;
+    *outPtr = 0;
 }
 

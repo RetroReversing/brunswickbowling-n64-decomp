@@ -14,9 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004DAF8();                            /* extern */
+M2C_UNK presentGfxFrame();                            /* extern */
 
+/**
+ * Wrapper that presents the gfx frame.
+ */
 void func_80046830(void) {
-    func_8004DAF8();
+    presentGfxFrame();
 }
 

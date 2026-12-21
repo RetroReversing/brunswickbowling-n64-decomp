@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A8C;
+extern s32 queuedVoiceBank;
 
-void func_8005BEA4(s32 arg0) {
-    D_800A5A8C = arg0;
+/* Queues a voice bank to become current later. */ void func_8005BEA4(s32 bank) {
+    queuedVoiceBank = bank;
 }
 

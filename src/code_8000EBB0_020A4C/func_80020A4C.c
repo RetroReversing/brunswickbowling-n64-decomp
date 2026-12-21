@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011A4C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK streamBowler(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
-s32 func_80020A4C(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (((arg1 * 0x50) + (s32)arg0) + 0x168A);
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 8;
-    func_80011A4C(arg2, arg3, 2);
+/* Points the stream's slot for teamIndex at its record (stride 0x50, base +0x168A), resets its state, then streams the bowler. */ s32 func_80020A4C(void *stream, s32 teamIndex, M2C_UNK bowler, M2C_UNK team) {
+    M2C_FIELD(stream, s32 *, 0) = (s32) (((teamIndex * 0x50) + (s32)stream) + 0x168A);
+    M2C_FIELD(stream, s32 *, 8) = 0;
+    M2C_FIELD(stream, s32 *, 4) = 8;
+    streamBowler(bowler, team, 2);
     return 0;
 }
 

@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_80050C80(s32 *arg0) {
-    char *var_v1;
-    s32 temp_a2;
-    s32 var_a1;
+/* Relocates a table whose first word is its entry count: adds the table's base address to each following word. */ void func_80050C80(s32 *table) {
+    char *cursor;
+    s32 count;
+    s32 entryIndex;
 
-    temp_a2 = *arg0;
-    var_a1 = 0;
-    if (temp_a2 > 0) {
-        var_v1 = arg0;
+    count = *table;
+    entryIndex = 0;
+    if (count > 0) {
+        cursor = table;
         do {
-            s32 temp;
-            temp = (s32)(*(void **)((s8 *)var_v1 + 4));
-            var_a1 += 1;
-            (*(void **)((s8 *)var_v1 + 4)) = (void *) (temp + (s32)arg0);
-            var_v1 += 4;
-        } while (var_a1 < temp_a2);
+            s32 entryValue;
+            entryValue = (s32)(*(void **)((s8 *)cursor + 4));
+            entryIndex += 1;
+            (*(void **)((s8 *)cursor + 4)) = (void *) (entryValue + (s32)table);
+            cursor += 4;
+        } while (entryIndex < count);
     }
 }
 

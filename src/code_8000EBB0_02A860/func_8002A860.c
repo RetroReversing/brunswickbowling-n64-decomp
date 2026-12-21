@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002A860(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+/* Zeroes the word at object +0x14. */ void func_8002A860(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x14) = 0;
 }
 

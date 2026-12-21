@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-M2C_UNK func_80013348();                            /* extern */
-extern M2C_UNK D_80089930;
+M2C_UNK resetMatchState();                            /* extern */
+extern M2C_UNK matchState;
 
-s32 func_8001D31C(void) {
+/* Resets match state, then sets matchState fields at +0x14 (1), +0x18 (0x7FE0) and +0x3C (1). Returns 1. */ s32 func_8001D31C(void) {
     s8 *temp;
     s32 *temp2;
-    func_80013348();
-    temp = (s8 *)(&D_80089930);
+    resetMatchState();
+    temp = (s8 *)(&matchState);
     temp2 = (s32 *)(temp + (0x14));
     (*temp2) = 1;
-    (*(s16 *)((s8 *)(&D_80089930) + (0x18))) = 0x7FE0;
-    (*(s32 *)((s8 *)(&D_80089930) + (0x3C))) = 1;
+    (*(s16 *)((s8 *)(&matchState) + (0x18))) = 0x7FE0;
+    (*(s32 *)((s8 *)(&matchState) + (0x3C))) = 1;
     return 1;
 }
 

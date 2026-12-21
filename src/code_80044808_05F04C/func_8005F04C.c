@@ -26,26 +26,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800978C4;
+extern void *synFxParamTable;
 
-s32 func_8005F04C(void) {
+/* Returns the largest first-word count among the NULL-terminated entries of synFxParamTable. */ s32 func_8005F04C(void) {
     void **__base_D_80083A54;
-    s32 temp_v1;
-    s32 var_a1;
-    void **var_a0;
+    s32 count;
+    s32 maxCount;
+    void **entry;
 
-    var_a1 = 0;
-    __base_D_80083A54 = &D_800978C4;
+    maxCount = 0;
+    __base_D_80083A54 = &synFxParamTable;
     if ((*__base_D_80083A54) != NULL) {
-        var_a0 = __base_D_80083A54;
+        entry = __base_D_80083A54;
         do {
-            temp_v1 = M2C_FIELD(*var_a0, s32 *, 0);
-            if (var_a1 < temp_v1) {
-                var_a1 = temp_v1;
+            count = M2C_FIELD(*entry, s32 *, 0);
+            if (maxCount < count) {
+                maxCount = count;
             }
-            var_a0 += 1;
-        } while (*var_a0 != NULL);
+            entry += 1;
+        } while (*entry != NULL);
     }
-    return var_a1;
+    return maxCount;
 }
 

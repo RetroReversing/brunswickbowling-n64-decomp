@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8009C220[];
+extern char scoreBitmap[];
 
-s32 func_8003FD68(void *arg0, s32 arg1, s32 arg2) {
+/* Returns whether any bit in mask is set in the score bitmap byte at index (offset from 0x200). Returns 0 if the object's field at +0x24 is nonzero. */ s32 func_8003FD68(void *obj, s32 mask, s32 index) {
     char *__base_D_8009C220;
-    s32 temp;
+    s32 stopped;
 
-    temp = *(s32 *)((s8 *)arg0 + 0x24);
-    if (temp != 0) {
+    stopped = *(s32 *)((s8 *)obj + 0x24);
+    if (stopped != 0) {
         return 0;
     }
-    __base_D_8009C220 = D_8009C220;
-    return ((*(u8 *)((s8 *)(arg2 + __base_D_8009C220) + (-0x200))) & arg1) != 0;
+    __base_D_8009C220 = scoreBitmap;
+    return ((*(u8 *)((s8 *)(index + __base_D_8009C220) + (-0x200))) & mask) != 0;
     return 0;
 }
 

@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
-extern char D_80076768[];
-extern char D_80089CE0[];
+extern char containerObjectType[];
+extern char derivedContainerVtable[];
+extern char derivedContainer[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80089CE0;
-void func_8002B518(void) {
-    void *temp_v0;
+/* Sets up the derivedContainer global: an empty circular child list at +0x8, then its vtable at +0x10 (the base vtable store is overwritten, as in the original). */ void func_8002B518(void) {
+    void *listHead;
 
     do {
-    ((PtrRec_D_80089CE0 *) D_80089CE0)->f10 = D_80075A20;
-    temp_v0 = D_80089CE0 + 8;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_80089CE0 *) D_80089CE0)->f8 = temp_v0;
-    ((PtrRec_D_80089CE0 *) D_80089CE0)->f10 = D_80076768;
+    ((PtrRec_D_80089CE0 *) derivedContainer)->f10 = containerObjectType;
+    listHead = derivedContainer + 8;
+    M2C_FIELD(listHead, void **, 4) = listHead;
+    ((PtrRec_D_80089CE0 *) derivedContainer)->f8 = listHead;
+    ((PtrRec_D_80089CE0 *) derivedContainer)->f10 = derivedContainerVtable;
     } while (0);
 }
 

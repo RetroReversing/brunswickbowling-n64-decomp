@@ -1,13 +1,12 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* adapted from similar verified C in rmonGetRcpRegister in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
-s32 func_8006A2C0(void);
+s32 rmonIsRspRunning(void);
 void func_8006A328(void);
-u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 data);
-extern u32 D_800AC6C0;
-extern u32 D_800AC6C4;
-extern u32 D_800AC6C8[4];
+u32 rmonReadWordAt(u32 *addr);
+void rmonWriteWordBlocking(u32 *addr, u32 data);
+extern u32 rmonSavedSpPc;
+extern u32 rmonSavedImemWord;
+extern u32 rmonSavedDmem0[4];
 
 typedef union {
     u32 everything;
@@ -33,30 +32,30 @@ static inline void LoadStoreSU(int opcode, int regno) {
     inst.everything = 0;
     inst.scalarop.opcode = opcode;
     inst.scalarop.rt = regno;
-    __rmonWriteWordTo((u32 *) 0x04001000, inst.everything);
-    __rmonWriteWordTo((u32 *) 0x04080000, 0);
+    rmonWriteWordBlocking((u32 *) 0x04001000, inst.everything);
+    rmonWriteWordBlocking((u32 *) 0x04080000, 0);
 }
 
 static inline void SetUpForRCPop(int isVector) {
-    D_800AC6C0 = __rmonReadWordAt((u32 *) 0x04080000);
-    D_800AC6C4 = __rmonReadWordAt((u32 *) 0x04001000);
-    D_800AC6C8[0] = __rmonReadWordAt((u32 *) 0x04000000);
+    rmonSavedSpPc = rmonReadWordAt((u32 *) 0x04080000);
+    rmonSavedImemWord = rmonReadWordAt((u32 *) 0x04001000);
+    rmonSavedDmem0[0] = rmonReadWordAt((u32 *) 0x04000000);
     if (isVector) {
-        D_800AC6C8[1] = __rmonReadWordAt((u32 *) (0x04000000 + 0x4));
-        D_800AC6C8[2] = __rmonReadWordAt((u32 *) (0x04000000 + 0x8));
-        D_800AC6C8[3] = __rmonReadWordAt((u32 *) (0x04000000 + 0xC));
+        rmonSavedDmem0[1] = rmonReadWordAt((u32 *) (0x04000000 + 0x4));
+        rmonSavedDmem0[2] = rmonReadWordAt((u32 *) (0x04000000 + 0x8));
+        rmonSavedDmem0[3] = rmonReadWordAt((u32 *) (0x04000000 + 0xC));
     }
 }
 
 static inline void CleanupFromRCPop(int isVector) {
-    __rmonWriteWordTo((u32 *) 0x04000000, D_800AC6C8[0]);
+    rmonWriteWordBlocking((u32 *) 0x04000000, rmonSavedDmem0[0]);
     if (isVector) {
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0x4), D_800AC6C8[1]);
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0x8), D_800AC6C8[2]);
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0xC), D_800AC6C8[2]);
+        rmonWriteWordBlocking((u32 *) (0x04000000 + 0x4), rmonSavedDmem0[1]);
+        rmonWriteWordBlocking((u32 *) (0x04000000 + 0x8), rmonSavedDmem0[2]);
+        rmonWriteWordBlocking((u32 *) (0x04000000 + 0xC), rmonSavedDmem0[2]);
     }
-    __rmonWriteWordTo((u32 *) 0x04001000, D_800AC6C4);
-    __rmonWriteWordTo((u32 *) 0x04080000, D_800AC6C0);
+    rmonWriteWordBlocking((u32 *) 0x04001000, rmonSavedImemWord);
+    rmonWriteWordBlocking((u32 *) 0x04080000, rmonSavedSpPc);
 }
 
 /* Reads register regNumber through the RCP scalar unit: saves the SP state and DMEM words,
@@ -65,15 +64,16 @@ static inline void CleanupFromRCPop(int isVector) {
 u32 rmonGetRcpRegister(int regNumber) {
     u32 contents;
 
-    if (func_8006A2C0()) {
+    if (rmonIsRspRunning()) {
         return 0;
     }
 
     SetUpForRCPop(0);
     LoadStoreSU(43, regNumber);
     func_8006A328();
-    contents = __rmonReadWordAt((u32 *) 0x04000000);
+    contents = rmonReadWordAt((u32 *) 0x04000000);
     CleanupFromRCPop(0);
 
     return contents;
 }
+

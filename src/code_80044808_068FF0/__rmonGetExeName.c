@@ -20,29 +20,29 @@ typedef struct KKBufferEvent {
     TVid object;
     u8 buffer[1];
 } KKBufferEvent;
-extern char D_800A8390[];
-extern char D_8007A710[];
-extern char D_8007A718[];
+extern char rmonReplyPkt[];
+extern char exeNameImem[];
+extern char exeNameRmon[];
 extern void __rmonSendReply(KKHeader*, s32, s32);
 
-/* Rmon request handler: copies the executable name string (chosen by request method) into the reply buffer and sends it back. */ s32 __rmonGetExeName(KKObjectRequest* req) {
-    KKBufferEvent* replyPkt = (KKBufferEvent*)D_800A8390;
-    char* name;
-    char* out;
-    replyPkt->header.code = req->header.code;
-    replyPkt->header.error = 0;
-    replyPkt->object = req->object;
-    out = (char*)replyPkt->buffer;
-    if (req->header.method == 1) {
-        name = D_8007A710;
-        while ((*out++ = *name++) != 0) {
+/* Rmon request handler: copies the executable name ("imem" or "rmon", chosen by request method) into the reply and sends it back. */ /* Rmon request handler: copies the executable name string (chosen by request method) into the reply buffer and sends it back. */ s32 __rmonGetExeName(KKObjectRequest* request) {
+    KKBufferEvent* reply = (KKBufferEvent*)rmonReplyPkt;
+    char* src;
+    char* dst;
+    reply->header.code = request->header.code;
+    reply->header.error = 0;
+    reply->object = request->object;
+    dst = (char*)reply->buffer;
+    if (request->header.method == 1) {
+        src = exeNameImem;
+        while ((*dst++ = *src++) != 0) {
         }
     } else {
-        name = D_8007A718;
-        while ((*out++ = *name++) != 0) {
+        src = exeNameRmon;
+        while ((*dst++ = *src++) != 0) {
         }
     }
-    __rmonSendReply(&replyPkt->header, 0x18, 1);
+    __rmonSendReply(&reply->header, 0x18, 1);
     return 0;
 }
 

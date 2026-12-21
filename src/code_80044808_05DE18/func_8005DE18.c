@@ -15,24 +15,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A54;
-extern void *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern void *voiceChannels;
 
 typedef struct { int field_0; unsigned char pad_4[64]; int field_44; } __repair_record_var_v1;
-void func_8005DE18(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_a3;
-    void *var_v1;
+/* Updates the flags of every voice channel owned by ownerId: keeps the bits in clearMask, then ORs in setBits. */ void func_8005DE18(s32 ownerId, s32 clearMask, s32 setBits) {
+    s32 i;
+    void *channel;
 
-    var_v1 = D_800A5A5C;
-    var_a3 = 0;
-    if (var_a3 < D_800A5A54) {
+    channel = voiceChannels;
+    i = 0;
+    if (i < voiceChannelCount) {
         do {
-            var_a3 += 1;
-            if (((__repair_record_var_v1*)var_v1)->field_44 == arg0) {
-                ((__repair_record_var_v1*)var_v1)->field_0 = (s32) ((((__repair_record_var_v1*)var_v1)->field_0 & arg1) | arg2);
+            i += 1;
+            if (((__repair_record_var_v1*)channel)->field_44 == ownerId) {
+                ((__repair_record_var_v1*)channel)->field_0 = (s32) ((((__repair_record_var_v1*)channel)->field_0 & clearMask) | setBits);
             }
-            var_v1 += 0x13C;
-        } while (var_a3 < D_800A5A54);
+            channel += 0x13C;
+        } while (i < voiceChannelCount);
     }
 }
 

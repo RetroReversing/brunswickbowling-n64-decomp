@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005ED54();
-s32 func_80063804();
-extern s32 D_800978C0;
-extern char D_800978C4[];
-extern void *D_800A5AC0;
+s32 loadSynFxParams();
+s32 fxSetOwner();
+extern s32 synFxCount;
+extern char synFxParamTable[];
+extern void *audioSynth;
 
-s32 func_8005F0D4(s32 arg0) {
-    s32 temp_a2;
+/* Starts synth effect fxIndex: loads its parameters from synFxParamTable and attaches the synth's aux bus to it. Returns 1 if fxIndex is out of range, else 0. */ s32 func_8005F0D4(s32 fxIndex) {
+    s32 auxBus;
 
-    if (arg0 >= D_800978C0) {
+    if (fxIndex >= synFxCount) {
         return 1;
     }
-    func_8005ED54(*(u32 *)(D_800978C4 + (arg0 * 4)));
-    temp_a2 = M2C_FIELD(D_800A5AC0, s32 *, 0x34);
-    func_80063804(temp_a2 + 0x20, 1, temp_a2);
+    loadSynFxParams(*(u32 *)(synFxParamTable + (fxIndex * 4)));
+    auxBus = M2C_FIELD(audioSynth, s32 *, 0x34);
+    fxSetOwner(auxBus + 0x20, 1, auxBus);
     return 0;
     return 1;
 }

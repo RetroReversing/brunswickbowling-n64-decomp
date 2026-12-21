@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026C78(s32, s32, s32, s32);          /* extern */
+M2C_UNK drawInfoPanel(s32, s32, s32, s32);          /* extern */
 
-void func_8002AA58(s32 arg0) {
-    func_80026C78(arg0 + 0x14, arg0 + 0x54, arg0 + 0x94, arg0 + 0xD4);
+/* Draws the info panel using the four entries stored in the panel record at offsets 0x14, 0x54, 0x94 and 0xD4. */ void func_8002AA58(s32 panelRecord) {
+    drawInfoPanel(panelRecord + 0x14, panelRecord + 0x54, panelRecord + 0x94, panelRecord + 0xD4);
 }
 

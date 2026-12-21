@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005DE18(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8005F0D4(s32);                         /* extern */
+M2C_UNK setVoiceFlagsForOwner(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK startSynFx(s32);                         /* extern */
 
-void func_8005C024(void *arg0) {
-    u8 temp_v1;
+/* Handles one queued audio event by type: 0 and 1 set or clear the owner's voice flag bit, 2 starts a synth effect. */ void func_8005C024(void *event) {
+    u8 eventType;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0);
-    switch (temp_v1) {                              /* irregular */
+    eventType = M2C_FIELD(event, u8 *, 0);
+    switch (eventType) {                              /* irregular */
     case 0:
-        func_8005DE18(M2C_FIELD(arg0, s32 *, 4), -2, 1);
+        setVoiceFlagsForOwner(M2C_FIELD(event, s32 *, 4), -2, 1);
         return;
     case 1:
-        func_8005DE18(M2C_FIELD(arg0, s32 *, 4), -2, 0);
+        setVoiceFlagsForOwner(M2C_FIELD(event, s32 *, 4), -2, 0);
         return;
     case 2:
-        func_8005F0D4(M2C_FIELD(arg0, s32 *, 4));
+        startSynFx(M2C_FIELD(event, s32 *, 4));
         return;
     }
 }

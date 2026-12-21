@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002C8E8(void *arg0) {
-    int arg0_flag;
-    s32 temp_a1;
-    s32 var_v1;
-    u8 *temp;
+/* Returns how many balls the player has left in the current frame: 0 once the frame's done flag is set, otherwise 1 or 2 from a second flag. Inferred from its caller. */ s32 func_8002C8E8(void *player) {
+    int frameDone;
+    s32 frameOffset;
+    s32 ballsLeft;
+    u8 *doneFlag;
     s32 temp2;
 
-    temp_a1 = (*(s32 *)((s8 *)arg0 + 0xCC)) * 0x14;
-    temp = (u8 *)((s8 *)(temp_a1 + (s32)arg0) + (-7));
-    arg0_flag = *temp;
-    if (arg0_flag == 0) {
-        var_v1 = 1;
-        if ((*(u8 *)((s8 *)((*(s32 *)((s8 *)arg0 + 0xCC)) + (((*(s32 *)((s8 *)arg0 + 0xCC)) * 0x13) + arg0)) + (-0x1B))) == 0) {
-            var_v1 = 2;
+    frameOffset = (*(s32 *)((s8 *)player + 0xCC)) * 0x14;
+    doneFlag = (u8 *)((s8 *)(frameOffset + (s32)player) + (-7));
+    frameDone = *doneFlag;
+    if (frameDone == 0) {
+        ballsLeft = 1;
+        if ((*(u8 *)((s8 *)((*(s32 *)((s8 *)player + 0xCC)) + (((*(s32 *)((s8 *)player + 0xCC)) * 0x13) + player)) + (-0x1B))) == 0) {
+            ballsLeft = 2;
         }
     } else {
-        var_v1 = 0;
+        ballsLeft = 0;
     }
-    return var_v1;
+    return ballsLeft;
 }
 

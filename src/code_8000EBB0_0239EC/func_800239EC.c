@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BDE4();
+s32 queueItem();
 s32 func_80023780();
 s32 func_800238B4();
-s32 func_800375C0();
+s32 startVoiceRequest();
 extern char D_80082F78[];
 extern s32 D_80082FA8;
-extern char D_8008C8C4[];
+extern char sharedVoiceRequest[];
 
-s32 func_800239EC(void *arg0, s32 arg1, s32 arg2) {
+/* Default message handler for a menu object: message 0x20B starts a voice request and runs queueItem when the object's optional confirm callback allows it; 0x20F and 0x210 go to helpers. Returns 1 for unhandled messages. */ s32 func_800239EC(void *arg0, s32 arg1, s32 arg2) {
     s32 (*temp_v0)(void);
     switch (arg2) {
     case 0x20b:
         if ((M2C_FIELD(arg0, s32 *, 0x34) != 0) || (D_80082FA8 != 0)) {
             temp_v0 = M2C_FIELD(arg0, s32 (**)(void), 0x38);
             if ((temp_v0 == NULL) || (temp_v0() != 0)) {
-                func_800375C0(D_8008C8C4, 1);
-                func_8001BDE4(D_80082F78, M2C_FIELD(arg0, s32 *, 0x34));
+                startVoiceRequest(sharedVoiceRequest, 1);
+                queueItem(D_80082F78, M2C_FIELD(arg0, s32 *, 0x34));
             }
         }
         return 0;

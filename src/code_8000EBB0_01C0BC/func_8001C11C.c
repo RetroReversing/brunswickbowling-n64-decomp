@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C11C(void *arg0) {
-    s32 var_a0;
-    s32 var_a1;
-    void *temp_v1;
+/* Returns 1 when owner's target at +0x14 exists, its flag at +0x18 is set, and its unsigned count at +0x1C is non-zero; otherwise 0. */ s32 func_8001C11C(void *owner) {
+    s32 flagSet;
+    s32 result;
+    void *target;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x14);
-    var_a1 = 0;
-    if (temp_v1 != NULL) {
-        var_a0 = 0;
-        if (M2C_FIELD(temp_v1, s32 *, 0x18) != 0) {
-            var_a0 = (u32) M2C_FIELD(temp_v1, u32 *, 0x1C) > 0U;
+    target = M2C_FIELD(owner, void **, 0x14);
+    result = 0;
+    if (target != NULL) {
+        flagSet = 0;
+        if (M2C_FIELD(target, s32 *, 0x18) != 0) {
+            flagSet = (u32) M2C_FIELD(target, u32 *, 0x1C) > 0U;
         }
-        if (var_a0 != 0) {
-            var_a1 = 1;
+        if (flagSet != 0) {
+            result = 1;
         }
     }
-    return var_a1;
+    return result;
 }
 

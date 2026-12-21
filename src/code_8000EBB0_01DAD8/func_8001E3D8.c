@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001E3D8(void) {
+/* Placeholder menu action that does nothing; used for entries with no effect when selected. */ void func_8001E3D8(void) {
 
 }
 

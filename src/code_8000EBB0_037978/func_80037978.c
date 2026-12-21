@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037978(void *arg0) {
-    s32 var_a1;
-    s32 var_v1_2;
-    void *var_v0;
-    void *var_v1;
+/* Clears a voice slot's three 16-entry word tables and its field words, then marks both channel handles as unused (-1). */ void func_80037978(void *slot) {
+    s32 i;
+    s32 j;
+    void *field;
+    void *cursor;
 
-    var_a1 = 0;
-    var_v1 = arg0;
+    i = 0;
+    cursor = slot;
     do {
-        M2C_FIELD(var_v1, s32 *, var_a1 * 4 + 4) = 0;
-        M2C_FIELD(var_v1, s32 *, var_a1 * 4 + 0xB4) = 0;
-        M2C_FIELD(var_v1, s32 *, var_a1 * 4 + 0x140) = 0;
-        var_a1 += 1;
-    } while (var_a1 < 0x10);
-    var_v1_2 = 0xB;
-    var_v0 = arg0 + 0x2C;
+        M2C_FIELD(cursor, s32 *, i * 4 + 4) = 0;
+        M2C_FIELD(cursor, s32 *, i * 4 + 0xB4) = 0;
+        M2C_FIELD(cursor, s32 *, i * 4 + 0x140) = 0;
+        i += 1;
+    } while (i < 0x10);
+    j = 0xB;
+    field = slot + 0x2C;
     do {
-        M2C_FIELD(var_v0, s32 *, 0x44) = 0;
-        var_v1_2 -= 1;
-        var_v0 -= 4;
-    } while (var_v1_2 >= 0);
-    M2C_FIELD(arg0, s16 *, 0) = -1;
-    M2C_FIELD(arg0, s16 *, 2) = -1;
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
-    M2C_FIELD(arg0, s32 *, 0x13C) = 1;
+        M2C_FIELD(field, s32 *, 0x44) = 0;
+        j -= 1;
+        field -= 4;
+    } while (j >= 0);
+    M2C_FIELD(slot, s16 *, 0) = -1;
+    M2C_FIELD(slot, s16 *, 2) = -1;
+    M2C_FIELD(slot, s32 *, 0x138) = 0;
+    M2C_FIELD(slot, s32 *, 0x13C) = 1;
 }
 

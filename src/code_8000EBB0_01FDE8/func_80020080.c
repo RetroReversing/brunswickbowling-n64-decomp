@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80084E60;
 
-void func_80020080(void) {
+/* Menu item callback (the second option in func_80020178's confirm menu) that sets the flag D_80084E60 to 1. */ void func_80020080(void) {
     D_80084E60 = 1;
 }
 

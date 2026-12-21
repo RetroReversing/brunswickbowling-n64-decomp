@@ -6,24 +6,24 @@
 /* identical to func_8006F230 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80014610 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001DAF0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80006930 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A01E0 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800691F0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044C60 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C668 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80064280 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynNew in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3023,7 +3023,7 @@ typedef struct ALLink_s {
 } ALLink;
 
 void    alUnlink(ALLink *element);
-void    alLink(ALLink *element, ALLink *after);
+void    linkNodeAtHead(ALLink *element, ALLink *after);
 
 typedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);
 typedef ALDMAproc (*ALDMANew)(void *state);
@@ -3278,7 +3278,7 @@ void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
 void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
 s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
 
-ALFxRef *func_80064F40(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
+ALFxRef *initEffectSlot(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
 ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
 void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
 void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
@@ -4100,7 +4100,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_800631B0(void *filter, s32 paramID, void *param);
+s32     fxListPush(void *filter, s32 paramID, void *param);
 
 
 
@@ -4114,7 +4114,7 @@ typedef struct ALAuxBus_s {
 
 void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_8006236C(void *filter, s32 paramID, void *param);
+s32     appendTypeTwoEntry(void *filter, s32 paramID, void *param);
 
 void    alResampleNew(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
@@ -4192,12 +4192,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynthParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -4221,7 +4221,7 @@ extern void __assert(const char *, const char *, int);
 
 
 
-static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
+static s32 getNextSampleTime(ALSynth *drvr, ALPlayer **client);
 static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
 
  
@@ -4238,9 +4238,9 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 
 
 
-ALParam *__allocParam();
+ALParam *allocSynthParam();
 void __freeParam(ALParam *param);
-void _collectPVoices(ALSynth *drvr);
+void collectPVoices(ALSynth *drvr);
 void _freePVoice(ALSynth *drvr, PVoice *pvoice);
  
 
@@ -4248,13 +4248,13 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice);
 
 
 s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
-s32 _timeToSamples(ALSynth *synth, s32 micros);
+s32 timeToSamples(ALSynth *synth, s32 micros);
 
 
 
 
 
-void func_80064280(ALSynth *drvr, ALSynConfig *c)
+/* Initialises the synth from its config: sets up output, aux and main buses, the voice pool with its decoder/resampler/envmixer chain, and the param free list. */ void func_80064280(ALSynth *drvr, ALSynConfig *c)
 {
     s32         i;
     ALVoice     *vv;
@@ -4299,12 +4299,12 @@ void func_80064280(ALSynth *drvr, ALSynConfig *c)
          
 
 
-        func_80064F40(drvr, 0, c, hp);
+        initEffectSlot(drvr, 0, c, hp);
     } else
          
 
 
-    	func_800631B0(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+    	fxListPush(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 
      
 
@@ -4319,7 +4319,7 @@ void func_80064280(ALSynth *drvr, ALSynConfig *c)
     pvoices = alHeapDBAlloc(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(PVoice) )) ;
     for (i = 0; i < c->maxPVoices; i++) {
         pv = &pvoices[i];
-        alLink((ALLink *)pv, &drvr->pFreeList);
+        linkNodeAtHead((ALLink *)pv, &drvr->pFreeList);
         pv->vvoice = 0;
 
         alLoadNew(&pv->decoder, drvr->dma, hp);
@@ -4331,7 +4331,7 @@ void func_80064280(ALSynth *drvr, ALSynConfig *c)
         alEnvmixerNew(&pv->envmixer, hp);
         alEnvmixerParam(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
 
-        func_8006236C(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
+        appendTypeTwoEntry(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
 
         pv->channelKnob   = (ALFilter *)&pv->envmixer;
     }

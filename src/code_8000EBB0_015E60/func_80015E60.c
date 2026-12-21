@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039BC4(s32, s32);                        /* extern */
-s32 string_length_8003aea0(s32);                             /* extern */
+s32 measureTextWidth(s32, s32);                        /* extern */
+s32 stringLength(s32);                             /* extern */
 
-void func_80015E60(s32 arg0, s32 arg1, s32 arg2) {
+/* Removes characters from the end of text, one at a time, until its measured width fits within maxWidth. */ void func_80015E60(s32 font, s32 text, s32 maxWidth) {
 loop_1:
-    if (arg2 < func_80039BC4(arg0, arg1)) {
-        M2C_FIELD((string_length_8003aea0(arg1) + arg1), s8 *, -1) = 0;
+    if (maxWidth < measureTextWidth(font, text)) {
+        M2C_FIELD((stringLength(text) + text), s8 *, -1) = 0;
         goto loop_1;
     }
 }

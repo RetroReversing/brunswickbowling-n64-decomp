@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003FD94(void) {
+/* Returns 4. No direct callers, so it is probably called through a function pointer table. */ s32 func_8003FD94(void) {
     return 4;
 }
 

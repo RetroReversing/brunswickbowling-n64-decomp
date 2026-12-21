@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057FA0(s32, s32, M2C_UNK);                /* extern */
+M2C_UNK copyMemory(s32, s32, M2C_UNK);                /* extern */
 
-void func_80016DE4(s32 arg0, s32 arg1) {
-    func_80057FA0(arg0 + 0x2E, arg1, 0x2C0);
+/* Copies a 0x2C0-byte record into the object's block at offset 0x2E. */ void func_80016DE4(s32 obj, s32 record) {
+    copyMemory(obj + 0x2E, record, 0x2C0);
 }
 

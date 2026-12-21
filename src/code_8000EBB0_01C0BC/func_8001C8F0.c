@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800132BC(M2C_UNK);                     /* extern */
-M2C_UNK func_8001BDE4(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK resetPlayerTables(M2C_UNK);                     /* extern */
+M2C_UNK queueItem(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK D_80082F78;
 extern M2C_UNK D_800833B0;
 
-void func_8001C8F0(void) {
-    func_800132BC(0);
-    func_8001BDE4(&D_80082F78, &D_800833B0);
+/* Yes handler for the confirm menu: resets the player tables, then queues the pending confirm item. */ void func_8001C8F0(void) {
+    resetPlayerTables(0);
+    queueItem(&D_80082F78, &D_800833B0);
 }
 

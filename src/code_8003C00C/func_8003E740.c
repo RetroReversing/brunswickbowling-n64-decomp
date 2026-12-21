@@ -14,39 +14,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80050DE8();
-extern char D_80078EF8[];
+s32 freeScoreRecordBuffer();
+extern char spriteTag[];
 
-void func_8003E740(void *arg0) {
-    s32 *temp_v1;
-    char *var_s1;
-    s32 temp_a0;
-    s32 var_s0;
-    s32 var_s2;
+/* Frees every sprite in a group's active list and clears the list pointer; the list is one of four inline arrays in the group. */ void func_8003E740(void *group) {
+    s32 *list;
+    char *entry;
+    s32 sprite;
+    s32 i;
+    s32 count;
 
-    temp_v1 = M2C_FIELD(arg0, s32 **, 4);
-    if (temp_v1 != NULL) {
-        if (temp_v1 == (arg0 + 0xC)) {
-            var_s2 = 7;
-        } else if (temp_v1 == (arg0 + 0x28)) {
-            var_s2 = 3;
-        } else if (temp_v1 == (arg0 + 0x34)) {
-            var_s2 = 9;
-        } else if (temp_v1 == (arg0 + 0x58)) {
-            var_s2 = 5;
+    list = M2C_FIELD(group, s32 **, 4);
+    if (list != NULL) {
+        if (list == (group + 0xC)) {
+            count = 7;
+        } else if (list == (group + 0x28)) {
+            count = 3;
+        } else if (list == (group + 0x34)) {
+            count = 9;
+        } else if (list == (group + 0x58)) {
+            count = 5;
         }
-        var_s1 = M2C_FIELD(arg0, s32 **, 4);
-        var_s0 = 0;
-        if (var_s2 > 0) {
+        entry = M2C_FIELD(group, s32 **, 4);
+        i = 0;
+        if (count > 0) {
             do {
-                temp_a0 = *(s32 *)var_s1;
-                var_s1 += 4;
-                var_s0 += 1;
-                func_80050DE8(temp_a0, D_80078EF8);
-            } while (var_s0 < var_s2);
+                sprite = *(s32 *)entry;
+                entry += 4;
+                i += 1;
+                freeScoreRecordBuffer(sprite, spriteTag);
+            } while (i < count);
         }
-        M2C_FIELD(arg0, s32 **, 4) = NULL;
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        M2C_FIELD(group, s32 **, 4) = NULL;
+        M2C_FIELD(group, s32 *, 0) = 0;
     }
 }
 

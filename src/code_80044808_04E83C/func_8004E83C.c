@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8004E304(s32, s32, M2C_UNK);           /* extern */
-s32 func_80071668(s32);                             /* extern */
-extern s32 D_8009CDD8;
+s32 poolPop(s32);                             /* extern */
+extern s32 spritePool;
 
-s32 func_8004E83C(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
+/* Takes a sprite slot from spritePool and initializes it from record and value; returns the slot, or NULL if the pool is empty. */ s32 func_8004E83C(s32 record, M2C_UNK value) {
+    s32 sprite;
 
-    temp_v0 = func_80071668(D_8009CDD8);
-    if (temp_v0 != 0) {
-        func_8004E304(temp_v0, arg0, arg1);
+    sprite = poolPop(spritePool);
+    if (sprite != 0) {
+        func_8004E304(sprite, record, value);
     }
-    return temp_v0;
+    return sprite;
 }
 

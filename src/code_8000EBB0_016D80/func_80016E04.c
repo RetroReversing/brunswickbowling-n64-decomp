@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016E04(s32 arg0) {
-    return arg0 + 0x2E;
+/* Returns base + 0x2E, the address of the field at offset 0x2E. Called through a function table. */ s32 func_80016E04(s32 base) {
+    return base + 0x2E;
 }
 

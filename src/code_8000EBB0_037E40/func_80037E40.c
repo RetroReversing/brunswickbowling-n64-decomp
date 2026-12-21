@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800375C0();
-s32 func_80037A10();
+s32 startVoiceRequest();
+s32 addVoiceCue();
 extern char D_8008C6FC[];
 extern char D_8008C728[];
 
-void func_80037E40(void *arg0) {
-    func_800375C0(D_8008C6FC, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x13C) != 0) {
-        func_80037A10(arg0, D_8008C6FC + 0x16);
+/* Starts the voice requests in the shared tables; when obj's flag at 0x13C is set, the second request of the first table is queued on obj's slot list instead of started. */ /* Starts the two voice cues from the shared request tables; when obj's flag at 0x13C is set, the first cue is queued on obj's slot list instead of started. */ void func_80037E40(void *obj) {
+    startVoiceRequest(D_8008C6FC, 0);
+    if (M2C_FIELD(obj, s32 *, 0x13C) != 0) {
+        addVoiceCue(obj, D_8008C6FC + 0x16);
     } else {
-        func_800375C0(D_8008C6FC + 0x16, 0);
+        startVoiceRequest(D_8008C6FC + 0x16, 0);
     }
-    func_800375C0(D_8008C728, 0);
-    func_800375C0(D_8008C728 + 0x16, 0);
+    startVoiceRequest(D_8008C728, 0);
+    startVoiceRequest(D_8008C728 + 0x16, 0);
 }
 

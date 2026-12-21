@@ -18,13 +18,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_80097DB0;
-extern M2C_UNK D_800ACBA0;
-extern M2C_UNK D_800ACBB0;
+extern s32 syncQueueReady;
+extern M2C_UNK syncMesgBuffer;
+extern M2C_UNK syncMesgQueue;
 
-void func_8006C350(void) {
-    D_80097DB0 = 1;
-    osCreateMesgQueue(&D_800ACBB0, &D_800ACBA0, 1);
-    osSendMesg(&D_800ACBB0, 0, 0);
+/* Marks the sync queue as ready and creates its one-slot message queue, with one token already sent. */ void func_8006C350(void) {
+    syncQueueReady = 1;
+    osCreateMesgQueue(&syncMesgQueue, &syncMesgBuffer, 1);
+    osSendMesg(&syncMesgQueue, 0, 0);
 }
 

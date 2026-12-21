@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800648C0();                            /* extern */
-extern s32 D_80097C20;
+M2C_UNK clearAudioSynthWord();                            /* extern */
+extern s32 audioSynthBlock;
 
-void alClose(void) {
-    if (D_80097C20 != 0) {
-        func_800648C0();
-        D_80097C20 = 0;
+/* Closes the audio synth: if audioSynthBlock is set, calls clearAudioSynthWord and resets audioSynthBlock to 0. */ /* Closes the audio synth: if audioSynthBlock is set, clears the word it points to and resets audioSynthBlock. */ void alClose(void) {
+    if (audioSynthBlock != 0) {
+        clearAudioSynthWord();
+        audioSynthBlock = 0;
     }
 }
 

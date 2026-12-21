@@ -58,54 +58,54 @@ static __inline__ void __osMakeMotorData(int channel, OSPifRam *mdata) {
 
 /* Initialises the motor pak on a controller: selects the bank, reads the
  * identity block and, if the pak is not already set up, writes the motor data. */
-s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
-    s32 ret;
-    u8 temp[32];
+/* Initialises the motor pak on a controller: selects the bank, reads the identity block and, if the pak is not already set up, writes the motor data. */ s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
+    s32 result;
+    u8 identity[32];
 
     pfs->queue = mq;
     pfs->channel = channel;
     pfs->activebank = 0xFF;
     pfs->status = 0;
 
-    ret = __osPfsSelectBank((pfs), (0xFE));
+    result = __osPfsSelectBank((pfs), (0xFE));
 
-    if (ret == 2) {
-        ret = __osPfsSelectBank((pfs), (0x80));
+    if (result == 2) {
+        result = __osPfsSelectBank((pfs), (0x80));
     }
 
-    if (ret != 0) {
-        return ret;
+    if (result != 0) {
+        return result;
     }
 
-    ret = __osContRamRead(mq, channel, ((0x8000) / 32), temp);
+    result = __osContRamRead(mq, channel, ((0x8000) / 32), identity);
 
-    if (ret == 2) {
-        ret = 0x4;
+    if (result == 2) {
+        result = 0x4;
     }
 
-    if (ret != 0) {
-        return ret;
-    } else if (temp[31] == 254) {
+    if (result != 0) {
+        return result;
+    } else if (identity[31] == 254) {
         return 11;
     }
 
-    ret = __osPfsSelectBank((pfs), (0x80));
-    if (ret == 2) {
-        ret = 0x4;
+    result = __osPfsSelectBank((pfs), (0x80));
+    if (result == 2) {
+        result = 0x4;
     }
 
-    if (ret != 0) {
-        return ret;
+    if (result != 0) {
+        return result;
     }
 
-    ret = __osContRamRead(mq, channel, ((0x8000) / 32), temp);
-    if (ret == 2) {
-        ret = 0x4;
+    result = __osContRamRead(mq, channel, ((0x8000) / 32), identity);
+    if (result == 2) {
+        result = 0x4;
     }
 
-    if (ret != 0) {
-        return ret;
-    } else if (temp[31] != 0x80) {
+    if (result != 0) {
+        return result;
+    } else if (identity[31] != 0x80) {
         return 11;
     }
 

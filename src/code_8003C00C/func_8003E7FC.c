@@ -18,9 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003E740(void *); /* matched callee */
-M2C_UNK func_80036F08(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_80078EF8;
+/* Face portrait set: a one-time init flag, the name list, and the sprite
+ * slot that shows the portrait. */
+typedef struct FaceSet {
+    s32 initialized;        /* 0x00 */
+    char **names;           /* 0x04: points at namesBuf */
+    s32 unk08;              /* 0x08 */
+    char *namesBuf[7];      /* 0x0C: portrait and frame names */
+} FaceSet;
+
+void freeSpriteGroup(void *); /* matched callee */
+M2C_UNK initSprite(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern M2C_UNK spriteTag;
 extern M2C_UNK D_80078F00;
 extern M2C_UNK D_80078F08;
 extern M2C_UNK D_80078F10;
@@ -28,22 +37,25 @@ extern M2C_UNK D_80078F18;
 extern M2C_UNK D_80078F20;
 extern M2C_UNK D_80078F28;
 extern M2C_UNK D_80078F30;
-extern M2C_UNK D_8008BC10;
+extern M2C_UNK faceSprite;
 
-void func_8003E7FC(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) != 1) {
-        func_8003E740(arg0);
-        M2C_FIELD(arg0, M2C_UNK **, 4) = (void *) (arg0 + 0xC);
-        M2C_FIELD(arg0, M2C_UNK **, 0xC) = &D_80078F00;
-        M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_80078F08;
-        M2C_FIELD(arg0, M2C_UNK **, 0x14) = &D_80078F10;
-        M2C_FIELD(arg0, M2C_UNK **, 0x18) = &D_80078F18;
-        M2C_FIELD(arg0, M2C_UNK **, 0x1C) = &D_80078F20;
-        M2C_FIELD(arg0, M2C_UNK **, 0x20) = &D_80078F28;
-        M2C_FIELD(arg0, s32 *, 0) = 1;
-        M2C_FIELD(arg0, M2C_UNK **, 0x24) = &D_80078F30;
-        func_80036F08(&D_8008BC10, M2C_FIELD(arg0, M2C_UNK **, 0xC), &D_80078EF8, 0);
-        M2C_FIELD(&D_8008BC10, s16 *, 0x10) = (s16) (0x1E0 - ((u16) M2C_FIELD(&D_8008BC10, u16 *, 0x16) >> 1));
-        M2C_FIELD(&D_8008BC10, s16 *, 0x12) = (s16) (0x82 - ((u16) M2C_FIELD(&D_8008BC10, u16 *, 0x18) >> 1));
+/* Sets up the face sprite and its name list the first time, then centers the
+ * sprite on screen using its width and height. */
+void func_8003E7FC(FaceSet *faces) {
+    if (faces->initialized != 1) {
+        freeSpriteGroup(faces);
+        faces->names = faces->namesBuf;
+        faces->namesBuf[0] = (char *) &D_80078F00;
+        faces->namesBuf[1] = (char *) &D_80078F08;
+        faces->namesBuf[2] = (char *) &D_80078F10;
+        faces->namesBuf[3] = (char *) &D_80078F18;
+        faces->namesBuf[4] = (char *) &D_80078F20;
+        faces->namesBuf[5] = (char *) &D_80078F28;
+        faces->initialized = 1;
+        faces->namesBuf[6] = (char *) &D_80078F30;
+        initSprite(&faceSprite, (M2C_UNK *) faces->namesBuf[0], &spriteTag, 0);
+        M2C_FIELD(&faceSprite, s16 *, 0x10) = (s16) (0x1E0 - ((u16) M2C_FIELD(&faceSprite, u16 *, 0x16) >> 1));
+        M2C_FIELD(&faceSprite, s16 *, 0x12) = (s16) (0x82 - ((u16) M2C_FIELD(&faceSprite, u16 *, 0x18) >> 1));
     }
 }
+

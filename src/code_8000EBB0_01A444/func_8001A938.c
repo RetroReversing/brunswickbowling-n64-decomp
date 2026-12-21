@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80092788;
 
-void func_8001A938(void) {
+/* Sets the global flag D_80092788 to 1; its meaning is not yet known (name is a guess from the single write). */ void func_8001A938(void) {
     D_80092788 = 1;
 }
 

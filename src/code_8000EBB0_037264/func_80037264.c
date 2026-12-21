@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057FA0(s32, s32, s32);               /* extern */
+M2C_UNK copyMemory(s32, s32, s32);               /* extern */
 
-void func_80037264(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4_in_in, s32 arg5) {
+/* Copies count tiles from (srcRow, srcCol) to (dstRow, dstCol): flat layers copy along rowPtr, tiled layers within tileBuf, and rowPtr follows the destination row. */ void func_80037264(void *layer, s32 srcRow, s32 srcCol, s32 dstRow, s32 arg4_in_in, s32 count) {
   s32 arg4;
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 base_after;
+    s32 rowPtr;
+    s32 tileBuf;
+    s32 newTileBuf;
     s32 arg4_in;
     arg4_in = arg4_in_in;
   arg4 = arg4_in;
   arg4_in = 0;
 
-    if (M2C_FIELD(arg0, u16 *, 4) == 0) {
-        temp_a1 = M2C_FIELD(arg0, s32 *, 0x24);
-        func_80057FA0((arg4 * 2) + temp_a1, (arg2 * 2) + temp_a1, arg5 * 2);
+    if (M2C_FIELD(layer, u16 *, 4) == 0) {
+        rowPtr = M2C_FIELD(layer, s32 *, 0x24);
+        copyMemory((arg4 * 2) + rowPtr, (srcCol * 2) + rowPtr, count * 2);
         return;
     }
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x3C);
-    if (temp_v0 != 0) {
-        func_80057FA0((((arg3 << 8) + arg4) * 2) + temp_v0, (((arg1 << 8) + arg2) * 2) + temp_v0, arg5 * 2);
-        base_after = M2C_FIELD(arg0, s32 *, 0x3C);
-        if (arg3 == M2C_FIELD(arg0, u16 *, 6)) {
-            M2C_FIELD(arg0, s32 *, 0x24) = base_after + (arg3 << 9);
+    tileBuf = M2C_FIELD(layer, s32 *, 0x3C);
+    if (tileBuf != 0) {
+        copyMemory((((dstRow << 8) + arg4) * 2) + tileBuf, (((srcRow << 8) + srcCol) * 2) + tileBuf, count * 2);
+        newTileBuf = M2C_FIELD(layer, s32 *, 0x3C);
+        if (dstRow == M2C_FIELD(layer, u16 *, 6)) {
+            M2C_FIELD(layer, s32 *, 0x24) = newTileBuf + (dstRow << 9);
         }
     }
 }

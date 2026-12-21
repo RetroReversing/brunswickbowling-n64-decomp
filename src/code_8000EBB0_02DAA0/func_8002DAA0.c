@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002DAA0(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x24);
+/* Returns the signed 16-bit value at offset 0x24 of an object. */ s16 func_8002DAA0(void *obj) {
+    return M2C_FIELD(obj, s16 *, 0x24);
 }
 

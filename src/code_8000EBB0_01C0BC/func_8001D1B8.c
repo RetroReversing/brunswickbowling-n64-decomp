@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800235F0(void *); /* matched callee */
+void initMenuRecord(void *); /* matched callee */
 M2C_UNK func_80023634(void *, s32, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_800832D4;
 
-void func_8001D1B8(void *arg0) {
-    func_800235F0(arg0);
-    func_80023634(arg0, M2C_FIELD(arg0, s32 *, 0x50), &D_800832D4, 2, M2C_FIELD(&D_800832D4, s32 *, 4), 0);
+/* Initialises a menu record, then sets up its entry list from the table at D_800832D4. */ void func_8001D1B8(void *record) {
+    initMenuRecord(record);
+    func_80023634(record, M2C_FIELD(record, s32 *, 0x50), &D_800832D4, 2, M2C_FIELD(&D_800832D4, s32 *, 4), 0);
 }

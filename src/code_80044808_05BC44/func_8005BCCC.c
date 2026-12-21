@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A7C;
+extern s32 seqFallbackBank;
 
-s32 func_8005BCCC(void) {
-    return D_800A5A7C;
+/* Returns the sequence fallback bank number. */ s32 func_8005BCCC(void) {
+    return seqFallbackBank;
 }
 

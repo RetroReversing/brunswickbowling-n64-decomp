@@ -10,7 +10,7 @@ typedef struct Mode {
     u32 unk0, unk4, width, burst, vsync, hsync, leap, hvideo, xscale, unk24;
     struct { u32 origin, yscale, vvideo, vburst, vintr; } f[2];
 } Mode;
-extern ViContext *D_80097E54, *D_80097E50;
+extern ViContext *viActiveContext, *viPendingContext;
 extern s32 D_80097E7C;
 extern volatile u32 D_A4400000;
 extern s32 osVirtualToPhysical(s32);
@@ -34,13 +34,13 @@ extern s32 osVirtualToPhysical(s32);
  * active and pending contexts. Context flags: 0x02 keep the mode's xscale
  * fraction, 0x04 scale yscale by yfactor, 0x20 blank horizontal video,
  * 0x40 black frame (no yscale, buffer origin), 0x80 yscale from origin. */
-void __osViSwapContext(void) {
-    ViContext *new_active_ctx;
+/* Programs the VI registers from the active display context and swaps the active and pending contexts (libultra __osViSwapContext). */ void __osViSwapContext(void) {
+    ViContext *newActiveCtx;
     ViContext *ctx;
     Mode *mode;
     s32 field, origin, hvideo, vvideo; u32 ctrl;
     u32 scaled;
-    ctx = D_80097E54;
+    ctx = viActiveContext;
     field = VI_CURRENT & 1;
     mode = ctx->mode;
     origin = osVirtualToPhysical(ctx->buffer) + mode->f[field].origin;
@@ -72,10 +72,10 @@ void __osViSwapContext(void) {
     VI_X_SCALE = ctx->xscale;
     VI_Y_SCALE = ctx->yscale;
     ctrl = ctx->control;
-    new_active_ctx = D_80097E50;
-    D_80097E50 = ctx;
-    D_80097E54 = new_active_ctx;
+    newActiveCtx = viPendingContext;
+    viPendingContext = ctx;
+    viActiveContext = newActiveCtx;
     VI_CONTROL = ctrl;
-    __builtin_memcpy(new_active_ctx, ctx, sizeof(ViContext));
+    __builtin_memcpy(newActiveCtx, ctx, sizeof(ViContext));
 }
 

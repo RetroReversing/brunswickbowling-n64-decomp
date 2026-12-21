@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
-extern char D_800780B8[];
-extern char D_8008CC80[];
+extern char containerObjectType[];
+extern char voiceContainerVtable[];
+extern char voiceContainer[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_8008CC80;
-void func_800392BC(void) {
-    void *temp_v0;
+/* Sets up the voiceContainer global: an empty circular child list at +0x8, then its vtable at +0x10 (the base vtable store is overwritten, as in the original). */ void func_800392BC(void) {
+    void *listHead;
 
     do {
-    ((PtrRec_D_8008CC80 *) D_8008CC80)->f10 = D_80075A20;
-    temp_v0 = D_8008CC80 + 8;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_8008CC80 *) D_8008CC80)->f8 = temp_v0;
-    ((PtrRec_D_8008CC80 *) D_8008CC80)->f10 = D_800780B8;
+    ((PtrRec_D_8008CC80 *) voiceContainer)->f10 = containerObjectType;
+    listHead = voiceContainer + 8;
+    M2C_FIELD(listHead, void **, 4) = listHead;
+    ((PtrRec_D_8008CC80 *) voiceContainer)->f8 = listHead;
+    ((PtrRec_D_8008CC80 *) voiceContainer)->f10 = voiceContainerVtable;
     } while (0);
 }
 

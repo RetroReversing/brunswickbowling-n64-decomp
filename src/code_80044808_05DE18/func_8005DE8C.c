@@ -17,16 +17,16 @@
 /* adapted from similar verified C in Fwave in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Reads a variable-length 7-bit / 15-bit encoded value from `src` and stores it
  * into the 16-bit field at `dst + 0xA6`. Returns the advanced `src` pointer. */
-u8 *func_8005DE8C(u8 *dst, u8 *src) {
-    u32 val;
-    u32 byte2;
+/* Reads a 1- or 2-byte packed value from the stream (7 bits in the first byte when the top bit is set) into the 16-bit field at state+0xA6, and returns the advanced stream pointer. */ u8 *func_8005DE8C(u8 *state, u8 *stream) {
+    u32 value;
+    u32 lowByte;
 
-    val = *src++;
-    if (val & 0x80) {
-        byte2 = *src++;
-        val = byte2 | ((val & 0x7F) << 8);
+    value = *stream++;
+    if (value & 0x80) {
+        lowByte = *stream++;
+        value = lowByte | ((value & 0x7F) << 8);
     }
-    *(s16 *)(dst + 174) = val;
-    return src;
+    *(s16 *)(state + 174) = value;
+    return stream;
 }
 

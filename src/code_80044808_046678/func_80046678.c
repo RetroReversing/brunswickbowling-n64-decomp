@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
-extern char D_800799B8[];
-extern char D_8008F370[];
+extern char containerObjectType[];
+extern char objectContainerVtable[];
+extern char objectContainer[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_8008F370;
-void func_80046678(void) {
-    void *temp_v0;
+/* Sets up objectContainer as an empty circular child list at +0x8, then stores its vtable at +0x10. The first vtable store is overwritten, as in the original. */ void func_80046678(void) {
+    void *listHead;
 
     do {
-    ((PtrRec_D_8008F370 *) D_8008F370)->f10 = D_80075A20;
-    temp_v0 = D_8008F370 + 8;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_8008F370 *) D_8008F370)->f8 = temp_v0;
-    ((PtrRec_D_8008F370 *) D_8008F370)->f10 = D_800799B8;
+    ((PtrRec_D_8008F370 *) objectContainer)->f10 = containerObjectType;
+    listHead = objectContainer + 8;
+    M2C_FIELD(listHead, void **, 4) = listHead;
+    ((PtrRec_D_8008F370 *) objectContainer)->f8 = listHead;
+    ((PtrRec_D_8008F370 *) objectContainer)->f10 = objectContainerVtable;
     } while (0);
 }
 

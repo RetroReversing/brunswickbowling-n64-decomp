@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alHeapInit(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v1;
+/* Sets up a heap header: aligns the base address up to 16 bytes, stores the size, clears the fourth word, and makes the current pointer start at the aligned base. */ void alHeapInit(void *heap, s32 base, s32 size) {
+    s32 pad;
 
-    temp_v1 = 0x10 - (arg1 & 0xF);
-    if (temp_v1 != 0x10) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 + temp_v1);
+    pad = 0x10 - (base & 0xF);
+    if (pad != 0x10) {
+        M2C_FIELD(heap, s32 *, 0) = (s32) (base + pad);
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(heap, s32 *, 0) = base;
     }
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(heap, s32 *, 8) = size;
+    M2C_FIELD(heap, s32 *, 0xC) = 0;
+    M2C_FIELD(heap, s32 *, 4) = (s32) M2C_FIELD(heap, s32 *, 0);
 }
 

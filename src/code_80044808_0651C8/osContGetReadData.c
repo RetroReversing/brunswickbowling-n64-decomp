@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* Copies each connected controller's read result out of PIF RAM into padData, keeping the status fields for controllers with no error bits set. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800A771C;
-extern M2C_UNK D_800A7720;
+extern u8 __osMaxControllers;
+extern M2C_UNK __osContPifRam;
 
 struct __m2c_unaligned_output { u16 __m2c_unaligned_half0; u8 __m2c_unaligned_byte2; u8 __m2c_unaligned_byte3; u8 __m2c_unaligned_byte4; };
-void osContGetReadData(u16 *arg0) {
-    struct __m2c_unaligned_output *__m2c_unaligned_out = (struct __m2c_unaligned_output *)arg0;
-    u8 *__m2c_unaligned_src = (u8 *)&D_800A7720;
+void osContGetReadData(u16 *padData) {
+    struct __m2c_unaligned_output *padOut = (struct __m2c_unaligned_output *)padData;
+    u8 *pifSrc = (u8 *)&__osContPifRam;
     struct __m2c_unaligned_input {
         u8 __m2c_unaligned_padding[2];
         u8 __m2c_unaligned_byte2;
@@ -28,17 +28,16 @@ void osContGetReadData(u16 *arg0) {
         u16 __m2c_unaligned_half4;
         u8 __m2c_unaligned_byte6;
         u8 __m2c_unaligned_byte7;
-    } __m2c_unaligned_row;
-    int __m2c_unaligned_index;
+    } pifRow;
+    int channel;
 
-    for (__m2c_unaligned_index = 0; __m2c_unaligned_index < D_800A771C; __m2c_unaligned_index++, __m2c_unaligned_src += 8, __m2c_unaligned_out++) {
-        __m2c_unaligned_row = *(struct __m2c_unaligned_input *)__m2c_unaligned_src;
-        __m2c_unaligned_out->__m2c_unaligned_byte4 = (__m2c_unaligned_row.__m2c_unaligned_byte2 & 0xC0) >> 4;
-        if (__m2c_unaligned_out->__m2c_unaligned_byte4 == 0) {
-            __m2c_unaligned_out->__m2c_unaligned_half0 = __m2c_unaligned_row.__m2c_unaligned_half4;
-            __m2c_unaligned_out->__m2c_unaligned_byte2 = __m2c_unaligned_row.__m2c_unaligned_byte6;
-            __m2c_unaligned_out->__m2c_unaligned_byte3 = __m2c_unaligned_row.__m2c_unaligned_byte7;
+    for (channel = 0; channel < __osMaxControllers; channel++, pifSrc += 8, padOut++) {
+        pifRow = *(struct __m2c_unaligned_input *)pifSrc;
+        padOut->__m2c_unaligned_byte4 = (pifRow.__m2c_unaligned_byte2 & 0xC0) >> 4;
+        if (padOut->__m2c_unaligned_byte4 == 0) {
+            padOut->__m2c_unaligned_half0 = pifRow.__m2c_unaligned_half4;
+            padOut->__m2c_unaligned_byte2 = pifRow.__m2c_unaligned_byte6;
+            padOut->__m2c_unaligned_byte3 = pifRow.__m2c_unaligned_byte7;
         }
     }
 }
-

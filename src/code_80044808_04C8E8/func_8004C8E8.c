@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,27 +13,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80071668(s32);                           /* extern */
+void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(void *, void *);              /* extern */
 extern u16 D_8009C790;
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 
-void func_8004C8E8(void *arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
-    void *temp_v0_2;
+/* Clears the pair's two links, allocates two nodes from scoreHeap, links both
+ * into the pair and sets each node's value (valueA, valueB) and its 0x100 field. */
+void func_8004C8E8(void *pair, s32 valueA, s32 valueB) {
+    void *nodeA;
+    void *nodeB;
 
-    { M2C_FIELD(arg0, s32 *, 4) = 0; }
-    { { { M2C_FIELD(arg0, s32 *, 8) = 0; } } }
-    temp_v0 = func_80071668(D_8009C898);
-    { { { { func_800716D8(arg0, temp_v0); } } } }
-    { temp_v0_2 = func_80071668(D_8009C898); }
-    func_800716D8(arg0, temp_v0_2);
-    M2C_FIELD(temp_v0, s32 *, 0) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0x10) = 0x100;
-    M2C_FIELD(temp_v0_2, s32 *, 0) = arg2;
-    M2C_FIELD(temp_v0_2, s32 *, 0xC) = 0;
-    M2C_FIELD(temp_v0_2, s16 *, 0x10) = 0x100;
+    M2C_FIELD(pair, s32 *, 4) = 0;
+    M2C_FIELD(pair, s32 *, 8) = 0;
+    nodeA = poolPop(scoreHeap);
+    func_800716D8(pair, nodeA);
+    nodeB = poolPop(scoreHeap);
+    func_800716D8(pair, nodeB);
+    M2C_FIELD(nodeA, s32 *, 0) = valueA;
+    M2C_FIELD(nodeA, s32 *, 0xC) = 0;
+    M2C_FIELD(nodeA, s16 *, 0x10) = 0x100;
+    M2C_FIELD(nodeB, s32 *, 0) = valueB;
+    M2C_FIELD(nodeB, s32 *, 0xC) = 0;
+    M2C_FIELD(nodeB, s16 *, 0x10) = 0x100;
     D_8009C790 = 0xFE00;
 }
-

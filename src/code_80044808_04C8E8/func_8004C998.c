@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004C998(void *arg0) {
-    return *M2C_FIELD(arg0, s32 **, 4);
+/* Returns the first node link stored at +4 of a score pair (see initScorePair). */ s32 func_8004C998(void *pair) {
+    return *M2C_FIELD(pair, s32 **, 4);
 }
 

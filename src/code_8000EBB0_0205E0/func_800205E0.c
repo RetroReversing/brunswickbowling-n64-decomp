@@ -14,9 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800205E0(s32 arg0, s32 arg1) {
+/**
+ * Address of a pak bank entry.
+ */
+s32 func_800205E0(s32 bank, s32 index) {
   s32 temp;
-    temp = (arg1 * 0x50) + 0x168A;
-    return arg0 + temp;
+    temp = (index * 0x50) + 0x168A;
+    return bank + temp;
 }
 

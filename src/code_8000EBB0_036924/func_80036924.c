@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057060(M2C_UNK *, M2C_UNK *);        /* extern */
-extern M2C_UNK D_80071AD0;
-extern M2C_UNK D_80071BE8;
+M2C_UNK callFunctionTable(M2C_UNK *, M2C_UNK *);        /* extern */
+extern M2C_UNK initFuncTableStart;
+extern M2C_UNK initFuncTableEnd;
 
-void func_80036924(void) {
-    func_80057060(&D_80071AD0, &D_80071BE8);
+/* Runs every boot-time init function listed in initFuncTableStart..initFuncTableEnd. */ void func_80036924(void) {
+    callFunctionTable(&initFuncTableStart, &initFuncTableEnd);
 }
 

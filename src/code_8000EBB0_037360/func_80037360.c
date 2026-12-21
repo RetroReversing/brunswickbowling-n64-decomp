@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051188(void *);                      /* extern */
+M2C_UNK queueDrawRecord(void *);                      /* extern */
 
-void func_80037360(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x10) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x12) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x34) = 1;
-    func_80051188(arg0 + 0xC);
+/* Stores the x and y position in the object, marks it active at +0x34, and queues its draw record. */ void func_80037360(void *object, s16 x, s16 y) {
+    M2C_FIELD(object, s16 *, 0x10) = x;
+    M2C_FIELD(object, s16 *, 0x12) = y;
+    M2C_FIELD(object, s32 *, 0x34) = 1;
+    queueDrawRecord(object + 0xC);
 }
 

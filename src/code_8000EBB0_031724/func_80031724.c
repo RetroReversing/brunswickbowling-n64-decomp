@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8007F618[];
-extern char D_80081A08[];
+extern char playerNames[];
+extern char playerOrder[];
 
-s32 func_80031724(void *arg0) {
-    s32 var_a1;
-    void *temp_v1;
+/* Returns 1 if no player in the play order has a nonzero word at offset 0x28 in its record; config's count at 0x48 gives how many players to check. */ s32 func_80031724(void *config) {
+    s32 i;
+    void *rec;
 
-    var_a1 = 0;
+    i = 0;
     for (;;) {
-        if (var_a1 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-            temp_v1 = (*(var_a1 + D_80081A08) * 0x5C) + D_8007F618;
-            if (M2C_FIELD(temp_v1, s32 *, 0x28) != 0) {
+        if (i < (s32) M2C_FIELD(config, u8 *, 0x48)) {
+            rec = (*(i + playerOrder) * 0x5C) + playerNames;
+            if (M2C_FIELD(rec, s32 *, 0x28) != 0) {
                 return 0;
             }
-            var_a1 += 1;
+            i += 1;
             continue;
         }
         break;

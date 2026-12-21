@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800160A4(s32 arg0, s32 arg1) {
-    u8 *var_a0;
-    s32 temp;
+/* Deletes the character at charIndex from the name buffer at entry+8 by shifting the rest of the string left. */ void func_800160A4(s32 entry, s32 charIndex) {
+    u8 *cursor;
+    s32 nameOffset;
 
-    temp = arg1 + 8;
-    var_a0 = arg0 + temp;
-    if (*var_a0 != 0) {
+    nameOffset = charIndex + 8;
+    cursor = entry + nameOffset;
+    if (*cursor != 0) {
         do {
-            M2C_FIELD(var_a0, u8 *, 0) = M2C_FIELD(var_a0, u8 *, 1);
-            var_a0 += 1;
-        } while (*var_a0 != 0);
+            M2C_FIELD(cursor, u8 *, 0) = M2C_FIELD(cursor, u8 *, 1);
+            cursor += 1;
+        } while (*cursor != 0);
     }
 }
 

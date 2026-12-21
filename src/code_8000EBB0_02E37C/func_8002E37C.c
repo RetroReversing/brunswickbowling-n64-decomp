@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002DB00(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008AB10;
+M2C_UNK initPinRecordTable(M2C_UNK *);                   /* extern */
+extern M2C_UNK playerPinRecords;
 
-void func_8002E37C(void) {
-    func_8002DB00(&D_8008AB10);
+/* Initializes the player pin records object. */ void func_8002E37C(void) {
+    initPinRecordTable(&playerPinRecords);
 }
 

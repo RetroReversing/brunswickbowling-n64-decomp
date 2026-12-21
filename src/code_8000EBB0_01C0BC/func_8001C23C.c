@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C210();
+s32 listInsertAfter();
 
-void func_8001C23C(void *arg0, s32 *arg1) {
-    s32 sp10;
+/* Unlinks a node from its doubly linked list (next at +0, prev at +4) and re-inserts it after the node stored in *anchorPtr. */ void func_8001C23C(void *node, s32 *anchorPtr) {
+    s32 anchor;
 
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-    *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
-    sp10 = *arg1;
-    func_8001C210(arg0, &sp10);
+    M2C_FIELD(M2C_FIELD(node, void **, 0), void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
+    *M2C_FIELD(node, void ***, 4) = M2C_FIELD(node, void **, 0);
+    anchor = *anchorPtr;
+    listInsertAfter(node, &anchor);
 }
 

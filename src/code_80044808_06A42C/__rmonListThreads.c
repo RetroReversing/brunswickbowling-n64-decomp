@@ -50,11 +50,11 @@ typedef struct OSThread {
     u16 flags;
     s32 id;
 } OSThread;
-extern char D_800A8390[];
-extern OSThread* func_8006C950(void);
+extern char rmonReplyPkt[];
+extern OSThread* __osGetActiveQueue(void);
 
-/* Answers a remote-monitor request with the list of thread ids (or a single id for method 1) and sends the reply. */ s32 __rmonListThreads(KKObjectRequest* request) {
-    KKObjsEvent* reply = (KKObjsEvent*)D_800A8390;
+/* Answers a remote-monitor request with the list of thread ids (or a single id for method 1) and sends the reply. */ /* Answers a remote-monitor request with the list of thread ids (or a single id for method 1) and sends the reply. */ s32 __rmonListThreads(KKObjectRequest* request) {
+    KKObjsEvent* reply = (KKObjsEvent*)rmonReplyPkt;
     OSThread* thread;
 
     reply->object = (request->object == -1) ? 0x3EA : request->object;
@@ -62,7 +62,7 @@ extern OSThread* func_8006C950(void);
         reply->objs.number = 1;
         reply->objs.objects[0] = 0x3E8;
     } else {
-        thread = func_8006C950();
+        thread = __osGetActiveQueue();
         reply->objs.number = 0;
         while (thread->priority != -1) {
             if (thread->id != 0) {

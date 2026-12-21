@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004CDEC(M2C_UNK, M2C_UNK);                /* extern */
-extern u32 D_8007C3F4;
+s32 allocFromHeapTop(M2C_UNK, M2C_UNK);                /* extern */
+extern u32 workBuffer;
 
-void func_8003694C(void) {
-    D_8007C3F4 = func_8004CDEC(0x28380, 0x10);
+/* Allocates the 0x28380-byte work buffer from the top of the heap, 16-byte aligned, and stores it in workBuffer. */ void func_8003694C(void) {
+    workBuffer = allocFromHeapTop(0x28380, 0x10);
 }
 

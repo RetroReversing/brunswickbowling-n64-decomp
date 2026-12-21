@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011700(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8007DA48;
-extern M2C_UNK D_8007F218;
+M2C_UNK initBowler(M2C_UNK *);                   /* extern */
+extern M2C_UNK playerRecs;
+extern M2C_UNK scratchRecord;
 
-void func_80012FAC(void) {
-    M2C_UNK *var_s1;
-    s32 var_s0;
+/* Initialises the five player bowler records and the scratch record. */ void func_80012FAC(void) {
+    M2C_UNK *rec;
+    s32 remaining;
 
-    var_s1 = &D_8007DA48;
-    var_s0 = 5;
+    rec = &playerRecs;
+    remaining = 5;
     do {
-        func_80011700(var_s1);
-        var_s0 -= 1;
-        var_s1 += 113;
-    } while (var_s0 != -1);
-    func_80011700(&D_8007F218);
+        initBowler(rec);
+        remaining -= 1;
+        rec += 113;
+    } while (remaining != -1);
+    initBowler(&scratchRecord);
 }
 

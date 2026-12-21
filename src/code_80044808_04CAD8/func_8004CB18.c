@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004CAD8(s32);                             /* extern */
-M2C_UNK func_8004CF34(s32, s32);                    /* extern */
+s32 allocDataBlock(s32);                             /* extern */
+M2C_UNK zeroWords(s32, s32);                    /* extern */
 
-s32 func_8004CB18(s32 arg0, s32 arg1) {
-    s32 temp_lo;
-    s32 temp_v0;
+/* Allocates a data block for count elements of elemSize bytes, and zeroes it if the allocation succeeds. */ s32 func_8004CB18(s32 count, s32 elemSize) {
+    s32 totalSize;
+    s32 block;
 
-    temp_lo = arg0 * arg1;
-    temp_v0 = func_8004CAD8(temp_lo);
-    if (temp_v0 != 0) {
-        func_8004CF34(temp_v0, temp_lo);
+    totalSize = count * elemSize;
+    block = allocDataBlock(totalSize);
+    if (block != 0) {
+        zeroWords(block, totalSize);
     }
-    return temp_v0;
+    return block;
 }
 

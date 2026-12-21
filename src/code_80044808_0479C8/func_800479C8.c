@@ -15,25 +15,25 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80038AB0(M2C_UNK, void *);                 /* extern */
-M2C_UNK func_80038B78(void *);                      /* extern */
-M2C_UNK func_80047A68(void *);                      /* extern */
-s32 func_8004C9A8(s32, s32, M2C_UNK);               /* extern */
-M2C_UNK func_8004CBA0(s32, s32);                    /* extern */
-extern s32 D_80095B10;
-extern s32 D_8009C898;
+M2C_UNK clearAnimEntry(void *);                      /* extern */
+M2C_UNK syncEntryTable(void *);                      /* extern */
+s32 heapAllocAligned(s32, s32, M2C_UNK);               /* extern */
+M2C_UNK freeFromScoreHeap(s32, s32);                    /* extern */
+extern s32 slotHeapBlock;
+extern s32 scoreHeap;
 
 typedef struct { u8 pad_0[0xC4]; s32 fC4; void * fC8; } PtrRec_arg0;
-s32 func_800479C8(void *arg0, M2C_UNK arg1) {
-    s32 temp_s0;
+/* Clears the owner's current animation entry, frees the old shadow table, allocates a new one sized to the entry count, loads the named animation, syncs the entry table, and returns the load result. */ s32 func_800479C8(void *owner, M2C_UNK animName) {
+    s32 result;
 
-    func_80038B78(((PtrRec_arg0 *) arg0)->fC8);
-    if (D_80095B10 != 0) {
-        func_8004CBA0(D_8009C898, D_80095B10);
+    clearAnimEntry(((PtrRec_arg0 *) owner)->fC8);
+    if (slotHeapBlock != 0) {
+        freeFromScoreHeap(scoreHeap, slotHeapBlock);
     }
-    M2C_FIELD(((PtrRec_arg0 *) arg0)->fC8, s32 *, 0x20) = (s32) ((PtrRec_arg0 *) arg0)->fC4;
-    D_80095B10 = func_8004C9A8(D_8009C898, M2C_FIELD(((PtrRec_arg0 *) arg0)->fC8, s32 *, 4) * 0x10, 0x10);
-    temp_s0 = func_80038AB0(arg1, ((PtrRec_arg0 *) arg0)->fC8);
-    func_80047A68(arg0);
-    return temp_s0;
+    M2C_FIELD(((PtrRec_arg0 *) owner)->fC8, s32 *, 0x20) = (s32) ((PtrRec_arg0 *) owner)->fC4;
+    slotHeapBlock = heapAllocAligned(scoreHeap, M2C_FIELD(((PtrRec_arg0 *) owner)->fC8, s32 *, 4) * 0x10, 0x10);
+    result = func_80038AB0(animName, ((PtrRec_arg0 *) owner)->fC8);
+    syncEntryTable(owner);
+    return result;
 }
 

@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006CF10();                                /* extern */
-s32 func_8006D060();                                /* extern */
+s32 readPendingCounter();                                /* extern */
+s32 readActiveCounter();                                /* extern */
 
-s32 __scTaskReady(s32 arg0) {
-    s32 temp_s0;
+/* Returns task if the pending and active task counters match, meaning the task can run now; otherwise returns 0. */ s32 __scTaskReady(s32 task) {
+    s32 pendingCount;
 
-    if (arg0 != 0) {
-        temp_s0 = func_8006CF10();
-        return arg0 & -(temp_s0 == func_8006D060());
+    if (task != 0) {
+        pendingCount = readPendingCounter();
+        return task & -(pendingCount == readActiveCounter());
     }
     return 0;
 }

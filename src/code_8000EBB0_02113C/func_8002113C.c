@@ -14,40 +14,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800205F8(s32, s32);                      /* extern */
+void *getSlotRecord(s32, s32);                      /* extern */
 
-s32 func_8002113C(s32 arg0, void *arg1) {
-    s32 var_s0;
-    s32 var_v0;
+/* Scans the six slots of slotTable for one whose key matches key: returns its index on a match, -2 on the first free slot, or -1 if neither is found. */ s32 func_8002113C(s32 slotTable, void *key) {
+    s32 slot;
+    s32 result;
     s32 var_v0_2;
-    s32 var_v1;
-    u8 temp_a1;
-    void *temp_v0;
+    s32 keyMatches;
+    u8 recordTag;
+    void *record;
 
-    var_s0 = 0;
+    slot = 0;
 loop_1:
-    if (var_s0 < 6) {
-        temp_v0 = func_800205F8(arg0, var_s0);
-        temp_a1 = M2C_FIELD(temp_v0, u8 *, 0);
-        var_v1 = 0;
-        if (M2C_FIELD(arg1, u8 *, 0) == temp_a1) {
-            var_v1 = M2C_FIELD(arg1, u8 *, 1) == M2C_FIELD(temp_v0, u8 *, 1);
+    if (slot < 6) {
+        record = getSlotRecord(slotTable, slot);
+        recordTag = M2C_FIELD(record, u8 *, 0);
+        keyMatches = 0;
+        if (M2C_FIELD(key, u8 *, 0) == recordTag) {
+            keyMatches = M2C_FIELD(key, u8 *, 1) == M2C_FIELD(record, u8 *, 1);
         }
-        var_v0 = var_s0;
-        if (var_v1 == 0) {
-            var_v0 = 0;
-            if (temp_a1 == 0) {
-                var_v0 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
+        result = slot;
+        if (keyMatches == 0) {
+            result = 0;
+            if (recordTag == 0) {
+                result = M2C_FIELD(record, u8 *, 1) == 0;
             }
-            if (var_v0 == 0) {
-                var_s0 += 1;
+            if (result == 0) {
+                slot += 1;
                 goto loop_1;
             }
-            var_v0 = -2;
+            result = -2;
         }
     } else {
-        var_v0 = -1;
+        result = -1;
     }
-    return var_v0;
+    return result;
 }
 

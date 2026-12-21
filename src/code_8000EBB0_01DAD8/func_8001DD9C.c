@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800233B0();                            /* extern */
-M2C_UNK func_8003E740(M2C_UNK *);                   /* extern */
-M2C_UNK func_8003EB8C(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8003ED40(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80083588;
-extern M2C_UNK D_80083AF0;
+M2C_UNK freeSpriteGroup(M2C_UNK *);                   /* extern */
+M2C_UNK showFaceSprite(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK initSceneObjects(M2C_UNK *);                   /* extern */
+extern M2C_UNK selectMenuList;
+extern M2C_UNK scoreScreenObj;
 
-void func_8001DD9C(s32 arg0) {
+/* Called when the menu changes: clears the score screen's face sprite, and if the new menu is selectMenuList, rebuilds the score screen's scene objects. */ void func_8001DD9C(s32 nextMenu) {
     func_800233B0();
-    func_8003EB8C(&D_80083AF0, 0);
-    if (arg0 == &D_80083588) {
-        func_8003E740(&D_80083AF0);
-        func_8003ED40(&D_80083AF0);
+    showFaceSprite(&scoreScreenObj, 0);
+    if (nextMenu == &selectMenuList) {
+        freeSpriteGroup(&scoreScreenObj);
+        initSceneObjects(&scoreScreenObj);
     }
 }
 

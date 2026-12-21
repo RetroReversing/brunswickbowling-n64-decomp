@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80097E50;
+extern s32 viPendingContext;
 
-s32 func_8006D3E0(void) {
-    return D_80097E50;
+/* Returns the context pointer the VI manager thread last queued (viPendingContext). */ s32 func_8006D3E0(void) {
+    return viPendingContext;
 }
 

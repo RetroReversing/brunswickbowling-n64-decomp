@@ -33,19 +33,20 @@ typedef struct {
     Inner65D4C *b;
     u8 pad7C[0x13C - 0x7C];
 } Ent65D4C;
-extern s32 D_800A5A54;
-extern Ent65D4C *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern Ent65D4C *voiceChannels;
 
-s32 func_8005BF3C(s32 id) {
+/* Returns the value of the voice channel with channelId: the alt field of its a entry if set, otherwise the val field of its b entry. Returns 0 if channelId is 0 or no channel matches. */
+s32 func_8005BF3C(s32 channelId) {
     s32 index;
     Ent65D4C *channel;
 
-    if (id == 0) {
+    if (channelId == 0) {
         return 0;
     }
-    channel = D_800A5A5C;
-    for (index = 0; index < D_800A5A54; index++, channel++) {
-        if (channel->id == id) {
+    channel = voiceChannels;
+    for (index = 0; index < voiceChannelCount; index++, channel++) {
+        if (channel->id == channelId) {
             if (channel->a != 0) {
                 return channel->a->alt;
             }
@@ -54,4 +55,3 @@ s32 func_8005BF3C(s32 id) {
     }
     return 0;
 }
-

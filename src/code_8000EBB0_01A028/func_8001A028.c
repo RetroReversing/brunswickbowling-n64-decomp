@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002BD80(s16);                             /* extern */
-extern s32 D_80089944;
-extern s32 D_8008AB10;
+s32 isSplitLeave(s16);                             /* extern */
+extern s32 tallyDisabled;
+extern s32 playerPinRecords;
 
-void func_8001A028(void *arg0, s16 arg1) {
-    u16 temp_v1;
+/* Sets the frame's split-leave score to 0, then, unless scoring or tallying is disabled and the pin mask is a split leave, adds 1 plus a bonus for the matching pin groups. */ void func_8001A028(void *frame, s16 pinMask) {
+    u16 baseScore;
 
-    M2C_FIELD(arg0, u16 *, 0x16) = 0U;
-    if ((D_8008AB10 == 0) && (D_80089944 == 0) && (func_8002BD80(arg1) != 0)) {
-        temp_v1 = M2C_FIELD(arg0, u16 *, 0x16);
-        M2C_FIELD(arg0, u16 *, 0x16) = (u16) (temp_v1 + 1);
-        if ((arg1 & 0x2980) && (arg1 & 0x1260)) {
-            M2C_FIELD(arg0, u16 *, 0x16) = (u16) (temp_v1 + 2);
-            if (arg1 == 0x120) {
-                M2C_FIELD(arg0, u16 *, 0x16) = (u16) (temp_v1 + 3);
+    M2C_FIELD(frame, u16 *, 0x16) = 0U;
+    if ((playerPinRecords == 0) && (tallyDisabled == 0) && (isSplitLeave(pinMask) != 0)) {
+        baseScore = M2C_FIELD(frame, u16 *, 0x16);
+        M2C_FIELD(frame, u16 *, 0x16) = (u16) (baseScore + 1);
+        if ((pinMask & 0x2980) && (pinMask & 0x1260)) {
+            M2C_FIELD(frame, u16 *, 0x16) = (u16) (baseScore + 2);
+            if (pinMask == 0x120) {
+                M2C_FIELD(frame, u16 *, 0x16) = (u16) (baseScore + 3);
             }
         }
     }

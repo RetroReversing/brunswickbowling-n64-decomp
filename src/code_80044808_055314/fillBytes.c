@@ -15,29 +15,29 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void storeWord(u8 *, u32);
-void func_80054FB4(u8 *, u8);
+void piWriteWord(u8 *, u32);
+void piWriteByteAt(u8 *, u8);
 
 /* Fills n bytes at dst with value c. Unaligned head and tail bytes go through
- * func_80054FB4; the aligned middle is written a word at a time with storeWord. */
-void fillBytes(u8 *dst, u8 value, u32 count) {
+ * piWriteByteAt; the aligned middle is written a word at a time with piWriteWord. */
+/* Fills count bytes at dst with one byte value, byte-by-byte until aligned, then a word at a time. */ void fillBytes(u8 *dst, u8 fillByte, u32 remaining) {
     u32 word;
 
-    while (count != 0 && ((u32) dst & 3) != 0) {
-        func_80054FB4(dst++, value & 0xFF);
-        count--;
+    while (remaining != 0 && ((u32) dst & 3) != 0) {
+        piWriteByteAt(dst++, fillByte & 0xFF);
+        remaining--;
     }
-    if (count >= 4) {
-        {u32 t = value & 0xFF;
+    if (remaining >= 4) {
+        {u32 t = fillByte & 0xFF;
         word = (t << 24) | (t << 16) | (t << 8) | t;}
         do {
-            storeWord(dst, word);
-            count -= 4;
+            piWriteWord(dst, word);
+            remaining -= 4;
             dst += 4;
-        } while (count >= 4);
+        } while (remaining >= 4);
     }
-    while (count != 0) {
-        func_80054FB4(dst++, value & 0xFF);
-        count--;
+    while (remaining != 0) {
+        piWriteByteAt(dst++, fillByte & 0xFF);
+        remaining--;
     }
 }

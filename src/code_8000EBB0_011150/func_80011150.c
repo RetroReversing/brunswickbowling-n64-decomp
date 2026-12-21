@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern int D_8008B3DC;
+extern int oilPatternIndex;
 typedef struct { s32 w[0x1C4 / 4]; } Rec1C4;
 typedef struct { s32 w[0x5C / 4]; } Rec5C;
 typedef struct {
@@ -25,33 +25,33 @@ typedef struct {
     Rec1C4 a;
     Rec5C b;
 } Obj;
-s32 func_80013348();
-s32 func_80013394();
-s32 func_8002AB14(s32);
+s32 resetMatchState();
+s32 initScoreScreen();
+s32 randRange(s32);
 s32 func_80034244();
 extern s32 D_8007DA40;
-extern Rec1C4 D_8007DA48;
-extern Rec5C D_8007F618;
-extern char D_8008BA90[];
+extern Rec1C4 playerRecs;
+extern Rec5C playerNames;
+extern char gameState[];
 typedef struct { s32 unk0; s32 unk4; } Pair;
 extern Pair D_8008B3D8;
 
-void func_80011150(Obj *arg0, s32 arg1) {
+/* Resets a pooled player slot: snapshots the player records and names if a save is pending, rolls a new random seed, then resets match state. */ void func_80011150(Obj *slot, s32 arg1) {
     if (D_8007DA40 > 0) {
-        arg0->unk10 = D_8007DA40;
-        arg0->a = D_8007DA48;
-        arg0->b = D_8007F618;
+        slot->unk10 = D_8007DA40;
+        slot->a = playerRecs;
+        slot->b = playerNames;
         D_8007DA40 = 0;
     } else {
-        arg0->unk10 = -1;
+        slot->unk10 = -1;
     }
-    arg0->unk14 = D_8008B3D8.unk4;
-    D_8008B3D8.unk4 = func_8002AB14(0xF);
-    arg0->unk4 = 1;
-    arg0->unk0 = 0;
-    arg0->unk8 = 0;
-    func_80013348();
-    func_80013394(0);
-    func_80034244(D_8008BA90);
+    slot->unk14 = D_8008B3D8.unk4;
+    D_8008B3D8.unk4 = randRange(0xF);
+    slot->unk4 = 1;
+    slot->unk0 = 0;
+    slot->unk8 = 0;
+    resetMatchState();
+    initScoreScreen(0);
+    func_80034244(gameState);
 }
 

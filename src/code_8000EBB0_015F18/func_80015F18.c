@@ -15,19 +15,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK strcpy(void *, M2C_UNK);             /* extern */
-extern M2C_UNK D_80073EF0;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK textObjectVtable;
+extern M2C_UNK assignControllerText;
 
-void *func_80015F18(void *arg0, s32 arg1, s16 arg2, M2C_UNK arg3, M2C_UNK *arg4) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_80073EF0;
-    if (arg4 == NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 4) = &D_8008CF28;
+/* Sets up a text box: vtable, completion callback (defaults to assignControllerText), width and height, and copies in its text. */ void *func_80015F18(void *box, s32 width, s16 height, M2C_UNK text, M2C_UNK *callback) {
+    M2C_FIELD(box, M2C_UNK **, 0) = &textObjectVtable;
+    if (callback == NULL) {
+        M2C_FIELD(box, M2C_UNK **, 4) = &assignControllerText;
     } else {
-        M2C_FIELD(arg0, M2C_UNK **, 4) = arg4;
+        M2C_FIELD(box, M2C_UNK **, 4) = callback;
     }
-    M2C_FIELD(arg0, s16 *, 0x108) = (s16) (arg1 + 0x14);
-    M2C_FIELD(arg0, s16 *, 0x10A) = arg2;
-    strcpy(arg0 + 8, arg3);
-    return arg0;
+    M2C_FIELD(box, s16 *, 0x108) = (s16) (width + 0x14);
+    M2C_FIELD(box, s16 *, 0x10A) = height;
+    strcpy(box + 8, text);
+    return box;
 }
 

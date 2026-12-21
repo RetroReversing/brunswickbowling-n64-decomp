@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800A5A7C;
+extern void *seqFallbackBank;
 
-void func_8005BCA8(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        D_800A5A7C = arg0;
+/* Makes bank the fallback sequence bank if it is non-NULL and its field at +0x10 is negative. */ void func_8005BCA8(void *bank) {
+    if ((bank != NULL) && (M2C_FIELD(bank, s32 *, 0x10) < 0)) {
+        seqFallbackBank = bank;
     }
 }
 

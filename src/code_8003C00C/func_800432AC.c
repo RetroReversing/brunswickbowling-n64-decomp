@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80036F08(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_80037034(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8003732C(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8003933C(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_80039500();                            /* extern */
-M2C_UNK func_80039540();                            /* extern */
-extern M2C_UNK D_80079724;
+M2C_UNK initSprite(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK setSpriteFlags(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK initFont(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK resetFontSprite();                            /* extern */
+M2C_UNK buildFontSprite();                            /* extern */
+extern M2C_UNK uiSpriteBank;
 extern M2C_UNK D_80079760;
 extern M2C_UNK D_80079768;
 extern M2C_UNK D_80079774;
@@ -51,8 +51,8 @@ extern M2C_UNK D_8008CDF0;
 extern M2C_UNK D_8008CE30;
 extern M2C_UNK D_8008CE70;
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CEEC;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK blankEntry;
+extern M2C_UNK assignControllerText;
 extern M2C_UNK D_8008CFE8;
 extern M2C_UNK D_8008D2E8;
 extern M2C_UNK D_8008D5E8;
@@ -66,50 +66,50 @@ extern M2C_UNK D_8008F13C;
 extern M2C_UNK D_8008F17C;
 extern M2C_UNK func_80013E40;
 
-void func_800432AC(void) {
+/* Sets up the menu's font and button sprites: loads the three font sizes, then points each UI sprite at uiSpriteBank and applies its position/size/mode. */ void func_800432AC(void) {
     s32 pad[12];
-    func_80039500();
-    func_8003933C(&D_8008CEB0, &D_80079760, &D_8008D2E8);
-    func_8003933C(&D_8008CF28, &D_80079768, &D_8008D5E8);
-    func_8003933C(&D_8008CEEC, &D_80079774, &D_8008CFE8);
-    func_80039540();
-    func_80036F08(&D_8008CD70, &D_80079780, &D_80079724, 0);
-    func_80036F08(&D_8008CE30, &D_8007978C, &D_80079724, 0);
-    func_80036F08(&D_8008CDB0, &D_80079798, &D_80079724, 0);
-    func_80036F08(&D_8008CDF0, &D_800797A4, &D_80079724, 0);
-    func_80036F08(&D_8008CCF0, &D_800797B0, &D_80079724, 0);
-    func_80036F08(&D_8008CE70, &D_800797BC, &D_80079724, 0);
-    func_80036F08(&D_8008E8A0, &D_800797C8, &D_80079724, 0);
-    func_80036F08(&D_8008E960, &D_800797D0, &D_80079724, 0);
-    func_80036F08(&D_8008E860, &D_800797DC, &D_80079724, 0);
-    func_80036F08(&D_8008E920, &D_800797E4, &D_80079724, 0);
-    func_80036F08(&D_8008BD10, &D_800797EC, &D_80079724, 0);
-    func_80037034(&D_8008BD10, 0x1C, 1);
-    func_80037034(&D_8008BD10, 0x1E, 1);
+    resetFontSprite();
+    initFont(&D_8008CEB0, &D_80079760, &D_8008D2E8);
+    initFont(&assignControllerText, &D_80079768, &D_8008D5E8);
+    initFont(&blankEntry, &D_80079774, &D_8008CFE8);
+    buildFontSprite();
+    initSprite(&D_8008CD70, &D_80079780, &uiSpriteBank, 0);
+    initSprite(&D_8008CE30, &D_8007978C, &uiSpriteBank, 0);
+    initSprite(&D_8008CDB0, &D_80079798, &uiSpriteBank, 0);
+    initSprite(&D_8008CDF0, &D_800797A4, &uiSpriteBank, 0);
+    initSprite(&D_8008CCF0, &D_800797B0, &uiSpriteBank, 0);
+    initSprite(&D_8008CE70, &D_800797BC, &uiSpriteBank, 0);
+    initSprite(&D_8008E8A0, &D_800797C8, &uiSpriteBank, 0);
+    initSprite(&D_8008E960, &D_800797D0, &uiSpriteBank, 0);
+    initSprite(&D_8008E860, &D_800797DC, &uiSpriteBank, 0);
+    initSprite(&D_8008E920, &D_800797E4, &uiSpriteBank, 0);
+    initSprite(&D_8008BD10, &D_800797EC, &uiSpriteBank, 0);
+    setSpriteFlags(&D_8008BD10, 0x1C, 1);
+    setSpriteFlags(&D_8008BD10, 0x1E, 1);
     M2C_FIELD(&D_8008BD10, M2C_UNK **, 0x38) = &func_80013E40;
-    func_8003732C(&D_8008BD10, 2);
-    func_80036F08(&D_8008BD50, &D_800797EC, &D_80079724, 0);
-    func_80037034(&D_8008BD50, 0x1C, 2);
-    func_80037034(&D_8008BD50, 0x1E, 1);
+    setSpriteMode(&D_8008BD10, 2);
+    initSprite(&D_8008BD50, &D_800797EC, &uiSpriteBank, 0);
+    setSpriteFlags(&D_8008BD50, 0x1C, 2);
+    setSpriteFlags(&D_8008BD50, 0x1E, 1);
     M2C_FIELD(&D_8008BD50, M2C_UNK **, 0x38) = &func_80013E40;
-    func_8003732C(&D_8008BD50, 2);
+    setSpriteMode(&D_8008BD50, 2);
     M2C_FIELD(&D_8008BD50, f32 *, 0x2C) = 1.0f;
     M2C_FIELD(&D_8008BD50, f32 *, 0x30) = 1.0f;
-    func_80036F08(&D_8008BE90, &D_800797E4, &D_80079724, 0);
-    func_80036F08(&D_8008F0BC, &D_800797F4, &D_80079724, 0);
+    initSprite(&D_8008BE90, &D_800797E4, &uiSpriteBank, 0);
+    initSprite(&D_8008F0BC, &D_800797F4, &uiSpriteBank, 0);
     M2C_FIELD(&D_8008F0BC, s16 *, 0x10) = 0x53;
     M2C_FIELD(&D_8008F0BC, s16 *, 0x12) = 0x14;
-    func_8003732C(&D_8008F0BC, 2);
-    func_80036F08(&D_8008F0FC, &D_800797FC, &D_80079724, 0);
+    setSpriteMode(&D_8008F0BC, 2);
+    initSprite(&D_8008F0FC, &D_800797FC, &uiSpriteBank, 0);
     M2C_FIELD(&D_8008F0FC, s16 *, 0x10) = 0x153;
     M2C_FIELD(&D_8008F0FC, s16 *, 0x12) = 0x14;
-    func_8003732C(&D_8008F0FC, 2);
-    func_80036F08(&D_8008F13C, &D_80079804, &D_80079724, 0);
+    setSpriteMode(&D_8008F0FC, 2);
+    initSprite(&D_8008F13C, &D_80079804, &uiSpriteBank, 0);
     M2C_FIELD(&D_8008F13C, s16 *, 0x10) = 0x1E0;
     M2C_FIELD(&D_8008F13C, s16 *, 0x12) = 4;
-    func_80036F08(&D_8008C2D0, &D_80079804, &D_80079724, 0);
+    initSprite(&D_8008C2D0, &D_80079804, &uiSpriteBank, 0);
     M2C_FIELD(&D_8008C2D0, s16 *, 0x10) = 0x1E0;
     M2C_FIELD(&D_8008C2D0, s16 *, 0x12) = 4;
-    func_80036F08(&D_8008F17C, &D_8007980C, &D_80079724, 0);
+    initSprite(&D_8008F17C, &D_8007980C, &uiSpriteBank, 0);
 }
 

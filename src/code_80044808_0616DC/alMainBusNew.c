@@ -14,14 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80063050();
+s32 alSaveInit();
 extern s32 func_80063070;
-extern s32 func_800631B0;
+extern s32 fxListPush;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_80063050(arg0, &func_80063070, &func_800631B0, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/**
+ * Initialise audio main bus.
+ */
+void alMainBusNew(void *bus, s32 synth, s32 maxFxCount) {
+    alSaveInit(bus, &func_80063070, &fxListPush, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = maxFxCount;
+    M2C_FIELD(bus, s32 *, 0x1C) = synth;
 }
 

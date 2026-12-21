@@ -3,29 +3,31 @@
 typedef struct {
     u32 flags;
     s16 pos[4];
-    s8 b[3];
+    s8 rgb[3];
     s8 pad;
-    u16 c;
+    u16 border;
     u32 extra;
-} Rec;
+} DrawRec;
 
-s32 func_80051240(void *, s32);
-s32 func_800580A0(void *, s32, s32);
+s32 queueDrawRec(void *rec, s32 owner);
+s32 memsetBytes(void *, s32, s32);
 
-void func_80045050(void *arg0, s16 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u32 arg9) {
-    Rec rec;
+/* Builds a HUD draw request from the arguments and queues it. The mode value selects
+ * the style bits; a nonzero border flag adds the border bit. */
+void func_80045050(void *owner, s16 x, s16 y, u16 border, s32 w, s32 h, s32 r, s32 g, s32 b, u32 mode) {
+    DrawRec rec;
 
-    func_800580A0(&rec, 0, 0x14);
+    memsetBytes(&rec, 0, 0x14);
     rec.flags = 0x40000000;
-    rec.pos[0] = arg1;
-    rec.pos[1] = arg2;
-    rec.c = arg3;
-    rec.pos[2] = (s16) arg4;
-    rec.pos[3] = (s16) arg5;
-    rec.b[0] = (s8) arg6;
-    rec.b[1] = (s8) arg7;
-    rec.b[2] = (s8) arg8;
-    switch (arg9) {
+    rec.pos[0] = x;
+    rec.pos[1] = y;
+    rec.border = border;
+    rec.pos[2] = (s16) w;
+    rec.pos[3] = (s16) h;
+    rec.rgb[0] = (s8) r;
+    rec.rgb[1] = (s8) g;
+    rec.rgb[2] = (s8) b;
+    switch (mode) {
     case 1:
     case 2:
         break;
@@ -42,8 +44,8 @@ void func_80045050(void *arg0, s16 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5,
         rec.flags |= 0x20000000;
         break;
     }
-    if (rec.c != 0) {
+    if (rec.border != 0) {
         rec.flags |= 4;
     }
-    func_80051240(&rec, *(s32 *)((s8 *)arg0 + 4));
+    queueDrawRec(&rec, *(s32 *)((s8 *)owner + 4));
 }

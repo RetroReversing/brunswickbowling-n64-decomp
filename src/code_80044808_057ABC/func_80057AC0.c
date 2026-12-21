@@ -1,26 +1,26 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern f64 D_80079DF0, D_80079DF8, D_80079E00;
+extern f64 twoTo32, twoTo16, D_80079E00;
 typedef union { u64 n; struct { u32 hi, lo; } w; } Words;
-f64 func_80057AC0(s64 arg0) {
-    Words a;
-    s32 negative;
+/* Converts a signed 64-bit integer to a double, building it from its two 32-bit halves (each read as unsigned) and scaling the high half by 2^32. */ f64 func_80057AC0(s64 value) {
+    Words words;
+    s32 isNegative;
     f64 high, low;
-    s64 upper;
-    a.n = (u64)arg0;
-    negative = 0;
-    if (arg0 < 0) {
-        a.n = 0ULL - a.n;
-        negative = 1;
+    s64 hiWord;
+    words.n = (u64)value;
+    isNegative = 0;
+    if (value < 0) {
+        words.n = 0ULL - words.n;
+        isNegative = 1;
     }
-    upper = (s64)a.n >> 32;
-    high = (f64)(s32)upper;
-    if ((s32)upper < 0) high += D_80079DF0;
-    high *= D_80079DF8;
-    low = (f64)(s32)a.w.lo;
-    high *= D_80079DF8;
-    if ((s32)a.w.lo < 0) low += D_80079E00;
-    if (negative) return -(high + low);
+    hiWord = (s64)words.n >> 32;
+    high = (f64)(s32)hiWord;
+    if ((s32)hiWord < 0) high += twoTo32;
+    high *= twoTo16;
+    low = (f64)(s32)words.w.lo;
+    high *= twoTo16;
+    if ((s32)words.w.lo < 0) low += D_80079E00;
+    if (isNegative) return -(high + low);
     return high + low;
 }
 

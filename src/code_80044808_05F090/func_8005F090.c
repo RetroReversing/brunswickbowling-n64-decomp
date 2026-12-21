@@ -25,26 +25,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800978C4;
+extern void *synFxParamTable;
 
-s32 func_8005F090(void) {
+/* Returns the largest second-word slot count among the NULL-terminated entries of synFxParamTable. */ s32 func_8005F090(void) {
     void **__base_D_80083A54;
-    s32 temp_v1;
-    s32 var_a1;
-    void **var_a0;
+    s32 slots;
+    s32 maxSlots;
+    void **entry;
 
-    var_a1 = 0;
-    __base_D_80083A54 = &D_800978C4;
+    maxSlots = 0;
+    __base_D_80083A54 = &synFxParamTable;
     if ((*__base_D_80083A54) != NULL) {
-        var_a0 = __base_D_80083A54;
+        entry = __base_D_80083A54;
         do {
-            temp_v1 = M2C_FIELD(*var_a0, s32 *, 4);
-            if (var_a1 < temp_v1) {
-                var_a1 = temp_v1;
+            slots = M2C_FIELD(*entry, s32 *, 4);
+            if (maxSlots < slots) {
+                maxSlots = slots;
             }
-            var_a0 += 1;
-        } while (*var_a0 != NULL);
+            entry += 1;
+        } while (*entry != NULL);
     }
-    return var_a1;
+    return maxSlots;
 }
 

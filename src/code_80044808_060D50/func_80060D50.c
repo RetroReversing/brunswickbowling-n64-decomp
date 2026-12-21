@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80060D50(void) {
+/* Reads the audio interface length register: the bytes still queued for DMA. */ s32 func_80060D50(void) {
     return *(volatile s32 *)0xA4500004;
 }
 

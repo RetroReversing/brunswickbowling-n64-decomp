@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BDE4();
-s32 func_800239EC();
-s32 func_800375C0();
+s32 queueItem();
+s32 defaultMessageHandler();
+s32 startVoiceRequest();
 extern char D_80082F78[];
 extern char D_800833B0[];
 extern char D_8008C894[];
 
-s32 func_8001D890(s32 arg0, s32 arg1, s32 arg2) {
-    s32 ret;
-    if (arg2 != 0x209) {
-        ret = func_800239EC(arg0, arg1 & 0xFF);
+/* Message handler for sound requests: message 0x209 starts a voice request and queues the sound, any other message goes to the default handler. */ s32 func_8001D890(s32 client, s32 param, s32 msgType) {
+    s32 result;
+    if (msgType != 0x209) {
+        result = defaultMessageHandler(client, param & 0xFF);
     } else {
-        func_800375C0(D_8008C894, 0);
-        func_8001BDE4(D_80082F78, D_800833B0);
-        ret = 0;
+        startVoiceRequest(D_8008C894, 0);
+        queueItem(D_80082F78, D_800833B0);
+        result = 0;
     }
-    return ret;
+    return result;
 }
 

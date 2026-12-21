@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80071280(void) {
+/* Returns 1 while the serial interface (SI_STATUS at 0xA4800018) reports a DMA or IO transfer in progress. */ s32 func_80071280(void) {
     return (*(volatile s32 *)0xA4800018 & 3) != 0;
 }
 

@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003792C();
-s32 func_80045D84();
-extern char D_8008C90C[];
-extern s8 D_8008F340;
+s32 setVoiceVolume();
+s32 setSoundObjectVolume();
+extern char soundVoiceRequest[];
+extern s8 soundVariantPlaying;
 extern s32 D_8008F350;
 
-void func_80045D40(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x14) = 0;
-    M2C_FIELD(arg0, s8 *, 0x15) = 0;
-    D_8008F340 = 0;
+/* Clears the sound object's two flags and the playing-variant state, then sets both sound volumes to full (0x7F). */ void func_80045D40(void *soundObj) {
+    M2C_FIELD(soundObj, s8 *, 0x14) = 0;
+    M2C_FIELD(soundObj, s8 *, 0x15) = 0;
+    soundVariantPlaying = 0;
     D_8008F350 = 0;
-    func_80045D84(arg0, 0x7F);
-    func_8003792C(D_8008C90C, 0x7F);
+    setSoundObjectVolume(soundObj, 0x7F);
+    setVoiceVolume(soundVoiceRequest, 0x7F);
 }
 

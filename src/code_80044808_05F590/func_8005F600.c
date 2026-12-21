@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(s32, s16 **, M2C_UNK);        /* extern */
-extern s32 D_800A5B44;
+extern s32 audioManager;
 
-void func_8005F600(void) {
-    s16 *sp10;
+/* Blocks on the audio manager's message queue until it delivers message 1, draining any extra messages. */ void func_8005F600(void) {
+    s16 *msg;
 
     do {
-        osRecvMesg(D_800A5B44 + 8, &sp10, 1);
-        osRecvMesg(D_800A5B44 + 8, NULL, 0);
-    } while (*sp10 != 1);
+        osRecvMesg(audioManager + 8, &msg, 1);
+        osRecvMesg(audioManager + 8, NULL, 0);
+    } while (*msg != 1);
 }
 

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80026EC4();                            /* extern */
+M2C_UNK showMatchInfo();                            /* extern */
 
-void func_80019044(void) {
-    func_80026EC4();
+/* Redraws the match info panel by calling showMatchInfo. */ void func_80019044(void) {
+    showMatchInfo();
 }
 

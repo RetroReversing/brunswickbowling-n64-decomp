@@ -15,27 +15,27 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 strcpy();
-extern char D_80078030[];
-extern s32 D_8007E4E0;
-extern s32 D_80081AD0[];
+extern char slotCodeTable[];
+extern s32 currentPlayer;
+extern s32 playerNameTable[];
 
-void func_80038640(s32 arg0, void *arg1, s32 *arg2, s32 *arg3) {
-    s32 temp;
+/* Writes the label for a slot: slots 0-6 copy a two-letter code from slotCodeTable; later slots get a number-and-letter label. Also reports the current player's flag. */ void func_80038640(s32 slot, void *label, s32 *isCodeLabel, s32 *playerFlag) {
+    s32 codeOffset;
 
-    *arg3 = M2C_FIELD(D_80081AD0[D_8007E4E0], s32 *, 0x24);
-    if (arg0 < 7) {
-        *arg2 = 1;
-        temp = arg0 * 3;
-        do { strcpy(arg1, temp + D_80078030); } while (0);
+    *playerFlag = M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24);
+    if (slot < 7) {
+        *isCodeLabel = 1;
+        codeOffset = slot * 3;
+        do { strcpy(label, codeOffset + slotCodeTable); } while (0);
         return;
     }
-    *arg2 = 0;
-    arg0 -= 7;
-    if (*arg3 != 0) {
-        arg0 -= 0xF;
+    *isCodeLabel = 0;
+    slot -= 7;
+    if (*playerFlag != 0) {
+        slot -= 0xF;
     }
-    M2C_FIELD(arg1, s8 *, 0) = 0x31;
-    M2C_FIELD(arg1, s8 *, 2) = 0;
-    M2C_FIELD(arg1, s8 *, 1) = (s8) ((arg0 % 3) + 0x61);
+    M2C_FIELD(label, s8 *, 0) = 0x31;
+    M2C_FIELD(label, s8 *, 2) = 0;
+    M2C_FIELD(label, s8 *, 1) = (s8) ((slot % 3) + 0x61);
 }
 

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001C08C(void *arg0, void *arg1) {
-    void *temp_v0;
-    void *temp_v1;
+/* Forwards msg to the target object at owner+0x14, through the target's type handler at vtable slot 0x6C, with the target's base offset applied. */ void func_8001C08C(void *owner, void *msg) {
+    void *target;
+    void *targetType;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0x14);
-    temp_v1 = M2C_FIELD(temp_v0, void **, 0x10);
-    M2C_FIELD(temp_v1, M2C_UNK (**)(void *, void *), 0x6C)(temp_v0 + M2C_FIELD(temp_v1, s16 *, 0x68), arg1);
+    target = M2C_FIELD(owner, void **, 0x14);
+    targetType = M2C_FIELD(target, void **, 0x10);
+    M2C_FIELD(targetType, M2C_UNK (**)(void *, void *), 0x6C)(target + M2C_FIELD(targetType, s16 *, 0x68), msg);
 }
 

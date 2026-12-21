@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002E700(M2C_UNK *);                   /* extern */
+M2C_UNK clearRecordHeader(M2C_UNK *);                   /* extern */
 extern s32 D_8007DA40;
-extern s32 D_8007E4E0;
+extern s32 currentPlayer;
 extern M2C_UNK D_8008AD1C;
 extern M2C_UNK D_8008AD48;
 extern M2C_UNK D_8008AE7C;
 
-s32 func_800132BC(void) {
-    s32 var_s1;
-    s32 var_s1_2;
+/* Resets the current player and clears both 7-entry player tables plus the single extra record. */ s32 func_800132BC(void) {
+    s32 i;
+    s32 j;
 
-    var_s1 = 0;
+    i = 0;
     D_8007DA40 = 0;
-    D_8007E4E0 = 0;
+    currentPlayer = 0;
     do {
-        func_8002E700(((M2C_UNK *)((u8 *)&D_8008AE7C + var_s1 * 44)));
-        var_s1 += 1;
-    } while (var_s1 < 7);
-    var_s1_2 = 0;
+        clearRecordHeader(((M2C_UNK *)((u8 *)&D_8008AE7C + i * 44)));
+        i += 1;
+    } while (i < 7);
+    j = 0;
     do {
-        func_8002E700(((M2C_UNK *)((u8 *)&D_8008AD48 + var_s1_2 * 44)));
-        var_s1_2 += 1;
-    } while (var_s1_2 < 7);
-    func_8002E700(&D_8008AD1C);
+        clearRecordHeader(((M2C_UNK *)((u8 *)&D_8008AD48 + j * 44)));
+        j += 1;
+    } while (j < 7);
+    clearRecordHeader(&D_8008AD1C);
     return 1;
 }
 

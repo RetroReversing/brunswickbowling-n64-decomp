@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osPfsIsPlug(M2C_UNK *, u8 *);             /* extern */
-extern M2C_UNK D_8009CFE0;
+extern M2C_UNK siMesgQueue;
 
-u8 func_8004FC3C(void) {
-    u8 sp10;
+/* Returns the plugged-in flag for controller pak channel 0 from osPfsIsPlug. */ u8 func_8004FC3C(void) {
+    u8 plugged;
 
-    osPfsIsPlug(&D_8009CFE0, &sp10);
-    return sp10;
+    osPfsIsPlug(&siMesgQueue, &plugged);
+    return plugged;
 }
 

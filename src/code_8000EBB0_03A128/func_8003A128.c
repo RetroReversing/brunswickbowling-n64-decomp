@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80036DA4(M2C_UNK *);                   /* extern */
-M2C_UNK func_80039300(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008CCB0;
+M2C_UNK initTextObject(M2C_UNK *);                   /* extern */
+M2C_UNK initTextHandle(M2C_UNK *);                   /* extern */
+extern M2C_UNK currentFont;
 extern M2C_UNK D_8008CCF0;
 extern M2C_UNK D_8008CD30;
 extern M2C_UNK D_8008CD70;
@@ -25,20 +25,20 @@ extern M2C_UNK D_8008CDF0;
 extern M2C_UNK D_8008CE30;
 extern M2C_UNK D_8008CE70;
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CEEC;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK blankEntry;
+extern M2C_UNK assignControllerText;
 
-void func_8003A128(void) {
-    func_80036DA4(&D_8008CCB0);
-    func_80036DA4(&D_8008CCF0);
-    func_80036DA4(&D_8008CD30);
-    func_80036DA4(&D_8008CD70);
-    func_80036DA4(&D_8008CDB0);
-    func_80036DA4(&D_8008CDF0);
-    func_80036DA4(&D_8008CE30);
-    func_80036DA4(&D_8008CE70);
-    func_80039300(&D_8008CEB0);
-    func_80039300(&D_8008CEEC);
-    func_80039300(&D_8008CF28);
+/* Sets up the menu's eight text objects and the three text entries that follow them. */ void func_8003A128(void) {
+    initTextObject(&currentFont);
+    initTextObject(&D_8008CCF0);
+    initTextObject(&D_8008CD30);
+    initTextObject(&D_8008CD70);
+    initTextObject(&D_8008CDB0);
+    initTextObject(&D_8008CDF0);
+    initTextObject(&D_8008CE30);
+    initTextObject(&D_8008CE70);
+    initTextHandle(&D_8008CEB0);
+    initTextHandle(&blankEntry);
+    initTextHandle(&assignControllerText);
 }
 

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80063050();
+s32 alSaveInit();
 extern s32 func_80064030;
 extern s32 alSaveParam;
 
-void alSaveNew(void *arg0) {
-    func_80063050(arg0, &func_80064030, &alSaveParam, 3);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+/* Initializes a new save stage object: sets up its base fields with alSaveInit, then clears the state word at +0x14 and sets +0x18 to 1. */ void alSaveNew(void *save) {
+    alSaveInit(save, &func_80064030, &alSaveParam, 3);
+    M2C_FIELD(save, s32 *, 0x14) = 0;
+    M2C_FIELD(save, s32 *, 0x18) = 1;
 }
 

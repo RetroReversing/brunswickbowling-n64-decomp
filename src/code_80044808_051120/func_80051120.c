@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80051120(void) {
+/* Empty stub. Called after per-frame sprite and text work, so it is a hook that does nothing in this build. */ void func_80051120(void) {
 
 }
 

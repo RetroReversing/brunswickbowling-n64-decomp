@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011150(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK D_8007D700;
-extern s32 D_8007D70C;
-extern u8 D_800890E4;
-extern s32 D_80089100;
-extern s32 D_8008E9E0;
+M2C_UNK initPlayerSlot(M2C_UNK *, void *);           /* extern */
+extern M2C_UNK promptRec;
+extern s32 pressStartLastTick;
+extern u8 pressStartHidden;
+extern s32 pressStartRequested;
+extern s32 blinkTimer;
 
-s32 func_8002271C(void *arg0) {
+/* Runs one press-start tick: counts down the blink timer and, after a long idle period, seats the player in the free slot. Returns 0 when seated. */ s32 func_8002271C(void *player) {
     M2C_UNK *__base_D_8007D700;
-    s32 var_v1;
+    s32 canJoin;
 
-    if (D_800890E4 != 0) {
-        D_800890E4 -= 1;
+    if (pressStartHidden != 0) {
+        pressStartHidden -= 1;
     }
-    if (D_80089100 != 0) {
-        D_80089100 = 0;
-        D_8007D70C = D_8008E9E0;
+    if (pressStartRequested != 0) {
+        pressStartRequested = 0;
+        pressStartLastTick = blinkTimer;
         goto block_8;
     }
-    var_v1 = 0;
-    __base_D_8007D700 = &D_8007D700;
+    canJoin = 0;
+    __base_D_8007D700 = &promptRec;
     if (M2C_FIELD(__base_D_8007D700, s32 *, 4) == 0) {
-        u32 temp;
-        temp = (u32) (D_8008E9E0 - M2C_FIELD(__base_D_8007D700, s32 *, 0xC));
-        var_v1 = temp >= 0x7531U;
+        u32 elapsed;
+        elapsed = (u32) (blinkTimer - M2C_FIELD(__base_D_8007D700, s32 *, 0xC));
+        canJoin = elapsed >= 0x7531U;
     }
-    if (var_v1 != 0) {
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-        *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, M2C_UNK **, 0);
-        func_80011150(__base_D_8007D700, arg0);
+    if (canJoin != 0) {
+        M2C_FIELD(M2C_FIELD(player, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(player, void ***, 4);
+        *M2C_FIELD(player, void ***, 4) = M2C_FIELD(player, M2C_UNK **, 0);
+        initPlayerSlot(__base_D_8007D700, player);
         return 0;
     }
 block_8:

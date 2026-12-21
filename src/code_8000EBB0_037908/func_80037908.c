@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037908(void *arg0) {
-    if ((M2C_FIELD(arg0, s16 *, 0xE) != -1) && (M2C_FIELD(arg0, s16 *, 0x10) >= 0)) {
-        M2C_FIELD(arg0, s16 *, 0x10) = -1;
+/* If the record's +0xE index is set and its +0x10 index is valid, resets +0x10 to -1 (unused). */ void func_80037908(void *record) {
+    if ((M2C_FIELD(record, s16 *, 0xE) != -1) && (M2C_FIELD(record, s16 *, 0x10) >= 0)) {
+        M2C_FIELD(record, s16 *, 0x10) = -1;
     }
 }
 

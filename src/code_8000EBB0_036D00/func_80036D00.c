@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80036D00(void) {
+/* Returns 0. Likely used as a no-op callback through a function pointer table. */ s32 func_80036D00(void) {
     return 0;
 }
 

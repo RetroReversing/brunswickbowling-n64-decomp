@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8008E9E0;
-extern s32 D_8009C0A0;
+extern s32 blinkTimer;
+extern s32 lastVoiceCueTime;
 
-void func_80037A10(void *arg0, s32 arg1) {
-    s32 var_v1;
+/* Stores a cue in the first empty word of the voice's 12-entry cue table at +0x44, and records the current blink timer as the last cue time. */ void func_80037A10(void *voice, s32 cue) {
+    s32 slot;
 
-    do { var_v1 = 0; } while (0);
-    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
-      void *var_a2;
-        var_a2 = arg0;
+    do { slot = 0; } while (0);
+    if (M2C_FIELD(voice, s32 *, 0x44) != 0) {
+      void *slotPtr;
+        slotPtr = voice;
 loop_2:
-        var_a2 += 4;
-        if (var_v1 < 0xC) {
-            do { var_v1 += 1; } while (0);
-            if (M2C_FIELD(var_a2, s32 *, 0x44) != 0) {
+        slotPtr += 4;
+        if (slot < 0xC) {
+            do { slot += 1; } while (0);
+            if (M2C_FIELD(slotPtr, s32 *, 0x44) != 0) {
                 goto loop_2;
             }
         }
     }
-    M2C_FIELD((arg0 + ((var_v1 << 2))), s32 *, 0x44) = arg1;
-    D_8009C0A0 = D_8008E9E0;
+    M2C_FIELD((voice + ((slot << 2))), s32 *, 0x44) = cue;
+    lastVoiceCueTime = blinkTimer;
 }
 

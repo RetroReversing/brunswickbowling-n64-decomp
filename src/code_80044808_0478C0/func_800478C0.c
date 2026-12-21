@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800478C0(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6) {
-    *arg1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), f32 *, 0x40) + M2C_FIELD(arg0, f32 *, 0x7C);
-    *arg4 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), f32 *, 0x44) + M2C_FIELD(arg0, f32 *, 0x7C);
-    *arg2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x80);
-    *arg5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), f32 *, 0x4C) - M2C_FIELD(arg0, f32 *, 0x80);
-    *arg3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), f32 *, 0x50) - M2C_FIELD(arg0, f32 *, 0x84);
-    *arg6 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), f32 *, 0x54) - M2C_FIELD(arg0, f32 *, 0x84);
+/* Writes the actor's min and max bounds on each axis: the bounds block at +0xC8 offset by the position at +0x7C, +0x80 and +0x84. */ void func_800478C0(void *actor, f32 *minX, f32 *minY, f32 *minZ, f32 *maxX, f32 *maxY, f32 *maxZ) {
+    *minX = M2C_FIELD(M2C_FIELD(actor, void **, 0xC8), f32 *, 0x40) + M2C_FIELD(actor, f32 *, 0x7C);
+    *maxX = M2C_FIELD(M2C_FIELD(actor, void **, 0xC8), f32 *, 0x44) + M2C_FIELD(actor, f32 *, 0x7C);
+    *minY = M2C_FIELD(M2C_FIELD(actor, void **, 0xC8), f32 *, 0x48) - M2C_FIELD(actor, f32 *, 0x80);
+    *maxY = M2C_FIELD(M2C_FIELD(actor, void **, 0xC8), f32 *, 0x4C) - M2C_FIELD(actor, f32 *, 0x80);
+    *minZ = M2C_FIELD(M2C_FIELD(actor, void **, 0xC8), f32 *, 0x50) - M2C_FIELD(actor, f32 *, 0x84);
+    *maxZ = M2C_FIELD(M2C_FIELD(actor, void **, 0xC8), f32 *, 0x54) - M2C_FIELD(actor, f32 *, 0x84);
 }
 

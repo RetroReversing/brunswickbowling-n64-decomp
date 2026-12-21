@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK writeFileChunked(M2C_UNK, s32, s32);           /* extern */
 
-s32 func_8005FEB0(s32 arg0, s32 arg1) {
-    writeFileChunked(-1, arg0, arg1);
-    return arg1;
+/* Debug monitor output: writes length bytes from buffer through the chunked file writer on fd -1 and returns length. */ s32 func_8005FEB0(s32 buffer, s32 length) {
+    writeFileChunked(-1, buffer, length);
+    return length;
 }
 

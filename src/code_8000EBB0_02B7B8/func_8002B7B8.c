@@ -15,36 +15,36 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80024280();
-s32 func_800375C0();
-s32 func_80037744();
-s32 func_80046014();
-s32 func_80046188();
+s32 startVoiceRequest();
+s32 freeVoiceRecord();
+s32 playRandomSoundVariant();
+s32 stopActiveSoundVoice();
 extern char D_80081CE8[];
-extern s32 D_80082780;
+extern s32 tempoEventObj;
 extern char D_8008C8F4[];
-extern char D_8008F2F0[];
+extern char emptyRootObject7[];
 
-void func_8002B7B8(void *arg0) {
-    s32 temp_a0;
-    s32 temp_s0;
-    void *temp_v1;
+/* Plays this cue's sound when the tempo event reaches its threshold, switches sounds when it leaves, and then records the current tempo event. */ void func_8002B7B8(void *cue) {
+    s32 lastEvent;
+    s32 tempoEvent;
+    void *cueThreshold;
 
-    temp_s0 = D_80082780;
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x38);
-    if (temp_s0 != temp_a0) {
-        temp_v1 = (M2C_FIELD(arg0, s16 *, 0x3C) << 6) + D_80081CE8;
-        if (temp_s0 == temp_v1) {
-            func_80037744(D_8008C8F4);
-            func_80046014(D_8008F2F0, 3, 0xB);
-            M2C_FIELD(arg0, s32 *, 0x38) = temp_s0;
+    tempoEvent = tempoEventObj;
+    lastEvent = M2C_FIELD(cue, s32 *, 0x38);
+    if (tempoEvent != lastEvent) {
+        cueThreshold = (M2C_FIELD(cue, s16 *, 0x3C) << 6) + D_80081CE8;
+        if (tempoEvent == cueThreshold) {
+            freeVoiceRecord(D_8008C8F4);
+            playRandomSoundVariant(emptyRootObject7, 3, 0xB);
+            M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;
         } else {
-            if (temp_a0 == temp_v1) {
-                func_80046188(D_8008F2F0);
-                func_800375C0(D_8008C8F4, 0);
+            if (lastEvent == cueThreshold) {
+                stopActiveSoundVoice(emptyRootObject7);
+                startVoiceRequest(D_8008C8F4, 0);
             }
-            M2C_FIELD(arg0, s32 *, 0x38) = temp_s0;
+            M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;
         }
     }
-    func_80024280(arg0);
+    func_80024280(cue);
 }
 

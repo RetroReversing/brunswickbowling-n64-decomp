@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021324(M2C_UNK *);                   /* extern */
+M2C_UNK initPlayerBlock(M2C_UNK *);                   /* extern */
 M2C_UNK func_800218BC(M2C_UNK *);                   /* extern */
-M2C_UNK func_8003F2F0(M2C_UNK *);                   /* extern */
-M2C_UNK func_8003F6FC(M2C_UNK *, M2C_UNK *);        /* extern */
-extern M2C_UNK D_800758CC;
-extern M2C_UNK D_80083AF0;
-extern M2C_UNK D_80083BA8;
+M2C_UNK initScoreScreenObj(M2C_UNK *);                   /* extern */
+M2C_UNK initScoreScreenPanel(M2C_UNK *, M2C_UNK *);        /* extern */
+extern M2C_UNK savedBowlersMsg;
+extern M2C_UNK scoreScreenObj;
+extern M2C_UNK saveStream;
 
-void func_80020090(void) {
-    func_8003F6FC(&D_80083AF0, &D_800758CC);
-    func_80021324(&D_80083BA8);
-    func_800218BC(&D_80083BA8);
-    func_8003F2F0(&D_80083AF0);
+/* Shows the "Updating saved bowlers..." message on the score screen while the save stream is processed. */ void func_80020090(void) {
+    initScoreScreenPanel(&scoreScreenObj, &savedBowlersMsg);
+    initPlayerBlock(&saveStream);
+    func_800218BC(&saveStream);
+    initScoreScreenObj(&scoreScreenObj);
 }
 

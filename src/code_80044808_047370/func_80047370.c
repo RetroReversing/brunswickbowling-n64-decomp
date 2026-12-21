@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,12 +14,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80048578(s32, void *, s32, s32, s32, f32, M2C_UNK *); /* extern */
-extern M2C_UNK D_8008F3C0;
-extern s32 D_8008F3D8;
+extern M2C_UNK spriteMotionState;
+extern s32 spriteMotionPaused;
 
-void func_80047370(void *arg0) {
-    if ((M2C_FIELD(arg0, s32 *, 0xA0) == 0) && (M2C_FIELD(arg0, s32 *, 0xA4) != 0) && (D_8008F3D8 == 0)) {
-        func_80048578(M2C_FIELD(arg0, s32 *, 0xC8), arg0 + 0x4C, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x44), M2C_FIELD(arg0, s32 *, 0xA8), M2C_FIELD(arg0, f32 *, 0xAC), &D_8008F3C0);
+/* Starts the sprite's motion step when it is idle (state 0), it has a target (field 0xA4), and motion is not paused. */
+void func_80047370(void *sprite) {
+    if ((M2C_FIELD(sprite, s32 *, 0xA0) == 0) && (M2C_FIELD(sprite, s32 *, 0xA4) != 0) && (spriteMotionPaused == 0)) {
+        func_80048578(M2C_FIELD(sprite, s32 *, 0xC8), sprite + 0x4C, M2C_FIELD(sprite, s32 *, 0x48), M2C_FIELD(sprite, s32 *, 0x44), M2C_FIELD(sprite, s32 *, 0xA8), M2C_FIELD(sprite, f32 *, 0xAC), &spriteMotionState);
     }
 }
-

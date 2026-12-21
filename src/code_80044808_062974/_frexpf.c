@@ -3001,7 +3001,7 @@ typedef struct ALLink_s {
 } ALLink;
 
 void    alUnlink(ALLink *element);
-void    alLink(ALLink *element, ALLink *after);
+void    linkNodeAtHead(ALLink *element, ALLink *after);
 
 typedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);
 typedef ALDMAproc (*ALDMANew)(void *state);
@@ -4196,12 +4196,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynthParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7543,7 +7543,7 @@ static  Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
                             s32 sampleOffset, Acmd *p) ;
 static  s16 D_8004D16C(f64 vol, f64 tgt, s32 count, u16* ratel);
 
-static  f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+static  f32 decayVolumeSteps(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
  
 
@@ -7575,7 +7575,7 @@ _ldexpf(f64 in, s32 ex);
 static
 s16 D_8004D16C(f64 vol, f64 tgt, s32 count, u16* ratel);
 static
-f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+f32 decayVolumeSteps(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
@@ -7583,19 +7583,19 @@ f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
-f64
-_frexpf(f64 value, s32 *eptr)
+/* Splits x into a mantissa in [0.5, 1) with the same sign and a power-of-two exponent, like the C library frexpf. */ f64
+_frexpf(f64 x, s32 *exponent)
 {
-    f64 absvalue;
+    f64 absX;
 
-    *eptr = 0;
-    if (value == 0.0)  
-        return (value);
-    absvalue = (value > 0.0) ? value : -value;
-    for ( ; absvalue >= 1.0; absvalue *= 0.5)
-        ++*eptr;
-    for ( ; absvalue < 0.5; absvalue += absvalue)
-        --*eptr;
-    return (value > 0.0 ? absvalue : -absvalue);
+    *exponent = 0;
+    if (x == 0.0)  
+        return (x);
+    absX = (x > 0.0) ? x : -x;
+    for ( ; absX >= 1.0; absX *= 0.5)
+        ++*exponent;
+    for ( ; absX < 0.5; absX += absX)
+        --*exponent;
+    return (x > 0.0 ? absX : -absX);
 }
 

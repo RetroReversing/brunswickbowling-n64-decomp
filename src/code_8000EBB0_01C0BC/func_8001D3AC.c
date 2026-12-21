@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800235F0();                            /* extern */
+M2C_UNK initMenuRecord();                            /* extern */
 M2C_UNK func_80023634(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
-extern M2C_UNK D_80074F98;
-extern M2C_UNK D_80083350;
+extern M2C_UNK selectGameTypeTitle;
+extern M2C_UNK selectGameTypeItems;
 extern M2C_UNK D_800833B0;
 
-void func_8001D3AC(s32 arg0) {
-    func_800235F0(arg0);
-    func_80023634(arg0, &D_80074F98, &D_80083350, 6, &D_800833B0, 0);
+/* Sets up the Select Game Type menu: resets the menu record, then builds its six items from selectGameTypeItems under selectGameTypeTitle. */ void func_8001D3AC(s32 menu) {
+    initMenuRecord(menu);
+    func_80023634(menu, &selectGameTypeTitle, &selectGameTypeItems, 6, &D_800833B0, 0);
 }
 

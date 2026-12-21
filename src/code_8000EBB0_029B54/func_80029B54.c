@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80076508;
-extern M2C_UNK *D_800898D0;
+extern M2C_UNK slotMenuDefaults;
+extern M2C_UNK *slotMenuState;
 
-void func_80029B54(void) {
-    D_800898D0 = &D_80076508;
+/* Points the active slot menu state at the default slot menu record. */ void func_80029B54(void) {
+    slotMenuState = &slotMenuDefaults;
 }
 

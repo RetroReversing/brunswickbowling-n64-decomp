@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80016218(void *arg0) {
+/* Advances the ring index at state+4 by the count stored at state+8, wrapping modulo count+1. */ void func_80016218(void *state) {
 
-    M2C_FIELD(arg0, s32 *, 4) = (s32) ((s32) (M2C_FIELD(arg0, s32 *, 4) + (M2C_FIELD(arg0, s32 *, 8))) % (s32) ((M2C_FIELD(arg0, s32 *, 8)) + 1));
+    M2C_FIELD(state, s32 *, 4) = (s32) ((s32) (M2C_FIELD(state, s32 *, 4) + (M2C_FIELD(state, s32 *, 8))) % (s32) ((M2C_FIELD(state, s32 *, 8)) + 1));
 }
 

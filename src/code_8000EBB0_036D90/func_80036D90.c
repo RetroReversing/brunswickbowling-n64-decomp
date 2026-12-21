@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80077ED8;
+extern M2C_UNK textObjectType;
 
-M2C_UNK ** func_80036D90(M2C_UNK **arg0) {
-    *arg0 = &D_80077ED8;
-    return arg0;
+/* Stores the address of textObjectType into the object's type slot and returns that slot. */ M2C_UNK ** func_80036D90(M2C_UNK **typeSlot) {
+    *typeSlot = &textObjectType;
+    return typeSlot;
 }
 

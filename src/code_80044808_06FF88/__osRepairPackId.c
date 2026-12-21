@@ -24,7 +24,7 @@ typedef struct S_osPfsInitPak_arg1
   u8 unk_65;
 } S_osPfsInitPak_arg1;
 s32 __osPfsSelectBank(void *, s32);
-u32 func_8006C9F0(void);
+u32 osGetCount(void);
 s32 __osContRamRead(s32, s32, s32, u8 *);
 s32 __osContRamWrite(s32, s32, u16, u8 *, s32);
 static inline static u16 inline_fn(u16 *arg0)
@@ -37,18 +37,18 @@ static inline static u16 inline_fn(u16 *arg0)
  * read back to verify), then rebuilds the block from the source record at src
  * and writes it four times to the key slots 1, 3, 4 and 6. dst receives the
  * block. Returns 0 on success or an error code. */
-/* Writes a controller pak ID block for a bank: finds a free bank, rebuilds the 0x20-byte ID block from src, writes it to key slots, and verifies it */ s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
+/* Rewrites a controller pak's ID block: finds a free bank, writes the 0x20-byte ID block to key slots 1, 3, 4 and 6, and reads it back to verify. */ /* Writes a controller pak ID block for a bank: finds a free bank, rebuilds the 0x20-byte ID block from src, writes it to key slots, and verifies it */ s32 __osRepairPackId(S_osPfsInitPak_arg1 *pfs, void *src, void *dst)
 {
   u8 blockA[0x20];
   u8 blockB[0x20];
-  u8 *end_ptr;
-  u16 src_byte;
+  u8 *sumEnd;
+  u16 srcCheckByte;
   s32 bank;
   s32 idx;
   s32 err;
   s16 keys[4];
   *((s32 *) dst) = -1;
-  *(((s32 *) dst) - -1) = func_8006C9F0();
+  *(((s32 *) dst) - -1) = osGetCount();
   {
     s32 w0;
     s32 w1;
@@ -131,42 +131,42 @@ static inline static u16 inline_fn(u16 *arg0)
     return err;
   }
   {
-    u16 chk;
+    u16 checkWord;
     u16 flags;
-    u16 *srcp;
-    u16 *sump;
-    u16 *nsump;
-    u16 *sum_end;
+    u16 *srcWordPtr;
+    u16 *sumPtr;
+    u16 *notSumPtr;
+    u16 *sumEndPtr;
     u16 w;
-    u16 acc;
-    chk = ((u16 *) src)[0xC];
-    nsump = (u16 *) (((u8 *) dst) + 0x1E);
-    srcp = (u16 *) dst;
+    u16 sumAcc;
+    checkWord = ((u16 *) src)[0xC];
+    notSumPtr = (u16 *) (((u8 *) dst) + 0x1E);
+    srcWordPtr = (u16 *) dst;
     flags = (u16) (bank > 0);
     ((u8 *) dst)[0x1A] = (u8) bank;
-    chk = (u16) (chk & 0xFFFE);
-    flags = (u16) (flags | chk);
+    checkWord = (u16) (checkWord & 0xFFFE);
+    flags = (u16) (flags | checkWord);
     ((u16 *) dst)[0xC] = flags;
-    src_byte = (u16) ((u8 *) src)[0x1B];
-    chk = src_byte;
-    sump = (u16 *) (((u8 *) dst) + 0x1C);
-    sum_end = sump;
+    srcCheckByte = (u16) ((u8 *) src)[0x1B];
+    checkWord = srcCheckByte;
+    sumPtr = (u16 *) (((u8 *) dst) + 0x1C);
+    sumEndPtr = sumPtr;
     *((u16 *) (((u8 *) dst) + 0x1E)) = 0;
-    *sump = 0;
-    ((u8 *) dst)[0x1B] = (u8) chk;
-    end_ptr = (u8 *) sum_end;
+    *sumPtr = 0;
+    ((u8 *) dst)[0x1B] = (u8) checkWord;
+    sumEnd = (u8 *) sumEndPtr;
     do
     {
-      w = inline_fn(srcp);
-      acc = inline_fn(sump);
-      acc += w;
-      *sump = acc;
-      acc = inline_fn(nsump);
-      srcp = (u16 *) (((u8 *) srcp) + 2);
-      acc += (u16) (~w);
-      *nsump = acc;
+      w = inline_fn(srcWordPtr);
+      sumAcc = inline_fn(sumPtr);
+      sumAcc += w;
+      *sumPtr = sumAcc;
+      sumAcc = inline_fn(notSumPtr);
+      srcWordPtr = (u16 *) (((u8 *) srcWordPtr) + 2);
+      sumAcc += (u16) (~w);
+      *notSumPtr = sumAcc;
     }
-    while (((u8 *) srcp) < end_ptr);
+    while (((u8 *) srcWordPtr) < sumEnd);
   }
   keys[0] = 1;
   keys[1] = 3;

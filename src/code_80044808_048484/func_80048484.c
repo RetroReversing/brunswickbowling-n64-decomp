@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_8009C774;
+extern s8 drawFlag;
 
-void func_80048484(s8 arg0) {
-    D_8009C774 = arg0;
+/* Sets the global draw flag used by later sprite draws. */ void func_80048484(s8 flag) {
+    drawFlag = flag;
 }
 

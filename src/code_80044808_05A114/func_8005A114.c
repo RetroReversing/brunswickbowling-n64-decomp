@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A20;
+extern s32 rngState;
 
-void func_8005A114(s32 arg0) {
-    D_800A5A20 = arg0;
+/* Stores state as the random number generator's current state. */ void func_8005A114(s32 state) {
+    rngState = state;
 }
 

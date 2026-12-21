@@ -111,16 +111,16 @@ typedef struct {
 
 typedef u8 *(*SeqCommand)(Channel *, u8 *);
 
-extern SeqCommand D_80097610[];
-extern s32 D_800A5A58;
-extern s32 D_800A5A68;
-extern char D_800A5D10[];
+extern SeqCommand seqCommandTable[];
+extern s32 voiceArray;
+extern s32 voiceVolTime;
+extern char alSynth[];
 s32 alSynSetFXMix();
 s32 alSynSetVol();
 s32 alSynStopVoice();
-void func_8005C9A0();
-void func_8005CCA4();
-void func_8005CEF0();
+void restartChannelVoice();
+void initChannelEnvelope();
+void startChannelSweep();
 
 static __inline__ void setEnvelope(Channel *cp, Envelope *envelope)
 {
@@ -150,12 +150,12 @@ static __inline__ void setEnvelope(Channel *cp, Envelope *envelope)
 }
 
 /* Runs pending sequence commands, then starts the next note on this channel's voice (or releases it on a rest). */
-void func_8005C434(Channel *chan, s32 voiceIdx)
+/* Runs pending sequence commands, then starts the next note on this channel's voice (or releases it on a rest). */ void func_8005C434(Channel *chan, s32 voiceIndex)
 {
     u8 *seq;
-    u8 cmd;
+    u8 byte;
     u8 speed;
-    s32 pitch;
+    s32 note;
     Drum *drum;
     Envelope *env;
     Bank *bank;
@@ -166,9 +166,9 @@ void func_8005C434(Channel *chan, s32 voiceIdx)
     seq = chan->pdata;
     if (seq) {
 loop:
-        cmd = *seq;
-        if (cmd >= 0x80) {
-            seq = D_80097610[cmd & 0x7F](chan, seq + 1);
+        byte = *seq;
+        if (byte >= 0x80) {
+            seq = seqCommandTable[byte & 0x7F](chan, seq + 1);
             if (seq)
                 goto loop;
         }
@@ -178,7 +178,7 @@ loop:
         goto stop;
 
     chan->lastBend = chan->bend;
-    pitch = *(chan->pdata++);
+    note = *(chan->pdata++);
     if (chan->velocityOn) {
         u8 velocity = *(chan->pdata++);
         if (velocity >= 0x80) {
@@ -186,7 +186,7 @@ loop:
             velocity &= 0x7F;
             chan->defaultVelocity = velocity;
         }
-        if (pitch != 0x60)
+        if (note != 0x60)
             chan->velocity = velocity;
     } else {
         chan->velocity = chan->defaultVelocity;
@@ -195,20 +195,20 @@ loop:
     if (chan->fixedLength) {
         if (chan->ignore) {
             chan->ignore = 0;
-            cmd = *(chan->pdata++);
-            if (cmd < 0x80)
-                chan->length = cmd;
+            byte = *(chan->pdata++);
+            if (byte < 0x80)
+                chan->length = byte;
             else
-                chan->length = *(chan->pdata++) + ((cmd & 0x7F) << 8);
+                chan->length = *(chan->pdata++) + ((byte & 0x7F) << 8);
         } else {
             chan->length = chan->fixedLength;
         }
     } else {
-        cmd = *(chan->pdata++);
-        if (cmd < 0x80)
-            chan->length = cmd;
+        byte = *(chan->pdata++);
+        if (byte < 0x80)
+            chan->length = byte;
         else
-            chan->length = *(chan->pdata++) + ((cmd & 0x7F) << 8);
+            chan->length = *(chan->pdata++) + ((byte & 0x7F) << 8);
     }
 
     chan->noteStart = chan->noteEnd;
@@ -218,20 +218,20 @@ loop:
     chan->vibCount = chan->vibDelay;
 
     if (chan->song && !chan->drums && chan->song->waveList[chan->wave] == 0xFFFF)
-        pitch = 0x60;
+        note = 0x60;
 
-    if (pitch != 0x60) {
+    if (note != 0x60) {
         bank = chan->bank;
         if (chan->drums) {
-            chan->wave = chan->drums[pitch].wave;
-            chan->pan = chan->drums[pitch].pan >> 1;
-            setEnvelope(chan, &chan->song->envelopes[chan->drums[pitch].envelope]);
-            pitch = chan->drums[pitch].semitone;
+            chan->wave = chan->drums[note].wave;
+            chan->pan = chan->drums[note].pan >> 1;
+            setEnvelope(chan, &chan->song->envelopes[chan->drums[note].envelope]);
+            note = chan->drums[note].semitone;
         }
         if (!chan->envFlag)
-            func_8005CCA4(chan);
+            initChannelEnvelope(chan);
         if (chan->sweepFlag)
-            func_8005CEF0(chan);
+            startChannelSweep(chan);
         waveIdx = chan->wave;
         if (chan->song)
             waveIdx = chan->song->waveList[waveIdx];
@@ -241,18 +241,18 @@ loop:
             chan->sample = bank->waves[waveIdx];
             if (chan->playing && chan->sweepSpeed) {
                 chan->sweepSpeed = 0;
-                alSynSetVol(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx, 0, D_800A5A68);
+                alSynSetVol(alSynth, (Voice *)voiceArray + voiceIndex, 0, voiceVolTime);
             } else {
-                func_8005C9A0(chan, voiceIdx);
+                restartChannelVoice(chan, voiceIndex);
             }
         }
-        chan->baseNote = (f32)pitch + bank->detunes[waveIdx];
-        cmd = chan->transpose * (1 - chan->ignoreTranspose);
-        chan->baseNote += (cmd & 0x80) ? cmd - 0x100 : cmd;
+        chan->baseNote = (f32)note + bank->detunes[waveIdx];
+        byte = chan->transpose * (1 - chan->ignoreTranspose);
+        chan->baseNote += (byte & 0x80) ? byte - 0x100 : byte;
         newFxMix = chan->fxMix;
         if (newFxMix != chan->lastFxMix) {
             chan->lastFxMix = newFxMix;
-            alSynSetFXMix(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx,
+            alSynSetFXMix(alSynth, (Voice *)voiceArray + voiceIndex,
                           (chan->dryMix + (((0x80 - chan->dryMix) * newFxMix) >> 7)) & 0xFF);
         }
     } else if (chan->envPhase < 4) {
@@ -265,7 +265,7 @@ loop:
 stop:
     if (chan->playing) {
         chan->playing = 0;
-        alSynSetVol(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx, 0, D_800A5A68);
-        alSynStopVoice(D_800A5D10, (Voice *)D_800A5A58 + voiceIdx);
+        alSynSetVol(alSynth, (Voice *)voiceArray + voiceIndex, 0, voiceVolTime);
+        alSynStopVoice(alSynth, (Voice *)voiceArray + voiceIndex);
     }
 }

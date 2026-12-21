@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800546B8(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-extern s32 D_800A3858;
-extern s32 D_800A3864;
+M2C_UNK decompressStream(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+extern s32 streamSrc;
+extern s32 streamDirectRead;
 
-void func_80054918(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    D_800A3858 = arg0;
-    D_800A3864 = 0;
-    func_800546B8(arg1, arg2, arg3);
+/* Points the stream source at source, clears the direct-read flag, then runs decompressStream with the remaining arguments. */ void func_80054918(s32 source, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    streamSrc = source;
+    streamDirectRead = 0;
+    decompressStream(arg1, arg2, arg3);
 }
 

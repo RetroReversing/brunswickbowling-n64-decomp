@@ -15,19 +15,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_80075270[];
-extern char D_80075A20[];
-extern char D_80083430[];
+extern char containerObjectType[];
+extern char sentinelNode[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80083430;
-void func_8001D8E4(void) {
+/* Sets up the HUD list head at sentinelNode: makes it its own empty list and sets its +0x10 slot (the second store overwrites the first). */ void func_8001D8E4(void) {
     void *temp_v0;
 
     do {
-    ((PtrRec_D_80083430 *) D_80083430)->f10 = D_80075A20;
-    temp_v0 = D_80083430 + 8;
+    ((PtrRec_D_80083430 *) sentinelNode)->f10 = containerObjectType;
+    temp_v0 = sentinelNode + 8;
     M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_80083430 *) D_80083430)->f8 = temp_v0;
-    ((PtrRec_D_80083430 *) D_80083430)->f10 = D_80075270;
+    ((PtrRec_D_80083430 *) sentinelNode)->f8 = temp_v0;
+    ((PtrRec_D_80083430 *) sentinelNode)->f10 = D_80075270;
     } while (0);
 }
 

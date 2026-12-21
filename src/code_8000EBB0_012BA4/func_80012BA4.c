@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80012BA4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x42) = 0;
-    M2C_FIELD(arg0, s16 *, 0x38) = 0;
-    M2C_FIELD(arg0, s16 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x3E) = 0;
-    M2C_FIELD(arg0, s8 *, 0x3F) = 0;
-    M2C_FIELD(arg0, s8 *, 0x40) = 0;
-    M2C_FIELD(arg0, s8 *, 0x41) = 0;
-    M2C_FIELD(arg0, s16 *, 0x36) = 0;
-    M2C_FIELD(arg0, s16 *, 0x34) = 0;
-    M2C_FIELD(arg0, s16 *, 0x32) = 0;
-    M2C_FIELD(arg0, s16 *, 0x30) = 0;
+/* Zeroes the counter and flag fields (0x30-0x42) of a roster entry. */ void func_80012BA4(void *entry) {
+    M2C_FIELD(entry, s8 *, 0x42) = 0;
+    M2C_FIELD(entry, s16 *, 0x38) = 0;
+    M2C_FIELD(entry, s16 *, 0x3C) = 0;
+    M2C_FIELD(entry, s8 *, 0x3E) = 0;
+    M2C_FIELD(entry, s8 *, 0x3F) = 0;
+    M2C_FIELD(entry, s8 *, 0x40) = 0;
+    M2C_FIELD(entry, s8 *, 0x41) = 0;
+    M2C_FIELD(entry, s16 *, 0x36) = 0;
+    M2C_FIELD(entry, s16 *, 0x34) = 0;
+    M2C_FIELD(entry, s16 *, 0x32) = 0;
+    M2C_FIELD(entry, s16 *, 0x30) = 0;
 }
 

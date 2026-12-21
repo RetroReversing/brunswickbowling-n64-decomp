@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80036F08(M2C_UNK *, s32, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_8003E99C();                            /* extern */
-extern M2C_UNK D_80078EF8;
+M2C_UNK initSprite(M2C_UNK *, s32, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK initSpriteGroup();                            /* extern */
+extern M2C_UNK spriteTag;
 extern M2C_UNK D_8008BCD0;
 extern M2C_UNK D_8008C250;
 
-void func_8003ECB8(s32 *arg0, s32 arg1) {
-    void *temp_s0;
+/* Sets up sprite `index` of a sprite group: initialises the group if it is not ready, then points two sprites at the group's entry for that index. */ void func_8003ECB8(s32 *group, s32 index) {
+    void *entry;
 
-    if (*arg0 != 2) {
-        func_8003E99C();
+    if (*group != 2) {
+        initSpriteGroup();
     }
-    temp_s0 = (void *) ((s32) arg0 + ((arg1 * 4)));
-    func_80036F08(&D_8008C250, M2C_FIELD(temp_s0, s32 *, 0x34), &D_80078EF8, 0);
-    func_80036F08(&D_8008BCD0, M2C_FIELD(temp_s0, s32 *, 0x34), &D_80078EF8, 0);
+    entry = (void *) ((s32) group + ((index * 4)));
+    initSprite(&D_8008C250, M2C_FIELD(entry, s32 *, 0x34), &spriteTag, 0);
+    initSprite(&D_8008BCD0, M2C_FIELD(entry, s32 *, 0x34), &spriteTag, 0);
 }

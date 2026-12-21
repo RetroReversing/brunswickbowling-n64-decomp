@@ -39,13 +39,13 @@ typedef struct {
     u8 padAA[0x13C - 0xAA];
 } Rec;
 
-extern s32 D_800A5A54;
-extern Rec *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern Rec *voiceChannels;
 
-/* Sets the volume of every voice channel playing soundId, scaling its base volume, and returns how many channels matched. */ s32 func_8005BB30(s32 soundId, s32 volume) {
-    s32 ch;
-    s32 count;
-    Rec *channel;
+/* Sets the volume of every voice channel playing soundId, scaling its base volume, and returns how many channels matched. */ /* Sets the volume of every voice channel playing soundId, scaling its base volume, and returns how many channels matched. */ s32 func_8005BB30(s32 soundId, s32 volume) {
+    s32 i;
+    s32 matched;
+    Rec *chan;
 
     if (soundId == 0) {
         return 0;
@@ -55,15 +55,15 @@ extern Rec *D_800A5A5C;
     } else if (volume >= 0x101) {
         volume = 0x100;
     }
-    count = 0;
-    channel = D_800A5A5C;
-    for (ch = 0; ch < D_800A5A54; ch++, channel++) {
-        if (channel->i44 == soundId) {
-            count++;
-            channel->h98 = volume;
-            channel->h9C = (channel->hA8 * volume) >> 7;
+    matched = 0;
+    chan = voiceChannels;
+    for (i = 0; i < voiceChannelCount; i++, chan++) {
+        if (chan->i44 == soundId) {
+            matched++;
+            chan->h98 = volume;
+            chan->h9C = (chan->hA8 * volume) >> 7;
         }
     }
-    return count;
+    return matched;
 }
 

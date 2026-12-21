@@ -16,48 +16,48 @@ typedef s32 M2C_UNK32;
 
 s32 __osPfsGetStatus(s32, s32);                        /* extern */
 s32 __osPfsSelectBank(void *, M2C_UNK);                 /* extern */
-s32 __osCheckId(void *);                          /* extern */
+s32 checkPakId(void *);                          /* extern */
 s32 __osContRamRead(s32, s32, s32, s32 *);            /* extern */
 
-s32 osPfsNumFiles(void *arg0, s32 *arg1, s32 *arg2) {
+/* Counts the used file entries in a controller pak's directory and writes the max and used counts to the out parameters. */
+s32 osPfsNumFiles(void *pfs, s32 *maxFiles, s32 *filesUsed) {
     union {
         unsigned char bytes[40];
         struct { s32 value; } view_sp10;
         struct { unsigned char pad[4]; u16 value; } view_sp14;
-    } m2c_initial_frame;
+    } dirEntry;
 
-             
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v0;
+    s32 entryIdx;
+    s32 usedCount;
+    s32 ret;
 
-    var_s2 = 0;
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 1)) {
+    usedCount = 0;
+    if (!(M2C_FIELD(pfs, s32 *, 0) & 1)) {
         return 5;
     }
-    var_v0 = __osCheckId(arg0);
-    if ((var_v0 == 0) && ((M2C_FIELD(arg0, u8 *, 0x65) == 0) || (var_v0 = __osPfsSelectBank(arg0, 0), (var_v0 == 0)))) {
-        var_s1 = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x50) > 0) {
+    ret = checkPakId(pfs);
+    if ((ret == 0) && ((M2C_FIELD(pfs, u8 *, 0x65) == 0) || (ret = __osPfsSelectBank(pfs, 0), (ret == 0)))) {
+        entryIdx = 0;
+        if (M2C_FIELD(pfs, s32 *, 0x50) > 0) {
 loop_6:
-            var_v0 = __osContRamRead(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), (M2C_FIELD(arg0, s32 *, 0x5C) + var_s1) & 0xFFFF, &m2c_initial_frame.view_sp10.value);
-            if (var_v0 == 0) {
-                if (m2c_initial_frame.view_sp14.value != 0) {
-                    var_s2 += m2c_initial_frame.view_sp10.value != 0;
+            ret = __osContRamRead(M2C_FIELD(pfs, s32 *, 4), M2C_FIELD(pfs, s32 *, 8), (M2C_FIELD(pfs, s32 *, 0x5C) + entryIdx) & 0xFFFF, &dirEntry.view_sp10.value);
+            if (ret == 0) {
+                if (dirEntry.view_sp14.value != 0) {
+                    usedCount += dirEntry.view_sp10.value != 0;
                 }
-                var_s1 += 1;
-                if (var_s1 >= M2C_FIELD(arg0, s32 *, 0x50)) {
+                entryIdx += 1;
+                if (entryIdx >= M2C_FIELD(pfs, s32 *, 0x50)) {
                     goto block_10;
                 }
                 goto loop_6;
             }
         } else {
 block_10:
-            *arg2 = var_s2;
-            *arg1 = M2C_FIELD(arg0, s32 *, 0x50);
-            var_v0 = __osPfsGetStatus(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
+            *filesUsed = usedCount;
+            *maxFiles = M2C_FIELD(pfs, s32 *, 0x50);
+            ret = __osPfsGetStatus(M2C_FIELD(pfs, s32 *, 4), M2C_FIELD(pfs, s32 *, 8));
         }
     }
-    return var_v0;
+    return ret;
 }
 

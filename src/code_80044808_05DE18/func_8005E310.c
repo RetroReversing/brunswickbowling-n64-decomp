@@ -1,8 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_80068120 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008C864 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-typedef struct Unk8008C864 {
+typedef struct ScriptCallStack {
     char pad0[0x34];
     s32 u34;
     s32 u38;
@@ -14,7 +12,7 @@ typedef struct Unk8008C864 {
     char padA6[0xBC - 0xA6];
     u8 uBC;
     char padBD[0xDB - 0xBD];
-    u8 uDB;
+    u8 depth;
     char padDC[4];
     void *uE0[4];
     s32 uF0[4];
@@ -24,19 +22,19 @@ typedef struct Unk8008C864 {
     u8 u120[4];
     u8 u124[4];
     f32 u128[4];
-} Unk8008C864;
+} ScriptCallStack;
 
-u8 *func_8005E310(Unk8008C864 *arg0, u8 *arg1) {
-    u8 i = arg0->uDB;
-    arg0->u120[i] = *arg1++;
-    (&arg0->uE0[0])[i] = arg1;
-    (&arg0->uF0[0])[i] = arg0->u38;
-    (&arg0->u100[0])[i] = arg0->u34;
-    arg0->u124[i] = arg0->uBC;
-    (&arg0->u128[0])[i] = arg0->u70;
-    (&arg0->u110[0])[i] = arg0->uA2;
-    (&arg0->u118[0])[i] = arg0->uA4;
-    arg0->uDB++;
-    return arg1;
+/* Pushes one script call frame onto the call stack: saves the return cursor and a copy of the caller's state at the current depth, then advances the depth. Returns the cursor. */
+u8 *func_8005E310(ScriptCallStack *stack, u8 *cursor) {
+    u8 i = stack->depth;
+    stack->u120[i] = *cursor++;
+    (&stack->uE0[0])[i] = cursor;
+    (&stack->uF0[0])[i] = stack->u38;
+    (&stack->u100[0])[i] = stack->u34;
+    stack->u124[i] = stack->uBC;
+    (&stack->u128[0])[i] = stack->u70;
+    (&stack->u110[0])[i] = stack->uA2;
+    (&stack->u118[0])[i] = stack->uA4;
+    stack->depth++;
+    return cursor;
 }
-

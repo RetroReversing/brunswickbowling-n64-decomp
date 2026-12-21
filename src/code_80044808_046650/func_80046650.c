@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80046650(void *arg0) {
-    void *temp_v0;
+/* Calls the handler stored at owner+0x2C, passing the part of object selected by the offset at owner+0x28. */ void func_80046650(void *object) {
+    void *owner;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0x10);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x2C)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x28));
+    owner = M2C_FIELD(object, void **, 0x10);
+    M2C_FIELD(owner, M2C_UNK (**)(void *), 0x2C)(object + M2C_FIELD(owner, s16 *, 0x28));
 }
 

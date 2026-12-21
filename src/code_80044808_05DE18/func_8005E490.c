@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005E490(s32 arg0, s32 arg1) {
-    return arg1 + 2;
+/* Returns the index advanced by two; the first argument is ignored. */ s32 func_8005E490(s32 unused, s32 index) {
+    return index + 2;
 }
 

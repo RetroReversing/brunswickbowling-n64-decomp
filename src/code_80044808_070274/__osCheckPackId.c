@@ -1,16 +1,16 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to __osCheckPackId in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCheckPackId in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCheckPackId in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80024324 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in TARZAN (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCheckPackId in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076984 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800791A4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80056044 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osCheckPackId in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCheckPackId in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCheckPackId in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCheckPackId in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCheckPackId in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Checksums a 14-word block: sum of the words and sum of their complements. */
 static inline static static static void checksum(u16 *p, u16 *sum, u16 *inv)
 {
@@ -34,7 +34,7 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
    banks[]; the first copy whose checksum matches the stored words at buf[14]/buf[15] is
    the good one, and it is then written back over the other copies. Returns 0 on success,
    10 if no copy is valid, or the error from a failed read or write. */
-/* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ s32 __osCheckPackId(void *pfs, u16 *buf)
+/* Checks the controller pak ID block: four copies live in the pak at the pages in banks[]; the first copy whose checksum matches is the good one, and it is written back over the others. Returns 0 on success, 10 if no copy is valid, or the error from a failed read or write. */ /* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ s32 __osCheckPackId(void *pfs, u16 *buf)
 {
   u16 banks[4];
   u16 sum;

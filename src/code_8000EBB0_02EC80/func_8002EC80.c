@@ -15,21 +15,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_8007D704;
-extern int D_8007D700;
+extern int promptRec;
 s32 func_8002EDE0();
 s32 func_800343AC();
-extern char D_8008BA90[];
+extern char gameState[];
 
 typedef struct { unsigned char head[0x4]; int field; } __repair_view4_s32;
-s32 func_8002EC80(void *arg0) {
-  s32 *temp;
+/* Advances the end-of-round tally: while a tally prompt is pending it runs the tally step and returns 0, otherwise returns 1. */ s32 func_8002EC80(void *arg0) {
+  s32 *doneFlag;
 
-    temp = (const s32 *)((s8 *)arg0 + 0x14);
-    if ((*temp) != 0) {
-        func_800343AC(D_8008BA90, 0);
+    doneFlag = (const s32 *)((s8 *)arg0 + 0x14);
+    if ((*doneFlag) != 0) {
+        func_800343AC(gameState, 0);
     }
-    if ((((__repair_view4_s32 *)&D_8007D700)->field) != 0) {
-        D_8007D700 = 1;
+    if ((((__repair_view4_s32 *)&promptRec)->field) != 0) {
+        promptRec = 1;
         func_8002EDE0(arg0);
         return 0;
     } else {

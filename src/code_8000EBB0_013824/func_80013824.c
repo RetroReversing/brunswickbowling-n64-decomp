@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80013824(void *arg0, void *arg1, s32 arg2, s16 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x1C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x18) = arg3;
-    M2C_FIELD(arg0, s16 *, 0x1A) = (s16) arg4;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
+/* Initializes a tempo event node from a source template: copies the template's fields, then sets the event's index, channel and value and clears its link state. */ void func_80013824(void *event, void *source, s32 eventIndex, s16 channel, s32 value) {
+    M2C_FIELD(event, s32 *, 0x14) = (s32) M2C_FIELD(source, s32 *, 0);
+    M2C_FIELD(event, s32 *, 0x1C) = -1;
+    M2C_FIELD(event, s32 *, 0x20) = 0;
+    M2C_FIELD(event, s32 *, 0x34) = (s32) M2C_FIELD(source, s32 *, 4);
+    M2C_FIELD(event, s32 *, 0x38) = (s32) M2C_FIELD(source, s32 *, 8);
+    M2C_FIELD(event, s32 *, 0x3C) = eventIndex;
+    M2C_FIELD(event, s16 *, 0x18) = channel;
+    M2C_FIELD(event, s16 *, 0x1A) = (s16) value;
+    M2C_FIELD(event, s32 *, 0x1C) = (s32) M2C_FIELD(source, s32 *, 0xC);
 }
 

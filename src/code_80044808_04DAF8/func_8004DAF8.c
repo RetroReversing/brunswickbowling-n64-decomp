@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004DB1C();                            /* extern */
-M2C_UNK func_800527A0(M2C_UNK);                     /* extern */
+M2C_UNK gfxSwapBuffers();                            /* extern */
+M2C_UNK waitForGfxTasksIdle(M2C_UNK);                     /* extern */
 
-void func_8004DAF8(void) {
-    func_8004DB1C();
-    func_800527A0(0);
+/* Swaps the gfx buffers, then waits for the gfx task queue to go idle. */ void func_8004DAF8(void) {
+    gfxSwapBuffers();
+    waitForGfxTasksIdle(0);
 }
 

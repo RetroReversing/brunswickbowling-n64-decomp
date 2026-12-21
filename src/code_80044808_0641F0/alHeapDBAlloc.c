@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 alHeapDBAlloc(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
-    u32 temp_a0;
-    u32 temp_a1;
-    u32 var_t0;
+/* Bump-allocates count * elemSize bytes, rounded up to 16, from heap; returns the block, or 0 if it does not fit. */ u32 alHeapDBAlloc(s32 arg0, s32 arg1, void *heap, s32 count, s32 elemSize) {
+    u32 newCur;
+    u32 block;
+    u32 result;
     u32 __repair_alloc_size;
 
-    __repair_alloc_size = ((arg3 * arg4) + 0xF) & -0x10;
-    temp_a1 = M2C_FIELD(arg2, u32 *, 4);
-    temp_a0 = temp_a1 + __repair_alloc_size;
-    var_t0 = 0;
-    if ((u32) (M2C_FIELD(arg2, s32 *, 0) + M2C_FIELD(arg2, s32 *, 8)) >= temp_a0) {
-        var_t0 = temp_a1;
-        M2C_FIELD(arg2, u32 *, 4) = temp_a0;
+    __repair_alloc_size = ((count * elemSize) + 0xF) & -0x10;
+    block = M2C_FIELD(heap, u32 *, 4);
+    newCur = block + __repair_alloc_size;
+    result = 0;
+    if ((u32) (M2C_FIELD(heap, s32 *, 0) + M2C_FIELD(heap, s32 *, 8)) >= newCur) {
+        result = block;
+        M2C_FIELD(heap, u32 *, 4) = newCur;
     }
-    return var_t0;
+    return result;
 }
 

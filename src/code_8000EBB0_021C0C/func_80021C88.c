@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80020178();                            /* extern */
 
-void func_80021C88(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x5494) = 1;
-    M2C_FIELD(arg0, s32 *, 8) = 1;
+/* Sets the game state's ready flags at +0x8 and +0x5494, then runs the match start routine. */ void func_80021C88(void *gameState) {
+    M2C_FIELD(gameState, s32 *, 0x5494) = 1;
+    M2C_FIELD(gameState, s32 *, 8) = 1;
     func_80020178();
 }
 

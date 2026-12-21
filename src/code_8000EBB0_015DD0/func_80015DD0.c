@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002E700(M2C_UNK *);                   /* extern */
+M2C_UNK clearRecordHeader(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008AD1C;
-extern s32 D_8008B3CC;
+extern s32 currentFrame;
 
-void func_80015DD0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    D_8008B3CC = 0;
-    func_8002E700(&D_8008AD1C);
+/* Resets the match state block to its starting values, clears the frame counter, and zeroes the block at D_8008AD1C. */
+void func_80015DD0(void *state) {
+    M2C_FIELD(state, s32 *, 0) = 1;
+    M2C_FIELD(state, s32 *, 4) = 0;
+    currentFrame = 0;
+    clearRecordHeader(&D_8008AD1C);
 }
-

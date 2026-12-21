@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 sprintfToBuffer();
-extern char D_8007700C[];
-extern char D_80077020[];
+extern char tournamentTitleText[];
+extern char roundLabelFormat[];
 
-void func_8002EA68(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    sprintfToBuffer(arg2, D_8007700C);
-    sprintfToBuffer(arg3, D_80077020, M2C_FIELD(arg0, s32 *, 0x1C));
+/* Writes the tournament title into titleBuf and the "Round %d" label for record's round (+0x1C) into roundBuf. */ void func_8002EA68(void *record, s32 arg1, s32 titleBuf, s32 roundBuf) {
+    sprintfToBuffer(titleBuf, tournamentTitleText);
+    sprintfToBuffer(roundBuf, roundLabelFormat, M2C_FIELD(record, s32 *, 0x1C));
 }
 

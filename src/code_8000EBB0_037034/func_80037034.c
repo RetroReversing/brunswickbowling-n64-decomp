@@ -14,15 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } T;
-void func_80037034(T *arg0, s32 arg1, s32 arg2) {
-    s32 t;
+typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } Sprite;
+void func_80037034(Sprite *sprite, s32 shift, s32 value) {
+    s32 field;
 
-    if (((t = arg1 & 0xFFFF) == 0x18) || (t == 0x1C)) {
-        arg0->unkC &= ~(3 << t);
+    /* Writes value into the bit field at shift in sprite->flags (unkC). */
+    if (((field = shift & 0xFFFF) == 0x18) || (field == 0x1C)) {
+        sprite->unkC &= ~(3 << field);
     } else {
-        arg0->unkC &= ~(1 << t);
+        sprite->unkC &= ~(1 << field);
     }
-    arg0->unkC |= (arg2 & 0xFFFF) << arg1;
+    sprite->unkC |= (value & 0xFFFF) << shift;
 }
 

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8004D480();
+void *addListEntry();
 extern char D_8009CDE0[];
 
-void func_8004E814(s32 arg0) {
-    M2C_FIELD(func_8004D480(arg0, D_8009CDE0), s32 *, 0x10) = 2;
+/* Adds an entry for the payload to list D_8009CDE0 and marks its type as 2. */ void func_8004E814(s32 payload) {
+    M2C_FIELD(addListEntry(payload, D_8009CDE0), s32 *, 0x10) = 2;
 }
 

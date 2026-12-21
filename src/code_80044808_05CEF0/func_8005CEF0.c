@@ -14,9 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005CEF0(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xD9) = 0;
-    M2C_FIELD(arg0, s32 *, 0x94) = (s32) M2C_FIELD(arg0, s32 *, 0x40);
-    M2C_FIELD(arg0, s8 *, 0xDA) = (s8) (M2C_FIELD(arg0, u8 *, 0xBD) & 0x40);
+/**
+ * Sets up the pitch sweep for a sound channel.
+ */
+void func_8005CEF0(void *chan) {
+    M2C_FIELD(chan, s8 *, 0xD9) = 0;
+    M2C_FIELD(chan, s32 *, 0x94) = (s32) M2C_FIELD(chan, s32 *, 0x40);
+    M2C_FIELD(chan, s8 *, 0xDA) = (s8) (M2C_FIELD(chan, u8 *, 0xBD) & 0x40);
 }
 

@@ -14,7 +14,7 @@
 /* identical to __osContAddressCrc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* 5-bit CRC of the 16-bit controller pak address (polynomial 0x15), as used by the
  * controller pak address header. Returns the CRC in the low 5 bits. */
-s32 __osContAddressCrc(s32 addr)
+/* Computes the 5-bit CRC of a 16-bit controller pak address (polynomial 0x15) for the address header. Returns the CRC in the low 5 bits. */ s32 __osContAddressCrc(s32 addr)
 {
   s32 crc;
   u32 bit;
@@ -25,9 +25,9 @@ s32 __osContAddressCrc(s32 addr)
   addr_bits = addr & 0xFFFF;
   do
   {
-    s32 t = addr_bits & bit;
+    s32 addrBit = addr_bits & bit;
     crc <<= 1;
-    if (t != 0)
+    if (addrBit != 0)
     {
       if (crc & 0x20)
       {

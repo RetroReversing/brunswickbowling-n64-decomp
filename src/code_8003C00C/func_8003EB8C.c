@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80036F08(s32 *, s32, s32 *, s32); /* extern */
-s32 func_8003E7FC();                            /* extern */
-extern s32 D_80078EF8;
-extern s32 D_8008BC10;
+s32 initSprite(s32 *, s32, s32 *, s32); /* extern */
+s32 initFaceSprites();                            /* extern */
+extern s32 spriteTag;
+extern s32 faceSprite;
 
 typedef struct { u8 pad[0xc]; struct { u8 b[0x4]; } r[1]; } func_8003EB8C_view1;
-void func_8003EB8C(s32 *arg0, s32 arg1) {
-  s32 temp;
-  s32 *temp2;
-    do { temp = *arg0; } while (0);
-    if (temp != 1) {
-        func_8003E7FC(arg0, arg1);
+/* Shows the face portrait at index, first running initFaceSprites if the face set is not set up. */ void func_8003EB8C(s32 *faces, s32 index) {
+  s32 initialized;
+  s32 *nameSlot;
+    do { initialized = *faces; } while (0);
+    if (initialized != 1) {
+        initFaceSprites(faces, index);
     }
-    temp2 = (s32 *) ((u8 *) arg0 + (arg1 * 4) + 0xC);
-    func_80036F08(&D_8008BC10, (*temp2), &D_80078EF8, 0);
+    nameSlot = (s32 *) ((u8 *) faces + (index * 4) + 0xC);
+    initSprite(&faceSprite, (*nameSlot), &spriteTag, 0);
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80060D60(void) {
+/* Reads the audio interface status register; bit 31 is set while the DMA FIFO is full. */ s32 func_80060D60(void) {
     return *(volatile s32 *)0xA450000C;
 }
 

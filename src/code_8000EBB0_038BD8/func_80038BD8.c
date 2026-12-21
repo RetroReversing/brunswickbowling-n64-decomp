@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 extern s16 D_8009C0D0;
 extern s32 D_8009C0D4;
 
-void func_80038BD8(void *arg0) {
+/* Resets the animation cursor global to 0 and sets the second global to the entry's +0x3C value plus 0x1C. */ void func_80038BD8(void *entry) {
     D_8009C0D0 = 0;
-    D_8009C0D4 = M2C_FIELD(arg0, s32 *, 0x3C) + 0x1C;
+    D_8009C0D4 = M2C_FIELD(entry, s32 *, 0x3C) + 0x1C;
 }
 

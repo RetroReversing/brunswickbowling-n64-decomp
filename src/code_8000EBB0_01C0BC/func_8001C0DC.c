@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C0DC(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 0x14) == arg1;
+/* Returns 1 if the object's 32-bit word at +0x14 equals the given state, else 0. */ s32 func_8001C0DC(void *obj, s32 state) {
+    return M2C_FIELD(obj, s32 *, 0x14) == state;
 }
 

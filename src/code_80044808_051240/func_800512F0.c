@@ -14,31 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009DB1C;
-extern u32 D_8009DB20;
+extern s32 drawQueueBase;
+extern u32 drawQueueCount;
 
-void func_800512F0(void *arg0, s32 arg1) {
-    s32 *__base_D_8009DB1C;
-    s32 temp_a0;
+/* Appends one 0x30-byte draw entry copied from src to drawQueueBase, unless the queue already holds 450 entries. */ void func_800512F0(void *src, s32 userData) {
+    s32 *queueBase;
+    s32 entryOffset;
     void *temp_a0_2;
-    void *temp_v1;
+    void *entry;
 
-    if ((u32) D_8009DB20 < 0x1C2U) {
-        __base_D_8009DB1C = &D_8009DB1C;
-        temp_a0 = D_8009DB20 * 0x30;
-        temp_v1 = temp_a0 + (*__base_D_8009DB1C);
-        M2C_FIELD(temp_v1, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 2);
-        M2C_FIELD(temp_v1, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
-        M2C_FIELD(temp_v1, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
-        M2C_FIELD(temp_v1, u16 *, 0xA) = (u16) M2C_FIELD(arg0, u16 *, 8);
-        M2C_FIELD(temp_v1, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
-        M2C_FIELD(temp_v1, u8 *, 0x1C) = (u8) M2C_FIELD(arg0, u8 *, 0xC);
-        M2C_FIELD((temp_a0 + (*__base_D_8009DB1C)), u8 *, 0x1D) = (u8) M2C_FIELD(arg0, u8 *, 0xD);
-        M2C_FIELD((temp_a0 + (*__base_D_8009DB1C)), u8 *, 0x1E) = (u8) M2C_FIELD(arg0, u8 *, 0xE);
-        temp_a0_2 = temp_a0 + (*__base_D_8009DB1C);
-        M2C_FIELD(temp_a0_2, s32 *, 0x28) = arg1;
+    if ((u32) drawQueueCount < 0x1C2U) {
+        queueBase = &drawQueueBase;
+        entryOffset = drawQueueCount * 0x30;
+        entry = entryOffset + (*queueBase);
+        M2C_FIELD(entry, s32 *, 0) = (s32) (M2C_FIELD(src, s32 *, 0) | 2);
+        M2C_FIELD(entry, u16 *, 4) = (u16) M2C_FIELD(src, u16 *, 4);
+        M2C_FIELD(entry, u16 *, 6) = (u16) M2C_FIELD(src, u16 *, 6);
+        M2C_FIELD(entry, u16 *, 0xA) = (u16) M2C_FIELD(src, u16 *, 8);
+        M2C_FIELD(entry, u16 *, 0xC) = (u16) M2C_FIELD(src, u16 *, 0xA);
+        M2C_FIELD(entry, u8 *, 0x1C) = (u8) M2C_FIELD(src, u8 *, 0xC);
+        M2C_FIELD((entryOffset + (*queueBase)), u8 *, 0x1D) = (u8) M2C_FIELD(src, u8 *, 0xD);
+        M2C_FIELD((entryOffset + (*queueBase)), u8 *, 0x1E) = (u8) M2C_FIELD(src, u8 *, 0xE);
+        temp_a0_2 = entryOffset + (*queueBase);
+        M2C_FIELD(temp_a0_2, s32 *, 0x28) = userData;
         M2C_FIELD(temp_a0_2, s32 *, 0x2C) = 0;
-        D_8009DB20 += 1;
+        drawQueueCount += 1;
     }
 }
 

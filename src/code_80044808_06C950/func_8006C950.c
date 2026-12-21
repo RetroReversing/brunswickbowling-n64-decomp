@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80097DCC;
+extern s32 __osActiveQueue;
 
-s32 func_8006C950(void) {
-    return D_80097DCC;
+/* Returns the head of the scheduler's thread queue (__osActiveQueue); the list ends at a sentinel thread with priority -1. */ s32 func_8006C950(void) {
+    return __osActiveQueue;
 }
 

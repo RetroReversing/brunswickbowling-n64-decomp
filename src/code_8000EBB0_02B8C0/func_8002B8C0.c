@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013B4C();
+s32 initMenuItem();
 s32 func_80023E08();
-s32 func_8002FF2C();
+s32 initScoreScreenGroup();
 extern char D_8002B8A0[];
 extern char D_800768B4[];
 extern char D_800768C8[];
@@ -27,11 +27,11 @@ extern char D_80076904[];
 extern char D_80081CE8[];
 extern s32 D_80082760;
 extern char D_80083060[];
-extern char D_80083110[];
+extern char selectMenuListHead[];
 extern char D_8008B3C8[];
 extern char D_8008B428[];
 
-void func_8002B8C0(void *arg0) {
+/* Fills in the tournament setup menu: the title and rows differ between normal and career mode, then the Format, Qualifying Games and Total Qualifiers rows are added. */ void func_8002B8C0(void *arg0) {
     s32 var_s4;
     s32 temp_s2;
     
@@ -43,17 +43,17 @@ void func_8002B8C0(void *arg0) {
     if (D_80082760 == 0) {
         var_s2 = 1;
         M2C_FIELD(arg0, s32 **, 0x30) = D_800768B4;
-        func_80013B4C(D_80081CE8, D_800768C8, D_8008B3C8, 5, D_8002B8A0);
+        initMenuItem(D_80081CE8, D_800768C8, D_8008B3C8, 5, D_8002B8A0);
         M2C_FIELD(arg0, s32 **, 0x34) = D_80083060;
     } else {
         var_s4 = 0x5E;
-        M2C_FIELD(arg0, s32 **, 0x34) = D_80083110;
+        M2C_FIELD(arg0, s32 **, 0x34) = selectMenuListHead;
         M2C_FIELD(arg0, s32 **, 0x30) = D_800768D0;
     }
-    func_80013B4C((var_s2++ << 6) + D_80081CE8, D_800768E8, D_8008B428, 5, NULL);
-    func_80013B4C((var_s2++ << 6) + D_80081CE8, D_800768F0, D_8008B428 - 0x20, -1, NULL);
-    func_80013B4C((var_s2++ << 6) + D_80081CE8, D_80076904, D_8008B428 - 0x10, -1, NULL);
+    initMenuItem((var_s2++ << 6) + D_80081CE8, D_800768E8, D_8008B428, 5, NULL);
+    initMenuItem((var_s2++ << 6) + D_80081CE8, D_800768F0, D_8008B428 - 0x20, -1, NULL);
+    initMenuItem((var_s2++ << 6) + D_80081CE8, D_80076904, D_8008B428 - 0x10, -1, NULL);
     func_80023E08(arg0, 0xA, var_s4, 0x14A, var_s2);
-    func_8002FF2C(D_8008B428 - 0x84);
+    initScoreScreenGroup(D_8008B428 - 0x84);
 }
 

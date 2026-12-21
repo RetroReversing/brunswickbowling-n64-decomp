@@ -2,9 +2,9 @@
 #line 1 "func.c"
 /* identical to func_80031DD0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80066A10 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80066A10 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80066A10 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to sinFloat in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinFloat in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinFloat in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3403,7 +3403,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_8007A5D0;
+extern float	floatNaN;
 
 
 
@@ -3442,89 +3442,55 @@ static const fu	zero = {0x00000000};
 
 
 
-/* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
-func_80066A10 ( float angle )
+/* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first. */ float
+func_80066A10(float angle)
 {
-double	r, rSq, poly;
-double	quotient;
-int	quadrant;
-double	sinValue;
-int	bits, exponent;
+    double reduced, reducedSq, poly;
+    double multiple;
+    int halfTurns;
+    double sinValue;
+    int bits, exponent;
 
+    bits = *(int *)&angle;
+    exponent = (bits >> 22);
+    exponent &= 0x1ff;
 
-	bits = *(int *)&angle;
-	exponent = (bits >> 22);
-	exponent &= 0x1ff;
+    if (exponent < 0xff) {
+        reduced = angle;
 
-	 
+        if (exponent >= 0xe6) {
+            reducedSq = reduced * reduced;
+            poly = ((P[4].d * reducedSq + P[3].d) * reducedSq + P[2].d) * reducedSq + P[1].d;
+            sinValue = reduced + (reduced * reducedSq) * poly;
+            return ((float)sinValue);
+        }
+        return (angle);
+    }
 
-	if ( exponent < 0xff )
-	{
-		 
+    if (exponent < 0x136) {
+        reduced = angle;
 
-		r = angle;
+        multiple = reduced * rpi.d;
+        halfTurns = (int)((multiple >= 0.0) ? (multiple + 0.5) : (multiple - 0.5));
+        multiple = halfTurns;
 
-		if ( exponent >= 0xe6 )
-		{
-			 
+        reduced = reduced - multiple * pihi.d;
+        reduced = reduced - multiple * pilo.d;
 
-			 
+        reducedSq = reduced * reduced;
+        poly = ((P[4].d * reducedSq + P[3].d) * reducedSq + P[2].d) * reducedSq + P[1].d;
+        sinValue = reduced + (reduced * reducedSq) * poly;
 
-			rSq = r*r;
+        if ((halfTurns & 1) == 0)
+            return ((float)sinValue);
 
-			poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
+        return (-(float)sinValue);
+    }
 
-			sinValue = r + (r*rSq)*poly;
+    if (angle != angle) {
+        return (floatNaN);
+    }
 
-			return ( (float)sinValue );
-		}
-
-		return ( angle );
-	}
-
-	if ( exponent < 0x136 )
-	{
-		 
-
-		r = angle;
-
-		 
-
-		quotient = r*rpi.d;
-
-		quadrant = (int)((( quotient ) >= 0.0) ? (( quotient ) + 0.5) : (( quotient ) - 0.5)) ;
-		quotient = quadrant;
-
-		r = r - quotient*pihi.d;
-		r = r - quotient*pilo.d;	 
-
-		 
-
-
-		rSq = r*r;
-
-		poly = ((P[4].d*rSq + P[3].d)*rSq + P[2].d)*rSq + P[1].d;
-
-		sinValue = r + (r*rSq)*poly;
-
-
-		if ( (quadrant & 1) == 0 )
-			return ( (float)sinValue );
-
-		return ( -(float)sinValue );
-	}
-
-	if ( angle != angle )
-	{
-		 
-
-
-
-		return ( D_8007A5D0 );
-	}
-
-	 
-
-	return ( zero.f );
+    return (zero.f);
 }
 

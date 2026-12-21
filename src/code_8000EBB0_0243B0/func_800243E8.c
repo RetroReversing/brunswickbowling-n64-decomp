@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800243E8(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
+/* Returns the 32-bit word at +0x18 of the object. */ s32 func_800243E8(void *obj) {
+    return M2C_FIELD(obj, s32 *, 0x18);
 }
 

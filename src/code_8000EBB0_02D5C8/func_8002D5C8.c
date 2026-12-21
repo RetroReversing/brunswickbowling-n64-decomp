@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002D5C8(void) {
+/* Empty stub; does nothing. Used as a placeholder callback. */ void func_8002D5C8(void) {
 
 }
 

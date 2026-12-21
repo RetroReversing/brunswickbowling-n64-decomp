@@ -14,47 +14,47 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800231E0(void *, s32);                 /* extern */
-s32 func_80057660(s32);                             /* extern */
-extern s32 D_8008E9E0;
+s32 setBlinkValue(void *, s32);                 /* extern */
+s32 absValue(s32);                             /* extern */
+extern s32 blinkTimer;
 
-s32 func_80023270(void *arg0) {
-    s32 temp_s0;
+/* Eases an object's blink value toward its target, using blinkTimer as the clock; clears the active flag once it reaches the target. */ s32 func_80023270(void *obj) {
+    s32 absPhase;
     
-    s32 temp_v1;
+    s32 step;
 s32 __repair_phase_temp_v1;
-    s32 var_s2;
+    s32 phase;
 
-    if ((*(s32 *)((s8 *)arg0 + 0x18)) == 0) {
+    if ((*(s32 *)((s8 *)obj + 0x18)) == 0) {
         goto __shared_return_1;
     }
-    temp_v1 = (*(s32 *)((s8 *)arg0 + 0x24));
-    if (temp_v1 != 0) {
-        var_s2 = (s32) (D_8008E9E0 - temp_v1) >> 2;
-        if ((*(s32 *)((s8 *)arg0 + 0x1C)) != 0) {
-            var_s2 = -var_s2;
+    step = (*(s32 *)((s8 *)obj + 0x24));
+    if (step != 0) {
+        phase = (s32) (blinkTimer - step) >> 2;
+        if ((*(s32 *)((s8 *)obj + 0x1C)) != 0) {
+            phase = -phase;
         }
-        __repair_phase_temp_v1 = (*(s16 *)((s8 *)arg0 + 0x14)) - (*(s16 *)((s8 *)arg0 + 0x20));
+        __repair_phase_temp_v1 = (*(s16 *)((s8 *)obj + 0x14)) - (*(s16 *)((s8 *)obj + 0x20));
         if (__repair_phase_temp_v1 != 0) {
             loop_goto_1:
             {
- temp_s0 = func_80057660(var_s2);
+ absPhase = absValue(phase);
             }
             if (0)
             {
                 goto loop_goto_1;
             }
-            if (temp_s0 < func_80057660(__repair_phase_temp_v1)) {
-                temp_v1 = var_s2;var_s2=0;
+            if (absPhase < absValue(__repair_phase_temp_v1)) {
+                step = phase;phase=0;
             } else {
-                temp_v1 = -__repair_phase_temp_v1;
+                step = -__repair_phase_temp_v1;
             }
-            func_800231E0(arg0, (*(s16 *)((s8 *)arg0 + 0x14)) + temp_v1);
+            setBlinkValue(obj, (*(s16 *)((s8 *)obj + 0x14)) + step);
         } else {
-            (*(s32 *)((s8 *)arg0 + 0x18)) = 0;
+            (*(s32 *)((s8 *)obj + 0x18)) = 0;
         }
     }
-    (*(s32 *)((s8 *)arg0 + 0x24)) = (s32) D_8008E9E0;
+    (*(s32 *)((s8 *)obj + 0x24)) = (s32) blinkTimer;
     __shared_return_1:
     return 1;
 }

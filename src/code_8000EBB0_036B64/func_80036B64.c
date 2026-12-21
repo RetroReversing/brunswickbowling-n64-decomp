@@ -15,26 +15,26 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8003F358(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80042A1C(M2C_UNK *);                   /* extern */
+M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
 M2C_UNK func_80042B04(M2C_UNK *);                   /* extern */
-M2C_UNK func_800527A0(M2C_UNK);                     /* extern */
-extern M2C_UNK D_80083AF0;
-extern M2C_UNK D_8008ED80;
+M2C_UNK waitForGfxTasksIdle(M2C_UNK);                     /* extern */
+extern M2C_UNK scoreScreenObj;
+extern M2C_UNK hudRec;
 
-void func_80036B64(s32 arg0) {
-    s32 var_s0;
+/* Runs the HUD frame once, then extraFrames more times, each drawing through scoreScreenObj and finishing hudRec. */ void func_80036B64(s32 extraFrames) {
+    s32 i;
 
-    func_80042B04(&D_8008ED80);
-    func_8003F358(&D_80083AF0, 3);
-    func_80042A1C(&D_8008ED80);
-    func_800527A0(0);
-    var_s0 = 0;
-    if (arg0 > 0) {
+    func_80042B04(&hudRec);
+    func_8003F358(&scoreScreenObj, 3);
+    finishHudFrame(&hudRec);
+    waitForGfxTasksIdle(0);
+    i = 0;
+    if (extraFrames > 0) {
         do {
-            func_8003F358(&D_80083AF0, 3);
-            func_80042A1C(&D_8008ED80);
-            var_s0 += 1;
-        } while (var_s0 < arg0);
+            func_8003F358(&scoreScreenObj, 3);
+            finishHudFrame(&hudRec);
+            i += 1;
+        } while (i < extraFrames);
     }
 }
 

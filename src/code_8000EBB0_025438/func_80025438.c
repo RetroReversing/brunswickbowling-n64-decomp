@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002529C(M2C_UNK, s32, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_80030C18(M2C_UNK *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK D_8008B3A4;
+M2C_UNK drawHudLabels(M2C_UNK, s32, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK buildRoundTitle(M2C_UNK *, s32 *, M2C_UNK *, M2C_UNK *); /* extern */
+extern M2C_UNK matchModeState;
 
-void func_80025438(void) {
-    char sp10[0x50];
-    char sp60[0x50];
-    s32 spB0;
+/* Builds the round title for the current match and draws it with the HUD labels. */ void func_80025438(void) {
+    char titleText[0x50];
+    char labelText[0x50];
+    s32 roundNumber;
 
-    func_80030C18(&D_8008B3A4, &spB0, sp10, sp60);
-    func_8002529C(1, spB0, sp10, sp60);
+    buildRoundTitle(&matchModeState, &roundNumber, titleText, labelText);
+    drawHudLabels(1, roundNumber, titleText, labelText);
 }
 

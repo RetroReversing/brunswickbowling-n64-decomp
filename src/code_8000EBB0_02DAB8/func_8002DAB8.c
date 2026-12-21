@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002DAB8(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24) = 0xF0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+/* Sets the s16 field at +0x24 to 0xF0 and clears the word at +0x14. */ void func_8002DAB8(void *obj) {
+    M2C_FIELD(obj, s16 *, 0x24) = 0xF0;
+    M2C_FIELD(obj, s32 *, 0x14) = 0;
 }
 

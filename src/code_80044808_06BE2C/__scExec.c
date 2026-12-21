@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* adapted from similar verified C in scStartTasks in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 void func_80065110(void);
 u64 osGetTime(void);
 void osSpTaskLoad(void *);
@@ -39,7 +38,8 @@ typedef struct OSScTask_s {
     u64 startTime;
 } OSScTask_;
 
-/* Starts the RSP task if there is one, then sets the DP output buffer for the next task and records both as current. */ void __scExec(void *scheduler, void *rspTaskArg, void *dpTaskArg) {
+/* Starts the RSP task if there is one, then sets the DP output buffer for the next task and records both as current. */
+void __scExec(void *scheduler, void *rspTaskArg, void *dpTaskArg) {
     OSScTask_ *rspTask = rspTaskArg;
     OSScTask_ *dpTask = dpTaskArg;
 
@@ -64,5 +64,3 @@ typedef struct OSScTask_s {
         *(OSScTask_ **)((u8 *)scheduler + 0x278) = dpTask;
     }
 }
-
-

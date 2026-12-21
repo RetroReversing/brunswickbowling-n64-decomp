@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80021C40(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x12B8) = 1;
+/* Sets the word at offset 0x12B8 of obj to 1 (a flag). Pairs with getObjectWord12B8. */ void func_80021C40(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x12B8) = 1;
 }
 

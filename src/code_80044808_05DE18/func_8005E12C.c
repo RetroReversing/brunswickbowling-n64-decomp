@@ -40,7 +40,7 @@ typedef struct {
     f32 fDC;
 } Obj8C630;
 
-/* Reads the start step (+0xB6) and step count (+0xD5) from the script stream, sets the rate at +0x20 and the angle step 2*PI/count at +0xDC, and returns the cursor past the data. */ /* Reads two bytes from the script stream: a flag at +0xB6 and a segment count at +0xD5. Sets the rate at +0x20 and the angle step (2*PI / count) at +0xDC, then returns the cursor past the data. */ u8 *func_8005E12C(Obj8C630 *effect, u8 *cursor) {
+/* Reads the spin effect's start step (+0xB6) and segment count (+0xD5) from the script stream, sets the rate at +0x20 and the angle step 2*PI/count at +0xDC, and returns the cursor past the data. */ /* Reads the start step (+0xB6) and step count (+0xD5) from the script stream, sets the rate at +0x20 and the angle step 2*PI/count at +0xDC, and returns the cursor past the data. */ /* Reads two bytes from the script stream: a flag at +0xB6 and a segment count at +0xD5. Sets the rate at +0x20 and the angle step (2*PI / count) at +0xDC, then returns the cursor past the data. */ u8 *func_8005E12C(Obj8C630 *effect, u8 *cursor) {
     effect->fB6 = *cursor++;
     effect->fD5 = *cursor++;
     effect->f20 = (f32)*cursor / 50.0;

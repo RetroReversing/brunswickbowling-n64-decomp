@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80071280();                                /* extern */
+s32 isSiBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 func_800712A0(s32 arg0, s32 arg1) {
-    if (func_80071280() != 0) {
+/* Writes one word to uncached RAM at addr, unless the PI is busy; returns -1 if it could not write, 0 on success. */ s32 func_800712A0(s32 addr, s32 value) {
+    if (isSiBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(addr | 0xA0000000U) = value;
     return 0;
 }
 

@@ -18,41 +18,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C8A4(M2C_UNK *);                   /* extern */
+M2C_UNK initBowlerEntries(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80076A68;
 extern M2C_UNK D_80076AB0;
 extern M2C_UNK D_80089E00;
 extern M2C_UNK *D_8008A328;
 extern M2C_UNK *D_8008A3B8;
 
-void func_8002D328(void) {
-    M2C_UNK **var_a0;
-    M2C_UNK **var_a0_2;
-    M2C_UNK *var_s1;
-    s32 var_s0;
-    s32 var_v1;
-    s32 var_v1_2;
+/* Initializes the five bowler record slots and points each table entry at its roll and score handler. */ void func_8002D328(void) {
+    M2C_UNK **scoreSlot;
+    M2C_UNK **rollSlot;
+    M2C_UNK *rec;
+    s32 recIndex;
+    s32 scoreIndex;
+    s32 rollIndex;
 
-    var_s1 = &D_80089E00;
-    var_s0 = 5;
+    rec = &D_80089E00;
+    recIndex = 5;
     do {
-        func_8002C8A4(var_s1);
-        var_s0 -= 1;
-        var_s1 += 55;
-    } while (var_s0 != -1);
-    var_a0 = &D_8008A328;
-    var_v1 = 5;
+        initBowlerEntries(rec);
+        recIndex -= 1;
+        rec += 55;
+    } while (recIndex != -1);
+    scoreSlot = &D_8008A328;
+    scoreIndex = 5;
     do {
-        *var_a0 = &D_80076AB0;
-        var_v1 -= 1;
-        var_a0 += 6;
-    } while (var_v1 != -1);
-    var_a0_2 = &D_8008A3B8;
-    var_v1_2 = 5;
+        *scoreSlot = &D_80076AB0;
+        scoreIndex -= 1;
+        scoreSlot += 6;
+    } while (scoreIndex != -1);
+    rollSlot = &D_8008A3B8;
+    rollIndex = 5;
     do {
-        *var_a0_2 = &D_80076A68;
-        var_v1_2 -= 1;
-        var_a0_2 += 71;
-    } while (var_v1_2 != -1);
+        *rollSlot = &D_80076A68;
+        rollIndex -= 1;
+        rollSlot += 71;
+    } while (rollIndex != -1);
 }
 

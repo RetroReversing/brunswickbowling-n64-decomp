@@ -2,14 +2,14 @@
 #line 1 "func.c"
 void sprintfToBuffer(char *, const char *, ...);
 typedef struct { s8 bytes[3]; } Suffix;
-extern Suffix D_8007608C;
-extern char D_80076090[];
-void func_80025084(char *dst, s32 n) {
+extern Suffix defaultSuffix;
+extern char ordinalFormat[];
+/* Formats a number with its English ordinal suffix (1st, 2nd, 3rd, 4th, 11th...) into buf. */ void func_80025084(char *buf, s32 value) {
     Suffix suffix;
     s32 last_two, last;
-    last_two = n % 100;
-    last = n % 10;
-    suffix = D_8007608C;
+    last_two = value % 100;
+    last = value % 10;
+    suffix = defaultSuffix;
     if ((u32)(last_two - 10) >= 11U) {
         switch (last) {
         case 1: suffix.bytes[0] = 's'; suffix.bytes[1] = 't'; break;
@@ -17,6 +17,6 @@ void func_80025084(char *dst, s32 n) {
         case 3: suffix.bytes[0] = 'r'; suffix.bytes[1] = 'd'; break;
         }
     }
-    sprintfToBuffer(dst, D_80076090, n, (char *)&suffix);
+    sprintfToBuffer(buf, ordinalFormat, value, (char *)&suffix);
 }
 

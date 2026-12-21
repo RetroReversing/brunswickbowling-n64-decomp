@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8002D43C(void *arg0, s32 arg1) {
-    s32 var_a1;
+/* Returns the 20-byte record at table+4 for index; an index of -1 means the current index stored at table+0x108. */ void *func_8002D43C(void *table, s32 index) {
+    s32 entryIndex;
 
-    var_a1 = arg1;
-    if (var_a1 == -1) {
-        var_a1 = M2C_FIELD(arg0, s32 *, 0x108);
+    entryIndex = index;
+    if (entryIndex == -1) {
+        entryIndex = M2C_FIELD(table, s32 *, 0x108);
     }
-    return arg0 + ((var_a1 * 0x14) + 4);
+    return table + ((entryIndex * 0x14) + 4);
 }
 

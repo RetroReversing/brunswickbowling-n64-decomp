@@ -18,33 +18,33 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_8005A340(f64);                             /* extern */
-f64 func_8005A420(f64);                             /* extern */
+f64 sinF64(f64);                             /* extern */
+f64 cosF64(f64);                             /* extern */
 
-void func_8004FE94(void *arg0, f32 arg1) {
-    f32 temp_fa0;
-    f32 temp_fs0_2;
-    f32 temp_ft0;
-    f32 temp_ft1;
-    f32 temp_ft2;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f64 temp_fs0;
+/* Rotates the 3-vectors at pair+0x00 and pair+0x20 in their shared plane by angle, using the sin/cos of angle. */ void func_8004FE94(void *arg0, f32 angle) {
+    f32 bz;
+    f32 cosA;
+    f32 ay;
+    f32 ax;
+    f32 bx;
+    f32 az;
+    f32 sinA;
+    f32 by;
+    f64 angle64;
 
-    temp_fs0 = (f64) arg1;
-    temp_fs0_2 = (f32) func_8005A420(temp_fs0);
-    temp_fv0 = (f32) func_8005A340(temp_fs0);
-    temp_ft0 = (*(f32 *)((s8 *)arg0 + 4));
-    temp_fv1 = (*(f32 *)((s8 *)arg0 + 0x24));
-    temp_ft4 = (*(f32 *)((s8 *)arg0 + 8));
-    temp_fa0 = (*(f32 *)((s8 *)arg0 + 0x28));
-    temp_ft1 = (*(f32 *)((s8 *)arg0 + 0));
-    temp_ft2 = (*(f32 *)((s8 *)arg0 + 0x20));
-    (*(f32 *)((s8 *)arg0 + 0)) = (f32) ((temp_fs0_2 * temp_ft1) - (temp_fv0 * temp_ft2));
-    (*(f32 *)((s8 *)arg0 + 4)) = (f32) ((temp_fs0_2 * temp_ft0) - (temp_fv0 * temp_fv1));
-    (*(f32 *)((s8 *)arg0 + 8)) = (f32) ((temp_fs0_2 * temp_ft4) - (temp_fv0 * temp_fa0));
-    (*(f32 *)((s8 *)arg0 + 0x20)) = (f32) ((temp_fv0 * temp_ft1) + (temp_fs0_2 * temp_ft2));
-    (*(f32 *)((s8 *)arg0 + 0x24)) = (f32) ((temp_fv0 * temp_ft0) + (temp_fs0_2 * temp_fv1));
-    (*(f32 *)((s8 *)arg0 + 0x28)) = (f32) ((temp_fv0 * temp_ft4) + (temp_fs0_2 * temp_fa0));
+    angle64 = (f64) angle;
+    cosA = (f32) cosF64(angle64);
+    sinA = (f32) sinF64(angle64);
+    ay = (*(f32 *)((s8 *)arg0 + 4));
+    by = (*(f32 *)((s8 *)arg0 + 0x24));
+    az = (*(f32 *)((s8 *)arg0 + 8));
+    bz = (*(f32 *)((s8 *)arg0 + 0x28));
+    ax = (*(f32 *)((s8 *)arg0 + 0));
+    bx = (*(f32 *)((s8 *)arg0 + 0x20));
+    (*(f32 *)((s8 *)arg0 + 0)) = (f32) ((cosA * ax) - (sinA * bx));
+    (*(f32 *)((s8 *)arg0 + 4)) = (f32) ((cosA * ay) - (sinA * by));
+    (*(f32 *)((s8 *)arg0 + 8)) = (f32) ((cosA * az) - (sinA * bz));
+    (*(f32 *)((s8 *)arg0 + 0x20)) = (f32) ((sinA * ax) + (cosA * bx));
+    (*(f32 *)((s8 *)arg0 + 0x24)) = (f32) ((sinA * ay) + (cosA * by));
+    (*(f32 *)((s8 *)arg0 + 0x28)) = (f32) ((sinA * az) + (cosA * bz));
 }

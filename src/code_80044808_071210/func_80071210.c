@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-unsigned int func_80071210(unsigned int value) { return __builtin_mips_exchange_fcsr(value); }
+/* Writes newFcsr into the FPU control/status register and returns the previous value. */ unsigned int func_80071210(unsigned int newFcsr) { return __builtin_mips_exchange_fcsr(newFcsr); }
 
 

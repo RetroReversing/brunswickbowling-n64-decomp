@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013348();                            /* extern */
-extern s32 D_8008B3DC;
+M2C_UNK resetMatchState();                            /* extern */
+extern s32 oilPatternIndex;
 
-s32 func_8001D290(void) {
-    func_80013348();
-    D_8008B3DC = 0xE;
+/* Resets the match state and selects oil pattern 14 as the default lane oil. Returns 1. */ s32 func_8001D290(void) {
+    resetMatchState();
+    oilPatternIndex = 0xE;
     return 1;
 }
 

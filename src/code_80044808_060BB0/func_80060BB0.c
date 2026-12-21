@@ -18,13 +18,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_80097950;
-extern M2C_UNK D_800A76B0;
-extern M2C_UNK D_800A76C0;
+extern s32 cartRomLockInited;
+extern M2C_UNK cartRomLockMsgBuf;
+extern M2C_UNK cartRomLockQueue;
 
-void func_80060BB0(void) {
-    D_80097950 = 1;
-    osCreateMesgQueue(&D_800A76C0, &D_800A76B0, 1);
-    osSendMesg(&D_800A76C0, 0, 0);
+/* Marks the cart ROM lock as inited and creates its one-slot message queue, with one token already sent so the lock starts free. */ void func_80060BB0(void) {
+    cartRomLockInited = 1;
+    osCreateMesgQueue(&cartRomLockQueue, &cartRomLockMsgBuf, 1);
+    osSendMesg(&cartRomLockQueue, 0, 0);
 }
 

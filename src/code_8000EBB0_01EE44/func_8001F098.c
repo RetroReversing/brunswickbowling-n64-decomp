@@ -15,26 +15,26 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8001ED08(void *);                      /* extern */
-M2C_UNK func_8001EE44(void *);                      /* extern */
-M2C_UNK func_80023B50(void *);                      /* extern */
-s32 func_80023DC0();                                /* extern */
+M2C_UNK buildBowlerStats(void *);                      /* extern */
+M2C_UNK stepTween(void *);                      /* extern */
+s32 getCurrentEventIndex();                                /* extern */
 
-void func_8001F098(void *arg0) {
-    s16 temp_v1;
-    s32 temp_v0;
+/* Keeps a bowler's stats in step with the current selection: rebuilds them when the selected index changes, then refreshes the view when the stored value differs. */ void func_8001F098(void *bowler) {
+    s16 value;
+    s32 index;
 
-    temp_v0 = func_80023DC0();
-    if ((temp_v0 >= 0) && (temp_v0 != M2C_FIELD(arg0, s32 *, 0x50))) {
-        M2C_FIELD(arg0, s32 *, 0x50) = temp_v0;
-        func_8001EE44(arg0);
+    index = getCurrentEventIndex();
+    if ((index >= 0) && (index != M2C_FIELD(bowler, s32 *, 0x50))) {
+        M2C_FIELD(bowler, s32 *, 0x50) = index;
+        buildBowlerStats(bowler);
         goto block_5;
     }
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0x4C);
-    if (M2C_FIELD(arg0, s32 *, 0x54) != temp_v1) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) temp_v1;
+    value = M2C_FIELD(bowler, s16 *, 0x4C);
+    if (M2C_FIELD(bowler, s32 *, 0x54) != value) {
+        M2C_FIELD(bowler, s32 *, 0x54) = (s32) value;
 block_5:
-        func_8001ED08(arg0);
+        func_8001ED08(bowler);
     }
-    func_80023B50(arg0);
+    stepTween(bowler);
 }
 

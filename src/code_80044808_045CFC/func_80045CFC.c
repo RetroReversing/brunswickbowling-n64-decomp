@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80036DA4(M2C_UNK *);                   /* extern */
+M2C_UNK initTextObject(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008F0BC;
 extern M2C_UNK D_8008F0FC;
 extern M2C_UNK D_8008F13C;
 extern M2C_UNK D_8008F17C;
 
-void func_80045CFC(void) {
-    func_80036DA4(&D_8008F0BC);
-    func_80036DA4(&D_8008F0FC);
-    func_80036DA4(&D_8008F13C);
-    func_80036DA4(&D_8008F17C);
+/* Initialises the four fixed text objects, in order, by calling initTextObject on each. */ void func_80045CFC(void) {
+    initTextObject(&D_8008F0BC);
+    initTextObject(&D_8008F0FC);
+    initTextObject(&D_8008F13C);
+    initTextObject(&D_8008F17C);
 }
 

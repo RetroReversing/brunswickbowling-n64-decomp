@@ -20,8 +20,8 @@ typedef struct {
     u32 *breakAddress;
     u32 oldInstruction;
 } BREAKINFO;
-extern BREAKINFO D_800A8270[];
-extern BREAKINFO D_800A82F0;
+extern BREAKINFO tempBreakTarget[];
+extern BREAKINFO tempBreakFallthrough;
 
 static __inline__ int IsJump(u32 inst) {
     switch (inst >> 26) {
@@ -41,33 +41,33 @@ static __inline__ int IsJump(u32 inst) {
 }
 
 static __inline__ void SetTempBreakpoint(u32 *addr1, u32 *addr2) {
-    D_800A8270[0].oldInstruction = *addr1;
+    tempBreakTarget[0].oldInstruction = *addr1;
     *addr1 = 0x40D;
     osWritebackDCache(addr1, 4);
     osInvalICache(addr1, 4);
-    D_800A8270[0].breakAddress = addr1;
+    tempBreakTarget[0].breakAddress = addr1;
 
     if (addr2 != NULL) {
-        D_800A82F0.oldInstruction = *addr2;
+        tempBreakFallthrough.oldInstruction = *addr2;
         *addr2 = 0x40D;
         osWritebackDCache(addr2, 4);
         osInvalICache(addr2, 4);
-        D_800A82F0.breakAddress = addr2;
+        tempBreakFallthrough.breakAddress = addr2;
     }
 }
 
 /* Arms the breakpoints that make a thread stop after its next instruction: one at the branch target, plus one after the current instruction when the branch may fall through. Returns 0 if the thread is already on the target. */
-s32 __rmonSetSingleStep(s32 thread, u32 *instptr) {
-    u32 branchTarget = __rmonGetBranchTarget(0, thread, instptr);
+/* Arms temporary breakpoints so the thread stops after its next instruction: one at the branch target, plus one after the current instruction when the branch may fall through. Returns 0 if the thread is already on the target. */ s32 __rmonSetSingleStep(s32 thread, u32 *instAddr) {
+    u32 branchTarget = __rmonGetBranchTarget(0, thread, instAddr);
 
     if ((branchTarget & 3) != 0) {
-        SetTempBreakpoint(instptr + 1, NULL);
-    } else if (branchTarget == (u32)instptr) {
+        SetTempBreakpoint(instAddr + 1, NULL);
+    } else if (branchTarget == (u32)instAddr) {
         return 0;
-    } else if (IsJump(*instptr) || branchTarget == (u32)(instptr + 2)) {
+    } else if (IsJump(*instAddr) || branchTarget == (u32)(instAddr + 2)) {
         SetTempBreakpoint((u32 *)branchTarget, NULL);
     } else {
-        SetTempBreakpoint((u32 *)branchTarget, instptr + 2);
+        SetTempBreakpoint((u32 *)branchTarget, instAddr + 2);
     }
     return 1;
 }

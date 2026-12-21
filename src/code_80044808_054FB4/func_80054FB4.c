@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK storeWord(s32, s32);                    /* extern */
+M2C_UNK piWriteWord(s32, s32);                    /* extern */
 s32 readRomWord(s32);                             /* extern */
 
-void func_80054FB4(s32 arg0, u8 arg1) {
-    s32 sh;
+/* Writes one byte to a PI-mapped address by read-modify-write of the aligned word. */ void func_80054FB4(s32 addr, u8 value) {
+    s32 shift;
 
-    sh = (~arg0 & 3) * 8;
-    arg0 &= ~3;
-    storeWord(arg0, (readRomWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    shift = (~addr & 3) * 8;
+    addr &= ~3;
+    piWriteWord(addr, (readRomWord(addr) & ~(0xFF << shift)) | (value << shift));
 }
 

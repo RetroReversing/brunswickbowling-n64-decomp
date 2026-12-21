@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
-void func_8004F25C(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x3A) = arg1;
+/* Stores a halfword at offset 0x3A of an object; called through a function table. */
+void func_8004F25C(void *object, s16 value) {
+    M2C_FIELD(object, s16 *, 0x3A) = value;
 }
 

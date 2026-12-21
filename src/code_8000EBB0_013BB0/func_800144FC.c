@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800144FC(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s16 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x3A) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x1A) = arg3;
+/* Stores three 16-bit values into the object at offsets +0x18, +0x3A and +0x1A. Only called through a table, so the field meanings are not yet known. */ void func_800144FC(void *obj, s16 field18, s16 field3A, s16 field1A) {
+    M2C_FIELD(obj, s16 *, 0x18) = field18;
+    M2C_FIELD(obj, s16 *, 0x3A) = field3A;
+    M2C_FIELD(obj, s16 *, 0x1A) = field1A;
 }
 

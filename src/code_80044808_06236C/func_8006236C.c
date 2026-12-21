@@ -10,5 +10,5 @@
 /* identical to func_8008B3B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036C70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_8006236C(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(arg0 + 0x14) = n + 1; ((int *)q)[n] = arg2; } return 0; }
+/* When type is 2, appends value to the int array at obj+0x1C and bumps the count at obj+0x14. Always returns 0. */ int func_8006236C(char *obj, int type, int value) { char *entries = *(char **)(obj + 0x1C); if (type == 2) { int count = *(int *)(obj + 0x14); *(int *)(obj + 0x14) = count + 1; ((int *)entries)[count] = value; } return 0; }
 

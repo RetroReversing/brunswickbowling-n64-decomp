@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800161D0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = (s32) ((s32) ((M2C_FIELD(arg0, s32 *, 8) * arg1) + (arg1 >> 1)) / arg2);
+/* Sets obj+4 to obj+8 times scale divided by divisor, rounded to nearest (scale/2 is added before the divide). */ void func_800161D0(void *obj, s32 scale, s32 divisor) {
+    M2C_FIELD(obj, s32 *, 4) = (s32) ((s32) ((M2C_FIELD(obj, s32 *, 8) * scale) + (scale >> 1)) / divisor);
 }
 

@@ -14,7 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037970(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x13C) = arg1;
+/**
+ * Name params for voice slot word setter.
+ */
+void func_80037970(void *voiceSlot, s32 value) {
+    M2C_FIELD(voiceSlot, s32 *, 0x13C) = value;
 }
 

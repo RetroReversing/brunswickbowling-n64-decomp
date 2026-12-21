@@ -19,18 +19,18 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { s32 w[4]; } __repair_words4;
-void func_80034138(void *arg0, s16 arg1) {
-    void *temp_v1;
-    void *var_a0;
-    void *var_v0;
+/* Stores value at state+0x330, then copies the 48-byte block at state+0x338 to state+0x368. */ /* Stores value at state+0x330, then copies the 48-byte block at state+0x338 to state+0x368. */ void func_80034138(void *state, s16 value) {
+    void *dstBase;
+    void *src;
+    void *dst;
 
-    M2C_FIELD(arg0, s16 *, 0x330) = arg1;
-    var_v0 = arg0 + 0x368;
-    var_a0 = arg0 + 0x338;
-    temp_v1 = var_v0;
+    M2C_FIELD(state, s16 *, 0x330) = value;
+    dst = state + 0x368;
+    src = state + 0x338;
+    dstBase = dst;
     do {
-        M2C_FIELD(var_v0, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) var_a0 + 0x0);
-        var_a0 += 0x10;
-        var_v0 += 0x10;
-    } while (var_a0 != temp_v1);
+        M2C_FIELD(dst, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) src + 0x0);
+        src += 0x10;
+        dst += 0x10;
+    } while (src != dstBase);
 }

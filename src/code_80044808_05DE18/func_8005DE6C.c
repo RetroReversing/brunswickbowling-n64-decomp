@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005DE6C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+/* Zeroes six counter and state fields on an entry (offsets 0x8, 0x34, 0x38, 0x44, 0x74, 0x78) and returns 0; called through a table. */ s32 func_8005DE6C(void *entry) {
+    M2C_FIELD(entry, s32 *, 0x38) = 0;
+    M2C_FIELD(entry, s32 *, 0x34) = 0;
+    M2C_FIELD(entry, s32 *, 0x74) = 0;
+    M2C_FIELD(entry, s32 *, 0x78) = 0;
+    M2C_FIELD(entry, s32 *, 0x44) = 0;
+    M2C_FIELD(entry, s32 *, 8) = 0;
     return 0;
 }
 

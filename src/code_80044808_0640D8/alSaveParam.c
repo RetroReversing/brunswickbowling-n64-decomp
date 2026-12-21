@@ -24,5 +24,5 @@
 /* identical to alSaveParam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveParam in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int alSaveParam(int *a, int b, int c) { switch (b) { case 1: a[0] = c; break; case 6: a[5] = c; break; } return 0; }
+/* Stores value into the parameter block slot for param (1 or 6); other params are ignored. Returns 0. */ int alSaveParam(int *params, int param, int value) { switch (param) { case 1: params[0] = value; break; case 6: params[5] = value; break; } return 0; }
 

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800978EC;
+extern s32 audFuncs;
 
-void func_8005BECC(s32 arg0) {
-    D_800978EC = arg0;
+/* Sets the audio function table used by the sound driver. */ void func_8005BECC(s32 funcs) {
+    audFuncs = funcs;
 }
 

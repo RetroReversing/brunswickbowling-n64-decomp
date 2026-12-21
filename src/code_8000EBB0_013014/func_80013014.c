@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80013014(s32 arg0) {
-    return arg0 + 0x14;
+/* Returns the address 0x14 bytes past the given base address. */ s32 func_80013014(s32 base) {
+    return base + 0x14;
 }
 

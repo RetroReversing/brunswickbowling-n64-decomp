@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80023254(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x20) = -0xA0;
+/* Arms the blink cursor: marks it active and ready, sets its offset to -160, and clears the counter at +0x24. */ void func_80023254(void *cursor) {
+    M2C_FIELD(cursor, s32 *, 0x18) = 1;
+    M2C_FIELD(cursor, s32 *, 0x1C) = 1;
+    M2C_FIELD(cursor, s32 *, 0x24) = 0;
+    M2C_FIELD(cursor, s16 *, 0x20) = -0xA0;
 }
 

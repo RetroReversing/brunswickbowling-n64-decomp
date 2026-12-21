@@ -15,30 +15,30 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8002FA24();                            /* extern */
-M2C_UNK func_80031B08(M2C_UNK *);                   /* extern */
-M2C_UNK func_80043108(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_800431D4(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008B3A4;
-extern s32 D_8008B3DC;
-extern M2C_UNK D_8008ED80;
+M2C_UNK resolveTiebreakRolls(M2C_UNK *);                   /* extern */
+M2C_UNK setupGameRound(M2C_UNK *, s32);              /* extern */
+M2C_UNK resetVoiceSlotState(M2C_UNK *);                   /* extern */
+extern M2C_UNK matchModeState;
+extern s32 oilPatternIndex;
+extern M2C_UNK hudRec;
 
-s32 func_8002F5B8(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
+/* Advances a round state once per tick: runs the handler for its phase, counts down its timer, and when the timer reaches zero, sets up the next game round. */ s32 func_8002F5B8(void *state) {
+    s32 remaining;
+    s32 phase;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
-    if (temp_v1 != 0) {
-        if (temp_v1 == 3) {
+    phase = M2C_FIELD(state, s32 *, 0x14);
+    if (phase != 0) {
+        if (phase == 3) {
             func_8002FA24();
         }
     } else {
-        func_80031B08(&D_8008B3A4);
+        resolveTiebreakRolls(&matchModeState);
     }
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x18) - 1;
-    M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
-    if (temp_v0 == 0) {
-        func_800431D4(&D_8008ED80);
-        func_80043108(&D_8008ED80, D_8008B3DC);
+    remaining = M2C_FIELD(state, s32 *, 0x18) - 1;
+    M2C_FIELD(state, s32 *, 0x18) = remaining;
+    if (remaining == 0) {
+        resetVoiceSlotState(&hudRec);
+        setupGameRound(&hudRec, oilPatternIndex);
     }
     return 1;
 }

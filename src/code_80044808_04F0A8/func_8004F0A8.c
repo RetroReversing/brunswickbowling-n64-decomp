@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004F0A8(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+/* Clears the entry's dirty counter (+0x16) and copies its +0x1C value into +0x18. */ void func_8004F0A8(void *entry) {
+    M2C_FIELD(entry, s16 *, 0x16) = 0;
+    M2C_FIELD(entry, s32 *, 0x18) = (s32) M2C_FIELD(entry, s32 *, 0x1C);
 }
 

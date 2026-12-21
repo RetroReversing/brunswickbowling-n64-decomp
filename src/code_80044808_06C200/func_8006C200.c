@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006C200(void) {
-  s32 temp;
-    temp = *(volatile s32 *)0xA410000C & 0x100;
-    return temp != 0;
+/* Returns nonzero if the RSP has signal 0 set in SP_STATUS (bit 0x100). */ s32 func_8006C200(void) {
+  s32 spStatus;
+    spStatus = *(volatile s32 *)0xA410000C & 0x100;
+    return spStatus != 0;
 }
 

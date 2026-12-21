@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001C210(M2C_UNK *arg0, M2C_UNK **arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = *arg1;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(*arg1, M2C_UNK **, 4);
-    *M2C_FIELD(*arg1, M2C_UNK **, 4) = arg0;
-    M2C_FIELD(*arg1, M2C_UNK **, 4) = arg0;
+/* Links node into a circular list after the node *afterPtr (prev at +0, next at +4). */ void func_8001C210(M2C_UNK *node, M2C_UNK **afterPtr) {
+    M2C_FIELD(node, M2C_UNK **, 0) = *afterPtr;
+    M2C_FIELD(node, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(*afterPtr, M2C_UNK **, 4);
+    *M2C_FIELD(*afterPtr, M2C_UNK **, 4) = node;
+    M2C_FIELD(*afterPtr, M2C_UNK **, 4) = node;
 }
 

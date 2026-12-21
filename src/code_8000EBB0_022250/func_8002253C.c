@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80075A20;
+extern M2C_UNK containerObjectType;
 
-void * func_8002253C(void *arg0) {
-    void *temp_v1;
+/* Sets the object type and makes its embedded list link point to itself; returns head. */ void * func_8002253C(void *head) {
+    void *link;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &D_80075A20;
-    temp_v1 = arg0 + 8;
-    M2C_FIELD(temp_v1, void **, 4) = temp_v1;
-    M2C_FIELD(arg0, void **, 8) = temp_v1;
-    return arg0;
+    M2C_FIELD(head, M2C_UNK **, 0x10) = &containerObjectType;
+    link = head + 8;
+    M2C_FIELD(link, void **, 4) = link;
+    M2C_FIELD(head, void **, 8) = link;
+    return head;
 }
 

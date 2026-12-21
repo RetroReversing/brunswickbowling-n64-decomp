@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800271F8();                            /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+M2C_UNK drawScoreboard();                            /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_80076B50;
-extern M2C_UNK D_8008CF28;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK continueLabel;
+extern M2C_UNK assignControllerText;
+extern M2C_UNK hudRec;
 
-void func_8002D60C(void) {
-    func_80045200(&D_8008ED80, 1);
-    func_800271F8();
-    func_80039738(&D_8008CF28, 0, 2, 0x253, 0xD4, &D_80076B50);
+/* Shows the HUD record, redraws the score sheets, then draws the "continue" label at its fixed position. */ void func_8002D60C(void) {
+    func_80045200(&hudRec, 1);
+    drawScoreboard();
+    drawTextLine(&assignControllerText, 0, 2, 0x253, 0xD4, &continueLabel);
 }
 

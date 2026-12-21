@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025484(s32 *, s16, s16, s32 *);      /* extern */
-extern s32 D_80082780;
-void func_800137B0(void *arg0, s32 *arg1, s16 arg2, s16 arg3, s32 *arg4) {
-    s32 *var_a0;
+M2C_UNK layoutNameMenu(s32 *, s16, s16, s32 *);      /* extern */
+extern s32 tempoEventObj;
+/* Stores the layout arguments on evt and, if evt is the current tempo event, refreshes its menu with them. Falls back to the stored fallback list when entries is empty. */ void func_800137B0(void *evt, s32 *entries, s16 x, s16 y, s32 *fallback) {
+    s32 *current;
     s32 *var_a3;
 
-    M2C_FIELD(arg0, s32 **, 0x20) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x24) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x26) = arg3;
-    M2C_FIELD(arg0, s32 **, 0x28) = arg4;
-    if (D_80082780 == arg0) {
-        var_a0 = M2C_FIELD(arg0, s32 **, 0x20);
-        if ((var_a0 == NULL) || (*var_a0 == 0)) {
-            var_a0 = NULL;
-            func_80025484(var_a0, M2C_FIELD(arg0, s16 *, 0x24), M2C_FIELD(arg0, s16 *, 0x26), var_a0);
+    M2C_FIELD(evt, s32 **, 0x20) = entries;
+    M2C_FIELD(evt, s16 *, 0x24) = x;
+    M2C_FIELD(evt, s16 *, 0x26) = y;
+    M2C_FIELD(evt, s32 **, 0x28) = fallback;
+    if (tempoEventObj == evt) {
+        current = M2C_FIELD(evt, s32 **, 0x20);
+        if ((current == NULL) || (*current == 0)) {
+            current = NULL;
+            layoutNameMenu(current, M2C_FIELD(evt, s16 *, 0x24), M2C_FIELD(evt, s16 *, 0x26), current);
         } else {
-            func_80025484(var_a0, M2C_FIELD(arg0, s16 *, 0x24), M2C_FIELD(arg0, s16 *, 0x26), M2C_FIELD(arg0, s32 **, 0x28));
+            layoutNameMenu(current, M2C_FIELD(evt, s16 *, 0x24), M2C_FIELD(evt, s16 *, 0x26), M2C_FIELD(evt, s32 **, 0x28));
         }
     }
-    var_a0 = arg0;
+    current = evt;
 }
 

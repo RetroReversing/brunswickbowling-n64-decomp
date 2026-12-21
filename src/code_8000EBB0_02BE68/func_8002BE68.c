@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002BE68(void *arg0) {
+/* Clears a sound channel's state bytes and fields, including the per-voice bytes at +6 and +0xF. */ void func_8002BE68(void *channel) {
     s32 i;
     s8 *p;
 
     i = 0;
-    M2C_FIELD(arg0, s8 *, 9) = 0;
-    M2C_FIELD(arg0, s16 *, 4) = 0;
+    M2C_FIELD(channel, s8 *, 9) = 0;
+    M2C_FIELD(channel, s16 *, 4) = 0;
     do {
-        p = (s8 *)arg0 + i;
+        p = (s8 *)channel + i;
         i++;
         p[0xF] = 0;
         p[6] = 0;
     } while (i < 3);
-    M2C_FIELD(arg0, s8 *, 0xD) = 0;
-    M2C_FIELD(arg0, s8 *, 0xE) = 0;
+    M2C_FIELD(channel, s8 *, 0xD) = 0;
+    M2C_FIELD(channel, s8 *, 0xE) = 0;
 }
 

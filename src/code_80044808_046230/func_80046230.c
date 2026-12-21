@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800377A0(M2C_UNK *);                   /* extern */
-M2C_UNK func_80046188();                            /* extern */
-extern M2C_UNK D_8008C90C;
-extern u8 D_8008F340;
-extern u8 D_8009C5E0;
+M2C_UNK waitVoiceSlotIdle(M2C_UNK *);                   /* extern */
+M2C_UNK stopActiveSoundVoice();                            /* extern */
+extern M2C_UNK soundVoiceRequest;
+extern u8 soundVariantPlaying;
+extern u8 queuedSoundVariant;
 
-void func_80046230(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x15) != 0) {
-        func_80046188(arg0);
+/* Per-frame sound voice update: stops the voice when flagged; otherwise, while another variant is playing, queues this voice's variant and marks it queued. */ void func_80046230(void *voice) {
+    if (M2C_FIELD(voice, u8 *, 0x15) != 0) {
+        stopActiveSoundVoice(voice);
         return;
     }
-    if ((D_8008F340 != 0) && (M2C_FIELD(arg0, u8 *, 0x14) == 0)) {
-        D_8009C5E0 = M2C_FIELD(arg0, u8 *, 0x21);
-        func_800377A0(&D_8008C90C);
-        D_8008F340 = 0;
-        M2C_FIELD(arg0, u8 *, 0x14) = 1U;
+    if ((soundVariantPlaying != 0) && (M2C_FIELD(voice, u8 *, 0x14) == 0)) {
+        queuedSoundVariant = M2C_FIELD(voice, u8 *, 0x21);
+        waitVoiceSlotIdle(&soundVoiceRequest);
+        soundVariantPlaying = 0;
+        M2C_FIELD(voice, u8 *, 0x14) = 1U;
     }
 }
 

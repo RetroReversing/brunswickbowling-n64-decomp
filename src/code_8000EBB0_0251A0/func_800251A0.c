@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80045050();
-extern char D_8008ED80[];
+s32 drawHudRec();
+extern char hudRec[];
 
-void func_800251A0(s32 arg0, s32 arg1) {
-    func_80045050(D_8008ED80, 0, arg1, 0x280, 0, 1, 0xFF, 0xE0, 0x90, 0, 0);
-    func_80045050(D_8008ED80, 0, arg1 + 1, 0, 0x280, 2, 0xC8, 0x90, 0, 0, 0);
-    func_80045050(D_8008ED80, 0, arg1 + 3, 0, 0x280, 1, 0x78, 0x50, 0, 0, 0);
+/* Draws the three bars that make up a HUD header, starting at the given row. */ void func_800251A0(s32 unusedArg, s32 row) {
+    drawHudRec(hudRec, 0, row, 0x280, 0, 1, 0xFF, 0xE0, 0x90, 0, 0);
+    drawHudRec(hudRec, 0, row + 1, 0, 0x280, 2, 0xC8, 0x90, 0, 0, 0);
+    drawHudRec(hudRec, 0, row + 3, 0, 0x280, 1, 0x78, 0x50, 0, 0, 0);
 }
 

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056764();                                /* extern */
-M2C_UNK func_80056770(s32);                         /* extern */
+s32 getCpuStatus();                                /* extern */
+M2C_UNK setCpuStatus(s32);                         /* extern */
 
-s32 disableInterrupts(void) {
-    s32 temp_v0;
+/* Clears the interrupt-enable bit in the CPU status register and returns whether interrupts were enabled before. */ s32 disableInterrupts(void) {
+    s32 status;
 
-    temp_v0 = func_80056764();
-    func_80056770(temp_v0 & ~1);
-    return temp_v0 & 1;
+    status = getCpuStatus();
+    setCpuStatus(status & ~1);
+    return status & 1;
 }
 

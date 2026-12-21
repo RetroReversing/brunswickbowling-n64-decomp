@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001FFC0(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x28) != M2C_FIELD(arg0, s16 *, 0x2A);
+/* Returns 1 if the s16 fields at offsets 0x28 and 0x2A of obj differ, else 0. */ s32 func_8001FFC0(void *obj) {
+    return M2C_FIELD(obj, s16 *, 0x28) != M2C_FIELD(obj, s16 *, 0x2A);
 }
 

@@ -14,39 +14,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80050380(void *arg0, void *arg1, s32 arg2) {
-    f32 *temp_v0;
-    f32 temp_ft0;
-    f32 temp_ft0_2;
-    s32 var_a3;
-    s32 var_t0;
-    s32 var_t1;
-    void *var_a1;
-    void *var_v1;
-    s32 temp;
+/* Multiplies the 3x3 matrix lhs by rhs and writes the 3x3 result to out. Matrices use 4-float rows. */ void func_80050380(void *rhs, void *lhs, s32 out) {
+    f32 *outPtr;
+    f32 partial;
+    f32 dot;
+    s32 outOffset;
+    s32 col;
+    s32 row;
+    void *lhsRow;
+    void *rhsCol;
+    s32 rowOffset;
 
-    var_a1 = arg1;
-    var_t1 = 0;
+    lhsRow = lhs;
+    row = 0;
     loop_0: {
-        var_t0 = 0;
-        var_v1 = arg0;
-        temp = var_t1 * 0x10;
-        var_a3 = temp;
+        col = 0;
+        rhsCol = rhs;
+        rowOffset = row * 0x10;
+        outOffset = rowOffset;
 loop_2:
-        temp_ft0 = M2C_FIELD(var_a1, f32 *, 0) * M2C_FIELD(var_v1, f32 *, 0);
-        do { temp_v0 = arg2 + var_a3;
-        *temp_v0 = temp_ft0;
-        temp_ft0_2 = temp_ft0 + (M2C_FIELD(var_a1, f32 *, 4) * M2C_FIELD(var_v1, f32 *, 0x10));
-        *temp_v0 = temp_ft0_2;
-        var_a3 += 4;
-        var_t0 += 1;
-        *temp_v0 = temp_ft0_2 + (M2C_FIELD(var_a1, f32 *, 8) * M2C_FIELD(var_v1, f32 *, 0x20));
-        var_v1 += 4; } while (0);
-        if (var_t0 < 3) {
+        partial = M2C_FIELD(lhsRow, f32 *, 0) * M2C_FIELD(rhsCol, f32 *, 0);
+        do { outPtr = out + outOffset;
+        *outPtr = partial;
+        dot = partial + (M2C_FIELD(lhsRow, f32 *, 4) * M2C_FIELD(rhsCol, f32 *, 0x10));
+        *outPtr = dot;
+        outOffset += 4;
+        col += 1;
+        *outPtr = dot + (M2C_FIELD(lhsRow, f32 *, 8) * M2C_FIELD(rhsCol, f32 *, 0x20));
+        rhsCol += 4; } while (0);
+        if (col < 3) {
             goto loop_2;
         }
-        var_t1 += 1;
-        var_a1 += 0x10;
-    } if (var_t1 < 3) { goto loop_0; }
+        row += 1;
+        lhsRow += 0x10;
+    } if (row < 3) { goto loop_0; }
 }
 

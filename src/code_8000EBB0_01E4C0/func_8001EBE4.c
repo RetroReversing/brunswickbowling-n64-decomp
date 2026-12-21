@@ -15,29 +15,29 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_80075528[];
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_800836F0[];
 extern char D_80083744[];
 
-void func_8001EBE4(void) {
+/* Initializes two empty container lists by making each head point to itself and setting its type. */ void func_8001EBE4(void) {
     char *__base_D_80083744;
     char *__base_D_800836F0;
-    void *temp_v0;
-    void *temp_v0_2;
-    s32 **temp;
+    void *firstHeadNode;
+    void *secondHeadNode;
+    s32 **typeField;
 
     __base_D_800836F0 = D_800836F0;
-    temp_v0 = __base_D_800836F0 + 8;
-    (*(s32 **)((s8 *)__base_D_800836F0 + 0x10)) = D_80075A20;
-    (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;
-    (*(void **)((s8 *)__base_D_800836F0 + 8)) = temp_v0;
+    firstHeadNode = __base_D_800836F0 + 8;
+    (*(s32 **)((s8 *)__base_D_800836F0 + 0x10)) = containerObjectType;
+    (*(void **)((s8 *)firstHeadNode + 4)) = firstHeadNode;
+    (*(void **)((s8 *)__base_D_800836F0 + 8)) = firstHeadNode;
     (*(s32 **)((s8 *)__base_D_800836F0 + 0x10)) = D_80075528;
     __base_D_80083744 = D_80083744;
-    temp_v0_2 = __base_D_80083744 + 8;
-    temp = (s32 **)((s8 *)__base_D_80083744 + 0x10);
-    (*temp) = D_80075A20;
-    (*(void **)((s8 *)temp_v0_2 + 4)) = temp_v0_2;
-    (*(void **)((s8 *)__base_D_80083744 + 8)) = temp_v0_2;
+    secondHeadNode = __base_D_80083744 + 8;
+    typeField = (s32 **)((s8 *)__base_D_80083744 + 0x10);
+    (*typeField) = containerObjectType;
+    (*(void **)((s8 *)secondHeadNode + 4)) = secondHeadNode;
+    (*(void **)((s8 *)__base_D_80083744 + 8)) = secondHeadNode;
     (*(s32 **)((s8 *)__base_D_80083744 + 0x10)) = D_80075528;
 }
 

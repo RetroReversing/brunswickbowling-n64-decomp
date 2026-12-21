@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80081B20;
-extern s32 D_80082780;
+extern M2C_UNK tempoEventTable;
+extern s32 tempoEventObj;
 
-s32 func_80023DC0(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x4C) + ((s32) -(((s32)D_80082780 - (s32)&D_80081B20) * 0xD79435E5) >> 2);
+/* Returns the index of the current tempo event within tempoEventTable (0x4C-byte entries), offset by the record's field at +0x4C. */ s32 func_80023DC0(void *record) {
+    return M2C_FIELD(record, s16 *, 0x4C) + ((s32) -(((s32)tempoEventObj - (s32)&tempoEventTable) * 0xD79435E5) >> 2);
 }
 

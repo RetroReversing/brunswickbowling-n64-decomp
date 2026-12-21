@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8009C240;
-extern M2C_UNK D_8009C430;
+extern M2C_UNK playerScores;
+extern M2C_UNK scoreSlotFlags;
 extern u16 D_8009C52A;
 typedef struct { s32 value; } __repair_deref_s32;
 
@@ -41,25 +41,25 @@ typedef struct {
     char padE[0x4];
     u16 m12;
 } Rec_func_8003FCC8_D_8009D5C0;
-extern Rec_func_8003FCC8_D_8009D5C0 D_8009D5C0;
+extern Rec_func_8003FCC8_D_8009D5C0 contPads;
 
-void func_8003FCC8(void) {
+/* Copies the current contPads values into the next free slot of the 62-entry ring when that slot is unused, marks it used, and advances the ring index. */ void func_8003FCC8(void) {
     M2C_UNK *__base_D_8009C430;
     M2C_UNK *__base_D_8009C240;
-    s32 *temp_t0;
-    void *temp_a1;
+    s32 *slotUsedFlag;
+    void *slotRecord;
 
-    __base_D_8009C430 = &D_8009C430;
-    temp_t0 = (void *) (((D_8009C52A * 4)) + (s32) __base_D_8009C430);
-    if (*temp_t0 == 0) {
+    __base_D_8009C430 = &scoreSlotFlags;
+    slotUsedFlag = (void *) (((D_8009C52A * 4)) + (s32) __base_D_8009C430);
+    if (*slotUsedFlag == 0) {
 __repair_rows: {
-        __base_D_8009C240 = &D_8009C240;
-        temp_a1 = (void *) (((D_8009C52A * 2)) + (s32) __base_D_8009C240);
-        (((Rec_func_8003FCC8_temp_a1 *) temp_a1)->m0) = (u16) D_8009D5C0.m0;
-        (((Rec_func_8003FCC8_temp_a1 *) temp_a1)->m7C) = (u16) D_8009D5C0.m6;
-        (((Rec_func_8003FCC8_temp_a1 *) temp_a1)->mF8) = (u16) D_8009D5C0.mC;
-        (((Rec_func_8003FCC8_temp_a1 *) temp_a1)->m174) = (u16) D_8009D5C0.m12;
-        (((__repair_deref_s32 *) temp_t0)->value) = 1;
+        __base_D_8009C240 = &playerScores;
+        slotRecord = (void *) (((D_8009C52A * 2)) + (s32) __base_D_8009C240);
+        (((Rec_func_8003FCC8_temp_a1 *) slotRecord)->m0) = (u16) contPads.m0;
+        (((Rec_func_8003FCC8_temp_a1 *) slotRecord)->m7C) = (u16) contPads.m6;
+        (((Rec_func_8003FCC8_temp_a1 *) slotRecord)->mF8) = (u16) contPads.mC;
+        (((Rec_func_8003FCC8_temp_a1 *) slotRecord)->m174) = (u16) contPads.m12;
+        (((__repair_deref_s32 *) slotUsedFlag)->value) = 1;
         D_8009C52A = (D_8009C52A + 1) % 62;
 }
 if (0) goto __repair_rows;

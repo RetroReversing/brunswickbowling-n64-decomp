@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 /* identical to func_80102DD0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _saveBuffer in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _saveBuffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-/* identical to _saveBuffer in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to saveFxBuffer in Glover (local match library) (matched), with its names changed by decompdecomp */
+/* identical to saveFxBuffer in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+/* identical to saveFxBuffer in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -4336,12 +4336,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynthParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -8131,10 +8131,10 @@ extern ALGlobals *alGlobals;
 
 
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
-f32  _doModFunc(ALDelay *d, s32 count);
+f32  advanceModulator(ALDelay *d, s32 count);
 
 static s32 L_INC[] = { 8192 /4 /128 , 8192 /4 /128 , 8192 /2 /128  };
 
@@ -8157,7 +8157,7 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
 
 
 
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
  
 
 
@@ -8176,11 +8176,11 @@ Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
 
-f32 _doModFunc(ALDelay *d, s32 count);
+f32 advanceModulator(ALDelay *d, s32 count);
 
 
 
-/* Copies count samples from the delay line at curr_ptr into DMEM at buff, splitting the copy where the line wraps, and appends the matching audio commands to p. Returns the next free command slot. */ Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
+/* Copies count samples from the FX delay line at curr_ptr into DMEM at buff, splitting the copy where the line wraps, and appends the audio commands to p; returns the next free command slot. */ /* Copies sampleCount samples from the FX delay line at currPtr into DMEM at buff, splitting the copy where the line wraps, and appends the audio commands to p; returns the next free command slot. */ /* Copies count samples from the delay line at curr_ptr into DMEM at buff, splitting the copy where the line wraps, and appends the matching audio commands to p. Returns the next free command slot. */ Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
 {
     Acmd    *ptr = p;
     s32     after_end, before_end;

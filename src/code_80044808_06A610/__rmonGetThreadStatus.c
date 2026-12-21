@@ -32,14 +32,14 @@ typedef struct OSThread {
     u32 pc;
 } OSThread;
 
-extern u32 __rmonReadWordAt(u32);
-extern OSThread* func_8006C950(void);
-extern s32 func_8006A2C0(void);
+extern u32 rmonReadWordAt(u32);
+extern OSThread* __osGetActiveQueue(void);
+extern s32 rmonIsRspRunning(void);
 extern u8 D_800A8380;
 
-s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* reply) {
-    OSThread* tptr;
-    u32 inst;
+/* Fills a KKStatusEvent reply with the status of a thread (id) or the current fault for method 1; returns 0, or -2 if no thread matches. */ s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* reply) {
+    OSThread* thread;
+    u32 instWord;
 
     reply->status.tid = id;
     if (method == 1) {
@@ -55,50 +55,50 @@ s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* reply) {
     if (method == 1) {
         reply->status.start = 0x04001000;
         reply->status.priority = 0x2A;
-        if (func_8006A2C0() != 0) {
+        if (rmonIsRspRunning() != 0) {
             reply->status.flags = 4;
             reply->status.info.addr = 0;
             reply->status.instr = 0;
         } else {
             reply->status.flags = method;
-            reply->status.info.addr = __rmonReadWordAt(0x04080000) + 0x04001000;
-            inst = __rmonReadWordAt(reply->status.info.addr);
-            if ((inst & 0xFC00003F) == 0xD) {
-                inst = 0xD;
+            reply->status.info.addr = rmonReadWordAt(0x04080000) + 0x04001000;
+            instWord = rmonReadWordAt(reply->status.info.addr);
+            if ((instWord & 0xFC00003F) == 0xD) {
+                instWord = 0xD;
             }
             if (D_800A8380 != 0) {
                 reply->status.why = 2;
                 reply->status.info.major = 2;
                 reply->status.info.minor = 4;
             }
-            reply->status.instr = inst;
+            reply->status.instr = instWord;
         }
         return 0;
     }
-    tptr = func_8006C950();
-    while (tptr->priority != -1) {
-        if (tptr->id == id) {
+    thread = __osGetActiveQueue();
+    while (thread->priority != -1) {
+        if (thread->id == id) {
             break;
         }
-        tptr = tptr->tlnext;
+        thread = thread->tlnext;
     }
-    if (tptr->priority == -1) {
+    if (thread->priority == -1) {
         return -2;
     }
-    reply->status.priority = tptr->priority;
-    reply->status.flags = tptr->state ? tptr->state : 1;
-    reply->status.info.addr = tptr->pc;
-    inst = *(u32*)tptr->pc;
-    if ((inst & 0xFC00003F) == 0xD) {
-        inst = 0xD;
+    reply->status.priority = thread->priority;
+    reply->status.flags = thread->state ? thread->state : 1;
+    reply->status.info.addr = thread->pc;
+    instWord = *(u32*)thread->pc;
+    if ((instWord & 0xFC00003F) == 0xD) {
+        instWord = 0xD;
     }
-    reply->status.instr = inst;
-    reply->status.start = (s32)tptr;
-    if (tptr->flags & 1) {
+    reply->status.instr = instWord;
+    reply->status.start = (s32)thread;
+    if (thread->flags & 1) {
         reply->status.why = 2;
         reply->status.info.major = 2;
         reply->status.info.minor = 4;
-    } else if (tptr->flags & 2) {
+    } else if (thread->flags & 2) {
         reply->status.why = 2;
         reply->status.info.major = 1;
         reply->status.info.minor = 2;

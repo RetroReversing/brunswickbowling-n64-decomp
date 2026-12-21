@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FEF0();                                /* extern */
-M2C_UNK func_8005FF60(s32);                         /* extern */
-extern s32 D_80099120;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern s32 osGlobalIntMask;
 
-void __osSetGlobalIntMask(s32 arg0) {
-    s32 temp_v0;
+/* Ors the given bits into the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void __osSetGlobalIntMask(s32 mask) {
+    s32 savedIntState;
 
-    temp_v0 = func_8005FEF0();
-    D_80099120 |= arg0;
-    func_8005FF60(temp_v0);
+    savedIntState = __osDisableInt();
+    osGlobalIntMask |= mask;
+    __osRestoreInt(savedIntState);
 }
 

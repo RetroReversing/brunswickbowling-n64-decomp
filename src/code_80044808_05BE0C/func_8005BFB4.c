@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A90;
+extern s32 actorCommandCallback;
 
-void func_8005BFB4(s32 arg0) {
-    D_800A5A90 = arg0;
+/* Stores the callback that handles actor commands. */ void func_8005BFB4(s32 callback) {
+    actorCommandCallback = callback;
 }
 

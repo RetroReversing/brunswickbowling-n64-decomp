@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006B020(void) {
+/* Returns 1 if the RSP DMA busy or full bits are set in SP_STATUS, else 0. */ s32 func_8006B020(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
 

@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8006C950();                              /* extern */
+void *__osGetActiveQueue();                              /* extern */
 
-void __rmonMaskIdleThreadInts(void) {
-    void *var_a0;
+/* Walks the active thread queue to the idle thread (priority 0) and masks its saved interrupt bits so the debugger's thread stays uninterrupted. */ void __rmonMaskIdleThreadInts(void) {
+    void *thread;
 
-    var_a0 = func_8006C950();
-    if (M2C_FIELD(var_a0, s32 *, 4) != -1) {
+    thread = __osGetActiveQueue();
+    if (M2C_FIELD(thread, s32 *, 4) != -1) {
 for (;;)
 {
-        if (M2C_FIELD(var_a0, s32 *, 4) == 0) {
-            M2C_FIELD(var_a0, s32 *, 0x118) = (s32) ((M2C_FIELD(var_a0, s32 *, 0x118) & 0xFFFF00FE) | 0x6C01);
+        if (M2C_FIELD(thread, s32 *, 4) == 0) {
+            M2C_FIELD(thread, s32 *, 0x118) = (s32) ((M2C_FIELD(thread, s32 *, 0x118) & 0xFFFF00FE) | 0x6C01);
             return;
         }
-        var_a0 = M2C_FIELD(var_a0, void **, 0xC);
-        if (M2C_FIELD(var_a0, s32 *, 4) == -1) {
+        thread = M2C_FIELD(thread, void **, 0xC);
+        if (M2C_FIELD(thread, s32 *, 4) == -1) {
 
         } else {
             continue;

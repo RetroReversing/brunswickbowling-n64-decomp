@@ -18,22 +18,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK **func_8004C9A8(s32, s32, M2C_UNK);         /* extern */
-extern s32 D_8009C898;
+M2C_UNK **heapAllocAligned(s32, s32, M2C_UNK);         /* extern */
+extern s32 scoreHeap;
 
-M2C_UNK **func_8004CAD8(s32 arg0) {
-    M2C_UNK **temp_v0;
-    M2C_UNK **temp_v1;
-    M2C_UNK **var_v0;
+/* Allocates size bytes plus a 16-byte header from scoreHeap, links the block pointer in the header, and returns the data after the header (NULL if the heap is full). */ M2C_UNK **func_8004CAD8(s32 size) {
+    M2C_UNK **block;
+    M2C_UNK **header;
+    M2C_UNK **data;
 
-    temp_v0 = func_8004C9A8(D_8009C898, arg0 + 0x10, 0x10);
-    var_v0 = NULL;
-    if (temp_v0 == NULL) {
-        return var_v0;
+    block = heapAllocAligned(scoreHeap, size + 0x10, 0x10);
+    data = NULL;
+    if (block == NULL) {
+        return data;
     }
-    temp_v1 = *temp_v0;
-    var_v0 = (s8 *) temp_v1 + 0x10;
-    *temp_v1 = temp_v0;
-    return var_v0;
+    header = *block;
+    data = (s8 *) header + 0x10;
+    *header = block;
+    return data;
 }
 

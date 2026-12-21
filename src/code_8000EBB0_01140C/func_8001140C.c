@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011700(void *);                      /* extern */
-extern u8 D_8007D700[];
+M2C_UNK initBowler(void *);                      /* extern */
+extern u8 promptRec[];
 
-void func_8001140C(void) {
-    u8 *base;
+/* Resets the prompt record: clears its first word, inits the embedded bowler at +0x18, sets its state to 1 and clears the two cursor fields to -1. */ void func_8001140C(void) {
+    u8 *rec;
 
-    base = D_8007D700;
-    func_80011700(base + 0x18);
-    M2C_FIELD(D_8007D700, s32 *, 0) = 0;
-    M2C_FIELD(base, s32 *, 8) = 1;
-    M2C_FIELD(base, s32 *, 4) = 0;
-    M2C_FIELD(base, s32 *, 0x14) = -1;
-    M2C_FIELD(base, s32 *, 0x10) = -1;
+    rec = promptRec;
+    initBowler(rec + 0x18);
+    M2C_FIELD(promptRec, s32 *, 0) = 0;
+    M2C_FIELD(rec, s32 *, 8) = 1;
+    M2C_FIELD(rec, s32 *, 4) = 0;
+    M2C_FIELD(rec, s32 *, 0x14) = -1;
+    M2C_FIELD(rec, s32 *, 0x10) = -1;
 }
 

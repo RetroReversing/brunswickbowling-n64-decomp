@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005EC08(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_800631B0(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_80063804(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK initSynFx(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK fxListPush(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK fxSetOwner(s32, M2C_UNK, s32);           /* extern */
 
-s32 func_8005EB74(void *arg0, s16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 temp_a2;
-    s32 temp_s0;
+/* Initialises the synth effect slot at slotIndex (0x4C bytes each) in obj's table and returns its effect block. */ s32 func_8005EB74(void *obj, s16 slotIndex, M2C_UNK param2, M2C_UNK param3) {
+    s32 slotBase;
+    s32 slotOffset;
 
-    temp_s0 = arg1 * 0x4C;
-    func_8005EC08(M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20, arg2, arg3);
-    temp_a2 = M2C_FIELD(arg0, s32 *, 0x34) + temp_s0;
-    func_80063804(temp_a2 + 0x20, 1, temp_a2);
-    func_800631B0(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20);
-    return M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20;
+    slotOffset = slotIndex * 0x4C;
+    initSynFx(M2C_FIELD(obj, s32 *, 0x34) + slotOffset + 0x20, param2, param3);
+    slotBase = M2C_FIELD(obj, s32 *, 0x34) + slotOffset;
+    fxSetOwner(slotBase + 0x20, 1, slotBase);
+    fxListPush(M2C_FIELD(obj, s32 *, 0x30), 2, M2C_FIELD(obj, s32 *, 0x34) + slotOffset + 0x20);
+    return M2C_FIELD(obj, s32 *, 0x34) + slotOffset + 0x20;
 }
 

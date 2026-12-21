@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006C220(void *);                      /* extern */
+M2C_UNK requestSpYield(void *);                      /* extern */
 
-void __scYield(void *arg0) {
-    void *temp_a0;
+/* Marks the current scheduler task as yielding (flag 0x10) and, if its state at +0x10 is 1, passes it to requestSpYield. */ /* Flags the current scheduler task as yielding and hands it to requestSpYield when it is the only one running. */ void __scYield(void *sched) {
+    void *task;
 
-    temp_a0 = M2C_FIELD(arg0, void **, 0x274);
-    if (M2C_FIELD(temp_a0, s32 *, 0x10) == 1) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) | 0x10);
-        func_8006C220(temp_a0);
+    task = M2C_FIELD(sched, void **, 0x274);
+    if (M2C_FIELD(task, s32 *, 0x10) == 1) {
+        M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 4) | 0x10);
+        requestSpYield(task);
     }
 }
 

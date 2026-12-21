@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_8004C9A8(s32, M2C_UNK, M2C_UNK);          /* extern */
-M2C_UNK func_8004E814(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern s32 D_8009C898;
+s32 *heapAllocAligned(s32, M2C_UNK, M2C_UNK);          /* extern */
+M2C_UNK addTypeTwoListEntry(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+extern s32 scoreHeap;
 extern M2C_UNK D_8009CE10;
-extern s32 D_8009DB1C;
-extern s32 D_8009DB20;
-extern s32 D_8009DB58;
+extern s32 drawQueueBase;
+extern s32 drawQueueCount;
+extern s32 recordCount;
 extern M2C_UNK func_80051398;
 
-void func_80051128(void) {
-    s32 *temp_v0;
+/* Resets the draw queue, allocates its storage from the score heap, and registers the queue's callback. */ void func_80051128(void) {
+    s32 *queueBlock;
 
-    D_8009DB20 = 0;
-    D_8009DB58 = 0;
-    temp_v0 = func_8004C9A8(D_8009C898, 0x5460, 8);
-    if (temp_v0 != NULL) {
-        D_8009DB1C = *temp_v0;
+    drawQueueCount = 0;
+    recordCount = 0;
+    queueBlock = heapAllocAligned(scoreHeap, 0x5460, 8);
+    if (queueBlock != NULL) {
+        drawQueueBase = *queueBlock;
     }
-    func_8004E814(&func_80051398, &D_8009CE10, 0x3FD2);
+    addTypeTwoListEntry(&func_80051398, &D_8009CE10, 0x3FD2);
 }
 

@@ -15,18 +15,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sprintfToBuffer(s32, M2C_UNK *, s32, s32);    /* extern */
-extern M2C_UNK D_80076A20;
+extern M2C_UNK scoreFormat;
 
-void func_8002D2D0(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_a2;
-    s32 temp;
+/**
+ * Add pins to rack total and format text.
+ */
+void func_8002D2D0(void *rack, s32 pins, s32 frame) {
+    s32 slot;
+    s32 total;
 
-    var_a2 = arg2;
-    if (var_a2 >= 0xD) {
-        var_a2 = 0xC;
+    slot = frame;
+    if (slot >= 0xD) {
+        slot = 0xC;
     }
-    temp = (s32) (M2C_FIELD(arg0, s32 *, 0x10C) + arg1);
-    M2C_FIELD(arg0, s32 *, 0x10C) = temp;
-    sprintfToBuffer((var_a2 * 0x14) + (s32)arg0 + 0xD, &D_80076A20, arg1, arg1);
+    total = (s32) (M2C_FIELD(rack, s32 *, 0x10C) + pins);
+    M2C_FIELD(rack, s32 *, 0x10C) = total;
+    sprintfToBuffer((slot * 0x14) + (s32)rack + 0xD, &scoreFormat, pins, pins);
 }
 

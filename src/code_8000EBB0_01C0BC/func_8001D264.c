@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013348();                            /* extern */
-M2C_UNK func_8002E978(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008B060;
+M2C_UNK resetMatchState();                            /* extern */
+M2C_UNK resetMatchSlots(M2C_UNK *);                   /* extern */
+extern M2C_UNK matchStateBlock;
 
-s32 func_8001D264(void) {
-    func_80013348();
-    func_8002E978(&D_8008B060);
+/* Resets the match state block and its slots, then returns 1. */ s32 func_8001D264(void) {
+    resetMatchState();
+    resetMatchSlots(&matchStateBlock);
     return 1;
 }
 

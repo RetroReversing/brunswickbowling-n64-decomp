@@ -15,27 +15,27 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_80075418[];
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_800835F0[];
 extern char D_80083640[];
 
-void func_8001E378(void) {
-    char *__base_D_80083640;
-    char *__base_D_800835F0;
-    void *temp_v0;
-    void *temp_v0_2;
+/* Initializes two lists: each gets an empty self-linked node at offset 8, the container type at +0x10, and a handler pointer. */ void func_8001E378(void) {
+    char *listB;
+    char *listA;
+    void *nodeA;
+    void *nodeB;
 
-    { __base_D_800835F0 = D_800835F0;
- { { { temp_v0 = __base_D_800835F0 + 8; } } } }
-    M2C_FIELD(__base_D_800835F0, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    M2C_FIELD(__base_D_800835F0, void **, 8) = temp_v0;
-    M2C_FIELD(__base_D_800835F0, s32 **, 0x10) = D_80075418;
-    __base_D_80083640 = D_80083640;
-    temp_v0_2 = __base_D_80083640 + 8;
-    M2C_FIELD(D_80083640, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0_2, void **, 4) = temp_v0_2;
-    M2C_FIELD(__base_D_80083640, void **, 8) = temp_v0_2;
-    M2C_FIELD(__base_D_80083640, s32 **, 0x10) = D_80075418;
+    { listA = D_800835F0;
+ { { { nodeA = listA + 8; } } } }
+    M2C_FIELD(listA, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(nodeA, void **, 4) = nodeA;
+    M2C_FIELD(listA, void **, 8) = nodeA;
+    M2C_FIELD(listA, s32 **, 0x10) = D_80075418;
+    listB = D_80083640;
+    nodeB = listB + 8;
+    M2C_FIELD(D_80083640, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(nodeB, void **, 4) = nodeB;
+    M2C_FIELD(listB, void **, 8) = nodeB;
+    M2C_FIELD(listB, s32 **, 0x10) = D_80075418;
 }
 

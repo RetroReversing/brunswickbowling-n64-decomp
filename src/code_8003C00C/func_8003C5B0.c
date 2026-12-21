@@ -18,18 +18,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800235F0(void *); /* matched callee */
+void initMenuRecord(void *); /* matched callee */
 M2C_UNK func_80023634(void *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *);        /* extern */
-extern M2C_UNK D_80078818;
+extern M2C_UNK strConfirmPakFormat;
 extern M2C_UNK D_8008E740;
-extern M2C_UNK D_8009C0E0;
+extern M2C_UNK pakFormatMessage;
 
-void func_8003C5B0(void *arg0) {
-    sprintfToBuffer(&D_8009C0E0, &D_80078818);
-    func_800235F0(arg0);
-    func_80023634(arg0, &D_8009C0E0, &D_8008E740, 2, M2C_FIELD(&D_8008E740, s32 *, 4), 0);
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+/**
+ * rename param, comment
+ */
+void func_8003C5B0(void *menu) {
+    sprintfToBuffer(&pakFormatMessage, &strConfirmPakFormat);
+    initMenuRecord(menu);
+    func_80023634(menu, &pakFormatMessage, &D_8008E740, 2, M2C_FIELD(&D_8008E740, s32 *, 4), 0);
+    M2C_FIELD(menu, s32 *, 0x54) = 0;
+    M2C_FIELD(menu, s32 *, 0x58) = 0;
+    M2C_FIELD(menu, s32 *, 0x5C) = 0;
 }

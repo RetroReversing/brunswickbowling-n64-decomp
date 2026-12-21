@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80020178();                            /* extern */
 
-void func_80021C64(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x5494) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 1;
+/* Clears the counter at +0x5494, sets the flag at +0x8, then refreshes via func_80020178. */ void func_80021C64(void *state) {
+    M2C_FIELD(state, s32 *, 0x5494) = 0;
+    M2C_FIELD(state, s32 *, 8) = 1;
     func_80020178();
 }
 

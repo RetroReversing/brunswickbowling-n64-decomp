@@ -14,31 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_80089B14;
+extern int setupPanelA;
 extern unsigned char D_80089B19;
-s32 func_80029D3C();
-s32 func_80037264();
-s32 func_800375C0();
+s32 toggleSlotBit();
+s32 copyTileRun();
+s32 startVoiceRequest();
 extern s32 D_80089B34;
-extern char D_8008C8C4[];
-extern s32 D_8008E9E0;
+extern char sharedVoiceRequest[];
+extern s32 blinkTimer;
 
 typedef struct {
     char pad0[0x18];
     s16 m18;
 } Rec_func_80029EE8_arg0;
 
-void func_80029EE8(void *arg0) {
-    s32 var_s0;
+/* Resets a slot menu: draws the menu's tile run, clears its timer field at 0x18, stamps the current blink time, clears the ten slot bits and starts the menu voice. */ void func_80029EE8(void *menu) {
+    s32 slot;
 
-    { func_80037264(D_80089B14, 0, 5, 0, (s32) (*(unsigned char *)((s8 *)&D_80089B14 + 0x5)), 4);
- var_s0 = 0; }
-    { (((Rec_func_80029EE8_arg0 *) arg0)->m18) = 0; }
-    D_80089B34 = D_8008E9E0;
+    { copyTileRun(setupPanelA, 0, 5, 0, (s32) (*(unsigned char *)((s8 *)&setupPanelA + 0x5)), 4);
+ slot = 0; }
+    { (((Rec_func_80029EE8_arg0 *) menu)->m18) = 0; }
+    D_80089B34 = blinkTimer;
     do {
-        func_80029D3C(arg0, var_s0, 0);
-        do { var_s0 += 1; } while (0);
-    } while (var_s0 < 0xA);
-    func_800375C0(D_8008C8C4, 0);
+        toggleSlotBit(menu, slot, 0);
+        do { slot += 1; } while (0);
+    } while (slot < 0xA);
+    startVoiceRequest(sharedVoiceRequest, 0);
 }
 

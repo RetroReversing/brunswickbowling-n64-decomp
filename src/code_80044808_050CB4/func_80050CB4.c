@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80050CB4(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = (void *) ((s32)M2C_FIELD(arg0, void **, 0) + (s32)arg0);
-    M2C_FIELD(arg0, void **, 4) = (void *) ((s32)M2C_FIELD(arg0, void **, 4) + (s32)arg0);
+/* Turns the two offsets at +0 and +4 of a chunk into pointers by adding the chunk's base address. */ void func_80050CB4(void *chunk) {
+    M2C_FIELD(chunk, void **, 0) = (void *) ((s32)M2C_FIELD(chunk, void **, 0) + (s32)chunk);
+    M2C_FIELD(chunk, void **, 4) = (void *) ((s32)M2C_FIELD(chunk, void **, 4) + (s32)chunk);
 }
 

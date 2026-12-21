@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037264(void *, s32, s32, s32, s32, s32);
-extern M2C_UNK D_8008C0D0;
+void copyTileRun(void *, s32, s32, s32, s32, s32);
+extern M2C_UNK countTileBuf;
 
-void func_8002E3A0(s32 *arg0) {
-    s16 index = 0;
-    *arg0 = 0;
+/* Clears *tileCursor, then copies 34 seven-tile runs from column 8 into the count tile layer, each run 7 columns further right starting at column 15. */ void func_8002E3A0(s32 *tileCursor) {
+    s16 runIndex = 0;
+    *tileCursor = 0;
     do {
-        func_80037264(&D_8008C0D0, 0, 8, 0, index * 7 + 15, 7);
-        index++;
-    } while (index < 34);
+        copyTileRun(&countTileBuf, 0, 8, 0, runIndex * 7 + 15, 7);
+        runIndex++;
+    } while (runIndex < 34);
 }
 

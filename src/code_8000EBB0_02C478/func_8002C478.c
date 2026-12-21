@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BEE0(void *);                      /* extern */
+M2C_UNK updateFrameScore(void *);                      /* extern */
 
-void func_8002C478(void *arg0, s16 arg1) {
-    u8 temp_v0;
-    void *temp_a0;
+/* Records a roll's pin count on an open frame (flag at +9 clear): a parent frame gets the roll first, then this frame stores it and updates the score. */ void func_8002C478(void *frame, s16 pins) {
+    u8 rollIndex;
+    void *parentFrame;
 
-    if (M2C_FIELD(arg0, u8 *, 9) == 0) {
-        temp_a0 = M2C_FIELD(arg0, void **, 0);
-        if (temp_a0 != NULL) {
-            func_8002C478(temp_a0, arg1);
+    if (M2C_FIELD(frame, u8 *, 9) == 0) {
+        parentFrame = M2C_FIELD(frame, void **, 0);
+        if (parentFrame != NULL) {
+            func_8002C478(parentFrame, pins);
         }
-        temp_v0 = M2C_FIELD(arg0, u8 *, 0xD);
-        M2C_FIELD(arg0, u8 *, 0xD) = (u8) (temp_v0 + 1);
-        M2C_FIELD((arg0 + (temp_v0 & 0xFF)), s8 *, 0xF) = (s8) arg1;
-        func_8002BEE0(arg0);
+        rollIndex = M2C_FIELD(frame, u8 *, 0xD);
+        M2C_FIELD(frame, u8 *, 0xD) = (u8) (rollIndex + 1);
+        M2C_FIELD((frame + (rollIndex & 0xFF)), s8 *, 0xF) = (s8) pins;
+        updateFrameScore(frame);
     }
 }
 

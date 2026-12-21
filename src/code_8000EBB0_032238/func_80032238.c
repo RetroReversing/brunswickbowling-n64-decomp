@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8002FE38();
-extern char D_8008B130[];
+s32 initMatchModeState();
+extern char pointsConfigTable[];
 extern char D_8008B334[];
-extern char D_8008B3A4[];
+extern char matchModeState[];
 
 typedef struct
 {
@@ -43,18 +43,21 @@ typedef struct
     u8 padC8[0x18];
     s32 mE0;
 } View_D_8008B130;
+/**
+ * rename locals, comment
+ */
 void func_80032238(void) {
-    s32 __rise;
-    s32 temp;
-    temp = (s32) (((View_D_8008B130 *) D_8008B130)->m0);
-    (*(s32 *)((s8 *)(D_8008B334) + (0))) = temp;
-    (*(s32 *)((s8 *)(D_8008B334) + (8))) = (s32) (((View_D_8008B130 *) D_8008B130)->m38);
-    (*(s32 *)((s8 *)(D_8008B334) + (0xC))) = (s32) (((View_D_8008B130 *) D_8008B130)->m54);
-    __rise = (s32) (((View_D_8008B130 *) D_8008B130)->m70);
-    (*(s32 *)((s8 *)(D_8008B334) + (0x10))) = __rise;
-    (*(s32 *)((s8 *)(D_8008B334) + (4))) = (s32) (((View_D_8008B130 *) D_8008B130)->m1C); (*(s32 *)((s8 *)(D_8008B334) + (0x14))) = (s32) (((View_D_8008B130 *) D_8008B130)->m8C);
-    (*(s32 *)((s8 *)(D_8008B334) + (0x18))) = (s32) (((View_D_8008B130 *) D_8008B130)->mA8); (*(s32 *)((s8 *)(D_8008B334) + (0x1C))) = (s32) (((View_D_8008B130 *) D_8008B130)->mC4);
-    (*(s32 *)((s8 *)(D_8008B334) + (0x20))) = (s32) (((View_D_8008B130 *) D_8008B130)->mE0);
-    { func_8002FE38(D_8008B3A4, (((View_D_8008B130 *) D_8008B130)->m38), (((View_D_8008B130 *) D_8008B130)->m54), (((View_D_8008B130 *) D_8008B130)->m70)); }
+    s32 thirdValue;
+    s32 firstValue;
+    firstValue = (s32) (((View_D_8008B130 *) pointsConfigTable)->m0);
+    (*(s32 *)((s8 *)(D_8008B334) + (0))) = firstValue;
+    (*(s32 *)((s8 *)(D_8008B334) + (8))) = (s32) (((View_D_8008B130 *) pointsConfigTable)->m38);
+    (*(s32 *)((s8 *)(D_8008B334) + (0xC))) = (s32) (((View_D_8008B130 *) pointsConfigTable)->m54);
+    thirdValue = (s32) (((View_D_8008B130 *) pointsConfigTable)->m70);
+    (*(s32 *)((s8 *)(D_8008B334) + (0x10))) = thirdValue;
+    (*(s32 *)((s8 *)(D_8008B334) + (4))) = (s32) (((View_D_8008B130 *) pointsConfigTable)->m1C); (*(s32 *)((s8 *)(D_8008B334) + (0x14))) = (s32) (((View_D_8008B130 *) pointsConfigTable)->m8C);
+    (*(s32 *)((s8 *)(D_8008B334) + (0x18))) = (s32) (((View_D_8008B130 *) pointsConfigTable)->mA8); (*(s32 *)((s8 *)(D_8008B334) + (0x1C))) = (s32) (((View_D_8008B130 *) pointsConfigTable)->mC4);
+    (*(s32 *)((s8 *)(D_8008B334) + (0x20))) = (s32) (((View_D_8008B130 *) pointsConfigTable)->mE0);
+    { initMatchModeState(matchModeState, (((View_D_8008B130 *) pointsConfigTable)->m38), (((View_D_8008B130 *) pointsConfigTable)->m54), (((View_D_8008B130 *) pointsConfigTable)->m70)); }
 }
 

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FB60();
+s32 clearMemory();
 s32 alHeapInit();
-extern char D_800A5D70[];
+extern char audHeap[];
 
-void func_8005FAC0(s32 arg0, s32 arg1) {
-    func_8005FB60(arg0, 0, arg1);
-    alHeapInit(D_800A5D70, arg0, arg1);
+/* Clears the audio heap memory region, then initialises the audio heap (audHeap) over it. */ void func_8005FAC0(s32 heapBase, s32 heapSize) {
+    clearMemory(heapBase, 0, heapSize);
+    alHeapInit(audHeap, heapBase, heapSize);
 }
 

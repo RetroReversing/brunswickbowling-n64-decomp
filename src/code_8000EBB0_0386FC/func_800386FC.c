@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80047298(M2C_UNK *);                   /* extern */
+M2C_UNK releaseActiveEntry(M2C_UNK *);                   /* extern */
 M2C_UNK func_80050EA4();                            /* extern */
 extern M2C_UNK D_800926E8;
 
-void func_800386FC(void *arg0) {
-    func_80047298(&D_800926E8);
+/* Releases the active entry in the fixed slot at D_800926E8, runs the score-record flush (func_80050EA4), then clears the byte at obj+0x68. */ void func_800386FC(void *obj) {
+    releaseActiveEntry(&D_800926E8);
     func_80050EA4();
-    M2C_FIELD(arg0, s8 *, 0x68) = 0;
+    M2C_FIELD(obj, s8 *, 0x68) = 0;
 }
 

@@ -14,9 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004FA04();                            /* extern */
+M2C_UNK readControllers();                            /* extern */
 
+/**
+ * Wrapper that polls all controllers.
+ */
 void func_8004FC20(void) {
-    func_8004FA04();
+    readControllers();
 }
 

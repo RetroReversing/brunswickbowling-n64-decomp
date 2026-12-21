@@ -14,38 +14,38 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80013348();
-s32 func_800235F0();
+s32 resetMatchState();
+s32 initMenuRecord();
 s32 func_80023634();
 extern s32 D_80075064;
 extern s32 D_80083400;
-extern s32 D_80083588;
-extern s32 *D_800835E4;
-extern s32 D_800835E8;
+extern s32 selectMenuList;
+extern s32 *selectMenuListPtr;
+extern s32 selectMenuOwner;
 extern s32 D_8008CEB0;
-extern s32 D_8008D8EC;
-extern s32 D_8008D9EC;
+extern s32 selectMenuEntries;
+extern s32 selectMenuText;
 
-void func_8001D488(s32 arg0) {
+/* Resets the select menu: clears the list, then fills all 16 entries with a type, a flag, a shared default, and a 32-byte text buffer. */ void func_8001D488(s32 owner) {
     s32 *__base_D_80083588;
-    s32 *var_a0;
+    s32 *entry;
     char *var_a1;
-    s32 var_a2;
+    s32 i;
 
-    func_80013348();
-    func_800235F0(arg0);
-    func_80023634(arg0, &D_80075064, &D_80083400, 3, 0, 0);
-    var_a2 = 0;
-    var_a0 = &D_8008D8EC;
-    D_800835E8 = arg0;
-    __base_D_80083588 = &D_80083588;
-    D_800835E4 = __base_D_80083588;
+    resetMatchState();
+    initMenuRecord(owner);
+    func_80023634(owner, &D_80075064, &D_80083400, 3, 0, 0);
+    i = 0;
+    entry = &selectMenuEntries;
+    selectMenuOwner = owner;
+    __base_D_80083588 = &selectMenuList;
+    selectMenuListPtr = __base_D_80083588;
     do {
-        (*(s32 **)((s8 *)var_a0 + (var_a2 * 0x10 + 0xC))) = ((char *) (&D_8008D9EC) + var_a2 * 0x20);
-        (*(s32 *)((s8 *)var_a0 + (var_a2 * 0x10))) = 5;
-        (*(s32 *)((s8 *)var_a0 + (var_a2 * 0x10 + 4))) = 1;
-        (*(s32 **)((s8 *)var_a0 + (var_a2 * 0x10 + 8))) = &D_8008CEB0;
-        var_a2 += 1;
-    } while (var_a2 < 0x10);
+        (*(s32 **)((s8 *)entry + (i * 0x10 + 0xC))) = ((char *) (&selectMenuText) + i * 0x20);
+        (*(s32 *)((s8 *)entry + (i * 0x10))) = 5;
+        (*(s32 *)((s8 *)entry + (i * 0x10 + 4))) = 1;
+        (*(s32 **)((s8 *)entry + (i * 0x10 + 8))) = &D_8008CEB0;
+        i += 1;
+    } while (i < 0x10);
 }
 

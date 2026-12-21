@@ -2988,7 +2988,7 @@ typedef struct ALLink_s {
 } ALLink;
 
 void    alUnlink(ALLink *element);
-void    alLink(ALLink *element, ALLink *after);
+void    linkNodeAtHead(ALLink *element, ALLink *after);
 
 typedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);
 typedef ALDMAproc (*ALDMANew)(void *state);
@@ -4345,12 +4345,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocSynthParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -8140,10 +8140,10 @@ extern ALGlobals *alGlobals;
 
 
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
-Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *saveFxBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
-f32  _doModFunc(ALDelay *d, s32 count);
+f32  advanceModulator(ALDelay *d, s32 count);
 
 static s32 L_INC[] = { 8192 /4 /128 , 8192 /4 /128 , 8192 /2 /128  };
 
@@ -8166,14 +8166,14 @@ s32 alFxParamHdl(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *queueRingBufferDma(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
  
 
 
 
 
 
-Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *saveFxBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
@@ -8185,70 +8185,48 @@ Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
 
-f32 _doModFunc(ALDelay *d, s32 count);
+f32 advanceModulator(ALDelay *d, s32 count);
 
 
 
-Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
+/* Queues the audio command list for one output buffer, resampling it when the effect's resample state is active. */ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 {
-    Acmd        *ptr = p;
-    s32         ratio, count, rbuff = 640 ;
-    s16         *out_ptr;
-    f32         fincount, fratio, delta;
-    s32         ramalign = 0, length;
+    Acmd        *cmdPtr = p;
+    s32         ratio, count, resampleLen = 640;
+    s16         *outPtr;
+    f32         fracCount, ratioF, delta;
+    s32         alignOffset = 0, length;
     static f32  val=0.0, lastval=-10.0;
     static f32  blob=0;
- 
-
-
 
     if (d->rs) {
         length = d->output - d->input;
-        delta = _doModFunc(d, incount);  
-         
+        delta = advanceModulator(d, incount);
+        delta /= length;
+        delta = (s32)(delta * 0x8000);
+        delta = delta / 0x8000;
+        ratioF = 1.0 - delta;
 
+        fracCount = d->rs->delta + (ratioF * (f32)incount);
+        count = (s32) fracCount;
+        d->rs->delta = fracCount - (f32)count;
 
+        outPtr = &r->input[-(d->output - d->rsdelta)];
+        alignOffset = ((s32)outPtr & 0x7) >> 1;
 
-        delta /= length;   
-        delta = (s32)(delta * 0x8000 );  
-        delta = delta / 0x8000 ;
-        fratio = 1.0 - delta;   
+        cmdPtr = queueRingBufferDma(r, outPtr - alignOffset, resampleLen, count + alignOffset, cmdPtr);
 
-         
+        ratio = (s32)(ratioF * 0x8000);
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   resampleLen + (alignOffset<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   incount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        {	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   d->rs->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   ratio  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(d->rs->state) );	} ;
 
-
-
-        fincount = d->rs->delta + (fratio * (f32)incount);
-        count = (s32) fincount;  
-        d->rs->delta = fincount - (f32)count;  
-
-         
-
-
-
-
-
-        out_ptr = &r->input[-(d->output - d->rsdelta)];
-        ramalign = ((s32)out_ptr & 0x7) >> 1;  
-
-
-         
-
-        ptr = _loadBuffer(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
-
-         
-        ratio = (s32)(fratio * 0x8000 );
-         
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   rbuff + (ramalign<<1)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   buff  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   incount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   d->rs->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   ratio  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  osVirtualToPhysical(d->rs->state) );	} ;
-
-        d->rs->first = 0;  
-        d->rsdelta += count - incount;  
+        d->rs->first = 0;
+        d->rsdelta += count - incount;
     } else {
-        out_ptr = &r->input[-d->output];
-        ptr = _loadBuffer(r, out_ptr, buff, incount, ptr);
+        outPtr = &r->input[-d->output];
+        cmdPtr = queueRingBufferDma(r, outPtr, buff, incount, cmdPtr);
     }
 
-    return ptr;
+    return cmdPtr;
 }
 

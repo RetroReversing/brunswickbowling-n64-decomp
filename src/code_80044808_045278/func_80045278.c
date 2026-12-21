@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-M2C_UNK func_8004684C(M2C_UNK);                     /* extern */
-M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+M2C_UNK setFillColor(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern M2C_UNK D_8009CE10;
 
-void func_80045278(void) {
-    s8 *temp;
-    temp = (s8 *)(&D_8009CE10);
-    (*(u16 *)(temp + (0x70))) = (u16) ((*(u16 *)(temp + (0x70))) | 0x4000);
-    func_8004684C(1);
+/* Flashes the 0x4000 flag on the shared record for two frames, then clears it and calls setFillColor to finish. */ void func_80045278(void) {
+    s8 *rec;
+    rec = (s8 *)(&D_8009CE10);
+    (*(u16 *)(rec + (0x70))) = (u16) ((*(u16 *)(rec + (0x70))) | 0x4000);
+    waitFrames(1);
     (*(u16 *)((s8 *)(&D_8009CE10) + (0x70))) = (u16) ((*(u16 *)((s8 *)(&D_8009CE10) + (0x70))) | 0x4000);
-    func_8004684C(1);
+    waitFrames(1);
     (*(u16 *)((s8 *)(&D_8009CE10) + (0x70))) = (u16) ((*(u16 *)((s8 *)(&D_8009CE10) + (0x70))) & 0xBFFF);
-    func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
+    setFillColor(&D_8009CE10, 0, 0, 0, 1);
 }
 

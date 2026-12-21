@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003E740();                            /* extern */
+M2C_UNK freeSpriteGroup();                            /* extern */
 
-void func_8003F2B8(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_8003E740();
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+/* Frees the object's sprite group if one is attached, then clears its pointer. */ void func_8003F2B8(void *obj) {
+    if (M2C_FIELD(obj, s32 *, 8) != 0) {
+        freeSpriteGroup();
+        M2C_FIELD(obj, s32 *, 8) = 0;
     }
 }
 

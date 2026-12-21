@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80024818(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-    *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
+/* Removes a node from a doubly linked list by joining its neighbours: next at +0, prev at +4. */ void func_80024818(void *node) {
+    M2C_FIELD(M2C_FIELD(node, void **, 0), void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
+    *M2C_FIELD(node, void ***, 4) = M2C_FIELD(node, void **, 0);
 }
 

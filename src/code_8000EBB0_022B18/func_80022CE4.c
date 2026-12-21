@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80024834(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_80089830;
+M2C_UNK finishPendingVoice(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK pendingVoice;
 
-void func_80022CE4(void) {
-    func_80024834(&D_80089830, 1);
+/* Finishes the pending voice in pendingVoice by calling finishPendingVoice with flag 1. */ void func_80022CE4(void) {
+    finishPendingVoice(&pendingVoice, 1);
 }
 

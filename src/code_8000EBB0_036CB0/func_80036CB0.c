@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80036DA4();
-extern s32 D_80075A20;
-extern u8 D_8008BA90[];
+s32 initTextObject();
+extern s32 containerObjectType;
+extern u8 gameState[];
 extern s32 D_8008BAA8;
 extern s32 D_8008BAE8;
 
-void func_80036CB0(void) {
-    u8 *base_D_8008BA90 = D_8008BA90;
-    void *temp_v0;
-    s32 *__base_D_80075A20;
-    s32 **temp;
+/* Sets up the game state: a self-linked list head at +8 and the container type at +0x10, then inits the two text objects. */ void func_80036CB0(void) {
+    u8 *state = gameState;
+    void *listHead;
+    s32 *containerType;
+    s32 **typeField;
 
-    temp = (s32 **)(base_D_8008BA90 + 0x10);
-    __base_D_80075A20 = &D_80075A20;
+    typeField = (s32 **)(state + 0x10);
+    containerType = &containerObjectType;
 
-    temp_v0 = base_D_8008BA90 + 8;
-    (*temp) = __base_D_80075A20;
-    (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;
-    (*(void **)(base_D_8008BA90 + 8)) = temp_v0;
-    (*(s32 **)(base_D_8008BA90 + 0x10)) = __base_D_80075A20;
-    func_80036DA4(&D_8008BAA8);
-    func_80036DA4(&D_8008BAE8);
+    listHead = state + 8;
+    (*typeField) = containerType;
+    (*(void **)((s8 *)listHead + 4)) = listHead;
+    (*(void **)(state + 8)) = listHead;
+    (*(s32 **)(state + 0x10)) = containerType;
+    initTextObject(&D_8008BAA8);
+    initTextObject(&D_8008BAE8);
 }
 

@@ -28,24 +28,24 @@
 /* identical to _filterBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 osVirtualToPhysical();
 
-void *_filterBuffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
+/* Writes the RSP display-list commands that load a filter buffer and return the pointer past them. */ void *_filterBuffer(void *filter, s32 arg1, s32 arg2, void *displayList)
 {
-    s32 *dst;
+    s32 *cmd;
     u16 temp_a1;
-    s32 temp_a1_2;
-    void *new_var;
+    s32 cmdWord1;
+    void *nextCmd;
 
     temp_a1 = arg1;
-    dst = arg3;
-    dst[0] = temp_a1 | 0x08000000;
-    temp_a1_2 = (temp_a1 << 0x10) | ((arg2 << 1) & 0xFFFF);
-    dst[1] = temp_a1_2;
-    dst[2] = 0x0B000020;
-    dst[3] = osVirtualToPhysical((char *) arg0 + 8, temp_a1_2, (arg2 << 1) & 0xFFFF);
-    new_var = dst + 6;
-    dst[4] = (((*((u8 *) arg0 + 0x2F)) << 0x10) | 0x0E000000) | *((u16 *) ((char *) arg0 + 2));
-    dst[5] = osVirtualToPhysical(*((s32 *) ((char *) arg0 + 0x28)));
-    *((s32 *) ((char *) arg0 + 0x2C)) = 0;
-    return new_var;
+    cmd = displayList;
+    cmd[0] = temp_a1 | 0x08000000;
+    cmdWord1 = (temp_a1 << 0x10) | ((arg2 << 1) & 0xFFFF);
+    cmd[1] = cmdWord1;
+    cmd[2] = 0x0B000020;
+    cmd[3] = osVirtualToPhysical((char *) filter + 8, cmdWord1, (arg2 << 1) & 0xFFFF);
+    nextCmd = cmd + 6;
+    cmd[4] = (((*((u8 *) filter + 0x2F)) << 0x10) | 0x0E000000) | *((u16 *) ((char *) filter + 2));
+    cmd[5] = osVirtualToPhysical(*((s32 *) ((char *) filter + 0x28)));
+    *((s32 *) ((char *) filter + 0x2C)) = 0;
+    return nextCmd;
 }
 

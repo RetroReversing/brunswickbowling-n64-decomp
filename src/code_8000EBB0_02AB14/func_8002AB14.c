@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005A0E0();                                /* extern */
+s32 nextRandom();                                /* extern */
 
-u32 func_8002AB14(s32 arg0) {
-    return (u32) (func_8005A0E0() * arg0) >> 0xF;
+/* Returns a random value from 0 up to range-1, scaling a 15-bit nextRandom() result. */ u32 func_8002AB14(s32 range) {
+    return (u32) (nextRandom() * range) >> 0xF;
 }
 

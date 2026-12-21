@@ -23,30 +23,30 @@ extern f64 D_80073430;
 extern f64 D_80073438;
 extern f64 D_80073440[];
 extern f64 D_80073448;
-extern s32 D_8007B210;
-extern s32 D_8007C400;
-extern u8 D_8007C458[];
-void func_80010348(void) {
-    u8 *base_D_8007C458 = D_8007C458;
-    f64 temp_ft0;
-    f64 delta;
-    f64 updated20;
-    f64 threshold;
-    f64 k;
+extern s32 blinkFrameCount;
+extern s32 lastBounceFrame;
+extern u8 cameraFrame[];
+/* Advances the bouncing object in cameraFrame; on hitting the floor it reflects position and velocity with damping. */ void func_80010348(void) {
+    u8 *obj = cameraFrame;
+    f64 pos;
+    f64 dampedVel;
+    f64 accum;
+    f64 floorY;
+    f64 restitution;
 
-    updated20 = (*(f64 *)(base_D_8007C458 + 0x20));
-    updated20 += D_80073428;
-    temp_ft0 = (*(f64 *)(base_D_8007C458 + 0x10));
-    temp_ft0 += D_80073430;
-    threshold = D_80073438;
-    (*(f64 *)(base_D_8007C458 + 0x20)) = updated20;
-    do { if (threshold <= temp_ft0) {
-k = D_80073440[0];
-do { temp_ft0 -= threshold; delta = (*(f64 *)(base_D_8007C458 + 0x28)) * k; } while (0);
-temp_ft0 *= k;
-D_8007C400 = D_8007B210;
-(*(f64 *)(base_D_8007C458 + 0x28)) = -delta;
-(*(f64 *)(base_D_8007C458 + 0x10)) = D_80073448 - temp_ft0;
+    accum = (*(f64 *)(obj + 0x20));
+    accum += D_80073428;
+    pos = (*(f64 *)(obj + 0x10));
+    pos += D_80073430;
+    floorY = D_80073438;
+    (*(f64 *)(obj + 0x20)) = accum;
+    do { if (floorY <= pos) {
+restitution = D_80073440[0];
+do { pos -= floorY; dampedVel = (*(f64 *)(obj + 0x28)) * restitution; } while (0);
+pos *= restitution;
+lastBounceFrame = blinkFrameCount;
+(*(f64 *)(obj + 0x28)) = -dampedVel;
+(*(f64 *)(obj + 0x10)) = D_80073448 - pos;
     } } while (0);
 }
 

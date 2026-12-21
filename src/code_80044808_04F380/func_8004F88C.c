@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009CFD0;
+extern s32 fadeTask;
 
-s32 func_8004F88C(void) {
-    return D_8009CFD0 != 0;
+/* Returns 1 while a screen fade task (fadeTask) is running, else 0. */ s32 func_8004F88C(void) {
+    return fadeTask != 0;
 }
 

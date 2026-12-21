@@ -21,13 +21,13 @@ M2C_UNK osWritebackDCache(s32, s32);                /* extern */
 extern M2C_UNK D_8009D890;
 extern M2C_UNK D_8009D8B0;
 
-void func_8005061C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_s0;
+/* Copies size bytes from ROM at romAddr into RAM at ramAddr over PI DMA, rounding the size up to 16 bytes and waiting for the transfer to finish. */ void func_8005061C(s32 romAddr, s32 ramAddr, s32 size) {
+    s32 alignedSize;
 
-    temp_s0 = ((u32) (arg2 + 0xF) >> 4) * 0x10;
-    osWritebackDCache(arg1, temp_s0);
-    osInvalDCache(arg1, temp_s0);
-    osPiStartDma(&D_8009D8B0, 0, 0, arg0, arg1, arg2, &D_8009D890);
+    alignedSize = ((u32) (size + 0xF) >> 4) * 0x10;
+    osWritebackDCache(ramAddr, alignedSize);
+    osInvalDCache(ramAddr, alignedSize);
+    osPiStartDma(&D_8009D8B0, 0, 0, romAddr, ramAddr, size, &D_8009D890);
     osRecvMesg(&D_8009D890, 0, 1);
 }
 

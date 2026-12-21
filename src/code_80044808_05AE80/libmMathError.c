@@ -1,9 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_8004AD50 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800BBF60 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to libmMathError in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,10 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005AEF0();
-extern s32 D_800A5A30;
+s32 checkMathErrorStub();
+extern s32 libmErrno;
 
-f64 libmMathError(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
+/* Math library error hook: records the error number (0x22 for ERANGE-style errors, 0x21 otherwise) when the handler does not take the error. Returns the result value. */
+f64 libmMathError(s32 errorType, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 result) {
     struct {
         s32 f10;
         s32 f14;
@@ -30,15 +27,14 @@ f64 libmMathError(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6) {
         f64 f28;
     } __repair_frame;
 
-    __repair_frame.f10 = arg0;
+    __repair_frame.f10 = errorType;
     __repair_frame.f14 = arg1;
     __repair_frame.f18 = arg2;
     __repair_frame.f1C = arg3;
     __repair_frame.f20 = arg4;
-    __repair_frame.f28 = arg6;
-    if (func_8005AEF0(&__repair_frame) == 0) {
-        D_800A5A30 = ((u32) (arg0 - 3) < 2U) ? 0x22 : 0x21;
+    __repair_frame.f28 = result;
+    if (checkMathErrorStub(&__repair_frame) == 0) {
+        libmErrno = ((u32) (errorType - 3) < 2U) ? 0x22 : 0x21;
     }
     return __repair_frame.f28;
 }
-

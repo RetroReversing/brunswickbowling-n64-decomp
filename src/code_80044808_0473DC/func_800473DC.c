@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800473DC(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, f64 *, 0) = (f64) M2C_FIELD(arg0, f32 *, 0x7C);
-    M2C_FIELD(arg1, f64 *, 8) = (f64) M2C_FIELD(arg0, f32 *, 0x80);
-    M2C_FIELD(arg1, f64 *, 0x10) = (f64) -M2C_FIELD(arg0, f32 *, 0x84);
+/* Copies the float vector at src+0x7C into dst as doubles, negating Z. */ void func_800473DC(void *src, void *dst) {
+    M2C_FIELD(dst, f64 *, 0) = (f64) M2C_FIELD(src, f32 *, 0x7C);
+    M2C_FIELD(dst, f64 *, 8) = (f64) M2C_FIELD(src, f32 *, 0x80);
+    M2C_FIELD(dst, f64 *, 0x10) = (f64) -M2C_FIELD(src, f32 *, 0x84);
 }
 

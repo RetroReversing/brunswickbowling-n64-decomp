@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005B9F0();
-extern char D_8008C9CC[];
+s32 setVoiceParamByOwner();
+extern char voiceSlotBase[];
 
-void func_8003792C(void *arg0, s16 arg1) {
+/* Sets the voice's volume fields and, if the voice has a hardware slot, pushes the volume to that slot's parameter block via setVoiceParamByOwner. */ void func_8003792C(void *voice, s16 volume) {
     char *__base_D_8008C9CC;
-    s16 temp_a0;
+    s16 slot;
 
-    M2C_FIELD(arg0, s16 *, 0xC) = arg1;
-    M2C_FIELD(arg0, s16 *, 0xA) = arg1;
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0xE);
-    if (temp_a0 != -1) {
-        __base_D_8008C9CC = D_8008C9CC;
-        func_8005B9F0(M2C_FIELD(((temp_a0 * 4) + __base_D_8008C9CC), s32 *, 0x140));
+    M2C_FIELD(voice, s16 *, 0xC) = volume;
+    M2C_FIELD(voice, s16 *, 0xA) = volume;
+    slot = M2C_FIELD(voice, s16 *, 0xE);
+    if (slot != -1) {
+        __base_D_8008C9CC = voiceSlotBase;
+        setVoiceParamByOwner(M2C_FIELD(((slot * 4) + __base_D_8008C9CC), s32 *, 0x140));
     }
 }
 

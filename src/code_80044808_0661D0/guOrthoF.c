@@ -11,7 +11,7 @@
 extern void guMtxIdentF(float mf[4][4]);
 
 /* Builds an orthographic projection matrix in float form for the box [l,r]x[b,t]x[n,f], then scales every entry by scale. */
-void guOrthoF(float mf[4][4], float l, float r, float b, float t, float n, float f, float scale)
+/* Builds an orthographic projection matrix in float form for the box [l,r]x[b,t]x[n,f], then scales every entry by scale. */ void guOrthoF(float mf[4][4], float l, float r, float b, float t, float n, float f, float scale)
 {
 	int	row, col;
 

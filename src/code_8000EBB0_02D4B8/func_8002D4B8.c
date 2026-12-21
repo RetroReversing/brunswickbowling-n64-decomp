@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D4B8(s32 arg0) {
-    return arg0 + 0xD6;
+/* Adds 0xD6 to the value passed in. No direct callers; reached through a function pointer table. */ s32 func_8002D4B8(s32 value) {
+    return value + 0xD6;
 }
 

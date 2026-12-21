@@ -1,25 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to alSynStopVoice in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800584D0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80018250 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80073770 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A1210 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80048730 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Shadowman (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -33,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *__allocParam();
+void *allocSynthParam();
 
 /* Stops a voice by queuing a stop event: if the voice has a handler, allocates a parameter block, fills it with event type 0xF and the synth time plus the handler's offset, then sends it to the handler's owner as message 3. */
 void alSynStopVoice(void *synth, void *voice) {
@@ -47,7 +28,7 @@ void alSynStopVoice(void *synth, void *voice) {
 
     fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
     if (fn != NULL) {
-        evt = __allocParam();
+        evt = allocSynthParam();
         if (evt != NULL) {
             fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
             time = *(s32 *)((char *)synth + 0x1C);
@@ -71,4 +52,3 @@ void alSynStopVoice(void *synth, void *voice) {
         }
     }
 }
-

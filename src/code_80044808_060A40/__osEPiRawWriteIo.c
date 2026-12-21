@@ -8,39 +8,39 @@
 /* identical to func_80043DA0 in TARZAN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800468F0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to piWriteDomainWord in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_80097920[];
+extern s32 piDomainCache[];
 extern s32 D_A0000000;
 /* Writes one word to a PI device address. First waits for any pending PI DMA to finish, then
    reprograms the domain timing registers if the handle's cached values differ from the new ones. */
-/* Writes one word to a PI device address after waiting for DMA idle and reprogramming domain timing if needed */ s32 __osEPiRawWriteIo(u8 *handle, s32 devAddr, s32 *data) {
+/* Writes one word to a PI device address. First waits for any pending PI DMA to finish, then reprograms the domain timing registers if the handle's cached values differ from the new ones. */ /* Writes one word to a PI device address after waiting for DMA idle and reprogramming domain timing if needed */ s32 __osEPiRawWriteIo(u8 *piHandle, s32 devAddr, s32 *writeValue) {
     u8 *shadow;
     u8 *domainCache;
-    s32 domain;
+    s32 domainId;
     if (*(vu32 *)0xA4600010 & 3) {
         do {
         } while (*(vu32 *)0xA4600010 & 3);
     }
-    domain = handle[9];
-    shadow = (u8 *)(unsigned long)D_80097920[domain];
-    if (shadow[4] != handle[4]) {
+    domainId = piHandle[9];
+    shadow = (u8 *)(unsigned long)piDomainCache[domainId];
+    if (shadow[4] != piHandle[4]) {
         domainCache = shadow;
-        if (domain == 0) {
-            if (domainCache[5] != handle[5]) *(vu32 *)0xA4600014 = handle[5];
-            if (domainCache[6] != handle[6]) *(vu32 *)0xA460001C = handle[6];
-            if (domainCache[7] != handle[7]) *(vu32 *)0xA4600020 = handle[7];
-            if (domainCache[8] != handle[8]) *(vu32 *)0xA4600018 = handle[8];
+        if (domainId == 0) {
+            if (domainCache[5] != piHandle[5]) *(vu32 *)0xA4600014 = piHandle[5];
+            if (domainCache[6] != piHandle[6]) *(vu32 *)0xA460001C = piHandle[6];
+            if (domainCache[7] != piHandle[7]) *(vu32 *)0xA4600020 = piHandle[7];
+            if (domainCache[8] != piHandle[8]) *(vu32 *)0xA4600018 = piHandle[8];
         } else {
-            if (domainCache[5] != handle[5]) *(vu32 *)0xA4600024 = handle[5];
-            if (domainCache[6] != handle[6]) *(vu32 *)0xA460002C = handle[6];
-            if (domainCache[7] != handle[7]) *(vu32 *)0xA4600030 = handle[7];
-            if (domainCache[8] != handle[8]) *(vu32 *)0xA4600028 = handle[8];
+            if (domainCache[5] != piHandle[5]) *(vu32 *)0xA4600024 = piHandle[5];
+            if (domainCache[6] != piHandle[6]) *(vu32 *)0xA460002C = piHandle[6];
+            if (domainCache[7] != piHandle[7]) *(vu32 *)0xA4600030 = piHandle[7];
+            if (domainCache[8] != piHandle[8]) *(vu32 *)0xA4600028 = piHandle[8];
         }
-        domainCache[4] = handle[4];
-        domainCache[5] = handle[5];
-        domainCache[6] = handle[6];
-        domainCache[7] = handle[7];
-        domainCache[8] = handle[8];
+        domainCache[4] = piHandle[4];
+        domainCache[5] = piHandle[5];
+        domainCache[6] = piHandle[6];
+        domainCache[7] = piHandle[7];
+        domainCache[8] = piHandle[8];
     }
-    *(s32 *)(unsigned long)(*(u32 *)(handle + 0xC) | (u32)devAddr | 0xA0000000U) = (s32)data;
+    *(s32 *)(unsigned long)(*(u32 *)(piHandle + 0xC) | (u32)devAddr | 0xA0000000U) = (s32)writeValue;
     return 0;
 }

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011994();
-s32 func_8002AB14();
-extern char D_8007E58C[];
+s32 loadPlayerConfig();
+s32 randRange();
+extern char playerConfigTable[];
 
-void func_80011944(void *arg0) {
-    func_80011994(arg0, (func_8002AB14(0x80) * 0x18) + D_8007E58C, 1);
-    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
+/* Loads a random entry from playerConfigTable into player, then clears its field at 0x19C. */ /* Loads a random entry from playerConfigTable (128 entries of 0x18 bytes) into player, then clears its field at 0x19C. */ void func_80011944(void *player) {
+    loadPlayerConfig(player, (randRange(0x80) * 0x18) + playerConfigTable, 1);
+    M2C_FIELD(player, s32 *, 0x19C) = 0;
 }
 

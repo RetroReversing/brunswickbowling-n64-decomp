@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037264(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern M2C_UNK D_8008C0D0;
+M2C_UNK copyTileRun(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+extern M2C_UNK countTileBuf;
 
-void func_8002E4A8(s32 *arg0) {
-    s32 temp_v1;
+/* Erases the previous count tile and draws the next one; stops once all 34 slots are filled. */ void func_8002E4A8(s32 *count) {
+    s32 current;
     s32 temp_v1_2;
 
-    temp_v1 = *arg0;
-    if (temp_v1 < 0x22) {
-        if (temp_v1 > 0) {
-            func_80037264(&D_8008C0D0, 0, 0xFD, 0, ((temp_v1 - 1) * 7) + 0x13, 3);
+    current = *count;
+    if (current < 0x22) {
+        if (current > 0) {
+            copyTileRun(&countTileBuf, 0, 0xFD, 0, ((current - 1) * 7) + 0x13, 3);
         }
-        func_80037264(&D_8008C0D0, 0, 1, 0, ((*arg0)++ * 7) + 0xF, 7);
+        copyTileRun(&countTileBuf, 0, 1, 0, ((*count)++ * 7) + 0xF, 7);
     }
 }
 

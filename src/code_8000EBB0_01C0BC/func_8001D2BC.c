@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013348();                            /* extern */
+M2C_UNK resetMatchState();                            /* extern */
 
-s32 func_8001D2BC(void) {
-    func_80013348();
+/* Resets the match state and returns TRUE. */ s32 func_8001D2BC(void) {
+    resetMatchState();
     return 1;
 }
 

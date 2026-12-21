@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006B040(s32, M2C_UNK);                    /* extern */
+s32 rmonTryWriteWord(s32, M2C_UNK);                    /* extern */
 
-void __rmonWriteWordTo(s32 arg0, M2C_UNK arg1) {
+/* Writes a word to the RMON debug channel, retrying rmonTryWriteWord until it succeeds. */ void __rmonWriteWordTo(s32 addr, M2C_UNK word) {
     do {
 
-    } while (func_8006B040(arg0, arg1) != 0);
+    } while (rmonTryWriteWord(addr, word) != 0);
 }
 

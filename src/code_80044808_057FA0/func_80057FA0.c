@@ -1,52 +1,52 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-void *func_80057FA0(u8 *dst0, u8 *src, u32 count) {
-    u8 *dst;
-    u32 remainder;
-    u32 n;
+/* Copies size bytes from src to dest, using 32-bit moves when both pointers are aligned to the same offset. */ void *func_80057FA0(u8 *dest, u8 *srcPtr, u32 size) {
+    u8 *destPtr;
+    u32 tailBytes;
+    u32 wordCount;
 
-    if (count == 0) {
-        return dst0;
+    if (size == 0) {
+        return dest;
     }
-    dst = dst0;
+    destPtr = dest;
 
-    if (((u32)src - (u32)dst) & 3) {
-        while (count-- != 0) {
-            *dst++ = *src++;
+    if (((u32)srcPtr - (u32)destPtr) & 3) {
+        while (size-- != 0) {
+            *destPtr++ = *srcPtr++;
         }
-        return dst0;
+        return dest;
     }
 
-    if ((u32)dst & 1) {
-        *dst++ = *src++;
-        count -= 1;
+    if ((u32)destPtr & 1) {
+        *destPtr++ = *srcPtr++;
+        size -= 1;
     }
 
-    if (count >= 2 && ((u32)dst & 2)) {
-        *(u16 *)dst = *(u16 *)src;
-        src += 2;
-        dst += 2;
-        count -= 2;
+    if (size >= 2 && ((u32)destPtr & 2)) {
+        *(u16 *)destPtr = *(u16 *)srcPtr;
+        srcPtr += 2;
+        destPtr += 2;
+        size -= 2;
     }
 
-    remainder = count;
-    n = remainder >> 2;
-    while (n-- != 0) {
-        *(u32 *)dst = *(u32 *)src;
-        src += 4;
-        dst += 4;
+    tailBytes = size;
+    wordCount = tailBytes >> 2;
+    while (wordCount-- != 0) {
+        *(u32 *)destPtr = *(u32 *)srcPtr;
+        srcPtr += 4;
+        destPtr += 4;
     }
 
-    if (remainder & 2) {
-        *(u16 *)dst = *(u16 *)src;
-        src += 2;
-        dst += 2;
+    if (tailBytes & 2) {
+        *(u16 *)destPtr = *(u16 *)srcPtr;
+        srcPtr += 2;
+        destPtr += 2;
     }
 
-    if (remainder & 1) {
-        *dst = *src;
+    if (tailBytes & 1) {
+        *destPtr = *srcPtr;
     }
 
-    return dst0;
+    return dest;
 }
 

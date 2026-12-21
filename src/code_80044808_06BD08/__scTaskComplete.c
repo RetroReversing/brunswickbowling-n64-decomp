@@ -28,7 +28,7 @@ extern void osViBlack(u8);
 extern void osViSwapBuffer(void*);
 extern s32 D_80097DAC;
 
-/* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */ s32 __scTaskComplete(OSSched* sched, OSScTask* task) {
+/* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */ /* Marks a graphics task complete once its RSP and RDP parts are done: adds its run time, sends its completion message, and swaps the framebuffer for a finished full-frame task. */ s32 __scTaskComplete(OSSched* sched, OSScTask* task) {
     if ((task->state & 3) != 0) {
         return 0;
     }

@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037264(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern M2C_UNK D_8008C0D0;
+M2C_UNK copyTileRun(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+extern M2C_UNK countTileBuf;
 
-void func_8002E54C(s32 *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_v1_2;
+/* Decrements the count at *count and redraws the display tiles for the old and new values, skipping the redraw once the count reaches zero. */ void func_8002E54C(s32 *count) {
+    s32 newCount;
+    s32 oldCount;
+    s32 prevCount;
 
-    temp_v1 = *arg0;
-    if (temp_v1 > 0) {
-        func_80037264(&D_8008C0D0, 0, 8, 0, ((temp_v1 - 1) * 7) + 0xF, 7);
-        temp_v1_2 = *arg0;
-        temp_v0 = temp_v1_2 - 1;
-        *arg0 = temp_v0;
-        if (temp_v0 > 0) {
-            func_80037264(&D_8008C0D0, 0, 1, 0, ((temp_v1_2 - 2) * 7) + 0xF, 7);
+    oldCount = *count;
+    if (oldCount > 0) {
+        copyTileRun(&countTileBuf, 0, 8, 0, ((oldCount - 1) * 7) + 0xF, 7);
+        prevCount = *count;
+        newCount = prevCount - 1;
+        *count = newCount;
+        if (newCount > 0) {
+            copyTileRun(&countTileBuf, 0, 1, 0, ((prevCount - 2) * 7) + 0xF, 7);
         }
     }
 }

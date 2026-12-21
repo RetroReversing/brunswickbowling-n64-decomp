@@ -33,7 +33,7 @@ extern s8 D_800A7546;
 extern s8 D_800A7547;
 extern s8 D_800A7548;
 
-void func_8007113C(void) {
+/* Copies the PI bus timing registers (0xA4600014-0xA4600030) into the saved globals, and sets two flags to 7 first. */ void func_8007113C(void) {
     D_800A7544 = 7;
     D_800A75BC = 7;
     D_800A7545 = (s8) *(volatile u32 *)0xA4600014;

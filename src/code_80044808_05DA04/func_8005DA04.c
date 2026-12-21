@@ -54,14 +54,14 @@ typedef struct {
     u8 padB2[0x8A];
 } SeqVoice;
 
-void func_8005D618(SeqVoice *voice);
-extern s32 D_800A5A54;
-extern SeqVoice *D_800A5A60;
-extern s32 D_800A5A70;
+void resetSeqChannel(SeqVoice *voice);
+extern s32 voiceChannelCount;
+extern SeqVoice *seqVoicePool;
+extern s32 nextBankHandle;
 
-/* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ s32 func_8005DA04(SeqBank *bank, s32 index, s16 arg2, s16 arg3, s32 priority) {
+/* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ /* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ s32 func_8005DA04(SeqBank *bank, s32 index, s16 volume, s16 pan, s32 priority) {
     SeqVoice *voice;
-    SeqVoice *best;
+    SeqVoice *victim;
     s32 lowestPriority;
     s32 i;
 
@@ -69,15 +69,15 @@ extern s32 D_800A5A70;
         priority = bank->slots[index].priority;
     }
     lowestPriority = priority + 1;
-    for (i = 4, voice = D_800A5A60; i < D_800A5A54; i++, voice++) {
+    for (i = 4, voice = seqVoicePool; i < voiceChannelCount; i++, voice++) {
         if (voice->f4 == 0) {
-            func_8005D618(voice);
+            resetSeqChannel(voice);
             voice->fA6 = index;
             voice->f78 = bank;
-            voice->f9E = arg2;
-            voice->fB0 = arg3;
+            voice->f9E = volume;
+            voice->fB0 = pan;
             voice->f48 = priority;
-            voice->f44 = D_800A5A70++;
+            voice->f44 = nextBankHandle++;
             if (bank->data10 != 0) {
                 voice->f7C = bank->data10;
             }
@@ -86,22 +86,22 @@ extern s32 D_800A5A70;
         }
         if (voice->f78 != 0 && voice->f48 < lowestPriority) {
             lowestPriority = voice->f48;
-            best = voice;
+            victim = voice;
         }
     }
     if (lowestPriority < priority) {
-        func_8005D618(best);
-        best->fA6 = index;
-        best->f78 = bank;
-        best->f9E = arg2;
-        best->fB0 = arg3;
-        best->f48 = priority;
-        best->f44 = D_800A5A70++;
+        resetSeqChannel(victim);
+        victim->fA6 = index;
+        victim->f78 = bank;
+        victim->f9E = volume;
+        victim->fB0 = pan;
+        victim->f48 = priority;
+        victim->f44 = nextBankHandle++;
         if (bank->data10 != 0) {
-            best->f7C = bank->data10;
+            victim->f7C = bank->data10;
         }
-        best->f4 = best->f80 = bank->slots[index].script;
-        return best->f44;
+        victim->f4 = victim->f80 = bank->slots[index].script;
+        return victim->f44;
     }
     return 0;
 }

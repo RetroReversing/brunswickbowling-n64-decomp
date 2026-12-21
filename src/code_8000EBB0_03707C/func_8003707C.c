@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_8003707C(void *arg0, s32 arg1) {
-    s32 temp_a1;
+/* Returns the flag bit at bitIndex in the object's flags word at +0xC; indexes 0x18 and 0x1C return a two-bit field. */ u32 func_8003707C(void *obj, s32 bitIndex) {
+    s32 bit;
 
-    temp_a1 = arg1 & 0xFFFF;
-    switch (temp_a1) {
+    bit = bitIndex & 0xFFFF;
+    switch (bit) {
         case 0x18:
         case 0x1c:
-            return (u32) (M2C_FIELD(arg0, s32 *, 0xC) & (3 << temp_a1)) >> temp_a1;
+            return (u32) (M2C_FIELD(obj, s32 *, 0xC) & (3 << bit)) >> bit;
     }
-    return (u32) (M2C_FIELD(arg0, s32 *, 0xC) & (1 << temp_a1)) >> temp_a1;
+    return (u32) (M2C_FIELD(obj, s32 *, 0xC) & (1 << bit)) >> bit;
 }
 

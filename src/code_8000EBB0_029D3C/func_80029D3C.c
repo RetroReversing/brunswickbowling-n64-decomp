@@ -14,66 +14,66 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_80089B1C;
+extern int setupPanelB;
 extern unsigned char D_80089B21;
-s32 func_8002AB14();
-s32 func_80037264();
-s32 func_800375C0();
+s32 randRange();
+s32 copyTileRun();
+s32 startVoiceRequest();
 extern s32 D_80089B38;
 extern char D_8008C864[];
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern char D_800904A4[];
 extern char D_80090C9C[];
 extern char D_80091494[];
 extern char D_80091C8C[];
 extern char D_80092880[];
 
-void func_80029D3C(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    u16 temp_v1;
-    char *row;
+/* Flips one slot bit in the 16-bit slot mask, updates the per-slot flag tables, and when no slots are left picks a new slot and recurses. */ void func_80029D3C(void *slotState, s32 slot, s32 flush) {
+    s32 shift;
+    s32 nextSlot;
+    s32 slotOffset;
+    s32 slotOffsetOn;
+    u16 mask;
+    char *slotRow;
 
-    temp_v0 = 0xE - arg1;
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x18) ^ (1 << temp_v0);
-    M2C_FIELD(arg0, u16 *, 0x18) = temp_v1;
-    if (((s16) temp_v1 >> temp_v0) & 1) {
-        temp_v1_2 = arg1 * 0xCC;
-        row = D_800904A4 + temp_v1_2;
-        *(s32 *)(row + 0xA0) = 0;
-        row = D_80091494 + temp_v1_2;
-        *(s32 *)(row + 0xA0) = 0;
-        row = D_80090C9C + temp_v1_2;
-        *(s32 *)(row + 0xA0) = 0;
-        row = D_80091C8C + temp_v1_2;
-        *(s32 *)(row + 0xA0) = 0;
-        temp_v1_2 += (s32) D_80092880;
-        *(s32 *)((char *) temp_v1_2 + 0xA0) = 1;
+    shift = 0xE - slot;
+    mask = M2C_FIELD(slotState, u16 *, 0x18) ^ (1 << shift);
+    M2C_FIELD(slotState, u16 *, 0x18) = mask;
+    if (((s16) mask >> shift) & 1) {
+        slotOffset = slot * 0xCC;
+        slotRow = D_800904A4 + slotOffset;
+        *(s32 *)(slotRow + 0xA0) = 0;
+        slotRow = D_80091494 + slotOffset;
+        *(s32 *)(slotRow + 0xA0) = 0;
+        slotRow = D_80090C9C + slotOffset;
+        *(s32 *)(slotRow + 0xA0) = 0;
+        slotRow = D_80091C8C + slotOffset;
+        *(s32 *)(slotRow + 0xA0) = 0;
+        slotOffset += (s32) D_80092880;
+        *(s32 *)((char *) slotOffset + 0xA0) = 1;
     } else {
-        temp_v1_3 = arg1 * 0xCC;
-        row = D_800904A4 + temp_v1_3;
-        *(s32 *)(row + 0xA0) = 1;
-        row = D_80091494 + temp_v1_3;
-        *(s32 *)(row + 0xA0) = 1;
-        row = D_80090C9C + temp_v1_3;
-        *(s32 *)(row + 0xA0) = 1;
-        row = D_80091C8C + temp_v1_3;
-        *(s32 *)(row + 0xA0) = 1;
-        temp_v1_3 += (s32) D_80092880;
-        *(s32 *)((char *) temp_v1_3 + 0xA0) = 0;
+        slotOffsetOn = slot * 0xCC;
+        slotRow = D_800904A4 + slotOffsetOn;
+        *(s32 *)(slotRow + 0xA0) = 1;
+        slotRow = D_80091494 + slotOffsetOn;
+        *(s32 *)(slotRow + 0xA0) = 1;
+        slotRow = D_80090C9C + slotOffsetOn;
+        *(s32 *)(slotRow + 0xA0) = 1;
+        slotRow = D_80091C8C + slotOffsetOn;
+        *(s32 *)(slotRow + 0xA0) = 1;
+        slotOffsetOn += (s32) D_80092880;
+        *(s32 *)((char *) slotOffsetOn + 0xA0) = 0;
     }
-    if ((s16) M2C_FIELD(arg0, u16 *, 0x18) == 0) {
+    if ((s16) M2C_FIELD(slotState, u16 *, 0x18) == 0) {
         do {
-            temp_v0_2 = func_8002AB14(0xA);
-        } while (temp_v0_2 == arg1);
-        func_80029D3C(arg0, temp_v0_2, 1);
+            nextSlot = randRange(0xA);
+        } while (nextSlot == slot);
+        func_80029D3C(slotState, nextSlot, 1);
     }
-    if (arg2 != 0) {
-        func_800375C0(D_8008C864, 0);
-        func_80037264(D_80089B1C, 0, 5, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
-        D_80089B38 = D_8008E9E0;
+    if (flush != 0) {
+        startVoiceRequest(D_8008C864, 0);
+        copyTileRun(setupPanelB, 0, 5, 0, (s32) M2C_FIELD(&setupPanelB, u8 *, 5), 4);
+        D_80089B38 = blinkTimer;
     }
 }
 

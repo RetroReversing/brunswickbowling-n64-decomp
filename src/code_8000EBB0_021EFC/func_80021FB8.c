@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-extern M2C_UNK D_8007D700;
-extern s32 D_8008E9E0;
+extern M2C_UNK promptRec;
+extern s32 blinkTimer;
 
-s32 func_80021FB8(void) {
-  s8 *temp;
-  s32 *temp2;
-    temp = (s8 *)(&D_8007D700);
-    temp2 = (s32 *)(temp + (4));
-    if ((*temp2) == 0) {
-        (*(s32 *)((s8 *)(&D_8007D700) + (0xC))) = (s32) D_8008E9E0;
+/* If promptRec's flag at +4 is clear, records blinkTimer at +0xC; otherwise sets promptRec's field at +0 to 1. Always returns 0. */ s32 func_80021FB8(void) {
+  s8 *promptBase;
+  s32 *promptFlag;
+    promptBase = (s8 *)(&promptRec);
+    promptFlag = (s32 *)(promptBase + (4));
+    if ((*promptFlag) == 0) {
+        (*(s32 *)((s8 *)(&promptRec) + (0xC))) = (s32) blinkTimer;
     } else {
-        (*(s32 *)((s8 *)(&D_8007D700) + (0))) = 1;
+        (*(s32 *)((s8 *)(&promptRec) + (0))) = 1;
     }
     return 0;
 }

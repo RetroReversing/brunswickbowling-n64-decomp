@@ -1,7 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_80034214 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,21 +13,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005FB8C(s32, s32, M2C_UNK);           /* extern */
-extern s32 D_800A5A94;
-extern s32 D_800A5A98;
-extern s32 D_800A5A9C;
-extern s32 D_800A5AA0;
+M2C_UNK memMoveBytes(s32, s32, M2C_UNK);           /* extern */
+extern s32 ringReadIndex;
+extern s32 ringWriteIndex;
+extern s32 ringCapacity;
+extern s32 ringEntries;
 
-s32 func_8005C0A4(s32 arg0) {
-    s32 temp_hi;
+/* Copies one 8-byte entry into the ring buffer at the write index; returns 0 without writing if the buffer is full. */
+s32 func_8005C0A4(s32 entry) {
+    s32 nextWrite;
 
-    temp_hi = (s32) (D_800A5A98 + 1) % (s32) D_800A5A9C;
-    if (temp_hi == D_800A5A94) {
+    nextWrite = (s32) (ringWriteIndex + 1) % (s32) ringCapacity;
+    if (nextWrite == ringReadIndex) {
         return 0;
     }
-    func_8005FB8C(D_800A5AA0 + (D_800A5A98 * 8), arg0, 8);
-    D_800A5A98 = temp_hi;
+    memMoveBytes(ringEntries + (ringWriteIndex * 8), entry, 8);
+    ringWriteIndex = nextWrite;
     return 1;
 }
-

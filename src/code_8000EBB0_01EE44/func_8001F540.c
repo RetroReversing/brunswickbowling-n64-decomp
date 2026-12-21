@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8001D190(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern M2C_UNK D_80075744;
+extern M2C_UNK deleteConfirmStrings;
 extern M2C_UNK D_80083280;
-extern M2C_UNK D_800838F8;
-extern s32 D_800993D0;
-extern M2C_UNK func_8001F468;
+extern M2C_UNK messageObjC;
+extern s32 pendingDeleteSlot;
+extern M2C_UNK deletePendingSaveSlot;
 
-s32 func_8001F540(s32 arg0) {
-    func_8001D190(&D_80083280, &D_80075744, &D_800838F8, 0, 0, &func_8001F468);
-    D_800993D0 = arg0;
+/* Remembers the save slot to delete and opens the confirm-delete dialog. */ s32 func_8001F540(s32 saveSlot) {
+    func_8001D190(&D_80083280, &deleteConfirmStrings, &messageObjC, 0, 0, &deletePendingSaveSlot);
+    pendingDeleteSlot = saveSlot;
     return 1;
 }

@@ -14,31 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FEB0(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+s32 rmonWriteBytes(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern s32 D_80097C90;
-extern M2C_UNK D_800A7950;
-extern M2C_UNK D_800A7968;
-extern s32 D_800A7970;
-extern s32 D_800A7974;
+extern s32 hostMesgReady;
+extern M2C_UNK hostMesgQueue;
+extern M2C_UNK hostMesgBuf;
+extern s32 hostReadSize;
+extern s32 hostReadAddr;
 
-void osReadHost(s32 arg0, s32 arg1) {
-    M2C_UNK sp10;
-    s32 var_s1;
+/* Requests a read from the host debugger: sets up the message queue once, stores the target address and size, waits for the host's reply, then receives the message. */ void osReadHost(s32 dramAddr, s32 size) {
+    M2C_UNK mesg;
+    s32 received;
 
-    var_s1 = 0;
-    if (D_80097C90 == 0) {
-        osCreateMesgQueue(&D_800A7950, &D_800A7968, 1);
-        osSetEventMesg(0xF, &D_800A7950, 0);
-        D_80097C90 = 1;
+    received = 0;
+    if (hostMesgReady == 0) {
+        osCreateMesgQueue(&hostMesgQueue, &hostMesgBuf, 1);
+        osSetEventMesg(0xF, &hostMesgQueue, 0);
+        hostMesgReady = 1;
     }
-    D_800A7974 = arg0;
-    D_800A7970 = arg1;
+    hostReadAddr = dramAddr;
+    hostReadSize = size;
     do {
-        var_s1 += func_8005FEB0(&sp10, 1, 5);
-    } while (var_s1 == 0);
-    osRecvMesg(&D_800A7950, 0, 1);
+        received += rmonWriteBytes(&mesg, 1, 5);
+    } while (received == 0);
+    osRecvMesg(&hostMesgQueue, 0, 1);
 }
 

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800161B8(s32 arg0, s32 *arg1) {
-    *arg1 = arg0 + 8;
+/* Stores the position of the next 8-byte entry (cursor + 8) in *next and returns 0. */ s32 func_800161B8(s32 cursor, s32 *next) {
+    *next = cursor + 8;
     return 0;
 }
 

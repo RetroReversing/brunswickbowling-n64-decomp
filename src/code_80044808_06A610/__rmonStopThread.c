@@ -34,9 +34,9 @@ typedef struct OSThread {
 } OSThread;
 
 typedef struct KKObjectRequest { KKHeader header; TVid object; } KKObjectRequest;
-extern u32 __rmonReadWordAt(u32);
-extern OSThread* func_8006C950(void);
-extern s32 func_8006A2C0(void);
+extern u32 rmonReadWordAt(u32);
+extern OSThread* __osGetActiveQueue(void);
+extern s32 rmonIsRspRunning(void);
 extern void func_8006A2E4(void);
 extern void func_8006A328(void);
 extern u32 __rmonGetBranchTarget(s32, s32, u32);
@@ -44,42 +44,42 @@ extern void osStopThread(OSThread*);
 extern s32 __rmonGetThreadStatus(s32, s32, KKStatusEvent*);
 extern void __rmonSendReply(KKHeader*, s32, s32);
 
-s32 __rmonStopThread(KKHeader* req) {
+/* Debug monitor stop request: method 0 stops one thread by id (or every user thread when id is 0), method 1 handles a break at the saved PC, then sends the thread status reply. */ s32 __rmonStopThread(KKHeader* req) {
     KKObjectRequest* request = (KKObjectRequest*)req;
     KKStatusEvent reply;
-    OSThread* tptr;
+    OSThread* thread;
     s32 id;
     u32 pc;
 
     switch (request->header.method) {
     case 0:
         id = request->object;
-        tptr = func_8006C950();
+        thread = __osGetActiveQueue();
         if (id != 0) {
-            while (tptr->priority != -1) {
-                if (tptr->id == id) {
+            while (thread->priority != -1) {
+                if (thread->id == id) {
                     break;
                 }
-                tptr = tptr->tlnext;
+                thread = thread->tlnext;
             }
-            if (tptr->priority != -1) {
-                if ((u32)(tptr->priority - 1) < 0x7F) {
-                    osStopThread(tptr);
+            if (thread->priority != -1) {
+                if ((u32)(thread->priority - 1) < 0x7F) {
+                    osStopThread(thread);
                 }
             }
         } else {
-            while (tptr->priority != -1) {
-                if ((u32)(tptr->priority - 1) < 0x7F) {
-                    osStopThread(tptr);
+            while (thread->priority != -1) {
+                if ((u32)(thread->priority - 1) < 0x7F) {
+                    osStopThread(thread);
                 }
-                tptr = tptr->tlnext;
+                thread = thread->tlnext;
             }
         }
         break;
     case 1:
-        if (func_8006A2C0() != 0) {
+        if (rmonIsRspRunning() != 0) {
             func_8006A2E4();
-            pc = __rmonReadWordAt(0x04080000);
+            pc = rmonReadWordAt(0x04080000);
             if (pc != 0) {
                 if ((__rmonGetBranchTarget(1, 0x3E8, pc + 0x04000FFC) & 3) == 0) {
                     func_8006A328();

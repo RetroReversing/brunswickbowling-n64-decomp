@@ -10,19 +10,19 @@ volatile unsigned int copyFromRomBytes(u32, u32, u32);
 s32 storeBytes(u32, u32, u32);
 s32 fillBytes(u32, s32, u32);
 s32 copyRomBytes(u32, u32, u32);
-extern MemRegion D_800A4910[];
+extern MemRegion memRegions[];
 extern u8 D_8F0A4D40[];
-/* Copies a block between the cart buffer at 0xB1FE0000 and the mapped memory region at remoteAddr: direction 1 loads memory into the buffer (zero-filling unmapped parts), any other value writes the buffer back. */ void transferCartBlock(s32 direction)
+/* Copies a block between the cart buffer at 0xB1FE0000 and the mapped memory at remoteAddr: direction 1 loads memory into the buffer (zero-filling unmapped parts), any other value writes the buffer back. */ /* Copies a block between the cart buffer at 0xB1FE0000 and the mapped memory region at remoteAddr: direction 1 loads memory into the buffer (zero-filling unmapped parts), any other value writes the buffer back. */ void transferCartBlock(s32 direction)
 {
   u32 cartBuf;
   u32 remoteAddr;
-  u32 remaining;
-  u32 chunk;
+  u32 bytesLeft;
+  u32 chunkSize;
   u32 i;
   s32 flags;
   cartBuf = 0xB1FE0000;
   remoteAddr = readRomWord(0xB1FFFFF4);
-  remaining = readRomWord(0xB1FFFFF8);
+  bytesLeft = readRomWord(0xB1FFFFF8);
   if (remoteAddr + 0x80000000 > 0x3FFFFFFFU)
   {
     initTlbMemRegions();
@@ -31,63 +31,63 @@ extern u8 D_8F0A4D40[];
   {
     remoteAddr = (u32) (remoteAddr + D_8F0A4D40);
   }
-  while (remaining != 0)
+  while (bytesLeft != 0)
   {
     i = 0;
-    while (remoteAddr < D_800A4910[i].start || D_800A4910[i].end < remoteAddr)
+    while (remoteAddr < memRegions[i].start || memRegions[i].end < remoteAddr)
     {
       i++;
     }
     if (i >= 0x30)
     {
       flags = 0;
-      chunk = 0x1000 - (remoteAddr & 0xFFF);
+      chunkSize = 0x1000 - (remoteAddr & 0xFFF);
     }
     else
     {
-      flags = D_800A4910[i].flags;
+      flags = memRegions[i].flags;
       {
         u32 last = remoteAddr - 1;
-        chunk = D_800A4910[i].end - last;
+        chunkSize = memRegions[i].end - last;
       }
     }
-    if (remaining < chunk)
+    if (bytesLeft < chunkSize)
     {
-      chunk = remaining;
+      chunkSize = bytesLeft;
     }
     if (!(flags & direction))
     {
       if (direction == 1)
       {
-        fillBytes(cartBuf, 0, chunk);
+        fillBytes(cartBuf, 0, chunkSize);
       }
     }
     else if (flags & 4)
     {
       if (direction == 1)
       {
-        copyRomBytes(cartBuf, remoteAddr, chunk);
+        copyRomBytes(cartBuf, remoteAddr, chunkSize);
       }
       else
       {
-        copyRomBytes(remoteAddr, cartBuf, chunk);
+        copyRomBytes(remoteAddr, cartBuf, chunkSize);
       }
     }
     else if (direction == 1)
     {
-      storeBytes(cartBuf, remoteAddr, chunk);
+      storeBytes(cartBuf, remoteAddr, chunkSize);
     }
     else if (flags & 8)
     {
-      copyFromRomBytes(cartBuf, remoteAddr, chunk);
+      copyFromRomBytes(cartBuf, remoteAddr, chunkSize);
     }
     else
     {
-      readRomBlock(cartBuf, remoteAddr, chunk);
+      readRomBlock(cartBuf, remoteAddr, chunkSize);
     }
-    cartBuf += chunk;
-    remaining -= chunk;
-    remoteAddr += chunk;
+    cartBuf += chunkSize;
+    bytesLeft -= chunkSize;
+    remoteAddr += chunkSize;
   }
 }
 

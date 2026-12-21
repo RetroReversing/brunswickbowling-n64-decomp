@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80040914(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8008EB34;
+M2C_UNK runPfsSlotOpWithWait(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK pfsOpState;
 
-void func_800205B4(s32 arg0) {
-    func_80040914(&D_8008EB34, arg0 + 0x1680, 1, -1);
+/* Runs a controller-pak operation on the save stream's data block (offset 0x1680), using the current slot and waiting for it to finish. */ void func_800205B4(s32 saveStream) {
+    runPfsSlotOpWithWait(&pfsOpState, saveStream + 0x1680, 1, -1);
 }
 

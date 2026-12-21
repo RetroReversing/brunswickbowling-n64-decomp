@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800835E4;
+extern s32 selectMenuListPtr;
 
-void func_8001DF40(s32 arg0) {
-    D_800835E4 = arg0;
+/* Stores the select menu list pointer in selectMenuListPtr. */ void func_8001DF40(s32 menuList) {
+    selectMenuListPtr = menuList;
 }
 

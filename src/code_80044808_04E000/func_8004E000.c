@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009CFB8;
+extern s32 systemInitFlag;
 
-void func_8004E000(void) {
-    D_8009CFB8 = 0;
+/* Clears the system init flag during boot-time setup. */ void func_8004E000(void) {
+    systemInitFlag = 0;
 }
 

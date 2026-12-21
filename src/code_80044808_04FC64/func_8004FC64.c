@@ -2,11 +2,11 @@
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 osPfsInitPak();
-extern char D_8009CFE0[];
-extern char D_8009D630[];
-extern char D_8009D858[];
+extern char siMesgQueue[];
+extern char controllerPaks[];
+extern char pakErrors[];
 
-void func_8004FC64(s32 arg0) {
-    *(s32 *)((arg0 * 4) + D_8009D858) = osPfsInitPak(D_8009CFE0, (arg0 * 0x68) + D_8009D630, arg0);
+/* Initialises the controller pak in slot and stores its error code in pakErrors. */ void func_8004FC64(s32 slot) {
+    *(s32 *)((slot * 4) + pakErrors) = osPfsInitPak(siMesgQueue, (slot * 0x68) + controllerPaks, slot);
 }
 

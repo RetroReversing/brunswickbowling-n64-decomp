@@ -2,31 +2,31 @@
 #line 1 "func.c"
 s32 func_80034BD8();
 s32 osPfsReadWriteFile();
-extern s32 D_80085228;
-extern s32 D_8009C540;
-extern u8 D_8009D630[];
+extern s32 pakXferResult;
+extern s32 pakFileHandles;
+extern u8 controllerPaks[];
 
-s32 func_80040858(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_s0;
+/* Reads the bowler record for a Controller Pak slot into controllerPaks; returns 0 on success, -2 for result code 2, otherwise -1. */ /* Reads the bowler record for a Controller Pak slot into controllerPaks; returns 0 on success, -2 if the Pak is missing a file, -1 otherwise. */ s32 func_80040858(s32 unusedArg, s32 slot) {
+    s32 status;
+    s32 result;
 
-    var_s0 = -1;
-    if (func_80034BD8(arg1, 1) != 0) {
-        temp_v0 = osPfsReadWriteFile((arg1 * 0x68) + D_8009D630, (&D_8009C540)[arg1], 0, 0, 0x3E00, &D_80085228);
-        switch (temp_v0) {
+    result = -1;
+    if (func_80034BD8(slot, 1) != 0) {
+        status = osPfsReadWriteFile((slot * 0x68) + controllerPaks, (&pakFileHandles)[slot], 0, 0, 0x3E00, &pakXferResult);
+        switch (status) {
         case 0:
-            var_s0 = 0;
+            result = 0;
             goto block_6;
         case 2:
-            var_s0 = -2;
+            result = -2;
             goto block_6;
         default:
-            var_s0 = -1;
+            result = -1;
             goto block_6;
         }
     } else {
 block_6:
-        return var_s0;
+        return result;
     }
 }
 

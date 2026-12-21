@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80071280();                                /* extern */
+s32 isSiBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 func_80071230(s32 arg0, s32 *arg1) {
+/* Reads a 32-bit word from an address through the uncached KSEG1 window; returns -1 if the check in isSiBusy fails. */ s32 func_80071230(s32 address, s32 *value) {
     
 
-    if (func_80071280() != 0) {
+    if (isSiBusy() != 0) {
         return -1;
     }
-    *arg1 = *(s32 *)(arg0 | 0xA0000000);
+    *value = *(s32 *)(address | 0xA0000000);
     return 0;
 }
 

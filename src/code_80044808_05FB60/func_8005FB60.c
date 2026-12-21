@@ -32,19 +32,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005FB60(s8 *arg0, s8 arg1, s32 arg2) {
+/* Fills size bytes starting at dest with value (memset-style). */ void func_8005FB60(s8 *dest, s8 value, s32 size) {
     u8 __repair_frame[8];
-    s32 var_v0;
-    s8 *var_a0;
+    s32 remaining;
+    s8 *cursor;
 
-    var_a0 = arg0;
-    var_v0 = arg2 - 1;
-    if (arg2 != 0) {
+    cursor = dest;
+    remaining = size - 1;
+    if (size != 0) {
         do {
-            *var_a0 = arg1;
-            var_v0 -= 1;
-            var_a0 += 1;
-        } while (var_v0 != -1);
+            *cursor = value;
+            remaining -= 1;
+            cursor += 1;
+        } while (remaining != -1);
     }
 }
 

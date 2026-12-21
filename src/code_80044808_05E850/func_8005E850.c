@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,16 +14,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8005E8A8(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8005F034(M2C_UNK);                     /* extern */
-extern s32 D_80097C20;
-extern s32 D_800A5AC0;
+M2C_UNK setSynthDefaults(M2C_UNK);                  /* extern */
+extern s32 audioSynthBlock;
+extern s32 audioSynth;
 
-void func_8005E850(s32 arg0, M2C_UNK arg1) {
-    if (D_80097C20 == 0) {
-        D_80097C20 = arg0;
-        func_8005F034(arg1);
-        D_800A5AC0 = D_80097C20;
-        func_8005E8A8(D_80097C20, arg1);
+/* Sets up the audio synth block once: stores the block, applies the synth defaults, publishes it as audioSynth, and runs the synth's init with the given config. Later calls do nothing. */
+void func_8005E850(s32 synthBlock, M2C_UNK config) {
+    if (audioSynthBlock == 0) {
+        audioSynthBlock = synthBlock;
+        setSynthDefaults(config);
+        audioSynth = audioSynthBlock;
+        func_8005E8A8(audioSynthBlock, config);
     }
 }
 

@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FEB0(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+s32 rmonWriteBytes(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 
-void __rmonIOflush(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
+/* Flushes RMON I/O by retrying a one-byte rmonWriteBytes call until it reports a positive count. */ void __rmonIOflush(void) {
+    M2C_UNK dummyByte;
+    s32 written;
 
-    var_s0 = 0;
+    written = 0;
     do {
-        var_s0 += func_8005FEB0(&sp10, 1, 0xA);
-    } while (var_s0 <= 0);
+        written += rmonWriteBytes(&dummyByte, 1, 0xA);
+    } while (written <= 0);
 }
 

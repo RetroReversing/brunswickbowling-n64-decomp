@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80012628(void *arg0) {
+/* Adds the owner's sample counter (+0x110) to each of the two optional time accumulators pointed to by the timer. */ void func_80012628(void *timer) {
     s32 temp;
-    s32 *temp_a0;
-    s32 *temp_a1;
-    void *temp_a2;
+    s32 *outTimeB;
+    s32 *outTimeA;
+    void *owner;
 
-    temp_a1 = (*(s32 **)((s8 *)arg0 + 0x50));
-    temp_a2 = (*(void **)((s8 *)arg0 + 0x44));
-    if (temp_a1 != NULL) {
+    outTimeA = (*(s32 **)((s8 *)timer + 0x50));
+    owner = (*(void **)((s8 *)timer + 0x44));
+    if (outTimeA != NULL) {
         
-        temp = *(s32 *)((s8 *)temp_a2 + 0x110);
-        *temp_a1 += temp;
+        temp = *(s32 *)((s8 *)owner + 0x110);
+        *outTimeA += temp;
     }
-    temp_a0 = (*(s32 **)((s8 *)arg0 + 0x4C));
-    if (temp_a0 != NULL) {
+    outTimeB = (*(s32 **)((s8 *)timer + 0x4C));
+    if (outTimeB != NULL) {
         
-        temp = *(s32 *)((s8 *)temp_a2 + 0x110);
-        *temp_a0 += temp;
+        temp = *(s32 *)((s8 *)owner + 0x110);
+        *outTimeB += temp;
     }
 }
 

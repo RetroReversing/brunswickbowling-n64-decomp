@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800205E0();
+void *getPakEntry();
 
-s32 func_80021D1C(s32 arg0) {
-    s32 var_v1;
-    void *temp_v0;
+/* Returns 1 when the pak entry at index 0 (0x50-byte entries from pakBase + 0x168A) starts with two zero bytes, meaning it is blank. */ s32 func_80021D1C(s32 pakBase) {
+    s32 blank;
+    void *entry;
 
-    temp_v0 = func_800205E0(arg0, 0);
-    var_v1 = 0;
-    if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
-        var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
+    entry = getPakEntry(pakBase, 0);
+    blank = 0;
+    if (M2C_FIELD(entry, u8 *, 0) == 0) {
+        blank = M2C_FIELD(entry, u8 *, 1) == 0;
     }
-    return var_v1;
+    return blank;
 }
 

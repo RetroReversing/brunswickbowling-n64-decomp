@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80071668(s32);                           /* extern */
+void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(M2C_UNK, void *);             /* extern */
-extern s32 D_8009CBB8;
+extern s32 entryPool;
 
-void *func_8004D39C(s32 arg0, M2C_UNK arg1) {
-    void *temp_v0;
+/* Takes an entry from entryPool, stores value in it, and adds it to list; returns the entry, or NULL if the pool is empty. */ void *func_8004D39C(s32 value, M2C_UNK list) {
+    void *entry;
 
-    temp_v0 = func_80071668(D_8009CBB8);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = arg0;
-        M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x14) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = 1;
-        func_800716D8(arg1, temp_v0);
+    entry = poolPop(entryPool);
+    if (entry != NULL) {
+        M2C_FIELD(entry, s32 *, 0) = 0;
+        M2C_FIELD(entry, s32 *, 0x1C) = value;
+        M2C_FIELD(entry, s16 *, 0xC) = 0;
+        M2C_FIELD(entry, s32 *, 0x14) = 0;
+        M2C_FIELD(entry, s32 *, 0x10) = 1;
+        func_800716D8(list, entry);
     }
-    return temp_v0;
+    return entry;
 }
 

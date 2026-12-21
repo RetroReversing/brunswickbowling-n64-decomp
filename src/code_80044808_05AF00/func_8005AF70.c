@@ -60,7 +60,7 @@ static inline void readEnvelope64D80(Env64D80 *env, u8 *bytes) {
 }
 
 /* Reads an envelope index from the sequence stream (one byte, or two when the high bit is set), loads that envelope from the bank, and returns the advanced stream pointer. */
-u8 *func_8005AF70(Env64D80 *env, u8 *stream) {
+/* Reads an envelope index from the sequence stream (one byte, or two when the high bit is set), loads that envelope from the bank, and returns the advanced stream pointer. */ u8 *func_8005AF70(Env64D80 *env, u8 *stream) {
     s32 index;
 
     index = *stream++;

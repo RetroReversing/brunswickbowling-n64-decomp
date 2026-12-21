@@ -16,32 +16,32 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8009C530;
 
-s32 func_8003FF0C(void *arg0) {
-    char *var_a2;
-    s32 temp_v1;
-    s32 var_a1;
+/* Compares four entries against the stored value at rec+0xC; on the first change, stores the new value and returns the bit for that index (0 if none changed or rec+0x1C is clear). */ s32 func_8003FF0C(void *rec) {
+    char *entry;
+    s32 currentValue;
+    s32 index;
     s32 mask;
-    void *var_a0;
+    void *slot;
 
-    var_a0 = arg0;
-    var_a1 = 0;
-    if ((*(s32 *)((s8 *)var_a0 + 0x1C)) != 0) {
+    slot = rec;
+    index = 0;
+    if ((*(s32 *)((s8 *)slot + 0x1C)) != 0) {
     mask = 1;
-        var_a2 = &D_8009C530;
+        entry = &D_8009C530;
 for (;;)
 {
-        s32 temp;
-        temp = *(s32 *)((s8 *)var_a0 + 0xC);
-        temp_v1 = *(s32 *)var_a2;
-        var_a2 += 4;
-        if (temp != temp_v1) {
-            { (*(s32 *)((s8 *)var_a0 + 0xC)) = temp_v1;
-var_a0 = 0; }
-            return (mask << var_a1) & 0xFF;
+        s32 storedValue;
+        storedValue = *(s32 *)((s8 *)slot + 0xC);
+        currentValue = *(s32 *)entry;
+        entry += 4;
+        if (storedValue != currentValue) {
+            { (*(s32 *)((s8 *)slot + 0xC)) = currentValue;
+slot = 0; }
+            return (mask << index) & 0xFF;
         }
-        { var_a1 += 1; }
-        { { { var_a0 += 4; } } }
-        if (var_a1 >= 4) {
+        { index += 1; }
+        { { { slot += 4; } } }
+        if (index >= 4) {
             /* Duplicate return node #5. Try simplifying control flow for better match */
             goto __shared_return_0;
         }

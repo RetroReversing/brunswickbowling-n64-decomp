@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002CDEC();                            /* extern */
+M2C_UNK resetFrameCounters();                            /* extern */
 
-void func_8002CDC4(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x12) = 0;
-    M2C_FIELD(arg0, s16 *, 0x10) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    func_8002CDEC();
+/* Clears the four counters at +0xC..+0x12 of a frame record, then resets the frame counters. */ void func_8002CDC4(void *frame) {
+    M2C_FIELD(frame, s16 *, 0x12) = 0;
+    M2C_FIELD(frame, s16 *, 0x10) = 0;
+    M2C_FIELD(frame, s16 *, 0xE) = 0;
+    M2C_FIELD(frame, s16 *, 0xC) = 0;
+    resetFrameCounters();
 }
 

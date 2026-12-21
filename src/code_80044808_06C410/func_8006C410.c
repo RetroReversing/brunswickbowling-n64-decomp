@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800ACBB0;
+extern M2C_UNK syncMesgQueue;
 
-void func_8006C410(void) {
-    osSendMesg(&D_800ACBB0, 0, 0);
+/* Posts a null message to syncMesgQueue without blocking, to signal that a controller or PFS operation finished. */ void func_8006C410(void) {
+    osSendMesg(&syncMesgQueue, 0, 0);
 }
 

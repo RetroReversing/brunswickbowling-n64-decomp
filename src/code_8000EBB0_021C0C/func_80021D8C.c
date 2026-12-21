@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800205F8();
+void *getSlotRecord();
 
-s32 func_80021D8C(s32 arg0) {
-    s32 var_v1;
-    void *temp_v0;
+/* Returns 1 if the first slot record has zero in both of its first two bytes, else 0. */ s32 func_80021D8C(s32 slotBase) {
+    s32 isBlank;
+    void *record;
 
-    temp_v0 = func_800205F8(arg0, 0);
-    var_v1 = 0;
-    if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
-        var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
+    record = getSlotRecord(slotBase, 0);
+    isBlank = 0;
+    if (M2C_FIELD(record, u8 *, 0) == 0) {
+        isBlank = M2C_FIELD(record, u8 *, 1) == 0;
     }
-    return var_v1;
+    return isBlank;
 }
 

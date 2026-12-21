@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80022B18(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800891B0;
+M2C_UNK applyAudioSettings(M2C_UNK *);                   /* extern */
+extern M2C_UNK spareSlotTable;
 
-void func_80013784(void) {
-    func_80022B18(&D_800891B0);
+/* Applies the audio settings stored in spareSlotTable to the sound hardware. Called through a pointer. */ void func_80013784(void) {
+    applyAudioSettings(&spareSlotTable);
 }
 

@@ -42,13 +42,13 @@ typedef struct {
     u8 padCD[0x13C - 0xCD];
 } Rec;
 
-extern s32 D_800A5A54;
-extern Rec *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern Rec *voiceChannels;
 
-/* Sets the volume (clamped to 0..127) on every voice channel playing soundId, and returns how many channels matched. */ s32 func_8005BBBC(s32 soundId, s32 volume) {
-    s32 i;
-    s32 matchCount;
-    Rec *channel;
+/* Sets the volume (clamped to 0-127) on every voice channel playing soundId, and returns how many channels matched. */ /* Sets the volume (clamped to 0..127) on every voice channel playing soundId, and returns how many channels matched. */ s32 func_8005BBBC(s32 soundId, s32 volume) {
+    s32 index;
+    s32 matches;
+    Rec *voice;
 
     if (soundId == 0) {
         return 0;
@@ -58,15 +58,15 @@ extern Rec *D_800A5A5C;
     } else if (volume >= 0x80) {
         volume = 0x7F;
     }
-    matchCount = 0;
-    channel = D_800A5A5C;
-    for (i = 0; i < D_800A5A54; i++, channel++) {
-        if (channel->i44 == soundId) {
-            matchCount++;
-            channel->bCB = volume;
-            channel->bCC = 0xFF;
+    matches = 0;
+    voice = voiceChannels;
+    for (index = 0; index < voiceChannelCount; index++, voice++) {
+        if (voice->i44 == soundId) {
+            matches++;
+            voice->bCB = volume;
+            voice->bCC = 0xFF;
         }
     }
-    return matchCount;
+    return matches;
 }
 

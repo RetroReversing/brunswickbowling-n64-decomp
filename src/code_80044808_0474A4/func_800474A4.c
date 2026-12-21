@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8004B5DC(void *, M2C_UNK, s32, s32);   /* extern */
 
-void func_800474A4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x94) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x98) = 1;
-    func_8004B5DC(arg0 + 0x4C, 1, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x44));
-    M2C_FIELD(arg0, s32 *, 0x9C) = 1;
+/* Stores the angle at 0x94, sets the flags at 0x98 and 0x9C, and rebuilds the object's transform. */ void func_800474A4(void *obj, s32 angle) {
+    M2C_FIELD(obj, s32 *, 0x94) = angle;
+    M2C_FIELD(obj, s32 *, 0x98) = 1;
+    func_8004B5DC(obj + 0x4C, 1, M2C_FIELD(obj, s32 *, 0x48), M2C_FIELD(obj, s32 *, 0x44));
+    M2C_FIELD(obj, s32 *, 0x9C) = 1;
 }
 

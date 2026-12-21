@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80047D74(void *arg0, u8 *arg1, u8 *arg2) {
-    void *temp_v0;
+/* Reads two bytes (+0xC and +0xD) from the child object at obj->+0xC8->+0x3C; leaves the outputs alone when there is no child. */ void func_80047D74(void *obj, u8 *outFirst, u8 *outSecond) {
+    void *child;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), void **, 0x3C);
-    if (temp_v0 != NULL) {
-        *arg1 = M2C_FIELD(temp_v0, u8 *, 0xC);
-        *arg2 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), void **, 0x3C), u8 *, 0xD);
+    child = M2C_FIELD(M2C_FIELD(obj, void **, 0xC8), void **, 0x3C);
+    if (child != NULL) {
+        *outFirst = M2C_FIELD(child, u8 *, 0xC);
+        *outSecond = M2C_FIELD(M2C_FIELD(M2C_FIELD(obj, void **, 0xC8), void **, 0x3C), u8 *, 0xD);
     }
 }
 

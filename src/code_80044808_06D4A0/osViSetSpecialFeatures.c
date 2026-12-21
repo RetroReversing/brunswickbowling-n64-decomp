@@ -62,54 +62,54 @@ typedef struct {
     __OSViScale y;
 } __OSViContext;
 
-extern __OSViContext *D_80097E54;
-u32 func_8005FEF0(void);
-void func_8005FF60(u32);
+extern __OSViContext *viActiveContext;
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 
 /* Turns VI special features on or off (bit set = on, bit clear = off) in the current
    VI context's control word, then marks the context as changed. Interrupts are
    disabled while the context is edited. */
-void osViSetSpecialFeatures(u32 features) {
+/* Turns VI special features on or off (bit set = on, bit clear = off) in the current VI context's control word, then marks the context as changed. Interrupts are disabled while the context is edited. */ void osViSetSpecialFeatures(u32 features) {
     register u32 saveMask;
 
-    saveMask = func_8005FEF0();
+    saveMask = __osDisableInt();
 
     if ((features & 0x0001) != 0) {
-        D_80097E54->control |= 0x00008;
+        viActiveContext->control |= 0x00008;
     }
 
     if ((features & 0x0002) != 0) {
-        D_80097E54->control &= ~0x00008;
+        viActiveContext->control &= ~0x00008;
     }
 
     if ((features & 0x0004) != 0) {
-        D_80097E54->control |= 0x00004;
+        viActiveContext->control |= 0x00004;
     }
 
     if ((features & 0x0008) != 0) {
-        D_80097E54->control &= ~0x00004;
+        viActiveContext->control &= ~0x00004;
     }
 
     if ((features & 0x0010) != 0) {
-        D_80097E54->control |= 0x00010;
+        viActiveContext->control |= 0x00010;
     }
 
     if ((features & 0x0020) != 0) {
-        D_80097E54->control &= ~0x00010;
+        viActiveContext->control &= ~0x00010;
     }
 
     if ((features & 0x0040) != 0) {
-        D_80097E54->control |= 0x10000;
-        D_80097E54->control &= ~0x00300;
+        viActiveContext->control |= 0x10000;
+        viActiveContext->control &= ~0x00300;
     }
 
     if ((features & 0x0080) != 0) {
-        D_80097E54->control &= ~0x10000;
-        D_80097E54->control |= D_80097E54->modep->comRegs.ctrl & 0x00300;
+        viActiveContext->control &= ~0x10000;
+        viActiveContext->control |= viActiveContext->modep->comRegs.ctrl & 0x00300;
     }
 
-    D_80097E54->state |= 0x08;
+    viActiveContext->state |= 0x08;
 
-    func_8005FF60(saveMask);
+    __osRestoreInt(saveMask);
 }
 

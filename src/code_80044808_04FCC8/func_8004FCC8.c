@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 osMotorInit();
-extern char D_8009CFE0[];
-extern char D_8009D630[];
+extern char siMesgQueue[];
+extern char controllerPaks[];
 
-s32 func_8004FCC8(s32 arg0) {
-    return osMotorInit(D_8009CFE0, (arg0 * 0x68) + D_8009D630, arg0) == 0;
+/* Returns TRUE if initialising the controller pak in slot succeeds (osMotorInit returns 0). */ s32 func_8004FCC8(s32 slot) {
+    return osMotorInit(siMesgQueue, (slot * 0x68) + controllerPaks, slot) == 0;
 }
 

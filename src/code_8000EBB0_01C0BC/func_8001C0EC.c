@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C0EC(void *arg0) {
-    s32 var_a0;
-    s32 var_a1;
-    void *temp_v1;
+/* Returns 1 if the parent's child at +0x14 exists, has a non-zero word at +0x18, and a zero word at +0x1C; otherwise 0. */ s32 func_8001C0EC(void *parent) {
+    s32 hasState;
+    s32 result;
+    void *child;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x14);
-    var_a1 = 0;
-    if (temp_v1 != NULL) {
-        var_a0 = 0;
-        if (M2C_FIELD(temp_v1, s32 *, 0x18) != 0) {
-            var_a0 = M2C_FIELD(temp_v1, s32 *, 0x1C) == 0;
+    child = M2C_FIELD(parent, void **, 0x14);
+    result = 0;
+    if (child != NULL) {
+        hasState = 0;
+        if (M2C_FIELD(child, s32 *, 0x18) != 0) {
+            hasState = M2C_FIELD(child, s32 *, 0x1C) == 0;
         }
-        if (var_a0 != 0) {
-            var_a1 = 1;
+        if (hasState != 0) {
+            result = 1;
         }
     }
-    return var_a1;
+    return result;
 }
 

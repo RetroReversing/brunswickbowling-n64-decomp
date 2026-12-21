@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800457AC(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008F188;
+extern M2C_UNK defaultViewRecord;
 
-void func_80045B78(void) {
-    func_800457AC(&D_8008F188);
+/* Emits the default view display list using defaultViewRecord. */ void func_80045B78(void) {
+    func_800457AC(&defaultViewRecord);
 }
 

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011700();
-s32 func_80011CA4();
-s32 func_80020A4C();
-s32 func_80024EE0();
-s32 func_80024FDC();
-s32 func_80029B08();
+s32 initBowler();
+s32 packPlayerRecord();
+s32 startBowlerStream();
+s32 formatDollarAmount();
+s32 formatAverage();
+s32 layoutSelectMenu();
 s32 sprintfToBuffer();
 extern char D_800755CC[];
 extern char D_800755D0[];
@@ -34,9 +34,9 @@ extern char D_80075630[];
 extern char D_80075640[];
 extern char D_80075654[];
 extern s32 D_80083A70;
-extern char D_80083BA8[];
-extern char D_8008D8EC[];
-extern char D_8008D9EC[];
+extern char saveStream[];
+extern char selectMenuEntries[];
+extern char selectMenuText[];
 extern char D_8008DA0C[];
 extern char D_8008DA8C[];
 extern char D_8008DAAC[];
@@ -48,20 +48,20 @@ extern char D_8008DAAC[];
 #define sp228 (*(s32 * *)(sp + 0x218))
 #define sp238 (*(s32 *)(sp + 0x228))
 #define sp268 (*(s32 *)(sp + 0x258))
-void func_8001EE44(void *arg0) {
+/* Formats one bowler's stats block (average, high and low games, earnings and game counts) into the text buffer at D_8008DA0C. */ void func_8001EE44(void *arg0) {
     u8 sp[632];
     s32 *var_a2;
-    u8 *record;
+    u8 *stats;
     u16 temp_a2;
     u16 temp_a2_2;
 
-    func_80011700(&sp10);
+    initBowler(&sp10);
     sp228 = &sp238;
-    func_80020A4C(D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), &sp10, &sp1D8);
-    func_80011CA4(&sp1D8, &sp10, 0);
-    sprintfToBuffer(D_8008D9EC, D_800755CC, &sp24);
-    func_80024EE0(sp238, &sp268);
-    record = (u8 *)&sp238;
+    startBowlerStream(saveStream, M2C_FIELD(arg0, s32 *, 0x50), &sp10, &sp1D8);
+    packPlayerRecord(&sp1D8, &sp10, 0);
+    sprintfToBuffer(selectMenuText, D_800755CC, &sp24);
+    formatDollarAmount(sp238, &sp268);
+    stats = (u8 *)&sp238;
     if (sp1FC != 0) {
         var_a2 = D_800755D0;
     } else {
@@ -69,27 +69,27 @@ void func_8001EE44(void *arg0) {
     }
     sprintfToBuffer(D_8008DA0C, D_800755CC, var_a2);
     sprintfToBuffer(D_8008DA0C + 0x20, D_800755EC, &sp268);
-    func_80024FDC(&sp268, M2C_FIELD(record, s32 *, 4), M2C_FIELD(record, u16 *, 8));
+    formatAverage(&sp268, M2C_FIELD(stats, s32 *, 4), M2C_FIELD(stats, u16 *, 8));
     sprintfToBuffer(D_8008DA0C + 0x40, D_800755F8, &sp268);
-    sprintfToBuffer(D_8008DA0C + 0x60, D_80075604, (s32 *) M2C_FIELD(record, u16 *, 8));
-    if ((u16) M2C_FIELD(record, u16 *, 0x18) >= 3U) {
-        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(record, u16 *, 0x18));
+    sprintfToBuffer(D_8008DA0C + 0x60, D_80075604, (s32 *) M2C_FIELD(stats, u16 *, 8));
+    if ((u16) M2C_FIELD(stats, u16 *, 0x18) >= 3U) {
+        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(stats, u16 *, 0x18));
     } else {
         sprintfToBuffer(&sp268, D_8007561C);
     }
-    sprintfToBuffer(D_8008DA8C, D_80075620, (s32 *) M2C_FIELD(record, u16 *, 0x16), &sp268);
-    if ((u16) M2C_FIELD(record, u16 *, 0x1C) >= 2U) {
-        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(record, u16 *, 0x1C));
+    sprintfToBuffer(D_8008DA8C, D_80075620, (s32 *) M2C_FIELD(stats, u16 *, 0x16), &sp268);
+    if ((u16) M2C_FIELD(stats, u16 *, 0x1C) >= 2U) {
+        sprintfToBuffer(&sp268, D_80075614, (s32 *) M2C_FIELD(stats, u16 *, 0x1C));
     } else {
         sprintfToBuffer(&sp268, D_8007561C);
     }
-    sprintfToBuffer(D_8008DAAC, D_80075630, (s32 *) M2C_FIELD(record, u16 *, 0x1A), &sp268);
-    temp_a2 = M2C_FIELD(record, u16 *, 0x1E);
-    func_80024FDC(&sp268, temp_a2 * 0x64, temp_a2 + M2C_FIELD(record, u16 *, 0x20));
+    sprintfToBuffer(D_8008DAAC, D_80075630, (s32 *) M2C_FIELD(stats, u16 *, 0x1A), &sp268);
+    temp_a2 = M2C_FIELD(stats, u16 *, 0x1E);
+    formatAverage(&sp268, temp_a2 * 0x64, temp_a2 + M2C_FIELD(stats, u16 *, 0x20));
     sprintfToBuffer(D_8008DAAC + 0x20, D_80075640, &sp268);
-    temp_a2_2 = M2C_FIELD(record, u16 *, 0x22);
-    func_80024FDC(&sp268, temp_a2_2 * 0x64, temp_a2_2 + M2C_FIELD(record, u16 *, 0x24));
+    temp_a2_2 = M2C_FIELD(stats, u16 *, 0x22);
+    formatAverage(&sp268, temp_a2_2 * 0x64, temp_a2_2 + M2C_FIELD(stats, u16 *, 0x24));
     sprintfToBuffer(D_8008DAAC + 0x40, D_80075654, &sp268);
-    func_80029B08(D_80083A70, D_8008D8EC, 9);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, 9);
 }
 

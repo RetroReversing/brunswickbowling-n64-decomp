@@ -18,26 +18,26 @@ M2C_UNK func_80003390();                            /* extern */
 M2C_UNK func_8000F784();                            /* extern */
 M2C_UNK func_800103D4();                            /* extern */
 M2C_UNK func_80010524();                            /* extern */
-M2C_UNK func_800107E0();                            /* extern */
-extern s32 D_8007B210;
-extern s32 D_8007C400;
-extern s32 D_8007CCDC;
-extern s32 D_8009913C;
+M2C_UNK orthonormalizeFrames();                            /* extern */
+extern s32 blinkFrameCount;
+extern s32 lastBounceFrame;
+extern s32 idleTimedOut;
+extern s32 updateDivider;
 
-s32 func_8000FCD0(void) {
-    s32 temp_v0;
+/* Runs the per-frame updates. When updateDivider counts down to zero it runs the periodic task and resets it to 1. Once 480 frames pass since lastBounceFrame it sets idleTimedOut. Returns 1 while not timed out. */ /* Runs the per-frame updates. Every updateDivider frames it runs the periodic task; once 480 frames pass since lastBounceFrame it sets idleTimedOut. Returns 1 while not timed out. */ s32 func_8000FCD0(void) {
+    s32 divider;
 
     func_800103D4();
     func_80010524();
-    func_800107E0();
+    orthonormalizeFrames();
     func_80003390();
-    temp_v0 = D_8009913C - 1;
-    D_8009913C = temp_v0;
-    if ((temp_v0 == 0) && (func_8000F784(), D_8009913C = 1, (D_8007C400 != 0))) {
-        if ((D_8007B210 - D_8007C400) >= 0x1E0) {
-            D_8007CCDC = 1;
+    divider = updateDivider - 1;
+    updateDivider = divider;
+    if ((divider == 0) && (func_8000F784(), updateDivider = 1, (lastBounceFrame != 0))) {
+        if ((blinkFrameCount - lastBounceFrame) >= 0x1E0) {
+            idleTimedOut = 1;
         }
     }
-    return D_8007CCDC == 0;
+    return idleTimedOut == 0;
 }
 

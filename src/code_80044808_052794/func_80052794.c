@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009DB68;
+extern s32 displaySlot;
 
-void func_80052794(s32 arg0) {
-    D_8009DB68 = arg0;
+/* Stores the display slot index used by setupDisplay. */ void func_80052794(s32 slot) {
+    displaySlot = slot;
 }
 

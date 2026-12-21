@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80073F18;
+extern M2C_UNK callbackObjectVtable;
 
-void * func_800162B4(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_80073F18;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
-    return arg0;
+/* Points the object at the shared callback vtable, stores its context pointer at +0x8 and kind at +0x4, and returns it. */ void * func_800162B4(void *obj, s32 context, s32 kind) {
+    M2C_FIELD(obj, M2C_UNK **, 0) = &callbackObjectVtable;
+    M2C_FIELD(obj, s32 *, 8) = context;
+    M2C_FIELD(obj, s32 *, 4) = kind;
+    return obj;
 }
 

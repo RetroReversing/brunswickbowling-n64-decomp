@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80064920(s32);                             /* extern */
+s32 swapInterruptState(s32);                             /* extern */
 
-void alSynAddPlayer(void *arg0, void *arg1) {
-    s32 temp_v0;
+/* Adds a player client to the front of the synth's client list with interrupts disabled. */ void alSynAddPlayer(void *synth, void *client) {
+    s32 savedInterrupts;
 
-    temp_v0 = func_80064920(1);
-    M2C_FIELD(arg1, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
-    M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0);
-    M2C_FIELD(arg0, void **, 0) = arg1;
-    func_80064920(temp_v0);
+    savedInterrupts = swapInterruptState(1);
+    M2C_FIELD(client, s32 *, 0x10) = (s32) M2C_FIELD(synth, s32 *, 0x20);
+    M2C_FIELD(client, void **, 0) = (void *) M2C_FIELD(synth, void **, 0);
+    M2C_FIELD(synth, void **, 0) = client;
+    swapInterruptState(savedInterrupts);
 }
 

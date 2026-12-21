@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_80054BA0 (matched), with its names changed by decompdecomp */
+/* identical to readRomByte (matched), with its names changed by decompdecomp */
 /* identical to readRomByte in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_802A6E3C in Armorines Project S. (matched), with its names changed by decompdecomp */
 /* identical to func_800B60E0 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
@@ -22,9 +22,9 @@ typedef s32 M2C_UNK32;
 
 u32 readRomWord(s32);                             /* extern */
 
-s32 func_80054BDC(s32 arg0) {
-  s32 temp;
-    temp = (~arg0 & 3) * 8;
-    return (readRomWord(arg0 & ~3) >> temp) & 0xFF;
+/* Same as readRomByte: returns the byte at romAddr from the ROM word that contains it, for the DMA copy path. */ s32 func_80054BDC(s32 romAddr) {
+  s32 shift;
+    shift = (~romAddr & 3) * 8;
+    return (readRomWord(romAddr & ~3) >> shift) & 0xFF;
 }
 

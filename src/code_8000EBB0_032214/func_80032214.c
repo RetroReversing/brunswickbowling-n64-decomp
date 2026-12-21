@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80021A94(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_80083BA8;
+extern M2C_UNK saveStream;
 
-void func_80032214(s32 arg0) {
-    func_80021A94(&D_80083BA8, arg0 + 0x14);
+/* Registers the match's +0x14 data block with saveStream through func_80021A94. */ void func_80032214(s32 match) {
+    func_80021A94(&saveStream, match + 0x14);
 }
 

@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011CA4();
+s32 packPlayerRecord();
 s32 func_8003875C();
 s32 func_80038924();
-extern char D_8007DA48[];
-extern s32 D_8007E4E0;
-extern char D_8007F618[];
+extern char playerRecs[];
+extern s32 currentPlayer;
+extern char playerNames[];
 extern char D_8008CB50[];
 
-void func_80013404(void) {
-    func_80011CA4((D_8007E4E0 * 0x5C) + D_8007F618, (D_8007E4E0 * 0x1C4) + D_8007DA48, 1);
+/* Packs the current player's name and record, then calls the two follow-up routines on the shared buffer at D_8008CB50. */ void func_80013404(void) {
+    packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
     func_8003875C(D_8008CB50, 1);
     func_80038924(D_8008CB50, 0);
 }

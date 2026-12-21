@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80029704(s32, s32, s32, s32); /* extern */
-s32 func_80039738(s32 *, s32, s32, s32, s32, s32 *); /* extern */
-s32 func_8003FE3C(s32 *, u8);                   /* extern */
+s32 drawCenteredBox(s32, s32, s32, s32); /* extern */
+s32 drawTextLine(s32 *, s32, s32, s32, s32, s32 *); /* extern */
+s32 findFirstSetBitEntry(s32 *, u8);                   /* extern */
 s32 sprintfToBuffer(s32 *, s32 *, s32, s32 *); /* extern */
-extern s32 D_80078074;
-extern s32 D_8007808C;
-extern s32 D_80078098;
-extern s32 D_800780A0;
+extern s32 fmtControllerStatus;
+extern s32 strAttached;
+extern s32 strRemoved;
+extern s32 strPressToContinue;
 extern s32 D_8008CEB0;
 extern s32 D_8008E9B0;
 
-void func_800391F4(void *arg0) {
-    int arg0_flag;
-    char sp18[0x40];
-    s32 temp_a2;
+/* Draws the controller status box: formats "Controller <port> was attached/removed" from the object's port and attached flag, then shows it with a "Press A to continue" line. */ void func_800391F4(void *pak) {
+    int attached;
+    char msg[0x40];
+    s32 portLabel;
 
-    func_80029704(0x190, 0x28, 0, 0);
+    drawCenteredBox(0x190, 0x28, 0, 0);
     loop_goto_1:
     {
- temp_a2 = func_8003FE3C(&D_8008E9B0, (*(u8 *)((s8 *)arg0 + 0x14)));
+ portLabel = findFirstSetBitEntry(&D_8008E9B0, (*(u8 *)((s8 *)pak + 0x14)));
     }
     if (0)
     {
         goto loop_goto_1;
     }
-    __repair_rows: { arg0_flag = *(s32 *)((s8 *)arg0 + 0x20); }
+    __repair_rows: { attached = *(s32 *)((s8 *)pak + 0x20); }
 if (0) goto __repair_rows;
-    sprintfToBuffer(sp18, &D_80078074, temp_a2, (arg0_flag != 0) ? (s32 *) (&D_8007808C) : (s32 *) (&D_80078098));
-    func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x6A, sp18);
-    func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x7A, &D_800780A0);
+    sprintfToBuffer(msg, &fmtControllerStatus, portLabel, (attached != 0) ? (s32 *) (&strAttached) : (s32 *) (&strRemoved));
+    drawTextLine(&D_8008CEB0, 0, 1, 0x140, 0x6A, msg);
+    drawTextLine(&D_8008CEB0, 0, 1, 0x140, 0x7A, &strPressToContinue);
 }
 

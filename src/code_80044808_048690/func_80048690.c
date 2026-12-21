@@ -15,28 +15,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800481D8(void *);             /* extern */
+M2C_UNK updateCameraView(void *);             /* extern */
 extern M2C_UNK D_80095B30;
 extern s8 D_8009C772;
 extern s8 D_8009C773;
-extern s8 D_8009C774;
-extern void *D_8009CC60;
+extern s8 drawFlag;
+extern void *gfxDlCursor;
 
-void func_80048690(void) {
-    void *p8009CC60;
-    void *temp_a0;
+/* Resets three flags, writes a two-word display list entry at gfxDlCursor that points at D_80095B30, advances the cursor and updates the camera view. */ void func_80048690(void) {
+    void *dl;
+    void *next;
 
     (*(u8 *)&D_8009C772) = 0;
     (*(u8 *)&D_8009C773) = 0;
-    (*(u8 *)&D_8009C774) = 0xFF;
-    p8009CC60 = D_8009CC60;
-    temp_a0 = (void *)(p8009CC60); temp_a0 = (void *)((char *)temp_a0 + (s32)(8));
-    p8009CC60 = D_8009CC60;
-    M2C_FIELD_PTR(p8009CC60, s32 *, 0) = 0x06000000;
+    (*(u8 *)&drawFlag) = 0xFF;
+    dl = gfxDlCursor;
+    next = (void *)(dl); next = (void *)((char *)next + (s32)(8));
+    dl = gfxDlCursor;
+    M2C_FIELD_PTR(dl, s32 *, 0) = 0x06000000;
     do {
-        M2C_FIELD(p8009CC60, M2C_UNK **, 4) = &D_80095B30; p8009CC60 = D_8009CC60;
+        M2C_FIELD(dl, M2C_UNK **, 4) = &D_80095B30; dl = gfxDlCursor;
     } while (0);
-    D_8009CC60 = temp_a0;
-    func_800481D8(temp_a0);
+    gfxDlCursor = next;
+    updateCameraView(next);
 }
 

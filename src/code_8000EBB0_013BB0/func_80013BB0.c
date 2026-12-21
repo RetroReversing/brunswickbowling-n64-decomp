@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003E500(M2C_UNK *, s32);              /* extern */
-extern s32 D_80081D04;
-extern M2C_UNK D_80083AF0;
+M2C_UNK loadIndexedPair(M2C_UNK *, s32);              /* extern */
+extern s32 defaultPairIndex;
+extern M2C_UNK scoreScreenObj;
 
-void func_80013BB0(void *arg0, s32 arg1) {
-    s32 var_a1;
+/* When reload is set, loads the score screen pair for obj's index; an index of -1 falls back to defaultPairIndex. */ void func_80013BB0(void *obj, s32 reload) {
+    s32 index;
 
-    if (arg1 != 0) {
-        var_a1 = M2C_FIELD(arg0, s32 *, 0x1C);
-        if (var_a1 == -1) {
-            var_a1 = D_80081D04;
+    if (reload != 0) {
+        index = M2C_FIELD(obj, s32 *, 0x1C);
+        if (index == -1) {
+            index = defaultPairIndex;
         }
-        func_8003E500(&D_80083AF0, var_a1);
+        loadIndexedPair(&scoreScreenObj, index);
     }
 }
 

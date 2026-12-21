@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800503F8(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg1, f32 *, 0) = (f32) ((M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg2, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 0x10) * M2C_FIELD(arg2, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 0x20) * M2C_FIELD(arg2, f32 *, 8)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) ((M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg2, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 0x14) * M2C_FIELD(arg2, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 0x24) * M2C_FIELD(arg2, f32 *, 8)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) ((M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg2, f32 *, 0)) + (M2C_FIELD(arg0, f32 *, 0x18) * M2C_FIELD(arg2, f32 *, 4)) + (M2C_FIELD(arg0, f32 *, 0x28) * M2C_FIELD(arg2, f32 *, 8)));
+/* Multiplies the 3-vector src by the upper 3x3 of the column-major 4x4 matrix mtx and writes the result to dst (translation is ignored). */ void func_800503F8(void *mtx, void *dst, void *src) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) ((M2C_FIELD(mtx, f32 *, 0) * M2C_FIELD(src, f32 *, 0)) + (M2C_FIELD(mtx, f32 *, 0x10) * M2C_FIELD(src, f32 *, 4)) + (M2C_FIELD(mtx, f32 *, 0x20) * M2C_FIELD(src, f32 *, 8)));
+    M2C_FIELD(dst, f32 *, 4) = (f32) ((M2C_FIELD(mtx, f32 *, 4) * M2C_FIELD(src, f32 *, 0)) + (M2C_FIELD(mtx, f32 *, 0x14) * M2C_FIELD(src, f32 *, 4)) + (M2C_FIELD(mtx, f32 *, 0x24) * M2C_FIELD(src, f32 *, 8)));
+    M2C_FIELD(dst, f32 *, 8) = (f32) ((M2C_FIELD(mtx, f32 *, 8) * M2C_FIELD(src, f32 *, 0)) + (M2C_FIELD(mtx, f32 *, 0x18) * M2C_FIELD(src, f32 *, 4)) + (M2C_FIELD(mtx, f32 *, 0x28) * M2C_FIELD(src, f32 *, 8)));
 }
 

@@ -14,9 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002A868(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    M2C_FIELD(arg0, s16 *, 0x18) = 0x7FE0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 1;
+/**
+ * Sets default field values on an object.
+ */
+void func_8002A868(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x14) = 1;
+    M2C_FIELD(obj, s16 *, 0x18) = 0x7FE0;
+    M2C_FIELD(obj, s32 *, 0x3C) = 1;
 }
 

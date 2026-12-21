@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,22 +13,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002E870(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK recordStatEvent(s32, M2C_UNK, M2C_UNK);       /* extern */
 
-void func_80012DA8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+/* Records a stat event for each of the three slots that has a stat id set (field 0x48). */
+void func_80012DA8(void *slots, M2C_UNK eventId, M2C_UNK eventValue) {
+    s32 statId;
+    s32 i;
+    void *slot;
 
-    var_s1 = 0;
-    var_s0 = arg0;
+    i = 0;
+    slot = slots;
     do {
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0x48);
-        if (temp_a0 != 0) {
-            func_8002E870(temp_a0, arg1, arg2);
+        statId = M2C_FIELD(slot, s32 *, 0x48);
+        if (statId != 0) {
+            recordStatEvent(statId, eventId, eventValue);
         }
-        var_s1 += 1;
-        var_s0 += 4;
-    } while (var_s1 < 3);
+        i += 1;
+        slot += 4;
+    } while (i < 3);
 }
-

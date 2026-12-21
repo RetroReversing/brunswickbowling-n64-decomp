@@ -18,37 +18,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001135C(M2C_UNK *);                   /* extern */
+M2C_UNK drawBlinkingPrompt(M2C_UNK *);                   /* extern */
 M2C_UNK func_80043A2C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80044990(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082E70;
 extern M2C_UNK D_80082F50;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 
 typedef struct {
     char pad0[0x4];
     s32 m4;
 } Rec_func_800164C8_D_8007D700;
-extern Rec_func_800164C8_D_8007D700 D_8007D700;
+extern Rec_func_800164C8_D_8007D700 promptRec;
 typedef struct {
     char pad0[0x14];
     s32 m14;
     s32 m18;
 } Rec_func_800164C8_arg0;
 
-void func_800164C8(void *arg0) {
-    s32 temp_v1;
+/* Per-frame HUD update: redraws the HUD, draws the blinking prompt while one is active and the screen is not an excluded one, and counts down the screen's timer. */ void func_800164C8(void *screen) {
+    s32 state;
 
-    func_80043A2C(&D_8008ED80);
-    if (D_8007D700.m4 != 0) {
-        temp_v1 = (((Rec_func_800164C8_arg0 *) arg0)->m14);
-        if ((temp_v1 != &D_80082E70) && (temp_v1 != &D_80082F50)) {
-            func_8001135C(&D_8007D700);
+    func_80043A2C(&hudRec);
+    if (promptRec.m4 != 0) {
+        state = (((Rec_func_800164C8_arg0 *) screen)->m14);
+        if ((state != &D_80082E70) && (state != &D_80082F50)) {
+            drawBlinkingPrompt(&promptRec);
         }
     }
-    if ((((Rec_func_800164C8_arg0 *) arg0)->m18) != 0) {
-        func_80044990(&D_8008ED80);
-        (((Rec_func_800164C8_arg0 *) arg0)->m18) = (s32) ((((Rec_func_800164C8_arg0 *) arg0)->m18) - 1);
+    if ((((Rec_func_800164C8_arg0 *) screen)->m18) != 0) {
+        func_80044990(&hudRec);
+        (((Rec_func_800164C8_arg0 *) screen)->m18) = (s32) ((((Rec_func_800164C8_arg0 *) screen)->m18) - 1);
     }
 }
 

@@ -18,29 +18,29 @@ s32 bcmp(void *, M2C_UNK *, M2C_UNK);               /* extern */
 s32 __osPfsSelectBank();                 /* extern */
 s32 __osContRamRead(s32, s32, M2C_UNK, M2C_UNK *);    /* extern */
 
-s32 __osCheckId(void *arg0) {
+/* Reads the 32-byte ID block of a controller pak and compares it with the copy in pfs (at +12); returns 2 when the ID differs, otherwise the read error. */ s32 __osCheckId(void *pfs) {
     s32 __repair_read_buffer[8];
     s32 __repair_read_error;
 
-    if (M2C_FIELD(arg0, u8 *, 101) != 0) {
-        __repair_read_error = __osPfsSelectBank(arg0, 0);
+    if (M2C_FIELD(pfs, u8 *, 101) != 0) {
+        __repair_read_error = __osPfsSelectBank(pfs, 0);
         if (__repair_read_error == 2) {
-            __repair_read_error = __osPfsSelectBank(arg0, 0);
+            __repair_read_error = __osPfsSelectBank(pfs, 0);
         }
         if (__repair_read_error != 0) {
             return __repair_read_error;
         }
     }
-    __repair_read_error = __osContRamRead(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
+    __repair_read_error = __osContRamRead(M2C_FIELD(pfs, s32 *, 4), M2C_FIELD(pfs, s32 *, 8), 1, __repair_read_buffer);
     if (__repair_read_error != 0) {
         if (__repair_read_error != 2) {
             return __repair_read_error;
         }
-        __repair_read_error = __osContRamRead(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
+        __repair_read_error = __osContRamRead(M2C_FIELD(pfs, s32 *, 4), M2C_FIELD(pfs, s32 *, 8), 1, __repair_read_buffer);
         if (__repair_read_error != 0) {
             return __repair_read_error;
         }
     }
-    return (bcmp((char *)arg0 + 12, __repair_read_buffer, 32) != 0) * 2;
+    return (bcmp((char *)pfs + 12, __repair_read_buffer, 32) != 0) * 2;
 }
 

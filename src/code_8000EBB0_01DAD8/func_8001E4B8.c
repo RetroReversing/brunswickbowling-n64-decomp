@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001E4B8(void) {
+/* Action for the "Do not Save" menu entry: returns 1 so the menu closes without saving. */ s32 func_8001E4B8(void) {
     return 1;
 }
 

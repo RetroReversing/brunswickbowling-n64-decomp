@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80013030(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x1B8) = arg1;
+/* Writes status into the byte at offset 0x1B8 of record. Called through a function table, so the record type is not known yet. */ void func_80013030(void *record, s8 status) {
+    M2C_FIELD(record, s8 *, 0x1B8) = status;
 }
 

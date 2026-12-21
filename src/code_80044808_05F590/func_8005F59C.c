@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FB0C(M2C_UNK);                         /* extern */
+s32 audHeapAlloc(M2C_UNK);                         /* extern */
 M2C_UNK osCreateMesgQueue(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK osScAddClient(s32, s32, s32);               /* extern */
-extern s32 D_800A5B40;
-extern s32 D_800A5B44;
+extern s32 audioScheduler;
+extern s32 audioManager;
 
-void func_8005F59C(void) {
-    s32 temp_v0;
+/* Allocates the audio manager block, creates its two message queues, and registers it with the audio scheduler. */ void func_8005F59C(void) {
+    s32 mgr;
 
-    temp_v0 = func_8005FB0C(0x58);
-    D_800A5B44 = temp_v0;
-    osCreateMesgQueue(temp_v0 + 8, temp_v0 + 0x20, 4);
-    osCreateMesgQueue(D_800A5B44 + 0x30, D_800A5B44 + 0x48, 4);
-    osScAddClient(D_800A5B40, D_800A5B44, D_800A5B44 + 8);
+    mgr = audHeapAlloc(0x58);
+    audioManager = mgr;
+    osCreateMesgQueue(mgr + 8, mgr + 0x20, 4);
+    osCreateMesgQueue(audioManager + 0x30, audioManager + 0x48, 4);
+    osScAddClient(audioScheduler, audioManager, audioManager + 8);
 }
 

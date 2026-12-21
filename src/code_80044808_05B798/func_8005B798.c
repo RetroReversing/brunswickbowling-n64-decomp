@@ -29,21 +29,21 @@ typedef struct VoiceChannel {
     s32 loops;
     u8 pad7C[316 - 0x7C];
 } VoiceChannel;
-extern s32 D_800A5A54;
-extern VoiceChannel *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern VoiceChannel *voiceChannels;
 
 /* Starts a fade on every active voice channel whose type matches typeMask: looping channels use bit 0, one-shot channels use bit 1. A channel that is already playing is stopped instead of fading. */
-void func_8005B798(s32 typeMask, s32 fadeFrames) {
+/* Starts a fade on every active voice channel whose type matches typeMask: looping channels use bit 0, one-shot channels use bit 1. A channel that is already playing is stopped instead of fading. */ void func_8005B798(s32 typeMask, s32 fadeFrames) {
     VoiceChannel *channel;
     s32 i;
-    s32 time;
+    s32 fadeLength;
 
-    time = fadeFrames;
+    fadeLength = fadeFrames;
     if (fadeFrames == 0) {
-        time = 1;
+        fadeLength = 1;
     }
-    channel = D_800A5A5C;
-    for (i = 0; i < D_800A5A54; i++, channel++) {
+    channel = voiceChannels;
+    for (i = 0; i < voiceChannelCount; i++, channel++) {
         if (channel->loops != 0 ? (typeMask & 1) == 0 : (typeMask & 2) == 0) {
             continue;
         }
@@ -53,7 +53,7 @@ void func_8005B798(s32 typeMask, s32 fadeFrames) {
                 channel->pendingFade = 0;
                 channel->flags &= ~1;
             } else {
-                channel->fadeTime = time;
+                channel->fadeTime = fadeLength;
                 channel->pendingFade = fadeFrames;
             }
         }

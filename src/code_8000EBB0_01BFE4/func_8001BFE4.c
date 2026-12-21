@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001C210(void *, void **);               /* extern */
-M2C_UNK func_80025484(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+void listInsertAfter(void *, void **);               /* extern */
+M2C_UNK layoutNameMenu(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 typedef struct { unsigned char pad_0[8]; void *field_8; unsigned char pad_C[16]; void * field_1C; void * field_20; } __repair_record_arg0;
 typedef struct {
@@ -26,29 +26,29 @@ typedef struct {
     void *sp30; u32 pad30;
     void *sp38; u32 pad38;
 } stack_locals;
-void func_8001BFE4(void *arg0) {
+/* Unlinks the active item, promotes the pending item to active, and links it into the slot's list. */ void func_8001BFE4(void *slot) {
     stack_locals frame;
-    void *next;
-    void *temp_a0;
-    void *temp_v0;
-    void *temp_v0_3;
+    void *newActive;
+    void *entry;
+    void *oldActive;
+    void *newVtable;
 
-    temp_v0 = ((__repair_record_arg0*)arg0)->field_1C;
-    M2C_FIELD(M2C_FIELD(temp_v0, void **, 0), void ***, 4) = (void **) M2C_FIELD(temp_v0, void ***, 4);
-    *M2C_FIELD(temp_v0, void ***, 4) = M2C_FIELD(temp_v0, void **, 0);
-    func_80025484(0, -1, -1, 0);
-    ((__repair_record_arg0*)arg0)->field_1C = ((__repair_record_arg0*)arg0)->field_20;
-    ((__repair_record_arg0*)arg0)->field_20 = NULL;
-    next = ((__repair_record_arg0*)arg0)->field_1C;
-    if (next != NULL) {
-        temp_v0_3 = M2C_FIELD(next, void **, 0x10);
-        M2C_FIELD(temp_v0_3, M2C_UNK (**)(void *), 0x4C)(next + M2C_FIELD(temp_v0_3, s16 *, 0x48));
-        temp_a0 = ((__repair_record_arg0*)arg0)->field_1C;
-        frame.sp18 = temp_a0;
-        frame.sp30 = temp_a0;
-        frame.sp28 = temp_a0;
-        frame.sp38 = ((__repair_record_arg0*)arg0)->field_8;
-        func_8001C210(temp_a0, &frame.sp38);
+    oldActive = ((__repair_record_arg0*)slot)->field_1C;
+    M2C_FIELD(M2C_FIELD(oldActive, void **, 0), void ***, 4) = (void **) M2C_FIELD(oldActive, void ***, 4);
+    *M2C_FIELD(oldActive, void ***, 4) = M2C_FIELD(oldActive, void **, 0);
+    layoutNameMenu(0, -1, -1, 0);
+    ((__repair_record_arg0*)slot)->field_1C = ((__repair_record_arg0*)slot)->field_20;
+    ((__repair_record_arg0*)slot)->field_20 = NULL;
+    newActive = ((__repair_record_arg0*)slot)->field_1C;
+    if (newActive != NULL) {
+        newVtable = M2C_FIELD(newActive, void **, 0x10);
+        M2C_FIELD(newVtable, M2C_UNK (**)(void *), 0x4C)(newActive + M2C_FIELD(newVtable, s16 *, 0x48));
+        entry = ((__repair_record_arg0*)slot)->field_1C;
+        frame.sp18 = entry;
+        frame.sp30 = entry;
+        frame.sp28 = entry;
+        frame.sp38 = ((__repair_record_arg0*)slot)->field_8;
+        listInsertAfter(entry, &frame.sp38);
         frame.sp20 = frame.sp28;
         frame.sp10 = frame.sp18;
     }

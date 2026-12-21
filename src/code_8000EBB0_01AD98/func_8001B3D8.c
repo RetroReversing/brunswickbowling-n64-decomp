@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_800747B0[];
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_80082F00[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80082F00;
-void func_8001B3D8(void) {
-    void *temp_v0;
+/* Sets up the global list head D_80082F00: records its type, makes its embedded link point to itself, and stores the D_800747B0 pointer in the same slot. */ void func_8001B3D8(void) {
+    void *link;
 
     do {
-    ((PtrRec_D_80082F00 *) D_80082F00)->f10 = D_80075A20;
-    temp_v0 = D_80082F00 + 8;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_80082F00 *) D_80082F00)->f8 = temp_v0;
+    ((PtrRec_D_80082F00 *) D_80082F00)->f10 = containerObjectType;
+    link = D_80082F00 + 8;
+    M2C_FIELD(link, void **, 4) = link;
+    ((PtrRec_D_80082F00 *) D_80082F00)->f8 = link;
     ((PtrRec_D_80082F00 *) D_80082F00)->f10 = D_800747B0;
     } while (0);
 }

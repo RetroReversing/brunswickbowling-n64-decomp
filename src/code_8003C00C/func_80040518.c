@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800403FC();
+s32 pollSlotState();
 
-s32 func_80040518(void *arg0, s32 arg1) {
-    s32 sp10;
+/* Polls the slot's state machine and, once it is ready, stores the slot number at 0x8C and returns 1. */ s32 func_80040518(void *slots, s32 slot) {
+    s32 cmd;
 
-    if (func_800403FC(arg0, arg1, &sp10, 0) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x8C) = arg1;
+    if (pollSlotState(slots, slot, &cmd, 0) != 0) {
+        M2C_FIELD(slots, s32 *, 0x8C) = slot;
         return 1;
     }
     return 0;

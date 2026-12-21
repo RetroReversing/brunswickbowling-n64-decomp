@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80022900(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800891B0;
+M2C_UNK registerSaveFields(M2C_UNK *);                   /* extern */
+extern M2C_UNK spareSlotTable;
 
-s32 func_80020540(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (arg0 + 0x1682);
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 8;
-    func_80022900(&D_800891B0);
+/* Resets the save buffer header like initSaveBuffer, but leaves the ready flag at +8 cleared, then registers the save fields. */ s32 func_80020540(void *saveBuf) {
+    M2C_FIELD(saveBuf, s32 *, 0) = (s32) (saveBuf + 0x1682);
+    M2C_FIELD(saveBuf, s32 *, 8) = 0;
+    M2C_FIELD(saveBuf, s32 *, 4) = 8;
+    registerSaveFields(&spareSlotTable);
     return 0;
 }
 

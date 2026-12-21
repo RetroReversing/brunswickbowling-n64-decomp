@@ -1,34 +1,33 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s8 *func_8005AF00(s32, s8 *);
-inline static int inline_fn(s32 arg0)
+s8 *writeUnsignedInBase(s32, s8 *);
+inline static int isDecimalBase(s32 base)
 {
-  return arg0 == 0xA;
+  return base == 0xA;
 }
 
-s8 *func_80057DF0(u32 arg0, s8 *arg1, s32 arg2)
+/* Writes value as a NUL-terminated string in base 2..36 into buf and returns buf. A negative value in base 10 gets a leading '-'. An unsupported base writes an empty string. */
+s8 *func_80057DF0(u32 value, s8 *buf, s32 base)
 {
-  s8 *var_a1;
-  u32 var_a0;
-  u32 temp;
-  var_a0 = arg0;
-  if (((u32) (arg2 - 2)) >= 0x23U)
+  s8 *digits;
+  u32 magnitude;
+  u32 negative;
+  magnitude = value;
+  if (((u32) (base - 2)) >= 0x23U)
   {
-    *arg1 = 0;
+    *buf = 0;
   }
   else
   {
-    temp = inline_fn(arg2) & (var_a0 >> 0x1F);
-    var_a1 = arg1;
-    if (temp)
+    negative = isDecimalBase(base) & (magnitude >> 0x1F);
+    digits = buf;
+    if (negative)
     {
-      *arg1 = 0x2D;
-      var_a1 = arg1 + 1;
-      var_a0 = (u32) (-((s32) var_a0));
+      *buf = 0x2D;
+      digits = buf + 1;
+      magnitude = (u32) (-((s32) magnitude));
     }
-    *func_8005AF00((s32) var_a0, var_a1) = 0;
+    *writeUnsignedInBase((s32) magnitude, digits) = 0;
   }
-  return arg1;
+  return buf;
 }
-
-

@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003792C(s32 *, s32);              /* extern */
+s32 setVoiceVolume(s32 *, s32);              /* extern */
 extern f32 D_80073D64;
-extern s32 D_800891E8;
+extern s32 volumeSettings;
 extern s32 D_8008C864;
 extern s32 D_8008C87C;
 extern s32 D_8008C894;
 extern s32 D_8008C8AC;
-extern s32 D_8008C8C4;
+extern s32 sharedVoiceRequest;
 extern s32 D_8008C8DC;
 
-void func_800134D0(void) {
-    s32 *__base_D_800891E8;
-    f32 temp_fs0;
+/* Scales the volume level in volumeSettings (0-11) to the 0-127 range and applies it to the six sound-effect voices. */ void func_800134D0(void) {
+    s32 *settings;
+    f32 scale;
 
-    __base_D_800891E8 = &D_800891E8;
+    settings = &volumeSettings;
     
-    temp_fs0 = 11.545455f; func_8003792C(&D_8008C864, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
-    func_8003792C(&D_8008C87C, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
-    func_8003792C(&D_8008C894, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
-    func_8003792C(&D_8008C8C4, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
-    func_8003792C(&D_8008C8AC, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
-    func_8003792C(&D_8008C8DC, (s32) ((f32) (*(s32 *)((s8 *)__base_D_800891E8 + 4)) * temp_fs0));
+    scale = 11.545455f; setVoiceVolume(&D_8008C864, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
+    setVoiceVolume(&D_8008C87C, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
+    setVoiceVolume(&D_8008C894, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
+    setVoiceVolume(&sharedVoiceRequest, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
+    setVoiceVolume(&D_8008C8AC, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
+    setVoiceVolume(&D_8008C8DC, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
 }
 

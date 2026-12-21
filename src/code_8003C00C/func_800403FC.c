@@ -1,38 +1,37 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s32 func_8004011C(void);
+s32 initPakSlot(void);
 s32 func_80040188(s32 arg0, s32 arg1, s32 arg2);
 
-s32 func_800403FC(char *arg0, s32 arg1, s32 *arg2, u8 *arg3) {
-    u8 sp10[128];
-    u8 *p;
-    s32 match;
+/* Polls one slot's state machine: returns its state when busy, otherwise issues the next command and checks the expected tag. */ s32 func_800403FC(char *slots, s32 slot, s32 *cmdOut, u8 *expectTag) {
+    u8 scratch[128];
+    u8 *scratchPtr;
+    s32 tagMatches;
 
-    if ((u32)(*(s32 *)(arg0 + (arg1 << 2) + 0x6C) + 2) >= 2) {
-        if (func_8004011C() != 0) {
-            return *(s32 *)(arg0 + (arg1 << 2) + 0x6C);
+    if ((u32)(*(s32 *)(slots + (slot << 2) + 0x6C) + 2) >= 2) {
+        if (initPakSlot() != 0) {
+            return *(s32 *)(slots + (slot << 2) + 0x6C);
         }
     }
-    if (func_80040188((s32)arg0, arg1, *arg2) == 0) {
-        if (*arg2 == 0) {
-            *arg2 = 9;
+    if (func_80040188((s32)slots, slot, *cmdOut) == 0) {
+        if (*cmdOut == 0) {
+            *cmdOut = 9;
         }
-        func_80040188((s32)arg0, arg1, *arg2);
-        if (arg3 != NULL) {
-            if (*arg2 != 0) {
-                func_80040188((s32)arg0, arg1, *arg2);
+        func_80040188((s32)slots, slot, *cmdOut);
+        if (expectTag != NULL) {
+            if (*cmdOut != 0) {
+                func_80040188((s32)slots, slot, *cmdOut);
                 return 0;
             }
-            match = 0;
-            p = sp10;
-            if (sp10[0] == arg3[0]) {
-                match = p[1] == arg3[1];
+            tagMatches = 0;
+            scratchPtr = scratch;
+            if (scratch[0] == expectTag[0]) {
+                tagMatches = scratchPtr[1] == expectTag[1];
             }
-            if (match != 0) {
+            if (tagMatches != 0) {
                 return 0;
             }
         }
     }
-    return *(s32 *)(arg0 + (arg1 << 2) + 0x6C) == 4;
+    return *(s32 *)(slots + (slot << 2) + 0x6C) == 4;
 }
-

@@ -4,32 +4,32 @@ s32 osContInit();
 s32 osPfsInitPak();
 typedef struct { u16 type; u8 status; u8 errno_; } ContStatus;
 typedef struct { u8 pad[0x68]; } Pfs;
-extern char D_8009CFE0[];
-extern s16 D_8009D5B0[];
-extern s16 D_8009D5F8[];
-extern s32 D_8009D618[];
-extern Pfs D_8009D630[];
-extern ContStatus D_8009D840[];
-extern s32 D_8009D858[];
+extern char siMesgQueue[];
+extern s16 pressedButtons[];
+extern s16 prevButtons[];
+extern s32 pakInserted[];
+extern Pfs controllerPaks[];
+extern ContStatus contStatus[];
+extern s32 pakErrors[];
 
-void func_8004F8E8(void)
+/* Probes the four controller ports at boot, clears their button state, and initialises any Controller Pak found. */ void func_8004F8E8(void)
 {
-  u8 bits;
-  s32 i;
-  osContInit(D_8009CFE0, &bits, D_8009D840);
-  for (i = 0; i < 4; i++)
+  u8 connectedMask;
+  s32 port;
+  osContInit(siMesgQueue, &connectedMask, contStatus);
+  for (port = 0; port < 4; port++)
   {
-    D_8009D5F8[i] = 0;
-    D_8009D5B0[i] = 0;
-    if ((((s32) bits >> i) & 1) && (D_8009D840[i].type & 1) && (D_8009D840[i].type & 4))
+    prevButtons[port] = 0;
+    pressedButtons[port] = 0;
+    if ((((s32) connectedMask >> port) & 1) && (contStatus[port].type & 1) && (contStatus[port].type & 4))
     {
-      D_8009D858[i] = osPfsInitPak(D_8009CFE0, &D_8009D630[i], i);
-      D_8009D618[i] = 1;
+      pakErrors[port] = osPfsInitPak(siMesgQueue, &controllerPaks[port], port);
+      pakInserted[port] = 1;
     }
     else
     {
-      D_8009D858[i] = 1;
-      D_8009D618[i] = 0;
+      pakErrors[port] = 1;
+      pakInserted[port] = 0;
     }
   }
 }

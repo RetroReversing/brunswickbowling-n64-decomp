@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 osPfsReadWriteFile();
-extern s32 D_8008EB14;
-extern s32 D_8009C540;
-extern u8 D_8009D630[];
+extern s32 pakHeaderBuffer;
+extern s32 pakFileHandles;
+extern u8 controllerPaks[];
 
-void func_800407F0(s32 arg0, s32 arg1) {
-    osPfsReadWriteFile((arg1 * 0x68) + D_8009D630, (&D_8009C540)[arg1], 0, 0, 0x20, &D_8008EB14);
+/* Reads the first 32 bytes of the controller pak file open in the given slot into pakHeaderBuffer. */ void func_800407F0(s32 unusedArg, s32 slot) {
+    osPfsReadWriteFile((slot * 0x68) + controllerPaks, (&pakFileHandles)[slot], 0, 0, 0x20, &pakHeaderBuffer);
 }
 

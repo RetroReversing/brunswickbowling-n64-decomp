@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A88;
+extern s32 voiceBank;
 
-s32 func_8005BEB0(void) {
-    return D_800A5A88;
+/* Returns the current voice bank. */ s32 func_8005BEB0(void) {
+    return voiceBank;
 }
 

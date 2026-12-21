@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BDE4(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8003732C(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK queueItem(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_80082F78;
 extern s32 D_80083200;
-extern M2C_UNK D_80083430;
-extern s32 D_8008ED80;
+extern M2C_UNK sentinelNode;
+extern s32 hudRec;
 extern M2C_UNK D_8008F0BC;
 extern M2C_UNK D_8008F0FC;
 
-void func_8001CFA8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    D_8008ED80 = 0;
-    func_8003732C(&D_8008F0BC, 2);
-    func_8003732C(&D_8008F0FC, 2);
+/* Resets the HUD: marks state as ready at offset 0x60, clears hudRec and the two HUD sprite modes, and queues the default item. */ void func_8001CFA8(void *state) {
+    M2C_FIELD(state, s32 *, 0x60) = 1;
+    hudRec = 0;
+    setSpriteMode(&D_8008F0BC, 2);
+    setSpriteMode(&D_8008F0FC, 2);
     D_80083200 = 0;
-    func_8001BDE4(&D_80082F78, &D_80083430);
+    queueItem(&D_80082F78, &sentinelNode);
 }
 

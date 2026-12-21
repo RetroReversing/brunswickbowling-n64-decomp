@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80039C20(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK D_8008CEB0;
-extern M2C_UNK D_8008CEEC;
-extern M2C_UNK D_8008CF28;
+extern M2C_UNK blankEntry;
+extern M2C_UNK assignControllerText;
 
-void func_8003A0D8(s32 arg0) {
-    func_80039C20(&D_8008CF28, arg0);
-    func_80039C20(&D_8008CEB0, arg0);
-    func_80039C20(&D_8008CEEC, arg0);
+/* Draws the three menu text records; flag is passed through to each draw call. */ void func_8003A0D8(s32 flag) {
+    func_80039C20(&assignControllerText, flag);
+    func_80039C20(&D_8008CEB0, flag);
+    func_80039C20(&blankEntry, flag);
 }
 

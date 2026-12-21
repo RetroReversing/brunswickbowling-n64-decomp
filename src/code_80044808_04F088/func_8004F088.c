@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004F0A8();                            /* extern */
+M2C_UNK clearScoreEntryDirty();                            /* extern */
 
-void func_8004F088(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x26) = 0;
-    func_8004F0A8();
+/* Zeroes two s16 fields at +0x24 and +0x26, then clears the entry's dirty state, for a newly allocated score window. */ /* Clears the window's scroll offsets (+0x24, +0x26) and its dirty flag so it redraws from a clean state. */ void func_8004F088(void *window) {
+    M2C_FIELD(window, s16 *, 0x24) = 0;
+    M2C_FIELD(window, s16 *, 0x26) = 0;
+    clearScoreEntryDirty();
 }
 

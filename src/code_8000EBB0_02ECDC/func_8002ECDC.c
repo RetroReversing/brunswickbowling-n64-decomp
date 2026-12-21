@@ -4,19 +4,20 @@
 extern signed char D_80089860;
 s32 func_800244FC();
 s32 func_8002EDE0();
-s32 func_800375C0();
-extern char D_80089830[];
+s32 startVoiceRequest();
+extern char pendingVoice[];
 extern char D_8008C864[];
 
-s32 func_8002ECDC(s32 arg0, s8 arg1, s32 arg2) {
-    if (arg2 == 0x20A) {
-        func_800375C0(D_8008C864, 0);
-        func_8002EDE0(arg0);
+/* Handles two game event codes: 0x20A finishes the current scoring step, and 0x216 stores the value in the shared record and starts the next step. Returns 0 when the event was handled, 1 otherwise. */
+s32 func_8002ECDC(s32 obj, s8 value, s32 event) {
+    if (event == 0x20A) {
+        startVoiceRequest(D_8008C864, 0);
+        func_8002EDE0(obj);
         return 0;
     }
-    if (arg2 == 0x216) {
-        func_800375C0(D_8008C864, 0);
-        { char *base = (char *)&D_80089830; *(signed char *)(base + 0x30) = arg1; func_800244FC(base, 1); }
+    if (event == 0x216) {
+        startVoiceRequest(D_8008C864, 0);
+        { char *base = (char *)&pendingVoice; *(signed char *)(base + 0x30) = value; func_800244FC(base, 1); }
         
         return 0;
     }

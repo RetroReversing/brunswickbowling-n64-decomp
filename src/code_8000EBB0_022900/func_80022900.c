@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011664(M2C_UNK *, s32, M2C_UNK);     /* extern */
-M2C_UNK func_80022B18(s32);                         /* extern */
-extern M2C_UNK D_80083BA8;
+M2C_UNK serializeField(M2C_UNK *, s32, M2C_UNK);     /* extern */
+M2C_UNK applyAudioSettings(s32);                         /* extern */
+extern M2C_UNK saveStream;
 
-void func_80022900(s32 arg0) {
-    func_80011664(&D_80083BA8, arg0 + 0xC, 1);
-    func_80011664(&D_80083BA8, arg0 + 0x1C, 4);
-    func_80011664(&D_80083BA8, arg0 + 0x2C, 4);
-    func_80011664(&D_80083BA8, arg0 + 0x3C, 4);
-    func_80011664(&D_80083BA8, arg0 + 0x4C, 4);
-    func_80011664(&D_80083BA8, arg0 + 0x6C, 1);
-    func_80011664(&D_80083BA8, arg0 + 0x7C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x8C, 2);
-    func_80022B18(arg0);
+/* Serializes the eight save fields of a save state (at +0xC, then every 0x10 bytes) through saveStream, then calls applyAudioSettings on the state. */ void func_80022900(s32 state) {
+    serializeField(&saveStream, state + 0xC, 1);
+    serializeField(&saveStream, state + 0x1C, 4);
+    serializeField(&saveStream, state + 0x2C, 4);
+    serializeField(&saveStream, state + 0x3C, 4);
+    serializeField(&saveStream, state + 0x4C, 4);
+    serializeField(&saveStream, state + 0x6C, 1);
+    serializeField(&saveStream, state + 0x7C, 2);
+    serializeField(&saveStream, state + 0x8C, 2);
+    applyAudioSettings(state);
 }
 

@@ -1,38 +1,37 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_8002EAC0 in BRUNSWICKBOWLING (matched), with its names changed by decompdecomp */
 typedef struct Link { struct Link *next; struct Link *prev; } Link;
 typedef struct Vt { char pad[0x40]; s16 o40; void (*f44)(void *); s16 o48; void (*f4c)(void *); } Vt;
 typedef struct Item { Link link; char pad[8]; Vt *vt; } Item;
 typedef struct Obj { char pad[8]; Link head; char pad2[8]; Item *cur; } Obj;
 typedef struct Slot { void *p; s32 pad; } Slot;
 
-void func_8001C210(Item *item, void **head);
+void listInsertAfter(Item *item, void **head);
 
-void func_80016550(Obj *arg0, Item *arg1) {
-    Slot s[5];
-    Item *cur;
-    Item *nxt;
-    void *head;
+/* Makes item the active item of obj: deactivates and unlinks the previous one, links the new one into obj's list, and activates it. */
+void func_80016550(Obj *obj, Item *item) {
+    Slot slots[5];
+    Item *oldItem;
+    Item *newItem;
+    void *headLink;
 
-    if ((*(Item * *)((char *)arg0 + 0x14)) != NULL) {
-        cur = (*(Item * *)((char *)arg0 + 0x14));
-        cur->vt->f4c((char *)cur + cur->vt->o48);
-        cur = (*(Item * *)((char *)arg0 + 0x14));
-        cur->link.next->prev = cur->link.prev;
-        cur->link.prev->next = cur->link.next;
+    if ((*(Item * *)((char *)obj + 0x14)) != NULL) {
+        oldItem = (*(Item * *)((char *)obj + 0x14));
+        oldItem->vt->f4c((char *)oldItem + oldItem->vt->o48);
+        oldItem = (*(Item * *)((char *)obj + 0x14));
+        oldItem->link.next->prev = oldItem->link.prev;
+        oldItem->link.prev->next = oldItem->link.next;
     }
-    (*(Item * *)((char *)arg0 + 0x14)) = arg1;
-    if (arg1 != NULL) {
-        s[1].p = arg1;
-        s[4].p = arg1;
-        s[3].p = arg1;
-        head = (char *)arg0 + 8;
-        func_8001C210(arg1, &head);
-        s[2].p = s[3].p;
-        s[0].p = s[1].p;
-        nxt = (*(Item * *)((char *)arg0 + 0x14));
-        nxt->vt->f44((char *)nxt + nxt->vt->o40);
+    (*(Item * *)((char *)obj + 0x14)) = item;
+    if (item != NULL) {
+        slots[1].p = item;
+        slots[4].p = item;
+        slots[3].p = item;
+        headLink = (char *)obj + 8;
+        listInsertAfter(item, &headLink);
+        slots[2].p = slots[3].p;
+        slots[0].p = slots[1].p;
+        newItem = (*(Item * *)((char *)obj + 0x14));
+        newItem->vt->f44((char *)newItem + newItem->vt->o40);
     }
 }
-

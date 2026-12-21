@@ -14,55 +14,55 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011A4C(void *, M2C_UNK, M2C_UNK);    /* extern */
-void *func_800205E0(void *, s32);                   /* extern */
-M2C_UNK func_80040914(M2C_UNK *, void *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8008EB34;
+M2C_UNK streamBowler(void *, M2C_UNK, M2C_UNK);    /* extern */
+void *getPakEntry(void *, s32);                   /* extern */
+M2C_UNK runPfsSlotOpWithWait(M2C_UNK *, void *, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK pfsOpState;
 
-void func_8002094C(void *arg0, void *arg1, M2C_UNK arg2) {
-    s32 var_s0;
-    s32 var_v0_2;
-    s32 var_v1;
-    u8 temp_a1;
-    u8 *temp_v0;
-    u8 *key;
+/* Finds this bowler's pak entry (or a free one), serializes the bowler into it and queues a pak write. */ void func_8002094C(void *pakBuf, void *bowler, M2C_UNK team) {
+    s32 slot;
+    s32 entryFree;
+    s32 entryMatch;
+    u8 entryId;
+    u8 *entry;
+    u8 *bowlerKey;
 
-    var_s0 = 0;
-    key = (u8 *)arg1 + 8;
+    slot = 0;
+    bowlerKey = (u8 *)bowler + 8;
 loop_1:
-    if (var_s0 < 0xF)
+    if (slot < 0xF)
     {
-        temp_v0 = func_800205E0(arg0, var_s0);
-        temp_a1 = temp_v0[0];
-        var_v1 = 0;
-        if (temp_a1 == M2C_FIELD(arg1, u8 *, 8))
+        entry = getPakEntry(pakBuf, slot);
+        entryId = entry[0];
+        entryMatch = 0;
+        if (entryId == M2C_FIELD(bowler, u8 *, 8))
         {
-            var_v1 = temp_v0[1] == key[1];
+            entryMatch = entry[1] == bowlerKey[1];
         }
-        if (var_v1 == 0)
+        if (entryMatch == 0)
         {
-            if (temp_a1 != 0)
+            if (entryId != 0)
             {
-              var_v0_2 = 0;
+              entryFree = 0;
             }
             else
             {
-                var_v0_2 = temp_v0[1] == 0;
+                entryFree = entry[1] == 0;
             }
-            if (var_v0_2 == 0)
+            if (entryFree == 0)
             {
-                var_s0 += 1;
+                slot += 1;
                 goto loop_1;
             }
         }
     }
-    { s32 t; void *p; s32 one; do { t = (var_s0 * 4 + var_s0) * 0x10 + (s32)arg0; } while (0);
-    p = (void *)(t + 0x168A);
-    one = 1;
-    M2C_FIELD(arg0, s32 *, 8) = one;
-    M2C_FIELD(arg0, void **, 0) = p; }
-    M2C_FIELD(arg0, s32 *, 4) = 8;
-    func_80011A4C(arg1, arg2, 2);
-    func_80040914(&D_8008EB34, (s8 *)arg0 + 0x1680, 1, -1);
+    { s32 entryAddr; void *entryPtr; s32 inUse; do { entryAddr = (slot * 4 + slot) * 0x10 + (s32)pakBuf; } while (0);
+    entryPtr = (void *)(entryAddr + 0x168A);
+    inUse = 1;
+    M2C_FIELD(pakBuf, s32 *, 8) = inUse;
+    M2C_FIELD(pakBuf, void **, 0) = entryPtr; }
+    M2C_FIELD(pakBuf, s32 *, 4) = 8;
+    streamBowler(bowler, team, 2);
+    runPfsSlotOpWithWait(&pfsOpState, (s8 *)pakBuf + 0x1680, 1, -1);
 }
 

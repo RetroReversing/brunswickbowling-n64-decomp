@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80042174(void) {
+/* Empty. No direct callers, so it is probably a placeholder in a function pointer table. */ void func_80042174(void) {
 
 }
 

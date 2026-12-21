@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_80013024(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x1B9);
+/* Returns the byte flag at offset 0x1B9 of obj; the object type is not yet known. */ u8 func_80013024(void *obj) {
+    return M2C_FIELD(obj, u8 *, 0x1B9);
 }
 

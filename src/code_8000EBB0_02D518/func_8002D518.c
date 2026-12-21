@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002BFC8(s32, M2C_UNK);                    /* extern */
+s16 getNodeCoord(s32, M2C_UNK);                    /* extern */
 
-s16 func_8002D518(s32 arg0, s32 arg1, M2C_UNK arg2) {
-  s32 temp;
-    temp = (arg1 * 0x14) + 4;
-    return func_8002BFC8(arg0 + temp, arg2);
+/* Returns the coordinate of node number index in the 0x14-byte node array at nodeBase + 4 (see getNodeCoord). */ s16 func_8002D518(s32 nodeBase, s32 index, M2C_UNK flag) {
+  s32 nodeOffset;
+    nodeOffset = (index * 0x14) + 4;
+    return getNodeCoord(nodeBase + nodeOffset, flag);
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002EA58(void) {
+/* Empty stub; does nothing. Called from the function at 0x80030EF8. */ void func_8002EA58(void) {
 
 }
 

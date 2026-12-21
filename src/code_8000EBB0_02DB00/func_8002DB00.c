@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8008B2E0;
+extern M2C_UNK pinRecordTable;
 
-void * func_8002DB00(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0xC4) = &D_8008B2E0;
-    return arg0;
+/* Points the pin records object's table field (+0xC4) at pinRecordTable and returns the object. */ void * func_8002DB00(void *records) {
+    M2C_FIELD(records, M2C_UNK **, 0xC4) = &pinRecordTable;
+    return records;
 }
 

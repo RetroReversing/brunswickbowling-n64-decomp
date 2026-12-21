@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800161B0(void) {
+/* Does nothing. Used as a placeholder callback in a function table. */ void func_800161B0(void) {
 
 }
 

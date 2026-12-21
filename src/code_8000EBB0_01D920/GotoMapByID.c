@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001D920();
+s32 addPlayer();
 
-s32 GotoMapByID(s32 arg0) {
-    func_8001D920(arg0, 2);
+/* Adds a player from playerConfigs entry configId with flags 2. Used as a menu entry callback, so it always returns 1. */ s32 GotoMapByID(s32 configId) {
+    addPlayer(configId, 2);
     return 1;
 }
 

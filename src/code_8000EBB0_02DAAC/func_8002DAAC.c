@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002DAAC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14) == 0;
+/* Returns TRUE when the word at offset 0x14 of an object is zero. */ s32 func_8002DAAC(void *obj) {
+    return M2C_FIELD(obj, s32 *, 0x14) == 0;
 }
 

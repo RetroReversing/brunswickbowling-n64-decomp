@@ -6,32 +6,32 @@ typedef struct Item { Link link; char pad[8]; Vt *vt; } Item;
 typedef struct Obj { char pad[8]; Link head; char pad2[8]; Item *cur; } Obj;
 typedef struct Slot { void *p; s32 pad; } Slot;
 
-void func_8001C210(Item *item, void **head);
+void listInsertAfter(Item *item, void **head);
 
-void func_8002EAC0(Obj *arg0, Item *arg1) {
-    Slot s[5];
-    Item *cur;
-    Item *nxt;
-    void *head;
+/* Makes item the current item of obj: deactivates and unlinks the previous one, links the new one into obj's list, and activates it. */
+void func_8002EAC0(Obj *obj, Item *item) {
+    Slot slots[5];
+    Item *oldItem;
+    Item *newItem;
+    void *headLink;
 
-    if (arg0->cur != NULL) {
-        cur = arg0->cur;
-        cur->vt->f4c((char *)cur + cur->vt->o48);
-        cur = arg0->cur;
-        cur->link.next->prev = cur->link.prev;
-        cur->link.prev->next = cur->link.next;
+    if (obj->cur != NULL) {
+        oldItem = obj->cur;
+        oldItem->vt->f4c((char *)oldItem + oldItem->vt->o48);
+        oldItem = obj->cur;
+        oldItem->link.next->prev = oldItem->link.prev;
+        oldItem->link.prev->next = oldItem->link.next;
     }
-    arg0->cur = arg1;
-    if (arg1 != NULL) {
-        s[1].p = arg1;
-        s[4].p = arg1;
-        s[3].p = arg1;
-        head = (char *)arg0 + 8;
-        func_8001C210(arg1, &head);
-        s[2].p = s[3].p;
-        s[0].p = s[1].p;
-        nxt = arg0->cur;
-        nxt->vt->f44((char *)nxt + nxt->vt->o40);
+    obj->cur = item;
+    if (item != NULL) {
+        slots[1].p = item;
+        slots[4].p = item;
+        slots[3].p = item;
+        headLink = (char *)obj + 8;
+        listInsertAfter(item, &headLink);
+        slots[2].p = slots[3].p;
+        slots[0].p = slots[1].p;
+        newItem = obj->cur;
+        newItem->vt->f44((char *)newItem + newItem->vt->o40);
     }
 }
-

@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002DB9C(void *arg0, s32 arg1) {
-    s32 var_v1;
+/* Returns the bonus points for a run of strikes (0 for 12 or more), scaled by the multiplier kept at +0xC4 and divided by 50. */ s32 func_8002DB9C(void *scoreState, s32 strikes) {
+    s32 points;
 
-    var_v1 = 2;
-    if (arg1 >= 4) {
-        var_v1 = 3;
+    points = 2;
+    if (strikes >= 4) {
+        points = 3;
     }
-    if (arg1 >= 8) {
-        var_v1 += 2;
+    if (strikes >= 8) {
+        points += 2;
     }
-    if (arg1 == 0xB) {
-        var_v1 += 0xA;
+    if (strikes == 0xB) {
+        points += 0xA;
     }
-    if ((u32) arg1 >= 0xCU) {
-        var_v1 = 0;
+    if ((u32) strikes >= 0xCU) {
+        points = 0;
     }
-    return (var_v1 * M2C_FIELD(M2C_FIELD(arg0, void **, 0xC4), s32 *, 0x10)) / 50;
+    return (points * M2C_FIELD(M2C_FIELD(scoreState, void **, 0xC4), s32 *, 0x10)) / 50;
 }
 

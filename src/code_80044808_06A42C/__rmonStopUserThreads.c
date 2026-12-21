@@ -10,37 +10,37 @@ typedef struct OSThread_s {
     u16 flags;
     s32 id;
 } OSThread;
-OSThread *func_8006C950(void);
+OSThread *__osGetActiveQueue(void);
 void osStopThread(OSThread *);
 
-s32 __rmonStopUserThreads(s32 whichThread) {
-    register s32 whichMethod = 0;
-    register OSThread *tptr = func_8006C950();
+/* Stops one user thread by id, or every user thread when threadId is 0; returns the id stopped. */ s32 __rmonStopUserThreads(s32 threadId) {
+    register s32 stoppedId = 0;
+    register OSThread *thread = __osGetActiveQueue();
 
-    if (whichThread != 0) {
-        while (tptr->priority != -1) {
-            if (tptr->id == whichThread) {
+    if (threadId != 0) {
+        while (thread->priority != -1) {
+            if (thread->id == threadId) {
                 break;
             }
-            tptr = tptr->tlnext;
+            thread = thread->tlnext;
         }
-        if (tptr->priority == -1) {
+        if (thread->priority == -1) {
             return 0;
         }
-        if (tptr->priority > 0 && tptr->priority <= 127) {
-            osStopThread(tptr);
-            whichMethod = whichThread;
+        if (thread->priority > 0 && thread->priority <= 127) {
+            osStopThread(thread);
+            stoppedId = threadId;
         }
     } else {
-        while (tptr->priority != -1) {
-            if (tptr->priority > 0 && tptr->priority <= 127) {
-                osStopThread(tptr);
-                whichMethod = -1;
+        while (thread->priority != -1) {
+            if (thread->priority > 0 && thread->priority <= 127) {
+                osStopThread(thread);
+                stoppedId = -1;
             }
-            tptr = tptr->tlnext;
+            thread = thread->tlnext;
         }
     }
-    return whichMethod;
+    return stoppedId;
 }
 
 

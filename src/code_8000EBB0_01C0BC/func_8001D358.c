@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013348();                            /* extern */
-s32 func_8002AB14(M2C_UNK);                         /* extern */
-extern M2C_UNK D_8008AB10;
-extern M2C_UNK D_8008B2E0;
+M2C_UNK resetMatchState();                            /* extern */
+s32 randRange(M2C_UNK);                         /* extern */
+extern M2C_UNK playerPinRecords;
+extern M2C_UNK pinRecordTable;
 
-s32 func_8001D358(void) {
-    func_80013348();
-    M2C_FIELD(&D_8008AB10, s32 *, 0) = 1;
-    M2C_FIELD(&D_8008AB10, M2C_UNK **, 0xC4) = &D_8008B2E0;
-    M2C_FIELD(M2C_FIELD(&D_8008AB10, M2C_UNK **, 0xC4), s8 *, 0x15) = (s8) (func_8002AB14(9) + 5);
+/* Starts a demo match: resets match state, disables pin scoring, points the state at the demo table, and sets a random starting pin count from 5 to 13. */ s32 func_8001D358(void) {
+    resetMatchState();
+    M2C_FIELD(&playerPinRecords, s32 *, 0) = 1;
+    M2C_FIELD(&playerPinRecords, M2C_UNK **, 0xC4) = &pinRecordTable;
+    M2C_FIELD(M2C_FIELD(&playerPinRecords, M2C_UNK **, 0xC4), s8 *, 0x15) = (s8) (randRange(9) + 5);
     return 1;
 }
 

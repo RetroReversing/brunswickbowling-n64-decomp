@@ -18,46 +18,46 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004E814(s32, s32, s32); /* matched callee */
-s32 *func_8004F05C(s32, s32); /* matched callee */
-s32 *func_8004C9A8(s32, s32, M2C_UNK);       /* extern */
-M2C_UNK func_8004EA60(s16 *);                       /* extern */
-M2C_UNK func_800715C0(s32, s32, M2C_UNK);           /* extern */
-extern s32 D_8009C898;
+s32 addTypeTwoListEntry(s32, s32, s32); /* matched callee */
+s32 *allocDefaultScoreWindow(s32, s32); /* matched callee */
+s32 *heapAllocAligned(s32, s32, M2C_UNK);       /* extern */
+M2C_UNK openScoreWindow(s16 *);                       /* extern */
+M2C_UNK initNodeFreeList(s32, s32, M2C_UNK);           /* extern */
+extern s32 scoreHeap;
 extern char D_8009CE10[];
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
-extern s32 D_8009CFC0;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
+extern s32 activeScoreWindow;
 extern s32 *D_8009CFC4;
-extern s32 D_8009CFC8;
-void func_8004EBD0(void);
+extern s32 scoreTable;
+void drawScoreEntries(void);
 
 typedef struct { s16 x, y, w, h; } Rect;
 
-void func_8004EAB8(s32 arg0) {
+/* Allocates the score table for playerCount players and sets up the full-screen and footer score windows. */ void func_8004EAB8(s32 playerCount) {
     Rect sp10;
-    s32 temp_a0;
-    u32 index_offset;
-    u32 row_offset;
-    u32 table_offset;
+    s32 table;
+    u32 slotOffset;
+    u32 rowOffset;
+    u32 tableSize;
 
-    index_offset = (u32)arg0 - 1;
-    index_offset <<= 2;
-    row_offset = (u32)arg0 << 6;
-    row_offset += 0x14;
-    table_offset = index_offset + row_offset;
+    slotOffset = (u32)playerCount - 1;
+    slotOffset <<= 2;
+    rowOffset = (u32)playerCount << 6;
+    rowOffset += 0x14;
+    tableSize = slotOffset + rowOffset;
 
-    sp10 = (Rect){0, 0, D_8009CBD0, D_8009CBE4};
+    sp10 = (Rect){0, 0, defaultViewWidth, defaultViewHeight};
     {
     Rect sp18;
-    sp18 = (Rect){0, D_8009CBE4 - 0x50, D_8009CBD0, 0x50};
-    temp_a0 = *func_8004C9A8(D_8009C898, (s32)table_offset, 0x10);
-    D_8009CFC8 = temp_a0;
-    func_800715C0(temp_a0, arg0, 0x40);
-    func_8004E814((s32) &func_8004EBD0, (s32) D_8009CE10, 0x3FC3);
-    D_8009CFC0 = 0;
-    D_8009CFC4 = func_8004F05C((s32) &sp10, 1);
-    func_8004EA60((s16 *)&sp18);
+    sp18 = (Rect){0, defaultViewHeight - 0x50, defaultViewWidth, 0x50};
+    table = *heapAllocAligned(scoreHeap, (s32)tableSize, 0x10);
+    scoreTable = table;
+    initNodeFreeList(table, playerCount, 0x40);
+    addTypeTwoListEntry((s32) &drawScoreEntries, (s32) D_8009CE10, 0x3FC3);
+    activeScoreWindow = 0;
+    D_8009CFC4 = allocDefaultScoreWindow((s32) &sp10, 1);
+    openScoreWindow((s16 *)&sp18);
     }
 }
 

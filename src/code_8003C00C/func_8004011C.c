@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004FC64(s32);                             /* extern */
+s32 initControllerPak(s32);                             /* extern */
 
-s32 func_8004011C(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 sp10;
-    s32 *var_s0;
-    s32 temp_v0;
+/* Initializes the controller pak in slot, storing the error code in errOut (or a local if NULL). Returns 1 on success; on failure marks obj+0x6C[slot] as -1 and returns 0. */ s32 func_8004011C(s32 obj, s32 slot, s32 *errOut) {
+    s32 errLocal;
+    s32 *errPtr;
+    s32 err;
 
-    var_s0 = arg2;
-    if (var_s0 == NULL) {
-        var_s0 = &sp10;
+    errPtr = errOut;
+    if (errPtr == NULL) {
+        errPtr = &errLocal;
     }
-    temp_v0 = func_8004FC64(arg1);
-    *var_s0 = temp_v0;
-    if (temp_v0 == 0) {
+    err = initControllerPak(slot);
+    *errPtr = err;
+    if (err == 0) {
         return 1;
     }
-    M2C_FIELD((arg0 + ((arg1 << 2))), s32 *, 0x6C) = -1;
+    M2C_FIELD((obj + ((slot << 2))), s32 *, 0x6C) = -1;
     return 0;
     return 1;
 }

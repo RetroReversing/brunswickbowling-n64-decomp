@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80023B50();                                /* extern */
+s32 stepTween();                                /* extern */
 
-s32 func_8001D050(void *arg0) {
-    s32 temp_a0;
-    void *temp_v0;
+/* Runs the tween step; once the tween has stopped and a finish callback is set, calls that callback and returns 0, otherwise returns the step result. */ /* Steps the tween on this object; once it has stopped and a finish callback is set, calls that callback and returns 0, otherwise returns the step result. */ s32 func_8001D050(void *arg0) {
+    s32 stepResult;
+    void *owner;
 
-    temp_a0 = func_80023B50();
+    stepResult = stepTween();
     if ((M2C_FIELD(arg0, s32 *, 0x18) == 0) && (M2C_FIELD(arg0, s32 *, 0x60) != 0)) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0x10);
-        M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x54)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x50));
+        owner = M2C_FIELD(arg0, void **, 0x10);
+        M2C_FIELD(owner, M2C_UNK (**)(void *), 0x54)(arg0 + M2C_FIELD(owner, s16 *, 0x50));
         return 0;
     }
-    return temp_a0;
+    return stepResult;
 }
 

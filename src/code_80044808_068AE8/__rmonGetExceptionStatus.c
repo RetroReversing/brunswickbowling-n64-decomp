@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void __rmonGetExceptionStatus(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = 1;
-    M2C_FIELD(arg0, s16 *, 0x10) = 2;
-    M2C_FIELD(arg0, s16 *, 0x24) = 2;
-    M2C_FIELD(arg0, s16 *, 0x26) = 4;
-    M2C_FIELD(arg0, s8 *, 4) = 4;
-    M2C_FIELD(arg0, s16 *, 0x12) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0x4C;
+/* Fills the rmon exception status block with its default values; the block is 0x4C bytes. */ void __rmonGetExceptionStatus(void *status) {
+    M2C_FIELD(status, s32 *, 0xC) = 1;
+    M2C_FIELD(status, s16 *, 0x10) = 2;
+    M2C_FIELD(status, s16 *, 0x24) = 2;
+    M2C_FIELD(status, s16 *, 0x26) = 4;
+    M2C_FIELD(status, s8 *, 4) = 4;
+    M2C_FIELD(status, s16 *, 0x12) = 0;
+    M2C_FIELD(status, s32 *, 0x30) = 0;
+    M2C_FIELD(status, s16 *, 6) = 0;
+    M2C_FIELD(status, s32 *, 0) = 0x4C;
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D5AC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xCC) >= 0xA;
+/* Returns 1 if the object's counter at +0xCC is 10 or more, else 0. */ s32 func_8002D5AC(void *obj) {
+    return M2C_FIELD(obj, s32 *, 0xCC) >= 0xA;
 }
 

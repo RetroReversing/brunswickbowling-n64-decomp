@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003792C(M2C_UNK *, s16);              /* extern */
-extern M2C_UNK D_8008C90C;
+M2C_UNK setVoiceVolume(M2C_UNK *, s16);              /* extern */
+extern M2C_UNK soundVoiceRequest;
 
-void func_80045D84(void *arg0, s32 arg1) {
-    s32 var_a1;
+/* Clamps volume to 0-127 and stores it on the sound object; if the object's flags have no bits above 0xFF set, also applies it to the voice request. */ void func_80045D84(void *sound, s32 volume) {
+    s32 clamped;
 
-    var_a1 = arg1;
-    if (var_a1 < 0) {
-        var_a1 = 0;
-    } else if (var_a1 >= 0x80) {
-        var_a1 = 0x7F;
+    clamped = volume;
+    if (clamped < 0) {
+        clamped = 0;
+    } else if (clamped >= 0x80) {
+        clamped = 0x7F;
     }
-    M2C_FIELD(arg0, s16 *, 0x20) = var_a1;
-    if (!(M2C_FIELD(arg0, s32 *, 0x14) & 0xFFFF00)) {
-        M2C_FIELD(arg0, s16 *, 0x1E) = var_a1;
-        func_8003792C(&D_8008C90C, var_a1);
+    M2C_FIELD(sound, s16 *, 0x20) = clamped;
+    if (!(M2C_FIELD(sound, s32 *, 0x14) & 0xFFFF00)) {
+        M2C_FIELD(sound, s16 *, 0x1E) = clamped;
+        setVoiceVolume(&soundVoiceRequest, clamped);
     }
 }
 

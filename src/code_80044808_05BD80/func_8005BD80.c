@@ -23,18 +23,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005C0A4(s8 *);                        /* extern */
-extern s32 D_800A5A84;
+M2C_UNK ringBufferPush(s8 *);                        /* extern */
+extern s32 eventValue;
 
-void func_8005BD80(s32 arg0) {
+/* Stores value in eventValue and pushes a type-2 event carrying it onto the ring buffer. */ void func_8005BD80(s32 value) {
     struct {
         s8 f10;
         s32 f14;
     } __repair_frame;
 
-    __repair_frame.f14 = arg0;
-    D_800A5A84 = arg0;
+    __repair_frame.f14 = value;
+    eventValue = value;
     __repair_frame.f10 = 2;
-    func_8005C0A4(&__repair_frame);
+    ringBufferPush(&__repair_frame);
 }
 

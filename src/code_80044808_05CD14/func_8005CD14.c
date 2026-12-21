@@ -36,51 +36,51 @@ typedef struct {
   u8 env_trigger_off_vol;   /* 0xCD */
 } EnvChannel;
 
-/* Advances a voice's ADSR envelope one update: enters release when the note is off, then moves the current volume through the attack, decay, sustain or release phase. */ void func_8005CD14(EnvChannel *voice)
+/* Advances a voice's ADSR envelope one update: enters release when the note is off, then moves the volume through attack, decay, sustain or release. */ /* Advances a voice's ADSR envelope one update: enters release when the note is off, then moves the current volume through the attack, decay, sustain or release phase. */ void func_8005CD14(EnvChannel *chan)
 {
-  u8 phase;
-  int steps;
+  u8 curPhase;
+  int stepCount;
 
-  if ((int) (voice->stop_frame - voice->frame) < 0 && voice->env_phase < 4)
+  if ((int) (chan->stop_frame - chan->frame) < 0 && chan->env_phase < 4)
   {
-    voice->env_phase = 4;
-    voice->env_count = 1;
-    voice->env_trigger_off_vol = voice->env_current;
+    chan->env_phase = 4;
+    chan->env_count = 1;
+    chan->env_trigger_off_vol = chan->env_current;
   }
-  phase = voice->env_phase;
-  voice->env_count = voice->env_speed;
-  switch (phase)
+  curPhase = chan->env_phase;
+  chan->env_count = chan->env_speed;
+  switch (curPhase)
   {
     case 1:
-      steps = (((voice->frame - voice->start_frame) >> 8) * voice->speed_calc) >> 10;
-      if (steps < voice->env_attack_speed)
-        voice->env_current = voice->env_init_vol + (int) (voice->attack * steps);
+      stepCount = (((chan->frame - chan->start_frame) >> 8) * chan->speed_calc) >> 10;
+      if (stepCount < chan->env_attack_speed)
+        chan->env_current = chan->env_init_vol + (int) (chan->attack * stepCount);
       else
       {
-        voice->env_phase = phase + 1;
-        voice->env_current = voice->env_max_vol;
+        chan->env_phase = curPhase + 1;
+        chan->env_current = chan->env_max_vol;
       }
       break;
     case 2:
-      steps = ((((voice->frame - voice->start_frame) >> 8) - voice->env_attack_speed) * voice->speed_calc) >> 10;
-      if (steps < voice->env_decay_speed)
-        voice->env_current = voice->env_max_vol + (int) (voice->decay * steps);
+      stepCount = ((((chan->frame - chan->start_frame) >> 8) - chan->env_attack_speed) * chan->speed_calc) >> 10;
+      if (stepCount < chan->env_decay_speed)
+        chan->env_current = chan->env_max_vol + (int) (chan->decay * stepCount);
       else
       {
-        voice->env_phase = phase + 1;
-        voice->env_current = voice->env_sustain_vol;
+        chan->env_phase = curPhase + 1;
+        chan->env_current = chan->env_sustain_vol;
       }
       break;
     case 3:
       break;
     case 4:
-      steps = (((voice->frame - voice->stop_frame) >> 8) * voice->speed_calc) >> 10;
-      if (steps < voice->env_release_speed)
-        voice->env_current = voice->env_trigger_off_vol - (int) (voice->release * steps * voice->env_trigger_off_vol);
+      stepCount = (((chan->frame - chan->stop_frame) >> 8) * chan->speed_calc) >> 10;
+      if (stepCount < chan->env_release_speed)
+        chan->env_current = chan->env_trigger_off_vol - (int) (chan->release * stepCount * chan->env_trigger_off_vol);
       else
       {
-        voice->env_phase = phase + 1;
-        voice->env_current = 0;
+        chan->env_phase = curPhase + 1;
+        chan->env_current = 0;
       }
       break;
   }

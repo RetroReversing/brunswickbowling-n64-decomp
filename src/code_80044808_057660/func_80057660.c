@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 int abs(int);
-s32 func_80057660(s32 arg0) {
-    s32 var_v0;
+/* Returns the absolute value of an integer by calling the libc abs. */ s32 func_80057660(s32 value) {
+    s32 result;
 
-    var_v0 = abs(arg0);
-    return var_v0;
+    result = abs(value);
+    return result;
 }
 

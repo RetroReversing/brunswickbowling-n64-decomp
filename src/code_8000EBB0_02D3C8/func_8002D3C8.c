@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BE68(s32);                         /* extern */
+M2C_UNK resetSoundChannel(s32);                         /* extern */
 
-void func_8002D3C8(s32 arg0) {
-    func_8002BE68(arg0 + 0xF4);
+/* Resets the sound channel embedded at +0xF4 of the object. */ void func_8002D3C8(s32 object) {
+    resetSoundChannel(object + 0xF4);
 }
 

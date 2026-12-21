@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003F328(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_FIELD(arg0, s32 *, 0x80) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x84) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x88) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8C) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x90) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x94) = arg6;
+/* Stores six parameter values on an object (three at +0x80..+0x88, three at +0x8C..+0x94) and clears the two flags at +0xA4 and +0xA8. */ void func_8003F328(void *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_FIELD(obj, s32 *, 0x80) = arg1;
+    M2C_FIELD(obj, s32 *, 0x84) = arg2;
+    M2C_FIELD(obj, s32 *, 0x88) = arg3;
+    M2C_FIELD(obj, s32 *, 0xA4) = 0;
+    M2C_FIELD(obj, s32 *, 0xA8) = 0;
+    M2C_FIELD(obj, s32 *, 0x8C) = arg4;
+    M2C_FIELD(obj, s32 *, 0x90) = arg5;
+    M2C_FIELD(obj, s32 *, 0x94) = arg6;
 }
 

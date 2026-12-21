@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800375C0();
-s32 func_80037A10();
+s32 startVoiceRequest();
+s32 addVoiceCue();
 extern char D_8008C6B8[];
 extern char D_8008C6E4[];
 
-void func_80037DCC(void *arg0) {
-    func_800375C0(D_8008C6B8, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x13C) != 0) {
-        func_80037A10(arg0, D_8008C6B8 + 0x16);
+/* Starts the first voice request, then either queues the second on voiceObj's slot list (when its 0x13C flag is set) or starts it directly, then starts the last request. */ void func_80037DCC(void *voiceObj) {
+    startVoiceRequest(D_8008C6B8, 0);
+    if (M2C_FIELD(voiceObj, s32 *, 0x13C) != 0) {
+        addVoiceCue(voiceObj, D_8008C6B8 + 0x16);
     } else {
-        func_800375C0(D_8008C6B8 + 0x16, 0);
+        startVoiceRequest(D_8008C6B8 + 0x16, 0);
     }
-    func_800375C0(D_8008C6E4, 0);
+    startVoiceRequest(D_8008C6E4, 0);
 }
 

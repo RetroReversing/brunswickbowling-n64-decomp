@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C1F0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3C);
+/* Returns the word at offset 0x3C of obj, the same field setFlag3C sets; the object type is not yet known. */ s32 func_8001C1F0(void *obj) {
+    return M2C_FIELD(obj, s32 *, 0x3C);
 }
 

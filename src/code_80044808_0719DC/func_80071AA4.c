@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80071AA4(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x3A) = arg1;
+/* Stores a 16-bit value at offset 0x3A of an object. */ void func_80071AA4(void *object, s16 value) {
+    M2C_FIELD(object, s16 *, 0x3A) = value;
 }
 

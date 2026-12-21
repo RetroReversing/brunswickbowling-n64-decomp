@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80063804(s32 *arg0, s32 arg1, s32 arg2) {
-    if (arg1 == 1) {
-        *arg0 = arg2;
+/* Stores the owner pointer in the target field when op is 1; other ops are ignored. */ s32 func_80063804(s32 *ownerField, s32 op, s32 owner) {
+    if (op == 1) {
+        *ownerField = owner;
     }
     return 0;
 }

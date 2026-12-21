@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80022C68(void *arg0, s32 *arg1) {
-    *arg1 = *(s32 *)((M2C_FIELD(arg0, s32 *, 4) * 4) + M2C_FIELD(arg0, s32 *, 0xC));
-    return M2C_FIELD(arg0, s32 *, 4);
+/* Stores the word at the cursor's current index in the table at +0xC into *outWord, and returns that index. */ s32 func_80022C68(void *cursor, s32 *outWord) {
+    *outWord = *(s32 *)((M2C_FIELD(cursor, s32 *, 4) * 4) + M2C_FIELD(cursor, s32 *, 0xC));
+    return M2C_FIELD(cursor, s32 *, 4);
 }
 

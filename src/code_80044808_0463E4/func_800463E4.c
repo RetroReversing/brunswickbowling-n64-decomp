@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_800463E4(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x16);
+/* Returns the unsigned byte at offset 0x16 of an object. */ u8 func_800463E4(void *obj) {
+    return M2C_FIELD(obj, u8 *, 0x16);
 }
 

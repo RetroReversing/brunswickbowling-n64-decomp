@@ -2,8 +2,18 @@
 #line 1 "func.c"
 void osSpTaskLoad(void *);
 void osSpTaskStartGo();
-extern s32 D_8009DE10;
-typedef struct { char pad0[0x2208]; s32 m2208; s32 m220C; void *m2210; } R;
-extern R D_8009FE20;
-void func_80052860(void *arg0) { *(volatile s32 *)&D_8009DE10 = 0; D_8009FE20.m2210 = arg0; if (*(volatile s32 *)&D_8009FE20.m2208 == 0) { *(volatile s32 *)&D_8009FE20.m220C = 1; osSpTaskLoad(arg0); osSpTaskStartGo(arg0); } }
+extern s32 spTaskFlag;
+typedef struct SpTaskState { char pad0[0x2208]; s32 busy; s32 started; void *currentTask; } SpTaskState;
+extern SpTaskState spTaskState;
+
+/* Starts an RSP task: records it as the current task, and if the RSP is idle, marks it busy and loads and starts it. */
+void func_80052860(void *task) {
+    *(volatile s32 *)&spTaskFlag = 0;
+    spTaskState.currentTask = task;
+    if (*(volatile s32 *)&spTaskState.busy == 0) {
+        *(volatile s32 *)&spTaskState.started = 1;
+        osSpTaskLoad(task);
+        osSpTaskStartGo(task);
+    }
+}
 

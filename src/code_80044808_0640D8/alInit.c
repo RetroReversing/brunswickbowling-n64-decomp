@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80064280();                            /* extern */
-extern s32 D_80097C20;
+M2C_UNK alSynNew();                            /* extern */
+extern s32 audioSynthBlock;
 
-void alInit(s32 arg0) {
-    if (D_80097C20 == 0) {
-        D_80097C20 = arg0;
-        func_80064280();
+/* Initializes the audio synth once: stores the synth block and creates the synth if none is set yet. */ void alInit(s32 synthBlock) {
+    if (audioSynthBlock == 0) {
+        audioSynthBlock = synthBlock;
+        alSynNew();
     }
 }
 

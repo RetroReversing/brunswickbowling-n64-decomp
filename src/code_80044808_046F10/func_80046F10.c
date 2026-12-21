@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050DE8(s32, M2C_UNK *);              /* extern */
-extern M2C_UNK D_80079AB0;
+M2C_UNK freeScoreRecordBuffer(s32, M2C_UNK *);              /* extern */
+extern M2C_UNK assetTypeTable;
 
-void func_80046F10(void *arg0) {
-    u32 var_s0;
+/* Releases each 32-byte asset entry in obj's entry table (count at +0x10 of the table at obj+0xC8), using the asset type names in assetTypeTable. */ void func_80046F10(void *obj) {
+    u32 i;
     s32 pad[16];
 
     
-    for (var_s0 = 0; var_s0 < (u32) M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), u32 *, 0x10); var_s0 += 1) {
+    for (i = 0; i < (u32) M2C_FIELD(M2C_FIELD(obj, void **, 0xC8), u32 *, 0x10); i += 1) {
 
-            func_80050DE8(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC8), s32 *, 0x30) + (var_s0 << 5), &D_80079AB0);
+            freeScoreRecordBuffer(M2C_FIELD(M2C_FIELD(obj, void **, 0xC8), s32 *, 0x30) + (i << 5), &assetTypeTable);
 }
 }
 

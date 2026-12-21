@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8004CD7C(void *arg0, s32 arg1) {
-    s32 temp_v1;
-    void *var_v0;
+/* Walks a score node list from list->+4 and returns the node whose key at +0 equals key, or NULL if none matches. */ void *func_8004CD7C(void *list, s32 key) {
+    s32 nextNode;
+    void *node;
 
-    var_v0 = M2C_FIELD(arg0, void **, 4);
-    do { temp_v1 = M2C_FIELD(var_v0, s32 *, 4); } while (0);
-    if (temp_v1 != 0) {
+    node = M2C_FIELD(list, void **, 4);
+    do { nextNode = M2C_FIELD(node, s32 *, 4); } while (0);
+    if (nextNode != 0) {
 for (;;)
 {
-        if (M2C_FIELD(var_v0, s32 *, 0) != arg1) {
-            if (temp_v1 == 0) {
+        if (M2C_FIELD(node, s32 *, 0) != key) {
+            if (nextNode == 0) {
                 goto block_4;
             }
             continue;
@@ -33,8 +33,8 @@ break;
 }
     } else {
 block_4:
-        var_v0 = NULL;
+        node = NULL;
     }
-    return var_v0;
+    return node;
 }
 

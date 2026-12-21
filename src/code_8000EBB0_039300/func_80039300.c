@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004CDEC(M2C_UNK, M2C_UNK);                /* extern */
+s32 allocFromHeapTop(M2C_UNK, M2C_UNK);                /* extern */
 
-void *func_80039300(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x34) = func_8004CDEC(0x2A00, 4);
-    return arg0;
+/* Allocates a 0x2A00-byte buffer from the heap top into field +0x34 of the text handle. Returns handle. */ void *func_80039300(void *handle) {
+    M2C_FIELD(handle, s32 *, 0x34) = allocFromHeapTop(0x2A00, 4);
+    return handle;
 }
 

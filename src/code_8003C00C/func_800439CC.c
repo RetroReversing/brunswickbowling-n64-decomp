@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002AB14();
-extern s32 D_8008B3DC;
-extern s32 D_8008F2C4;
+s32 randRange();
+extern s32 oilPatternIndex;
+extern s32 randomDelayTable;
 
-void func_800439CC(void) {
-    char *var_s0;
-    s32 var_s1;
+/* When the game state is 14, fills the 10-entry delay table with random delays of 6 to 11 frames. */ void func_800439CC(void) {
+    char *entry;
+    s32 i;
 
-    if ((D_8008B3DC ^ 0xE) == 0) {
-        var_s1 = 0;
-        var_s0 = &D_8008F2C4;
+    if ((oilPatternIndex ^ 0xE) == 0) {
+        i = 0;
+        entry = &randomDelayTable;
         do {
-            *(s32 *)var_s0 = func_8002AB14(6) + 6;
-            var_s1 += 1;
-            var_s0 += 4;
-        } while (var_s1 < 0xA);
+            *(s32 *)entry = randRange(6) + 6;
+            i += 1;
+            entry += 4;
+        } while (i < 0xA);
     }
 }
 

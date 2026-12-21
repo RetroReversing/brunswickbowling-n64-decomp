@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_97214a3bc5187144eb21.h"
+#include "decompdecomp_sync_095ecb79b4fe4f511b94.h"
 #line 1 "func.c"
 /* identical to __rmonClearBreak in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -29,18 +29,18 @@ typedef struct {
     u32 *breakAddress;
     u32 oldInstruction;
 } BREAKINFO;
-extern BREAKINFO D_800A8270[];
+extern BREAKINFO tempBreakTarget[];
 extern BREAKINFO D_800A82F8[];
-u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 val);
+u32 rmonReadWordAt(u32 *addr);
+void rmonWriteWordBlocking(u32 *addr, u32 val);
 void osWritebackDCache(void *, s32);
 void osInvalICache(void *, s32);
 
-/* Removes a debugger breakpoint: restores the original instruction if it is still a break, then replies to the host. */ s32 __rmonClearBreak(ClrBkptRequest *rawRequest) {
+/* Removes a debugger breakpoint: restores the original instruction if it is still a break, then replies to the host. */ /* Removes a debugger breakpoint: restores the original instruction if it is still a break, then replies to the host. */ s32 __rmonClearBreak(ClrBkptRequest *rawRequest) {
     register KKClrBkptRequest *request = (KKClrBkptRequest *)rawRequest;
     register BREAKINFO *whichBreak;
     KKBkptEvent reply;
-    u32 instruction;
+    u32 currentInsn;
 
     if (request->breakpoint >= 16) {
         return -2;
@@ -51,17 +51,17 @@ void osInvalICache(void *, s32);
         if (whichBreak->breakAddress == NULL) {
             return -2;
         }
-        instruction = __rmonReadWordAt(whichBreak->breakAddress);
-        if ((instruction & 0xFC00003F) == 0xD) {
-            __rmonWriteWordTo(whichBreak->breakAddress, whichBreak->oldInstruction);
+        currentInsn = rmonReadWordAt(whichBreak->breakAddress);
+        if ((currentInsn & 0xFC00003F) == 0xD) {
+            rmonWriteWordBlocking(whichBreak->breakAddress, whichBreak->oldInstruction);
         }
     } else {
-        whichBreak = &D_800A8270[request->breakpoint];
+        whichBreak = &tempBreakTarget[request->breakpoint];
         if (whichBreak->breakAddress == NULL) {
             return -2;
         }
-        instruction = *whichBreak->breakAddress;
-        if ((instruction & 0xFC00003F) == 0xD) {
+        currentInsn = *whichBreak->breakAddress;
+        if ((currentInsn & 0xFC00003F) == 0xD) {
             *whichBreak->breakAddress = whichBreak->oldInstruction;
             osWritebackDCache(whichBreak->breakAddress, 4);
             osInvalICache(whichBreak->breakAddress, 4);

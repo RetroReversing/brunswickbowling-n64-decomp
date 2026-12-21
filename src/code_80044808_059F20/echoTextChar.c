@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005AE14();                            /* extern */
+M2C_UNK sendDebugChar();                            /* extern */
 
-s32 echoTextChar(s32 arg0) {
-    func_8005AE14();
-    return arg0;
+/* Sends ch to the debug console and returns it. */ s32 echoTextChar(s32 ch) {
+    sendDebugChar();
+    return ch;
 }
 

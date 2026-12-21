@@ -14,49 +14,49 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BDE4();
-s32 func_8001BE7C();
-s32 func_8001C08C();
-s32 func_8002AAC0();
-s32 func_800375C0();
-extern s32 D_80082780;
+s32 queueItem();
+s32 queueSequenceNode();
+s32 forwardToTarget();
+s32 setRandomSeed();
+s32 startVoiceRequest();
+extern s32 tempoEventObj;
 extern char D_80082F78[];
 extern char D_8008C894[];
 extern char D_8008C8AC[];
 
-s32 func_800138E4(void *arg0, s32 arg1, s32 arg2) {
+/* Handles tempo message 0x20A for the tempo event object: runs its callback and starts the matching voice request. */ s32 func_800138E4(void *obj, s32 arg1, s32 msgType) {
     s32 (*temp_v0)(s32);
-    s32 var_v1;
+    s32 handled;
     void *temp_v0_2;
-    void *temp_v1;
+    void *node;
 
-    if (arg2 == 0x20A) {
-        if (D_80082780 == arg0) {
-            func_8002AAC0(-1);
-            var_v1 = 1;
-            if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-                var_v1 = 0;
+    if (msgType == 0x20A) {
+        if (tempoEventObj == obj) {
+            setRandomSeed(-1);
+            handled = 1;
+            if (M2C_FIELD(obj, s32 *, 0x20) != 0) {
+                handled = 0;
             } else {
-                temp_v0 = M2C_FIELD(arg0, s32 (**)(s32), 0x38);
+                temp_v0 = M2C_FIELD(obj, s32 (**)(s32), 0x38);
                 if (temp_v0 != NULL) {
-                    var_v1 = temp_v0(M2C_FIELD(arg0, s32 *, 0x3C));
+                    handled = temp_v0(M2C_FIELD(obj, s32 *, 0x3C));
                 }
             }
-            if (var_v1 != 0) {
-                if (M2C_FIELD(arg0, void **, 0x34) != (void *)-1) {
-                    func_800375C0(D_8008C894, 1);
-                    temp_v1 = M2C_FIELD(arg0, void **, 0x34);
-                    if ((temp_v1 == NULL) || (temp_v0_2 = M2C_FIELD(temp_v1, void **, 0x10), (M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x44)(temp_v1 + M2C_FIELD(temp_v0_2, s16 *, 0x40)) == 0))) {
-                        func_8001BDE4(D_80082F78, M2C_FIELD(arg0, void **, 0x34));
+            if (handled != 0) {
+                if (M2C_FIELD(obj, void **, 0x34) != (void *)-1) {
+                    startVoiceRequest(D_8008C894, 1);
+                    node = M2C_FIELD(obj, void **, 0x34);
+                    if ((node == NULL) || (temp_v0_2 = M2C_FIELD(node, void **, 0x10), (M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x44)(node + M2C_FIELD(temp_v0_2, s16 *, 0x40)) == 0))) {
+                        queueItem(D_80082F78, M2C_FIELD(obj, void **, 0x34));
                         goto __shared_return_0;
                     }
-                    func_8001BE7C(D_80082F78, M2C_FIELD(arg0, void **, 0x34));
-                    func_8001C08C(D_80082F78, arg0);
+                    queueSequenceNode(D_80082F78, M2C_FIELD(obj, void **, 0x34));
+                    forwardToTarget(D_80082F78, obj);
                     goto __shared_return_0;
                 }
                 goto block_13;
             }
-            func_800375C0(D_8008C8AC, 1);
+            startVoiceRequest(D_8008C8AC, 1);
 block_13:
             __shared_return_0:
     return 0;

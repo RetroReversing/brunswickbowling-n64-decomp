@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800144C4(void *arg0) {
-    void *temp_v0;
-    void *temp_v1;
+/* Calls the virtual slot at +0xC on the child object at obj+0x34, using the child's this-offset stored in its vtable at +0x8. */ void func_800144C4(void *obj) {
+    void *childVtable;
+    void *child;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x34);
-    temp_v0 = M2C_FIELD(temp_v1, void **, 0x0);
-    M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0xC)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x8));
+    child = M2C_FIELD(obj, void **, 0x34);
+    childVtable = M2C_FIELD(child, void **, 0x0);
+    M2C_FIELD(childVtable, M2C_UNK (**)(void *), 0xC)(child + M2C_FIELD(childVtable, s16 *, 0x8));
 }
 

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800827A4;
+M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
+extern M2C_UNK blinkListHead;
 
-void func_800244DC(void) {
-    func_80016604(&D_800827A4);
+/* Menu item callback (registered by func_800248A8): runs blinkListProcess on blinkListHead. */ /* Menu item callback (added to a menu in menuHandler at func_800248A8): runs blinkListProcess on blinkListHead. */ void func_800244DC(void) {
+    blinkListProcess(&blinkListHead);
 }
 

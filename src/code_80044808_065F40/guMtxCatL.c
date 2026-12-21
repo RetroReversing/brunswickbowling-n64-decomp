@@ -23,16 +23,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK guMtxF2L(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK guMtxCatF(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_800660D8(M2C_UNK *, s32);              /* extern */
+M2C_UNK guMtxL2F(M2C_UNK *, s32);              /* extern */
 
-void guMtxCatL(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    char sp10[0x40];
-    char sp50[0x40];
-    char sp90[0x40];
+/* Multiplies two fixed-point libultra matrices: converts both to float, multiplies them, and converts the product back into out. */ void guMtxCatL(s32 left, s32 right, M2C_UNK out) {
+    char leftF[0x40];
+    char rightF[0x40];
+    char productF[0x40];
 
-    func_800660D8(sp10, arg0);
-    func_800660D8(sp50, arg1);
-    guMtxCatF(sp10, sp50, sp90);
-    guMtxF2L(sp90, arg2);
+    guMtxL2F(leftF, left);
+    guMtxL2F(rightF, right);
+    guMtxCatF(leftF, rightF, productF);
+    guMtxF2L(productF, out);
 }
 

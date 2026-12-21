@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001B630(M2C_UNK *);                   /* extern */
+M2C_UNK initListObject(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082F78;
 
-void func_8001C0BC(void) {
-    func_8001B630(&D_80082F78);
+/* Initialises the static list object at D_80082F78 through initListObject. Called through a pointer. */ void func_8001C0BC(void) {
+    initListObject(&D_80082F78);
 }
 

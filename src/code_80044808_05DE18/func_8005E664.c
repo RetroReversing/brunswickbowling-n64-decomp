@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8005E664(void *arg0, u8 *arg1) {
-    M2C_FIELD(arg0, u8 *, 0xBC) = (u8) *arg1;
-    return arg1 + 1;
+/* Copies the next source byte into the object's byte at +0xBC and returns the source pointer advanced by one. */ void *func_8005E664(void *obj, u8 *src) {
+    M2C_FIELD(obj, u8 *, 0xBC) = (u8) *src;
+    return src + 1;
 }
 

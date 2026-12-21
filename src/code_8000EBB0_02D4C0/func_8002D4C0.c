@@ -1,23 +1,26 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 extern s32 sprintfToBuffer();
-extern s32 D_80076A24;
-extern s32 D_80076A2C;
+extern s32 evenString;
+extern s32 signedDiffFormat;
 
-void func_8002D4C0(s32 arg0, s16 arg1) {
-    s32 n;
-    s32 *p;
-    s32 buf;
-    if (arg1 == 0) {
-        sprintfToBuffer(arg0 + 0xD6, &D_80076A24);
+/**
+ * Rename sign local.
+ */
+void func_8002D4C0(s32 rack, s16 diff) {
+    s32 signChar;
+    s32 *format;
+    s32 text;
+    if (diff == 0) {
+        sprintfToBuffer(rack + 0xD6, &evenString);
         return;
     }
-    buf = arg0 + 0xD6;
-    n = 0x20;
-    p = &D_80076A2C;
-    if (arg1 > 0) {
-        n = 0x2B;
+    text = rack + 0xD6;
+    signChar = 0x20;
+    format = &signedDiffFormat;
+    if (diff > 0) {
+        signChar = 0x2B;
     }
-    sprintfToBuffer(buf, p, n, arg1);
+    sprintfToBuffer(text, format, signChar, diff);
 }
 

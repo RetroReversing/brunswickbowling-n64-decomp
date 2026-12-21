@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001C210(void *, void **);             /* extern */
+M2C_UNK listInsertAfter(void *, void **);             /* extern */
 
 typedef struct { void *sp10; u32 pad10; void *sp18; u32 pad18; void *sp20; u32 pad20; void *sp28; u32 pad28; void *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
-void func_8001BDE4(void *arg0, void *arg1) {
-    void *temp_a0;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_a0_2;
-    stack_locals frame;
+/* Makes item the current entry if the queue is empty, linking it into the queue's list; otherwise stores it as the pending entry and notifies the current one. */ void func_8001BDE4(void *queue, void *item) {
+    void *first;
+    void *itemCls;
+    void *activeCls;
+    void *active;
+    stack_locals scratch;
 
-    if (M2C_FIELD(arg0, void **, 0x14) == NULL) {
-        M2C_FIELD(arg0, void **, 0x14) = arg1;
-        if (arg1 != NULL) {
-            temp_v0 = M2C_FIELD(arg1, void **, 0x10);
-            M2C_FIELD(temp_v0, M2C_UNK (**)(void *), 0x4C)(arg1 + M2C_FIELD(temp_v0, s16 *, 0x48));
-            temp_a0 = M2C_FIELD(arg0, void **, 0x14);
-            frame.sp38 = arg0 + 8;
-            frame.sp18 = temp_a0;
-            frame.sp30 = temp_a0;
-            frame.sp28 = temp_a0;
-            func_8001C210(temp_a0, &frame.sp38);
-            frame.sp20 = frame.sp28;
-            frame.sp10 = frame.sp18;
+    if (M2C_FIELD(queue, void **, 0x14) == NULL) {
+        M2C_FIELD(queue, void **, 0x14) = item;
+        if (item != NULL) {
+            itemCls = M2C_FIELD(item, void **, 0x10);
+            M2C_FIELD(itemCls, M2C_UNK (**)(void *), 0x4C)(item + M2C_FIELD(itemCls, s16 *, 0x48));
+            first = M2C_FIELD(queue, void **, 0x14);
+            scratch.sp38 = queue + 8;
+            scratch.sp18 = first;
+            scratch.sp30 = first;
+            scratch.sp28 = first;
+            listInsertAfter(first, &scratch.sp38);
+            scratch.sp20 = scratch.sp28;
+            scratch.sp10 = scratch.sp18;
         }
     } else {
-        M2C_FIELD(arg0, void **, 0x18) = arg1;
-        temp_a0_2 = M2C_FIELD(arg0, void **, 0x14);
-        temp_v0_2 = M2C_FIELD(temp_a0_2, void **, 0x10);
-        M2C_FIELD(temp_v0_2, M2C_UNK (**)(void *), 0x5C)(temp_a0_2 + M2C_FIELD(temp_v0_2, s16 *, 0x58));
+        M2C_FIELD(queue, void **, 0x18) = item;
+        active = M2C_FIELD(queue, void **, 0x14);
+        activeCls = M2C_FIELD(active, void **, 0x10);
+        M2C_FIELD(activeCls, M2C_UNK (**)(void *), 0x5C)(active + M2C_FIELD(activeCls, s16 *, 0x58));
     }
 }
 

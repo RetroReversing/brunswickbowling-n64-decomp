@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800897EC[];
+extern char tiebreakPairTables[];
 
-s32 func_80031640(void *arg0, s32 arg1) {
-    s32 var_a2;
-    s32 var_a3;
-    char *var_t0;
+/* Walks the tiebreak pair table selected by obj+0x78 and returns the partner of player in the first pair whose flag at obj+0x49 matches. */ s32 func_80031640(void *obj, s32 player) {
+    s32 pairA;
+    s32 pairB;
+    char *cursor;
 
-    var_a3 = 0;
-    var_a2 = 0;
-    var_t0 = *(s32 *)((M2C_FIELD(arg0, s32 *, 0x78) * 4) + D_800897EC);
+    pairB = 0;
+    pairA = 0;
+    cursor = *(s32 *)((M2C_FIELD(obj, s32 *, 0x78) * 4) + tiebreakPairTables);
 loop_1:
-    var_a2 += 1;
-    if (var_a2 >= var_a3) {
+    pairA += 1;
+    if (pairA >= pairB) {
 do {
-        var_a3 += 1;
-        var_a2 = 0;
+        pairB += 1;
+        pairA = 0;
 } while (0);
 }
-    if (*(u8 *)var_t0 == (M2C_FIELD(arg0, u8 *, 0x49) - 1)) {
-    if (arg1 == var_a3) {
-    return var_a2;
+    if (*(u8 *)cursor == (M2C_FIELD(obj, u8 *, 0x49) - 1)) {
+    if (player == pairB) {
+    return pairA;
 }
     else {
-        var_t0 += 1;
-        if (arg1 == var_a2) {
-            return var_a3;
+        cursor += 1;
+        if (player == pairA) {
+            return pairB;
         }
         goto loop_1;
     }}
     else {
-        var_t0 += 1;
+        cursor += 1;
         goto loop_1;
     }}
 

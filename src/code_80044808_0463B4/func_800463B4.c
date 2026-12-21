@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_80079950[];
-extern char D_8008F2F0[];
+extern char emptyRootObject7[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_8008F2F0;
-void func_800463B4(void) {
-    void *temp_v0;
+/* Sets up emptyRootObject7 as a root with an empty self-linked child list and its type pointers. */ void func_800463B4(void) {
+    void *listHead;
 
     do {
-    ((PtrRec_D_8008F2F0 *) D_8008F2F0)->f10 = D_80075A20;
-    temp_v0 = D_8008F2F0 + 8;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_8008F2F0 *) D_8008F2F0)->f8 = temp_v0;
-    ((PtrRec_D_8008F2F0 *) D_8008F2F0)->f10 = D_80079950;
+    ((PtrRec_D_8008F2F0 *) emptyRootObject7)->f10 = containerObjectType;
+    listHead = emptyRootObject7 + 8;
+    M2C_FIELD(listHead, void **, 4) = listHead;
+    ((PtrRec_D_8008F2F0 *) emptyRootObject7)->f8 = listHead;
+    ((PtrRec_D_8008F2F0 *) emptyRootObject7)->f10 = D_80079950;
     } while (0);
 }
 

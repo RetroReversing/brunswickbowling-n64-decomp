@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_80075FF0[];
-extern char D_80089830[];
+extern char pendingVoice[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80089830;
-void func_80024E8C(void) {
+/* Sets up the pending voice list head: makes it its own empty list and sets its +0x10 slot (the second store overwrites the first). */ void func_80024E8C(void) {
     void *temp_v0;
 
     do {
-    ((PtrRec_D_80089830 *) D_80089830)->f10 = D_80075A20;
-    temp_v0 = D_80089830 + 8;
+    ((PtrRec_D_80089830 *) pendingVoice)->f10 = containerObjectType;
+    temp_v0 = pendingVoice + 8;
     M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_80089830 *) D_80089830)->f8 = temp_v0;
-    ((PtrRec_D_80089830 *) D_80089830)->f10 = D_80075FF0;
+    ((PtrRec_D_80089830 *) pendingVoice)->f8 = temp_v0;
+    ((PtrRec_D_80089830 *) pendingVoice)->f10 = D_80075FF0;
     } while (0);
 }
 

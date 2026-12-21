@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007DA44;
-extern void *D_80081AD0[];
+extern s32 playerCount;
+extern void *playerNameTable[];
 
-void func_8002E330(void *arg0) {
-    s32 var_a1;
-    void *var_a0;
+/* Clears the pin-scoring-disabled flag (+0x34) in each player's record for players whose state at +0x114 is zero. */ void func_8002E330(void *playerPinRecords) {
+    s32 playerIndex;
+    void *record;
 
-    var_a0 = arg0;
-    var_a1 = 0;
+    record = playerPinRecords;
+    playerIndex = 0;
 for (;;)
 {
-    if (var_a1 < D_8007DA44) {
-        if (M2C_FIELD(M2C_FIELD(D_80081AD0[var_a1], void **, 0x44), s32 *, 0x114) == 0) {
-            M2C_FIELD(var_a0, s8 *, 0x34) = 0;
+    if (playerIndex < playerCount) {
+        if (M2C_FIELD(M2C_FIELD(playerNameTable[playerIndex], void **, 0x44), s32 *, 0x114) == 0) {
+            M2C_FIELD(record, s8 *, 0x34) = 0;
         }
-        var_a0 += 0x18;
-        var_a1 += 1;
+        record += 0x18;
+        playerIndex += 1;
         continue;
     }
 break;

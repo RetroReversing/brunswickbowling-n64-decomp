@@ -18,38 +18,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011944(void *); /* matched callee */
-void func_80011BEC(s32); /* matched callee */
-void func_80016044(void *, u8 *); /* matched callee */
-u32 func_8002AB14(s32); /* matched callee */
-void func_80011994(void *, void *, s8); /* matched callee */
-extern u8 D_80073D54;
+void initRandomPlayerRec(void *); /* matched callee */
+void registerPlayer(s32); /* matched callee */
+void setPlayerName(void *, u8 *); /* matched callee */
+u32 randRange(s32); /* matched callee */
+void loadPlayerConfig(void *, void *, s8); /* matched callee */
+extern u8 defaultPlayerName;
 extern s32 D_8007D704;
 extern s32 D_8007DA40;
-extern char D_8007DA48[];
-extern s32 D_8007E4E0;
-extern char D_8007E4E4[];
+extern char playerRecs[];
+extern s32 currentPlayer;
+extern char playerConfigs[];
 extern u8 D_8008E9D0;
 
-void func_80013070(void) {
-    u8 *source_byte;
-    s32 destination;
-    u32 result;
-    s32 index;
+/* Resets player 1 for a new match: a random CPU config when D_8007D704 is set, otherwise a random config with the default name, then registers it. */ void func_80013070(void) {
+    u8 *defaultTag;
+    s32 recAddr;
+    u32 configIndex;
+    s32 playerIndex;
     D_8007DA40 = 1;
-    D_8007E4E0 = 0;
+    currentPlayer = 0;
     if (D_8007D704 != 0) {
-        result = func_8002AB14(7);
-        index = D_8007E4E0;
-        func_80011994((index * 0x1C4) + D_8007DA48, (result * 0x18) + D_8007E4E4, 2);
+        configIndex = randRange(7);
+        playerIndex = currentPlayer;
+        loadPlayerConfig((playerIndex * 0x1C4) + playerRecs, (configIndex * 0x18) + playerConfigs, 2);
         return;
     }
-    func_80011944(D_8007DA48);
-    func_80016044((D_8007E4E0 * 0x1C4) + (D_8007DA48 + 0xC), &D_80073D54);
-    source_byte = &D_8008E9D0;
-    destination = D_8007E4E0 * 0x1C4;
-    destination += (s32)D_8007DA48;
-    M2C_FIELD((void *)destination, u8 *, 0x1B8) = *source_byte;
-    func_80011BEC((s32) ((D_8007E4E0 * 0x1C4) + D_8007DA48));
+    initRandomPlayerRec(playerRecs);
+    setPlayerName((currentPlayer * 0x1C4) + (playerRecs + 0xC), &defaultPlayerName);
+    defaultTag = &D_8008E9D0;
+    recAddr = currentPlayer * 0x1C4;
+    recAddr += (s32)playerRecs;
+    M2C_FIELD((void *)recAddr, u8 *, 0x1B8) = *defaultTag;
+    registerPlayer((s32) ((currentPlayer * 0x1C4) + playerRecs));
 }
 

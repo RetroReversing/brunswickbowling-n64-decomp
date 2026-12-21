@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to __scAppendList in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scAppendList in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to scAppendList in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to scAppendList in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #64424513051 in project #15; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,29 +17,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void __scAppendList(void *arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v0_2;
+/* Appends a message to the end of the scheduler's retrace queue when its type is 2, otherwise to the second queue, then clears the message's link. */ void __scAppendList(void *sc, M2C_UNK *msg) {
+    M2C_UNK *tail;
+    M2C_UNK *otherTail;
 
-    if (M2C_FIELD(arg1, s32 *, 0x10) == 2) {
-        temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x26C);
-        if (temp_v0 != NULL) {
-            *temp_v0 = arg1;
+    if (M2C_FIELD(msg, s32 *, 0x10) == 2) {
+        tail = M2C_FIELD(sc, M2C_UNK **, 0x26C);
+        if (tail != NULL) {
+            *tail = msg;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x264) = arg1;
+            M2C_FIELD(sc, M2C_UNK **, 0x264) = msg;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x26C) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x280) = 1;
+        M2C_FIELD(sc, M2C_UNK **, 0x26C) = msg;
+        M2C_FIELD(sc, s32 *, 0x280) = 1;
     } else {
-        temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x270);
-        if (temp_v0_2 != NULL) {
-            *temp_v0_2 = arg1;
+        otherTail = M2C_FIELD(sc, M2C_UNK **, 0x270);
+        if (otherTail != NULL) {
+            *otherTail = msg;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x268) = arg1;
+            M2C_FIELD(sc, M2C_UNK **, 0x268) = msg;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x270) = arg1;
+        M2C_FIELD(sc, M2C_UNK **, 0x270) = msg;
     }
-    M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 8) & 3);
+    M2C_FIELD(msg, M2C_UNK **, 0) = NULL;
+    M2C_FIELD(msg, s32 *, 4) = (s32) (M2C_FIELD(msg, s32 *, 8) & 3);
 }
 

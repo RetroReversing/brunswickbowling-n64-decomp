@@ -15,52 +15,52 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern void **D_800A5AF0;
-extern void **D_800A5AF4;
-extern s32 D_800A5B08;
-extern M2C_UNK D_800A5B10;
+extern void **dmaActiveHead;
+extern void **dmaFreeHead;
+extern s32 dmaPendingMsgs;
+extern M2C_UNK dmaMsgQueue;
 
-void func_8005F2A4(void) {
-    M2C_UNK sp10;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void **temp_a1;
-    void **temp_v0_3;
-    void **var_v1;
-    void *temp_a0;
+/* Drains the completed DMA messages, then drops a reference on each active request; requests that reach zero are unlinked and moved to the free list. */ void func_8005F2A4(void) {
+    M2C_UNK msg;
+    s32 pendingLeft;
+    s32 refsLeft;
+    void **prev;
+    void **oldFreeHead;
+    void **req;
+    void *next;
 
-    if (D_800A5B08 != 0) {
+    if (dmaPendingMsgs != 0) {
         do {
-            osRecvMesg(&D_800A5B10, &sp10, 0);
-            temp_v0 = D_800A5B08 - 1;
-            D_800A5B08 = temp_v0;
-        } while (temp_v0 != 0);
+            osRecvMesg(&dmaMsgQueue, &msg, 0);
+            pendingLeft = dmaPendingMsgs - 1;
+            dmaPendingMsgs = pendingLeft;
+        } while (pendingLeft != 0);
     }
-    var_v1 = D_800A5AF0;
-    if (var_v1 != NULL) {
+    req = dmaActiveHead;
+    if (req != NULL) {
         do {
-            temp_v0_2 = M2C_FIELD(var_v1, s32 *, 8) - 1;
-            M2C_FIELD(var_v1, s32 *, 8) = temp_v0_2;
-            if (temp_v0_2 == 0) {
-                temp_a1 = M2C_FIELD(var_v1, void ***, 4);
-                if (temp_a1 != NULL) {
-                    *temp_a1 = M2C_FIELD(var_v1, void **, 0);
+            refsLeft = M2C_FIELD(req, s32 *, 8) - 1;
+            M2C_FIELD(req, s32 *, 8) = refsLeft;
+            if (refsLeft == 0) {
+                prev = M2C_FIELD(req, void ***, 4);
+                if (prev != NULL) {
+                    *prev = M2C_FIELD(req, void **, 0);
                 }
-                temp_a0 = M2C_FIELD(var_v1, void **, 0);
-                if (temp_a0 != NULL) {
-                    M2C_FIELD(temp_a0, void ***, 4) = (void **) M2C_FIELD(var_v1, void ***, 4);
+                next = M2C_FIELD(req, void **, 0);
+                if (next != NULL) {
+                    M2C_FIELD(next, void ***, 4) = (void **) M2C_FIELD(req, void ***, 4);
                 } else {
-                    D_800A5AF0 = M2C_FIELD(var_v1, void ***, 4);
+                    dmaActiveHead = M2C_FIELD(req, void ***, 4);
                 }
-                temp_v0_3 = D_800A5AF4;
-                M2C_FIELD(var_v1, void **, 0) = NULL;
-                D_800A5AF4 = var_v1;
-                M2C_FIELD(var_v1, void ***, 4) = temp_v0_3;
-                var_v1 = temp_a1;
+                oldFreeHead = dmaFreeHead;
+                M2C_FIELD(req, void **, 0) = NULL;
+                dmaFreeHead = req;
+                M2C_FIELD(req, void ***, 4) = oldFreeHead;
+                req = prev;
             } else {
-                var_v1 = M2C_FIELD(var_v1, void ***, 4);
+                req = M2C_FIELD(req, void ***, 4);
             }
-        } while (var_v1 != NULL);
+        } while (req != NULL);
     }
 }
 

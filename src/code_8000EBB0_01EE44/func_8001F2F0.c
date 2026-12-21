@@ -15,29 +15,29 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_800756B0[];
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_800837A0[];
 extern char D_800837F8[];
 
-void func_8001F2F0(void) {
+/* Initializes two empty container lists for message objects, the same way as initContainerLists. */ void func_8001F2F0(void) {
     char *__base_D_800837F8;
     char *__base_D_800837A0;
-    void *temp_v0;
-    void *temp_v0_2;
-    s32 **temp;
+    void *firstHeadNode;
+    void *secondHeadNode;
+    s32 **typeField;
 
     __base_D_800837A0 = D_800837A0;
-    temp_v0 = __base_D_800837A0 + 8;
-    (*(s32 **)((s8 *)__base_D_800837A0 + 0x10)) = D_80075A20;
-    (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;
-    (*(void **)((s8 *)__base_D_800837A0 + 8)) = temp_v0;
+    firstHeadNode = __base_D_800837A0 + 8;
+    (*(s32 **)((s8 *)__base_D_800837A0 + 0x10)) = containerObjectType;
+    (*(void **)((s8 *)firstHeadNode + 4)) = firstHeadNode;
+    (*(void **)((s8 *)__base_D_800837A0 + 8)) = firstHeadNode;
     (*(s32 **)((s8 *)__base_D_800837A0 + 0x10)) = D_800756B0;
     __base_D_800837F8 = D_800837F8;
-    temp_v0_2 = __base_D_800837F8 + 8;
-    temp = (s32 **)((s8 *)__base_D_800837F8 + 0x10);
-    (*temp) = D_80075A20;
-    (*(void **)((s8 *)temp_v0_2 + 4)) = temp_v0_2;
-    (*(void **)((s8 *)__base_D_800837F8 + 8)) = temp_v0_2;
+    secondHeadNode = __base_D_800837F8 + 8;
+    typeField = (s32 **)((s8 *)__base_D_800837F8 + 0x10);
+    (*typeField) = containerObjectType;
+    (*(void **)((s8 *)secondHeadNode + 4)) = secondHeadNode;
+    (*(void **)((s8 *)__base_D_800837F8 + 8)) = secondHeadNode;
     (*(s32 **)((s8 *)__base_D_800837F8 + 0x10)) = D_800756B0;
 }
 

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056764();                                /* extern */
-M2C_UNK func_80056770(s32);                         /* extern */
+s32 getCpuStatus();                                /* extern */
+M2C_UNK setCpuStatus(s32);                         /* extern */
 
-void restoreInterrupts(s32 arg0) {
-    func_80056770(func_80056764() | arg0);
+/* Sets the CPU status bits in interruptMask, re-enabling those interrupts. */ void restoreInterrupts(s32 interruptMask) {
+    setCpuStatus(getCpuStatus() | interruptMask);
 }
 

@@ -1,17 +1,18 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 typedef struct { s32 w[0x71]; } Blk800118B8;
-extern Blk800118B8 D_8007F218;
-Blk800118B8 *func_800118B8(s32 arg0, Blk800118B8 *arg1, Blk800118B8 *arg2)
+extern Blk800118B8 scratchRecord;
+
+/* Copies a 0x71-word record from src into dst, or into scratchRecord when dst is NULL. The second word of dst (its id) is kept. Returns dst. */
+Blk800118B8 *func_800118B8(s32 unused, Blk800118B8 *src, Blk800118B8 *dst)
 {
     volatile s32 save;
-    if (arg2 == NULL)
+    if (dst == NULL)
     {
-        arg2 = &D_8007F218;
+        dst = &scratchRecord;
     }
-    save = arg2->w[1];
-    *arg2 = *arg1;
-    arg2->w[1] = save;
-    return arg2;
+    save = dst->w[1];
+    *dst = *src;
+    dst->w[1] = save;
+    return dst;
 }
-

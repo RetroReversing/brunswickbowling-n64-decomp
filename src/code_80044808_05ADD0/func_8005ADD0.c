@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80097510[];
+extern char ctypeFlags[];
 
-s32 func_8005ADD0(s32 arg0) {
-    s32 var_a0;
+/* Returns the uppercase form of ch if it is a lowercase letter (ctypeFlags bit 4), otherwise ch. */ s32 func_8005ADD0(s32 ch) {
+    s32 upper;
 
-    var_a0 = arg0;
-    if (*(D_80097510 + (var_a0 & 0xFF)) & 4) {
-        var_a0 -= 0x20;
+    upper = ch;
+    if (*(ctypeFlags + (upper & 0xFF)) & 4) {
+        upper -= 0x20;
     }
-    return var_a0;
+    return upper;
 }
 

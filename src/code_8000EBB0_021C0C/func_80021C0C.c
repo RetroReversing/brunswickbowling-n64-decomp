@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800200F4(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80083BA8;
+M2C_UNK initContainerObject(M2C_UNK *);                   /* extern */
+extern M2C_UNK saveStream;
 
-void func_80021C0C(void) {
-    func_800200F4(&D_80083BA8);
+/* Initialises the saveStream global as a container object via initContainerObject. */ void func_80021C0C(void) {
+    initContainerObject(&saveStream);
 }
 

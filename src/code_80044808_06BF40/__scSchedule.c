@@ -17,109 +17,109 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006CF10();                                /* extern */
-s32 func_8006D060();                                /* extern */
+s32 readPendingCounter();                                /* extern */
+s32 readActiveCounter();                                /* extern */
 
-s32 __scSchedule(void *arg0, s32 **arg1, s32 **arg2, s32 arg3) {
+/* Hands the next RSP and RDP tasks from the audio and gfx queues to the free units, returns the flags still free */ s32 __scSchedule(void *sc, s32 **rspOut, s32 **rdpOut, s32 inFlags) {
     s32 * __repair_hoisted;
 
-    s32 *temp_s1;
-    s32 *temp_v0_2;
-    s32 *temp_v0_3;
-    s32 *temp_v1;
-    s32 *temp_v1_3;
-    s32 temp_s0;
-    s32 temp_s6;
-    s32 temp_v0;
-    s32 temp_v1_2;
-    s32 var_s2;
-    s32 var_v0;
+    s32 *gfxTask;
+    s32 *nextGfx;
+    s32 *nextGfx2;
+    s32 *nextAudio;
+    s32 *nextGfx3;
+    s32 retracePending;
+    s32 startFlags;
+    s32 taskType;
+    s32 gfxFlags;
+    s32 freeFlags;
+    s32 gfxEligible;
 
-    var_s2 = arg3;
-    temp_s6 = var_s2;
-    temp_s1 = (*(s32 **)((s8 *)arg0 + 0x268));
-    __repair_hoisted = (*(s32 **)((s8 *)arg0 + 0x264));
-    if (((*(s32 *)((s8 *)arg0 + 0x280)) != 0) && (var_s2 & 2)) {
-        if ((temp_s1 == NULL) || !((*(s32 *)((s8 *)temp_s1 + 8)) & 0x10)) {
-            *arg1 = __repair_hoisted;
-            (*(s32 *)((s8 *)arg0 + 0x280)) = 0;
-            temp_v1 = *(*(s32 **)((s8 *)arg0 + 0x264));
-            var_s2 &= ~2;
-            (*(s32 **)((s8 *)arg0 + 0x264)) = temp_v1;
-            if (temp_v1 == NULL) {
-                (*(s32 *)((s8 *)arg0 + 0x26C)) = 0;
+    freeFlags = inFlags;
+    startFlags = freeFlags;
+    gfxTask = (*(s32 **)((s8 *)sc + 0x268));
+    __repair_hoisted = (*(s32 **)((s8 *)sc + 0x264));
+    if (((*(s32 *)((s8 *)sc + 0x280)) != 0) && (freeFlags & 2)) {
+        if ((gfxTask == NULL) || !((*(s32 *)((s8 *)gfxTask + 8)) & 0x10)) {
+            *rspOut = __repair_hoisted;
+            (*(s32 *)((s8 *)sc + 0x280)) = 0;
+            nextAudio = *(*(s32 **)((s8 *)sc + 0x264));
+            freeFlags &= ~2;
+            (*(s32 **)((s8 *)sc + 0x264)) = nextAudio;
+            if (nextAudio == NULL) {
+                (*(s32 *)((s8 *)sc + 0x26C)) = 0;
             }
         } else {
             goto block_24;
         }
     } else {
-        if (temp_s1 != NULL) {
-            temp_s0 = func_8006CF10();
-            var_v0 = (s32) temp_s1 & -(temp_s0 == func_8006D060());
+        if (gfxTask != NULL) {
+            retracePending = readPendingCounter();
+            gfxEligible = (s32) gfxTask & -(retracePending == readActiveCounter());
         } else {
-            var_v0 = 0;
+            gfxEligible = 0;
         }
-        if (var_v0 != 0) {
-            temp_v0 = (*(s32 *)((s8 *)temp_s1 + 8)) & 7;
-            switch (temp_v0) {
+        if (gfxEligible != 0) {
+            taskType = (*(s32 *)((s8 *)gfxTask + 8)) & 7;
+            switch (taskType) {
             case 1:
             case 4:
             case 5:
                 break;
             case 3:
-                if ((*(s32 *)((s8 *)temp_s1 + 4)) & 0x20) {
-                    if (var_s2 & 2) {
-                        *arg1 = temp_s1;
-                        var_s2 &= ~2;
-                        if ((*(s32 *)((s8 *)temp_s1 + 4)) & 1) {
+                if ((*(s32 *)((s8 *)gfxTask + 4)) & 0x20) {
+                    if (freeFlags & 2) {
+                        *rspOut = gfxTask;
+                        freeFlags &= ~2;
+                        if ((*(s32 *)((s8 *)gfxTask + 4)) & 1) {
 do {
-                            *arg2 = temp_s1;
-                            var_s2 &= ~1;
+                            *rdpOut = gfxTask;
+                            freeFlags &= ~1;
 } while (0);
 }
-                        temp_v0_2 = (*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x268)) + 0));
-                        (*(s32 **)((s8 *)arg0 + 0x268)) = temp_v0_2;
-                        if (temp_v0_2 == NULL) {
-                            (*(s32 *)((s8 *)arg0 + 0x270)) = 0;
+                        nextGfx = (*(s32 **)((s8 *)(*(s32 **)((s8 *)sc + 0x268)) + 0));
+                        (*(s32 **)((s8 *)sc + 0x268)) = nextGfx;
+                        if (nextGfx == NULL) {
+                            (*(s32 *)((s8 *)sc + 0x270)) = 0;
                         }
                     }
-                } else if (var_s2 == 3) {
-                    *arg2 = temp_s1;
-                    *arg1 = temp_s1;
-                    temp_v0_3 = (*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x268)) + 0));
-                    var_s2 = 0;
-                    (*(s32 **)((s8 *)arg0 + 0x268)) = temp_v0_3;
-                    if (temp_v0_3 == NULL) {
-                        (*(s32 *)((s8 *)arg0 + 0x270)) = 0;
+                } else if (freeFlags == 3) {
+                    *rdpOut = gfxTask;
+                    *rspOut = gfxTask;
+                    nextGfx2 = (*(s32 **)((s8 *)(*(s32 **)((s8 *)sc + 0x268)) + 0));
+                    freeFlags = 0;
+                    (*(s32 **)((s8 *)sc + 0x268)) = nextGfx2;
+                    if (nextGfx2 == NULL) {
+                        (*(s32 *)((s8 *)sc + 0x270)) = 0;
                     }
                 }
                 break;
             case 2:
             case 6:
             case 7:
-                temp_v1_2 = (*(s32 *)((s8 *)temp_s1 + 4));
-                if (temp_v1_2 & 2) {
-                    if (var_s2 & 2) {
+                gfxFlags = (*(s32 *)((s8 *)gfxTask + 4));
+                if (gfxFlags & 2) {
+                    if (freeFlags & 2) {
 block_24:
-                        *arg1 = temp_s1;
-                        var_s2 &= ~2;
+                        *rspOut = gfxTask;
+                        freeFlags &= ~2;
                     }
-                } else if ((temp_v1_2 & 1) && (var_s2 & 1)) {
-                    *arg2 = temp_s1;
-                    temp_v1_3 = (*(s32 **)((s8 *)(*(s32 **)((s8 *)arg0 + 0x268)) + 0));
-                    var_s2 &= ~1;
-                    (*(s32 **)((s8 *)arg0 + 0x268)) = temp_v1_3;
-                    if (temp_v1_3 == NULL) {
-                        (*(s32 *)((s8 *)arg0 + 0x270)) = 0;
+                } else if ((gfxFlags & 1) && (freeFlags & 1)) {
+                    *rdpOut = gfxTask;
+                    nextGfx3 = (*(s32 **)((s8 *)(*(s32 **)((s8 *)sc + 0x268)) + 0));
+                    freeFlags &= ~1;
+                    (*(s32 **)((s8 *)sc + 0x268)) = nextGfx3;
+                    if (nextGfx3 == NULL) {
+                        (*(s32 *)((s8 *)sc + 0x270)) = 0;
                     }
                 }
                 break;
             }
         }
     }
-    if (var_s2 != temp_s6) {
-        var_s2 = __scSchedule(arg0, arg1, arg2, var_s2);
+    if (freeFlags != startFlags) {
+        freeFlags = __scSchedule(sc, rspOut, rdpOut, freeFlags);
     }
-    return var_s2;
+    return freeFlags;
 }
 

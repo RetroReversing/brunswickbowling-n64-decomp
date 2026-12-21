@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __osIdCheckSum(u16 *arg0, u16 *arg1, u16 *arg2) {
-    char *var_a0;
-    u16 temp_v1;
-    u32 temp_a3;
+/* Computes the sum and inverted sum of the 14 halfwords (28 bytes) of the controller-pak ID block at id. */ s32 __osIdCheckSum(u16 *id, u16 *sum, u16 *invSum) {
+    char *p;
+    u16 word;
+    u32 end;
 
-    var_a0 = arg0;
-    temp_a3 = var_a0 + 0x1C;
-    *arg2 = 0;
-    *arg1 = 0;
+    p = id;
+    end = p + 0x1C;
+    *invSum = 0;
+    *sum = 0;
     do {
-        temp_v1 = *(u16 *)var_a0;
-        *arg1 += temp_v1;
-        var_a0 += 2;
-        *arg2 += ~temp_v1;
-    } while ((u32) var_a0 < temp_a3);
+        word = *(u16 *)p;
+        *sum += word;
+        p += 2;
+        *invSum += ~word;
+    } while ((u32) p < end);
     return 0;
 }
 

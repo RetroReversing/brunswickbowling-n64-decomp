@@ -1,19 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_8007B604 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __rmonHitBreak in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002C764 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80070AD4 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80096A04 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80085AC4 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __rmonHitBreak in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80023A84 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __rmonHitBreak in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80082EB4 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079904 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8010FEB4 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __rmonHitBreak in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -31,31 +17,32 @@ M2C_UNK __rmonStopUserThreads(M2C_UNK);             /* extern */
 M2C_UNK osInvalICache(s32 *, M2C_UNK);              /* extern */
 M2C_UNK osWritebackDCache(s32 *, M2C_UNK);          /* extern */
 M2C_UNK rmonFindFaultedThreads();                   /* extern */
-extern s32 *D_800A8270;
+extern s32 *tempBreakTarget;
 extern s32 D_800A8274;
-extern s32 *D_800A82F0;
+extern s32 *tempBreakFallthrough;
 extern s32 D_800A82F4;
 
-/* On a breakpoint hit, restores the original instructions at the breakpoint addresses (if still BREAK), then stops user threads and finds the faulted ones. */ void __rmonHitBreak(void) {
+/* On a breakpoint hit, restores the original instructions at the breakpoint addresses (if still BREAK), then stops user threads and finds the faulted ones. */
+void __rmonHitBreak(void) {
     u32 insn;
 
-    if (D_800A8270 != NULL) {
-        insn = *D_800A8270;
+    if (tempBreakTarget != NULL) {
+        insn = *tempBreakTarget;
         if ((insn & 0xFC00003F) == 0xD) {
-            *D_800A8270 = D_800A8274;
-            osWritebackDCache(D_800A8270, 4);
-            osInvalICache(D_800A8270, 4);
+            *tempBreakTarget = D_800A8274;
+            osWritebackDCache(tempBreakTarget, 4);
+            osInvalICache(tempBreakTarget, 4);
         }
-        D_800A8270 = NULL;
+        tempBreakTarget = NULL;
     }
-    if (D_800A82F0 != NULL) {
-        insn = *D_800A82F0;
+    if (tempBreakFallthrough != NULL) {
+        insn = *tempBreakFallthrough;
         if ((insn & 0xFC00003F) == 0xD) {
-            *D_800A82F0 = D_800A82F4;
-            osWritebackDCache(D_800A82F0, 4);
-            osInvalICache(D_800A82F0, 4);
+            *tempBreakFallthrough = D_800A82F4;
+            osWritebackDCache(tempBreakFallthrough, 4);
+            osInvalICache(tempBreakFallthrough, 4);
         }
-        D_800A82F0 = NULL;
+        tempBreakFallthrough = NULL;
     }
     __rmonStopUserThreads(0);
     rmonFindFaultedThreads();

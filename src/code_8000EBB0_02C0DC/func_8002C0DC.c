@@ -1,121 +1,121 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s32 func_8002BD80();
-s16 func_8002BE9C();
-s32 func_8002BEE0();
-s32 func_8002C478();
-s32 func_8002E720();
-s32 func_8002E75C();
-extern s32 D_8008AA60;
-extern s32 D_8008AB10;
+s32 isSplitLeave();
+s16 countKnockedPins();
+s32 updateFrameScore();
+s32 addFrameRoll();
+s32 tallyRollCounts();
+s32 tallyRollStat();
+extern s32 rollTallyPending;
+extern s32 playerPinRecords;
 
-void func_8002C0DC(void *arg0, s16 arg1, s16 arg2, s32 *arg3) {
-    s16 temp_v0;
+/* Records one roll into a bowler's frame: scores the pins knocked down, sets the roll's mark flags, and updates the stat tallies. */ void func_8002C0DC(void *frame, s16 pinsStandingBefore, s16 pinsStandingAfter, s32 *statRecords) {
+    s16 pinsKnocked;
     s32 i;
-    s32 i_c;
-    s32 i_b;
-    s32 temp_a0;
+    s32 k;
+    s32 j;
+    s32 statRecord;
 
-    temp_v0 = func_8002BE9C(arg0, arg1, arg2);
-    *(u8 *)((u8 *)arg0 + 0xE) += 1;
-    if (D_8008AB10 != 0) {
-        if (arg2 == 0) {
-            *(s8 *)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0xD) + 6) = 2;
-            *(s8 *)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0xD) + 0xF) = 0xA;
+    pinsKnocked = countKnockedPins(frame, pinsStandingBefore, pinsStandingAfter);
+    *(u8 *)((u8 *)frame + 0xE) += 1;
+    if (playerPinRecords != 0) {
+        if (pinsStandingAfter == 0) {
+            *(s8 *)((u8 *)frame + *(u8 *)((u8 *)frame + 0xD) + 6) = 2;
+            *(s8 *)((u8 *)frame + *(u8 *)((u8 *)frame + 0xD) + 0xF) = 0xA;
         } else {
-            *(s8 *)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0xD) + 0xF) = 0;
+            *(s8 *)((u8 *)frame + *(u8 *)((u8 *)frame + 0xD) + 0xF) = 0;
         }
-        *(u8 *)((u8 *)arg0 + 0xD) += 1;
-        D_8008AA60 = 1;
-        for (i_b = 0; i_b < 3; i_b++) {
-            do { temp_a0 = arg3[i_b]; } while (0);
-            if (temp_a0 != 0) {
-                func_8002E720(temp_a0, arg2 == 0);
+        *(u8 *)((u8 *)frame + 0xD) += 1;
+        rollTallyPending = 1;
+        for (j = 0; j < 3; j++) {
+            do { statRecord = statRecords[j]; } while (0);
+            if (statRecord != 0) {
+                tallyRollCounts(statRecord, pinsStandingAfter == 0);
             }
         }
         return;
     }
-    temp_a0 = *(s32 *)((u8 *)arg0 + 0);
-    if (temp_a0 != 0) {
-        func_8002C478(temp_a0, temp_v0);
+    statRecord = *(s32 *)((u8 *)frame + 0);
+    if (statRecord != 0) {
+        addFrameRoll(statRecord, pinsKnocked);
     }
-    *(s8 *)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0xD) + 0xF) = (s8) temp_v0;
-    D_8008AA60 = 0;
-    switch (*(u8 *)((u8 *)arg0 + 0xD)) {
+    *(s8 *)((u8 *)frame + *(u8 *)((u8 *)frame + 0xD) + 0xF) = (s8) pinsKnocked;
+    rollTallyPending = 0;
+    switch (*(u8 *)((u8 *)frame + 0xD)) {
     case 0:
-        if (arg2 != 0) {
-            if (func_8002BD80(arg2) != 0) {
-                *(u8 *)((u8 *)arg0 + 6) |= 1;
+        if (pinsStandingAfter != 0) {
+            if (isSplitLeave(pinsStandingAfter) != 0) {
+                *(u8 *)((u8 *)frame + 6) |= 1;
             }
         } else {
-            *(u8 *)((u8 *)arg0 + 6) |= 2;
+            *(u8 *)((u8 *)frame + 6) |= 2;
         }
-        D_8008AA60 = 1;
-        for (i_b = 0; i_b < 3; i_b++) {
-            do { temp_a0 = arg3[i_b]; } while (0);
-            if (temp_a0 != 0) {
-                func_8002E720(temp_a0, arg2 == 0);
+        rollTallyPending = 1;
+        for (j = 0; j < 3; j++) {
+            do { statRecord = statRecords[j]; } while (0);
+            if (statRecord != 0) {
+                tallyRollCounts(statRecord, pinsStandingAfter == 0);
             }
         }
         break;
     case 1:
-        if (*(u8 *)((u8 *)arg0 + 0xF) == 0xA) {
-            if (arg2 != 0) {
-                if (func_8002BD80(arg2) != 0) {
-                    *(u8 *)((u8 *)arg0 + 7) |= 1;
+        if (*(u8 *)((u8 *)frame + 0xF) == 0xA) {
+            if (pinsStandingAfter != 0) {
+                if (isSplitLeave(pinsStandingAfter) != 0) {
+                    *(u8 *)((u8 *)frame + 7) |= 1;
                 }
             } else {
-                *(u8 *)((u8 *)arg0 + 7) |= 2;
+                *(u8 *)((u8 *)frame + 7) |= 2;
             }
-            D_8008AA60 = 1;
-            for (i_c = 0; i_c < 3; i_c++) {
-                do { temp_a0 = arg3[i_c]; } while (0);
-                if (temp_a0 != 0) {
-                    func_8002E720(temp_a0, arg2 == 0);
+            rollTallyPending = 1;
+            for (k = 0; k < 3; k++) {
+                do { statRecord = statRecords[k]; } while (0);
+                if (statRecord != 0) {
+                    tallyRollCounts(statRecord, pinsStandingAfter == 0);
                 }
             }
         } else {
-            if (arg2 == 0) {
-                *(u8 *)((u8 *)arg0 + 7) |= 4;
+            if (pinsStandingAfter == 0) {
+                *(u8 *)((u8 *)frame + 7) |= 4;
             }
             for (i = 0; i < 3; i++) {
-                do { temp_a0 = arg3[i]; } while (0);
-                if (temp_a0 != 0) {
-                    func_8002E75C(temp_a0, arg2 == 0);
+                do { statRecord = statRecords[i]; } while (0);
+                if (statRecord != 0) {
+                    tallyRollStat(statRecord, pinsStandingAfter == 0);
                 }
             }
         }
         break;
     case 2:
 ;
-        if ((*(u8 *)((u8 *)arg0 + 0xF) == 0xA) && (*(u8 *)((u8 *)arg0 + 0x10) < 0xA)) {
-            if (arg2 == 0) {
-                *(u8 *)((u8 *)arg0 + 8) |= 4;
+        if ((*(u8 *)((u8 *)frame + 0xF) == 0xA) && (*(u8 *)((u8 *)frame + 0x10) < 0xA)) {
+            if (pinsStandingAfter == 0) {
+                *(u8 *)((u8 *)frame + 8) |= 4;
             }
             for (i = 0; i < 3; i++) {
-                do { temp_a0 = arg3[i]; } while (0);
-                if (temp_a0 != 0) {
-                    func_8002E75C(temp_a0, arg2 == 0);
+                do { statRecord = statRecords[i]; } while (0);
+                if (statRecord != 0) {
+                    tallyRollStat(statRecord, pinsStandingAfter == 0);
                 }
             }
         } else {
-            if (((arg2 * 0x10000) >> 0x10) != 0) {
-                if (func_8002BD80((s16) ((arg2 * 0x10000) >> 0x10)) != 0) {
-                    *(u8 *)((u8 *)arg0 + 8) |= 1;
+            if (((pinsStandingAfter * 0x10000) >> 0x10) != 0) {
+                if (isSplitLeave((s16) ((pinsStandingAfter * 0x10000) >> 0x10)) != 0) {
+                    *(u8 *)((u8 *)frame + 8) |= 1;
                 }
             } else {
-                *(u8 *)((u8 *)arg0 + 8) |= 2;
+                *(u8 *)((u8 *)frame + 8) |= 2;
             }
-            D_8008AA60 = 1;
+            rollTallyPending = 1;
             for (i = 0; i < 3; i++) {
-                do { temp_a0 = arg3[i]; } while (0);
-                if (temp_a0 != 0) {
-                    func_8002E720(temp_a0, arg2 == 0);
+                do { statRecord = statRecords[i]; } while (0);
+                if (statRecord != 0) {
+                    tallyRollCounts(statRecord, pinsStandingAfter == 0);
                 }
             }
         }
         break;
     }
-    *(u8 *)((u8 *)arg0 + 0xD) += 1;
-    func_8002BEE0(arg0);
+    *(u8 *)((u8 *)frame + 0xD) += 1;
+    updateFrameScore(frame);
 }

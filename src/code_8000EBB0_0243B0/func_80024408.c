@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800233FC();
 
-void func_80024408(void *arg0) {
-    func_800233FC(arg0, M2C_FIELD(arg0, s16 *, 0x20));
+/* Runs the tempo event update for this object, using the value stored at +0x20. */ void func_80024408(void *tempo) {
+    func_800233FC(tempo, M2C_FIELD(tempo, s16 *, 0x20));
 }
 

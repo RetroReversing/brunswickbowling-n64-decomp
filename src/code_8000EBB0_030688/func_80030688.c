@@ -1,48 +1,48 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s32 func_800318E4();
-extern char D_8007F618[];
-extern char D_80081A08[];
+s32 sortPlayerOrder();
+extern char playerNames[];
+extern char playerOrder[];
 typedef struct
 {
     u8 pad0[0x28];
     s32 m28[16][23];
 } View_D_8007F618;
-void func_80030688(void *arg0, s32 *arg1, s32 arg2)
+/* Collects the indices of entries whose slot is free into out, sets *countPtr to the count, then sorts them. */ void func_80030688(void *state, s32 *countPtr, s32 out)
 {
   s32 arg2_late;
   u8 *__base_D_8007F618;
-  s32 __index_D_8007F618;
-  s32 var_a1;
-  s32 var_a3;
-  s32 var_a3_2;
-  s32 temp_a3;
+  s32 skipIdx;
+  s32 n;
+  s32 i;
+  s32 j;
+  s32 sel;
   u8 temp_v1;
-  u8 temp_v1_2;
-  arg2_late = arg2;
+  u8 idx;
+  arg2_late = out;
   __base_D_8007F618 = 0;
-  /*__repair_loop_weight*/{{{ var_a1 = 0; }}}
+  /*__repair_loop_weight*/{{{ n = 0; }}}
   {
-    var_a3 = 0;
+    i = 0;
   }
   for (;;)
   {
-    if (var_a3 < ((s32) (*((u8 *) (((char *) arg0) + 0x48)))))
+    if (i < ((s32) (*((u8 *) (((char *) state) + 0x48)))))
     {
-      View_D_8007F618 *__base_D_8007F618_a1;
-      s32 var_a3_2_a1;
-      { var_a3_2_a1 = (u8) (*(var_a3 + D_80081A08)); }
+      View_D_8007F618 *table;
+      s32 entry;
+      { entry = (u8) (*(i + playerOrder)); }
       {
-        __base_D_8007F618_a1 = (View_D_8007F618 *) D_8007F618;
+        table = (View_D_8007F618 *) playerNames;
       }
-      if ((__base_D_8007F618_a1->m28[var_a3_2_a1][0]) != 0)
+      if ((table->m28[entry][0]) != 0)
       {
- { *((u8 *) (arg2 + var_a1)) = var_a3_2_a1; var_a1 += 1; }
+ { *((u8 *) (out + n)) = entry; n += 1; }
       }
       {
         {
           {
-            var_a3 += 1;
+            i += 1;
           }
         }
       }
@@ -51,31 +51,31 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
     break;
   }
 
-  __index_D_8007F618 = -1;
-  if ((*((s32 *) (((char *) arg0) + 0x44))) < 4)
+  skipIdx = -1;
+  if ((*((s32 *) (((char *) state) + 0x44))) < 4)
   {
-    __index_D_8007F618 = ((*((s32 *) (((char *) arg0) + 0x78))) * 2) + 5;
-    temp_a3 = *(__index_D_8007F618 + D_80081A08);
-    if ((((View_D_8007F618 *) D_8007F618)->m28[temp_a3][0]) == 0)
+    skipIdx = ((*((s32 *) (((char *) state) + 0x78))) * 2) + 5;
+    sel = *(skipIdx + playerOrder);
+    if ((((View_D_8007F618 *) playerNames)->m28[sel][0]) == 0)
     {
-      *((u8 *) (arg2 + var_a1)) = temp_a3;
-      var_a1 += 1;
+      *((u8 *) (out + n)) = sel;
+      n += 1;
     }
   }
-  var_a3_2 = 0;
+  j = 0;
   for (;;)
   {
-    if (var_a3_2 < ((s32) (*((u8 *) (((char *) arg0) + 0x48)))))
+    if (j < ((s32) (*((u8 *) (((char *) state) + 0x48)))))
     {
-      { (void)&temp_v1_2;
-      temp_v1_2 = *(var_a3_2 + D_80081A08); }
-      if (((((View_D_8007F618 *) D_8007F618)->m28[temp_v1_2][0]) == 0) && (var_a3_2 != __index_D_8007F618))
+      { (void)&idx;
+      idx = *(j + playerOrder); }
+      if (((((View_D_8007F618 *) playerNames)->m28[idx][0]) == 0) && (j != skipIdx))
       {
-        *((u8 *) (arg2 + var_a1)) = temp_v1_2;
-        var_a1 += 1;
+        *((u8 *) (out + n)) = idx;
+        n += 1;
       }
-      var_a3_2 += 1;
-      if (var_a1 != (*arg1))
+      j += 1;
+      if (n != (*countPtr))
       {
         continue;
       }
@@ -83,7 +83,7 @@ void func_80030688(void *arg0, s32 *arg1, s32 arg2)
     break;
   }
 
-  *arg1 = var_a1;
-  func_800318E4(arg0, var_a1, arg2);
+  *countPtr = n;
+  sortPlayerOrder(state, n, out);
 }
 

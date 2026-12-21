@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_8008B3BC;
-s32 func_80013348();
-s32 func_80015DD0();
-s32 func_80032214();
+extern int statsEnabled;
+s32 resetMatchState();
+s32 initMatchState();
+s32 registerMatchSaveEntry();
 extern u8 D_80082760[];
-extern char D_8008B3A4[];
+extern char matchModeState[];
 
-s32 func_8001D2DC(void) {
-    func_80013348();
-    { char *base = (char *)&D_8008B3A4; *(int *)(base + 0x18) = 1; func_80032214(base); }
-    func_80015DD0(D_80082760);
+/* Starts a match: resets the per-match state, sets the match mode flag at +0x18, and resets the frame counter and the match record. Always returns 1. */ s32 func_8001D2DC(void) {
+    resetMatchState();
+    { char *modeState = (char *)&matchModeState; *(int *)(modeState + 0x18) = 1; registerMatchSaveEntry(modeState); }
+    initMatchState(D_80082760);
     return 1;
     
 }

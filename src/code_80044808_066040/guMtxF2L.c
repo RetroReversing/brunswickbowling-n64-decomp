@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void guMtxF2L(void *arg0, s32 *arg1) {
-    float (*__repair_matrix_rows)[4] = (float (*)[4])arg0;
+/* Converts a 4x4 float matrix into the N64 fixed-point integer/fraction layout (libultra guMtxF2L). */ void guMtxF2L(void *mf, s32 *mtx) {
+    float (*__repair_matrix_rows)[4] = (float (*)[4])mf;
     int __repair_matrix_row, __repair_matrix_pair;
     int __repair_matrix_first, __repair_matrix_second;
     int *__repair_matrix_integer, *__repair_matrix_fraction;
 
-    __repair_matrix_integer = (int *)arg1;
-    __repair_matrix_fraction = (int *)((u8 *)arg1 + 0x20);
+    __repair_matrix_integer = (int *)mtx;
+    __repair_matrix_fraction = (int *)((u8 *)mtx + 0x20);
 
     for (__repair_matrix_row = 0; __repair_matrix_row < 4; __repair_matrix_row++)
     for (__repair_matrix_pair = 0; __repair_matrix_pair < 2; __repair_matrix_pair++) {

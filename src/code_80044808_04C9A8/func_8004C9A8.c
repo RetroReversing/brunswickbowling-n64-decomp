@@ -5,47 +5,47 @@ typedef struct Blk { u32 addr; s32 pad4; s32 pad8; s32 size; u16 gen; s16 pad12;
 typedef struct Heap { s32 pad; Node *next; } Heap;
 
 s32 func_80050EA4();
-void *func_80071668(s32);
-s32 func_8007169C(s32, void *);
+void *poolPop(s32);
+s32 poolPush(s32, void *);
 s32 func_800716BC(Node *, void *, u32);
 extern u16 D_8009C790;
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 extern s32 D_8009DB00;
 
-void *func_8004C9A8(Heap *heap, s32 size, s32 align) {
-    Node *n = heap->next;
-    s32 mask = -align;
-    Blk *b = func_80071668(D_8009C898);
+/* Allocates size bytes from heap at the given alignment: finds a free gap in the node list, or returns NULL. */ void *func_8004C9A8(Heap *heap, s32 size, s32 align) {
+    Node *node = heap->next;
+    s32 alignMask = -align;
+    Blk *blk = poolPop(scoreHeap);
     u32 addr;
 
-    if (b != NULL) {
-        while (n->next != NULL) {
-            if (mask == -0x100) {
-                addr = n->next->base - size;
-                if ((addr & mask) != ((addr + size - 1) & mask)) {
-                    addr = ((addr + size) & mask) - size;
+    if (blk != NULL) {
+        while (node->next != NULL) {
+            if (alignMask == -0x100) {
+                addr = node->next->base - size;
+                if ((addr & alignMask) != ((addr + size - 1) & alignMask)) {
+                    addr = ((addr + size) & alignMask) - size;
                 }
             } else {
-                addr = (n->next->base - size) & mask;
+                addr = (node->next->base - size) & alignMask;
             }
-            if (addr >= n->base + n->size) {
+            if (addr >= node->base + node->size) {
                 goto found;
             }
-            n = n->next;
+            node = node->next;
         }
-        if ((s32)heap == D_8009C898) {
+        if ((s32)heap == scoreHeap) {
             D_8009DB00 = -1;
             func_80050EA4();
         }
-        func_8007169C(D_8009C898, b);
+        poolPush(scoreHeap, blk);
         return NULL;
 found:
-        b->addr = addr;
-        b->size = size;
-        b->owner = heap;
-        b->gen = D_8009C790;
-        func_800716BC(n, b, addr);
-        return b;
+        blk->addr = addr;
+        blk->size = size;
+        blk->owner = heap;
+        blk->gen = D_8009C790;
+        func_800716BC(node, blk, addr);
+        return blk;
     }
     return NULL;
 }

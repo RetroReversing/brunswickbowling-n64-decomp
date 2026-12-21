@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800375C0(void *, s32); /* matched callee */
+void startVoiceRequest(void *, s32); /* matched callee */
 extern M2C_UNK D_8008C894;
 
 typedef struct {
@@ -26,12 +26,12 @@ typedef struct {
     s32 m54;
     s32 m58;
 } Rec_func_8003C570_D_8008E6E0;
-extern Rec_func_8003C570_D_8008E6E0 D_8008E6E0;
+extern Rec_func_8003C570_D_8008E6E0 emptyRootObject6;
 
-s32 func_8003C570(void) {
-    func_800375C0(&D_8008C894, 0);
-    D_8008E6E0.m54 = 3;
-    D_8008E6E0.m58 = 0x3C;
+/* Starts the voice request on D_8008C894, sets the state at +0x54 to 3 and a 60-frame timer at +0x58 (inferred), and returns 1. */ s32 func_8003C570(void) {
+    startVoiceRequest(&D_8008C894, 0);
+    emptyRootObject6.m54 = 3;
+    emptyRootObject6.m58 = 0x3C;
     return 1;
 }
 

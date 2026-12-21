@@ -6,7 +6,7 @@
 /* identical to func_80064FEC in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BF74 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C13C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80012B0C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to callSubobjectVirtualAt in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FBCFC in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080BDC in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027D30 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
@@ -35,7 +35,7 @@
 /* identical to func_80087C0C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D96C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800963CC in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005BE0C in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to relocateBankHeader in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 offset; s32 unk4; } BankEntry;
 typedef struct {
     s32 count;
@@ -46,24 +46,24 @@ typedef struct {
     s32 unk14;
     BankEntry entries[1];
 } BankHeader;
-extern BankHeader *D_800A5A88;
+extern BankHeader *voiceBank;
 
 /* Converts a sound bank's offsets to absolute addresses once, at the given base.
  * Bit 0 of flags marks the bank as already relocated. */
-void func_8005BE0C(s32 base) {
-    s32 i;
+/* Converts a sound bank's offsets to absolute addresses once, at the given base. */ void func_8005BE0C(s32 base) {
+    s32 entryIndex;
     BankHeader *header;
 
     header = (BankHeader *)base;
     if (!(header->flags & 1)) {
-        if (D_800A5A88 == NULL) {
-            D_800A5A88 = header;
+        if (voiceBank == NULL) {
+            voiceBank = header;
         }
         header->flags = 1;
         header->unk10 = 0;
         header->unk14 = base + header->unk14;
-        for (i = 0; i < header->count; i++) {
-            header->entries[i].offset = base + header->entries[i].offset;
+        for (entryIndex = 0; entryIndex < header->count; entryIndex++) {
+            header->entries[entryIndex].offset = base + header->entries[entryIndex].offset;
         }
     }
 }

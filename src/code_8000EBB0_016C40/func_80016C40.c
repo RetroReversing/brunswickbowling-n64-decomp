@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016550();
-extern s32 D_8007E4E0;
+s32 setActiveItem();
+extern s32 currentPlayer;
 extern s32 D_80082DD8;
 extern char D_80082E70[];
 
-void func_80016C40(s32 arg0) {
-    D_8007E4E0 = 0;
+/* Resets the current player and the second selection global to zero, then makes item the active item. */ void func_80016C40(s32 item) {
+    currentPlayer = 0;
     D_80082DD8 = 0;
-    func_80016550(arg0, D_80082E70);
+    setActiveItem(item, D_80082E70);
 }
 

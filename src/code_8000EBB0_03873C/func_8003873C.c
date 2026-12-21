@@ -14,6 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Empty table callback.
+ */
 void func_8003873C(void) {
 
 }

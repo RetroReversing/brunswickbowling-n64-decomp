@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800298C0(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK layoutEntryBox(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 
-void func_80029B08(s32 arg0, s32 arg1, s32 arg2) {
-    func_800298C0(arg0 + 4, 0x122, 0x3D, 0x122, 0x8A, 0x20, 0x20, 0x40, arg1, arg2);
+/* Lays out the select menu box at a fixed position for the given entries and count. */ void func_80029B08(s32 menu, s32 entries, s32 count) {
+    layoutEntryBox(menu + 4, 0x122, 0x3D, 0x122, 0x8A, 0x20, 0x20, 0x40, entries, count);
 }
 

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80022250();
+s32 dispatchChildMessage();
 
-s32 func_800239C4(void *arg0, s32 arg1) {
-    s32 var_v0;
+/* Passes msg to the object's children unless its blocked flag at +0x18 is set; returns 0 when blocked. */ s32 func_800239C4(void *obj, s32 msg) {
+    s32 result;
 
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) { var_v0 = 0; } else { var_v0 = func_80022250(arg0, arg1 & 0xFF); }
-    return var_v0;
+    if (M2C_FIELD(obj, s32 *, 0x18) != 0) { result = 0; } else { result = dispatchChildMessage(obj, msg & 0xFF); }
+    return result;
 }
 

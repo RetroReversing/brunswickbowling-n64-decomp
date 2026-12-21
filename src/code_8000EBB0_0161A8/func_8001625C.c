@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001625C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = (s32) ((s32) (M2C_FIELD(arg0, s32 *, 4) + 1) % (s32) (M2C_FIELD(arg0, s32 *, 8) + 1));
+/* Advances the ring's read index at +4 by one, wrapping at the size stored at +8 plus one. */ void func_8001625C(void *ring) {
+    M2C_FIELD(ring, s32 *, 4) = (s32) ((s32) (M2C_FIELD(ring, s32 *, 4) + 1) % (s32) (M2C_FIELD(ring, s32 *, 8) + 1));
 }
 

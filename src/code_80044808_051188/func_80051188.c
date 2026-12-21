@@ -14,16 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009DB1C;
-extern u32 D_8009DB20;
+extern s32 drawQueueBase;
+extern u32 drawQueueCount;
 
 typedef struct { s32 w[12]; } Rec30;
 
-void func_80051188(Rec30 *arg0) {
-    if (D_8009DB20 < 0x1C2U) {
-        if (arg0->w[4] != 0) {
-            ((Rec30 *) D_8009DB1C)[D_8009DB20] = *arg0;
-            D_8009DB20 += 1;
+/**
+ * rename param, comment
+ */
+void func_80051188(Rec30 *rec) {
+    if (drawQueueCount < 0x1C2U) {
+        if (rec->w[4] != 0) {
+            ((Rec30 *) drawQueueBase)[drawQueueCount] = *rec;
+            drawQueueCount += 1;
         }
     }
 }

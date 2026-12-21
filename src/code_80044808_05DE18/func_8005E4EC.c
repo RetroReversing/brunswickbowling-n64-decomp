@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005E4EC(s32 arg0, s32 arg1) {
-    return arg1 + 1;
+/* Returns value + 1. The first argument is unused. No direct callers, so it is probably called through a function pointer table. */ s32 func_8005E4EC(s32 unused, s32 value) {
+    return value + 1;
 }
 

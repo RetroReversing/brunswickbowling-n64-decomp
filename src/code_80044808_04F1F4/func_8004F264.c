@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80071810(s32, s32, s32, s32);          /* extern */
 extern s32 D_8009CFC4;
 
-void func_8004F264(s32 arg0, s32 arg1, s32 arg2) {
-    func_80071810(D_8009CFC4, arg0, arg1 & 0xFFFF, arg2 & 0xFFFF);
+/* Forwards to func_80071810 with the global handle D_8009CFC4 and the low 16 bits of flags and value. */ void func_8004F264(s32 id, s32 flags, s32 value) {
+    func_80071810(D_8009CFC4, id, flags & 0xFFFF, value & 0xFFFF);
 }
 

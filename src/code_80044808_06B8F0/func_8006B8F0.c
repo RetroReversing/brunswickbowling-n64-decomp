@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006B8F0(s32 arg0) {
-    return arg0 + 0x78;
+/* Returns the address of the message queue field at offset 0x78 of a task block. */ s32 func_8006B8F0(s32 block) {
+    return block + 0x78;
 }
 

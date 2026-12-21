@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037C78();                            /* extern */
+M2C_UNK resetVoiceManager();                            /* extern */
 
-void func_80037D58(void) {
-    func_80037C78();
+/* Resets the voice manager; shared entry point used by the voice table reset and voice request queueing. */ void func_80037D58(void) {
+    resetVoiceManager();
 }
 

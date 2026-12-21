@@ -3,30 +3,30 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef struct { s32 f0; s32 f4; } Type_D_8008ED80;
 typedef struct { void *f0; s8 f4; s8 f5; s16 pad6; s32 f8; } Type_D_8008CEEC;
-extern Type_D_8008ED80 D_8008ED80;
-extern Type_D_8008CEEC D_8008CEEC;
-s32 func_80039738();
-s32 func_80039BC4();
-s32 func_80045050();
-extern const s32 D_800890E0;
-extern u8 D_800890E4;
-extern u32 D_8008E9E0;
+extern Type_D_8008ED80 hudRec;
+extern Type_D_8008CEEC blankEntry;
+s32 drawTextLine();
+s32 measureTextWidth();
+s32 drawHudRec();
+extern const s32 pressStartText;
+extern u8 pressStartHidden;
+extern u32 blinkTimer;
 
-void func_800227C8(void) {
-    s32 temp_a1;
-    s32 temp_v0;
-    Type_D_8008CEEC *temp_s0;
-    Type_D_8008ED80 *temp_a0;
+/* Draws the blinking "Press Start" prompt centered at the bottom of the screen, unless it is hidden. */ void func_800227C8(void) {
+    s32 textX;
+    s32 textWidth;
+    Type_D_8008CEEC *textObj;
+    Type_D_8008ED80 *rec;
 
-    if (D_800890E4 == 0) {
-        temp_s0 = &D_8008CEEC;
-        temp_v0 = (func_80039BC4((s32 *) temp_s0, D_800890E0) + 8) & ~1;
-        temp_a1 = 0x140 - (temp_v0 >> 1);
-        temp_a0 = &D_8008ED80;
-        temp_a0->f4 = 2;
-        func_80045050(temp_a0, temp_a1, 0x9B, 0, temp_v0, temp_s0->f8, 0, 0, 0, 0, 0);
-        if ((u32) (D_8008E9E0 % 1000) < 0x1F4U) {
-            func_80039738((s32 *) temp_s0, 8, 1, 0x140, 0x9B, D_800890E0);
+    if (pressStartHidden == 0) {
+        textObj = &blankEntry;
+        textWidth = (measureTextWidth((s32 *) textObj, pressStartText) + 8) & ~1;
+        textX = 0x140 - (textWidth >> 1);
+        rec = &hudRec;
+        rec->f4 = 2;
+        drawHudRec(rec, textX, 0x9B, 0, textWidth, textObj->f8, 0, 0, 0, 0, 0);
+        if ((u32) (blinkTimer % 1000) < 0x1F4U) {
+            drawTextLine((s32 *) textObj, 8, 1, 0x140, 0x9B, pressStartText);
         }
     }
 }

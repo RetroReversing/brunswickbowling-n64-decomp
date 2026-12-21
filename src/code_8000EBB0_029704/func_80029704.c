@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
-M2C_UNK func_80045050(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_800827A4;
-extern M2C_UNK D_8008ED80;
+M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
+M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+extern M2C_UNK blinkListHead;
+extern M2C_UNK hudRec;
 
-void func_80029704(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s1;
+/* Draws a box centered on the 320x240 screen: top and bottom edge strips with the edge color around a body of the body color. */ void func_80029704(s32 width, s32 height, s32 bodyColor, s32 edgeColor) {
+    s32 top;
+    s32 bottomEdgeY;
+    s32 left;
 
-    temp_s1 = 0x140 - (arg0 >> 1);
-    temp_s0 = 0x78 - (arg1 >> 1);
-    func_80045050(&D_8008ED80, temp_s1, temp_s0 - 5, 0, arg0, 4, 0x70, 0x80, 0xA0, arg3, 0);
-    func_80045050(&D_8008ED80, temp_s1, temp_s0 - 1, 0, arg0, 1, 0, 0, 0xFF, arg3, 0);
-    func_80045050(&D_8008ED80, temp_s1, temp_s0, 0, arg0, arg1, 0x20, 0x20, 0x40, arg2, 0);
-    temp_s0_2 = temp_s0 + arg1;
-    func_80045050(&D_8008ED80, temp_s1, temp_s0_2, 0, arg0, 1, 0, 0, 0xFF, arg3, 0);
-    func_80045050(&D_8008ED80, temp_s1, temp_s0_2 + 1, 0, arg0, 4, 0x70, 0x80, 0xA0, arg3, 0);
-    func_80016604(&D_800827A4);
+    left = 0x140 - (width >> 1);
+    top = 0x78 - (height >> 1);
+    drawHudRec(&hudRec, left, top - 5, 0, width, 4, 0x70, 0x80, 0xA0, edgeColor, 0);
+    drawHudRec(&hudRec, left, top - 1, 0, width, 1, 0, 0, 0xFF, edgeColor, 0);
+    drawHudRec(&hudRec, left, top, 0, width, height, 0x20, 0x20, 0x40, bodyColor, 0);
+    bottomEdgeY = top + height;
+    drawHudRec(&hudRec, left, bottomEdgeY, 0, width, 1, 0, 0, 0xFF, edgeColor, 0);
+    drawHudRec(&hudRec, left, bottomEdgeY + 1, 0, width, 4, 0x70, 0x80, 0xA0, edgeColor, 0);
+    blinkListProcess(&blinkListHead);
 }
 

@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8005DEBC(void *arg0, u8 *arg1) {
-    u8 temp_v0;
+/* Reads one flag byte from the stream into obj+0xB8; when it is set, copies the float at +0x2C to +0x50. Returns the advanced stream pointer. */ void *func_8005DEBC(void *obj, u8 *stream) {
+    u8 flag;
 
-    temp_v0 = *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xB8) = temp_v0;
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, f32 *, 0x50) = (f32) M2C_FIELD(arg0, f32 *, 0x2C);
+    flag = *stream++;
+    M2C_FIELD(obj, u8 *, 0xB8) = flag;
+    if (flag != 0) {
+        M2C_FIELD(obj, f32 *, 0x50) = (f32) M2C_FIELD(obj, f32 *, 0x2C);
     }
-    return arg1;
+    return stream;
 }
 

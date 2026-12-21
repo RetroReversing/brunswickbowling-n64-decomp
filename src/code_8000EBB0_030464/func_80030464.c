@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80012BA4(s32 *);                   /* extern */
-s8 func_8002AB14(s32);                          /* extern */
-s32 func_80031350(void *, s32 *);           /* extern */
-extern s32 D_8007F618;
-extern u8 D_80081A08[];
-extern s32 D_80089028;
-extern s32 D_8008B0F0;
+s32 clearRosterEntry(s32 *);                   /* extern */
+s8 randRange(s32);                          /* extern */
+s32 setActiveListItem(void *, s32 *);           /* extern */
+extern s32 playerNames;
+extern u8 playerOrder[];
+extern s32 rosterInitialized;
+extern s32 rosterList;
 
-void func_80030464(void *arg0) {
-    s32 *var_s1;
-    s32 var_s0;
+/* On first use, names the 100 roster slots and sets their initial order and state; then links the entry into rosterList. */ void func_80030464(void *entry) {
+    s32 *unusedPtr;
+    s32 i;
 
-    if (D_80089028 == 0) {
-        var_s0 = 0;
-        for (; var_s0 < 100; var_s0++) {
-            { func_80012BA4(((&D_8007F618) + var_s0 * 23)); }
-            *(var_s0 + D_80081A08) = var_s0;
+    if (rosterInitialized == 0) {
+        i = 0;
+        for (; i < 100; i++) {
+            { clearRosterEntry(((&playerNames) + i * 23)); }
+            *(i + playerOrder) = i;
         }
-        (*(s8 *)((s8 *)arg0 + 0x48)) = 0x64;
-        (*(s32 *)((s8 *)arg0 + 0x44)) = 0;
-        (*(s8 *)((s8 *)arg0 + 0x49)) = 1;
-        (*(s8 *)((s8 *)arg0 + 0x4B)) = func_8002AB14(0x80);
+        (*(s8 *)((s8 *)entry + 0x48)) = 0x64;
+        (*(s32 *)((s8 *)entry + 0x44)) = 0;
+        (*(s8 *)((s8 *)entry + 0x49)) = 1;
+        (*(s8 *)((s8 *)entry + 0x4B)) = randRange(0x80);
     }
-    { func_80031350(arg0, &D_8008B0F0); }
+    { setActiveListItem(entry, &rosterList); }
 }
 

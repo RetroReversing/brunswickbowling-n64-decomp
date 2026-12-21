@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004F0B8(M2C_UNK *, s32, s32);         /* extern */
+M2C_UNK allocScoreWindow(M2C_UNK *, s32, s32);         /* extern */
 extern M2C_UNK D_80071AAC;
 
-void func_8004F05C(s32 arg0, s32 arg1) {
-    func_8004F0B8(&D_80071AAC, arg0, arg1 & 0xFFFF);
+/* Allocates a score window for rect with the given kind, using the default score owner tag. */ void func_8004F05C(s32 rect, s32 kind) {
+    allocScoreWindow(&D_80071AAC, rect, kind & 0xFFFF);
 }
 

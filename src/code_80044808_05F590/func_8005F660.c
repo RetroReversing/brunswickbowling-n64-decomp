@@ -1,7 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_80099B50 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in runScTaskSync in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     u32 type;
     u32 flags;
@@ -29,22 +27,23 @@ typedef struct ScTask {
     s32 *msgQ;
     void *msg;
 } ScTask;
-typedef struct { u64 *data; u32 size; u64 *ucode; u64 *ucode_data; } Arg;
-s32 *func_8006B8F0(s32);
+typedef struct { u64 *data; u32 size; u64 *ucode; u64 *ucode_data; } RspTaskArgs;
+s32 *getTaskMesgQueue(s32);
 s32 osRecvMesg(s32 *, void *, s32);
 s32 osSendMesg(s32 *, void *, s32);
 extern u8 D_80001140[];
-extern s32 D_800A5B40;
-extern u8 *D_800A5B44;
+extern s32 audioScheduler;
+extern u8 *audioManager;
 extern u8 D_80001064[];
 
-/* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */ void func_8005F660(Arg *args) {
+/* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */
+void func_8005F660(RspTaskArgs *args) {
     ScTask task;
     s32 pad[4];
     void *msg[8];
 
     task.next = 0;
-    task.msgQ = (s32 *)(D_800A5B44 + 0x30);
+    task.msgQ = (s32 *)(audioManager + 0x30);
     task.msg = msg;
     task.flags = 2;
     task.t.data_ptr = args->data;
@@ -63,7 +62,6 @@ extern u8 D_80001064[];
     task.t.output_buff_size = 0;
     task.t.yield_data_ptr = 0;
     task.t.yield_data_size = 0;
-    osSendMesg(func_8006B8F0(D_800A5B40), &task, 1);
-    osRecvMesg((s32 *)(D_800A5B44 + 0x30), 0, 1);
+    osSendMesg(getTaskMesgQueue(audioScheduler), &task, 1);
+    osRecvMesg((s32 *)(audioManager + 0x30), 0, 1);
 }
-

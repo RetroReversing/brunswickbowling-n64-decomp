@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053330(s32);                         /* extern */
+M2C_UNK releaseHeapBlock(s32);                         /* extern */
 extern s32 D_80097050;
 extern s32 D_80097054;
 
-void func_80053D48(void) {
+/* If the stream pair at D_80097050/D_80097054 is set, releases both entries through releaseHeapBlock and clears them. */ void func_80053D48(void) {
     if (D_80097050 != 0) {
-        func_80053330(D_80097050);
+        releaseHeapBlock(D_80097050);
         D_80097050 = 0;
-        func_80053330(D_80097054);
+        releaseHeapBlock(D_80097054);
         D_80097054 = 0;
     }
 }

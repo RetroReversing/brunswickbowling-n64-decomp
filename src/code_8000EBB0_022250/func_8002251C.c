@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/* Returns 0. Used as a placeholder callback. */
 s32 func_8002251C(void) {
     return 0;
 }

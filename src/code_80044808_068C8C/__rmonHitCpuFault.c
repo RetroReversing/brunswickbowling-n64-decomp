@@ -18,7 +18,7 @@ M2C_UNK rmonFindFaultedThreads();                            /* extern */
 M2C_UNK __rmonMaskIdleThreadInts();                            /* extern */
 M2C_UNK __rmonStopUserThreads(M2C_UNK);                     /* extern */
 
-void __rmonHitCpuFault(void) {
+/* CPU fault handler for the debug monitor: masks idle-thread interrupts, stops user threads, then finds the faulted threads. */ void __rmonHitCpuFault(void) {
     __rmonMaskIdleThreadInts();
     __rmonStopUserThreads(0);
     rmonFindFaultedThreads();

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800370C4(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) ((f32) arg1 / (f32) M2C_FIELD(arg0, u16 *, 0x16));
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) ((f32) arg2 / (f32) M2C_FIELD(arg0, u16 *, 0x18));
+/* Sets the sprite's X and Y scale to the target size divided by its base width and height at 0x16 and 0x18. */ void func_800370C4(void *sprite, s16 targetWidth, s16 targetHeight) {
+    M2C_FIELD(sprite, f32 *, 0x2C) = (f32) ((f32) targetWidth / (f32) M2C_FIELD(sprite, u16 *, 0x16));
+    M2C_FIELD(sprite, f32 *, 0x30) = (f32) ((f32) targetHeight / (f32) M2C_FIELD(sprite, u16 *, 0x18));
 }
 

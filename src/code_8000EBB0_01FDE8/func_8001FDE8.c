@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001FDE8(void *arg0) {
-    s32 temp_v1;
+/* Slides the two channel levels at +0x24 by 20 units toward their targets at +0x28. When both have arrived, clears the active flag at +0x2C. Returns 1. */ s32 func_8001FDE8(void *channels) {
+    s32 level;
     s16 var_v0;
-    s32 var_a1;
-    void *var_a0;
+    s32 i;
+    void *channel;
 
-    var_a0 = arg0;
-    if (M2C_FIELD(var_a0, s32 *, 0x2C) != 0) {
-        var_a1 = 0;
-        if (M2C_FIELD(var_a0, s32 *, 0x24) == M2C_FIELD(var_a0, s32 *, 0x28)) {
-            M2C_FIELD(var_a0, s32 *, 0x2C) = 0;
+    channel = channels;
+    if (M2C_FIELD(channel, s32 *, 0x2C) != 0) {
+        i = 0;
+        if (M2C_FIELD(channel, s32 *, 0x24) == M2C_FIELD(channel, s32 *, 0x28)) {
+            M2C_FIELD(channel, s32 *, 0x2C) = 0;
         } else {
             do {
-                temp_v1 = M2C_FIELD(var_a0, s16 *, 0x24);
-                if ((M2C_FIELD(var_a0, s16 *, 0x28) - temp_v1) <= 0) { M2C_FIELD(var_a0, s16 *, 0x24) = (s16) (temp_v1 - 0x14); } else { M2C_FIELD(var_a0, s16 *, 0x24) = (s16) (temp_v1 + 0x14); }
-                var_a1 += 1;
-                var_a0 += 2;
-            } while (var_a1 < 2);
+                level = M2C_FIELD(channel, s16 *, 0x24);
+                if ((M2C_FIELD(channel, s16 *, 0x28) - level) <= 0) { M2C_FIELD(channel, s16 *, 0x24) = (s16) (level - 0x14); } else { M2C_FIELD(channel, s16 *, 0x24) = (s16) (level + 0x14); }
+                i += 1;
+                channel += 2;
+            } while (i < 2);
         }
     }
     return 1;

@@ -82,11 +82,11 @@ typedef struct {
         _a->words.w1 = _SHIFTL(t, 16, 16) | _SHIFTL(r, 0, 16); \
     }
 
-extern s16 D_80097B00[];
-s16 _getRate(f64 vol, f64 tgt, s32 count, u16 *ratel);
+extern s16 panGainTable[];
+s16 computeRateStep(f64 vol, f64 tgt, s32 count, u16 *ratel);
 u32 osVirtualToPhysical(void *);
 
-AcmdU *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, AcmdU *p) {
+/* Pulls one sub-frame through an envelope mixer filter: pulls the source, sets the output buffers and per-channel volume ramps on the first frame, then queues the envmixer command. */ AcmdU *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, AcmdU *p) {
     AcmdU *ptr = p;
     ALEnvMixerW *e = (ALEnvMixerW *)filter;
     ALFilterW *source = e->filter.source;
@@ -102,10 +102,10 @@ AcmdU *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sample
 
     if (e->first) {
         e->first = 0;
-        e->ltgt = (e->volume * D_80097B00[e->pan]) >> 15;
-        e->lratm = _getRate((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &(e->lratl));
-        e->rtgt = (e->volume * D_80097B00[EQPOWER_LENGTH - e->pan - 1]) >> 15;
-        e->rratm = _getRate((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &(e->rratl));
+        e->ltgt = (e->volume * panGainTable[e->pan]) >> 15;
+        e->lratm = computeRateStep((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &(e->lratl));
+        e->rtgt = (e->volume * panGainTable[EQPOWER_LENGTH - e->pan - 1]) >> 15;
+        e->rratm = computeRateStep((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &(e->rratl));
 
         aSetVolume(ptr++, A_LEFT | A_VOL, e->cvolL, 0, 0);
         aSetVolume(ptr++, A_RIGHT | A_VOL, e->cvolR, 0, 0);

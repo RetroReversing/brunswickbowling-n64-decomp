@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800580A0();
+s32 memsetBytes();
 
-void func_80058140(s32 arg0, s32 arg1, s32 arg2) {
-    func_800580A0(arg0, arg2, arg1);
+/* Fills count bytes at dst with the low byte of value, via memsetBytes. */ void func_80058140(s32 dst, s32 count, s32 value) {
+    memsetBytes(dst, value, count);
 }
 

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004D280();                                /* extern */
-extern s32 D_8009CBB8;
+s32 allocScoreNodePool();                                /* extern */
+extern s32 entryPool;
 extern s32 D_8009CBBC;
 
-void func_8004D2E4(void) {
-    D_8009CBB8 = func_8004D280();
+/* Allocates the score entry pool into entryPool and clears the global at 0x8009CBBC to -1. */ void func_8004D2E4(void) {
+    entryPool = allocScoreNodePool();
     D_8009CBBC = -1;
 }
 

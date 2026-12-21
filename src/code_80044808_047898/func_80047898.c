@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80047898(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x9C) = 1;
-    M2C_FIELD(arg0, f32 *, 0x80) = (f32) -arg2;
-    M2C_FIELD(arg0, f32 *, 0x84) = (f32) -arg3;
+/* Stores the object id, marks it active, and sets its position to the negated x/y. */ void func_80047898(void *obj, s32 id, f32 x, f32 y) {
+    M2C_FIELD(obj, s32 *, 0x7C) = id;
+    M2C_FIELD(obj, s32 *, 0x9C) = 1;
+    M2C_FIELD(obj, f32 *, 0x80) = (f32) -x;
+    M2C_FIELD(obj, f32 *, 0x84) = (f32) -y;
 }
 

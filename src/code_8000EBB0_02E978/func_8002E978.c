@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002E978(void *arg0) {
-    s32 var_a1;
-    void *var_a0;
-    void *var_v1;
+/* Resets the match state block: sets the four flags at +0x14..+0x20 and marks the six slots at +0x3C and +0x54 as unused (-1). */ void func_8002E978(void *match) {
+    s32 i;
+    void *shortPtr;
+    void *pairPtr;
 int __repair_constant;
 
-    var_a0 = arg0;
-    var_a1 = 0;
+    shortPtr = match;
+    i = 0;
 __repair_constant = -1;
-    var_v1 = var_a0;
-    M2C_FIELD(var_a0, s32 *, 0x14) = 1;
-    M2C_FIELD(var_a0, s32 *, 0x18) = 0;
-    M2C_FIELD(var_a0, s32 *, 0x1C) = 0;
-    M2C_FIELD(var_a0, s32 *, 0x20) = 0;
+    pairPtr = shortPtr;
+    M2C_FIELD(shortPtr, s32 *, 0x14) = 1;
+    M2C_FIELD(shortPtr, s32 *, 0x18) = 0;
+    M2C_FIELD(shortPtr, s32 *, 0x1C) = 0;
+    M2C_FIELD(shortPtr, s32 *, 0x20) = 0;
     do {
-        M2C_FIELD(var_a0, s16 *, 0x54) = __repair_constant;
-        M2C_FIELD(var_v1, s16 *, 0x3E) = __repair_constant;
-        M2C_FIELD(var_v1, s16 *, 0x3C) = __repair_constant;
-        var_v1 += 4;
-        var_a1 += 1;
-        var_a0 += 2;
-    } while (var_a1 < 6);
+        M2C_FIELD(shortPtr, s16 *, 0x54) = __repair_constant;
+        M2C_FIELD(pairPtr, s16 *, 0x3E) = __repair_constant;
+        M2C_FIELD(pairPtr, s16 *, 0x3C) = __repair_constant;
+        pairPtr += 4;
+        i += 1;
+        shortPtr += 2;
+    } while (i < 6);
 }
 

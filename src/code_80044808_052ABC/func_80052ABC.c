@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005B798(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
 
-void func_80052ABC(void) {
-    func_8005B798(3, 1);
+/* Fades out all voice channels (looping and one-shot) over one frame. */ void func_80052ABC(void) {
+    fadeVoiceChannels(3, 1);
 }
 

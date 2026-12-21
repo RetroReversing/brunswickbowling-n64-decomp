@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,21 +13,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80066C50(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_80067FC0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_800680F0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_80097950;
-extern M2C_UNK D_800A76B0;
-extern M2C_UNK D_800A76C0;
+M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern s32 cartRomLockInited;
+extern M2C_UNK cartRomLockMsgBuf;
+extern M2C_UNK cartRomLockQueue;
 
+/* Creates the cart ROM message queue on first use and primes it with one message. Then waits for that message, which locks the cart ROM for the caller. */
 void func_80060C04(void) {
-    M2C_UNK sp10;
+    M2C_UNK msg;
 
-    if (D_80097950 == 0) {
-        D_80097950 = 1;
-        func_80066C50(&D_800A76C0, &D_800A76B0, 1);
-        func_800680F0(&D_800A76C0, 0, 0);
+    if (cartRomLockInited == 0) {
+        cartRomLockInited = 1;
+        osCreateMesgQueue(&cartRomLockQueue, &cartRomLockMsgBuf, 1);
+        osSendMesg(&cartRomLockQueue, 0, 0);
     }
-    func_80067FC0(&D_800A76C0, &sp10, 1);
+    osRecvMesg(&cartRomLockQueue, &msg, 1);
 }
-

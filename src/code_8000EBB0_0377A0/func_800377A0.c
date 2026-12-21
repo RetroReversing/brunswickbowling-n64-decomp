@@ -1,29 +1,29 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern u8 D_8008C9CC[];
+extern u8 voiceSlotBase[];
 
-s32 func_8005B998(s32 a);
-s32 func_8005B9F0(s32 a, s32 b);
-s32 func_8005BD34(s32 a);
-void func_80052A5C(s32 a);
+s32 countVoiceChannelsForSound(s32 a);
+s32 setVoiceParamByOwner(s32 a, s32 b);
+s32 queueVoiceSlotMessage(s32 a);
+void waitSpTaskChanges(s32 a);
 
-void func_800377A0(void *arg0) {
-    u8 *base;
+/* Waits until the voice object's slot is idle: returns early if the slot is unset or not ready, otherwise yields while the slot is still busy and then waits for its final state. */ void func_800377A0(void *voiceObj) {
+    u8 *slotTable;
 
-    if (*(s16 *)((u8 *)arg0 + 0xE) == -1) {
+    if (*(s16 *)((u8 *)voiceObj + 0xE) == -1) {
         return;
     }
-    base = D_8008C9CC;
-    if (func_8005B998(*(s32 *)(base + *(s16 *)((u8 *)arg0 + 0xE) * 4 + 0x140)) == 0) {
+    slotTable = voiceSlotBase;
+    if (countVoiceChannelsForSound(*(s32 *)(slotTable + *(s16 *)((u8 *)voiceObj + 0xE) * 4 + 0x140)) == 0) {
         return;
     }
-    while (func_8005B9F0(*(s32 *)(base + *(s16 *)((u8 *)arg0 + 0xE) * 4 + 0x140), 0) == 0) {
-        func_80052A5C(1);
+    while (setVoiceParamByOwner(*(s32 *)(slotTable + *(s16 *)((u8 *)voiceObj + 0xE) * 4 + 0x140), 0) == 0) {
+        waitSpTaskChanges(1);
     }
-    func_80052A5C(3);
-    base = D_8008C9CC;
-    while (func_8005BD34(*(s32 *)(base + *(s16 *)((u8 *)arg0 + 0xE) * 4 + 0x140)) == 0) {
-        func_80052A5C(1);
+    waitSpTaskChanges(3);
+    slotTable = voiceSlotBase;
+    while (queueVoiceSlotMessage(*(s32 *)(slotTable + *(s16 *)((u8 *)voiceObj + 0xE) * 4 + 0x140)) == 0) {
+        waitSpTaskChanges(1);
     }
 }
 

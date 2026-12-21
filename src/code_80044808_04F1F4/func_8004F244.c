@@ -14,7 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_8004F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return M2C_FIELD((arg0 + ((arg3 & 0xFFFF) + ((arg3 & 0xFFFF) * 1))), u16 *, 0x2C);
+/**
+ * Reads a 16-bit value from an indexed table.
+ */
+u16 func_8004F244(s32 base, s32 arg1, s32 arg2, s32 index) {
+    return M2C_FIELD((base + ((index & 0xFFFF) + ((index & 0xFFFF) * 1))), u16 *, 0x2C);
 }
 

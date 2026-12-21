@@ -19,7 +19,7 @@ extern void __scHandleRetrace(OSSched*);
 extern void __scHandleRSP(OSSched*);
 extern void __scHandleRDP(OSSched*);
 
-void __scMain(void* arg) {
+/* Scheduler thread body: waits for messages and dispatches retrace, RSP and RDP events. On the 0x29D message it forwards a notification to every registered client's queue. */ void __scMain(void* arg) {
     s32 msg;
     OSSched* sc = (OSSched*)arg;
     OSClient* client;

@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800375C0();
-s32 func_80047948(s32 *, f32, f32, f32);    /* extern */
-extern char D_80089974[];
-extern char D_80089A04[];
-extern char D_80089A08[];
+s32 startVoiceRequest();
+s32 setObjectPos(s32 *, f32, f32, f32);    /* extern */
+extern char slotPositionTable[];
+extern char slotNextTable[];
+extern char slotCycleIndex[];
 extern char D_8008C87C[];
 extern char D_800927B4[];
 
-void func_80029B70(void *arg0, s32 arg1, s32 arg2) {
+/* Selects a slot on the menu: stores it at +0x40, plays a sound when it changes (if playSound is set), and moves the cursor to the slot's position. */ void func_80029B70(void *menu, s32 slot, s32 playSound) {
     char *__base_D_80089A04;
-    void *temp_v0;
+    void *pos;
 
-    if ((M2C_FIELD(arg0, s32 *, 0x40) != arg1)) {
-        if ((arg2 != 0)) {
-            func_800375C0(D_8008C87C, 0);
+    if ((M2C_FIELD(menu, s32 *, 0x40) != slot)) {
+        if ((playSound != 0)) {
+            startVoiceRequest(D_8008C87C, 0);
         }
     }
-    { u8 *bp = D_80089974; temp_v0 = bp + arg1 * 0xC; }
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
-    func_80047948(D_800927B4, (f32) M2C_FIELD(temp_v0, s32 *, 0), (f32) M2C_FIELD(temp_v0, s32 *, 4), (f32) M2C_FIELD(temp_v0, s32 *, 8));
-    __base_D_80089A04 = D_80089A04;
-    *(*(arg1 + D_80089A08) + __base_D_80089A04) = (s8) arg1;
+    { u8 *bp = slotPositionTable; pos = bp + slot * 0xC; }
+    M2C_FIELD(menu, s32 *, 0x40) = slot;
+    setObjectPos(D_800927B4, (f32) M2C_FIELD(pos, s32 *, 0), (f32) M2C_FIELD(pos, s32 *, 4), (f32) M2C_FIELD(pos, s32 *, 8));
+    __base_D_80089A04 = slotNextTable;
+    *(*(slot + slotCycleIndex) + __base_D_80089A04) = (s8) slot;
 }
 

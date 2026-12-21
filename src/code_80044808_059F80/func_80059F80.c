@@ -3,11 +3,11 @@
 /* identical to func_80070B20 in Monaco Grand Prix (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8009DA90 in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to shell_sort in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-void func_80059F50(u32 size, u8 *a, u8 *b);
+void swapRecords(u32 size, u8 *a, u8 *b);
 
 /* Shell sort of n fixed-size records starting at base, ordered by cmp.
-   Records are swapped byte-wise with func_80059F50. */
-void func_80059F80(u8 *base, u32 n, u32 size, s32 (*cmp)(u8 *, u8 *))
+   Records are swapped byte-wise with swapRecords. */
+/* Shell sort of n fixed-size records starting at base, ordered by cmp. Records are swapped byte-wise with swapRecords. */ void func_80059F80(u8 *base, u32 n, u32 size, s32 (*cmp)(u8 *, u8 *))
 {
     u32 gap;
     u32 half;
@@ -22,7 +22,7 @@ void func_80059F80(u8 *base, u32 n, u32 size, s32 (*cmp)(u8 *, u8 *))
     if (n == 2) {
         p = base + size;
         if (cmp(base, p) > 0) {
-            func_80059F50(size, base, p);
+            swapRecords(size, base, p);
         }
         return;
     }
@@ -42,7 +42,7 @@ void func_80059F80(u8 *base, u32 n, u32 size, s32 (*cmp)(u8 *, u8 *))
                     if (cmp(p, p + step) <= 0) {
                         break;
                     }
-                    func_80059F50(size, p, p + step);
+                    swapRecords(size, p, p + step);
                     p -= step;
                 }
                 q += size;

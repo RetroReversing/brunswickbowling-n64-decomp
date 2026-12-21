@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005AE00(M2C_UNK, s32);                /* extern */
+M2C_UNK sendDebugCommand(M2C_UNK, s32);                /* extern */
 
-void func_8005AE54(s32 arg0) {
-    func_8005AE00(0xFE02, arg0);
+/* Sends a string pointer to the debug port with command 0xFE02. */ void func_8005AE54(s32 str) {
+    sendDebugCommand(0xFE02, str);
 }
 

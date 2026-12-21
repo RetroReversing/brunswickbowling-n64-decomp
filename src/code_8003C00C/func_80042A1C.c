@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000FCD0(void); /* matched callee */
+s32 updateMainFrame(void); /* matched callee */
 M2C_UNK func_80036A8C();                            /* extern */
-M2C_UNK func_8004684C(M2C_UNK);                     /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 extern s32 D_80082D60;
 extern s32 D_8008C5D0;
-extern s32 D_8008D8E8;
+extern s32 hudSuppressFlag;
 extern s16 D_8009CC3C;
 extern s16 D_8009CC4C;
 extern s16 D_8009CC4E;
 extern s16 D_8009CC50;
 
-void func_80042A1C(void *arg0) {
-    s32 temp_v0;
+/* Finishes one HUD frame: waits until the pending flag clears, resets the scroll/viewport values for the current screen, and marks the frame state as done. */ void func_80042A1C(void *hud) {
+    s32 pending;
     s32 temp_v0_2;
-    s32 var_v1;
+    s32 spin;
 
-    if (M2C_FIELD(arg0, s32 *, 0x320) != 0) {
+    if (M2C_FIELD(hud, s32 *, 0x320) != 0) {
         do {
-            var_v1 = 0;
+            spin = 0;
             do {
-                var_v1 += 1;
-                temp_v0_2 = var_v1 < 0xA;
+                spin += 1;
+                temp_v0_2 = spin < 0xA;
             } while (temp_v0_2 != 0);
-            temp_v0 = func_8000FCD0();
-            M2C_FIELD(arg0, s32 *, 0x320) = temp_v0;
-        } while (temp_v0 != 0);
+            pending = updateMainFrame();
+            M2C_FIELD(hud, s32 *, 0x320) = pending;
+        } while (pending != 0);
     }
     if (D_80082D60 != 0) {
         D_8009CC4C = 0;
@@ -55,11 +55,11 @@ void func_80042A1C(void *arg0) {
         D_8009CC3C = 0x280;
         D_8009CC4E = 0;
         D_8009CC50 = 0xF0;
-        D_8009CC4C = M2C_FIELD(arg0, u16 *, 0x318) + 0xA0;
+        D_8009CC4C = M2C_FIELD(hud, u16 *, 0x318) + 0xA0;
     }
-    func_8004684C(1);
+    waitFrames(1);
     D_8008C5D0 = 0xFFFF;
-    M2C_FIELD(arg0, s32 *, 0x324) = 0;
-    D_8008D8E8 = 2;
+    M2C_FIELD(hud, s32 *, 0x324) = 0;
+    hudSuppressFlag = 2;
 }
 

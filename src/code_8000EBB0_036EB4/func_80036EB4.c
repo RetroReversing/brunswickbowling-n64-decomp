@@ -5,32 +5,33 @@ inline static int inline_fn(u32 arg0, int arg1)
   return arg0 & arg1;
 }
 
-void func_80036EB4(s32 arg0, u16 *arg1, s32 arg2)
+/* Rotates the channel fields of each 16-bit pixel in the array: the top 5 bits move down one place, the low fields move up, and the middle field and low bit stay. The first argument is unused. */
+void func_80036EB4(s32 unused, u16 *pixels, s32 count)
 {
-  s32 var_t0;
-  char *var_a3;
-  u32 temp_v1;
-  u32 temp_a0;
-  u32 temp_v0;
-  u32 temp_low;
-  var_a3 = (char *)arg1;
-  var_t0 = 0;
-  if (arg2 > 0)
+  s32 i;
+  char *pixel;
+  u32 top;
+  u32 shifted;
+  u32 low;
+  u32 bits;
+  pixel = (char *)pixels;
+  i = 0;
+  if (count > 0)
   {
     do
     {
-      temp_low = *((u16 *)var_a3);
-      var_t0 += 1;
-      temp_v1 = inline_fn(temp_low, 0xFFFF);
-      temp_a0 = temp_v1 >> 0xB;
-      temp_v0 = temp_v1 << 0xA;
-      temp_low = inline_fn(temp_low, 1);
-      temp_v0 = inline_fn(temp_v0, 0xF800);
-      temp_v1 = inline_fn(temp_v1, 0x7C0);
-      *((u16 *)var_a3) = (((temp_v0 | temp_v1) | (temp_a0 * 2)) | temp_low);
-      var_a3 += 2;
+      low = *((u16 *)pixel);
+      i += 1;
+      bits = inline_fn(low, 0xFFFF);
+      top = bits >> 0xB;
+      shifted = bits << 0xA;
+      low = inline_fn(low, 1);
+      shifted = inline_fn(shifted, 0xF800);
+      bits = inline_fn(bits, 0x7C0);
+      *((u16 *)pixel) = (((shifted | bits) | (top * 2)) | low);
+      pixel += 2;
     }
-    while (var_t0 < arg2);
+    while (i < count);
   }
 }
 

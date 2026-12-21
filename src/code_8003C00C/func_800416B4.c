@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800416B4(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+/* If the controller pak op is marked busy (+0), clears the busy flag and the field at +8. */ void func_800416B4(void *opState) {
+    if (M2C_FIELD(opState, s32 *, 0) != 0) {
+        M2C_FIELD(opState, s32 *, 0) = 0;
+        M2C_FIELD(opState, s32 *, 8) = 0;
     }
 }
 

@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011460(void *, u8, M2C_UNK);         /* extern */
-u8 func_800114EC(void *, M2C_UNK);                  /* extern */
+M2C_UNK writeBits(void *, u8, M2C_UNK);         /* extern */
+u8 readBits(void *, M2C_UNK);                  /* extern */
 
-void func_8001154C(void *arg0, u8 *arg1, s32 arg2) {
-    s32 var_s1;
-    u8 *var_s0;
+/* Streams count bytes through a bit stream: writes them from buf when the stream is in save mode, otherwise reads them into buf. */ void func_8001154C(void *stream, u8 *buf, s32 count) {
+    s32 i;
+    u8 *p;
 
-    var_s1 = 0;
-    if (arg2 > 0) {
-        var_s0 = arg1;
+    i = 0;
+    if (count > 0) {
+        p = buf;
         do {
-            if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-                do { func_80011460(arg0, *var_s0, 8); } while (0);
-                var_s0 += 1;
+            if (M2C_FIELD(stream, s32 *, 8) != 0) {
+                do { writeBits(stream, *p, 8); } while (0);
+                p += 1;
             } else {
-                *var_s0 = func_800114EC(arg0, 8);
-                var_s0 += 1;
+                *p = readBits(stream, 8);
+                p += 1;
             }
-            var_s1 += 1;
-        } while (var_s1 < arg2);
+            i += 1;
+        } while (i < count);
     }
 }
 

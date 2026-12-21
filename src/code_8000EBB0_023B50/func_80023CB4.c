@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,32 +13,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037310(s32);                         /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern M2C_UNK D_80075CD4;
-extern M2C_UNK D_8008CF28;
+M2C_UNK queueRecordDraw(s32);                         /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+extern M2C_UNK moreString;
+extern M2C_UNK assignControllerText;
 
-void func_80023CB4(void *arg0) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    void *temp_v0;
-    void *temp_v0_2;
+/* Draws the "More..." scroll markers for a list menu: the top marker when the list is scrolled
+ * down, the bottom marker when items remain below the visible window. */
+void func_80023CB4(void *menu) {
+    s32 viewSize;
+    s32 scrollOffset;
+    void *owner;
+    void *owner2;
+    s32 itemCount;
+    s32 itemCount2;
 
-    if ((M2C_FIELD(arg0, s32 *, 0x18) == 0) && (M2C_FIELD(arg0, s32 *, 0x28) == 0)) {
-        do { temp_v0 = M2C_FIELD(arg0, void **, 0x10); } while (0);
-        temp_s0 = M2C_FIELD(arg0, s16 *, 0x4A);
-        if (M2C_FIELD(temp_v0, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x70)) < temp_s0) {
-            if (M2C_FIELD(arg0, s16 *, 0x4C) != 0) {
-                func_80037310(M2C_FIELD(arg0, s32 *, 0x3C));
-                func_80039738(&D_8008CF28, 5, 0, 0x38, 0x3F, &D_80075CD4);
+    if ((M2C_FIELD(menu, s32 *, 0x18) == 0) && (M2C_FIELD(menu, s32 *, 0x28) == 0)) {
+        do { owner = M2C_FIELD(menu, void **, 0x10); } while (0);
+        viewSize = M2C_FIELD(menu, s16 *, 0x4A);
+        if (M2C_FIELD(owner, s32 (**)(void *), 0x74)(menu + M2C_FIELD(owner, s16 *, 0x70)) < viewSize) {
+            if (M2C_FIELD(menu, s16 *, 0x4C) != 0) {
+                queueRecordDraw(M2C_FIELD(menu, s32 *, 0x3C));
+                drawTextLine(&assignControllerText, 5, 0, 0x38, 0x3F, &moreString);
             }
-            do { temp_v0_2 = M2C_FIELD(arg0, void **, 0x10); } while (0);
-            temp_s0_2 = M2C_FIELD(arg0, s16 *, 0x4C);
-            if ((temp_s0_2 + M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_v0_2, s16 *, 0x70))) < M2C_FIELD(arg0, s16 *, 0x4A)) {
-                func_80037310(M2C_FIELD(arg0, s32 *, 0x40));
-                func_80039738(&D_8008CF28, 5, 0, 0x38, 0xBC, &D_80075CD4);
+            do { owner2 = M2C_FIELD(menu, void **, 0x10); } while (0);
+            scrollOffset = M2C_FIELD(menu, s16 *, 0x4C);
+            if ((scrollOffset + M2C_FIELD(owner2, s32 (**)(void *), 0x74)(menu + M2C_FIELD(owner2, s16 *, 0x70))) < M2C_FIELD(menu, s16 *, 0x4A)) {
+                queueRecordDraw(M2C_FIELD(menu, s32 *, 0x40));
+                drawTextLine(&assignControllerText, 5, 0, 0x38, 0xBC, &moreString);
             }
         }
     }
 }
-

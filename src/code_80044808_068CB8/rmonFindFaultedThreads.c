@@ -43,10 +43,10 @@ typedef struct OSThread_s {
     /* 0x018 */ u8 pad18[0x104];
     /* 0x11C */ u32 pc;
 } OSThread;
-OSThread *func_8006C950(void);
+OSThread *__osGetActiveQueue(void);
 int __rmonGetThreadStatus(int method, int id, KKStatusEvent *reply);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
-void __rmonSendFault(OSThread *thread);
+void rmonSendFault(OSThread *thread);
 
 static inline void __rmonGetExceptionStatus_(KKStatusEvent *reply) {
     reply->status.flags = 1;
@@ -80,22 +80,22 @@ static inline void rmonSendBreakMessage(s32 whichThread, int breakNumber) {
     __rmonSendReply(&reply.header, sizeof(reply), 2);
 }
 
-void rmonFindFaultedThreads(void) {
-    register OSThread *tptr = func_8006C950();
+/* Walks the thread list and reports each thread that is stopped at a break instruction or has faulted, sending the matching break and fault messages to the debugger. */ void rmonFindFaultedThreads(void) {
+    register OSThread *tptr = __osGetActiveQueue();
 
     while (tptr->priority != -1) {
         if (tptr->priority > 0 && tptr->priority <= 127) {
             if (tptr->flags & 1) {
-                int inst = *(u32 *)tptr->pc;
+                int faultInstr = *(u32 *)tptr->pc;
 
-                if ((inst & 0xFC00003F) == 0xD) {
-                    rmonSendBreakMessage(tptr->id, inst >> 6);
+                if ((faultInstr & 0xFC00003F) == 0xD) {
+                    rmonSendBreakMessage(tptr->id, faultInstr >> 6);
                 } else {
                     rmonSendBreakMessage(tptr->id, 0);
                 }
             }
             if (tptr->flags & 2) {
-                __rmonSendFault(tptr);
+                rmonSendFault(tptr);
                 rmonSendBreakMessage(tptr->id, 15);
             }
         }

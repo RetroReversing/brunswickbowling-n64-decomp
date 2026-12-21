@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030C18();                            /* extern */
+M2C_UNK buildRoundTitle();                            /* extern */
 
-void func_80030EBC(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) (M2C_FIELD(arg0, s32 *, 0x44) - 1);
-    func_80030C18();
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) (M2C_FIELD(arg0, s32 *, 0x44) + 1);
+/* Temporarily steps the index at +0x44 back one, builds the round title for it, then restores the index. */ void func_80030EBC(void *state) {
+    M2C_FIELD(state, s32 *, 0x44) = (s32) (M2C_FIELD(state, s32 *, 0x44) - 1);
+    buildRoundTitle();
+    M2C_FIELD(state, s32 *, 0x44) = (s32) (M2C_FIELD(state, s32 *, 0x44) + 1);
 }
 

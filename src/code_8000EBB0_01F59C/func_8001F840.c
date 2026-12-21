@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8001F59C(void *);                      /* extern */
-M2C_UNK func_80023B50(void *);                      /* extern */
-s32 func_80023DC0();                                /* extern */
+M2C_UNK stepTween(void *);                      /* extern */
+s32 getCurrentEventIndex();                                /* extern */
 
-void func_8001F840(void *arg0) {
-    s32 temp_v0;
+/* Stores the current event index in obj+0x50 and refreshes the entry text when it changes. */ void func_8001F840(void *obj) {
+    s32 eventIndex;
 
-    temp_v0 = func_80023DC0();
-    if ((temp_v0 >= 0) && (temp_v0 != M2C_FIELD(arg0, s32 *, 0x50))) {
-        M2C_FIELD(arg0, s32 *, 0x50) = temp_v0;
-        func_8001F59C(arg0);
+    eventIndex = getCurrentEventIndex();
+    if ((eventIndex >= 0) && (eventIndex != M2C_FIELD(obj, s32 *, 0x50))) {
+        M2C_FIELD(obj, s32 *, 0x50) = eventIndex;
+        func_8001F59C(obj);
     }
-    func_80023B50(arg0);
+    stepTween(obj);
 }
 

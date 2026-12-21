@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001113C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
+/* Stores value into the word at dest (used to set throwState). */ void func_8001113C(s32 *dest, s32 value) {
+    *dest = value;
 }
 

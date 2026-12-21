@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800231E0();
+s32 setBlinkValue();
 
-void func_80023220(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0x23;
-    func_800231E0(arg0, -0xA0);
+/* Resets a blink object's state fields and sets its starting blink value to -0xA0. */ void func_80023220(void *blink) {
+    M2C_FIELD(blink, s32 *, 0x18) = 1;
+    M2C_FIELD(blink, s32 *, 0x1C) = 0;
+    M2C_FIELD(blink, s32 *, 0x24) = 0;
+    M2C_FIELD(blink, s16 *, 0x20) = 0x23;
+    setBlinkValue(blink, -0xA0);
 }
 

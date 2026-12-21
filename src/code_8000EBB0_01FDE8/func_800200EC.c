@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800200EC(void) {
+/* Action for the "no" entry of the confirm menu: nothing to do, the menu just closes. */ void func_800200EC(void) {
 
 }
 

@@ -14,27 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800403FC(void *, s32, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK pollSlotState(void *, s32, M2C_UNK *, M2C_UNK); /* extern */
 
-s32 func_800405D4(void *arg0) {
-    M2C_UNK sp10;
-    s32 temp_v1;
-    s32 var_s0;
-    s32 var_s2;
-    void *var_s1;
+/**
+ * rename locals, comment
+ */
+s32 func_800405D4(void *slots) {
+    M2C_UNK cmd;
+    s32 state;
+    s32 slot;
+    s32 maxState;
+    void *slotPtr;
 
-    var_s2 = 0;
-    var_s0 = 0;
-    var_s1 = arg0;
+    maxState = 0;
+    slot = 0;
+    slotPtr = slots;
     do {
-        func_800403FC(arg0, var_s0, &sp10, 0);
-        temp_v1 = M2C_FIELD(var_s1, s32 *, 0x6C);
-        if (var_s2 < temp_v1) {
-            var_s2 = temp_v1;
+        pollSlotState(slots, slot, &cmd, 0);
+        state = M2C_FIELD(slotPtr, s32 *, 0x6C);
+        if (maxState < state) {
+            maxState = state;
         }
-        var_s0 += 1;
-        var_s1 += 4;
-    } while (var_s0 < 4);
-    return var_s2;
+        slot += 1;
+        slotPtr += 4;
+    } while (slot < 4);
+    return maxState;
 }
 

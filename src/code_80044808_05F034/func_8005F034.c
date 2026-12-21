@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,10 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80097738;
+extern M2C_UNK synthDefaults;
 
-void func_8005F034(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x1C) = 6;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &D_80097738;
+/* Sets the default state of a synth block: status 6 and a pointer to the default table at offset 0x20. */
+void func_8005F034(void *synth) {
+    M2C_FIELD(synth, s8 *, 0x1C) = 6;
+    M2C_FIELD(synth, M2C_UNK **, 0x20) = &synthDefaults;
 }
 

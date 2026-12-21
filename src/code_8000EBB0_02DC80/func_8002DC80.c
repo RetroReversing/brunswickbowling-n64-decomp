@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* faithful control-flow correction from the machine draft */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,39 +13,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007DA44;
-extern char D_80081AD0[];
+extern s32 playerCount;
+extern char playerNameTable[];
 
-s32 func_8002DC80(void *arg0, s32 arg1) {
-    s32 var_a3;
-    s32 var_t0;
-    s32 var_t1;
-    void *temp_a2;
+/* Walks the players after fromPlayer. Returns 1 if the walk comes back round to the
+ * turn's first player, which ends the frame, or 0 as soon as a player who can still act is reached. */
+s32 func_8002DC80(void *turn, s32 fromPlayer) {
+    s32 result;
+    s32 sawFirst;
+    s32 count;
+    void *player;
     char *__base_D_80081AD0;
 
-    var_t0 = 0;
-    var_t1 = D_8007DA44;
-    __base_D_80081AD0 = D_80081AD0;
-    arg1 += 1;
+    sawFirst = 0;
+    count = playerCount;
+    __base_D_80081AD0 = playerNameTable;
+    fromPlayer += 1;
     for (;;) {
-        if (arg1 >= var_t1) {
-            arg1 = 0;
+        if (fromPlayer >= count) {
+            fromPlayer = 0;
         }
-        if (arg1 == M2C_FIELD(arg0, s32 *, 0xC)) {
-            if ((M2C_FIELD(arg0, s32 *, 4) != 0) || (var_t0 != 0)) {
+        if (fromPlayer == M2C_FIELD(turn, s32 *, 0xC)) {
+            if ((M2C_FIELD(turn, s32 *, 4) != 0) || (sawFirst != 0)) {
                 return 1;
             }
-            var_t0 = 1;
+            sawFirst = 1;
         }
-        temp_a2 = M2C_FIELD(*(s32 *)(arg1 * 4 + __base_D_80081AD0), void **, 0x44);
-        var_a3 = 0;
-        if (((M2C_FIELD(arg0, s32 *, 4) != 0) && (M2C_FIELD(temp_a2, s32 *, 0x118) == 0) && (M2C_FIELD(arg0, s32 *, 8) == 0)) || (M2C_FIELD(temp_a2, s32 *, 0x114) != 0) || ((var_t0 != 0) && (M2C_FIELD(temp_a2, s32 *, 0x118) == 0))) {
-            var_a3 = 1;
+        player = M2C_FIELD(*(s32 *)(fromPlayer * 4 + __base_D_80081AD0), void **, 0x44);
+        result = 0;
+        if (((M2C_FIELD(turn, s32 *, 4) != 0) && (M2C_FIELD(player, s32 *, 0x118) == 0) && (M2C_FIELD(turn, s32 *, 8) == 0)) || (M2C_FIELD(player, s32 *, 0x114) != 0) || ((sawFirst != 0) && (M2C_FIELD(player, s32 *, 0x118) == 0))) {
+            result = 1;
         }
-        if (var_a3 == 0) {
+        if (result == 0) {
             return 0;
         }
-        arg1 += 1;
+        fromPlayer += 1;
     }
 }
-

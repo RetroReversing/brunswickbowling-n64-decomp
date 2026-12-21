@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037744();
+s32 freeVoiceRecord();
 extern char D_8008C6B8[];
 extern char D_8008C6FC[];
 extern char D_8008C754[];
@@ -22,35 +22,35 @@ extern char D_8008C798[];
 extern char D_8008C7DC[];
 extern char D_8008C820[];
 
-void func_80038028(void *arg0) {
-    s32 var_v1;
-    void *var_v0;
+/* Resets the timed-wait screen: registers its label strings, clears the 12 counter words from +0x44 to +0x70, and zeroes +0x138. */ void func_80038028(void *arg0) {
+    s32 i;
+    void *field;
 
-    func_80037744(D_8008C6B8);
-    func_80037744(D_8008C6B8 + 0x16);
-    func_80037744(D_8008C6B8 + 0x2C);
-    func_80037744(D_8008C6FC);
-    func_80037744(D_8008C6FC + 0x16);
-    func_80037744(D_8008C6FC + 0x2C);
-    func_80037744(D_8008C6FC + 0x42);
-    func_80037744(D_8008C754);
-    func_80037744(D_8008C754 + 0x16);
-    func_80037744(D_8008C754 + 0x2C);
-    func_80037744(D_8008C798);
-    func_80037744(D_8008C798 + 0x16);
-    func_80037744(D_8008C798 + 0x2C);
-    func_80037744(D_8008C7DC);
-    func_80037744(D_8008C7DC + 0x16);
-    func_80037744(D_8008C7DC + 0x2C);
-    func_80037744(D_8008C820);
-    func_80037744(D_8008C820 + 0x16);
-    var_v1 = 0xB;
-    var_v0 = arg0 + 0x2C;
+    freeVoiceRecord(D_8008C6B8);
+    freeVoiceRecord(D_8008C6B8 + 0x16);
+    freeVoiceRecord(D_8008C6B8 + 0x2C);
+    freeVoiceRecord(D_8008C6FC);
+    freeVoiceRecord(D_8008C6FC + 0x16);
+    freeVoiceRecord(D_8008C6FC + 0x2C);
+    freeVoiceRecord(D_8008C6FC + 0x42);
+    freeVoiceRecord(D_8008C754);
+    freeVoiceRecord(D_8008C754 + 0x16);
+    freeVoiceRecord(D_8008C754 + 0x2C);
+    freeVoiceRecord(D_8008C798);
+    freeVoiceRecord(D_8008C798 + 0x16);
+    freeVoiceRecord(D_8008C798 + 0x2C);
+    freeVoiceRecord(D_8008C7DC);
+    freeVoiceRecord(D_8008C7DC + 0x16);
+    freeVoiceRecord(D_8008C7DC + 0x2C);
+    freeVoiceRecord(D_8008C820);
+    freeVoiceRecord(D_8008C820 + 0x16);
+    i = 0xB;
+    field = arg0 + 0x2C;
     do {
-        M2C_FIELD(var_v0, s32 *, 0x44) = 0;
-        var_v1 -= 1;
-        var_v0 -= 4;
-    } while (var_v1 >= 0);
+        M2C_FIELD(field, s32 *, 0x44) = 0;
+        i -= 1;
+        field -= 4;
+    } while (i >= 0);
     M2C_FIELD(arg0, s32 *, 0x138) = 0;
 }
 

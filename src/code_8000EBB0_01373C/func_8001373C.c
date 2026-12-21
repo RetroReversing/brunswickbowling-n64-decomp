@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800136FC();                            /* extern */
+M2C_UNK applyMusicVolume();                            /* extern */
 
-void func_8001373C(void) {
-    func_800136FC();
+/* Re-applies the current music volume by calling applyMusicVolume. */ void func_8001373C(void) {
+    applyMusicVolume();
 }
 

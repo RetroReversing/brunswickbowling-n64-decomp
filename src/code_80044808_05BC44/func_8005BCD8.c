@@ -35,10 +35,13 @@ typedef struct E8DA30 {
     s32 f7C;
     u8 pad80[0x13C - 0x80];
 } E8DA30;
-extern s32 D_800A5A54;
-extern E8DA30 *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern E8DA30 *voiceChannels;
 
-/* Returns the id (f7C) of the voice channel whose key (f44) matches key; 0 if key is 0 or no channel matches. */ s32 func_8005BCD8(s32 key) {
+/**
+ * Describe lookup of voice channel id by key.
+ */
+s32 func_8005BCD8(s32 key) {
     E8DA30 *channel;
     s32 i;
 
@@ -46,8 +49,8 @@ extern E8DA30 *D_800A5A5C;
         return 0;
     }
     i = 0;
-    channel = D_800A5A5C;
-    for (; i < D_800A5A54; i++, channel++) {
+    channel = voiceChannels;
+    for (; i < voiceChannelCount; i++, channel++) {
         if (channel->f44 == key) {
             return channel->f7C;
         }

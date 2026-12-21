@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800353F8(M2C_UNK);                     /* extern */
-M2C_UNK func_80036C08();                            /* extern */
+M2C_UNK runControllerPakMenu(M2C_UNK);                     /* extern */
+M2C_UNK resetScoreScreen();                            /* extern */
 
-s32 func_80036C80(void) {
-    func_80036C08();
-    func_800353F8(0);
+/* Resets the score screen, runs the controller-pak menu for pak 0, and returns -1. */ s32 func_80036C80(void) {
+    resetScoreScreen();
+    runControllerPakMenu(0);
     return -1;
 }
 

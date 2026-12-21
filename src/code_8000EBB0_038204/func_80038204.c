@@ -14,30 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037868();
+s32 finishVoiceSlot();
 extern char D_8008C6B8[];
 extern char D_8008C6FC[];
 extern char D_8008C754[];
 extern char D_8008C798[];
 extern char D_8008C7DC[];
 
-void func_80038204(void *arg0) {
-    func_80037868(D_8008C6B8);
-    func_80037868(D_8008C6B8 + 0x16);
-    func_80037868(D_8008C6B8 + 0x2C);
-    func_80037868(D_8008C6FC);
-    func_80037868(D_8008C6FC + 0x16);
-    func_80037868(D_8008C6FC + 0x2C);
-    func_80037868(D_8008C6FC + 0x42);
-    func_80037868(D_8008C754);
-    func_80037868(D_8008C754 + 0x16);
-    func_80037868(D_8008C754 + 0x2C);
-    func_80037868(D_8008C798);
-    func_80037868(D_8008C798 + 0x16);
-    func_80037868(D_8008C798 + 0x2C);
-    func_80037868(D_8008C7DC);
-    func_80037868(D_8008C7DC + 0x16);
-    func_80037868(D_8008C7DC + 0x2C);
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
+/* Stops the 16 voice slots in the four banks, then clears the table's pending flag at +0x138. */
+void func_80038204(void *voiceTable) {
+    finishVoiceSlot(D_8008C6B8);
+    finishVoiceSlot(D_8008C6B8 + 0x16);
+    finishVoiceSlot(D_8008C6B8 + 0x2C);
+    finishVoiceSlot(D_8008C6FC);
+    finishVoiceSlot(D_8008C6FC + 0x16);
+    finishVoiceSlot(D_8008C6FC + 0x2C);
+    finishVoiceSlot(D_8008C6FC + 0x42);
+    finishVoiceSlot(D_8008C754);
+    finishVoiceSlot(D_8008C754 + 0x16);
+    finishVoiceSlot(D_8008C754 + 0x2C);
+    finishVoiceSlot(D_8008C798);
+    finishVoiceSlot(D_8008C798 + 0x16);
+    finishVoiceSlot(D_8008C798 + 0x2C);
+    finishVoiceSlot(D_8008C7DC);
+    finishVoiceSlot(D_8008C7DC + 0x16);
+    finishVoiceSlot(D_8008C7DC + 0x2C);
+    M2C_FIELD(voiceTable, s32 *, 0x138) = 0;
 }
-

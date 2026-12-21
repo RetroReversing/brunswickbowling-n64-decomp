@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002D3FC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x110) = (s32) (M2C_FIELD(arg0, s32 *, 0x110) + arg1);
+/* Adds delta to the 32-bit accumulator stored at +0x110 of the object. */ void func_8002D3FC(void *obj, s32 delta) {
+    M2C_FIELD(obj, s32 *, 0x110) = (s32) (M2C_FIELD(obj, s32 *, 0x110) + delta);
 }
 

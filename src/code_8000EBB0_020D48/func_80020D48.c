@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80040914(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8008EB34;
+M2C_UNK runPfsSlotOpWithWait(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK pfsOpState;
 
-void func_80020D48(s32 arg0) {
-    func_80040914(&D_8008EB34, arg0 + 0x1680, 0, -1);
+/* Writes the save data at saveBuf+0x1680 to controller pak through the pfs op, waiting for it to finish. */ void func_80020D48(s32 saveBuf) {
+    runPfsSlotOpWithWait(&pfsOpState, saveBuf + 0x1680, 0, -1);
 }
 

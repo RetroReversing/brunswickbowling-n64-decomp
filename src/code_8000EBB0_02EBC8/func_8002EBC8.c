@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002E950(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008B060;
+M2C_UNK initObjectWithChildList(M2C_UNK *);                   /* extern */
+extern M2C_UNK matchStateBlock;
 
-void func_8002EBC8(void) {
-    func_8002E950(&D_8008B060);
+/* Initialises the matchStateBlock global as an object with a child list, via initObjectWithChildList. Called through a pointer. */ void func_8002EBC8(void) {
+    initObjectWithChildList(&matchStateBlock);
 }
 

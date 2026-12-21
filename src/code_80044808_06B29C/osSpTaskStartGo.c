@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006B020();                                /* extern */
-M2C_UNK func_8006B5F0(M2C_UNK);                     /* extern */
+s32 isSpDmaBusy();                                /* extern */
+M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
-void osSpTaskStartGo(void) {
+/* Waits until the RSP DMA engine is idle, then writes 0x125 to SP_STATUS to start the RSP task. */ void osSpTaskStartGo(void) {
     do {
 
-    } while (func_8006B020() != 0);
-    func_8006B5F0(0x125);
+    } while (isSpDmaBusy() != 0);
+    writeSpStatus(0x125);
 }
 

@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,17 +13,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK alLink(s32, void *);                 /* extern */
+M2C_UNK linkNodeAtHead(s32, void *);                 /* extern */
 M2C_UNK alUnlink(s32);                         /* extern */
 
-void _collectPVoices(void *arg0) {
+/* Moves every voice still on the list at offset 20 of the audio state back onto the list at offset 4. */
+void _collectPVoices(void *state) {
     s32 __repair_transfer_node;
 
-    __repair_transfer_node = M2C_FIELD(arg0, s32 *, 20);
+    __repair_transfer_node = M2C_FIELD(state, s32 *, 20);
     while (__repair_transfer_node != 0) {
         alUnlink(__repair_transfer_node);
-        alLink(__repair_transfer_node, arg0 + 4);
-        __repair_transfer_node = M2C_FIELD(arg0, s32 *, 20);
+        linkNodeAtHead(__repair_transfer_node, state + 4);
+        __repair_transfer_node = M2C_FIELD(state, s32 *, 20);
     }
 }
 

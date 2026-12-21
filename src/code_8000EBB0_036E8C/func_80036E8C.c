@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004CBD8(s32);                         /* extern */
+M2C_UNK freeScoreEntry(s32);                         /* extern */
 
-void func_80036E8C(void *arg0) {
-    s32 temp_a0;
+/* Frees the score entry stored at object+0x20, if there is one. */ void func_80036E8C(void *object) {
+    s32 scoreEntry;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x20);
-    if (temp_a0 != 0) {
-        func_8004CBD8(temp_a0);
+    scoreEntry = M2C_FIELD(object, s32 *, 0x20);
+    if (scoreEntry != 0) {
+        freeScoreEntry(scoreEntry);
     }
 }
 

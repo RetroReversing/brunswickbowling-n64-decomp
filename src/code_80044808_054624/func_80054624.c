@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A3874;
+extern s32 heapCursor;
 
-s32 func_80054624(s32 arg0) {
-    s32 temp_v0;
+/* Bump allocator: returns the current heap cursor and advances it by size, rounded up to 8 bytes. */ s32 func_80054624(s32 size) {
+    s32 oldCursor;
 
-    temp_v0 = D_800A3874;
-    D_800A3874 = (temp_v0 + arg0 + 7) & ~7;
-    return temp_v0;
+    oldCursor = heapCursor;
+    heapCursor = (oldCursor + size + 7) & ~7;
+    return oldCursor;
 }
 

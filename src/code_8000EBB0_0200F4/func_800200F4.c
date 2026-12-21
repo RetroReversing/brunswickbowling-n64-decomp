@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800580A0(void *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK D_80075980;
-extern M2C_UNK D_80075A20;
+extern M2C_UNK containerObjectType;
 
-void *func_800200F4(void *arg0) {
-    void *temp_v0;
+/* Initialises a container object: sets its type, makes its child list empty (pointing at itself), clears its state, and zeroes its buffer. */ void *func_800200F4(void *container) {
+    void *listHead;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0x1C) = &D_80075A20;
-    temp_v0 = arg0 + 0x14;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    M2C_FIELD(arg0, void **, 0x14) = temp_v0;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1C) = &D_80075980;
-    M2C_FIELD(arg0, s32 *, 0x12B8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5480) = 0;
-    func_800580A0(arg0 + 0x1680, 0, 0x3E00);
-    return arg0;
+    M2C_FIELD(container, M2C_UNK **, 0x1C) = &containerObjectType;
+    listHead = container + 0x14;
+    M2C_FIELD(listHead, void **, 4) = listHead;
+    M2C_FIELD(container, void **, 0x14) = listHead;
+    M2C_FIELD(container, M2C_UNK **, 0x1C) = &D_80075980;
+    M2C_FIELD(container, s32 *, 0x12B8) = 0;
+    M2C_FIELD(container, s32 *, 0x5480) = 0;
+    memsetBytes(container + 0x1680, 0, 0x3E00);
+    return container;
 }
 

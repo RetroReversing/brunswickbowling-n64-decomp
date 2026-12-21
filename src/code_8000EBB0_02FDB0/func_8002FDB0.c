@@ -14,33 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8008B438;
+extern M2C_UNK placePointTable;
 
-s32 func_8002FDB0(s32 arg0, s32 arg1) {
-  s32 var_v0 ;
-  if (arg0 >= 0x37)
+/* Returns the points for a finishing place (0-based), taken from placePointTable for the first seven places, then a falling formula to zero, scaled by scale / 10000. */ s32 func_8002FDB0(s32 place, s32 scale) {
+  s32 points ;
+  if (place >= 0x37)
   {
-    var_v0 = 0;
+    points = 0;
   }
   else
   {
-    if (arg0 >= 0x18)
+    if (place >= 0x18)
     {
-      var_v0 = 0x82 - ((arg0 - 0x19) * 4);
+      points = 0x82 - ((place - 0x19) * 4);
     }
     else
     {
-      if (arg0 >= 7)
+      if (place >= 7)
       {
-        var_v0 = 0xE6 - ((arg0 - 7) * 5);
+        points = 0xE6 - ((place - 7) * 5);
       }
       else
       {
-        var_v0 = *(u16 *) ((u8 *) (&D_8008B438) + (arg0 * 2));
+        points = *(u16 *) ((u8 *) (&placePointTable) + (place * 2));
       }
     }
   }
-  return (var_v0 * arg1) / 10000;
+  return (points * scale) / 10000;
 }
 
 

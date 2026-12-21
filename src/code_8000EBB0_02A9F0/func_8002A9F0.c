@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002A9F0(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 == 0x209) {
-        M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x114) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-        *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
+/* Handles blink-list messages 0x209 and 0x20A: clears the entry's state and unlinks it from the blink list; 0x209 returns 2. */ s32 func_8002A9F0(void *entry, s32 arg1, s32 msgId) {
+    if (msgId == 0x209) {
+        M2C_FIELD(entry, s32 *, 0x11C) = 0;
+        M2C_FIELD(entry, s32 *, 0x114) = 0;
+        M2C_FIELD(M2C_FIELD(entry, void **, 0), void ***, 4) = (void **) M2C_FIELD(entry, void ***, 4);
+        *M2C_FIELD(entry, void ***, 4) = M2C_FIELD(entry, void **, 0);
         return 2;
     }
-    if (arg2 == 0x20A) {
-        M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x114) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-        *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
+    if (msgId == 0x20A) {
+        M2C_FIELD(entry, s32 *, 0x11C) = 0;
+        M2C_FIELD(entry, s32 *, 0x114) = 0;
+        M2C_FIELD(M2C_FIELD(entry, void **, 0), void ***, 4) = (void **) M2C_FIELD(entry, void ***, 4);
+        *M2C_FIELD(entry, void ***, 4) = M2C_FIELD(entry, void **, 0);
     }
     return 0;
 }

@@ -1,22 +1,22 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s32 func_8004CDAC(void *arg0) {
-    s32 temp_a0;
-    s32 temp_v1;
-    s32 var_a2;
-    void *var_a1;
-    void *next;
+/* Walks a list of segments (head at list+4) and returns the sum of the empty gaps between each segment's end and the next segment's start. */ s32 func_8004CDAC(void *list) {
+    s32 segLength;
+    s32 segStart;
+    s32 total;
+    void *seg;
+    void *nextSeg;
 
-    var_a1 = *(void **)((u8 *)arg0 + 4);
-    var_a2 = 0;
-    if (*(s32 *)((u8 *)var_a1 + 4) != 0) {
+    seg = *(void **)((u8 *)list + 4);
+    total = 0;
+    if (*(s32 *)((u8 *)seg + 4) != 0) {
         do {
-            next = *(void **)((u8 *)var_a1 + 4);
-            temp_v1 = *(s32 *)((u8 *)var_a1 + 0);
-            temp_a0 = *(s32 *)((u8 *)var_a1 + 0xC);
-            var_a2 += *(s32 *)((u8 *)next + 0) - (temp_v1 + temp_a0);
-            var_a1 = next;
-        } while (*(s32 *)((u8 *)var_a1 + 4) != 0);
+            nextSeg = *(void **)((u8 *)seg + 4);
+            segStart = *(s32 *)((u8 *)seg + 0);
+            segLength = *(s32 *)((u8 *)seg + 0xC);
+            total += *(s32 *)((u8 *)nextSeg + 0) - (segStart + segLength);
+            seg = nextSeg;
+        } while (*(s32 *)((u8 *)seg + 4) != 0);
     }
-    return var_a2;
+    return total;
 }

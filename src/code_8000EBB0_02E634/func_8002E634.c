@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800827A4;
+M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
+extern M2C_UNK blinkListHead;
 
-s32 func_8002E634(void) {
-    func_80016604(&D_800827A4);
+/* Requests a blink list update on blinkListHead and returns 0. */ s32 func_8002E634(void) {
+    blinkListProcess(&blinkListHead);
     return 0;
 }
 

@@ -2,15 +2,15 @@
 #line 1 "func.c"
 /* identical to func_8000A6B4 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000B6D0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-s32 nameLengthWithNul(u8 *arg0)
+/* Returns the length of a NUL-terminated name, counting the terminator; an empty name returns 1. */ s32 nameLengthWithNul(u8 *name)
 {
-    u8 *p;
+    u8 *end;
 
-    p = arg0 + 1;
-    if (*arg0 != 0) {
+    end = name + 1;
+    if (*name != 0) {
         do {
-        } while (*p++ != 0);
+        } while (*end++ != 0);
     }
-    return p - arg0;
+    return end - name;
 }
 

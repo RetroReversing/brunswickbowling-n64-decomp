@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004684C(M2C_UNK);                     /* extern */
-extern s32 D_8009CFD0;
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
+extern s32 fadeTask;
 
-void func_8004F84C(void) {
-    if (D_8009CFD0 != 0) {
+/* Blocks, one frame at a time, until the screen fade task (fadeTask) has finished. */ void func_8004F84C(void) {
+    if (fadeTask != 0) {
         do {
-            func_8004684C(1);
-        } while (D_8009CFD0 != 0);
+            waitFrames(1);
+        } while (fadeTask != 0);
     }
 }
 

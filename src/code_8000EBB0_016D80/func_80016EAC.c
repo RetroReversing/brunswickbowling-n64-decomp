@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016D80(s32);                         /* extern */
-M2C_UNK func_80057FA0(s32, s32, M2C_UNK);                /* extern */
+M2C_UNK byteSwapHalfwords(s32);                         /* extern */
+M2C_UNK copyMemory(s32, s32, M2C_UNK);                /* extern */
 
-void func_80016EAC(s32 arg0, s32 arg1) {
-    s32 temp;
-    temp = arg0 + 0x2EE;
-    func_80057FA0(temp, arg1, 0x2C0);
-    func_80016D80(arg0);
+/* Copies a 0x2C0-byte block from src into obj at +0x2EE, then byte-swaps its halfwords. */ void func_80016EAC(s32 obj, s32 src) {
+    s32 dest;
+    dest = obj + 0x2EE;
+    copyMemory(dest, src, 0x2C0);
+    byteSwapHalfwords(obj);
 }
 

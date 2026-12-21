@@ -14,50 +14,50 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_8004C9A8(s32, M2C_UNK, M2C_UNK);          /* extern */
-M2C_UNK func_8004CBD8(s32 *);                       /* extern */
-M2C_UNK func_8004F088(void *);                      /* extern */
-void *func_80071668(s32);                           /* extern */
+s32 *heapAllocAligned(s32, M2C_UNK, M2C_UNK);          /* extern */
+M2C_UNK freeScoreEntry(s32 *);                       /* extern */
+M2C_UNK resetScoreWindowState(void *);                      /* extern */
+void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(s32, void *);                 /* extern */
-extern s32 D_8009C898;
-extern s32 D_8009CFC8;
+extern s32 scoreHeap;
+extern s32 scoreTable;
 
-void *func_8004F0B8(s32 arg0, void *arg1, s16 arg2) {
-    s32 *__base_D_8009CFC8;
-    s32 *temp_v0_2;
-    void *temp_v0;
-    u16 temp_copy;
+/* Allocates a score window with an 8000-byte buffer from the score pool, copies its rect and kind into it, and sets it up; returns NULL if either allocation fails. */ void *func_8004F0B8(s32 owner, void *rect, s16 kind) {
+    s32 *poolHandle;
+    s32 *buffer;
+    void *window;
+    u16 rectHeight;
 
     loop_goto_1:
     {
- temp_v0_2 = func_8004C9A8(D_8009C898, 0x1F40, 0x10);
+ buffer = heapAllocAligned(scoreHeap, 0x1F40, 0x10);
     }
     if (0)
     {
         goto loop_goto_1;
     }
-    if (temp_v0_2 != NULL) {
-        __base_D_8009CFC8 = &D_8009CFC8;
-        temp_v0 = func_80071668((*__base_D_8009CFC8));
-        if (temp_v0 != NULL) {
-            do { func_800716D8((*__base_D_8009CFC8), temp_v0); } while (0);
-            M2C_FIELD(temp_v0, s32 **, 0x20) = temp_v0_2;
-            M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) *temp_v0_2;
-            M2C_FIELD(temp_v0, s32 *, 0) = 1;
-            M2C_FIELD(temp_v0, u16 *, 0xC) = (u16) M2C_FIELD(arg1, u16 *, 0);
-            do { M2C_FIELD(temp_v0, u16 *, 0xE) = (u16) M2C_FIELD(arg1, u16 *, 2); } while (0);
-            M2C_FIELD(temp_v0, u16 *, 0x10) = (u16) M2C_FIELD(arg1, u16 *, 4);
-            temp_copy = (u16) M2C_FIELD(arg1, u16 *, 6);
-            M2C_FIELD(temp_v0, s16 *, 0x14) = arg2;
-            M2C_FIELD(temp_v0, u16 *, 0x12) = temp_copy;
-            M2C_FIELD(temp_v0, s32 *, 0x28) = arg0;
-            M2C_FIELD(temp_v0, s16 *, 0x38) = 1;
-            M2C_FIELD(temp_v0, s16 *, 0x3A) = 0;
-            M2C_FIELD(temp_v0, s32 *, 0x3C) = 1;
-            func_8004F088(temp_v0);
-            return temp_v0;
+    if (buffer != NULL) {
+        poolHandle = &scoreTable;
+        window = poolPop((*poolHandle));
+        if (window != NULL) {
+            do { func_800716D8((*poolHandle), window); } while (0);
+            M2C_FIELD(window, s32 **, 0x20) = buffer;
+            M2C_FIELD(window, s32 *, 0x1C) = (s32) *buffer;
+            M2C_FIELD(window, s32 *, 0) = 1;
+            M2C_FIELD(window, u16 *, 0xC) = (u16) M2C_FIELD(rect, u16 *, 0);
+            do { M2C_FIELD(window, u16 *, 0xE) = (u16) M2C_FIELD(rect, u16 *, 2); } while (0);
+            M2C_FIELD(window, u16 *, 0x10) = (u16) M2C_FIELD(rect, u16 *, 4);
+            rectHeight = (u16) M2C_FIELD(rect, u16 *, 6);
+            M2C_FIELD(window, s16 *, 0x14) = kind;
+            M2C_FIELD(window, u16 *, 0x12) = rectHeight;
+            M2C_FIELD(window, s32 *, 0x28) = owner;
+            M2C_FIELD(window, s16 *, 0x38) = 1;
+            M2C_FIELD(window, s16 *, 0x3A) = 0;
+            M2C_FIELD(window, s32 *, 0x3C) = 1;
+            resetScoreWindowState(window);
+            return window;
         }
-        do { do { do { func_8004CBD8(temp_v0_2); } while (0); } while (0); } while (0);
+        do { do { do { freeScoreEntry(buffer); } while (0); } while (0); } while (0);
         goto block_4;
     }
 block_4:

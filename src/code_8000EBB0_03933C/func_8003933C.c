@@ -15,77 +15,77 @@ typedef s32 M2C_UNK32;
 #endif
 typedef struct { u8 pad0[0x16]; u16 u16_16; u16 u16_18; u8 pad1A[2]; s32 s32_1C; u8 pad20[4]; s32 s32_24; } SrcRec;
 
-s32 func_80036F08(void *, s32, s32 *, void *); /* extern */
+s32 initSprite(void *, s32, s32 *, void *); /* extern */
 s32 strcasecmp(s32, s32 *);              /* extern */
-extern s32 D_80078100;
+extern s32 fontBank;
 extern s32 D_80078108;
 extern s32 D_80078114;
 extern s32 D_8007811C;
-extern SrcRec D_8008CCB0;
+extern SrcRec currentFont;
 extern s32 *D_8008DBEC;
 
-void func_8003933C(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_a0_2;
-    s32 var_a1;
-    u32 temp_a0;
-    void *temp_v0;
+/* Loads the named font sprite bank and fills the font header, with per-size metrics for tinyfont, bigfont and hugefont, then computes the largest glyph span over the 96 glyphs. */ void func_8003933C(void *font, s32 fontName, s32 glyphTable) {
+    s32 glyphSpan;
+    s32 i;
+    u32 index;
+    void *glyph;
 
-    D_8008DBEC = (s32 *)&D_8008CCB0;
-    func_80036F08(&D_8008CCB0, arg1, &D_80078100, 0);
-    if (D_8008CCB0.s32_1C != 0) {
-        (*(u16 *)((s8 *)arg0 + 0x14)) = (u16) D_8008CCB0.u16_16;
-        (*(u16 *)((s8 *)arg0 + 0x16)) = (u16) D_8008CCB0.u16_18;
-        (*(s32 *)((s8 *)arg0 + 0x18)) = (s32) D_8008CCB0.s32_1C;
-        (*(s32 *)((s8 *)arg0 + 0x1C)) = (s32) D_8008CCB0.s32_24;
-        if (strcasecmp(arg1, &D_80078108) == 0) {
-            (*(s32 *)((s8 *)arg0 + 0xC)) = 0x11;
-            (*(s32 *)((s8 *)arg0 + 0x10)) = 2;
-            (*(s16 *)((s8 *)arg0 + 0x20)) = 0x1A9;
-            (*(s16 *)((s8 *)arg0 + 0x22)) = 0x1A9;
-            (*(s16 *)((s8 *)arg0 + 0x2A)) = 8;
-            (*(s16 *)((s8 *)arg0 + 0x2C)) = 8;
+    D_8008DBEC = (s32 *)&currentFont;
+    initSprite(&currentFont, fontName, &fontBank, 0);
+    if (currentFont.s32_1C != 0) {
+        (*(u16 *)((s8 *)font + 0x14)) = (u16) currentFont.u16_16;
+        (*(u16 *)((s8 *)font + 0x16)) = (u16) currentFont.u16_18;
+        (*(s32 *)((s8 *)font + 0x18)) = (s32) currentFont.s32_1C;
+        (*(s32 *)((s8 *)font + 0x1C)) = (s32) currentFont.s32_24;
+        if (strcasecmp(fontName, &D_80078108) == 0) {
+            (*(s32 *)((s8 *)font + 0xC)) = 0x11;
+            (*(s32 *)((s8 *)font + 0x10)) = 2;
+            (*(s16 *)((s8 *)font + 0x20)) = 0x1A9;
+            (*(s16 *)((s8 *)font + 0x22)) = 0x1A9;
+            (*(s16 *)((s8 *)font + 0x2A)) = 8;
+            (*(s16 *)((s8 *)font + 0x2C)) = 8;
             goto block_7;
         }
-        if (strcasecmp(arg1, &D_80078114) == 0) {
-            (*(s32 *)((s8 *)arg0 + 0xC)) = 0x15;
-            (*(s32 *)((s8 *)arg0 + 0x10)) = 3;
-            (*(s16 *)((s8 *)arg0 + 0x20)) = 0x17A;
-            (*(s16 *)((s8 *)arg0 + 0x22)) = 0x17A;
-            (*(s16 *)((s8 *)arg0 + 0x24)) = 0x126;
-            (*(s16 *)((s8 *)arg0 + 0x2A)) = 0xA;
-            (*(s16 *)((s8 *)arg0 + 0x2C)) = 0xA;
-            (*(s16 *)((s8 *)arg0 + 0x2E)) = 0xA;
+        if (strcasecmp(fontName, &D_80078114) == 0) {
+            (*(s32 *)((s8 *)font + 0xC)) = 0x15;
+            (*(s32 *)((s8 *)font + 0x10)) = 3;
+            (*(s16 *)((s8 *)font + 0x20)) = 0x17A;
+            (*(s16 *)((s8 *)font + 0x22)) = 0x17A;
+            (*(s16 *)((s8 *)font + 0x24)) = 0x126;
+            (*(s16 *)((s8 *)font + 0x2A)) = 0xA;
+            (*(s16 *)((s8 *)font + 0x2C)) = 0xA;
+            (*(s16 *)((s8 *)font + 0x2E)) = 0xA;
             goto block_7;
         }
-        if (strcasecmp(arg1, &D_8007811C) == 0) {
-            (*(s32 *)((s8 *)arg0 + 0xC)) = 0x1A;
-            (*(s32 *)((s8 *)arg0 + 0x10)) = 5;
-            (*(s16 *)((s8 *)arg0 + 0x20)) = 0x138;
-            (*(s16 *)((s8 *)arg0 + 0x22)) = 0x138;
-            (*(s16 *)((s8 *)arg0 + 0x24)) = 0x138;
-            (*(s16 *)((s8 *)arg0 + 0x26)) = 0x138;
-            (*(s16 *)((s8 *)arg0 + 0x28)) = 0xD0;
-            (*(s16 *)((s8 *)arg0 + 0x2A)) = 0xC;
-            (*(s16 *)((s8 *)arg0 + 0x2C)) = 0xC;
-            (*(s16 *)((s8 *)arg0 + 0x2E)) = 0xC;
-            (*(s16 *)((s8 *)arg0 + 0x30)) = 0xC;
-            (*(s16 *)((s8 *)arg0 + 0x32)) = 0xC;
+        if (strcasecmp(fontName, &D_8007811C) == 0) {
+            (*(s32 *)((s8 *)font + 0xC)) = 0x1A;
+            (*(s32 *)((s8 *)font + 0x10)) = 5;
+            (*(s16 *)((s8 *)font + 0x20)) = 0x138;
+            (*(s16 *)((s8 *)font + 0x22)) = 0x138;
+            (*(s16 *)((s8 *)font + 0x24)) = 0x138;
+            (*(s16 *)((s8 *)font + 0x26)) = 0x138;
+            (*(s16 *)((s8 *)font + 0x28)) = 0xD0;
+            (*(s16 *)((s8 *)font + 0x2A)) = 0xC;
+            (*(s16 *)((s8 *)font + 0x2C)) = 0xC;
+            (*(s16 *)((s8 *)font + 0x2E)) = 0xC;
+            (*(s16 *)((s8 *)font + 0x30)) = 0xC;
+            (*(s16 *)((s8 *)font + 0x32)) = 0xC;
 block_7:
         }
-        var_a1 = 0;
-        (*(s8 *)((s8 *)arg0 + 4)) = 0;
-        (*(s8 *)((s8 *)arg0 + 5)) = 0;
-        (*(s32 *)((s8 *)arg0 + 0)) = arg2;
-        (*(s32 *)((s8 *)arg0 + 8)) = 0;
+        i = 0;
+        (*(s8 *)((s8 *)font + 4)) = 0;
+        (*(s8 *)((s8 *)font + 5)) = 0;
+        (*(s32 *)((s8 *)font + 0)) = glyphTable;
+        (*(s32 *)((s8 *)font + 8)) = 0;
 loop_9:
-        temp_a0 = var_a1 & 0xFF;
-        if (temp_a0 < 0x60U) {
-            temp_v0 = (temp_a0 * 8) + (*(s32 *)((s8 *)arg0 + 0));
-            temp_a0_2 = (*(u8 *)((s8 *)temp_v0 + 4)) + (*(u8 *)((s8 *)temp_v0 + 7));
-            if ((*(s32 *)((s8 *)arg0 + 8)) < temp_a0_2) {
-                (*(s32 *)((s8 *)arg0 + 8)) = temp_a0_2;
+        index = i & 0xFF;
+        if (index < 0x60U) {
+            glyph = (index * 8) + (*(s32 *)((s8 *)font + 0));
+            glyphSpan = (*(u8 *)((s8 *)glyph + 4)) + (*(u8 *)((s8 *)glyph + 7));
+            if ((*(s32 *)((s8 *)font + 8)) < glyphSpan) {
+                (*(s32 *)((s8 *)font + 8)) = glyphSpan;
             }
-            var_a1 += 1;
+            i += 1;
             goto loop_9;
         }
     }

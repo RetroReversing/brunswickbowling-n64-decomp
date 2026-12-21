@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800322B0(void *arg0, s32 *arg1) {
-    *arg1 = *(s32 *)((M2C_FIELD(arg0, s32 *, 4) * 4) + M2C_FIELD(arg0, s32 *, 0xC));
-    return M2C_FIELD(arg0, s32 *, 4);
+/* Stores list->entries[list->count] in *outEntry and returns list->count. */ s32 func_800322B0(void *list, s32 *outEntry) {
+    *outEntry = *(s32 *)((M2C_FIELD(list, s32 *, 4) * 4) + M2C_FIELD(list, s32 *, 0xC));
+    return M2C_FIELD(list, s32 *, 4);
 }
 

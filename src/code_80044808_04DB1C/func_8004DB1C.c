@@ -15,29 +15,29 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
 s32 func_8004DE88();
-s32 func_800527D0();
+s32 updateFrameTiming();
 s32 osViSetMode();
-extern volatile s32 D_80097030;
-extern s32 D_8009CBE0;
-extern s32 D_8009CBE8;
-extern s32 D_8009CC58[];
-extern s32 D_8009CC60;
-extern s32 D_8009CD88;
-extern volatile s32 D_8009DE10;
+extern volatile s32 gfxFrameCount;
+extern s32 gfxBufferIndex;
+extern s32 viModeConfig;
+extern s32 gfxBufferStart[];
+extern s32 gfxDlCursor;
+extern s32 viModeChanged;
+extern volatile s32 spTaskFlag;
 typedef struct { char pad0[0x2208]; s32 m2208; s32 m220C; void *m2210; } R;
-extern volatile R D_8009FE20;
+extern volatile R spTaskState;
 
-void func_8004DB1C(void) {
-    func_800527D0();
-    if (((s32) (D_8009CC60 - D_8009CC58[D_8009CBE0]) >> 3) != 0) {
-        D_8009DE10 = 0;
+/* Submits the current display list when it has commands, flips to the other buffer, and applies a pending VI mode change. */ void func_8004DB1C(void) {
+    updateFrameTiming();
+    if (((s32) (gfxDlCursor - gfxBufferStart[gfxBufferIndex]) >> 3) != 0) {
+        spTaskFlag = 0;
         func_8004DE88();
-        D_80097030 += 1;
-        D_8009CBE0 ^= 1;
-        D_8009FE20.m220C = 1;
+        gfxFrameCount += 1;
+        gfxBufferIndex ^= 1;
+        spTaskState.m220C = 1;
     }
-    if (D_8009CD88 != 0) {
-        osViSetMode(&D_8009CBE8);
+    if (viModeChanged != 0) {
+        osViSetMode(&viModeConfig);
     }
 }
 

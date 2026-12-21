@@ -21,39 +21,39 @@
 /* identical to func_80089644 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80067298 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to advanceVoiceSequence in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* Advances an audio voice's sequence: reads the next volume step from its byte stream and sets how many ticks it lasts, looping until the voice is past its end position. */ void func_8005D144(void *arg0)
+/* Advances a voice's volume sequence: reads the next volume step from its byte stream, sets how long it lasts, and repeats until the voice's time has caught up with its position. */ /* Advances an audio voice's sequence: reads the next volume step from its byte stream and sets how many ticks it lasts, looping until the voice is past its end position. */ void func_8005D144(void *voice)
 {
-    s8 *voice = arg0;
+    s8 *voiceState = voice;
     u16 ticksLeft;
     u8 byte;
     u16 highByte;
-    f32 level;
+    f32 volume;
 
     do {
-        *(s32 *)(voice + 0x18) = *(s32 *)(voice + 0x18) + 0x100;
-        ticksLeft = *(u16 *)(voice + 0xA4) - 1;
-        *(u16 *)(voice + 0xA4) = ticksLeft;
+        *(s32 *)(voiceState + 0x18) = *(s32 *)(voiceState + 0x18) + 0x100;
+        ticksLeft = *(u16 *)(voiceState + 0xA4) - 1;
+        *(u16 *)(voiceState + 0xA4) = ticksLeft;
         if (ticksLeft == 0) {
-            byte = *(*(u8 **)(voice + 0x34))++;
+            byte = *(*(u8 **)(voiceState + 0x34))++;
             if (byte >= 0x80) {
-                level = (f32)(byte & 0x7F) - 64.0;
-                *(f32 *)(voice + 0x70) = level;
-                *(f32 *)(voice + 0x24) = level * *(f32 *)(voice + 0x6C);
-                byte = *(*(u8 **)(voice + 0x34))++;
+                volume = (f32)(byte & 0x7F) - 64.0;
+                *(f32 *)(voiceState + 0x70) = volume;
+                *(f32 *)(voiceState + 0x24) = volume * *(f32 *)(voiceState + 0x6C);
+                byte = *(*(u8 **)(voiceState + 0x34))++;
                 if (byte >= 0x80) {
                     highByte = (byte & 0x7F) << 8;
-                    *(u16 *)(voice + 0xA4) = highByte;
-                    *(u16 *)(voice + 0xA4) += *(*(u8 **)(voice + 0x34))++ + 2;
+                    *(u16 *)(voiceState + 0xA4) = highByte;
+                    *(u16 *)(voiceState + 0xA4) += *(*(u8 **)(voiceState + 0x34))++ + 2;
                 } else {
-                    *(u16 *)(voice + 0xA4) = byte + 2;
+                    *(u16 *)(voiceState + 0xA4) = byte + 2;
                 }
             } else {
-                level = (f32)byte - 64.0;
-                *(f32 *)(voice + 0x70) = level;
-                *(f32 *)(voice + 0x24) = level * *(f32 *)(voice + 0x6C);
-                *(u16 *)(voice + 0xA4) = 1;
+                volume = (f32)byte - 64.0;
+                *(f32 *)(voiceState + 0x70) = volume;
+                *(f32 *)(voiceState + 0x24) = volume * *(f32 *)(voiceState + 0x6C);
+                *(u16 *)(voiceState + 0xA4) = 1;
             }
         }
-    } while (*(s32 *)(voice + 0x18) - *(s32 *)(voice + 0xC) < 0);
+    } while (*(s32 *)(voiceState + 0x18) - *(s32 *)(voiceState + 0xC) < 0);
 }
 

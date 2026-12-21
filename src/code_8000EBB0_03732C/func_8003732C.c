@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003732C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x34) = arg1;
+/* Stores the sprite's mode value at offset 0x34. */ void func_8003732C(void *sprite, s32 mode) {
+    M2C_FIELD(sprite, s32 *, 0x34) = mode;
 }
 

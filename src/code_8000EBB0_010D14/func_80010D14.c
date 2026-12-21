@@ -15,40 +15,40 @@ typedef s32 M2C_UNK32;
 #endif
 
 f64 func_80057DC0(f64);                             /* extern */
-extern f64 D_800734B0;
-extern f64 D_800734B8;
+extern f64 triplePeakWeight;
+extern f64 tripleRestWeight;
 
-f64 func_80010D14(void *arg0) {
-    f64 temp_fv0;
-    f64 temp_product;
-    f64 var_fs0;
-    f64 var_fs1;
-    f64 var_ft0;
+/* Takes the three f64 values at offsets 0, 8 and 0x10: the largest one is weighted by triplePeakWeight, the other two summed and weighted by tripleRestWeight. */ f64 func_80010D14(void *values) {
+    f64 third;
+    f64 peakTerm;
+    f64 second;
+    f64 first;
+    f64 peak;
 
-    var_fs1 = func_80057DC0(M2C_FIELD(arg0, f64 *, 0));
+    first = func_80057DC0(M2C_FIELD(values, f64 *, 0));
     do {
-    var_fs0 = func_80057DC0(M2C_FIELD(arg0, f64 *, 8));
+    second = func_80057DC0(M2C_FIELD(values, f64 *, 8));
     } while (0);
-    temp_fv0 = func_80057DC0(M2C_FIELD(arg0, f64 *, 0x10));
-    if (var_fs1 <= temp_fv0) {
-        if (var_fs0 <= temp_fv0) {
-            var_ft0 = temp_fv0;
+    third = func_80057DC0(M2C_FIELD(values, f64 *, 0x10));
+    if (first <= third) {
+        if (second <= third) {
+            peak = third;
         } else {
-            var_ft0 = var_fs0;
+            peak = second;
             goto block_4;
         }
     } else {
-        var_ft0 = var_fs0;
-        if (var_fs1 < var_fs0) {
+        peak = second;
+        if (first < second) {
 block_4:
-            var_fs0 = temp_fv0;
+            second = third;
         } else {
-            var_ft0 = var_fs1;
-            var_fs1 = temp_fv0;
+            peak = first;
+            first = third;
         }
     }
-    temp_product = var_ft0 * D_800734B0;
-    var_fs1 = var_fs1 + var_fs0;
-    return temp_product + (var_fs1 * D_800734B8);
+    peakTerm = peak * triplePeakWeight;
+    first = first + second;
+    return peakTerm + (first * tripleRestWeight);
 }
 

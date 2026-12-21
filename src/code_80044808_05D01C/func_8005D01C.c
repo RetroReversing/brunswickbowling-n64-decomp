@@ -24,20 +24,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80066A10(f32);                             /* extern */
+f32 sinFloat(f32);                             /* extern */
 
-f32 func_8005D01C(void *arg0) {
-    f32 ret;
-    f32 temp_fv0;
-    s32 temp_v1;
+/* Returns the sine-shaped level for a voice after its start delay, and stores it in the voice's level field (0x68); 0 before the delay ends. */ f32 func_8005D01C(void *voice) {
+    f32 result;
+    f32 level;
+    s32 elapsed;
 
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0xAA) - M2C_FIELD(arg0, u8 *, 0xB6);
-    if (temp_v1 <= 0) {
-        ret = 0.0f; } else {
-        temp_fv0 = func_80066A10((f32) temp_v1 * M2C_FIELD(arg0, f32 *, 0xDC)) * M2C_FIELD(arg0, f32 *, 0x20);
-        M2C_FIELD(arg0, f32 *, 0x68) = temp_fv0;
-        ret = temp_fv0;
+    elapsed = M2C_FIELD(voice, u16 *, 0xAA) - M2C_FIELD(voice, u8 *, 0xB6);
+    if (elapsed <= 0) {
+        result = 0.0f; } else {
+        level = sinFloat((f32) elapsed * M2C_FIELD(voice, f32 *, 0xDC)) * M2C_FIELD(voice, f32 *, 0x20);
+        M2C_FIELD(voice, f32 *, 0x68) = level;
+        result = level;
     }
-    return ret;
+    return result;
 }
 

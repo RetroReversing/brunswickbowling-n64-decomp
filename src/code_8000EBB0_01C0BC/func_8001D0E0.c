@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800235F0();                            /* extern */
+s32 initMenuRecord();                            /* extern */
 s32 func_80023634(s32, s32 *, s32 *, s32, s32 *, s32); /* extern */
 extern s32 D_80074E14;
 extern s32 D_80081B60;
-extern s32 D_80083110;
+extern s32 selectMenuListHead;
 extern s32 D_80083260;
 extern s32 D_80083300;
-extern s32 *D_800835E4;
-extern s32 D_800835E8;
+extern s32 *selectMenuListPtr;
+extern s32 selectMenuOwner;
 
-void func_8001D0E0(s32 arg0) {
+/* Sets up the Career Bowler registration menu and makes it the active select menu. */ void func_8001D0E0(s32 menu) {
     s32 *__base_D_80083110;
     D_80081B60 = 2 ;
-    func_800235F0(arg0);
-    func_80023634(arg0, &D_80074E14, &D_80083260, 2, &D_80083300, 0);
-    D_800835E8 = arg0;
+    initMenuRecord(menu);
+    func_80023634(menu, &D_80074E14, &D_80083260, 2, &D_80083300, 0);
+    selectMenuOwner = menu;
     { }
-    __base_D_80083110 = &D_80083110;
-    D_800835E4 = __base_D_80083110;
+    __base_D_80083110 = &selectMenuListHead;
+    selectMenuListPtr = __base_D_80083110;
 }
 

@@ -27,22 +27,22 @@ typedef struct {
 } KKObjectEvent;
 
 u32 osVirtualToPhysical(void *);
-s32 func_8006AFD0(u32 devAddr, u32 *data);
-s32 func_8006B040(u32 devAddr, u32 data);
+s32 rmonReadWordUncached(u32 devAddr, u32 *data);
+s32 rmonTryWriteWord(u32 devAddr, u32 data);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
-static __inline__ u32 __rmonReadWordAt(u32 *addr) {
+static __inline__ u32 rmonReadWordAt(u32 *addr) {
     u32 data;
 
     if ((u32)addr >= 0x04000000 && (u32)addr < 0x05000000) {
-        func_8006AFD0((u32)addr, &data);
+        rmonReadWordUncached((u32)addr, &data);
         return data;
     }
     return 0;
 }
 
-static __inline__ void __rmonWriteWordTo(u32 *addr, u32 val) {
-    while (func_8006B040((u32)addr, val) != 0) {
+static __inline__ void rmonWriteWordBlocking(u32 *addr, u32 val) {
+    while (rmonTryWriteWord((u32)addr, val) != 0) {
     }
 }
 
@@ -52,7 +52,7 @@ static __inline__ void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
     }
 }
 
-s32 __rmonWriteMem(KKHeader *req) {
+/* Handles a remote-monitor write-memory request: checks the target range, writes the bytes (single word for unaligned heads, whole words otherwise), then sends the reply. */ s32 __rmonWriteMem(KKHeader *req) {
     register KKWriteRequest *request = (KKWriteRequest *)req;
     KKObjectEvent reply;
 
@@ -65,35 +65,35 @@ s32 __rmonWriteMem(KKHeader *req) {
     }
 
     if (request->writeAddress >= 0x04000000 && request->writeAddress + request->nbytes < 0x05000000) {
-        int align;
+        int byteOffset;
         u32 word;
 
-        if ((align = request->writeAddress & 3) != 0) {
+        if ((byteOffset = request->writeAddress & 3) != 0) {
             if (request->nbytes != 1) {
                 return -5;
             }
 
-            word = __rmonReadWordAt((u32 *)(request->writeAddress & ~3));
+            word = rmonReadWordAt((u32 *)(request->writeAddress & ~3));
 
-            if (align == 1) {
+            if (byteOffset == 1) {
                 word = (word & ~0xFF0000) | (request->buffer[0] << 16);
-            } else if (align == 2) {
+            } else if (byteOffset == 2) {
                 word = (word & ~0xFF00) | (request->buffer[0] << 8);
             } else {
                 word = (word & ~0xFF) | (request->buffer[0] << 0);
             }
 
-            __rmonWriteWordTo((u32 *)(request->writeAddress & ~3), word);
+            rmonWriteWordBlocking((u32 *)(request->writeAddress & ~3), word);
         } else {
-            int wordCount = request->nbytes / 4;
-            u32 *wordPointer = (u32 *)request->buffer;
+            int numWords = request->nbytes / 4;
+            u32 *nextWord = (u32 *)request->buffer;
 
             if (request->nbytes % 4 != 0) {
                 return -5;
             }
 
-            while (wordCount--) {
-                __rmonWriteWordTo((u32 *)request->writeAddress, *(wordPointer++));
+            while (numWords--) {
+                rmonWriteWordBlocking((u32 *)request->writeAddress, *(nextWord++));
                 request->writeAddress += 4;
             }
         }

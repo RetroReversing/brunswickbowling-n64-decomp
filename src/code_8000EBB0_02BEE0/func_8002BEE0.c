@@ -15,19 +15,27 @@ typedef s32 M2C_UNK32;
 #endif
 
 void sprintfToBuffer(char *, const char *, ...);      /* extern */
-extern M2C_UNK D_80076A20;
-void func_8002BEE0(void *arg0) {
-    s32 var_v0; s32 a; s32 b; u8 t; void *p; s32 c;
-    t = M2C_FIELD(arg0, u8 *, 0xD);
-    if ((t == 3) || ((t == 2) && ((M2C_FIELD(arg0, u8 *, 0xF) + M2C_FIELD(arg0, u8 *, 0x10)) < 0xA))) {
-        a = M2C_FIELD(arg0, u8 *, 0xF);
-        b = M2C_FIELD(arg0, u8 *, 0x10);
-        p = M2C_FIELD(arg0, void **, 0);
-        c = M2C_FIELD(arg0, u8 *, 0x11);
-        if (p != NULL) var_v0 = M2C_FIELD(p, s16 *, 4) + a + b + c;
-        else var_v0 = a + b + c;
-        M2C_FIELD(arg0, s16 *, 4) = var_v0;
-        sprintfToBuffer((char *)arg0 + 9, (const char *)&D_80076A20, (s16)var_v0);
+extern M2C_UNK scoreFormat;
+
+/* Once a frame is finished, adds its rolls to the previous frame's total, stores the new running score, and writes it into the frame's display text. */
+void func_8002BEE0(void *frame) {
+    s32 runningScore;
+    u8 rollIndex;
+    s32 roll0;
+    s32 roll1;
+    s32 roll2;
+    void *prevFrame;
+
+    rollIndex = M2C_FIELD(frame, u8 *, 0xD);
+    if ((rollIndex == 3) || ((rollIndex == 2) && ((M2C_FIELD(frame, u8 *, 0xF) + M2C_FIELD(frame, u8 *, 0x10)) < 0xA))) {
+        roll0 = M2C_FIELD(frame, u8 *, 0xF);
+        roll1 = M2C_FIELD(frame, u8 *, 0x10);
+        prevFrame = M2C_FIELD(frame, void **, 0);
+        roll2 = M2C_FIELD(frame, u8 *, 0x11);
+        if (prevFrame != NULL) runningScore = M2C_FIELD(prevFrame, s16 *, 4) + roll0 + roll1 + roll2;
+        else runningScore = roll0 + roll1 + roll2;
+        M2C_FIELD(frame, s16 *, 4) = runningScore;
+        sprintfToBuffer((char *)frame + 9, (const char *)&scoreFormat, (s16)runningScore);
     }
 }
 

@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800405D4();                                /* extern */
+s32 maxSlotState();                                /* extern */
 
-void func_80040564(void *arg0) {
-    s32 var_v1;
-    void *var_a0;
+/* Sets owner's result slot index to the first of its four slots whose state is 4, or -1 if none is; only runs when maxSlotState() is 4. */ void func_80040564(void *owner) {
+    s32 i;
+    void *ownerCopy;
 
-    M2C_FIELD(arg0, s32 *, 0x8C) = -1;
-    if (func_800405D4() == 4) {
-        var_a0 = arg0;
-        var_v1 = 0;
+    M2C_FIELD(owner, s32 *, 0x8C) = -1;
+    if (maxSlotState() == 4) {
+        ownerCopy = owner;
+        i = 0;
         do {
-            if ((M2C_FIELD(var_a0, s32 *, var_v1 * 4 + 0x6C) == 4) && (M2C_FIELD(arg0, s32 *, 0x8C) == -1)) {
-                M2C_FIELD(arg0, s32 *, 0x8C) = var_v1;
+            if ((M2C_FIELD(ownerCopy, s32 *, i * 4 + 0x6C) == 4) && (M2C_FIELD(owner, s32 *, 0x8C) == -1)) {
+                M2C_FIELD(owner, s32 *, 0x8C) = i;
             }
-            var_v1 += 1;
-        } while (var_v1 < 4);
+            i += 1;
+        } while (i < 4);
     }
 }
 

@@ -14,48 +14,48 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BDE4();
-s32 func_800375C0();
+s32 queueItem();
+s32 startVoiceRequest();
 extern char D_8008C87C[];
 extern char D_8008C894[];
-extern char D_8008C8C4[];
+extern char sharedVoiceRequest[];
 extern char D_8008C8DC[];
 
-s32 func_8001B680(void *arg0, s32 arg1, s32 arg2) {
-    s32 *var_a0;
+/* Maps an event id to a voice request and starts it; event 0x209 starts it only when owner's flag at 0x30 is set, and unknown ids return 1 (no voice). */ s32 func_8001B680(void *owner, s32 arg1, s32 eventId) {
+    s32 *voiceRequest;
 
-    switch (arg2) {
+    switch (eventId) {
     case 0x209:
-        if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-            func_8001BDE4(arg0, 0);
-            var_a0 = D_8008C894;
+        if (M2C_FIELD(owner, s32 *, 0x30) != 0) {
+            queueItem(owner, 0);
+            voiceRequest = D_8008C894;
 
-            func_800375C0(var_a0, 1);
+            startVoiceRequest(voiceRequest, 1);
             return 0;
         }
         return 1;
     case 0x211:
-        var_a0 = D_8008C8C4;
+        voiceRequest = sharedVoiceRequest;
         {
-func_800375C0(var_a0, 1);
+startVoiceRequest(voiceRequest, 1);
 return 0;
 }
     case 0x212:
-        var_a0 = D_8008C87C;
+        voiceRequest = D_8008C87C;
         {
-func_800375C0(var_a0, 1);
+startVoiceRequest(voiceRequest, 1);
 return 0;
 }
     case 0x213:
-        var_a0 = D_8008C894;
+        voiceRequest = D_8008C894;
         {
-func_800375C0(var_a0, 1);
+startVoiceRequest(voiceRequest, 1);
 return 0;
 }
     case 0x214:
-        var_a0 = D_8008C8DC;
+        voiceRequest = D_8008C8DC;
         {
-func_800375C0(var_a0, 1);
+startVoiceRequest(voiceRequest, 1);
 return 0;
 }
     default:

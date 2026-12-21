@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 extern s16 D_80089304;
 
-void func_8002D7E0(void *arg0) {
-  s32 wide_sum;
-    M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0xC3;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0xF0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    wide_sum = D_80089304 + 0xA0;
-    M2C_FIELD(arg0, s16 *, 0x26) = (s16) wide_sum;
+/* Sets a sprite's layout: enables it, sets its fixed Y and size fields, clears two counters, and places its X at D_80089304 + 0xA0. */ void func_8002D7E0(void *sprite) {
+  s32 posX;
+    M2C_FIELD(sprite, s32 *, 0x14) = 1;
+    M2C_FIELD(sprite, s16 *, 0x1C) = 0xC3;
+    M2C_FIELD(sprite, s16 *, 0x24) = 0xF0;
+    M2C_FIELD(sprite, s32 *, 0x18) = 0;
+    M2C_FIELD(sprite, s32 *, 0x20) = 0;
+    posX = D_80089304 + 0xA0;
+    M2C_FIELD(sprite, s16 *, 0x26) = (s16) posX;
 }
 

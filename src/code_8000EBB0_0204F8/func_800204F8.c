@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80024834(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_80089830;
+M2C_UNK finishPendingVoice(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK pendingVoice;
 
-void func_800204F8(void *arg0) {
-    void *temp_a1;
+/* Unlinks the game state from its list node and, if a voice is pending, finishes that voice without replaying it. */ void func_800204F8(void *gameState) {
+    void *link;
 
-    temp_a1 = arg0 + 0xC;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 4) = (void **) M2C_FIELD(temp_a1, void ***, 4);
-    *M2C_FIELD(temp_a1, void ***, 4) = M2C_FIELD(arg0, void **, 0xC);
-    if (M2C_FIELD(arg0, s32 *, 0x5494) != 0) {
-        func_80024834(&D_80089830, 0);
+    link = gameState + 0xC;
+    M2C_FIELD(M2C_FIELD(gameState, void **, 0xC), void ***, 4) = (void **) M2C_FIELD(link, void ***, 4);
+    *M2C_FIELD(link, void ***, 4) = M2C_FIELD(gameState, void **, 0xC);
+    if (M2C_FIELD(gameState, s32 *, 0x5494) != 0) {
+        finishPendingVoice(&pendingVoice, 0);
     }
 }
 

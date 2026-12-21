@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002F0F0(void) {
+/* Empty placeholder callback. No direct callers; reached through a function pointer table. */ void func_8002F0F0(void) {
 
 }
 

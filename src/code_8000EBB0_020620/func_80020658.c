@@ -15,38 +15,38 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern unsigned char D_8008B3B8;
-void *func_800205F8();
-extern char D_8008B3A4[];
+void *getSlotRecord();
+extern char matchModeState[];
 
 typedef struct { unsigned char head[0x14]; unsigned char field; } __repair_view14_u8;
-s32 func_80020658(s32 arg0) {
-    s32 var_s0;
-    s32 var_v0_2;
-    s32 var_v1;
-    u8 temp_a1;
-    void *temp_v0;
-    char *__base_D_8008B3A4;
-    s8 *temp;
+/* Returns 1 if any of the 6 slot records (stride 0x94C from slots) holds the current match mode's (kind, id) pair or a cleared (0, 0) pair; otherwise 0. */ s32 func_80020658(s32 slots) {
+    s32 slot;
+    s32 clearedPair;
+    s32 pairMatches;
+    u8 kind;
+    void *record;
+    char *modeBase;
+    s8 *modeSlot;
 
-    var_s0 = 0;
-    __base_D_8008B3A4 = D_8008B3A4;
+    slot = 0;
+    modeBase = matchModeState;
 for (;;)
 {
-    if (var_s0 < 6) {
-        temp_v0 = func_800205F8(arg0, var_s0);
-        var_v1 = 0;
-        temp_a1 = (*(u8 *)((s8 *)temp_v0 + 0));
-        if ((((__repair_view14_u8 *)&D_8008B3A4)->field) == temp_a1) {
-            temp = (s8 *)(__base_D_8008B3A4 + 0x14);
-            var_v1 = (*(u8 *)(temp + 1)) == (*(u8 *)((s8 *)temp_v0 + 1));
+    if (slot < 6) {
+        record = getSlotRecord(slots, slot);
+        pairMatches = 0;
+        kind = (*(u8 *)((s8 *)record + 0));
+        if ((((__repair_view14_u8 *)&matchModeState)->field) == kind) {
+            modeSlot = (s8 *)(modeBase + 0x14);
+            pairMatches = (*(u8 *)(modeSlot + 1)) == (*(u8 *)((s8 *)record + 1));
         }
-        if (var_v1 == 0) {
-            var_v0_2 = 0;
-            if (temp_a1 == 0) {
-                var_v0_2 = (*(u8 *)((s8 *)temp_v0 + 1)) == 0;
+        if (pairMatches == 0) {
+            clearedPair = 0;
+            if (kind == 0) {
+                clearedPair = (*(u8 *)((s8 *)record + 1)) == 0;
             }
-            if (var_v0_2 == 0) {
-                var_s0 += 1;
+            if (clearedPair == 0) {
+                slot += 1;
                 continue;
             }
         }

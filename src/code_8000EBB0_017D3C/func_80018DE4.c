@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80018DE4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = 1;
+/* Sets the flag word at offset 0x3C of obj to 1; the object type is not yet known. */ void func_80018DE4(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x3C) = 1;
 }
 

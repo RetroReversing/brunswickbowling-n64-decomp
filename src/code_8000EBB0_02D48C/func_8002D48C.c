@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D48C(void) {
+/* Placeholder callback returning 0x7FE0, a large sentinel limit. No direct callers; reached through a function pointer table. */ s32 func_8002D48C(void) {
     return 0x7FE0;
 }
 

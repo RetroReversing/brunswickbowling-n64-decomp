@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80038BD8(void *);                      /* extern */
-void **func_80050988(s32, s32 *);               /* extern */
-s32 func_80050DE8(s8 *, s32 *);             /* extern */
-s32 func_8005ACC0(s8 *, void *, s32);          /* extern */
-extern s32 D_80078050;
-extern void **D_8008CC70;
-extern s8 D_8009C0B0;
+s32 initAnimCursor(void *);                      /* extern */
+void **getScoreRecordBuffer(s32, s32 *);               /* extern */
+s32 freeScoreRecordBuffer(s8 *, s32 *);             /* extern */
+s32 copyString(s8 *, void *, s32);          /* extern */
+extern s32 animTableDesc;
+extern void **currentAnimEntry;
+extern s8 currentAnimName;
 
-s16 func_80038AB4(s32 arg0, void *arg1) {
-    s16 var_v0;
-    void **temp_v0;
+/* Looks up a named animation entry in the ANIM table, keeps a copy of its name, and stores the entry in obj. Returns the entry's 16-bit field, or -1 if the entry has a bad magic; returns 0 when the name is not found. */ s16 func_80038AB4(s32 name, void *obj) {
+    s16 result;
+    void **entry;
 
-    if (D_8008CC70 != NULL) {
-        func_80050DE8(&D_8009C0B0, &D_80078050);
-        D_8009C0B0 = 0;
-        D_8008CC70 = NULL;
+    if (currentAnimEntry != NULL) {
+        freeScoreRecordBuffer(&currentAnimName, &animTableDesc);
+        currentAnimName = 0;
+        currentAnimEntry = NULL;
     }
-    temp_v0 = func_80050988(arg0, &D_80078050);
-    D_8008CC70 = temp_v0;
-    if (temp_v0 == NULL) {
+    entry = getScoreRecordBuffer(name, &animTableDesc);
+    currentAnimEntry = entry;
+    if (entry == NULL) {
         return 0;
     }
-    (*(void **)((s8 *)arg1 + 0x3C)) = (void *) *temp_v0;
-    func_8005ACC0(&D_8009C0B0, (void *)arg0, 0x1F);
-    var_v0 = -1;
-    if ((*(s32 *)((s8 *)(*(void **)((s8 *)arg1 + 0x3C)) + 0)) != 0x43324144) {
-        return var_v0;
+    (*(void **)((s8 *)obj + 0x3C)) = (void *) *entry;
+    copyString(&currentAnimName, (void *)name, 0x1F);
+    result = -1;
+    if ((*(s32 *)((s8 *)(*(void **)((s8 *)obj + 0x3C)) + 0)) != 0x43324144) {
+        return result;
     }
-    func_80038BD8(arg1);
-    var_v0 = (*(s16 *)((s8 *)(*(void **)((s8 *)arg1 + 0x3C)) + 8));
-    return var_v0;
+    initAnimCursor(obj);
+    result = (*(s16 *)((s8 *)(*(void **)((s8 *)obj + 0x3C)) + 8));
+    return result;
 }
 
 

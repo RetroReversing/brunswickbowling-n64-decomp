@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* Draft from identical target func_80036D5C, retargeted and judged independently. */
+/* Draft from identical target checkStatusOk, retargeted and judged independently. */
 /* adapted from similar verified C in func_80004254 in Bottom of the 9th (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,15 +16,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80036D08();                                /* extern */
+s32 getFailureStatus();                                /* extern */
 
-s32 func_80036D10(void) {
-    s32 temp_v0;
-    s32 var_v1;
+/* Returns 0 if the status call (getFailureStatus) reports 0, otherwise -1. */ s32 func_80036D10(void) {
+    s32 status;
+    s32 result;
 
-    temp_v0 = func_80036D08();
-    var_v1 = temp_v0;
-    if (var_v1 == 0) {
+    status = getFailureStatus();
+    result = status;
+    if (result == 0) {
         return 0;
     }
     return -1;

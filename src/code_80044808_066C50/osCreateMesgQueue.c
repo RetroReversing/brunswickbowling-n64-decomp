@@ -20,12 +20,12 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80097DC0;
 
-void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_80097DC0;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_80097DC0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+/* Initialises an OSMesgQueue: both thread queues start empty, no messages are valid, and the queue uses the caller's message buffer. */ void osCreateMesgQueue(void *mq, s32 msgBuf, s32 msgCount) {
+    M2C_FIELD(mq, M2C_UNK **, 0) = &D_80097DC0;
+    M2C_FIELD(mq, M2C_UNK **, 4) = &D_80097DC0;
+    M2C_FIELD(mq, s32 *, 8) = 0;
+    M2C_FIELD(mq, s32 *, 0xC) = 0;
+    M2C_FIELD(mq, s32 *, 0x10) = msgCount;
+    M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
 

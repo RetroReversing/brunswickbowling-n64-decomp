@@ -15,32 +15,32 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8001D190(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, M2C_UNK *); /* extern */
-void *func_800205E0(M2C_UNK *, M2C_UNK);            /* extern */
-extern M2C_UNK D_800755B4;
+void *getPakEntry(M2C_UNK *, M2C_UNK);            /* extern */
+extern M2C_UNK deleteConfirmText;
 extern M2C_UNK D_80083280;
-extern M2C_UNK D_80083430;
+extern M2C_UNK sentinelNode;
 extern M2C_UNK D_800837F8;
-extern M2C_UNK D_80083BA8;
-extern s32 D_800992D0;
-extern M2C_UNK func_8001EC30;
+extern M2C_UNK saveStream;
+extern s32 pendingDeleteIndex;
+extern M2C_UNK confirmDeleteBowler;
 
-s32 func_8001EC70(s32 arg0) {
-    M2C_UNK *var_a3;
-    s32 var_v1;
-    void *temp_v0;
+/* Remembers which bowler to delete and opens the confirm dialog; the slot's record is checked to pick the dialog layout. */ s32 func_8001EC70(s32 bowlerIndex) {
+    M2C_UNK *dialogRecord;
+    s32 slotEmpty;
+    void *entry;
 
-    temp_v0 = func_800205E0(&D_80083BA8, 1);
-    var_v1 = 0;
-    if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
-        var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == 0;
+    entry = getPakEntry(&saveStream, 1);
+    slotEmpty = 0;
+    if (M2C_FIELD(entry, u8 *, 0) == 0) {
+        slotEmpty = M2C_FIELD(entry, u8 *, 1) == 0;
     }
-    if (var_v1 != 0) {
-        var_a3 = &D_80083430;
+    if (slotEmpty != 0) {
+        dialogRecord = &sentinelNode;
     } else {
-        var_a3 = &D_800837F8;
+        dialogRecord = &D_800837F8;
     }
-    func_8001D190(&D_80083280, &D_800755B4, &D_800837F8, var_a3, 0, &func_8001EC30);
-    D_800992D0 = arg0;
+    func_8001D190(&D_80083280, &deleteConfirmText, &D_800837F8, dialogRecord, 0, &confirmDeleteBowler);
+    pendingDeleteIndex = bowlerIndex;
     return 1;
 }
 

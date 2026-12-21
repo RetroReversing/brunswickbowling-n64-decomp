@@ -14,44 +14,44 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048490();                            /* extern */
-M2C_UNK func_8004C850(M2C_UNK);                     /* extern */
-s32 func_8004CAD8(M2C_UNK);                         /* extern */
-M2C_UNK func_8004D2E4(M2C_UNK);                     /* extern */
-M2C_UNK func_8004D638(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
+M2C_UNK allocScoreBuffers();                            /* extern */
+M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
+s32 allocDataBlock(M2C_UNK);                         /* extern */
+M2C_UNK initScoreEntryPool(M2C_UNK);                     /* extern */
+M2C_UNK setupDisplay(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 M2C_UNK func_8004E00C(M2C_UNK);                     /* extern */
-M2C_UNK func_8004EAB8(M2C_UNK);                     /* extern */
-M2C_UNK func_800506C0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80051128();                            /* extern */
-M2C_UNK func_80051204(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_8009CBD8;
-extern M2C_UNK func_8003A0D8;
+M2C_UNK initScoreDisplay(M2C_UNK);                     /* extern */
+M2C_UNK loadRomRecordTable(s32, M2C_UNK);                /* extern */
+M2C_UNK initDrawQueue();                            /* extern */
+M2C_UNK appendRecord(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern s32 fallbackDataBuf;
+extern M2C_UNK drawMenuTextRecords;
 
-void func_80046730(u16 arg0, u16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK var_a1;
-    s32 temp_v0;
-    s32 var_a0;
+/* Sets up the scene's displays and score, then loads its record table into a heap block, or the fallback buffer if the heap is full. */ void func_80046730(u16 sceneId, u16 sceneMode, M2C_UNK sceneParam, M2C_UNK sceneFlags) {
+    M2C_UNK dataSize;
+    s32 dataBlock;
+    s32 dataBuf;
 
-    func_8004C850(0x100);
-    func_8004D2E4(0x40);
-    func_8004D638(arg0, arg1, arg2, arg3);
+    initScoreNodePool(0x100);
+    initScoreEntryPool(0x40);
+    setupDisplay(sceneId, sceneMode, sceneParam, sceneFlags);
     func_8004E00C(1);
-    func_8004EAB8(8);
-    func_80048490();
-    func_80051128();
-    func_80051204(&func_8003A0D8, 0, 1);
-    func_80051204(&func_8003A0D8, 1, 1);
-    func_80051204(&func_8003A0D8, 2, 1);
-    func_80051204(&func_8003A0D8, 3, 1);
-    temp_v0 = func_8004CAD8(0x3D090);
-    var_a0 = temp_v0;
-    if (temp_v0 == 0) {
-        var_a1 = 0x4B000;
-        var_a0 = D_8009CBD8;
-      func_800506C0(var_a0, var_a1);
+    initScoreDisplay(8);
+    allocScoreBuffers();
+    initDrawQueue();
+    appendRecord(&drawMenuTextRecords, 0, 1);
+    appendRecord(&drawMenuTextRecords, 1, 1);
+    appendRecord(&drawMenuTextRecords, 2, 1);
+    appendRecord(&drawMenuTextRecords, 3, 1);
+    dataBlock = allocDataBlock(0x3D090);
+    dataBuf = dataBlock;
+    if (dataBlock == 0) {
+        dataSize = 0x4B000;
+        dataBuf = fallbackDataBuf;
+      loadRomRecordTable(dataBuf, dataSize);
     } else {
-        var_a1 = 0x3D090;
-      func_800506C0(var_a0, var_a1);
+        dataSize = 0x3D090;
+      loadRomRecordTable(dataBuf, dataSize);
     }
 }
 

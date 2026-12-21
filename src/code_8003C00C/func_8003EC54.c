@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80036F08(s32 *, s32, s32 *, s32); /* extern */
-s32 func_8003EABC();                            /* extern */
-extern s32 D_80078EF8;
-extern s32 D_8008BC50;
+s32 initSprite(s32 *, s32, s32 *, s32); /* extern */
+s32 initOilSprite();                            /* extern */
+extern s32 spriteTag;
+extern s32 oilSprite;
 
 typedef struct { u8 pad[0x58]; struct { u8 b[0x4]; } r[1]; } func_8003EC54_view1;
-void func_8003EC54(s32 *arg0, s32 arg1) {
-  s32 temp;
-  s32 *temp2;
-    do { temp = *arg0; } while (0);
-    if (temp != 3) {
-        func_8003EABC(arg0, arg1);
+/* Shows the oil sprite for index, first running initOilSprite if the oil set is not set up. */ void func_8003EC54(s32 *oils, s32 index) {
+  s32 initialized;
+  s32 *slot;
+    do { initialized = *oils; } while (0);
+    if (initialized != 3) {
+        initOilSprite(oils, index);
     }
-    temp2 = (s32 *) ((s32) arg0 + (arg1 * 4));
-    func_80036F08(&D_8008BC50, M2C_FIELD(temp2, s32 *, 0x58), &D_80078EF8, 0);
+    slot = (s32 *) ((s32) oils + (index * 4));
+    initSprite(&oilSprite, M2C_FIELD(slot, s32 *, 0x58), &spriteTag, 0);
 }
 

@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004176C(void *arg0) {
-    s32 var_a1;
-    s32 var_v1;
-    void *var_a0;
+/* Counts how many of the four slots have a positive value at +0x6C. */ s32 func_8004176C(void *slots) {
+    s32 count;
+    s32 i;
+    void *slotPtr;
 
-    var_a0 = arg0;
-    var_a1 = 0;
-    var_v1 = 0;
+    slotPtr = slots;
+    count = 0;
+    i = 0;
     do {
-        if (M2C_FIELD(var_a0, s32 *, 0x6C) > 0) {
-            var_a1 += 1;
+        if (M2C_FIELD(slotPtr, s32 *, 0x6C) > 0) {
+            count += 1;
         }
-        var_v1 += 1;
-        var_a0 += 4;
-    } while (var_v1 < 4);
-    return var_a1;
+        i += 1;
+        slotPtr += 4;
+    } while (i < 4);
+    return count;
 }
 

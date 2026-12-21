@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80024428(void) {
+/* Stub for a callback slot that always returns state code 6; the meaning of 6 is not known yet. */ s32 func_80024428(void) {
     return 6;
 }
 

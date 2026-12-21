@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8008AA64;
+extern M2C_UNK rollState;
 
-M2C_UNK *func_8002CF78(void) {
-    return &D_8008AA64;
+/* Returns the address of the rollState global. */ M2C_UNK *func_8002CF78(void) {
+    return &rollState;
 }
 

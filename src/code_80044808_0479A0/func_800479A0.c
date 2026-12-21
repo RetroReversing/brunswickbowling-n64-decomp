@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 extern f64 D_80079AE0;
 
 typedef struct { unsigned char pad_0[124]; float field_7C; unsigned char pad_80[28]; int field_9C; } __repair_record_arg0;
-void func_800479A0(void *arg0, f32 arg1) {
-    ((__repair_record_arg0*)arg0)->field_9C = 1;
-    ((__repair_record_arg0*)arg0)->field_7C = (f32) ((f64) arg1 / D_80079AE0);
+/* Stores tenths / 10 in the record's float at +0x7C and sets the flag at +0x9C. */ void func_800479A0(void *record, f32 tenths) {
+    ((__repair_record_arg0*)record)->field_9C = 1;
+    ((__repair_record_arg0*)record)->field_7C = (f32) ((f64) tenths / D_80079AE0);
 }

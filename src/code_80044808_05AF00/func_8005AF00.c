@@ -7,19 +7,19 @@
 /* Partial candidate from function #184683594997 in project #43; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 static inline int repair_nonzero(int value) { return value != 0; }
-s8 *func_8005AF00(u32 arg0, s8 *arg1, u32 arg2) {
-    s8 *var_a1;
+/* Writes an unsigned number in the given base (digits 0-9 then a-z), most significant digit first, and returns a pointer just past the last digit written. */ s8 *func_8005AF00(u32 number, s8 *out, u32 base) {
+    s8 *cursor;
     s8 var_v0;
-    char temp_hi;
-    u32 temp_lo;
+    char digit;
+    u32 quotient;
 
-    var_a1 = arg1;
-    temp_hi = arg0 % arg2;
-    temp_lo = arg0 / arg2;
-    if (repair_nonzero(temp_lo)) {
-        var_a1 = func_8005AF00(temp_lo, arg1, arg2);
+    cursor = out;
+    digit = number % base;
+    quotient = number / base;
+    if (repair_nonzero(quotient)) {
+        cursor = func_8005AF00(quotient, out, base);
     }
-    if ((s8) temp_hi >= 0xA) { *var_a1 = temp_hi + 0x57; } else { *var_a1 = temp_hi + 0x30; }
-    return var_a1 + 1;
+    if ((s8) digit >= 0xA) { *cursor = digit + 0x57; } else { *cursor = digit + 0x30; }
+    return cursor + 1;
 }
 

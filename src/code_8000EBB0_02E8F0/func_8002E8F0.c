@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001154C(M2C_UNK *, s32, M2C_UNK);     /* extern */
-extern M2C_UNK D_80083BA8;
+M2C_UNK streamBytes(M2C_UNK *, s32, M2C_UNK);     /* extern */
+extern M2C_UNK saveStream;
 
-void func_8002E8F0(s32 arg0) {
-    func_8001154C(&D_80083BA8, arg0, 0x2C);
+/* Streams one 0x2C-byte bowler record through saveStream. */ void func_8002E8F0(s32 record) {
+    streamBytes(&saveStream, record, 0x2C);
 }
 

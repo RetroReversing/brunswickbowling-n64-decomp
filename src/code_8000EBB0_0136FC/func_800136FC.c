@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80045D84(void *, s32); /* matched callee */
-extern f32 D_80073D6C;
+void setSoundObjectVolume(void *, s32); /* matched callee */
+extern f32 volumeLevelScale;
 extern s32 D_800891DC[3];
-extern u8 D_8008F2F0[23];
+extern u8 emptyRootObject7[23];
 
-void func_800136FC(void) {
-    func_80045D84(D_8008F2F0, (s32) ((f32) D_800891DC[0] * D_80073D6C));
+/* Applies the saved music volume level (0-11, in D_800891DC[0]) to the music sound object, scaled to the 0-127 range. */ void func_800136FC(void) {
+    setSoundObjectVolume(emptyRootObject7, (s32) ((f32) D_800891DC[0] * volumeLevelScale));
 }
 

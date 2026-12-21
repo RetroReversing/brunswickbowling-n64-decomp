@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80028BB8();                            /* extern */
+M2C_UNK drawPlayerStatsSheet();                            /* extern */
 
-void func_8002E658(void) {
-    func_80028BB8();
+/* Table callback that draws the player stats sheet; forwards to drawPlayerStatsSheet. */ void func_8002E658(void) {
+    drawPlayerStatsSheet();
 }
 

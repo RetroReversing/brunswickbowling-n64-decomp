@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800580A0();
+s32 memsetBytes();
 
-void func_8002E700(s32 arg0) {
-    func_800580A0(arg0, 0, 0x2C);
+/* Zeroes the first 0x2C bytes of a record (its header block), via memsetBytes. */ void func_8002E700(s32 record) {
+    memsetBytes(record, 0, 0x2C);
 }
 

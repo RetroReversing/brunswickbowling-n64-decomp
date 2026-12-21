@@ -14,36 +14,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002EAC0();
+s32 setCurrentItem();
 extern s32 D_8007DA40;
-extern char D_8008B0F0[];
+extern char rosterList[];
 
-void func_8002E9C0(void *arg0) {
+/* Fills the roster menu with up to six slots (four when D_8007DA40 is small), storing each slot's index in its grid cell. */ void func_8002E9C0(void *menu) {
 int __repair_literal;
 
-    s32 var_a0;
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_v1;
+    s32 i;
+    s32 slotCount;
+    s32 rowBase;
+    s32 visibleSlots;
 
-    func_8002EAC0(arg0, D_8008B0F0);
-    var_v1 = 6;
+    setCurrentItem(menu, rosterList);
+    visibleSlots = 6;
     if (D_8007DA40 < 4) {
-        var_v1 = 4;
+        visibleSlots = 4;
     }
-    M2C_FIELD(arg0, s32 *, 0x20) = var_v1;
-    var_a0 = 0;
+    M2C_FIELD(menu, s32 *, 0x20) = visibleSlots;
+    i = 0;
 loop_3:
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x20);
-    if (var_a0 < temp_v1) {
-        var_a1 = 0;
-        if ((temp_v1 ^ 4) == 0) {
-            var_a1 = 3;
+    slotCount = M2C_FIELD(menu, s32 *, 0x20);
+    if (i < slotCount) {
+        rowBase = 0;
+        if ((slotCount ^ 4) == 0) {
+            rowBase = 3;
         }
 __repair_literal = 2;
 
-        M2C_FIELD((arg0 + (((var_a0 & 1) * __repair_literal) + ((var_a1 + (var_a0 / 2)) + ((var_a1 + (var_a0 / 2)) * 3)))), s16 *, 0x3C) = var_a0;
-        var_a0 += 1;
+        M2C_FIELD((menu + (((i & 1) * __repair_literal) + ((rowBase + (i / 2)) + ((rowBase + (i / 2)) * 3)))), s16 *, 0x3C) = i;
+        i += 1;
         goto loop_3;
     }
 }

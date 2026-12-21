@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8005CFC4(void *arg0) {
-    u8 temp_v0;
+/* Square-wave tremolo for a voice: counts down a phase timer and toggles the level between 0 and the high level, reloading the timer for each half-cycle. Returns the current level. */ f32 func_8005CFC4(void *voice) {
+    u8 countdown;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0xD0) - 1;
-    M2C_FIELD(arg0, u8 *, 0xD0) = temp_v0;
-    if (!(temp_v0 & 0xFF)) {
-        if (M2C_FIELD(arg0, s8 *, 0xD1) == 0) {
-            M2C_FIELD(arg0, s8 *, 0xD1) = (s8) M2C_FIELD(arg0, u8 *, 0xD8);
-            M2C_FIELD(arg0, u8 *, 0xD0) = (u8) M2C_FIELD(arg0, u8 *, 0xCE);
+    countdown = M2C_FIELD(voice, u8 *, 0xD0) - 1;
+    M2C_FIELD(voice, u8 *, 0xD0) = countdown;
+    if (!(countdown & 0xFF)) {
+        if (M2C_FIELD(voice, s8 *, 0xD1) == 0) {
+            M2C_FIELD(voice, s8 *, 0xD1) = (s8) M2C_FIELD(voice, u8 *, 0xD8);
+            M2C_FIELD(voice, u8 *, 0xD0) = (u8) M2C_FIELD(voice, u8 *, 0xCE);
         } else {
-            M2C_FIELD(arg0, s8 *, 0xD1) = 0;
-            M2C_FIELD(arg0, u8 *, 0xD0) = (u8) M2C_FIELD(arg0, u8 *, 0xCF);
+            M2C_FIELD(voice, s8 *, 0xD1) = 0;
+            M2C_FIELD(voice, u8 *, 0xD0) = (u8) M2C_FIELD(voice, u8 *, 0xCF);
         }
     }
-    return (f32) M2C_FIELD(arg0, s8 *, 0xD1);
+    return (f32) M2C_FIELD(voice, s8 *, 0xD1);
 }
 

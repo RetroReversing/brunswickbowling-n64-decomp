@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_800375A8(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x12) = -1;
-    M2C_FIELD(arg0, s16 *, 0xE) = -1;
-    return arg0;
+/* Sets a record's id at +0 and marks its two link fields (+0xE, +0x12) as unused (-1). Returns the record. */ void * func_800375A8(void *record, s16 id) {
+    M2C_FIELD(record, s16 *, 0) = id;
+    M2C_FIELD(record, s16 *, 0x12) = -1;
+    M2C_FIELD(record, s16 *, 0xE) = -1;
+    return record;
 }
 

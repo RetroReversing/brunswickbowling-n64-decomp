@@ -43,19 +43,22 @@ typedef struct {
 } AudBuf;
 void osAiSetNextBuffer(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
-void func_8005F2A4(void);
-s32 func_8005FA78(u32);
-u32 func_80060D50(void);
-s32 func_80060D60(void);
+void dmaRetireRequests(void);
+s32 calcAudioBufLen(u32);
+u32 aiGetLength(void);
+s32 aiGetStatus(void);
 s32 osVirtualToPhysical(s32);
 extern u8 D_80002570[];
 extern u8 D_8007AF50[];
-extern AudFuncs *D_800978EC;
-extern AudBuf *D_800978F0;
-extern AudBuf *D_800A5D04;
-extern Acmd *D_800A5D08;
+extern AudFuncs *audFuncs;
+extern AudBuf *audPrevFrameBuf;
+extern AudBuf *audFrameBufs;
+extern Acmd *audCmdList;
 
 /* Audio thread main loop: waits for each retrace, builds one audio frame of ALIST commands into a rotating buffer, DMAs the previous buffer and sends the new command list to the RSP. */
+/**
+ * Renames the audio globals and gives the function its name; locals already read clearly.
+ */
 void func_8005F878(void) {
     AudMsg audMsg;
     s32 cmdBytes;
@@ -65,28 +68,28 @@ void func_8005F878(void) {
     AudBuf *frameBuf;
     Acmd *cmdEnd;
 
-    audMsg.list = D_800A5D08;
+    audMsg.list = audCmdList;
     audMsg.a = D_80002570;
     audMsg.b = D_8007AF50;
     bufIndex = 0;
-    D_800978EC->init();
+    audFuncs->init();
     for (;;) {
         do {
-            D_800978EC->wait();
-            audStatus = func_80060D60();
-            frameLen = func_80060D50() >> 2;
+            audFuncs->wait();
+            audStatus = aiGetStatus();
+            frameLen = aiGetLength() >> 2;
         } while (audStatus & 0x80000000);
-        func_8005F2A4();
-        if (D_800978F0 != NULL && cmdBytes != 0) {
-            osAiSetNextBuffer(D_800978F0->addr, D_800978F0->len << 2);
+        dmaRetireRequests();
+        if (audPrevFrameBuf != NULL && cmdBytes != 0) {
+            osAiSetNextBuffer(audPrevFrameBuf->addr, audPrevFrameBuf->len << 2);
         }
-        frameBuf = &D_800A5D04[bufIndex];
-        frameBuf->len = func_8005FA78(frameLen);
-        cmdEnd = alAudioFrame(D_800A5D08, &cmdBytes, osVirtualToPhysical(frameBuf->addr), frameBuf->len);
+        frameBuf = &audFrameBufs[bufIndex];
+        frameBuf->len = calcAudioBufLen(frameLen);
+        cmdEnd = alAudioFrame(audCmdList, &cmdBytes, osVirtualToPhysical(frameBuf->addr), frameBuf->len);
         if (cmdBytes != 0) {
-            audMsg.size = (cmdEnd - D_800A5D08) * sizeof(Acmd);
-            D_800978EC->rdbSend(&audMsg);
-            D_800978F0 = frameBuf;
+            audMsg.size = (cmdEnd - audCmdList) * sizeof(Acmd);
+            audFuncs->rdbSend(&audMsg);
+            audPrevFrameBuf = frameBuf;
         }
         bufIndex = (bufIndex + 1) % 3;
     }

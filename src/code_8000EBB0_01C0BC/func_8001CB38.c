@@ -15,19 +15,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_80074CF8[];
-extern char D_80075A20[];
-extern char D_80083110[];
+extern char containerObjectType[];
+extern char selectMenuListHead[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80083110;
-void func_8001CB38(void) {
+/* Sets up the select menu list head: makes the head its own empty list and sets its +0x10 slot (the second store overwrites the first). */ void func_8001CB38(void) {
     void *temp_v0;
 
     do {
-    ((PtrRec_D_80083110 *) D_80083110)->f10 = D_80075A20;
-    temp_v0 = D_80083110 + 8;
+    ((PtrRec_D_80083110 *) selectMenuListHead)->f10 = containerObjectType;
+    temp_v0 = selectMenuListHead + 8;
     M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_80083110 *) D_80083110)->f8 = temp_v0;
-    ((PtrRec_D_80083110 *) D_80083110)->f10 = D_80074CF8;
+    ((PtrRec_D_80083110 *) selectMenuListHead)->f8 = temp_v0;
+    ((PtrRec_D_80083110 *) selectMenuListHead)->f10 = D_80074CF8;
     } while (0);
 }
 

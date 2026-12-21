@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,27 +13,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C0DC(void *, s16, s16);            /* extern */
-s32 func_8002C4E0(void *);                          /* extern */
+M2C_UNK recordBowlingRoll(void *, s16, s16);            /* extern */
+s32 isFrameOver(void *);                          /* extern */
 
-void func_8002C9BC(void *arg0, s16 arg1, s16 arg2) {
-    s32 temp_v1;
+/* Records a roll into the current frame of the scorecard. When that closes the frame, advances the frame index past any finished frames and clears the pins-standing value; otherwise stores the pins still standing. */
+void func_8002C9BC(void *scorecard, s16 pinsStandingBefore, s16 pinsStandingAfter) {
+    s32 lastScoredFrame;
 
-    func_8002C0DC(arg0 + ((M2C_FIELD(arg0, s32 *, 0xCC) * 0x14) + 4), arg1, arg2);
-    if (func_8002C4E0(arg0 + ((M2C_FIELD(arg0, s32 *, 0xCC) * 0x14) + 4)) != 0) {
+    recordBowlingRoll(scorecard + ((M2C_FIELD(scorecard, s32 *, 0xCC) * 0x14) + 4), pinsStandingBefore, pinsStandingAfter);
+    if (isFrameOver(scorecard + ((M2C_FIELD(scorecard, s32 *, 0xCC) * 0x14) + 4)) != 0) {
 loop_1:
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0xD0);
-        if ((temp_v1 < 9) && (M2C_FIELD(((temp_v1 * 0x14) + arg0), u8 *, 0x21) != 0)) {
-            M2C_FIELD(arg0, s32 *, 0xD0) = (s32) (temp_v1 + 1);
+        lastScoredFrame = M2C_FIELD(scorecard, s32 *, 0xD0);
+        if ((lastScoredFrame < 9) && (M2C_FIELD(((lastScoredFrame * 0x14) + scorecard), u8 *, 0x21) != 0)) {
+            M2C_FIELD(scorecard, s32 *, 0xD0) = (s32) (lastScoredFrame + 1);
             goto loop_1;
         }
-        M2C_FIELD(arg0, s16 *, 0xD4) = 0x7FE0;
-        M2C_FIELD(arg0, s32 *, 0xCC) = (s32) (M2C_FIELD(arg0, s32 *, 0xCC) + 1);
+        M2C_FIELD(scorecard, s16 *, 0xD4) = 0x7FE0;
+        M2C_FIELD(scorecard, s32 *, 0xCC) = (s32) (M2C_FIELD(scorecard, s32 *, 0xCC) + 1);
         return;
     }
-    M2C_FIELD(arg0, s16 *, 0xD4) = arg2;
-    if (arg2 == 0) {
-        M2C_FIELD(arg0, s16 *, 0xD4) = 0x7FE0;
+    M2C_FIELD(scorecard, s16 *, 0xD4) = pinsStandingAfter;
+    if (pinsStandingAfter == 0) {
+        M2C_FIELD(scorecard, s16 *, 0xD4) = 0x7FE0;
     }
 }
 

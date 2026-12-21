@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005BD58(s32);                         /* extern */
-s32 func_8005DBAC();                                /* extern */
+M2C_UNK queueSeqBankMessage(s32);                         /* extern */
+s32 startSeqBank();                                /* extern */
 
-s32 func_8005B380(void) {
-    s32 temp_v0;
+/* Starts a sequence bank, queues its id for the sound thread, and returns the id. */ s32 func_8005B380(void) {
+    s32 bankId;
 
-    temp_v0 = func_8005DBAC();
-    func_8005BD58(temp_v0);
-    return temp_v0;
+    bankId = startSeqBank();
+    queueSeqBankMessage(bankId);
+    return bankId;
 }
 

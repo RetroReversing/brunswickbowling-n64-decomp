@@ -15,38 +15,38 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8004EC84(void *);                      /* extern */
-M2C_UNK func_8004F0A8(void *);                      /* extern */
-M2C_UNK func_8004F2A0(void *, u16);                 /* extern */
+M2C_UNK clearScoreEntryDirty(void *);                      /* extern */
+M2C_UNK appendFillRect(void *, u16);                 /* extern */
 extern s32 D_8009CE08;
-extern void *D_8009CFC8;
+extern void *scoreTable;
 
+/* Each frame, walks the score entry list: fills visible entries for the current view, rebuilds dirty ones, and resets entries flagged bit 0. */
 void func_8004EBD0(void) {
-    s32 temp_a0;
-    void *var_s0;
+    s32 flags;
+    void *entry;
 
-    var_s0 = D_8009CFC8;
-    var_s0 = M2C_FIELD(var_s0, void **, 4);
-    if (var_s0 != NULL) {
+    entry = scoreTable;
+    entry = M2C_FIELD(entry, void **, 4);
+    if (entry != NULL) {
         do {
-            temp_a0 = M2C_FIELD(var_s0, s32 *, 0);
-            if (!(temp_a0 & 4)) {
-                if (D_8009CE08 == M2C_FIELD(var_s0, s32 *, 0x3C)) {
-                    if (temp_a0 & 2) {
-                        func_8004F2A0(var_s0 + 0xC, M2C_FIELD(var_s0, u16 *, 0x38));
+            flags = M2C_FIELD(entry, s32 *, 0);
+            if (!(flags & 4)) {
+                if (D_8009CE08 == M2C_FIELD(entry, s32 *, 0x3C)) {
+                    if (flags & 2) {
+                        appendFillRect(entry + 0xC, M2C_FIELD(entry, u16 *, 0x38));
                     }
-                    if (M2C_FIELD(var_s0, s16 *, 0x16) != 0) {
-                        func_8004EC84(var_s0);
+                    if (M2C_FIELD(entry, s16 *, 0x16) != 0) {
+                        func_8004EC84(entry);
                     }
                     goto block_7;
                 }
             } else {
 block_7:
-                if ((D_8009CE08 == M2C_FIELD(var_s0, s32 *, 0x3C)) && (M2C_FIELD(var_s0, s32 *, 0) & 1)) {
-                    func_8004F0A8(var_s0);
+                if ((D_8009CE08 == M2C_FIELD(entry, s32 *, 0x3C)) && (M2C_FIELD(entry, s32 *, 0) & 1)) {
+                    clearScoreEntryDirty(entry);
                 }
             }
-            var_s0 = M2C_FIELD(var_s0, void **, 4);
-        } while (var_s0 != NULL);
+            entry = M2C_FIELD(entry, void **, 4);
+        } while (entry != NULL);
     }
 }
-

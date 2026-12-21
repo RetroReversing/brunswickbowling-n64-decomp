@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80021EBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Appends an item to the menu: stores its id, text and select callback in the next free slot and bumps the item count at +0x3C. */ void func_80021EBC(void *menu, s32 itemId, s32 itemText, s32 onSelect) {
 char *__repair_addr;
 
-__repair_addr = (char *)((arg0 + ((*(s32 *)((s8 *)arg0 + 0x3C)) * 4)));
+__repair_addr = (char *)((menu + ((*(s32 *)((s8 *)menu + 0x3C)) * 4)));
 
-    (*(s32 *)((s8 *)__repair_addr + 0x24)) = arg1;
-    (*(s32 *)((s8 *)(arg0 + (((*(s32 *)((s8 *)arg0 + 0x3C)) << 2))) + 0x18)) = arg2;
-    (*(s32 *)((s8 *)(arg0 + (((*(s32 *)((s8 *)arg0 + 0x3C)) << 2))) + 0x30)) = arg3;
-    (*(s32 *)((s8 *)arg0 + 0x3C)) = (s32) ((*(s32 *)((s8 *)arg0 + 0x3C)) + 1);
+    (*(s32 *)((s8 *)__repair_addr + 0x24)) = itemId;
+    (*(s32 *)((s8 *)(menu + (((*(s32 *)((s8 *)menu + 0x3C)) << 2))) + 0x18)) = itemText;
+    (*(s32 *)((s8 *)(menu + (((*(s32 *)((s8 *)menu + 0x3C)) << 2))) + 0x30)) = onSelect;
+    (*(s32 *)((s8 *)menu + 0x3C)) = (s32) ((*(s32 *)((s8 *)menu + 0x3C)) + 1);
 }
 

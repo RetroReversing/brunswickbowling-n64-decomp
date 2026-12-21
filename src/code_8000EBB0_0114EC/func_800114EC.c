@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800114EC(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_a1;
-    s32 var_a2;
+/* Reads bitCount bits from a bit stream (byte pointer at offset 0, bit position at offset 4), most significant bit first, and returns them. */ s32 func_800114EC(void *stream, s32 bitCount) {
+    s32 bitPos;
+    s32 shift;
+    s32 value;
 
-    var_a2 = 0;
-    var_a1 = arg1 - 1;
+    value = 0;
+    shift = bitCount - 1;
 for (;;)
 {
-    if (var_a1 >= 0) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
-        M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-        if (temp_v0 < 0) {
-            M2C_FIELD(arg0, s32 *, 4) = 7;
-            M2C_FIELD(arg0, u8 **, 0) = (u8 *) (M2C_FIELD(arg0, u8 **, 0) + 1);
+    if (shift >= 0) {
+        bitPos = M2C_FIELD(stream, s32 *, 4) - 1;
+        M2C_FIELD(stream, s32 *, 4) = bitPos;
+        if (bitPos < 0) {
+            M2C_FIELD(stream, s32 *, 4) = 7;
+            M2C_FIELD(stream, u8 **, 0) = (u8 *) (M2C_FIELD(stream, u8 **, 0) + 1);
         }
-        var_a2 |= (((s32) *M2C_FIELD(arg0, u8 **, 0) >> M2C_FIELD(arg0, s32 *, 4)) & 1) << var_a1;
-        var_a1 -= 1;
+        value |= (((s32) *M2C_FIELD(stream, u8 **, 0) >> M2C_FIELD(stream, s32 *, 4)) & 1) << shift;
+        shift -= 1;
         continue;
     }
 break;
 }
-    return var_a2;
+    return value;
 }
 

@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800375C0(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80037744(s32);                         /* extern */
+M2C_UNK startVoiceRequest(s32, M2C_UNK);                /* extern */
+M2C_UNK freeVoiceRecord(s32);                         /* extern */
 
-void func_8001AA60(void *arg0, s32 arg1) {
-    s32 temp_a0;
+/* Frees the owner's current voice record, starts request if it is nonzero, and stores request in the owner's field at 0x14. */ void func_8001AA60(void *owner, s32 request) {
+    s32 oldRecord;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x14);
-    if (temp_a0 != 0) {
-        func_80037744(temp_a0);
+    oldRecord = M2C_FIELD(owner, s32 *, 0x14);
+    if (oldRecord != 0) {
+        freeVoiceRecord(oldRecord);
     }
-    if (arg1 != 0) {
-        func_800375C0(arg1, 0);
+    if (request != 0) {
+        startVoiceRequest(request, 0);
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    M2C_FIELD(owner, s32 *, 0x14) = request;
 }
 

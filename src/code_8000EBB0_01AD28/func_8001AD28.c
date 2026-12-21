@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037744(s32);                         /* extern */
+M2C_UNK freeVoiceRecord(s32);                         /* extern */
 
-void func_8001AD28(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
+/* Releases each non-null voice slot attached to a voice node. */ void func_8001AD28(void *voice) {
+    s32 slot0;
+    s32 slot1;
+    s32 slot2;
+    s32 slot3;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x14);
-    if (temp_a0 != 0) {
-        func_80037744(temp_a0);
+    slot0 = M2C_FIELD(voice, s32 *, 0x14);
+    if (slot0 != 0) {
+        freeVoiceRecord(slot0);
     }
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x18);
-    if (temp_a0_2 != 0) {
-        func_80037744(temp_a0_2);
+    slot1 = M2C_FIELD(voice, s32 *, 0x18);
+    if (slot1 != 0) {
+        freeVoiceRecord(slot1);
     }
-    temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x1C);
-    if (temp_a0_3 != 0) {
-        func_80037744(temp_a0_3);
+    slot2 = M2C_FIELD(voice, s32 *, 0x1C);
+    if (slot2 != 0) {
+        freeVoiceRecord(slot2);
     }
-    temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x20);
-    if (temp_a0_4 != 0) {
-        func_80037744(temp_a0_4);
+    slot3 = M2C_FIELD(voice, s32 *, 0x20);
+    if (slot3 != 0) {
+        freeVoiceRecord(slot3);
     }
 }
 

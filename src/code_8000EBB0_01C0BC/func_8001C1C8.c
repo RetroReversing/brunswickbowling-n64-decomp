@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001C1C8(void *arg0) {
-    s32 var_v0;
-    void *temp_v1;
+/* Returns 1 if the object's child at +0x1C exists and its flag at +0x18 is set, otherwise 0. */ s32 func_8001C1C8(void *obj) {
+    s32 active;
+    void *child;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
-    var_v0 = 0;
-    if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, 0x18) != 0;
+    child = M2C_FIELD(obj, void **, 0x1C);
+    active = 0;
+    if (child != NULL) {
+        active = M2C_FIELD(child, s32 *, 0x18) != 0;
     }
-    return var_v0;
+    return active;
 }
 

@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
-M2C_UNK func_80024834(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_800827A4;
-extern M2C_UNK D_80089830;
+M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
+M2C_UNK finishPendingVoice(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK blinkListHead;
+extern M2C_UNK pendingVoice;
 
-void func_8002E6B8(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
-    *M2C_FIELD(arg0, void ***, 4) = M2C_FIELD(arg0, void **, 0);
-    func_80024834(&D_80089830, 1);
-    func_80016604(&D_800827A4);
+/* Unlinks a node from the blink list, plays the pending voice, then marks the blink list for processing. */ void func_8002E6B8(void *node) {
+    M2C_FIELD(M2C_FIELD(node, void **, 0), void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
+    *M2C_FIELD(node, void ***, 4) = M2C_FIELD(node, void **, 0);
+    finishPendingVoice(&pendingVoice, 1);
+    blinkListProcess(&blinkListHead);
 }
 

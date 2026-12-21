@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002D814(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 0xF0;
+/* Arms a blink sprite: sets its two flags (+0x14, +0x18) to 1, sets its position at +0x1C to 240, and clears the counter at +0x20. */ void func_8002D814(void *sprite) {
+    M2C_FIELD(sprite, s32 *, 0x14) = 1;
+    M2C_FIELD(sprite, s32 *, 0x18) = 1;
+    M2C_FIELD(sprite, s32 *, 0x20) = 0;
+    M2C_FIELD(sprite, s16 *, 0x1C) = 0xF0;
 }
 

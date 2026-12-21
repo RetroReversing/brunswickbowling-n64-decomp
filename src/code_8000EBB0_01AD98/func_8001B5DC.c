@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800271F8();                            /* extern */
+M2C_UNK drawScoreboard();                            /* extern */
 
-void func_8001B5DC(void) {
-    func_800271F8();
+/* Table entry that draws the scoreboard for the current frame; forwards to drawScoreboard. */ void func_8001B5DC(void) {
+    drawScoreboard();
 }
 

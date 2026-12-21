@@ -18,19 +18,19 @@ extern s32 D_800A5D60;
 extern s32 D_800A5D64;
 extern s32 D_800A5D6C;
 
-s32 func_8005FA00(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
-    s32 temp_v0;
-    u32 temp;
-    s32 temp2;
+/* Sets the audio frame-sample globals from the sample rate and frame count, then returns the per-buffer sample count including headroom. */ s32 func_8005FA00(s32 sampleBufCount, s32 sampleRate, u32 framesPerSec, s32 headroomPercent) {
+    s32 headroom;
+    u32 frameSamples;
+    s32 totalSamples;
 
     do {
-    temp = (((u32) ((u32) (((arg0 * arg1) + arg2) - 1) / arg2) >> 4) + 1) * 0x10;
-    D_800A5D60 = temp;
-    D_800A5D64 = temp - 0x10;
-    temp_v0 = (temp * arg3) / 100;
-    D_800A5D6C = temp_v0;
+    frameSamples = (((u32) ((u32) (((sampleBufCount * sampleRate) + framesPerSec) - 1) / framesPerSec) >> 4) + 1) * 0x10;
+    D_800A5D60 = frameSamples;
+    D_800A5D64 = frameSamples - 0x10;
+    headroom = (frameSamples * headroomPercent) / 100;
+    D_800A5D6C = headroom;
     } while (0);
-    temp2 = temp_v0 + 0x10;
-    return ((((u32) ((u32) (((arg0 * arg1) + arg2) - 1) / arg2) >> 4) + 1) * 0x10) + temp2;
+    totalSamples = headroom + 0x10;
+    return ((((u32) ((u32) (((sampleBufCount * sampleRate) + framesPerSec) - 1) / framesPerSec) >> 4) + 1) * 0x10) + totalSamples;
 }
 

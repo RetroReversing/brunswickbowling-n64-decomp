@@ -14,32 +14,49 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C0DC(M2C_UNK *, s16, s16);         /* extern */
-s32 func_8002C4E0(M2C_UNK *);                       /* extern */
-M2C_UNK func_8002CE14(void *);                      /* extern */
-extern M2C_UNK D_8008AA64;
+/* Per-bowler roll counters. The Total copies move in step with their
+ * counterparts; their exact meaning is not yet known. */
+typedef struct BowlerStats {
+    u8 unk0[4];
+    u16 rackRolls;          /* 0x04: rolls thrown from a full rack */
+    u16 strikes;            /* 0x06: full-rack rolls that knocked every pin */
+    u16 secondRolls;        /* 0x08: rolls thrown at the remaining pins */
+    u16 spares;             /* 0x0A: second rolls that cleared the rack */
+    u16 rackRollsTotal;     /* 0x0C */
+    u16 strikesTotal;       /* 0x0E */
+    u16 secondRollsTotal;   /* 0x10 */
+    u16 sparesTotal;        /* 0x12 */
+    s16 pinsStanding;       /* 0x14: pins left standing after the roll */
+} BowlerStats;
 
-void func_8002CE7C(void *arg0, s16 arg1, s16 arg2) {
-    func_8002C0DC(&D_8008AA64, arg1, arg2);
-    if (arg1 == 0x7FE0) {
-        M2C_FIELD(arg0, u16 *, 4) = (u16) (M2C_FIELD(arg0, u16 *, 4) + 1);
-        M2C_FIELD(arg0, u16 *, 0xC) = (u16) (M2C_FIELD(arg0, u16 *, 0xC) + 1);
-        if (arg2 == 0) {
-            M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) + 1);
-            M2C_FIELD(arg0, u16 *, 0xE) = (u16) (M2C_FIELD(arg0, u16 *, 0xE) + 1);
+M2C_UNK recordBowlingRoll(M2C_UNK *, s16, s16);         /* extern */
+s32 isFrameOver(M2C_UNK *);                       /* extern */
+M2C_UNK beginNextFrame(void *);                      /* extern */
+extern M2C_UNK rollState;
+
+/* Scores one roll for a bowler: updates the roll counters, then either starts
+ * the next frame or remembers the pins still standing. */
+void func_8002CE7C(BowlerStats *bowler, s16 pinsBefore, s16 pinsAfter) {
+    recordBowlingRoll(&rollState, pinsBefore, pinsAfter);
+    if (pinsBefore == 0x7FE0) {
+        bowler->rackRolls = (u16) (bowler->rackRolls + 1);
+        bowler->rackRollsTotal = (u16) (bowler->rackRollsTotal + 1);
+        if (pinsAfter == 0) {
+            bowler->strikes = (u16) (bowler->strikes + 1);
+            bowler->strikesTotal = (u16) (bowler->strikesTotal + 1);
         }
     } else {
-        M2C_FIELD(arg0, u16 *, 8) = (u16) (M2C_FIELD(arg0, u16 *, 8) + 1);
-        M2C_FIELD(arg0, u16 *, 0x10) = (u16) (M2C_FIELD(arg0, u16 *, 0x10) + 1);
-        if (arg2 == 0) {
-            M2C_FIELD(arg0, u16 *, 0xA) = (u16) (M2C_FIELD(arg0, u16 *, 0xA) + 1);
-            M2C_FIELD(arg0, u16 *, 0x12) = (u16) (M2C_FIELD(arg0, u16 *, 0x12) + 1);
+        bowler->secondRolls = (u16) (bowler->secondRolls + 1);
+        bowler->secondRollsTotal = (u16) (bowler->secondRollsTotal + 1);
+        if (pinsAfter == 0) {
+            bowler->spares = (u16) (bowler->spares + 1);
+            bowler->sparesTotal = (u16) (bowler->sparesTotal + 1);
         }
     }
-    if (func_8002C4E0(&D_8008AA64) != 0) {
-        func_8002CE14(arg0);
+    if (isFrameOver(&rollState) != 0) {
+        beginNextFrame(bowler);
     } else {
-        M2C_FIELD(arg0, s16 *, 0x14) = arg2;
+        bowler->pinsStanding = pinsAfter;
     }
 }
 

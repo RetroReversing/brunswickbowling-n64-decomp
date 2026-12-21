@@ -20,26 +20,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80060F30();                                /* extern */
+s32 aiIsFull();                                /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
-extern u8 D_80097960;
+extern u8 aiLastEndedAligned;
 extern s32 D_A4500000;
 
-s32 osAiSetNextBuffer(s32 arg0, s32 arg1) {
-    s32 var_a0;
+/* Queues the next audio DMA buffer on the AI, returning -1 if the AI queue is full. */ s32 osAiSetNextBuffer(s32 buffer, s32 length) {
+    s32 address;
 
-    if (func_80060F30() == 0) {
-        var_a0 = arg0;
-        if (D_80097960 != 0) {
-            var_a0 -= 0x2000;
+    if (aiIsFull() == 0) {
+        address = buffer;
+        if (aiLastEndedAligned != 0) {
+            address -= 0x2000;
         }
-        if (!((arg0 + arg1) & 0x1FFF)) {
-            D_80097960 = 1;
+        if (!((buffer + length) & 0x1FFF)) {
+            aiLastEndedAligned = 1;
         } else {
-            D_80097960 = 0;
+            aiLastEndedAligned = 0;
         }
-        *(volatile s32 *)0xA4500000 = osVirtualToPhysical(var_a0);
-        *(volatile s32 *)0xA4500004 = arg1;
+        *(volatile s32 *)0xA4500000 = osVirtualToPhysical(address);
+        *(volatile s32 *)0xA4500004 = length;
         return 0;
     }
     return -1;

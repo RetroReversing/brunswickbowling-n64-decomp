@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80029600();                            /* extern */
-M2C_UNK func_80037310(s32);                         /* extern */
+M2C_UNK drawPracticeSetupHeader();                            /* extern */
+M2C_UNK queueRecordDraw(s32);                         /* extern */
 M2C_UNK func_80044808(M2C_UNK *);                   /* extern */
-extern s32 D_80089B14;
-extern s32 D_80089B1C;
-extern s32 D_80089B24;
-extern s32 D_80089B2C;
-extern M2C_UNK D_8008ED80;
+extern s32 setupPanelA;
+extern s32 setupPanelB;
+extern s32 setupPanelC;
+extern s32 setupPanelD;
+extern M2C_UNK hudRec;
 
-void func_8002A6A4(void) {
-    func_80044808(&D_8008ED80);
-    func_80037310(D_80089B24);
-    func_80037310(D_80089B14);
-    func_80037310(D_80089B1C);
-    func_80037310(D_80089B2C);
-    func_80029600();
+/* Draws the practice setup screen: resets the HUD record, queues the four setup panels, then draws the header. */ void func_8002A6A4(void) {
+    func_80044808(&hudRec);
+    queueRecordDraw(setupPanelC);
+    queueRecordDraw(setupPanelA);
+    queueRecordDraw(setupPanelB);
+    queueRecordDraw(setupPanelD);
+    drawPracticeSetupHeader();
 }
 

@@ -14,9 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80046188();                            /* extern */
+M2C_UNK stopActiveSoundVoice();                            /* extern */
 
+/**
+ * Wrapper that stops the active sound voice.
+ */
 void func_80045E68(void) {
-    func_80046188();
+    stopActiveSoundVoice();
 }
 

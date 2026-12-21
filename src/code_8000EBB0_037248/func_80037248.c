@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037248(void *arg0, s16 arg1) {
-    s16 *temp;
-    int temp2;
-    s32 temp3;
-    temp = (s16 *)((s8 *)arg0 + 6);
-    (*temp) = arg1;
-    temp2 = (u16)*temp;
-    temp3 = *(s32 *)((s8 *)arg0 + 0x3C);
-    temp2 = temp2 << 9;
-    (*(s32 *)((s8 *)arg0 + 0x24)) = (s32) (temp3 + temp2);
+/* Stores the row index at +6, then sets the row's y at +0x24 to its base at +0x3C plus index * 512. */ void func_80037248(void *row, s16 index) {
+    s16 *indexField;
+    int scaledIndex;
+    s32 baseY;
+    indexField = (s16 *)((s8 *)row + 6);
+    (*indexField) = index;
+    scaledIndex = (u16)*indexField;
+    baseY = *(s32 *)((s8 *)row + 0x3C);
+    scaledIndex = scaledIndex << 9;
+    (*(s32 *)((s8 *)row + 0x24)) = (s32) (baseY + scaledIndex);
 }
 

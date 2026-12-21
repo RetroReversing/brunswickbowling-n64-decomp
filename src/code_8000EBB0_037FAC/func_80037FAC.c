@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800375C0();
-s32 func_80037A10();
+s32 startVoiceRequest();
+s32 addVoiceCue();
 extern char D_8008C7DC[];
 extern char D_8008C808[];
 
-void func_80037FAC(void *arg0) {
-    func_800375C0(D_8008C7DC, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x13C) != 0) {
-        func_80037A10(arg0, D_8008C7DC + 0x16);
+/* Plays the pin-count announcement voices: the first voice, then the count voice queued on the announcer's slot list or played directly, then the closing voice. */ void func_80037FAC(void *announcer) {
+    startVoiceRequest(D_8008C7DC, 0);
+    if (M2C_FIELD(announcer, s32 *, 0x13C) != 0) {
+        addVoiceCue(announcer, D_8008C7DC + 0x16);
     } else {
-        func_800375C0(D_8008C7DC + 0x16, 0);
+        startVoiceRequest(D_8008C7DC + 0x16, 0);
     }
-    func_800375C0(D_8008C808, 0);
+    startVoiceRequest(D_8008C808, 0);
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D58C(void *arg0) {
-    return M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0xCC) * 0x14) + arg0), u8 *, 0x11) == 0;
+/* Returns TRUE when the slot selected by the index at +0xCC has a zero byte at +0x11. */ s32 func_8002D58C(void *obj) {
+    return M2C_FIELD(((M2C_FIELD(obj, s32 *, 0xCC) * 0x14) + obj), u8 *, 0x11) == 0;
 }
 

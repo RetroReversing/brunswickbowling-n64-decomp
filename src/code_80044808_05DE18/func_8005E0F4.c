@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8005E0F4(void *arg0, u8 *arg1) {
+/* Reads one byte from the stream into the object's 16-bit param at +0xB4 and clears the flag at +0xB2; returns the stream advanced by one byte. */ void *func_8005E0F4(void *obj, u8 *stream) {
     s16 __repair_narrow_0;
-    __repair_narrow_0 = (s16) *arg1;
-    M2C_FIELD(arg0, s16 *, 0xB2) = 0;
-    M2C_FIELD(arg0, s16 *, 0xB4) = __repair_narrow_0;
-    return arg1 + 1;
+    __repair_narrow_0 = (s16) *stream;
+    M2C_FIELD(obj, s16 *, 0xB2) = 0;
+    M2C_FIELD(obj, s16 *, 0xB4) = __repair_narrow_0;
+    return stream + 1;
 }
 

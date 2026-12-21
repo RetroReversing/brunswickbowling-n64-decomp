@@ -12,43 +12,43 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-M2C_UNK func_80048B3C(u8 *, s32, s32);
+M2C_UNK pushSlotRecord(u8 *, s32, s32);
 
 typedef struct { s32 w[4]; } __repair_words4;
 typedef struct { s32 w[2]; } __repair_words2;
 
-void func_80042320(s32 arg0, s32 arg1) {
-    u8 sp10[0x38];
-    u8 *var_a2;
-    u32 base;
-    u8 *var_v1;
-    u8 *end;
-    u8 *var_a0;
-    s32 var_a1;
-    s32 k;
+/* Copies one 0x38-byte record from recordTable into a local buffer, rewrites the colour bytes of its first three 0x10-byte entries, and passes the buffer on to pushSlotRecord. */ void func_80042320(s32 recordTable, s32 recordIndex) {
+    u8 record[0x38];
+    u8 *dst;
+    u32 recordAddr;
+    u8 *src;
+    u8 *srcEnd;
+    u8 *entry;
+    s32 i;
+    s32 level;
 
-    var_a2 = sp10;
-    base = (u32)arg1 * 0x38U + (u32)arg0;
-    var_v1 = (u8 *)(base + 0x48U);
-    end = (u8 *)(base + 0x78U);
+    dst = record;
+    recordAddr = (u32)recordIndex * 0x38U + (u32)recordTable;
+    src = (u8 *)(recordAddr + 0x48U);
+    srcEnd = (u8 *)(recordAddr + 0x78U);
     do {
-        *(__repair_words4 *)var_a2 = *(__repair_words4 *)var_v1;
-        var_v1 += 0x10;
-        var_a2 += 0x10;
-    } while (var_v1 != end);
-    *(__repair_words2 *)var_a2 = *(__repair_words2 *)var_v1;
+        *(__repair_words4 *)dst = *(__repair_words4 *)src;
+        src += 0x10;
+        dst += 0x10;
+    } while (src != srcEnd);
+    *(__repair_words2 *)dst = *(__repair_words2 *)src;
 
-    var_a1 = 0;
-    k = 100;
+    i = 0;
+    level = 100;
     do {
-        var_a0 = sp10 + var_a1 * 0x10;
-        var_a0[8] = var_a0[0xC] >> 3;
-        var_a0[9] = var_a0[0xD] >> 3;
-        var_a0[0xA] = var_a0[0xE] >> 3;
-        var_a0[0x10] = 0;
-        var_a0[0x11] = k;
-        var_a1 += 1;
-    } while (var_a1 < 3);
-    func_80048B3C(sp10, var_a1, k);
+        entry = record + i * 0x10;
+        entry[8] = entry[0xC] >> 3;
+        entry[9] = entry[0xD] >> 3;
+        entry[0xA] = entry[0xE] >> 3;
+        entry[0x10] = 0;
+        entry[0x11] = level;
+        i += 1;
+    } while (i < 3);
+    pushSlotRecord(record, i, level);
 }
 

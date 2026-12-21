@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80089944;
-extern s32 D_8008AB10;
+extern s32 tallyDisabled;
+extern s32 playerPinRecords;
 
-s32 func_8002BF68(void *arg0) {
-    if ((D_80089944 != 0) || (D_8008AB10 != 0) || (M2C_FIELD(arg0, u8 *, 0xD) == 0)) {
+/* Returns 1 if this scoring entry must not be tallied: tallying or pin scoring is disabled, the entry has no linked record, or the linked record is flagged. */ s32 func_8002BF68(void *entry) {
+    if ((tallyDisabled != 0) || (playerPinRecords != 0) || (M2C_FIELD(entry, u8 *, 0xD) == 0)) {
         return 1;
     }
-    if ((M2C_FIELD(arg0, u8 *, 0x12) ^ 9) != 0) {
+    if ((M2C_FIELD(entry, u8 *, 0x12) ^ 9) != 0) {
         return 0;
     }
-    return (M2C_FIELD((M2C_FIELD(arg0, u8 *, 0xD) + (s32)arg0), u8 *, 5) & 6) != 0;
+    return (M2C_FIELD((M2C_FIELD(entry, u8 *, 0xD) + (s32)entry), u8 *, 5) & 6) != 0;
     return 0;
 }
 

@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_80074B10[];
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_80082FC4[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80082FC4;
-void func_8001C690(void) {
-    void *temp_v0;
+/* Sets up the auxiliary root object at D_80082FC4: empty self-linked child list at +8, then its type pointer to D_80074B10. */ void func_8001C690(void) {
+    void *childList;
 
     do {
-    ((PtrRec_D_80082FC4 *) D_80082FC4)->f10 = D_80075A20;
-    temp_v0 = D_80082FC4 + 8;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_80082FC4 *) D_80082FC4)->f8 = temp_v0;
+    ((PtrRec_D_80082FC4 *) D_80082FC4)->f10 = containerObjectType;
+    childList = D_80082FC4 + 8;
+    M2C_FIELD(childList, void **, 4) = childList;
+    ((PtrRec_D_80082FC4 *) D_80082FC4)->f8 = childList;
     ((PtrRec_D_80082FC4 *) D_80082FC4)->f10 = D_80074B10;
     } while (0);
 }

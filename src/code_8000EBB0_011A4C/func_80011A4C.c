@@ -14,40 +14,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001154C(); /* extern */
-M2C_UNK func_800115D4(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK func_80011664(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK func_8002E8F0(s32);                         /* extern */
-extern M2C_UNK D_80083BA8;
+M2C_UNK streamBytes(); /* extern */
+M2C_UNK streamBits(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK serializeField(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK streamBowlerStats(s32);                         /* extern */
+extern M2C_UNK saveStream;
 
-void func_80011A4C(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_a0;
-    void *temp_a1;
+/* Walks one bowler's fields through the stream saveStream (names, attribute slots, flags), then the team's child at index. */ void func_80011A4C(void *bowler, s32 team, s32 index) {
+    s32 child;
+    void *nameBuf;
 
-    M2C_FIELD(arg0, s32 *, 0x1C0) = 1;
-    func_8001154C(&D_80083BA8, arg0 + 8, 2);
-    temp_a1 = arg0 + 0x14;
-    func_8001154C(&D_80083BA8, temp_a1, 0x18); (void)&temp_a1;
-    func_80011664(&D_80083BA8, arg0 + 0x11C, 6);
-    func_80011664(&D_80083BA8, arg0 + 0x12C, 3);
-    func_80011664(&D_80083BA8, arg0 + 0x13C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x14C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x15C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x16C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x17C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x18C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x19C, 2);
-    func_80011664(&D_80083BA8, arg0 + 0x1AC, 1);
-    func_800115D4(&D_80083BA8, arg0 + 0x1B9, 4);
-    func_800115D4(&D_80083BA8, arg0 + 0x1BA, 6);
-    func_800115D4(&D_80083BA8, arg0 + 0x1BB, 3);
-    func_800115D4(&D_80083BA8, arg0 + 0x1BC, 2);
-    func_800115D4(&D_80083BA8, arg0 + 0x1BD, 8);
-    func_800115D4(&D_80083BA8, arg1 + 0x20, 3);
-    do { do { func_800115D4(&D_80083BA8, arg1 + 0x1F, 3); } while (0); } while (0);
-    temp_a0 = M2C_FIELD((arg1 + ((arg2 << 2))), s32 *, 0x48);
-    if (temp_a0 != 0) {
-        func_8002E8F0(temp_a0);
+    M2C_FIELD(bowler, s32 *, 0x1C0) = 1;
+    streamBytes(&saveStream, bowler + 8, 2);
+    nameBuf = bowler + 0x14;
+    streamBytes(&saveStream, nameBuf, 0x18); (void)&nameBuf;
+    serializeField(&saveStream, bowler + 0x11C, 6);
+    serializeField(&saveStream, bowler + 0x12C, 3);
+    serializeField(&saveStream, bowler + 0x13C, 2);
+    serializeField(&saveStream, bowler + 0x14C, 2);
+    serializeField(&saveStream, bowler + 0x15C, 2);
+    serializeField(&saveStream, bowler + 0x16C, 2);
+    serializeField(&saveStream, bowler + 0x17C, 2);
+    serializeField(&saveStream, bowler + 0x18C, 2);
+    serializeField(&saveStream, bowler + 0x19C, 2);
+    serializeField(&saveStream, bowler + 0x1AC, 1);
+    streamBits(&saveStream, bowler + 0x1B9, 4);
+    streamBits(&saveStream, bowler + 0x1BA, 6);
+    streamBits(&saveStream, bowler + 0x1BB, 3);
+    streamBits(&saveStream, bowler + 0x1BC, 2);
+    streamBits(&saveStream, bowler + 0x1BD, 8);
+    streamBits(&saveStream, team + 0x20, 3);
+    do { do { streamBits(&saveStream, team + 0x1F, 3); } while (0); } while (0);
+    child = M2C_FIELD((team + ((index << 2))), s32 *, 0x48);
+    if (child != 0) {
+        streamBowlerStats(child);
     }
 }
 

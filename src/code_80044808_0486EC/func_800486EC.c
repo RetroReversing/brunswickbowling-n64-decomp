@@ -16,16 +16,16 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80095CA8;
 typedef struct { unsigned int w0; unsigned int w1; } CursorCommand;
-extern CursorCommand *D_8009CC60;
+extern CursorCommand *gfxDlCursor;
 
 typedef struct { s32 f0; M2C_UNK * f4; } PtrRec_D_8009CC60;
-void func_800486EC(void) {
+/* Appends a G_DL command to the display list cursor that branches to the sub-list at D_80095CA8. */ void func_800486EC(void) {
     {
-        CursorCommand *cursor = D_8009CC60;
-        CursorCommand *cmd = cursor++;
-        cmd->w0 = 0x6000000;
-        cmd->w1 = (unsigned int)(char *)&D_80095CA8;
-        D_8009CC60 = cursor;
+        CursorCommand *dlCursor = gfxDlCursor;
+        CursorCommand *branchCmd = dlCursor++;
+        branchCmd->w0 = 0x6000000;
+        branchCmd->w1 = (unsigned int)(char *)&D_80095CA8;
+        gfxDlCursor = dlCursor;
     }
 }
 

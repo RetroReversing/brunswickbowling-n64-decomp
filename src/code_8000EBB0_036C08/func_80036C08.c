@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-M2C_UNK func_8002AAC0(M2C_UNK);                     /* extern */
-M2C_UNK func_800341B0(M2C_UNK *);                   /* extern */
-M2C_UNK func_8003F328(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800432AC(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80083AF0;
-extern M2C_UNK D_8008BA90;
-extern M2C_UNK D_8008ED80;
+M2C_UNK setRandomSeed(M2C_UNK);                     /* extern */
+M2C_UNK resetGameState(M2C_UNK *);                   /* extern */
+M2C_UNK setObjectParams(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK initMenuSprites(M2C_UNK *);                   /* extern */
+extern M2C_UNK scoreScreenObj;
+extern M2C_UNK gameState;
+extern M2C_UNK hudRec;
 
-void func_80036C08(void) {
-    s8 *temp;
-    func_8002AAC0(-1);
-    func_800341B0(&D_8008BA90);
-    temp = (s8 *)(&D_80083AF0);
-    (*(s32 *)(temp + (0x9C))) = 0;
-    (*(s32 *)((s8 *)(&D_80083AF0) + (0xA0))) = 0;
-    func_800432AC(&D_8008ED80);
-    func_8003F328(&D_80083AF0, 0x10A, 0x3C, 0, 0, 0, 0);
-    (*(s32 *)((s8 *)(&D_80083AF0) + (0xA0))) = 1;
-    (*(s32 *)((s8 *)(&D_80083AF0) + (0x9C))) = 1;
+/* Resets the game state and the score screen object, sets up the menu sprites, and positions the score screen at (266, 60) before enabling it. */ void func_80036C08(void) {
+    s8 *obj;
+    setRandomSeed(-1);
+    resetGameState(&gameState);
+    obj = (s8 *)(&scoreScreenObj);
+    (*(s32 *)(obj + (0x9C))) = 0;
+    (*(s32 *)((s8 *)(&scoreScreenObj) + (0xA0))) = 0;
+    initMenuSprites(&hudRec);
+    setObjectParams(&scoreScreenObj, 0x10A, 0x3C, 0, 0, 0, 0);
+    (*(s32 *)((s8 *)(&scoreScreenObj) + (0xA0))) = 1;
+    (*(s32 *)((s8 *)(&scoreScreenObj) + (0x9C))) = 1;
 }
 

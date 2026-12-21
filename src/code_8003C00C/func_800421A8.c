@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,41 +13,41 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048B3C(u8 *, s32, u8 *);        /* extern */
+M2C_UNK pushSlotRecord(u8 *, s32, u8 *);        /* extern */
 
 typedef struct { s32 w[4]; } __repair_words4;
 typedef struct { s32 w[2]; } __repair_words2;
-void func_800421A8(s32 arg0, s32 arg1) {
-    u8 sp10[56];
-    s32 temp_a3;
+
+/* Copies the 56-byte pose block of sprite record `index` into a local buffer, halves three of its bytes, mirrors the three vertices and passes them to pushSlotRecord. */
+void func_800421A8(s32 records, s32 index) {
+    u8 pose[56];
+    s32 vertCount;
     s32 temp_v0;
-    s32 var_a1;
-    u8 *var_a0;
-    u8 *var_a2;
-    void *var_v1;
+    u8 *vert;
+    u8 *poseOut;
+    void *poseSrc;
 
-    var_a2 = sp10;
-    temp_v0 = (arg1 * 0x38) + arg0;
-    var_v1 = temp_v0 + 0x48;
+    poseOut = pose;
+    temp_v0 = (index * 0x38) + records;
+    poseSrc = temp_v0 + 0x48;
     do {
-        M2C_FIELD(var_a2, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) var_v1 + 0x0);
-        var_v1 += 0x10;
-        var_a2 += 0x10;
-    } while (var_v1 != (temp_v0 + 0x78));
-    var_a1 = 0;
-    var_a0 = sp10;
-    M2C_FIELD(var_a2, __repair_words2 *, 0x0) = *(__repair_words2 *) ((s8 *) var_v1 + 0x0);
-    sp10[0] = (u8) (sp10[0] >> 1);
-    sp10[1] = (u8) (sp10[1] >> 1);
-    sp10[2] = (u8) (sp10[2] >> 1);
+        M2C_FIELD(poseOut, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) poseSrc + 0x0);
+        poseSrc += 0x10;
+        poseOut += 0x10;
+    } while (poseSrc != (temp_v0 + 0x78));
+    vertCount = 0;
+    vert = pose;
+    M2C_FIELD(poseOut, __repair_words2 *, 0x0) = *(__repair_words2 *) ((s8 *) poseSrc + 0x0);
+    pose[0] = (u8) (pose[0] >> 1);
+    pose[1] = (u8) (pose[1] >> 1);
+    pose[2] = (u8) (pose[2] >> 1);
     loop_1: {
-        var_a1 += 1;
-        M2C_FIELD(var_a0, u8 *, 0x11) = (u8) -(s32) M2C_FIELD(var_a0, u8 *, 0x11);
-        M2C_FIELD(var_a0, s8 *, 8) = (s8) ((u8) M2C_FIELD(var_a0, u8 *, 0xC) >> 3);
-        M2C_FIELD(var_a0, s8 *, 9) = (s8) ((u8) M2C_FIELD(var_a0, u8 *, 0xD) >> 3);
-        M2C_FIELD(var_a0, s8 *, 0xA) = (s8) ((u8) M2C_FIELD(var_a0, u8 *, 0xE) >> 3);
-        var_a0 += 0x10;
-    } if (var_a1 < 3) { goto loop_1; }
-    func_80048B3C(sp10, var_a1, var_a2);
+        vertCount += 1;
+        M2C_FIELD(vert, u8 *, 0x11) = (u8) -(s32) M2C_FIELD(vert, u8 *, 0x11);
+        M2C_FIELD(vert, s8 *, 8) = (s8) ((u8) M2C_FIELD(vert, u8 *, 0xC) >> 3);
+        M2C_FIELD(vert, s8 *, 9) = (s8) ((u8) M2C_FIELD(vert, u8 *, 0xD) >> 3);
+        M2C_FIELD(vert, s8 *, 0xA) = (s8) ((u8) M2C_FIELD(vert, u8 *, 0xE) >> 3);
+        vert += 0x10;
+    } if (vertCount < 3) { goto loop_1; }
+    pushSlotRecord(pose, vertCount, poseOut);
 }
-

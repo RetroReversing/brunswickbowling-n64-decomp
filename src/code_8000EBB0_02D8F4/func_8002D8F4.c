@@ -18,70 +18,70 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800256F0(s16, s16, M2C_UNK, s32, s32, s32, s32, M2C_UNK *, s32); /* extern */
-extern s32 D_8007E4E0;
-extern char D_80081AD0[];
-extern s32 D_80089944;
+M2C_UNK drawScoreSheet(s16, s16, M2C_UNK, s32, s32, s32, s32, M2C_UNK *, s32); /* extern */
+extern s32 currentPlayer;
+extern char playerNameTable[];
+extern s32 tallyDisabled;
 extern M2C_UNK D_8008AAC8;
-extern s32 D_8008AB10;
+extern s32 playerPinRecords;
 
-void func_8002D8F4(void *arg0) {
+/* Draws one scoreboard entry on screen, skipping it when it is below the visible area: picks the frame layout, scrolls the current player's frame window and calls drawScoreSheet. */ void func_8002D8F4(void *slot) {
     int named_sum;
-    s32 var_s0;
-    s32 var_s1;
-    M2C_UNK *var_s4;
-    M2C_UNK var_s2;
-    s32 var_v1;
+    s32 visibleFrames;
+    s32 cellSize;
+    M2C_UNK *summaryText;
+    M2C_UNK boxWidth;
+    s32 scrollStart;
     char *table_base;
-    s32 table_index;
-    void **temp_v1;
-    void *temp_v0;
+    s32 playerIndex;
+    void **playerObj;
+    void *playerVtbl;
 
-    if (M2C_FIELD(arg0, s16 *, 0x24) < 0xF0) {
-        var_s4 = NULL;
-        if (D_80089944 != 0) {
-            var_s0 = 0;
-            if (M2C_FIELD(arg0, s16 *, 0x26) == 0) {
-                var_s2 = 0x236;
-                var_s1 = 0x2C;
+    if (M2C_FIELD(slot, s16 *, 0x24) < 0xF0) {
+        summaryText = NULL;
+        if (tallyDisabled != 0) {
+            visibleFrames = 0;
+            if (M2C_FIELD(slot, s16 *, 0x26) == 0) {
+                boxWidth = 0x236;
+                cellSize = 0x2C;
             } else {
-                var_s2 = 0x196;
-                var_s1 = 4;
+                boxWidth = 0x196;
+                cellSize = 4;
             }
         } else {
-            var_s4 = &D_8008AAC8;
-            if (M2C_FIELD(arg0, s16 *, 0x26) == 0) {
-                var_s2 = 0x16E;
-                if (D_8008AB10 != 0) {
-                    var_s1 = 0x2C;
-                    var_s0 = 7;
+            summaryText = &D_8008AAC8;
+            if (M2C_FIELD(slot, s16 *, 0x26) == 0) {
+                boxWidth = 0x16E;
+                if (playerPinRecords != 0) {
+                    cellSize = 0x2C;
+                    visibleFrames = 7;
                 } else {
-                    var_s2 = 0xFC;
-                    var_s1 = 0x2C;
-                    var_s0 = 0xA;
+                    boxWidth = 0xFC;
+                    cellSize = 0x2C;
+                    visibleFrames = 0xA;
                 }
             } else {
-                var_s2 = 0x12E;
-                if (D_8008AB10 != 0) {
-                    var_s1 = 4;
-                    var_s0 = 3;
+                boxWidth = 0x12E;
+                if (playerPinRecords != 0) {
+                    cellSize = 4;
+                    visibleFrames = 3;
                 } else {
-                    var_s2 = 0xFC;
-                    var_s1 = 4;
-                    var_s0 = 4;
+                    boxWidth = 0xFC;
+                    cellSize = 4;
+                    visibleFrames = 4;
                 }
             }
         }
-        table_base = D_80081AD0;
-        table_index = D_8007E4E0;
-        temp_v1 = M2C_FIELD(*(s32 *)((table_index * 4) + table_base), void ***, 0x44);
-        temp_v0 = *temp_v1;
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(void *), 0x3C)((s8 *)temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x38)) - (named_sum = var_s0 - 1);
-        if (var_v1 <= 0) {
-            var_v1 = 1;
-        } else if ((var_v1 + var_s0) >= 0xE) {
-            var_v1 = 0xE - var_s0;
+        table_base = playerNameTable;
+        playerIndex = currentPlayer;
+        playerObj = M2C_FIELD(*(s32 *)((playerIndex * 4) + table_base), void ***, 0x44);
+        playerVtbl = *playerObj;
+        scrollStart = M2C_FIELD(playerVtbl, s32 (**)(void *), 0x3C)((s8 *)playerObj + M2C_FIELD(playerVtbl, s16 *, 0x38)) - (named_sum = visibleFrames - 1);
+        if (scrollStart <= 0) {
+            scrollStart = 1;
+        } else if ((scrollStart + visibleFrames) >= 0xE) {
+            scrollStart = 0xE - visibleFrames;
         }
-        func_800256F0(M2C_FIELD(arg0, s16 *, 0x26), M2C_FIELD(arg0, s16 *, 0x24), var_s2, var_s1, var_s0, var_v1, D_8007E4E0, var_s4, 1);
+        drawScoreSheet(M2C_FIELD(slot, s16 *, 0x26), M2C_FIELD(slot, s16 *, 0x24), boxWidth, cellSize, visibleFrames, scrollStart, currentPlayer, summaryText, 1);
     }
 }

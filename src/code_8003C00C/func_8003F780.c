@@ -16,7 +16,10 @@ typedef s32 M2C_UNK32;
 
 extern char D_8008E9F4[];
 
-void func_8003F780(void **arg0, s32 arg1) {
-    *arg0 = (arg1 << 6) + D_8008E9F4;
+/**
+ * Looks up an audio setting entry.
+ */
+void func_8003F780(void **outEntry, s32 index) {
+    *outEntry = (index << 6) + D_8008E9F4;
 }
 

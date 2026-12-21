@@ -14,33 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037868();
-s32 func_8004600C();
-s32 func_80046014();
-extern char D_8008C90C[];
-extern s8 D_8008F340;
-extern u8 D_8009C5E0;
+s32 finishVoiceSlot();
+s32 emptyVoiceSlotHook();
+s32 playRandomSoundVariant();
+extern char soundVoiceRequest[];
+extern s8 soundVariantPlaying;
+extern u8 queuedSoundVariant;
 
-void func_800462AC(void *arg0, s32 arg1) {
-    s32 var_a1;
+/* If the voice has its pending flag at +0x14 set, plays a random sound variant or finishes the current slot, marks a sound as playing, and clears the flag. */ void func_800462AC(void *voice, s32 arg1) {
+    s32 variant;
 
-    var_a1 = arg1;
-    if (M2C_FIELD(arg0, u8 *, 0x14) != 0) {
-        if (D_8009C5E0 == 0) {
-            var_a1 = 3;
-            if (M2C_FIELD(arg0, s16 *, 0x20) != 0) {
-                func_80046014(arg0, 3, 0xB);
+    variant = arg1;
+    if (M2C_FIELD(voice, u8 *, 0x14) != 0) {
+        if (queuedSoundVariant == 0) {
+            variant = 3;
+            if (M2C_FIELD(voice, s16 *, 0x20) != 0) {
+                playRandomSoundVariant(voice, 3, 0xB);
             } else {
                 goto block_7;
             }
-        } else if (M2C_FIELD(arg0, s16 *, 0x20) == 0) {
-            func_8004600C(arg0);
+        } else if (M2C_FIELD(voice, s16 *, 0x20) == 0) {
+            emptyVoiceSlotHook(voice);
         } else {
 block_7:
-            func_80037868(D_8008C90C, var_a1);
+            finishVoiceSlot(soundVoiceRequest, variant);
         }
-        D_8008F340 = 1;
-        M2C_FIELD(arg0, u8 *, 0x14) = 0U;
+        soundVariantPlaying = 1;
+        M2C_FIELD(voice, u8 *, 0x14) = 0U;
     }
 }
 

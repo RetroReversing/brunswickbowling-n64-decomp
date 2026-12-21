@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048B3C(s32);                         /* extern */
+M2C_UNK pushSlotRecord(s32);                         /* extern */
 
-void func_8004217C(s32 arg0, s32 arg1) {
-    s32 temp;
-    temp = (arg1 * 0x38) + 0x48;
-    func_80048B3C(arg0 + temp);
+/* Pushes the 0x38-byte record for slot into the record table; obj's slot array starts at +0x48. */ void func_8004217C(s32 obj, s32 slot) {
+    s32 recordOffset;
+    recordOffset = (slot * 0x38) + 0x48;
+    pushSlotRecord(obj + recordOffset);
 }
 

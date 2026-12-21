@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011460(void *, s32, s32);
-s32 func_800114EC(void *, s32);
+void writeBits(void *, s32, s32);
+s32 readBits(void *, s32);
 
-void func_800115D4(void *arg0, u8 *arg1, s32 arg2) {
-    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_80011460(arg0, *arg1, arg2);
+/* Writes the value's bits to the stream when its mode flag at 8 is set; otherwise reads bitCount bits into value. */ void func_800115D4(void *stream, u8 *value, s32 bitCount) {
+    if (M2C_FIELD(stream, s32 *, 8) != 0) {
+        writeBits(stream, *value, bitCount);
         return;
     }
-    *arg1 = func_800114EC(arg0, arg2);
+    *value = readBits(stream, bitCount);
 }
 

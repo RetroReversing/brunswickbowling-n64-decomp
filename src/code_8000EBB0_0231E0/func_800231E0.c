@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80016604();
-s32 func_8002E428();
-extern char D_800827A4[];
+s32 blinkListProcess();
+s32 placeCountTile();
+extern char blinkListHead[];
 extern char D_8008ABE0[];
-extern s16 D_8008F098;
+extern s16 blinkValue;
 
-void func_800231E0(void *arg0, s32 arg1) {
-    s32 converted;
-    M2C_FIELD(arg0, s16 *, 0x14) = arg1;
-    converted = (s16)arg1;
-    D_8008F098 = converted;
-    func_8002E428(D_8008ABE0, converted);
-    func_80016604(D_800827A4);
+/* Sets the blink value on a blink object and the global blinkValue, redraws the count tile with it, and refreshes the blink list. */ void func_800231E0(void *blink, s32 value) {
+    s32 value16;
+    M2C_FIELD(blink, s16 *, 0x14) = value;
+    value16 = (s16)value;
+    blinkValue = value16;
+    placeCountTile(D_8008ABE0, value16);
+    blinkListProcess(blinkListHead);
 }
 

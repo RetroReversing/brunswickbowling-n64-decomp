@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80023B50(s32);                         /* extern */
-M2C_UNK func_8003C090();                            /* extern */
-M2C_UNK func_8003C1EC(s32);                         /* extern */
+M2C_UNK stepTween(s32);                         /* extern */
+M2C_UNK buildPlayerMenuEntries();                            /* extern */
+M2C_UNK buildCurrentSelectMenu(s32);                         /* extern */
 extern s8 D_8008E6D0;
 
-void func_8003C42C(s32 arg0) {
-    func_8003C090();
-    func_8003C1EC(arg0);
+/* Refreshes the select-bowler screen: rebuilds the player menu entries, rebuilds the select menu for the current event, sets the dirty flag D_8008E6D0, and steps the tween on obj. */ /* Refreshes the select-bowler screen: rebuilds the player menu entries, rebuilds the select menu for the current event, sets the dirty flag D_8008E6D0, and steps the tween. */ void func_8003C42C(s32 obj) {
+    buildPlayerMenuEntries();
+    buildCurrentSelectMenu(obj);
     D_8008E6D0 = 1;
-    func_80023B50(arg0);
+    stepTween(obj);
 }
 

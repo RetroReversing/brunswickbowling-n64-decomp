@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002BE9C(s32 arg0, s32 arg1, s32 arg2) {
-    s16 temp_v1;
-    s16 var_a3;
-    s32 temp_v0;
-    s32 var_a0;
-    s32 var_a1;
-    s32 temp;
+/* Counts the pins knocked down between two 10-pin bitmasks (pins 1-10 live in bits 5-14), returning the number of pins that were standing before and are not standing after. */ s16 func_8002BE9C(s32 arg0, s32 pinsBefore, s32 pinsAfter) {
+    s16 count;
+    s16 knockedCount;
+    s32 shifted;
+    s32 bitsLeft;
+    s32 mask;
+    s32 knockedMask;
     u32 temp2;
 
-    var_a3 = 0;
-    temp = arg1 & ~arg2;
-    var_a1 = temp;
-    var_a0 = 9;
+    knockedCount = 0;
+    knockedMask = pinsBefore & ~pinsAfter;
+    mask = knockedMask;
+    bitsLeft = 9;
     loop_goto_1:
     {
-        do { temp_v0 = var_a1 * 2; } while (0);
-        do { var_a1 = temp_v0; } while (0);
-        temp2 = ((u32) (temp_v0 <<= 0x10) >> 0x1F) + var_a3;
-        temp_v1 = temp2;
-        var_a0 -= 1;
-        var_a3 = temp_v1;
+        do { shifted = mask * 2; } while (0);
+        do { mask = shifted; } while (0);
+        temp2 = ((u32) (shifted <<= 0x10) >> 0x1F) + knockedCount;
+        count = temp2;
+        bitsLeft -= 1;
+        knockedCount = count;
     }
-    if (var_a0 >= 0)
+    if (bitsLeft >= 0)
     {
         goto loop_goto_1;
     }
-    return temp_v1;
+    return count;
 }
 

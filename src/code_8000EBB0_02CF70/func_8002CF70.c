@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002CF70(void) {
+/* Stub callback that always returns TRUE (1). */ s32 func_8002CF70(void) {
     return 1;
 }
 

@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK D_80083A20;
 extern M2C_UNK D_80083A88;
 
-void func_8003E500(void *arg0, s32 arg1) {
+/* Copies two table entries for index into obj+0x6C and obj+0x70; an index of -1 clears both fields. */ void func_8003E500(void *obj, s32 index) {
 
-    if (arg1 == -1) {
-        M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    if (index == -1) {
+        M2C_FIELD(obj, s32 *, 0x6C) = 0;
+        M2C_FIELD(obj, s32 *, 0x70) = 0;
         return;
     }
     do {
-    M2C_FIELD(arg0, s32 *, 0x6C) = (s32) ((u32 *) &D_80083A20)[arg1];
-    do { M2C_FIELD(arg0, s32 *, 0x70) = (s32) ((u32 *) &D_80083A88)[arg1]; } while (0);
+    M2C_FIELD(obj, s32 *, 0x6C) = (s32) ((u32 *) &D_80083A20)[index];
+    do { M2C_FIELD(obj, s32 *, 0x70) = (s32) ((u32 *) &D_80083A88)[index]; } while (0);
     } while (0);
 }
 

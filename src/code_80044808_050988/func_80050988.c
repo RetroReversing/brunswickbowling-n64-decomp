@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_8004C9A8(s32, s32, M2C_UNK);              /* extern */
+s32 *heapAllocAligned(s32, s32, M2C_UNK);              /* extern */
 void *func_80050774();                              /* extern */
 M2C_UNK func_80050AE8(s32, s32, s32, s32, s32, void *); /* extern */
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 
-s32 *func_80050988(void) {
-    s32 *var_s1;
-    void *temp_v0;
+/* Returns the record's cached buffer. On first use it allocates one from scoreHeap, caches it in the record, and loads the chunk into it. */ s32 *func_80050988(void) {
+    s32 *buffer;
+    void *record;
 
-    var_s1 = NULL;
-    temp_v0 = func_80050774();
-    if (temp_v0 != NULL)
+    buffer = NULL;
+    record = func_80050774();
+    if (record != NULL)
     {
-      s32 *temp_v0_2;
-        temp_v0_2 = M2C_FIELD(temp_v0, s32 **, 0x1C);
-        if (temp_v0_2 != NULL)
+      s32 *cached;
+        cached = M2C_FIELD(record, s32 **, 0x1C);
+        if (cached != NULL)
         {
-          var_s1 = temp_v0_2;
+          buffer = cached;
         }
         else
         {
-            var_s1 = func_8004C9A8(D_8009C898, M2C_FIELD(temp_v0, s32 *, 0x18), 0x10);
-            M2C_FIELD(temp_v0, s32 **, 0x1C) = var_s1;
-            if (var_s1 != NULL)
+            buffer = heapAllocAligned(scoreHeap, M2C_FIELD(record, s32 *, 0x18), 0x10);
+            M2C_FIELD(record, s32 **, 0x1C) = buffer;
+            if (buffer != NULL)
             {
-                func_80050AE8(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x24), *var_s1, M2C_FIELD(temp_v0, s32 *, 0x18), M2C_FIELD(temp_v0, s32 *, 0x20), temp_v0 + 0x10);
+                func_80050AE8(M2C_FIELD(record, s32 *, 0x14), M2C_FIELD(record, s32 *, 0x24), *buffer, M2C_FIELD(record, s32 *, 0x18), M2C_FIELD(record, s32 *, 0x20), record + 0x10);
             }
         }
     }
-    return var_s1;
+    return buffer;
 }
 

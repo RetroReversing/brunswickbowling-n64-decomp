@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037580(void) {
+/* Returns 1. Likely used as an always-true callback through a function pointer table. */ s32 func_80037580(void) {
     return 1;
 }
 

@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004D53C(void *);                      /* extern */
+M2C_UNK releaseFadeTask(void *);                      /* extern */
 
-void func_8004D58C(void *arg0) {
-    void *var_s0;
+/* Releases every fade task in the list starting at head, following the next pointer at +4 until NULL. */ void func_8004D58C(void *head) {
+    void *task;
 
-    var_s0 = arg0;
-    if (var_s0 != NULL) {
+    task = head;
+    if (task != NULL) {
         do {
-            func_8004D53C(var_s0);
-            var_s0 = M2C_FIELD(var_s0, void **, 4);
-        } while (var_s0 != NULL);
+            releaseFadeTask(task);
+            task = M2C_FIELD(task, void **, 4);
+        } while (task != NULL);
     }
 }
 

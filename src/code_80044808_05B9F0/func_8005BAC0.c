@@ -33,26 +33,26 @@ typedef struct {
     f32 f90;
     u8 pad94[0x13C - 0x94];
 } Chan658D0;
-extern s32 D_800A5A54;
-extern Chan658D0 *D_800A5A5C;
+extern s32 voiceChannelCount;
+extern Chan658D0 *voiceChannels;
 
-s32 func_8005BAC0(s32 owner, f32 value) {
-    Chan658D0 *channel;
-    s32 index;
-    s32 matchCount;
+/* Sets the volume of every voice channel owned by ownerId to offset plus that channel's base volume. Returns how many channels matched; does nothing for owner 0. */ s32 func_8005BAC0(s32 ownerId, f32 offset) {
+    Chan658D0 *chan;
+    s32 i;
+    s32 matches;
 
-    if (owner == 0) {
+    if (ownerId == 0) {
         return 0;
     }
-    index = 0;
-    matchCount = 0;
-    channel = D_800A5A5C;
-    for (; index < D_800A5A54; index++, channel++) {
-        if (channel->f44 == owner) {
-            channel->f30 = value + channel->f90;
-            matchCount++;
+    i = 0;
+    matches = 0;
+    chan = voiceChannels;
+    for (; i < voiceChannelCount; i++, chan++) {
+        if (chan->f44 == ownerId) {
+            chan->f30 = offset + chan->f90;
+            matches++;
         }
     }
-    return matchCount;
+    return matches;
 }
 

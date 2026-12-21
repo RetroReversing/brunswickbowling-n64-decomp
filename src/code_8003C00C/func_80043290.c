@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048718();                            /* extern */
+M2C_UNK clearRoundStartFlag();                            /* extern */
 
-void func_80043290(void) {
-    func_80048718();
+/* Clears the round-start flag before a new round is set up. */ void func_80043290(void) {
+    clearRoundStartFlag();
 }
 

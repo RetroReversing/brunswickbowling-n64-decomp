@@ -3,13 +3,13 @@
 /* identical to func_8003C840 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initTlbMemRegions in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 start; u32 end; s32 flags; } MemRegion;
-u32 func_8005677C(void);
-extern u32 D_800971C8[];
-extern MemRegion D_800A4910[];
-extern u32 D_800A5080[];
+u32 dumpTlbEntries(void);
+extern u32 tlbPageMaskTable[];
+extern MemRegion memRegions[];
+extern u32 tlbSavedEntries[];
 
 /* Fills memory regions 16-47 from the TLB entry table, one per mapped page pair. Write bits are dropped for entries owned by another ASID. */
-void initTlbMemRegions(void) {
+/* Rebuilds memory regions 16-47 from the 32 saved TLB entries. Each valid entry maps one page or a page pair; valid bits of non-global pages owned by another ASID are cleared. */ void initTlbMemRegions(void) {
     u32 *entry;
     u32 asid;
     u32 pageMask;
@@ -17,30 +17,30 @@ void initTlbMemRegions(void) {
     u32 entryLo0;
     u32 entryLo1;
     u32 size;
-    u32 *p;
+    u32 *maskEntry;
     u32 start;
     u32 i;
 
-    asid = func_8005677C() & 0xFF;
-    entry = D_800A5080;
+    asid = dumpTlbEntries() & 0xFF;
+    entry = tlbSavedEntries;
     for (i = 16; i < 48; i++) {
-        D_800A4910[i].start = -1;
-        D_800A4910[i].flags = 0;
+        memRegions[i].start = -1;
+        memRegions[i].flags = 0;
         pageMask = *entry++;
         entryHi = *entry++;
         entryLo0 = *entry++;
         entryLo1 = *entry++;
         if ((entryLo0 | entryLo1) & 2) {
             pageMask &= 0x1FFE000;
-            p = D_800971C8;
+            maskEntry = tlbPageMaskTable;
             size = 0x1000;
             for (;;) {
-                u32 v = *p;
-                if (v == pageMask) {
+                u32 maskValue = *maskEntry;
+                if (maskValue == pageMask) {
                     break;
                 }
-                p++;
-                if (v & 0x80000000) {
+                maskEntry++;
+                if (maskValue & 0x80000000) {
                     size = 0;
                     break;
                 }
@@ -65,9 +65,9 @@ void initTlbMemRegions(void) {
                 } else if (entryLo1 & 2) {
                     start += size;
                 }
-                D_800A4910[i].start = start;
-                D_800A4910[i].end = start + size - 1;
-                D_800A4910[i].flags = 3;
+                memRegions[i].start = start;
+                memRegions[i].end = start + size - 1;
+                memRegions[i].flags = 3;
             }
         }
     }

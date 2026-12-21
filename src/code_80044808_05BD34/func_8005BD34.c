@@ -25,16 +25,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005C0A4(s8 *);                        /* extern */
+M2C_UNK ringBufferPush(s8 *);                        /* extern */
 
-void func_8005BD34(s32 arg0) {
+/* Pushes a type-0 message carrying slot onto the ring buffer. */ void func_8005BD34(s32 slot) {
     struct {
         s8 f10;
         s32 f14;
     } __repair_frame;
 
     __repair_frame.f10 = 0;
-    __repair_frame.f14 = arg0;
-    func_8005C0A4(&__repair_frame);
+    __repair_frame.f14 = slot;
+    ringBufferPush(&__repair_frame);
 }
 

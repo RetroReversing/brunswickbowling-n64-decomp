@@ -2,10 +2,10 @@
 #line 1 "func.c"
 /* identical to func_8004AB70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to stringCompare in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 stringCompare(const u8 *lhs, const u8 *rhs)
+/* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ /* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */ s32 stringCompare(const u8 *lhs, const u8 *rhs)
 {
   s32 diff;
-  u32 ch;
+  u32 lhsByte;
   u32 lhsWord;
   u32 rhsWord;
 
@@ -13,17 +13,17 @@
   {
     for (;;)
     {
-      ch = *lhs++;
-      diff = ch - *rhs++;
-      if (diff != 0 || ch == 0)
+      lhsByte = *lhs++;
+      diff = lhsByte - *rhs++;
+      if (diff != 0 || lhsByte == 0)
         return diff;
     }
   }
   while ((u32) lhs & 3)
   {
-    ch = *lhs++;
-    diff = ch - *rhs++;
-    if (diff != 0 || ch == 0)
+    lhsByte = *lhs++;
+    diff = lhsByte - *rhs++;
+    if (diff != 0 || lhsByte == 0)
       return diff;
   }
   for (;;)

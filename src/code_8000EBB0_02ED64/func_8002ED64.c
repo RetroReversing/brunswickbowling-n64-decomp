@@ -14,15 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80027420();                            /* extern */
-M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern M2C_UNK D_80077044;
-extern M2C_UNK D_80077054;
-extern M2C_UNK D_8008CF28;
+M2C_UNK refreshMatchHud();                            /* extern */
+M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
+extern M2C_UNK hintViewReplay;
+extern M2C_UNK hintContinue;
+extern M2C_UNK assignControllerText;
 
+/**
+ * comment only
+ */
 void func_8002ED64(void) {
-    func_80027420();
-    func_80039738(&D_8008CF28, 0, 0, 0x2D, 0xD4, &D_80077044);
-    func_80039738(&D_8008CF28, 0, 2, 0x253, 0xD4, &D_80077054);
+    refreshMatchHud();
+    drawTextLine(&assignControllerText, 0, 0, 0x2D, 0xD4, &hintViewReplay);
+    drawTextLine(&assignControllerText, 0, 2, 0x253, 0xD4, &hintContinue);
 }
 

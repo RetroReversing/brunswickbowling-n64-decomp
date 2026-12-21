@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004CBD8(s32);                         /* extern */
-M2C_UNK func_8007169C(s32, void *);                 /* extern */
-M2C_UNK func_80071700(void *);                      /* extern */
-extern s32 D_8009CFC8;
+M2C_UNK freeScoreEntry(s32);                         /* extern */
+M2C_UNK poolPush(s32, void *);                 /* extern */
+M2C_UNK listRemoveNode(void *);                      /* extern */
+extern s32 scoreTable;
 
-void func_8004F1B0(void *arg0) {
-    func_8004CBD8(M2C_FIELD(arg0, s32 *, 0x20));
-    func_80071700(arg0);
-    func_8007169C(D_8009CFC8, arg0);
+/* Releases a score window: frees its entry at +0x20, unlinks the window from its list, and returns it to scoreTable. */ void func_8004F1B0(void *window) {
+    freeScoreEntry(M2C_FIELD(window, s32 *, 0x20));
+    listRemoveNode(window);
+    poolPush(scoreTable, window);
 }
 

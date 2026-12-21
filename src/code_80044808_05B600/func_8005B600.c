@@ -14,31 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005DA04(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
-extern s32 D_800A5A78;
-extern void *D_800A5A88;
-extern void *D_800A5A8C;
+s32 allocSeqSlotVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
+extern s32 seqDefaultBank;
+extern void *voiceBank;
+extern void *queuedVoiceBank;
 
-s32 func_8005B600(s32 arg0) {
-    s32 temp_v0;
-    void *var_a0;
+/* Allocates a voice for a sequence from the queued voice bank (or the current one), using the bank's default for the duration of the call. */ s32 func_8005B600(s32 seqId) {
+    s32 voice;
+    void *bank;
 
-    var_a0 = D_800A5A8C;
-    if (var_a0 == NULL) {
-        var_a0 = D_800A5A88;
-        if (var_a0 == NULL) {
-            D_800A5A78 = 0;
+    bank = queuedVoiceBank;
+    if (bank == NULL) {
+        bank = voiceBank;
+        if (bank == NULL) {
+            seqDefaultBank = 0;
             return 0;
         }
         goto block_4;
     }
-    D_800A5A8C = NULL;
+    queuedVoiceBank = NULL;
 block_4:
-    if (D_800A5A78 == 0) {
-        D_800A5A78 = M2C_FIELD(var_a0, s32 *, 0x10);
+    if (seqDefaultBank == 0) {
+        seqDefaultBank = M2C_FIELD(bank, s32 *, 0x10);
     }
-    temp_v0 = func_8005DA04(var_a0, arg0, 0x80, 0x80, -1);
-    D_800A5A78 = 0;
-    return temp_v0;
+    voice = allocSeqSlotVoice(bank, seqId, 0x80, 0x80, -1);
+    seqDefaultBank = 0;
+    return voice;
 }
 

@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_8001FA64 (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,39 +14,39 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_80075350[];
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_800834E0[];
 extern char D_80083534[];
-extern char D_80083588[];
+extern char selectMenuList[];
 
+/* Initializes the three menu lists: each gets an empty self-linked node at offset 8 and two handler pointers. */
 void func_8001DED8(void) {
-    char *__base_D_80083850;
-    char *__base_D_800838A4;
-    char *__base_D_800838F8;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
+    char *listA;
+    char *listB;
+    char *listC;
+    void *nodeA;
+    void *nodeB;
+    void *nodeC;
 
-    { __base_D_80083850 = D_800834E0;
-      { { { temp_v0 = __base_D_80083850 + 8; } } }
+    { listA = D_800834E0;
+      { { { nodeA = listA + 8; } } }
     }
-    M2C_FIELD(__base_D_80083850, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    M2C_FIELD(__base_D_80083850, void **, 8) = temp_v0;
-    M2C_FIELD(__base_D_80083850, s32 **, 0x10) = D_80075350;
+    M2C_FIELD(listA, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(nodeA, void **, 4) = nodeA;
+    M2C_FIELD(listA, void **, 8) = nodeA;
+    M2C_FIELD(listA, s32 **, 0x10) = D_80075350;
 
-    __base_D_800838A4 = D_80083534;
-    temp_v0_2 = __base_D_800838A4 + 8;
-    M2C_FIELD(__base_D_800838A4, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0_2, void **, 4) = temp_v0_2;
-    M2C_FIELD(__base_D_800838A4, void **, 8) = temp_v0_2;
-    M2C_FIELD(__base_D_800838A4, s32 **, 0x10) = D_80075350;
+    listB = D_80083534;
+    nodeB = listB + 8;
+    M2C_FIELD(listB, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(nodeB, void **, 4) = nodeB;
+    M2C_FIELD(listB, void **, 8) = nodeB;
+    M2C_FIELD(listB, s32 **, 0x10) = D_80075350;
 
-    __base_D_800838F8 = D_80083588;
-    temp_v0_3 = __base_D_800838F8 + 8;
-    M2C_FIELD(__base_D_800838F8, s32 **, 0x10) = D_80075A20;
-    M2C_FIELD(temp_v0_3, void **, 4) = temp_v0_3;
-    M2C_FIELD(__base_D_800838F8, void **, 8) = temp_v0_3;
-    M2C_FIELD(__base_D_800838F8, s32 **, 0x10) = D_80075350;
+    listC = selectMenuList;
+    nodeC = listC + 8;
+    M2C_FIELD(listC, s32 **, 0x10) = containerObjectType;
+    M2C_FIELD(nodeC, void **, 4) = nodeC;
+    M2C_FIELD(listC, void **, 8) = nodeC;
+    M2C_FIELD(listC, s32 **, 0x10) = D_80075350;
 }
-

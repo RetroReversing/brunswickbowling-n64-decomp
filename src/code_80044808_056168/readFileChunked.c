@@ -2,15 +2,15 @@
 #line 1 "func.c"
 /* identical to func_8003E038 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to readFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_800971C4;
-extern u8 D_800A4B50[];
-extern u8 D_800A4D20[];
+extern s32 ioMode;
+extern u8 ioRequestQueue[];
+extern u8 ioReplyQueue[];
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
 s32 disableInterrupts(void);
 void storeBytes(u32, u8 *, u32);
 void readRomBlock(u32, u8 *, u32);
-s32 func_80055BFC(s32, s32, s32, s32);
+s32 sendDdCommand(s32, s32, s32, s32);
 void restoreInterrupts(s32);
 
 typedef struct {
@@ -25,14 +25,14 @@ typedef struct {
 } IoMsg;
 
 /* Reads size bytes from file handle into buffer, at most 0x8000 per request. Returns the total bytes read. */
-s32 readFileChunked(s32 handle, u8 *buffer, u32 size) {
+/* Reads up to size bytes from a file handle into buffer in chunks of at most 0x8000, via the file-system message queue or direct DD access; returns the total bytes read. */ s32 readFileChunked(s32 handle, u8 *buffer, u32 size) {
     IoMsg msg;
     s32 bytesRead;
     s32 savedMask;
     u32 chunk;
     s32 total = 0;
 
-    if (D_800971C4 == 2) {
+    if (ioMode == 2) {
         while (size != 0) {
             chunk = size;
             if (size > 0x8000) {
@@ -45,9 +45,9 @@ s32 readFileChunked(s32 handle, u8 *buffer, u32 size) {
             msg.handle2 = handle;
             msg.dst = chunk;
             msg.unk18 = 0;
-            msg.reply = D_800A4D20;
-            osSendMesg(D_800A4B50, &msg, 1);
-            osRecvMesg(D_800A4D20, &bytesRead, 1);
+            msg.reply = ioReplyQueue;
+            osSendMesg(ioRequestQueue, &msg, 1);
+            osRecvMesg(ioReplyQueue, &bytesRead, 1);
             if (bytesRead == 0) {
                 break;
             }
@@ -62,7 +62,7 @@ s32 readFileChunked(s32 handle, u8 *buffer, u32 size) {
             if (size > 0x8000) {
                 chunk = 0x8000;
             }
-            bytesRead = func_80055BFC(0x505, handle, chunk, 0);
+            bytesRead = sendDdCommand(0x505, handle, chunk, 0);
             if (bytesRead == 0) {
                 break;
             }

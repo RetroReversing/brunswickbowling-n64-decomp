@@ -33,48 +33,48 @@ typedef struct BreakInfo {
 } BreakInfo;
 extern void __rmonSendReply(KKHeader*, s32, s32);
 typedef KKObjectRequest KKObjectEvent;
-extern u32 __rmonReadWordAt(u32);
-extern void __rmonWriteWordTo(u32, u32);
-extern void func_80068FF0(u32, void*, s32);
-extern s32 func_8006A2C0(void);
+extern u32 rmonReadWordAt(u32);
+extern void rmonWriteWordBlocking(u32, u32);
+extern void __rmonCopyWords(u32, void*, s32);
+extern s32 rmonIsRspRunning(void);
 extern void func_8006A328(void);
-extern u32 D_800AC6C0;
-extern u32 D_800AC6C4;
-extern u32 D_800AC6C8;
-extern u32 D_800AC6CC;
-extern u32 D_800AC6D0;
-extern u32 D_800AC6D4;
+extern u32 rmonSavedSpPc;
+extern u32 rmonSavedImemWord;
+extern u32 rmonSavedDmem0;
+extern u32 rmonSavedDmem1;
+extern u32 rmonSavedDmem2;
+extern u32 rmonSavedDmem3;
 
-/* Debug monitor: loads the 32 RSP vector registers from the request via LWC2, then restores the saved RSP state and sends a reply. */ s32 __rmonSetVRegs(KKObjectRequest* request) {
+/* Debug monitor: loads the 32 RSP vector registers from the request via LWC2, then restores the saved RSP state and sends a reply. */ /* Debug monitor: loads the 32 RSP vector registers from the request via LWC2, then restores the saved RSP state and sends a reply. */ s32 __rmonSetVRegs(KKObjectRequest* request) {
     KKObjectEvent reply;
     s32 vreg;
-    u32 lwc2Word;
+    u32 lwc2Instr;
 
-    if (func_8006A2C0() != 0) {
+    if (rmonIsRspRunning() != 0) {
         return -4;
     }
-    D_800AC6C0 = __rmonReadWordAt(0x04080000);
-    D_800AC6C4 = __rmonReadWordAt(0x04001000);
-    D_800AC6C8 = __rmonReadWordAt(0x04000000);
-    D_800AC6CC = __rmonReadWordAt(0x04000004);
-    D_800AC6D0 = __rmonReadWordAt(0x04000008);
-    D_800AC6D4 = __rmonReadWordAt(0x0400000C);
+    rmonSavedSpPc = rmonReadWordAt(0x04080000);
+    rmonSavedImemWord = rmonReadWordAt(0x04001000);
+    rmonSavedDmem0 = rmonReadWordAt(0x04000000);
+    rmonSavedDmem1 = rmonReadWordAt(0x04000004);
+    rmonSavedDmem2 = rmonReadWordAt(0x04000008);
+    rmonSavedDmem3 = rmonReadWordAt(0x0400000C);
     for (vreg = 0; vreg < 32; vreg++) {
-        func_80068FF0(0x04000000, (u8*)request + 0x10 + vreg * 4, 4);
-        lwc2Word = 0xC8000000;
-        lwc2Word |= (vreg & 0x1F) << 16;
-        lwc2Word &= 0xFFFF07FF;
-        lwc2Word |= 0x2000;
-        __rmonWriteWordTo(0x04001000, lwc2Word);
-        __rmonWriteWordTo(0x04080000, 0);
+        __rmonCopyWords(0x04000000, (u8*)request + 0x10 + vreg * 4, 4);
+        lwc2Instr = 0xC8000000;
+        lwc2Instr |= (vreg & 0x1F) << 16;
+        lwc2Instr &= 0xFFFF07FF;
+        lwc2Instr |= 0x2000;
+        rmonWriteWordBlocking(0x04001000, lwc2Instr);
+        rmonWriteWordBlocking(0x04080000, 0);
         func_8006A328();
     }
-    __rmonWriteWordTo(0x04000000, D_800AC6C8);
-    __rmonWriteWordTo(0x04000004, D_800AC6CC);
-    __rmonWriteWordTo(0x04000008, D_800AC6D0);
-    __rmonWriteWordTo(0x0400000C, D_800AC6D0);
-    __rmonWriteWordTo(0x04001000, D_800AC6C4);
-    __rmonWriteWordTo(0x04080000, D_800AC6C0);
+    rmonWriteWordBlocking(0x04000000, rmonSavedDmem0);
+    rmonWriteWordBlocking(0x04000004, rmonSavedDmem1);
+    rmonWriteWordBlocking(0x04000008, rmonSavedDmem2);
+    rmonWriteWordBlocking(0x0400000C, rmonSavedDmem2);
+    rmonWriteWordBlocking(0x04001000, rmonSavedImemWord);
+    rmonWriteWordBlocking(0x04080000, rmonSavedSpPc);
     reply.object = request->object;
     reply.header.code = request->header.code;
     reply.header.error = 0;

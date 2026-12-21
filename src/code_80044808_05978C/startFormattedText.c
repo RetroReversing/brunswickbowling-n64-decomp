@@ -15,24 +15,24 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK beginTextBuffer(M2C_UNK);                     /* extern */
-s32 func_80058AF0(M2C_UNK *, s32, s32 *);           /* extern */
-extern s32 D_800A58E0;
-extern s32 D_800A58E4;
-extern M2C_UNK *D_800A58E8;
-extern M2C_UNK *D_800A58EC;
+s32 vformatToBuffer(M2C_UNK *, s32, s32 *);           /* extern */
+extern s32 textCharsLeft;
+extern s32 textBufMode;
+extern M2C_UNK *textBufWritePtr;
+extern M2C_UNK *textBufSource;
 
-s32 startFormattedText(s32 arg0, ...) {
+/* Starts formatted text output into a 128-byte staging buffer, formats fmt and its varargs into it, then flushes the buffer as text. Returns the vformat result. */ s32 startFormattedText(s32 fmt, ...) {
     char *__repair_ap;
-    char sp10[0x80];
-    s32 temp_s0;
+    char textBuf[0x80];
+    s32 written;
 
-    D_800A58E0 = 0x80;
-    D_800A58E4 = 1;
-    D_800A58EC = sp10;
-    D_800A58E8 = sp10;
-    __repair_ap = (char *) __builtin_next_arg(arg0);
-    temp_s0 = func_80058AF0(sp10, arg0, __repair_ap);
+    textCharsLeft = 0x80;
+    textBufMode = 1;
+    textBufSource = textBuf;
+    textBufWritePtr = textBuf;
+    __repair_ap = (char *) __builtin_next_arg(fmt);
+    written = vformatToBuffer(textBuf, fmt, __repair_ap);
     beginTextBuffer(0);
-    return temp_s0;
+    return written;
 }
 

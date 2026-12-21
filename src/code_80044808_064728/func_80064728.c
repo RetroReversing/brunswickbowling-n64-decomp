@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80097C20;
+extern void *audioSynthBlock;
 
-void func_80064728(M2C_UNK *arg0) {
+/* Pushes node onto the front of the list headed at audioSynthBlock+0x2C (its link is the node's first word). */ void func_80064728(M2C_UNK *node) {
     void *__repair_link_base;
 
-    __repair_link_base = D_80097C20;
-    *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
-    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
+    __repair_link_base = audioSynthBlock;
+    *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
+    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;
 }
 

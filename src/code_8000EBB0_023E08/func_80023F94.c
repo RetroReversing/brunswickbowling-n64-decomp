@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* identical to func_800239C4 (matched), with its names changed by decompdecomp */
+/* identical to sendObjectMessage (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80022250();
+s32 dispatchChildMessage();
 
-s32 func_80023F94(void *arg0, s32 arg1) {
-    s32 var_v0;
+/* Sends message (low byte) to the object's child dispatcher, unless the object's +0x18 flag is set, in which case it returns 0. */ s32 func_80023F94(void *object, s32 message) {
+    s32 result;
 
-    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) { var_v0 = 0; } else { var_v0 = func_80022250(arg0, arg1 & 0xFF); }
-    return var_v0;
+    if (M2C_FIELD(object, s32 *, 0x18) != 0) { result = 0; } else { result = dispatchChildMessage(object, message & 0xFF); }
+    return result;
 }
 

@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,34 +13,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005FEB0(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_80060C04();                            /* extern */
-M2C_UNK func_80060C70();                            /* extern */
+s32 rmonWriteBytes(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+M2C_UNK initCartRomLock();                            /* extern */
+M2C_UNK releaseCartRomLock();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_800A74E0;
+extern M2C_UNK ramromStartQueue;
 extern M2C_UNK D_800A74F8;
-extern M2C_UNK D_800A7500;
+extern M2C_UNK ramromEndQueue;
 extern M2C_UNK D_800A7518;
 
+/* RAMROM thread: on each start event, prepares the transfer and polls the worker until it reports a result, then waits for the end event and finishes the transfer. */
 void ramromMain(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
+    M2C_UNK msg;
+    s32 result;
 
-    osCreateMesgQueue(&D_800A74E0, &D_800A74F8, 1);
-    osCreateMesgQueue(&D_800A7500, &D_800A7518, 1);
-    osSetEventMesg(0x12, &D_800A74E0, 0);
-    osSetEventMesg(0x13, &D_800A7500, 0);
+    osCreateMesgQueue(&ramromStartQueue, &D_800A74F8, 1);
+    osCreateMesgQueue(&ramromEndQueue, &D_800A7518, 1);
+    osSetEventMesg(0x12, &ramromStartQueue, 0);
+    osSetEventMesg(0x13, &ramromEndQueue, 0);
 loop_1:
-    osRecvMesg(&D_800A74E0, 0, 1);
-    var_s0 = 0;
-    func_80060C04();
+    osRecvMesg(&ramromStartQueue, 0, 1);
+    result = 0;
+    initCartRomLock();
     do {
-        var_s0 += func_8005FEB0(&sp10, 1, 9);
-    } while (var_s0 == 0);
-    osRecvMesg(&D_800A7500, 0, 1);
-    func_80060C70();
+        result += rmonWriteBytes(&msg, 1, 9);
+    } while (result == 0);
+    osRecvMesg(&ramromEndQueue, 0, 1);
+    releaseCartRomLock();
     goto loop_1;
 }
 

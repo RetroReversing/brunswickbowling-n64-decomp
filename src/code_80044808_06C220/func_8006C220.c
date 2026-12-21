@@ -14,9 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006B5F0(M2C_UNK);                     /* extern */
+M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
+/**
+ * Requests an RSP yield.
+ */
 void func_8006C220(void) {
-    func_8006B5F0(0x400);
+    writeSpStatus(0x400);
 }
 

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002CE14();                            /* extern */
+M2C_UNK beginNextFrame();                            /* extern */
 
-void func_8002CDEC(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0xA) = 0;
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    func_8002CE14();
+/* Clears the four 16-bit frame counters in state (offsets 4, 6, 8 and 0xA), then calls beginNextFrame. */ void func_8002CDEC(void *state) {
+    M2C_FIELD(state, s16 *, 0xA) = 0;
+    M2C_FIELD(state, s16 *, 8) = 0;
+    M2C_FIELD(state, s16 *, 6) = 0;
+    M2C_FIELD(state, s16 *, 4) = 0;
+    beginNextFrame();
 }
 

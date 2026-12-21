@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800271F8();                            /* extern */
+M2C_UNK drawScoreboard();                            /* extern */
 M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 
-void func_80027420(void) {
-    func_80045200(&D_8008ED80, 1);
-    func_800271F8();
+/* Sets the hudRec flag through func_80045200, then runs the match HUD draw pass. */ void func_80027420(void) {
+    func_80045200(&hudRec, 1);
+    drawScoreboard();
 }
 

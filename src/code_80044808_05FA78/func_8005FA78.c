@@ -18,20 +18,20 @@ extern s32 D_800A5D60;
 extern u32 D_800A5D64;
 extern s32 D_800A5D6C;
 
-u32 func_8005FA78(s32 arg0) {
-    u32 temp_a1;
-    u32 var_v0;
-    s32 temp;
-    s32 temp2;
+/* Returns the length for the next audio frame buffer: the space left after the frame's reserved bytes, aligned down to 16, but never less than minLen. */ u32 func_8005FA78(s32 frameLen) {
+    u32 bufLen;
+    u32 minLen;
+    s32 alignedLen;
+    s32 reserved;
 
-    var_v0 = D_800A5D64;
-    temp2 = arg0 - 0x10;
-    temp = ((D_800A5D60 + D_800A5D6C) - temp2) & ~0xF;
-    temp_a1 = temp;
-    if (temp_a1 < var_v0) {
-        return var_v0;
+    minLen = D_800A5D64;
+    reserved = frameLen - 0x10;
+    alignedLen = ((D_800A5D60 + D_800A5D6C) - reserved) & ~0xF;
+    bufLen = alignedLen;
+    if (bufLen < minLen) {
+        return minLen;
     }
     
-    return (temp_a1);
+    return (bufLen);
 }
 

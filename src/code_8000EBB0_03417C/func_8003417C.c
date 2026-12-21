@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003417C(void *arg0, s32 arg1) {
-    s32 var_v1;
-    s16 temp;
+/* Returns TRUE when value is at or below the s16 at +0x2FA and above the s16 at +0x2FC. */ s32 func_8003417C(void *obj, s32 value) {
+    s32 result;
+    s16 upper;
 
-    var_v1 = 0;
-    temp = *(s16 *)((s8 *)arg0 + 0x2FA);
-    if (temp >= arg1) {
+    result = 0;
+    upper = *(s16 *)((s8 *)obj + 0x2FA);
+    if (upper >= value) {
 { s32 __repair_chain_value;
-__repair_chain_value = (*(s16 *)((s8 *)arg0 + 0x2FC)) < arg1;
-var_v1 = __repair_chain_value;
+__repair_chain_value = (*(s16 *)((s8 *)obj + 0x2FC)) < value;
+result = __repair_chain_value;
 }
     }
-    return var_v1;
+    return result;
 }
 

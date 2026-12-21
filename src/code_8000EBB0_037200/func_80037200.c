@@ -1,25 +1,25 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s32 func_8003707C();
-s32 func_80037200(s32 arg0)
+s32 getObjFlagBits();
+/* Maps the sprite's 2-bit mode (bits 0x18) to a frame offset: mode 0 gives 0x10, mode 1 gives 0x100, and any other mode gives 0. */ s32 func_80037200(s32 sprite)
 {
-  s32 temp_v1;
-  u16 var_v0;
-  do { temp_v1 = func_8003707C(arg0, 0x18) & 0xFFFF; } while (0);
-  if (temp_v1 != 1)
+  s32 mode;
+  u16 offset;
+  do { mode = getObjFlagBits(sprite, 0x18) & 0xFFFF; } while (0);
+  if (mode != 1)
   {
-    var_v0 = 0;
-    if (temp_v1 < 2)
+    offset = 0;
+    if (mode < 2)
     {
-      if (temp_v1 == 0)
+      if (mode == 0)
       {
         return 0x10;
       }
     }
-    return var_v0;
+    return offset;
   }
-  var_v0 = 0x100;
-  return var_v0;
+  offset = 0x100;
+  return offset;
 }
 
 

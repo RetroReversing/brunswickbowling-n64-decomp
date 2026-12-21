@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8005E418(void *arg0, u8 *arg1) {
-    M2C_FIELD(arg0, u8 *, 0xD8) = (u8) *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xCE) = (u8) *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xCF) = (u8) *arg1++;
-    return arg1;
+/* Reads three bytes from the stream into obj fields +0xD8, +0xCE and +0xCF, and returns the advanced stream pointer. */ void *func_8005E418(void *obj, u8 *stream) {
+    M2C_FIELD(obj, u8 *, 0xD8) = (u8) *stream++;
+    M2C_FIELD(obj, u8 *, 0xCE) = (u8) *stream++;
+    M2C_FIELD(obj, u8 *, 0xCF) = (u8) *stream++;
+    return stream;
 }
 

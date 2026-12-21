@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006940C(void) {
+/* Returns -1, which usually means failure or no result. No direct callers, so it is probably called through a function pointer table. */ s32 func_8006940C(void) {
     return -1;
 }
 

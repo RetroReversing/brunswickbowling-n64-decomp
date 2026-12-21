@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 void *func_80050774();
 s32 func_80050AE8();
 
-void func_80050A94(s32 arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+/* Takes a free sprite slot if one is available, clears its flag word, and initialises it with the given flags. */ void func_80050A94(s32 unused0, s32 unused1, s32 flags) {
+    void *slot;
 
-    temp_v0 = func_80050774();
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = 0;
-        func_80050AE8(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x24), arg2, M2C_FIELD(temp_v0, s32 *, 0x18), M2C_FIELD(temp_v0, s32 *, 0x20), temp_v0 + 0x10);
+    slot = func_80050774();
+    if (slot != NULL) {
+        M2C_FIELD(slot, s32 *, 0x1C) = 0;
+        func_80050AE8(M2C_FIELD(slot, s32 *, 0x14), M2C_FIELD(slot, s32 *, 0x24), flags, M2C_FIELD(slot, s32 *, 0x18), M2C_FIELD(slot, s32 *, 0x20), slot + 0x10);
     }
 }
 

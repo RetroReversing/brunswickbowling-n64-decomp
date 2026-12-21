@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80037DCC(void *); /* matched callee */
-void func_80037E40(void *); /* matched callee */
-void func_80037F38(void *); /* matched callee */
-extern M2C_UNK D_8008C9CC;
+void playVoiceCues(void *); /* matched callee */
+void startVoiceCues(void *); /* matched callee */
+void playAnnouncementVoices(void *); /* matched callee */
+extern M2C_UNK voiceSlotBase;
 
-void func_8001A444(void *arg0) {
-    s16 temp_v1;
+/* Dispatches voice requests from the object's state at +0x14: negative runs playVoiceCues, 0 runs playAnnouncementVoices, 1 runs startVoiceCues, and 2 or more runs startVoiceCues then playAnnouncementVoices. */ void func_8001A444(void *voiceCtl) {
+    s16 stateIndex;
 
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0x14);
-    if (temp_v1 >= -1) {
-        if (temp_v1 < 0) {
-            func_80037DCC(&D_8008C9CC);
+    stateIndex = M2C_FIELD(voiceCtl, s16 *, 0x14);
+    if (stateIndex >= -1) {
+        if (stateIndex < 0) {
+            playVoiceCues(&voiceSlotBase);
             return;
         }
-        if (temp_v1 <= 0) {
-            { func_80037F38(&D_8008C9CC); return; }
+        if (stateIndex <= 0) {
+            { playAnnouncementVoices(&voiceSlotBase); return; }
         }
-        if (temp_v1 < 2) {
-            func_80037E40(&D_8008C9CC);
+        if (stateIndex < 2) {
+            startVoiceCues(&voiceSlotBase);
             return;
         }
-        func_80037E40(&D_8008C9CC);
-        func_80037F38(&D_8008C9CC);
+        startVoiceCues(&voiceSlotBase);
+        playAnnouncementVoices(&voiceSlotBase);
     }
 }
 

@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800A5A74;
+extern s32 randomSeed;
 
-s32 func_8005D584(s32 arg0) {
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a2;
+/* Steps randomSeed eight times, then returns range scaled by the seed as a fraction of 2^32. */ s32 func_8005D584(s32 range) {
+    s32 shifted;
+    s32 masked;
+    s32 carry;
+    s32 i;
 
-    var_a2 = 0;
+    i = 0;
     do {
-        temp_a1 = D_800A5A74 * 2;
-        temp_v0 = D_800A5A74 & 0x48000000;
-        temp_v1 = (temp_v0 == 0x48000000) | (temp_v0 == 0x08000000);
-        D_800A5A74 = temp_a1;
-        var_a2 += 1;
-        if (temp_v1 != 0) {
-            D_800A5A74 = temp_a1 | 1;
+        shifted = randomSeed * 2;
+        masked = randomSeed & 0x48000000;
+        carry = (masked == 0x48000000) | (masked == 0x08000000);
+        randomSeed = shifted;
+        i += 1;
+        if (carry != 0) {
+            randomSeed = shifted | 1;
         }
-    } while (var_a2 < 8);
-    return (s32) ((f32) arg0 * (((f32) D_800A5A74 / 65536.0f) / 65536.0f));
+    } while (i < 8);
+    return (s32) ((f32) range * (((f32) randomSeed / 65536.0f) / 65536.0f));
 }
 

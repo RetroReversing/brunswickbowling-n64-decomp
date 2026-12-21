@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800416D0(void *arg0) {
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_a2;
-    void *var_a0;
+/* Returns the largest of the four 32-bit values at +0x6C..+0x78 of obj, or 0 if none is above zero. */ s32 func_800416D0(void *obj) {
+    s32 value;
+    s32 i;
+    s32 maxValue;
+    void *slot;
 
-    var_a0 = arg0;
-    var_a2 = 0;
-    var_a1 = 0;
+    slot = obj;
+    maxValue = 0;
+    i = 0;
     do {
-        temp_v1 = M2C_FIELD(var_a0, s32 *, 0x6C);
-        if (var_a2 < temp_v1) {
-            var_a2 = temp_v1;
+        value = M2C_FIELD(slot, s32 *, 0x6C);
+        if (maxValue < value) {
+            maxValue = value;
         }
-        var_a1 += 1;
-        var_a0 += 4;
-    } while (var_a1 < 4);
-    return var_a2;
+        i += 1;
+        slot += 4;
+    } while (i < 4);
+    return maxValue;
 }
 

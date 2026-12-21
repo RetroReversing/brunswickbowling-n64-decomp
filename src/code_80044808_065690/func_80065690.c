@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80065690(f32 arg0) {
-    return __builtin_sqrtf(arg0);
+/* Square root of a float, using the FPU sqrt instruction. Used by the vector normalize and look-at helpers. */ f32 func_80065690(f32 value) {
+    return __builtin_sqrtf(value);
 }
 

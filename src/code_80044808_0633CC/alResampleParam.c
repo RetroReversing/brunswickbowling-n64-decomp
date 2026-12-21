@@ -42,7 +42,7 @@ typedef uintptr_t ParamWord;   /* a word that may hold an address (the child fil
 typedef s32 ParamWord;
 #endif
 
-s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
+/* Sets one parameter on a resampler: 1 sets the child filter, 4 resets state, 9 stops, 7 sets the rate, 8 requests a flush; anything else goes to the child filter's callback. */ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     AlResample *self = resample;
     AlFilter *node;
 

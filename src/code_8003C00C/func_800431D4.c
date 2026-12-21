@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_8008C9CC;
+extern s16 voiceSlotBase;
 extern s32 D_8008F1C8;
 
-void func_800431D4(void *arg0) {
-    D_8008C9CC = -1;
+/* Clears the voice slot base to -1, zeroes D_8008F1C8, and sets state+0x2E8 to -1 (no slot selected). */ void func_800431D4(void *state) {
+    voiceSlotBase = -1;
     D_8008F1C8 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2E8) = -1;
+    M2C_FIELD(state, s32 *, 0x2E8) = -1;
 }
 

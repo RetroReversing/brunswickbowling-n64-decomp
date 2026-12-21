@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80019730(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x26);
+/* Returns the 16-bit value at +0x26 of the object. */ s16 func_80019730(void *obj) {
+    return M2C_FIELD(obj, s16 *, 0x26);
 }
 

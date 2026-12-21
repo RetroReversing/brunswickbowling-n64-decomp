@@ -8,30 +8,30 @@ typedef struct {
     s32 unk2C;
 } Obj8001FAD0;
 
-void func_8001FAD0(Obj8001FAD0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s16 i;
-    s16 j;
+/* Sets up a grid object's bounds around the given offsets, then fills rows 0-1 by 160 columns through func_8001FCF0. */ void func_8001FAD0(Obj8001FAD0 *grid, s32 offX, s32 offY, s32 offZ) {
+    s16 row;
+    s16 col;
 
-    arg0->unk2C = 1;
-    arg0->unk28 = 0xA0;
-    arg0->unk2A = 0xA0;
-    arg0->unk24 = -0x154;
-    arg0->unk26 = 0x294;
-    arg0->unk18 = 0x80 - arg1;
-    arg0->unk1A = arg1 + 0x81;
-    arg0->unk1E = 0x80 - arg2;
-    arg0->unk20 = arg2 + 0x80;
-    arg0->unk1C = 0x80 - arg3;
-    arg0->unk22 = arg3 + 0x80;
-    arg0->unk16 = 0;
-    arg0->unk14 = 0;
-    for (i = 0; ; i++) {
-    j = 0;
-    if (i < 2) {
+    grid->unk2C = 1;
+    grid->unk28 = 0xA0;
+    grid->unk2A = 0xA0;
+    grid->unk24 = -0x154;
+    grid->unk26 = 0x294;
+    grid->unk18 = 0x80 - offX;
+    grid->unk1A = offX + 0x81;
+    grid->unk1E = 0x80 - offY;
+    grid->unk20 = offY + 0x80;
+    grid->unk1C = 0x80 - offZ;
+    grid->unk22 = offZ + 0x80;
+    grid->unk16 = 0;
+    grid->unk14 = 0;
+    for (row = 0; ; row++) {
+    col = 0;
+    if (row < 2) {
         do {
-            func_8001FCF0(arg0, i, j, 0);
-            j++;
-        } while (j < 0xA0);
+            func_8001FCF0(grid, row, col, 0);
+            col++;
+        } while (col < 0xA0);
     } else break;
     }
 }

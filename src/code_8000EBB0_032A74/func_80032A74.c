@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80032A74(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x2DC) = (s32) (arg1 * 0x78);
-    M2C_FIELD(arg0, s32 *, 0x2E0) = (s32) (arg2 * 0x3E8);
+/* Sets a lane's frame span (span * 120) and frame scale (scale * 1000), the values setLaneFrame divides by. */ void func_80032A74(void *lane, s16 span, s16 scale) {
+    M2C_FIELD(lane, s32 *, 0x2DC) = (s32) (span * 0x78);
+    M2C_FIELD(lane, s32 *, 0x2E0) = (s32) (scale * 0x3E8);
 }
 

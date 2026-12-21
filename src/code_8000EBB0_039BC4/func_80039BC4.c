@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039BC4(s32 *arg0, u8 *arg1) {
-  s32 var_a2;
-  u8 *var_a1;
-  s32 temp;
-  var_a1 = arg1;
-  var_a2 = 0;
+/* Returns the pixel width of a zero-terminated string, using each glyph's advance from the font table; codes below 8 count as a fixed 26-pixel gap. */ s32 func_80039BC4(s32 *font, u8 *text) {
+  s32 width;
+  u8 *cursor;
+  s32 code;
+  cursor = text;
+  width = 0;
   loop_1:
-  if ((*var_a1) != 0)
+  if ((*cursor) != 0)
   {
-    temp = (s32) (*var_a1);
-    if ((temp < 8) && ((*var_a1) != 0))
+    code = (s32) (*cursor);
+    if ((code < 8) && ((*cursor) != 0))
     {
-      var_a2 += 0x1A;
+      width += 0x1A;
     }
     else
     {
-      var_a2 += M2C_FIELD(((((*var_a1 - 0x20) & 0xFF) * 8) + *arg0), u8 *, 3);
+      width += M2C_FIELD(((((*cursor - 0x20) & 0xFF) * 8) + *font), u8 *, 3);
     }
-    var_a1 += 1;
+    cursor += 1;
     goto loop_1;
   }
-  return var_a2;
+  return width;
 }
 
 

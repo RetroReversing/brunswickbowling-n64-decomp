@@ -14,15 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80089944;
+extern s32 tallyDisabled;
 
-void func_8002E75C(void *arg0, s32 arg1) {
-    if (D_80089944 == 0) {
-        if (arg1 != 0) {
-            M2C_FIELD(arg0, u16 *, 0x22) = (u16) (M2C_FIELD(arg0, u16 *, 0x22) + 1);
+/* Bumps a roll counter on stats: the u16 at +0x22 when isFlagSet is nonzero, else the u16 at +0x24. Does nothing while tallyDisabled is set. */
+void func_8002E75C(void *stats, s32 isFlagSet) {
+    if (tallyDisabled == 0) {
+        if (isFlagSet != 0) {
+            M2C_FIELD(stats, u16 *, 0x22) = (u16) (M2C_FIELD(stats, u16 *, 0x22) + 1);
             return;
         }
-        M2C_FIELD(arg0, u16 *, 0x24) = (u16) (M2C_FIELD(arg0, u16 *, 0x24) + 1);
+        M2C_FIELD(stats, u16 *, 0x24) = (u16) (M2C_FIELD(stats, u16 *, 0x24) + 1);
     }
 }
 

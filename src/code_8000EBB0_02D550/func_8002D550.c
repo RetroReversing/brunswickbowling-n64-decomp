@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002BFC8(s32);                             /* extern */
+s16 getNodeCoord(s32);                             /* extern */
 
-s16 func_8002D550(s32 arg0) {
-    return func_8002BFC8(arg0 + 0xB8);
+/* Returns the coordinate of the node stored at owner+0xB8. */ s16 func_8002D550(s32 owner) {
+    return getNodeCoord(owner + 0xB8);
 }
 

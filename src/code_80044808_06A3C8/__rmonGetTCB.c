@@ -1,20 +1,20 @@
 #include "decompdecomp_sync_a4841bf6058f2c044a08.h"
 #line 1 "func.c"
 /* Same-name source lead: __rmonGetTCB in BLUES BROTHERS 2000; verified ROM source. Destination verification required. */
-OSThread *func_8006C950(void);
+OSThread *__osGetActiveQueue(void);
 
-RmonThreadNode *__rmonGetTCB(s32 threadNumber) {
-    register OSThread *tptr = func_8006C950();
+/* Walks the active thread queue and returns the thread control block whose id matches threadId, or NULL. */ RmonThreadNode *__rmonGetTCB(s32 threadId) {
+    register OSThread *thread = __osGetActiveQueue();
 
-    if (threadNumber < 1) {
+    if (threadId < 1) {
         return NULL;
     }
 
-    while (tptr->priority != -1) {
-        if (tptr->id == threadNumber) {
-            return (RmonThreadNode *)tptr;
+    while (thread->priority != -1) {
+        if (thread->id == threadId) {
+            return (RmonThreadNode *)thread;
         }
-        tptr = tptr->tlnext;
+        thread = thread->tlnext;
     }
 
     return NULL;

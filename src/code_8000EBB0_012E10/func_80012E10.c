@@ -14,43 +14,43 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800115D4();
-s32 func_8001161C();
-s32 func_800116AC();
-extern char D_80083BA8[];
+s32 streamBits();
+s32 streamBitsValue();
+s32 serializeValue();
+extern char saveStream[];
 extern char D_8008AE50[];
 extern char D_8008AE7C[];
 
-void func_80012E10(void *arg0) {
-    s32 sp10;
-    void *temp_v0;
-    void *var_v0;
+/* Streams the second half of a bowler's fields via saveStream, and re-links the record pointer at +0x48 to its index in the D_8008AE50 table. */ void func_80012E10(void *bowler) {
+    s32 recordIndex;
+    void *record;
+    void *recordPtr;
 
-    func_8001161C(D_80083BA8, arg0 + 0x30, 0xB);
-    func_8001161C(D_80083BA8, arg0 + 0x32, 0xB);
-    func_8001161C(D_80083BA8, arg0 + 0x34, 0xB);
-    func_8001161C(D_80083BA8, arg0 + 0x36, 0xD);
-    func_8001161C(D_80083BA8, arg0 + 0x38, 0xE);
-    func_8001161C(D_80083BA8, arg0 + 0x3A, 9);
-    func_8001161C(D_80083BA8, arg0 + 0x3C, 0xA);
-    func_800115D4(D_80083BA8, arg0 + 0x3E, 6);
-    func_800115D4(D_80083BA8, arg0 + 0x3F, 5);
-    func_800115D4(D_80083BA8, arg0 + 0x40, 5);
-    func_800115D4(D_80083BA8, arg0 + 0x41, 5);
-    func_800115D4(D_80083BA8, arg0 + 0x42, 5);
-    func_800116AC(D_80083BA8, arg0 + 0x28, 1);
-    temp_v0 = M2C_FIELD(arg0, void **, 0x48);
-    if (temp_v0 != NULL) {
-        sp10 = ((s32) -(((s32)temp_v0 - (s32)&D_8008AE7C) * 0x45D1745D) >> 2) + 1;
+    streamBitsValue(saveStream, bowler + 0x30, 0xB);
+    streamBitsValue(saveStream, bowler + 0x32, 0xB);
+    streamBitsValue(saveStream, bowler + 0x34, 0xB);
+    streamBitsValue(saveStream, bowler + 0x36, 0xD);
+    streamBitsValue(saveStream, bowler + 0x38, 0xE);
+    streamBitsValue(saveStream, bowler + 0x3A, 9);
+    streamBitsValue(saveStream, bowler + 0x3C, 0xA);
+    streamBits(saveStream, bowler + 0x3E, 6);
+    streamBits(saveStream, bowler + 0x3F, 5);
+    streamBits(saveStream, bowler + 0x40, 5);
+    streamBits(saveStream, bowler + 0x41, 5);
+    streamBits(saveStream, bowler + 0x42, 5);
+    serializeValue(saveStream, bowler + 0x28, 1);
+    record = M2C_FIELD(bowler, void **, 0x48);
+    if (record != NULL) {
+        recordIndex = ((s32) -(((s32)record - (s32)&D_8008AE7C) * 0x45D1745D) >> 2) + 1;
     } else {
-        sp10 = 0;
+        recordIndex = 0;
     }
-    func_800116AC(D_80083BA8, &sp10, 5);
-    if (sp10 != 0) {
-        var_v0 = (sp10 * 0x2C) + D_8008AE50;
+    serializeValue(saveStream, &recordIndex, 5);
+    if (recordIndex != 0) {
+        recordPtr = (recordIndex * 0x2C) + D_8008AE50;
     } else {
-        var_v0 = NULL;
+        recordPtr = NULL;
     }
-    M2C_FIELD(arg0, void **, 0x48) = var_v0;
+    M2C_FIELD(bowler, void **, 0x48) = recordPtr;
 }
 

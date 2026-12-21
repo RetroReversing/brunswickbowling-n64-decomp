@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_8008B3BC;
-s32 func_80013348();
-s32 func_80032214();
-extern char D_8008B3A4[];
+extern int statsEnabled;
+s32 resetMatchState();
+s32 registerMatchSaveEntry();
+extern char matchModeState[];
 
 typedef struct { unsigned char head[0x18]; int field; } __repair_view18_s32;
-s32 func_8001D230(s32 arg0) {
-    do { func_80013348(arg0); } while (0);
-    (((__repair_view18_s32 *)&D_8008B3A4)->field) = 1;
-    func_80032214(D_8008B3A4);
+/* Enters match mode: resets the match state, sets the mode flag at matchModeState+0x18 to 1, and runs the mode setup on matchModeState. */ s32 func_8001D230(s32 state) {
+    do { resetMatchState(state); } while (0);
+    (((__repair_view18_s32 *)&matchModeState)->field) = 1;
+    registerMatchSaveEntry(matchModeState);
     return 1;
 }
 

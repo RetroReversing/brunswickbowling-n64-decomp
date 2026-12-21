@@ -36,25 +36,25 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80097DD0;
-extern u32 func_8005FEF0(void);
-extern void func_8005FF60(u32);
-extern void func_800678C4(OSThread **);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osBlockOnQueue(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Sends a message to the front of a queue, jamming it in ahead of others. If the queue is full, flag 1 blocks the current thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */
-/* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
+/* Sends a message to the front of a queue. If the queue is full, flag 1 blocks until there is room; otherwise returns -1. Wakes the first waiting receiver. */ /* Sends a message to the front of a message queue, blocking (flag 1) or failing (-1) when full, and wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 flag) {
     register u32 savedInterruptMask;
 
-    savedInterruptMask = func_8005FEF0();
+    savedInterruptMask = __osDisableInt();
 
     while (mq->validCount >= mq->msgCount) {
         if (flag == 1) {
-            D_80097DD0->state = (1 << 3);
-            func_800678C4(&mq->fullqueue);
+            __osRunningThread->state = (1 << 3);
+            __osBlockOnQueue(&mq->fullqueue);
         } else {
-            func_8005FF60(savedInterruptMask);
+            __osRestoreInt(savedInterruptMask);
             return -1;
         }
     }
@@ -67,7 +67,7 @@ extern void osStartThread(OSThread *);
         osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_8005FF60(savedInterruptMask);
+    __osRestoreInt(savedInterruptMask);
     return 0;
 }
 

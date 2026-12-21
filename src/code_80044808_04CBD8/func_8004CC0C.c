@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004CD7C();                                /* extern */
-M2C_UNK func_8007169C(s32, s32);                    /* extern */
-M2C_UNK func_80071700(s32);                         /* extern */
-extern s32 D_8009C898;
+s32 findScoreNodeByKey();                                /* extern */
+M2C_UNK poolPush(s32, s32);                    /* extern */
+M2C_UNK listRemoveNode(s32);                         /* extern */
+extern s32 scoreHeap;
 
-void func_8004CC0C(void) {
-    s32 temp_v0;
+/* Looks up a score node; if one is found, releases it and returns it to scoreHeap. */ void func_8004CC0C(void) {
+    s32 node;
 
-    temp_v0 = func_8004CD7C();
-    if (temp_v0 != 0) {
-        func_80071700(temp_v0);
-        func_8007169C(D_8009C898, temp_v0);
+    node = findScoreNodeByKey();
+    if (node != 0) {
+        listRemoveNode(node);
+        poolPush(scoreHeap, node);
     }
 }
 

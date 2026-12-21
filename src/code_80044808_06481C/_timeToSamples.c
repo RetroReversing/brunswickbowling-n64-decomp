@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_8007A480;
-extern f64 D_8007A488;
+extern f64 usPerSecond;
+extern f64 sampleRoundBias;
 
-s32 _timeToSamples(void *arg0, s32 arg1) {
-    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_8007A480) + D_8007A488) & ~0xF;
+/* Converts a time in microseconds to a sample count at the synth's output rate (field 0x44), rounded and aligned down to 16 samples. */ s32 _timeToSamples(void *synth, s32 microseconds) {
+    return (s32) (f32) (((f64) ((f32) microseconds * (f32) M2C_FIELD(synth, s32 *, 0x44)) / usPerSecond) + sampleRoundBias) & ~0xF;
 }
 

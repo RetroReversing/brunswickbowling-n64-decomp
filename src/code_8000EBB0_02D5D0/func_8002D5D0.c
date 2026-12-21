@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8002D708();                            /* extern */
 
-s32 func_8002D5D0(s32 arg0, s32 arg1, s32 arg2) {
-    if ((arg2 < 0x20C)) {
-        if ((arg2 >= 0x209)) {
-            func_8002D708(arg0, arg1, arg2);
+/* Forwards blink events with IDs 0x209 to 0x20B to the handler; other IDs are ignored. Always returns 0. */ s32 func_8002D5D0(s32 ctx, s32 data, s32 eventId) {
+    if ((eventId < 0x20C)) {
+        if ((eventId >= 0x209)) {
+            func_8002D708(ctx, data, eventId);
         }
     }
     return 0;

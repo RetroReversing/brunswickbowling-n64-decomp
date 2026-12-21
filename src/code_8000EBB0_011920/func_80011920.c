@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80057E60();
+s32 compareMemory();
 
-s32 func_80011920(s32 *arg0) {
-    return func_80057E60(arg0, *arg0, 0x1C4) != 0;
+/* Returns 1 when the 0x1C4-byte block differs from the buffer its first word points to, else 0. */ s32 func_80011920(s32 *block) {
+    return compareMemory(block, *block, 0x1C4) != 0;
 }
 

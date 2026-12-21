@@ -14,24 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BE68(void *);                      /* extern */
-M2C_UNK func_8002C0DC(void *, s16, s16, M2C_UNK);   /* extern */
+M2C_UNK resetSoundChannel(void *);                      /* extern */
+M2C_UNK recordBowlingRoll(void *, s16, s16, M2C_UNK);   /* extern */
 
-void func_8002D1A8(void *arg0, s16 arg1, s16 arg2, M2C_UNK arg3) {
-    s32 temp_v1;
-    void *temp_s0;
-    void *var_a0;
+/* Records a roll for the player's current frame: frames 0-11 use that frame's slot, and rolls after that use the bonus slot. Sets the flag at +0x118 when the roll argument is zero. */ void func_8002D1A8(void *player, s16 arg1, s16 arg2, M2C_UNK arg3) {
+    s32 frame;
+    void *bonusSlot;
+    void *slot;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x108);
-    if (temp_v1 < 0xC) {
-        var_a0 = arg0 + ((temp_v1 * 0x14) + 4);
-      func_8002C0DC(var_a0, arg1, arg2, arg3);
+    frame = M2C_FIELD(player, s32 *, 0x108);
+    if (frame < 0xC) {
+        slot = player + ((frame * 0x14) + 4);
+      recordBowlingRoll(slot, arg1, arg2, arg3);
     } else {
-        temp_s0 = arg0 + 0xF4;
-        func_8002BE68(temp_s0);
-        var_a0 = temp_s0;
-      func_8002C0DC(var_a0, arg1, arg2, arg3);
+        bonusSlot = player + 0xF4;
+        resetSoundChannel(bonusSlot);
+        slot = bonusSlot;
+      recordBowlingRoll(slot, arg1, arg2, arg3);
     }
-    M2C_FIELD(arg0, s32 *, 0x118) = (s32) ((arg2 << 0x10) == 0);
+    M2C_FIELD(player, s32 *, 0x118) = (s32) ((arg2 << 0x10) == 0);
 }
 

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 /* identical to strncmp in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
-/* Compares at most n bytes of str1 and str2 and returns the difference of the first bytes that differ, or 0. Byte-wise until both pointers share alignment, then compares whole words and falls back to bytes for the tail. */
+/* Compares at most n bytes of two strings and returns the first differing byte difference, or 0. Scans byte by byte until str1 is word-aligned, then compares 4 bytes at a time, and finishes the tail bytewise. */
 s32 strncmp(u8 *str1, u8 *str2, u32 n) {
     s32 diff;
     register u32 wordCount;
@@ -49,4 +49,3 @@ aligned:
     n &= 3;
     goto bytes;
 }
-

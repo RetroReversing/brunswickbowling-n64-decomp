@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-/* draft from the matched look-alike func_8003C524 (100% similar), tried by autopilot */
+/* draft from the matched look-alike initObjectContainers (100% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,30 +15,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075A20[];
+extern char containerObjectType[];
 extern char D_800766B0[];
 extern char D_80089C70[];
 extern char D_80089CA8[];
 
-void func_8002B2A0(void) {
-    char *__base_D_8008E560;
-    char *__base_D_8008E450;
-    void *temp_v0;
-    void *temp_v0_2;
-    s32 **temp;
+/* Initializes two message lists: each gets an empty self-linked node at offset 8, the container type at +0x10, and the slot message handler table. */ void func_8002B2A0(void) {
+    char *listB;
+    char *listA;
+    void *nodeA;
+    void *nodeB;
+    s32 **typeField;
 
-    __base_D_8008E450 = D_80089C70;
-    temp_v0 = __base_D_8008E450 + 8;
-    (*(s32 **)((s8 *)__base_D_8008E450 + 0x10)) = D_80075A20;
-    (*(void **)((s8 *)temp_v0 + 4)) = temp_v0;
-    (*(void **)((s8 *)__base_D_8008E450 + 8)) = temp_v0;
-    (*(s32 **)((s8 *)__base_D_8008E450 + 0x10)) = D_800766B0;
-    __base_D_8008E560 = D_80089CA8;
-    temp_v0_2 = __base_D_8008E560 + 8;
-    temp = (s32 **)((s8 *)__base_D_8008E560 + 0x10);
-    (*temp) = D_80075A20;
-    (*(void **)((s8 *)temp_v0_2 + 4)) = temp_v0_2;
-    (*(void **)((s8 *)__base_D_8008E560 + 8)) = temp_v0_2;
-    (*(s32 **)((s8 *)__base_D_8008E560 + 0x10)) = D_800766B0;
+    listA = D_80089C70;
+    nodeA = listA + 8;
+    (*(s32 **)((s8 *)listA + 0x10)) = containerObjectType;
+    (*(void **)((s8 *)nodeA + 4)) = nodeA;
+    (*(void **)((s8 *)listA + 8)) = nodeA;
+    (*(s32 **)((s8 *)listA + 0x10)) = D_800766B0;
+    listB = D_80089CA8;
+    nodeB = listB + 8;
+    typeField = (s32 **)((s8 *)listB + 0x10);
+    (*typeField) = containerObjectType;
+    (*(void **)((s8 *)nodeB + 4)) = nodeB;
+    (*(void **)((s8 *)listB + 8)) = nodeB;
+    (*(s32 **)((s8 *)listB + 0x10)) = D_800766B0;
 }
 

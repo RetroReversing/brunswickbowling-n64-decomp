@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005AEF0(void) {
+/* Stub that always reports no math error (returns 0). Called by libmMathError with a pointer to its argument block. */ s32 func_8005AEF0(void) {
     return 0;
 }
 

@@ -4,25 +4,28 @@
 /* identical to func_800B2E90 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8005FEF0(s32 a0);
-void func_8005FF60(s32 a0);
-extern u16 *D_80097E54;
+s32 __osDisableInt(s32 a0);
+void __osRestoreInt(s32 a0);
+extern u16 *viActiveContext;
 
-/* Turns the VI blank bit (0x20 in the VI control word at D_80097E54) on when
+/* Turns the VI blank bit (0x20 in the VI control word at viActiveContext) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
-void osViBlack(s32 active)
+/**
+ * VI blank toggle.
+ */
+void osViBlack(s32 blank)
 {
-    s32 saved_int;
-    u16 *ctrl;
+    s32 savedInterruptState;
+    u16 *viControl;
 
-    saved_int = func_8005FEF0(active);
-    if (active & 0xFF) {
-        ctrl = D_80097E54;
-        *ctrl = *ctrl | 0x20;
+    savedInterruptState = __osDisableInt(blank);
+    if (blank & 0xFF) {
+        viControl = viActiveContext;
+        *viControl = *viControl | 0x20;
     } else {
-        ctrl = D_80097E54;
-        *ctrl = *ctrl & 0xFFDF;
+        viControl = viActiveContext;
+        *viControl = *viControl & 0xFFDF;
     }
-    func_8005FF60(saved_int);
+    __osRestoreInt(savedInterruptState);
 }
 

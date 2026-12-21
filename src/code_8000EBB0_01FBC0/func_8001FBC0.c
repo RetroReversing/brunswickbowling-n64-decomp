@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001FBC0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2C) = 1;
-    M2C_FIELD(arg0, s16 *, 0x28) = 0x294;
-    M2C_FIELD(arg0, s16 *, 0x2A) = -0x154;
+/* Sets the object's default position fields (+0x28, +0x2A) and enables its flag at +0x2C. */ void func_8001FBC0(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x2C) = 1;
+    M2C_FIELD(obj, s16 *, 0x28) = 0x294;
+    M2C_FIELD(obj, s16 *, 0x2A) = -0x154;
 }
 

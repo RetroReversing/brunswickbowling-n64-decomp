@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80068698(void) {
+/* Table callback that always returns -1; used as a stub for an unsupported hook. */ s32 func_80068698(void) {
     return -1;
 }
 
