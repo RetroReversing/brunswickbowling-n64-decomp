@@ -1,5 +1,3 @@
-/* identical to func_8003DF58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to sendCartRequest in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 extern s32 ioMode;
 extern u8 ioRequestQueue[];
 extern u8 ioReplyQueue[];
@@ -20,10 +18,11 @@ typedef struct {
     s32 dst;
     s32 unk18;
     void *reply;
-} Msg8000AD28;
+} CartRequestMsg;
 
-/* Sends a cart request for requestId and returns its 16-bit signed result. Uses the message queue when the thread system is running, otherwise issues the request directly with interrupts masked. */ s32 sendCartRequest(s32 requestId) {
-    Msg8000AD28 request;
+/* Sends a cart request for requestId and returns its 16-bit signed result. Uses the message queue when the thread system is running, otherwise issues the request directly with interrupts masked. */
+s32 sendCartRequest(s32 requestId) {
+    CartRequestMsg request;
     s32 result;
     s32 savedInterrupts;
 

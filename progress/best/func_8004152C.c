@@ -1,5 +1,5 @@
 extern s32 D_8008EB3C;
-extern char D_8008EB34[];
+extern char pfsOpState[];
 extern s32 D_8009C5D0;
 extern u8 D_8009D5C4;
 s32 func_80040188();
@@ -15,7 +15,7 @@ void func_8004152C(s32 action, s32 value) {
 
     switch (action) {
     case 1:
-        if (value == 2 || *(s32 *) ((u32) (base = D_8008EB34) + (u32) D_8009C5D0 * 4U + 0x6CU) == -1) {
+        if (value == 2 || *(s32 *) ((u32) (base = pfsOpState) + (u32) D_8009C5D0 * 4U + 0x6CU) == -1) {
             func_80040188(base, D_8009C5D0, value);
             D_8008EB3C = action;
             return;
@@ -32,7 +32,7 @@ void func_8004152C(s32 action, s32 value) {
             value = 9;
         break;
     }
-    base_b1 = D_8008EB34;
+    base_b1 = pfsOpState;
     func_80040188(base_b1, D_8009C5D0, value);
     previous = D_8009C5D0;
     next = (s32) ((u32) previous + 1U);

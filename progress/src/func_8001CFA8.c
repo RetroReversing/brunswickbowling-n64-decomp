@@ -17,13 +17,13 @@ M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_80082F78;
 extern s32 D_80083200;
 extern M2C_UNK D_80083430;
-extern s32 D_8008ED80;
+extern s32 hudRec;
 extern M2C_UNK D_8008F0BC;
 extern M2C_UNK D_8008F0FC;
 
 void func_8001CFA8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    D_8008ED80 = 0;
+    hudRec = 0;
     setSpriteMode(&D_8008F0BC, 2);
     setSpriteMode(&D_8008F0FC, 2);
     D_80083200 = 0;

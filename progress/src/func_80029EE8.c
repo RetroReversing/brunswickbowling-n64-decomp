@@ -19,7 +19,7 @@ s32 func_80037264();
 s32 startVoiceRequest();
 extern s32 D_80089B34;
 extern char D_8008C8C4[];
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 typedef struct {
     char pad0[0x18];
@@ -32,7 +32,7 @@ void func_80029EE8(void *arg0) {
     { func_80037264(D_80089B14, 0, 5, 0, (s32) (*(unsigned char *)((s8 *)&D_80089B14 + 0x5)), 4);
  var_s0 = 0; }
     { (((Rec_func_80029EE8_arg0 *) arg0)->m18) = 0; }
-    D_80089B34 = D_8008E9E0;
+    D_80089B34 = blinkTimer;
     do {
         toggleSlotBit(arg0, var_s0, 0);
         do { var_s0 += 1; } while (0);

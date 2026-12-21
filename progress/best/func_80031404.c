@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 extern int D_8007D704;
-s32 func_80011CA4();
+s32 packPlayerRecord();
 s32 func_80011D9C();
 void func_80012B50(void *arg0, void *arg1);
 extern char D_8007D700[];
@@ -46,7 +46,7 @@ void func_80031404(void *arg0) {
     var_s0 = playerNames;
 loop_1:
     if (var_s1 < D_8007DA40) {
-        func_80011CA4(var_s0, __repair_entry_var_s0_2, 1);
+        packPlayerRecord(var_s0, __repair_entry_var_s0_2, 1);
         var_v1 = D_8007D704 == 0 && M2C_FIELD(var_s0, u8 *, 0x18) == 2;
         if (var_v1 != 0) {
             func_80011D9C(var_s0);

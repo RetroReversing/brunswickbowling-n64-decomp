@@ -36,7 +36,7 @@ extern s32 D_80089B3C ;
 extern s32 D_8008ABE0 ;
 extern s32 D_8008B470 ;
 extern s32 D_8008BA90 ;
-extern u8 D_8008ED80[];
+extern u8 hudRec[];
 extern s32 D_800904A4 ;
 extern s32 D_80092484 ;
 extern s32 D_800925F0 ;
@@ -46,7 +46,7 @@ extern s32 D_80092854 ;
 extern s32 D_80092880 ;
 void func_80029FE4 ( void * arg0 , f32 unused_parameter, void * arg1 , s32 arg2 ) {
     void *arg1_2 = arg1;
-    u8 *base_D_8008ED80 = D_8008ED80;
+    u8 *base_D_8008ED80 = hudRec;
 void * sp20 ;
 void * sp28 ;
 void * sp30 ;

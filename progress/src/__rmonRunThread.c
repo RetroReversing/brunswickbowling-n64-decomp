@@ -1,6 +1,6 @@
 /* adapted from similar verified C in __rmonRunThread in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 __rmonGetThreadStatus(s32, s32, KKStatusEvent*);
-extern OSThread* func_8006C950(void);
+extern OSThread* __osGetActiveQueue(void);
 extern s32 rmonIsRspRunning(void);
 extern void func_8006A328(void);
 extern void __rmonSendReply(KKHeader*, s32, s32);
@@ -14,7 +14,7 @@ extern u8 D_800A8380;
 
     switch (request->header.method) {
     case 0:
-        thread = func_8006C950();
+        thread = __osGetActiveQueue();
         while (thread->priority != -1) {
             if (thread->id == request->tid) {
                 break;

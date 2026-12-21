@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001092C(s32, void *, f64 *); /* extern */
+M2C_UNK accumulateFrameStep(s32, void *, f64 *); /* extern */
 M2C_UNK func_80010C70(void *, s32);                      /* extern */
 extern f64 D_80071D88;
 extern f64 D_80071D90;
@@ -139,7 +139,7 @@ block_5:
         sp28[0] = temp_ft3 * M2C_FIELD(arg6, f64 *, 0);
         sp28[1] = temp_ft3 * M2C_FIELD(arg6, f64 *, 8);
         sp28[2] = temp_ft3 * M2C_FIELD(arg6, f64 *, 0x10);
-        func_8001092C(arg0, arg7, sp28);
+        accumulateFrameStep(arg0, arg7, sp28);
         M2C_FIELD(&cameraFrame, f64 *, 0) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0) + (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x18)));
         M2C_FIELD(&cameraFrame, f64 *, 8) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 8) + (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x20)));
         M2C_FIELD(&cameraFrame, f64 *, 0x10) = (f64) (M2C_FIELD(&cameraFrame, f64 *, 0x10) + (var_fs0 * M2C_FIELD(&cameraFrame, f64 *, 0x28)));

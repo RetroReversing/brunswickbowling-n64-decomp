@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001092C(s32, void *, void *); /* matched callee */
+void accumulateFrameStep(s32, void *, void *); /* matched callee */
 void func_80010C70(void *); /* matched callee */
 extern f64 D_80073168;
 extern f64 D_80073170;
@@ -419,12 +419,12 @@ block_25:
         sp28[0] = temp_fa0_2 * (((Rec_func_8000DD04_arg6 *) arg6)->m0);
         sp28[1] = temp_fa0_2 * (((Rec_func_8000DD04_arg6 *) arg6)->m8);
         sp28[2] = temp_fa0_2 * (((Rec_func_8000DD04_arg6 *) arg6)->m10);
-        do { do { do { func_8001092C(arg1, arg8, sp28); } while (0); } while (0); } while (0);
+        do { do { do { accumulateFrameStep(arg1, arg8, sp28); } while (0); } while (0); } while (0);
         sp28[0] = -sp28[0];
         sp28[2] = -sp28[2];
         sp28[1] = -sp28[1];
         if (arg0 != 0) temp_a1 = *(s32 *)arg0;
-        func_8001092C(arg0, arg7, sp28);
+        accumulateFrameStep(arg0, arg7, sp28);
         if (var_fs0 > 0.0) {
             temp_ft2_9 = ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m70) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m28)) - ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m78) * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m20));
             (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m0) = (f64) ((((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m0) + (var_fs0 * (((Rec_func_8000DD04_temp_v0_7 *) ((arg0 * 0xC8) + frameRecs))->m50)));

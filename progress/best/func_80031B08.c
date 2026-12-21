@@ -16,10 +16,10 @@ s32 func_80012700();
 s32 recordScoreEvent();
 s32 func_8003051C();
 s32 func_80031640();
-s32 func_800318E4();
+s32 sortPlayerOrder();
 extern s32 playerCount;
 extern char playerNames[];
-extern char D_80081A08[];
+extern char playerOrder[];
 extern char D_80081A6C[];
 
 static inline void func_80031B08_step(void *arg0, u8 *temp_s0, void *temp_a1_in)
@@ -72,7 +72,7 @@ u8 *__repair_phase_temp_s0;
         char *index_base;
         char *record_base;
         s32 *flag_addr;
-        /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0); index_base = D_80081A08; } while (0);
+        /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0); index_base = playerOrder; } while (0);
         record_base = playerNames;
         flag_addr = &playerCount;
         while (1) {
@@ -93,7 +93,7 @@ u8 *__repair_phase_temp_s0;
         playerCount = 2;
         var_s3 = 0;
         __repair_phase_temp_s0 = D_80081A6C;
-        index_base = D_80081A08;
+        index_base = playerOrder;
         record_base = playerNames;
         temp_s6 = (void *) ((0x14) + (s32) arg0);
         while (1) {
@@ -136,7 +136,7 @@ u8 *__repair_phase_temp_s0;
     case 8:
     case 9:
         var_s2 = 0;
-        temp_a1_2 = M2C_FIELD(arg0, u8 *, 0x48) + D_80081A08;
+        temp_a1_2 = M2C_FIELD(arg0, u8 *, 0x48) + playerOrder;
         temp_s0_3 = M2C_FIELD(temp_a1_2, u8 *, -1);
         temp_s3 = M2C_FIELD(temp_a1_2, u8 *, -2);
         playerCount = 2;
@@ -153,5 +153,5 @@ u8 *__repair_phase_temp_s0;
         recordScoreEvent((temp_s3 * 0x5C) + playerNames, M2C_FIELD(arg0, s32 *, 0x44), temp_v0_5, temp_v0_4);
         break;
     }
-    func_800318E4(arg0, M2C_FIELD(arg0, u8 *, 0x48), D_80081A08);
+    sortPlayerOrder(arg0, M2C_FIELD(arg0, u8 *, 0x48), playerOrder);
 }

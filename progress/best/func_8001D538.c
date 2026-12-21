@@ -43,10 +43,10 @@ extern char D_8007516C[];
 extern s32 D_80083A70;
 extern char D_80083BA8[];
 extern s32 D_8008D8E8;
-extern char D_8008D8EC[];
+extern char selectMenuEntries[];
 extern char D_8008D9EC[];
 extern char D_8008DA4C[];
-extern char D_8008EB34[];
+extern char pfsOpState[];
 extern s32 D_800991A0;
 
 typedef struct { unsigned char head[0x8C]; int field; } __repair_view8C_s32;
@@ -62,7 +62,7 @@ void func_8001D538(s32 arg0) {
     { long long phantom_wide = arg0; }
     __base_D_8008DA4C = D_8008DA4C;
 
-    if ((((__repair_view8C_s32 *)&D_8008EB34)->field) >= 0) {
+    if ((((__repair_view8C_s32 *)&pfsOpState)->field) >= 0) {
       D_8008D8E8 = 1;
         do { do { var_a2 = (u32) (func_800205F8(D_80083BA8, 0)); } while (0); } while (0);
         var_v1 = 0;
@@ -73,22 +73,22 @@ void func_8001D538(s32 arg0) {
             sprintfToBuffer(D_8008D9EC, D_80075068);
             var_a0 = D_8008D9EC + 0x20;
             sprintfToBuffer(var_a0, D_80075078);
-            sprintfToBuffer(D_8008D9EC + 0x40, D_80075084, func_80041730(D_8008EB34, -1));
+            sprintfToBuffer(D_8008D9EC + 0x40, D_80075084, func_80041730(pfsOpState, -1));
         } else {
             sprintfToBuffer(D_8008D9EC, D_80075088);
             var_a0 = D_8008D9EC + 0x20;
             sprintfToBuffer(var_a0, D_80075098);
-            sprintfToBuffer(D_8008D9EC + 0x40, D_80075084, func_80041730(D_8008EB34, -1));
+            sprintfToBuffer(D_8008D9EC + 0x40, D_80075084, func_80041730(pfsOpState, -1));
         }
         var_a2 = 3;
     } else {
-        if (func_80041700(D_8008EB34) != 0) {
+        if (func_80041700(pfsOpState) != 0) {
             sprintfToBuffer(D_8008D9EC, D_800750A4);
             var_a0_2 = D_8008D9EC + 0x20;
             var_a1_2 = D_800750B4;
             goto block_14;
         }
-        temp_v0_2 = func_800416D0(D_8008EB34);
+        temp_v0_2 = func_800416D0(pfsOpState);
         D_800991A0 = temp_v0_2;
         switch (temp_v0_2) {                        /* irregular */
         case 0:
@@ -110,13 +110,13 @@ block_14:
             sprintfToBuffer(D_8008D9EC, D_800750C4);
             sprintfToBuffer(D_8008D9EC + 0x20, D_800750D4);
             sprintfToBuffer(D_8008D9EC + 0x40, D_80075124);
-            sprintfToBuffer(D_8007514C, func_8004176C(D_8008EB34) >= 2 ? D_8007513C : D_80075144);
+            sprintfToBuffer(D_8007514C, func_8004176C(pfsOpState) >= 2 ? D_8007513C : D_80075144);
             sprintfToBuffer(__base_D_8008DA4C + 0x20, D_80075158);
             sprintfToBuffer(__base_D_8008DA4C + 0x40, D_8007516C);
             var_a2 = 6;
             break;
         }
     }
-    func_80029B08(D_80083A70, D_8008D8EC, var_a2);
+    func_80029B08(D_80083A70, selectMenuEntries, var_a2);
     func_80023B50(arg0);
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 currentPlayer;
 extern char playerNameTable[];
 extern s32 D_8008397C;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 s32 func_80019380(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *__base_D_80081AD0;
@@ -27,7 +27,7 @@ s32 func_80019380(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (((M2C_FIELD(temp_v1, u8 *, 0x18) ^ 1) == 0) && (D_8008397C == 0) && (arg3 == 0x208) && ((arg1 & 0xFF) == M2C_FIELD(temp_v1, u8 *, 0x2C))) {
         temp_a0 = arg0 + (M2C_FIELD(arg0, s16 *, 0x20) * 4);
         if (M2C_FIELD(temp_a0, s32 *, 0x14) == 0) {
-            M2C_FIELD(temp_a0, s32 *, 0x14) = (s32) D_8008E9E0;
+            M2C_FIELD(temp_a0, s32 *, 0x14) = (s32) blinkTimer;
         }
     }
     return 1;

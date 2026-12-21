@@ -1,12 +1,12 @@
-s32 func_80012DA8();
-s32 func_8002FDB0();
+s32 updateStatRecords();
+s32 calcScaledPoints();
 s32 func_800300D0();
-s32 func_800318E4();
+s32 sortPlayerOrder();
 s32 copyMemory();
 extern char playerNames[];
-extern char D_80081A08[];
+extern char playerOrder[];
 extern char D_80081A6C[];
-extern char D_8008B130[];
+extern char pointsConfigTable[];
 inline static u8 *inline_fn(u8 *arg0, s32 arg1)
 {
   return arg0 + arg1;
@@ -36,7 +36,7 @@ void func_800301F8(void *arg0)
   var_s0_entry = 0;
   if ((*((s32 *) (((char *) arg0) + 0x44))) >= 6)
   {
-    func_800318E4(arg0, temp_s5, D_80081A08);
+    sortPlayerOrder(arg0, temp_s5, playerOrder);
   }
   temp_v1 = (*((s32 *) (((char *) arg0) + 0x44))) + 1;
   *((s32 *) (((char *) arg0) + 0x44)) = temp_v1;
@@ -64,7 +64,7 @@ void func_800301F8(void *arg0)
     case 4:
       __index_D_8007F618 = (u8)(((*((s32 *) (((char *) arg0) + 0x78))) * 2) + 6);
       *((u8 *) (((char *) arg0) + 0x48)) = __index_D_8007F618;
-      copyMemory(D_80081A6C, D_80081A08, __index_D_8007F618 & 0xFF);
+      copyMemory(D_80081A6C, playerOrder, __index_D_8007F618 & 0xFF);
       if (((*((s32 *) (((char *) arg0) + 0x88))) ^ 2) != 0)
     {
       var_v0 = (*((u8 *) (((char *) arg0) + 0x48))) - 1;
@@ -106,7 +106,7 @@ void func_800301F8(void *arg0)
     if (var_s0 < ((s32) (*((u8 *) (((char *) arg0) + 0x48)))))
     {
       u8 *__base_D_8007F618_a1;
-      temp_v1_2 = *(var_s0 + D_80081A08);
+      temp_v1_2 = *(var_s0 + playerOrder);
       temp = temp_v1_2 * 0x5C;
       var_s0 += 1;
       temp_v0 = temp;
@@ -131,7 +131,7 @@ void func_800301F8(void *arg0)
   {
     if (((s32) var_s0) < ((s32) temp_s5))
     {{ s32 __repair_value; temp_s2 = __repair_value = var_s0 + 1; }
-      func_80012DA8(((*(temp_s0 = var_s0 + D_80081A08)) * 0x5C) + playerNames, temp_s2, func_8002FDB0((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + D_8008B130), 0x10))));
+      updateStatRecords(((*(temp_s0 = var_s0 + playerOrder)) * 0x5C) + playerNames, temp_s2, calcScaledPoints((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + pointsConfigTable), 0x10))));
       do { if ((*((s32 *) inline_fn((char *) (((*temp_s0) * 0x5C) + playerNames), 0x28))) != 0)
       {
         *((s32 *) inline_fn((char *) __p_tail, 0x20)) = 1;

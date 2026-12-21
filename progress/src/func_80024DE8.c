@@ -9,7 +9,7 @@ extern s32 D_800827A4;
 extern s32 D_8008ABE0;
 extern s32 matchModeState;
 extern s32 D_8008E9CC;
-extern volatile unsigned long D_8008E9E0;
+extern volatile unsigned long blinkTimer;
 extern s16 D_8008F098;
 typedef struct 
 {
@@ -31,7 +31,7 @@ void func_80024DE8(void *arg0, s32 arg1)
     func_80024818(arg0);
     temp_v1 = D_8008BA90.m14;
     D_8008BA90.m14 = 0;
-    D_8008E9E0 = temp_v1;
+    blinkTimer = temp_v1;
   }
   if (D_80082760 != 0)
   {

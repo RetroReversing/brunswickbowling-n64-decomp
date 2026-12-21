@@ -21,7 +21,7 @@ extern s32 D_80083060;
 extern s32 *D_800835E4;
 extern s32 D_800835E8;
 extern s32 D_8008CEB0;
-extern s32 D_8008D8EC;
+extern s32 selectMenuEntries;
 extern s32 D_8008D9EC;
 
 void func_8001C2E0(s32 arg0) {
@@ -36,7 +36,7 @@ void func_8001C2E0(s32 arg0) {
     func_800235F0(arg0);
     func_80023634(arg0, &D_800749A4, &D_80083014, 4, __base_D_80083060, 0);
     var_a1 = 0;
-    var_v1 = &D_8008D8EC;
+    var_v1 = &selectMenuEntries;
     var_a0 = &D_8008D9EC;
     D_800835E8 = arg0;
     D_800835E4 = __base_D_80083060;

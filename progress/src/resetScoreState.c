@@ -1,4 +1,4 @@
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern u8 D_8008E9F4[];
 extern s32 D_8009C430[0x3E];
 extern s16 D_8009C528;
@@ -27,5 +27,5 @@ extern u8 D_8009C220[];
         D_8009C220[index] = 0;
     }
     *(u8 **)state = D_8008E9F4;
-    D_8008E9E0 = 0x10;
+    blinkTimer = 0x10;
 }

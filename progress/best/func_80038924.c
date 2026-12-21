@@ -1,5 +1,5 @@
 s32 func_80038640(int a, s8 *buf, s32 *p1, s32 *p2);
-void func_8005ACC0(s32 a, s32 b, s32 c);
+void copyString(s32 a, s32 b, s32 c);
 void func_800479C8(char *a, s32 b);
 extern s32 currentPlayer;
 extern volatile u32 playerNameTable[];
@@ -44,7 +44,7 @@ void func_80038924(s32 arg0, s32 arg1)
         temp_a0 = temp;
         tab1 = D_8008CC3C;
         temp_s0 = tab1 + var_s0;
-        func_8005ACC0(*temp_s0, D_8008CC20[temp], 2);
+        copyString(*temp_s0, D_8008CC20[temp], 2);
         func_800479C8(D_800926E8, *temp_s0);
     } else {
         func_80038640(temp_a0, sp10, &sp18, &sp1C);
@@ -54,7 +54,7 @@ void func_80038924(s32 arg0, s32 arg1)
             temp_s0_2 = D_8008CBC0[var_s0];
         }
         sp10[0] = 0x76;
-        func_8005ACC0(temp_s0_2, (s32)sp10, 2);
+        copyString(temp_s0_2, (s32)sp10, 2);
         func_800479C8(D_800926E8, temp_s0_2);
     }
 }

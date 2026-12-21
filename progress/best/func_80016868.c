@@ -26,7 +26,7 @@ s32 func_80012B0C();
 s32 func_80016550();
 s32 func_80016610();
 s32 func_80016CF0();
-s32 func_8002C4E0();
+s32 isFrameOver();
 s32 func_8002DC80();
 s32 func_8002DD30();
 s32 func_8002DF30();
@@ -51,7 +51,7 @@ extern s32 statsEnabled;
 extern char D_8008B470[];
 extern char D_8008BA90[];
 extern s32 D_8008E9CC;
-extern char D_8008ED80[];
+extern char hudRec[];
 
 typedef struct { s32 *sp10; u32 pad10; s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
 void func_80016868(void *arg0) {
@@ -102,7 +102,7 @@ s32 __repair_phase_temp_s3;
           s32 var_v0_2;
             temp_v1_3 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
             temp_v0_4 = *temp_v1_3;
-            var_v0_2 = func_8002C4E0(M2C_FIELD(temp_v0_4, s32 (**)(void *, s32), 0x44)(temp_v1_3 + M2C_FIELD(temp_v0_4, s16 *, 0x40), var_v1 - 1));
+            var_v0_2 = isFrameOver(M2C_FIELD(temp_v0_4, s32 (**)(void *, s32), 0x44)(temp_v1_3 + M2C_FIELD(temp_v0_4, s16 *, 0x40), var_v1 - 1));
           D_80082D5C = var_v0_2;
         }
         
@@ -151,7 +151,7 @@ s32 __repair_phase_temp_s3;
             }
         }
         if (temp_s3 != 0) {
-            func_800452EC(D_8008ED80);
+            func_800452EC(hudRec);
         }
     } } while (0);
     D_8008E9CC = 0;

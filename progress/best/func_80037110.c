@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8003707C(void *, M2C_UNK);                 /* extern */
-s32 func_8004CAD8(s32);                             /* extern */
+s32 allocDataBlock(s32);                             /* extern */
 M2C_UNK memsetBytes(s32, M2C_UNK, s32);           /* extern */
 
 s32 func_80037110(void *arg0, s16 arg1) {
@@ -33,18 +33,18 @@ s32 func_80037110(void *arg0, s16 arg1) {
         switch (temp_v1) {                          /* irregular */
         case 0:
             var_a0 = temp_s0 * 4;
-            do { do { M2C_FIELD(arg0, s32 *, 0x3C) = func_8004CAD8(temp_s0 << 5); } while (0); } while (0);
+            do { do { M2C_FIELD(arg0, s32 *, 0x3C) = allocDataBlock(temp_s0 << 5); } while (0); } while (0);
 goto block_8;
         case 1:
             temp_s2 = temp_s0 << 9;
-            temp_v0 = func_8004CAD8(temp_s2);
+            temp_v0 = allocDataBlock(temp_s2);
             M2C_FIELD(arg0, s32 *, 0x3C) = temp_v0;
             if (temp_v0 != 0) {
                 memsetBytes(temp_v0, 0, temp_s2);
             }
             var_a0 = temp_s0 * 4;
             block_8:
-            M2C_FIELD(arg0, s32 *, 8) = func_8004CAD8(var_a0);
+            M2C_FIELD(arg0, s32 *, 8) = allocDataBlock(var_a0);
             break;
         }
     } else {

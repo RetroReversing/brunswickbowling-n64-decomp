@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 
 void *func_800514B0(void *arg0, void *arg1) {
     s32 once_0;
@@ -185,7 +185,7 @@ block_32:
 block_33:
         (*(s32 *)((s8 *)var_t3_2 + 0)) = 0xE7000000;
         (*(s32 *)((s8 *)var_t3_2 + 4)) = 0;
-        D_8009CC60 = var_t3_2 + 8;
+        gfxDlCursor = var_t3_2 + 8;
     }
-    return D_8009CC60;
+    return gfxDlCursor;
 }

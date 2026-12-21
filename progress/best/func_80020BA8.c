@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800205E0(s32, s32); /* matched callee */
+s32 getPakEntry(s32, s32); /* matched callee */
 extern s32 D_8007DA40;
 extern M2C_UNK playerRecs;
 
@@ -46,7 +46,7 @@ loop_1:
         var_s1 = arg0;
 loop_3:
         if (var_s0 < 0xF) {
-            temp_v0 = func_800205E0(arg0, var_s0);
+            temp_v0 = getPakEntry(arg0, var_s0);
             temp_a1 = M2C_FIELD(temp_v0, u8 *, 0);
             var_v0 = 0;
             if (temp_a1 == 0) {

@@ -1,4 +1,4 @@
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 extern s32 D_8009DB10;
 extern s32 D_8009DB14;
 extern s32 D_8009DB18;
@@ -126,6 +126,6 @@ void *func_80051B5C(void *arg0, f32 unused_parameter, void *arg1)
   arg1 += 8;
   *((s32 *) (((char *) var_v0) + 0)) = 0xE7000000;
  do { *((s32 *) (((char *) var_v0) + 4)) = 0; } while (0);
-  D_8009CC60 = arg1;
+  gfxDlCursor = arg1;
   return arg1;
 }

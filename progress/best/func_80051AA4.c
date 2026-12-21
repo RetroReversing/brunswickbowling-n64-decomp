@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_8009CC60;
+extern s8 gfxDlCursor;
 extern M2C_UNK D_8009DB28;
 extern u32 D_8009DB58;
 
@@ -22,7 +22,7 @@ void func_80051AA4(s32 arg0, s32 arg1) {
     s32 temp_v1;
     u32 var_s1;
 
-    __base_D_8009CC60 = D_8009CC60;
+    __base_D_8009CC60 = gfxDlCursor;
     temp_v1 = (*__base_D_8009CC60);
     if (D_8009DB58 != 0) {
         var_s1 = 0;

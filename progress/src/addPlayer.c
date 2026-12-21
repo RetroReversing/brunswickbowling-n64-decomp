@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011994();
-s32 func_80011CA4();
+s32 loadPlayerConfig();
+s32 packPlayerRecord();
 s32 func_800132BC();
 extern struct { s32 value; } D_8007DA40;
 extern char playerRecs[];
@@ -36,9 +36,9 @@ struct __rows_D_8007DA48_1c4 { struct { char p0[0x1b8]; u8 m1b8; char p1b9[0xb];
     currentPlayer = D_8007DA40.value;
     rec = (D_8007DA40.value * 0x1C4) + playerRecs;
     D_8007DA40.value += 1;
-    func_80011994(rec, (configIndex * 0x18) + playerConfigs, flags & 0xFF);
+    loadPlayerConfig(rec, (configIndex * 0x18) + playerConfigs, flags & 0xFF);
     __repair_narrow_0 = (u8) D_8008E9D0;
     (((struct __rows_D_8007DA48_1c4 *)playerRecs)->e[currentPlayer].m1b8) = __repair_narrow_0;
-    func_80011CA4((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
+    packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
     playerNameTable[currentPlayer] = (currentPlayer * 0x5C) + playerNames;
 }

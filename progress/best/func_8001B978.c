@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, u8 *); /* extern */
-s32 func_80039BC4(M2C_UNK *, u8 *);                 /* extern */
+s32 measureNameWidth(M2C_UNK *, u8 *);                 /* extern */
 M2C_UNK func_8004217C(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80044FB0(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK sprintfToBuffer();       /* extern */
@@ -26,14 +26,14 @@ extern M2C_UNK D_800748E0;
 extern M2C_UNK D_800748EC;
 extern M2C_UNK D_800748F4;
 extern M2C_UNK D_80074908;
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern s32 D_80083200;
 extern M2C_UNK D_800833B0;
 extern M2C_UNK D_8008CEEC;
 extern M2C_UNK D_8008CF28;
 extern s32 D_8008D8E8;
 extern u8 D_8008E6D0;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 
 #define sp18 (*(u8 *)(sp + 0x0))
 #define sp58 (*(u8 *)(sp + 0x40))
@@ -108,8 +108,8 @@ s32 __repair_phase_temp_v1;
     void *var_s0_2;
     void *var_v0;
 
-    func_8004217C(&D_8008ED80, 5);
-    func_80044FB0(&D_8008ED80, 1);
+    func_8004217C(&hudRec, 5);
+    func_80044FB0(&hudRec, 1);
     do { var_v0 = (((Rec_func_8001B978_arg0 *) arg0)->m1C); } while (0);
     var_s2 = NULL;
     if ((var_v0 != NULL) || (var_v0 = (((Rec_func_8001B978_arg0 *) arg0)->m14), (var_v0 != NULL))) {
@@ -171,7 +171,7 @@ s32 __repair_phase_temp_v1;
     if ((((Rec_func_8001B978_arg0 *) arg0)->m1C) != NULL) {
         sprintfToBuffer(&sp18, &D_800748B0);
         func_80039738(&D_8008CF28, 0, 0, 0x2D, 0xD4, &sp18);
-        (((Rec_func_8001B978_arg0 *) arg0)->m3C) = func_80039BC4(&D_8008CF28, &sp18);
+        (((Rec_func_8001B978_arg0 *) arg0)->m3C) = measureNameWidth(&D_8008CF28, &sp18);
         temp_v1 = 0;
         temp_v1_2 = (((Rec_func_8001B978_arg0 *) arg0)->m1C);
         if (temp_v1_2 != NULL) {
@@ -184,7 +184,7 @@ s32 __repair_phase_temp_v1;
             }
         }
         if (temp_v1 == 0) {
-            temp_s0 = D_80082780;
+            temp_s0 = tempoEventObj;
             temp_v1_3 = (((Rec_func_8001B978_temp_s0 *) temp_s0)->m34);
             temp_v0 = *temp_v1_3;
             if (M2C_FIELD(temp_v0, s32 (**)(void *), 0xC)(((((Rec_func_8001B978_temp_s0 *) temp_s0)->m34)) + (((Rec_func_8001B978_temp_v0 *) temp_v0)->m8)) != 0) {
@@ -202,7 +202,7 @@ s32 __repair_phase_temp_v1;
         return;
     }
     temp_v1_4 = (((Rec_func_8001B978_arg0 *) arg0)->m14);
-    temp_s2 = D_80082780;
+    temp_s2 = tempoEventObj;
     if (temp_v1_4 != NULL) {
         var_s0_2 = (((Rec_func_8001B978_temp_v1_4 *) temp_v1_4)->m34);
     }
@@ -243,7 +243,7 @@ block_55:
             D_8008D8E8 = 1;
         }
         func_80039738(&D_8008CF28, 0, 0, 0x2D, 0xD4, &sp18);
-        (((Rec_func_8001B978_arg0 *) arg0)->m3C) = func_80039BC4(&D_8008CF28, &sp18);
+        (((Rec_func_8001B978_arg0 *) arg0)->m3C) = measureNameWidth(&D_8008CF28, &sp18);
     }
     if (temp_s2 != NULL) {
         if (D_8008E6D0 == 0) {

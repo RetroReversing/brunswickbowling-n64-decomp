@@ -18,11 +18,11 @@ s32 func_80021A94();
 s32 func_8005A0E0();
 s32 osPfsAllocateFile();
 extern char D_80083BA8[];
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern char D_8008EB00[];
 extern char D_8008EB10[];
 extern char D_8009C540[];
-extern char D_8009D630[];
+extern char controllerPaks[];
 
 s32 func_80040650(void *arg0, s32 arg1) {
     u8 sp20[2];
@@ -33,14 +33,14 @@ s32 func_80040650(void *arg0, s32 arg1) {
     char *var_s0;
     u8 temp_v0;
 
-    var_s1 = osPfsAllocateFile((arg1 * 0x68) + D_8009D630, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, 0x3E00, (arg1 * 4) + D_8009C540);
+    var_s1 = osPfsAllocateFile((arg1 * 0x68) + controllerPaks, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, 0x3E00, (arg1 * 4) + D_8009C540);
     if (var_s1 == 9) {
         
     }
     func_80021A94(arg0, (var_s1 = 0, D_80083BA8), sp20);
     var_a2 = sp20;
     var_s0 = D_80083BA8 + 0x1680;
-    temp_a0 = func_8005A0E0() ^ D_8008E9E0;
+    temp_a0 = func_8005A0E0() ^ blinkTimer;
     var_a3 = 1;
     sp20[1] ^= temp_a0;
     sp20[0] ^= temp_a0 >> 8;

@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80037310(s32); /* matched callee */
-void func_8003732C(void *, s32); /* matched callee */
+void setSpriteMode(void *, s32); /* matched callee */
 M2C_UNK func_80039738(M2C_UNK *, s32, M2C_UNK, s16, s32, s32); /* extern */
-extern s32 D_80082780;
+extern s32 tempoEventObj;
 extern M2C_UNK D_8008BD50;
 extern M2C_UNK D_8008BE90;
 extern M2C_UNK D_8008CEB0;
@@ -56,7 +56,7 @@ void func_800139FC(void *arg0) {
     s32 var_v0;
     u16 var_v1;
 
-    temp_v0 = D_80082780 == (s32) arg0;
+    temp_v0 = tempoEventObj == (s32) arg0;
     var_s2 = temp_v0 * 2;
     if ((((Rec_func_800139FC_arg0 *) arg0)->m20) != 0) {
         var_s2 = 9;
@@ -65,9 +65,9 @@ void func_800139FC(void *arg0) {
         temp_v0_2 = D_8008D8E8;
         (((Rec_func_800139FC_arg0 *) arg0)->m44) = temp_v0_2;
         D_8008D8E8 = ((((Rec_func_800139FC_arg0 *) arg0)->m40));
-        func_8003732C(&D_8008BD10, ((((Rec_func_800139FC_arg0 *) arg0)->m40)));
-        func_8003732C(&D_8008BE90, (((Rec_func_800139FC_arg0 *) arg0)->m40));
-        func_8003732C(&D_8008BD50, (((Rec_func_800139FC_arg0 *) arg0)->m40));
+        setSpriteMode(&D_8008BD10, ((((Rec_func_800139FC_arg0 *) arg0)->m40)));
+        setSpriteMode(&D_8008BE90, (((Rec_func_800139FC_arg0 *) arg0)->m40));
+        setSpriteMode(&D_8008BD50, (((Rec_func_800139FC_arg0 *) arg0)->m40));
     }
     if (temp_v0 != 0) {
         {

@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initBowler();
-s32 func_80011CA4();
+s32 packPlayerRecord();
 s32 func_80020A4C();
-s32 func_80024EE0();
+s32 formatDollarAmount();
 s32 func_80024FDC();
 s32 func_80029B08();
 s32 sprintfToBuffer();
@@ -33,7 +33,7 @@ extern char D_80075640[];
 extern char D_80075654[];
 extern s32 D_80083A70;
 extern char D_80083BA8[];
-extern char D_8008D8EC[];
+extern char selectMenuEntries[];
 extern char D_8008D9EC[];
 extern char D_8008DA0C[];
 extern char D_8008DA8C[];
@@ -56,9 +56,9 @@ extern char D_8008DAAC[];
     initBowler(&sp10);
     sp228 = &sp238;
     func_80020A4C(D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), &sp10, &sp1D8);
-    func_80011CA4(&sp1D8, &sp10, 0);
+    packPlayerRecord(&sp1D8, &sp10, 0);
     sprintfToBuffer(D_8008D9EC, D_800755CC, &sp24);
-    func_80024EE0(sp238, &sp268);
+    formatDollarAmount(sp238, &sp268);
     stats = (u8 *)&sp238;
     if (sp1FC != 0) {
         var_a2 = D_800755D0;
@@ -88,5 +88,5 @@ extern char D_8008DAAC[];
     temp_a2_2 = M2C_FIELD(stats, u16 *, 0x22);
     func_80024FDC(&sp268, temp_a2_2 * 0x64, temp_a2_2 + M2C_FIELD(stats, u16 *, 0x24));
     sprintfToBuffer(D_8008DAAC + 0x40, D_80075654, &sp268);
-    func_80029B08(D_80083A70, D_8008D8EC, 9);
+    func_80029B08(D_80083A70, selectMenuEntries, 9);
 }

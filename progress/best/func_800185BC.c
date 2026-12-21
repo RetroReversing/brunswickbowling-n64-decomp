@@ -28,7 +28,7 @@ void func_8002E4A8();
 void func_8002E54C();
 s32 func_8003FD68();
 void func_800479A0(void *, f32); /* matched callee */
-void func_80047A68();
+void syncEntryTable();
 s32 func_80057660();
 s32 func_80016EF0();
 s32 setupObjectFromRecord();
@@ -52,7 +52,7 @@ extern s32 D_8008AAB4;
 extern s32 D_8008ABE0;
 extern char D_8008B470[];
 extern char D_8008E9B0[];
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern s32 D_8008F09C;
 extern char D_8009261C[];
 extern char D_800926E8[];
@@ -147,9 +147,9 @@ __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
     var_s0 = func_80016EF0(temp_s2, arg0 + 0x14, arg0 + 0x24);
     if (var_s0 != func_80016EF0(temp_s1, arg0 + 0x18, arg0 + 0x28)) {
         if (temp_s2 != temp_s1) {
-            if ((u32) (D_8008E9E0 - D_80082E60) >= 0x1FU) {
+            if ((u32) (blinkTimer - D_80082E60) >= 0x1FU) {
                 var_v1 = 0;
-                D_80082E60 = D_8008E9E0;
+                D_80082E60 = blinkTimer;
                 if (D_8008923C == 0) {
                     var_v1 = (u32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u32 *, 0x24) > 0U;
                 }
@@ -181,7 +181,7 @@ __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
         if (var_s2 != var_s0_2) {
             (((Rec_func_800185BC_arg0 *) arg0)->m50) = 0;
             if ((((Rec_func_800185BC_arg0 *) arg0)->m54) == 0) {
-                func_80047A68(D_800926E8);
+                syncEntryTable(D_800926E8);
                 (((Rec_func_800185BC_arg0 *) arg0)->m56) = 1;
             }
             if ((var_s2 != 0) && (sp10 <= (((Rec_func_800185BC_arg0 *) arg0)->m58))) {
@@ -287,7 +287,7 @@ block_70:
                 (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m26) = (u16) (s32) ((temp_fv1_4 * 4.0 * D_800744D0) + D_800744D8);
                 (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 1;
             }
-            func_80047A68(D_800926E8);
+            syncEntryTable(D_800926E8);
         }
     }
     temp_s2_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x204);

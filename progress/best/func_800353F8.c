@@ -22,7 +22,7 @@ M2C_UNK appendString();                 /* extern */
 s32 randRange(M2C_UNK);                         /* extern */
 s32 func_80034BD8(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *); /* extern */
-M2C_UNK func_80042A1C(M2C_UNK *);                   /* extern */
+M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8004684C(s32);                         /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
@@ -53,10 +53,10 @@ extern s32 D_80077D14;
 extern M2C_UNK D_8008CEB0;
 extern M2C_UNK D_8008CEEC;
 extern M2C_UNK D_8008CF28;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 extern M2C_UNK D_8009CE10;
 extern u16 pressedButtons;
-extern M2C_UNK D_8009D630;
+extern M2C_UNK controllerPaks;
 
 typedef struct { unsigned int field_0; unsigned char pad_4[6]; unsigned char field_A; unsigned char field_B; unsigned char field_C; unsigned char field_D; } __repair_record_var_s1_2;
 typedef struct {
@@ -165,14 +165,14 @@ loop_3:
             temp_s3 = 1;
             sp2B0 = 0;
             sp2B8 = 1;
-            if (func_8006F030(sp2BC + (u8 *)&D_8009D630, &sp2A0, &sp2A4) == 0) {
+            if (func_8006F030(sp2BC + (u8 *)&controllerPaks, &sp2A0, &sp2A4) == 0) {
                 var_s1 = 0;
                 var_s0 = sp2C0;
                 var_s2 = sp2C8;
                 sp2A4 = 0x10;
                 sp2B4 = 0;
 loop_5:
-                temp_v0 = osPfsFileState(sp2BC + (u8 *)&D_8009D630, var_s1, var_s2);
+                temp_v0 = osPfsFileState(sp2BC + (u8 *)&controllerPaks, var_s1, var_s2);
                 if (temp_v0 != 0) {
                     *var_s0 = 0;
                     if (temp_v0 == 5) {
@@ -188,11 +188,11 @@ block_9:
                 var_s1 += 1;
                 var_s2 += 8;
                 if (var_s1 >= sp2A4) {
-                    if (osPfsFreeBlocks(sp2BC + (u8 *)&D_8009D630, &sp2A8) == 0) {
+                    if (osPfsFreeBlocks(sp2BC + (u8 *)&controllerPaks, &sp2A8) == 0) {
 loop_12:
                         func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
                         if (temp_s3 == sentinel_const0) {
-                            func_80045278(&D_8008ED80, 0);
+                            func_80045278(&hudRec, 0);
                         }
                         sp2C4 = 0;
                         while (__repair_inline(2, sp2C4)) {
@@ -317,7 +317,7 @@ block_36:
                                 func_80039738(&D_8008CEEC, 7, 0, 0x2D, 0xD4, &D_80077CA4);
                             }
                             func_80039738(&D_8008CEEC, 7, 2, 0x253, 0xD4, &D_80077CB0);
-                            func_80042A1C(&D_8008ED80);
+                            finishHudFrame(&hudRec);
                             sp2C4 += 1;
                         }
                         temp_s3 = 1;
@@ -350,7 +350,7 @@ loop_54:
                             memsetBytes(&sp258, 0, 0x40);
                             memsetBytes(sp298, 0, 8);
                             func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-                            func_80045278(&D_8008ED80, 0);
+                            func_80045278(&hudRec, 0);
                             var_s4_2 = 0;
                             temp_s3 = var_fp << 5;
                             temp_s1 = (void *) ((temp_s3) + (s32) sp2C8);
@@ -409,7 +409,7 @@ loop_80:
                                 func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x73, &D_80077CD0);
                                 func_80039738(&D_8008CEEC, 5, 0, 0x64, 0x87, &D_80077CEC);
                                 func_80039738(&D_8008CEEC, 5, 0, 0x64, 0xA0, &D_80077CF4);
-                                func_80042A1C(&D_8008ED80);
+                                finishHudFrame(&hudRec);
                                 var_s4_2 += 1;
                                 goto loop_68;
                             }
@@ -429,16 +429,16 @@ loop_80:
                             var_s0_2 = 1;
                             if (var_s0_3 == sentinel_const0) {
                                 func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
-                                func_80045278(&D_8008ED80, 0);
+                                func_80045278(&hudRec, 0);
                                 var_s0_4 = 0;
                                 do {
                                     func_80039738(&D_8008CEEC, 7, 1, 0x140, 0x64, &D_80077CFC);
                                     func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
-                                    func_80042A1C(&D_8008ED80);
+                                    finishHudFrame(&hudRec);
                                     var_s0_4 += 1;
                                 } while (__repair_inline(2, var_s0_4));
                                 temp_v0_7 = (void *) (((var_fp << 5)) + (s32) sp2C8);
-                                if (osPfsDeleteFile(sp2BC + (u8 *)&D_8009D630, (((Rec_func_800353F8_temp_v0_7 *) temp_v0_7)->m8), (((Rec_func_800353F8_temp_v0_7 *) temp_v0_7)->m4), temp_v0_7 + 0xE, temp_v0_7 + 0xA) == 0) {
+                                if (osPfsDeleteFile(sp2BC + (u8 *)&controllerPaks, (((Rec_func_800353F8_temp_v0_7 *) temp_v0_7)->m8), (((Rec_func_800353F8_temp_v0_7 *) temp_v0_7)->m4), temp_v0_7 + 0xE, temp_v0_7 + 0xA) == 0) {
                                     func_8004684C(randRange(0x14) + 0x41);
                                 }
                                 continue;

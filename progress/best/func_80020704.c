@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void *func_800205E0();
+void *getPakEntry();
 extern s32 D_8007DA40;
 extern char playerRecs[];
 
@@ -33,7 +33,7 @@ for (;;)
 {
     if (var_s0 < 0xF) {
         var_v1 = 0;
-        do { temp_v0 = func_800205E0(arg0, var_s0, var_a2);
+        do { temp_v0 = getPakEntry(arg0, var_s0, var_a2);
         var_t2 = 0;
         if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
             var_a0 = M2C_FIELD(temp_v0, u8 *, 1) == 0;

@@ -27,7 +27,7 @@ extern s32 D_8007DA40;
 extern s32 playerCount;
 extern M2C_UNK playerConfigs;
 extern M2C_UNK playerNames;
-extern M2C_UNK D_80081A08;
+extern M2C_UNK playerOrder;
 extern M2C_UNK D_80081A6C;
 extern M2C_UNK D_800827A4;
 extern s32 pinScoringDisabled;
@@ -185,7 +185,7 @@ block_44:
                 var_s0_6 = 0;
 loop_38:
                 if (var_s0_6 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-                    temp_a1 = *(u8 *)(var_s0_6 + (u8 *)&D_80081A08);
+                    temp_a1 = *(u8 *)(var_s0_6 + (u8 *)&playerOrder);
                     temp_a0 = (void *)((u32)(u8 *)&playerNames + (u32)temp_a1 * 0x5CU);
                     var_v1 = 0;
                     if (((__repair_field_28 *)temp_a0)->value != 0) {
@@ -198,7 +198,7 @@ loop_38:
                     func_8003051C(arg0, (s32) temp_a1, 0, 1);
                     join_arg = arg0;
                     var_a2 = 1;
-                    var_a1_2 = *(u8 *)((var_s0_6 ^ 1) + (u8 *)&D_80081A08);
+                    var_a1_2 = *(u8 *)((var_s0_6 ^ 1) + (u8 *)&playerOrder);
                     goto block_44;
                 }
                 break;
@@ -206,10 +206,10 @@ loop_38:
             case 7:
             case 8:
             case 9:
-                func_8003051C(arg0, (s32) M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + (u8 *)&D_80081A08), u8 *, -2), 0, 1);
+                func_8003051C(arg0, (s32) M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + (u8 *)&playerOrder), u8 *, -2), 0, 1);
                 join_arg = arg0;
                 var_a2 = 1;
-                var_a1_2 = M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + (u8 *)&D_80081A08), u8 *, -1);
+                var_a1_2 = M2C_FIELD((M2C_FIELD(arg0, u8 *, 0x48) + (u8 *)&playerOrder), u8 *, -1);
                 goto block_44;
             }
         }

@@ -22,20 +22,20 @@ s32 func_80045D40();
 extern s32 D_800825D8;
 extern s32 D_8008C9CC;
 extern s32 D_8008E9B0;
-extern s32 D_8008EB34;
-extern s32 D_8008ED80;
+extern s32 pfsOpState;
+extern s32 hudRec;
 extern s32 D_8008F2F0;
 extern s32 D_80095CF0;
 extern u16 D_8009CE10[];
 
 void func_800341B0(void *arg0) {
     (*(s32 *)((s8 *)arg0 + 0x14)) = 0;
-    func_800424D4(&D_8008ED80);
-    func_80045278(&D_8008ED80, 2);
+    func_800424D4(&hudRec);
+    func_80045278(&hudRec, 2);
     func_80037978(&D_8008C9CC);
     resetScoreState(&D_8008E9B0);
     func_80045D40(&D_8008F2F0);
-    func_8004005C(&D_8008EB34);
+    func_8004005C(&pfsOpState);
     func_800149E4(&D_800825D8);
     D_8009CE10[0x38] = (u16)(D_8009CE10[0x38] & 0xBFFF);
     D_80095CF0 = 0;

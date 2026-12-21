@@ -19,7 +19,7 @@ s32 func_80037264();
 s32 startVoiceRequest();
 extern s32 D_80089B38;
 extern char D_8008C864[];
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern char D_800904A4[];
 extern char D_80090C9C[];
 extern char D_80091494[];
@@ -71,6 +71,6 @@ extern char D_80092880[];
     if (flush != 0) {
         startVoiceRequest(D_8008C864, 0);
         func_80037264(D_80089B1C, 0, 5, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
-        D_80089B38 = D_8008E9E0;
+        D_80089B38 = blinkTimer;
     }
 }

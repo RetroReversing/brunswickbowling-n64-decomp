@@ -20,7 +20,7 @@ void func_800162E0(void **, void *, s32); /* matched callee */
 void listInsertAfter(void *, void **); /* matched callee */
 s32 func_800233FC(void *, s32);             /* extern */
 extern u8 D_80081B20[];
-extern void *D_80082780;
+extern void *tempoEventObj;
 
 typedef struct { unsigned char pad_0[48]; int field_30; int field_34; int field_38; unsigned char pad_3C[8]; int field_44; unsigned short field_48; short field_4A; short field_4C; } __repair_record_arg0;
 typedef struct { s32 *sp10; u32 pad10; s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
@@ -61,6 +61,6 @@ loop_4:
         goto loop_4;
     }
     func_800233FC(arg0, -0x140);
-    func_800162E0(&D_80082780, NULL, 0);
-    func_800162E0(&D_80082780, D_80081B20 + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
+    func_800162E0(&tempoEventObj, NULL, 0);
+    func_800162E0(&tempoEventObj, D_80081B20 + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
 }

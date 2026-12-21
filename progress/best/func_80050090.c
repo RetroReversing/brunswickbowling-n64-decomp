@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-f64 func_8005A340();
-f64 func_8005A420();
+f64 sinF64();
+f64 cosF64();
 extern f32 D_80079C50;
 
 void func_80050090(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -37,14 +37,14 @@ void func_80050090(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     f64 temp_fs2;
 
     do { temp_fs2 = (f64) arg1; } while (0);
-    temp_fs5 = (f32) func_8005A420(arg0);
+    temp_fs5 = (f32) cosF64(arg0);
     temp_fs0 = (f64) arg2;
-    temp_fs4 = (f32) func_8005A340(temp_fs2);
-    temp_fs3 = (f32) func_8005A420(temp_fs0);
+    temp_fs4 = (f32) sinF64(temp_fs2);
+    temp_fs3 = (f32) cosF64(temp_fs0);
     temp_fs1 = (f64) arg3;
-    temp_fs2_2 = (f32) func_8005A340(temp_fs0);
-    temp_fs0_2 = (f32) func_8005A420(temp_fs1);
-    temp_fv0 = (f32) func_8005A340(temp_fs1);
+    temp_fs2_2 = (f32) sinF64(temp_fs0);
+    temp_fs0_2 = (f32) cosF64(temp_fs1);
+    temp_fv0 = (f32) sinF64(temp_fs1);
     temp_fv1 = temp_fs5 * temp_fs2_2;
     temp_ft5 = temp_fs3 * temp_fv0;
     temp_ft0 = temp_fs4 * temp_fs2_2;

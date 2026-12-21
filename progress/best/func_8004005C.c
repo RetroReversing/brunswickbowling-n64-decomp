@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8009D858;
+extern u8 pakErrors;
 
 void func_8004005C(void *arg0) {
     s32 var_a2;
@@ -33,7 +33,7 @@ void func_8004005C(void *arg0) {
     var_a2 = 0;
     for (; var_a2 < 4; var_a2++) {
         M2C_FIELD(var_a1, s32 *, 0x7C) = 0;
-        do { temp_v1 = *(u32 *)((&D_8009D858) + var_a2 * 4); } while (0);
+        do { temp_v1 = *(u32 *)((&pakErrors) + var_a2 * 4); } while (0);
         switch (temp_v1) {
         case 0:
         case 2:

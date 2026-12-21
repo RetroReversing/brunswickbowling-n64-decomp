@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8001BDE4();
-s32 func_800239EC();
+s32 defaultMessageHandler();
 s32 startVoiceRequest();
 extern char D_80082F78[];
 extern char D_800833B0[];
@@ -22,7 +22,7 @@ extern char D_8008C894[];
 s32 func_8001D890(s32 arg0, s32 arg1, s32 arg2) {
     s32 ret;
     if (arg2 != 0x209) {
-        ret = func_800239EC(arg0, arg1 & 0xFF);
+        ret = defaultMessageHandler(arg0, arg1 & 0xFF);
     } else {
         startVoiceRequest(D_8008C894, 0);
         func_8001BDE4(D_80082F78, D_800833B0);

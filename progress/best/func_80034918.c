@@ -1,5 +1,5 @@
 s32 func_80039738();
-s32 func_80042A1C();
+s32 finishHudFrame();
 s32 func_80045278();
 s32 func_8004684C();
 s32 func_8004EA00();
@@ -14,10 +14,10 @@ extern s32 D_80083BA0;
 extern s32 D_80083BA4;
 extern char D_8008CEB0[];
 extern char D_8008CEEC[];
-extern char D_8008ED80[];
+extern char hudRec[];
 extern char D_8009CE10[];
 extern u16 pressedButtons;
-extern char D_8009D630[];
+extern char controllerPaks[];
 
 s32 func_80034918(s32 arg0) {
     s32 s0;
@@ -32,7 +32,7 @@ s32 func_80034918(s32 arg0) {
     for (;;) {
         s3 = 0;
         s1 = 0;
-        if (osPfsRepairId(arg0 * 0x68 + D_8009D630) == 0) {
+        if (osPfsRepairId(arg0 * 0x68 + controllerPaks) == 0) {
             s3 = 1;
         } else if (fp != 0) {
             s1 = 1;
@@ -50,7 +50,7 @@ s32 func_80034918(s32 arg0) {
             return s3;
         }
         func_8004EA00(D_8009CE10, 0, 0, 0, 1);
-        func_80045278(D_8008ED80, 0);
+        func_80045278(hudRec, 0);
         s0 = 0;
         do {
             switch (s1) {
@@ -65,7 +65,7 @@ s32 func_80034918(s32 arg0) {
                 func_80039738(D_8008CEB0, 7, 0, 0xA0, 0xAF, D_800779BC);
                 break;
             }
-            func_80042A1C(D_8008ED80);
+            finishHudFrame(hudRec);
             s0++;
         } while (s0 < 2);
         s0 = 0;

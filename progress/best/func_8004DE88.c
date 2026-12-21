@@ -10,7 +10,7 @@ extern const s32 D_8009CBCC;
 extern s32 D_8009CBE0;
 extern s32 D_8009CC44;
 extern char D_8009CC58[];
-extern const s32 D_8009CC60;
+extern const s32 gfxDlCursor;
 extern char D_8009CC70[];
 extern char D_8009DB88[];
 extern char D_800A1FD0[];
@@ -44,7 +44,7 @@ void func_8004DE88(void) {
     F(s0, 0x2C) = 0x800;
     F(s0, 0x14) = 0;
     F(s0, 0x40) = a3;
-    F(s0, 0x44) = ((D_8009CC60 - a3) >> 3) << 3;
+    F(s0, 0x44) = ((gfxDlCursor - a3) >> 3) << 3;
     F(s0, 0x38) = F(tab, 0x28);
     F(s0, 0x3C) = F(tab, 0x2C);
     a1_2 = a1_1 + 0x68;

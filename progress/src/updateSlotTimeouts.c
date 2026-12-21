@@ -24,18 +24,18 @@ extern M2C_UNK D_80089B2C;
 extern s32 D_80089B34;
 extern s32 D_80089B38;
 extern s32 D_80089B3C;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 /* Closes any slot whose timestamp is 0xFB or more frames old, then returns 1. */ s32 updateSlotTimeouts(s32 arg0) {
-    if ((D_80089B34 != 0) && ((u32) (D_8008E9E0 - D_80089B34) >= 0xFBU)) {
+    if ((D_80089B34 != 0) && ((u32) (blinkTimer - D_80089B34) >= 0xFBU)) {
         func_80037264(M2C_FIELD(&D_80089B14, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B14, u8 *, 5), 4);
         D_80089B34 = 0;
     }
-    if ((D_80089B38 != 0) && ((u32) (D_8008E9E0 - D_80089B38) >= 0xFBU)) {
+    if ((D_80089B38 != 0) && ((u32) (blinkTimer - D_80089B38) >= 0xFBU)) {
         func_80037264(M2C_FIELD(&D_80089B1C, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
         D_80089B38 = 0;
     }
-    if ((D_80089B3C != 0) && ((u32) (D_8008E9E0 - D_80089B3C) >= 0xFBU)) {
+    if ((D_80089B3C != 0) && ((u32) (blinkTimer - D_80089B3C) >= 0xFBU)) {
         func_80037264(M2C_FIELD(&D_80089B2C, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&D_80089B2C, u8 *, 5), 4);
         D_80089B3C = 0;
         func_8002A28C(arg0);

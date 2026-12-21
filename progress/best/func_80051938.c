@@ -17,7 +17,7 @@ void *func_800514B0(void *, void *, void *);        /* extern */
 s32 func_80051B5C(void *, void *);          /* extern */
 void *func_80051D94(void *, s32, s32);              /* extern */
 extern M2C_UNK D_80096FF8;
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 extern u8 *D_8009DB1C;
 extern u32 D_8009DB20;
 
@@ -36,7 +36,7 @@ void func_80051938(s32 arg0) {
 
     if (D_8009DB20 != 0) {
       var_s2 = 0;
-        var_a2 = D_8009CC60;
+        var_a2 = gfxDlCursor;
         
         if (var_s2 < D_8009DB20) {
             do { __base_D_8009DB1C = &D_8009DB1C; } while (0);
@@ -59,8 +59,8 @@ void func_80051938(s32 arg0) {
                     if (temp_v0 != NULL) {
                     temp_v0(temp_s0);
                     var_s3 += 0x30;
-                    D_8009CC60 = var_a2;
-                    var_a2 = D_8009CC60;
+                    gfxDlCursor = var_a2;
+                    var_a2 = gfxDlCursor;
                 }
                     else {
                         if (temp_a0 & 1) {
@@ -85,7 +85,7 @@ void func_80051938(s32 arg0) {
                 {/*__repair_loop_weight*/{{{ var_s2 += 1;}}} }
             } while (var_s2 < (u32) D_8009DB20);
         }
-        D_8009CC60 = var_a2 + 8; M2C_FIELD(var_a2, M2C_UNK **, 4) = &D_80096FF8; M2C_FIELD(var_a2, s32 *, 0) = 0x06000000;
+        gfxDlCursor = var_a2 + 8; M2C_FIELD(var_a2, M2C_UNK **, 4) = &D_80096FF8; M2C_FIELD(var_a2, s32 *, 0) = 0x06000000;
     }
 }
 

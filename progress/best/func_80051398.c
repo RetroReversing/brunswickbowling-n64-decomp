@@ -21,7 +21,7 @@ extern __repair_global_u16 D_8009CBE4;
 extern u16 D_8009CC3C;
 extern u16 D_8009CC4C;
 extern u16 D_8009CC4E;
-extern s32 *D_8009CC60;
+extern s32 *gfxDlCursor;
 extern s32 D_8009DB20;
 
 void func_80051398(void) {
@@ -48,9 +48,9 @@ void func_80051398(void) {
 block_4:
 block_5:
 block_6:
-        __repair_phase_storage_pointer = D_8009CC60;
+        __repair_phase_storage_pointer = gfxDlCursor;
         M2C_FIELD(__repair_phase_storage_pointer, s32 *, 4) = (s32) ((((s32) ((f32) D_8009CBD0 * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) D_8009CBE4.value * 4.0f) & 0xFFF)); M2C_FIELD(__repair_phase_storage_pointer, s32 *, 0) = 0xED000000;
-        D_8009CC60 += 8;
+        gfxDlCursor += 8;
         do { var_s0 = 0xA; } while (0);
         __repair_phase_storage_value = 0xA;
     }

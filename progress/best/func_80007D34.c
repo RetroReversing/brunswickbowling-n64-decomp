@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001092C(s32); /* matched callee */
+void accumulateFrameStep(s32); /* matched callee */
 M2C_UNK func_80010A28(s32, void *, f64 *);          /* extern */
 f64 func_80057DC0();                        /* extern */
 extern f64 D_800726C0;
@@ -236,7 +236,7 @@ void func_80007D34(s32 arg0, M2C_UNK arg2, f64 arg3, f64 arg4, f64 arg6, f64 arg
             
             sp38[0] = 0;
             sp38[1] = 0;
-            func_8001092C(arg0);
+            accumulateFrameStep(arg0);
         }
     }
 }

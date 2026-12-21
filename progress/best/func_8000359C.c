@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8000436C(s32, f64, f64 *, f64 *, M2C_UNK *); /* extern */
-M2C_UNK func_8001092C(f64, f64, s32, f64 *, f64 *); /* extern */
+M2C_UNK accumulateFrameStep(f64, f64, s32, f64 *, f64 *); /* extern */
 f64 func_80057DC0(f64);                             /* extern */
 extern f64 D_80071BF0;
 extern f64 D_80071BF8;
@@ -284,7 +284,7 @@ block_13:
                                 sp58[0] = temp_fv1_3 * temp_fs4;
                                 sp58[1] = temp_fv1_3 * temp_fs5_3;
                                 sp58[2] = spA0[9];
-                                func_8001092C(temp_fa0_3, temp_fa1, arg0, spA0, sp58);
+                                accumulateFrameStep(temp_fa0_3, temp_fa1, arg0, spA0, sp58);
                                 temp_a1 = (arg0 * 50) + &frameRecs;
                                 M2C_FIELD(hoist_D_8007C458, f64 *, 0) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 0) + (spA0[7] * M2C_FIELD(hoist_D_8007C458, f64 *, 0x18)));
                                 M2C_FIELD(hoist_D_8007C458, f64 *, 8) = (f64) (M2C_FIELD(hoist_D_8007C458, f64 *, 8) + (spA0[7] * M2C_FIELD(hoist_D_8007C458, f64 *, 0x20)));

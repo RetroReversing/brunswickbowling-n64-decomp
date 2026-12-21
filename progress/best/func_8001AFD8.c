@@ -44,7 +44,7 @@ extern M2C_UNK D_8008B470;
 extern M2C_UNK D_8008C5E0;
 extern M2C_UNK D_8008C670;
 extern M2C_UNK D_8008C9CC;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern s32 D_8008F0A0;
 extern M2C_UNK D_8008F2F0;
 extern M2C_UNK D_80092484;
@@ -147,7 +147,7 @@ s32 func_8001AFD8(void *arg0) {
 
                 } while (func_8000FCD0() != 0);
                 D_8008F0A0 = 0;
-                M2C_FIELD(arg0, s32 *, 0x40) = (s32) D_8008E9E0;
+                M2C_FIELD(arg0, s32 *, 0x40) = (s32) blinkTimer;
             }
             D_80082D54 = func_8000EBB0();
             updateScoreStats(arg0);

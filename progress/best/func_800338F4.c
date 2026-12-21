@@ -37,7 +37,7 @@ extern M2C_UNK D_8008BA78;
 extern M2C_UNK D_8008BA80;
 extern M2C_UNK D_8008BA88;
 extern M2C_UNK D_8008E9B0;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern M2C_UNK D_80092484;
 
 s32 func_800338F4(void *arg0) {
@@ -55,18 +55,18 @@ s32 func_800338F4(void *arg0) {
     s32 temp_v1_5;
 
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x2F0);
-    if ((temp_v1 != 0) && ((u32) (D_8008E9E0 - temp_v1) >= 0xFBU)) {
+    if ((temp_v1 != 0) && ((u32) (blinkTimer - temp_v1) >= 0xFBU)) {
         func_80037264(M2C_FIELD(&D_8008BA80, M2C_UNK **, 0), 0, 1, 0, (s32) M2C_FIELD(&D_8008BA80, u8 *, 5), 4);
         M2C_FIELD(arg0, s32 *, 0x2F0) = 0;
     }
     temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x2EC);
-    if ((temp_v1_2 != 0) && ((u32) (D_8008E9E0 - temp_v1_2) >= 0xFBU)) {
+    if ((temp_v1_2 != 0) && ((u32) (blinkTimer - temp_v1_2) >= 0xFBU)) {
         func_80037264(M2C_FIELD(&D_8008BA80, M2C_UNK **, 0), 0, 1, 0, (s32) M2C_FIELD(&D_8008BA80, u8 *, 6), 4);
         M2C_FIELD(arg0, s32 *, 0x2EC) = 0;
     }
     temp_v1_3 = M2C_FIELD(arg0, s32 *, 0x2F4);
     if (temp_v1_3 != 0) {
-        if ((u32) (D_8008E9E0 - temp_v1_3) >= 0xFBU) {
+        if ((u32) (blinkTimer - temp_v1_3) >= 0xFBU) {
             func_80037264(M2C_FIELD(&D_8008BA88, M2C_UNK **, 0), 0, 1, 0, (s32) M2C_FIELD(&D_8008BA88, u8 *, 5), 4);
             M2C_FIELD(arg0, s32 *, 0x2F4) = 0;
             func_800330A4(arg0);
@@ -109,7 +109,7 @@ block_10:
             func_80037264(M2C_FIELD(&D_8008BA78, M2C_UNK **, 0), 0, 1, 0, (s32) M2C_FIELD(&D_8008BA78, u8 *, 5), 4);
             return 1;
         }
-        if ((u16) M2C_FIELD(arg0, u16 *, 0x304) < (u32) (D_8008E9E0 - M2C_FIELD(arg0, s32 *, 0x2E8))) {
+        if ((u16) M2C_FIELD(arg0, u16 *, 0x304) < (u32) (blinkTimer - M2C_FIELD(arg0, s32 *, 0x2E8))) {
             if (M2C_FIELD(arg0, s32 *, 0x31C) == 0) {
                 temp_v1_5 = M2C_FIELD(arg0, s32 *, 0x308);
                 if (temp_v1_5 != 0x20D) {

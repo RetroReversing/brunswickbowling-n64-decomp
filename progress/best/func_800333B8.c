@@ -17,7 +17,7 @@ extern s32 D_8008BA58;
 extern s32 D_8008BA68;
 extern s32 D_8008BA78;
 extern s32 D_8008BA88;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern M2C_UNK D_80092484;
 
 typedef struct {
@@ -94,7 +94,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
             }
             func_800149E4(var_a0);
             var_a3 = 0;
-            (((Rec_func_800333B8_arg0 *) arg0)->m2F0) = (s32) D_8008E9E0;
+            (((Rec_func_800333B8_arg0 *) arg0)->m2F0) = (s32) blinkTimer;
             var_a0_2 = D_8008BA80.m0;
             func_80037264(var_a0_2, 0, 5, var_a3);
             return var_a3;
@@ -110,7 +110,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                 var_a0_3 = *(((s16) (((Rec_func_800333B8_arg0 *) arg0)->m302)) + &D_80082368);
             }
             func_800149E4(var_a0_3);
-            (((Rec_func_800333B8_arg0 *) arg0)->m2EC) = (s32) D_8008E9E0;
+            (((Rec_func_800333B8_arg0 *) arg0)->m2EC) = (s32) blinkTimer;
             var_a0_2 = D_8008BA80.m0;
             var_a3 = 0;
             func_80037264(var_a0_2, 0, 5, var_a3);
@@ -122,7 +122,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
             var_v0 = 0;
             do { if ((((Rec_func_800333B8_arg0 *) arg0)->m308) == 0) {
                 (((Rec_func_800333B8_arg0 *) arg0)->m308) = arg2;
-                (((Rec_func_800333B8_arg0 *) arg0)->m2E8) = (s32) D_8008E9E0;
+                (((Rec_func_800333B8_arg0 *) arg0)->m2E8) = (s32) blinkTimer;
                 if (arg2 != 0x20E) {
                     if (arg2 < 0x20F) {
                         if (arg2 != 0x20D) {
@@ -205,7 +205,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
         case 0x209:
         case 0x20B:
             var_a3 = 0;
-            (((Rec_func_800333B8_arg0 *) arg0)->m2F4) = (s32) D_8008E9E0;
+            (((Rec_func_800333B8_arg0 *) arg0)->m2F4) = (s32) blinkTimer;
             var_a0_2 = D_8008BA88;
             func_80037264(var_a0_2, 0, 5, var_a3);
             return var_a3;

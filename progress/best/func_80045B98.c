@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80095B20;
 typedef struct { s32 w0, w1; } Gfx;
-extern Gfx *D_8009CC60;
+extern Gfx *gfxDlCursor;
 extern M2C_UNK D_8009CE10;
 
 typedef struct { unsigned char pad_0[116]; short field_74; short field_76; short field_78; short field_7A; } __repair_record___base_D_8009CE10;
@@ -32,7 +32,7 @@ void func_80045B98(void) {
     Gfx *temp_a1_8;
 
     D_80095B20 = 0;
-    cursor = D_8009CC60;
+    cursor = gfxDlCursor;
     slot0 = cursor++;
     temp_a1_2 = cursor++;
     temp_a1 = cursor++;
@@ -56,7 +56,7 @@ void func_80045B98(void) {
     temp_a1_7 = cursor++;
     (temp_a1_7)->w0 = (s32) (((((((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_74 + ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_78) - 1) & 0x3FF) << 0xE) | (((((((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_7A + ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_76) - 1) & 0x3FF) * 4) | 0xF6000000));
     temp_a1_8 = cursor++;
-    D_8009CC60 = cursor;
+    gfxDlCursor = cursor;
     loop_goto_1:
     {
  (temp_a1_7)->w1 = (s32) ((((u16) ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_74 & 0x3FF) << 0xE) | (((u16) ((__repair_record___base_D_8009CE10*)__base_D_8009CE10)->field_76 & 0x3FF) * 4));

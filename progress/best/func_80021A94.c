@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800205E0(void *, s32);                   /* extern */
+void *getPakEntry(void *, s32);                   /* extern */
 void *func_800205F8(void *, s32);                   /* extern */
 void *func_80020620(void *, s32, s32);              /* extern */
 u8 randRange(M2C_UNK);                          /* extern */
@@ -54,7 +54,7 @@ loop_1:
     var_v0 = 0 < 0xF;
 loop_7:
     if (var_v0 != 0) {
-        temp_v0_2 = func_800205E0(arg0, var_s0);
+        temp_v0_2 = getPakEntry(arg0, var_s0);
         var_a0 = 0;
         if (M2C_FIELD(arg1, u8 *, 0) == M2C_FIELD(temp_v0_2, u8 *, 0)) {
             var_a0 = M2C_FIELD(arg1, u8 *, 1) == M2C_FIELD(temp_v0_2, u8 *, 1);

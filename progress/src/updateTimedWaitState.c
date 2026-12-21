@@ -16,7 +16,7 @@ M2C_UNK func_80016550(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_80016610(M2C_UNK *);                   /* extern */
 s32 func_80016C70(M2C_UNK *);                       /* extern */
 s32 func_80016CF0(M2C_UNK *);                       /* extern */
-M2C_UNK func_80038028(M2C_UNK *);                   /* extern */
+M2C_UNK resetTimedWaitState(M2C_UNK *);                   /* extern */
 M2C_UNK func_8003875C(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80038924(M2C_UNK *, M2C_UNK);          /* extern */
 s32 func_8003FD68(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
@@ -28,7 +28,7 @@ extern s32 D_80082DD8;
 extern M2C_UNK D_8008C9CC;
 extern M2C_UNK D_8008CB50;
 extern M2C_UNK D_8008E9B0;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 /* Counts down a timed wait; returns 1 while waiting, or 2 once the wait ends and the next state should start. */ s32 updateTimedWaitState(void *state) {
     s32 remaining;
@@ -47,11 +47,11 @@ extern s32 D_8008E9E0;
     if (remaining == 0) {
         func_8003875C(&D_8008CB50, 0);
         func_80038924(&D_8008CB50, 2);
-        func_80038028(&D_8008C9CC);
+        resetTimedWaitState(&D_8008C9CC);
         return 1;
     }
     if (skipPressed == 0) {
-        if ((u32) (D_8008E9E0 - M2C_FIELD(state, s32 *, 0x18)) >= 0xFA1U) {
+        if ((u32) (blinkTimer - M2C_FIELD(state, s32 *, 0x18)) >= 0xFA1U) {
             goto block_7;
         }
     } else {

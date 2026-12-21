@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_8005A340(f64);                             /* extern */
-f64 func_8005A420(f64);                             /* extern */
+f64 sinF64(f64);                             /* extern */
+f64 cosF64(f64);                             /* extern */
 extern u8 identityMtx[];
 extern f32 D_80079B7C[7];
 
@@ -239,9 +239,9 @@ f32 __repair_var_fs4_1;
     temp_fs0 = (f64) M2C_FIELD(arg0, f32 *, 0x40);
     sp194 = M2C_FIELD(arg0, f32 *, 0x34);
     sp198 = M2C_FIELD(arg0, f32 *, 0x38);
-    temp_fs0_2 = (f32) func_8005A340(temp_fs0);
+    temp_fs0_2 = (f32) sinF64(temp_fs0);
     temp_fs5 = 1.0f;
-    temp_fv0 = (f32) func_8005A420(temp_fs0);
+    temp_fv0 = (f32) cosF64(temp_fs0);
     temp_fs4 = temp_fs5;
     M2C_FIELD(spD0, f32 *, 0x3C) = temp_fs5;
     M2C_FIELD(spD0, f32 *, 0x2C) = temp_fs4;
@@ -261,8 +261,8 @@ f32 __repair_var_fs4_1;
     spD0[9] = temp_fs0_3;
     spD0[7] = temp_fs0_3;
     temp_fs0_4 = (f64) M2C_FIELD(arg0, f32 *, 0x44);
-    temp_fs0_5 = (f32) func_8005A340(temp_fs0_4);
-    temp_fv0_2 = (f32) func_8005A420(temp_fs0_4);
+    temp_fs0_5 = (f32) sinF64(temp_fs0_4);
+    temp_fv0_2 = (f32) cosF64(temp_fs0_4);
     sp120[6] = temp_fv0_2;
     sp110[0] = temp_fv0_2;
     sp140[2] = 0.0f;
@@ -280,8 +280,8 @@ f32 __repair_var_fs4_1;
     M2C_FIELD(sp110, f32 *, 0x14) = temp_fs4;
     M2C_FIELD(sp110, s32 *, 0xC) = temp_fs5;
     temp_fs0_6 = (f64) M2C_FIELD(arg0, f32 *, 0x48);
-    sp19C = (f32) func_8005A340(temp_fs0_6);
-    temp_fv0_3 = (f32) func_8005A420(temp_fs0_6);
+    sp19C = (f32) sinF64(temp_fs0_6);
+    temp_fv0_3 = (f32) cosF64(temp_fs0_6);
     sp150[5] = temp_fv0_3;
     sp150[0] = temp_fv0_3;
     sp150[14] = 0.0f;

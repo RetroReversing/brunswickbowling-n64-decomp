@@ -11,13 +11,13 @@ s32 processAudioEvent(s32);
 s32 stepChannelSequence(s32 *, s32);
 s32 restartChannelVoice(s32 *, s32);
 s32 updateVoiceVolumePan(s32 *, s32);
-s32 func_8005CB90(s32 *, s32, f32);
+s32 updateVoicePitch(s32 *, s32, f32);
 s32 stepVoiceEnvelope(s32 *);
 s32 func_8005CF0C(s32 *);
 f32 func_8005CFC4(s32 *);
 f32 func_8005D01C(s32 *);
 s32 func_8005D080(s32 *);
-s32 func_8005D144(s32 *);
+s32 advanceVolumeSequence(s32 *);
 extern s32 voiceCount;
 extern s32 voiceArray;
 extern s32 *voicePool;
@@ -109,7 +109,7 @@ inline static int inline_fn(int arg0)
 
           if (((*((s32 *) (((s8 *) voiceState) + (-0x76)))) != 0) && (((*((s32 *) (((s8 *) voiceState) + (-0x92)))) - (*((s32 *) (((s8 *) voiceState) + inline_fn(0x9E))))) < 0))
           {
-            func_8005D144(voice);
+            advanceVolumeSequence(voice);
           }
           remaining = *((s32 *) (((s8 *) voiceState) + (-0x9A)));
           if ((remaining != noRemainingCount) && ((*((s32 *) (((s8 *) voiceState) + inline_fn(0x9A))) = remaining - 1, (remaining - 1) == noRemainingCount)))
@@ -152,7 +152,7 @@ inline static int inline_fn(int arg0)
               }
               if ((*((s32 *) (((s8 *) voiceState) + inline_fn(0xA2)))) == 0)
               {
-                func_8005CB90(voice, voiceIndex, gain);
+                updateVoicePitch(voice, voiceIndex, gain);
                 updateVoiceVolumePan(voice, voiceIndex);
               }
             }

@@ -3,7 +3,7 @@ void func_80039738(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_80051120(void);
 extern char D_8008CEB0[];
 extern char D_8008CF28[];
-extern s32 D_8008ED80[];
+extern s32 hudRec[];
 extern void *D_8008D8E8;
 extern void *D_8008ED84;
 
@@ -15,9 +15,9 @@ void func_80021FE8(void *arg0, void *arg1, void **arg2)
     s32 t;
 
     if (o[19] != -1) {
-        o[21] = D_8008ED80[1];
+        o[21] = hudRec[1];
         o[20] = (s32)D_8008D8E8;
-        D_8008ED80[1] = o[19];
+        hudRec[1] = o[19];
         D_8008D8E8 = (void *)o[19];
     } else {
         D_8008ED84 = 0;

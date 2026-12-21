@@ -10,10 +10,10 @@ extern char D_800825D8[];
 extern char D_80082F78[];
 extern char D_800833B0[];
 extern char D_80083AF0[];
-extern u8 D_800890E4;
+extern u8 pressStartHidden;
 extern char D_8008BA90[];
 extern char D_8008C8F4[];
-extern char D_8008ED80[];
+extern char hudRec[];
 
 struct Rec { void *p; s32 q; };
 
@@ -22,7 +22,7 @@ s32 func_80022624(void *arg0, s32 arg1, s32 arg2) {
     struct Rec loc[5];
     void *sp38;
 
-    if (D_800890E4 != 0) {
+    if (pressStartHidden != 0) {
         return 1;
     }
     if (arg2 != 0x209) {
@@ -41,7 +41,7 @@ s32 func_80022624(void *arg0, s32 arg1, s32 arg2) {
     
     { char *base = (char *)&D_8008C8F4; *(short *)(base + 0x12) = 0x14; startVoiceRequest(base, 0); }
     func_800149E4(D_800825D8);
-    func_8004217C(D_8008ED80, 5);
+    func_8004217C(hudRec, 5);
     return 0;
     D_80083B8C = 1;
     D_80083B90 = 1;

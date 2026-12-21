@@ -1,0 +1,53 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_8001DAD8(void *);                      /* extern */
+M2C_UNK func_80023B50(void *);                      /* extern */
+s32 func_80023DC0();                                /* extern */
+M2C_UNK func_80037900(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_80037908(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK func_8003E740(M2C_UNK *);                   /* extern */
+M2C_UNK func_8003EB8C(M2C_UNK *, s32);              /* extern */
+M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
+extern s32 D_800835DC;
+extern s32 D_800835E0;
+extern M2C_UNK D_80083AF0;
+extern M2C_UNK D_8008C8F4;
+extern M2C_UNK hudRec;
+
+/* Refreshes a HUD record: resets the HUD block when it is flagged for reinit, reloads its value when the tracked value changes, and redraws the record when its shown value changes. */
+void updateHudRecord(void *hudRecord) {
+    s16 newValue;
+    s32 currentValue;
+
+    currentValue = func_80023DC0();
+    if (D_800835E0 >= 0) {
+        func_8003E740(&D_80083AF0);
+        func_80037900(&D_8008C8F4, 0x19, 0x4E2);
+        func_80045278(&hudRec, 0);
+        func_80037908(&D_8008C8F4, 0x4E2);
+        D_800835E0 = -1;
+    }
+    if (D_800835DC != currentValue) {
+        func_8003EB8C(&D_80083AF0, currentValue);
+        D_800835DC = currentValue;
+        goto block_6;
+    }
+    newValue = M2C_FIELD(hudRecord, s16 *, 0x4C);
+    if (M2C_FIELD(hudRecord, s32 *, 0x50) != newValue) {
+        M2C_FIELD(hudRecord, s32 *, 0x50) = (s32) newValue;
+block_6:
+        func_8001DAD8(hudRecord);
+    }
+    do { do { func_80023B50(hudRecord); } while (0); } while (0);
+}

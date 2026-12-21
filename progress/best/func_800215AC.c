@@ -1,5 +1,5 @@
 s32 streamBowler();
-void func_80011CA4(void *, void *, s32);
+void packPlayerRecord(void *, void *, s32);
 s32 streamBowlerRecord();
 s32 func_8002E8F0();
 s32 func_80031FD4();
@@ -100,7 +100,7 @@ void func_800215AC(void *arg0)
       }
     }
 
-    func_80011CA4(playerNames, playerRecs, 1);
+    packPlayerRecord(playerNames, playerRecs, 1);
   }
   else
   {
@@ -122,7 +122,7 @@ void func_800215AC(void *arg0)
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = inline_fn(((currentPlayer * 0x50) + ((s32) arg0)) + 0x12BC);
         streamBowler((currentPlayer * 0x1C4) + playerRecs, (currentPlayer * 0x5C) + playerNames, 2);
-        func_80011CA4((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
+        packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
         currentPlayer += 1;
       }
       else

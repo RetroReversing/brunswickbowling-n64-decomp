@@ -21,7 +21,7 @@ extern f64 D_80074468;
 extern M2C_UNK throwState;
 extern s32 currentPlayer;
 extern M2C_UNK playerNameTable;
-extern M2C_UNK D_80081AE8;
+extern M2C_UNK aiIndexTable;
 extern s16 D_80082D52;
 extern M2C_UNK throwResult;
 extern s32 D_8008F09C;
@@ -33,7 +33,7 @@ typedef struct { unsigned char pad_0[856]; unsigned short field_358; short field
     void *player;
     void *resultBase;
 
-    func_8001113C(&throwState, *(s32 *)((M2C_FIELD(*(s32 *)((currentPlayer * 4) + (u8 *)playerTable), u8 *, 0x2D) * 4) + (u8 *)&D_80081AE8));
+    func_8001113C(&throwState, *(s32 *)((M2C_FIELD(*(s32 *)((currentPlayer * 4) + (u8 *)playerTable), u8 *, 0x2D) * 4) + (u8 *)&aiIndexTable));
     do { func_80010E04(&throwState, D_80082D52, func_8001268C(*(s32 *)((currentPlayer * 4) + (u8 *)playerTable)) & 0xFF, &throwResult, (u8 *)&throwResult + 8, (u8 *)&throwResult + 0x10, (u8 *)&throwResult + 0x18, &lookupOut); } while (0);
     resultBase = &throwResult;
     resultBase -= 0x338;

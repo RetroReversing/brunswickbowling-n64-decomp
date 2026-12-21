@@ -7,13 +7,13 @@ void *func_80071668(s32);
 s32 func_8007169C(s32, void *);
 s32 func_800716BC(Node *, void *, u32);
 extern u16 D_8009C790;
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 extern s32 D_8009DB00;
 
 /* Allocates size bytes from heap at the given alignment: finds a free gap in the node list, or returns NULL. */ void *heapAllocAligned(Heap *heap, s32 size, s32 align) {
     Node *node = heap->next;
     s32 alignMask = -align;
-    Blk *blk = func_80071668(D_8009C898);
+    Blk *blk = func_80071668(scoreHeap);
     u32 addr;
 
     if (blk != NULL) {
@@ -31,11 +31,11 @@ extern s32 D_8009DB00;
             }
             node = node->next;
         }
-        if ((s32)heap == D_8009C898) {
+        if ((s32)heap == scoreHeap) {
             D_8009DB00 = -1;
             func_80050EA4();
         }
-        func_8007169C(D_8009C898, blk);
+        func_8007169C(scoreHeap, blk);
         return NULL;
 found:
         blk->addr = addr;

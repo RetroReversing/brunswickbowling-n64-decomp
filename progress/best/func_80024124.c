@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 extern int D_8008ED84;
 s32 drawHudRec();
 s32 func_80045188();
-extern char D_8008ED80[];
+extern char hudRec[];
 
 void func_80024124(void *arg0_in) {
-    char *held_D_8008ED80 = D_8008ED80;
+    char *held_D_8008ED80 = hudRec;
   void * arg0;
     s16 *temp;
     do { do { temp = (s16 *)((s8 *)arg0_in + 0x14); } while (0);
   arg0 = arg0_in;
   arg0_in = 0;
     func_80045188(held_D_8008ED80, (*temp), (*(s16 *)((s8 *)arg0 + 0x16)), 0x15E, 0x8A, 0x20, 0x20, 0x40, 0);
-    (*(int *)((s8 *)D_8008ED80 + 0x4)) = 9;
-    (*(int *)((s8 *)D_8008ED80 + 0x4)) = 2;
+    (*(int *)((s8 *)hudRec + 0x4)) = 9;
+    (*(int *)((s8 *)hudRec + 0x4)) = 2;
     drawHudRec(held_D_8008ED80, (*(s16 *)((s8 *)arg0 + 0x22)) + (*(s16 *)((s8 *)arg0 + 0x14)), (*(s16 *)((s8 *)arg0 + 0x24)) + (*(s16 *)((s8 *)arg0 + 0x16)), 0, (s32) (*(s16 *)((s8 *)arg0 + 0x26)), (s32) (*(s16 *)((s8 *)arg0 + 0x28)), 0x70, 0x80, 0xA0, 0, 0);
     drawHudRec(held_D_8008ED80, (*(s16 *)((s8 *)arg0 + 0x14)) + 0x15E, (*(s16 *)((s8 *)arg0 + 0x16)) + 3, 0, 8, 0x87, 8, 8, 8, 1, 0); } while (0);
     drawHudRec(held_D_8008ED80, (*(s16 *)((s8 *)arg0 + 0x14)) + 8, (*(s16 *)((s8 *)arg0 + 0x16)) + 0x8A, 0, 0x15E, 3, 8, 8, 8, 1, 0);

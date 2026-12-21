@@ -41,7 +41,7 @@ typedef struct OSThread_s {
     /* 0x018 */ u8 pad18[0x104];
     /* 0x11C */ u32 pc;
 } OSThread;
-OSThread *func_8006C950(void);
+OSThread *__osGetActiveQueue(void);
 int __rmonGetThreadStatus(int method, int id, KKStatusEvent *reply);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 void __rmonSendFault(OSThread *thread);
@@ -79,7 +79,7 @@ static inline void rmonSendBreakMessage(s32 whichThread, int breakNumber) {
 }
 
 /* Walks the thread list and reports each thread that is stopped at a break instruction or has faulted, sending the matching break and fault messages to the debugger. */ void rmonFindFaultedThreads(void) {
-    register OSThread *tptr = func_8006C950();
+    register OSThread *tptr = __osGetActiveQueue();
 
     while (tptr->priority != -1) {
         if (tptr->priority > 0 && tptr->priority <= 127) {

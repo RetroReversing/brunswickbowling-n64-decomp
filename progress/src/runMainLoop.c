@@ -32,7 +32,7 @@ s32 func_8003FCC8();
 s32 func_8003FF0C();
 s32 func_80041690();
 s32 func_800420C8();
-s32 func_80042A1C();
+s32 finishHudFrame();
 s32 func_800431F4();
 s32 func_80045278();
 s32 func_8004684C();
@@ -48,8 +48,8 @@ extern char D_80089830[];
 extern char D_8008C9CC[];
 extern char D_8008CC80[];
 extern char D_8008E9B0[];
-extern char D_8008EB34[];
-extern char D_8008ED80[];
+extern char pfsOpState[];
+extern char hudRec[];
 
 typedef struct { unsigned char head[0x9C]; int field; } __repair_view9C_s32;
 typedef struct { unsigned char head[0xA0]; int field; } __repair_viewA0_s32;
@@ -62,20 +62,20 @@ typedef struct { unsigned char head[0x8]; int field; } __repair_view8_s32;
     void *taskFuncsLate;
     s32 pad[16];
 
-    func_800431F4(D_8008ED80);
+    func_800431F4(hudRec);
     initSceneObjects(D_80083AF0);
-    func_80045278(D_8008ED80, 0);
-    func_800420C8(D_8008ED80, D_80077944);
+    func_80045278(hudRec, 0);
+    func_800420C8(hudRec, D_80077944);
     func_8004684C(0x78);
-    func_80045278(D_8008ED80, 1);
-    func_800420C8(D_8008ED80, D_80077950);
+    func_80045278(hudRec, 1);
+    func_800420C8(hudRec, D_80077950);
     func_8004684C(0x78);
-    func_80045278(D_8008ED80, 1);
-    func_800420C8(D_8008ED80, D_8007795C);
+    func_80045278(hudRec, 1);
+    func_800420C8(hudRec, D_8007795C);
     func_8004684C(0x78);
-    func_80045278(D_8008ED80, 1);
+    func_80045278(hudRec, 1);
     func_80022B18(D_800891B0);
-    func_80041690(D_8008EB34);
+    func_80041690(pfsOpState);
     func_800163B0(D_800827A4);
     func_8003F2F0(D_80083AF0);
     func_80022560(D_800890E8);
@@ -104,10 +104,10 @@ for (;;)
     taskFuncsLate = M2C_FIELD(task, void **, 0x10);
     M2C_FIELD(taskFuncsLate, s32 (**)(void *), 0x3C)(task + M2C_FIELD(taskFuncsLate, s16 *, 0x38));
     updateSpriteSlots(D_80083AF0);
-    if ((((__repair_view8_s32 *)&D_8008EB34)->field) != 0) {
+    if ((((__repair_view8_s32 *)&pfsOpState)->field) != 0) {
         func_8003F358(D_80083AF0, 0);
     }
-    func_80042A1C(D_8008ED80);
+    finishHudFrame(hudRec);
     func_8003FCC8();
     continue;
 break;

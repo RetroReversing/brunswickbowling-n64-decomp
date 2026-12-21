@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-extern int D_8008D8EC;
+extern int selectMenuEntries;
 extern int D_8008D8F0;
 extern int D_8008D8FC;
 extern int D_8008D90C;
@@ -53,7 +53,7 @@ void func_8001C6C0(void *arg0) {
     func_800235F0(arg0);
     func_80023634(arg0, D_80074BF0, D_800830B0, 6, D_80083300, 0);
     var_a2 = 1;
-    var_a0 = (void *)&D_8008D8EC;
+    var_a0 = (void *)&selectMenuEntries;
     do { temp_a0 = (s8 *)var_a0 + 0x10;
     M2C_FIELD(temp_a0, s32 *, 4) = var_a2;
     var_a2 = 3;
@@ -95,7 +95,7 @@ loop_1:
         var_a2 += 1;
         goto loop_1;
     }
-    func_80029B08(D_80083A70, (s32)&D_8008D8EC, var_a2);
+    func_80029B08(D_80083A70, (s32)&selectMenuEntries, var_a2);
     if (D_8007DA40 == 6) {
         func_800137B0(D_80081B20, D_8008AFB0, -1, -1, 2);
     }

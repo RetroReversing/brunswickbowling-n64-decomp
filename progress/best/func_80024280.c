@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8001BFE4(s32 *);                   /* extern */
 s32 func_80057660(s32);                             /* extern */
 extern s32 D_80082F78;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 s32 func_80024280(void *arg0) {
     void *sp10;
@@ -36,7 +36,7 @@ s32 func_80024280(void *arg0) {
         if ((*(s32 *)((s8 *)arg0 + 0x2C)) != 0)
         {
             var_s1 = (*(s32 *)((s8 *)arg0 + 0x2C));
-            var_v1 = D_8008E9E0 - var_s1;
+            var_v1 = blinkTimer - var_s1;
             if (var_v1 >= 0xFB)
             {
                 var_v1 = 0xFA;
@@ -78,7 +78,7 @@ loop_9:
                 (*(s32 *)((s8 *)arg0 + 0x18)) = 0;
             }
         }
-        (*(s32 *)((s8 *)arg0 + 0x2C)) = (s32) D_8008E9E0;
+        (*(s32 *)((s8 *)arg0 + 0x2C)) = (s32) blinkTimer;
     }
     return 1;
 }

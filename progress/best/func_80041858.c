@@ -1,9 +1,9 @@
 typedef s32 M2C_UNK;
 
-void func_80016044(void *, void *, void *);
-void func_800160A4(void *, s32);
+void setPlayerName(void *, void *, void *);
+void removeNameChar(void *, s32);
 void func_8004183C(void *);
-s32 func_800160D8(void *, u8, u32);
+s32 insertNameChar(void *, u8, u32);
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);
 u32 string_length_8003aea0(s32);
 extern M2C_UNK D_8008C864;
@@ -34,7 +34,7 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 0x20B:
         D_8008E9A0 = 0;
-        func_80016044(arg0, ((Rec_func_80041858_arg0 *) arg0)->m14, (u8 *) arg0 + 0x18);
+        setPlayerName(arg0, ((Rec_func_80041858_arg0 *) arg0)->m14, (u8 *) arg0 + 0x18);
         func_8004183C(arg0);
         startVoiceRequest(&D_8008C8C4, 1);
         return 0;
@@ -76,7 +76,7 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     case 0x216:
         if (string_length_8003aea0(sp10) != 0) {
-            func_800160A4(((Rec_func_80041858_arg0 *) arg0)->m14, string_length_8003aea0(sp10) - 1);
+            removeNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, string_length_8003aea0(sp10) - 1);
             startVoiceRequest(&D_8008C864, 1);
         } else {
             startVoiceRequest(&D_8008C8AC, 1);
@@ -84,7 +84,7 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     case 0x20A:
         if (string_length_8003aea0(sp10) < 7) {
-            if (func_800160D8(((Rec_func_80041858_arg0 *) arg0)->m14, D_8008ECEC[((Rec_func_80041858_arg0 *) arg0)->m118], string_length_8003aea0(sp10)) != 0) {
+            if (insertNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, D_8008ECEC[((Rec_func_80041858_arg0 *) arg0)->m118], string_length_8003aea0(sp10)) != 0) {
                 startVoiceRequest(&D_8008C864, 1);
                 return 0;
             }

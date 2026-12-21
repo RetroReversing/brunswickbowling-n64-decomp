@@ -19,27 +19,27 @@ extern f32 m2c_fbits;
 M2C_UNK initPlayerSlot(M2C_UNK *, void *);           /* extern */
 extern M2C_UNK D_8007D700;
 extern s32 D_8007D70C;
-extern u8 D_800890E4;
+extern u8 pressStartHidden;
 extern s32 D_80089100;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 s32 func_8002271C(void *arg0) {
     M2C_UNK *__base_D_8007D700;
     s32 var_v1;
 
-    if (D_800890E4 != 0) {
-        D_800890E4 -= 1;
+    if (pressStartHidden != 0) {
+        pressStartHidden -= 1;
     }
     if (D_80089100 != 0) {
         D_80089100 = 0;
-        D_8007D70C = D_8008E9E0;
+        D_8007D70C = blinkTimer;
         goto block_8;
     }
     var_v1 = 0;
     __base_D_8007D700 = &D_8007D700;
     if (M2C_FIELD(__base_D_8007D700, s32 *, 4) == 0) {
         u32 temp;
-        temp = (u32) (D_8008E9E0 - M2C_FIELD(__base_D_8007D700, s32 *, 0xC));
+        temp = (u32) (blinkTimer - M2C_FIELD(__base_D_8007D700, s32 *, 0xC));
         var_v1 = temp >= 0x7531U;
     }
     if (var_v1 != 0) {

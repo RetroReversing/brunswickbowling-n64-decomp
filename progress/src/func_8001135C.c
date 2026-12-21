@@ -17,7 +17,7 @@ extern s32 statsEnabled ;
 extern s32 D_8008C250 ;
 extern s32 D_8008C2D0 ;
 extern s32 D_8008CEEC ;
-extern s32 D_8008E9E0 ;
+extern s32 blinkTimer ;
 void func_8001135C ( void ) {
 s32 * var_a0 ;
 if ( statsEnabled != 0 ) {
@@ -29,7 +29,7 @@ var_a0 = & D_8008C2D0 ;
 ( * ( s16 * ) ( ( s8 * ) var_a0 + 0x10 ) ) = 0x1C ;
 ( * ( s16 * ) ( ( s8 * ) var_a0 + 0x12 ) ) = 0xC ;
 func_80037310 ( var_a0 ) ;
-if ( ( u32 ) ( D_8008E9E0 % 1000U ) < 0x1F4U ) {
+if ( ( u32 ) ( blinkTimer % 1000U ) < 0x1F4U ) {
 func_80039738 ( & D_8008CEEC , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
 }
 }

@@ -26,12 +26,12 @@ extern f64 D_80073DA0;
 extern u8 D_80081FE8[];
 extern u16 D_8009CBD0;
 extern u16 D_8009CBE4;
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 
 typedef struct { int field_0; unsigned char pad_4[4]; int field_8; } __repair_record_D_8009CC60;
 void func_80013E40(void *arg0) {
   int __repair_temp_s0_arm;
-void *__repair_cached_pointer = D_8009CC60;
+void *__repair_cached_pointer = gfxDlCursor;
 
     int temp_s0 ;
     int temp_t9 ;
@@ -86,10 +86,10 @@ void *__repair_cached_pointer = D_8009CC60;
     { long long phantom_wide2 = temp_s0; }
     { long long phantom_wide = temp_s0; }
 
-    temp_t7 = (void *)((char *)((void *)(D_8009CC60)) + (s32)(8));
-    ((__repair_record_D_8009CC60*)D_8009CC60)->field_0 = 0x06000000;
+    temp_t7 = (void *)((char *)((void *)(gfxDlCursor)) + (s32)(8));
+    ((__repair_record_D_8009CC60*)gfxDlCursor)->field_0 = 0x06000000;
     M2C_FIELD(__repair_cached_pointer, M2C_UNK **, 4) = D_80081FE8;
-    ((__repair_record_D_8009CC60*)D_8009CC60)->field_8 = 0xE7000000;
+    ((__repair_record_D_8009CC60*)gfxDlCursor)->field_8 = 0xE7000000;
     M2C_FIELD(temp_t7, s32 *, 4) = 0;
     temp_v1 = ((u32) M2C_FIELD(arg0, u32 *, 0) >> 0x1C) & 3;
     temp_t7_2 = temp_t7 + 8;
@@ -315,5 +315,5 @@ block_36:
     M2C_FIELD(var_a0_2, s32 *, 4) = (s32) (((s32) ((D_80073D98 / (f64) M2C_FIELD(arg0, f32 *, 0x20)) * D_80073DA0) << 0x10) | ((s32) ((D_80073D98 / (f64) M2C_FIELD(arg0, f32 *, 0x24)) * D_80073DA0) & 0xFFFF));
     M2C_FIELD(var_t7_3, s32 *, 8) = 0xE7000000;
     M2C_FIELD(temp_t7_19, s32 *, 4) = 0;
-    D_8009CC60 = temp_t7_19 + 8;
+    gfxDlCursor = temp_t7_19 + 8;
 }

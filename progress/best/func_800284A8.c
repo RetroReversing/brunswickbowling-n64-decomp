@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 void drawHudLabels(s32, s32, s32, s32); /* matched callee */
 void func_80030EBC(void *); /* matched callee */
-M2C_UNK func_80024EE0(s32, M2C_UNK *);              /* extern */
+M2C_UNK formatDollarAmount(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_80024FDC(M2C_UNK *, s16, s16);         /* extern */
 M2C_UNK func_80030940(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
-M2C_UNK func_80030B14(M2C_UNK *, u8, s16 *, M2C_UNK **, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32 *, s32 *); /* extern */
-s32 func_800315E0(M2C_UNK *);                       /* extern */
+M2C_UNK loadPlayerRecord(M2C_UNK *, u8, s16 *, M2C_UNK **, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32 *, s32 *); /* extern */
+s32 isPlayerIdFree(M2C_UNK *);                       /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
-extern M2C_UNK D_80076030;
+extern M2C_UNK strFmtInt;
 extern M2C_UNK D_8007636C;
 extern M2C_UNK D_80076374;
 extern M2C_UNK D_8007637C;
@@ -46,7 +46,7 @@ typedef struct {
     char pad0[0x4];
     s32 m4;
 } Rec_func_800284A8_D_8008ED80;
-extern Rec_func_800284A8_D_8008ED80 D_8008ED80;
+extern Rec_func_800284A8_D_8008ED80 hudRec;
 typedef struct {
     char pad0[0x44];
     s32 m44;
@@ -86,16 +86,16 @@ void func_800284A8(s32 arg0) {
 
     spF0 = 0xE;
     sp114 = D_8008D8E8;
-    sp118 = D_8008ED80.m4;
+    sp118 = hudRec.m4;
     func_80030940(&matchModeState, &spF0, sp30);
-    func_80045200(&D_8008ED80, 1);
-    D_8008ED80.m4 = 2;
-    drawHudRec(&D_8008ED80, 0, 0x42, 0, 0x280, 1, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, 0, 0x4D, 0, 0x280, 1, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, 0, 0xCC, 0, 0x280, 1, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, 0, 0x43, 0, 0x280, 1, 0x7F, 0x93, 0x86, 0, 0);
-    drawHudRec(&D_8008ED80, 0, 0x44, 0, 0x280, 8, 0x59, 0x63, 0x5C, 0, 0);
-    drawHudRec(&D_8008ED80, 0, 0x4C, 0, 0x280, 1, 0x2E, 0x35, 0x3B, 0, 0);
+    func_80045200(&hudRec, 1);
+    hudRec.m4 = 2;
+    drawHudRec(&hudRec, 0, 0x42, 0, 0x280, 1, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, 0, 0x4D, 0, 0x280, 1, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, 0, 0xCC, 0, 0x280, 1, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, 0, 0x43, 0, 0x280, 1, 0x7F, 0x93, 0x86, 0, 0);
+    drawHudRec(&hudRec, 0, 0x44, 0, 0x280, 8, 0x59, 0x63, 0x5C, 0, 0);
+    drawHudRec(&hudRec, 0, 0x4C, 0, 0x280, 1, 0x2E, 0x35, 0x3B, 0, 0);
     D_8008D8E8 = 1;
     func_80039738(&D_8008CF28, 0, 0, 0x66, 0x43, &D_8007636C);
     if ((*(&arg0)) != 0) {
@@ -115,30 +115,30 @@ for (;;)
 {
     if (var_s3 < 0xE) {
         if (var_s3 & 1) {
-            drawHudRec(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xA8, 0x70, 0, 1, 0);
+            drawHudRec(&hudRec, 0, var_s5, 0, 0x280, 9, 0xA8, 0x70, 0, 1, 0);
         } else {
-            drawHudRec(&D_8008ED80, 0, var_s5, 0, 0x280, 9, 0xFF, 0x70, 0xE8, 1, 0);
+            drawHudRec(&hudRec, 0, var_s5, 0, 0x280, 9, 0xFF, 0x70, 0xE8, 1, 0);
         }
         if (var_s3 < spF0) {
       u8 sp[256];
-            func_80030B14(&matchModeState, M2C_FIELD((sp + var_s3), u8 *, 0x30), &spF4, &spF8, &spFC, &spFE, &sp100, &sp102, &sp104, &sp106, &sp108, &sp10C);
+            loadPlayerRecord(&matchModeState, M2C_FIELD((sp + var_s3), u8 *, 0x30), &spF4, &spF8, &spFC, &spFE, &sp100, &sp102, &sp104, &sp106, &sp108, &sp10C);
             var_s0 = 4;
             if (sp10C != 0) {
                 var_s0 = 6;
             }
-            sprintfToBuffer(sp40, &D_80076030, spF4 + 1);
+            sprintfToBuffer(sp40, &strFmtInt, spF4 + 1);
             temp_s1 = var_s6 >> 0x10;
             func_80039738(hoist_D_8008CF28, var_s0, 1, 0x50, temp_s1, sp40);
             func_80039738(hoist_D_8008CF28, var_s0, 0, 0x66, temp_s1, spF8);
             if ((*(&arg0)) != 0) {
-                sprintfToBuffer(sp40, &D_80076030, sp106);
+                sprintfToBuffer(sp40, &strFmtInt, sp106);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
-                sprintfToBuffer(sp40, &D_80076030, sp106 + spFE);
+                sprintfToBuffer(sp40, &strFmtInt, sp106 + spFE);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
-                func_80024EE0(sp108, sp40);
+                formatDollarAmount(sp108, sp40);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
             } else {
-                sprintfToBuffer(sp40, &D_80076030, spFE);
+                sprintfToBuffer(sp40, &strFmtInt, spFE);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
                 func_80024FDC(sp40, spFE, spFC);
                 func_80039738(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
@@ -153,21 +153,21 @@ for (;;)
     }
 break;
 }
-    drawHudRec(&D_8008ED80, 0x5E, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, 0x5E, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80030EBC(&matchModeState);
     var_v1 = 0;
     if (matchModeState.m44 == 9) {
-        var_v1 = func_800315E0(&matchModeState) != 0;
+        var_v1 = isPlayerIdFree(&matchModeState) != 0;
     }
     if (var_v1 != 0) {
         sp50[0] = 0;
     }
     var_v1_2 = 0;
     if (matchModeState.m44 == 9) {
-        var_v1_2 = func_800315E0(&matchModeState) != 0;
+        var_v1_2 = isPlayerIdFree(&matchModeState) != 0;
     }
     if (var_v1_2 != 0) {
         var_a3 = &D_800763B0;

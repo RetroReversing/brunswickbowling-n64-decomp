@@ -23,11 +23,11 @@ extern M2C_UNK D_80095BD0;
 extern M2C_UNK D_80095C08;
 extern M2C_UNK D_80095C40;
 extern M2C_UNK D_80095C70;
-extern s32 D_8009C640;
+extern s32 scoreCellBuf;
 extern s16 D_8009C730;
 extern M2C_UNK D_8009C770;
 extern u8 D_8009C772;
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 extern s32 D_8009CD80;
 
 #define sp60 (*(u16 *)(sp + 0x60))
@@ -231,7 +231,7 @@ void func_80049F14(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, f32 a
 block_10:
             memsetBytes(&D_8009C730, -1, 0x40);
             spF0 = D_8009CD80;
-            var_s0 = D_8009CC60;
+            var_s0 = gfxDlCursor;
             M2C_FIELD(&D_8009C770, s16 *, 0) = 0;
             temp_v0_2 = var_s1 & 0x7FF0;
             if ((var_s1 & 0xF0) != D_8009C772) {
@@ -343,7 +343,7 @@ block_10:
                             temp_v1_8 = *var_a0;
                             var_a2 += 1;
                             if (temp_v1_8 != -1) {
-                                * ( s8 * ) ( D_8009C640 + temp_v1_8 ) = 0xFF ;
+                                * ( s8 * ) ( scoreCellBuf + temp_v1_8 ) = 0xFF ;
                                 *var_a0 = -1;
                             }
                             var_a0 += 1;
@@ -822,7 +822,7 @@ block_166:
                             var_t0 = temp_t0_3 + 2 + 2;
                             sp64 = temp_v0_5;
 loop_175:
-                            temp_v0_6 = *(s32 *)(D_8009C640 + (*var_a3 + temp_t5_2));
+                            temp_v0_6 = *(s32 *)(scoreCellBuf + (*var_a3 + temp_t5_2));
                             if (temp_v0_6 == 0xFF) {
                                 switch (var_a2_2) { /* switch 4; irregular */
                                 case 1:             /* switch 4 */
@@ -845,14 +845,14 @@ loop_187:
                                 }
                                 temp_v1_17 = (&D_8009C730)[M2C_FIELD(&D_8009C770, s16 *, 0)];
                                 if (temp_v1_17 != -1) {
-                                    * ( s8 * ) ( D_8009C640 + temp_v1_17 ) = 0xFF ;
+                                    * ( s8 * ) ( scoreCellBuf + temp_v1_17 ) = 0xFF ;
                                 }
                                 var_t1 += 8;
                                 var_t3 += 8;
                                 var_s0 += 8;
                                 temp_v0_8 = *var_a3 + temp_t5_2;
                                 (&D_8009C730)[M2C_FIELD(&D_8009C770, s16 *, 0)] = temp_v0_8;
-                                *(s32 *)(D_8009C640 + temp_v0_8) = M2C_FIELD(&D_8009C770, u8 *, 1);
+                                *(s32 *)(scoreCellBuf + temp_v0_8) = M2C_FIELD(&D_8009C770, u8 *, 1);
                                 temp_a0_13 = (u16) M2C_FIELD(&D_8009C770, s16 *, 0);
                                 M2C_FIELD(var_t1, s32 *, -4) = (s32) ((((M2C_FIELD(&D_8009C770, s16 *, 0) * 2) & 0xFF) << 0x10) | 0x0400040F);
                                 temp_v0_9 = temp_a0_13 + 1;
@@ -887,12 +887,12 @@ loop_187:
                 temp_v1_18 = *var_a0_2;
                 var_a2_3 += 1;
                 if (temp_v1_18 != -1) {
-                    * ( s8 * ) ( D_8009C640 + temp_v1_18 ) = 0xFF ;
+                    * ( s8 * ) ( scoreCellBuf + temp_v1_18 ) = 0xFF ;
                 }
                 var_a0_2 += 1;
             } while (var_a2_3 < 0x20);
             temp_t9 = spF0 + (M2C_FIELD(arg0, u32 *, 0x14) << 6);
-            D_8009CC60 = var_s0;
+            gfxDlCursor = var_s0;
             spF0 = temp_t9;
             D_8009CD80 = temp_t9;
         }

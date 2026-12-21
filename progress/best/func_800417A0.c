@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016044(void **, M2C_UNK *);          /* extern */
+M2C_UNK setPlayerName(void **, M2C_UNK *);          /* extern */
 M2C_UNK listInsertAfter(void *, s32 *);               /* extern */
 M2C_UNK sprintfToBuffer(void *, M2C_UNK *, s32);      /* extern */
 extern M2C_UNK D_80079640;
@@ -36,7 +36,7 @@ void func_800417A0(void *arg0_in, void **arg1) {
     temp_v0 = *arg1;
     M2C_FIELD(temp_v0, M2C_UNK (**)(void *, s32 *), 0x14)(arg1 + M2C_FIELD(temp_v0, s16 *, 0x10), &sp40);
     sprintfToBuffer(arg0 + 0x18, &D_80079640, sp40);
-    func_80016044(M2C_FIELD(arg0, void ***, 0x14), &D_80079644);
+    setPlayerName(M2C_FIELD(arg0, void ***, 0x14), &D_80079644);
     sp18 = arg0;
     sp30 = arg0;
     sp28 = arg0;

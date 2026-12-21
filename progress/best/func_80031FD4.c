@@ -18,7 +18,7 @@ M2C_UNK func_8001161C(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK func_80011664(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK func_800116AC(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK playerCount;
-extern u8 D_80081A08[];
+extern u8 playerOrder[];
 extern u8 D_80081A6C[];
 extern M2C_UNK D_80082760;
 
@@ -64,7 +64,7 @@ void func_80031FD4(void *arg0) {
     func_80011664(&D_80083BA8, arg0 + 0x88, 2);
     func_800116AC(&D_80083BA8, &playerCount, 3);
     for (var_s1_2 = 0; var_s1_2 < 0x64U; var_s1_2++) {
-        func_800115D4(&D_80083BA8, &D_80081A08[var_s1_2], 7);
+        func_800115D4(&D_80083BA8, &playerOrder[var_s1_2], 7);
     }
     var_s1_2 = 0;
     do {

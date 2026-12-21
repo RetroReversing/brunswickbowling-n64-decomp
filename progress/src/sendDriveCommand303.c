@@ -24,7 +24,7 @@ typedef struct {
 
 /* Sends drive command 0x80000303 from src to dst and returns the signed 16-bit result.
  * Uses the message queue when the drive thread is up (mode 2), otherwise calls the drive directly. */
-s32 sendDriveCommand303(s32 src, s32 dst) {
+/* Sends drive command 0x80000303 from src to dst and returns the signed 16-bit result; uses the IO message queue in mode 2, otherwise calls the drive directly. */ s32 sendDriveCommand303(s32 src, s32 dst) {
     Msg8000AC10 msg;
     s32 result;
     s32 handle;

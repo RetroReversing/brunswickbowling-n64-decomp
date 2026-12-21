@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80022250(M2C_UNK *, s32, s32, s32);    /* extern */
+M2C_UNK dispatchChildMessage(M2C_UNK *, s32, s32, s32);    /* extern */
 M2C_UNK func_8003FD9C(void *, s32, M2C_UNK);        /* extern */
 extern f64 D_80079128;
 extern f32 D_80079130;
 extern f32 D_80079134;
 extern M2C_UNK D_8007D700;
 extern M2C_UNK D_8008BA90;
-extern u32 D_8008E9E0;
+extern u32 blinkTimer;
 extern s32 D_8008EAB4[];
 extern u8 D_8009C220[];
 extern u16 playerScores[];
@@ -85,16 +85,16 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
     var_t8 = var_a1;
     temp = (D_8009C528 + 0x3D) % 62;
     do { var_t5 = temp;
-    if ((u32) D_8008E9E0 >= (u32) M2C_FIELD(arg0, u32 *, 0x2C)) {
+    if ((u32) blinkTimer >= (u32) M2C_FIELD(arg0, u32 *, 0x2C)) {
         var_ft0 = (f64) D_8009DB84;
-        var_a1 = &D_8008E9E0;
+        var_a1 = &blinkTimer;
         if (D_8009DB84 < 0) {
             var_ft0 += D_80079128;
         }
         temp_fv0 = 16.666666f;
         temp_fv0 *= ((f32) var_ft0);
         var_a0 = (u32) temp_fv0;
-        D_8008E9E0 += var_a0;
+        blinkTimer += var_a0;
     }
     var_t7 = D_8009C430;
     var_t1 = &D_8009C528;
@@ -102,8 +102,8 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
     var_t2 = (s32 *) playerScores; } while (0);
     var_t6 = D_8008EAB4;
     var_t4 = &D_8007D700;
-    do { do { sp10 = D_8008E9E0 - M2C_FIELD(arg0, u32 *, 0x28); } while (0); } while (0);
-    M2C_FIELD(arg0, u32 *, 0x2C) = (u32) D_8008E9E0;
+    do { do { sp10 = blinkTimer - M2C_FIELD(arg0, u32 *, 0x28); } while (0); } while (0);
+    M2C_FIELD(arg0, u32 *, 0x2C) = (u32) blinkTimer;
     for (;;) {
 s32 __block_var_s5;
 
@@ -139,7 +139,7 @@ __repair_temp_s2_arm = temp_s2;
                                                 if (*(u16 *)((u8 *)var_t2 + (*var_t1 * 2) + __repair_entry_temp_a1) & temp_a1_2) {
                                                     if (M2C_FIELD(var_t4, s32 *, 4) == 0) {
                                                         var_v1 = 1;
-                                                        M2C_FIELD(var_t4, u32 *, 0xC) = (u32) D_8008E9E0;
+                                                        M2C_FIELD(var_t4, u32 *, 0xC) = (u32) blinkTimer;
                                                     } else {
                                                         M2C_FIELD(var_t4, s32 *, 0) = var_t0;
                                                         var_v1 = M2C_FIELD(var_t4, s32 *, 8) != 0;
@@ -170,7 +170,7 @@ __repair_temp_s2_arm = temp_s2;
                                                             sp30 = var_t6;
                                                             sp34 = var_t7;
                                                             sp38 = (s32) var_t8;
-                                                            func_80022250(&D_8008BA90, __repair_temp_s2_arm & 0xFF, temp_a2, temp_a3);
+                                                            dispatchChildMessage(&D_8008BA90, __repair_temp_s2_arm & 0xFF, temp_a2, temp_a3);
                                                             var_s0 += 1;
                                                         }
                                                     }
@@ -206,7 +206,7 @@ do {
         var_t5 = (s32) (temp_a1_3 + 1) % 62;
         *var_t1 = (temp_a0_2 + 1) % 62;
     }
-    if ((u32) D_8008E9E0 < (u32) M2C_FIELD(arg0, u32 *, 0x28)) {
+    if ((u32) blinkTimer < (u32) M2C_FIELD(arg0, u32 *, 0x28)) {
         M2C_FIELD(arg0, u32 *, 0x24) = 0U;
     }
     temp_v0 = M2C_FIELD(arg0, u32 *, 0x24);

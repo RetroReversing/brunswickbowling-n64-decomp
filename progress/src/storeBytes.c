@@ -3,19 +3,19 @@
 void piWriteWord(s32 *, s32);
 void func_80054FB4(s32, u8);
 
-/* Copies count bytes from bytes to addr, storing single bytes up to a word boundary and then whole words. */ void storeBytes(u32 addr, u8 *bytes, u32 count) {
-    while (count != 0 && (addr & 3) != 0) {
-        func_80054FB4(addr++, *bytes++);
-        count--;
+/* Copies count bytes from bytes to addr, storing single bytes up to a word boundary and then whole words. */ void storeBytes(u32 dstAddr, u8 *src, u32 byteCount) {
+    while (byteCount != 0 && (dstAddr & 3) != 0) {
+        func_80054FB4(dstAddr++, *src++);
+        byteCount--;
     }
-    while (count >= 4) {
-        piWriteWord((s32 *) addr, (bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3]);
-        addr += 4;
-        bytes += 4;
-        count -= 4;
+    while (byteCount >= 4) {
+        piWriteWord((s32 *) dstAddr, (src[0] << 24) | (src[1] << 16) | (src[2] << 8) | src[3]);
+        dstAddr += 4;
+        src += 4;
+        byteCount -= 4;
     }
-    while (count != 0) {
-        func_80054FB4(addr++, *bytes++);
-        count--;
+    while (byteCount != 0) {
+        func_80054FB4(dstAddr++, *src++);
+        byteCount--;
     }
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8000FA40();
+s32 averageFrames();
 extern s32 D_8007B210;
 extern char D_8007BB04[];
 extern s32 D_8007C3F4;
@@ -43,9 +43,9 @@ __repair_literal = 1;
             var_s1 = var_s4 + 4;
             temp_s2 = (var_s1 * 2) + __base_D_8007BB04;
             do { do { do { do { temp_s0 = ((var_s4 + 2) * 2) + __base_D_8007BB04; } while (0); } while (0); } while (0); } while (0);
-            do { do { do { do { do { func_8000FA40(D_8007C3F4 + (*temp_s1 * 0x48), D_8007C3F4 + (*temp_s2 * 0x48), D_8007C3F4 + (*temp_s0 * 0x48)); } while (0); } while (0); } while (0); } while (0); } while (0);
-            do { do { do { do { func_8000FA40(D_8007C3F4 + (*temp_s1 * 0x48), D_8007C3F4 + (*temp_s0 * 0x48), D_8007C3F4 + (*(u16 *)(((named_sum = var_s4 + 1) + ((var_s4 + 1) * 1)) + __base_D_8007BB04) * 0x48)); } while (0); } while (0); } while (0); } while (0);
-            func_8000FA40(D_8007C3F4 + (*temp_s0 * 0x48), D_8007C3F4 + (*temp_s2 * 0x48), D_8007C3F4 + (*(u16 *)(((temp = var_s4 + 3) * 2) + __base_D_8007BB04) * 0x48));
+            do { do { do { do { do { averageFrames(D_8007C3F4 + (*temp_s1 * 0x48), D_8007C3F4 + (*temp_s2 * 0x48), D_8007C3F4 + (*temp_s0 * 0x48)); } while (0); } while (0); } while (0); } while (0); } while (0);
+            do { do { do { do { averageFrames(D_8007C3F4 + (*temp_s1 * 0x48), D_8007C3F4 + (*temp_s0 * 0x48), D_8007C3F4 + (*(u16 *)(((named_sum = var_s4 + 1) + ((var_s4 + 1) * 1)) + __base_D_8007BB04) * 0x48)); } while (0); } while (0); } while (0); } while (0);
+            averageFrames(D_8007C3F4 + (*temp_s0 * 0x48), D_8007C3F4 + (*temp_s2 * 0x48), D_8007C3F4 + (*(u16 *)(((temp = var_s4 + 3) * 2) + __base_D_8007BB04) * 0x48));
             var_s4 = var_s1;
             var_s1 = var_s4 * 2;
         }

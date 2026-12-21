@@ -24,7 +24,7 @@ extern s32 D_8009C778;
 extern s32 D_8009C77C;
 extern s32 D_8009C780[];
 extern u16 D_8009C788;
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 typedef struct { unsigned int w0; unsigned int w1; } CursorCommand;
 
 typedef struct { unsigned char pad_0[80]; unsigned short field_50; unsigned char pad_52[2]; int field_54; int field_58; int field_5C; int field_60; float field_64; int field_68; } __repair_record_temp_t1;
@@ -63,14 +63,14 @@ void func_80048724(void) {
                     func_80049F14(((__repair_record_temp_t1*)temp_t1)->field_54, temp_t1, ((__repair_record_temp_t1*)temp_t1)->field_58, ((__repair_record_temp_t1*)temp_t1)->field_5C, ((__repair_record_temp_t1*)temp_t1)->field_60, ((__repair_record_temp_t1*)temp_t1)->field_64, ((__repair_record_temp_t1*)temp_t1)->field_68, (s32) ((__repair_record_temp_t1*)temp_t1)->field_50);
                     goto offset_update;
                 case 1:
-                    temp_t0 = (CursorCommand *)D_8009CC60;
+                    temp_t0 = (CursorCommand *)gfxDlCursor;
                     temp_t0 += 1;
                     var_t0 = temp_t0 + 1;
-                    p8009CC60 = D_8009CC60;
+                    p8009CC60 = gfxDlCursor;
                     ((CursorCommand *)p8009CC60)->w0 = 0xBC000002;
-                    p8009CC60 = D_8009CC60;
+                    p8009CC60 = gfxDlCursor;
                     ((CursorCommand *)p8009CC60)->w1 = 0x80000040;
-                    p8009CC60 = D_8009CC60;
+                    p8009CC60 = gfxDlCursor;
                     var_a0 = D_8009C780 + D_80095B28;
                     ((CursorCommand *)p8009CC60)[1].w0 = 0x03860010; do { } while (0);
                     temp_t0->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 8);
@@ -78,12 +78,12 @@ void func_80048724(void) {
                     temp_t0[1].w0 = 0x03880010;
                     goto block_18;
                 case 2:
-                    temp_t0_2 = (CursorCommand *)D_8009CC60 + 1;
+                    temp_t0_2 = (CursorCommand *)gfxDlCursor + 1;
                     temp_t0 = temp_t0_2 + 1;
-                    p8009CC60 = D_8009CC60;
+                    p8009CC60 = gfxDlCursor;
                     ((CursorCommand *)p8009CC60)->w0 = 0xBC000002;
-                    ((CursorCommand *)D_8009CC60)->w1 = 0x80000060;
-                    ((CursorCommand *)D_8009CC60)[1].w0 = 0x03860010;
+                    ((CursorCommand *)gfxDlCursor)->w1 = 0x80000060;
+                    ((CursorCommand *)gfxDlCursor)[1].w0 = 0x03860010;
                     var_a0 = D_8009C780 + D_80095B28;
                     temp_t0_2->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 8);
                     temp_t0_2[1].w0 = 0x03880010;
@@ -93,11 +93,11 @@ void func_80048724(void) {
                     temp_t0[1].w0 = 0x038A0010;
                     goto block_18;
                 case 3:
-                    temp_t0 = (CursorCommand *)D_8009CC60 + 1;
+                    temp_t0 = (CursorCommand *)gfxDlCursor + 1;
                     temp_t0_2 = temp_t0 + 1;
-                    ((CursorCommand *)D_8009CC60)->w0 = 0xBC000002;
-                    ((CursorCommand *)D_8009CC60)->w1 = 0x80000080;
-                    ((CursorCommand *)D_8009CC60)[1].w0 = 0x03860010;
+                    ((CursorCommand *)gfxDlCursor)->w0 = 0xBC000002;
+                    ((CursorCommand *)gfxDlCursor)->w1 = 0x80000080;
+                    ((CursorCommand *)gfxDlCursor)[1].w0 = 0x03860010;
                     var_a0 = D_8009C780 + D_80095B28;
                     temp_t0->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38) + 8);
                     temp_t0[1].w0 = 0x03880010;
@@ -112,7 +112,7 @@ void func_80048724(void) {
                     goto offset_update;
                 }
 block_18:
-                D_8009CC60 = var_a1 + 1;
+                gfxDlCursor = var_a1 + 1;
                 var_a1->w1 = (s32) (*var_a0 + (((__repair_record_temp_t1*)temp_t1)->field_54 * 0x38));
 offset_update:
                 var_s2 += 0x6C;

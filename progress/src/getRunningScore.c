@@ -1,5 +1,5 @@
-s32 func_8002C4E0(void *);
-s16 func_8002CB54(s32, s32, s32, s32);
+s32 isFrameOver(void *);
+s16 getBonusRollPins(s32, s32, s32, s32);
 /* Returns the running score up to frameIdx: a stored total when the frame is already scored, otherwise it adds each pending frame's pins plus strike/spare bonus rolls. */ s16 getRunningScore(void *scorecard, s32 frameIdx)
 {
   u32 requested_offset;
@@ -30,7 +30,7 @@ s16 func_8002CB54(s32, s32, s32, s32);
   if (frameIdx < nextFrame)
     goto done;
   {
-    if (func_8002C4E0((void *) ((u32) scorecard + requested_offset)) != 0)
+    if (isFrameOver((void *) ((u32) scorecard + requested_offset)) != 0)
     {
       /*__repair_loop_weight*/do { rollIdx = 0; } while (0);
       if ((*((u8 *) (((char *) var_s4) + 0x12))) != 0)
@@ -44,14 +44,14 @@ s16 func_8002CB54(s32, s32, s32, s32);
           if (temp_v1 & 2)
           {
             var_a3 = 2;
-            var_s0 += func_8002CB54((s32) scorecard, nextFrame, rollIdx, 1);
-            runningTotal = var_s0 + func_8002CB54((s32) scorecard, nextFrame, rollIdx, var_a3);
+            var_s0 += getBonusRollPins((s32) scorecard, nextFrame, rollIdx, 1);
+            runningTotal = var_s0 + getBonusRollPins((s32) scorecard, nextFrame, rollIdx, var_a3);
           }
           else
             if (temp_v1 & 4)
           {
             var_a3_b1 = 1;
-            runningTotal = var_s0 + func_8002CB54((s32) scorecard, nextFrame, rollIdx, (unsigned char) var_a3_b1);
+            runningTotal = var_s0 + getBonusRollPins((s32) scorecard, nextFrame, rollIdx, (unsigned char) var_a3_b1);
           }
           rollIdx += 1;
         }

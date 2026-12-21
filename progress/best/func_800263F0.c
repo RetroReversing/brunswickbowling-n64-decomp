@@ -1,11 +1,11 @@
-extern char D_8008B130[];
+extern char pointsConfigTable[];
 extern char D_8008B22C[];
 extern char D_8008B268[];
 extern char matchModeState[];
 extern char D_8008C250[];
 extern char D_8008CEB0[];
 extern char D_8008CEEC[];
-extern char D_8008ED80[];
+extern char hudRec[];
 extern s32 pinScoringDisabled;
 extern char *D_8008ABD4;
 extern char D_8008C2D0[];
@@ -47,7 +47,7 @@ void func_800263F0(void) {
     s32 idx;
     s32 v;
 
-    func_80044FB0(D_8008ED80, 0);
+    func_80044FB0(hudRec, 0);
     __base_D_8008B130 = matchModeState;
     if (*(s32 *)(__base_D_8008B130 + 0x18) != 0) {
 char *b;
@@ -58,7 +58,7 @@ char *b;
         *(s16 *)(b + 0x12) = 0x38;
         idx = *(s32 *)(__base_D_8008B130 + 4);
         func_80037310((s32)b);
-        __base_D_8008B130 = D_8008B130;
+        __base_D_8008B130 = pointsConfigTable;
         rec = __base_D_8008B130 + idx * 0x1C;
         sprintfToBuffer(sp18, D_800760C4, *(s32 *)(rec + 0xC));
         func_80039738(D_8008CEEC, 0, 1, 0x140, 0x7D, (s32)sp18);

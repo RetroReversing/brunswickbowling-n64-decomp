@@ -17,7 +17,7 @@ s32 func_800162E0(s32 *, s32 **, s32); /* extern */
 s32 listInsertAfter();       /* extern */
 extern s32 * data_80081CE8;
 extern s32 *D_80081CE8;
-extern s32 D_80082780;
+extern s32 tempoEventObj;
 extern s32 D_800891B0;
 extern s32 D_80089D20;
 extern s32 D_80089D2C;
@@ -84,6 +84,6 @@ loop_1:
         { var_s2 += 16; }
         goto loop_1;
     }
-    func_800162E0(&D_80082780, &D_80081CE8, 0);
+    func_800162E0(&tempoEventObj, &D_80081CE8, 0);
 }
  }

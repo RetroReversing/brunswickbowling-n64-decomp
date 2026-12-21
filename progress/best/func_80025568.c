@@ -22,7 +22,7 @@ extern s32 D_80089924;
 extern s32 D_80089928;
 extern M2C_UNK D_8008CEB0;
 extern s32 D_8008D8E8;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 extern s32 D_8008ED84;
 
 void func_80025568(void) {
@@ -36,10 +36,10 @@ void func_80025568(void) {
     s32 var_s2;
     s32 var_s3;
 
-    temp_s7 = M2C_FIELD(&D_8008ED80, s32 *, 4);
+    temp_s7 = M2C_FIELD(&hudRec, s32 *, 4);
     temp_s6 = D_8008D8E8;
     D_8008D8E8 = D_80089918;
-    M2C_FIELD(&D_8008ED80, s32 *, 4) = (s32) D_80089918;
+    M2C_FIELD(&hudRec, s32 *, 4) = (s32) D_80089918;
     if ((D_800898FC != NULL) && (*D_800898FC != 0)) {
         var_s3 = D_80089928;
         if (var_s3 < 0) {
@@ -49,7 +49,7 @@ void func_80025568(void) {
         if (var_s1 < 0) {
             var_s1 = 0x82;
         }
-        drawHudRec(&D_8008ED80, var_s3 - ((s32) D_80089920 >> 1), var_s1 - ((s32) D_8008991C >> 1), 0, D_80089920, D_8008991C, 8, 8, 8, 2, 0);
+        drawHudRec(&hudRec, var_s3 - ((s32) D_80089920 >> 1), var_s1 - ((s32) D_8008991C >> 1), 0, D_80089920, D_8008991C, 8, 8, 8, 2, 0);
         var_v1 = D_800898FC;
         var_s2 = 0;
         if (*var_v1 != 0) {

@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 
 s32 allocSeqSlotVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 seqDefaultBank;
-extern void *D_800A5A88;
-extern void *D_800A5A8C;
+extern void *voiceBank;
+extern void *queuedVoiceBank;
 
 s32 func_8005B600(s32 arg0) {
     s32 temp_v0;
     void *var_a0;
 
-    var_a0 = D_800A5A8C;
+    var_a0 = queuedVoiceBank;
     if (var_a0 == NULL) {
-        var_a0 = D_800A5A88;
+        var_a0 = voiceBank;
         if (var_a0 == NULL) {
             seqDefaultBank = 0;
             return 0;
         }
         goto block_4;
     }
-    D_800A5A8C = NULL;
+    queuedVoiceBank = NULL;
 block_4:
     if (seqDefaultBank == 0) {
         seqDefaultBank = M2C_FIELD(var_a0, s32 *, 0x10);

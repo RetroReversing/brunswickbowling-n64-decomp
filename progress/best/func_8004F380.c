@@ -3,7 +3,7 @@ typedef struct {
     u32 w1;
 } GfxPair;
 
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 
 void func_8004F380(u16 low_y, u32 arg1) {
     GfxPair *gdl;
@@ -27,7 +27,7 @@ void func_8004F380(u16 low_y, u32 arg1) {
     cmd_color = 0x00504240;
     cmd_cycle = 0xFCFFFFFF;
     cmd_othermode = 0xFFFDF6FB;
-    gdl = (GfxPair *)D_8009CC60;
+    gdl = (GfxPair *)gfxDlCursor;
     g0 = gdl++;
     g1 = gdl++;
     g2 = gdl++;
@@ -47,7 +47,7 @@ void func_8004F380(u16 low_y, u32 arg1) {
     low_x = *(u16 *)((u8 *)arg0 + 0);
     low_y = *(u16 *)((u8 *)arg0 + 2);
     clear = gdl++;
-    D_8009CC60 = gdl;
+    gfxDlCursor = gdl;
     pixel->w1 = (((u32)low_x & 0x3FF) << 14) | (((u32)low_y & 0x3FF) << 2);
     clear->w0 = 0xE7000000;
     clear->w1 = 0;

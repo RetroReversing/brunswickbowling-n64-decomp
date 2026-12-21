@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8001DAD8();
 s32 func_800235F0();
 s32 func_80023634();
-s32 func_8003E7FC();
+s32 initFaceSprites();
 s32 func_8003F2B8();
 extern char D_80075304[];
 extern char D_8007531C[];
@@ -87,7 +87,7 @@ void func_8001DBF4(void *arg0) {
         } else if (arg0 == D_80083588) {
             func_80023634(arg0, D_80075334, D_800991C0, 7, D_800835E8, 0);
             func_8003F2B8(D_80083AF0);
-            func_8003E7FC(D_80083AF0);
+            initFaceSprites(D_80083AF0);
         }
     }
     func_8001DAD8(arg0);

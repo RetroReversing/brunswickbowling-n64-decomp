@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern short D_80083764;
 s32 func_80020578();
 s32 func_800205B4();
-s32 func_8002094C();
+s32 saveBowlerToPak();
 s32 func_800233FC();
 s32 func_80040A5C();
 s32 func_80041690();
@@ -27,21 +27,21 @@ extern s32 D_80082F8C;
 extern char D_800836F0[];
 extern char D_80083744[];
 extern char D_80083BA8[];
-extern char D_8008EB34[];
+extern char pfsOpState[];
 
 s32 func_8001E3E0(void) {
     char *__base_D_80081AD0;
 
     __base_D_80081AD0 = playerNameTable;
-    func_80040A5C(D_8008EB34, 0, -1);
-    func_800416B4(D_8008EB34);
+    func_80040A5C(pfsOpState, 0, -1);
+    func_800416B4(pfsOpState);
     if (D_80082F8C == D_800836F0) {
-        func_8002094C(D_80083BA8, (currentPlayer * 0x1C4) + playerRecs, *(s32 *)((currentPlayer * 4) + __base_D_80081AD0), currentPlayer);
+        saveBowlerToPak(D_80083BA8, (currentPlayer * 0x1C4) + playerRecs, *(s32 *)((currentPlayer * 4) + __base_D_80081AD0), currentPlayer);
     } else {
         func_800233FC(D_80083744);
         func_80020578(D_80083BA8);
         func_800205B4(D_80083BA8);
     }
-    func_80041690(D_8008EB34);
+    func_80041690(pfsOpState);
     return 1;
 }

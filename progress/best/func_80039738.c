@@ -7,7 +7,7 @@ extern Tbl1 currentFont;
 extern D8E8T D_8008D8E8;
 extern s32 D_8008C5D0;
 extern Slot D_8008CD70, D_8008CDF0, D_8008CE30, D_8008CDB0, D_8008CCF0, D_8008CD30, D_8008CE70;
-extern s32 func_80039BC4(s32 *, u8 *);
+extern s32 measureNameWidth(s32 *, u8 *);
 extern void func_80051188(void *);
 
 #define A0U16(off) (*(u16 *)((u8 *)arg0 + (off)))
@@ -91,9 +91,9 @@ void func_80039738(s32 *arg0, u32 arg1, s32 arg2, s32 arg3, u16 arg4, u8 *arg5) 
     }
 
     if (arg2 == 1) {
-        s2 -= func_80039BC4(arg0, s4) >> 1;
+        s2 -= measureNameWidth(arg0, s4) >> 1;
     } else if (arg2 == 2) {
-        s2 -= func_80039BC4(arg0, s4);
+        s2 -= measureNameWidth(arg0, s4);
     }
 
     while (1) {

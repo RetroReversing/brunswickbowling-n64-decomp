@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80024EE0(s32, M2C_UNK *);              /* extern */
+M2C_UNK formatDollarAmount(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_8002A890(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32); /* extern */
 s32 func_8002DC00(M2C_UNK *, s32);                  /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
@@ -57,7 +57,7 @@ void func_800177C0(void) {
 
     var_s1 = 0;
     if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
-        func_80024EE0(M2C_FIELD(&pinScoringDisabled, s32 *, 0x1C), sp20);
+        formatDollarAmount(M2C_FIELD(&pinScoringDisabled, s32 *, 0x1C), sp20);
         if (M2C_FIELD(&pinScoringDisabled, s32 *, 8) != 0) {
             if (M2C_FIELD(&pinScoringDisabled, s32 *, 0xC) == currentPlayer) {
                 sprintfToBuffer(sp40, &D_8007430C, M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C) - 0xB);

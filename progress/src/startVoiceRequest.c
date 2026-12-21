@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 claimVoiceSlot();
 s32 releaseIdleVoiceSlot();
 void releaseVoiceSlot();
-s32 func_8005B680();
+s32 startVoiceFromBank();
 s32 setVoiceChannelsForOwner();
 s16 findFreeVoiceSlot();
 extern char D_8008C9CC[];
@@ -51,13 +51,13 @@ block_7:
         }
         if (M2C_FIELD(request, s16 *, 0xE) != -1) {
             midTick = M2C_FIELD(request, s16 *, 0xA) + M2C_FIELD(request, s16 *, 0xC);
-            status = func_8005B680((s32) M2C_FIELD(request, s16 *, 0), (s32) (midTick + (midTick >> 0x1F)) >> 1, 0x80, 0, (s32) M2C_FIELD(request, s16 *, 0x12));
+            status = startVoiceFromBank((s32) M2C_FIELD(request, s16 *, 0), (s32) (midTick + (midTick >> 0x1F)) >> 1, 0x80, 0, (s32) M2C_FIELD(request, s16 *, 0x12));
             if (status == 0) {
 __repair_addr = (char *)(((M2C_FIELD(request, s16 *, 0xE) * 4) + D_8008C9CC));
 
                 setVoiceChannelsForOwner(M2C_FIELD(__repair_addr, s32 *, 0x140), 1);
                 midTick2 = M2C_FIELD(request, s16 *, 0xA) + M2C_FIELD(request, s16 *, 0xC);
-                status = func_8005B680((s32) M2C_FIELD(request, s16 *, 0), (s32) (midTick2 + (midTick2 >> 0x1F)) >> 1, 0x80, 0, (s32) M2C_FIELD(request, s16 *, 0x12));
+                status = startVoiceFromBank((s32) M2C_FIELD(request, s16 *, 0), (s32) (midTick2 + (midTick2 >> 0x1F)) >> 1, 0x80, 0, (s32) M2C_FIELD(request, s16 *, 0x12));
                 if (status == 0) {
                     releaseVoiceSlot((s32) &D_8008C9CC, (s32) M2C_FIELD(request, s16 *, 0xE));
                     M2C_FIELD(request, s16 *, 0xE) = -1;

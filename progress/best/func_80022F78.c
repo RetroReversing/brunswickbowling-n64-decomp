@@ -16,7 +16,7 @@ extern int D_800891B0;
 s32 func_800162E0();
 s32 func_80022B18();
 s32 func_80022EF0();
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern u8 D_80089860;
 
 s32 func_80022F78(void *arg0, s32 arg1, s32 arg2) {
@@ -51,24 +51,24 @@ __repair_addr = (char *)(*(s32 *)(void * *)((*(&D_800891B0)) + 4));
         case 0x20F:
             do
             {
-              temp_a1 = M2C_FIELD(D_80082780, void **, 4);
+              temp_a1 = M2C_FIELD(tempoEventObj, void **, 4);
             }
             while (0);
-            sp18 = D_80082780;
-            sp10 = D_80082780;
+            sp18 = tempoEventObj;
+            sp10 = tempoEventObj;
             sp10 = temp_a1;
             do { temp_a0 = M2C_FIELD(arg0, void **, 8); } while (0);
             sp20 = temp_a0;
-            if (D_80082780 == temp_a0) {
+            if (tempoEventObj == temp_a0) {
                 sp28 = temp_a1;
                 sp10 = M2C_FIELD(temp_a1, void **, 4);
             }
 block_11:
-            func_800162E0(&D_80082780, sp10, 1);
+            func_800162E0(&tempoEventObj, sp10, 1);
             break;
         case 0x210:
-            sp10 = D_80082780;
-            temp_v1 = M2C_FIELD(D_80082780, void **, 0);
+            sp10 = tempoEventObj;
+            temp_v1 = M2C_FIELD(tempoEventObj, void **, 0);
             temp_v0 = arg0 + 8;
             sp18 = temp_v0;
             sp10 = temp_v1;
@@ -78,7 +78,7 @@ block_11:
                 sp10 = temp_v0_2;
             }
             {
-            func_800162E0(&D_80082780, sp10, 1);break;}
+            func_800162E0(&tempoEventObj, sp10, 1);break;}
         }
     }
     return 0;

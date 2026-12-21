@@ -19,14 +19,14 @@ M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8003E500(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8001CB70;
 extern M2C_UNK D_80074D70;
-extern M2C_UNK D_80082780;
+extern M2C_UNK tempoEventObj;
 extern s32 D_80083200;
 extern M2C_UNK D_80083430;
 extern M2C_UNK D_80083AF0;
 extern s32 D_8008CEB8;
 extern s32 D_8008CEF4;
 extern s32 D_8008CF30;
-extern M2C_UNK *D_8008ED80;
+extern M2C_UNK *hudRec;
 extern M2C_UNK D_8008F0BC;
 extern M2C_UNK D_8008F0FC;
 
@@ -44,8 +44,8 @@ extern M2C_UNK D_8008F0FC;
     func_800235F0(arg0);
     func_80023634(arg0, &D_80074D70, 0, 0, &D_80083430, 0);
     D_80083200 = 1;
-    D_8008ED80 = (__base_D_8001CB70 = &D_8001CB70);
-    func_800162E0(&D_80082780, 0, 0);
+    hudRec = (__base_D_8001CB70 = &D_8001CB70);
+    func_800162E0(&tempoEventObj, 0, 0);
     func_8003E500(&D_80083AF0, -1);
     __repair_rows: { M2C_FIELD(arg0, s32 *, 0x54) = (s32) M2C_FIELD(&D_80083AF0, s32 *, 0x74); }
 if (0) goto __repair_rows;

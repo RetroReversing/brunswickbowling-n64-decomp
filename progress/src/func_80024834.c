@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8001ACB8(M2C_UNK *);                   /* extern */
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80038204(M2C_UNK *);                   /* extern */
+M2C_UNK stopVoiceBanks(M2C_UNK *);                   /* extern */
 M2C_UNK func_800462AC(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082F00;
 extern M2C_UNK D_8008BA90;
 extern M2C_UNK D_8008C864;
 extern M2C_UNK D_8008C9CC;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern M2C_UNK D_8008F2F0;
 
 void func_80024834(void *arg0, s32 arg1) {
@@ -36,10 +36,10 @@ void func_80024834(void *arg0, s32 arg1) {
         }
         func_800462AC(&D_8008F2F0);
         func_8001ACB8(&D_80082F00);
-        func_80038204(&D_8008C9CC);
+        stopVoiceBanks(&D_8008C9CC);
         __base_D_8008BA90 = &D_8008BA90;
         temp_v1 = M2C_FIELD(__base_D_8008BA90, s32 *, 0x14);
         M2C_FIELD(__base_D_8008BA90, s32 *, 0x14) = 0;
-        D_8008E9E0 = temp_v1;
+        blinkTimer = temp_v1;
     }
 }

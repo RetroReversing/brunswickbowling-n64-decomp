@@ -18,7 +18,7 @@ M2C_UNK func_80043108(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_800431D4(M2C_UNK *);                   /* extern */
 extern M2C_UNK matchModeState;
 extern s32 D_8008B3DC;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 
 s32 func_8002F5B8(void *arg0) {
     s32 temp_v0;
@@ -35,8 +35,8 @@ s32 func_8002F5B8(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x18) - 1;
     M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
     if (temp_v0 == 0) {
-        func_800431D4(&D_8008ED80);
-        func_80043108(&D_8008ED80, D_8008B3DC);
+        func_800431D4(&hudRec);
+        func_80043108(&hudRec, D_8008B3DC);
     }
     return 1;
 }

@@ -18,7 +18,7 @@ M2C_UNK func_8003F328(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* e
 M2C_UNK initMenuSprites(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80083AF0;
 extern M2C_UNK D_8008BA90;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 
 void func_80036C08(void) {
     s8 *temp;
@@ -27,7 +27,7 @@ void func_80036C08(void) {
     temp = (s8 *)(&D_80083AF0);
     (*(s32 *)(temp + (0x9C))) = 0;
     (*(s32 *)((s8 *)(&D_80083AF0) + (0xA0))) = 0;
-    initMenuSprites(&D_8008ED80);
+    initMenuSprites(&hudRec);
     func_8003F328(&D_80083AF0, 0x10A, 0x3C, 0, 0, 0, 0);
     (*(s32 *)((s8 *)(&D_80083AF0) + (0xA0))) = 1;
     (*(s32 *)((s8 *)(&D_80083AF0) + (0x9C))) = 1;

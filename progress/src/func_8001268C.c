@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int statsEnabled;
 extern int D_8008B3CC;
-extern char D_8008B130[];
+extern char pointsConfigTable[];
 extern char matchModeState[];
 
 typedef struct {
@@ -30,7 +30,7 @@ s32 func_8001268C(void *arg0) {
 
     var_a1 = M2C_FIELD(arg0, u8 *, 0x2E);
     if (__g_D_8008B3A4->field_18 != 0) {
-        { char *__fence___base_D_8008B130; { __fence___base_D_8008B130 = D_8008B130; } temp_v0 = var_a1 + M2C_FIELD(((__g_D_8008B3A4->field_28 * 0x1C) + __fence___base_D_8008B130), s8 *, 0x14); }
+        { char *__fence___base_D_8008B130; { __fence___base_D_8008B130 = pointsConfigTable; } temp_v0 = var_a1 + M2C_FIELD(((__g_D_8008B3A4->field_28 * 0x1C) + __fence___base_D_8008B130), s8 *, 0x14); }
         var_a1 = (u8) temp_v0;
         if (temp_v0 <= 0) {
             var_a1 = 1;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 typedef struct { u8 pad_0[0x4]; void * f4; u8 pad_8[0x6C]; void * f74; u8 pad_78[0x3C]; s32 fB4; u8 pad_B8[0x3C]; s32 fF4; } PtrRec_temp_a0;
 s32 claimVoiceSlot(s32 arg0, void *arg1, s16 arg2) {
@@ -20,10 +20,10 @@ s32 claimVoiceSlot(s32 arg0, void *arg1, s16 arg2) {
 
     temp_a0 = arg0 + (arg2 * 4);
     ((PtrRec_temp_a0 *) temp_a0)->f4 = arg1;
-    ((PtrRec_temp_a0 *) temp_a0)->fB4 = (s32) D_8008E9E0;
+    ((PtrRec_temp_a0 *) temp_a0)->fB4 = (s32) blinkTimer;
     M2C_FIELD(arg1, s16 *, 0xE) = arg2;
     M2C_FIELD(arg1, s16 *, 0x14) = 0;
     ((PtrRec_temp_a0 *) temp_a0)->f74 = arg1;
-    ((PtrRec_temp_a0 *) temp_a0)->fF4 = (s32) D_8008E9E0;
+    ((PtrRec_temp_a0 *) temp_a0)->fF4 = (s32) blinkTimer;
     return (s32) arg2;
 }

@@ -571,7 +571,7 @@ typedef struct OSTimer_s {
  OSMesgQueue *mq;
  OSMesg msg;
 } OSTimer;
-extern OSTime func_8005E010(void);
+extern OSTime seqCmdChannelVolume(void);
 extern void osSetTime(OSTime);
 extern int func_8005E530(OSTimer *, OSTime, OSTime,
        OSMesgQueue *, OSMesg);
@@ -629,7 +629,7 @@ extern s32 osPfsInit(OSMesgQueue *, OSPfs *, int);
 extern s32 osPfsReFormat(OSPfs *, OSMesgQueue *, int);
 extern s32 func_80064020(OSPfs *);
 extern s32 func_80059240(OSPfs *, u16, u32, u8 *, u8 *, int, s32 *);
-extern s32 func_8005A340(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
+extern s32 sinF64(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 extern s32 func_80059830(OSPfs *, u16, u32, u8 *, u8 *);
 extern s32 func_80059CD0(OSPfs *, s32, u8, int, int, u8 *);
 extern s32 func_8005A100(OSPfs *, s32, OSPfsState *);

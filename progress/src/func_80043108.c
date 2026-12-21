@@ -1,6 +1,6 @@
 void randRange(s32);
 void func_8003A1C0(void);
-void func_8003B130(void);
+void initAiIndexTable(void);
 void func_8003B244(s32);
 void func_8003B24C(s32);
 extern s32 D_8007D704;
@@ -35,7 +35,7 @@ void func_80043108(void *arg0, s32 arg1) {
         }
     }
     func_8003A1C0();
-    func_8003B130();
+    initAiIndexTable();
     func_8003B244(arg1);
     func_8003B24C(arg1);
 }

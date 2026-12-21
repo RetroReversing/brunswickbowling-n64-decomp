@@ -1,6 +1,6 @@
-s32 func_800315E0();
+s32 isPlayerIdFree();
 extern char playerNames[];
-extern u8 D_80081A08[];
+extern u8 playerOrder[];
 void func_80030940(void *arg0, s32 *arg1, s32 arg2)
 {
   s32 sp10[26];
@@ -26,7 +26,7 @@ s32 __repair_phase_var_a1;
   var_a0 = 0;
   if ((*((s32 *) (((char *) arg0) + 0x44))) == 9)
   {
-    var_a0 = func_800315E0(arg0) != 0;
+    var_a0 = isPlayerIdFree(arg0) != 0;
   }
   var_a2 = 0;
   if (var_a0 == 0)
@@ -74,7 +74,7 @@ s32 __repair_phase_var_a1;
       if (var_a1 < temp_v1) {
             do { 
           var_v0 = (sp10) - (-var_a2);
-          temp_a0 = *(var_a1 + D_80081A08);
+          temp_a0 = *(var_a1 + playerOrder);
           if (((*((s32 *) (((char *) ((temp_a0 * 0x5C) + __base_D_8007F618)) + 0x28))) != 0) || ((var_v0 = (sp10) + var_a2, (var_a1 < (var_s1 + (*arg1))) != 0)))
           {
             *var_v0 = temp_a0;

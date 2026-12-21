@@ -1,8 +1,8 @@
 extern int pinScoringDisabled[3];
 extern int D_8008AB40;
-s32 func_80024EE0();
+s32 formatDollarAmount();
 s32 func_80024FDC();
-s32 func_80025084();
+s32 formatOrdinal();
 u32 randRange();
 s32 func_8002DC00();
 s32 sprintfToBuffer();
@@ -96,7 +96,7 @@ u32 __repair_result___repair_result_r;
                 }
                 sprintfToBuffer(sp18, D_80074004, D_8008AB28, k);
             } else {
-                func_80024EE0(D_8008AB2C, sp18);
+                formatDollarAmount(D_8008AB2C, sp18);
             }
             sprintfToBuffer(&D_8008AAC8, D_80074010, (s32) s1, (u16) sp18);
             return;
@@ -104,7 +104,7 @@ u32 __repair_result___repair_result_r;
         r = randRange(2);
         switch (r) {
         case 0:
-            func_80024EE0(D_8008AB2C, sp18);
+            formatDollarAmount(D_8008AB2C, sp18);
             sprintfToBuffer(&D_8008AAC8, D_80074018, (s32) sp18);
             return;
         case 1:
@@ -273,12 +273,12 @@ block_87:
             sprintfToBuffer(&D_8008AAC8, D_8007421C, *(u16 *)(s0 + 0x1A), (u16) s1);
             return;
         case 6:
-            func_80024EE0(*(s32 *)s0, sp18);
+            formatDollarAmount(*(s32 *)s0, sp18);
             sprintfToBuffer(&D_8008AAC8, D_8007422C, (s32) s1, (u16) sp18);
             return;
         case 7:
             if (tvRoundCounter >= 6) {
-                func_80025084(sp18, *(u16 *)(s0 + 0xE) + 1);
+                formatOrdinal(sp18, *(u16 *)(s0 + 0xE) + 1);
                 sprintfToBuffer(&D_8008AAC8, D_8007423C, sp18, (u16) s1);
                 return;
             }

@@ -24,7 +24,7 @@ s32 func_8001FBDC();
 s32 func_8001FC78();
 s32 func_8002D814();
 s32 func_80036980();
-s32 func_80047A68();
+s32 syncEntryTable();
 s32 func_80047B44();
 extern s32 currentPlayer;
 extern s32 playerNameTable[];
@@ -37,7 +37,7 @@ extern char D_80082ED0[];
 extern char D_80082F00[];
 extern char D_80083950[];
 extern char D_8008AAA0[];
-extern u32 D_8008E9E0;
+extern u32 blinkTimer;
 extern char D_800926E8[];
 
 typedef struct { unsigned char pad[28]; int value; } __repair_field_1C;
@@ -80,7 +80,7 @@ s32 func_800193F4(void *arg0) {
             D_80082D60 = 0;
             D_80082D58 = 1;
             if (D_80082EB8 != 0) {
-                func_80047A68(D_800926E8);
+                syncEntryTable(D_800926E8);
                 D_80082EB8 = 0;
             } else {
                 temp_v0 = func_80047B44(D_800926E8);
@@ -108,7 +108,7 @@ s32 func_800193F4(void *arg0) {
             if (temp_a1 != 0) {
                 temp_a0 = arg0 + (temp_v1 * 2);
                 if (M2C_FIELD(temp_a0, s16 *, 0x24) == -1) {
-                    if (temp_a1 < (u32) D_8008E9E0) {
+                    if (temp_a1 < (u32) blinkTimer) {
                       s16 var_v0_1;
                         var_v0_1 = M2C_FIELD(arg0, u16 *, 0x22) - 3;
                       M2C_FIELD(temp_a0, s16 *, 0x24) = var_v0_1;
@@ -149,7 +149,7 @@ block_39:
     if ((*(int *)((char *)__base_D_8008AAA0 + 0x14)) == 0) {
         if (D_80082EB8 != 0) {
             D_80082EB8 = 0;
-            func_80047A68(D_800926E8);
+            syncEntryTable(D_800926E8);
         }
         if (func_80047B44(D_800926E8) != 0) {
             func_8002D814(__base_D_8008AAA0);

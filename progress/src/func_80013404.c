@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80011CA4();
+s32 packPlayerRecord();
 s32 func_8003875C();
 s32 func_80038924();
 extern char playerRecs[];
@@ -21,7 +21,7 @@ extern char playerNames[];
 extern char D_8008CB50[];
 
 void func_80013404(void) {
-    func_80011CA4((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
+    packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
     func_8003875C(D_8008CB50, 1);
     func_80038924(D_8008CB50, 0);
 }

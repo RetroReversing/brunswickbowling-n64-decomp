@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BF14(M2C_UNK *);                   /* extern */
+M2C_UNK startNextQueueEntry(M2C_UNK *);                   /* extern */
 s32 func_80057660();                        /* extern */
 extern M2C_UNK D_80082F78;
 extern s32 D_80089820;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 s32 func_80023B50(void *arg0) {
     void *sp10;
@@ -39,7 +39,7 @@ s32 __repair_result_temp_s0;
         D_80089820 = 0;
         if (temp_s0 != 0)
         {
-            temp_s0 = D_8008E9E0 - temp_s0;
+            temp_s0 = blinkTimer - temp_s0;
             if (temp_s0 >= 0xFB)
             {
                 var_v1 = 0xFA;
@@ -91,12 +91,12 @@ s32 __repair_result_temp_s0;
                     {
                         temp_v0 = M2C_FIELD(arg0, void **, 0x10);
                         M2C_FIELD(temp_v0, M2C_UNK (**)(void *, s32), 0x54)(arg0 + M2C_FIELD(temp_v0, s16 *, 0x50), var_a1);
-                        func_8001BF14(&D_80082F78);
+                        startNextQueueEntry(&D_80082F78);
                     }
                 }
             }
         }
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) D_8008E9E0;
+        M2C_FIELD(arg0, s32 *, 0x24) = (s32) blinkTimer;
     }
     return 1;
 }

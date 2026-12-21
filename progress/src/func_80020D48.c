@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK runPfsSlotOpWithWait(M2C_UNK *, s32, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8008EB34;
+extern M2C_UNK pfsOpState;
 
 void func_80020D48(s32 arg0) {
-    runPfsSlotOpWithWait(&D_8008EB34, arg0 + 0x1680, 0, -1);
+    runPfsSlotOpWithWait(&pfsOpState, arg0 + 0x1680, 0, -1);
 }

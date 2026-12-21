@@ -1,0 +1,52 @@
+extern s32 func_80016868(void *);
+extern s32 func_80037DCC(void *);
+extern s32 func_80037E40(void *);
+extern s32 func_80037F38(void *);
+extern s32 syncEntryTable(void *);
+extern s32 func_80047B44(void *);
+extern u8 D_800827A4[];
+extern s32 D_80089C54;
+extern u8 D_8008C9CC[];
+extern u8 D_800926E8[];
+
+typedef struct { u8 pad_0[0x1A]; u16 phase; s32 restartPending; } VoiceState;
+
+/* Advances the voice prompt state machine: when a restart is pending, starts the voice clip for the current phase. Returns 1 while the prompt is still busy, 2 once it has finished. */
+s32 updateVoicePhase(void *voice) {
+    s32 pendingFlag;
+    s16 nextPhase;
+    s32 busy;
+
+    if (((VoiceState *)voice)->restartPending != 0) {
+        ((VoiceState *)voice)->restartPending = 0;
+        syncEntryTable(D_800926E8);
+        nextPhase = ((VoiceState *)voice)->phase + 2;
+        switch (nextPhase) {
+        case 3:
+        case 4:
+            func_80037F38(D_8008C9CC);
+            break;
+        case 5:
+            func_80037E40(D_8008C9CC);
+            break;
+        case 0:
+        case 1:
+            func_80037DCC(D_8008C9CC);
+            break;
+        default:
+            break;
+        }
+    }
+    do { busy = func_80047B44(D_800926E8); } while (0);
+    pendingFlag = D_80089C54;
+    if ((s16)((VoiceState *)voice)->phase != 0) {
+        if (busy == 0) {
+            return 1;
+        }
+        if (pendingFlag != 0) {
+            return 1;
+        }
+    }
+    func_80016868(D_800827A4);
+    return 2;
+}

@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 void func_800162E0(void **, void *, s32); /* matched callee */
 M2C_UNK func_800233FC(void *, s16);                 /* extern */
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern s32 D_80089820;
 extern s32 D_80089824;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 typedef struct { unsigned char pad_0[32]; short field_20; unsigned char pad_22[40]; short field_4A; short field_4C; } __repair_record___repair_hdr_arg0;
 void func_80023780(void *arg0) {
@@ -41,10 +41,10 @@ s32 __repair_phase_temp_s0;
     void *temp_v1_2;
 
     D_80089820 = 1;
-    sp10 = D_80082780;
+    sp10 = tempoEventObj;
     temp_a1 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x10);
     temp_s0 = ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4A;
-    D_80089824 = D_8008E9E0;
+    D_80089824 = blinkTimer;
     if (M2C_FIELD(temp_a1, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_a1, s16 *, 0x70)) < temp_s0) {
         temp_v1 = M2C_FIELD(sp10, M2C_UNK **, 0);
         temp_v0 = arg0 + 8;
@@ -54,14 +54,14 @@ s32 __repair_phase_temp_s0;
             temp_v0_2 = M2C_FIELD(__repair_hdr_arg0, M2C_UNK **, 0x10);
             __repair_phase_temp_s0 = ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4C;
             if ((__repair_phase_temp_s0 + M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x74)(arg0 + M2C_FIELD(temp_v0_2, s16 *, 0x70))) < ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4A) {
-                func_800162E0(&D_80082780, NULL, 1);
+                func_800162E0(&tempoEventObj, NULL, 1);
                 ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4C = (s16) ((u16) ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_4C + 1);
                 func_800233FC(arg0, ((__repair_record___repair_hdr_arg0*)__repair_hdr_arg0)->field_20);
             }
             sp20 = sp10;
             sp10 = M2C_FIELD(sp10, M2C_UNK **, 4);
         }
-      func_800162E0(&D_80082780, sp10, 1);
+      func_800162E0(&tempoEventObj, sp10, 1);
     } else {
         temp_v1_2 = M2C_FIELD(sp10, M2C_UNK **, 0);
         temp_v0_3 = arg0 + 8;
@@ -72,6 +72,6 @@ s32 __repair_phase_temp_s0;
             sp28 = temp_v0_4;
             sp10 = temp_v0_4;
         }
-      func_800162E0(&D_80082780, sp10, 1);
+      func_800162E0(&tempoEventObj, sp10, 1);
     }
 }

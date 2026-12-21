@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80039BC4(s32 *, u8 *); /* matched callee */
-M2C_UNK func_80024EE0(s32, u8 *);                   /* extern */
+s32 measureNameWidth(s32 *, u8 *); /* matched callee */
+M2C_UNK formatDollarAmount(s32, u8 *);                   /* extern */
 M2C_UNK func_8002C64C(s32, s32, s32, s32);          /* extern */
 M2C_UNK buildRackStatsText(void *, u8 **, u8 **, u8 **); /* extern */
 M2C_UNK func_80039738(s32 *, M2C_UNK, M2C_UNK, s32, s32, u8 *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
-extern M2C_UNK D_80076030;
+extern M2C_UNK strFmtInt;
 extern M2C_UNK D_80076098;
 extern u8 D_800760A4;
 extern M2C_UNK D_800760AC;
@@ -41,7 +41,7 @@ typedef struct {
     char pad0[0x4];
     s32 m4;
 } Rec_func_800256F0_D_8008ED80;
-extern Rec_func_800256F0_D_8008ED80 D_8008ED80;
+extern Rec_func_800256F0_D_8008ED80 hudRec;
 typedef struct {
     s32 m0;
     char pad4[0x28];
@@ -103,8 +103,8 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     s32 sum;
 
     sp48 = D_8008D8E8;
-    sp4C = D_8008ED80.m4;
-    D_8008ED80.m4 = 3;
+    sp4C = hudRec.m4;
+    hudRec.m4 = 3;
     
     D_8008D8E8 = 3;
     if (arg8 != 0) {
@@ -114,8 +114,8 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         arg2 -= 0x64;
     }
     temp_s2 = arg1 + 2;
-    drawHudRec(&D_8008ED80, arg0, temp_s2, 0, arg2, 9, 0x58, 0, 0x80, 2, 0);
-    drawHudRec(&D_8008ED80, arg0, arg1 + 0xB, 0, arg2, 9, 0x68, 0, 0, 2, 0);
+    drawHudRec(&hudRec, arg0, temp_s2, 0, arg2, 9, 0x58, 0, 0x80, 2, 0);
+    drawHudRec(&hudRec, arg0, arg1 + 0xB, 0, arg2, 9, 0x68, 0, 0, 2, 0);
     var_s7 = arg0 + arg2;
     var_s1 = arg5;
     key = temp_s2;
@@ -125,13 +125,13 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     var_s0 = var_s7 + 2;
     while (1) {
         if (var_s1 < (arg5 + arg4)) {
-            drawHudRec(&D_8008ED80, var_s7, key, 0, 2, 0x12, 8, 8, 8, 0, 0);
+            drawHudRec(&hudRec, var_s7, key, 0, 2, 0x12, 8, 8, 8, 0, 0);
             if ((arg5 + var_s1) & 1) {
-                drawHudRec(&D_8008ED80, var_s0, key, 0, 0x1E, 8, 0x58, 0, 0x80, 2, 0);
-                drawHudRec(&D_8008ED80, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0xB0, 0x38, 0x38, 2, 0);
+                drawHudRec(&hudRec, var_s0, key, 0, 0x1E, 8, 0x58, 0, 0x80, 2, 0);
+                drawHudRec(&hudRec, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0xB0, 0x38, 0x38, 2, 0);
             } else {
-                drawHudRec(&D_8008ED80, var_s0, key, 0, 0x1E, 8, 0x98, 0x50, 0xC0, 2, 0);
-                drawHudRec(&D_8008ED80, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0x68, 0, 0, 2, 0);
+                drawHudRec(&hudRec, var_s0, key, 0, 0x1E, 8, 0x98, 0x50, 0xC0, 2, 0);
+                drawHudRec(&hudRec, var_s0, arg1 + 0xB, 0, 0x1E, 9, 0x68, 0, 0, 2, 0);
             }
             var_v1 = var_s1 - 1;
             temp_v1 = M2C_FIELD(*sp50, void ***, 0x44);
@@ -146,19 +146,19 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     }
     if (arg4 != 0) {
         temp_v1_2 = arg0 + arg2;
-        drawHudRec(&D_8008ED80, temp_v1_2 + 2, arg1 + 0xA, 0, (named_sum = var_s7 - 2) - temp_v1_2, 1, 8, 8, 8, 0, 0);
+        drawHudRec(&hudRec, temp_v1_2 + 2, arg1 + 0xA, 0, (named_sum = var_s7 - 2) - temp_v1_2, 1, 8, 8, 8, 0, 0);
     }
     if (pinScoringDisabled.m0 != 0) {
         temp_s4 = arg1 + 2;
-        drawHudRec(&D_8008ED80, var_s7, temp_s4, 0, 0x64, 9, 0x58, 0, 0x80, 2, 0);
-        drawHudRec(&D_8008ED80, var_s7, arg1 + 0xB, 0, 0x64, 9, 0x68, 0, 0, 2, 0);
-        drawHudRec(&D_8008ED80, var_s7, temp_s4, 0, 2, 0x12, 8, 8, 8, 0, 0);
+        drawHudRec(&hudRec, var_s7, temp_s4, 0, 0x64, 9, 0x58, 0, 0x80, 2, 0);
+        drawHudRec(&hudRec, var_s7, arg1 + 0xB, 0, 0x64, 9, 0x68, 0, 0, 2, 0);
+        drawHudRec(&hudRec, var_s7, temp_s4, 0, 2, 0x12, 8, 8, 8, 0, 0);
         var_s7 += 0x64;
     }
     temp_s3 = var_s7 - arg0;
-    drawHudRec(&D_8008ED80, arg0, arg1, 0, temp_s3, 2, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, arg0, arg1 + 0x14, 0, temp_s3, 2, 8, 8, 8, 0, 0);
-    drawHudRec(&D_8008ED80, var_s7, arg1, 0, 4, 0x16, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, arg0, arg1, 0, temp_s3, 2, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, arg0, arg1 + 0x14, 0, temp_s3, 2, 8, 8, 8, 0, 0);
+    drawHudRec(&hudRec, var_s7, arg1, 0, 4, 0x16, 8, 8, 8, 0, 0);
     temp_s0 = (arg6 * 4) + (u8 *)&playerNameTable;
     temp_v0_2 = arg1 + 1;
     sum = arg0 + arg3;
@@ -181,13 +181,13 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         func_80039738(&D_8008CF28, 5, 0, 0x172, (s32) (s16) (arg1 + 0xA), sp44);
     }
     if (arg7 != NULL) {
-        if (arg2 >= (func_80039BC4(&D_8008CF28, arg7) + arg3)) {
+        if (arg2 >= (measureNameWidth(&D_8008CF28, arg7) + arg3)) {
             func_80039738(&D_8008CF28, 5, 0, (s16) (arg0 + arg3), (s32) (s16) (arg1 + 0xA), arg7);
         }
     }
     if (pinScoringDisabled.m0 != 0) {
         temp_s0_2 = M2C_FIELD(*(s32 *)((arg6 * 4) + (u8 *)&playerNameTable), M2C_UNK **, 0x44);
-        func_80024EE0((((Rec_func_800256F0_temp_s0_2 *) temp_s0_2)->m110), sp30);
+        formatDollarAmount((((Rec_func_800256F0_temp_s0_2 *) temp_s0_2)->m110), sp30);
         temp_v0_4 = var_s7 - 5;
         func_80039738(&D_8008CF28, 6, 2, temp_v0_4, (s32) (s16) (arg1 + 1), sp30);
         var_a3 = 0;
@@ -204,11 +204,11 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         var_s7 = var_s7 + 2;
         temp_s0_3 = var_s7 - arg0;
         temp_s5 = temp_s0_3 + 2;
-        drawHudRec(&D_8008ED80, arg0, arg1, 0, temp_s5, 1, 0x80, 0x90, 0x92, 0, 0);
+        drawHudRec(&hudRec, arg0, arg1, 0, temp_s5, 1, 0x80, 0x90, 0x92, 0, 0);
         temp_s3_2 = arg1 + 1;
-        drawHudRec(&D_8008ED80, arg0, temp_s3_2, 0, temp_s0_3, 8, 0x58, 0x60, 0x60, 0, 0);
-        drawHudRec(&D_8008ED80, arg0, arg1 + 9, 0, temp_s5, 1, 0x30, 0x38, 0x30, 0, 0);
-        drawHudRec(&D_8008ED80, var_s7, temp_s3_2, 0, 2, 8, 0x30, 0x38, 0x30, 0, 0);
+        drawHudRec(&hudRec, arg0, temp_s3_2, 0, temp_s0_3, 8, 0x58, 0x60, 0x60, 0, 0);
+        drawHudRec(&hudRec, arg0, arg1 + 9, 0, temp_s5, 1, 0x30, 0x38, 0x30, 0, 0);
+        drawHudRec(&hudRec, var_s7, temp_s3_2, 0, 2, 8, 0x30, 0x38, 0x30, 0, 0);
         if (tallyDisabled != 0) {
             func_80039738(&D_8008CF28, 0, 0, 0x172, (s32) arg1, &D_800760A4);
         } else {
@@ -217,7 +217,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             while (1) {
                 if (var_s3 < arg4) {
                     temp_s1 = arg5 + var_s3;
-                    sprintfToBuffer(sp30, &D_80076030, temp_s1);
+                    sprintfToBuffer(sp30, &strFmtInt, temp_s1);
                     var_s0_2 = 0;
                     if (pinScoringDisabled.m0 != 0) {
                         var_s0_2 = 7;

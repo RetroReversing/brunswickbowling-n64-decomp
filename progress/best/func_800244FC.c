@@ -16,7 +16,7 @@ s32 func_8001AC48();
 s32 listInsertAfter();
 s32 func_80032EC8();
 s32 startVoiceRequest();
-s32 func_8003812C();
+s32 loadVoiceTables();
 s32 func_80046230();
 extern const s32 D_8007DA40;
 extern s32 currentPlayer;
@@ -33,7 +33,7 @@ extern s16 D_8008B7A0;
 extern u8 D_8008BA90[];
 extern s32 D_8008C864;
 extern s32 D_8008C9CC;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern s32 D_8008F2F0;
 extern s32 D_8008F3B0;
 
@@ -76,10 +76,10 @@ void func_800244FC(void *arg0, s32 arg1) {
     D_800898C8 = D_8008F3B0;
     if ((((Rec_func_800244FC_D_8008BA90 *) base_D_8008BA90)->m14) == 0)
     {
-        (((Rec_func_800244FC_D_8008BA90 *) base_D_8008BA90)->m14) = (s32) D_8008E9E0;
+        (((Rec_func_800244FC_D_8008BA90 *) base_D_8008BA90)->m14) = (s32) blinkTimer;
     }
     func_8001AC48(&D_80082F00);
-    func_8003812C(&D_8008C9CC);
+    loadVoiceTables(&D_8008C9CC);
     func_80046230(&D_8008F2F0);
     startVoiceRequest(&D_8008C864, 1);
     if (arg1_late != 0)

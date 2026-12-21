@@ -36,7 +36,7 @@ extern M2C_UNK D_80095D24;
 extern M2C_UNK D_80095D3C;
 extern M2C_UNK D_80095D84;
 extern M2C_UNK osViModeTable;
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 extern f32 D_8009CBC8;
 extern u16 D_8009CBD0;
 extern f32 D_8009CBD4;
@@ -51,7 +51,7 @@ extern s32 D_8009CC48;
 extern s16 D_8009CC4C;
 extern s16 D_8009CC4E;
 extern u16 D_8009CC50;
-extern s32 D_8009CC60;
+extern s32 gfxDlCursor;
 extern s32 *D_8009CC64;
 extern s32 D_8009CD80;
 extern s32 D_8009CD84;
@@ -228,7 +228,7 @@ block_14:
     D_8009CC40 = 0;
     osViSetSpecialFeatures(2U);
     temp_s1 = D_8009CBD0 * D_8009CBE4 * 2;
-    temp_v0 = heapAllocAligned(D_8009C898, temp_s1 * (((Rec_func_8004D638_var_s0 *) var_s0)->m4), 0x40);
+    temp_v0 = heapAllocAligned(scoreHeap, temp_s1 * (((Rec_func_8004D638_var_s0 *) var_s0)->m4), 0x40);
     if (temp_v0 == NULL) {
         goto block_31;
     }
@@ -239,21 +239,21 @@ block_14:
     } else {
         D_8009CBC0.m4 = temp_a1 + temp_s1;
     }
-    temp_v0 = heapAllocAligned(D_8009C898, 0x400, 0x10);
+    temp_v0 = heapAllocAligned(scoreHeap, 0x400, 0x10);
     if (temp_v0 != NULL) {
         D_8009CC38 = (M2C_UNK *)0x10000;
         D_80095D90.m20 = (s32) *temp_v0;
-        temp_v0 = heapAllocAligned(D_8009C898, 0x10008, 0x10);
+        temp_v0 = heapAllocAligned(scoreHeap, 0x10008, 0x10);
         if (temp_v0 != NULL) {
             D_80095D90.m28 = (s32) *temp_v0;
             D_8009CC64 = temp_v0;
             D_80095D90.m2C = (void *) (*temp_v0 + D_8009CC38);
-            temp_v0 = heapAllocAligned(D_8009C898, arg2 * 0x10, 0x10, D_8009CC38);
+            temp_v0 = heapAllocAligned(scoreHeap, arg2 * 0x10, 0x10, D_8009CC38);
             if (temp_v0 != NULL) {
                 temp_v0_5 = *temp_v0;
                 D_8009CC58.m0 = temp_v0_5;
                 D_8009CC58.m4 = (s32) (temp_v0_5 + (arg2 * 8));
-                temp_v0 = heapAllocAligned(D_8009C898, 0xAF00, 0x10, &D_8009CC58);
+                temp_v0 = heapAllocAligned(scoreHeap, 0xAF00, 0x10, &D_8009CC58);
                 if (temp_v0 != NULL) {
                     temp_a1_2 = *temp_v0;
                     D_8009CBE0 = 0;
@@ -261,7 +261,7 @@ block_14:
                     D_8009CC48 = 0;
                     D_8009CC68.m0 = temp_a1_2;
                     D_8009CC68.m4 = (s32) (temp_a1_2 + 0x5780);
-                    D_8009CC60 = D_8009CC58.m0;
+                    gfxDlCursor = D_8009CC58.m0;
                     D_8009CD80 = temp_a1_2;
                     func_80052794(arg1 & 0xFFFF);
                     return func_80065110();

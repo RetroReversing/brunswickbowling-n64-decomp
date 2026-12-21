@@ -4,7 +4,7 @@ void piWriteWord(s32 *arg0, s32 arg1);
 s32 readRomWord(s32);
 void spinDelay(s32);
 
-/* Copies a block from the cart into RAM: reads the source address and size from the mailbox, waits for the cart to be ready, copies it word by word, then clears the mailbox. */ void loadCartBlockToRam(void) {
+/* Copies a block from the cart into RAM: reads source address and size from the mailbox, waits for the cart to be ready, copies word by word, then clears the mailbox. */ /* Copies a block from the cart into RAM: reads the source address and size from the mailbox, waits for the cart to be ready, copies it word by word, then clears the mailbox. */ void loadCartBlockToRam(void) {
     u32 romAddr;
     u32 byteCount;
     u32 wordIndex;

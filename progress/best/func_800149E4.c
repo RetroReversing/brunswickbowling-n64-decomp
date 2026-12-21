@@ -29,7 +29,7 @@ extern f64 D_800826B0;
 extern f64 D_800826B8[];
 extern f64 D_800826C0;
 extern f64 D_800826C8;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 extern f64 D_8008ED88;
 extern f64 D_8008ED90;
 extern f64 D_8008ED98;
@@ -152,6 +152,6 @@ join_0:
             D_80082698 = D_80073E68;
             D_8008EDC0 = D_80073E68;
         }
-        updateCameraMatrix(&D_8008ED80);
+        updateCameraMatrix(&hudRec);
     }
 }

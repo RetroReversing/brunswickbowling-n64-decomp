@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800135C4();                            /* extern */
+M2C_UNK applyMasterVolume();                            /* extern */
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80037744(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008C84C;
 
 void func_800136C0(void) {
-    func_800135C4();
+    applyMasterVolume();
     func_80037744(&D_8008C84C);
     startVoiceRequest(&D_8008C84C, 0);
 }

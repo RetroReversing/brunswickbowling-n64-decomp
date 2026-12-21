@@ -9,7 +9,7 @@ extern f32 D_80079BD0;
 extern f32 D_80079BD4;
 extern f32 D_80079BD8;
 extern f32 D_80079BDC;
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 extern s32 D_8009CBB8;
 extern u16 D_8009CBD0;
 extern u16 D_8009CBE4;
@@ -34,7 +34,7 @@ void func_8004E00C(s32 arg0) {
     src.c = D_8009CBD0;
     src.d = D_8009CBE4;
     dst = src;
-    temp_a0 = *heapAllocAligned(D_8009C898, ((arg0 - 1) * 4) + (temp = (arg0 * 0x1A8) + 0x14), 0x10);
+    temp_a0 = *heapAllocAligned(scoreHeap, ((arg0 - 1) * 4) + (temp = (arg0 * 0x1A8) + 0x14), 0x10);
     D_8009CDD8 = temp_a0;
     func_800715C0(temp_a0, arg0, 0x1A8);
     *(s32 *) ((char *) func_8004D480(func_8004E440, D_8009CBB8, 0) + 0x10) = 2;

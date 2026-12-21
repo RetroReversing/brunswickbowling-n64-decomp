@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 extern int D_80089248;
 s32 func_800149E4();
 s32 listInsertAfter();
-s32 func_8001FAD0();
+s32 initBoundsGrid();
 u8 randRange();
 s32 func_8002D7E0();
 s32 func_80038924();
-s32 func_80047A68();
+s32 syncEntryTable();
 s32 func_80047D74();
 extern s32 currentPlayer;
 extern char playerNameTable[];
@@ -93,7 +93,7 @@ loop_2:
         M2C_FIELD(arg0, s16 *, 0x24) = -1;
         M2C_FIELD(arg0, s16 *, 0x20) = 0;
         M2C_FIELD(arg0, s16 *, 0x22) = 0;
-        func_8001FAD0((D_80082950 + 0x1000), 4, 4, 0x10);
+        initBoundsGrid((D_80082950 + 0x1000), 4, 4, 0x10);
     } else {
         func_8002D7E0(D_8008AAA0);
     }
@@ -124,6 +124,6 @@ loop_2:
     temp = var_s2 & 0xFF;
     D_80082044 = temp;
     func_800149E4(D_800823A8);
-    func_80047A68(D_800926E8);
+    syncEntryTable(D_800926E8);
     D_80082EB8 = 1;
 }

@@ -9,9 +9,9 @@ s32 func_8002110C();
 s32 func_80021324();
 s32 func_80030EF8();
 s32 func_80031350();
-s32 func_800315E0();
+s32 isPlayerIdFree();
 s32 func_80031780();
-s32 func_800317F4();
+s32 awardPlacePoints();
 extern s32 D_8007D704;
 extern u8 playerCount[];
 extern void *playerNameTable;
@@ -114,11 +114,11 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
     }
     if ((*(hoist_D_8008B3E8)) == 9)
     {
-      var_a0 = func_800315E0(matchModeState) != 0;
+      var_a0 = isPlayerIdFree(matchModeState) != 0;
     }
     if (var_a0 != 0)
     {
-      func_800317F4(arg0);
+      awardPlacePoints(arg0);
     } else if (func_80031780(matchModeState) != 0)
     {
       func_80030EF8(matchModeState);

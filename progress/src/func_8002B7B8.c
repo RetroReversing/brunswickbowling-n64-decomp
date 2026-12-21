@@ -18,7 +18,7 @@ s32 func_80037744();
 s32 playRandomSoundVariant();
 s32 stopActiveSoundVoice();
 extern char D_80081CE8[];
-extern s32 D_80082780;
+extern s32 tempoEventObj;
 extern char D_8008C8F4[];
 extern char D_8008F2F0[];
 
@@ -27,7 +27,7 @@ void func_8002B7B8(void *arg0) {
     s32 temp_s0;
     void *temp_v1;
 
-    temp_s0 = D_80082780;
+    temp_s0 = tempoEventObj;
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x38);
     if (temp_s0 != temp_a0) {
         temp_v1 = (M2C_FIELD(arg0, s16 *, 0x3C) << 6) + D_80081CE8;

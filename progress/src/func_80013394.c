@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8003E500(void *, s32); /* matched callee */
-M2C_UNK func_80013070();                            /* extern */
+M2C_UNK setupPlayerOne();                            /* extern */
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_8007DA40;
 extern M2C_UNK D_80083AF0;
@@ -29,7 +29,7 @@ s32 func_80013394(void) {
     func_8003E500(&D_80083AF0, -1);
     startVoiceRequest(&D_8008C84C, 0);
     if (D_8007DA40 == 0) {
-        func_80013070();
+        setupPlayerOne();
     }
     if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
         D_8008B3DC = (s32) M2C_FIELD(M2C_FIELD(&pinScoringDisabled, M2C_UNK **, 0xC4), u8 *, 0x15);

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_80020178(M2C_UNK *);                   /* extern */
 M2C_UNK func_800244FC(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8002FA24(void *);                      /* extern */
-s32 func_800315E0(M2C_UNK *);                   /* extern */
+s32 isPlayerIdFree(M2C_UNK *);                   /* extern */
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_80085224;
 extern s16 D_8008B7A0;
@@ -71,7 +71,7 @@ s32 func_8002F63C(void *arg0, s32 arg1, s32 arg2) {
             if (D_80085224 == 0) {
                 var_a1 = 0;
                 if (matchModeState.m44 == 9) {
-                    var_a1 = func_800315E0(&matchModeState) != 0;
+                    var_a1 = isPlayerIdFree(&matchModeState) != 0;
                 }
                 if (var_a1 == 0) {
                     var_s1 = 1;
@@ -104,7 +104,7 @@ block_13:
                 if (temp_v1 != 0) {
                     return 0;
                 }
-                if (func_800315E0(&matchModeState) == 0) {
+                if (isPlayerIdFree(&matchModeState) == 0) {
                     /* Duplicate return node #28. Try simplifying control flow for better match */
                     return 0;
                 }

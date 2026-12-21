@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 claimVoiceSlot(s32, M2C_UNK, s16);               /* extern */
 s32 func_8005B998(s32);                             /* extern */
 extern s16 D_8008C9C8;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 s16 findFreeVoiceSlot(s32 arg0, M2C_UNK arg1) {
     s16 temp_v1;
@@ -48,7 +48,7 @@ if (0) goto __repair_rows;
                 var_s2 += 1;
                 goto loop_1;
             }
-            if (M2C_FIELD(temp_s0, s32 *, 0xB4) == D_8008E9E0) {
+            if (M2C_FIELD(temp_s0, s32 *, 0xB4) == blinkTimer) {
                 var_s2 += 1;
                 goto loop_1;
             }

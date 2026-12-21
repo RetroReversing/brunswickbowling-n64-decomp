@@ -56,7 +56,7 @@ typedef struct {
     char pad0[0x318];
     s16 m318;
 } Rec_func_8001B71C_D_8008ED80;
-extern Rec_func_8001B71C_D_8008ED80 D_8008ED80;
+extern Rec_func_8001B71C_D_8008ED80 hudRec;
 typedef struct {
     char pad0[0x28];
     s32 m28;
@@ -66,7 +66,7 @@ typedef struct {
 } Rec_func_8001B71C_arg0;
 
 void func_8001B71C(M2C_UNK *arg0, M2C_UNK arg1) {
-    Rec_func_8001B71C_D_8008ED80 *held_D_8008ED80 = &D_8008ED80;
+    Rec_func_8001B71C_D_8008ED80 *held_D_8008ED80 = &hudRec;
     func_8001B71C_locals stack;
     M2C_UNK *__base_D_8008BA98;
     s32 temp;

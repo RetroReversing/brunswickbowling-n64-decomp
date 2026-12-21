@@ -12,7 +12,7 @@ extern s32 D_80083BA4;
 extern s32 D_80089070;
 extern s32 D_8008BB30;
 extern s32 D_8008E9E4;
-extern char D_8008EB34[];
+extern char pfsOpState[];
 extern char D_80099230[];
 extern char D_80099260[];
 extern s32 D_800992C0;
@@ -33,9 +33,9 @@ s32 func_8001E4C0(s32 arg0) {
 
     r = func_8004FC3C();
     if (r & 1) {
-        t = func_800407F0(arg0, D_8008EB34, 0);
+        t = func_800407F0(arg0, pfsOpState, 0);
         D_80083BA4 = t;
-        if (t != 0 || func_80040780(D_8008EB34, 0) == 0) {
+        if (t != 0 || func_80040780(pfsOpState, 0) == 0) {
             if (r == D_80083798) {
                 D_80083BA0 = 1;
             }

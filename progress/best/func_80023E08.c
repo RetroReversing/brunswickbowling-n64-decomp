@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800162E0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK listInsertAfter(M2C_UNK *, void **);          /* extern */
 extern M2C_UNK D_80081CE8;
-extern M2C_UNK D_80082780;
+extern M2C_UNK tempoEventObj;
 
 void func_80023E08(void *arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void * arg0;
@@ -69,7 +69,7 @@ loop_6:
     if (var_s1 >= arg4) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) ((var_s2 + 5) - arg2);
     M2C_FIELD(arg0, u16 *, 0x26) = (u16) arg3;
-    func_800162E0(&D_80082780, &D_80081CE8, 0);
+    func_800162E0(&tempoEventObj, &D_80081CE8, 0);
 }
     else {
         s16 temp2;

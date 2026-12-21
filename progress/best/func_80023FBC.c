@@ -17,7 +17,7 @@ s32 func_8001BDE4(s32 *, s32);              /* extern */
 s32 func_8001BE7C(s32 *, s32);          /* extern */
 s32 func_8001C08C(s32 *, s32);          /* extern */
 s32 startVoiceRequest(s32 *, s32);          /* extern */
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern s32 D_80082F78;
 extern s32 D_8008C894;
 extern s32 D_8008C8C4;
@@ -56,22 +56,22 @@ func_8001BE7C(&D_80082F78, 0);
 return 0;
 }
     case 0x20F:
-        sp10_3 = (*(void **)((s8 *)D_80082780 + 4));
-        sp10_1 = D_80082780;
-        do { sp18 = D_80082780; } while (0);
+        sp10_3 = (*(void **)((s8 *)tempoEventObj + 4));
+        sp10_1 = tempoEventObj;
+        do { sp18 = tempoEventObj; } while (0);
         sp10_2 = sp10_3;
         temp_a0 = (*(void **)((s8 *)arg0 + 8));
         sp20 = temp_a0;
-        if (D_80082780 == temp_a0) {
+        if (tempoEventObj == temp_a0) {
             sp28 = sp10_3;
             sp10_2 = (*(void **)((s8 *)sp10_3 + 4));
         }
 
-        do { func_800162E0(&D_80082780, sp10_2, 1); } while (0);
+        do { func_800162E0(&tempoEventObj, sp10_2, 1); } while (0);
         return 0;
     case 0x210:
-        sp10_3 = D_80082780;
-        do { temp_v1 = (*(void **)((s8 *)D_80082780 + 0)); } while (0);
+        sp10_3 = tempoEventObj;
+        do { temp_v1 = (*(void **)((s8 *)tempoEventObj + 0)); } while (0);
         sp10_4 = temp_v1;
         sp20 = arg0 + 8;
         sp18 = sp20;
@@ -81,7 +81,7 @@ return 0;
             sp10_4 = temp_v0_2;
         }
         {
-func_800162E0(&D_80082780, sp10_4, 1);
+func_800162E0(&tempoEventObj, sp10_4, 1);
 return 0;
 }
     default:

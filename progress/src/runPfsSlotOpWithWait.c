@@ -2,13 +2,13 @@ s32 func_800223C4();
 s32 func_80034BD8();
 s32 updateSpriteSlots();
 s32 func_8003F358();
-s32 func_80042A1C();
+s32 finishHudFrame();
 s32 func_8006E4A0();
 extern char D_80083AF0[];
 extern char D_8008BA90[];
-extern char D_8008ED80[];
+extern char hudRec[];
 extern char D_8009C540[];
-extern char D_8009D630[];
+extern char controllerPaks[];
 
 /* Runs one save-slot operation, idles 60 frames while the screen updates, then returns 0, -2 or -1 from the operation's result. */ s32 runPfsSlotOpWithWait(void *state, s32 opArg, s32 smallBuf, s32 slotArg) {
     s32 opResult;
@@ -31,7 +31,7 @@ extern char D_8009D630[];
         slot = *(s32 *)((s8 *)state + 0x8C);
     }
     if (func_80034BD8(slot, 1) != 0) {
-        slotData = (void *) ((u32) D_8009D630 + (u32) slot * 0x68U);
+        slotData = (void *) ((u32) controllerPaks + (u32) slot * 0x68U);
         __base_D_8009C540 = D_8009C540;
         slotOffset = (u32) slot * 4U;
         slotSize = (s32 *) ((u32) __base_D_8009C540 + slotOffset);
@@ -41,7 +41,7 @@ extern char D_8009D630[];
             func_800223C4(D_8008BA90);
             updateSpriteSlots(D_80083AF0);
             func_8003F358(D_80083AF0, 1);
-            func_80042A1C(D_8008ED80);
+            finishHudFrame(hudRec);
             slot -= 1;
         } while (slot != 0);
         switch (opResult) {

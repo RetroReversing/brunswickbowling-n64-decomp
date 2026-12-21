@@ -21,3 +21,7 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct { f64 x, y, z; } Vec3d;
+typedef struct { Vec3d a, b, c; } Frame3d; /* 0x48 bytes: three vectors */
+void normalizeVec3d(Vec3d *v);

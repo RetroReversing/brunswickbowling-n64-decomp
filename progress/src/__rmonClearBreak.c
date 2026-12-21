@@ -34,11 +34,11 @@ void __rmonWriteWordTo(u32 *addr, u32 val);
 void osWritebackDCache(void *, s32);
 void osInvalICache(void *, s32);
 
-/* Removes a debugger breakpoint: restores the original instruction if it is still a break, then replies to the host. */ s32 __rmonClearBreak(ClrBkptRequest *rawRequest) {
+/* Removes a debugger breakpoint: restores the original instruction if it is still a break, then replies to the host. */ /* Removes a debugger breakpoint: restores the original instruction if it is still a break, then replies to the host. */ s32 __rmonClearBreak(ClrBkptRequest *rawRequest) {
     register KKClrBkptRequest *request = (KKClrBkptRequest *)rawRequest;
     register BREAKINFO *whichBreak;
     KKBkptEvent reply;
-    u32 instruction;
+    u32 currentInsn;
 
     if (request->breakpoint >= 16) {
         return -2;
@@ -49,8 +49,8 @@ void osInvalICache(void *, s32);
         if (whichBreak->breakAddress == NULL) {
             return -2;
         }
-        instruction = __rmonReadWordAt(whichBreak->breakAddress);
-        if ((instruction & 0xFC00003F) == 0xD) {
+        currentInsn = __rmonReadWordAt(whichBreak->breakAddress);
+        if ((currentInsn & 0xFC00003F) == 0xD) {
             __rmonWriteWordTo(whichBreak->breakAddress, whichBreak->oldInstruction);
         }
     } else {
@@ -58,8 +58,8 @@ void osInvalICache(void *, s32);
         if (whichBreak->breakAddress == NULL) {
             return -2;
         }
-        instruction = *whichBreak->breakAddress;
-        if ((instruction & 0xFC00003F) == 0xD) {
+        currentInsn = *whichBreak->breakAddress;
+        if ((currentInsn & 0xFC00003F) == 0xD) {
             *whichBreak->breakAddress = whichBreak->oldInstruction;
             osWritebackDCache(whichBreak->breakAddress, 4);
             osInvalICache(whichBreak->breakAddress, 4);

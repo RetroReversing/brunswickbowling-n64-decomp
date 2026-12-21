@@ -18,7 +18,7 @@ extern M2C_UNK D_8007918C;
 extern M2C_UNK D_800791A4;
 extern M2C_UNK D_800791B4;
 extern M2C_UNK D_800791C8;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern M2C_UNK D_8008E9E4;
 
 typedef struct { unsigned char pad[108]; int value; } __repair_field_6C;
@@ -95,7 +95,7 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
         temp_a0 = arg0 + (arg1 * 4);
         if (var_s1 != ((__repair_field_6C *)temp_a0)->value) {
             ((__repair_field_6C *)temp_a0)->value = var_s1;
-            M2C_FIELD(temp_a0, s32 *, 0x7C) = (s32) D_8008E9E0;
+            M2C_FIELD(temp_a0, s32 *, 0x7C) = (s32) blinkTimer;
         }
     }
     return var_v1;

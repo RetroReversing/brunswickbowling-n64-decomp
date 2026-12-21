@@ -22,10 +22,10 @@ extern M2C_UNK D_80075768;
 extern M2C_UNK D_80075774;
 extern s32 D_80083A70;
 extern M2C_UNK D_80083BA8;
-extern M2C_UNK D_8008B130;
+extern M2C_UNK pointsConfigTable;
 extern M2C_UNK D_8008CEB0;
 extern M2C_UNK D_8008CF28;
-extern M2C_UNK D_8008D8EC;
+extern M2C_UNK selectMenuEntries;
 extern M2C_UNK D_8008D9EC;
 
 void func_8001F59C(void *arg0) {
@@ -44,7 +44,7 @@ void func_8001F59C(void *arg0) {
     void *var_s4;
 
     var_s2 = 0;
-    var_v1 = &D_8008D8EC;
+    var_v1 = &selectMenuEntries;
     do {
         M2C_FIELD(var_v1, s32 *, 0) = 0;
         M2C_FIELD(var_v1, s32 *, 4) = 1;
@@ -56,28 +56,28 @@ void func_8001F59C(void *arg0) {
     if (M2C_FIELD(temp_v0, u8 *, 2) != 0) {
         temp_s0 = (0 << 5) + &D_8008D9EC;
         strcpy(temp_s0, func_80020620(&D_80083BA8, M2C_FIELD(arg0, s32 *, 0x50), 0) + 2);
-        M2C_FIELD(((0 * 0x10) + &D_8008D8EC), void **, 0xC) = temp_s0;
-        temp_a0 = (2 * 0x10) + &D_8008D8EC;
-        M2C_FIELD(((1 * 0x10) + &D_8008D8EC), M2C_UNK **, 0xC) = &D_80075758;
+        M2C_FIELD(((0 * 0x10) + &selectMenuEntries), void **, 0xC) = temp_s0;
+        temp_a0 = (2 * 0x10) + &selectMenuEntries;
+        M2C_FIELD(((1 * 0x10) + &selectMenuEntries), M2C_UNK **, 0xC) = &D_80075758;
         M2C_FIELD(temp_a0, M2C_UNK **, 8) = &D_8008CF28;
         M2C_FIELD(temp_a0, M2C_UNK **, 0xC) = &D_80075764;
         temp_s0_2 = (3 << 5) + &D_8008D9EC;
-        strcpy(temp_s0_2, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &D_8008B130));
+        strcpy(temp_s0_2, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &pointsConfigTable));
         var_s3 = 4;
-        M2C_FIELD(((3 * 0x10) + &D_8008D8EC), void **, 0xC) = temp_s0_2;
+        M2C_FIELD(((3 * 0x10) + &selectMenuEntries), void **, 0xC) = temp_s0_2;
     } else {
         temp_s1 = (0 << 5) + &D_8008D9EC;
         var_s2_2 = 0;
-        strcpy(temp_s1, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &D_8008B130));
+        strcpy(temp_s1, *((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + &pointsConfigTable));
         var_s3 = 4;
         var_s4 = (4 << 5) + &D_8008D9EC;
-        var_s0 = (4 * 0x10) + &D_8008D8EC;
-        temp_a2 = (2 * 0x10) + &D_8008D8EC;
-        M2C_FIELD(((0 * 0x10) + &D_8008D8EC), void **, 0xC) = temp_s1;
-        M2C_FIELD(((1 * 0x10) + &D_8008D8EC), M2C_UNK **, 0xC) = &D_80075768;
+        var_s0 = (4 * 0x10) + &selectMenuEntries;
+        temp_a2 = (2 * 0x10) + &selectMenuEntries;
+        M2C_FIELD(((0 * 0x10) + &selectMenuEntries), void **, 0xC) = temp_s1;
+        M2C_FIELD(((1 * 0x10) + &selectMenuEntries), M2C_UNK **, 0xC) = &D_80075768;
         M2C_FIELD(temp_a2, M2C_UNK **, 8) = &D_8008CF28;
         M2C_FIELD(temp_a2, M2C_UNK **, 0xC) = &D_80075764;
-        M2C_FIELD(((3 * 0x10) + &D_8008D8EC), M2C_UNK **, 0xC) = &D_80075774;
+        M2C_FIELD(((3 * 0x10) + &selectMenuEntries), M2C_UNK **, 0xC) = &D_80075774;
         do {
             temp_a2_2 = var_s2_2;
             var_s2_2 += 1;
@@ -91,5 +91,5 @@ void func_8001F59C(void *arg0) {
             var_s0 += 0x10;
         } while (var_s2_2 < 6);
     }
-    func_80029B08(D_80083A70, &D_8008D8EC, var_s3);
+    func_80029B08(D_80083A70, &selectMenuEntries, var_s3);
 }

@@ -28,7 +28,7 @@ extern char D_80083850[];
 extern char D_800838A4[];
 extern char D_800838F8[];
 extern char D_80083BA8[];
-extern char D_8008B130[];
+extern char pointsConfigTable[];
 extern char D_800993E0[];
 extern s32 func_8001F4A8;
 extern s32 func_8001F540;
@@ -46,7 +46,7 @@ void func_8001F890(void *arg0) {
     void *temp_v0;
     char *__base_D_8008B130;
 
-    { __base_D_8008B130 = D_8008B130; }
+    { __base_D_8008B130 = pointsConfigTable; }
 
     func_800235F0();
     M2C_FIELD(arg0, s32 *, 0x50) = 0;

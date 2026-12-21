@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 osMotorInit();
 extern char siMesgQueue[];
-extern char D_8009D630[];
+extern char controllerPaks[];
 
 s32 func_8004FCC8(s32 arg0) {
-    return osMotorInit(siMesgQueue, (arg0 * 0x68) + D_8009D630, arg0) == 0;
+    return osMotorInit(siMesgQueue, (arg0 * 0x68) + controllerPaks, arg0) == 0;
 }

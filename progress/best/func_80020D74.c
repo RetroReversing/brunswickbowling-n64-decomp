@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800205E0(void *, s32);                   /* extern */
+void *getPakEntry(void *, s32);                   /* extern */
 void *func_80020620(void *, s32, s32);              /* extern */
 M2C_UNK func_800215AC(void *);                      /* extern */
 M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK, void *); /* extern */
@@ -84,7 +84,7 @@ loop_10:
                 temp_s2 = temp_v0 + 0x50;
 loop_15:
                 if (var_s1 < 0xF) {
-                    temp_v0_2 = func_800205E0(arg0, var_s1);
+                    temp_v0_2 = getPakEntry(arg0, var_s1);
                     temp_a0_2 = M2C_FIELD(temp_v0_2, u8 *, 0);
                     var_v0 = 0;
                     if (temp_a0_2 == 0) {

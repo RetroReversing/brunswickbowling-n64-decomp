@@ -27,7 +27,7 @@ extern char playerNames[];
 extern char D_8008B060[];
 extern char D_8008CEB0[];
 extern char D_8008CF28[];
-extern char D_8008ED80[];
+extern char hudRec[];
 
 void func_800260E8(void) {
     s32 term;
@@ -63,7 +63,7 @@ void func_800260E8(void) {
 
     __base_D_8007F618_entry = 0;
 
-    func_80044FB0(D_8008ED80, 0);
+    func_80044FB0(hudRec, 0);
     do { temp_v0 = D_8008B080 == 4;
     do { if (temp_v0 != 0) { var_s5 = -0x68; } else { var_s5 = 0; } } while (0);
     var_v0_2 = 0;
@@ -86,8 +86,8 @@ var_v0 = __repair_inline(6, var_s4);
         temp_s0 = (s16) *(u16 *)var_s6;
         { { var_s6 += 2; } }
         var_s0_a1 = temp_s0 + var_s5;
-        drawHudRec(D_8008ED80, var_s0_a1, temp_s3, 0, 0xBE, 0xB, 0x58, 0, 0x80, 1, 0);
-        drawHudRec(D_8008ED80, var_s0_a1, temp_s3 + 0xC, 0, 0xBE, 0xB, 0x68, 0, 0, 1, 0);
+        drawHudRec(hudRec, var_s0_a1, temp_s3, 0, 0xBE, 0xB, 0x58, 0, 0x80, 1, 0);
+        drawHudRec(hudRec, var_s0_a1, temp_s3 + 0xC, 0, 0xBE, 0xB, 0x68, 0, 0, 1, 0);
         func_8002EB74(D_8008B060, var_s4, &sp30.data.outputs[0], &sp30.data.outputs[1], &sp30.data.outputs[2], &sp30.data.outputs[3], &sp30.data.outputs[4], &sp30.data.outputs[5]);
         term = var_s5 + 4;
         temp_s1_2 = temp_s1 + term;

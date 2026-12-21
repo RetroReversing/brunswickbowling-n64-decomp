@@ -26,7 +26,7 @@ extern f64 D_800826B0;
 extern M2C_UNK D_800826B8;
 extern f64 D_800826C0;
 extern f64 D_800826C8;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 extern f64 D_8008ED88;
 extern f64 D_8008ED90;
 extern f64 D_8008ED98;
@@ -160,7 +160,7 @@ f64 __repair_phase_var_fv0_2;
         }
     }
     if (var_s0 != 0) {
-        var_v0 = updateCameraMatrix(&D_8008ED80);
+        var_v0 = updateCameraMatrix(&hudRec);
     }
     return var_v0;
 }

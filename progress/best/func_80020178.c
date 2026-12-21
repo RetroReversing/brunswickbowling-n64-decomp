@@ -21,9 +21,9 @@ s32 func_800204F8();
 s32 func_800207E0();
 s32 func_8002113C();
 s32 func_800218BC();
-s32 func_80021DD0();
-s32 func_80021EBC();
-s32 func_800315E0();
+s32 initOptionMenu();
+s32 menuAddItem();
+s32 isPlayerIdFree();
 s32 func_80035F18();
 s32 func_8003F2F0();
 s32 func_8003F6FC();
@@ -41,11 +41,11 @@ extern s32 D_80083BA4;
 extern s32 D_80089044;
 extern s32 D_80089054;
 extern s32 D_80089064;
-extern s32 D_80089080;
+extern s32 confirmMenu;
 extern s32 matchModeState;
 extern s32 D_8008BA98;
 extern s32 D_8008E84C;
-extern s32 D_8008EB34;
+extern s32 pfsOpState;
 extern s32 D_8008EBC0;
 extern s32 func_80020080;
 extern s32 func_80020090;
@@ -77,9 +77,9 @@ void func_80020178(void *arg0_in) {
     (*(s32 *)((s8 *)arg0 + 0x5488)) = 0;
     (*(s32 *)((s8 *)arg0 + 0x5490)) = 0;
     D_80083B90 = 1;
-    { D_80083BA4 = func_800407F0(&D_8008EB34); }
+    { D_80083BA4 = func_800407F0(&pfsOpState); }
     var_s0 = 0;
-    if ((D_80083BA4 != 0) || (func_80040780(arg0_in, &D_8008EB34, 0) == 0)) {
+    if ((D_80083BA4 != 0) || (func_80040780(arg0_in, &pfsOpState, 0) == 0)) {
         var_s0 = 1;
     }
     if (var_s0 != 0) {
@@ -94,7 +94,7 @@ block_7:
     if ((*(s32 *)((s8 *)(*__g_D_8008B3A4) + 0x18)) != 0) {
         var_a0 = 0;
         if ((*(s32 *)((s8 *)(*__g_D_8008B3A4) + 0x44)) == 9) {
-            var_a0 = func_800315E0(__g_D_8008B3A4) != 0;
+            var_a0 = isPlayerIdFree(__g_D_8008B3A4) != 0;
         }
         var_s1 = 0;
         if (var_a0 != 0) {
@@ -102,9 +102,9 @@ block_7:
                 var_s1 = 1;
             } }
             if (var_s1 != 0) {
-                func_80021DD0((D_80082760 != 0) ? (s32 *) (&D_80089054) : (s32 *) (&D_80089044));
-                func_80021EBC(&D_80089080, 0x20A, (&D_80075950), &D_8001FFF0);
-                func_80021EBC(&D_80089080, 0x20B, &D_80075958, &func_80020080);
+                initOptionMenu((D_80082760 != 0) ? (s32 *) (&D_80089054) : (s32 *) (&D_80089044));
+                menuAddItem(&confirmMenu, 0x20A, (&D_80075950), &D_8001FFF0);
+                menuAddItem(&confirmMenu, 0x20B, &D_80075958, &func_80020080);
                 return;
             }
             goto block_26;
@@ -121,9 +121,9 @@ block_7:
         }
     } else {
         if (func_800207E0(arg0) != 0) {
-            func_80021DD0(&D_80089080, &D_80089064);
-            func_80021EBC(&D_80089080, 0x20A, (&D_80075950), &func_80020090);
-            func_80021EBC(&D_80089080, 0x20B, &D_80075958, &func_800200EC);
+            initOptionMenu(&confirmMenu, &D_80089064);
+            menuAddItem(&confirmMenu, 0x20A, (&D_80075950), &func_80020090);
+            menuAddItem(&confirmMenu, 0x20B, &D_80075958, &func_800200EC);
             return;
         }
 block_26:

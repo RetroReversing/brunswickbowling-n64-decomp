@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern char D_80095EA0[];
 extern char D_80095F08[];
 extern char D_80095F40[];
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 
 typedef s16 Entry[4];
 
@@ -61,7 +61,7 @@ void func_8004EC84(void *arg0) {
     cmd_fc0fc = 0xFC0FC;
     var_t9 = 0;
     temp_s3 = (*(s16 *)((s8 *)arg0 + 0x16));
-    var_t8 = D_8009CC60;
+    var_t8 = gfxDlCursor;
     cmd0 = var_t8; var_t8 += 8;
     cmd1 = var_t8; var_t8 += 8;
     cmd2 = var_t8; var_t8 += 8;
@@ -163,7 +163,7 @@ void func_8004EC84(void *arg0) {
     }
     (*(s32 *)((s8 *)var_t8 + 0)) = 0x06000000;
     (*(s32 **)((s8 *)var_t8 + 4)) = D_80095F08;
-    D_8009CC60 = var_t8 + 8;
+    gfxDlCursor = var_t8 + 8;
 }
 
 

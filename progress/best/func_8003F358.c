@@ -39,7 +39,7 @@ typedef struct {
     char pad0[0x4];
     s32 m4;
 } Rec_func_8003F358_D_8008ED80;
-extern Rec_func_8003F358_D_8008ED80 D_8008ED80;
+extern Rec_func_8003F358_D_8008ED80 hudRec;
 typedef struct {
     char pad0[0x10];
     u16 m10;
@@ -109,20 +109,20 @@ block_16:
         if (M2C_FIELD(arg0, s32 *, 0xA8) != 0) {
             if (arg1 == 1) {
                 s32 var_v1_a1;
-                do { var_v1_a1 = D_8008ED80.m4;
-                D_8008ED80.m4 = 0;
+                do { var_v1_a1 = hudRec.m4;
+                hudRec.m4 = 0;
                 drawCenteredBox(0x140, 0x50, 0, 0);
                 D_8008D8E8 = 0;
-                D_8008ED80.m4 = var_v1_a1;
+                hudRec.m4 = var_v1_a1;
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x6B;
                 if (M2C_FIELD(arg0, M2C_UNK **, 0x78) != NULL) {
                     func_80039738(&D_8008CEB0, 0, 1, 0x140, 0x58, M2C_FIELD(arg0, M2C_UNK **, 0x78));
                 }
                 func_80039738(&D_8008CF28, 7, 1, 0x140, 0x83, &D_800790C4);
                 sprintfToBuffer(sp30, &D_800790DC, *(s32 *)((D_8008EBC0) + &D_8008E9E4)); } while (0);
-                D_8008ED80.m4 = var_v1_a1;
+                hudRec.m4 = var_v1_a1;
                 func_80039738(&D_8008CF28, 7, 1, 0x140, 0x8D, sp30);
-                drawHudRec(&D_8008ED80, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
+                drawHudRec(&hudRec, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
             } else {
                 drawCenteredBox(0x12C, 0x3C, 0, 0);
                 M2C_FIELD(arg0, s32 *, 0x84) = 0x78;
@@ -134,7 +134,7 @@ block_16:
             }
         } else {
 block_26:
-            drawHudRec(&D_8008ED80, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
+            drawHudRec(&hudRec, M2C_FIELD(arg0, s32 *, 0x80) + M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x84), 0, M2C_FIELD(arg0, s32 *, 0x98) + 0x1E, 0x15, (s32) M2C_FIELD(arg0, u8 *, 0x8B), (s32) M2C_FIELD(arg0, u8 *, 0x8F), (s32) M2C_FIELD(arg0, u8 *, 0x93), 0, 0);
         }
         {
           __typeof__(((s16) (M2C_FIELD(arg0, u16 *, 0x86) + 3)) + 0) callArg = (s16) (M2C_FIELD(arg0, u16 *, 0x86) + 3);

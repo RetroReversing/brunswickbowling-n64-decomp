@@ -24,7 +24,7 @@ typedef struct {
 
 /* Sends a drive request from src to dst and returns its signed 16-bit status.
  * Uses the message queue when the drive thread is up (mode 2), otherwise calls the drive directly. */
-s32 sendDriveRequest(s32 src, s32 dst) {
+/* Sends a drive request from src to dst and returns its signed 16-bit status; uses the IO message queue in mode 2, otherwise calls the drive directly. */ s32 sendDriveRequest(s32 src, s32 dst) {
     Msg8000AAF8 msg;
     s32 status;
     s32 handle;

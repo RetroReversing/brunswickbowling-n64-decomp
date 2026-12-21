@@ -16,7 +16,7 @@ extern int D_8008D92C;
 extern int D_8008D93C;
 extern int D_8008D94C;
 extern int D_8008D91C;
-s32 func_80022250();
+s32 dispatchChildMessage();
 s32 func_80023B50();
 s32 func_80023DC0(void *);
 s32 func_80029B08();
@@ -39,10 +39,10 @@ extern char D_800788E4[];
 extern s32 D_80083A70;
 extern char D_8008CEB0[];
 extern char D_8008CF28[];
-extern char D_8008D8EC[];
+extern char selectMenuEntries[];
 extern char D_8008D9EC[];
 extern char D_8008E9E4[];
-extern char D_8008EB34[];
+extern char pfsOpState[];
 
 typedef struct {
     char pad0[0x18];
@@ -90,7 +90,7 @@ char *__repair_addr;
     kind1 = 1;
     var_a0 = (u32)D_8008D9EC;
     table_text_base = D_8008CEB0;
-    var_v1 = (u32)D_8008D8EC;
+    var_v1 = (u32)selectMenuEntries;
     do {
         *(char **)(var_v1 + 0xC) = (char *)var_a0;
         *(s32 *)(var_v1 + 0x0) = kind;
@@ -106,7 +106,7 @@ char *__repair_addr;
             if ((((Rec_func_8003C628_arg0 *) arg0)->m58) != 0) {
                 goto block_6;
             }
-            do { sprintfToBuffer(D_8008D9EC, D_80078878, func_80041730(D_8008EB34, (((Rec_func_8003C628_arg0 *) arg0)->m50))); } while (0);
+            do { sprintfToBuffer(D_8008D9EC, D_80078878, func_80041730(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50))); } while (0);
             sprintfToBuffer(D_8008D9EC + 0x20, D_8007887C);
             sprintfToBuffer(D_8008D9EC + 0x40, D_8007888C);
             sprintfToBuffer(D_8008D9EC + 0x60, D_80078848);
@@ -114,47 +114,47 @@ char *__repair_addr;
             sprintfToBuffer(D_8008D9EC + 0xA0, D_800788B4);
             sprintfToBuffer(D_8008D9EC + 0xC0, D_800788C8);
             var_a2 = 7;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m38) = D_8008CF28;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m48) = D_8008CF28;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m58) = D_8008CF28;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m68) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m38) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m48) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m58) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m68) = D_8008CF28;
             D_8008D92C = 7;
             D_8008D93C = 7;
             D_8008D94C = 7;
         } else {
 block_6:
             sprintfToBuffer(D_8008D9EC, D_80078838, table_text_base);
-            sprintfToBuffer(D_8008D9EC + 0x20, D_80078844, func_80041730(D_8008EB34, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
+            sprintfToBuffer(D_8008D9EC + 0x20, D_80078844, func_80041730(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
             sprintfToBuffer(D_8008D9EC + 0x40, D_80078848);
             sprintfToBuffer(D_8008D9EC + 0x60, D_8007884C);
             sprintfToBuffer(D_8008D9EC + 0x80, D_8007885C);
             sprintfToBuffer(D_8008D9EC + 0xA0, D_80078870, *(s32 *)(((((Rec_func_8003C628_arg0 *) arg0)->m50) * 4) + D_8008E9E4));
             var_a2 = 6;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m28) = D_8008CF28;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m38) = D_8008CF28;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m48) = D_8008CF28;
-            (((Rec_func_8003C628_D_8008D8EC *) D_8008D8EC)->m58) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m28) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m38) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m48) = D_8008CF28;
+            (((Rec_func_8003C628_D_8008D8EC *) selectMenuEntries)->m58) = D_8008CF28;
             D_8008D91C = 7;
-            (*(int *)((char *)D_8008D8EC + 0x40)) = 7;
+            (*(int *)((char *)selectMenuEntries + 0x40)) = 7;
             D_8008D93C = 7;
         }
     } else {
         sprintfToBuffer(D_8008D9EC, D_800788D8, table_text_base);
         sprintfToBuffer(D_8008D9EC + 0x20, D_800788E4);
-        sprintfToBuffer(D_8008D9EC + 0x40, D_80078878, func_80041730(D_8008EB34, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
+        sprintfToBuffer(D_8008D9EC + 0x40, D_80078878, func_80041730(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
         var_a2 = 3;
     }
-    func_80029B08(D_80083A70, D_8008D8EC, var_a2);
+    func_80029B08(D_80083A70, selectMenuEntries, var_a2);
     var_a0_2 = 0;
     var_v1_2 = 0;
     if ((((Rec_func_8003C628_arg0 *) arg0)->m18) != 0) {
         var_v1_2 = (u32) (((Rec_func_8003C628_arg0 *) arg0)->m1C) > 0U;
     }
-    if ((var_v1_2 == 0) && ((M2C_FIELD((__repair_addr = (char *)((((((Rec_func_8003C628_arg0 *) arg0)->m50) * 4) + D_8008EB34))), s32 *, 0x6C) != 2) || (((((Rec_func_8003C628_arg0 *) arg0)->m5C) != 0) && ((((Rec_func_8003C628_arg0 *) arg0)->m58) == 0)))) {
+    if ((var_v1_2 == 0) && ((M2C_FIELD((__repair_addr = (char *)((((((Rec_func_8003C628_arg0 *) arg0)->m50) * 4) + pfsOpState))), s32 *, 0x6C) != 2) || (((((Rec_func_8003C628_arg0 *) arg0)->m5C) != 0) && ((((Rec_func_8003C628_arg0 *) arg0)->m58) == 0)))) {
         var_a0_2 = 1;
     }
     if (var_a0_2 != 0) {
-        func_80022250(arg0, 1, 0x20B, 0);
+        dispatchChildMessage(arg0, 1, 0x20B, 0);
     } else {
         temp_v0 = (((Rec_func_8003C628_arg0 *) arg0)->m54);
         if (temp_v0 == 0) {

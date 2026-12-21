@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80039738();
-s32 func_80039BC4();
+s32 measureNameWidth();
 s32 drawHudRec();
-extern char D_8008ED80[];
+extern char hudRec[];
 
 void func_8002949C(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     char *var_s0;
@@ -36,7 +36,7 @@ void func_8002949C(void *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     var_s0 = arg2;
 loop_1:
     if (var_s2 < arg3) {
-        temp_v0 = func_80039BC4(arg0, *(s32 *)var_s0);
+        temp_v0 = measureNameWidth(arg0, *(s32 *)var_s0);
         if (var_s1 < temp_v0) {
             var_s1 = temp_v0;
         }
@@ -48,7 +48,7 @@ loop_1:
     temp_s4 = M2C_FIELD(arg0, s32 *, 8) + 4;
     temp_s3 = (arg3 * temp_s4); temp_t0 = temp_s3 + 0x14;
     __repair_temp_s3_1 = 0x78 - (temp_t0 >> 1);
-    drawHudRec(D_8008ED80, 0x140 - (var_s1 >> 1), __repair_temp_s3_1, 0, var_s1, temp_t0, 8, 8, 8, 1, 0);
+    drawHudRec(hudRec, 0x140 - (var_s1 >> 1), __repair_temp_s3_1, 0, var_s1, temp_t0, 8, 8, 8, 1, 0);
     var_s2_2 = 0;
     do {
         var_s0_2 = 0xA;

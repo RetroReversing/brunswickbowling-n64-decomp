@@ -1,10 +1,10 @@
-void func_80021EBC(void *, s32, s32, s32);
+void menuAddItem(void *, s32, s32, s32);
 void func_80024818(void *);
 void func_80024834(void *, s32);
 void startVoiceRequest(void *, s32);
 s32 func_8001B71C(void *, void *);
 s32 func_80020178(void *);
-s32 func_80021DD0(void *, void *);
+s32 initOptionMenu(void *, void *);
 s32 func_80022D08(void *);
 s32 func_80029FE4(void *, void *, s32);
 s32 func_8002D664(void *, void *);
@@ -16,7 +16,7 @@ extern s32 D_80075F8C;
 extern s32 D_80082760;
 extern s32 D_800827A4;
 extern s32 D_80082F78;
-extern s32 D_80089080;
+extern s32 confirmMenu;
 extern s32 D_800892C0;
 extern s32 D_80089890;
 extern s32 D_8008989C;
@@ -150,18 +150,18 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                 break;
             case 9:
                 if (D_80082760 != 0) {
-                    func_80021DD0(&D_80089080, &D_80089890);
+                    initOptionMenu(&confirmMenu, &D_80089890);
                 } else if (statsEnabled != 0) {
-                    func_80021DD0(&D_80089080, &D_8008989C);
+                    initOptionMenu(&confirmMenu, &D_8008989C);
                 } else if (pinScoringDisabled != 0) {
-                    func_80021DD0(&D_80089080, &D_800898B0);
+                    initOptionMenu(&confirmMenu, &D_800898B0);
                 } else if (tallyDisabled != 0) {
-                    func_80021DD0(&D_80089080, &D_800898A8);
+                    initOptionMenu(&confirmMenu, &D_800898A8);
                 } else {
-                    func_80021DD0(&D_80089080, &D_800898BC);
+                    initOptionMenu(&confirmMenu, &D_800898BC);
                 }
-                func_80021EBC(&D_80089080, 0x20A, (s32) &D_80075F84, (s32) &D_800244A0);
-                func_80021EBC(&D_80089080, 0x20B, (s32) &D_80075F8C, (s32) &func_800244DC);
+                menuAddItem(&confirmMenu, 0x20A, (s32) &D_80075F84, (s32) &D_800244A0);
+                menuAddItem(&confirmMenu, 0x20B, (s32) &D_80075F8C, (s32) &func_800244DC);
                 break;
             }
             break;

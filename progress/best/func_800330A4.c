@@ -31,7 +31,7 @@ extern char D_8008BA78[];
 extern char D_8008BA80[];
 extern char D_8008BA88[];
 extern char D_8008BA90[];
-extern char D_8008ED80[];
+extern char hudRec[];
 extern s16 D_8008F098;
 extern s32 D_80092524;
 extern s32 D_800925F0;
@@ -89,7 +89,7 @@ void func_800330A4(void *arg0) {
         D_800926BC = 0;
     }
     if (FLD(arg0, 0x32C) != 0) {
-        func_800452EC(D_8008ED80);
+        func_800452EC(hudRec);
     }
     func_800149E4(FLD(arg0, 0x18));
     {

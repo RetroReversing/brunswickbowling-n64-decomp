@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037868();
+s32 finishVoiceSlot();
 s32 func_8004600C();
 s32 playRandomSoundVariant();
 extern char soundVoiceRequest[];
@@ -35,7 +35,7 @@ void func_800462AC(void *arg0, s32 arg1) {
             func_8004600C(arg0);
         } else {
 block_7:
-            func_80037868(soundVoiceRequest, var_a1);
+            finishVoiceSlot(soundVoiceRequest, var_a1);
         }
         soundVariantPlaying = 1;
         M2C_FIELD(arg0, u8 *, 0x14) = 0U;

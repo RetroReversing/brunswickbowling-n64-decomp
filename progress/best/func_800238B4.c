@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 s32 func_800162E0(void **, void *, s32);    /* extern */
 s32 func_800233FC(void *, s16);                 /* extern */
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern s32 D_80089820;
 extern s32 D_80089824;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 
 void func_800238B4(void *arg0) {
   void *sp10;
@@ -35,14 +35,14 @@ void *__repair_phase_sp10;
   void *var_v0;
 void *__repair_phase_var_v0;
   void **__base_D_80082780;
-  __base_D_80082780 = &D_80082780;
+  __base_D_80082780 = &tempoEventObj;
   do
   {
     __repair_phase_sp10 = (*__base_D_80082780);
     D_80089820 = 1;
     temp_s0 = (*(s16 *)((s8 *)arg0 + 0x4A));
     temp_a1 = (*(void **)((s8 *)arg0 + 0x10));
-    D_80089824 = D_8008E9E0;
+    D_80089824 = blinkTimer;
   }
   while (0);
   if ((*(s32 (**)(void *, void *, void **))((s8 *)temp_a1 + 0x74))(arg0 + (*(s16 *)((s8 *)temp_a1 + 0x70)), temp_a1, __base_D_80082780) < temp_s0)

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 *heapAllocAligned(s32, M2C_UNK, M2C_UNK);          /* extern */
 M2C_UNK func_8004E814(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 extern M2C_UNK D_8009CE10;
 extern s32 D_8009DB1C;
 extern s32 D_8009DB20;
@@ -26,7 +26,7 @@ void func_80051128(void) {
 
     D_8009DB20 = 0;
     D_8009DB58 = 0;
-    temp_v0 = heapAllocAligned(D_8009C898, 0x5460, 8);
+    temp_v0 = heapAllocAligned(scoreHeap, 0x5460, 8);
     if (temp_v0 != NULL) {
         D_8009DB1C = *temp_v0;
     }

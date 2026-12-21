@@ -22,7 +22,7 @@ s32 func_80022B18();
 s32 func_8002FFC0();
 s32 func_80030EF8();
 s32 func_80031350();
-s32 func_800315E0();
+s32 isPlayerIdFree();
 s32 func_8003FD68();
 s32 func_80043108();
 s32 func_80043290();
@@ -32,8 +32,8 @@ extern char D_8008B0D0[];
 extern char matchModeState[];
 extern s32 D_8008B3DC;
 extern char D_8008E9B0[];
-extern s32 D_8008E9E0;
-extern char D_8008ED80[];
+extern s32 blinkTimer;
+extern char hudRec[];
 
 typedef struct { unsigned char head[0x44]; int field; } __repair_view44_s32;
 s32 func_8002F2B8(void *arg0) {
@@ -51,8 +51,8 @@ s32 func_8002F2B8(void *arg0) {
     temp_v0 = (u16) (*(s16 *)((s8 *)arg0 + 0x18)) - 1;
     (*(s16 *)((s8 *)arg0 + 0x18)) = temp_v0;
     if (temp_v0 == 0) {
-        func_80043290(D_8008ED80);
-        func_80043108(D_8008ED80, D_8008B3DC);
+        func_80043290(hudRec);
+        func_80043108(hudRec, D_8008B3DC);
         func_80022B18(D_800891B0);
         return 1;
     }
@@ -60,7 +60,7 @@ s32 func_8002F2B8(void *arg0) {
     if (temp_v0 < 0) {
         if (var_s1 == 0) {
             var_v0 = 1;
-            if ((u32) (D_8008E9E0 - (*(s32 *)((s8 *)arg0 + 0x14))) >= 0x2329U) {
+            if ((u32) (blinkTimer - (*(s32 *)((s8 *)arg0 + 0x14))) >= 0x2329U) {
                 goto block_8;
             }
             /* Duplicate return node #27. Try simplifying control flow for better match */
@@ -73,7 +73,7 @@ block_8:
             if ((((__repair_view44_s32 *)&matchModeState)->field) != 0) {
                 var_v1 = 0;
                 if ((((__repair_view44_s32 *)&matchModeState)->field) == 9) {
-                    var_v1 = func_800315E0(matchModeState) != 0;
+                    var_v1 = isPlayerIdFree(matchModeState) != 0;
                 }
                 if (var_v1 != 0) {
                     goto block_13;
@@ -97,7 +97,7 @@ block_13:
             func_80021324(D_80083BA8);
             func_80021378(D_80083BA8);
         }
-        if ((statsEnabled != 0) && (func_800315E0(matchModeState) != 0)) {
+        if ((statsEnabled != 0) && (isPlayerIdFree(matchModeState) != 0)) {
             func_8002FFC0(matchModeState);
         }
         func_80030EF8(matchModeState);

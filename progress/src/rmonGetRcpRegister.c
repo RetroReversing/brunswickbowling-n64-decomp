@@ -1,4 +1,3 @@
-/* adapted from similar verified C in rmonGetRcpRegister in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 s32 rmonIsRspRunning(void);
 void func_8006A328(void);
 u32 __rmonReadWordAt(u32 *addr);

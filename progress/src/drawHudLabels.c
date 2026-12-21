@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800251A0(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK drawHudHeaderBars(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80037310(M2C_UNK *);                   /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
@@ -22,15 +22,15 @@ extern M2C_UNK D_8008C2D0;
 extern M2C_UNK D_8008CEEC;
 extern M2C_UNK D_8008CF28;
 extern s32 D_8008D8E8;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 
 /* Resets the HUD counter, draws the fixed panel labels, then up to three value rows and an optional stats title. */ void drawHudLabels(s32 showTitle, s32 rowOneValue, s32 rowTwoValue, s32 rowThreeValue) {
     M2C_UNK *text;
 
     D_8008D8E8 = 0;
-    func_800251A0(1, 0xD);
-    func_800251A0(0, 0x38);
-    drawHudRec(&D_8008ED80, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
+    drawHudHeaderBars(1, 0xD);
+    drawHudHeaderBars(0, 0x38);
+    drawHudRec(&hudRec, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
     if (rowOneValue != 0) {
         func_80039738(&D_8008CEEC, 0, 1, 0x140, 0x12, rowOneValue);
     }
@@ -50,5 +50,5 @@ extern M2C_UNK D_8008ED80;
         M2C_FIELD(text, s16 *, 0x12) = 0xD;
         func_80037310(text);
     }
-    drawHudRec(&D_8008ED80, 0, 0xCE, 0, 0x280, 0x16, 0x20, 0x20, 0x40, 0, 0);
+    drawHudRec(&hudRec, 0, 0xCE, 0, 0x280, 0x16, 0x20, 0x20, 0x40, 0, 0);
 }

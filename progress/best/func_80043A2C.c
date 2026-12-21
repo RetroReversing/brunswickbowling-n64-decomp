@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8004217C();
-s32 func_800421A8();
+s32 mirrorSpritePose();
 s32 func_80043620();
 s32 func_800437E0();
 s32 func_80047370();
@@ -534,7 +534,7 @@ loop_152:
                     var_a1 = 0;
                 }
                 var_s3_2 += 4;
-                func_800421A8(arg0, var_a1);
+                mirrorSpritePose(arg0, var_a1);
                 func_80047370(var_s2_5);
             }
             } else {
@@ -549,7 +549,7 @@ loop_152:
         if (((M2C_FIELD(D_80092534, f64 *, 0x10) - D_800798A8) < 0.0) && (-M2C_FIELD(arg0, f64 *, 0x30) < -M2C_FIELD(arg0, f64 *, 0x18))) {
             temp_fv1 = M2C_FIELD(D_80092534, f64 *, 0);
             if ((temp_fv1 >= 0.0) && (temp_fv1 < D_800798B0)) {
-                func_800421A8(arg0, 0);
+                mirrorSpritePose(arg0, 0);
                 func_80047370(D_80092550);
             }
         }

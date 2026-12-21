@@ -4,7 +4,7 @@ u32 randRange(s32);
 void func_8002E54C(s32 *);
 void func_8003FEDC(void *);
 void setObjectPos(void *, f32, f32, f32);
-void func_80047A68(void *);
+void syncEntryTable(void *);
 s32 func_80011C10(s32, s32, f64 *, f64 *);
 s32 func_800149E4(s32 *);
 s32 func_80016550(s32 *, s32 *);
@@ -161,7 +161,7 @@ void func_80017E7C(void *arg0_in)
   func_80016F8C();
   func_80038924(&D_8008CB50, 2);
   func_80038924(&D_8008CB50, 1);
-  func_80047A68(&D_800926E8);
+  syncEntryTable(&D_800926E8);
   func_80023220(&D_800892F0);
   ((Rec_func_80017E7C_arg0 *) arg0)->m48 = 1;
   ((Rec_func_80017E7C_arg0 *) arg0)->m44 = 0;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s16 func_8002BE9C(s32, s32, s32); /* matched callee */
 s32 func_8002C8E8(void *); /* matched callee */
 s32 func_8002DC00(void *, s32); /* matched callee */
-s16 func_8002BFC8();         /* extern */
+s16 getNodeCoord();         /* extern */
 extern s32 playerCount;
 extern s32 currentPlayer;
 extern void *playerNameTable;
@@ -167,18 +167,18 @@ void func_80019ACC(void *arg0) {
             var_s6 = 0x12C;
             temp_s4 = M2C_FIELD((&playerNameTable)[currentPlayer], void ***, 0x44);
             temp_s0 = (s8 *) temp_s4 + 0xB8;
-            temp_s7 = func_8002BFC8(temp_s0, 1);
-            temp_s0_2 = func_8002BFC8(temp_s0, 0);
+            temp_s7 = getNodeCoord(temp_s0, 1);
+            temp_s0_2 = getNodeCoord(temp_s0, 0);
             temp_v1_2 = *temp_s4;
             sp16 = func_8002BE9C(M2C_FIELD(temp_v1_2, s32 (**)(void *, M2C_UNK), 0x44)((s8 *) temp_s4 + (((Rec_func_80019ACC_temp_v1_2 *) temp_v1_2)->m40), -1), (s32) D_80082D52, 0);
 loop_19:
             if (var_s2 < playerCount) {
                 if (var_s2 != currentPlayer) {
-                    temp_v0 = func_8002BFC8((s8 *) M2C_FIELD(*var_s1_2, void **, 0x44) + 0xB8, 1);
+                    temp_v0 = getNodeCoord((s8 *) M2C_FIELD(*var_s1_2, void **, 0x44) + 0xB8, 1);
                     if (var_s5 < temp_v0) {
                         var_s5 = temp_v0;
                     }
-                    temp_v0_2 = func_8002BFC8((s8 *) M2C_FIELD(*var_s1_2, void **, 0x44) + 0xB8, 0);
+                    temp_v0_2 = getNodeCoord((s8 *) M2C_FIELD(*var_s1_2, void **, 0x44) + 0xB8, 0);
                     if (temp_v0_2 < var_s6) {
                         var_s6 = temp_v0_2;
                     }

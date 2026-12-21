@@ -33,7 +33,7 @@ typedef struct OSThread {
 
 typedef struct KKObjectRequest { KKHeader header; TVid object; } KKObjectRequest;
 extern u32 __rmonReadWordAt(u32);
-extern OSThread* func_8006C950(void);
+extern OSThread* __osGetActiveQueue(void);
 extern s32 rmonIsRspRunning(void);
 extern void func_8006A2E4(void);
 extern void func_8006A328(void);
@@ -52,7 +52,7 @@ extern void __rmonSendReply(KKHeader*, s32, s32);
     switch (request->header.method) {
     case 0:
         id = request->object;
-        thread = func_8006C950();
+        thread = __osGetActiveQueue();
         if (id != 0) {
             while (thread->priority != -1) {
                 if (thread->id == id) {

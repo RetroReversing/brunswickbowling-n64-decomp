@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 void func_8002744C();
 void func_80027C44();
 void func_800284A8();
-s32 func_800315E0();
+s32 isPlayerIdFree();
 void func_80039738();
 
 extern s32 D_80077144;
@@ -74,7 +74,7 @@ void func_8002F7B0(void *arg0) {
     if (D_80085224 == 0) {
         var_a1 = 0;
         if (*(s32 *)((char *)matchModeState + 0x44) == 9) {
-            var_a1 = func_800315E0(&matchModeState, 0) != 0;
+            var_a1 = isPlayerIdFree(&matchModeState, 0) != 0;
         }
         if (var_a1 == 0) {
             var_s0 = 1;

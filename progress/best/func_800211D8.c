@@ -1,6 +1,6 @@
 extern s32 runPfsSlotOpWithWait();
 extern s32 memsetBytes();
-extern char D_8008EB34[];
+extern char pfsOpState[];
 
 void func_800211D8(char *arg0, s32 arg1) {
     s32 i;
@@ -22,5 +22,5 @@ void func_800211D8(char *arg0, s32 arg1) {
         ((s32 *)dst)[2] = ((s32 *)src)[2]; } while (0);
     }
     memsetBytes(arg0 + 0x49B6, 0, 0x94C);
-    runPfsSlotOpWithWait(D_8008EB34, arg0 + 0x1680, 0, -1);
+    runPfsSlotOpWithWait(pfsOpState, arg0 + 0x1680, 0, -1);
 }

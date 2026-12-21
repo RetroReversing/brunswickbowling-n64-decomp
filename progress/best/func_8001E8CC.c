@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800137B0();
 s16 func_8001E4C0();
-void *func_800205E0();
+void *getPakEntry();
 s32 func_800208B0();
 s32 func_800233FC();
 s32 func_80023B50();
@@ -23,7 +23,7 @@ extern char D_8001E3D0[];
 extern char playerRecs[];
 extern s32 currentPlayer;
 extern char D_80081B20[];
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern char D_800836F0[];
 extern char D_80083BA8[];
 extern char D_8008AFB0[];
@@ -66,8 +66,8 @@ void func_8001E8CC(void *arg0) {
     {
         do { do { M2C_FIELD(arg0, s16 *, 0x4A) = func_8001E4C0(arg0, D_8008EBC0);
         func_800233FC(arg0, M2C_FIELD(arg0, s16 *, 0x20)); } while (0); } while (0);
-        temp_v0 = M2C_FIELD(D_80082780, void **, 0x10);
-        M2C_FIELD(temp_v0, s32 (**)(void *, s32), 0x44)(D_80082780 + M2C_FIELD(temp_v0, s16 *, 0x40), 1);
+        temp_v0 = M2C_FIELD(tempoEventObj, void **, 0x10);
+        M2C_FIELD(temp_v0, s32 (**)(void *, s32), 0x44)(tempoEventObj + M2C_FIELD(temp_v0, s16 *, 0x40), 1);
     } } while (0);
     if (arg0 == D_800836F0)
     {
@@ -81,7 +81,7 @@ loop_4:
             {
                 __repair_entry_var_s3 = var_s3;
                 var_s1 = 0;
-                do { temp_v0_2 = func_800205E0(D_80083BA8, 0xE); } while (0);
+                do { temp_v0_2 = getPakEntry(D_80083BA8, 0xE); } while (0);
                 do { temp_v0_3 = 0; } while (0);
                 if (M2C_FIELD(temp_v0_2, u8 *, 0) == 0)
                 {

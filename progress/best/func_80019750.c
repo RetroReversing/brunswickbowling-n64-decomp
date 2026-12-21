@@ -1,5 +1,5 @@
 typedef s32 M2C_UNK;
-M2C_UNK func_80024EE0(s32, M2C_UNK *);
+M2C_UNK formatDollarAmount(s32, M2C_UNK *);
 M2C_UNK func_8002A890(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32);
 s32 func_8002DC80(M2C_UNK *, s32);
 M2C_UNK sprintfToBuffer();
@@ -54,7 +54,7 @@ void func_80019750(void) {
             }
             if (var_v1 != 0)
             {
-                func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
+                formatDollarAmount(*(s32 *)(ab + 0x1C), sp20);
                 sprintfToBuffer(sp40, &D_80074624);
                 sprintfToBuffer(sp80, &D_8007463C);
                 if (*(s32 *)(ab + 0x18) >= 2)
@@ -71,7 +71,7 @@ void func_80019750(void) {
             }
             else
             {
-                func_80024EE0(*(s32 *)(ab + 0x24), sp20);
+                formatDollarAmount(*(s32 *)(ab + 0x24), sp20);
                 sprintfToBuffer(sp40, &D_80074678, (s32) ((*(s32 *)(ab + 0x10) * 0x5C) + (u8 *)&playerNames));
                 sprintfToBuffer(sp80, &D_8007463C);
                 sprintfToBuffer(spC0, &D_8007468C, (s32) ((*(s32 *)(ab + 0x10) * 0x5C) + (u8 *)&playerNames));
@@ -94,7 +94,7 @@ void func_80019750(void) {
             {
                 if (*(s32 *)(ab + 0x30) == 2)
                 {
-                func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
+                formatDollarAmount(*(s32 *)(ab + 0x1C), sp20);
                 sprintfToBuffer(sp40, &D_800746A8, (s32) ((currentPlayer * 0x5C) + (u8 *)&playerNames));
                 sprintfToBuffer(sp80, &D_8007463C);
                 if (*(s32 *)(ab + 0x18) >= 2)
@@ -122,7 +122,7 @@ void func_80019750(void) {
                 }
                 else
                 {
-                    func_80024EE0(*(s32 *)(ab + 0x1C), sp20);
+                    formatDollarAmount(*(s32 *)(ab + 0x1C), sp20);
                     if (*(s32 *)(ab + 8) != 0)
                     {
                         sprintfToBuffer(sp40, &D_80074624);

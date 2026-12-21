@@ -25,12 +25,12 @@ extern s32 D_8008BA70;
 extern s32 D_8008BA78;
 extern s32 D_8008BA80;
 extern s32 D_8008BA88;
-extern M2C_UNK D_8008ED80;
+extern M2C_UNK hudRec;
 
 /* Clears the nine handles in the lane display list and redraws the lane marker at the position derived from the lane's 0x2FA field. */ void resetLaneDisplay(void *lane) {
     s32 markerPos;
 
-    func_80043A2C(&D_8008ED80);
+    func_80043A2C(&hudRec);
     markerPos = (s32) (M2C_FIELD(lane, s16 *, 0x2FA) * 0xCC) / (s32) D_8007B210;
     func_80037310(D_8008BA48);
     func_80037310(D_8008BA50);
@@ -41,6 +41,6 @@ extern M2C_UNK D_8008ED80;
     func_80037310(D_8008BA78);
     func_80037310(D_8008BA80);
     func_80037310(D_8008BA88);
-    drawHudRec(&D_8008ED80, 0xD0, 0xDE, 0, 0xD0, 5, 0x60, 0x60, 0x50, 0, 0);
-    drawHudRec(&D_8008ED80, 0xD2, 0xDF, 0, markerPos, 3, 0, 0xFF, 0, 0, 0);
+    drawHudRec(&hudRec, 0xD0, 0xDE, 0, 0xD0, 5, 0x60, 0x60, 0x50, 0, 0);
+    drawHudRec(&hudRec, 0xD2, 0xDF, 0, markerPos, 3, 0, 0xFF, 0, 0, 0);
 }

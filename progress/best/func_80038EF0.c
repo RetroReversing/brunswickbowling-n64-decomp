@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern int D_8008BAA4;
 s32 func_8001AC48();
 void listInsertAfter(s32 *, s32 **);
-s32 func_8003812C();
+s32 loadVoiceTables();
 s32 func_8003FE98();
 s32 func_80046230();
 extern char D_80082F00[];
@@ -23,7 +23,7 @@ extern char D_8008BA90[];
 extern s32 *D_8008BA98;
 extern char D_8008C9CC[];
 extern char D_8008E9B0[];
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern char D_8008F2F0[];
 
 void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
@@ -35,10 +35,10 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
     if (arg2 != 0) {
         __base_D_8008BAA4 = &D_8008BAA4;
         if ((*__base_D_8008BAA4) == 0) {
-            (*__base_D_8008BAA4) = (s32) D_8008E9E0;
+            (*__base_D_8008BAA4) = (s32) blinkTimer;
         }
         func_8001AC48(D_80082F00);
-        func_8003812C(D_8008C9CC);
+        loadVoiceTables(D_8008C9CC);
         func_80046230(D_8008F2F0);
     }
     stack_slots[2] = arg0;

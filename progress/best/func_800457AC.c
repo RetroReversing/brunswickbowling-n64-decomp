@@ -8,7 +8,7 @@ extern s32 D_8008F2B8;
 extern s32 D_8008F2C0;
 extern u16 D_8009CBD0;
 extern u16 D_8009CBE4;
-extern Gfx *D_8009CC60;
+extern Gfx *gfxDlCursor;
 
 typedef struct { unsigned char pad_0[10]; unsigned short field_A; unsigned short field_C; unsigned char pad_E[2]; unsigned int field_10; unsigned char pad_14[4]; unsigned int field_18; } __repair_record_arg0;
 void func_800457AC(void *arg0_in) {
@@ -39,7 +39,7 @@ void func_800457AC(void *arg0_in) {
         D_8008F2B0 = D_8008F2B0 == 0;
     }
 
-    gp = D_8009CC60;
+    gp = gfxDlCursor;
     scale = 4.0f;
     p0 = gp++;
     p1 = gp++;
@@ -90,5 +90,5 @@ p0->w0 = 0xE7000000;
     p17->w0 = 0xB4000000; p17->w1 = 0;
     p18->w0 = 0xB3000000; p18->w1 = (D_8008F2B4 << 21) | ((D_8008F2B8 << 5) & 0xFFFF);
     p19->w0 = 0xE7000000; p19->w1 = 0x04000400;
-    D_8009CC60 = gp;
+    gfxDlCursor = gp;
 }

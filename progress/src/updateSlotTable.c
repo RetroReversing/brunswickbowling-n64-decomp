@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80036DA4(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008BBD0;
-extern M2C_UNK D_8008BC10;
+extern M2C_UNK faceSprite;
 extern M2C_UNK D_8008BC50;
 extern M2C_UNK D_8008BC90;
 extern M2C_UNK D_8008BCD0;
@@ -56,7 +56,7 @@ extern M2C_UNK D_8008C590;
 
 /* Calls func_80036DA4 once for each of the 42 entries of the slot table (D_8008BBD0 to D_8008C590, 0x40 bytes apart). */ void updateSlotTable(void) {
     func_80036DA4(&D_8008BBD0);
-    func_80036DA4(&D_8008BC10);
+    func_80036DA4(&faceSprite);
     func_80036DA4(&D_8008BC50);
     func_80036DA4(&D_8008BC90);
     func_80036DA4(&D_8008BCD0);

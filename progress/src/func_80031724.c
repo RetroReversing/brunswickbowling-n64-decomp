@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char playerNames[];
-extern char D_80081A08[];
+extern char playerOrder[];
 
 s32 func_80031724(void *arg0) {
     s32 var_a1;
@@ -22,7 +22,7 @@ s32 func_80031724(void *arg0) {
     var_a1 = 0;
     for (;;) {
         if (var_a1 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
-            temp_v1 = (*(var_a1 + D_80081A08) * 0x5C) + playerNames;
+            temp_v1 = (*(var_a1 + playerOrder) * 0x5C) + playerNames;
             if (M2C_FIELD(temp_v1, s32 *, 0x28) != 0) {
                 return 0;
             }

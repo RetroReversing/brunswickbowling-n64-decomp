@@ -3,12 +3,12 @@ extern f32 D_80079BCC;
 extern s32 D_80095CF0;
 extern u8 D_80095DD8[];
 extern Gfx2 *D_8009CC58[];
-extern Gfx2 *D_8009CC60;
+extern Gfx2 *gfxDlCursor;
 extern u32 D_8009CC68[];
 extern s32 D_8009CD80;
 extern s32 D_8009CBC0[];
 extern u16 D_8009CBD0;
-extern s32 D_8009CBD8;
+extern s32 fallbackDataBuf;
 extern s32 D_8009CBE0;
 extern u16 D_8009CBE4;
 extern u16 D_8009CC3C;
@@ -31,7 +31,7 @@ void func_8004DBC4(void) {
     g = cur++;
     g->w0 = 0x06000000;
     g->w1 = (u32)D_80095DD8;
-    if (D_8009CBD8 != 0) {
+    if (fallbackDataBuf != 0) {
         if (D_80095CF0 != 0) {
             e7 = cur++;
             Gfx2 *ba = cur++;
@@ -43,7 +43,7 @@ void func_8004DBC4(void) {
             e7->w1 = 0;
             ba->w0 = 0xBA001402;
             ba->w1 = 0x300000;
-            fc->w1 = D_8009CBD8;
+            fc->w1 = fallbackDataBuf;
             fc->w0 = (((D_8009CBD0 - 1) & 0xFFF) | 0xFF100000);
             e7c->w0 = 0xE7000000;
             e7c->w1 = 0;
@@ -54,7 +54,7 @@ void func_8004DBC4(void) {
         }
         d = cur++;
         d->w0 = 0xFE000000;
-        d->w1 = D_8009CBD8;
+        d->w1 = fallbackDataBuf;
     }
     e7 = cur++;
     do { e7->w0 = 0xE7000000; } while (0); e7->w1 = 0;
@@ -67,5 +67,5 @@ void func_8004DBC4(void) {
     e7b = cur++;
     e7b->w0 = 0xE7000000;
     e7b->w1 = 0;
-    D_8009CC60 = cur;
+    gfxDlCursor = cur;
 }

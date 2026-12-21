@@ -22,7 +22,7 @@ s32 func_8001A028();
 s32 randRange();
 s32 func_8002DC80();
 s32 func_80038924();
-s32 func_80047A68();
+s32 syncEntryTable();
 s32 func_80047D74();
 extern s32 currentPlayer;
 extern s32 playerNameTable[];
@@ -186,7 +186,7 @@ block_55:
             func_80038924(D_8008CB50, var_a1_2);
             break;
         }
-        func_80047A68(D_800926E8);
+        syncEntryTable(D_800926E8);
         M2C_FIELD(arg0, s32 *, 0x1C) = 1;
         if (M2C_FIELD(arg0, s16 *, 0x1A) != 0) {
             func_80047D74(D_800926E8, &sp10, &sp11);

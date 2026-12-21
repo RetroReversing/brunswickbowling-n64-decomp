@@ -1,6 +1,6 @@
 s32 func_80031B08();
 extern char playerNames[];
-extern char D_80081A08[];
+extern char playerOrder[];
 inline static int inline_fn(int arg0)
 {
   return -arg0;
@@ -21,13 +21,13 @@ void func_80030018(void *arg0, u8 arg1, s32 *arg2)
   {
     var_a1 = *((u8 *) (((char *) arg0) + 0x48));
     {
-      __repair_addr = (char *) (var_a1 + D_80081A08);
+      __repair_addr = (char *) (var_a1 + playerOrder);
       temp_v1 = ((*((u8 *) (((char *) __repair_addr) + (-2)))) * 0x5C) + playerNames;
     }
     if ((((*((u8 *) (((char *) temp_v1) + 0x18))) ^ 2) == 0) && ((*((s32 *) (((char *) temp_v1) + 0x28))) == 0))
     {
       {
-        temp_v1_2 = ((*((u8 *) (((char *) (var_a1 + D_80081A08)) + inline_fn(1)))) * 0x5C) + playerNames;
+        temp_v1_2 = ((*((u8 *) (((char *) (var_a1 + playerOrder)) + inline_fn(1)))) * 0x5C) + playerNames;
       }
       if (((*((u8 *) (((char *) temp_v1_2) + 0x18))) ^ 2) == 0)
       {

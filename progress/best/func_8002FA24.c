@@ -24,7 +24,7 @@ s32 func_8002FF50();
 s32 func_8002FFC0();
 s32 func_80030018();
 s32 func_80030EF8();
-s32 func_800315E0();
+s32 isPlayerIdFree();
 s32 func_800316AC();
 s32 func_80031F58();
 s32 func_800343AC();
@@ -65,7 +65,7 @@ void func_8002FA24(void *arg0) {
 loop_goto_1:
 {
         { __base_D_8008B3A4 = matchModeState; }
-        if (!(func_800315E0(__base_D_8008B3A4) != 0))
+        if (!(isPlayerIdFree(__base_D_8008B3A4) != 0))
       goto loop_goto_end_1;
 
             { func_8002FFC0(__base_D_8008B3A4); }
@@ -103,7 +103,7 @@ block_18:
     case 1:
         var_a0 = 0;
         if ((*__base_D_8008B3E8) == 9) {
-            { var_a0 = func_800315E0(__base_D_8008B3A4) != 0; }
+            { var_a0 = isPlayerIdFree(__base_D_8008B3A4) != 0; }
         }
         if (var_a0 == 0) {
             if ((((__repair_view20_s32 *)__base_D_8008B3A4)->field) != 0) {
@@ -126,7 +126,7 @@ block_30:
         }
         var_a0_2 = 0;
         if ((*__base_D_8008B3E8) == 9) {
-            var_a0_2 = func_800315E0(__base_D_8008B3A4) != 0;
+            var_a0_2 = isPlayerIdFree(__base_D_8008B3A4) != 0;
         }
         if (var_a0_2 != 0) {
       s32 var_a2;
@@ -156,7 +156,7 @@ do { __base_D_8007F618 = playerNames; var_a0_3 = __base_D_8007F618 + 0x1CC; } wh
             { func_80030018(__base_D_8008B3A4); }
 for (;;)
 {
-            if (func_800315E0(__base_D_8008B3A4) != 0) {
+            if (isPlayerIdFree(__base_D_8008B3A4) != 0) {
                 { func_8002FFC0(__base_D_8008B3A4); }
                 continue;
             }

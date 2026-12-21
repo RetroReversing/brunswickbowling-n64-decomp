@@ -17,7 +17,7 @@ void func_80032AB0(void *, s16);                 /* extern */
 void func_80032B14(void *, s32);                 /* extern */
 void func_800473DC(s32 *, s32 *);        /* extern */
 extern f64 D_80077878;
-extern s32 D_8008E9E0;
+extern s32 blinkTimer;
 extern s32 D_80092484;
 
 void func_80032DA0(void *arg0, s32 arg1) {
@@ -42,7 +42,7 @@ void func_80032DA0(void *arg0, s32 arg1) {
     temp_v1 = (*(u32 *)((s8 *)arg0 + 0x2E0));
     temp_fs0 = D_80077878;
     var_s1 = ((u32) ((arg1 - temp_a0) * temp_a2) / temp_v1) + 1;
-    temp_s3 = ((u32) ((D_8008E9E0 - temp_a0) * temp_a2) / temp_v1) + 1;
+    temp_s3 = ((u32) ((blinkTimer - temp_a0) * temp_a2) / temp_v1) + 1;
 loop_goto_1:
 {
     int temp;

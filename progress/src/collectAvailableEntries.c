@@ -1,6 +1,6 @@
-s32 func_800318E4();
+s32 sortPlayerOrder();
 extern char playerNames[];
-extern char D_80081A08[];
+extern char playerOrder[];
 typedef struct
 {
     u8 pad0[0x28];
@@ -29,7 +29,7 @@ typedef struct
     {
       View_D_8007F618 *table;
       s32 entry;
-      { entry = (u8) (*(i + D_80081A08)); }
+      { entry = (u8) (*(i + playerOrder)); }
       {
         table = (View_D_8007F618 *) playerNames;
       }
@@ -53,7 +53,7 @@ typedef struct
   if ((*((s32 *) (((char *) state) + 0x44))) < 4)
   {
     skipIdx = ((*((s32 *) (((char *) state) + 0x78))) * 2) + 5;
-    sel = *(skipIdx + D_80081A08);
+    sel = *(skipIdx + playerOrder);
     if ((((View_D_8007F618 *) playerNames)->m28[sel][0]) == 0)
     {
       *((u8 *) (out + n)) = sel;
@@ -66,7 +66,7 @@ typedef struct
     if (j < ((s32) (*((u8 *) (((char *) state) + 0x48)))))
     {
       { (void)&idx;
-      idx = *(j + D_80081A08); }
+      idx = *(j + playerOrder); }
       if (((((View_D_8007F618 *) playerNames)->m28[idx][0]) == 0) && (j != skipIdx))
       {
         *((u8 *) (out + n)) = idx;
@@ -82,5 +82,5 @@ typedef struct
   }
 
   *countPtr = n;
-  func_800318E4(state, n, out);
+  sortPlayerOrder(state, n, out);
 }

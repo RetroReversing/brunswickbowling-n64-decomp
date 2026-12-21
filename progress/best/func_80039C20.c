@@ -18,7 +18,7 @@ extern char currentFont[];
 extern s32 D_8008CF64;
 extern char D_8008CF68[];
 extern char D_8008CFB0[];
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 
 typedef struct {
     char pad0[0x10];
@@ -131,7 +131,7 @@ void func_80039C20(void *arg0, s32 arg1) {
         segment = 0x07000000U;
         graphics_data = currentFont;
         sp0 = arg0_copy;
-        var_t4 = D_8009CC60;
+        var_t4 = gfxDlCursor;
         initial_cursor = var_t4;
         var_t4 += 8;
         (((Rec_func_80039C20_initial_cursor *) initial_cursor)->m0) = 0x06000000;
@@ -266,6 +266,6 @@ do {
         (((Rec_func_80039C20_temp_t4 *) temp_t4)->m4) = 0;
         M2C_FIELD(temp_a0, s32 *, 0) = 0x06000000;
         M2C_FIELD(temp_a0, s32 **, 4) = D_8008CFB0;
-        D_8009CC60 = var_t4;
+        gfxDlCursor = var_t4;
     }
 }

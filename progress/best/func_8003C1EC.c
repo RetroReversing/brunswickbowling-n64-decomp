@@ -29,7 +29,7 @@ extern char D_80078720[];
 extern char D_80078730[];
 extern char playerNames[];
 extern s32 D_80083A70;
-extern char D_8008D8EC[];
+extern char selectMenuEntries[];
 extern char D_8008D9EC[];
 extern char D_8008E9B0[];
 
@@ -65,5 +65,5 @@ void func_8003C1EC(void) {
         var_a1 = D_80078730;
       sprintfToBuffer(var_a0, var_a1);
     }
-    func_80029B08(D_80083A70, D_8008D8EC, var_s0);
+    func_80029B08(D_80083A70, selectMenuEntries, var_s0);
 }

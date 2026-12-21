@@ -1,6 +1,6 @@
-extern char D_8008EB34[];
+extern char pfsOpState[];
 extern s32 D_8008D8E8;
-extern s32 D_8008D8EC;
+extern s32 selectMenuEntries;
 extern s32 D_80083A70;
 extern char D_80083BA8[];
 extern char D_8008D9EC[];
@@ -30,7 +30,7 @@ extern char D_80074AE0[];
 extern char D_80074AEC[];
 extern char D_80074B00[];
 
-void *func_800205E0();
+void *getPakEntry();
 s32 func_80020704();
 s32 func_80023B50();
 s32 func_80029B08();
@@ -49,12 +49,12 @@ void func_8001C39C(s32 arg0) {
     s32 a2;
     char *a1;
 
-    s1 = D_8008EB34;
+    s1 = pfsOpState;
     mode = *(s32 *)(s1 + 0x8C);
     if (mode >= 0) {
         s32 mode_a1;
-        (((__repair_view8C_s32 *)&D_8008EB34)->field) = 1;
-        do { do { p = func_800205E0(D_80083BA8, 0); } while (0); } while (0);
+        (((__repair_view8C_s32 *)&pfsOpState)->field) = 1;
+        do { do { p = getPakEntry(D_80083BA8, 0); } while (0); } while (0);
         mode_a1 = (p[0] == 0) && (p[1] == 0);
         if (mode_a1 != 0) {
             sprintfToBuffer(arg0, D_8008D9EC, D_800749B8);
@@ -110,6 +110,6 @@ void func_8001C39C(s32 arg0) {
             }
         }
     }
-    func_80029B08(D_80083A70, D_8008D8EC, a2);
+    func_80029B08(D_80083A70, selectMenuEntries, a2);
     func_80023B50(arg0);
 }

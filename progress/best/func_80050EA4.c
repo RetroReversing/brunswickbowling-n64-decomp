@@ -13,7 +13,7 @@ extern char D_80079C90[];
 extern char D_80079C98[];
 extern char D_80079CA4[];
 extern s32 D_80096FB0;
-extern s32 D_8009C898;
+extern s32 scoreHeap;
 extern u32 D_8009DA60;
 extern void *D_8009DA70;
 extern char D_8009DA80[];
@@ -62,7 +62,7 @@ void func_80050EA4(void)
       }
       while (var_s1 < ((u32) D_8009DA60));
     }
-    temp_v0 = heapAllocAligned(D_8009C898, var_s4 * 4, 4);
+    temp_v0 = heapAllocAligned(scoreHeap, var_s4 * 4, 4);
     do
     {
       var_s1 = 0;
@@ -125,7 +125,7 @@ void func_80050EA4(void)
       }
       sendCartRequest(temp_s6);
       D_80096FB0 += 1;
-      func_8004CBA0(D_8009C898, temp_v0_arm);
+      func_8004CBA0(scoreHeap, temp_v0_arm);
     }
   }
 }

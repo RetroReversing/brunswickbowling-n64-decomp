@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800205E0(s32, s32); /* matched callee */
+s32 getPakEntry(s32, s32); /* matched callee */
 s32 func_800205F8(s32, s32); /* matched callee */
 void func_800235F0(void *); /* matched callee */
 s32 func_800407F0(void *, s32, s32); /* caller reads the target's returned v0 */
@@ -45,7 +45,7 @@ extern s32 D_8008BB30;
 extern u8 D_8008E850;
 extern s32 D_8008E854;
 extern s32 D_8008E9E4;
-extern M2C_UNK D_8008EB34;
+extern M2C_UNK pfsOpState;
 extern u8 D_8009C170[];
 extern M2C_UNK D_8009C1A0;
 extern s32 D_8009C200;
@@ -72,10 +72,10 @@ s32 func_8003DCE4(void *arg0_in) {
     D_8008E854 = -1;
     var_s1 = 0;
     if (temp_s4 & 1) {
-        temp_v0_4 = func_800407F0(arg0_in, (s32) &D_8008EB34, var_s1);
+        temp_v0_4 = func_800407F0(arg0_in, (s32) &pfsOpState, var_s1);
         D_80083BA4 = temp_v0_4;
         var_s0 = 0;
-        if ((temp_v0_4 != 0) || (func_80040780(arg0_in, &D_8008EB34, var_s1) == 0)) {
+        if ((temp_v0_4 != 0) || (func_80040780(arg0_in, &pfsOpState, var_s1) == 0)) {
             var_s0 = 1;
         }
         if (var_s0 != 0) {

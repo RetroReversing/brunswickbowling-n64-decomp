@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8004DBC4();                            /* extern */
 M2C_UNK func_8004DE50();                            /* extern */
-void func_8004FD90(void *, f32);              /* extern */
-void func_8004FE94(void *, f32);              /* extern */
-void func_8004FF8C(void *, f32);              /* extern */
+void rotateFramePlane(void *, f32);              /* extern */
+void rotateVectorPairAngle(void *, f32);              /* extern */
+void rotateVectorPair(void *, f32);              /* extern */
 void func_800503F8(void *, void *, void *); /* extern */
 void guMtxF2L(void *, s32 *);           /* extern */
 M2C_UNK func_80071430(M2C_UNK *, M2C_UNK, void *); /* extern */
@@ -28,7 +28,7 @@ extern M2C_UNK D_80096FB0;
 extern u16 D_8009CBD0;
 extern u16 D_8009CBE4;
 extern s32 D_8009CC48;
-extern void *D_8009CC60;
+extern void *gfxDlCursor;
 extern s32 D_8009CD84;
 extern void *D_8009CDD8;
 extern void *D_8009CDDC;
@@ -79,16 +79,16 @@ u32 __repair_phase_index;
             do { do { if (!(flags & 0x8000)) {
                 s32 state ;
                 s32 transform;
-                var_s0 = D_8009CC60;
+                var_s0 = gfxDlCursor;
                 state = M2C_FIELD(node, u16 *, 0x72);
                 transform = M2C_FIELD(node, s32 *, 0x28);
                 D_8009CDDC = node;
                 D_8009CE08 = (s32) state;
                 if (transform == 0) {
                     __builtin_memcpy(sp10, D_80096F70, 64);
-                    func_8004FE94(sp10, M2C_FIELD(sp60, f32 *, 0x20));
-                    func_8004FF8C(sp10, M2C_FIELD(sp60, f32 *, 0x24));
-                    func_8004FD90(sp10, M2C_FIELD(sp60, f32 *, 0x1C));
+                    rotateVectorPairAngle(sp10, M2C_FIELD(sp60, f32 *, 0x20));
+                    rotateVectorPair(sp10, M2C_FIELD(sp60, f32 *, 0x24));
+                    rotateFramePlane(sp10, M2C_FIELD(sp60, f32 *, 0x1C));
                     sp50[0] = M2C_FIELD(sp60, f32 *, 0x10);
                     sp50[1] = M2C_FIELD(sp60, f32 *, 0x14);
                     sp50[2] = M2C_FIELD(sp60, f32 *, 0x18);
@@ -151,7 +151,7 @@ __repair_literal = 2U;
                     u32 display_index = (u32)D_8009CD84;
                     void *node = sp60;
                     __repair_phase_index = (u32)D_8009CC48;
-                    D_8009CC60 = (temp_s0_9 + 8) + 8;
+                    gfxDlCursor = (temp_s0_9 + 8) + 8;
                     first_node = node + ((__repair_phase_index <<= 6) + 0x120);
                     M2C_FIELD(var_s0, void **, 4) = (void *) (node + ((display_index << 6) + 0xA0));
                 }

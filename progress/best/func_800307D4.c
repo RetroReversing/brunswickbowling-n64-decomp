@@ -1,5 +1,5 @@
 extern char playerNames[];
-extern u8 D_80081A08;
+extern u8 playerOrder;
 inline static u16 inline_fn(void *arg0)
 {
   return *((u16 *) (((char *) arg0) + 0x30));
@@ -16,7 +16,7 @@ s32 __repair_phase_var_v0;
   void *temp_a0;
   *arg2 = 0;
   var_v0 = arg1 & 0xFF;
-  key_copy = key; if ((*(&D_80081A08)) != var_v0)
+  key_copy = key; if ((*(&playerOrder)) != var_v0)
   {
     key = var_v0;
     do
@@ -24,7 +24,7 @@ s32 __repair_phase_var_v0;
       temp_v0 = (*arg2) + 1;
       *arg2 = temp_v0;
     }
-    while ((&D_80081A08)[(s16) temp_v0] != key_copy);
+    while ((&playerOrder)[(s16) temp_v0] != key_copy);
   }
   temp_v1 = (arg1 & 0xFF) * 0x5C; __repair_phase_var_v0 = (u32) (temp_v1 + playerNames);
   *arg3 = ((void *) __repair_phase_var_v0);

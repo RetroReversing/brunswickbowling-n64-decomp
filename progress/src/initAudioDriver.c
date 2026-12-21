@@ -48,8 +48,8 @@ extern s32 D_800A5A74;
 extern s32 seqDefaultBank;
 extern s32 seqFallbackBank;
 extern s32 D_800A5A84;
-extern s32 D_800A5A88;
-extern s32 D_800A5A8C;
+extern s32 voiceBank;
+extern s32 queuedVoiceBank;
 extern s32 D_800A5A90;
 extern s32 D_800A5AB0;
 extern s32 D_800A5B30;
@@ -98,8 +98,8 @@ extern M2C_UNK updateAudioVoices;
         }
     }
     envelopeTable = M2C_FIELD(audioConfig, const s32 *, 0x20);
-    D_800A5A8C = 0;
-    D_800A5A88 = 0;
+    queuedVoiceBank = 0;
+    voiceBank = 0;
     if (envelopeTable != 0) {
         func_8005BE0C(envelopeTable);
     }

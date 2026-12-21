@@ -16,7 +16,7 @@ s32 func_80012BA4(s32 *);                   /* extern */
 s8 randRange(s32);                          /* extern */
 s32 func_80031350(void *, s32 *);           /* extern */
 extern s32 playerNames;
-extern u8 D_80081A08[];
+extern u8 playerOrder[];
 extern s32 D_80089028;
 extern s32 D_8008B0F0;
 
@@ -28,7 +28,7 @@ void func_80030464(void *arg0) {
         var_s0 = 0;
         for (; var_s0 < 100; var_s0++) {
             { func_80012BA4(((&playerNames) + var_s0 * 23)); }
-            *(var_s0 + D_80081A08) = var_s0;
+            *(var_s0 + playerOrder) = var_s0;
         }
         (*(s8 *)((s8 *)arg0 + 0x48)) = 0x64;
         (*(s32 *)((s8 *)arg0 + 0x44)) = 0;

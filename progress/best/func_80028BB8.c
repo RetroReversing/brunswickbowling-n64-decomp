@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_8008ED84;
-s32 func_80024EE0();
+s32 formatDollarAmount();
 s32 func_80024FDC();
-s32 func_80025084();
+s32 formatOrdinal();
 s32 func_80039738();
 s32 drawHudRec();
 s32 sprintfToBuffer();
 s32 string_length_8003aea0();
 extern u8 D_80075030[];
-extern char D_80076030[];
+extern char strFmtInt[];
 extern s32 D_80076088[];
 extern char D_80076178[];
 extern s32 D_80076384;
@@ -51,7 +51,7 @@ extern s32 tvRoundCounter;
 extern char D_8008CEB0[];
 extern char D_8008CF28[];
 extern s32 D_8008D8E8;
-extern char D_8008ED80[];
+extern char hudRec[];
 
 #define sp30 (*(s32 *)(sp + 0x0))
 #define sp130 (*(s32 *)(sp + 0x100))
@@ -102,7 +102,7 @@ s32 __repair_phase_temp_s2;
     D_8008D8E8 = 1;
     sp158 = (*(&D_8008ED84));
     (*(&D_8008ED84)) = 1;
-    drawHudRec(D_8008ED80, 0x64, 0x23, 0, 0x1B8, 0xAA, 0, 0, 0, 2, 0);
+    drawHudRec(hudRec, 0x64, 0x23, 0, 0x1B8, 0xAA, 0, 0, 0, 2, 0);
     temp_v1 = *(s32 *)((currentPlayer[0] * 4) + playerNameTable);
     temp_s2 = M2C_FIELD(temp_v1, s8 *, 0x2F) + 1;
     func_80039738(D_8008CEB0, 1, 1, 0x140, 0x29, temp_v1);
@@ -113,7 +113,7 @@ s32 __repair_phase_temp_s2;
     }
     sprintfToBuffer(&sp30, D_80076414, var_a2);
     if (D_80082760[0] != 0) {
-        func_80025084(&sp130, temp_s2 % 100000);
+        formatOrdinal(&sp130, temp_s2 % 100000);
         sprintfToBuffer(&sp30 + string_length_8003aea0(&sp30), D_80076420, &sp130);
     }
     func_80039738(D_8008CF28, 1, 1, 0x140, 0x37, &sp30);
@@ -148,7 +148,7 @@ s32 __repair_phase_temp_s2;
     while (1) {
         if (D_80082760[0] >= var_s4) {
             func_80039738(D_8008CF28, 1, 1, M2C_FIELD(var_s3, s16 *, 2), 0x4B, M2C_FIELD((sp + sp160), s32 **, 0x140));
-            func_80024EE0(M2C_FIELD(*var_s2, s32 *, 0), &sp30);
+            formatDollarAmount(M2C_FIELD(*var_s2, s32 *, 0), &sp30);
             if (var_s4 == 0) {
                 func_80039738(D_8008CF28, 1, 0, var_a3, 0x55, &D_80076384);
             }
@@ -160,11 +160,11 @@ s32 __repair_phase_temp_s2;
                 sp30 = D_80076088[0];
                 break;
             case 1:                                     /* switch 1 */
-                func_80025084(&sp130, M2C_FIELD(temp_a0_2, u8 *, 0x28));
+                formatOrdinal(&sp130, M2C_FIELD(temp_a0_2, u8 *, 0x28));
                 sprintfToBuffer(&sp30, D_80076178, &sp130);
                 break;
             default:                                    /* switch 1 */
-                func_80025084(&sp130, M2C_FIELD(*var_s2, u8 *, 0x28));
+                formatOrdinal(&sp130, M2C_FIELD(*var_s2, u8 *, 0x28));
                 sprintfToBuffer(&sp30, D_80076444, &sp130, M2C_FIELD(*var_s2, u16 *, 0x26));
                 break;
             }
@@ -172,12 +172,12 @@ s32 __repair_phase_temp_s2;
                 func_80039738(D_8008CF28, 1, 0, var_a3, 0x5F0000 >> 0x10, &D_8007644C);
             }
             func_80039738(D_8008CF28, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x5F0000 >> 0x10, &sp30);
-            sprintfToBuffer(&sp30, D_80076030, (s32 *) M2C_FIELD(*var_s2, u16 *, 0xA));
+            sprintfToBuffer(&sp30, strFmtInt, (s32 *) M2C_FIELD(*var_s2, u16 *, 0xA));
             if (var_s4 == 0) {
                 func_80039738(D_8008CF28, 1, 0, var_a3, 0x690000 >> 0x10, &D_80076460);
             }
             func_80039738(D_8008CF28, 6, 1, M2C_FIELD(var_s3, s16 *, 2), 0x690000 >> 0x10, &sp30);
-            sprintfToBuffer(&sp30, D_80076030, (s32 *) M2C_FIELD(*var_s2, u16 *, 0xC));
+            sprintfToBuffer(&sp30, strFmtInt, (s32 *) M2C_FIELD(*var_s2, u16 *, 0xC));
             if (var_s4 == 0) {
                 func_80039738(D_8008CF28, 1, 0, var_a3, 0x730000 >> 0x10, &D_80076474);
             }
@@ -206,7 +206,7 @@ s32 __repair_phase_temp_s2;
                 sp30 = D_80076088[0];
                 break;
             case 1:                                     /* switch 2 */
-                sprintfToBuffer(&sp30, D_80076030, (s32 *) M2C_FIELD(temp_a1, u16 *, 0x16));
+                sprintfToBuffer(&sp30, strFmtInt, (s32 *) M2C_FIELD(temp_a1, u16 *, 0x16));
                 break;
             default:                                    /* switch 2 */
                 temp_v0_4 = *var_s2;
@@ -224,7 +224,7 @@ s32 __repair_phase_temp_s2;
                 sp30 = D_80076088[0];
                 break;
             case 1:                                     /* switch 3 */
-                sprintfToBuffer(&sp30, D_80076030, (s32 *) M2C_FIELD(temp_a1_2, u16 *, 0x1A));
+                sprintfToBuffer(&sp30, strFmtInt, (s32 *) M2C_FIELD(temp_a1_2, u16 *, 0x1A));
                 break;
             default:                                    /* switch 3 */
                 temp_v0_5 = *var_s2;

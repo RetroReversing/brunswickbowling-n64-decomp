@@ -20,7 +20,7 @@ M2C_UNK func_80047458(void *, f32);                 /* extern */
 M2C_UNK func_80051120();                            /* extern */
 extern f64 D_80078EE8;
 extern f64 D_80078EF0;
-extern void *D_80082780;
+extern void *tempoEventObj;
 extern void *D_80082F94;
 extern u8 D_8008E9A0;
 extern M2C_UNK D_800900A8;
@@ -85,7 +85,7 @@ extern M2C_UNK D_800926E8;
                     break;
                 }
             }
-            if (M2C_FIELD(D_80082780, s32 *, 0x20) != 0) {
+            if (M2C_FIELD(tempoEventObj, s32 *, 0x20) != 0) {
                 func_80025568();
             }
         }
