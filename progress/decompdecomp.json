@@ -16396,6 +16396,19 @@
    "timeout": 20,
    "function": "checkMathErrorStub",
    "vram": 2147856112
+  },
+  "376464:2147860112": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "getObjectWord4",
+   "vram": 2147860112
   }
  },
  "instructions": "",
@@ -26788,6 +26801,11 @@
   },
   "checkMathErrorStub": {
    "vram": 2147856112,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getObjectWord4": {
+   "vram": 2147860112,
    "matched_by": "autopilot",
    "readable": true
   }
