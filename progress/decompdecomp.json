@@ -3222,7 +3222,7 @@
   },
   "324164:2147807812": {
    "vram": 2147807812,
-   "function": "func_8004F244",
+   "function": "readIndexedU16",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -3231,7 +3231,8 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "139824:2147623472": {
    "vram": 2147623472,
@@ -14091,7 +14092,8 @@
   "code_8000EBB0_02A868": "common_code_8000EBB0_02A868.h",
   "code_8000EBB0_037590": "common_code_8000EBB0_037590.h",
   "code_8000EBB0_0371E0": "common_code_8000EBB0_0371E0.h",
-  "code_8000EBB0_0375A8": "common_code_8000EBB0_0375A8.h"
+  "code_8000EBB0_0375A8": "common_code_8000EBB0_0375A8.h",
+  "code_80044808_04F1F4": "common_code_80044808_04F1F4.h"
  },
  "functions": {
   "func_80003390": {
@@ -22816,6 +22818,11 @@
   "getAudioSettingEntry": {
    "vram": 2147743616,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "readIndexedU16": {
+   "vram": 2147807812,
+   "matched_by": "",
    "readable": true
   }
  },
