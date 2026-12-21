@@ -13669,6 +13669,19 @@
    "timeout": 20,
    "function": "audHeapRemaining",
    "vram": 2147875644
+  },
+  "411432:2147895080": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "pushSynthFreeNode",
+   "vram": 2147895080
   }
  },
  "instructions": "",
@@ -14107,7 +14120,8 @@
   "code_8000EBB0_0371E0": "common_code_8000EBB0_0371E0.h",
   "code_8000EBB0_0375A8": "common_code_8000EBB0_0375A8.h",
   "code_80044808_04F1F4": "common_code_80044808_04F1F4.h",
-  "code_80044808_05FB3C": "common_code_80044808_05FB3C.h"
+  "code_80044808_05FB3C": "common_code_80044808_05FB3C.h",
+  "code_80044808_064728": "common_code_80044808_064728.h"
  },
  "functions": {
   "func_80003390": {
@@ -22841,6 +22855,11 @@
   },
   "audHeapRemaining": {
    "vram": 2147875644,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "pushSynthFreeNode": {
+   "vram": 2147895080,
    "matched_by": "autopilot",
    "readable": true
   }

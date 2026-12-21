@@ -103914,6 +103914,76 @@
    "vram": 2147875644,
    "unit": "code_80044808_05FB3C",
    "mode": "rom"
+  },
+  "pushSynthFreeNode": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "e870a7441815b1095853d80f07f407c103ec06f4e3ed781f4d1575e167aea3a9",
+   "recorded_at": 1797839519.844445,
+   "attempt_id": 184683632171,
+   "source_sha256": "2627e61c605a6effd4fc3e0ecd27e467d6664ef2f12cb80f383c031d2e1673ab",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "22c4906d8e4e60675c34142b7b71e9baa8b4be32163768602f173c65f8999fb1",
+   "relocations_sha256": "a1b8f82c67741cf70366039d3456687ddd35b5bd6055e6b33ef22263ec4a3fe9",
+   "vram": 2147895080,
+   "unit": "code_80044808_064728",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -105299,7 +105369,8 @@
   "574a5ca927b28e10e058159fd69ddc93b8cd038651c002b91cec11eb471334ab": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern char D_8008E9F4[];\n\n/**\n * Looks up an audio setting entry.\n */\nvoid getAudioSettingEntry(void **outEntry, s32 index) {\n    *outEntry = (index << 6) + D_8008E9F4;\n}\n",
   "f3c21c6c136cf1cdfb8d9e271032c212966368d935ed7c52e9df41ca7c9142e1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Sets a record's id at +0 and marks its two link fields (+0xE, +0x12) as unused (-1). Returns the record. */ void * initRecord(void *record, s16 id) {\n    M2C_FIELD(record, s16 *, 0) = id;\n    M2C_FIELD(record, s16 *, 0x12) = -1;\n    M2C_FIELD(record, s16 *, 0xE) = -1;\n    return record;\n}\n",
   "9727cce09dc8e808f60675e92c552cb8a906bd413f53aeb50bcd64120aaab6c0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/**\n * Reads a 16-bit value from an indexed table.\n */\nu16 readIndexedU16(s32 base, s32 arg1, s32 arg2, s32 index) {\n    return M2C_FIELD((base + ((index & 0xFFFF) + ((index & 0xFFFF) * 1))), u16 *, 0x2C);\n}\n",
-  "32f755267836359fd970012dd2614207c8505727b50e4a7b5903f5fe0e70dafd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 audHeap;\nextern s32 D_800A5D74;\n\n/* Returns the bytes left in the audio heap: the end address (D_800A5D74) minus the current allocation pointer (audHeap). */ s32 audHeapRemaining(void) {\n    return D_800A5D74 - audHeap;\n}\n"
+  "32f755267836359fd970012dd2614207c8505727b50e4a7b5903f5fe0e70dafd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 audHeap;\nextern s32 D_800A5D74;\n\n/* Returns the bytes left in the audio heap: the end address (D_800A5D74) minus the current allocation pointer (audHeap). */ s32 audHeapRemaining(void) {\n    return D_800A5D74 - audHeap;\n}\n",
+  "2627e61c605a6effd4fc3e0ecd27e467d6664ef2f12cb80f383c031d2e1673ab": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *audioSynthBlock;\n\n/* Pushes node onto the front of the list headed at audioSynthBlock+0x2C (its link is the node's first word). */ void pushSynthFreeNode(M2C_UNK *node) {\n    void *__repair_link_base;\n\n    __repair_link_base = audioSynthBlock;\n    *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);\n    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
