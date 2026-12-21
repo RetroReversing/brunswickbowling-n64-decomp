@@ -1767,7 +1767,7 @@
   },
   "77860:2147561508": {
    "vram": 2147561508,
-   "function": "func_80013024",
+   "function": "getFlagB9",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1776,7 +1776,8 @@
     "-mfp32",
     "-O1",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "77880:2147561528": {
    "vram": 2147561528,
@@ -14743,7 +14744,8 @@
   "code_80044808_06B5F0": "common_code_80044808_06B5F0.h",
   "code_80044808_06C290": "common_code_80044808_06C290.h",
   "code_8000EBB0_011C98": "common_code_8000EBB0_011C98.h",
-  "code_80044808_071210": "common_code_80044808_071210.h"
+  "code_80044808_071210": "common_code_80044808_071210.h",
+  "code_8000EBB0_013024": "common_code_8000EBB0_013024.h"
  },
  "functions": {
   "func_80003390": {
@@ -23692,6 +23694,11 @@
   },
   "exchangeFpuControl": {
    "vram": 2147947024,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getFlagB9": {
+   "vram": 2147561508,
    "matched_by": "autopilot",
    "readable": true
   }
