@@ -15324,6 +15324,22 @@
    "timeout": 20,
    "function": "alwaysFalseCallbackB",
    "vram": 2147627176
+  },
+  "148480:2147632128": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "returnOneCallbackC",
+   "vram": 2147632128
   }
  },
  "instructions": "",
@@ -25330,6 +25346,11 @@
   },
   "alwaysFalseCallbackB": {
    "vram": 2147627176,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "returnOneCallbackC": {
+   "vram": 2147632128,
    "matched_by": "autopilot",
    "readable": true
   }
