@@ -16332,6 +16332,22 @@
    "timeout": 20,
    "function": "noOpCallbackQ",
    "vram": 2147822300
+  },
+  "338660:2147822308": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "emptyCallbackO",
+   "vram": 2147822308
   }
  },
  "instructions": "",
@@ -26702,6 +26718,11 @@
   },
   "noOpCallbackQ": {
    "vram": 2147822300,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "emptyCallbackO": {
+   "vram": 2147822308,
    "matched_by": "autopilot",
    "readable": true
   }
