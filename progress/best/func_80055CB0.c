@@ -7,10 +7,10 @@ extern u8 D_800A38A0[];
 
 void osRecvMesg(void *, void *, s32);
 void osSendMesg(void *, void *, s32);
-void storeWord(s32 *, s32);
+void piWriteWord(s32 *, s32);
 s32 readRomWord(s32 *);
 void copyFromRomDma(u32, u8 *, u32);
-void copyToRamDma(u32, u8 *, u32);
+void copyToCartDma(u32, u8 *, u32);
 
 /* Drive thread main loop: receives a request, copies data to or from the drive buffer by DMA, updates the drive mailbox words, and posts a reply when one is requested. */ void func_80055CB0(void) {
     void *request;
@@ -23,18 +23,18 @@ void copyToRamDma(u32, u8 *, u32);
                 if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {
                     D_800971C0 = 0;
                 }
-                copyToRamDma(0xB1FF0000, *(u8 **)request, *(u32 *)((s8 *)request + 4));
+                copyToCartDma(0xB1FF0000, *(u8 **)request, *(u32 *)((s8 *)request + 4));
                 if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {
                     D_800971C0 = 1;
                 }
             }
         }
         osRecvMesg(D_800A38A0, NULL, 0);
-        storeWord((s32 *)0xB1FFFFE4, *(s32 *)((s8 *)request + 0x10));
-        storeWord((s32 *)0xB1FFFFE8, *(s32 *)((s8 *)request + 0x14));
-        storeWord((s32 *)0xB1FFFFEC, *(s32 *)((s8 *)request + 0x18));
-        storeWord((s32 *)0xB1FFFFD8, 0x01010101);
-        storeWord((s32 *)0xB1FFFFE0, *(u16 *)((s8 *)request + 0xE));
+        piWriteWord((s32 *)0xB1FFFFE4, *(s32 *)((s8 *)request + 0x10));
+        piWriteWord((s32 *)0xB1FFFFE8, *(s32 *)((s8 *)request + 0x14));
+        piWriteWord((s32 *)0xB1FFFFEC, *(s32 *)((s8 *)request + 0x18));
+        piWriteWord((s32 *)0xB1FFFFD8, 0x01010101);
+        piWriteWord((s32 *)0xB1FFFFE0, *(u16 *)((s8 *)request + 0xE));
         osRecvMesg(D_800A38A0, NULL, 1);
         if ((*(u32 *)((s8 *)request + 4) != 0) && (*(s32 *)((s8 *)request + 8) == 0)) {
             romSize = readRomWord((s32 *)0xB1FFFFDC);

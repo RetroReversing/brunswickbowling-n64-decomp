@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80037B94(s32, M2C_UNK, s16);               /* extern */
+s32 claimVoiceSlot(s32, M2C_UNK, s16);               /* extern */
 s32 func_8005B998(s32);                             /* extern */
 extern s16 D_8008C9C8;
 extern s32 D_8008E9E0;
 
-s16 func_80037A58(s32 arg0, M2C_UNK arg1) {
+s16 findFreeVoiceSlot(s32 arg0, M2C_UNK arg1) {
     s16 temp_v1;
     s16 var_s2;
     s16 var_v0;
@@ -68,7 +68,7 @@ block_16:
             return -1;
         }
         do { { D_8008C9C8 = temp_v1; } } while (0);
-        do { { var_v0 = func_80037B94(arg0, arg1, temp_v1); } } while (0);
+        do { { var_v0 = claimVoiceSlot(arg0, arg1, temp_v1); } } while (0);
         /* Duplicate return node #19. Try simplifying control flow for better match */
         return var_v0;
     }

@@ -196,7 +196,7 @@ extern void __rmonSendReply();
 
 /* __rmonGetGRegisters = __rmonGetGRegisters-style register FETCH (libultra rmon),
  * IDO 7.1 -O1: read the thread context's 64-bit GPRs (low words) into a
- * 0xA4-byte reply, copy the 3 special registers, send it (jal func_800073F8
+ * 0xA4-byte reply, copy the 3 special registers, rdbSend it (jal func_800073F8
  * = __rmonMaskIdleThreadInts at our 0x6FF8; jal func_800077DC = __rmonGetTCB at our
  * 0x73DC). Returns -2 on a non-CPU request or a missing thread.
  * EXACT 2026-10-20 (agent-g run 112; was NM 88.9). The "alt entries"
@@ -210,7 +210,7 @@ extern void __rmonSendReply();
  *   rematerialized per store and ctx reloaded per read (the stores may alias
  *   it);
  * - the -2 for a non-CPU request is an `else { return -2; }` arm and the
- *   send is in the common tail (block order). */
+ *   rdbSend is in the common tail (block order). */
 s32 __rmonGetGRegisters(void *arg0) ;
                              
             
@@ -257,7 +257,7 @@ s32 __rmonGetGRegisters(void *arg0) ;
 
 /* __rmonSetGRegisters = the matching register STORE (inverse of 8E98), IDO 7.1
  * -O1: write the request's GPRs into the thread context as sign-extended
- * 64-bit values, copy the 3 special registers, send a 0x10 ack.
+ * 64-bit values, copy the 3 special registers, rdbSend a 0x10 ack.
  * EXACT 2026-10-20 (agent-g run 112; was NM 83.5) with the same recipe as
  * 8E98 (decl order msg, hdr, ctx, p, `register i` last; else-return arm;
  * header filled in the tail as id, tag, zero). */

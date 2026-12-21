@@ -61,8 +61,8 @@ typedef struct {
 } __OSViContext;
 
 extern __OSViContext *viActiveContext;
-u32 func_8005FEF0(void);
-void func_8005FF60(u32);
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 
 /* Turns VI special features on or off (bit set = on, bit clear = off) in the current
    VI context's control word, then marks the context as changed. Interrupts are
@@ -70,7 +70,7 @@ void func_8005FF60(u32);
 void osViSetSpecialFeatures(u32 features) {
     register u32 saveMask;
 
-    saveMask = func_8005FEF0();
+    saveMask = __osDisableInt();
 
     if ((features & 0x0001) != 0) {
         viActiveContext->control |= 0x00008;
@@ -108,5 +108,5 @@ void osViSetSpecialFeatures(u32 features) {
 
     viActiveContext->state |= 0x08;
 
-    func_8005FF60(saveMask);
+    __osRestoreInt(saveMask);
 }

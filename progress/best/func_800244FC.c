@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8001AC48();
 s32 func_8001C210();
 s32 func_80032EC8();
-s32 func_800375C0();
+s32 startVoiceRequest();
 s32 func_8003812C();
 s32 func_80046230();
 extern const s32 D_8007DA40;
@@ -81,7 +81,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     func_8001AC48(&D_80082F00);
     func_8003812C(&D_8008C9CC);
     func_80046230(&D_8008F2F0);
-    func_800375C0(&D_8008C864, 1);
+    startVoiceRequest(&D_8008C864, 1);
     if (arg1_late != 0)
     {
         func_80032EC8(&D_8008B470, &matchModeState);

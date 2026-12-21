@@ -57,9 +57,9 @@ extern s32 voiceCount;
 extern SeqVoice *seqVoicePool;
 extern s32 nextBankHandle;
 
-/* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ s32 allocSeqSlotVoice(SeqBank *bank, s32 index, s16 arg2, s16 arg3, s32 priority) {
+/* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ /* Finds a free dynamic voice (or steals the lowest-priority one if it is outranked), binds it to the bank slot's script, and returns its sequence id, or 0 on failure. */ s32 allocSeqSlotVoice(SeqBank *bank, s32 index, s16 volume, s16 pan, s32 priority) {
     SeqVoice *voice;
-    SeqVoice *best;
+    SeqVoice *victim;
     s32 lowestPriority;
     s32 i;
 
@@ -72,8 +72,8 @@ extern s32 nextBankHandle;
             func_8005D618(voice);
             voice->fA6 = index;
             voice->f78 = bank;
-            voice->f9E = arg2;
-            voice->fB0 = arg3;
+            voice->f9E = volume;
+            voice->fB0 = pan;
             voice->f48 = priority;
             voice->f44 = nextBankHandle++;
             if (bank->data10 != 0) {
@@ -84,22 +84,22 @@ extern s32 nextBankHandle;
         }
         if (voice->f78 != 0 && voice->f48 < lowestPriority) {
             lowestPriority = voice->f48;
-            best = voice;
+            victim = voice;
         }
     }
     if (lowestPriority < priority) {
-        func_8005D618(best);
-        best->fA6 = index;
-        best->f78 = bank;
-        best->f9E = arg2;
-        best->fB0 = arg3;
-        best->f48 = priority;
-        best->f44 = nextBankHandle++;
+        func_8005D618(victim);
+        victim->fA6 = index;
+        victim->f78 = bank;
+        victim->f9E = volume;
+        victim->fB0 = pan;
+        victim->f48 = priority;
+        victim->f44 = nextBankHandle++;
         if (bank->data10 != 0) {
-            best->f7C = bank->data10;
+            victim->f7C = bank->data10;
         }
-        best->f4 = best->f80 = bank->slots[index].script;
-        return best->f44;
+        victim->f4 = victim->f80 = bank->slots[index].script;
+        return victim->f44;
     }
     return 0;
 }

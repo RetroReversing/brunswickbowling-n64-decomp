@@ -1,6 +1,6 @@
-s32 func_80011A4C();
+s32 streamBowler();
 void func_80011CA4(void *, void *, s32);
-s32 func_80012E10();
+s32 streamBowlerRecord();
 s32 func_8002E8F0();
 s32 func_80031FD4();
 extern s32 D_8007DA40;
@@ -91,7 +91,7 @@ void func_800215AC(void *arg0)
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
         __index_D_8007DA48 = D_8007E4E0 * 0x1C4;
         __repair_phase___base_D_8007DA48 = D_8007DA48;
-        func_80011A4C(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, D_8007F618, var_s0);
+        streamBowler(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, D_8007F618, var_s0);
         var_v0_2 = var_s0 < 3;
       }
       else
@@ -118,10 +118,10 @@ void func_800215AC(void *arg0)
         ((Rec_func_800215AC_temp_a1 *) temp_a1)->m48 = (void *) (temp_v1 + D_8008AE7C);
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0;
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
-        func_80011A4C((D_8007E4E0 * 0x1C4) + D_8007DA48, temp_a1, 2, temp_v0);
+        streamBowler((D_8007E4E0 * 0x1C4) + D_8007DA48, temp_a1, 2, temp_v0);
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = inline_fn(((D_8007E4E0 * 0x50) + ((s32) arg0)) + 0x12BC);
-        func_80011A4C((D_8007E4E0 * 0x1C4) + D_8007DA48, (D_8007E4E0 * 0x5C) + D_8007F618, 2);
+        streamBowler((D_8007E4E0 * 0x1C4) + D_8007DA48, (D_8007E4E0 * 0x5C) + D_8007F618, 2);
         func_80011CA4((D_8007E4E0 * 0x5C) + D_8007F618, (D_8007E4E0 * 0x1C4) + D_8007DA48, 1);
         D_8007E4E0 += 1;
       }
@@ -143,7 +143,7 @@ void func_800215AC(void *arg0)
   var_s1_2 = D_8007F618;
   do
   {
-    func_80012E10(var_s1_2);
+    streamBowlerRecord(var_s1_2);
     var_s0_2 += 1;
     var_s1_2 += 0x5C;
   }

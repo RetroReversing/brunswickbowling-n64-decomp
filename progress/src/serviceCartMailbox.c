@@ -1,4 +1,4 @@
-s32 storeWord(u32, u32);
+s32 piWriteWord(u32, u32);
 s32 readRomWord(u32);
 void spinDelay(s32);
 void loadCartBlockToRam(void);
@@ -21,15 +21,15 @@ void serviceCartMailbox(void)
             spinDelay(1000);
         }
         if (command == 2) {
-            storeWord(0xB1FFFFFC, 0);
+            piWriteWord(0xB1FFFFFC, 0);
             spinDelay(1000);
         } else {
-            storeWord(0xB1FFFFFC, 0x101);
+            piWriteWord(0xB1FFFFFC, 0x101);
             while (readRomWord(0xB1FFFFF0) == command) {
                 spinDelay(500);
             }
             if (readRomWord(0xB1FFFFF0) == 2) {
-                storeWord(0xB1FFFFFC, 0);
+                piWriteWord(0xB1FFFFFC, 0);
             } else {
                 switch (command) {
                 case 16:
@@ -54,7 +54,7 @@ void serviceCartMailbox(void)
                     D_800A5062 = 0;
                     break;
                 case 22:
-                    storeWord(0xB1FE0000, (D_800A5062 << 24) | (D_800A5060 << 16));
+                    piWriteWord(0xB1FE0000, (D_800A5062 << 24) | (D_800A5060 << 16));
                     break;
                 case 23:
                     transferCartBlock(2);
@@ -66,12 +66,12 @@ void serviceCartMailbox(void)
                     loadCartBlockToRam();
                     break;
                 }
-                storeWord(0xB1FFFFFC, 0);
+                piWriteWord(0xB1FFFFFC, 0);
                 while (readRomWord(0xB1FFFFF0) == 1) {
                     spinDelay(500);
                 }
             }
         }
     } while (keepRunning != 0 || D_800A5062 == 0);
-    storeWord(0xB1FFFFF0, 0);
+    piWriteWord(0xB1FFFFF0, 0);
 }

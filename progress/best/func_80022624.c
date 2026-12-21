@@ -4,7 +4,7 @@ extern int D_80083B90;
 s32 func_800149E4();
 s32 func_8001BDE4();
 s32 func_8001C210();
-s32 func_800375C0();
+s32 startVoiceRequest();
 s32 func_8004217C();
 extern char D_800825D8[];
 extern char D_80082F78[];
@@ -39,7 +39,7 @@ s32 func_80022624(void *arg0, s32 arg1, s32 arg2) {
     loc[2].p = loc[3].p;
     func_8001BDE4(D_80082F78, D_800833B0);
     
-    { char *base = (char *)&D_8008C8F4; *(short *)(base + 0x12) = 0x14; func_800375C0(base, 0); }
+    { char *base = (char *)&D_8008C8F4; *(short *)(base + 0x12) = 0x14; startVoiceRequest(base, 0); }
     func_800149E4(D_800825D8);
     func_8004217C(D_8008ED80, 5);
     return 0;

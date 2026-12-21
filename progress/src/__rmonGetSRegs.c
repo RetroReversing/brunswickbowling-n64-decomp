@@ -30,20 +30,20 @@ typedef struct {
 
 u32 __rmonReadWordAt(u32 *addr);
 void __rmonWriteWordTo(u32 *addr, u32 val);
-int func_8006A2C0(void);
+int rmonIsRspRunning(void);
 void func_8006A328(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 extern u32 rmonSavedSpPc;
 extern u32 rmonSavedImemWord;
 extern u32 rmonSavedDmem0;
 
-/* Debug monitor request: reads all 32 RSP scalar registers (by storing each via a temporary SW instruction in IMEM) and the SP control registers, then sends them as a reply. Fails with -4 if the RSP is running. */ s32 __rmonGetSRegs(KKHeader *req) {
+/* Debug monitor request: reads all 32 RSP scalar registers (by storing each via a temporary SW instruction in IMEM) and the SP control registers, then sends them as a reply. Fails with -4 if the RSP is running. */ /* Debug monitor request: reads all 32 RSP scalar registers (by storing each via a temporary SW instruction in IMEM) and the SP control registers, then sends them as a reply. Fails with -4 if the RSP is running. */ s32 __rmonGetSRegs(KKHeader *req) {
     register KKObjectRequest *request = (KKObjectRequest *)req;
     KKCpSregEvent reply;
     int regno;
-    u32 inst;
+    u32 storeInst;
 
-    if (func_8006A2C0()) {
+    if (rmonIsRspRunning()) {
         return -4;
     }
 
@@ -55,9 +55,9 @@ extern u32 rmonSavedDmem0;
     rmonSavedImemWord = __rmonReadWordAt((u32 *)0x04001000);
     rmonSavedDmem0 = __rmonReadWordAt((u32 *)0x04000000);
     for (regno = 0; regno < 32; regno++) {
-        inst = 0xAC000000;
-        inst |= (regno & 0x1F) << 16;
-        __rmonWriteWordTo((u32 *)0x04001000, inst);
+        storeInst = 0xAC000000;
+        storeInst |= (regno & 0x1F) << 16;
+        __rmonWriteWordTo((u32 *)0x04001000, storeInst);
         __rmonWriteWordTo((u32 *)0x04080000, 0);
         func_8006A328();
         reply.registers.sregs[regno] = __rmonReadWordAt((u32 *)0x04000000);

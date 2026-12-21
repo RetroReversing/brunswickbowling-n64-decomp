@@ -24,31 +24,31 @@ extern M2C_UNK D_8008CF28;
 extern s32 D_8008D8E8;
 extern M2C_UNK D_8008ED80;
 
-void func_8002529C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK *var_a0;
+/* Resets the HUD counter, draws the fixed panel labels, then up to three value rows and an optional stats title. */ void drawHudLabels(s32 showTitle, s32 rowOneValue, s32 rowTwoValue, s32 rowThreeValue) {
+    M2C_UNK *text;
 
     D_8008D8E8 = 0;
     func_800251A0(1, 0xD);
     func_800251A0(0, 0x38);
     func_80045050(&D_8008ED80, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
-    if (arg1 != 0) {
-        func_80039738(&D_8008CEEC, 0, 1, 0x140, 0x12, arg1);
+    if (rowOneValue != 0) {
+        func_80039738(&D_8008CEEC, 0, 1, 0x140, 0x12, rowOneValue);
     }
-    if (arg2 != 0) {
-        func_80039738(&D_8008CF28, 0, 1, 0x140, 0x22, arg2);
+    if (rowTwoValue != 0) {
+        func_80039738(&D_8008CF28, 0, 1, 0x140, 0x22, rowTwoValue);
     }
-    if (arg3 != 0) {
-        func_80039738(&D_8008CF28, 0, 1, 0x140, 0x2C, arg3);
+    if (rowThreeValue != 0) {
+        func_80039738(&D_8008CF28, 0, 1, 0x140, 0x2C, rowThreeValue);
     }
-    if (arg0 != 0) {
+    if (showTitle != 0) {
         if (statsEnabled != 0) {
-            var_a0 = &D_8008C250;
+            text = &D_8008C250;
         } else {
-            var_a0 = &D_8008C2D0;
+            text = &D_8008C2D0;
         }
-        M2C_FIELD(var_a0, s16 *, 0x10) = 0x2D;
-        M2C_FIELD(var_a0, s16 *, 0x12) = 0xD;
-        func_80037310(var_a0);
+        M2C_FIELD(text, s16 *, 0x10) = 0x2D;
+        M2C_FIELD(text, s16 *, 0x12) = 0xD;
+        func_80037310(text);
     }
     func_80045050(&D_8008ED80, 0, 0xCE, 0, 0x280, 0x16, 0x20, 0x20, 0x40, 0, 0);
 }

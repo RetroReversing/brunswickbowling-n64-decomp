@@ -43,7 +43,7 @@ extern E8D618 *voicePool;
  * (f10 == -1): if it has the flag bit 1 set it is stopped and cleared, else it
  * is given the level v (arg1, or 1 when arg1 is 0). Returns the number of
  * channels touched. A zero owner matches nothing. */
-s32 func_8005B8E4(s32 owner, s32 arg1) {
+s32 setVoiceChannelsForOwner(s32 owner, s32 arg1) {
     E8D618 *channel;
     s32 i;
     s32 count;

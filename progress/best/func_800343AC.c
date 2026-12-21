@@ -6,7 +6,7 @@ s32 func_80021480();
 s32 func_80022560();
 s32 func_80022B18();
 s32 func_80036B64();
-s32 func_800375C0();
+s32 startVoiceRequest();
 s32 initSceneObjects();
 s32 func_8003F2F0();
 s32 func_8003F6FC();
@@ -197,7 +197,7 @@ void **__repair_phase_var_v1;
   sp28 = sp30;
   func_8001BDE4(&D_80082F78, var_s4);
   func_8004217C(&D_8008ED80, 5);
-  func_800375C0(&D_8008C8F4, 0);
+  startVoiceRequest(&D_8008C8F4, 0);
   *((s32 *) (((s8 *) D_80083AF0) + 0xA0)) = 1;
 }
 

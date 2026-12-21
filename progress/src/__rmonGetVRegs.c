@@ -36,7 +36,7 @@ extern void __rmonWriteWordTo(u32, u32);
 extern s32 func_8005FEB0(u8*, u32, u32);
 extern void __rmonSendHeader(KKHeader*, s32, s32);
 extern void __rmonSendData(char*, u32);
-extern s32 func_8006A2C0(void);
+extern s32 rmonIsRspRunning(void);
 extern void func_8006A328(void);
 extern u32 rmonSavedSpPc;
 extern u32 rmonSavedImemWord;
@@ -54,7 +54,7 @@ extern u32 rmonSavedDmem3;
     u8* sizeBytes;
     u32 storeInstr;
 
-    if (func_8006A2C0() != 0) {
+    if (rmonIsRspRunning() != 0) {
         return -4;
     }
     reply.object = request->object;

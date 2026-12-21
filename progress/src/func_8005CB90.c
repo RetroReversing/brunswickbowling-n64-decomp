@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 #endif
 
 void alSynSetPitch(void *, void *, f32); /* matched callee */
-f32 func_8005D258(f32); /* matched callee */
+f32 approxSpecialFunc(f32); /* matched callee */
 extern f64 D_8007A1B0;
 extern f64 D_8007A1B8;
-extern s32 D_800A5A58;
-extern M2C_UNK D_800A5D10;
+extern s32 voiceArray;
+extern M2C_UNK alSynth;
 
 /* Advances a voice's pitch, gliding toward its target over the glide length, then sets the synth voice pitch from the exponential of the result. */ void func_8005CB90(void *voice, s32 voiceIndex, f32 pitchDelta) {
     f32 glideStart;
@@ -50,11 +50,11 @@ extern M2C_UNK D_800A5D10;
     if (pitch != M2C_FIELD(voice, f32 *, 0x28)) {
         expArg = (f64) pitch * D_8007A1B0;
         M2C_FIELD(voice, f32 *, 0x28) = pitch;
-        pitch = func_8005D258((f32) expArg);
+        pitch = approxSpecialFunc((f32) expArg);
         if (D_8007A1B8 < (f64) pitch) {
             pitch = 2.0f;
             M2C_FIELD(voice, s8 *, 0xBB) = 0;
         }
-        alSynSetPitch(&D_800A5D10, D_800A5A58 + (voiceIndex * 0x1C), pitch);
+        alSynSetPitch(&alSynth, voiceArray + (voiceIndex * 0x1C), pitch);
     }
 }

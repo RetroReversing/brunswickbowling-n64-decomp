@@ -849,7 +849,7 @@ void func_80068290(char* const block, unsigned int blockSize);
 extern int D_8007A900;
 void __rmonInit(void);
 void func_80066D9C(void);
-extern OSMesgQueue D_800AC6A0;
+extern OSMesgQueue rmonEventQueue;
 void func_80066520(u32* addr, u32 val);
 u32 func_80066560(u32* addr);
 void func_800665A0(u8* dest, u8* srce, u32 count);
@@ -919,18 +919,18 @@ int func_80066C90(KKHeader* req) {
     func_800681D8(&reply.header, sizeof(reply), 1);
     return 0;
 }
-OSMesgQueue D_800AC6A0 __attribute__((aligned(0x8)));
+OSMesgQueue rmonEventQueue __attribute__((aligned(0x8)));
 static OSThread D_800A8490 __attribute__((aligned(0x8)));
 static OSMesg D_800A8640[8] __attribute__((aligned(0x8)));
 static u64 D_800B3DB0[(((0x4000) + 7) & ~7) / sizeof(u64)] __attribute__((aligned(0x10)));
 static OSMesg D_800AC660[8] __attribute__((aligned(0x8)));
 static OSMesgQueue D_800AC680 __attribute__((aligned(0x8)));
 void __rmonInit(void) {
-    osCreateMesgQueue(&D_800AC6A0, D_800A8640, ((s32)(sizeof(D_800A8640) / sizeof(D_800A8640[0]))));
-    osSetEventMesg(10, &D_800AC6A0, (OSMesg)2);
-    osSetEventMesg(11, &D_800AC6A0, (OSMesg)4);
-    osSetEventMesg(12, &D_800AC6A0, (OSMesg)8);
-    osSetEventMesg(13, &D_800AC6A0, 0);
+    osCreateMesgQueue(&rmonEventQueue, D_800A8640, ((s32)(sizeof(D_800A8640) / sizeof(D_800A8640[0]))));
+    osSetEventMesg(10, &rmonEventQueue, (OSMesg)2);
+    osSetEventMesg(11, &rmonEventQueue, (OSMesg)4);
+    osSetEventMesg(12, &rmonEventQueue, (OSMesg)8);
+    osSetEventMesg(13, &rmonEventQueue, 0);
     osCreateThread(&D_800A8490, 0, (void (*)(void*))__rmonIOhandler, 0, ((u8*)(D_800B3DB0) + sizeof(D_800B3DB0)),
                    255);
     func_8005FC00(150, &D_800AC680, D_800AC660, ((s32)(sizeof(D_800AC660) / sizeof(D_800AC660[0]))));

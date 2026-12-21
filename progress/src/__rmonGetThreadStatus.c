@@ -32,7 +32,7 @@ typedef struct OSThread {
 
 extern u32 __rmonReadWordAt(u32);
 extern OSThread* func_8006C950(void);
-extern s32 func_8006A2C0(void);
+extern s32 rmonIsRspRunning(void);
 extern u8 D_800A8380;
 
 /* Fills a KKStatusEvent reply with the status of a thread (id) or the current fault for method 1; returns 0, or -2 if no thread matches. */ s32 __rmonGetThreadStatus(s32 method, s32 id, KKStatusEvent* reply) {
@@ -53,7 +53,7 @@ extern u8 D_800A8380;
     if (method == 1) {
         reply->status.start = 0x04001000;
         reply->status.priority = 0x2A;
-        if (func_8006A2C0() != 0) {
+        if (rmonIsRspRunning() != 0) {
             reply->status.flags = 4;
             reply->status.info.addr = 0;
             reply->status.instr = 0;

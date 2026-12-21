@@ -1,7 +1,7 @@
 /* adapted from similar verified C in __rmonRunThread in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 __rmonGetThreadStatus(s32, s32, KKStatusEvent*);
 extern OSThread* func_8006C950(void);
-extern s32 func_8006A2C0(void);
+extern s32 rmonIsRspRunning(void);
 extern void func_8006A328(void);
 extern void __rmonSendReply(KKHeader*, s32, s32);
 extern u8 D_800A8380;
@@ -39,7 +39,7 @@ extern u8 D_800A8380;
         shouldStart = 1;
         break;
     case 1:
-        if (func_8006A2C0() != 0) {
+        if (rmonIsRspRunning() != 0) {
             return -4;
         }
         if (request->actions.flags & 2) {

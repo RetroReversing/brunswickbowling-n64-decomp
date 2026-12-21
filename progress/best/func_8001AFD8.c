@@ -19,13 +19,13 @@ M2C_UNK func_80016868(M2C_UNK *);                   /* extern */
 M2C_UNK func_8001A0C4(M2C_UNK *);                   /* extern */
 M2C_UNK func_8001A12C(M2C_UNK *);                   /* extern */
 M2C_UNK func_8001AA60(); /* extern */
-M2C_UNK func_8001AAB0(void *);                      /* extern */
+M2C_UNK updateScoreStats(void *);                      /* extern */
 s32 func_8002AB14(M2C_UNK);                         /* extern */
 M2C_UNK func_80032A74(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80032AB0(M2C_UNK *, M2C_UNK);          /* extern */
 s32 func_80032CE8(M2C_UNK *);                       /* extern */
 M2C_UNK func_80032DA0(s32);              /* extern */
-M2C_UNK func_800375C0(s32, M2C_UNK);                /* extern */
+M2C_UNK startVoiceRequest(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80037744(s32);                         /* extern */
 M2C_UNK func_80037EC4(M2C_UNK *);                   /* extern */
 M2C_UNK func_80046338();        /* extern */
@@ -150,7 +150,7 @@ s32 func_8001AFD8(void *arg0) {
                 M2C_FIELD(arg0, s32 *, 0x40) = (s32) D_8008E9E0;
             }
             D_80082D54 = func_8000EBB0();
-            func_8001AAB0(arg0);
+            updateScoreStats(arg0);
         }
         M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 1);
     }
@@ -212,7 +212,7 @@ s32 func_8001AFD8(void *arg0) {
         }
         if (var_v1 != 0)
         {
-            func_800375C0(M2C_FIELD(arg0, s32 *, 0x20), 0);
+            startVoiceRequest(M2C_FIELD(arg0, s32 *, 0x20), 0);
             func_80046338(&D_8008F2F0);
             if ((M2C_FIELD(arg0, s32 *, 0x38) >= 2) && (((s32) M2C_FIELD(arg0, s32 *, 0x30) >> 1) < M2C_FIELD(arg0, s32 *, 0x34)))
             {
@@ -229,7 +229,7 @@ s32 func_8001AFD8(void *arg0) {
             }
             if (var_v1_2 != 0)
             {
-                func_800375C0(M2C_FIELD(arg0, s32 *, 0x1C), 0);
+                startVoiceRequest(M2C_FIELD(arg0, s32 *, 0x1C), 0);
             }
             if (M2C_FIELD(arg0, s32 *, 0x48) != 0)
             {

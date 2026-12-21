@@ -1774,7 +1774,7 @@
   "score_after": 150
  },
  {
-  "function": "func_80055028",
+  "function": "piWriteByte",
   "text": "Compiler detection: func_80055028's saved C scores 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2, 275 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795641898.3832161,
@@ -2998,14 +2998,6 @@
   "score_after": 1971
  },
  {
-  "function": "func_800375C0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345686.382101,
-  "score_before": 1910,
-  "score_after": 1400
- },
- {
   "function": "func_80011150",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3730 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5095 under its own settings (the saved C: 3095); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3174,7 +3166,7 @@
   "score_after": 1223
  },
  {
-  "function": "func_8001AAB0",
+  "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 1455 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345713.324419,
@@ -3630,7 +3622,7 @@
   "score_after": 1210
  },
  {
-  "function": "func_80017B98",
+  "function": "applyThrowResult",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 7213 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796345810.244583,
@@ -4550,7 +4542,7 @@
   "score_after": 4648
  },
  {
-  "function": "func_8001AAB0",
+  "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 825 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1796379763.738503,
@@ -4756,15 +4748,6 @@
   "created_at": 1796587708.181745,
   "score_before": 1170,
   "score_after": 1170
- },
- {
-  "function": "func_80055BFC",
-  "text": "Focused slot baseline compile: saved candidate rechecked score 300. First mismatch is target break 1 versus candidate unresolved M2C_BREAK call plus addiu a0,1; this also shifts following bnez displacement by one. Linker says M2C_BREAK is not a known symbol. Tried inline assembly spelling for break 1; app rejected inline assembly (matches must come from C), so no candidate score. Next investigate an allowed C builtin/runtime spelling that emits break code 1; do not retry the unresolved macro.",
-  "by": "manual-8c9ab663bf574434",
-  "created_at": 1796587741.512488,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff215c691996c18ce299d239e6fbd9db2a2db26faf3868bc7b0d14a7bdb28004"
  },
  {
   "function": "func_80011664",
@@ -7786,7 +7769,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
  },
  {
-  "function": "func_8001AAB0",
+  "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1797002512.653877,
@@ -10565,7 +10548,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a01e8d398e4d73bcc745eefc18d2b6f9675a05cd6e5250b911911ee4363fe4aa"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "Historical score1400 uses incompatible func_8002CB54 prototype (s32 return and void * first argument). Exact matched callee is s16 func_8002CB54(s32,s32,s32,s32). Corrected tied KMC1400 attempt 184683624448 revision 0015eceaaa2262a478ff uses pointer-to-s32 casts for the N64 ABI; historical saved source remains different.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797041759.635595,
@@ -10583,7 +10566,7 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "Correctness: historical 360 saved source computes direct and initial 20*index using signed s32 multiplication, which can overflow although target MIPS address arithmetic wraps. Equivalent modular entry-offset attempt 184683624461 revision cbb91fb0d3a4369a8793 scores 360 with same diff; app retains different historical source. SN60 trial 7adc4283366851b9bfbd corrects later row-offset wrap but precedes this entry correction. Earlier 1072 and 1400 sources used a stale first-inner offset on later rows; current 360 sources correct it.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797042907.944514,
@@ -10592,7 +10575,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "Latest corrected-source KMC360 attempt 184683624462 revision db9ece99ff3db60b8550 also makes outer counter increment wrap in u32 then cast to s32, as target addiu and signed compare do. Exact mapped SN60 trial 83f60bf7d090ef35a5db contains both entry-address and counter-wrap corrections. App retains a different historical best 360 whose entry signed multiplication and counter increment can overflow.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797042984.235201,
@@ -10601,7 +10584,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "Latest target-backed wrapping row-address correction is KMC360 attempt 184683624464 revision 9933c854ebdbcc73f005 and mapped SN60 trial f9c39c7ca9bbfba38f04. It also contains modular entry offsets and row-counter increment. App retains different historical KMC360 best. Remaining SN differences are s3/s4 allocation swap only; SN profile was not applied.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797043108.454122,
@@ -10628,7 +10611,7 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:634b27ec8c83e33033db519690f313c9145e67236e9939a928f7815427d8fff4"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "SN exact diagnostic trial 9aff3f591fad13110de5 includes unsupported artificial do/while(0) around row-address increment; do not apply it as a match without removing that scaffold. Removing it preserves semantics but changes allocation (SN105); a cleaned, modular and wrapper-free alternative is SN85 trial b02e1034c8b9869832d5 (KMC385). Sources and before/after evidence preserved at /tmp/dd-8002cc38-evidence. Current historical KMC360 best is different from the corrected attempts and retains signed entry/counter overflow risk.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797043606.33957,
@@ -10708,7 +10691,7 @@
   "score_after": null
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "Correction: SN85 trial b02e1034c8b9869832d5 still contains a do/while(0) around the flag load, though the row-update wrapper is absent. Fully wrapper-free corrected source is SN85 trial 55bf6d176982f1d861e1, KMC595; source /tmp/dd-8002cc38-evidence/fullyclean.c. SN0 trial 9aff3f591fad13110de5 retains an unsupported row-update no-op wrapper and must remain diagnostic. Neither compiler profile applied.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797044415.846744,
@@ -10717,7 +10700,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "Exact SN0 trial 9aff3f591fad13110de5 actually contains five inherited do/while(0) wrappers (counter initialization, flag load, and three cursor/counter advances); the row-address wrapper is necessary in isolation. It remains diagnostic only. Fully wrapper-free source is SN85 trial 55bf6d176982f1d861e1.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797044463.694613,
@@ -10726,7 +10709,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "Hand-off of func_8002CC38: best 595 (22 differing rows) in /tmp/dd-8002cc38-evidence/fullyclean.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s5, 0x24($sp) | sw $s4, 0x20($sp)\n  r | move $s5, $a0 | move $s4, $a0\n  i | sw $s4, 0x20($sp) | sw $s5, 0x24($sp)\n  r | lw $a1, 0xd0($s5) | lw $a1, 0xd0($s4)\n  r | addu $v0, $v0, $s5 | addu $v0, $v0, $s4\n  > |  | j func_8002CC38+0x158\n  < | j func_8002CC38+0x15c | \n  < | nop | \n  r | addu $v0, $v0, $s5 | addu $v0, $v0, $s4\n  r | addu $s4, $v0, $s5 | addu $s5, $v0, $s4\n  r | addu $a0, $s5, $fp | addu $a0, $s4, $fp\n  r | lbu $v0, 0x12($s4) | lbu $v0, 0x12($s5)\n  r | addu $v0, $s5, $v0 | addu $v0, $s4, $v0\n  > |  | lbu $a0, 0xa($v0)\n  < | lbu $v1, 0xa($v0) | \n  r | andi $v0, $v1, 2 | andi $v0, $a0, 2\n  r | move $a0, $s5 | move $a0, $s4\n  r | move $a0, $s5 | move $a0, $s4\n  r | andi $v0, $v1, 4 | andi $v0, $a0, 4\n  r | move $a0, $s5 | move $a0, $s4\n  r | lbu $v0, 0x12($s4) | lbu $v0, 0x12($s5)\n  r | addiu $s4, $s4, 0x14 | addiu $s5, $s5, 0x14\n\nRegister pairs (explain_regs.py):\n  $s4 where the target has $s5 (10 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s4 (4 rows):\n  why not $s4: pseudo 72 conflicts with it and was allocated first (priority 0.63 > 0.26) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a0 where the target has $v1 (2 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  cause: conflict: insn 151 sets $a0 as argument 1 of the call to func_8002CB54 (insn 159), C lines 48, 49, 55 while pseudo 84 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 168 sets $a0 as argument 1 of the call to func_8002CB54 (insn 176), C lines 48, 49, 55 while pseudo 84 is live: move that argument's computation or the value's last use.\n\nTried (approach: score):\n  - Stale outer-row first-inner-offset fix improved 1072 to 740; shared exit and proper per-iteration index improved to KMC370; corrected unsigned row offset 360.\n  - Corrected modular entry/counter/row-address KMC360 attempt 184683624464; historical best retained different source.\n  - Fully wrapper-free defined arithmetic SN85 trial 55bf6d176982f1d861e1, KMC595. Exact SN0 trial 9aff3f591fad13110de5 includes five inherited no-op do/while wrappers; diagnostic only and no profile applied.\n\nFindings:\nTarget wraps row/index arithmetic in 32-bit MIPS, and uses current row offset on every outer iteration. Historical best has potential signed overflow at entry and counter; corrected source preserved in /tmp/dd-8002cc38-evidence. SN exact depends on unsupported artificial wrapper and must not be applied. Wrapper-free candidate retains target reads/calls and has s3/s4/s5/s6 allocation differences; allocator comparison and failed natural loop/width/profile variants noted.",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797045601.423962,
@@ -10735,7 +10718,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "handed off at 595: see the note (3 approaches tried)",
   "by": "manual-9862358fa21845f6",
   "created_at": 1797045601.436147,
@@ -13126,7 +13109,7 @@
   "score_after": 20
  },
  {
-  "function": "func_80011A4C",
+  "function": "streamBowler",
   "text": "Hand-off of func_80011A4C: best 172 (15 differing rows) in /tmp/dd-br-p3-11a4c-evidence/typed-buffer-local-172.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x30 | addiu $sp, $sp, -0x28\n  s | sw $s1, 0x1c($sp) | sw $s1, 0x14($sp)\n  s | sw $s2, 0x20($sp) | sw $s2, 0x18($sp)\n  s | sw $s3, 0x24($sp) | sw $s3, 0x1c($sp)\n  s | sw $s0, 0x18($sp) | sw $s0, 0x10($sp)\n  s | sw $ra, 0x28($sp) | sw $ra, 0x20($sp)\n  o |  | jal func_8001154C\n  o | jal func_8001154C | \n  < | sw $a1, 0x10($sp) | \n  s | lw $ra, 0x28($sp) | lw $ra, 0x20($sp)\n  s | lw $s3, 0x24($sp) | lw $s3, 0x1c($sp)\n  s | lw $s2, 0x20($sp) | lw $s2, 0x18($sp)\n  s | lw $s1, 0x1c($sp) | lw $s1, 0x14($sp)\n  s | lw $s0, 0x18($sp) | lw $s0, 0x10($sp)\n  s | addiu $sp, $sp, 0x30 | addiu $sp, $sp, 0x28\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - baseline recheck of saved source: 172\n  - correct exact helper prototypes and type arg1 as u8 *: 172\n  - type temp_a1 local as u8 *: 172\n\nFindings:\nTarget profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Current source has exact-matched callee contracts: func_8001154C/func_800115D4(void *, u8 *, s32), func_80011664(void *, s32 *, s32). Contract correction, arg1 pointer type and temp_a1: u8 * did not change score 172. Target 104 instructions vs candidate 103; 15 differing rows: frame 0x30 vs 0x28, save slots shifted by 8, target-only sw ,0x10() in second func_8001154C call delay slot, two reorder differences. The extra store writes arg0+0x14 and is never reloaded; matched callee uses only a0/a1/a2. Neighbor func_80011CA4 has a similar unused stack-home store before func_8005A970, whose target uses only a0/a1. This points to unresolved compiler/source-shape behavior, not proof of a fifth argument, volatile local, padding, or phantom object; do not force a dead store. passes.py on corrected source allocated one local pseudo and showed unchanged scheduler order; no live spill explains extra word. Private exact source and passes evidence: /tmp/dd-br-p3-11a4c-evidence/. Target asm: /Users/a/Decomp-RetroReversing-dev/brunswickbowling/asm/nonmatchings/code_8000EBB0_011A4C/func_80011A4C.s. No repair family or automatic repair produced.",
   "by": "manual-1fa1e1f2dcb54f6c",
   "created_at": 1797121575.657383,
@@ -13135,7 +13118,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aa0092dd2a3432e5559c1a0c7f337c407ee2e4fab7c772a0a8b541a97cf46f8e"
  },
  {
-  "function": "func_80011A4C",
+  "function": "streamBowler",
   "text": "handed off at 172: see the note (3 approaches tried)",
   "by": "manual-1fa1e1f2dcb54f6c",
   "created_at": 1797121577.279043,
@@ -13232,7 +13215,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
  },
  {
-  "function": "func_8002CC38",
+  "function": "getRunningScore",
   "text": "[Released without compiling it once; notes not checked by a compile.] Clock handoff, no new compilations. Prior evidence /tmp/dd-8002cc38-evidence: fully wrapper-free corrected modular source SN85, KMC595; historical SN0 exact is diagnostic only with five artificial one-shot scopes. Historical KMC best has stale row or signed overflow concerns; preserve prior notes and do not apply scaffolded profile. Record extents and conversion semantics remain uncertain.",
   "by": "manual-5eb8ba5e43e14f07",
   "created_at": 1797123745.952346,
@@ -14698,15 +14681,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dfb14ff4adc2808dcccb62adec1d222f43ac5200790987f3ca8b08ef2913e36c"
  },
  {
-  "function": "func_80037A58",
-  "text": "Not matched. Best stays the saved m2c draft (1380). Three hand-written C variants, all worse: (a) while-loop with continue, one idx (2138, frame 0x30, only 8 callee-saved regs); (b) for-loop with hoisted m1=-1 (3083); (c) s32 m for mod result + s16 idx (2548). Target needs 0x38 frame, 10 saved regs: s7=-1 hoisted, s1=(s16)idx for compare, s3=unshifted idx for the sh store and call, s2=i, s4=arg0, fp=arg1, s5/s6 hi-addresses of D_8008E9E0/D_8008C9C8 kept live across the loop and call. Next step: try the m2c draft with its hoisted lui-pair and keep the -1 as a local, then try_local_repairs spill_normalization/stack_padding on the 1380 base; the frame mismatch is the first thing to fix.\nhand-written while-loop and for-loop variants with hoisted -1 and separate s32 mod result\n2138, 3083, 2548 \u2014 none beat saved best 1380",
-  "by": "claude-haiku-69",
-  "created_at": 1797192169.4089239,
-  "score_before": 2295,
-  "score_after": 2138,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a27109759ded57ea0115bc65720a1ad45231380aaaacc30b5c9fff54a7fb42d0"
- },
- {
   "function": "func_80023634",
   "text": "Not matched. Best stays saved m2c draft (2567). My clean rewrite (plain loop over D_80081B20 with 0x4C stride, head=arg0+8, vtable calls via casted fn pointers) scores 3252: frame is 0x28 where the target is 0x58. Target keeps s0..s3 + ra and writes s0 into three stack slots (0x18, 0x28, 0x30) plus the list head at 0x38 each iteration, i.e. the original has several dead pointer locals (sp18/sp20/sp28/sp30 in m2c) that the compiler keeps live. Next step: declare those four pointer locals in the loop body (assign each from the element pointer, even if unused) and keep the list head as a local whose address is taken, then check frame size before tuning registers. Argument stores at 0x30/0x34/0x38/0x44 and the 0x68/0x6C stack-arg loads are otherwise right.\nclean rewrite with plain loop, no dead locals, vtable calls via casted pointers\n3252, frame 0x28 vs target 0x58; still worse than saved best 2567",
   "by": "claude-haiku-69",
@@ -14880,7 +14854,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:019aa6332006e09228b80c0268f43f751da0ec223e5aaab22655c01460532a1b"
  },
  {
-  "function": "func_8001AAB0",
+  "function": "updateScoreStats",
   "text": "Not matched. Under sn-n64-281 (try_compiler) the best variant scores 305. Changes from the saved C that help there: declare `extern char D_800827A4[]` and read *(s16*)(D_800827A4 + 0x5AE). The old s32 read loads the value instead of the address. Hoisting the base into a local before the loops gives 490, and a local base after the first loop gives 630. Under the function's own profile this variant scores 1935 (saved best 1460). The remaining diff is register assignment: the target uses a1 for the first loop index and a2 for the D_8007C42C pointer in the second loop; it also hoists a3=0xE before the loop, and its beqz exit is one instruction off (0xa8 vs 0xa4).\nNext step: keep the sn-n64-281 source with the char-array D_800827A4 read, then swap the roles of var_a2 and var_a2_2 (or the a1/a2 loop indices) to fix the register order, and check the if/else exit order around temp_v1_2 < (obj+0x24).",
   "by": "claude-haiku-68",
   "created_at": 1797193080.787523,
@@ -14898,7 +14872,7 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:278eedb951b74537a3bbb49e603f6a8150261be20a4b71970ada5cba88bbef7c"
  },
  {
-  "function": "func_80017B98",
+  "function": "applyThrowResult",
   "text": "Under the function's own kmc profile my clean rewrite scores 8368, worse than saved best 7213. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the project compiler) the same source scores 2320 (77.9%), the best measured so far. Source: u8 D_8007D6F8[], void *D_80081AD0[] indexed by D_8007E4E0, s32 D_80081AE8[], u8 D_8008B7A8[] with s0 = D_8008B7A8 - 0x338, sp20 read via u8/u16 casts, return (s16)(s32)((f64 at s0+0x338 * D_80074458 * D_80074460) + D_80074468). Remaining diff under sn-n64-281 is register choice and ordering: target preloads D_8008F09C before the D_8007E4E0 reload, loads D_80074458 before mfhi/multu, and uses lhu into v1 feeding sh. Tried: preloading D_8008F09C into a local, and a separate u16 temp for sp20+2. Both stayed at 2320.\nkmc profile compile of the clean rewrite, plus sn-n64-281 -mfp64 probe\nkmc score 8368 (worse than saved 7213); sn-n64-281 -mfp64 score 2320 (77.9%)",
   "by": "claude-haiku-68",
   "created_at": 1797193237.1091478,
@@ -17158,7 +17132,7 @@
   "score_after": 1045
  },
  {
-  "function": "func_8001AAB0",
+  "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1797268596.237029,
@@ -20583,6 +20557,72 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release and handed back unchanged. Still not started. Needs a make_readable pass that keeps the do{}while(0) wrappers. See the earlier release notes for what the fields mean.",
   "by": "claude-haiku-110",
   "created_at": 1797817418.377575,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "applyThrowResult",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not readable yet. Reads/writes a per-player record through D_8007E4E0 (current player index) into held_D_80081AD0 (pointer table), uses the 0x338 record at D_8008B7A8 and the repair-record struct. Needs: a player struct in context.h (offsets 0x19, 0x1F, 0x20, 0x2D), names for func_80010E04/func_8001113C/func_8001268C, and a meaning for sp20 (a 4-byte result buffer). Do this after those are named.",
+  "by": "claude-haiku-111",
+  "created_at": 1797817768.535064,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "applyThrowResult",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. Uses __repair_* locals and M2C macros that the readable rule says must stay, so a rename-only polish is the only safe route. Meaning of the 0x338 record and the D_8007E4E0 index still unknown. Claim queue returned it twice in a row.",
+  "by": "claude-haiku-110",
+  "created_at": 1797817782.386503,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "sendDdCommand",
+  "text": "Focused slot baseline compile: saved candidate rechecked score 300. First mismatch is target break 1 versus candidate unresolved M2C_BREAK call plus addiu a0,1; this also shifts following bnez displacement by one. Linker says M2C_BREAK is not a known symbol. Tried inline assembly spelling for break 1; app rejected inline assembly (matches must come from C), so no candidate score. Next investigate an allowed C builtin/runtime spelling that emits break code 1; do not retry the unresolved macro.",
+  "by": "manual-8c9ab663bf574434",
+  "created_at": 1796587741.512488,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff215c691996c18ce299d239e6fbd9db2a2db26faf3868bc7b0d14a7bdb28004"
+ },
+ {
+  "function": "startVoiceRequest",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345686.382101,
+  "score_before": 1910,
+  "score_after": 1400
+ },
+ {
+  "function": "findFreeVoiceSlot",
+  "text": "Not matched. Best stays the saved m2c draft (1380). Three hand-written C variants, all worse: (a) while-loop with continue, one idx (2138, frame 0x30, only 8 callee-saved regs); (b) for-loop with hoisted m1=-1 (3083); (c) s32 m for mod result + s16 idx (2548). Target needs 0x38 frame, 10 saved regs: s7=-1 hoisted, s1=(s16)idx for compare, s3=unshifted idx for the sh store and call, s2=i, s4=arg0, fp=arg1, s5/s6 hi-addresses of D_8008E9E0/D_8008C9C8 kept live across the loop and call. Next step: try the m2c draft with its hoisted lui-pair and keep the -1 as a local, then try_local_repairs spill_normalization/stack_padding on the 1380 base; the frame mismatch is the first thing to fix.\nhand-written while-loop and for-loop variants with hoisted -1 and separate s32 mod result\n2138, 3083, 2548 \u2014 none beat saved best 1380",
+  "by": "claude-haiku-69",
+  "created_at": 1797192169.4089239,
+  "score_before": 2295,
+  "score_after": 2138,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a27109759ded57ea0115bc65720a1ad45231380aaaacc30b5c9fff54a7fb42d0"
+ },
+ {
+  "function": "startVoiceRequest",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not made readable. It is a pool-slot update: arg0 is a record with a slot index at +0xE, and it calls func_80037B94/BC8/C2C on the pool D_8008C9CC and func_8005B680/B8E4 for a range op. The M2C macros, goto labels and __repair_addr local must stay. The meaning of the record fields and the pool still needs confirming before it can be named.\n\n[Released without compiling it once; notes not checked by a compile.] Same as the earlier release: the record's fields and the pool D_8008C9CC are not identified yet. Keep the M2C macros, goto labels and __repair_addr local. Needs a look at func_80037B94/BC8/C2C and the record's callers first.",
+  "by": "claude-haiku-110",
+  "created_at": 1797818133.279287,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "startVoiceRequest",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. The body is m2c-style with a goto (block_7) and __repair_addr locals, which must stay. Arg0 is a struct with s16 fields at 0x0, 0xA, 0xC, 0xE, 0x10, 0x12; D_8008C9CC is a table of 0x140 bytes of rows with an s32 m0 at each row. Next: name func_80037A58, func_80037B94, func_80037BC8, func_80037C2C and func_8005B8E4 first, then polish the locals.",
+  "by": "claude-haiku-111",
+  "created_at": 1797818152.401139,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "startVoiceRequest",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still not readable. The body must keep the m2c goto block_7 and __repair_addr. Callee findings: func_8005B8E4 is the voice-channel helper (owner-matching loop over voicePool, same as setVoiceChannelsForOwner in BLUES BROTHERS 2000), and func_80037A58 is a 0x11-slot allocator over D_8008C9C8 that returns an s16 index. Its candidate is at score 1380, not matched. Next: rename func_8005B8E4 to setVoiceChannelsForOwner, then look at func_80037B94, func_80037BC8 and func_80037C2C.",
+  "by": "claude-haiku-111",
+  "created_at": 1797818325.508896,
   "score_before": 0,
   "score_after": 0
  }

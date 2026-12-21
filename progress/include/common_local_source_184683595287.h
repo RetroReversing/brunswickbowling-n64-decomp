@@ -241,7 +241,7 @@ typedef struct KKThreadStatus {
     /* 0x28 */ u32 args[6];
 } KKThreadStatus; /* size 0x40 */
 
-/* __rmonGetThreadStatus fills one; ThreadStatus / StopThread / RunThread send it */
+/* __rmonGetThreadStatus fills one; ThreadStatus / StopThread / RunThread rdbSend it */
 typedef struct KKStatusEvent {
     /* 0x00 */ KKHeader header;
     /* 0x0C */ KKThreadStatus status;

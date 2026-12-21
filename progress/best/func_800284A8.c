@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002529C(s32, s32, s32, s32); /* matched callee */
+void drawHudLabels(s32, s32, s32, s32); /* matched callee */
 void func_80030EBC(void *); /* matched callee */
 M2C_UNK func_80024EE0(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_80024FDC(M2C_UNK *, s16, s16);         /* extern */
@@ -174,7 +174,7 @@ break;
     } else {
         var_a3 = &D_800763CC;
     }
-    func_8002529C(1, sp110, (s32) sp50, (s32) var_a3);
+    drawHudLabels(1, sp110, (s32) sp50, (s32) var_a3);
     D_8008ED84 = sp118;
     D_8008D8E8 = sp114;
 }

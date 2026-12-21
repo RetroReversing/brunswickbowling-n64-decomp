@@ -4,7 +4,7 @@ void func_80016044(void *, void *, void *);
 void func_800160A4(void *, s32);
 void func_8004183C(void *);
 s32 func_800160D8(void *, u8, u32);
-M2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);
+M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);
 u32 string_length_8003aea0(s32);
 extern M2C_UNK D_8008C864;
 extern M2C_UNK D_8008C87C;
@@ -36,7 +36,7 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
         D_8008E9A0 = 0;
         func_80016044(arg0, ((Rec_func_80041858_arg0 *) arg0)->m14, (u8 *) arg0 + 0x18);
         func_8004183C(arg0);
-        func_800375C0(&D_8008C8C4, 1);
+        startVoiceRequest(&D_8008C8C4, 1);
         return 0;
     case 0x20E:
         temp_v1_2_0x20E = ((Rec_func_80041858_arg0 *) arg0)->m118;
@@ -50,7 +50,7 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
             temp_v0_2 = (9) + (r);
         }
         ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v0_2;
-        func_800375C0(&D_8008C87C, 1);
+        startVoiceRequest(&D_8008C87C, 1);
         return 0;
     case 0x20D:
         temp_a1 = ((Rec_func_80041858_arg0 *) arg0)->m118;
@@ -59,7 +59,7 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
         } else {
             ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_a1 + 1;
         }
-        func_800375C0(&D_8008C87C, 1);
+        startVoiceRequest(&D_8008C87C, 1);
         return 0;
     case 0x20F:
         temp_v1_2_0x20F = ((Rec_func_80041858_arg0 *) arg0)->m118;
@@ -68,33 +68,33 @@ s32 func_80041858(void *arg0, s32 arg1, s32 arg2) {
         if (temp_v0_2 < 0) {
             ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v1_2_0x20F + 30;
         }
-        func_800375C0(&D_8008C87C, 1);
+        startVoiceRequest(&D_8008C87C, 1);
         return 0;
     case 0x210:
         ((Rec_func_80041858_arg0 *) arg0)->m118 = (((Rec_func_80041858_arg0 *) arg0)->m118 + 10) % 40;
-        func_800375C0(&D_8008C87C, 1);
+        startVoiceRequest(&D_8008C87C, 1);
         return 0;
     case 0x216:
         if (string_length_8003aea0(sp10) != 0) {
             func_800160A4(((Rec_func_80041858_arg0 *) arg0)->m14, string_length_8003aea0(sp10) - 1);
-            func_800375C0(&D_8008C864, 1);
+            startVoiceRequest(&D_8008C864, 1);
         } else {
-            func_800375C0(&D_8008C8AC, 1);
+            startVoiceRequest(&D_8008C8AC, 1);
         }
         return 0;
     case 0x20A:
         if (string_length_8003aea0(sp10) < 7) {
             if (func_800160D8(((Rec_func_80041858_arg0 *) arg0)->m14, D_8008ECEC[((Rec_func_80041858_arg0 *) arg0)->m118], string_length_8003aea0(sp10)) != 0) {
-                func_800375C0(&D_8008C864, 1);
+                startVoiceRequest(&D_8008C864, 1);
                 return 0;
             }
         }
-        func_800375C0(&D_8008C8AC, 1);
+        startVoiceRequest(&D_8008C8AC, 1);
         return 0;
     case 0x215:
         D_8008E9A0 = 0;
         func_8004183C(arg0);
-        func_800375C0(&D_8008C894, 1);
+        startVoiceRequest(&D_8008C894, 1);
         return 0;
     default:
         return 1;

@@ -34,7 +34,7 @@ typedef KKObjectRequest KKObjectEvent;
 extern u32 __rmonReadWordAt(u32);
 extern void __rmonWriteWordTo(u32, u32);
 extern void func_80068FF0(u32, void*, s32);
-extern s32 func_8006A2C0(void);
+extern s32 rmonIsRspRunning(void);
 extern void func_8006A328(void);
 extern u32 rmonSavedSpPc;
 extern u32 rmonSavedImemWord;
@@ -48,7 +48,7 @@ extern u32 rmonSavedDmem3;
     s32 vreg;
     u32 lwc2Instr;
 
-    if (func_8006A2C0() != 0) {
+    if (rmonIsRspRunning() != 0) {
         return -4;
     }
     rmonSavedSpPc = __rmonReadWordAt(0x04080000);

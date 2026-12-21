@@ -16,7 +16,7 @@ s32 func_800162E0(void **, void *, s32);    /* extern */
 s32 func_8001BDE4(s32 *, s32);              /* extern */
 s32 func_8001BE7C(s32 *, s32);          /* extern */
 s32 func_8001C08C(s32 *, s32);          /* extern */
-s32 func_800375C0(s32 *, s32);          /* extern */
+s32 startVoiceRequest(s32 *, s32);          /* extern */
 extern void *D_80082780;
 extern s32 D_80082F78;
 extern s32 D_8008C894;
@@ -38,14 +38,14 @@ s32 func_80023FBC(void *arg0, s32 arg1, s32 arg2) {
 
     switch (arg2) {
     case 0x20B:
-        func_800375C0(&D_8008C8C4, 1);
+        startVoiceRequest(&D_8008C8C4, 1);
         func_8001C08C(&D_80082F78, 0);
 
         func_8001BE7C(&D_80082F78, 0);
         return 0;
     case 0x209:
     case 0x20A:
-        func_800375C0(&D_8008C894, 1);
+        startVoiceRequest(&D_8008C894, 1);
         func_8001C08C(&D_80082F78, 0);
         temp_a1 = (*(s32 *)((s8 *)arg0 + 0x34));
         if (temp_a1 != 0) {

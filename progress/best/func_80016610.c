@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002CC38();
+s16 getRunningScore();
 s32 func_8005978C();
 extern char D_80073F54[];
 extern char D_80073F5C[];
@@ -84,7 +84,7 @@ void func_80016610(void) {
                 var_s2 = &playerNameTable;
 while (1) {
     if (var_s0 < playerCount) {
-                            temp_v0_2 = func_8002CC38((*(s32 *)((s8 *)(*var_s2) + 0x44)), var_s3);
+                            temp_v0_2 = getRunningScore((*(s32 *)((s8 *)(*var_s2) + 0x44)), var_s3);
                             *(u16 *)var_s1 = temp_v0_2;
                             if ((s16) temp_v0_2 >= (s16) temp_s6[var_s4]) {
         do {

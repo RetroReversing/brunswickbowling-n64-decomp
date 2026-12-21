@@ -1,7 +1,7 @@
 void func_80021EBC(void *, s32, s32, s32);
 void func_80024818(void *);
 void func_80024834(void *, s32);
-void func_800375C0(void *, s32);
+void startVoiceRequest(void *, s32);
 s32 func_8001B71C(void *, void *);
 s32 func_80020178(void *);
 s32 func_80021DD0(void *, void *);
@@ -73,12 +73,12 @@ char *__repair_addr;
             var_v1 = (s32) (temp_a2 + temp_v1) % temp_v1;
             ((Rec_func_800248A8_arg0 *) arg0)->m2A = (u16) temp_a2;
             ((Rec_func_800248A8_arg0 *) arg0)->m2A = (u16) var_v1;
-            do { func_800375C0(&D_8008C87C, 1); } while (0);
+            do { startVoiceRequest(&D_8008C87C, 1); } while (0);
             break;
         case 0x210:
             var_v1 = (s32) ((s16) (((Rec_func_800248A8_arg0 *) arg0)->m2A) + 1) % (s16) (((Rec_func_800248A8_arg0 *) arg0)->m14);
             ((Rec_func_800248A8_arg0 *) arg0)->m2A = (u16) var_v1;
-            func_800375C0(&D_8008C87C, 1);
+            startVoiceRequest(&D_8008C87C, 1);
             break;
         case 0x209:
         case 0x20B:
@@ -86,7 +86,7 @@ char *__repair_addr;
             func_80024834(arg0, 1);
             break;
         case 0x20A:
-            func_800375C0(&D_8008C864, 1);
+            startVoiceRequest(&D_8008C864, 1);
 __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)->m2A) * 2) + 0x16);
 
             temp_v1_2 = *(s16 *) (__repair_addr);

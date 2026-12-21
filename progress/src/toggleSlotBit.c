@@ -16,7 +16,7 @@ extern int D_80089B1C;
 extern unsigned char D_80089B21;
 s32 func_8002AB14();
 s32 func_80037264();
-s32 func_800375C0();
+s32 startVoiceRequest();
 extern s32 D_80089B38;
 extern char D_8008C864[];
 extern s32 D_8008E9E0;
@@ -69,7 +69,7 @@ extern char D_80092880[];
         toggleSlotBit(slotState, nextSlot, 1);
     }
     if (flush != 0) {
-        func_800375C0(D_8008C864, 0);
+        startVoiceRequest(D_8008C864, 0);
         func_80037264(D_80089B1C, 0, 5, 0, (s32) M2C_FIELD(&D_80089B1C, u8 *, 5), 4);
         D_80089B38 = D_8008E9E0;
     }

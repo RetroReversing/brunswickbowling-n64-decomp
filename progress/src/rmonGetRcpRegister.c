@@ -1,5 +1,5 @@
 /* adapted from similar verified C in rmonGetRcpRegister in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
-s32 func_8006A2C0(void);
+s32 rmonIsRspRunning(void);
 void func_8006A328(void);
 u32 __rmonReadWordAt(u32 *addr);
 void __rmonWriteWordTo(u32 *addr, u32 data);
@@ -63,7 +63,7 @@ static inline void CleanupFromRCPop(int isVector) {
 u32 rmonGetRcpRegister(int regNumber) {
     u32 contents;
 
-    if (func_8006A2C0()) {
+    if (rmonIsRspRunning()) {
         return 0;
     }
 

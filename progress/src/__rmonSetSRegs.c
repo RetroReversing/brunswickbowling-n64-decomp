@@ -34,7 +34,7 @@ typedef struct {
 
 u32 __rmonReadWordAt(u32 *addr);
 void __rmonWriteWordTo(u32 *addr, u32 val);
-int func_8006A2C0(void);
+int rmonIsRspRunning(void);
 void func_8006A328(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 extern u32 rmonSavedSpPc;
@@ -47,7 +47,7 @@ extern u32 rmonSavedDmem0;
     int sregIndex;
     u32 loadInstr;
 
-    if (func_8006A2C0()) {
+    if (rmonIsRspRunning()) {
         return -4;
     }
 

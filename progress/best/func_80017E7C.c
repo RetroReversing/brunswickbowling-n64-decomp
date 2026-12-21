@@ -10,7 +10,7 @@ s32 func_800149E4(s32 *);
 s32 func_80016550(s32 *, s32 *);
 s32 func_80016F8C();
 s32 func_800177C0(void *);
-s16 func_80017B98(void *, s32);
+s16 applyThrowResult(void *, s32);
 s32 func_80017D3C(void *);
 s32 func_80019ACC(s32 *);
 s32 func_8002E3A0(s32 *);
@@ -182,7 +182,7 @@ void func_80017E7C(void *arg0_in)
   temp_s7 = ((Rec_func_80017E7C_temp_a0 *) ((void *) named_sum))->m4;
   if ((((Rec_func_80017E7C_temp_v0 *) temp_v0)->m18 ^ 2) == 0)
   {
-    var_s1 = func_80017B98(arg0, 0);
+    var_s1 = applyThrowResult(arg0, 0);
   }
   else
   {

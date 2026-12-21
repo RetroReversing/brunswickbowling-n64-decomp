@@ -12,8 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 viPendingContext;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern s32 D_80099120;
 
-s32 func_8006D3E0(void) {
-    return viPendingContext;
+void __osSetGlobalIntMask(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = __osDisableInt();
+    D_80099120 |= arg0;
+    __osRestoreInt(temp_v0);
 }

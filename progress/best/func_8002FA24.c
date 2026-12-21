@@ -28,7 +28,7 @@ s32 func_800315E0();
 s32 func_800316AC();
 s32 func_80031F58();
 s32 func_800343AC();
-s32 func_800375C0();
+s32 startVoiceRequest();
 extern s32 D_8007E4E0;
 extern char D_8007F618[];
 extern char playerNameTable[];
@@ -178,6 +178,6 @@ break;
         break;
     }
     if (var_s2 != 0) {
-        func_800375C0(D_8008C864, 0);
+        startVoiceRequest(D_8008C864, 0);
     }
 }

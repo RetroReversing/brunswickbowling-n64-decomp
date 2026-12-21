@@ -1,8 +1,8 @@
 /* identical to osViSetMode in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8005FEF0();
-s32 func_8005FF60();
+s32 __osDisableInt();
+s32 __osRestoreInt();
 extern void *viActiveContext;
 
 /* Makes `mode` the current VI mode: stores it in the VI context (+8), flags the context for update
@@ -14,7 +14,7 @@ void osViSetMode(void *mode)
   char *ctx;
   s32 savedInt;
   void *temp_a1;
-  savedInt = func_8005FEF0();
+  savedInt = __osDisableInt();
   ctx = (char *) viActiveContext;
   *((void **) (((char *) viActiveContext) + 8)) = mode;
   ;
@@ -22,5 +22,5 @@ void osViSetMode(void *mode)
   *((s16 *) (ctx + 0)) = 1;
   modePtr = *modeSlot;
   *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
-  func_8005FF60(savedInt, modePtr);
+  __osRestoreInt(savedInt, modePtr);
 }

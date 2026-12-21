@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80016604();
 void func_8002D814();
-s32 func_800375C0();
+s32 startVoiceRequest();
 s32 func_8003AEBC();
 extern s32 D_8007E4E0;
 extern char D_8008AAA0[];
@@ -125,7 +125,7 @@ extern IndexedRow playerNameTable[];
                 (((Rec_func_800183C4_arg0 *) entry)->m3C) = 1;
                 func_80016604(&D_800827A4);
                 func_8003AEBC(M2C_FIELD(playerNameTable[D_8007E4E0].m0, u8 *, 0x1F));
-                func_800375C0(D_8008C864, 0);
+                startVoiceRequest(D_8008C864, 0);
                 return 0;
             case 0x208:
                 func_8002D814(D_8008AAA0);

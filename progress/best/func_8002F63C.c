@@ -20,7 +20,7 @@ M2C_UNK func_80020178(M2C_UNK *);                   /* extern */
 M2C_UNK func_800244FC(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8002FA24(void *);                      /* extern */
 s32 func_800315E0(M2C_UNK *);                   /* extern */
-M2C_UNK func_800375C0(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_80085224;
 extern s16 D_8008B7A0;
 extern M2C_UNK D_8008C864;
@@ -78,7 +78,7 @@ s32 func_8002F63C(void *arg0, s32 arg1, s32 arg2) {
                 }
             }
             if (var_s1 != 0) {
-                func_800375C0(&D_8008C864, 0);
+                startVoiceRequest(&D_8008C864, 0);
                 D_80083BA8.m5494 = 0;
                 D_80083BA8.m8 = 1;
                 func_80020178(&D_80083BA8);
