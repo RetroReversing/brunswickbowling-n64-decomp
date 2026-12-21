@@ -100703,6 +100703,80 @@
    "vram": 2147769208,
    "unit": "local_source_184683594663",
    "mode": "rom"
+  },
+  "fadeAllVoiceChannels": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "de8277efabb914f7027bff1f6568cf37964d28e283c4ad77633197b61b407f07",
+   "recorded_at": 1797839075.522361,
+   "attempt_id": 184683632116,
+   "source_sha256": "a3f6bc261bcf5e1a6c8e6e692df8eba3510a4d122a05717465d632487a69f19c",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 74,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594879",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "9f7e062d67167cb9f8e6b581a2ecaa4b3537e55819cf05eb4e727f7b622e2d4d",
+   "relocations_sha256": "913ad158bc93089fcf6661338f18bb10d6714a57708109ed8835b874f3ee2bf3",
+   "vram": 2147822268,
+   "unit": "local_source_184683594879",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -102033,7 +102107,8 @@
   "b4a0d8f42345fb96e64429ec64f68870f7987688d6c3ffeda564c52ee6107440": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Returns TRUE when value is at or below the s16 at +0x2FA and above the s16 at +0x2FC. */ s32 isValueInWindow(void *obj, s32 value) {\n    s32 result;\n    s16 upper;\n\n    result = 0;\n    upper = *(s16 *)((s8 *)obj + 0x2FA);\n    if (upper >= value) {\n{ s32 __repair_chain_value;\n__repair_chain_value = (*(s16 *)((s8 *)obj + 0x2FC)) < value;\nresult = __repair_chain_value;\n}\n    }\n    return result;\n}\n",
   "ddefe60d8cbfed6bd520c67d8bf6a84be285459813e2f5ef45e5db0649946c2d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80036D08();                            /* extern */\n\n/* Audio resample parameter stub: calls the no-op helper and returns 0. */ s32 resampleParamStub(void) {\n    func_80036D08();\n    return 0;\n}\n",
   "b1ad5f15ad62da5c024605a8472f1b23f2328a444f481ca7e8307c76cf5445db": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s16 voiceSlotBase;\nextern s32 D_8008F1C8;\n\n/* Clears the voice slot base to -1, zeroes D_8008F1C8, and sets state+0x2E8 to -1 (no slot selected). */ void resetVoiceSlotState(void *state) {\n    voiceSlotBase = -1;\n    D_8008F1C8 = 0;\n    M2C_FIELD(state, s32 *, 0x2E8) = -1;\n}\n",
-  "dc1708303010d22eccb6b854995ae9d78fb4b88d3ad5c74c66d799f90bf69905": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800457AC(M2C_UNK *);                   /* extern */\nextern M2C_UNK defaultViewRecord;\n\n/* Emits the default view display list using defaultViewRecord. */ void emitDefaultViewDl(void) {\n    func_800457AC(&defaultViewRecord);\n}\n"
+  "dc1708303010d22eccb6b854995ae9d78fb4b88d3ad5c74c66d799f90bf69905": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800457AC(M2C_UNK *);                   /* extern */\nextern M2C_UNK defaultViewRecord;\n\n/* Emits the default view display list using defaultViewRecord. */ void emitDefaultViewDl(void) {\n    func_800457AC(&defaultViewRecord);\n}\n",
+  "a3f6bc261bcf5e1a6c8e6e692df8eba3510a4d122a05717465d632487a69f19c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */\n\n/* Fades out all voice channels (looping and one-shot) over one frame. */ void fadeAllVoiceChannels(void) {\n    fadeVoiceChannels(3, 1);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
