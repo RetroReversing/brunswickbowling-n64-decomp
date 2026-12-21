@@ -12,9 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * clearRecord(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = -1;
-    M2C_FIELD(arg0, s16 *, 0x12) = -1;
-    M2C_FIELD(arg0, s16 *, 0xE) = -1;
-    return arg0;
+/**
+ * Clears a record's index fields to -1.
+ */
+void * clearRecord(void *record) {
+    M2C_FIELD(record, s16 *, 0) = -1;
+    M2C_FIELD(record, s16 *, 0x12) = -1;
+    M2C_FIELD(record, s16 *, 0xE) = -1;
+    return record;
 }
