@@ -16,9 +16,9 @@ s16 func_8002CC38();
 s32 func_8005978C();
 extern char D_80073F54[];
 extern char D_80073F5C[];
-extern s32 D_8007DA44;
+extern s32 playerCount;
 extern s32 D_8007E4E0;
-extern void *D_80081AD0;
+extern void *playerNameTable;
 
 #define sp10 ((s32 *)(sp + 0x10))
 void func_80016610(void) {
@@ -45,20 +45,20 @@ void func_80016610(void) {
     void **var_v1;
     void *temp_v0;
 
-    temp_v1 = (*(void ***)((s8 *)((&D_80081AD0)[D_8007E4E0]) + 0x44));
+    temp_v1 = (*(void ***)((s8 *)((&playerNameTable)[D_8007E4E0]) + 0x44));
     temp_v0 = *temp_v1;
     if ((*(s32 (**)(void *))((s8 *)temp_v0 + 0x3C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0 + 0x38))) >= 4) {
         var_t0 = 0;
         do {
             var_a1 = 0xA;
         } while (0);
-        if (D_8007DA44 >= 2) {
+        if (playerCount >= 2) {
             var_s4 = 0;
             var_a2 = 0;
-            var_v1 = &D_80081AD0;
+            var_v1 = &playerNameTable;
             while (1) {
                 var_s3 = var_a1;
-                if (var_a2 < D_8007DA44) {
+                if (var_a2 < playerCount) {
                     s32 temp;
                     temp = (*(s32 *)((s8 *)(*(void **)((s8 *)(*var_v1) + 0x44)) + 0xD0));
                     temp_a0 = temp;
@@ -81,9 +81,9 @@ void func_80016610(void) {
             if (var_s3 >= 0) {
                 var_s1 = &sp10[0];
                 { char *__fence_var_s1; do { __fence_var_s1 = var_s1; } while (0); temp_s6 = __fence_var_s1; }
-                var_s2 = &D_80081AD0;
+                var_s2 = &playerNameTable;
 while (1) {
-    if (var_s0 < D_8007DA44) {
+    if (var_s0 < playerCount) {
                             temp_v0_2 = func_8002CC38((*(s32 *)((s8 *)(*var_s2) + 0x44)), var_s3);
                             *(u16 *)var_s1 = temp_v0_2;
                             if ((s16) temp_v0_2 >= (s16) temp_s6[var_s4]) {
@@ -103,9 +103,9 @@ while (1) {
 }
                 var_s3 = 0;
                 var_s2_2 = &sp10[0];
-                var_s1_2 = &D_80081AD0;
+                var_s1_2 = &playerNameTable;
                 while (1) {
-                    if (var_s3 < D_8007DA44) {
+                    if (var_s3 < playerCount) {
                                             if (var_s3 == var_s4) {
                                                 var_a2 = *(u16 *)var_s2_2; var_a3_2 = var_a2 - (&sp10[0])[var_s5];
                                                 var_s5 = (*(s32 *)((s8 *)(*var_s1_2) + 0x44));

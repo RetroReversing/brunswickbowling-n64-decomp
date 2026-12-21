@@ -56,20 +56,20 @@ extern M2C_UNK D_80090240;
 extern M2C_UNK D_8009030C;
 extern M2C_UNK D_800903D8;
 
-void initSceneObjects(void *arg0) {
+/* Lazily sets up the bowling scene's object tree on first call: loads named models, then places and scales each one. */ void initSceneObjects(void *obj) {
     Blk6 sp;
-    f32 temp_fs0;
-    f32 temp_fs1;
-    f32 temp_fs2;
-    f32 temp_fs3;
-    s32 *temp_v0;
+    f32 tiltLarge;
+    f32 flipAngle;
+    f32 distance;
+    f32 tiltSmall;
+    s32 *assets;
 
-    if (M2C_FIELD(arg0, s32 **, 8) == NULL) {
-        M2C_FIELD(arg0, s32 **, 8) = (s32 *)1;
-        temp_v0 = func_80050988(&D_80078FE0, &D_80078FE8);
-        M2C_FIELD(arg0, s32 **, 8) = temp_v0;
-        M2C_FIELD(arg0, s32 *, 0x74) = (s32) *temp_v0;
-        M2C_FIELD(arg0, s32 *, 0x7C) = (s32) M2C_FIELD(M2C_FIELD(arg0, s32 **, 8), s32 *, 0xC);
+    if (M2C_FIELD(obj, s32 **, 8) == NULL) {
+        M2C_FIELD(obj, s32 **, 8) = (s32 *)1;
+        assets = func_80050988(&D_80078FE0, &D_80078FE8);
+        M2C_FIELD(obj, s32 **, 8) = assets;
+        M2C_FIELD(obj, s32 *, 0x74) = (s32) *assets;
+        M2C_FIELD(obj, s32 *, 0x7C) = (s32) M2C_FIELD(M2C_FIELD(obj, s32 **, 8), s32 *, 0xC);
         sp = *(Blk6 *)&D_80078FF0;
         func_80047128(&D_8008F4B4, &D_80079008, 1, 0, 1);
         func_80047128(&D_8008FCAC, &D_80079010, 1, 0, 1);
@@ -77,38 +77,38 @@ void initSceneObjects(void *arg0) {
         func_80047128(&D_8008FE44, &D_80079020, 1, 0, 1);
         func_80047128(&D_80090174, &D_80079028, 1, 0, 1);
         func_80047588(&D_80090174, sp.w);
-        temp_fs3 = 0.30679616f;
+        tiltSmall = 0.30679616f;
         func_80047128(&D_8008FFDC, &D_80079030, 1, 0, 1);
-        func_8004740C(&D_8008FFDC, temp_fs3);
+        func_8004740C(&D_8008FFDC, tiltSmall);
         func_80047128(&D_800900A8, &D_80079038, 1, 0, 1);
         func_80047128(&D_8008FD78, &D_80079040, 1, 0, 1);
-        func_8004740C(&D_8008FD78, temp_fs3);
-        temp_fs0 = 0.6135923f;
+        func_8004740C(&D_8008FD78, tiltSmall);
+        tiltLarge = 0.6135923f;
         func_80047128(&D_8008FF10, &D_80079048, 1, 0, 1);
-        func_8004740C(&D_8008FF10, temp_fs0);
+        func_8004740C(&D_8008FF10, tiltLarge);
         func_80047128(&D_8008F580, &D_80079050, 1, 0, 1);
-        func_8004740C(&D_8008F580, temp_fs3);
+        func_8004740C(&D_8008F580, tiltSmall);
         func_80047128(&D_8008F64C, &D_80079058, 1, 0, 1);
         func_80047128(&D_8008F97C, &D_80079064, 1, 0, 1);
-        func_8004740C(&D_8008F97C, temp_fs0);
+        func_8004740C(&D_8008F97C, tiltLarge);
         func_80047128(&D_8008F8B0, &D_80079070, 1, 0, 1);
         func_80047128(&D_8008F7E4, &D_80079078, 1, 0, 1);
-        func_8004740C(&D_8008F7E4, temp_fs0);
+        func_8004740C(&D_8008F7E4, tiltLarge);
         func_80047128(&D_8008FA48, &D_80079080, 1, 0, 1);
-        func_8004740C(&D_8008FA48, temp_fs0);
+        func_8004740C(&D_8008FA48, tiltLarge);
         func_80047128(&D_8008FB14, &D_80079088, 1, 0, 1);
         func_80047128(&D_80090240, &D_80079094, 1, 0, 1);
-        func_8004740C(&D_80090240, temp_fs3);
+        func_8004740C(&D_80090240, tiltSmall);
         func_80047128(&D_8008FBE0, &D_8007909C, 1, 0, 0);
-        temp_fs2 = 150.0f;
-        func_80047948(&D_8008FBE0, 0.0f, 0.0f, temp_fs2);
-        temp_fs1 = 3.1415927f;
-        func_800474A4(&D_8008FBE0, temp_fs1);
+        distance = 150.0f;
+        func_80047948(&D_8008FBE0, 0.0f, 0.0f, distance);
+        flipAngle = 3.1415927f;
+        func_800474A4(&D_8008FBE0, flipAngle);
         func_80047328(&D_800903D8, &D_8008FBE0, 1);
         func_80047948(&D_800903D8, 19.0f, -20.0f, 108.0f);
-        func_800474A4(&D_800903D8, temp_fs1);
+        func_800474A4(&D_800903D8, flipAngle);
         func_80047128(&D_8009030C, &D_800790A8, 1, 0, 1);
-        func_80047948(&D_8009030C, 0.0f, 0.0f, temp_fs2);
-        func_8004740C(&D_8009030C, temp_fs3);
+        func_80047948(&D_8009030C, 0.0f, 0.0f, distance);
+        func_8004740C(&D_8009030C, tiltSmall);
     }
 }

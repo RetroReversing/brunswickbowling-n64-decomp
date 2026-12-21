@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_800205E0(void *, s32);                   /* extern */
 void *func_80020620(void *, s32, s32);              /* extern */
 M2C_UNK func_800215AC(void *);                      /* extern */
-M2C_UNK func_800580A0(void *, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK, void *); /* extern */
 extern s32 D_8007DA40;
 
 s32 func_80020D74(void *arg0, s32 arg1) {
@@ -67,7 +67,7 @@ s32 func_80020D74(void *arg0, s32 arg1) {
     M2C_FIELD(var_t0, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_a3, M2C_UNK *, 4));
     M2C_FIELD(var_t0, M2C_UNK *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_a3, M2C_UNK *, 8));
     M2C_FIELD(arg0, s32 *, 0x167C) = 1;
-    func_800580A0(var_a0, 0, 0x1E0, (void *) var_a3);
+    memsetBytes(var_a0, 0, 0x1E0, (void *) var_a3);
     if (M2C_FIELD(arg0, u8 *, 0x202) != 0) {
         D_8007DA40 = 1;
     } else {

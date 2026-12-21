@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800504D8();
-s32 func_800580A0();
+s32 memsetBytes();
 extern u32 D_8009DA60;
 extern s32 D_8009DA68;
 extern s32 *D_8009DA70;
@@ -34,7 +34,7 @@ s32 *func_8005087C(u8 *arg0) {
     s8 *temp2;
 
 
-    func_800580A0(sp10, 0, 8);
+    memsetBytes(sp10, 0, 8);
     var_v0 = arg0;
     /*__repair_loop_weight*/{ var_a0 = 0; }
     for (;;) {

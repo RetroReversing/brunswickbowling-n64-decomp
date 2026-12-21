@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007DA44;
-extern void *D_80081AD0;
+extern s32 playerCount;
+extern void *playerNameTable;
 
 s32 func_80016C70(void) {
     s32 var_s1;
@@ -26,14 +26,14 @@ s32 func_80016C70(void) {
     var_s1_copy = var_s1;
     loop_goto_1:
     {
- var_s0 = &D_80081AD0;
+ var_s0 = &playerNameTable;
     }
     if (0)
     {
         goto loop_goto_1;
     }
 loop_1:
-    if (var_s1_copy >= D_8007DA44) {
+    if (var_s1_copy >= playerCount) {
     return 1;
 }
     else {

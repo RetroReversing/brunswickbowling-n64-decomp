@@ -17,7 +17,7 @@ s32 func_80012BD4();
 s32 func_8003051C();
 s32 func_80031640();
 s32 func_800318E4();
-extern s32 D_8007DA44;
+extern s32 playerCount;
 extern char D_8007F618[];
 extern char D_80081A08[];
 extern char D_80081A6C[];
@@ -74,7 +74,7 @@ u8 *__repair_phase_temp_s0;
         s32 *flag_addr;
         /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0); index_base = D_80081A08; } while (0);
         record_base = D_8007F618;
-        flag_addr = &D_8007DA44;
+        flag_addr = &playerCount;
         while (1) {
             temp_s0 = (void *) ((var_s1) + (s32) index_base);
             if (var_s1 < (s32) M2C_FIELD(arg0, u8 *, 0x48)) {
@@ -90,7 +90,7 @@ u8 *__repair_phase_temp_s0;
     case 5: {
         u8 *index_base;
         char *record_base;
-        D_8007DA44 = 2;
+        playerCount = 2;
         var_s3 = 0;
         __repair_phase_temp_s0 = D_80081A6C;
         index_base = D_80081A08;
@@ -139,7 +139,7 @@ u8 *__repair_phase_temp_s0;
         temp_a1_2 = M2C_FIELD(arg0, u8 *, 0x48) + D_80081A08;
         temp_s0_3 = M2C_FIELD(temp_a1_2, u8 *, -1);
         temp_s3 = M2C_FIELD(temp_a1_2, u8 *, -2);
-        D_8007DA44 = 2;
+        playerCount = 2;
         func_8003051C(arg0, temp_s0_3, 0, 0);
         func_8003051C(arg0, temp_s3, 1, 0);
         sp18 = temp_s0_3 * 0x5C;

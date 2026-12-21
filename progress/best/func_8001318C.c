@@ -18,7 +18,7 @@ extern const s32 D_8007DA40;
 extern char D_8007DA48[];
 extern s32 D_8007E4E0;
 extern char D_8007F618[];
-extern char D_80081AD0[];
+extern char playerNameTable[];
 extern char D_80083BA8[];
 extern char D_8008AD48[];
 extern u8 D_8008E9D0;
@@ -32,7 +32,7 @@ s32 func_8001318C(s32 arg0) {
 
     __base_D_8007DA48 = D_8007DA48;
 
-    temp_t1 = (D_8007DA40 * 4) + D_80081AD0;
+    temp_t1 = (D_8007DA40 * 4) + playerNameTable;
     temp_a3 = (D_8007DA40 * 0x5C) + D_8007F618;
     *temp_t1 = temp_a3;
     { M2C_FIELD(temp_a3, void **, 0x50) = (void *) ((D_8007DA40 * 0x2C) + D_8008AD48); }

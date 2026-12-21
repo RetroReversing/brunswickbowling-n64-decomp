@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_800482C4(f32, f32);                        /* extern */
 M2C_UNK func_80048C3C(void *, u16, M2C_UNK, s32, s32, s32, f32, s32); /* extern */
 M2C_UNK func_80049C50(M2C_UNK, void *, f32 *, f32 *, M2C_UNK *, f32 *, f32 *, f32 *); /* extern */
-M2C_UNK func_800580A0(s16 *, M2C_UNK, M2C_UNK);     /* extern */
+M2C_UNK memsetBytes(s16 *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_80066040(s32, s32);                    /* extern */
 extern M2C_UNK D_80095B68;
 extern M2C_UNK D_80095BA0;
@@ -229,7 +229,7 @@ void func_80049F14(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4, f32 a
         var_s1 = arg7 & 0x7FFF;
         if ((temp_s0 == 0) || (temp_s0_2 = temp_s0 & func_800482C4(spE4, spE8), (temp_s0_2 == 0)) || !(temp_s0_2 & func_800482C4(spD8, spE8))) {
 block_10:
-            func_800580A0(&D_8009C730, -1, 0x40);
+            memsetBytes(&D_8009C730, -1, 0x40);
             spF0 = D_8009CD80;
             var_s0 = D_8009CC60;
             M2C_FIELD(&D_8009C770, s16 *, 0) = 0;

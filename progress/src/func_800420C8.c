@@ -1,0 +1,31 @@
+s32 func_80036DA4();
+s32 func_80036E8C();
+s32 initSprite();
+s32 func_80037310();
+s32 func_8004684C();
+extern char uiSpriteBank[];
+extern f32 D_8007972C;
+extern s32 D_80095CF0;
+
+void func_800420C8(s32 arg0, s32 arg1) {
+    char sp10[0x40];
+    char *buf;
+    s32 temp_s2;
+
+    func_80036DA4(sp10);
+    temp_s2 = D_80095CF0;
+    D_80095CF0 = 0;
+    func_8004684C(2);
+    initSprite(sp10, arg1, uiSpriteBank, 0);
+    buf = sp10;
+    *(s16 *)(buf + 0x10) = 0;
+    *(s16 *)(buf + 0x12) = 0;
+    *(f32 *)(buf + 0x2C) = 1.0f;
+    *(f32 *)(buf + 0x30) = 1.0f;
+    func_80037310(buf);
+    func_8004684C(1);
+    func_80037310(buf);
+    func_8004684C(1);
+    func_80036E8C(buf);
+    D_80095CF0 = temp_s2;
+}

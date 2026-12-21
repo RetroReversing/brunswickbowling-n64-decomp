@@ -28,9 +28,9 @@ extern M2C_UNK D_80076098;
 extern u8 D_800760A4;
 extern M2C_UNK D_800760AC;
 extern u8 D_800760B0;
-extern s32 D_8007DA44;
-extern M2C_UNK D_80081AD0;
-extern s32 D_80089944;
+extern s32 playerCount;
+extern M2C_UNK playerNameTable;
+extern s32 tallyDisabled;
 extern M2C_UNK D_8008A328;
 extern s32 D_8008CEB0;
 extern s32 D_8008CF28;
@@ -47,7 +47,7 @@ typedef struct {
     char pad4[0x28];
     s32 m2C;
 } Rec_func_800256F0_D_8008AB10;
-extern Rec_func_800256F0_D_8008AB10 D_8008AB10;
+extern Rec_func_800256F0_D_8008AB10 pinScoringDisabled;
 typedef struct {
     char pad0[0x40];
     s16 m40;
@@ -110,7 +110,7 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     if (arg8 != 0) {
         arg1 += 0xA;
     }
-    if (D_8008AB10.m0 != 0) {
+    if (pinScoringDisabled.m0 != 0) {
         arg2 -= 0x64;
     }
     temp_s2 = arg1 + 2;
@@ -121,7 +121,7 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     key = temp_s2;
     {  s32 __add_b;
  __add_a = (arg6 * 4);
- __add_b = &D_80081AD0; sp50 = __add_b + __add_a; }
+ __add_b = &playerNameTable; sp50 = __add_b + __add_a; }
     var_s0 = var_s7 + 2;
     while (1) {
         if (var_s1 < (arg5 + arg4)) {
@@ -148,7 +148,7 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         temp_v1_2 = arg0 + arg2;
         func_80045050(&D_8008ED80, temp_v1_2 + 2, arg1 + 0xA, 0, (named_sum = var_s7 - 2) - temp_v1_2, 1, 8, 8, 8, 0, 0);
     }
-    if (D_8008AB10.m0 != 0) {
+    if (pinScoringDisabled.m0 != 0) {
         temp_s4 = arg1 + 2;
         func_80045050(&D_8008ED80, var_s7, temp_s4, 0, 0x64, 9, 0x58, 0, 0x80, 2, 0);
         func_80045050(&D_8008ED80, var_s7, arg1 + 0xB, 0, 0x64, 9, 0x68, 0, 0, 2, 0);
@@ -159,23 +159,23 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     func_80045050(&D_8008ED80, arg0, arg1, 0, temp_s3, 2, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, arg0, arg1 + 0x14, 0, temp_s3, 2, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, var_s7, arg1, 0, 4, 0x16, 8, 8, 8, 0, 0);
-    temp_s0 = (arg6 * 4) + (u8 *)&D_80081AD0;
+    temp_s0 = (arg6 * 4) + (u8 *)&playerNameTable;
     temp_v0_2 = arg1 + 1;
     sum = arg0 + arg3;
     func_80039738(&D_8008CF28, 0, 0, (s16) sum, (s32) temp_v0_2, *temp_s0);
     var_v1 = 0;
-    if (D_80089944 == 0) {
-        var_v1 = D_8008AB10.m0 == 0;
+    if (tallyDisabled == 0) {
+        var_v1 = pinScoringDisabled.m0 == 0;
     }
     do { if (var_v1 != 0) {
         temp_v1_3 = M2C_FIELD(*temp_s0, void ***, 0x44);
         temp_v0_3 = *temp_v1_3;
-        if ((M2C_FIELD(temp_v0_3, s32 (**)(void *), 0x3C)(temp_v1_3 + (((Rec_func_800256F0_temp_v0_3 *) temp_v0_3)->m38)) >= 3) && (D_8007DA44 >= 2) && ((temp_v1_4 = M2C_FIELD(*temp_s0, void ***, 0x44), (arg7 != NULL)) || ((((Rec_func_800256F0_temp_v1_4 *) temp_v1_4)->mD6) == 0x20))) {
+        if ((M2C_FIELD(temp_v0_3, s32 (**)(void *), 0x3C)(temp_v1_3 + (((Rec_func_800256F0_temp_v0_3 *) temp_v0_3)->m38)) >= 3) && (playerCount >= 2) && ((temp_v1_4 = M2C_FIELD(*temp_s0, void ***, 0x44), (arg7 != NULL)) || ((((Rec_func_800256F0_temp_v1_4 *) temp_v1_4)->mD6) == 0x20))) {
             sum = arg0 + arg2;
             func_80039738(&D_8008CF28, 5, 2, (s16) (sum - 0xA), (s32) temp_v0_2, (s8 *) temp_v1_4 + 0xD6);
         }
     } } while (0);
-    if (D_80089944 != 0) {
+    if (tallyDisabled != 0) {
         func_8002CF84((arg6 * 0x18) + (u8 *)&D_8008A328, &arg7, &sp40, &sp44);
         func_80039738(&D_8008CF28, 5, 0, 0x172, (s32) (s16) (arg1 + 1), sp40);
         func_80039738(&D_8008CF28, 5, 0, 0x172, (s32) (s16) (arg1 + 0xA), sp44);
@@ -185,8 +185,8 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             func_80039738(&D_8008CF28, 5, 0, (s16) (arg0 + arg3), (s32) (s16) (arg1 + 0xA), arg7);
         }
     }
-    if (D_8008AB10.m0 != 0) {
-        temp_s0_2 = M2C_FIELD(*(s32 *)((arg6 * 4) + (u8 *)&D_80081AD0), M2C_UNK **, 0x44);
+    if (pinScoringDisabled.m0 != 0) {
+        temp_s0_2 = M2C_FIELD(*(s32 *)((arg6 * 4) + (u8 *)&playerNameTable), M2C_UNK **, 0x44);
         func_80024EE0((((Rec_func_800256F0_temp_s0_2 *) temp_s0_2)->m110), sp30);
         temp_v0_4 = var_s7 - 5;
         func_80039738(&D_8008CF28, 6, 2, temp_v0_4, (s32) (s16) (arg1 + 1), sp30);
@@ -209,7 +209,7 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         func_80045050(&D_8008ED80, arg0, temp_s3_2, 0, temp_s0_3, 8, 0x58, 0x60, 0x60, 0, 0);
         func_80045050(&D_8008ED80, arg0, arg1 + 9, 0, temp_s5, 1, 0x30, 0x38, 0x30, 0, 0);
         func_80045050(&D_8008ED80, var_s7, temp_s3_2, 0, 2, 8, 0x30, 0x38, 0x30, 0, 0);
-        if (D_80089944 != 0) {
+        if (tallyDisabled != 0) {
             func_80039738(&D_8008CF28, 0, 0, 0x172, (s32) arg1, &D_800760A4);
         } else {
             var_s3 = 0;
@@ -219,9 +219,9 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                     temp_s1 = arg5 + var_s3;
                     sprintfToBuffer(sp30, &D_80076030, temp_s1);
                     var_s0_2 = 0;
-                    if (D_8008AB10.m0 != 0) {
+                    if (pinScoringDisabled.m0 != 0) {
                         var_s0_2 = 7;
-                        if ((D_8008AB10.m2C + 1) == temp_s1) {
+                        if ((pinScoringDisabled.m2C + 1) == temp_s1) {
                             var_s0_2 = 5;
                         }
                         if (temp_s1 >= 0xD) {
@@ -236,7 +236,7 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                     break;
                 }
             }
-            if (D_8008AB10.m0 != 0) {
+            if (pinScoringDisabled.m0 != 0) {
                 key_copy = (s16) (var_s2 + 0x22);
                 do { do { do { func_80039738(&D_8008CF28, 0, 1, key_copy, (s32) arg1, &D_800760B0); } while (0); } while (0); } while (0);
             }

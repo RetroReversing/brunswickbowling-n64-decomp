@@ -51,7 +51,7 @@ typedef struct {
     char pad0[0x44];
     s32 m44;
 } Rec_func_800284A8_D_8008B3A4;
-extern Rec_func_800284A8_D_8008B3A4 D_8008B3A4;
+extern Rec_func_800284A8_D_8008B3A4 matchModeState;
 
 void func_800284A8(s32 arg0) {
     M2C_UNK *hoist_D_8008CF28;
@@ -87,7 +87,7 @@ void func_800284A8(s32 arg0) {
     spF0 = 0xE;
     sp114 = D_8008D8E8;
     sp118 = D_8008ED80.m4;
-    func_80030940(&D_8008B3A4, &spF0, sp30);
+    func_80030940(&matchModeState, &spF0, sp30);
     func_80045200(&D_8008ED80, 1);
     D_8008ED80.m4 = 2;
     func_80045050(&D_8008ED80, 0, 0x42, 0, 0x280, 1, 8, 8, 8, 0, 0);
@@ -121,7 +121,7 @@ for (;;)
         }
         if (var_s3 < spF0) {
       u8 sp[256];
-            func_80030B14(&D_8008B3A4, M2C_FIELD((sp + var_s3), u8 *, 0x30), &spF4, &spF8, &spFC, &spFE, &sp100, &sp102, &sp104, &sp106, &sp108, &sp10C);
+            func_80030B14(&matchModeState, M2C_FIELD((sp + var_s3), u8 *, 0x30), &spF4, &spF8, &spFC, &spFE, &sp100, &sp102, &sp104, &sp106, &sp108, &sp10C);
             var_s0 = 4;
             if (sp10C != 0) {
                 var_s0 = 6;
@@ -157,17 +157,17 @@ break;
     func_80045050(&D_8008ED80, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     func_80045050(&D_8008ED80, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    func_80030EBC(&D_8008B3A4);
+    func_80030EBC(&matchModeState);
     var_v1 = 0;
-    if (D_8008B3A4.m44 == 9) {
-        var_v1 = func_800315E0(&D_8008B3A4) != 0;
+    if (matchModeState.m44 == 9) {
+        var_v1 = func_800315E0(&matchModeState) != 0;
     }
     if (var_v1 != 0) {
         sp50[0] = 0;
     }
     var_v1_2 = 0;
-    if (D_8008B3A4.m44 == 9) {
-        var_v1_2 = func_800315E0(&D_8008B3A4) != 0;
+    if (matchModeState.m44 == 9) {
+        var_v1_2 = func_800315E0(&matchModeState) != 0;
     }
     if (var_v1_2 != 0) {
         var_a3 = &D_800763B0;

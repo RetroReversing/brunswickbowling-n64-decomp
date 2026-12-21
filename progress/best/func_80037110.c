@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8003707C(void *, M2C_UNK);                 /* extern */
 s32 func_8004CAD8(s32);                             /* extern */
-M2C_UNK func_800580A0(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK memsetBytes(s32, M2C_UNK, s32);           /* extern */
 
 s32 func_80037110(void *arg0, s16 arg1) {
     s32 temp_s0;
@@ -40,7 +40,7 @@ goto block_8;
             temp_v0 = func_8004CAD8(temp_s2);
             M2C_FIELD(arg0, s32 *, 0x3C) = temp_v0;
             if (temp_v0 != 0) {
-                func_800580A0(temp_v0, 0, temp_s2);
+                memsetBytes(temp_v0, 0, temp_s2);
             }
             var_a0 = temp_s0 * 4;
             block_8:

@@ -26,7 +26,7 @@ extern s32 D_8007715C;
 extern s32 D_8007716C;
 extern s32 D_80082760;
 extern s32 D_80085224;
-extern s32 D_8008B3A4;
+extern s32 matchModeState;
 extern s32 D_8008B3D8;
 extern s16 D_8008B7A0;
 extern s32 D_8008CF28;
@@ -73,8 +73,8 @@ void func_8002F7B0(void *arg0) {
     var_s0 = 0;
     if (D_80085224 == 0) {
         var_a1 = 0;
-        if (*(s32 *)((char *)D_8008B3A4 + 0x44) == 9) {
-            var_a1 = func_800315E0(&D_8008B3A4, 0) != 0;
+        if (*(s32 *)((char *)matchModeState + 0x44) == 9) {
+            var_a1 = func_800315E0(&matchModeState, 0) != 0;
         }
         if (var_a1 == 0) {
             var_s0 = 1;

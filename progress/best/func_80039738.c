@@ -3,7 +3,7 @@ typedef struct { s16 x; s16 y; u16 w; u16 z; s8 sel; u8 b9; u8 b10; u8 b11; u8 b
 typedef struct { char p0[0x10]; s16 m10; s16 m12; char p14[2]; u16 m16; u16 m18; } Slot;
 typedef struct { char p0[0x28]; u8 a; u8 b; u8 c; } Tbl1;
 typedef struct { char p0[2]; u16 m2; } D8E8T;
-extern Tbl1 D_8008CCB0;
+extern Tbl1 currentFont;
 extern D8E8T D_8008D8E8;
 extern s32 D_8008C5D0;
 extern Slot D_8008CD70, D_8008CDF0, D_8008CE30, D_8008CDB0, D_8008CCF0, D_8008CD30, D_8008CE70;
@@ -26,67 +26,67 @@ void func_80039738(s32 *arg0, u32 arg1, s32 arg2, s32 arg3, u16 arg4, u8 *arg5) 
     s4 = arg5;
     switch (arg1) {
     case 2:
-        D_8008CCB0.c = 0xE6; D_8008CCB0.b = 0xE6; D_8008CCB0.a = 0xE6; s3 = 0;
+        currentFont.c = 0xE6; currentFont.b = 0xE6; currentFont.a = 0xE6; s3 = 0;
         break;
     case 3:
-        D_8008CCB0.c = 0xE6; D_8008CCB0.b = 0xE6; D_8008CCB0.a = 0xE6; s3 = 1;
+        currentFont.c = 0xE6; currentFont.b = 0xE6; currentFont.a = 0xE6; s3 = 1;
         break;
     case 4:
         s3 = 3;
-        D_8008CCB0.a = 8;
-        D_8008CCB0.b = 8;
-        D_8008CCB0.c = 8;
+        currentFont.a = 8;
+        currentFont.b = 8;
+        currentFont.c = 8;
         break;
     case 5:
         s3 = 2;
-        D_8008CCB0.a = 0xC8;
-        D_8008CCB0.b = 0xC8;
-        D_8008CCB0.c = 0xE6;
-        D_8008CCB0.b = 0xE6;
-        D_8008CCB0.a = 0xE6;
+        currentFont.a = 0xC8;
+        currentFont.b = 0xC8;
+        currentFont.c = 0xE6;
+        currentFont.b = 0xE6;
+        currentFont.a = 0xE6;
         break;
     case 6:
         s3 = 3;
-        D_8008CCB0.a = 0xC8;
-        D_8008CCB0.b = 0xC8;
-        D_8008CCB0.c = 0xC8;
+        currentFont.a = 0xC8;
+        currentFont.b = 0xC8;
+        currentFont.c = 0xC8;
         break;
     case 9:
         s3 = 2;
-        D_8008CCB0.a = 0x80;
-        D_8008CCB0.b = 0x80;
-        D_8008CCB0.c = 0x80;
+        currentFont.a = 0x80;
+        currentFont.b = 0x80;
+        currentFont.c = 0x80;
         break;
     case 10:
         s3 = 3;
-        D_8008CCB0.a = 0x80;
-        D_8008CCB0.b = 0x80;
-        D_8008CCB0.c = 0x80;
+        currentFont.a = 0x80;
+        currentFont.b = 0x80;
+        currentFont.c = 0x80;
         break;
     case 7:
         s3 = 2;
-        D_8008CCB0.a = 0xD8;
-        D_8008CCB0.b = 0xD8;
-        D_8008CCB0.c = 8;
+        currentFont.a = 0xD8;
+        currentFont.b = 0xD8;
+        currentFont.c = 8;
         break;
     case 8:
         s3 = 3;
-        D_8008CCB0.a = 0xD8;
-        D_8008CCB0.b = 0xD8;
-        D_8008CCB0.c = 8;
+        currentFont.a = 0xD8;
+        currentFont.b = 0xD8;
+        currentFont.c = 8;
         break;
     case 1:
         s3 = 1;
-        D_8008CCB0.c = 0xC8;
-        D_8008CCB0.b = 0xC8;
-        D_8008CCB0.a = 0xC8;
+        currentFont.c = 0xC8;
+        currentFont.b = 0xC8;
+        currentFont.a = 0xC8;
         break;
     case 0:
     default:
         s3 = 0;
-        D_8008CCB0.c = 0xC0;
-        D_8008CCB0.b = 0xC0;
-        D_8008CCB0.a = 0xC0;
+        currentFont.c = 0xC0;
+        currentFont.b = 0xC0;
+        currentFont.a = 0xC0;
         break;
     }
 
@@ -129,9 +129,9 @@ void func_80039738(s32 *arg0, u32 arg1, s32 arg2, s32 arg3, u16 arg4, u8 *arg5) 
                     OUTR.w = TBLE(idx).id;
                     OUTR.b9 = TBLE(idx).f6;
                     OUTR.b10 = TBLE(idx).f7;
-                    OUTR.b11 = D_8008CCB0.a;
-                    OUTR.b12 = D_8008CCB0.b;
-                    OUTR.b13 = D_8008CCB0.c;
+                    OUTR.b11 = currentFont.a;
+                    OUTR.b12 = currentFont.b;
+                    OUTR.b13 = currentFont.c;
                     OUTR.sel = s3;
                     OUTR.z = D_8008D8E8.m2;
                     A0U16(0x38) = A0U16(0x38) + 1;

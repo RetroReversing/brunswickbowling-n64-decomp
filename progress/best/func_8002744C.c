@@ -34,7 +34,7 @@ extern M2C_UNK D_80076330;
 extern M2C_UNK D_80076344;
 extern M2C_UNK D_8007634C;
 extern M2C_UNK D_80076354;
-extern M2C_UNK D_8008B3A4;
+extern M2C_UNK matchModeState;
 extern M2C_UNK D_8008CF28;
 extern s32 D_8008D8E8[];
 extern M2C_UNK D_8008ED80[];
@@ -72,7 +72,7 @@ void func_8002744C(s32 arg0) {
     sp48 = 0xE;
     sp68 = D_8008D8E8[0];
     temp_fp = (((Rec_func_8002744C_ed80 *) D_8008ED80)->m4);
-    func_80030688(&D_8008B3A4, &sp48, sp30);
+    func_80030688(&matchModeState, &sp48, sp30);
     { func_80045200(D_8008ED80, 1);
     (((Rec_func_8002744C_ed80 *) D_8008ED80)->m4) = 2;
     func_80045050(D_8008ED80, 0x60, 0x4E, 0, 0x220, 0xB, 0x30, 0x30, 0x30, 0, 0);
@@ -97,7 +97,7 @@ void func_8002744C(s32 arg0) {
         }
         (((Rec_func_8002744C_ed80 *) D_8008ED80)->m4) = temp_fp;
         if (temp_s1 < sp48) {
-            func_800307D4(&D_8008B3A4, sp30[temp_s1], &sp4C, &sp50, &sp54, &sp56, &sp58, &sp5A, &sp5C, &sp5E, &sp60, &sp64);
+            func_800307D4(&matchModeState, sp30[temp_s1], &sp4C, &sp50, &sp54, &sp56, &sp58, &sp5A, &sp5C, &sp5E, &sp60, &sp64);
             var_s0 = 4;
             if (sp64 != 0) {
                 var_s0 = 6;

@@ -21,12 +21,12 @@ s32 func_80046230();
 extern const s32 D_8007DA40;
 extern s32 D_8007E4E0;
 extern s32 D_8007F618;
-extern s32 D_80081AD0[];
+extern s32 playerNameTable[];
 extern s32 D_80082F00;
 extern s32 D_800898C8;
 typedef struct { char pad0[0x14]; s32 m14; char pad18[0x24]; u32 m3C; } D_80089930_rec;
 extern volatile D_80089930_rec D_80089930;
-extern s32 D_8008B3A4;
+extern s32 matchModeState;
 extern s32 D_8008B3BC;
 extern s32 D_8008B470;
 extern s16 D_8008B7A0;
@@ -84,7 +84,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     func_800375C0(&D_8008C864, 1);
     if (arg1_late != 0)
     {
-        func_80032EC8(&D_8008B470, &D_8008B3A4);
+        func_80032EC8(&D_8008B470, &matchModeState);
         (*(u8 *)((s8 *)&D_8008B470 + 0x31A)) = (u8) (*(u8 *)((s8 *)arg0 + 0x30));
         return;
     }
@@ -110,7 +110,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     temp = var_a2 + 1;
      arg1_late = temp; 
     (*(s16 *)((s8 *)(arg0 + ((s32) (var_a2 <<= 0x10) >> 0xF)) + 0x16)) = 2;
-    temp_a1 = D_80081AD0[D_8007E4E0];
+    temp_a1 = playerNameTable[D_8007E4E0];
     var_a2_2 = arg1_late;
     do { var_v1 = 0; } while (0);
     if ((*(s32 *)((s8 *)temp_a1 + 0x28)) != 0)

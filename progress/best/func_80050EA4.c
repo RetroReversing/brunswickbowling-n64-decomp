@@ -3,7 +3,7 @@ s32 func_8004CBA0();
 s32 sendDriveRequest();
 s32 sendCartRequest();
 s32 writeFileChunked();
-s32 func_800580A0();
+s32 memsetBytes();
 s32 sprintfToBuffer();
 s32 func_80059F80();
 s32 string_length_8003aea0();
@@ -109,7 +109,7 @@ void func_80050EA4(void)
           {
             var_s3 = 0;
           }
-          func_800580A0(__base_D_8009DA80, 0x20, 0x80);
+          memsetBytes(__base_D_8009DA80, 0x20, 0x80);
           temp_a3 = *((void **) (((char *) var_s0) + (var_s1_3 * 4)));
           *(sprintfToBuffer(__base_D_8009DA80, D_80079C84, *(*((s32 **) (((char *) temp_a3) + 0x1C))), temp_a3) + __base_D_8009DA80) = 0x20;
           var_s1_3 += 1;

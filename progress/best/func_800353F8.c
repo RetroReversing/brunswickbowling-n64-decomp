@@ -26,7 +26,7 @@ M2C_UNK func_80042A1C(M2C_UNK *);                   /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8004684C(s32);                         /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_800580A0(s32 *, M2C_UNK, M2C_UNK);     /* extern */
+M2C_UNK memsetBytes(s32 *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, u32);       /* extern */
 s32 string_length_8003aea0();          /* extern */
 s32 func_8006F030(void *, M2C_UNK *, s32 *);        /* extern */
@@ -212,8 +212,8 @@ loop_17:
                                 }
                                 sprintfToBuffer(&sp258, &D_80077C50, var_s4 + 1);
                                 func_80039738(&D_8008CEEC, var_s3_2, 2, 0x55, var_s6 >> 0x10, &sp258);
-                                func_800580A0(&sp258, 0, 0x40);
-                                func_800580A0(sp298, 0, 8);
+                                memsetBytes(&sp258, 0, 0x40);
+                                memsetBytes(sp298, 0, 8);
                                 var_a2 = 0;
                                 var_a3 = var_s1_2;
                                 var_a1 = &sp258;
@@ -347,8 +347,8 @@ loop_54:
                             sp2B8 = 0;
                         }
                         if ((D_8009D5B0 & 0x4000) && (sp2C0[var_fp] != 0) && (sp2A4 > 0)) {
-                            func_800580A0(&sp258, 0, 0x40);
-                            func_800580A0(sp298, 0, 8);
+                            memsetBytes(&sp258, 0, 0x40);
+                            memsetBytes(sp298, 0, 8);
                             func_8004EA00(&D_8009CE10, 0, 0, 0, 1);
                             func_80045278(&D_8008ED80, 0);
                             var_s4_2 = 0;

@@ -1,5 +1,5 @@
 extern s32 func_80040914();
-extern s32 func_800580A0();
+extern s32 memsetBytes();
 extern char D_8008EB34[];
 
 void func_800211D8(char *arg0, s32 arg1) {
@@ -21,6 +21,6 @@ void func_800211D8(char *arg0, s32 arg1) {
         ((s32 *)dst)[1] = ((s32 *)src)[1];
         ((s32 *)dst)[2] = ((s32 *)src)[2]; } while (0);
     }
-    func_800580A0(arg0 + 0x49B6, 0, 0x94C);
+    memsetBytes(arg0 + 0x49B6, 0, 0x94C);
     func_80040914(D_8008EB34, arg0 + 0x1680, 0, -1);
 }

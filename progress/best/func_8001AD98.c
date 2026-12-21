@@ -26,7 +26,7 @@ s32 func_80032558();
 s32 func_80032744();
 s32 func_80032870();
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern char playerNameTable[];
 extern char D_80082368[];
 extern char D_800827A4[];
 extern char D_800827C4[];
@@ -100,7 +100,7 @@ void func_8001AD98(void *arg0) {
         } while (var_v1 != temp_v0);
     }
     D_8008996C = 0;
-    __base_D_80081AD0 = D_80081AD0;
+    __base_D_80081AD0 = playerNameTable;
     if ((M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
         func_80032558(D_8008B470, D_800827C4, 1, M2C_FIELD(var_a0_2, s32 *, 0x0));
     } else {

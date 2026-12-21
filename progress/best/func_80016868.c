@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern short D_80082D52;
 extern short D_80082D54;
-extern int D_8008AB10;
+extern int pinScoringDisabled;
 extern int D_8008AB38;
 void func_8001C210();
 s32 func_8000EC00();
@@ -34,19 +34,19 @@ s32 func_80031350();
 s32 func_80032870();
 s32 func_800452EC();
 extern s32 D_8007D704;
-extern s32 D_8007DA44;
+extern s32 playerCount;
 extern s32 D_8007E4E0;
-extern s32 D_80081AD0[];
+extern s32 playerNameTable[];
 extern char D_800827A4[];
 extern s32 D_80082D5C;
 extern char D_80082D70[];
 extern char D_80082ED0[];
 extern char D_80082F00[];
 extern char D_80082F50[];
-extern s32 D_80089944;
+extern s32 tallyDisabled;
 extern char D_8008A328[];
 extern char D_8008B0D0[];
-extern char D_8008B3A4[];
+extern char matchModeState[];
 extern s32 D_8008B3BC;
 extern char D_8008B470[];
 extern char D_8008BA90[];
@@ -81,18 +81,18 @@ s32 __repair_phase_temp_s3;
     { long long phantom_wide = temp_s3; }
     var_s2 = 0;
     if (M2C_FIELD(arg0, s32 *, 0x14) == D_80082F00) {
-        temp_v1 = M2C_FIELD(D_80081AD0[D_8007E4E0], void ***, 0x44);
+        temp_v1 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
         temp_v0 = *temp_v1;
         var_v1 = M2C_FIELD(temp_v0, s32 (**)(void *), 0x3C)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x38));
-        func_80012B0C(D_80081AD0[D_8007E4E0]);
+        func_80012B0C(playerNameTable[D_8007E4E0]);
         func_8000EC00(D_80082D54, 0);
         func_80032870(D_8008B470);
-        if (D_8008AB10 != 0) {
-            func_8002DF30(&D_8008AB10);
-            temp_v1_2 = M2C_FIELD(D_80081AD0[D_8007E4E0], void ***, 0x44);
+        if (pinScoringDisabled != 0) {
+            func_8002DF30(&pinScoringDisabled);
+            temp_v1_2 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
             temp_v0_2 = *temp_v1_2;
             var_v0 = M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x2C)(temp_v1_2 + M2C_FIELD(temp_v0_2, s16 *, 0x28));
-        } else if (D_80089944 != 0) {
+        } else if (tallyDisabled != 0) {
           s32 var_v0_1;
             { u8 *bp = D_8008A328; temp_a0 = bp + D_8007E4E0 * 0x18; }
             temp_v0_3 = *temp_a0;
@@ -100,7 +100,7 @@ s32 __repair_phase_temp_s3;
           D_80082D5C = var_v0_1;
         } else {
           s32 var_v0_2;
-            temp_v1_3 = M2C_FIELD(D_80081AD0[D_8007E4E0], void ***, 0x44);
+            temp_v1_3 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
             temp_v0_4 = *temp_v1_3;
             var_v0_2 = func_8002C4E0(M2C_FIELD(temp_v0_4, s32 (**)(void *, s32), 0x44)(temp_v1_3 + M2C_FIELD(temp_v0_4, s16 *, 0x40), var_v1 - 1));
           D_80082D5C = var_v0_2;
@@ -111,19 +111,19 @@ s32 __repair_phase_temp_s3;
     }
     temp_s3 = 0;
     do { if (D_80082D5C != 0) {
-        if (D_8008AB10 != 0) {
+        if (pinScoringDisabled != 0) {
             var_s2 = D_8008AB38 == 1;
             if (var_s2 == 0) {
-                temp_s3 = func_8002DC80(&D_8008AB10, D_8007E4E0);
-                D_8007E4E0 = func_8002DD30(&D_8008AB10, D_8007E4E0);
+                temp_s3 = func_8002DC80(&pinScoringDisabled, D_8007E4E0);
+                D_8007E4E0 = func_8002DD30(&pinScoringDisabled, D_8007E4E0);
             }
         } else {
             temp_v1_4 = D_8007E4E0 + 1;
             D_8007E4E0 = temp_v1_4;
-            if (temp_v1_4 >= D_8007DA44) {
+            if (temp_v1_4 >= playerCount) {
                 var_v1 = 0;
                 D_8007E4E0 = 0;
-                if (D_80089944 == 0) {
+                if (tallyDisabled == 0) {
                     var_v1 = D_8008B3BC == 0;
                 }
                 if (var_v1 != 0) {
@@ -132,17 +132,17 @@ s32 __repair_phase_temp_s3;
             } else if (D_8008B3BC != 0) {
                 temp_s3 = 1;
             }
-            if (D_80089944 == 0) {
+            if (tallyDisabled == 0) {
                 func_80016610(arg0);
             }
-            temp_v1_5 = M2C_FIELD(D_80081AD0[D_8007E4E0], void ***, 0x44);
+            temp_v1_5 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
             temp_v0_5 = *temp_v1_5;
             if (M2C_FIELD(temp_v0_5, s32 (**)(void *), 0x24)(temp_v1_5 + M2C_FIELD(temp_v0_5, s16 *, 0x20)) != 0) {
                 var_s2 = func_80016CF0(D_800827A4) == 0;
             }
             var_v1_2 = 0;
             if (D_8007D704 != 0) {
-                temp_v1_6 = M2C_FIELD(D_80081AD0[D_8007E4E0], void ***, 0x44);
+                temp_v1_6 = M2C_FIELD(playerNameTable[D_8007E4E0], void ***, 0x44);
                 temp_v0_6 = *temp_v1_6;
                 var_v1_2 = M2C_FIELD(temp_v0_6, s32 (**)(void *), 0x3C)(temp_v1_6 + M2C_FIELD(temp_v0_6, s16 *, 0x38)) >= 4;
             }
@@ -156,20 +156,20 @@ s32 __repair_phase_temp_s3;
     } } while (0);
     D_8008E9CC = 0;
     if (var_s2 != 0) {
-        func_80031350(D_8008B3A4, D_8008B0D0);
-        frame.sp18 = D_8008B3A4;
-        frame.sp30 = D_8008B3A4;
-        frame.sp28 = D_8008B3A4;
+        func_80031350(matchModeState, D_8008B0D0);
+        frame.sp18 = matchModeState;
+        frame.sp30 = matchModeState;
+        frame.sp28 = matchModeState;
         __base_D_8008BA90 = D_8008BA90;
         frame.sp38 = __base_D_8008BA90 + 8;
-        func_8001C210(D_8008B3A4, &frame.sp38);
+        func_8001C210(matchModeState, &frame.sp38);
         frame.sp20 = frame.sp28;
         frame.sp10 = frame.sp18;
         M2C_FIELD(M2C_FIELD(D_800827A4, s32 **, 0), void ***, 4) = (void **) M2C_FIELD(D_800827A4, void ***, 4);
         *M2C_FIELD(D_800827A4, void ***, 4) = M2C_FIELD(D_800827A4, s32 **, 0);
         return;
     }
-    if ((D_8007DA44 == 1) || (D_80082D5C == 0)) {
+    if ((playerCount == 1) || (D_80082D5C == 0)) {
         var_a1 = D_80082D70;
     
     func_80016550(D_800827A4, var_a1);} else {

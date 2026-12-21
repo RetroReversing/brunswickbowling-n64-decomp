@@ -34,7 +34,7 @@ extern u16 D_8007BB06;
 extern s32 D_8007C3F4;
 extern u8 D_8007D940[];
 extern s32 D_8007E4E0;
-extern u8 D_80081AD0[];
+extern u8 playerNameTable[];
 extern M2C_UNK D_8008C0D0;
 extern M2C_UNK D_8008CF28;
 extern s32 D_8008ED40;
@@ -185,13 +185,13 @@ s32 __repair_phase_temp_v1;
         D_8008C4D0.m10 = (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x73);
         func_80037310((s32) &D_8008C4D0);
         temp_v1 = (s16) (((Rec_func_80044990_arg0 *) arg0)->m318);
-        if (M2C_FIELD((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), s32 *, 0x24) == 0) { D_8008C410.m10 = (s16) (temp_v1 + 0x43);
+        if (M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[D_8007E4E0].m0), s32 *, 0x24) == 0) { D_8008C410.m10 = (s16) (temp_v1 + 0x43);
             D_8008C410.m12 = 0xBB;
             func_80037310((s32) &D_8008C410); } else { D_8008C410.m10 = (s16) (temp_v1 + 0x2F);
             D_8008C410.m12 = 0xBB;
             func_80037310((s32) &D_8008C410); }
         func_80037310((s32) &D_8008C0D0);
-        func_80039738(&D_8008CF28, 0, 1, (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x50), 0xD9, *(s32 *)((M2C_FIELD((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0), u8 *, 0x1F) << 5) + D_8007D940));
+        func_80039738(&D_8008CF28, 0, 1, (s16) ((((Rec_func_80044990_arg0 *) arg0)->m318) + 0x50), 0xD9, *(s32 *)((M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[D_8007E4E0].m0), u8 *, 0x1F) << 5) + D_8007D940));
         var_s2 = D_8007B214;
         __repair_phase_temp_v1 = 0;
         for (;;) {{ s32 __repair_value; __repair_value = var_s2 * 2; temp_v0_2 = __repair_value; }
@@ -259,7 +259,7 @@ s32 __repair_phase_temp_v1;
                 if (temp_v1_2 < D_8008B470.m2FE) {
                     temp_s1 = D_8007BB04[temp_v1_2] * 0x48;
                     temp_s0 = temp_s1 + D_8007C3F4;
-                    if (!(func_8001266C((((struct __rows_D_80081AD0_4 *)D_80081AD0)->e[D_8007E4E0].m0)) < (((Rec_func_80044990_temp_s0 *) temp_s0)->m10))) {
+                    if (!(func_8001266C((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[D_8007E4E0].m0)) < (((Rec_func_80044990_temp_s0 *) temp_s0)->m10))) {
                         temp_v0_3 = temp_s1 + D_8007C3F4;
                         var_s3_2 += 1;
                         D_8008C390.m12 = (s16) (s32) ((D_800798D8 - ((((Rec_func_80044990_temp_v0_3 *) temp_v0_3)->m10) * D_800798C8)) - (f64) D_8008C390.m18);

@@ -2,7 +2,7 @@ s32 func_80038640(int a, s8 *buf, s32 *p1, s32 *p2);
 void func_8005ACC0(s32 a, s32 b, s32 c);
 void func_800479C8(char *a, s32 b);
 extern s32 D_8007E4E0;
-extern volatile u32 D_80081AD0[];
+extern volatile u32 playerNameTable[];
 extern s32 D_8008CBC0[];
 extern s32 D_8008CBF0[];
 extern s32 D_8008CC20[];
@@ -39,7 +39,7 @@ void func_80038924(s32 arg0, s32 arg1)
     case 6:  var_s0 = 10; break;
     case 7:  var_s0 = 11; break;
     }
-    temp = *((u8 *)((char *)D_80081AD0[D_8007E4E0]) + 0x19);
+    temp = *((u8 *)((char *)playerNameTable[D_8007E4E0]) + 0x19);
     if (temp < 7) {
         temp_a0 = temp;
         tab1 = D_8008CC3C;

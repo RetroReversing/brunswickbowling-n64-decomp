@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_8008B3C4;
-extern int D_8008B3E8;
+extern int tvRoundCounter;
 extern int D_8008B3DC;
 extern int D_8008B3CC;
 extern int D_8008903C;
@@ -31,12 +31,12 @@ s32 func_800343AC();
 s32 func_800375C0();
 extern s32 D_8007E4E0;
 extern char D_8007F618[];
-extern char D_80081AD0[];
+extern char playerNameTable[];
 extern s32 D_80082760;
 extern char D_80083110[];
 extern char D_80083BA8[];
 extern s32 D_80084E60;
-extern char D_8008B3A4[];
+extern char matchModeState[];
 extern char D_8008BA90[];
 extern char D_8008C864[];
 extern s32 D_8008F068;
@@ -64,7 +64,7 @@ void func_8002FA24(void *arg0) {
     case 0:
 loop_goto_1:
 {
-        { __base_D_8008B3A4 = D_8008B3A4; }
+        { __base_D_8008B3A4 = matchModeState; }
         if (!(func_800315E0(__base_D_8008B3A4) != 0))
       goto loop_goto_end_1;
 
@@ -81,7 +81,7 @@ loop_goto_end_1:;
                 { func_80031F58(__base_D_8008B3A4); }
                 goto block_18;
             }
-            __base_D_8008B3E8_a1 = &(((__repair_view44_s32 *)&D_8008B3A4)->field);
+            __base_D_8008B3E8_a1 = &(((__repair_view44_s32 *)&matchModeState)->field);
             if ((*__base_D_8008B3E8_a1) < 6) {
                 M2C_FIELD(arg0, s32 *, 0x14) = 2;
             } else {
@@ -133,7 +133,7 @@ block_30:
             M2C_FIELD(arg0, s32 *, 0x14) = 3;
             var_a2 = 5;
             if (D_80082760 != 0) {
-                { __base_D_80081AD0 = D_80081AD0;
+                { __base_D_80081AD0 = playerNameTable;
  var_a1 = __base_D_80081AD0 + 0x14; }
                 { {
 do { __base_D_8007F618 = D_8007F618; var_a0_3 = __base_D_8007F618 + 0x1CC; } while (0);

@@ -2,7 +2,7 @@ static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 #define B(p, o) (*(u8 *)((u8 *)(p) + (o)))
 
 extern char D_80079A6C[];
-extern void *D_80081AD0[];
+extern void *playerNameTable[];
 extern s32 D_8007E4E0;
 extern s32 D_8008B3DC;
 extern u8 *D_8008F3DC[];
@@ -52,7 +52,7 @@ u8 *func_800468F4(void *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
     s1 += n;
     switch (i) {
     case 0:
-        e = D_80081AD0[D_8007E4E0];
+        e = playerNameTable[D_8007E4E0];
         a3v = B(e, 0x19);
         a3v = a3v - 7;
         if (*(s32 *)((u8 *)e + 0x24) != 0) {
@@ -66,37 +66,37 @@ u8 *func_800468F4(void *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
         break;
     case 1:
     case 2:
-        *s1++ = B(D_80081AD0[D_8007E4E0], 0x1D) + 0x61;
+        *s1++ = B(playerNameTable[D_8007E4E0], 0x1D) + 0x61;
         break;
     case 3:
     case 4:
-        *s1++ = B(D_80081AD0[D_8007E4E0], 0x1E) + 0x61;
+        *s1++ = B(playerNameTable[D_8007E4E0], 0x1E) + 0x61;
         break;
     case 5:
     case 6:
         *s1++ = '_';
         *s1++ = 'f';
         *s1++ = 'a';
-        *s1++ = B(D_80081AD0[D_8007E4E0], 0x1C) + 0x61;
+        *s1++ = B(playerNameTable[D_8007E4E0], 0x1C) + 0x61;
         break;
     case 7:
     case 8:
         *s1++ = '_';
         *s1++ = 'f';
         *s1++ = 'a';
-        *s1++ = B(D_80081AD0[D_8007E4E0], 0x1C) + 0x61;
+        *s1++ = B(playerNameTable[D_8007E4E0], 0x1C) + 0x61;
         break;
     case 9:
         *s1++ = 'a';
         break;
     case 10:
     case 11:
-        *s1++ = B(D_80081AD0[D_8007E4E0], 0x21) + 0x61;
+        *s1++ = B(playerNameTable[D_8007E4E0], 0x21) + 0x61;
         break;
     case 12:
     case 13:
         if (B(arg0, 6) == 'i') {
-            e = D_80081AD0[D_8007E4E0];
+            e = playerNameTable[D_8007E4E0];
             a3v = 0x61;
             if (e != NULL) {
                 a3v = B(e, 0x1F);
@@ -104,7 +104,7 @@ u8 *func_800468F4(void *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
             }
             do { sprintfToBuffer(D_8009C620, D_80079A6C, ((i == 12) ? 0x66 : 0x6C), a3v, 0x31); } while (0);
         } else {
-            e = D_80081AD0[D_8007E4E0];
+            e = playerNameTable[D_8007E4E0];
             a3v = 0x61;
             if (e != NULL) {
                 a3v = B(e, 0x1F);

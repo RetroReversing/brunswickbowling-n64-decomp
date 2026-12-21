@@ -18,7 +18,7 @@ s32 func_8002AB14(s32);                         /* extern */
 s32 func_8002BF68(s32);                             /* extern */
 s32 func_80032870(s32 *);                   /* extern */
 extern s32 D_8007E4E0;
-extern s32 D_80081AD0;
+extern s32 playerNameTable;
 extern s32 D_800827A4;
 extern struct { u8 pad0[0x35C]; s16 unk35C; u16 unk35E; } D_8008B470;
 
@@ -34,15 +34,15 @@ void func_80017D3C(void *arg0) {
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_v1 = (*(void ***)((s8 *)((&D_80081AD0)[D_8007E4E0]) + 0x44));
+    temp_v1 = (*(void ***)((s8 *)((&playerNameTable)[D_8007E4E0]) + 0x44));
     temp_v0 = *temp_v1;
     (*(u16 *)(symBase1 + 0x5AE)) = (*(u16 (**)(void *))((s8 *)temp_v0 + 0x1C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0 + 0x18)));
     do { arg0_flag = ((__repair_field_68 *)arg0)->value; } while (0);
     if (arg0_flag == 0) {
         do { do { ((__repair_field_68 *)arg0)->value = 1;
-        temp_v1 = (*(void ***)((s8 *)((&D_80081AD0)[D_8007E4E0]) + 0x44));
+        temp_v1 = (*(void ***)((s8 *)((&playerNameTable)[D_8007E4E0]) + 0x44));
         temp_v0_2 = *temp_v1;
-        do { do { temp_v0_3 = func_8002BF68((*(s32 (**)(void *, s32, void **))((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0)) + 0x44)))))) + 0x44))(((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0)) + 0x44)))) + (*(s16 *)((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0)) + 0x44)))))) + 0x40)), (*(s32 (**)(void *))((s8 *)temp_v0_2 + 0x3C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0_2 + 0x38))) - 1, ((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&D_80081AD0)) + 0x44)))))); } while (0); } while (0);
+        do { do { temp_v0_3 = func_8002BF68((*(s32 (**)(void *, s32, void **))((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&playerNameTable)) + 0x44)))))) + 0x44))(((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&playerNameTable)) + 0x44)))) + (*(s16 *)((s8 *)((void *)(*((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&playerNameTable)) + 0x44)))))) + 0x40)), (*(s32 (**)(void *))((s8 *)temp_v0_2 + 0x3C))((s8 *)temp_v1 + (*(s16 *)((s8 *)temp_v0_2 + 0x38))) - 1, ((void **)((*(void ***)((s8 *)(*(s32 *)((D_8007E4E0 * 4) + (u8 *)&playerNameTable)) + 0x44)))))); } while (0); } while (0);
         if (temp_v0_3 != 0) {
             do { (D_8008B470.unk35E) = (u16) (*(u16 *)(symBase1 + 0x5AE));
             temp_s0 = func_8002AB14(0x40);

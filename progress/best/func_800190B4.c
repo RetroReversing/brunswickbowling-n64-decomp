@@ -22,7 +22,7 @@ s32 func_80038924();
 s32 func_80047A68();
 s32 func_80047D74();
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern char playerNameTable[];
 extern s32 D_80082044;
 extern char D_800823A8[];
 extern u8 D_800827C2;
@@ -58,7 +58,7 @@ void func_800190B4(void *arg0_in) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
     D_80082EC0 = 2;
     func_80038924(D_8008CB50, 2);
-    temp_v1 = __repair_slot(D_80081AD0, D_8007E4E0);
+    temp_v1 = __repair_slot(playerNameTable, D_8007E4E0);
     if ((M2C_FIELD(*temp_v1, u8 *, 0x18) ^ 1) == 0) {
         D_800827C2 = M2C_FIELD(*temp_v1, u8 *, 0x2C);
         D_80082D58 = 0;

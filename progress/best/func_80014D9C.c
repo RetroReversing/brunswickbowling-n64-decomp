@@ -3,7 +3,7 @@ extern Vec3 D_80073E78, D_800826A0, D_800826B8;
 extern f64 D_80073E90, D_80073E98, D_80073EA0, D_80073EA8, D_80073EB0, D_80082698;
 extern s32 D_8008268C;
 extern u8 D_800826D0[];
-s32 func_800580A0(s32, s32, u32);
+s32 memsetBytes(s32, s32, u32);
 void func_80010BCC(Vec3 *);
 void func_80014C08(void *, Vec3, Vec3, Vec3);
 void func_80014D9C(void) {
@@ -11,7 +11,7 @@ void func_80014D9C(void) {
     f64 scale, factor, ax, ay, az, bx, by, bz;
     D_8008268C = 1;
     up = D_80073E78;
-    func_800580A0((s32)&a, 0, 0x18);
+    memsetBytes((s32)&a, 0, 0x18);
     a.x = D_800826A0.x - D_800826B8.x;
     a.y = D_800826A0.y - D_800826B8.y;
     a.z = D_800826A0.z - D_800826B8.z;

@@ -20,11 +20,11 @@ s16 func_8002BE9C(s32, s32, s32); /* matched callee */
 s32 func_8002C8E8(void *); /* matched callee */
 s32 func_8002DC00(void *, s32); /* matched callee */
 s16 func_8002BFC8();         /* extern */
-extern s32 D_8007DA44;
+extern s32 playerCount;
 extern s32 D_8007E4E0;
-extern void *D_80081AD0;
+extern void *playerNameTable;
 extern s16 D_80082D52;
-extern s32 D_80089944;
+extern s32 tallyDisabled;
 extern void *D_8008ABD4[];
 
 typedef struct {
@@ -42,7 +42,7 @@ typedef struct {
     s32 m2C;
     s32 m30;
 } Rec_func_80019ACC_D_8008AB10;
-extern Rec_func_80019ACC_D_8008AB10 D_8008AB10;
+extern Rec_func_80019ACC_D_8008AB10 pinScoringDisabled;
 typedef struct {
     char pad0[0x10C];
     s32 m10C;
@@ -62,7 +62,7 @@ typedef struct {
     char pad1C[0x28];
     s32 m44;
 } Rec_func_80019ACC_D_8008B3A4;
-extern Rec_func_80019ACC_D_8008B3A4 D_8008B3A4;
+extern Rec_func_80019ACC_D_8008B3A4 matchModeState;
 typedef struct {
     char pad0[0x38];
     s16 m38;
@@ -116,11 +116,11 @@ void func_80019ACC(void *arg0) {
     { long long phantom_wide = sp16; }
     (((Rec_func_80019ACC_arg0 *) arg0)->m14) = 0U;
     do { do { var_v0 = -1U; } while (0); } while (0);
-    if (D_80089944 == 0) {
-        if (D_8008AB10.m0 != 0) {
-            temp_a1 = M2C_FIELD((&D_80081AD0)[D_8007E4E0], M2C_UNK **, 0x44);
+    if (tallyDisabled == 0) {
+        if (pinScoringDisabled.m0 != 0) {
+            temp_a1 = M2C_FIELD((&playerNameTable)[D_8007E4E0], M2C_UNK **, 0x44);
             var_a0 = 0;
-            if ((D_8008AB10.m4 != 0) || (D_8008AB10.m8 != 0)) {
+            if ((pinScoringDisabled.m4 != 0) || (pinScoringDisabled.m8 != 0)) {
                 var_a0 = 1;
             }
             if (var_a0 == 0) {
@@ -136,22 +136,22 @@ void func_80019ACC(void *arg0) {
                 }
                 return;
             }
-            var_v0_3 = D_8008AB10.m18;
+            var_v0_3 = pinScoringDisabled.m18;
             if (var_v0_3 < 0) {
                 do { var_v0_3 += 3; } while (0);
             }
             var_a0 = (((Rec_func_80019ACC_arg0 *) arg0)->m14); var_s1 = (var_v0_3 >> 2); temp_a0_2 = var_a0 + var_s1;
             (((Rec_func_80019ACC_arg0 *) arg0)->m14) = temp_a0_2;
-            temp_v1 = (u32) temp_a0_2 + (u32) ((s32) D_8008AB10.m1C / (s32) ((((Rec_func_80019ACC_D_8008ABD4 *) D_8008ABD4[0])->m10) / 3));
+            temp_v1 = (u32) temp_a0_2 + (u32) ((s32) pinScoringDisabled.m1C / (s32) ((((Rec_func_80019ACC_D_8008ABD4 *) D_8008ABD4[0])->m10) / 3));
             (((Rec_func_80019ACC_arg0 *) arg0)->m14) = temp_v1;
             var_s1 = 0;
-            if (D_8008AB10.m8 != 0) {
+            if (pinScoringDisabled.m8 != 0) {
                 (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) (temp_v1 + 1);
-                if (func_8002DC00(&D_8008AB10, D_8007E4E0) != 0) {
-                    var_s1 = (u32) (D_8008AB10.m30 ^ 1) > 0U;
+                if (func_8002DC00(&pinScoringDisabled, D_8007E4E0) != 0) {
+                    var_s1 = (u32) (pinScoringDisabled.m30 ^ 1) > 0U;
                 }
                 if (var_s1 != 0) {
-                    source_value = D_8008AB10.m2C;
+                    source_value = pinScoringDisabled.m2C;
                     var_v1 = (s32) ((u32) source_value - 12U);
                     if (var_v1 < 0) {
                         var_v1 = (s32) ((u32) source_value - 9U);
@@ -162,17 +162,17 @@ void func_80019ACC(void *arg0) {
             }
         } else {
             var_s5 = 0;
-            var_s1_2 = &D_80081AD0;
+            var_s1_2 = &playerNameTable;
             var_s2 = 0 ;
             var_s6 = 0x12C;
-            temp_s4 = M2C_FIELD((&D_80081AD0)[D_8007E4E0], void ***, 0x44);
+            temp_s4 = M2C_FIELD((&playerNameTable)[D_8007E4E0], void ***, 0x44);
             temp_s0 = (s8 *) temp_s4 + 0xB8;
             temp_s7 = func_8002BFC8(temp_s0, 1);
             temp_s0_2 = func_8002BFC8(temp_s0, 0);
             temp_v1_2 = *temp_s4;
             sp16 = func_8002BE9C(M2C_FIELD(temp_v1_2, s32 (**)(void *, M2C_UNK), 0x44)((s8 *) temp_s4 + (((Rec_func_80019ACC_temp_v1_2 *) temp_v1_2)->m40), -1), (s32) D_80082D52, 0);
 loop_19:
-            if (var_s2 < D_8007DA44) {
+            if (var_s2 < playerCount) {
                 if (var_s2 != D_8007E4E0) {
                     temp_v0 = func_8002BFC8((s8 *) M2C_FIELD(*var_s1_2, void **, 0x44) + 0xB8, 1);
                     if (var_s5 < temp_v0) {
@@ -187,11 +187,11 @@ loop_19:
                 do { var_s2 += 1; } while (0);
                 goto loop_19;
             }
-            if (D_8008B3A4.m18 != 0) {
-                if (D_8008B3A4.m44 >= 4) {
+            if (matchModeState.m18 != 0) {
+                if (matchModeState.m44 >= 4) {
                     (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) ((((Rec_func_80019ACC_arg0 *) arg0)->m14) + 1);
                 }
-                if (D_8008B3A4.m44 >= 6) {
+                if (matchModeState.m44 >= 6) {
                     (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) ((((Rec_func_80019ACC_arg0 *) arg0)->m14) + 1);
                 }
             }
@@ -250,7 +250,7 @@ block_50:
                 }
             }
             temp_v0_6 = var_s5 - temp_s0_2;
-            if ((D_8007DA44 >= 2) && (temp_v0_6 > 0)) {
+            if ((playerCount >= 2) && (temp_v0_6 > 0)) {
                 if (temp_v0_6 < 0x1E) {
                     if (temp_v0_6 < ((s16) func_8002C8E8(temp_s4) * sp16)) {
                         (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) ((((Rec_func_80019ACC_arg0 *) arg0)->m14) + 1);

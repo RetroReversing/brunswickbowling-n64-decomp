@@ -18,7 +18,7 @@ s32 func_8002AAC0();
 s32 func_8002AB14();
 s32 func_8002E700();
 s32 string_length_8003aea0();
-extern char D_8008B3A4[];
+extern char matchModeState[];
 
 void func_80012414(void *arg0) {
     s16 temp_v0_2;

@@ -1,0 +1,20 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern int D_8008B3BC;
+s32 func_80032214();
+extern s32 D_8007E4E0;
+extern s32 D_80082760;
+extern s32 tallyDisabled;
+extern s32 pinScoringDisabled;
+extern s32 D_8008B074;
+extern char matchModeState[];
+
+typedef struct { unsigned char head[0x18]; int field; } __repair_view18_s32;
+void func_80013348(void) {
+    { D_8007E4E0 = 0; }
+    D_80082760 = 0;
+    (((__repair_view18_s32 *)&matchModeState)->field) = 0;
+    func_80032214(matchModeState);
+    D_8008B074 = 0;
+    tallyDisabled = 0;
+    pinScoringDisabled = 0;
+}

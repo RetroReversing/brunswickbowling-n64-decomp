@@ -11,7 +11,7 @@ extern s32 D_80082760;
 extern char D_8008AD1C[];
 extern char D_8008AD48[];
 extern char D_8008AE7C[];
-extern char D_8008B3A4[];
+extern char matchModeState[];
 typedef struct 
 {
   void *m0;
@@ -134,7 +134,7 @@ void func_800215AC(void *arg0)
   }
   ((Rec_func_800215AC_arg0 *) arg0)->m0 = (void *) (arg0 + 0x200);
   ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
-  func_80031FD4(D_8008B3A4);
+  func_80031FD4(matchModeState);
   do
   {
     var_s0_2 = 0;

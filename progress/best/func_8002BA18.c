@@ -22,7 +22,7 @@ M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* 
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s8 *, s8 *); /* extern */
 extern M2C_UNK D_80076918;
 extern s32 D_8007E4E0;
-extern s32 D_80081AD0[];
+extern s32 playerNameTable[];
 extern s32 D_80082760;
 extern M2C_UNK D_8008CF28;
 
@@ -58,7 +58,7 @@ void func_8002BA18(void *arg0) {
         sp78 = temp_v1;
         func_80039738(&D_8008CF28, 7, 1, 0x19F, 0x83, temp_v1);
         func_80025084(sp58, temp_s0 + 1);
-        func_80025084(sp68, (M2C_FIELD(D_80081AD0[D_8007E4E0], s8 *, 0x2F) + 1) % 100000);
+        func_80025084(sp68, (M2C_FIELD(playerNameTable[D_8007E4E0], s8 *, 0x2F) + 1) % 100000);
         sprintfToBuffer(sp18, &D_80076918, sp58, sp68);
         func_80039738(&D_8008CF28, 7, 1, 0x19F, 0x8E, sp18);
     }

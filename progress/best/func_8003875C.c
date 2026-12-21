@@ -8,12 +8,12 @@ s32 func_8005A7B0();
 s32 func_8005A970();
 extern char D_80077FF8[];
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern char playerNameTable[];
 extern s32 D_8008B3DC;
 extern char D_800926E8[];
 void func_8003875C(s32 arg0, s32 arg1)
 {
-    char *held_D_80081AD0 = D_80081AD0;
+    char *held_D_80081AD0 = playerNameTable;
   s32 __repair_entry_var_t2;
   char *__base_D_800926E8;
   char sp18[0x10];

@@ -42,7 +42,7 @@ extern s32 D_80089044;
 extern s32 D_80089054;
 extern s32 D_80089064;
 extern s32 D_80089080;
-extern s32 D_8008B3A4;
+extern s32 matchModeState;
 extern s32 D_8008BA98;
 extern s32 D_8008E84C;
 extern s32 D_8008EB34;
@@ -52,7 +52,7 @@ extern s32 func_80020090;
 extern s32 func_800200EC;
 
 void func_80020178(void *arg0_in) {
-    s32 *__g_D_8008B3A4 = &D_8008B3A4;
+    s32 *__g_D_8008B3A4 = &matchModeState;
   void * arg0;
     s32 sp18;
     s32 sp20;

@@ -13,7 +13,7 @@ s32 func_8003F6FC();
 s32 func_8004217C();
 s32 func_800431D4();
 s32 func_800431F4();
-s32 func_800432AC();
+s32 initMenuSprites();
 s32 func_80046188();
 s32 func_80046730();
 s32 func_80048718();
@@ -24,7 +24,7 @@ extern s32 D_80077924;
 extern s32 D_80077934;
 extern s32 D_8007D704;
 extern s32 D_8007F618;
-extern s32 D_80081AD0;
+extern s32 playerNameTable;
 extern s32 D_800825D8;
 extern s32 D_800827A4[];
 extern s32 D_80082F00;
@@ -34,7 +34,7 @@ extern s32 D_80083AF0;
 extern s32 D_80083BA8;
 extern s32 D_800890E8;
 extern s32 D_800891B0;
-extern s32 D_8008B3A4;
+extern s32 matchModeState;
 extern s32 D_8008C8F4;
 extern s32 D_8008CBAC;
 extern s32 D_8008ED80;
@@ -84,7 +84,7 @@ void **__repair_phase_var_v1;
   }
   func_80036B64(0x78);
   var_a0 = 5;
-  var_v1 = (s32)&D_80081AD0;
+  var_v1 = (s32)&playerNameTable;
   { s32 old, add, sum; do { do { do { do { old = var_v1; } while (0); } while (0); } while (0); } while (0);add = 0x14;sum = old + add;do { do { __repair_phase_var_v1 = sum; } while (0); } while (0); }
   var_v0 = D_8007F618 + 0x1CC;
   do
@@ -135,7 +135,7 @@ void **__repair_phase_var_v1;
       if (sp18 != temp_a0_2)
       {
         var_v0_5 = 1;
-        if (sp18 != (&D_8008B3A4))
+        if (sp18 != (&matchModeState))
         {
           temp_a0_2 = *sp18;
           sp20 = sp18;
@@ -153,8 +153,8 @@ void **__repair_phase_var_v1;
   {
     do
     {
-      *((void ***) (((s8 *) (*((void **) (((s8 *) D_8008B3A4) + 0)))) + 4)) = (void **) (*((void ***) (((s8 *) D_8008B3A4) + 4)));
-      *(*((void ***) (((s8 *) D_8008B3A4) + 4))) = *((void **) (((s8 *) D_8008B3A4) + 0));
+      *((void ***) (((s8 *) (*((void **) (((s8 *) matchModeState) + 0)))) + 4)) = (void **) (*((void ***) (((s8 *) matchModeState) + 4)));
+      *(*((void ***) (((s8 *) matchModeState) + 4))) = *((void **) (((s8 *) matchModeState) + 0));
     }
     while (0);
   }
@@ -170,7 +170,7 @@ void **__repair_phase_var_v1;
     D_80095CF0 = 0;
     *((u16 *) (((s8 *) D_8009CE10) + 0x70)) = callArg;
   }
-  func_800432AC(&D_8008ED80);
+  initMenuSprites(&D_8008ED80);
   func_800431F4(&D_8008ED80);
   func_80022B18(&D_800891B0);
   initSceneObjects(&D_80083AF0);

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_8008CCB8;
 extern int D_8008CCD4;
-extern char D_8008CCB0[];
+extern char currentFont[];
 extern s32 D_8008CF64;
 extern char D_8008CF68[];
 extern char D_8008CFB0[];
@@ -129,7 +129,7 @@ void func_80039C20(void *arg0, s32 arg1) {
         }
         pipe_sync = 0xE7000000U;
         segment = 0x07000000U;
-        graphics_data = D_8008CCB0;
+        graphics_data = currentFont;
         sp0 = arg0_copy;
         var_t4 = D_8009CC60;
         initial_cursor = var_t4;

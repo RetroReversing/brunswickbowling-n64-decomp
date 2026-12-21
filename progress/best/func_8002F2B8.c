@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_8008B3E8;
+extern int tvRoundCounter;
 extern volatile int D_80089028;
 extern int D_8008B3BC;
 s32 func_8002110C();
@@ -29,7 +29,7 @@ s32 func_80043290();
 extern char D_80083BA8[];
 extern char D_800891B0[];
 extern char D_8008B0D0[];
-extern char D_8008B3A4[];
+extern char matchModeState[];
 extern s32 D_8008B3DC;
 extern char D_8008E9B0[];
 extern s32 D_8008E9E0;
@@ -70,10 +70,10 @@ block_8:
         var_s1_2 = 0;
         if (D_80089028 != 0) {
             var_s0 = 0;
-            if ((((__repair_view44_s32 *)&D_8008B3A4)->field) != 0) {
+            if ((((__repair_view44_s32 *)&matchModeState)->field) != 0) {
                 var_v1 = 0;
-                if ((((__repair_view44_s32 *)&D_8008B3A4)->field) == 9) {
-                    var_v1 = func_800315E0(D_8008B3A4) != 0;
+                if ((((__repair_view44_s32 *)&matchModeState)->field) == 9) {
+                    var_v1 = func_800315E0(matchModeState) != 0;
                 }
                 if (var_v1 != 0) {
                     goto block_13;
@@ -87,20 +87,20 @@ block_13:
             }
         }
         if (var_s1_2 != 0) {
-            func_80031350(D_8008B3A4, D_8008B0D0);
+            func_80031350(matchModeState, D_8008B0D0);
             return 2;
         }
         if ((*(s32 *)&D_80089028) != 0) {
             func_8002110C(D_80083BA8);
             func_80021378(D_80083BA8);
-        } else if ((*(int *)((char *)D_8008B3A4 + 0x18)) != 0) {
+        } else if ((*(int *)((char *)matchModeState + 0x18)) != 0) {
             func_80021324(D_80083BA8);
             func_80021378(D_80083BA8);
         }
-        if ((D_8008B3BC != 0) && (func_800315E0(D_8008B3A4) != 0)) {
-            func_8002FFC0(D_8008B3A4);
+        if ((D_8008B3BC != 0) && (func_800315E0(matchModeState) != 0)) {
+            func_8002FFC0(matchModeState);
         }
-        func_80030EF8(D_8008B3A4);
+        func_80030EF8(matchModeState);
         var_v0 = 2;
         /* Duplicate return node #27. Try simplifying control flow for better match */
         return var_v0;

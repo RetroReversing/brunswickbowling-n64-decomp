@@ -1,6 +1,6 @@
 typedef struct { u8 b[0x94C]; } Blk;
 
-extern s32 D_8008B3A4;
+extern s32 matchModeState;
 extern s32 D_8008EB34;
 void *func_800205F8(void *, s32);
 s32 func_80020BA8(void *);
@@ -17,7 +17,7 @@ s32 func_800218BC(u8 *arg0) {
 
     func_80021378();
     *(s32 *)(arg0 + 0x167C) = 1;
-    g = (u8 *)&D_8008B3A4;
+    g = (u8 *)&matchModeState;
     if (*(s32 *)(g + 0x18) != 0) {
         h = g + 0x14;
         loop_goto_1:

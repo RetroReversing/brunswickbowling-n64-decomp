@@ -24,15 +24,15 @@ M2C_UNK func_8002EA58(void);            /* extern */
 M2C_UNK func_8003051C(void *, s32, s32, M2C_UNK);   /* extern */
 s32 func_80031640(void *, s32); /* matched callee */
 extern s32 D_8007DA40;
-extern s32 D_8007DA44;
+extern s32 playerCount;
 extern M2C_UNK D_8007E4E4;
 extern M2C_UNK D_8007F618;
 extern M2C_UNK D_80081A08;
 extern M2C_UNK D_80081A6C;
 extern M2C_UNK D_800827A4;
-extern s32 D_8008AB10;
+extern s32 pinScoringDisabled;
 extern M2C_UNK D_8008B060;
-extern M2C_UNK D_8008B3A4;
+extern M2C_UNK matchModeState;
 extern M2C_UNK D_8008BA90;
 
 typedef struct { unsigned char pad[40]; int value; } __repair_field_28;
@@ -69,12 +69,12 @@ s32 __repair_result_temp_v0;
     void *var_s0_2;
     void *join_arg;
 
-    D_8007DA44 = 0;
+    playerCount = 0;
     if (M2C_FIELD(&D_8008B060, s32 *, 0x14) != 0) {
         func_8002EA58();
         func_80016C40((s32) (&D_800827A4));
-        M2C_FIELD(M2C_FIELD(&D_8008B3A4, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&D_8008B3A4, void ***, 4);
-        *M2C_FIELD(&D_8008B3A4, void ***, 4) = M2C_FIELD(&D_8008B3A4, M2C_UNK **, 0);
+        M2C_FIELD(M2C_FIELD(&matchModeState, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&matchModeState, void ***, 4);
+        *M2C_FIELD(&matchModeState, void ***, 4) = M2C_FIELD(&matchModeState, M2C_UNK **, 0);
         sp18 = (s32) (&D_800827A4);
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);
@@ -82,11 +82,11 @@ s32 __repair_result_temp_v0;
         func_8001C210((&D_800827A4), &sp38);
     } else {
         if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
-            if (D_8008AB10 != 0) {
+            if (pinScoringDisabled != 0) {
                 if (D_8007DA40 != 1) {
                     goto block_17;
                 }
-                D_8007DA44 = D_8007DA40;
+                playerCount = D_8007DA40;
                 /*__repair_loop_weight*/do {do {do { var_s1 = 1; } while (0);} while (0);} while (0);
                 var_s0_2 = (u8 *)&D_8007F618 + 0x5C;
 for (;;)
@@ -100,7 +100,7 @@ for (;;)
                         var_a1 = &D_8007F618;
                         temp_a2 = var_a0_a1 % 7;
                         for (;;) {
-                            if (var_a3 < D_8007DA44) {
+                            if (var_a3 < playerCount) {
                                 temp_v1 = M2C_FIELD(var_a1, u8 *, 0x19);
                                 var_a1 += 23;
                                 if (temp_v1 != (*(u8 *)((u32)(u8 *)&D_8007E4E4 + (u32)temp_a2 * 0x18U + 4U) - 1)) {
@@ -119,21 +119,21 @@ for (;;)
                     M2C_FIELD(var_s0_2, s32 *, 0x48) = 0;
                     var_s0_2 += 0x5C;
                     var_s1 += 1;
-                    D_8007DA44 += 1;
+                    playerCount += 1;
                     continue;
                 }
 break;
 }
             } else {
 block_17:
-                D_8007DA44 = D_8007DA40;
+                playerCount = D_8007DA40;
             }
             var_s0_3 = 0;
-            if (D_8007DA44 > 0) {
+            if (playerCount > 0) {
                 do {
                     func_8003051C(arg0, var_s0_3, var_s0_3, 1);
                     var_s0_3 += 1;
-                } while (var_s0_3 < D_8007DA44);
+                } while (var_s0_3 < playerCount);
             }
         } else {
             __repair_result_temp_v0 = M2C_FIELD(arg0, s32 *, 0x44);
@@ -144,7 +144,7 @@ block_17:
                 var_s2 = 0;
                 var_s0_4 = 0;
                 var_s1_2 = &D_8007F618;
-                D_8007DA44 = D_8007DA40;
+                playerCount = D_8007DA40;
 loop_27:
                 if (var_s0_4 < 0x64) {
                     if (((__repair_field_28 *)var_s1_2)->value != 0) {
@@ -178,7 +178,7 @@ loop_32:
                     var_a2 = temp_s0 ^ 1;
 block_44:
                     func_8003051C(join_arg, (s32) var_a1_2, var_a2, 1);
-                    D_8007DA44 = 2;
+                    playerCount = 2;
                 }
                 break;
             case 5:
@@ -214,8 +214,8 @@ loop_38:
             }
         }
         func_80016C40((s32) (&D_800827A4));
-        M2C_FIELD(M2C_FIELD(&D_8008B3A4, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&D_8008B3A4, void ***, 4);
-        *M2C_FIELD(&D_8008B3A4, void ***, 4) = M2C_FIELD(&D_8008B3A4, M2C_UNK **, 0);
+        M2C_FIELD(M2C_FIELD(&matchModeState, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&matchModeState, void ***, 4);
+        *M2C_FIELD(&matchModeState, void ***, 4) = M2C_FIELD(&matchModeState, M2C_UNK **, 0);
         sp18 = (s32) (&D_800827A4);
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);

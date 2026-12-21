@@ -37,7 +37,7 @@ extern f64 D_800744C8;
 extern f64 D_800744D0;
 extern f64 D_800744D8;
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern char playerNameTable[];
 extern char D_800827A4[];
 extern s16 D_800827CC;
 extern s32 D_80082DE0[][2];
@@ -140,10 +140,10 @@ char *__repair_addr;
             func_8002D7E0(D_8008AAA0);
         }
     }
-__repair_addr = (char *)(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0));
+__repair_addr = (char *)(*(s32 *)((D_8007E4E0 * 4) + playerNameTable));
 
     temp_s2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(__repair_addr, u8 *, 0x2C), 0x202);
-    temp_s1 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x2C), 0x203);
+    temp_s1 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), u8 *, 0x2C), 0x203);
     var_s0 = func_80016EF0(temp_s2, arg0 + 0x14, arg0 + 0x24);
     if (var_s0 != func_80016EF0(temp_s1, arg0 + 0x18, arg0 + 0x28)) {
         if (temp_s2 != temp_s1) {
@@ -151,7 +151,7 @@ __repair_addr = (char *)(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0));
                 var_v1 = 0;
                 D_80082E60 = D_8008E9E0;
                 if (D_8008923C == 0) {
-                    var_v1 = (u32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u32 *, 0x24) > 0U;
+                    var_v1 = (u32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), u32 *, 0x24) > 0U;
                 }
                 if (var_v1 != 0) {
                     var_s0 = var_s0 == 0;
@@ -165,9 +165,9 @@ __repair_addr = (char *)(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0));
             }
         }
     }
-    func_80011C10(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), D_8008F09C == 0, &sp10, &sp18);
-    var_s2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x2C), 0x200);
-    var_s0_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x2C), 0x201);
+    func_80011C10(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), D_8008F09C == 0, &sp10, &sp18);
+    var_s2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), u8 *, 0x2C), 0x200);
+    var_s0_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), u8 *, 0x2C), 0x201);
     if ((((Rec_func_800185BC_arg0 *) arg0)->m34) != 0) {
         (((Rec_func_800185BC_arg0 *) arg0)->m34) = 0;
         var_s0_2 = 0;
@@ -290,8 +290,8 @@ block_70:
             func_80047A68(D_800926E8);
         }
     }
-    temp_s2_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x2C), 0x204);
-    temp_s1_3 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), u8 *, 0x2C), 0x205);
+    temp_s2_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), u8 *, 0x2C), 0x204);
+    temp_s1_3 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), u8 *, 0x2C), 0x205);
     temp_s0 = func_80016EF0(temp_s2_2, arg0 + 0x1C, arg0 + 0x2C);
     if ((temp_s0 != func_80016EF0(temp_s1_3, arg0 + 0x20, arg0 + 0x30)) && (temp_s2_2 != temp_s1_3)) {
         if (temp_s0 != 0) {
@@ -312,7 +312,7 @@ block_85:
     if ((((Rec_func_800185BC_arg0 *) arg0)->m3C) != 0) {
         temp_a0 = (D_8008ABE0 * 0x3E8) / 34;
         (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m24) = temp_a0;
-        { u8 *bp = D_80081AD0; temp_v1_2 = bp + D_8007E4E0 * 4; }
+        { u8 *bp = playerNameTable; temp_v1_2 = bp + D_8007E4E0 * 4; }
         if (M2C_FIELD(*temp_v1_2, s32 *, 0x24) == 0) {
             (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m24) = (s16) -temp_a0;
         }
@@ -321,7 +321,7 @@ block_85:
         func_80032558(D_8008B470, D_800827A4 + 0x20, 0);
         (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 0;
         func_80016604(D_800827A4);
-        { u8 *bp = D_80081AD0; temp_v0 = bp + D_8007E4E0 * 4; }
+        { u8 *bp = playerNameTable; temp_v0 = bp + D_8007E4E0 * 4; }
         M2C_FIELD(*temp_v0, s16 *, 0x58) = (s16) D_8008ABE0;
         M2C_FIELD(*temp_v0, u16 *, 0x54) = (u16) (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m26);
         M2C_FIELD(*temp_v0, u16 *, 0x56) = (u16) (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28);

@@ -20,10 +20,10 @@ M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* 
 s32 func_80039BC4(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK func_80045050(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_800762EC;
-extern s32 D_8007DA44;
+extern s32 playerCount;
 extern M2C_UNK D_800827A4;
 extern M2C_UNK D_80089930;
-extern M2C_UNK D_8008AB10;
+extern M2C_UNK pinScoringDisabled;
 extern M2C_UNK D_8008CEEC;
 extern M2C_UNK D_8008ED80;
 
@@ -44,18 +44,18 @@ void func_800271F8(void) {
     __base_D_80089930 = &D_80089930;
     var_s3 = 1;
     var_s4 = 0xA;
-    __base_D_8008AB10 = &D_8008AB10;
+    __base_D_8008AB10 = &pinScoringDisabled;
     var_s2 = 0x34;
-    var_s1 = 0x6E - ((D_8007DA44 - 1) * 8);
+    var_s1 = 0x6E - ((playerCount - 1) * 8);
 loop_1:
-    if (var_s0 < D_8007DA44) {
+    if (var_s0 < playerCount) {
         if (M2C_FIELD(__base_D_80089930, s32 *, 0x14) != 0) {
             s32 var_v0_a1;
             var_v0_a1 = var_s0 == 0;
             func_800256F0(0, var_s1, 0x25C, 0x28, 0, var_s3, var_s0, 0, var_v0_a1);
-        } else if (M2C_FIELD(&D_8008AB10, s32 *, 0) != 0) {
+        } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
             s32 var_v0_a2;
-            var_v1 = M2C_FIELD(&D_8008AB10, s32 *, 0x2C);
+            var_v1 = M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C);
             if (var_v1 >= 0xD) {
                 var_v1 = 0xC;
             }

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_8002BE68(s32);                         /* extern */
 s32 func_8002DB9C(void *, s32);                     /* extern */
-extern s32 D_8007DA44;
-extern void *D_80081AD0;
+extern s32 playerCount;
+extern void *playerNameTable;
 
 s32 func_8002DD30(void *arg0_in, s32 arg1) {
   
@@ -37,21 +37,21 @@ s32 func_8002DD30(void *arg0_in, s32 arg1) {
     void *var_s4;
 
      var_s3 = arg1; 
-    __base_D_80081AD0 = &D_80081AD0;
-    var_s4 = (*(void **)((s8 *)(((&D_80081AD0))[var_s3]) + 0x44));
+    __base_D_80081AD0 = &playerNameTable;
+    var_s4 = (*(void **)((s8 *)(((&playerNameTable))[var_s3]) + 0x44));
 for (;;)
 {
     var_s3 += 1;
     if ((*(s32 *)((s8 *)arg0_in + 4)) != 0) {
         (*(s32 *)((s8 *)var_s4 + 0x108)) = (s32) ((*(s32 *)((s8 *)var_s4 + 0x108)) + 1);
     }
-    __base_D_8007DA44 = D_8007DA44; do { } while (0);
+    __base_D_8007DA44 = playerCount; do { } while (0);
     if (var_s3 >= (*__base_D_8007DA44)) {
         var_s3 = 0;
     } else {
         dead_count_0++;
     }
-    var_s4 = (*(void **)((s8 *)(((&D_80081AD0))[var_s3]) + 0x44));
+    var_s4 = (*(void **)((s8 *)(((&playerNameTable))[var_s3]) + 0x44));
     if (var_s3 == (*(s32 *)((s8 *)arg0_in + 0xC))) {
         if ((*(s32 *)((s8 *)arg0_in + 4)) != 0) {
             temp_v1 = (*(s32 *)((s8 *)arg0_in + 0x2C)) + 1;
@@ -64,7 +64,7 @@ for (;;)
             }
             (*(s32 *)((s8 *)arg0_in + 0x30)) = 0;
             var_s1 = 0;
-            __base_D_80081AD0 = (&D_80081AD0);
+            __base_D_80081AD0 = (&playerNameTable);
 loop_10:
             var_s1 += 1;
             if (var_s1 < (*__base_D_8007DA44)) {

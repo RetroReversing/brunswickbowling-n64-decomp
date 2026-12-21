@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80039738();
-s32 func_800580A0();
-extern s32 D_8008AB10;
+s32 memsetBytes();
+extern s32 pinScoringDisabled;
 extern char D_8008CF28[];
 
 void func_8002C64C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -55,7 +55,7 @@ void func_8002C64C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
                 var_s2 += 1;
                 var_v1 = 0;
                 if ((M2C_FIELD(arg0, u8 *, 0x12) ^ 9) != 0) {
-                    var_v1 = D_8008AB10 == 0;
+                    var_v1 = pinScoringDisabled == 0;
                 }
                 var_a2 += 1;
                 if (var_v1 == 0) {
@@ -103,7 +103,7 @@ block_19:
         var_s0 = 0xA;
         var_s3 -= 0xA;
     }
-    func_800580A0(&sp30, 0, 2);
+    memsetBytes(&sp30, 0, 2);
     var_v1 = 0;
     do { do { do { if (var_s2 > 0) {
         char *var_a1_a1;

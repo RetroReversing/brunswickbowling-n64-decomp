@@ -40,7 +40,7 @@ typedef struct {
     char pad0[0x44];
     s32 m44;
 } Rec_func_8002F63C_D_8008B3A4;
-extern Rec_func_8002F63C_D_8008B3A4 D_8008B3A4;
+extern Rec_func_8002F63C_D_8008B3A4 matchModeState;
 typedef struct {
     char pad0[0x8];
     s32 m8;
@@ -70,8 +70,8 @@ s32 func_8002F63C(void *arg0, s32 arg1, s32 arg2) {
             var_s1 = 0;
             if (D_80085224 == 0) {
                 var_a1 = 0;
-                if (D_8008B3A4.m44 == 9) {
-                    var_a1 = func_800315E0(&D_8008B3A4) != 0;
+                if (matchModeState.m44 == 9) {
+                    var_a1 = func_800315E0(&matchModeState) != 0;
                 }
                 if (var_a1 == 0) {
                     var_s1 = 1;
@@ -104,7 +104,7 @@ block_13:
                 if (temp_v1 != 0) {
                     return 0;
                 }
-                if (func_800315E0(&D_8008B3A4) == 0) {
+                if (func_800315E0(&matchModeState) == 0) {
                     /* Duplicate return node #28. Try simplifying control flow for better match */
                     return 0;
                 }

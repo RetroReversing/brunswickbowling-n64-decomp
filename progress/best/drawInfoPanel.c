@@ -18,7 +18,7 @@ s32 func_80045050();
 extern char D_8008CF28[];
 extern char D_8008ED80[];
 
-void func_80026C78(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void drawInfoPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp30[4];
     s32 var_a1;
     char *var_s0;

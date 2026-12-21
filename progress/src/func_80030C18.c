@@ -1,0 +1,94 @@
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void func_8005978C(char *dst, const char *fmt, ...);  /* extern */
+char *func_8005A970(char *, const char *);  /* extern */
+extern char D_800776D0[];
+extern s8 D_800776E4[];
+extern s8 D_800776F0[];
+extern s8 D_80077704[];
+extern s8 D_80077710[];
+extern char D_80077724[];
+extern char D_80077730[];
+extern s32 tallyDisabled;
+extern M2C_UNK pinScoringDisabled;
+extern M2C_UNK D_8008B448;
+extern M2C_UNK D_8008B454;
+
+typedef struct { unsigned char pad_0[24]; int field_18; unsigned char pad_1C[40]; int field_44; unsigned char pad_48[1]; unsigned char field_49; unsigned char field_4A; } __repair_record_arg0;
+void func_80030C18(void *arg0, M2C_UNK **arg1, void *arg2, void *arg3) {
+    const char *temp_a1;
+    s32 temp_v0;
+s32 __repair_phase_temp_v0;
+    struct { M2C_UNK *sel; const char *name; } loc;
+    
+    u8 temp_a3;
+    void *temp_v1;
+void *__repair_phase_temp_v1;
+    
+
+    M2C_FIELD(arg3, s8 *, 0) = 0;
+    M2C_FIELD(arg2, s8 *, 0) = 0;
+    temp_v1 = arg0 + 0x24;
+    if (((__repair_record_arg0*)arg0)->field_18 != 0) {
+        loc.sel = *(M2C_UNK **)((M2C_FIELD(temp_v1, s32 *, 4) * 4) + M2C_FIELD(temp_v1, s32 *, 0xC));
+        *arg1 = loc.sel;
+        temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
+        switch (temp_v0) {
+        case 1:
+        case 2:
+        case 3:
+            func_8005978C(arg2, D_800776D0, ((__repair_record_arg0*)arg0)->field_44);
+block_10:
+            temp_a3 = ((__repair_record_arg0*)arg0)->field_4A;
+            func_8005978C(arg3, D_80077730, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3);
+            return;
+        case 4:
+            __builtin_memcpy((char *)arg2, (char *)D_800776E4, 11);
+            goto block_10;
+        case 5:
+            __builtin_memcpy((char *)arg2, (char *)D_800776F0, 18);
+            goto block_10;
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            __builtin_memcpy((char *)arg2, (char *)D_80077704, 10);
+            __repair_phase_temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
+            if (__repair_phase_temp_v0 == 9) {
+                __builtin_memcpy((char *)arg3, (char *)D_80077710, 19);
+                return;
+            }
+            func_8005978C(arg3, D_80077724, __repair_phase_temp_v0 - 5);
+            return;
+        default:
+            { temp_a3 = ((__repair_record_arg0*)arg0)->field_4A; func_8005978C(arg3, D_80077730, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3); return; }
+        }
+    } else {
+        if (tallyDisabled != 0) {
+            *arg1 = &D_8008B448;
+        } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
+            *arg1 = *M2C_FIELD(&pinScoringDisabled, M2C_UNK ***, 0xC4);
+        } else {
+            *arg1 = &D_8008B454;
+        }
+        __repair_phase_temp_v1 = arg0 + 0x34;
+        loc.name = *(const char **)((M2C_FIELD(__repair_phase_temp_v1, s32 *, 4) * 4) + M2C_FIELD(__repair_phase_temp_v1, s32 *, 0xC));
+        func_8005A970(arg3, loc.name);
+    }
+}

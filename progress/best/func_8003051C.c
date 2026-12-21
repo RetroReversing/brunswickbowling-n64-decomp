@@ -21,12 +21,12 @@ s32 func_8002CDC4();
 s32 func_8002D26C();
 extern s32 D_8007D704;
 extern char D_8007F618[];
-extern char D_80081AD0[];
-extern s32 D_80089944;
+extern char playerNameTable[];
+extern s32 tallyDisabled;
 extern char D_80089E00[];
 extern char D_8008A328[];
 extern char D_8008A3B8[];
-extern s32 D_8008AB10;
+extern s32 pinScoringDisabled;
 
 typedef struct { unsigned char head[0x50]; int field; } __repair_view50_s32;
 void func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -42,14 +42,14 @@ void func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp = arg2 * 4;
     temp2 = arg1 * 0x5C;
     temp_s0 = temp2 + D_8007F618;
-    *(temp + D_80081AD0) = temp_s0;
-    do { if ((staged_field_global0 = D_80089944) != 0) {
+    *(temp + playerNameTable) = temp_s0;
+    do { if ((staged_field_global0 = tallyDisabled) != 0) {
         temp_a0 = (arg2 * 0x18) + D_8008A328;
         (*(void ***)((s8 *)temp_s0 + 0x44)) = temp_a0;
         func_8002CDC4(temp_a0);
         return;
     } } while (0);
-    if (D_8008AB10 != 0) {
+    if (pinScoringDisabled != 0) {
         do { temp_a0_2 = (arg2 * 0x11C) + D_8008A3B8; } while (0);
         (*(void ***)((s8 *)temp_s0 + 0x44)) = temp_a0_2;
         do { do { do { func_8002D26C(arg0, temp_a0_2); } while (0); } while (0); } while (0);

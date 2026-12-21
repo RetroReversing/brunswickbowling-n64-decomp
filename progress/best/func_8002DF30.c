@@ -22,9 +22,9 @@ s32 sprintfToBuffer();
 extern char D_80076C14[];
 extern char D_80076C20[];
 extern char D_80076C30[];
-extern s32 D_8007DA44;
+extern s32 playerCount;
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern char playerNameTable[];
 
 typedef struct { unsigned char pad_0[4]; int field_4; int field_8; int field_C; int field_10; int field_14; int field_18; int field_1C; int field_20; int field_24; int field_28; int field_2C; int field_30; } __repair_record_arg0;
 void func_8002DF30(void *arg0) {
@@ -43,7 +43,7 @@ char *__repair_addr;
     void *temp_s0_2;
     void *var_s0;
 
-    var_s0 = M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + D_80081AD0), s32 **, 0x44);
+    var_s0 = M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + playerNameTable), s32 **, 0x44);
     if (((__repair_record_arg0*)arg0)->field_4 != 0) {
         if (((__repair_record_arg0*)arg0)->field_8 != 0) {
             if (D_8007E4E0 == (((__repair_record_arg0*)arg0)->field_C)) {
@@ -59,7 +59,7 @@ char *__repair_addr;
 for (;;)
 {
                     if (var_s1 != D_8007E4E0) {
-                        temp_s0 = M2C_FIELD(*(s32 *)((var_s1 * 4) + D_80081AD0), s32 **, 0x44);
+                        temp_s0 = M2C_FIELD(*(s32 *)((var_s1 * 4) + playerNameTable), s32 **, 0x44);
                         var_v1 = 0;
                         if (M2C_FIELD(temp_s0, s32 *, 0x114) == 0) {
                             var_v1 = M2C_FIELD(temp_s0, s32 *, 0x118) == 0;
@@ -69,7 +69,7 @@ for (;;)
                             M2C_FIELD(temp_s0, s32 *, 0x114) = 1;
                             ((__repair_record_arg0*)arg0)->field_28 -= 1;
                         }
-                        var_s1 = (s32) (var_s1 + 1) % (s32) D_8007DA44;
+                        var_s1 = (s32) (var_s1 + 1) % (s32) playerCount;
                         continue;
                     }
 break;
@@ -87,7 +87,7 @@ break;
                 }
             }
             if (((__repair_record_arg0*)arg0)->field_28 == 1) {
-__repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + D_80081AD0);
+__repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + playerNameTable);
 
                 temp_s0_2 = M2C_FIELD(*(s32 *)(__repair_addr), s32 **, 0x44);
                 var_a3 = 0;
@@ -145,7 +145,7 @@ __repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + D_800
                     var_a3_4 = 0x73;
                 }
                 sprintfToBuffer(arg0 + ((((__repair_record_arg0*)arg0)->field_10 * 0x18) + 0x34), D_80076C20, (((__repair_record_arg0*)arg0)->field_18), var_a3_4);
-                var_s0 = M2C_FIELD(*(s32 *)((((__repair_record_arg0*)arg0)->field_10 * 4) + D_80081AD0), s32 **, 0x44);
+                var_s0 = M2C_FIELD(*(s32 *)((((__repair_record_arg0*)arg0)->field_10 * 4) + playerNameTable), s32 **, 0x44);
                 ((__repair_record_arg0*)arg0)->field_20 = (s32) ((__repair_record_arg0*)arg0)->field_18;
                 func_8002D2D0(var_s0, ((__repair_record_arg0*)arg0)->field_18, (((__repair_record_arg0*)arg0)->field_14));
                 ((__repair_record_arg0*)arg0)->field_24 = (((__repair_record_arg0*)arg0)->field_1C);

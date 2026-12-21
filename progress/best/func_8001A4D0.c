@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_8008AB10[3];
+extern int pinScoringDisabled[3];
 extern int D_8008AB40;
 extern int D_8008AB30[2];
 s32 func_800149E4();
@@ -25,15 +25,15 @@ s32 func_80038924();
 s32 func_80047A68();
 s32 func_80047D74();
 extern s32 D_8007E4E0;
-extern s32 D_80081AD0[];
+extern s32 playerNameTable[];
 extern s32 D_80082044;
 extern char D_800823A8[];
 extern char D_800824F8[];
 extern char D_800827A4[];
 extern s16 D_80082D52;
 extern s32 D_80082EF0;
-extern s32 D_80089944;
-extern s32 D_8008AA60;
+extern s32 tallyDisabled;
+extern s32 rollTallyPending;
 extern char D_8008CB50[];
 extern char D_800926E8[];
 extern s32 D_80092788;
@@ -61,15 +61,15 @@ void func_8001A4D0(void *arg0) {
 
     temp_s2 = func_8002AB14(2);
     func_8001A028(arg0, D_80082D52);
-    if (D_8008AB10[0] != 0) {
+    if (pinScoringDisabled[0] != 0) {
         func_80019750();
     }
     D_80092788 = 0;
     M2C_FIELD(arg0, s16 *, 0x1A) = 0;
-    if (D_8008AB10[0] != 0) {
+    if (pinScoringDisabled[0] != 0) {
         var_s2 = 0;
-        temp_s0 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(D_80081AD0))->a[D_8007E4E0], void **, 0x44);
-        if ((func_8002DC80(&D_8008AB10[0], D_8007E4E0) != 0) || (D_8008AB40 == 2)) {
+        temp_s0 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[D_8007E4E0], void **, 0x44);
+        if ((func_8002DC80(&pinScoringDisabled[0], D_8007E4E0) != 0) || (D_8008AB40 == 2)) {
             var_s2 = 1;
         }
         if (var_s2 != 0) {
@@ -88,7 +88,7 @@ void func_8001A4D0(void *arg0) {
             }
         } else if (M2C_FIELD(temp_s0, s32 *, 0x118) != 0) {
             var_v1 = 0;
-            if ((D_8008AB10[1] != 0) || (D_8008AB10[2] != 0)) {
+            if ((pinScoringDisabled[1] != 0) || (pinScoringDisabled[2] != 0)) {
                 var_v1 = 1;
             }
             if (var_v1 == 0) {
@@ -99,7 +99,7 @@ block_19:
             }
         } else {
             var_v1_2 = 0;
-            if ((D_8008AB10[1] != 0) || (D_8008AB10[2] != 0)) {
+            if ((pinScoringDisabled[1] != 0) || (pinScoringDisabled[2] != 0)) {
                 var_v1_2 = 1;
             }
             if (var_v1_2 == 0) {
@@ -111,7 +111,7 @@ block_19:
             }
             goto block_55;
         }
-    } else if (D_80089944 == 0) {
+    } else if (tallyDisabled == 0) {
         { temp_v1 = M2C_FIELD(arg0, s16 *, 0x18); }
         if (temp_v1 > 0) {
             temp_v0 = M2C_FIELD(arg0, s16 *, 0x14);
@@ -126,7 +126,7 @@ block_19:
             } else {
 block_32:
                 if ((var_v0 != 0) && (M2C_FIELD(arg0, s16 *, 0x16) == 0)) {
-                    if ((temp_s2 != 0) && (D_8008AA60 != 0)) {
+                    if ((temp_s2 != 0) && (rollTallyPending != 0)) {
                         M2C_FIELD(arg0, s16 *, 0x1A) = 1;
                     }
                 } else if (((M2C_FIELD(arg0, s16 *, 0x14) < 3) && (var_v1_4 = M2C_FIELD(arg0, s16 *, 0x16), (var_v1_4 == 1))) || (var_v1_4 = 2, (M2C_FIELD(arg0, s16 *, 0x16) == 2)) || (M2C_FIELD(arg0, s16 *, 0x14) >= 3)) {
@@ -134,7 +134,7 @@ block_32:
                 }
             }
             if (M2C_FIELD(arg0, s16 *, 0x1A) < 3) {
-                temp_v1_2 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(D_80081AD0))->a[D_8007E4E0], void ***, 0x44);
+                temp_v1_2 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[D_8007E4E0], void ***, 0x44);
                 temp_v0_2 = *temp_v1_2;
                 if (M2C_FIELD(M2C_FIELD(temp_v0_2, void *(**)(void *, s32), 0x44)(temp_v1_2 + M2C_FIELD(temp_v0_2, s16 *, 0x40), -1), s16 *, 4) == 0x12C) {
                     M2C_FIELD(arg0, s16 *, 0x1A) = 3;

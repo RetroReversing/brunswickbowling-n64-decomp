@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_8008B3E8;
+extern int tvRoundCounter;
 extern int D_8008ED84;
 extern short D_8008C1E0;
 extern short D_8008C1E2;
@@ -40,7 +40,7 @@ extern char D_8007F618[];
 extern u8 D_80081A08[100];
 extern char D_80089900[];
 extern u8 D_8008990C[];
-extern char D_8008B3A4[];
+extern char matchModeState[];
 extern char D_8008C190[];
 extern char D_8008C1D0[];
 extern char D_8008C210[];
@@ -92,7 +92,7 @@ void func_80027C44(void) {
     /*__repair_loop_weight*/do {do {do { var_s3 = 0x48; } while (0);} while (0);} while (0);
     var_v1 = 0;
     sp78 = 0;
-    sp84 = D_8008B3E8;
+    sp84 = tvRoundCounter;
     sp7C = D_8008D8E8;
     sp80 = D_8008ED84;
     if (sp84 == 9) {
@@ -150,7 +150,7 @@ loop_5:
         temp_s5 = 9 - var_fp;
         if (sp84 >= temp_s5) {
             temp_s0_4 = temp_s5 - 6;
-            temp_v0 = (temp_s0_4 * 2) + D_8008B3A4;
+            temp_v0 = (temp_s0_4 * 2) + matchModeState;
             var_s2 = M2C_FIELD(temp_v0, u8 *, 0x5C);
             var_s1 = M2C_FIELD(temp_v0, u8 *, 0x5D);
             if (sp84 == temp_s5) {
@@ -162,16 +162,16 @@ loop_5:
             temp_s4 = sp98 >> 0x10;
             func_80039738(D_8008CEB0, 4, 0, 0x88, (s32 *) temp_s4, (var_s1 * 0x5C) + D_8007F618);
             if (sp84 != temp_s5) {
-                temp_s0_5 = (temp_s0_4 * 4) + D_8008B3A4;
+                temp_s0_5 = (temp_s0_4 * 4) + matchModeState;
                 sprintfToBuffer(sp30, D_80076030, M2C_FIELD(temp_s0_5, s16 *, 0x4C));
                 func_80039738(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s6, sp88);
                 sprintfToBuffer(sp88, D_80076030, M2C_FIELD(temp_s0_5, s16 *, 0x4E));
                 func_80039738(D_8008CEB0, 4, 2, 0x19E, (s32 *) temp_s4, sp88);
-                func_80030B14(D_8008B3A4, var_s1, &sp40, &sp44, &sp48, &sp4A, &sp4C, &sp4E, &sp50, &sp52, &sp54, &sp58);
+                func_80030B14(matchModeState, var_s1, &sp40, &sp44, &sp48, &sp4A, &sp4C, &sp4E, &sp50, &sp52, &sp54, &sp58);
                 func_80024EE0(sp54, (s8 *) sp88);
                 func_80039738(D_8008CEB0, 4, 0, 0x1CA, (s32 *) temp_s4, sp88);
                 if (temp_s5 == 9) {
-                    do { func_80030B14(D_8008B3A4, var_s2, &sp5C, &sp60, &sp64, &sp66, &sp68, &sp6A, &sp6C, &sp6E, &sp70, &sp74);
+                    do { func_80030B14(matchModeState, var_s2, &sp5C, &sp60, &sp64, &sp66, &sp68, &sp6A, &sp6C, &sp6E, &sp70, &sp74);
                     func_80024EE0(sp70, (s8 *) sp88); } while (0);
                     func_80039738(D_8008CEB0, 4, 0, 0x1CA);
                 }

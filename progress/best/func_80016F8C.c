@@ -1,4 +1,4 @@
-extern int D_8008AB10[3];
+extern int pinScoringDisabled[3];
 extern int D_8008AB40;
 s32 func_80024EE0();
 s32 func_80024FDC();
@@ -48,13 +48,13 @@ extern char D_8007426C[];
 extern char D_80074284[];
 extern char D_80074294[];
 extern s32 D_8007E4E0;
-extern char D_80081AD0[];
+extern char playerNameTable[];
 extern u32 D_80082E58;
 extern u8 D_8008AAC8;
 extern s32 D_8008AB28;
 extern s32 D_8008AB2C;
 extern char D_8008ABF0[];
-extern s32 D_8008B3E8;
+extern s32 tvRoundCounter;
 
 typedef struct { unsigned char head[0x4]; int field; } __repair_view4_s32;
 void func_80016F8C(void) {
@@ -74,17 +74,17 @@ u32 __repair_result___repair_result_r;
     s32 k;
     u8 cls;
 
-    rec = *(u8 **)(D_80081AD0 + D_8007E4E0 * 4);
+    rec = *(u8 **)(playerNameTable + D_8007E4E0 * 4);
     s0 = *(u8 **)(rec + 0x50);
-    if (D_8008AB10[0] != 0) {
+    if (pinScoringDisabled[0] != 0) {
         v = 0;
-        if (D_8008AB10[1] != 0 || D_8008AB10[2] != 0) {
+        if (pinScoringDisabled[1] != 0 || pinScoringDisabled[2] != 0) {
             v = 1;
         }
         if (v != 0) {
-            if ((((__repair_view4_s32 *)&D_8008AB10)->field) == 1) {
+            if ((((__repair_view4_s32 *)&pinScoringDisabled)->field) == 1) {
                 s1 = &D_80073FE4;
-            } else if (func_8002DC00(&D_8008AB10[0], D_8007E4E0) != 0) {
+            } else if (func_8002DC00(&pinScoringDisabled[0], D_8007E4E0) != 0) {
                 s1 = &D_80073FEC;
             } else {
                 s1 = &D_80073FF4;
@@ -205,7 +205,7 @@ __repair_addr = (char *)(ent + 0);
         }
         s0 = NULL;
         if (func_8002AB14(3) == 2) {
-            v = *(s32 *)(*(u8 **)(D_80081AD0 + D_8007E4E0 * 4) + 0x4C);
+            v = *(s32 *)(*(u8 **)(playerNameTable + D_8007E4E0 * 4) + 0x4C);
             if (v != 0) {
                 s0 = (u8 *) v;
             }
@@ -214,7 +214,7 @@ __repair_addr = (char *)(ent + 0);
         }
         if (s0 == NULL) {
             if (func_8002AB14(2) == 1) {
-                v = *(s32 *)(*(u8 **)(D_80081AD0 + D_8007E4E0 * 4) + 0x48);
+                v = *(s32 *)(*(u8 **)(playerNameTable + D_8007E4E0 * 4) + 0x48);
                 if (v != 0) {
                     s0 = (u8 *) v;
                 }
@@ -231,7 +231,7 @@ __repair_addr = (char *)(ent + 0);
 block_85:
             if (s0 == NULL) {
 block_87:
-                v = *(s32 *)(*(u8 **)(D_80081AD0 + D_8007E4E0 * 4) + 0x50);
+                v = *(s32 *)(*(u8 **)(playerNameTable + D_8007E4E0 * 4) + 0x50);
                 s0 = NULL;
                 if (v != 0) {
                     s0 = (u8 *) v;
@@ -277,7 +277,7 @@ block_87:
             sprintfToBuffer(&D_8008AAC8, D_8007422C, (s32) s1, (u16) sp18);
             return;
         case 7:
-            if (D_8008B3E8 >= 6) {
+            if (tvRoundCounter >= 6) {
                 func_80025084(sp18, *(u16 *)(s0 + 0xE) + 1);
                 sprintfToBuffer(&D_8008AAC8, D_8007423C, sp18, (u16) s1);
                 return;
