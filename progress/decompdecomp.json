@@ -16583,6 +16583,22 @@
    "timeout": 20,
    "function": "getTaskMesgQueue",
    "vram": 2147924208
+  },
+  "295376:2147779024": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "voidCallbackStub",
+   "vram": 2147779024
   }
  },
  "instructions": "",
@@ -27047,6 +27063,11 @@
   "getTaskMesgQueue": {
    "vram": 2147924208,
    "matched_by": "autopilot",
+   "readable": true
+  },
+  "voidCallbackStub": {
+   "vram": 2147779024,
+   "matched_by": "manual-35d416596d3e481d",
    "readable": true
   }
  },
