@@ -13043,6 +13043,22 @@
    "timeout": 20,
    "function": "readStreamFlagLatch",
    "vram": 2147868348
+  },
+  "409948:2147893596": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "linkNodeAtHead",
+   "vram": 2147893596
   }
  },
  "instructions": "",
@@ -13446,7 +13462,8 @@
   "code_80044808_055AF4": "common_code_80044808_055AF4.h",
   "code_80044808_05AE54": "common_code_80044808_05AE54.h",
   "code_80044808_05DE18": "common_code_80044808_05DE18.h",
-  "code_80044808_0602E0": "common_code_80044808_0602E0.h"
+  "code_80044808_0602E0": "common_code_80044808_0602E0.h",
+  "code_80044808_06415C": "common_code_80044808_06415C.h"
  },
  "functions": {
   "func_80003390": {
@@ -21996,6 +22013,11 @@
   "setupControllerPakMenu": {
    "vram": 2147749200,
    "matched_by": "manual-92be7720c5364c38",
+   "readable": true
+  },
+  "linkNodeAtHead": {
+   "vram": 2147893596,
+   "matched_by": "autopilot",
    "readable": true
   }
  },
