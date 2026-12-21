@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8001ED08();
-s32 func_8001EE44();
+s32 buildBowlerStats();
 void *func_800205E0();
 s32 func_800235F0();
 s32 func_80023634();
@@ -73,7 +73,7 @@ s32 __repair_phase_var_s1;
     (*(s32 **)((s8 *)D_8008D8EC + 0x18)) = &D_8008CF28;
     (((__repair_field_0 *)D_8008D8EC)->value) = 0;
     (*(s32 *)((s8 *)D_8008D8EC + 0x10)) = 0;
-    func_8001EE44(arg0,  &D_8008D8EC);
+    buildBowlerStats(arg0,  &D_8008D8EC);
     if (arg0 == &D_800837A0) {
         var_s3 = &func_8001318C;
         var_s6 = &D_80075668;

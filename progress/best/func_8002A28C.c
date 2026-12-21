@@ -6,7 +6,7 @@ s32 func_8001C210();
 s32 func_80024834();
 s32 func_8002CDEC();
 s32 func_8002E428();
-s32 func_80032558();
+s32 setupObjectFromRecord();
 extern char D_800827A4[];
 extern char D_800827C4[];
 extern s32 D_80082DAC;
@@ -84,7 +84,7 @@ void func_8002A28C(void *arg0)
   {
     func_8000EC00(*((s16 *) (((char *) arg0) + 0x1C)), 0);
   }
-  func_80032558(D_8008B470, D_800827C4, 0);
+  setupObjectFromRecord(D_8008B470, D_800827C4, 0);
   D_80082DAC = 1;
   if ((*((s32 *) (((char *) arg0) + 0x28))) == 0)
   {

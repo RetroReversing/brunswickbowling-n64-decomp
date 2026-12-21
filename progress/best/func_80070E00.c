@@ -18,7 +18,7 @@ extern u32 D_80000188;
 extern u32 D_80000194;
 extern u32 D_80000198;
 extern u32 D_8000019C;
-extern u32 D_80000300;
+extern u32 osTvType;
 extern u32 D_8000030C;
 extern u8 D_8000031C[];
 extern u64 D_80099110;
@@ -55,9 +55,9 @@ void func_80070E00(void) {
     if (D_8000030C == 0) {
         bzero(D_8000031C, 0x40);
     }
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         D_80099118 = 0x02F5B2D2;
-    } else if (D_80000300 == 2) {
+    } else if (osTvType == 2) {
         D_80099118 = 0x02E6025C;
     } else {
         D_80099118 = 0x02E6D354;

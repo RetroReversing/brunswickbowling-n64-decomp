@@ -54,50 +54,50 @@ typedef struct Chan {
     u8 padD4[0x13C - 0xD4];
 } Chan;
 
-extern u8 *(*D_80097610[])(Chan *, u8 *);
+extern u8 *(*seqCommandTable[])(Chan *, u8 *);
 void func_8005BD58(s32);
 void func_8005D080(Chan *);
 void func_8005D144(Chan *);
-s32 func_8005DBAC(void);
-extern s32 D_800A5A54;
-extern Chan *D_800A5A5C;
+s32 startSeqBank(void);
+extern s32 voiceCount;
+extern Chan *voicePool;
 
 /* Runs the bytecode of every channel with this id and the current handle until the stop marker opcode (0xAB, arg marker) or the end of data, then releases the handle. */
-s32 func_8005B3B0(s32 seqId, s32 stopMarker)
+/* Runs the bytecode of every channel with this id and the current handle until the stop marker opcode (0xAB, arg marker) or the end of data, then releases the handle. */ s32 seqRunUntilMarker(s32 seqId, s32 stopMarker)
 {
     s32 handle;
     Chan *chan;
     s32 i;
-    u8 *cur;
+    u8 *curPtr;
     u8 opcode;
-    u8 ctrl;
-    u8 lenByte;
+    u8 ctrlByte;
+    u8 lenFirstByte;
     u8 *nextPtr;
-    s32 len;
-    u8 *afterLen;
+    s32 noteLen;
+    u8 *afterLenPtr;
 
-    handle = func_8005DBAC();
-    chan = D_800A5A5C;
-    for (i = 0; i < D_800A5A54; i++, chan++) {
+    handle = startSeqBank();
+    chan = voicePool;
+    for (i = 0; i < voiceCount; i++, chan++) {
         if (chan->handle != handle || chan->id != seqId || chan->pdata == NULL) {
             continue;
         }
     next:
-            cur = chan->pdata;
-            opcode = *cur;
+            curPtr = chan->pdata;
+            opcode = *curPtr;
             if (opcode >= 0x80) {
-                if (opcode == 0xAB && cur[1] == stopMarker) {
+                if (opcode == 0xAB && curPtr[1] == stopMarker) {
                     goto done;
                 }
-                chan->pdata = D_80097610[opcode & 0x7F](chan, cur + 1);
+                chan->pdata = seqCommandTable[opcode & 0x7F](chan, curPtr + 1);
             } else {
-                chan->pdata = cur + 1;
+                chan->pdata = curPtr + 1;
                 if (chan->xD2 != 0) {
-                    chan->pdata = cur + 2;
-                    ctrl = cur[1];
-                    chan->xBB = ctrl;
-                    if (ctrl >= 0x80) {
-                        chan->xBB = ctrl & 0x7F;
+                    chan->pdata = curPtr + 2;
+                    ctrlByte = curPtr[1];
+                    chan->xBB = ctrlByte;
+                    if (ctrlByte >= 0x80) {
+                        chan->xBB = ctrlByte & 0x7F;
                         chan->xD2 = 0;
                         chan->xD3 = chan->xBB;
                     }
@@ -108,12 +108,12 @@ s32 func_8005B3B0(s32 seqId, s32 stopMarker)
                     nextPtr = chan->pdata;
                     chan->xB7 = 0;
                     chan->pdata = nextPtr + 1;
-                    lenByte = nextPtr[0];
-                    if (lenByte < 0x80) {
-                        chan->x9A = lenByte;
+                    lenFirstByte = nextPtr[0];
+                    if (lenFirstByte < 0x80) {
+                        chan->x9A = lenFirstByte;
                     } else {
                         chan->pdata = nextPtr + 2;
-                        chan->x9A = nextPtr[1] + ((lenByte & 0x7F) << 8);
+                        chan->x9A = nextPtr[1] + ((lenFirstByte & 0x7F) << 8);
                     }
                 } else {
                     chan->x9A = chan->xAC;
@@ -127,18 +127,18 @@ s32 func_8005B3B0(s32 seqId, s32 stopMarker)
         chan->x3C = chan->time;
         if (chan->pdata != NULL) {
             nextPtr = chan->pdata;
-            len = nextPtr[2];
-            afterLen = nextPtr + 3;
-            if (len >= 0x80) {
-                len &= 0x7F;
-                len <<= 8;
-                len |= nextPtr[3];
-                afterLen = nextPtr + 4;
+            noteLen = nextPtr[2];
+            afterLenPtr = nextPtr + 3;
+            if (noteLen >= 0x80) {
+                noteLen &= 0x7F;
+                noteLen <<= 8;
+                noteLen |= nextPtr[3];
+                afterLenPtr = nextPtr + 4;
             }
             chan->xAA = 0;
-            chan->x9A = len;
-            chan->pdata = afterLen;
-            chan->time -= len << 8;
+            chan->x9A = noteLen;
+            chan->pdata = afterLenPtr;
+            chan->time -= noteLen << 8;
         }
         chan->x40 = chan->time;
         if (chan->x38 != 0) {

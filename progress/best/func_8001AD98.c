@@ -22,7 +22,7 @@ void func_8001AA60();
 u32 func_8002AB14();
 s32 func_8000FB40();
 s32 func_800149E4();
-s32 func_80032558();
+s32 setupObjectFromRecord();
 s32 func_80032744();
 s32 func_80032870();
 extern s32 D_8007E4E0;
@@ -102,7 +102,7 @@ void func_8001AD98(void *arg0) {
     D_8008996C = 0;
     __base_D_80081AD0 = playerNameTable;
     if ((M2C_FIELD(*(s32 *)((D_8007E4E0 * 4) + __base_D_80081AD0), u8 *, 0x18) ^ 1) == 0) {
-        func_80032558(D_8008B470, D_800827C4, 1, M2C_FIELD(var_a0_2, s32 *, 0x0));
+        setupObjectFromRecord(D_8008B470, D_800827C4, 1, M2C_FIELD(var_a0_2, s32 *, 0x0));
     } else {
         func_80032744(D_8008B470, 0, 1);
     }

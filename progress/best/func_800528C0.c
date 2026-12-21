@@ -1,7 +1,7 @@
 s32 func_8004D60C();
 s32 func_80052ABC(void);
 u64 func_800570C0(s32, s32, s32, s32);
-s32 func_8006CF10(void);
+s32 readPendingCounter(void);
 u32 osGetTime();
 s32 osRecvMesg(s32 *, s16 **, s32);
 s32 osViBlack(s32);
@@ -71,7 +71,7 @@ void func_800528C0(void)
           D_800A2108 += 1;
         }
         while (0);
-        if (((*((s32 *) (((s8 *) temp_s1) + 0x220C))) == 3) && (func_8006CF10() == (*(((D_8009CBE0 ^ 1) * 4) + __base_D_8009CBC0))))
+        if (((*((s32 *) (((s8 *) temp_s1) + 0x220C))) == 3) && (readPendingCounter() == (*(((D_8009CBE0 ^ 1) * 4) + __base_D_8009CBC0))))
         {
           temp2 = (u32) D_8009DE10;
           if (temp2 >= ((u32) D_8009DB68))

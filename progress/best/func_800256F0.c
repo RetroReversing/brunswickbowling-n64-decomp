@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80039BC4(s32 *, u8 *); /* matched callee */
 M2C_UNK func_80024EE0(s32, u8 *);                   /* extern */
 M2C_UNK func_8002C64C(s32, s32, s32, s32);          /* extern */
-M2C_UNK func_8002CF84(void *, u8 **, u8 **, u8 **); /* extern */
+M2C_UNK buildRackStatsText(void *, u8 **, u8 **, u8 **); /* extern */
 M2C_UNK func_80039738(s32 *, M2C_UNK, M2C_UNK, s32, s32, u8 *); /* extern */
 M2C_UNK func_80045050(M2C_UNK *, s32, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
@@ -176,7 +176,7 @@ void func_800256F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         }
     } } while (0);
     if (tallyDisabled != 0) {
-        func_8002CF84((arg6 * 0x18) + (u8 *)&D_8008A328, &arg7, &sp40, &sp44);
+        buildRackStatsText((arg6 * 0x18) + (u8 *)&D_8008A328, &arg7, &sp40, &sp44);
         func_80039738(&D_8008CF28, 5, 0, 0x172, (s32) (s16) (arg1 + 1), sp40);
         func_80039738(&D_8008CF28, 5, 0, 0x172, (s32) (s16) (arg1 + 0xA), sp44);
     }

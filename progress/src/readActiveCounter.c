@@ -14,14 +14,14 @@
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 func_8005FEF0(void);
 void func_8005FF60(s32);
-extern s32 *viPendingContext;
+extern s32 *viActiveContext;
 
-s32 func_8006CF10(void) {
+s32 readActiveCounter(void) {
     s32 temp_s0;
     s32 temp_v0;
 
     temp_v0 = func_8005FEF0();
-    temp_s0 = viPendingContext[1];
+    temp_s0 = viActiveContext[1];
     func_8005FF60(temp_v0);
     return temp_s0;
 }

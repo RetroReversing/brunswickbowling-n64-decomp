@@ -31,7 +31,7 @@ extern M2C_UNK strPractice;
 extern M2C_UNK strExhibitionGame;
 
 typedef struct { unsigned char pad_0[24]; int field_18; unsigned char pad_1C[40]; int field_44; unsigned char pad_48[1]; unsigned char field_49; unsigned char field_4A; } __repair_record_arg0;
-void buildRoundTitle(void *arg0, M2C_UNK **arg1, void *arg2, void *arg3) {
+/* Builds the round, game and player labels shown on the scoreboard for the current match. */ void buildRoundTitle(void *roundInfo, M2C_UNK **outPlayerName, void *outRoundName, void *outGameName) {
     const char *temp_a1;
     s32 temp_v0;
 s32 __repair_phase_temp_v0;
@@ -42,53 +42,53 @@ s32 __repair_phase_temp_v0;
 void *__repair_phase_temp_v1;
     
 
-    M2C_FIELD(arg3, s8 *, 0) = 0;
-    M2C_FIELD(arg2, s8 *, 0) = 0;
-    temp_v1 = arg0 + 0x24;
-    if (((__repair_record_arg0*)arg0)->field_18 != 0) {
+    M2C_FIELD(outGameName, s8 *, 0) = 0;
+    M2C_FIELD(outRoundName, s8 *, 0) = 0;
+    temp_v1 = roundInfo + 0x24;
+    if (((__repair_record_arg0*)roundInfo)->field_18 != 0) {
         loc.sel = *(M2C_UNK **)((M2C_FIELD(temp_v1, s32 *, 4) * 4) + M2C_FIELD(temp_v1, s32 *, 0xC));
-        *arg1 = loc.sel;
-        temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
+        *outPlayerName = loc.sel;
+        temp_v0 = ((__repair_record_arg0*)roundInfo)->field_44;
         switch (temp_v0) {
         case 1:
         case 2:
         case 3:
-            func_8005978C(arg2, strQualifyingRound, ((__repair_record_arg0*)arg0)->field_44);
+            func_8005978C(outRoundName, strQualifyingRound, ((__repair_record_arg0*)roundInfo)->field_44);
 block_10:
-            temp_a3 = ((__repair_record_arg0*)arg0)->field_4A;
-            func_8005978C(arg3, strGameOfTotal, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3);
+            temp_a3 = ((__repair_record_arg0*)roundInfo)->field_4A;
+            func_8005978C(outGameName, strGameOfTotal, (temp_a3 - ((__repair_record_arg0*)roundInfo)->field_49) + 1, temp_a3);
             return;
         case 4:
-            __builtin_memcpy((char *)arg2, (char *)strMatchPlay, 11);
+            __builtin_memcpy((char *)outRoundName, (char *)strMatchPlay, 11);
             goto block_10;
         case 5:
-            __builtin_memcpy((char *)arg2, (char *)strPositioningRound, 18);
+            __builtin_memcpy((char *)outRoundName, (char *)strPositioningRound, 18);
             goto block_10;
         case 6:
         case 7:
         case 8:
         case 9:
-            __builtin_memcpy((char *)arg2, (char *)strTvFinals, 10);
-            __repair_phase_temp_v0 = ((__repair_record_arg0*)arg0)->field_44;
+            __builtin_memcpy((char *)outRoundName, (char *)strTvFinals, 10);
+            __repair_phase_temp_v0 = ((__repair_record_arg0*)roundInfo)->field_44;
             if (__repair_phase_temp_v0 == 9) {
-                __builtin_memcpy((char *)arg3, (char *)strChampionshipRound, 19);
+                __builtin_memcpy((char *)outGameName, (char *)strChampionshipRound, 19);
                 return;
             }
-            func_8005978C(arg3, strRoundNumber, __repair_phase_temp_v0 - 5);
+            func_8005978C(outGameName, strRoundNumber, __repair_phase_temp_v0 - 5);
             return;
         default:
-            { temp_a3 = ((__repair_record_arg0*)arg0)->field_4A; func_8005978C(arg3, strGameOfTotal, (temp_a3 - ((__repair_record_arg0*)arg0)->field_49) + 1, temp_a3); return; }
+            { temp_a3 = ((__repair_record_arg0*)roundInfo)->field_4A; func_8005978C(outGameName, strGameOfTotal, (temp_a3 - ((__repair_record_arg0*)roundInfo)->field_49) + 1, temp_a3); return; }
         }
     } else {
         if (tallyDisabled != 0) {
-            *arg1 = &strPractice;
+            *outPlayerName = &strPractice;
         } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
-            *arg1 = *M2C_FIELD(&pinScoringDisabled, M2C_UNK ***, 0xC4);
+            *outPlayerName = *M2C_FIELD(&pinScoringDisabled, M2C_UNK ***, 0xC4);
         } else {
-            *arg1 = &strExhibitionGame;
+            *outPlayerName = &strExhibitionGame;
         }
-        __repair_phase_temp_v1 = arg0 + 0x34;
+        __repair_phase_temp_v1 = roundInfo + 0x34;
         loc.name = *(const char **)((M2C_FIELD(__repair_phase_temp_v1, s32 *, 4) * 4) + M2C_FIELD(__repair_phase_temp_v1, s32 *, 0xC));
-        func_8005A970(arg3, loc.name);
+        func_8005A970(outGameName, loc.name);
     }
 }

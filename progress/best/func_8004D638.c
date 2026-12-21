@@ -22,7 +22,7 @@ void osViSetMode(void *); /* matched callee */
 void osViSetSpecialFeatures(u32); /* matched callee */
 s32 *func_8004C9A8();   /* extern */
 s32 func_80065110();                                /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern f32 D_80079BB0;
 extern f32 D_80079BB4;
 extern f32 D_80079BB8;
@@ -127,15 +127,15 @@ s32 func_8004D638(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v1;
     void *var_v0_2;
 
-    if (D_80000300 != 1) {
-        if (D_80000300 < 2) {
-            if (D_80000300 != 0) {
+    if (osTvType != 1) {
+        if (osTvType < 2) {
+            if (osTvType != 0) {
                 var_a1 = &D_8009CBE8;
             } else {
                 var_s0 = &D_80095D84;
                 goto block_14;
             }
-        } else if (D_80000300 != 2) {
+        } else if (osTvType != 2) {
             goto block_14;} else {
             temp_a0 = arg0 & 0xFFFF;
             if (temp_a0 < 4U) {

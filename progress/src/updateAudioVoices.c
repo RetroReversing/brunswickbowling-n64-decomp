@@ -18,9 +18,9 @@ f32 func_8005CFC4(s32 *);
 f32 func_8005D01C(s32 *);
 s32 func_8005D080(s32 *);
 s32 func_8005D144(s32 *);
-extern s32 D_800A5A54;
+extern s32 voiceCount;
 extern s32 voiceArray;
-extern s32 *D_800A5A5C;
+extern s32 *voicePool;
 extern s32 voiceVolTime;
 extern s32 D_800A5A94;
 extern s32 D_800A5A98;
@@ -57,8 +57,8 @@ inline static int inline_fn(int arg0)
     while (D_800A5A94 != D_800A5A98);
   }
   voiceIndex = inline_fn(4);
-  voice = D_800A5A5C;
-  if ((D_800A5A54 - 4) > inline_fn(4))
+  voice = voicePool;
+  if ((voiceCount - 4) > inline_fn(4))
   {
     s32 noRemainingCount = inline_fn(1);
     voiceState = ((s8 *) voice) + 0xAA;
@@ -167,7 +167,7 @@ inline static int inline_fn(int arg0)
       voice += 79;
     }
 
-    if (voiceIndex < (D_800A5A54 - 4))
+    if (voiceIndex < (voiceCount - 4))
     {
       goto loop_1;
     }

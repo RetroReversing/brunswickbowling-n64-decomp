@@ -23,8 +23,8 @@ s32 func_80022560();
 s32 func_80022B18();
 s32 func_800379D0();
 s32 func_80038EF0();
-s32 func_8003E544();
-s32 func_8003ED40();
+s32 updateSpriteSlots();
+s32 initSceneObjects();
 s32 func_8003F2F0();
 s32 func_8003F358();
 s32 func_8003F8BC();
@@ -63,7 +63,7 @@ void func_800346A0(void *arg0) {
     s32 pad[16];
 
     func_800431F4(D_8008ED80);
-    func_8003ED40(D_80083AF0);
+    initSceneObjects(D_80083AF0);
     func_80045278(D_8008ED80, 0);
     func_800420C8(D_8008ED80, D_80077944);
     func_8004684C(0x78);
@@ -103,7 +103,7 @@ for (;;)
     }
     temp_v0_2 = M2C_FIELD(arg0, void **, 0x10);
     M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x3C)(arg0 + M2C_FIELD(temp_v0_2, s16 *, 0x38));
-    func_8003E544(D_80083AF0);
+    updateSpriteSlots(D_80083AF0);
     if ((((__repair_view8_s32 *)&D_8008EB34)->field) != 0) {
         func_8003F358(D_80083AF0, 0);
     }

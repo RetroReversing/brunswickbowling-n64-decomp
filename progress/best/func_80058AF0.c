@@ -20,7 +20,7 @@ s32 func_80057FA0();
 s32 beginTextBuffer();
 u8 *formatUnsignedBackward();
 u8 *unsignedToDigitString();
-s32 func_800583CC();
+s32 formatExponentDigits();
 s32 convertNumberToDigits(f64, s32, s32 *, s32 *);          /* extern */
 s32 formatNumberToBuffer(f64, s32, s32 *, s32 *);          /* extern */
 u8 *formatFloatGeneral(f64, s32, u8 *);                  /* extern */
@@ -34,7 +34,7 @@ extern char D_80097510[];
 extern s32 D_800A58E0;
 extern u8 *D_800A58E8;
 extern s32 *D_800A58F0;
-extern s8 D_800A58F4;
+extern s8 keepTrailingZeros;
 extern u8 D_800A5920;
 extern u8 D_800A5921;
 extern char D_800A5A20[];
@@ -120,7 +120,7 @@ loop_1:
     var_s6 += 1;
     if (temp_v1 == 0x25) {
         var_s4 = 0;
-        D_800A58F4 = 0;
+        keepTrailingZeros = 0;
 loop_12:
         var_s0 = *(u8 *)var_s6;
         temp_v0 = var_s0 - 0x20;
@@ -139,7 +139,7 @@ loop_12:
             var_s4 |= 8;
             goto loop_12;
         case 3:                                     /* switch 1 */
-            D_800A58F4 = 1;
+            keepTrailingZeros = 1;
             goto loop_12;
         }
         var_s7 = 0;
@@ -225,7 +225,7 @@ block_112:
             var_s0_2 = (s32)&D_800A5A20 - (s32)var_s2;
 block_129:
             var_fp = 0;
-            if (((D_800A58F4 != 0) & (sp34 != 0xA)) && (sp2C == 0) && ((s8) *(u8 *)var_s2 != 0x30)) {
+            if (((keepTrailingZeros != 0) & (sp34 != 0xA)) && (sp2C == 0) && ((s8) *(u8 *)var_s2 != 0x30)) {
                 var_fp = 1;
                 if (sp34 == 0x10) {
                     var_fp = 2;
@@ -452,7 +452,7 @@ block_55:
                     func_80057FA0(temp_s0, var_s1_3 + sp18, var_s5);
                     var_v0_2 = &temp_s0[var_s5];
                 } else {
-                    if (D_800A58F4 != 0) {
+                    if (keepTrailingZeros != 0) {
                         *(u8 *)var_s0_5 = 0x2E;
                         var_s0_5 += 1;
                     }
@@ -511,7 +511,7 @@ block_55:
                             var_s0_7 += 1;
                         } while (var_v1_3 != 0);
                         *(u8 *)var_s0_7 = 0;
-                    } else if (D_800A58F4 == 0) {
+                    } else if (keepTrailingZeros == 0) {
                         *(u8 *)var_s0_6 = 0;
                     } else {
                         *(u8 *)var_s0_6 = 0x2E;
@@ -532,7 +532,7 @@ block_91:
                         strcpy(&D_800A5921, temp_a1);
                     } else {
                         D_80097476 = var_s0;
-                        func_800583CC(temp_a1, var_s5, sp20 - 1, &D_800A5921);
+                        formatExponentDigits(temp_a1, var_s5, sp20 - 1, &D_800A5921);
 block_99:
                         D_80097476 = 0x65;
                     }
@@ -628,6 +628,6 @@ block_111:
         goto block_109;
         goto block_111;
     }
-    D_800A58F4 = 0;
+    keepTrailingZeros = 0;
     return sp44;
 }

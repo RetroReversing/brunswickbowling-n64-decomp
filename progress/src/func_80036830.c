@@ -23,7 +23,7 @@ M2C_UNK func_8003F328(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* e
 M2C_UNK initMenuSprites(M2C_UNK *);                   /* extern */
 M2C_UNK func_800466B0(M2C_UNK);                     /* extern */
 M2C_UNK func_8004F8E8();                            /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern M2C_UNK D_80083AF0;
 extern M2C_UNK D_8008BA90;
 extern M2C_UNK D_8008ED80;
@@ -35,7 +35,7 @@ void func_80036830(void) {
     s32 temp_s0;
     s32 var_v0;
 
-    temp_s0 = D_80000300;
+    temp_s0 = osTvType;
     func_800466B0(0);
     func_80036924();
     func_8004F8E8();

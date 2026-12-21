@@ -31,7 +31,7 @@ void func_800479A0(void *, f32); /* matched callee */
 void func_80047A68();
 s32 func_80057660();
 s32 func_80016EF0();
-s32 func_80032558();
+s32 setupObjectFromRecord();
 s32 func_80047B44();
 extern f64 D_800744C8;
 extern f64 D_800744D0;
@@ -318,7 +318,7 @@ block_85:
         }
         (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m2A) = (s16) M2C_FIELD(*temp_v1_2, u8 *, 0x20);
         (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m2C) = (s16) M2C_FIELD(*temp_v1_2, u8 *, 0x1F);
-        func_80032558(D_8008B470, D_800827A4 + 0x20, 0);
+        setupObjectFromRecord(D_8008B470, D_800827A4 + 0x20, 0);
         (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 0;
         func_80016604(D_800827A4);
         { u8 *bp = playerNameTable; temp_v0 = bp + D_8007E4E0 * 4; }
