@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void blinkListProcess(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = 2;
+/* Sets the state word at +0x18 of the blink list to 2. */ void blinkListProcess(void *blinkList) {
+    M2C_FIELD(blinkList, s32 *, 0x18) = 2;
 }
