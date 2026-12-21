@@ -13698,6 +13698,19 @@
    "timeout": 20,
    "function": "isSpSignal0Set",
    "vram": 2147926528
+  },
+  "443888:2147927536": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "osGetThreadPri",
+   "vram": 2147927536
   }
  },
  "instructions": "",
@@ -14138,7 +14151,8 @@
   "code_80044808_04F1F4": "common_code_80044808_04F1F4.h",
   "code_80044808_05FB3C": "common_code_80044808_05FB3C.h",
   "code_80044808_064728": "common_code_80044808_064728.h",
-  "code_80044808_06C200": "common_code_80044808_06C200.h"
+  "code_80044808_06C200": "common_code_80044808_06C200.h",
+  "code_80044808_06C5F0": "common_code_80044808_06C5F0.h"
  },
  "functions": {
   "func_80003390": {
@@ -22261,7 +22275,7 @@
   "osGetThreadPri": {
    "vram": 2147927536,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osSetThreadPri": {
    "vram": 2147927568,
