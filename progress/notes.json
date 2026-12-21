@@ -9418,14 +9418,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
  },
  {
-  "function": "func_80023634",
-  "text": "No saved best existed. Draft used s32 pointer arithmetic for the 0x4C-byte node stride, multiplying the intended stride by four in both loop and final selected-node address; corrected to byte arithmetic. It also failed compilation because the second virtual call was declared with two mandatory args but supplied one. Using an unspecified argument list compiles and scores 2639 under current SN281. Candidate not submitted: first virtual call retains a1=vtable while second does not reset a1, and dynamic method argument contract has not been established. The target also has extra unobserved stack copies around list insertion; do not add phantom locals merely for its frame.",
-  "by": "manual-016c1c3d9182457d",
-  "created_at": 1797025155.835697,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sortPlayerOrder",
   "text": "Historical best is semantically unfaithful: on arg0+0x44 >= 6 it uses uninitialized __base_D_8007F618, whereas target forms that global address in both branches. It also resets var_t5 to zero before the outer test, so sorting ends after one pass; target sets t5 on swap and tests it with bnez at 0x800319D0, resetting t5 in that branch delay slot, so passes repeat until no swaps. Target uses arg2 as byte pointer rather than s32. Prepared corrected source /tmp/brunswick-terra3n-evidence/sort.c initializes the base on the second path, types arg2 u8*, resets var_t5 at the beginning of each outer pass and breaks the inner loop. Awaiting exact diagnostic before any submission. Baseline is 6385 and historical SN281 profile probe says 4495.",
   "by": "manual-3c112a690def4f23",
@@ -9451,24 +9443,6 @@
   "score_before": 5615,
   "score_after": 5265,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
-  "function": "func_80023634",
-  "text": "Update: matched func_80023CB4 invokes the same object+0x10 virtual slot +0x74 with only the signed-byte-adjusted receiver. This supports correcting both virtual calls to one argument; combined with target-backed 0x4C-byte node stride and array declaration, the first compiling source was recorded as attempt 184683624149, score 2988. It supersedes my prior no-submission note. It preserves the target return-dependent second invocation and all global/list effects. Remaining gap mainly target stack-copy rows; existing dead locals remain unobserved and no extra phantom padding was introduced.",
-  "by": "manual-016c1c3d9182457d",
-  "created_at": 1797025637.683596,
-  "score_before": 2988,
-  "score_after": 2988,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
- },
- {
-  "function": "func_80023634",
-  "text": "Update: current revision 54ef25cc8205fdc9da05 / attempt 184683624156 removes inherited unobserved sp18/sp20/sp28/sp30 local copies while retaining the call-visible sp38, and still scores 2567. The app notes that historical same-score best is a different source and may retain those dead locals; use the current revision for clean continuation. Earlier list-head caching explains 2988 to 2567 and matches target computing arg0+8 once before loop.",
-  "by": "manual-016c1c3d9182457d",
-  "created_at": 1797025945.913879,
-  "score_before": 2988,
-  "score_after": 2567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
  },
  {
   "function": "func_800307D4",
@@ -9540,15 +9514,6 @@
   "created_at": 1797028418.066672,
   "score_before": 185,
   "score_after": 185
- },
- {
-  "function": "func_80023634",
-  "text": "Hand-off of func_80023634: best 2567 (52 differing rows) in /tmp/dd-terra1k/no_dead.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x58 | addiu $sp, $sp, -0x30\n  i | sw $s2, 0x48($sp) | sw $s1, 0x1c($sp)\n  r | move $s2, $a0 | move $s1, $a0\n  | | sw $ra, 0x50($sp) | lw $v1, 0x40($sp)\n  | | sw $s3, 0x4c($sp) | lw $a0, 0x44($sp)\n  i | sw $s1, 0x44($sp) | sw $ra, 0x28($sp)\n  i | sw $s0, 0x40($sp) | sw $s3, 0x24($sp)\n  i | sw $a1, 0x30($s2) | sw $s2, 0x20($sp)\n  i | sw $a2, 0x44($s2) | sw $s0, 0x18($sp)\n  i | lw $v0, 0x68($sp) | lw $v0, 0x10($s1)\n  < | lw $v1, 0x6c($sp) | \n  > |  | sw $a1, 0x30($s1)\n  > |  | sw $a2, 0x44($s1)\n  r | sh $s0, 0x4a($s2) | sh $s0, 0x4a($s1)\n  o | sll $s0, $s0, 0x10 | \n  < | lw $a1, 0x10($s2) | \n  o | sra $s0, $s0, 0x10 | \n  r | sw $v0, 0x34($s2) | sw $v1, 0x34($s1)\n  r | sw $v1, 0x38($s2) | sw $a0, 0x38($s1)\n  r | lh $a0, 0x70($a1) | lh $a0, 0x70($v0)\n  r | lw $v0, 0x74($a1) | lw $v0, 0x74($v0)\n  r | addu $a0, $s2, $a0 | addu $a0, $s1, $a0\n  o |  | sll $s0, $s0, 0x10\n  o |  | sra $s0, $s0, 0x10\n  r | lhu $v0, 0x4a($s2) | lhu $v0, 0x4a($s1)\n  r | sh $v0, 0x48($s2) | sh $v0, 0x48($s1)\n  r | lw $v0, 0x10($s2) | lw $v0, 0x10($s1)\n  r | addu $a0, $s2, $a0 | addu $a0, $s1, $a0\n  r | sh $v0, 0x48($s2) | sh $v0, 0x48($s1)\n  r | move $s1, $zero | move $s2, $zero\n  r | addiu $s3, $s2, 8 | addiu $s3, $s1, 8\n  r | lh $v0, 0x48($s2) | lh $v0, 0x48($s1)\n  r | slt $v0, $s1, $v0 | slt $v0, $s2, $v0\n  < | addiu $a1, $sp, 0x38 | \n  < | sw $s0, 0x18($sp) | \n  < | sw $s0, 0x30($sp) | \n  i | sw $s0, 0x28($sp) | sw $s3, 0x10($sp)\n  < | sw $s3, 0x38($sp) | \n  i | addiu $s0, $s0, 0x4c | addiu $a1, $sp, 0x10\n  < | lw $v0, 0x28($sp) | \n  ... 12 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $s2 (14 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 124 (1.00), pseudo 125 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 124 (1.00), pseudo 125 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 57 takes a value computed from the result ($v0) of the call to a pointer (insn 51).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 124 (1.00), pseudo 125 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s2 where the target has $s1 (2 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 90 (0.21), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 57 takes a value computed from the result ($v0) of the call to a pointer (insn 51).\n  $a0 where the target has $v1 (1 row):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 85 (0.12)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 49 puts a value computed from pseudo 93 i",
-  "by": "manual-016c1c3d9182457d",
-  "created_at": 1797028494.129321,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
  },
  {
   "function": "main",
@@ -14561,15 +14526,6 @@
   "score_before": 3267,
   "score_after": 3209,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dfb14ff4adc2808dcccb62adec1d222f43ac5200790987f3ca8b08ef2913e36c"
- },
- {
-  "function": "func_80023634",
-  "text": "Not matched. Best stays saved m2c draft (2567). My clean rewrite (plain loop over D_80081B20 with 0x4C stride, head=arg0+8, vtable calls via casted fn pointers) scores 3252: frame is 0x28 where the target is 0x58. Target keeps s0..s3 + ra and writes s0 into three stack slots (0x18, 0x28, 0x30) plus the list head at 0x38 each iteration, i.e. the original has several dead pointer locals (sp18/sp20/sp28/sp30 in m2c) that the compiler keeps live. Next step: declare those four pointer locals in the loop body (assign each from the element pointer, even if unused) and keep the list head as a local whose address is taken, then check frame size before tuning registers. Argument stores at 0x30/0x34/0x38/0x44 and the 0x68/0x6C stack-arg loads are otherwise right.\nclean rewrite with plain loop, no dead locals, vtable calls via casted pointers\n3252, frame 0x28 vs target 0x58; still worse than saved best 2567",
-  "by": "claude-haiku-69",
-  "created_at": 1797192302.809516,
-  "score_before": 2567,
-  "score_after": 2567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
  },
  {
   "function": "deleteSaveSlot",
@@ -20769,5 +20725,49 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:448cb72bfe84f95d7cf343bb1fe49502bd75270c961f420c91d619b71159efe4"
+ },
+ {
+  "function": "func_80023634",
+  "text": "No saved best existed. Draft used s32 pointer arithmetic for the 0x4C-byte node stride, multiplying the intended stride by four in both loop and final selected-node address; corrected to byte arithmetic. It also failed compilation because the second virtual call was declared with two mandatory args but supplied one. Using an unspecified argument list compiles and scores 2639 under current SN281. Candidate not submitted: first virtual call retains a1=vtable while second does not reset a1, and dynamic method argument contract has not been established. The target also has extra unobserved stack copies around list insertion; do not add phantom locals merely for its frame.",
+  "by": "manual-016c1c3d9182457d",
+  "created_at": 1797025155.835697,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80023634",
+  "text": "Update: matched func_80023CB4 invokes the same object+0x10 virtual slot +0x74 with only the signed-byte-adjusted receiver. This supports correcting both virtual calls to one argument; combined with target-backed 0x4C-byte node stride and array declaration, the first compiling source was recorded as attempt 184683624149, score 2988. It supersedes my prior no-submission note. It preserves the target return-dependent second invocation and all global/list effects. Remaining gap mainly target stack-copy rows; existing dead locals remain unobserved and no extra phantom padding was introduced.",
+  "by": "manual-016c1c3d9182457d",
+  "created_at": 1797025637.683596,
+  "score_before": 2988,
+  "score_after": 2988,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
+ },
+ {
+  "function": "func_80023634",
+  "text": "Update: current revision 54ef25cc8205fdc9da05 / attempt 184683624156 removes inherited unobserved sp18/sp20/sp28/sp30 local copies while retaining the call-visible sp38, and still scores 2567. The app notes that historical same-score best is a different source and may retain those dead locals; use the current revision for clean continuation. Earlier list-head caching explains 2988 to 2567 and matches target computing arg0+8 once before loop.",
+  "by": "manual-016c1c3d9182457d",
+  "created_at": 1797025945.913879,
+  "score_before": 2988,
+  "score_after": 2567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
+ },
+ {
+  "function": "func_80023634",
+  "text": "Hand-off of func_80023634: best 2567 (52 differing rows) in /tmp/dd-terra1k/no_dead.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x58 | addiu $sp, $sp, -0x30\n  i | sw $s2, 0x48($sp) | sw $s1, 0x1c($sp)\n  r | move $s2, $a0 | move $s1, $a0\n  | | sw $ra, 0x50($sp) | lw $v1, 0x40($sp)\n  | | sw $s3, 0x4c($sp) | lw $a0, 0x44($sp)\n  i | sw $s1, 0x44($sp) | sw $ra, 0x28($sp)\n  i | sw $s0, 0x40($sp) | sw $s3, 0x24($sp)\n  i | sw $a1, 0x30($s2) | sw $s2, 0x20($sp)\n  i | sw $a2, 0x44($s2) | sw $s0, 0x18($sp)\n  i | lw $v0, 0x68($sp) | lw $v0, 0x10($s1)\n  < | lw $v1, 0x6c($sp) | \n  > |  | sw $a1, 0x30($s1)\n  > |  | sw $a2, 0x44($s1)\n  r | sh $s0, 0x4a($s2) | sh $s0, 0x4a($s1)\n  o | sll $s0, $s0, 0x10 | \n  < | lw $a1, 0x10($s2) | \n  o | sra $s0, $s0, 0x10 | \n  r | sw $v0, 0x34($s2) | sw $v1, 0x34($s1)\n  r | sw $v1, 0x38($s2) | sw $a0, 0x38($s1)\n  r | lh $a0, 0x70($a1) | lh $a0, 0x70($v0)\n  r | lw $v0, 0x74($a1) | lw $v0, 0x74($v0)\n  r | addu $a0, $s2, $a0 | addu $a0, $s1, $a0\n  o |  | sll $s0, $s0, 0x10\n  o |  | sra $s0, $s0, 0x10\n  r | lhu $v0, 0x4a($s2) | lhu $v0, 0x4a($s1)\n  r | sh $v0, 0x48($s2) | sh $v0, 0x48($s1)\n  r | lw $v0, 0x10($s2) | lw $v0, 0x10($s1)\n  r | addu $a0, $s2, $a0 | addu $a0, $s1, $a0\n  r | sh $v0, 0x48($s2) | sh $v0, 0x48($s1)\n  r | move $s1, $zero | move $s2, $zero\n  r | addiu $s3, $s2, 8 | addiu $s3, $s1, 8\n  r | lh $v0, 0x48($s2) | lh $v0, 0x48($s1)\n  r | slt $v0, $s1, $v0 | slt $v0, $s2, $v0\n  < | addiu $a1, $sp, 0x38 | \n  < | sw $s0, 0x18($sp) | \n  < | sw $s0, 0x30($sp) | \n  i | sw $s0, 0x28($sp) | sw $s3, 0x10($sp)\n  < | sw $s3, 0x38($sp) | \n  i | addiu $s0, $s0, 0x4c | addiu $a1, $sp, 0x10\n  < | lw $v0, 0x28($sp) | \n  ... 12 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $s2 (14 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 124 (1.00), pseudo 125 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 124 (1.00), pseudo 125 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 57 takes a value computed from the result ($v0) of the call to a pointer (insn 51).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 124 (1.00), pseudo 125 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s2 where the target has $s1 (2 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 90 (0.21), pseudo 91 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 57 takes a value computed from the result ($v0) of the call to a pointer (insn 51).\n  $a0 where the target has $v1 (1 row):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 85 (0.12)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 49 puts a value computed from pseudo 93 i",
+  "by": "manual-016c1c3d9182457d",
+  "created_at": 1797028494.129321,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
+ },
+ {
+  "function": "func_80023634",
+  "text": "Not matched. Best stays saved m2c draft (2567). My clean rewrite (plain loop over D_80081B20 with 0x4C stride, head=arg0+8, vtable calls via casted fn pointers) scores 3252: frame is 0x28 where the target is 0x58. Target keeps s0..s3 + ra and writes s0 into three stack slots (0x18, 0x28, 0x30) plus the list head at 0x38 each iteration, i.e. the original has several dead pointer locals (sp18/sp20/sp28/sp30 in m2c) that the compiler keeps live. Next step: declare those four pointer locals in the loop body (assign each from the element pointer, even if unused) and keep the list head as a local whose address is taken, then check frame size before tuning registers. Argument stores at 0x30/0x34/0x38/0x44 and the 0x68/0x6C stack-arg loads are otherwise right.\nclean rewrite with plain loop, no dead locals, vtable calls via casted pointers\n3252, frame 0x28 vs target 0x58; still worse than saved best 2567",
+  "by": "claude-haiku-69",
+  "created_at": 1797192302.809516,
+  "score_before": 2567,
+  "score_after": 2567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
  }
 ]

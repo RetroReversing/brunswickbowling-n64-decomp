@@ -44,11 +44,16 @@ void func_80023634(void *arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5)
         temp_a1_a1 = (*(s32 **)((s8 *)arg0 + 0x10));
         ((__repair_record_arg0*)arg0)->field_48 = (*(s32 (**)(void *))((s8 *)temp_a1_a1 + 0x74))(arg0 + (*(s16 *)((s8 *)temp_a1_a1 + 0x70)));
     }
-    /*__repair_loop_weight*/do { var_s1 = 0; } while (0);
+    { /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0);} while (0); }
     list_head = (u8 *)arg0 + 8;
     var_s0 = tempoEventTable;
 loop_4:
-    if (var_s1 < (s16) ((__repair_record_arg0*)arg0)->field_48) {
+    if (!(var_s1 < (s16) ((__repair_record_arg0*)arg0)->field_48)) {
+    func_800233FC(arg0, -0x140);
+    setActiveObject(&tempoEventObj, NULL, 0);
+    setActiveObject(&tempoEventObj, tempoEventTable + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
+}
+    else {
         frame.sp18 = var_s0;
         frame.sp30 = var_s0;
         frame.sp28 = var_s0;
@@ -59,8 +64,4 @@ loop_4:
         frame.sp20 = frame.sp28;
         frame.sp10 = frame.sp18;
         goto loop_4;
-    }
-    func_800233FC(arg0, -0x140);
-    setActiveObject(&tempoEventObj, NULL, 0);
-    setActiveObject(&tempoEventObj, tempoEventTable + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
-}
+    }}
