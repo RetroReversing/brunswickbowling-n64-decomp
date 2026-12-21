@@ -100988,6 +100988,76 @@
    "vram": 2147829284,
    "unit": "local_source_184683594892",
    "mode": "rom"
+  },
+  "sendDebugString": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "91c515f3b3fb0a2af832b6e6edd2612050a11577a7602c29959afdb6bbb854f6",
+   "recorded_at": 1797839108.537823,
+   "attempt_id": 184683632122,
+   "source_sha256": "c16c4ce9b694c80989b19a12673adcf31df1f6447a780b43cf59a8d9e12dfd36",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "c0bfddf50b072e6774c62fe402e9ade8feaf0ebedd5830baa13157dd0fcf31ac",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "704713dbd56e72d1972b7c413bdb811d0626bd478abb5550024b5b93ea7b9408",
+   "relocations_sha256": "380cec7c52aaa3a117d7c645761d316507de7872deb896e3af991329bf3de91e",
+   "vram": 2147855956,
+   "unit": "code_80044808_05AE54",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -102324,7 +102394,8 @@
   "b96af906dc11c29ebd04fc7df7f835f0e8130247cd0424993884afe5c6bc88d1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK clearScoreEntryDirty();                            /* extern */\n\n/* Zeroes two s16 fields at +0x24 and +0x26, then clears the entry's dirty state, for a newly allocated score window. */ /* Clears the window's scroll offsets (+0x24, +0x26) and its dirty flag so it redraws from a clean state. */ void resetScoreWindowState(void *window) {\n    M2C_FIELD(window, s16 *, 0x24) = 0;\n    M2C_FIELD(window, s16 *, 0x26) = 0;\n    clearScoreEntryDirty();\n}\n",
   "154cc46c55214b2127ea9121324af24aa0ceb571b5a19423e0a38a1edd7fe851": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Clears the entry's dirty counter (+0x16) and copies its +0x1C value into +0x18. */ void clearScoreEntryDirty(void *entry) {\n    M2C_FIELD(entry, s16 *, 0x16) = 0;\n    M2C_FIELD(entry, s32 *, 0x18) = (s32) M2C_FIELD(entry, s32 *, 0x1C);\n}\n",
   "52d1336293b062f1c1c4e5cf872f9c51a7550d39ac2ef6c233ffd90b7f2d66c9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 heapCursor;\n\n/* Bump allocator: returns the current heap cursor and advances it by size, rounded up to 8 bytes. */ s32 allocHeapBytes(s32 size) {\n    s32 oldCursor;\n\n    oldCursor = heapCursor;\n    heapCursor = (oldCursor + size + 7) & ~7;\n    return oldCursor;\n}\n",
-  "700f4ace4993b091336f7e33f46c40bc32de9389c48d61a12c0bbf30f07ca9b2": "/* identical to func_8000A6B4 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000B6D0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* Returns the length of a NUL-terminated name, counting the terminator; an empty name returns 1. */ s32 nameLengthWithNul(u8 *name)\n{\n    u8 *end;\n\n    end = name + 1;\n    if (*name != 0) {\n        do {\n        } while (*end++ != 0);\n    }\n    return end - name;\n}\n"
+  "700f4ace4993b091336f7e33f46c40bc32de9389c48d61a12c0bbf30f07ca9b2": "/* identical to func_8000A6B4 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000B6D0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* Returns the length of a NUL-terminated name, counting the terminator; an empty name returns 1. */ s32 nameLengthWithNul(u8 *name)\n{\n    u8 *end;\n\n    end = name + 1;\n    if (*name != 0) {\n        do {\n        } while (*end++ != 0);\n    }\n    return end - name;\n}\n",
+  "c16c4ce9b694c80989b19a12673adcf31df1f6447a780b43cf59a8d9e12dfd36": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sendDebugCommand(M2C_UNK, s32);                /* extern */\n\n/* Sends a string pointer to the debug port with command 0xFE02. */ void sendDebugString(s32 str) {\n    sendDebugCommand(0xFE02, str);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
