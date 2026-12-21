@@ -14564,6 +14564,19 @@
    "timeout": 20,
    "function": "getSeqFallbackBank",
    "vram": 2147859660
+  },
+  "376472:2147860120": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "setVoiceBank",
+   "vram": 2147860120
   }
  },
  "instructions": "",
@@ -15057,7 +15070,8 @@
   "code_8000EBB0_0392EC": "common_code_8000EBB0_0392EC.h",
   "code_80044808_0463E4": "common_code_80044808_0463E4.h",
   "code_80044808_05A114": "common_code_80044808_05A114.h",
-  "code_80044808_05BC44": "common_code_80044808_05BC44.h"
+  "code_80044808_05BC44": "common_code_80044808_05BC44.h",
+  "code_80044808_05BE0C": "common_code_80044808_05BE0C.h"
  },
  "functions": {
   "func_80003390": {
@@ -24326,6 +24340,11 @@
   },
   "getSeqFallbackBank": {
    "vram": 2147859660,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "setVoiceBank": {
+   "vram": 2147860120,
    "matched_by": "autopilot",
    "readable": true
   }
