@@ -14551,6 +14551,19 @@
    "timeout": 20,
    "function": "setRngState",
    "vram": 2147852564
+  },
+  "376012:2147859660": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "getSeqFallbackBank",
+   "vram": 2147859660
   }
  },
  "instructions": "",
@@ -15043,7 +15056,8 @@
   "code_8000EBB0_03419C": "common_code_8000EBB0_03419C.h",
   "code_8000EBB0_0392EC": "common_code_8000EBB0_0392EC.h",
   "code_80044808_0463E4": "common_code_80044808_0463E4.h",
-  "code_80044808_05A114": "common_code_80044808_05A114.h"
+  "code_80044808_05A114": "common_code_80044808_05A114.h",
+  "code_80044808_05BC44": "common_code_80044808_05BC44.h"
  },
  "functions": {
   "func_80003390": {
@@ -24307,6 +24321,11 @@
   },
   "setRngState": {
    "vram": 2147852564,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getSeqFallbackBank": {
+   "vram": 2147859660,
    "matched_by": "autopilot",
    "readable": true
   }
