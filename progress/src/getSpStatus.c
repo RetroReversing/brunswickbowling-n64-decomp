@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getSpStatus(void) {
+/* Reads the RSP SP_STATUS register (0xA4040010) to check whether the RSP is halted or busy. */ s32 getSpStatus(void) {
     return *(volatile s32 *)0xA4040010;
 }
