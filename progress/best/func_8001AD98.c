@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001A444();
+void updateVoiceState();
 void func_8001AA60();
 u32 randRange();
 s32 func_8000FB40();
@@ -31,7 +31,7 @@ extern char D_80082368[];
 extern char D_800827A4[];
 extern char D_800827C4[];
 extern char D_80082ED0[];
-extern s32 D_80089248;
+extern s32 menuCursorMode;
 extern s32 D_8008996C;
 extern char D_8008B470[];
 extern char D_8008C5F8[];
@@ -111,14 +111,14 @@ void func_8001AD98(void *arg0) {
     D_80092524 = 0;
     D_800925F0 = 0;
     func_8001AA60(arg0, (s32) &D_8008C5F8);
-    func_8001A444(D_80082ED0);
+    updateVoiceState(D_80082ED0);
     func_80032870(D_8008B470);
-    if ((D_80089248 ^ 1) == 0) {
+    if ((menuCursorMode ^ 1) == 0) {
         var_a0_3 = 2;
         var_v0 = randRange(var_a0_3);
     } else {
         var_a0_3_b1 = 4;
-        if ((D_80089248 ^ 2) == 0) {
+        if ((menuCursorMode ^ 2) == 0) {
             var_v0 = randRange(2) + 2;
         } else {
             var_v0 = randRange(var_a0_3_b1);

@@ -21,7 +21,7 @@ M2C_UNK func_8003EB8C(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_800835DC;
 extern s32 D_800835E0;
-extern M2C_UNK D_80083AF0;
+extern M2C_UNK scoreScreenObj;
 extern M2C_UNK D_8008C8F4;
 extern M2C_UNK hudRec;
 
@@ -32,14 +32,14 @@ void updateHudRecord(void *hudRecord) {
 
     currentValue = func_80023DC0();
     if (D_800835E0 >= 0) {
-        freeSpriteGroup(&D_80083AF0);
+        freeSpriteGroup(&scoreScreenObj);
         func_80037900(&D_8008C8F4, 0x19, 0x4E2);
         func_80045278(&hudRec, 0);
         func_80037908(&D_8008C8F4, 0x4E2);
         D_800835E0 = -1;
     }
     if (D_800835DC != currentValue) {
-        func_8003EB8C(&D_80083AF0, currentValue);
+        func_8003EB8C(&scoreScreenObj, currentValue);
         D_800835DC = currentValue;
         goto block_6;
     }

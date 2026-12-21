@@ -12,7 +12,7 @@ extern u32 D_8009DB68;
 extern u32 D_8009DB6C;
 extern u32 D_8009DE10;
 extern s32 D_800A1FD0;
-extern unsigned char D_800A2100;
+extern unsigned char lastFrameTick;
 extern u32 D_800A2104;
 extern volatile unsigned long D_800A2108;
 inline static int inline_fn(s16 arg0, int arg1)
@@ -53,7 +53,7 @@ void func_800528C0(void)
       temp_ret = osGetTime();
       ;
       temp_a1 = inline_fn2(temp_v1_2, D_800A2104);
-      *((u32 *) 0x8009db68) = (u32) func_800570C0((inline_fn2(inline_fn2(temp_ret, D_800A2100), ((u32) temp_ret) < ((u32) D_800A2104)) << 6) | (temp_a1 >> 0x1A), temp_a1 << 6, 0, 0xBB8);
+      *((u32 *) 0x8009db68) = (u32) func_800570C0((inline_fn2(inline_fn2(temp_ret, lastFrameTick), ((u32) temp_ret) < ((u32) D_800A2104)) << 6) | (temp_a1 >> 0x1A), temp_a1 << 6, 0, 0xBB8);
       gfxFrameCount = gfxFrameCount - (1);
       *((s32 *) (((s8 *) temp_s1) + 0x220C)) = 3;
       continue;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80013B4C(s32 *, s32, void *, s32, s32 *); /* extern */
-s32 func_800162E0(s32 *, s32 **, s32); /* extern */
+s32 setActiveObject(s32 *, s32 **, s32); /* extern */
 s32 listInsertAfter();       /* extern */
 extern s32 * data_80081CE8;
 extern s32 *D_80081CE8;
@@ -84,6 +84,6 @@ loop_1:
         { var_s2 += 16; }
         goto loop_1;
     }
-    func_800162E0(&tempoEventObj, &D_80081CE8, 0);
+    setActiveObject(&tempoEventObj, &D_80081CE8, 0);
 }
  }

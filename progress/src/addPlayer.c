@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 loadPlayerConfig();
 s32 packPlayerRecord();
-s32 func_800132BC();
+s32 resetPlayerTables();
 extern struct { s32 value; } D_8007DA40;
 extern char playerRecs[];
 extern s32 currentPlayer;
@@ -31,7 +31,7 @@ struct __rows_D_8007DA48_1c4 { struct { char p0[0x1b8]; u8 m1b8; char p1b9[0xb];
 
 
     if (D_80082760 != 0) {
-        func_800132BC(0);
+        resetPlayerTables(0);
     }
     currentPlayer = D_8007DA40.value;
     rec = (D_8007DA40.value * 0x1C4) + playerRecs;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BDE4();
+s32 queueItem();
 s32 defaultMessageHandler();
 s32 startVoiceRequest();
 extern char D_80082F78[];
@@ -25,7 +25,7 @@ s32 func_8001D890(s32 arg0, s32 arg1, s32 arg2) {
         ret = defaultMessageHandler(arg0, arg1 & 0xFF);
     } else {
         startVoiceRequest(D_8008C894, 0);
-        func_8001BDE4(D_80082F78, D_800833B0);
+        queueItem(D_80082F78, D_800833B0);
         ret = 0;
     }
     return ret;

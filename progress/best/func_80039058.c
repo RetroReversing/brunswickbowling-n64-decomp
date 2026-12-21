@@ -20,7 +20,7 @@ extern int D_80089864;
 extern unsigned char D_80089860;
 void packPlayerRecord();
 void startVoiceRequest();
-void func_80038FD0();
+void releaseVoiceNode();
 s32 func_8003FE98();
 extern char playerRecs[];
 extern s32 currentPlayer;
@@ -61,7 +61,7 @@ s32 func_80039058(void *arg0, u8 arg1, s32 arg2) {
             packPlayerRecord((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), temp_a1, 1);
         }
         startVoiceRequest(D_8008C864, 1);
-        func_80038FD0(arg0);
+        releaseVoiceNode(arg0);
     }
     return 0;
 }

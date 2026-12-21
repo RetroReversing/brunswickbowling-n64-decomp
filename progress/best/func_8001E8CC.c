@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800137B0();
+s32 setTempoEventLayout();
 s16 func_8001E4C0();
 void *getPakEntry();
-s32 func_800208B0();
+s32 findPakEntryMatch();
 s32 func_800233FC();
 s32 func_80023B50();
 s32 func_8004FC3C();
@@ -88,7 +88,7 @@ loop_4:
                     temp_v0_3 = M2C_FIELD(temp_v0_2, u8 *, 1) == 0;
                 }
                 __base_D_8007DA48 = playerRecs;
-                if ((temp_v0_3 == 0) && (func_800208B0(saveStream, (currentPlayer * 0x1C4) + __base_D_8007DA48 + 8) == 0))
+                if ((temp_v0_3 == 0) && (findPakEntryMatch(saveStream, (currentPlayer * 0x1C4) + __base_D_8007DA48 + 8) == 0))
                 {
                     var_s1 = 1;
                 }
@@ -132,7 +132,7 @@ loop_4:
 block_23:
                 var_a1 = D_8008AFCC;
 block_24:
-                do { do { do { do { do { func_800137B0(arg0, var_s0, var_a1, -1, -1); } while (0); } while (0); } while (0); } while (0); } while (0);
+                do { do { do { do { do { setTempoEventLayout(arg0, var_s0, var_a1, -1, -1); } while (0); } while (0); } while (0); } while (0); } while (0);
             }
             do { var_s0 += 19; } while (0);
             do { var_s4 += 0x10; } while (0);
@@ -169,7 +169,7 @@ block_24:
                     {
                         var_a1_2 = D_8008AFCC;
                     }
-                    do { func_800137B0(((s32 *)((u8 *)D_80081B20 + var_s1 * 76)), var_a1_2, -1, -1); } while (0);
+                    do { setTempoEventLayout(((s32 *)((u8 *)D_80081B20 + var_s1 * 76)), var_a1_2, -1, -1); } while (0);
                 } } while (0);
 }
     }

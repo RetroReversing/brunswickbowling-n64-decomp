@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800162E0(void **, void *, s32); /* matched callee */
+void setActiveObject(void **, void *, s32); /* matched callee */
 void listInsertAfter(void *, void **); /* matched callee */
 s32 func_800233FC(void *, s32);             /* extern */
 extern u8 D_80081B20[];
@@ -61,6 +61,6 @@ loop_4:
         goto loop_4;
     }
     func_800233FC(arg0, -0x140);
-    func_800162E0(&tempoEventObj, NULL, 0);
-    func_800162E0(&tempoEventObj, D_80081B20 + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
+    setActiveObject(&tempoEventObj, NULL, 0);
+    setActiveObject(&tempoEventObj, D_80081B20 + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
 }

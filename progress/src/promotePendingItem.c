@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void listInsertAfter(void *, void **);               /* extern */
-M2C_UNK func_80025484(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK layoutNameMenu(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 typedef struct { unsigned char pad_0[8]; void *field_8; unsigned char pad_C[16]; void * field_1C; void * field_20; } __repair_record_arg0;
 typedef struct {
@@ -34,7 +34,7 @@ typedef struct {
     oldActive = ((__repair_record_arg0*)slot)->field_1C;
     M2C_FIELD(M2C_FIELD(oldActive, void **, 0), void ***, 4) = (void **) M2C_FIELD(oldActive, void ***, 4);
     *M2C_FIELD(oldActive, void ***, 4) = M2C_FIELD(oldActive, void **, 0);
-    func_80025484(0, -1, -1, 0);
+    layoutNameMenu(0, -1, -1, 0);
     ((__repair_record_arg0*)slot)->field_1C = ((__repair_record_arg0*)slot)->field_20;
     ((__repair_record_arg0*)slot)->field_20 = NULL;
     newActive = ((__repair_record_arg0*)slot)->field_1C;

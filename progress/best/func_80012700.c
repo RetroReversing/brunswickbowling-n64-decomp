@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_80082760[2];
-s32 func_8001268C();
+s32 getModeAdjustedPoints();
 s32 func_8002AAC0();
 s32 randRange();
 extern char D_8007F598[];
@@ -68,7 +68,7 @@ s16 func_80012700(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         temp_v0_3 = *temp_v1_3;
         M2C_FIELD(temp_v0_3, s32 (**)(void *), 0x34)(temp_v1_3 + M2C_FIELD(temp_v0_3, s16 *, 0x30));
     }
-    temp_s6 = (func_8001268C(arg0) & 0xFF); temp_s1 = 2 * temp_s6;
+    temp_s6 = (getModeAdjustedPoints(arg0) & 0xFF); temp_s1 = 2 * temp_s6;
     temp_s7 = temp_s1 + D_8007F598;
     temp_s2 = temp_s1 + D_8007F5A8;
     do {

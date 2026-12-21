@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80037744();
-extern char D_8008BA90[];
+extern char gameState[];
 extern char soundVoiceRequest[];
 extern u8 soundVariantPlaying;
 
@@ -28,7 +28,7 @@ void stopActiveSoundVoice(void *arg0) {
 
     if (soundVariantPlaying != 0) {
         func_80037744(soundVoiceRequest);
-        __base_D_8008BA90 = D_8008BA90;
+        __base_D_8008BA90 = gameState;
         do { do { temp_a0 = __base_D_8008BA90 + 8; } while (0); } while (0);
         (*(s8 *)((s8 *)arg0 + 0x14)) = 0;
         (*(s8 *)((s8 *)arg0 + 0x15)) = 0;

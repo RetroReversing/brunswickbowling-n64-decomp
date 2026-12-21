@@ -27,7 +27,7 @@ M2C_UNK func_800407F0(M2C_UNK *, s32);              /* extern */
 s32 readBowlerFromPak(M2C_UNK *, s32);                  /* extern */
 M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
-s32 func_8004684C(s32);                             /* extern */
+s32 waitFrames(s32);                             /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK queueDrawRec(s32 *, M2C_UNK);              /* extern */
 M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, s32);       /* extern */
@@ -96,7 +96,7 @@ typedef struct {
     char pad0[0xA0];
     s32 mA0;
 } Rec_func_80035F18_D_80083AF0;
-extern Rec_func_80035F18_D_80083AF0 D_80083AF0;
+extern Rec_func_80035F18_D_80083AF0 scoreScreenObj;
 
 static inline int repair_nonzero(int value) { return value != 0; }
 s32 func_80035F18(s32 arg0, s32 arg1, s32 arg2) {
@@ -233,7 +233,7 @@ block_21:
                         func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                         finishHudFrame(&hudRec);
                     }
-                    func_8004684C(randRange(0x14) + 0x41);
+                    waitFrames(randRange(0x14) + 0x41);
                     temp_s0 = readBowlerFromPak(&pfsOpState, (*(&arg0)));
                     func_80020540(&saveStream);
                     func_800407F0(&pfsOpState, (*(&arg0)));
@@ -270,11 +270,11 @@ block_21:
                         func_80039738(&D_8008CEB0, 7, 1, 0x140, 0x73, &D_80077D14);
                         finishHudFrame(&hudRec);
                     }
-                    func_8004684C(randRange(0x14) + 0x41);
-                    D_80083AF0.mA0 = 0;
+                    waitFrames(randRange(0x14) + 0x41);
+                    scoreScreenObj.mA0 = 0;
                     func_80020578(&saveStream);
                     func_80020D48(&saveStream);
-                    D_80083AF0.mA0 = 1;
+                    scoreScreenObj.mA0 = 1;
                     D_80089070.value = 0;
                     D_8008BB30 = 1;
                     return 1;
@@ -323,7 +323,7 @@ loop_40:
                         var_s3 = temp_v0_5;
                         
                     }
-                    func_8004684C((var_s0_4 = 1, 1));
+                    waitFrames((var_s0_4 = 1, 1));
                     if (repair_nonzero(var_s0_4))
                     {
                         goto block_56;
@@ -332,10 +332,10 @@ loop_40:
                 }
                 var_s3 = 1;
 block_56:
-                func_8004684C(1);
+                waitFrames(1);
                 if (var_s3 != sentinel_const0)
                 {
-                    temp_v0 = func_8004684C(1);
+                    temp_v0 = waitFrames(1);
                     if (sp58[0] != sentinel_const0)
                     {
                         return temp_v0;

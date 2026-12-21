@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 calcScaledPoints();
+s32 calcPlacePoints();
 extern char playerNames[];
 extern u8 playerOrder;
 extern char pointsConfigTable[];
@@ -44,6 +44,6 @@ void loadPlayerRecord(void *game, s32 playerId, u16 *slotIndex, void **recOut, s
     *outByte40 = (s16) M2C_FIELD(rec, u8 *, 0x40);
     *outByte41 = (s16) M2C_FIELD(rec, u8 *, 0x41);
     __base_D_8008B130 = pointsConfigTable;
-    *outLookup = calcScaledPoints((s16) *slotIndex, *(s32 *)((u32)__base_D_8008B130 + (u32)M2C_FIELD(game, s32 *, 0x28) * 0x1C + 0x10));
+    *outLookup = calcPlacePoints((s16) *slotIndex, *(s32 *)((u32)__base_D_8008B130 + (u32)M2C_FIELD(game, s32 *, 0x28) * 0x1C + 0x10));
     *outValue28 = M2C_FIELD(rec, s32 *, 0x28);
 }

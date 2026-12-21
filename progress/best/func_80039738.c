@@ -8,7 +8,7 @@ extern D8E8T hudSuppressFlag;
 extern s32 D_8008C5D0;
 extern Slot D_8008CD70, D_8008CDF0, D_8008CE30, D_8008CDB0, D_8008CCF0, D_8008CD30, D_8008CE70;
 extern s32 measureNameWidth(s32 *, u8 *);
-extern void func_80051188(void *);
+extern void queueDrawRecord(void *);
 
 #define A0U16(off) (*(u16 *)((u8 *)arg0 + (off)))
 #define TBLE(i) (((Glyph *) arg0[0])[i])
@@ -118,7 +118,7 @@ void func_80039738(s32 *arg0, u32 arg1, s32 arg2, s32 arg3, u16 arg4, u8 *arg5) 
             if (arg0[2] == 0xE) {
                 s0->m12 = s0->m12 - 3;
             }
-            func_80051188((u8 *)s0 + 0xC);
+            queueDrawRecord((u8 *)s0 + 0xC);
             s2 += s0->m16;
         } else {
             idx = *s4 - 0x20;

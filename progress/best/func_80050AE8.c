@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 dmaReadUnaligned();
-s32 func_80050BE4();
+s32 relocateChunk();
 s32 func_800548DC();
 extern volatile s32 D_80095CF0;
 extern s32 D_8009DA78;
@@ -43,5 +43,5 @@ void func_80050AE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         D_80095CF0 = 0;
         break;
     }
-    { func_80050BE4(arg2, arg0, arg5); }
+    { relocateChunk(arg2, arg0, arg5); }
 }

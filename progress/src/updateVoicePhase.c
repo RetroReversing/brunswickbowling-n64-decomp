@@ -1,6 +1,6 @@
 extern s32 func_80016868(void *);
 extern s32 func_80037DCC(void *);
-extern s32 func_80037E40(void *);
+extern s32 startVoiceCues(void *);
 extern s32 func_80037F38(void *);
 extern s32 syncEntryTable(void *);
 extern s32 func_80047B44(void *);
@@ -27,7 +27,7 @@ s32 updateVoicePhase(void *voice) {
             func_80037F38(voiceSlotBase);
             break;
         case 5:
-            func_80037E40(voiceSlotBase);
+            startVoiceCues(voiceSlotBase);
             break;
         case 0:
         case 1:

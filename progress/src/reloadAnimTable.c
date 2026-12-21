@@ -17,7 +17,7 @@ M2C_UNK clearAnimEntry(void *);                      /* extern */
 M2C_UNK syncEntryTable(void *);                      /* extern */
 s32 heapAllocAligned(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK func_8004CBA0(s32, s32);                    /* extern */
-extern s32 D_80095B10;
+extern s32 slotHeapBlock;
 extern s32 scoreHeap;
 
 typedef struct { u8 pad_0[0xC4]; s32 fC4; void * fC8; } PtrRec_arg0;
@@ -25,11 +25,11 @@ typedef struct { u8 pad_0[0xC4]; s32 fC4; void * fC8; } PtrRec_arg0;
     s32 result;
 
     clearAnimEntry(((PtrRec_arg0 *) owner)->fC8);
-    if (D_80095B10 != 0) {
-        func_8004CBA0(scoreHeap, D_80095B10);
+    if (slotHeapBlock != 0) {
+        func_8004CBA0(scoreHeap, slotHeapBlock);
     }
     M2C_FIELD(((PtrRec_arg0 *) owner)->fC8, s32 *, 0x20) = (s32) ((PtrRec_arg0 *) owner)->fC4;
-    D_80095B10 = heapAllocAligned(scoreHeap, M2C_FIELD(((PtrRec_arg0 *) owner)->fC8, s32 *, 4) * 0x10, 0x10);
+    slotHeapBlock = heapAllocAligned(scoreHeap, M2C_FIELD(((PtrRec_arg0 *) owner)->fC8, s32 *, 4) * 0x10, 0x10);
     result = func_80038AB0(animName, ((PtrRec_arg0 *) owner)->fC8);
     syncEntryTable(owner);
     return result;

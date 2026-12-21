@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK allocScoreBuffers();                            /* extern */
-M2C_UNK func_8004C850(M2C_UNK);                     /* extern */
+M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
 s32 allocDataBlock(M2C_UNK);                         /* extern */
 M2C_UNK func_8004D2E4(M2C_UNK);                     /* extern */
-M2C_UNK func_8004D638(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
+M2C_UNK setupDisplay(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 M2C_UNK func_8004E00C(M2C_UNK);                     /* extern */
 M2C_UNK initScoreDisplay(M2C_UNK);                     /* extern */
 M2C_UNK loadRomRecordTable(s32, M2C_UNK);                /* extern */
@@ -30,9 +30,9 @@ extern M2C_UNK func_8003A0D8;
     s32 dataBlock;
     s32 dataBuf;
 
-    func_8004C850(0x100);
+    initScoreNodePool(0x100);
     func_8004D2E4(0x40);
-    func_8004D638(sceneId, sceneMode, sceneParam, sceneFlags);
+    setupDisplay(sceneId, sceneMode, sceneParam, sceneFlags);
     func_8004E00C(1);
     initScoreDisplay(8);
     allocScoreBuffers();

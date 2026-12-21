@@ -1,8 +1,8 @@
-s32 func_80036DA4();
+s32 initTextObject();
 s32 func_80036E8C();
 s32 initSprite();
 s32 func_80037310();
-s32 func_8004684C();
+s32 waitFrames();
 extern char uiSpriteBank[];
 extern f32 D_8007972C;
 extern s32 D_80095CF0;
@@ -12,10 +12,10 @@ extern s32 D_80095CF0;
     char *spr;
     s32 savedFlag;
 
-    func_80036DA4(sprite);
+    initTextObject(sprite);
     savedFlag = D_80095CF0;
     D_80095CF0 = 0;
-    func_8004684C(2);
+    waitFrames(2);
     initSprite(sprite, spriteId, uiSpriteBank, 0);
     spr = sprite;
     *(s16 *)(spr + 0x10) = 0;
@@ -23,9 +23,9 @@ extern s32 D_80095CF0;
     *(f32 *)(spr + 0x2C) = 1.0f;
     *(f32 *)(spr + 0x30) = 1.0f;
     func_80037310(spr);
-    func_8004684C(1);
+    waitFrames(1);
     func_80037310(spr);
-    func_8004684C(1);
+    waitFrames(1);
     func_80036E8C(spr);
     D_80095CF0 = savedFlag;
 }

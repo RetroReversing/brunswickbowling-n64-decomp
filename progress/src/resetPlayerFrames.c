@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8002BE68(void *);                      /* extern */
-M2C_UNK func_8002C5CC(void *);                      /* extern */
+M2C_UNK resetFrame(void *);                      /* extern */
 
 /* Resets a player's ten frame records (0x14 bytes each, from +4) and sets the current frame to the first one that is not yet done. */ void resetPlayerFrames(void *player) {
     s32 frameIdx;
@@ -28,7 +28,7 @@ M2C_UNK func_8002C5CC(void *);                      /* extern */
     M2C_FIELD(player, s16 *, 0xD4) = 0x7FE0;
     M2C_FIELD(player, s32 *, 0xD0) = -1;
     do {
-        func_8002C5CC(player + frameOff);
+        resetFrame(player + frameOff);
         frameNo += 1;
         frameOff += 0x14;
     } while (frameNo < 8);

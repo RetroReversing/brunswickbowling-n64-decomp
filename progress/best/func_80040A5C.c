@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_80029B08();
-s32 func_8003E500();
+s32 loadIndexedPair();
 s32 sprintfToBuffer();
 extern char D_8007920C[];
 extern char D_80079210[];
@@ -26,7 +26,7 @@ extern char D_8007927C[];
 extern char D_80079298[];
 extern char D_800792B0[];
 extern s32 D_80083A70;
-extern char D_80083AF0[];
+extern char scoreScreenObj[];
 extern char D_8008CEB0[];
 extern char assignControllerText[];
 extern char selectMenuEntries[];
@@ -165,5 +165,5 @@ __repair_addr = (char *)((var_v0 + selectMenuEntries));
     do { sprintfToBuffer((arg1 << 5) + selectMenuText, D_80079298); } while (0);
     sprintfToBuffer((temp_s2_3 << 5) + selectMenuText, D_800792B0, *(s32 *)((var_s4 * 4) + D_8008E9E4));
     func_80029B08(D_80083A70, selectMenuEntries, temp_s2_3 + 1);
-    func_8003E500(D_80083AF0, 0x18);
+    loadIndexedPair(scoreScreenObj, 0x18);
 }

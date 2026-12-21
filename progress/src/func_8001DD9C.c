@@ -17,13 +17,13 @@ M2C_UNK freeSpriteGroup(M2C_UNK *);                   /* extern */
 M2C_UNK func_8003EB8C(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK initSceneObjects(M2C_UNK *);                   /* extern */
 extern M2C_UNK selectMenuList;
-extern M2C_UNK D_80083AF0;
+extern M2C_UNK scoreScreenObj;
 
 void func_8001DD9C(s32 arg0) {
     func_800233B0();
-    func_8003EB8C(&D_80083AF0, 0);
+    func_8003EB8C(&scoreScreenObj, 0);
     if (arg0 == &selectMenuList) {
-        freeSpriteGroup(&D_80083AF0);
-        initSceneObjects(&D_80083AF0);
+        freeSpriteGroup(&scoreScreenObj);
+        initSceneObjects(&scoreScreenObj);
     }
 }

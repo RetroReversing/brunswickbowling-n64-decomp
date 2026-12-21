@@ -18,7 +18,7 @@ extern int D_8008CC9C;
 extern int D_80089864;
 extern int D_8008EB3C;
 s32 func_80014530();
-s32 func_800163B0();
+s32 initPlayerList();
 s32 startLegalScreen();
 s32 func_80022B18();
 s32 func_800379D0();
@@ -33,15 +33,15 @@ s32 func_8003FF0C();
 s32 func_80041690();
 s32 showLegalSprite();
 s32 finishHudFrame();
-s32 func_800431F4();
+s32 randomizeUiSprite();
 s32 func_80045278();
-s32 func_8004684C();
+s32 waitFrames();
 extern char D_80077944[];
 extern char D_80077950[];
 extern char D_8007795C[];
 extern s32 D_80082040;
 extern char D_800827A4[];
-extern char D_80083AF0[];
+extern char scoreScreenObj[];
 extern char D_800890E8[];
 extern char D_800891B0[];
 extern char D_80089830[];
@@ -62,25 +62,25 @@ typedef struct { unsigned char head[0x8]; int field; } __repair_view8_s32;
     void *taskFuncsLate;
     s32 pad[16];
 
-    func_800431F4(hudRec);
-    initSceneObjects(D_80083AF0);
+    randomizeUiSprite(hudRec);
+    initSceneObjects(scoreScreenObj);
     func_80045278(hudRec, 0);
     showLegalSprite(hudRec, D_80077944);
-    func_8004684C(0x78);
+    waitFrames(0x78);
     func_80045278(hudRec, 1);
     showLegalSprite(hudRec, D_80077950);
-    func_8004684C(0x78);
+    waitFrames(0x78);
     func_80045278(hudRec, 1);
     showLegalSprite(hudRec, D_8007795C);
-    func_8004684C(0x78);
+    waitFrames(0x78);
     func_80045278(hudRec, 1);
     func_80022B18(D_800891B0);
     func_80041690(pfsOpState);
-    func_800163B0(D_800827A4);
-    func_8003F2F0(D_80083AF0);
+    initPlayerList(D_800827A4);
+    func_8003F2F0(scoreScreenObj);
     startLegalScreen(D_800890E8);
-    (((__repair_view9C_s32 *)&D_80083AF0)->field) = 0;
-    (((__repair_viewA0_s32 *)&D_80083AF0)->field) = 0;
+    (((__repair_view9C_s32 *)&scoreScreenObj)->field) = 0;
+    (((__repair_viewA0_s32 *)&scoreScreenObj)->field) = 0;
 for (;;)
 {
     buttons = func_8003FF0C(D_8008E9B0) & 0xFF;
@@ -103,9 +103,9 @@ for (;;)
     }
     taskFuncsLate = M2C_FIELD(task, void **, 0x10);
     M2C_FIELD(taskFuncsLate, s32 (**)(void *), 0x3C)(task + M2C_FIELD(taskFuncsLate, s16 *, 0x38));
-    updateSpriteSlots(D_80083AF0);
+    updateSpriteSlots(scoreScreenObj);
     if ((((__repair_view8_s32 *)&pfsOpState)->field) != 0) {
-        func_8003F358(D_80083AF0, 0);
+        func_8003F358(scoreScreenObj, 0);
     }
     finishHudFrame(hudRec);
     recordContPadSlot();

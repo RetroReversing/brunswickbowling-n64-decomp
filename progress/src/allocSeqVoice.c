@@ -43,8 +43,8 @@ typedef struct {
     u8 pad0[0xC];
     s32 *ids;
 } Owner;
-extern s32 voiceCount;
-extern Voice *voicePool;
+extern s32 voiceChannelCount;
+extern Voice *voiceChannels;
 extern Voice *seqVoicePool;
 
 /* Chooses a synth voice for a sequence channel. Voices 0-3 are reserved for
@@ -59,13 +59,13 @@ extern Voice *seqVoicePool;
     s32 minPrio;
 
     if (slot < 0) {
-        for (voiceIdx = 0, voice = voicePool; voiceIdx < 4; voiceIdx++, voice++) {
+        for (voiceIdx = 0, voice = voiceChannels; voiceIdx < 4; voiceIdx++, voice++) {
             if (voice->active == 0) {
                 return voiceIdx;
             }
         }
     }
-    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceCount; voiceIdx++, voice++) {
+    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceChannelCount; voiceIdx++, voice++) {
         if (voice->active == 0) {
             return voiceIdx;
         }
@@ -74,7 +74,7 @@ extern Voice *seqVoicePool;
     voice = seqVoicePool;
     minPrio = 0x7FFFFFFF;
     bestIdx = 3;
-    for (; voiceIdx < voiceCount; voiceIdx++, voice++) {
+    for (; voiceIdx < voiceChannelCount; voiceIdx++, voice++) {
         if (voice->busy != 0 && voice->prio <= minPrio) {
             minPrio = voice->prio;
             bestIdx = voiceIdx;
@@ -83,15 +83,15 @@ extern Voice *seqVoicePool;
     if (bestIdx >= 4) {
         return bestIdx;
     }
-    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceCount; voiceIdx++) {
+    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceChannelCount; voiceIdx++) {
         if (voice->busy == 0 && voice->owner != owner) {
             return voiceIdx;
         }
     }
-    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceCount; voiceIdx++, voice++) {
+    for (voiceIdx = 4, voice = seqVoicePool; voiceIdx < voiceChannelCount; voiceIdx++, voice++) {
         if (voice->owner == owner && owner->ids[slot] == voice->id) {
             return voiceIdx;
         }
     }
-    return slot % (voiceCount - 4) + 4;
+    return slot % (voiceChannelCount - 4) + 4;
 }

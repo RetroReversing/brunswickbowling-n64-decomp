@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 voiceCount;
-extern u8 *voicePool;
+extern s32 voiceChannelCount;
+extern u8 *voiceChannels;
 
 /* Counts the voice channels whose +0x44 field equals soundId; returns 0 for soundId 0. */ s32 func_8005B998(s32 soundId) {
     u8 *channel;
@@ -29,9 +29,9 @@ extern u8 *voicePool;
         return 0;
     }
     i = 0;
-    channel = voicePool;
+    channel = voiceChannels;
     count = 0;
-    for (; i < voiceCount; i++) {
+    for (; i < voiceChannelCount; i++) {
         if (*(s32 *)(channel + 68) == soundId) {
             count++;
         }

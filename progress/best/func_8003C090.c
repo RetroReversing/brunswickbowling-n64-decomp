@@ -1,4 +1,4 @@
-s32 func_800137B0();
+s32 setTempoEventLayout();
 s32 func_800233FC();
 void *func_8003FE3C();
 s32 sprintfToBuffer();
@@ -71,7 +71,7 @@ void func_8003C090(void *arg0)
       if (var_s2_2 < D_8007DA40) {
           if (((*((u8 *) (((char *) var_s0_2) + 0x18))) ^ 2) == 0)
           {
-            do { func_800137B0(var_s1, D_8008AFB0, -1, -1, 2); } while (0);
+            do { setTempoEventLayout(var_s1, D_8008AFB0, -1, -1, 2); } while (0);
           }
           var_s1 += 0x4C;
           var_s0_2 += 23;

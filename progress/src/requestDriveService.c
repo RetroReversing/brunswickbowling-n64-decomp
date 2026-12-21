@@ -20,21 +20,21 @@ extern s32 ioMode;
 extern M2C_UNK ioRequestQueue;
 extern M2C_UNK ioReplyQueue;
 
-/* Starts the drive thread if needed, sends a service request to it, and returns the reply it sends back. */ s32 requestDriveService(void) {
-    M2C_UNK request[8];
-    M2C_UNK *replyQueue;
+/* Starts the drive thread if needed, sends a service request to it, and returns the reply it sends back. */ /* Starts the drive thread if needed, sends a service request to it, and returns the reply it sends back. */ s32 requestDriveService(void) {
+    M2C_UNK msg[8];
+    M2C_UNK *replyMesgQueue;
     s32 reply;
 
     ioMode = 2;
     initDriveThread(0xFF);
-    replyQueue = &ioReplyQueue;
-    request[1] = 0;
-    request[3] = 0x80000101;
-    request[4] = 0;
-    request[5] = 0;
-    request[6] = 0;
-    request[7] = (M2C_UNK)replyQueue;
-    osSendMesg(&ioRequestQueue, request, 1);
-    osRecvMesg(replyQueue, &reply, 1);
+    replyMesgQueue = &ioReplyQueue;
+    msg[1] = 0;
+    msg[3] = 0x80000101;
+    msg[4] = 0;
+    msg[5] = 0;
+    msg[6] = 0;
+    msg[7] = (M2C_UNK)replyMesgQueue;
+    osSendMesg(&ioRequestQueue, msg, 1);
+    osRecvMesg(replyMesgQueue, &reply, 1);
     return reply;
 }

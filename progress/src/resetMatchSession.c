@@ -1,7 +1,7 @@
-s32 func_800132BC(s32);
+s32 resetPlayerTables(s32);
 void func_80024818(void *);
 s32 setActiveItem(s32 *, s32);
-s32 func_8002E428(s32 *, s32);
+s32 placeCountTile(s32 *, s32);
 s32 setActiveListItem(s32 *, s32);
 s32 func_800343AC(s32 *, s32);
 extern s32 D_80082760;
@@ -16,7 +16,7 @@ typedef struct
   char pad0[0x14];
   s32 m14;
 } Rec_func_80024DE8_D_8008BA90;
-extern Rec_func_80024DE8_D_8008BA90 D_8008BA90;
+extern Rec_func_80024DE8_D_8008BA90 gameState;
 inline static int inline_fn()
 {
   return -0xA0;
@@ -29,18 +29,18 @@ inline static int inline_fn()
   if (restoreTimer != 0)
   {
     func_80024818(state);
-    savedTimer = D_8008BA90.m14;
-    D_8008BA90.m14 = 0;
+    savedTimer = gameState.m14;
+    gameState.m14 = 0;
     blinkTimer = savedTimer;
   }
   if (D_80082760 != 0)
   {
-    func_800132BC(0);
+    resetPlayerTables(0);
   }
-  func_800343AC(&D_8008BA90, 0);
+  func_800343AC(&gameState, 0);
   setActiveItem(&D_800827A4, 0);
   setActiveListItem(&matchModeState, 0);
   D_8008F098 = inline_fn();
-  func_8002E428(&D_8008ABE0, -0xA0);
+  placeCountTile(&D_8008ABE0, -0xA0);
 }
 

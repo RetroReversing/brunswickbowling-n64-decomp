@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 func_8000EBB0();                                /* extern */
-s32 func_8000FCD0();                                /* extern */
+s32 updateMainFrame();                                /* extern */
 M2C_UNK func_800149E4(s32);                         /* extern */
 M2C_UNK func_80016868(M2C_UNK *);                   /* extern */
 M2C_UNK func_8001A0C4(M2C_UNK *);                   /* extern */
@@ -33,7 +33,7 @@ M2C_UNK func_800473DC(M2C_UNK *, M2C_UNK *);        /* extern */
 extern f64 D_800747A8;
 extern s32 D_8007C3F8;
 extern s32 D_8007C3FC;
-extern s32 D_8007C400;
+extern s32 lastBounceFrame;
 extern s32 D_80082198[];
 extern M2C_UNK D_800827A4;
 extern u16 D_80082D52;
@@ -145,7 +145,7 @@ s32 func_8001AFD8(void *arg0) {
                 do
                 {
 
-                } while (func_8000FCD0() != 0);
+                } while (updateMainFrame() != 0);
                 D_8008F0A0 = 0;
                 M2C_FIELD(arg0, s32 *, 0x40) = (s32) blinkTimer;
             }
@@ -171,15 +171,15 @@ s32 func_8001AFD8(void *arg0) {
             func_80037EC4(&voiceSlotBase);
         }
     }
-    if (D_8007C400 != 0)
+    if (lastBounceFrame != 0)
     {
-        if (M2C_FIELD(hoist_D_8008B470, s16 *, 0x2FA) < D_8007C400)
+        if (M2C_FIELD(hoist_D_8008B470, s16 *, 0x2FA) < lastBounceFrame)
         {
           var_a0_2 = 0;
         }
         else
         {
-            var_a0_2 = M2C_FIELD(hoist_D_8008B470, s16 *, 0x2FC) < D_8007C400;
+            var_a0_2 = M2C_FIELD(hoist_D_8008B470, s16 *, 0x2FC) < lastBounceFrame;
         }
         if (var_a0_2 != 0)
         {

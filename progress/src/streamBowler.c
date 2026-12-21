@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001154C(); /* extern */
+M2C_UNK streamBytes(); /* extern */
 M2C_UNK func_800115D4(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK serializeField(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK func_8002E8F0(s32);                         /* extern */
@@ -23,9 +23,9 @@ extern M2C_UNK saveStream;
     void *nameBuf;
 
     M2C_FIELD(bowler, s32 *, 0x1C0) = 1;
-    func_8001154C(&saveStream, bowler + 8, 2);
+    streamBytes(&saveStream, bowler + 8, 2);
     nameBuf = bowler + 0x14;
-    func_8001154C(&saveStream, nameBuf, 0x18); (void)&nameBuf;
+    streamBytes(&saveStream, nameBuf, 0x18); (void)&nameBuf;
     serializeField(&saveStream, bowler + 0x11C, 6);
     serializeField(&saveStream, bowler + 0x12C, 3);
     serializeField(&saveStream, bowler + 0x13C, 2);

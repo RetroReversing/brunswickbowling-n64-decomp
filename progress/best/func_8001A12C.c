@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001A028();          /* extern */
-s32 func_8002BD80(s16);              /* extern */
+M2C_UNK scoreSplitLeave();          /* extern */
+s32 isSplitLeave(s16);              /* extern */
 M2C_UNK func_80037DCC(M2C_UNK *);                   /* extern */
-M2C_UNK func_80037E40(M2C_UNK *);                   /* extern */
+M2C_UNK startVoiceCues(M2C_UNK *);                   /* extern */
 M2C_UNK func_80037EC4(M2C_UNK *);                   /* extern */
 M2C_UNK func_80037F38(M2C_UNK *);                   /* extern */
 extern s32 D_8007C404;
@@ -39,16 +39,16 @@ void func_8001A12C(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x18) = 0;
     hoist_D_800827A4 = &D_800827A4;
     /*__repair_pointer_balance*/if ((unsigned long)hoist_D_800827A4 & 0x100) {
-func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
+scoreSplitLeave(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
 } else {
-func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
+scoreSplitLeave(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
 }
     if (M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0) == 0) {
         M2C_FIELD(arg0, s16 *, 0x18) = 1;
         func_80037F38(&voiceSlotBase);
         if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
             if (((s16) M2C_FIELD(arg0, s32 *, 0x14) + M2C_FIELD(arg0, s16 *, 0x16)) >= 3) {
-                func_80037E40(&voiceSlotBase);
+                startVoiceCues(&voiceSlotBase);
                 return;
             }
             { func_80037DCC(&voiceSlotBase); return; }
@@ -84,20 +84,20 @@ func_8001A028(M2C_FIELD(hoist_D_800827A4, s16 *, 0x5AE));
             }
         }
         if (repair_nonzero(var_a2)) {
-            do { func_8001A028(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
+            do { scoreSplitLeave(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
             M2C_FIELD(arg0, s16 *, 0x18) = -2;
             func_80037EC4(&voiceSlotBase); } while (0);
             return;
         }
         if (repair_nonzero(rollTallyPending)) {
-            func_8001A028(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
+            scoreSplitLeave(arg0, D_80082D54, var_a2, M2C_FIELD(hoist_D_800827A4, s16 *, 0x5B0));
             if (M2C_FIELD(arg0, s16 *, 0x16) < 2) {
             goto block_23;
         }
             else {
                 goto block_22;
             }}
-        if ((func_8002BD80(D_80082D52) == 0) && (var_s1 == 1) && ((u32) ((var_s2 - 2) & 0xFFFF) < 3U)) {
+        if ((isSplitLeave(D_80082D52) == 0) && (var_s1 == 1) && ((u32) ((var_s2 - 2) & 0xFFFF) < 3U)) {
 block_22:
             M2C_FIELD(arg0, s16 *, 0x18) = -1;
             func_80037EC4(&voiceSlotBase);

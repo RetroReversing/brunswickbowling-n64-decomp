@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_800891B0;
-s32 func_800162E0();
+s32 setActiveObject();
 s32 func_80022B18();
-s32 func_80022EF0();
+s32 removeNodeAndDrainList();
 extern void *tempoEventObj;
 extern u8 D_80089860;
 
@@ -41,12 +41,12 @@ __repair_addr = (char *)(*(s32 *)(void * *)((*(&D_800891B0)) + 4));
         case 0x20B:
             M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(__repair_addr, s16 *, 8) + (s8 *)(&D_800891B0), (*(&D_800891B0)), (&D_800891B0));
             func_80022B18((&D_800891B0));
-            func_80022EF0(arg0, 1);
+            removeNodeAndDrainList(arg0, 1);
             break;
         case 0x209:
         case 0x20A:
             func_80022B18((&D_800891B0));
-            func_80022EF0(arg0, 1);
+            removeNodeAndDrainList(arg0, 1);
             break;
         case 0x20F:
             do
@@ -64,7 +64,7 @@ __repair_addr = (char *)(*(s32 *)(void * *)((*(&D_800891B0)) + 4));
                 sp10 = M2C_FIELD(temp_a1, void **, 4);
             }
 block_11:
-            func_800162E0(&tempoEventObj, sp10, 1);
+            setActiveObject(&tempoEventObj, sp10, 1);
             break;
         case 0x210:
             sp10 = tempoEventObj;
@@ -78,7 +78,7 @@ block_11:
                 sp10 = temp_v0_2;
             }
             {
-            func_800162E0(&tempoEventObj, sp10, 1);break;}
+            setActiveObject(&tempoEventObj, sp10, 1);break;}
         }
     }
     return 0;

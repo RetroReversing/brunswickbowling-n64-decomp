@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800137B0();
+s32 setTempoEventLayout();
 void *getPakEntry();
 extern s32 D_8007DA40;
 extern char playerRecs[];
@@ -74,7 +74,7 @@ break;
             {
                 var_a1_2 = D_8008B038;
             }
-            do { func_800137B0(((var_s1 - (*(s16 *)((s8 *)arg0 + 0x4C))) * 0x4C) + D_80081B20, var_a1_2, -1, -1, 1); } while (0);
+            do { setTempoEventLayout(((var_s1 - (*(s16 *)((s8 *)arg0 + 0x4C))) * 0x4C) + D_80081B20, var_a1_2, -1, -1, 1); } while (0);
             var_s1 += 1;
             continue;
         }

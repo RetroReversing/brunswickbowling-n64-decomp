@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, u8 *); /* extern */
 s32 measureNameWidth(M2C_UNK *, u8 *);                 /* extern */
 M2C_UNK func_8004217C(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80044FB0(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK drawDialogScreen(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK sprintfToBuffer();       /* extern */
 extern M2C_UNK D_80074878;
 extern M2C_UNK D_800748B0;
@@ -109,7 +109,7 @@ s32 __repair_phase_temp_v1;
     void *var_v0;
 
     func_8004217C(&hudRec, 5);
-    func_80044FB0(&hudRec, 1);
+    drawDialogScreen(&hudRec, 1);
     do { var_v0 = (((Rec_func_8001B978_arg0 *) arg0)->m1C); } while (0);
     var_s2 = NULL;
     if ((var_v0 != NULL) || (var_v0 = (((Rec_func_8001B978_arg0 *) arg0)->m14), (var_v0 != NULL))) {

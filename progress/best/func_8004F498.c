@@ -7,10 +7,10 @@ extern f64 D_80079C18;
 extern f32 D_80079C20;
 extern u16 D_8009CBD0;
 extern u16 D_8009CBE4;
-extern void *D_8009CFD0;
-extern s32 D_8009CFD4;
-extern f32 D_8009CFD8;
-extern f32 D_8009CFDC;
+extern void *fadeTask;
+extern s32 fadeColor;
+extern f32 fadeElapsed;
+extern f32 fadeDuration;
 extern s32 D_8009DB84;
 
 typedef struct { s32 word; } __attribute__((packed)) UW;
@@ -24,7 +24,7 @@ void func_8004F498(void) {
     f32 ft;
     s32 iv;
 
-    cur = D_8009CFD8;
+    cur = fadeElapsed;
     src.a = 0;
     src.b = 0;
     iv = D_8009DB84;
@@ -35,17 +35,17 @@ void func_8004F498(void) {
     if (iv < 0) {
         dv += D_80079C00;
     }
-    D_8009CFD8 = (f32) ((dv * D_80079C08) + (f64) cur);
-    if (D_8009CFDC < D_8009CFD8) {
-        D_8009CFD8 = D_8009CFDC;
+    fadeElapsed = (f32) ((dv * D_80079C08) + (f64) cur);
+    if (fadeDuration < fadeElapsed) {
+        fadeElapsed = fadeDuration;
     }
-    ft = (f32) ((D_80079C10 - (f64) (D_8009CFD8 / D_8009CFDC)) * D_80079C18);
+    ft = (f32) ((D_80079C10 - (f64) (fadeElapsed / fadeDuration)) * D_80079C18);
     if (D_80079C18 < (f64) ft) {
         ft = 255.0f;
     }
-    func_8004F380(&dst, D_8009CFD4 | ((s32) ft << 0x18));
-    if (D_8009CFD8 == D_8009CFDC) {
-        func_8004D53C(D_8009CFD0);
-        D_8009CFD0 = NULL;
+    func_8004F380(&dst, fadeColor | ((s32) ft << 0x18));
+    if (fadeElapsed == fadeDuration) {
+        func_8004D53C(fadeTask);
+        fadeTask = NULL;
     }
 }

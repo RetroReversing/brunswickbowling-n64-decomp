@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800137B0();
+s32 setTempoEventLayout();
 s32 initMenuRecord();
 s32 func_80023634();
 s32 strcpy();
@@ -91,7 +91,7 @@ loop_4:
                 if (M2C_FIELD(var_s0_2, u8 *, 0x1B9) != 0) {
                     var_a1 = D_8008B044;
                 }
-                func_800137B0(var_s1_2, var_a1, -1, -1, 2);
+                setTempoEventLayout(var_s1_2, var_a1, -1, -1, 2);
                 var_s1_2 += 0x4C;
                 var_s0_2 += 0x1C4;
                 var_s2_2 += 1;

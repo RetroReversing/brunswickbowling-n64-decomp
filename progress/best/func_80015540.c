@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800478C0(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
+void getActorBounds(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); /* matched callee */
 typedef struct {
     f32 x;
     f32 y;
@@ -48,7 +48,7 @@ s32 func_80015540(void *arg0) {
 
     base28 = sp28;
     base30 = sp30;
-    func_800478C0(arg0, &sp20[0], base28, base30, &sp20[1], base28 + 1, base30 + 1);
+    getActorBounds(arg0, &sp20[0], base28, base30, &sp20[1], base28 + 1, base30 + 1);
     var_a1 = 0;
     base20 = sp20;
     var_a0 = D_800826D0;

@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800149E4(M2C_UNK *);                   /* extern */
-M2C_UNK func_8001BDE4(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK queueItem(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK listInsertAfter(M2C_UNK *, M2C_UNK **);       /* extern */
-M2C_UNK func_8002E428(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK placeCountTile(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8004217C(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_80082040;
 extern M2C_UNK D_800825D8;
@@ -74,7 +74,7 @@ void func_8001B71C(M2C_UNK *arg0, M2C_UNK arg1) {
     temp = (s16) held_D_8008ED80->m318;
     (((Rec_func_8001B71C_arg0 *) arg0)->m2C) = temp;
     held_D_8008ED80->m318 = -0xA0;
-    func_8002E428(&D_8008ABE0, -0xA0);
+    placeCountTile(&D_8008ABE0, -0xA0);
     (((Rec_func_8001B71C_arg0 *) arg0)->m28) = (s32) D_80082040;
     func_800149E4(&D_800825D8);
     D_8008E9CC = 0;
@@ -113,5 +113,5 @@ break;
     stack.p9 = stack.p10;
     stack.p7 = stack.p8;
     (((Rec_func_8001B71C_arg0 *) arg0)->m30) = 1;
-    func_8001BDE4(arg0, arg1);
+    queueItem(arg0, arg1);
 }

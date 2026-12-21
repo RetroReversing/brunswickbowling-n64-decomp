@@ -1,0 +1,41 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 allocSeqSlotVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
+extern s32 seqDefaultBank;
+extern void *voiceBank;
+extern void *queuedVoiceBank;
+
+/* Allocates a voice for a sequence from the queued voice bank (or the current one), using the bank's default for the duration of the call. */ s32 allocSeqVoiceFromBank(s32 seqId) {
+    s32 voice;
+    void *bank;
+
+    bank = queuedVoiceBank;
+    if (bank == NULL) {
+        bank = voiceBank;
+        if (bank == NULL) {
+            seqDefaultBank = 0;
+            return 0;
+        }
+        goto block_4;
+    }
+    queuedVoiceBank = NULL;
+block_4:
+    if (seqDefaultBank == 0) {
+        seqDefaultBank = M2C_FIELD(bank, s32 *, 0x10);
+    }
+    voice = allocSeqSlotVoice(bank, seqId, 0x80, 0x80, -1);
+    seqDefaultBank = 0;
+    return voice;
+}

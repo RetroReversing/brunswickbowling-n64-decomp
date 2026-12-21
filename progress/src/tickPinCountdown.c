@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 extern int tallyDisabled;
 s32 setActiveItem();
 s32 func_80029FE4();
-s32 func_8002DB14();
+s32 initScoreState();
 s32 func_80038754();
 s32 func_8003875C();
 s32 func_8003FD68();
@@ -53,7 +53,7 @@ s32 tickPinCountdown(void *timerState) {
         } else {
 block_8:
             if (pinScoringDisabled != 0) {
-                func_8002DB14(&pinScoringDisabled);
+                initScoreState(&pinScoringDisabled);
             }
             setActiveItem(D_800827A4, D_80082D70);
             if ((((__repair_view14_s32 *)&D_80089930)->field) != 0) {

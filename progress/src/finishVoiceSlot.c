@@ -3,22 +3,23 @@ s32 func_8005B9F0(s32, s32);
 s32 func_8005BD58(s32);
 extern char voiceSlotBase[];
 
-void finishVoiceSlot(void *arg0) {
+/* Waits for the voice in this slot to stop, then sets its level to the average of the slot's two stored levels. */
+void finishVoiceSlot(void *slot) {
     char *base;
 char *__repair_phase_base;
     char *ent;
 char *__repair_phase_ent;
-    s32 n;
+    s32 level;
 
-    if (*(s16 *)((char *)arg0 + 0xE) != -1) {
+    if (*(s16 *)((char *)slot + 0xE) != -1) {
         base = voiceSlotBase;
         do {
-            ent = (void *) ((*(s16 *)((char *)arg0 + 0xE) * 4) + (s32) base);
+            ent = (void *) ((*(s16 *)((char *)slot + 0xE) * 4) + (s32) base);
         } while (func_8005BD58(*(s32 *)(ent + 0x140)) == 0);
         func_80052A5C(2);
         __repair_phase_base = voiceSlotBase;
-        __repair_phase_ent = (void *) ((*(s16 *)((char *)arg0 + 0xE) * 4) + (s32) __repair_phase_base);
-        n = *(s16 *)((char *)arg0 + 0xA) + *(s16 *)((char *)arg0 + 0xC);
-        func_8005B9F0(*(s32 *)(__repair_phase_ent + 0x140), n / 2);
+        __repair_phase_ent = (void *) ((*(s16 *)((char *)slot + 0xE) * 4) + (s32) __repair_phase_base);
+        level = *(s16 *)((char *)slot + 0xA) + *(s16 *)((char *)slot + 0xC);
+        func_8005B9F0(*(s32 *)(__repair_phase_ent + 0x140), level / 2);
     }
 }

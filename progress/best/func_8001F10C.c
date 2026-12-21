@@ -31,7 +31,7 @@ extern s32 selectMenuEntries;
 extern s32 selectMenuText;
 extern s32 D_800992E0;
 extern s32 func_8001318C;
-extern s32 func_8001EC70;
+extern s32 startDeleteBowler;
 
 typedef struct { int value; } __repair_field_0;
 void func_8001F10C(void *arg0) {
@@ -82,7 +82,7 @@ s32 __repair_phase_var_s1;
         var_s1 = 0;
     } else {
         var_s6 = &D_8007568C;
-        var_s3 = &func_8001EC70;
+        var_s3 = &startDeleteBowler;
         var_s5 = &D_80083430;
         do { __repair_phase_var_s1 = 0; } while (0);
         var_s1 = 0;

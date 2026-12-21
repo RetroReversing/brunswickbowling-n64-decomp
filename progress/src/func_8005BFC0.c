@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 audHeapAlloc(s32);                             /* extern */
-extern s32 D_800A5A94;
-extern s32 D_800A5A98;
-extern s32 D_800A5A9C;
-extern s32 D_800A5AA0;
+extern s32 ringReadIndex;
+extern s32 ringWriteIndex;
+extern s32 ringCapacity;
+extern s32 ringEntries;
 
 void func_8005BFC0(s32 arg0) {
     s32 var_s0;
@@ -27,8 +27,8 @@ void func_8005BFC0(s32 arg0) {
     } else if (var_s0 >= 0x401) {
         var_s0 = 0x400;
     }
-    D_800A5AA0 = audHeapAlloc(var_s0 * 8);
-    D_800A5A9C = var_s0;
-    D_800A5A98 = 0;
-    D_800A5A94 = 0;
+    ringEntries = audHeapAlloc(var_s0 * 8);
+    ringCapacity = var_s0;
+    ringWriteIndex = 0;
+    ringReadIndex = 0;
 }

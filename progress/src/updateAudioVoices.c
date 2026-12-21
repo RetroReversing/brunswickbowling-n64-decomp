@@ -18,14 +18,14 @@ f32 func_8005CFC4(s32 *);
 f32 func_8005D01C(s32 *);
 s32 stepVoiceTimer(s32 *);
 s32 advanceVolumeSequence(s32 *);
-extern s32 voiceCount;
+extern s32 voiceChannelCount;
 extern s32 voiceArray;
-extern s32 *voicePool;
+extern s32 *voiceChannels;
 extern s32 voiceVolTime;
-extern s32 D_800A5A94;
-extern s32 D_800A5A98;
-extern s32 D_800A5A9C;
-extern s32 D_800A5AA0;
+extern s32 ringReadIndex;
+extern s32 ringWriteIndex;
+extern s32 ringCapacity;
+extern s32 ringEntries;
 extern s32 alSynth;
 inline static int inline_fn(int arg0)
 {
@@ -42,23 +42,23 @@ inline static int inline_fn(int arg0)
   s32 voiceIndex;
   s32 synVoiceOffset;
   void *voiceState;
-  if (D_800A5A94 != D_800A5A98)
+  if (ringReadIndex != ringWriteIndex)
   {
     do
     {
-      processAudioEvent(D_800A5AA0 + (D_800A5A94 * 8));
-      nextEventHead = D_800A5A94 + 1;
-      D_800A5A94 = nextEventHead;
-      if (nextEventHead == D_800A5A9C)
+      processAudioEvent(ringEntries + (ringReadIndex * 8));
+      nextEventHead = ringReadIndex + 1;
+      ringReadIndex = nextEventHead;
+      if (nextEventHead == ringCapacity)
       {
-        D_800A5A94 = 0;
+        ringReadIndex = 0;
       }
     }
-    while (D_800A5A94 != D_800A5A98);
+    while (ringReadIndex != ringWriteIndex);
   }
   voiceIndex = inline_fn(4);
-  voice = voicePool;
-  if ((voiceCount - 4) > inline_fn(4))
+  voice = voiceChannels;
+  if ((voiceChannelCount - 4) > inline_fn(4))
   {
     s32 noRemainingCount = inline_fn(1);
     voiceState = ((s8 *) voice) + 0xAA;
@@ -167,7 +167,7 @@ inline static int inline_fn(int arg0)
       voice += 79;
     }
 
-    if (voiceIndex < (voiceCount - 4))
+    if (voiceIndex < (voiceChannelCount - 4))
     {
       goto loop_1;
     }

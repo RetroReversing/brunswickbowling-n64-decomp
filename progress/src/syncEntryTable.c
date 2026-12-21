@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80038BD8(void *);                      /* extern */
 M2C_UNK func_80047B44(void *);                      /* extern */
 M2C_UNK copyMemory(s32, s32, s32);               /* extern */
-extern s32 *D_80095B10;
+extern s32 *slotHeapBlock;
 extern s32 D_80095B14;
 
 typedef struct { unsigned char pad[200]; void * value; } __repair_field_C8;
@@ -27,7 +27,7 @@ void syncEntryTable(void *owner) {
 
     i = 0;
     M2C_FIELD(((__repair_field_C8 *)owner)->value, s32 *, 0x20) = (s32) M2C_FIELD(owner, s32 *, 0xC4);
-    D_80095B14 = *D_80095B10;
+    D_80095B14 = *slotHeapBlock;
     for (i = 0; i < (u32) M2C_FIELD(((__repair_field_C8 *)owner)->value, u32 *, 4); i += 1) {
 
             temp_v1 = (i * 0x10) + M2C_FIELD(((__repair_field_C8 *)owner)->value, s32 *, 0x20);

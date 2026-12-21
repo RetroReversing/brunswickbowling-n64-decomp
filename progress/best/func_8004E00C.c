@@ -1,6 +1,6 @@
 typedef struct { s16 a; s16 b; u16 c; u16 d; } Quad;
 s32 *heapAllocAligned(s32, s32, s32);
-void *func_8004D480(void *, s32, s32);
+void *addListEntry(void *, s32, s32);
 s32 func_8004E304(void *, void *, s32);
 void func_8004D314(void *);
 s32 func_800715C0(s32, s32, s32);
@@ -37,7 +37,7 @@ void func_8004E00C(s32 arg0) {
     temp_a0 = *heapAllocAligned(scoreHeap, ((arg0 - 1) * 4) + (temp = (arg0 * 0x1A8) + 0x14), 0x10);
     D_8009CDD8 = temp_a0;
     func_800715C0(temp_a0, arg0, 0x1A8);
-    *(s32 *) ((char *) func_8004D480(func_8004E440, D_8009CBB8, 0) + 0x10) = 2;
+    *(s32 *) ((char *) addListEntry(func_8004E440, D_8009CBB8, 0) + 0x10) = 2;
     func_8004E304(D_8009CE10, &dst, 0x3FFF);
     func_8004D314(D_8009CDE0); } while (0);
     temp_ft0 = (f32) D_8009CBD0;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern int D_80092784;
 extern float D_80092764[];
-void func_80011C10();
+void lookupTablePair();
 void setActiveItem();
 void func_80016604();
 void announcePinCount();
@@ -30,7 +30,7 @@ s32 func_8003FD68();
 void func_800479A0(void *, f32); /* matched callee */
 void syncEntryTable();
 s32 func_80057660();
-s32 func_80016EF0();
+s32 pollBlinkDelay();
 s32 setupObjectFromRecord();
 s32 func_80047B44();
 extern f64 D_800744C8;
@@ -144,8 +144,8 @@ __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
 
     temp_s2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(__repair_addr, u8 *, 0x2C), 0x202);
     temp_s1 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x203);
-    var_s0 = func_80016EF0(temp_s2, arg0 + 0x14, arg0 + 0x24);
-    if (var_s0 != func_80016EF0(temp_s1, arg0 + 0x18, arg0 + 0x28)) {
+    var_s0 = pollBlinkDelay(temp_s2, arg0 + 0x14, arg0 + 0x24);
+    if (var_s0 != pollBlinkDelay(temp_s1, arg0 + 0x18, arg0 + 0x28)) {
         if (temp_s2 != temp_s1) {
             if ((u32) (blinkTimer - D_80082E60) >= 0x1FU) {
                 var_v1 = 0;
@@ -165,7 +165,7 @@ __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
             }
         }
     }
-    func_80011C10(*(s32 *)((currentPlayer * 4) + playerNameTable), D_8008F09C == 0, &sp10, &sp18);
+    lookupTablePair(*(s32 *)((currentPlayer * 4) + playerNameTable), D_8008F09C == 0, &sp10, &sp18);
     var_s2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x200);
     var_s0_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x201);
     if ((((Rec_func_800185BC_arg0 *) arg0)->m34) != 0) {
@@ -292,8 +292,8 @@ block_70:
     }
     temp_s2_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x204);
     temp_s1_3 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x205);
-    temp_s0 = func_80016EF0(temp_s2_2, arg0 + 0x1C, arg0 + 0x2C);
-    if ((temp_s0 != func_80016EF0(temp_s1_3, arg0 + 0x20, arg0 + 0x30)) && (temp_s2_2 != temp_s1_3)) {
+    temp_s0 = pollBlinkDelay(temp_s2_2, arg0 + 0x1C, arg0 + 0x2C);
+    if ((temp_s0 != pollBlinkDelay(temp_s1_3, arg0 + 0x20, arg0 + 0x30)) && (temp_s2_2 != temp_s1_3)) {
         if (temp_s0 != 0) {
             if (((((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28) - 5) >= 2) {
                 var_v0 = (u16) (((Rec_func_800185BC_D_800827A4 *) D_800827A4)->m28) - 5;

@@ -50,7 +50,7 @@ extern f64 D_8007CCC8;
 extern u8 *D_8007CCD0;
 extern s32 D_8007CCD4;
 extern s32 D_8007CCD8;
-extern s32 D_8007CCDC;
+extern s32 idleTimedOut;
 extern u16 D_80099130;
 extern u16 D_80099132;
 extern u16 D_80099134;
@@ -108,7 +108,7 @@ int __repair_literal;
     __base_D_80099130 = &D_80099130;
     do { __base_D_80099132 = &D_80099132; } while (0);
     while (1) {
-        if ((var_s4 == 0) && (D_8007CCDC == 0)) {
+        if ((var_s4 == 0) && (idleTimedOut == 0)) {
                     if (((((Rec_func_8000F198_D_8007C458 *) __base_D_8007C458)->m90) != 0) && ((((((Rec_func_8000F198_D_8007C458 *) __base_D_8007C458)->m0) >= 0.0) && ((((Rec_func_8000F198_D_8007C458 *) __base_D_8007C458)->m0) < 10.375)) || (D_8007C3F8 != 0))) {
                         if (((((Rec_func_8000F198_D_8007C458 *) __base_D_8007C458)->m10) < D_80073290) && (D_8007C3F8 == 0)) {
                             temp_ft5_2 = (s32) ((((Rec_func_8000F198_D_8007C458 *) __base_D_8007C458)->m10) * D_80073298);

@@ -24,7 +24,7 @@ s32 func_80034BD8(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *); /* extern */
 M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
 M2C_UNK func_80045278(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8004684C(s32);                         /* extern */
+M2C_UNK waitFrames(s32);                         /* extern */
 M2C_UNK func_8004EA00(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK memsetBytes(s32 *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK sprintfToBuffer(s32 *, M2C_UNK *, u32);       /* extern */
@@ -424,7 +424,7 @@ loop_80:
                                     var_s1_3 = 1;
                                     var_s0_3 = 0;
                                 }
-                                func_8004684C(1);
+                                waitFrames(1);
                             } while (var_s1_3 == 0);
                             var_s0_2 = 1;
                             if (var_s0_3 == sentinel_const0) {
@@ -439,7 +439,7 @@ loop_80:
                                 } while (__repair_inline(2, var_s0_4));
                                 temp_v0_7 = (void *) (((var_fp << 5)) + (s32) sp2C8);
                                 if (osPfsDeleteFile(sp2BC + (u8 *)&controllerPaks, (((Rec_func_800353F8_temp_v0_7 *) temp_v0_7)->m8), (((Rec_func_800353F8_temp_v0_7 *) temp_v0_7)->m4), temp_v0_7 + 0xE, temp_v0_7 + 0xA) == 0) {
-                                    func_8004684C(randRange(0x14) + 0x41);
+                                    waitFrames(randRange(0x14) + 0x41);
                                 }
                                 continue;
                             }
@@ -449,11 +449,11 @@ loop_80:
                             goto block_102;
                         }
 block_102:
-                        func_8004684C(1);
+                        waitFrames(1);
                         if (var_s0_2 != 0) {
-                            func_8004684C(1);
+                            waitFrames(1);
                             if (sp2B8 != sentinel_const0) {
-                                func_8004684C(1);
+                                waitFrames(1);
                                 var_fp = 0;
                                 if (sp2B0 == 0) {
                                     goto loop_3;

@@ -33,7 +33,7 @@ extern M2C_UNK D_800827A4;
 extern s32 pinScoringDisabled;
 extern M2C_UNK D_8008B060;
 extern M2C_UNK matchModeState;
-extern M2C_UNK D_8008BA90;
+extern M2C_UNK gameState;
 
 typedef struct { unsigned char pad[40]; int value; } __repair_field_28;
 void func_80030EF8(void *arg0) {
@@ -78,7 +78,7 @@ s32 __repair_result_temp_v0;
         sp18 = (s32) (&D_800827A4);
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);
-        sp38 = (u8 *)&D_8008BA90 + 8;
+        sp38 = (u8 *)&gameState + 8;
         listInsertAfter((&D_800827A4), &sp38);
     } else {
         if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
@@ -219,7 +219,7 @@ loop_38:
         sp18 = (s32) (&D_800827A4);
         sp30 = (s32) (&D_800827A4);
         sp28 = (s32) (&D_800827A4);
-        sp38 = (u8 *)&D_8008BA90 + 8;
+        sp38 = (u8 *)&gameState + 8;
         listInsertAfter((&D_800827A4), &sp38);
     }
     sp20 = sp28;

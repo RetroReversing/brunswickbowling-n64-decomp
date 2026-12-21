@@ -1,5 +1,5 @@
 s32 func_80057D70(u32, s32, s32, s32);
-f64 func_80057AC0(u32, s32);
+f64 int64ToDouble(u32, s32);
 s32 func_80057BA0(f64 arg0)
 {
   f64 temp_fv0;
@@ -18,13 +18,13 @@ s32 func_80057BA0(f64 arg0)
   temp_s0 = var_s0;
   if (func_80057D70(temp_s0, 0, 0, 0) > 0)
   {
-    var_fs0 = arg0 - func_80057AC0(temp_s0, 0);
+    var_fs0 = arg0 - int64ToDouble(temp_s0, 0);
   }
   else
   {
     temp_a2 = temp_s0 << 0x1F;
     var_fs0 = arg0;
-    var_fs0 -= (2.0 * func_80057AC0(temp_s0 >> 1, (u32) temp_a2));
+    var_fs0 -= (2.0 * int64ToDouble(temp_s0 >> 1, (u32) temp_a2));
   }
   if (var_fs0 < 0.0)
   {

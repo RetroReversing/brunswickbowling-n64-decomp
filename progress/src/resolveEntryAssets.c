@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s8 * appendString(s8 *, s8 *); /* matched callee */
 s8 *func_800468F4(void *, s32, M2C_UNK **, void **);   /* extern */
-s32 *func_80050988(s8 *, M2C_UNK *);                /* extern */
+s32 *getScoreRecordBuffer(s8 *, M2C_UNK *);                /* extern */
 M2C_UNK copyMemory(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK strcpy(s8 *, s8 *);                  /* extern */
 extern M2C_UNK assetTypeTable;
@@ -48,9 +48,9 @@ typedef struct { char bytes[16]; } func_80046D2C_byte_record16;
             altName = func_800468F4(owner, M2C_FIELD(assetTable, s32 *, 0x30) + entryOffset, &hiRec, &loRec);
             strcpy(candidate, &D_80095AB4);
             appendString(candidate, M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset);
-            match = func_80050988(candidate, typeTable);
+            match = getScoreRecordBuffer(candidate, typeTable);
             if (match == NULL) {
-                match = func_80050988(altName, typeTable);
+                match = getScoreRecordBuffer(altName, typeTable);
                 if (match == NULL) {
                     goto block_7;
                 }

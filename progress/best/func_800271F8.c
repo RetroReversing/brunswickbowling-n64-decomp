@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80016C70(M2C_UNK *);                       /* extern */
-s32 func_80016CF0(M2C_UNK *);                       /* extern */
+s32 playerValuesMatch(M2C_UNK *);                       /* extern */
 M2C_UNK func_80025438();                            /* extern */
 M2C_UNK drawScoreSheet(s32, s32, s32, s32, s32, s32, s32, M2C_UNK8 *, s32); /* extern */
 M2C_UNK func_80039738(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
@@ -83,7 +83,7 @@ loop_1:
     }
     var_s0_2 = 0;
     if (func_80016C70(&D_800827A4) != 0) {
-        var_s0_2 = func_80016CF0(&D_800827A4) != 0;
+        var_s0_2 = playerValuesMatch(&D_800827A4) != 0;
     }
     if (var_s0_2 != 0) {
         temp_s0 = 0x122 - (measureNameWidth(&blankEntry, &D_800762EC) >> 1);

@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 extern short D_8008C528;
 extern short D_8008C568;
 s32 func_80016D80();
-s32 func_80036DA4();
+s32 initTextObject();
 s32 initSprite();
 s32 setSpriteFlags();
 s32 func_800370C4();
 s32 func_80037110();
 s32 setSpriteMode();
-s32 *func_80050988();
+s32 *getScoreRecordBuffer();
 s32 func_80050DE8();
 s32 copyMemory();
 extern char D_80078194[];
@@ -151,8 +151,8 @@ void func_8003A1C0(void) {
     void *var_a0;
     void *var_v1;
 
-    func_80036DA4(&sp10);
-    func_80036DA4(&sp50);
+    initTextObject(&sp10);
+    initTextObject(&sp50);
     setSpriteFlags(D_8008BED0, 0x18, 1);
     sp90 = func_80037110(D_8008BED0, 2);
     setSpriteFlags(D_8008BF10, 0x18, 1);
@@ -214,23 +214,23 @@ void func_8003A1C0(void) {
     initSprite(D_80089A94, D_8007827C, D_8007819C, 0);
     temp_s2 = matchModeState + 0x34;
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 0) {
-        copyMemory(D_800827A4 + 0x2EE, *func_80050988(D_80078284, D_8007828C), 0x2C0);
+        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_80078284, D_8007828C), 0x2C0);
         func_80016D80(D_800827A4);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 1) {
-        copyMemory(D_800827A4 + 0x2EE, *func_80050988(D_80078294, D_8007828C), 0x2C0);
+        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_80078294, D_8007828C), 0x2C0);
         func_80016D80(D_800827A4);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 2) {
-        copyMemory(D_800827A4 + 0x2EE, *func_80050988(D_8007829C, D_8007828C), 0x2C0);
+        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_8007829C, D_8007828C), 0x2C0);
         func_80016D80(D_800827A4);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 3) {
-        copyMemory(D_800827A4 + 0x2EE, *func_80050988(D_800782A4, D_8007828C), 0x2C0);
+        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_800782A4, D_8007828C), 0x2C0);
         func_80016D80(D_800827A4);
     }
     if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 4) {
-        copyMemory(D_800827A4 + 0x2EE, *func_80050988(D_800782AC, D_8007828C), 0x2C0);
+        copyMemory(D_800827A4 + 0x2EE, *getScoreRecordBuffer(D_800782AC, D_8007828C), 0x2C0);
         func_80016D80(D_800827A4);
     }
     var_a0 = D_800827A4 + 0x2E;

@@ -18,7 +18,7 @@ extern M2C_UNK D_8007BB04;
 extern s32 D_8007C3F4;
 extern M2C_UNK frameRecs;
 extern s32 D_8007CCD8;
-extern s32 D_8007CCDC;
+extern s32 idleTimedOut;
 extern u16 D_80099140;
 
 typedef struct {
@@ -139,6 +139,6 @@ if ((s32) var_a1 < (s32) (symBase + 0x7D0)) goto __repair_rows;
     temp_v0_3 = blinkFrameCount + 1;
     blinkFrameCount = temp_v0_3;
     if ((temp_v0_3 >= 0x478) || ((D_80099140 + var_a3) >= 0x8F0)) {
-        D_8007CCDC = 1;
+        idleTimedOut = 1;
     }
 }

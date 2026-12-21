@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-s32 func_800137B0();
+s32 setTempoEventLayout();
 s32 initMenuRecord();
 s32 func_80023634();
 extern s32 D_80074CD8;
@@ -55,6 +55,6 @@ void func_8001C920(s32 arg0) {
     }
     (((__repair_field_40 *)temp_a0)->value) = 2;
     if ((u8) D_8007F631 < 7U) {
-        func_800137B0(temp_a0, &D_8008B044, -1, -1, 2);
+        setTempoEventLayout(temp_a0, &D_8008B044, -1, -1, 2);
     }
 }

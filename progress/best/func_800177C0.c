@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK formatDollarAmount(s32, M2C_UNK *);              /* extern */
 M2C_UNK func_8002A890(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32); /* extern */
-s32 func_8002DC00(M2C_UNK *, s32);                  /* extern */
+s32 allOtherPlayersDone(M2C_UNK *, s32);                  /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
 extern M2C_UNK D_80074024;
 extern M2C_UNK D_80074028;
@@ -75,7 +75,7 @@ void func_800177C0(void) {
                 sprintfToBuffer(sp80, &D_80074028);
                 sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
                 sprintfToBuffer(sp100, &D_8007438C);
-            } else if (func_8002DC00(&pinScoringDisabled, currentPlayer) != 0) {
+            } else if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
                 sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C) - 0xB);
                 sprintfToBuffer(sp80, &D_80074028);
                 sprintfToBuffer(spC0, &D_800743A4, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
@@ -88,7 +88,7 @@ void func_800177C0(void) {
             }
         } else do { if (M2C_FIELD(&pinScoringDisabled, s32 *, 4) != 0) {
             if (1 == M2C_FIELD(&pinScoringDisabled, s32 *, 0x30)) {
-                if (func_8002DC00(&pinScoringDisabled, currentPlayer) != 0) {
+                if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
                     sprintfToBuffer(sp40, &D_800743D0, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
                     sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
@@ -112,7 +112,7 @@ void func_800177C0(void) {
                     var_s1 = 1;
                 }
             } else {
-                if (func_8002DC00(&pinScoringDisabled, currentPlayer) != 0) {
+                if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
                     sprintfToBuffer(sp40, &D_80074420, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
                     sprintfToBuffer(spC0, &D_80074430, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));

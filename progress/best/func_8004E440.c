@@ -17,7 +17,7 @@ M2C_UNK func_8004DE50();                            /* extern */
 void rotateFramePlane(void *, f32);              /* extern */
 void rotateVectorPairAngle(void *, f32);              /* extern */
 void rotateVectorPair(void *, f32);              /* extern */
-void func_800503F8(void *, void *, void *); /* extern */
+void mtxMulVec3(void *, void *, void *); /* extern */
 void guMtxF2L(void *, s32 *);           /* extern */
 M2C_UNK func_80071430(M2C_UNK *, M2C_UNK, void *); /* extern */
 M2C_UNK osWritebackDCache(void **, M2C_UNK);        /* extern */
@@ -92,7 +92,7 @@ u32 __repair_phase_index;
                     sp50[0] = M2C_FIELD(sp60, f32 *, 0x10);
                     sp50[1] = M2C_FIELD(sp60, f32 *, 0x14);
                     sp50[2] = M2C_FIELD(sp60, f32 *, 0x18);
-                    func_800503F8(sp10, &sp10[12], sp50);
+                    mtxMulVec3(sp10, &sp10[12], sp50);
                     guMtxF2L(sp10, sp60 + (((u32)D_8009CC48 << 6) + 0x120));
                 }
                 first_node = sp60;

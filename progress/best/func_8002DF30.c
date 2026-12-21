@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8002D2D0();
-s32 func_8002DC00();
+s32 allOtherPlayersDone();
 s32 sprintfToBuffer();
 extern char D_80076C14[];
 extern char D_80076C20[];
@@ -115,7 +115,7 @@ __repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + playe
                     ((__repair_record_arg0*)arg0)->field_30 = 2;
                     return;
                 }
-                if (func_8002DC00(arg0, currentPlayer) != 0) {
+                if (allOtherPlayersDone(arg0, currentPlayer) != 0) {
                     var_a3_3 = 0;
                     ((__repair_record_arg0*)arg0)->field_30 = 1;
                     ((__repair_record_arg0*)arg0)->field_10 = (s32) currentPlayer;
@@ -139,7 +139,7 @@ __repair_addr = (char *)(((((__repair_record_arg0*)arg0)->field_10) * 4) + playe
                 return;
             }
             var_s1_2 = ((__repair_record_arg0*)arg0)->field_30;
-            if ((var_s1_2 == 1) && (func_8002DC00(arg0, currentPlayer) != 0)) {
+            if ((var_s1_2 == 1) && (allOtherPlayersDone(arg0, currentPlayer) != 0)) {
                 var_a3_4 = 0;
                 if ((((__repair_record_arg0*)arg0)->field_18) >= 2) {
                     var_a3_4 = 0x73;

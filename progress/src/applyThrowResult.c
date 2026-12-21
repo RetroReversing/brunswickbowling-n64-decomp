@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80010E04(M2C_UNK *, s16, s32, M2C_UNK *, void *, void *, void *, M2C_UNK *); /* extern */
 M2C_UNK func_8001113C(M2C_UNK *, s32);              /* extern */
-s32 func_8001268C(s32);                             /* extern */
+s32 getModeAdjustedPoints(s32);                             /* extern */
 extern f64 D_80074458;
 extern f64 D_80074460;
 extern f64 D_80074468;
@@ -34,7 +34,7 @@ typedef struct { unsigned char pad_0[856]; unsigned short field_358; short field
     void *resultBase;
 
     func_8001113C(&throwState, *(s32 *)((M2C_FIELD(*(s32 *)((currentPlayer * 4) + (u8 *)playerTable), u8 *, 0x2D) * 4) + (u8 *)&aiIndexTable));
-    do { func_80010E04(&throwState, D_80082D52, func_8001268C(*(s32 *)((currentPlayer * 4) + (u8 *)playerTable)) & 0xFF, &throwResult, (u8 *)&throwResult + 8, (u8 *)&throwResult + 0x10, (u8 *)&throwResult + 0x18, &lookupOut); } while (0);
+    do { func_80010E04(&throwState, D_80082D52, getModeAdjustedPoints(*(s32 *)((currentPlayer * 4) + (u8 *)playerTable)) & 0xFF, &throwResult, (u8 *)&throwResult + 8, (u8 *)&throwResult + 0x10, (u8 *)&throwResult + 0x18, &lookupOut); } while (0);
     resultBase = &throwResult;
     resultBase -= 0x338;
     ((__repair_record_temp_s0*)resultBase)->field_360 = 1;

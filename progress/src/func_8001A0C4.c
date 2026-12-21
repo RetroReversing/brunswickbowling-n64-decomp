@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80037DCC(M2C_UNK *);                   /* extern */
-M2C_UNK func_80037E40(M2C_UNK *);                   /* extern */
+M2C_UNK startVoiceCues(M2C_UNK *);                   /* extern */
 M2C_UNK func_80037F38(M2C_UNK *);                   /* extern */
 extern M2C_UNK voiceSlotBase;
 
@@ -23,7 +23,7 @@ void func_8001A0C4(void *arg0) {
     func_80037F38(&voiceSlotBase);
     temp_v1 = M2C_FIELD(arg0, s16 *, 0x14);
     if (temp_v1 >= 4) {
-        func_80037E40(&voiceSlotBase);
+        startVoiceCues(&voiceSlotBase);
         return;
     }
     if (temp_v1 >= 2) {

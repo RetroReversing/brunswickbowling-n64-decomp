@@ -16,7 +16,7 @@ extern int D_8007D704;
 s32 packPlayerRecord();
 s32 func_80011D9C();
 void func_80012B50(void *arg0, void *arg1);
-extern char D_8007D700[];
+extern char promptRec[];
 extern const s32 D_8007DA40;
 extern char playerRecs[];
 extern char playerConfigs[];

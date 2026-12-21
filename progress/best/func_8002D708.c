@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80016604(M2C_UNK *);                   /* extern */
 M2C_UNK listInsertAfter(s32, void **);                /* extern */
-M2C_UNK func_80024834(M2C_UNK *, M2C_UNK);     /* extern */
-M2C_UNK func_8002E428(M2C_UNK *, s16);              /* extern */
+M2C_UNK finishPendingVoice(M2C_UNK *, M2C_UNK);     /* extern */
+M2C_UNK placeCountTile(M2C_UNK *, s16);              /* extern */
 extern M2C_UNK D_800827A4;
 extern M2C_UNK D_80089830;
 extern M2C_UNK D_8008ABE0;
-extern M2C_UNK D_8008BA90;
+extern M2C_UNK gameState;
 extern s16 D_8008F098;
 
 typedef struct { void * value; } __repair_field_0;
@@ -36,15 +36,15 @@ s32 __repair_result_temp_a0;
     M2C_FIELD(((__repair_field_0 *)arg0)->value, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
     *M2C_FIELD(arg0, void ***, 4) = ((__repair_field_0 *)arg0)->value;
     { __repair_result_temp_a0 = M2C_FIELD(arg0, const s32 *, 0x14); }
-    sp38 = (void *)(&D_8008BA90); sp38 = (void *)((char *)sp38 + (s32)(8));
+    sp38 = (void *)(&gameState); sp38 = (void *)((char *)sp38 + (s32)(8));
     sp18 = __repair_result_temp_a0;
     sp30 = __repair_result_temp_a0;
     sp28 = __repair_result_temp_a0;
     listInsertAfter(__repair_result_temp_a0, &sp38);
     sp20 = sp28;
-    func_80024834(&D_80089830, 1);
+    finishPendingVoice(&D_80089830, 1);
     temp_a0 = (s16)(M2C_FIELD(arg0, const s16 *, 0x18));
     D_8008F098 = temp_a0;
-    func_8002E428(&D_8008ABE0, temp_a0);
+    placeCountTile(&D_8008ABE0, temp_a0);
     func_80016604(&D_800827A4);
 }

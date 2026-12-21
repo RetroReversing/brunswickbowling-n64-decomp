@@ -7,9 +7,9 @@ s32 func_8000EC00();
 s32 func_800149E4();
 s32 func_80016604();
 s32 listInsertAfter();
-s32 func_80024834();
+s32 finishPendingVoice();
 s32 func_8002AAC0();
-s32 func_8002E428();
+s32 placeCountTile();
 s32 func_80032744();
 s32 func_80032870();
 s32 copyTileRun();
@@ -30,7 +30,7 @@ extern char D_8008BA70[];
 extern char D_8008BA78[];
 extern char D_8008BA80[];
 extern char D_8008BA88[];
-extern char D_8008BA90[];
+extern char gameState[];
 extern char hudRec[];
 extern s16 D_8008F098;
 extern s32 D_80092524;
@@ -54,7 +54,7 @@ void func_800330A4(void *arg0) {
     *(void ***)((char *)*(void **)arg0 + 4) = *(void ***)((char *)arg0 + 4);
     *(void **)*(void ***)((char *)arg0 + 4) = *(void **)arg0;
     t = *(void **)((char *)arg0 + 0x14);
-    q = D_8008BA90;
+    q = gameState;
     sp40 = q;
     sp40 = (char *)sp40 + 8;
     slot[0].p = t; slot[3].p = t; slot[2].p = t;
@@ -95,8 +95,8 @@ void func_800330A4(void *arg0) {
     {
         s32 v = *(s16 *)((char *)arg0 + 0x2F8);
         D_8008F098 = v;
-        func_8002E428(D_8008ABE0, v);
+        placeCountTile(D_8008ABE0, v);
     }
-    func_80024834(D_80089830, 1);
+    finishPendingVoice(D_80089830, 1);
     func_80016604(D_800827A4);
 }

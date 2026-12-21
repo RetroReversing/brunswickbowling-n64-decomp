@@ -1,7 +1,7 @@
 s32 func_80039738();
 s32 finishHudFrame();
 s32 func_80045278();
-s32 func_8004684C();
+s32 waitFrames();
 s32 func_8004EA00();
 s32 func_8004FC64();
 s32 osPfsRepairId();
@@ -89,7 +89,7 @@ s32 func_80034918(s32 arg0) {
                 }
                 break;
             }
-            func_8004684C(1);
+            waitFrames(1);
         } while (s0 == 0);
         if (s4 == 1) {
             s3 = 0;

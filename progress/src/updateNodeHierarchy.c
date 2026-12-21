@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050380(void *, void *, void *);      /* extern */
-M2C_UNK func_800503F8(void *, f32 *, s32);          /* extern */
+M2C_UNK multiplyMatrix3x3(void *, void *, void *);      /* extern */
+M2C_UNK mtxMulVec3(void *, f32 *, s32);          /* extern */
 
 /* Updates a sibling chain of nodes under parent: computes each node's offset, stores its world position at +0x70, then recurses into its children at +0x88. */ void updateNodeHierarchy(void *node, void *parent) {
     f32 localOffset[3];
@@ -23,9 +23,9 @@ M2C_UNK func_800503F8(void *, f32 *, s32);          /* extern */
     
     if (node != NULL) {
         do {
-            func_800503F8(parent, localOffset, node + 0x30);
+            mtxMulVec3(parent, localOffset, node + 0x30);
             nodeMatrix = node + 0x40;
-            func_80050380(parent, node, nodeMatrix);
+            multiplyMatrix3x3(parent, node, nodeMatrix);
             M2C_FIELD(node, f32 *, 0x70) = (f32) (M2C_FIELD(parent, f32 *, 0x30) + localOffset[0]);
             M2C_FIELD(node, f32 *, 0x74) = (f32) (M2C_FIELD(parent, f32 *, 0x34) + localOffset[1]);
             M2C_FIELD(node, f32 *, 0x78) = (f32) (M2C_FIELD(parent, f32 *, 0x38) + localOffset[2]);

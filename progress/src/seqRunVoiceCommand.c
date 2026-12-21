@@ -46,8 +46,8 @@ typedef struct {
 } Obj;
 
 s32 allocSeqSlotVoice(s32, s32, s32, s32, s32);
-extern s32 voiceCount;
-extern Rec *voicePool;
+extern s32 voiceChannelCount;
+extern Rec *voiceChannels;
 
 /* Reads a variable-length operand from the sequence script, allocates a voice for it, and copies the sequence's i44/i7C into each voice channel with that id. Returns the advanced script pointer. */ /* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *seqRunVoiceCommand(Obj *seq, u8 *script) {
     s32 operand;
@@ -64,8 +64,8 @@ extern Rec *voicePool;
     voiceId = allocSeqSlotVoice(seq->i78, operand, seq->h9E, seq->hB0, seq->depth48);
     seq->depth48--;
     if (voiceId != 0) {
-        voice = voicePool;
-        for (i = 0; i < voiceCount; i++, voice++) {
+        voice = voiceChannels;
+        for (i = 0; i < voiceChannelCount; i++, voice++) {
             if (voice->i44 == voiceId) {
                 voice->i44 = seq->i44;
                 voice->i7C = seq->i7C;

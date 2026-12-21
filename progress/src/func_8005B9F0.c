@@ -53,8 +53,8 @@ typedef struct E8D72C {
     s16 f9E;
     u8 padA0[0x13C - 0xA0];
 } E8D72C;
-extern s32 voiceCount;
-extern E8D72C *voicePool;
+extern s32 voiceChannelCount;
+extern E8D72C *voiceChannels;
 
 /* Sets the parameter on every voice channel owned by owner and returns how many channels matched; owner 0 matches nothing. */ s32 func_8005B9F0(s32 owner, s16 value) {
     E8D72C *channel;
@@ -66,8 +66,8 @@ extern E8D72C *voicePool;
     }
     index = 0;
     matchCount = 0;
-    channel = voicePool;
-    for (; index < voiceCount; index++, channel++) {
+    channel = voiceChannels;
+    for (; index < voiceChannelCount; index++, channel++) {
         if (channel->f44 == owner) {
             channel->f9E = value;
             matchCount++;

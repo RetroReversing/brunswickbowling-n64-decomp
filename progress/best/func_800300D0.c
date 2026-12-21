@@ -1,4 +1,4 @@
-s32 func_8001268C(s32 *);
+s32 getModeAdjustedPoints(s32 *);
 s32 func_80012BA4(s32 *);
 s32 func_8002AAC0(s32);
 s32 randRange(s32);
@@ -52,7 +52,7 @@ void func_800300D0(void *arg0)
     {
       do
       {
-        var_a0 = ((func_8001268C(var_s0) & 0xFF) * 0xA);
+        var_a0 = ((getModeAdjustedPoints(var_s0) & 0xFF) * 0xA);
         var_a0 += 0x14;
       }
       while (0);

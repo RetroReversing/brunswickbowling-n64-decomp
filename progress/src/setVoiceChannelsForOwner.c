@@ -8,8 +8,8 @@ typedef struct VoiceChannel {
     s32 owner;                  /* 0x44 */
     u8 pad48[0x13C - 0x48];
 } VoiceChannel;
-extern s32 voiceCount;
-extern VoiceChannel *voicePool;
+extern s32 voiceChannelCount;
+extern VoiceChannel *voiceChannels;
 
 /* Walks the voice channels. For each one owned by owner that is idle
  * (status == -1): if it has the flag bit 1 set it is stopped and cleared, else it
@@ -30,8 +30,8 @@ s32 setVoiceChannelsForOwner(s32 owner, s32 level) {
     }
     i = 0;
     count = 0;
-    channel = voicePool;
-    for (; i < voiceCount; i++, channel++) {
+    channel = voiceChannels;
+    for (; i < voiceChannelCount; i++, channel++) {
         if (channel->owner == owner && channel->status == -1) {
             if (channel->flags & 1) {
                 channel->level = 1;

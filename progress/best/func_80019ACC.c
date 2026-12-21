@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s16 func_8002BE9C(s32, s32, s32); /* matched callee */
 s32 func_8002C8E8(void *); /* matched callee */
-s32 func_8002DC00(void *, s32); /* matched callee */
+s32 allOtherPlayersDone(void *, s32); /* matched callee */
 s16 getNodeCoord();         /* extern */
 extern s32 playerCount;
 extern s32 currentPlayer;
@@ -147,7 +147,7 @@ void func_80019ACC(void *arg0) {
             var_s1 = 0;
             if (pinScoringDisabled.m8 != 0) {
                 (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) (temp_v1 + 1);
-                if (func_8002DC00(&pinScoringDisabled, currentPlayer) != 0) {
+                if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
                     var_s1 = (u32) (pinScoringDisabled.m30 ^ 1) > 0U;
                 }
                 if (var_s1 != 0) {

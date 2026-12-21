@@ -24,11 +24,11 @@ extern s32 D_800A5ADC;
 extern s32 D_800A5AE0;
 extern s32 D_800A5AE4;
 extern s32 alFxPull;
-extern s32 func_80063804;
+extern s32 fxSetOwner;
 extern s32 alFxParamHdl;
 
 /* Sets up a synth effect: stores its pull callback and param handle, allocates six heap blocks for its state from the heap, and loads the effect params from the synth. */ void initSynFx(void *fx, void *synth, s32 heap) {
-    func_80063050(fx, 0, &func_80063804, 5);
+    func_80063050(fx, 0, &fxSetOwner, 5);
     M2C_FIELD(fx, s32 **, 4) = &alFxPull;
     M2C_FIELD(fx, s32 **, 0x28) = &alFxParamHdl;
     D_800A5AD0 = alHeapDBAlloc(0, 0, heap, func_8005F04C(), 0x28);

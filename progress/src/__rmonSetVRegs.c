@@ -33,7 +33,7 @@ extern void __rmonSendReply(KKHeader*, s32, s32);
 typedef KKObjectRequest KKObjectEvent;
 extern u32 __rmonReadWordAt(u32);
 extern void __rmonWriteWordTo(u32, u32);
-extern void func_80068FF0(u32, void*, s32);
+extern void __rmonCopyWords(u32, void*, s32);
 extern s32 rmonIsRspRunning(void);
 extern void func_8006A328(void);
 extern u32 rmonSavedSpPc;
@@ -58,7 +58,7 @@ extern u32 rmonSavedDmem3;
     rmonSavedDmem2 = __rmonReadWordAt(0x04000008);
     rmonSavedDmem3 = __rmonReadWordAt(0x0400000C);
     for (vreg = 0; vreg < 32; vreg++) {
-        func_80068FF0(0x04000000, (u8*)request + 0x10 + vreg * 4, 4);
+        __rmonCopyWords(0x04000000, (u8*)request + 0x10 + vreg * 4, 4);
         lwc2Instr = 0xC8000000;
         lwc2Instr |= (vreg & 0x1F) << 16;
         lwc2Instr &= 0xFFFF07FF;

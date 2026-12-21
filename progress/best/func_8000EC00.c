@@ -21,7 +21,7 @@ extern s32 D_8007C42C;
 extern s32 D_8007C4EC;
 extern s32 frameRecs;
 extern s32 D_8007CCD8;
-extern s32 D_8007CCDC;
+extern s32 idleTimedOut;
 extern u16 D_80099140;
 extern u16 D_80099142;
 extern s32 jtbl_800731F0[];
@@ -50,7 +50,7 @@ void func_8000EC00(s32 arg0, s32 arg1) {
     var_fp = arg0;
     blinkFrameCount = 0;
     D_80099140 = 0;
-    D_8007CCDC = 0;
+    idleTimedOut = 0;
     if (arg1 != 0)
     {
         func_800439CC(hudRec);

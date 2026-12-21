@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80065F40();
-s32 func_800660D8();
+s32 guMtxL2F();
 extern f64 D_80079B50;
 extern char D_8009C650[];
 extern char D_8009C6D0[];
@@ -29,7 +29,7 @@ extern char D_8009CF30[];
     void *camRec;
 
     func_80065F40((D_8009CC48 << 6) + D_8009CF30, (D_8009CD84 << 6) + (D_8009CF30 - 0x80), D_8009C650);
-    func_800660D8(D_8009C6D0, D_8009C650);
+    guMtxL2F(D_8009C6D0, D_8009C650);
     camRec = D_8009CF30 - 0x120;
     D_8009C710 = (f32) ((f64) M2C_FIELD(camRec, s16 *, 0x80) * D_80079B50);
     D_8009C714 = (f32) ((f64) M2C_FIELD(camRec, s16 *, 0x82) * D_80079B50);

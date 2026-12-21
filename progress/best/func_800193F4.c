@@ -21,7 +21,7 @@ s32 func_80019090();
 s32 announcePinCount();
 s32 func_8001FBC0();
 s32 func_8001FBDC();
-s32 func_8001FC78();
+s32 copyScoreCellStrip();
 s32 func_8002D814();
 s32 func_80036980();
 s32 syncEntryTable();
@@ -119,7 +119,7 @@ s32 func_800193F4(void *arg0) {
                     }
                     
                     temp_a1_2 = M2C_FIELD(arg0, s16 *, 0x20);
-                    func_8001FC78(D_80083950, temp_a1_2, M2C_FIELD((arg0 + ((temp_a1_2 << 1))), s16 *, 0x24));
+                    copyScoreCellStrip(D_80083950, temp_a1_2, M2C_FIELD((arg0 + ((temp_a1_2 << 1))), s16 *, 0x24));
                 }
             }
             temp_a0_2 = (s16) M2C_FIELD(arg0, u16 *, 0x22);

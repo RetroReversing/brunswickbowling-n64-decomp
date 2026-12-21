@@ -3276,7 +3276,7 @@ void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
 void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
 s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
 
-ALFxRef *func_80064F40(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
+ALFxRef *initEffectSlot(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
 ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
 void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
 void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
@@ -4098,7 +4098,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_800631B0(void *filter, s32 paramID, void *param);
+s32     fxListPush(void *filter, s32 paramID, void *param);
 
 
 
@@ -4297,12 +4297,12 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
          
 
 
-        func_80064F40(drvr, 0, c, hp);
+        initEffectSlot(drvr, 0, c, hp);
     } else
          
 
 
-    	func_800631B0(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+    	fxListPush(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 
      
 

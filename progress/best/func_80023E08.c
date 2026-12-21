@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800162E0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK setActiveObject(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK listInsertAfter(M2C_UNK *, void **);          /* extern */
 extern M2C_UNK D_80081CE8;
 extern M2C_UNK tempoEventObj;
@@ -69,7 +69,7 @@ loop_6:
     if (var_s1 >= arg4) {
     M2C_FIELD(arg0, s16 *, 0x28) = (s16) ((var_s2 + 5) - arg2);
     M2C_FIELD(arg0, u16 *, 0x26) = (u16) arg3;
-    func_800162E0(&tempoEventObj, &D_80081CE8, 0);
+    setActiveObject(&tempoEventObj, &D_80081CE8, 0);
 }
     else {
         s16 temp2;

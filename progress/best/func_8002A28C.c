@@ -3,9 +3,9 @@ s32 func_8000EC00();
 s32 func_800149E4();
 s32 func_80016604();
 s32 listInsertAfter();
-s32 func_80024834();
+s32 finishPendingVoice();
 s32 func_8002CDEC();
-s32 func_8002E428();
+s32 placeCountTile();
 s32 setupObjectFromRecord();
 extern char D_800827A4[];
 extern char D_800827C4[];
@@ -14,7 +14,7 @@ extern char D_80089830[];
 extern char D_8008A328[];
 extern char D_8008ABE0[];
 extern char D_8008B470[];
-extern char D_8008BA90[];
+extern char gameState[];
 extern s16 D_8008F098;
 extern s32 D_80092524;
 extern s32 D_800925F0;
@@ -39,7 +39,7 @@ void func_8002A28C(void *arg0)
   *((void ***) (((char *) (*((void **) (((char *) arg0) + 0)))) + 4)) = (void **) (*((void ***) (((char *) arg0) + 4)));
   *(*((void ***) (((char *) arg0) + 4))) = *((void **) (((char *) arg0) + 0));
   temp_a0 = *((s32 *) (((char *) arg0) + 0x20));
-  sp38 = D_8008BA90;
+  sp38 = gameState;
   sp38 += 8;
   sp18 = temp_a0;
   sp30 = temp_a0;
@@ -104,10 +104,10 @@ void func_8002A28C(void *arg0)
   temp_v1 = *((s32 *) (((char *) arg0) + 0x34));
   __repair_narrow_temp_v1 = (s16) temp_v1;
   D_8008F098 = __repair_narrow_temp_v1;
-  func_8002E428(D_8008ABE0, __repair_narrow_temp_v1);
+  placeCountTile(D_8008ABE0, __repair_narrow_temp_v1);
   if ((*((s32 *) (((char *) arg0) + 0x24))) != 0)
   {
-    func_80024834(D_80089830, 1);
+    finishPendingVoice(D_80089830, 1);
   }
   func_80016604(D_800827C4 - 0x20);
 }

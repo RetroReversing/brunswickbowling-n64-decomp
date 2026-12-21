@@ -11,13 +11,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011460(void *, s32, s32);
-s32 func_800114EC(void *, s32);
+void writeBits(void *, s32, s32);
+s32 readBits(void *, s32);
 
 void serializeField(void *arg0, s32 *arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-        func_80011460(arg0, *arg1, arg2);
+        writeBits(arg0, *arg1, arg2);
         return;
     }
-    *arg1 = func_800114EC(arg0, arg2);
+    *arg1 = readBits(arg0, arg2);
 }

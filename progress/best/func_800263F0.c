@@ -31,7 +31,7 @@ extern char *D_800898EC;
 extern char *D_800898F0;
 extern char *D_800898F4;
 
-void func_80044FB0(void *a, s32 b);
+void drawDialogScreen(void *a, s32 b);
 void func_80037310(s32 a);
 void func_80039738(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void sprintfToBuffer(char *dst, const char *fmt, ...);
@@ -47,7 +47,7 @@ void func_800263F0(void) {
     s32 idx;
     s32 v;
 
-    func_80044FB0(hudRec, 0);
+    drawDialogScreen(hudRec, 0);
     __base_D_8008B130 = matchModeState;
     if (*(s32 *)(__base_D_8008B130 + 0x18) != 0) {
 char *b;

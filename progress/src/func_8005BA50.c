@@ -35,8 +35,8 @@ typedef struct E8D790 {
     u8 fBE;
     u8 padBF[0x13C - 0xBF];
 } E8D790;
-extern s32 voiceCount;
-extern E8D790 *voicePool;
+extern s32 voiceChannelCount;
+extern E8D790 *voiceChannels;
 
 /* Sets the value of every voice channel owned by ownerId and marks those channels dirty. Returns how many channels matched. */
 s32 func_8005BA50(s32 ownerId, s16 value) {
@@ -49,8 +49,8 @@ s32 func_8005BA50(s32 ownerId, s16 value) {
     }
     i = 0;
     count = 0;
-    channel = voicePool;
-    for (; i < voiceCount; i++, channel++) {
+    channel = voiceChannels;
+    for (; i < voiceChannelCount; i++, channel++) {
         if (channel->f44 == ownerId) {
             count++;
             channel->fB0 = value;

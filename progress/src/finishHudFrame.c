@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000FCD0(void); /* matched callee */
+s32 updateMainFrame(void); /* matched callee */
 M2C_UNK func_80036A8C();                            /* extern */
-M2C_UNK func_8004684C(M2C_UNK);                     /* extern */
+M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 extern s32 D_80082D60;
 extern s32 D_8008C5D0;
 extern s32 hudSuppressFlag;
@@ -39,7 +39,7 @@ extern s16 D_8009CC50;
                 spin += 1;
                 temp_v0_2 = spin < 0xA;
             } while (temp_v0_2 != 0);
-            pending = func_8000FCD0();
+            pending = updateMainFrame();
             M2C_FIELD(hud, s32 *, 0x320) = pending;
         } while (pending != 0);
     }
@@ -55,7 +55,7 @@ extern s16 D_8009CC50;
         D_8009CC50 = 0xF0;
         D_8009CC4C = M2C_FIELD(hud, u16 *, 0x318) + 0xA0;
     }
-    func_8004684C(1);
+    waitFrames(1);
     D_8008C5D0 = 0xFFFF;
     M2C_FIELD(hud, s32 *, 0x324) = 0;
     hudSuppressFlag = 2;

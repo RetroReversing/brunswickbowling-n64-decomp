@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800162E0(void **, void *, s32);    /* extern */
+s32 setActiveObject(void **, void *, s32);    /* extern */
 s32 func_800233FC(void *, s16);                 /* extern */
 extern void *tempoEventObj;
 extern s32 D_80089820;
@@ -53,7 +53,7 @@ void *__repair_phase_var_v0;
     {
       if ((*(s16 *)((s8 *)arg0 + 0x4C)) > 0)
       {
-        func_800162E0(__base_D_80082780, NULL, 1);
+        setActiveObject(__base_D_80082780, NULL, 1);
         (*(s16 *)((s8 *)arg0 + 0x4C)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0x4C)) - 1);
         func_800233FC(arg0, (*(s16 *)((s8 *)arg0 + 0x20)));
       }
@@ -80,6 +80,6 @@ void *__repair_phase_var_v0;
       sp10 = __repair_phase_var_v0;
     }
   }
-  do { do { do { do { do { func_800162E0(__base_D_80082780, sp10, 1); } while (0); } while (0); } while (0); } while (0); } while (0);
+  do { do { do { do { do { setActiveObject(__base_D_80082780, sp10, 1); } while (0); } while (0); } while (0); } while (0); } while (0);
 }
  }

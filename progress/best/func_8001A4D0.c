@@ -18,7 +18,7 @@ extern int D_8008AB30[2];
 s32 func_800149E4();
 s32 func_80016868();
 s32 func_80019750();
-s32 func_8001A028();
+s32 scoreSplitLeave();
 s32 randRange();
 s32 nextTurnWraps();
 s32 func_80038924();
@@ -60,7 +60,7 @@ void func_8001A4D0(void *arg0) {
     void *temp_v0_2;
 
     temp_s2 = randRange(2);
-    func_8001A028(arg0, D_80082D52);
+    scoreSplitLeave(arg0, D_80082D52);
     if (pinScoringDisabled[0] != 0) {
         func_80019750();
     }

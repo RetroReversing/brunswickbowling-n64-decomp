@@ -8,7 +8,7 @@ typedef struct Entry {
     u8 padA8[0x94];
 } Entry;
 
-extern s32 voiceCount;
+extern s32 voiceChannelCount;
 extern Entry *seqVoicePool;
 extern s32 seqDefaultBank;
 extern u8 *voiceBank;
@@ -38,7 +38,7 @@ s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
     }
     if (useDynamic != 0) {
         dynVoice = seqVoicePool;
-        for (i = 4; i < voiceCount; i++, dynVoice++) {
+        for (i = 4; i < voiceChannelCount; i++, dynVoice++) {
             if (dynVoice->slot == slot && dynVoice->owner == bank) {
                 if (extraParam == -1) {
                     extraParam = *(s32 *)(bank + (slot << 3) + 0x1C);

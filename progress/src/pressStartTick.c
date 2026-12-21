@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initPlayerSlot(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK D_8007D700;
+extern M2C_UNK promptRec;
 extern s32 pressStartLastTick;
 extern u8 pressStartHidden;
 extern s32 pressStartRequested;
@@ -36,7 +36,7 @@ extern s32 blinkTimer;
         goto block_8;
     }
     canJoin = 0;
-    __base_D_8007D700 = &D_8007D700;
+    __base_D_8007D700 = &promptRec;
     if (M2C_FIELD(__base_D_8007D700, s32 *, 4) == 0) {
         u32 elapsed;
         elapsed = (u32) (blinkTimer - M2C_FIELD(__base_D_8007D700, s32 *, 0xC));

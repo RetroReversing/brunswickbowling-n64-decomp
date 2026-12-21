@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 startVoiceRequest();
-s32 func_80037A10();
+s32 addToSlotList();
 extern char D_8008C7DC[];
 extern char D_8008C808[];
 
 void func_80037FAC(void *arg0) {
     startVoiceRequest(D_8008C7DC, 0);
     if (M2C_FIELD(arg0, s32 *, 0x13C) != 0) {
-        func_80037A10(arg0, D_8008C7DC + 0x16);
+        addToSlotList(arg0, D_8008C7DC + 0x16);
     } else {
         startVoiceRequest(D_8008C7DC + 0x16, 0);
     }

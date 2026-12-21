@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001154C(M2C_UNK *, s32, M2C_UNK);     /* extern */
+M2C_UNK streamBytes(M2C_UNK *, s32, M2C_UNK);     /* extern */
 extern M2C_UNK saveStream;
 
 void func_8002E8F0(s32 arg0) {
-    func_8001154C(&saveStream, arg0, 0x2C);
+    streamBytes(&saveStream, arg0, 0x2C);
 }

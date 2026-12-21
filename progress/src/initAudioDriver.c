@@ -23,7 +23,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8005B354(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8005BC44(s32, s32);                    /* extern */
-M2C_UNK func_8005BE0C(s32);                         /* extern */
+M2C_UNK relocateBankHeader(s32);                         /* extern */
 M2C_UNK func_8005BFC0(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_8005F590(s32);                         /* extern */
@@ -37,14 +37,14 @@ extern s32 osTvType;
 extern s32 D_800A5A40;
 extern s32 *D_800A5A44;
 extern M2C_UNK *D_800A5A48;
-extern s32 voiceCount;
+extern s32 voiceChannelCount;
 extern s32 voiceArray;
-extern s32 voicePool;
+extern s32 voiceChannels;
 extern s32 seqVoicePool;
 extern s32 audioFrameRate;
 extern s32 voiceVolTime;
 extern s32 nextBankHandle;
-extern s32 D_800A5A74;
+extern s32 randomSeed;
 extern s32 seqDefaultBank;
 extern s32 seqFallbackBank;
 extern s32 D_800A5A84;
@@ -74,7 +74,7 @@ extern M2C_UNK updateAudioVoices;
 
     D_800A5B30 = M2C_FIELD(audioConfig, const s32 *, 0x40);
     D_800A5AB0 = M2C_FIELD(audioConfig, const s32 *, 0);
-    voiceCount = M2C_FIELD(audioConfig, const s32 *, 4) + 4;
+    voiceChannelCount = M2C_FIELD(audioConfig, const s32 *, 4) + 4;
     if (osTvType == 0) {
         audioFrameRate = 0x32;
     } else {
@@ -83,9 +83,9 @@ extern M2C_UNK updateAudioVoices;
     voiceVolTime = 0xF4240 / (s32) audioFrameRate;
     func_8005FAC0(M2C_FIELD(audioConfig, const s32 *, 0x10), M2C_FIELD(audioConfig, const s32 *, 0x14));
     func_8005F590(M2C_FIELD(audioConfig, const s32 *, 8));
-    voiceArray = audHeapAlloc((voiceCount - 4) * 0x1C);
-    voiceMemory = audHeapAlloc(voiceCount * 0x13C);
-    voicePool = voiceMemory;
+    voiceArray = audHeapAlloc((voiceChannelCount - 4) * 0x1C);
+    voiceMemory = audHeapAlloc(voiceChannelCount * 0x13C);
+    voiceChannels = voiceMemory;
     seqVoicePool = voiceMemory + 0x4F0;
     func_8005BFC0(M2C_FIELD(audioConfig, const s32 *, 0x24));
     sampleTableA = M2C_FIELD(audioConfig, const s32 *, 0x18);
@@ -101,26 +101,26 @@ extern M2C_UNK updateAudioVoices;
     queuedVoiceBank = 0;
     voiceBank = 0;
     if (envelopeTable != 0) {
-        func_8005BE0C(envelopeTable);
+        relocateBankHeader(envelopeTable);
     }
     D_800A5A90 = 0;
     D_800A5A84 = 2;
     setupAudioDriver(audioConfig, audioFrameRate, 2);
     func_8005B354(3, 0x7FFF);
     nextBankHandle = 1;
-    D_800A5A74 = 0x12345678;
+    randomSeed = 0x12345678;
     playerHandle = &D_800A5A40;
     (*playerHandle) = 0;
     D_800A5A48 = &updateAudioVoices;
     D_800A5A44 = playerHandle;
     voiceNum = 0;
     alSynAddPlayer(&alSynth, playerHandle);
-    if (voiceNum < voiceCount) {
+    if (voiceNum < voiceChannelCount) {
         synVoiceByteOffset = -0x70;
         voiceByteOffset = 0;
         do {
-            M2C_FIELD((voiceByteOffset + voicePool), s8 *, 0xC9) = 0;
-            resetSeqChannel(voicePool + voiceByteOffset);
+            M2C_FIELD((voiceByteOffset + voiceChannels), s8 *, 0xC9) = 0;
+            resetSeqChannel(voiceChannels + voiceByteOffset);
             __repair_frame.f14 = 0;
             __repair_frame.f10 = (s16) M2C_FIELD(audioConfig, const s32 *, 0xC);
             __repair_frame.f12 = 0;
@@ -130,7 +130,7 @@ extern M2C_UNK updateAudioVoices;
             synVoiceByteOffset += 0x1C;
             voiceNum += 1;
             voiceByteOffset += 0x13C;
-        } while (voiceNum < voiceCount);
+        } while (voiceNum < voiceChannelCount);
     }
     func_8005FB3C();
 }

@@ -1,5 +1,5 @@
 /* CORDIC vectoring-mode arctangent: drives y toward zero and accumulates the angle in z. */
-extern s64 D_80097250[]; extern f64 D_80079F30; extern f64 func_80057AC0(s64);
+extern s64 D_80097250[]; extern f64 D_80079F30; extern f64 int64ToDouble(s64);
 void cordicAtanVectoring(s64 xin, s64 yin, f64 *out) {
     s64 x = xin, z = 0, next;
     s32 i = 0;
@@ -16,5 +16,5 @@ void cordicAtanVectoring(s64 xin, s64 yin, f64 *out) {
         x = next;
         i++;
     } while (i < 52);
-    *out = func_80057AC0(z) / D_80079F30;
+    *out = int64ToDouble(z) / D_80079F30;
 }

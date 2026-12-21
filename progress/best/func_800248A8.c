@@ -1,6 +1,6 @@
 void menuAddItem(void *, s32, s32, s32);
 void func_80024818(void *);
-void func_80024834(void *, s32);
+void finishPendingVoice(void *, s32);
 void startVoiceRequest(void *, s32);
 s32 func_8001B71C(void *, void *);
 s32 func_80020178(void *);
@@ -33,7 +33,7 @@ extern s32 statsEnabled;
 extern s32 D_8008C864;
 extern s32 D_8008C87C;
 extern s32 D_8008E560;
-extern s32 D_8008F3B0;
+extern s32 frameCounter;
 extern s32 func_800244DC;
 
 typedef struct {
@@ -65,7 +65,7 @@ char *__repair_addr;
     s16 temp_v1_2;
     s32 var_v1;
 
-    if ((D_800898C8 != D_8008F3B0) && ((arg1 & 0xFF) == (((Rec_func_800248A8_arg0 *) arg0)->m30)) && ((u32) (arg2 - 0x209) < 8U)) {
+    if ((D_800898C8 != frameCounter) && ((arg1 & 0xFF) == (((Rec_func_800248A8_arg0 *) arg0)->m30)) && ((u32) (arg2 - 0x209) < 8U)) {
         switch (arg2) {
         case 0x20F:
             temp_v1 = ((Rec_func_800248A8_arg0 *) arg0)->m14;
@@ -83,7 +83,7 @@ char *__repair_addr;
         case 0x209:
         case 0x20B:
             func_80024818(arg0);
-            func_80024834(arg0, 1);
+            finishPendingVoice(arg0, 1);
             break;
         case 0x20A:
             startVoiceRequest(&D_8008C864, 1);
@@ -93,7 +93,7 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
             switch (temp_v1_2) {
             case 0:
                 func_80024818(arg0);
-                func_80024834(arg0, 0);
+                finishPendingVoice(arg0, 0);
                 break;
             case 1:
                 func_80024818(arg0);
@@ -114,7 +114,7 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                 break;
             case 5:
                 func_80024818(arg0);
-                func_80024834(arg0, 0);
+                finishPendingVoice(arg0, 0);
                 {
                     u8 *dst = (u8 *) &D_800827A4 + 0x2E;
                     u8 *src = (u8 *) &D_800827A4 + 0x2EE;

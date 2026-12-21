@@ -1,12 +1,12 @@
 s32 func_800149E4(s32);
 s32 func_80016604(s32 *);
 s32 listInsertAfter(void *, s32 **);
-s32 func_80024834(s32 *, s32);
-s32 func_8002E428(s32 *, s16);
-s32 func_8003E500(s32 *, s32);
+s32 finishPendingVoice(s32 *, s32);
+s32 placeCountTile(s32 *, s16);
+s32 loadIndexedPair(s32 *, s32);
 s32 func_8003FEDC(s32 *);
 extern s32 D_800827A4;
-extern s32 D_80083AF0;
+extern s32 scoreScreenObj;
 typedef struct { u8 pad_34[0x34]; s32 value_34; } D_80089830_type;
 extern D_80089830_type D_80089830;
 extern s32 D_8008ABE0;
@@ -28,11 +28,11 @@ typedef struct { void *sp10; u32 pad10; void *sp18; u32 pad18; void *sp20; u32 p
   *((s32 *) (((char *) owner) + 0x30)) = 0;
   if (D_80089830.value_34 != 0)
   {
-    func_80024834(&D_80089830, 0);
+    finishPendingVoice(&D_80089830, 0);
   }
   sceneId = *((s16 *) (((char *) owner) + 0x2C));
   D_8008F098 = sceneId;
-  func_8002E428(&D_8008ABE0, sceneId);
+  placeCountTile(&D_8008ABE0, sceneId);
   prev = *((void **) (((char *) owner) + 0));
   next = *((void **) (((char *) owner) + 4));
   sentinel = owner + 0x34;
@@ -64,7 +64,7 @@ typedef struct { void *sp10; u32 pad10; void *sp18; u32 pad18; void *sp20; u32 p
   }
 
   func_80016604(&D_800827A4);
-  func_8003E500(&D_80083AF0, -1);
+  loadIndexedPair(&scoreScreenObj, -1);
   func_800149E4(*((s32 *) (((char *) owner) + 0x28)));
   func_8003FEDC(sharedState = &D_8008E9B0);
   sharedState->value_1c = 1;

@@ -5,7 +5,7 @@ void decrementCountDisplay(s32 *);
 void func_8003FEDC(void *);
 void setObjectPos(void *, f32, f32, f32);
 void syncEntryTable(void *);
-s32 func_80011C10(s32, s32, f64 *, f64 *);
+s32 lookupTablePair(s32, s32, f64 *, f64 *);
 s32 func_800149E4(s32 *);
 s32 setActiveItem(s32 *, s32 *);
 s32 func_80016F8C();
@@ -13,7 +13,7 @@ s32 func_800177C0(void *);
 s16 applyThrowResult(void *, s32);
 s32 func_80017D3C(void *);
 s32 func_80019ACC(s32 *);
-s32 func_8002E3A0(s32 *);
+s32 resetCountTileRuns(s32 *);
 s32 advanceCountDisplay(s32 *);
 s32 func_80038924(s32 *, s32);
 s32 func_8003AEBC(u8);
@@ -189,7 +189,7 @@ void func_80017E7C(void *arg0_in)
     s32 *hoist_D_800827A4_a1;
     temp_s2 = (named_sum = var_s4 + 0xA) - randRange(0x15);
     temp_s0 = (temp_s1 + 0xA) - randRange(0x15);
-    func_80011C10(*((s32 *) ((currentPlayer[0] * 4) + playerNameTable)), D_8008F09C[0] == 0, &sp40, &sp48);
+    lookupTablePair(*((s32 *) ((currentPlayer[0] * 4) + playerNameTable)), D_8008F09C[0] == 0, &sp40, &sp48);
     temp_ft2 = (s32) (((sp40 * D_80074470) * D_80074478) + D_80074480);
     var_s4 = temp_s2;
     var_s1 = temp_s0;
@@ -222,7 +222,7 @@ void func_80017E7C(void *arg0_in)
   ((Rec_func_80017E7C_hoist_D_800827A4 *) hoist_D_800827A4)->m26 = var_s1;
   ((Rec_func_80017E7C_arg0 *) arg0)->m58 = temp_fv0;
   ((Rec_func_80017E7C_arg0 *) arg0)->m60 = temp_fv0;
-  func_8002E3A0(&D_8008ABE0);
+  resetCountTileRuns(&D_8008ABE0);
   __repair_narrow_temp_s7 = (s16) temp_s7;
   while (1)
   {

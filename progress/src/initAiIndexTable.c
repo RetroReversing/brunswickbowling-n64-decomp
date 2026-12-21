@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_80050988(M2C_UNK *, M2C_UNK *);           /* extern */
+s32 *getScoreRecordBuffer(M2C_UNK *, M2C_UNK *);           /* extern */
 extern M2C_UNK D_8007828C;
 extern M2C_UNK D_80078440;
 extern M2C_UNK D_80078448;
@@ -24,13 +24,13 @@ extern M2C_UNK D_80078470;
 extern M2C_UNK aiIndexTable;
 
 /* Fills aiIndexTable with the lookup results for the AI type names, then copies the first six entries into the second half. */ void initAiIndexTable(void) {
-    M2C_FIELD(&aiIndexTable, s32 *, 0) = (s32) *func_80050988(&D_80078440, &D_8007828C);
-    M2C_FIELD(&aiIndexTable, s32 *, 4) = (s32) *func_80050988(&D_80078448, &D_8007828C);
-    M2C_FIELD(&aiIndexTable, s32 *, 8) = (s32) *func_80050988(&D_80078450, &D_8007828C);
-    M2C_FIELD(&aiIndexTable, s32 *, 0xC) = (s32) *func_80050988(&D_80078458, &D_8007828C);
-    M2C_FIELD(&aiIndexTable, s32 *, 0x10) = (s32) *func_80050988(&D_80078460, &D_8007828C);
-    M2C_FIELD(&aiIndexTable, s32 *, 0x14) = (s32) *func_80050988(&D_80078468, &D_8007828C);
-    M2C_FIELD(&aiIndexTable, s32 *, 0x18) = (s32) *func_80050988(&D_80078470, &D_8007828C);
+    M2C_FIELD(&aiIndexTable, s32 *, 0) = (s32) *getScoreRecordBuffer(&D_80078440, &D_8007828C);
+    M2C_FIELD(&aiIndexTable, s32 *, 4) = (s32) *getScoreRecordBuffer(&D_80078448, &D_8007828C);
+    M2C_FIELD(&aiIndexTable, s32 *, 8) = (s32) *getScoreRecordBuffer(&D_80078450, &D_8007828C);
+    M2C_FIELD(&aiIndexTable, s32 *, 0xC) = (s32) *getScoreRecordBuffer(&D_80078458, &D_8007828C);
+    M2C_FIELD(&aiIndexTable, s32 *, 0x10) = (s32) *getScoreRecordBuffer(&D_80078460, &D_8007828C);
+    M2C_FIELD(&aiIndexTable, s32 *, 0x14) = (s32) *getScoreRecordBuffer(&D_80078468, &D_8007828C);
+    M2C_FIELD(&aiIndexTable, s32 *, 0x18) = (s32) *getScoreRecordBuffer(&D_80078470, &D_8007828C);
     M2C_FIELD(&aiIndexTable, s32 *, 0x1C) = (s32) M2C_FIELD(&aiIndexTable, s32 *, 0);
     M2C_FIELD(&aiIndexTable, s32 *, 0x20) = (s32) M2C_FIELD(&aiIndexTable, s32 *, 4);
     M2C_FIELD(&aiIndexTable, s32 *, 0x24) = (s32) M2C_FIELD(&aiIndexTable, s32 *, 8);

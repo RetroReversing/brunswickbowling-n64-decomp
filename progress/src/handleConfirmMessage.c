@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_800890CC;
-s32 func_800132BC();
+s32 resetPlayerTables();
 s32 initOptionMenu();
 s32 menuAddItem();
 s32 defaultMessageHandler();
@@ -44,7 +44,7 @@ typedef struct { unsigned char head[0x4C]; int field; } __repair_view4C_s32;
             menuAddItem(confirmMenu, 0x20B, strNo, NULL);
             return 0;
         }
-        func_800132BC(0);
+        resetPlayerTables(0);
         goto block_7;
     }
 block_7:

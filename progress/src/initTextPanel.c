@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800162E0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setActiveObject(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initMenuRecord(void *);                      /* extern */
 M2C_UNK func_80023634(void *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8003E500(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK loadIndexedPair(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8001CB70;
 extern M2C_UNK D_80074D70;
 extern M2C_UNK tempoEventObj;
 extern s32 D_80083200;
 extern M2C_UNK D_80083430;
-extern M2C_UNK D_80083AF0;
+extern M2C_UNK scoreScreenObj;
 extern s32 D_8008CEB8;
 extern s32 D_8008CEF4;
 extern s32 D_8008CF30;
@@ -45,13 +45,13 @@ extern M2C_UNK D_8008F0FC;
     func_80023634(arg0, &D_80074D70, 0, 0, &D_80083430, 0);
     D_80083200 = 1;
     hudRec = (__base_D_8001CB70 = &D_8001CB70);
-    func_800162E0(&tempoEventObj, 0, 0);
-    func_8003E500(&D_80083AF0, -1);
-    __repair_rows: { M2C_FIELD(arg0, s32 *, 0x54) = (s32) M2C_FIELD(&D_80083AF0, s32 *, 0x74); }
+    setActiveObject(&tempoEventObj, 0, 0);
+    loadIndexedPair(&scoreScreenObj, -1);
+    __repair_rows: { M2C_FIELD(arg0, s32 *, 0x54) = (s32) M2C_FIELD(&scoreScreenObj, s32 *, 0x74); }
 if (0) goto __repair_rows;
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(&D_80083AF0, s32 *, 0x7C);
+    M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(&scoreScreenObj, s32 *, 0x7C);
     var_a0 = 0;
-    if (M2C_FIELD(&D_80083AF0, s32 *, 0x7C) > 0) {
+    if (M2C_FIELD(&scoreScreenObj, s32 *, 0x7C) > 0) {
         do {
             temp_v0 = M2C_FIELD(arg0, s32 *, 0x54) + var_a0;
             if (!(((temp_v1 = *temp_v0) == 0xA) || (temp_v1 == 0xD))) goto skip_join_1;

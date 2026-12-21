@@ -1,0 +1,40 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_8003694C();                            /* extern */
+M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
+M2C_UNK func_8004D5D0(s32, M2C_UNK);                /* extern */
+M2C_UNK setupDisplay(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_8004E000();                            /* extern */
+M2C_UNK func_8004F8A0();                            /* extern */
+M2C_UNK func_80050490();                            /* extern */
+M2C_UNK func_800526C0();                            /* extern */
+M2C_UNK initAudio(M2C_UNK);                     /* extern */
+M2C_UNK func_800713F0();                            /* extern */
+
+/* Boot-time setup: score node pool, display for the given video mode, audio, then the remaining subsystems. */ /* Boot-time setup: score node pool, display for the given video mode, then audio and the menu/data buffers. */ void initSystems(s32 videoMode) {
+    s32 modeArg;
+
+    func_800713F0();
+    initScoreNodePool(0x100);
+    modeArg = videoMode & 0xFFFF;
+    func_800526C0();
+    func_80050490();
+    initAudio(1);
+    func_8004D5D0(modeArg, 0x4B000);
+    func_8004E000();
+    setupDisplay(modeArg, 1, 0, 0x80);
+    func_8004F8A0();
+    func_8003694C();
+}

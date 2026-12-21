@@ -1,7 +1,7 @@
-s32 func_8002BD80();
+s32 isSplitLeave();
 s16 func_8002BE9C();
-s32 func_8002BEE0();
-s32 func_8002C478();
+s32 updateFrameScore();
+s32 addFrameRoll();
 s32 func_8002E720();
 s32 func_8002E75C();
 extern s32 rollTallyPending;
@@ -35,14 +35,14 @@ extern s32 pinScoringDisabled;
     }
     statRecord = *(s32 *)((u8 *)frame + 0);
     if (statRecord != 0) {
-        func_8002C478(statRecord, pinsKnocked);
+        addFrameRoll(statRecord, pinsKnocked);
     }
     *(s8 *)((u8 *)frame + *(u8 *)((u8 *)frame + 0xD) + 0xF) = (s8) pinsKnocked;
     rollTallyPending = 0;
     switch (*(u8 *)((u8 *)frame + 0xD)) {
     case 0:
         if (pinsStandingAfter != 0) {
-            if (func_8002BD80(pinsStandingAfter) != 0) {
+            if (isSplitLeave(pinsStandingAfter) != 0) {
                 *(u8 *)((u8 *)frame + 6) |= 1;
             }
         } else {
@@ -59,7 +59,7 @@ extern s32 pinScoringDisabled;
     case 1:
         if (*(u8 *)((u8 *)frame + 0xF) == 0xA) {
             if (pinsStandingAfter != 0) {
-                if (func_8002BD80(pinsStandingAfter) != 0) {
+                if (isSplitLeave(pinsStandingAfter) != 0) {
                     *(u8 *)((u8 *)frame + 7) |= 1;
                 }
             } else {
@@ -98,7 +98,7 @@ extern s32 pinScoringDisabled;
             }
         } else {
             if (((pinsStandingAfter * 0x10000) >> 0x10) != 0) {
-                if (func_8002BD80((s16) ((pinsStandingAfter * 0x10000) >> 0x10)) != 0) {
+                if (isSplitLeave((s16) ((pinsStandingAfter * 0x10000) >> 0x10)) != 0) {
                     *(u8 *)((u8 *)frame + 8) |= 1;
                 }
             } else {
@@ -115,5 +115,5 @@ extern s32 pinScoringDisabled;
         break;
     }
     *(u8 *)((u8 *)frame + 0xD) += 1;
-    func_8002BEE0(frame);
+    updateFrameScore(frame);
 }

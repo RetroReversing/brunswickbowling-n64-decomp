@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
 s32 func_8004DE88();
-s32 func_800527D0();
+s32 updateFrameTiming();
 s32 osViSetMode();
 extern volatile s32 gfxFrameCount;
 extern s32 gfxBufferIndex;
@@ -26,7 +26,7 @@ typedef struct { char pad0[0x2208]; s32 m2208; s32 m220C; void *m2210; } R;
 extern volatile R D_8009FE20;
 
 /* Submits the current display list when it has commands, flips to the other buffer, and applies a pending VI mode change. */ void gfxSwapBuffers(void) {
-    func_800527D0();
+    updateFrameTiming();
     if (((s32) (gfxDlCursor - gfxBufferStart[gfxBufferIndex]) >> 3) != 0) {
         D_8009DE10 = 0;
         func_8004DE88();

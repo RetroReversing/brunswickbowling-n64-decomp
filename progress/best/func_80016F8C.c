@@ -4,7 +4,7 @@ s32 formatDollarAmount();
 s32 formatAverage();
 s32 formatOrdinal();
 u32 randRange();
-s32 func_8002DC00();
+s32 allOtherPlayersDone();
 s32 sprintfToBuffer();
 extern u8 D_80073FE4;
 extern u8 D_80073FEC;
@@ -84,7 +84,7 @@ u32 __repair_result___repair_result_r;
         if (v != 0) {
             if ((((__repair_view4_s32 *)&pinScoringDisabled)->field) == 1) {
                 s1 = &D_80073FE4;
-            } else if (func_8002DC00(&pinScoringDisabled[0], currentPlayer) != 0) {
+            } else if (allOtherPlayersDone(&pinScoringDisabled[0], currentPlayer) != 0) {
                 s1 = &D_80073FEC;
             } else {
                 s1 = &D_80073FF4;

@@ -59,8 +59,8 @@ void func_8005BD58(s32);
 void stepVoiceTimer(Chan *);
 void advanceVolumeSequence(Chan *);
 s32 startSeqBank(void);
-extern s32 voiceCount;
-extern Chan *voicePool;
+extern s32 voiceChannelCount;
+extern Chan *voiceChannels;
 
 /* Runs the bytecode of every channel with this id and the current handle until the stop marker opcode (0xAB, arg marker) or the end of data, then releases the handle. */
 /* Runs the bytecode of every channel with this id and the current handle until the stop marker opcode (0xAB, arg marker) or the end of data, then releases the handle. */ s32 seqRunUntilMarker(s32 seqId, s32 stopMarker)
@@ -77,8 +77,8 @@ extern Chan *voicePool;
     u8 *afterLenPtr;
 
     handle = startSeqBank();
-    chan = voicePool;
-    for (i = 0; i < voiceCount; i++, chan++) {
+    chan = voiceChannels;
+    for (i = 0; i < voiceChannelCount; i++, chan++) {
         if (chan->handle != handle || chan->id != seqId || chan->pdata == NULL) {
             continue;
         }

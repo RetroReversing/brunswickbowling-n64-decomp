@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setVoiceVolume(M2C_UNK *, s32);              /* extern */
 M2C_UNK setVoiceGroupVolumes(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_80045DE0(M2C_UNK *, s32);              /* extern */
+M2C_UNK setVoiceLevel(M2C_UNK *, s32);              /* extern */
 extern f32 D_80073D68;
 extern s32 masterVolume;
 extern M2C_UNK D_8008C5E0;
@@ -45,5 +45,5 @@ extern M2C_UNK D_8008F2F0;
     setVoiceVolume(&D_8008C688, scaledVolume);
     setVoiceVolume(&D_8008C6A0, scaledVolume);
     setVoiceGroupVolumes(&voiceSlotBase, scaledVolume);
-    func_80045DE0(&D_8008F2F0, scaledVolume);
+    setVoiceLevel(&D_8008F2F0, scaledVolume);
 }

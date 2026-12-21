@@ -26,18 +26,18 @@ extern f64 D_80073280;
 extern s32 blinkFrameCount;
 extern s32 D_8007C3F8;
 extern s32 D_8007C3FC;
-extern s32 D_8007C400;
+extern s32 lastBounceFrame;
 extern f64 D_8007CCC0;
 extern f64 D_8007CCC8;
 extern s32 D_8007CCD0;
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 D_8007CCD4;
-extern s32 D_8007CCDC;
+extern s32 idleTimedOut;
 extern f64 D_8007CCE0;
 extern s16 D_80099132;
 extern s16 D_80099134;
 extern s32 D_80099138;
-extern s32 D_8009913C;
+extern s32 updateDivider;
 extern u16 D_80099140[];
 extern u16 D_80099142;
 
@@ -111,7 +111,7 @@ s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f6
     D_8007CCD4.value = arg20;
     D_8007C3F8 = 0;
     D_8007C3FC = 0;
-    D_8007C400 = 0;
+    lastBounceFrame = 0;
     D_80099132 = (s16) arg16;
     D_8007CCC8 = arg12;
     D_8007CCC0 = arg14;
@@ -121,10 +121,10 @@ s32 func_8000EF88(f64 arg0, f64 arg1, s32 arg2, s32 arg3, f64 arg4, f64 arg6, f6
     D_8007CCE0 = temp_fv0 * temp_fv0;
     } while (0);
     func_8000F198(copy_arg17 & 0xFFFF, arg19, arg20, arg16); } while (0);
-    if (D_8007CCDC != 0) {
+    if (idleTimedOut != 0) {
         return 0;
     }
-    D_8009913C = 1;
+    updateDivider = 1;
     cameraFrame.m18 = (f64) (cameraFrame.m18 * D_80073280);
     cameraFrame.m28 = (f64) (cameraFrame.m28 * D_80073280);
     cameraFrame.m30 = (f64) (cameraFrame.m30 * D_80073280);

@@ -25,7 +25,7 @@ s32 func_8000EC00();
 s32 func_80012B0C();
 s32 setActiveItem();
 s32 func_80016610();
-s32 func_80016CF0();
+s32 playerValuesMatch();
 s32 isFrameOver();
 s32 nextTurnWraps();
 s32 func_8002DD30();
@@ -49,7 +49,7 @@ extern char D_8008B0D0[];
 extern char matchModeState[];
 extern s32 statsEnabled;
 extern char D_8008B470[];
-extern char D_8008BA90[];
+extern char gameState[];
 extern s32 D_8008E9CC;
 extern char hudRec[];
 
@@ -138,7 +138,7 @@ s32 __repair_phase_temp_s3;
             temp_v1_5 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
             temp_v0_5 = *temp_v1_5;
             if (M2C_FIELD(temp_v0_5, s32 (**)(void *), 0x24)(temp_v1_5 + M2C_FIELD(temp_v0_5, s16 *, 0x20)) != 0) {
-                var_s2 = func_80016CF0(D_800827A4) == 0;
+                var_s2 = playerValuesMatch(D_800827A4) == 0;
             }
             var_v1_2 = 0;
             if (D_8007D704 != 0) {
@@ -160,7 +160,7 @@ s32 __repair_phase_temp_s3;
         frame.sp18 = matchModeState;
         frame.sp30 = matchModeState;
         frame.sp28 = matchModeState;
-        __base_D_8008BA90 = D_8008BA90;
+        __base_D_8008BA90 = gameState;
         frame.sp38 = __base_D_8008BA90 + 8;
         listInsertAfter(matchModeState, &frame.sp38);
         frame.sp20 = frame.sp28;

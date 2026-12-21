@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800162E0(void **, void *, s32);    /* extern */
-s32 func_8001BDE4(s32 *, s32);              /* extern */
-s32 func_8001BE7C(s32 *, s32);          /* extern */
+s32 setActiveObject(void **, void *, s32);    /* extern */
+s32 queueItem(s32 *, s32);              /* extern */
+s32 queueSequenceNode(s32 *, s32);          /* extern */
 s32 func_8001C08C(s32 *, s32);          /* extern */
 s32 startVoiceRequest(s32 *, s32);          /* extern */
 extern void *tempoEventObj;
@@ -41,7 +41,7 @@ s32 func_80023FBC(void *arg0, s32 arg1, s32 arg2) {
         startVoiceRequest(&D_8008C8C4, 1);
         func_8001C08C(&D_80082F78, 0);
 
-        func_8001BE7C(&D_80082F78, 0);
+        queueSequenceNode(&D_80082F78, 0);
         return 0;
     case 0x209:
     case 0x20A:
@@ -49,10 +49,10 @@ s32 func_80023FBC(void *arg0, s32 arg1, s32 arg2) {
         func_8001C08C(&D_80082F78, 0);
         temp_a1 = (*(s32 *)((s8 *)arg0 + 0x34));
         if (temp_a1 != 0) {
-            do { func_8001BDE4(&D_80082F78, temp_a1); } while (0);
+            do { queueItem(&D_80082F78, temp_a1); } while (0);
         }
         {
-func_8001BE7C(&D_80082F78, 0);
+queueSequenceNode(&D_80082F78, 0);
 return 0;
 }
     case 0x20F:
@@ -67,7 +67,7 @@ return 0;
             sp10_2 = (*(void **)((s8 *)sp10_3 + 4));
         }
 
-        do { func_800162E0(&tempoEventObj, sp10_2, 1); } while (0);
+        do { setActiveObject(&tempoEventObj, sp10_2, 1); } while (0);
         return 0;
     case 0x210:
         sp10_3 = tempoEventObj;
@@ -81,7 +81,7 @@ return 0;
             sp10_4 = temp_v0_2;
         }
         {
-func_800162E0(&tempoEventObj, sp10_4, 1);
+setActiveObject(&tempoEventObj, sp10_4, 1);
 return 0;
 }
     default:

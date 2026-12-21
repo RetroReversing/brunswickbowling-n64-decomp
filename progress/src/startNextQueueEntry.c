@@ -1,8 +1,8 @@
 s32 drainActiveList(void *);
 s32 listInsertAfter(void *, void **);
-s32 func_80025484(s32, s32, s32, s32);
+s32 layoutNameMenu(s32, s32, s32, s32);
 s32 func_80034244(s32 *);
-extern s32 D_8008BA90;
+extern s32 gameState;
 
 /* Retires the finished queue entry and starts the next one; when none is left, drains the active list or resets the shared state. */ void startNextQueueEntry(void *queue) {
     void *t[11];
@@ -13,7 +13,7 @@ extern s32 D_8008BA90;
     finished = ((void **)queue)[5];
     ((void **)((void **)finished)[0])[1] = ((void **)finished)[1];
     *(void **)((void **)finished)[1] = ((void **)finished)[0];
-    func_80025484(0, -1, -1, 0);
+    layoutNameMenu(0, -1, -1, 0);
     ((void **)queue)[5] = ((void **)queue)[6];
     ((void **)queue)[6] = NULL;
     entry = ((void **)queue)[5];
@@ -33,5 +33,5 @@ extern s32 D_8008BA90;
         drainActiveList(queue);
         return;
     }
-    func_80034244(&D_8008BA90);
+    func_80034244(&gameState);
 }

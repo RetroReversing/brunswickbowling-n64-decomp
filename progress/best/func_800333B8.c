@@ -2,7 +2,7 @@
 typedef s32 M2C_UNK;
 
 M2C_UNK func_800149E4(s32);
-M2C_UNK func_800322E0(void *, M2C_UNK, M2C_UNK);
+M2C_UNK wrapMenuCursor(void *, M2C_UNK, M2C_UNK);
 M2C_UNK func_80032A74(void *, M2C_UNK, M2C_UNK);
 M2C_UNK func_80032AB0(void *, s16);
 M2C_UNK func_80032B14(void *, s32);
@@ -89,7 +89,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                 var_a0 = *(s32 *)(((s32) (temp_a0 << 0x10) >> 0xE) + D_80082198);
             } else {
                 (((Rec_func_800333B8_arg0 *) arg0)->m302) = (u16) ((((Rec_func_800333B8_arg0 *) arg0)->m302) - 1);
-                func_800322E0(arg0 + 0x302, 2, 2);
+                wrapMenuCursor(arg0 + 0x302, 2, 2);
                 var_a0 = *(((s16) (((Rec_func_800333B8_arg0 *) arg0)->m302)) + &D_80082368);
             }
             func_800149E4(var_a0);
@@ -106,7 +106,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                 var_a0_3 = *(s32 *)(((s32) (temp_a0_2 << 0x10) >> 0xE) + D_80082198);
             } else {
                 (((Rec_func_800333B8_arg0 *) arg0)->m302) = (u16) ((((Rec_func_800333B8_arg0 *) arg0)->m302) + 1);
-                func_800322E0(arg0 + 0x302, 2, 2);
+                wrapMenuCursor(arg0 + 0x302, 2, 2);
                 var_a0_3 = *(((s16) (((Rec_func_800333B8_arg0 *) arg0)->m302)) + &D_80082368);
             }
             func_800149E4(var_a0_3);

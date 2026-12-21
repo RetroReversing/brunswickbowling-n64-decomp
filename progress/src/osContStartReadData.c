@@ -20,17 +20,17 @@ M2C_UNK func_8006C410();                            /* extern */
 extern M2C_UNK __osContPifRam;
 extern u8 D_800A7760;
 
-s32 osContStartReadData(s32 arg0) {
-    s32 temp_v0;
+/* Starts a controller read: unless a read is already pending, packs the read request into the PIF RAM and waits on mq for the transfer, then starts the read DMA and marks the read pending. */ s32 osContStartReadData(s32 mq) {
+    s32 result;
 
     func_8006C3A4();
     if (D_800A7760 != 1) {
         __osPackReadData();
         __osSiRawStartDma(1, &__osContPifRam);
-        osRecvMesg(arg0, 0, 1);
+        osRecvMesg(mq, 0, 1);
     }
-    temp_v0 = __osSiRawStartDma(0, &__osContPifRam);
+    result = __osSiRawStartDma(0, &__osContPifRam);
     D_800A7760 = 1;
     func_8006C410();
-    return temp_v0;
+    return result;
 }

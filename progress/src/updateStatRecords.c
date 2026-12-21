@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002E870(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK recordStatEvent(s32, M2C_UNK, M2C_UNK);       /* extern */
 
 void updateStatRecords(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 temp_a0;
@@ -24,7 +24,7 @@ void updateStatRecords(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     do {
         temp_a0 = M2C_FIELD(var_s0, s32 *, 0x48);
         if (temp_a0 != 0) {
-            func_8002E870(temp_a0, arg1, arg2);
+            recordStatEvent(temp_a0, arg1, arg2);
         }
         var_s1 += 1;
         var_s0 += 4;

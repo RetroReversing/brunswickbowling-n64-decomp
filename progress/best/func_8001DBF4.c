@@ -28,7 +28,7 @@ extern s32 D_800835DC;
 extern s32 D_800835E0;
 extern s32 selectMenuListPtr;
 extern s32 selectMenuOwner;
-extern char D_80083AF0[];
+extern char scoreScreenObj[];
 extern char D_800991C0[];
 extern s32 GotoMapSpecial;
 extern s32 GotoMapByID;
@@ -86,8 +86,8 @@ void func_8001DBF4(void *arg0) {
             func_80023634(arg0, var_a1_2, D_800991C0, 7, selectMenuOwner, 0);
         } else if (arg0 == selectMenuList) {
             func_80023634(arg0, D_80075334, D_800991C0, 7, selectMenuOwner, 0);
-            func_8003F2B8(D_80083AF0);
-            initFaceSprites(D_80083AF0);
+            func_8003F2B8(scoreScreenObj);
+            initFaceSprites(scoreScreenObj);
         }
     }
     func_8001DAD8(arg0);

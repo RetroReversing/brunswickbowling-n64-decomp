@@ -20,7 +20,7 @@ extern char practiceLocationPrompt[];
 extern char matchLocationPrompt[];
 extern char D_80081CE8[];
 extern char D_80083060[];
-extern char D_80083AF0[];
+extern char scoreScreenObj[];
 extern s32 tallyDisabled;
 extern char D_8008B2A4[];
 extern char D_8008B3D8[];
@@ -52,5 +52,5 @@ extern s32 func_8002B2EC;
         goto loop_goto_1;
     }
     __base_D_8008B2A4 = D_8008B2A4;
-    func_8003EC54(D_80083AF0, *(s32 *)((D_8008B3DC * 4) + __base_D_8008B2A4));
+    func_8003EC54(scoreScreenObj, *(s32 *)((D_8008B3DC * 4) + __base_D_8008B2A4));
 }

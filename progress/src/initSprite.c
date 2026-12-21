@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setSpriteFlags(void *, M2C_UNK, M2C_UNK);    /* extern */
 s32 func_80037200(void *);                          /* extern */
-void **func_80050988(M2C_UNK, M2C_UNK);             /* extern */
+void **getScoreRecordBuffer(M2C_UNK, M2C_UNK);             /* extern */
 M2C_UNK func_80050A94(M2C_UNK, M2C_UNK, void *);    /* extern */
 
 /* Sets up a sprite from an animation record (looked up from arg1/arg2 when arg3 is NULL): copies its flags and frame size. */ s32 initSprite(void *arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3) {
@@ -29,7 +29,7 @@ M2C_UNK func_80050A94(M2C_UNK, M2C_UNK, void *);    /* extern */
 
     shift = 0;
     if (arg3 == NULL) {
-        temp_v0 = func_80050988(arg1, arg2);
+        temp_v0 = getScoreRecordBuffer(arg1, arg2);
         if (temp_v0 == NULL) {
         return 0;
     }

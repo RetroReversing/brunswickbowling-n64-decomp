@@ -21,8 +21,8 @@ M2C_UNK resetScoreTracking(void *, s32, M2C_UNK);        /* extern */
 extern f64 D_80079128;
 extern f32 D_80079130;
 extern f32 D_80079134;
-extern M2C_UNK D_8007D700;
-extern M2C_UNK D_8008BA90;
+extern M2C_UNK promptRec;
+extern M2C_UNK gameState;
 extern u32 blinkTimer;
 extern s32 D_8008EAB4[];
 extern u8 scoreBitmap[];
@@ -101,7 +101,7 @@ void func_8003F8BC(void *arg0, u32 *arg1, M2C_UNK arg2) {
     var_t0 = 1;
     var_t2 = (s32 *) playerScores; } while (0);
     var_t6 = D_8008EAB4;
-    var_t4 = &D_8007D700;
+    var_t4 = &promptRec;
     do { do { sp10 = blinkTimer - M2C_FIELD(arg0, u32 *, 0x28); } while (0); } while (0);
     M2C_FIELD(arg0, u32 *, 0x2C) = (u32) blinkTimer;
     for (;;) {
@@ -123,7 +123,7 @@ s32 __block_var_s5;
             if (temp_a0 != 0) {
                 __repair_entry_temp_a1 = temp_a1;
 __repair_temp_s2_arm = temp_s2;
-                var_t4 = &D_8007D700;
+                var_t4 = &promptRec;
                 var_s0 = 0;
                 temp_s1 = __repair_temp_s2_arm;
                 temp_s3 = ~__repair_temp_s2_arm;
@@ -170,7 +170,7 @@ __repair_temp_s2_arm = temp_s2;
                                                             sp30 = var_t6;
                                                             sp34 = var_t7;
                                                             sp38 = (s32) var_t8;
-                                                            dispatchChildMessage(&D_8008BA90, __repair_temp_s2_arm & 0xFF, temp_a2, temp_a3);
+                                                            dispatchChildMessage(&gameState, __repair_temp_s2_arm & 0xFF, temp_a2, temp_a3);
                                                             var_s0 += 1;
                                                         }
                                                     }

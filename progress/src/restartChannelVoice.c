@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alSynStopVoice(M2C_UNK *, s32);              /* extern */
 M2C_UNK alSynStartVoice(M2C_UNK *, s32, s32);         /* extern */
-extern s32 D_800A5A58;
-extern M2C_UNK D_800A5D10;
+extern s32 voiceArray;
+extern M2C_UNK alSynth;
 
-void restartChannelVoice(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0xC9) != 0) {
-        alSynStopVoice(&D_800A5D10, D_800A5A58 + (arg1 * 0x1C));
+/* Restarts a sequence channel's synth voice: stops the current note if it is playing, then starts the channel's sample on the voice and marks it playing. */ /* Restarts the synth voice for a sequence channel: stops the old note if one is playing, then starts the voice again with the channel's pending sample offset. */ void restartChannelVoice(void *chan, s32 voiceIndex) {
+    if (M2C_FIELD(chan, u8 *, 0xC9) != 0) {
+        alSynStopVoice(&alSynth, voiceArray + (voiceIndex * 0x1C));
     }
-    M2C_FIELD(arg0, u8 *, 0xC9) = 1U;
-    alSynStartVoice(&D_800A5D10, D_800A5A58 + (arg1 * 0x1C), M2C_FIELD(arg0, s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(chan, u8 *, 0xC9) = 1U;
+    alSynStartVoice(&alSynth, voiceArray + (voiceIndex * 0x1C), M2C_FIELD(chan, s32 *, 8));
+    M2C_FIELD(chan, s32 *, 8) = 0;
 }

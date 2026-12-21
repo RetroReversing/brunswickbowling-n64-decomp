@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 listInsertAfter(void *arg0, void **);                     /* extern */
-s32 func_8002E428(s32 *, void *);  /* extern */
+s32 placeCountTile(s32 *, void *);  /* extern */
 extern s32 D_8008ABE0;
-extern s32 D_8008BA90;
+extern s32 gameState;
 extern s32 hudRec;
 
 typedef struct { void *sp18; u32 pad18; void *sp20; u32 pad20; void *sp28; u32 pad28; void *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
@@ -27,11 +27,11 @@ void func_8002D664(void *arg0, void *arg1) {
     frame.sp18 = arg0;
     frame.sp28 = arg0;
     frame.sp30 = arg0;
-    frame.sp38 = &D_8008BA90 + 8;
+    frame.sp38 = &gameState + 8;
     listInsertAfter(arg0, &frame.sp38);
     (*(void **)((s8 *)arg0 + 0x14)) = arg1;
     frame.sp20 = frame.sp28;
     do { (*(s16 *)((s8 *)arg0 + 0x18)) = (s16) (*(s16 *)((s8 *)&hudRec + 0x318)); } while (0);
     (*(s16 *)((s8 *)&hudRec + 0x318)) = -0xA0;
-    func_8002E428(&D_8008ABE0, arg1);
+    placeCountTile(&D_8008ABE0, arg1);
 }

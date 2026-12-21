@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 listInsertAfter();
 s32 func_800204F8();
 s32 func_800207E0();
-s32 func_8002113C();
+s32 findSlotForKey();
 s32 func_800218BC();
 s32 initOptionMenu();
 s32 menuAddItem();
@@ -34,7 +34,7 @@ extern s32 D_800758B4;
 extern s32 D_80075950;
 extern s32 D_80075958;
 extern s32 D_80082760;
-extern s32 D_80083AF0;
+extern s32 scoreScreenObj;
 extern s32 D_80083B90;
 extern s32 D_80083BA0;
 extern s32 D_80083BA4;
@@ -98,7 +98,7 @@ block_7:
         }
         var_s1 = 0;
         if (var_a0 != 0) {
-            { if (((func_800207E0(arg0) != 0) || (func_8002113C(arg0, (*__g_D_8008B3A4) + 0x14) >= 0)) && (D_8008EBC0 >= 0)) {
+            { if (((func_800207E0(arg0) != 0) || (findSlotForKey(arg0, (*__g_D_8008B3A4) + 0x14) >= 0)) && (D_8008EBC0 >= 0)) {
                 var_s1 = 1;
             } }
             if (var_s1 != 0) {
@@ -111,13 +111,13 @@ block_7:
         }
         var_v1 = 0;
         if (D_8008EBC0 >= 0) {
-            do { do { do { var_v1 = (u32) ~func_8002113C(arg0, (*__g_D_8008B3A4) + 0x14) >> 0x1F; } while (0); } while (0); } while (0);
+            do { do { do { var_v1 = (u32) ~findSlotForKey(arg0, (*__g_D_8008B3A4) + 0x14) >> 0x1F; } while (0); } while (0); } while (0);
         }
         if (var_v1 != 0) {
-            func_8003F6FC(&D_80083AF0, &D_800758B4);
+            func_8003F6FC(&scoreScreenObj, &D_800758B4);
             (*(s32 *)((s8 *)arg0 + 0x5490)) = 1;
             (*(s32 *)((s8 *)arg0 + 0x5498)) = func_800218BC(arg0);
-            func_8003F2F0(&D_80083AF0);
+            func_8003F2F0(&scoreScreenObj);
         }
     } else {
         if (func_800207E0(arg0) != 0) {

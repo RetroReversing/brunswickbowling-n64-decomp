@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initBowler(void *);                      /* extern */
-extern u8 D_8007D700[];
+extern u8 promptRec[];
 
 void func_8001140C(void) {
     u8 *base;
 
-    base = D_8007D700;
+    base = promptRec;
     initBowler(base + 0x18);
-    M2C_FIELD(D_8007D700, s32 *, 0) = 0;
+    M2C_FIELD(promptRec, s32 *, 0) = 0;
     M2C_FIELD(base, s32 *, 8) = 1;
     M2C_FIELD(base, s32 *, 4) = 0;
     M2C_FIELD(base, s32 *, 0x14) = -1;

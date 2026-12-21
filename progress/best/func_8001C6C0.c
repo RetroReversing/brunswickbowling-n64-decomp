@@ -16,7 +16,7 @@ extern int selectMenuEntries;
 extern int D_8008D8F0;
 extern int D_8008D8FC;
 extern int D_8008D90C;
-s32 func_800137B0();
+s32 setTempoEventLayout();
 void initMenuRecord(void *arg0);
 s32 func_80023634();
 void func_80029B08(s32 arg0, s32 arg1, s32 arg2);
@@ -97,12 +97,12 @@ loop_1:
     }
     func_80029B08(D_80083A70, (s32)&selectMenuEntries, var_a2);
     if (D_8007DA40 == 6) {
-        func_800137B0(D_80081B20, D_8008AFB0, -1, -1, 2);
+        setTempoEventLayout(D_80081B20, D_8008AFB0, -1, -1, 2);
     }
     if (D_8007DA40 == 0) {
-        func_800137B0(D_80081B6C, D_8008AFB0, 0x1B3, 0x82, 2);
-        func_800137B0(D_80081B6C + 0x4C, D_8008AFB0, 0x1B3, 0x82, 2);
-        func_800137B0(D_80081B6C + 0x98, D_8008AFB0, 0x1B3, 0x82, 2);
-        func_800137B0(D_80081B6C + 0xE4, D_8008AFB0, -1, -1, 2);
+        setTempoEventLayout(D_80081B6C, D_8008AFB0, 0x1B3, 0x82, 2);
+        setTempoEventLayout(D_80081B6C + 0x4C, D_8008AFB0, 0x1B3, 0x82, 2);
+        setTempoEventLayout(D_80081B6C + 0x98, D_8008AFB0, 0x1B3, 0x82, 2);
+        setTempoEventLayout(D_80081B6C + 0xE4, D_8008AFB0, -1, -1, 2);
     }
 }

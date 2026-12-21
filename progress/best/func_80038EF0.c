@@ -17,9 +17,9 @@ s32 func_8001AC48();
 void listInsertAfter(s32 *, s32 **);
 s32 loadVoiceTables();
 s32 func_8003FE98();
-s32 func_80046230();
+s32 updateSoundVoice();
 extern char D_80082F00[];
-extern char D_8008BA90[];
+extern char gameState[];
 extern s32 *D_8008BA98;
 extern char voiceSlotBase[];
 extern char D_8008E9B0[];
@@ -39,7 +39,7 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
         }
         func_8001AC48(D_80082F00);
         loadVoiceTables(voiceSlotBase);
-        func_80046230(D_8008F2F0);
+        updateSoundVoice(D_8008F2F0);
     }
     stack_slots[2] = arg0;
     stack_slots[8] = arg0;

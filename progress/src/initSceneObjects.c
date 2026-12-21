@@ -8,7 +8,7 @@ M2C_UNK func_8004740C(M2C_UNK *, f32);
 M2C_UNK setObjectAngle(M2C_UNK *, f32);
 M2C_UNK setObjectPosVec(M2C_UNK *, s32 *);
 M2C_UNK setObjectPos(M2C_UNK *, f32, f32, f32);
-s32 *func_80050988(M2C_UNK *, M2C_UNK *);
+s32 *getScoreRecordBuffer(M2C_UNK *, M2C_UNK *);
 extern M2C_UNK D_80078FE0;
 extern M2C_UNK D_80078FE8;
 extern M2C_UNK D_80078FF0;
@@ -66,7 +66,7 @@ extern M2C_UNK memcardIconObj;
 
     if (M2C_FIELD(obj, s32 **, 8) == NULL) {
         M2C_FIELD(obj, s32 **, 8) = (s32 *)1;
-        assets = func_80050988(&D_80078FE0, &D_80078FE8);
+        assets = getScoreRecordBuffer(&D_80078FE0, &D_80078FE8);
         M2C_FIELD(obj, s32 **, 8) = assets;
         M2C_FIELD(obj, s32 *, 0x74) = (s32) *assets;
         M2C_FIELD(obj, s32 *, 0x7C) = (s32) M2C_FIELD(M2C_FIELD(obj, s32 **, 8), s32 *, 0xC);

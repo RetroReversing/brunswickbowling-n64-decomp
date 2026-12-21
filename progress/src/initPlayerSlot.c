@@ -30,7 +30,7 @@ s32 func_80034244();
 extern s32 D_8007DA40;
 extern Rec1C4 playerRecs;
 extern Rec5C playerNames;
-extern char D_8008BA90[];
+extern char gameState[];
 typedef struct { s32 unk0; s32 unk4; } Pair;
 extern Pair D_8008B3D8;
 
@@ -50,5 +50,5 @@ extern Pair D_8008B3D8;
     slot->unk8 = 0;
     resetMatchState();
     func_80013394(0);
-    func_80034244(D_8008BA90);
+    func_80034244(gameState);
 }

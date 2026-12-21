@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 setSlotSelection();
 s32 func_80029C2C();
 s32 toggleSlotBit();
-s32 func_80029EE8();
+s32 resetSlotMenu();
 s32 func_80029F84();
 extern u8 D_800899EC[];
 extern u8 D_800899F8[];
@@ -47,7 +47,7 @@ extern u8 slotCycleIndex[];
         setSlotSelection(menu, slotNextTable[(slotCycleIndex[*(s32 *)((s8 *)menu + 0x40)] + 3) % 4], 1);
         break;
     case 0x216:
-        func_80029EE8(menu);
+        resetSlotMenu(menu);
         break;
     case 0x20A:
         toggleSlotBit(menu, *(s32 *)((s8 *)menu + 0x40), 1);

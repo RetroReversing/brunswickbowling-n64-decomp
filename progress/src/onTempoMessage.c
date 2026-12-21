@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001BDE4();
-s32 func_8001BE7C();
+s32 queueItem();
+s32 queueSequenceNode();
 s32 func_8001C08C();
 s32 func_8002AAC0();
 s32 startVoiceRequest();
@@ -45,10 +45,10 @@ extern char D_8008C8AC[];
                     startVoiceRequest(D_8008C894, 1);
                     node = M2C_FIELD(obj, void **, 0x34);
                     if ((node == NULL) || (temp_v0_2 = M2C_FIELD(node, void **, 0x10), (M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x44)(node + M2C_FIELD(temp_v0_2, s16 *, 0x40)) == 0))) {
-                        func_8001BDE4(D_80082F78, M2C_FIELD(obj, void **, 0x34));
+                        queueItem(D_80082F78, M2C_FIELD(obj, void **, 0x34));
                         goto __shared_return_0;
                     }
-                    func_8001BE7C(D_80082F78, M2C_FIELD(obj, void **, 0x34));
+                    queueSequenceNode(D_80082F78, M2C_FIELD(obj, void **, 0x34));
                     func_8001C08C(D_80082F78, obj);
                     goto __shared_return_0;
                 }

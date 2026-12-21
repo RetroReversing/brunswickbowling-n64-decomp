@@ -13,19 +13,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8002AAC0(M2C_UNK);                     /* extern */
-M2C_UNK func_800341B0(M2C_UNK *);                   /* extern */
+M2C_UNK resetGameState(M2C_UNK *);                   /* extern */
 M2C_UNK runMainLoop(M2C_UNK *);                   /* extern */
 s32 func_800353F8(M2C_UNK);                         /* extern */
 M2C_UNK func_80035F18(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_80036924();                            /* extern */
 M2C_UNK func_80036CA8();                            /* extern */
-M2C_UNK func_8003F328(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK setObjectParams(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK initMenuSprites(M2C_UNK *);                   /* extern */
-M2C_UNK func_800466B0(M2C_UNK);                     /* extern */
+M2C_UNK initSystems(M2C_UNK);                     /* extern */
 M2C_UNK initControllers();                            /* extern */
 extern s32 osTvType;
-extern M2C_UNK D_80083AF0;
-extern M2C_UNK D_8008BA90;
+extern M2C_UNK scoreScreenObj;
+extern M2C_UNK gameState;
 extern M2C_UNK hudRec;
 extern s32 D_8009C090;
 extern u16 prevButtons;
@@ -36,19 +36,19 @@ extern u16 prevButtons;
     s32 pakOk;
 
     tvType = osTvType;
-    func_800466B0(0);
+    initSystems(0);
     func_80036924();
     initControllers();
     if (tvType == 0) {
         func_80036CA8();
     }
     func_8002AAC0(-1);
-    func_800341B0(&D_8008BA90);
-    menuState = &D_80083AF0;
+    resetGameState(&gameState);
+    menuState = &scoreScreenObj;
     M2C_FIELD(menuState, s32 *, 0x9C) = 0;
     M2C_FIELD(menuState, s32 *, 0xA0) = 0;
     initMenuSprites(&hudRec);
-    func_8003F328(menuState, 0x10A, 0x3C, 0, 0, 0, 0);
+    setObjectParams(menuState, 0x10A, 0x3C, 0, 0, 0, 0);
     M2C_FIELD(menuState, s32 *, 0xA0) = 1;
     M2C_FIELD(menuState, s32 *, 0x9C) = 1;
     if (prevButtons & 0x1000) {
@@ -61,7 +61,7 @@ extern u16 prevButtons;
         func_80035F18(0, 1, 1);
         D_8009C090 = 0;
     }
-    runMainLoop(&D_8008BA90);
+    runMainLoop(&gameState);
 loop_8:
     goto loop_8;
 }

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80038BD8(void *);                      /* extern */
-void **func_80050988(s32, s32 *);               /* extern */
+void **getScoreRecordBuffer(s32, s32 *);               /* extern */
 s32 func_80050DE8(s8 *, s32 *);             /* extern */
 s32 copyString(s8 *, void *, s32);          /* extern */
 extern s32 animTableDesc;
@@ -29,7 +29,7 @@ extern s8 currentAnimName;
         currentAnimName = 0;
         currentAnimEntry = NULL;
     }
-    entry = func_80050988(name, &animTableDesc);
+    entry = getScoreRecordBuffer(name, &animTableDesc);
     currentAnimEntry = entry;
     if (entry == NULL) {
         return 0;

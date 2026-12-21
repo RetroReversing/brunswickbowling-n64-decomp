@@ -31,8 +31,8 @@ typedef struct {
     f32 f90;
     u8 pad94[0x13C - 0x94];
 } Chan658D0;
-extern s32 voiceCount;
-extern Chan658D0 *voicePool;
+extern s32 voiceChannelCount;
+extern Chan658D0 *voiceChannels;
 
 s32 func_8005BAC0(s32 owner, f32 value) {
     Chan658D0 *channel;
@@ -44,8 +44,8 @@ s32 func_8005BAC0(s32 owner, f32 value) {
     }
     index = 0;
     matchCount = 0;
-    channel = voicePool;
-    for (; index < voiceCount; index++, channel++) {
+    channel = voiceChannels;
+    for (; index < voiceChannelCount; index++, channel++) {
         if (channel->f44 == owner) {
             channel->f30 = value + channel->f90;
             matchCount++;

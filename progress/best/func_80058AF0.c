@@ -30,7 +30,7 @@ extern u8 D_80079FD0;
 extern char D_80097450[];
 extern char D_80097464[];
 extern u8 D_80097476;
-extern char D_80097510[];
+extern char ctypeFlags[];
 extern s32 textCharsLeft;
 extern u8 *textBufWritePtr;
 extern s32 *digitChars;
@@ -154,7 +154,7 @@ loop_12:
             var_s6 += 1;
         } else {
 loop_24:
-            if (*(D_80097510 + (var_s0 & 0xFF)) & 8) {
+            if (*(ctypeFlags + (var_s0 & 0xFF)) & 8) {
                 var_s7 = (var_s7 * 0xA) - 0x30 + (s8) var_s0;
                 var_s0 = *(u8 *)var_s6;
                 var_s6 += 1;
@@ -172,7 +172,7 @@ loop_24:
                 var_s5 = var_s1;
             } else {
 loop_29:
-                if (*(D_80097510 + (var_s0 & 0xFF)) & 8) {
+                if (*(ctypeFlags + (var_s0 & 0xFF)) & 8) {
                     var_s1 = (var_s1 * 0xA) - 0x30 + (s8) var_s0;
                     var_s0 = *(u8 *)var_s6;
                     var_s6 += 1;
@@ -605,7 +605,7 @@ block_111:
         goto loop_1;
     }
     if (temp_v1 != 0) {
-        if (*(D_80097510 + (var_s0 & 0xFF)) & 0x80) {
+        if (*(ctypeFlags + (var_s0 & 0xFF)) & 0x80) {
             temp_v0_13 = textCharsLeft - 1;
             textCharsLeft = temp_v0_13;
             if (temp_v0_13 == 0) {

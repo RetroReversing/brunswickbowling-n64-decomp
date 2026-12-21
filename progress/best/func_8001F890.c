@@ -30,7 +30,7 @@ extern char D_800838F8[];
 extern char saveStream[];
 extern char pointsConfigTable[];
 extern char D_800993E0[];
-extern s32 func_8001F4A8;
+extern s32 confirmDeleteSlot;
 extern s32 func_8001F540;
 
 void func_8001F890(void *arg0) {
@@ -59,7 +59,7 @@ void func_8001F890(void *arg0) {
     }
     if (arg0 == D_800838A4) {
         var_fp = D_80075794;
-        var_s5 = &func_8001F4A8;
+        var_s5 = &confirmDeleteSlot;
         var_s6 = D_80083430;
         goto block_6;
     }

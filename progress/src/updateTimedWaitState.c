@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setActiveItem(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_80016610(M2C_UNK *);                   /* extern */
 s32 func_80016C70(M2C_UNK *);                       /* extern */
-s32 func_80016CF0(M2C_UNK *);                       /* extern */
+s32 playerValuesMatch(M2C_UNK *);                       /* extern */
 M2C_UNK resetTimedWaitState(M2C_UNK *);                   /* extern */
 M2C_UNK func_8003875C(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80038924(M2C_UNK *, M2C_UNK);          /* extern */
@@ -57,7 +57,7 @@ extern s32 blinkTimer;
     } else {
 block_7:
         if (func_80016C70(&D_800827A4) != 0) {
-            if (func_80016CF0(&D_800827A4) != 0) {
+            if (playerValuesMatch(&D_800827A4) != 0) {
                 obj = M2C_FIELD(M2C_FIELD(&playerNameTable, void **, 0), void ***, 0x44);
                 vt = *obj;
                 M2C_FIELD(vt, M2C_UNK (**)(void *), 0x34)((s8 *)obj + M2C_FIELD(vt, s16 *, 0x30));

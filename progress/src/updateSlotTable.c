@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80036DA4(M2C_UNK *);                   /* extern */
+M2C_UNK initTextObject(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008BBD0;
 extern M2C_UNK faceSprite;
 extern M2C_UNK D_8008BC50;
@@ -54,45 +54,45 @@ extern M2C_UNK D_8008C510;
 extern M2C_UNK D_8008C550;
 extern M2C_UNK D_8008C590;
 
-/* Calls func_80036DA4 once for each of the 42 entries of the slot table (D_8008BBD0 to D_8008C590, 0x40 bytes apart). */ void updateSlotTable(void) {
-    func_80036DA4(&D_8008BBD0);
-    func_80036DA4(&faceSprite);
-    func_80036DA4(&D_8008BC50);
-    func_80036DA4(&D_8008BC90);
-    func_80036DA4(&D_8008BCD0);
-    func_80036DA4(&D_8008BD10);
-    func_80036DA4(&D_8008BD50);
-    func_80036DA4(&D_8008BD90);
-    func_80036DA4(&D_8008BDD0);
-    func_80036DA4(&D_8008BE10);
-    func_80036DA4(&D_8008BE50);
-    func_80036DA4(&D_8008BE90);
-    func_80036DA4(&D_8008BED0);
-    func_80036DA4(&D_8008BF10);
-    func_80036DA4(&D_8008BF50);
-    func_80036DA4(&D_8008BF90);
-    func_80036DA4(&D_8008BFD0);
-    func_80036DA4(&D_8008C010);
-    func_80036DA4(&D_8008C050);
-    func_80036DA4(&D_8008C090);
-    func_80036DA4(&countTileBuf);
-    func_80036DA4(&D_8008C110);
-    func_80036DA4(&D_8008C150);
-    func_80036DA4(&D_8008C190);
-    func_80036DA4(&D_8008C1D0);
-    func_80036DA4(&D_8008C210);
-    func_80036DA4(&D_8008C250);
-    func_80036DA4(&controlSetSprite);
-    func_80036DA4(&D_8008C2D0);
-    func_80036DA4(&D_8008C310);
-    func_80036DA4(&D_8008C350);
-    func_80036DA4(&D_8008C390);
-    func_80036DA4(&D_8008C3D0);
-    func_80036DA4(&D_8008C410);
-    func_80036DA4(&D_8008C450);
-    func_80036DA4(&D_8008C490);
-    func_80036DA4(&D_8008C4D0);
-    func_80036DA4(&D_8008C510);
-    func_80036DA4(&D_8008C550);
-    func_80036DA4(&D_8008C590);
+/* Calls initTextObject once for each of the 42 entries of the slot table (D_8008BBD0 to D_8008C590, 0x40 bytes apart). */ void updateSlotTable(void) {
+    initTextObject(&D_8008BBD0);
+    initTextObject(&faceSprite);
+    initTextObject(&D_8008BC50);
+    initTextObject(&D_8008BC90);
+    initTextObject(&D_8008BCD0);
+    initTextObject(&D_8008BD10);
+    initTextObject(&D_8008BD50);
+    initTextObject(&D_8008BD90);
+    initTextObject(&D_8008BDD0);
+    initTextObject(&D_8008BE10);
+    initTextObject(&D_8008BE50);
+    initTextObject(&D_8008BE90);
+    initTextObject(&D_8008BED0);
+    initTextObject(&D_8008BF10);
+    initTextObject(&D_8008BF50);
+    initTextObject(&D_8008BF90);
+    initTextObject(&D_8008BFD0);
+    initTextObject(&D_8008C010);
+    initTextObject(&D_8008C050);
+    initTextObject(&D_8008C090);
+    initTextObject(&countTileBuf);
+    initTextObject(&D_8008C110);
+    initTextObject(&D_8008C150);
+    initTextObject(&D_8008C190);
+    initTextObject(&D_8008C1D0);
+    initTextObject(&D_8008C210);
+    initTextObject(&D_8008C250);
+    initTextObject(&controlSetSprite);
+    initTextObject(&D_8008C2D0);
+    initTextObject(&D_8008C310);
+    initTextObject(&D_8008C350);
+    initTextObject(&D_8008C390);
+    initTextObject(&D_8008C3D0);
+    initTextObject(&D_8008C410);
+    initTextObject(&D_8008C450);
+    initTextObject(&D_8008C490);
+    initTextObject(&D_8008C4D0);
+    initTextObject(&D_8008C510);
+    initTextObject(&D_8008C550);
+    initTextObject(&D_8008C590);
 }

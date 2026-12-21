@@ -19,7 +19,7 @@ s32 func_8002110C();
 s32 func_80021324();
 s32 func_80021378();
 s32 func_80022B18();
-s32 func_8002FFC0();
+s32 tickPlayerTimer();
 s32 func_80030EF8();
 s32 setActiveListItem();
 s32 isPlayerIdFree();
@@ -98,7 +98,7 @@ block_13:
             func_80021378(saveStream);
         }
         if ((statsEnabled != 0) && (isPlayerIdFree(matchModeState) != 0)) {
-            func_8002FFC0(matchModeState);
+            tickPlayerTimer(matchModeState);
         }
         func_80030EF8(matchModeState);
         var_v0 = 2;

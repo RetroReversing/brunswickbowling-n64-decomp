@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 func_8000EC00();
 s32 func_8000FB40();
-s32 func_8000FCD0();
+s32 updateMainFrame();
 s32 listInsertAfter();
 s32 func_8002AAC0();
-s32 func_8002E428();
-s32 func_800322E0();
+s32 placeCountTile();
+s32 wrapMenuCursor();
 s32 func_80032744();
 s32 func_80032870();
 s32 func_80032B14();
@@ -28,7 +28,7 @@ s32 func_800452EC();
 extern s32 D_80082040;
 extern s32 D_8008ABE0;
 extern s32 D_8008BA60;
-extern s32 D_8008BA90;
+extern s32 gameState;
 extern s32 hudRec;
 extern s32 D_80092484;
 extern s32 D_800925F0;
@@ -48,7 +48,7 @@ void func_80032EC8(void *arg0, void *arg1) {
     sp20 = arg0;
     sp38 = arg0;
     sp30 = arg0;
-    sp40 = D_8008BA90 + 8;
+    sp40 = gameState + 8;
     listInsertAfter(arg0, &sp40);
     sp28 = sp30;
     temp_copy = (s32) (*(s32 *)((s8 *)D_80092484 + 0xA0));
@@ -70,7 +70,7 @@ void func_80032EC8(void *arg0, void *arg1) {
     (*(s32 *)((s8 *)arg0 + 0x18)) = (s32) D_80082040;
     (*(s16 *)((s8 *)arg0 + 0x2F8)) = (s16) (*(s16 *)((s8 *)hudRec + 0x318));
     (*(s16 *)((s8 *)hudRec + 0x318)) = -0xA0;
-    func_8002E428(&D_8008ABE0);
+    placeCountTile(&D_8008ABE0);
     func_8003AEBC((*(s16 *)((s8 *)arg0 + 0x38A)));
     func_8002AAC0((*(s16 *)((s8 *)arg0 + 0x38C)));
     func_8000EC00((*(s16 *)((s8 *)arg0 + 0x38E)), 1);
@@ -80,7 +80,7 @@ void func_80032EC8(void *arg0, void *arg1) {
     func_8000FB40();
     do {
 
-    } while (func_8000FCD0() != 0);
+    } while (updateMainFrame() != 0);
     (*(s16 *)((s8 *)arg0 + 0x2FA)) = 0;
     func_80032B14(arg0, 1);
     (*(s32 *)((s8 *)arg0 + 0x30C)) = 0x216;
@@ -94,5 +94,5 @@ void func_80032EC8(void *arg0, void *arg1) {
         func_800452EC();
         (*(s32 *)((s8 *)arg0 + 0x32C)) = 1;
     }
-    func_800322E0(arg0 + 0x302, 2, 2);
+    wrapMenuCursor(arg0 + 0x302, 2, 2);
 }

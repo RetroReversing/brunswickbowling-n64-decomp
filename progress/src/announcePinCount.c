@@ -45,5 +45,5 @@ extern char voiceSlotBase[];
         return;
     }
     func_80037FAC(voiceSlotBase);
-    func_80037E40(voiceSlotBase);
+    startVoiceCues(voiceSlotBase);
 }

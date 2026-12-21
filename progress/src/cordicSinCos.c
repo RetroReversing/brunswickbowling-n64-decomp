@@ -1,7 +1,7 @@
 /* identical to func_8004A4E0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to cordicSinCos in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern s64 f64ToFixedSigned(f64);
-extern f64 func_80057AC0(s64);
+extern f64 int64ToDouble(s64);
 extern s64 D_80097250[];
 extern f64 D_8007A0F0, D_8007A0F8;
 
@@ -24,8 +24,8 @@ extern f64 D_8007A0F0, D_8007A0F8;
         }
         cosAcc = nextCosAcc;
     }
-    { f64 sinValue = func_80057AC0(sinAcc);
+    { f64 sinValue = int64ToDouble(sinAcc);
     f64 outScale = D_8007A0F8;
     *sinOut = sinValue / outScale;
-    *cosOut = func_80057AC0(cosAcc) / outScale; }
+    *cosOut = int64ToDouble(cosAcc) / outScale; }
 }

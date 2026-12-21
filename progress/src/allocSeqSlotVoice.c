@@ -53,7 +53,7 @@ typedef struct {
 } SeqVoice;
 
 void resetSeqChannel(SeqVoice *voice);
-extern s32 voiceCount;
+extern s32 voiceChannelCount;
 extern SeqVoice *seqVoicePool;
 extern s32 nextBankHandle;
 
@@ -67,7 +67,7 @@ extern s32 nextBankHandle;
         priority = bank->slots[index].priority;
     }
     lowestPriority = priority + 1;
-    for (i = 4, voice = seqVoicePool; i < voiceCount; i++, voice++) {
+    for (i = 4, voice = seqVoicePool; i < voiceChannelCount; i++, voice++) {
         if (voice->f4 == 0) {
             resetSeqChannel(voice);
             voice->fA6 = index;

@@ -1,5 +1,5 @@
 s32 updateStatRecords();
-s32 calcScaledPoints();
+s32 calcPlacePoints();
 s32 func_800300D0();
 s32 sortPlayerOrder();
 s32 copyMemory();
@@ -131,7 +131,7 @@ void func_800301F8(void *arg0)
   {
     if (((s32) var_s0) < ((s32) temp_s5))
     {{ s32 __repair_value; temp_s2 = __repair_value = var_s0 + 1; }
-      updateStatRecords(((*(temp_s0 = var_s0 + playerOrder)) * 0x5C) + playerNames, temp_s2, calcScaledPoints((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + pointsConfigTable), 0x10))));
+      updateStatRecords(((*(temp_s0 = var_s0 + playerOrder)) * 0x5C) + playerNames, temp_s2, calcPlacePoints((s32) var_s0, *((s32 *) inline_fn((char *) (((*((s32 *) inline_fn((char *) inline_fn(arg0, 0x24), 4))) * 0x1C) + pointsConfigTable), 0x10))));
       do { if ((*((s32 *) inline_fn((char *) (((*temp_s0) * 0x5C) + playerNames), 0x28))) != 0)
       {
         *((s32 *) inline_fn((char *) __p_tail, 0x20)) = 1;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001BDE4(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK queueItem(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_80082F78;
 extern s32 D_80083200;
@@ -27,5 +27,5 @@ void func_8001CFA8(void *arg0) {
     setSpriteMode(&D_8008F0BC, 2);
     setSpriteMode(&D_8008F0FC, 2);
     D_80083200 = 0;
-    func_8001BDE4(&D_80082F78, &D_80083430);
+    queueItem(&D_80082F78, &D_80083430);
 }

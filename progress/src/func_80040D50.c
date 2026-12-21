@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80029B08();
-void func_8003E500();
+void loadIndexedPair();
 s32 sprintfToBuffer();
 extern char D_8007920C[];
 extern char D_800792C4[];
@@ -60,7 +60,7 @@ extern char D_800795B0[];
 extern char D_800795C4[];
 extern char D_800795D8[];
 extern s32 D_80083A70;
-extern char D_80083AF0[];
+extern char scoreScreenObj[];
 extern char D_8008CEB0[];
 extern char assignControllerText[];
 extern char selectMenuEntries[];
@@ -232,5 +232,5 @@ void func_80040D50(void *arg0, u32 arg1, s32 arg2) {
         break;
     }
     func_80029B08(D_80083A70, (s32) &selectMenuEntries, var_s4);
-    func_8003E500(D_80083AF0, 0x18);
+    loadIndexedPair(scoreScreenObj, 0x18);
 }

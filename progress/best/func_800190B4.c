@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_80089248;
+extern int menuCursorMode;
 s32 func_800149E4();
 s32 listInsertAfter();
 s32 initBoundsGrid();
