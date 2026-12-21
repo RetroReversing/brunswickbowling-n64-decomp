@@ -3,7 +3,7 @@ extern Rec81AD0 playerNameTable;
 typedef struct { char pad0[0x18]; s32 m18; char pad1C[0x28]; s32 m44; } RecB3A4;
 extern RecB3A4 matchModeState;
 typedef struct { s32 m0; char pad4[0xC0]; s32 *mC4; } RecAB10;
-extern RecAB10 pinScoringDisabled;
+extern RecAB10 playerPinRecords;
 
 extern void showRoundTitle(void);
 extern void memsetBytes(void *, s32, s32);
@@ -83,8 +83,8 @@ void showMatchInfo(void) {
     } else if (tallyDisabled != 0) {
         sprintfToBuffer(statusLine, D_80076178, D_800898F4);
     } else {
-        if (pinScoringDisabled.m0 != 0) {
-            sprintfToBuffer(statusLine, D_80076298, pinScoringDisabled.mC4[1], pinScoringDisabled.mC4[2]);
+        if (playerPinRecords.m0 != 0) {
+            sprintfToBuffer(statusLine, D_80076298, playerPinRecords.mC4[1], playerPinRecords.mC4[2]);
         } else {
             sprintfToBuffer(statusLine, D_80076178, D_800898F0);
         }

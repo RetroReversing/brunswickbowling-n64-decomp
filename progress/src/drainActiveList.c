@@ -4,7 +4,7 @@ s32 listInsertAfter(void *, s32 **);
 s32 finishPendingVoice(s32 *, s32);
 s32 placeCountTile(s32 *, s16);
 s32 loadIndexedPair(s32 *, s32);
-s32 func_8003FEDC(s32 *);
+s32 copyWordsToObject(s32 *);
 extern s32 blinkListHead;
 extern s32 scoreScreenObj;
 typedef struct { u8 pad_34[0x34]; s32 value_34; } D_80089830_type;
@@ -13,7 +13,7 @@ extern s32 D_8008ABE0;
 extern s32 D_8008BA98;
 typedef struct { u8 pad_1c[0x1C]; s32 value_1c; } D_8008E9B0_type;
 extern D_8008E9B0_type D_8008E9B0;
-extern s16 D_8008F098;
+extern s16 blinkValue;
 typedef struct { void *sp10; u32 pad10; void *sp18; u32 pad18; void *sp20; u32 pad20; void *sp28; u32 pad28; void *sp30; u32 pad30; void *sp38; u32 pad38; void *sp40; u32 pad40; s32 *sp48; u32 pad48; } stack_locals;
 /* Unlinks every node from the owner's active list and moves it to the destination list, then resets the shared state. */ void drainActiveList(void *owner)
 {
@@ -31,7 +31,7 @@ typedef struct { void *sp10; u32 pad10; void *sp18; u32 pad18; void *sp20; u32 p
     finishPendingVoice(&pendingVoice, 0);
   }
   sceneId = *((s16 *) (((char *) owner) + 0x2C));
-  D_8008F098 = sceneId;
+  blinkValue = sceneId;
   placeCountTile(&D_8008ABE0, sceneId);
   prev = *((void **) (((char *) owner) + 0));
   next = *((void **) (((char *) owner) + 4));
@@ -66,7 +66,7 @@ typedef struct { void *sp10; u32 pad10; void *sp18; u32 pad18; void *sp20; u32 p
   blinkListProcess(&blinkListHead);
   loadIndexedPair(&scoreScreenObj, -1);
   func_800149E4(*((s32 *) (((char *) owner) + 0x28)));
-  func_8003FEDC(sharedState = &D_8008E9B0);
+  copyWordsToObject(sharedState = &D_8008E9B0);
   sharedState->value_1c = 1;
 }
 

@@ -16,7 +16,7 @@ extern int D_8008BAA4;
 s32 waitVoiceSlots();
 void listInsertAfter(s32 *, s32 **);
 s32 loadVoiceTables();
-s32 func_8003FE98();
+s32 findLowestSetBit();
 s32 updateSoundVoice();
 extern char D_80082F00[];
 extern char gameState[];
@@ -24,7 +24,7 @@ extern s32 *D_8008BA98;
 extern char voiceSlotBase[];
 extern char D_8008E9B0[];
 extern s32 blinkTimer;
-extern char D_8008F2F0[];
+extern char emptyRootObject7[];
 
 void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
     int *__base_D_8008BAA4;
@@ -39,7 +39,7 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
         }
         waitVoiceSlots(D_80082F00);
         loadVoiceTables(voiceSlotBase);
-        updateSoundVoice(D_8008F2F0);
+        updateSoundVoice(emptyRootObject7);
     }
     stack_slots[2] = arg0;
     stack_slots[8] = arg0;
@@ -51,5 +51,5 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
     stack_slots[0] = stack_slots[2];
     M2C_FIELD(arg0, s8 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(((func_8003FE98(__base_D_8008E9B0, M2C_FIELD(arg0, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);
+    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(((findLowestSetBit(__base_D_8008E9B0, M2C_FIELD(arg0, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);
 }

@@ -1,12 +1,12 @@
 /* identical to __rmonGetBranchTarget in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-u32 __rmonReadWordAt(u32 *addr);
+u32 rmonReadWordAt(u32 *addr);
 u32 __rmonGetRegisterContents(int method, int threadNumber, int regNumber);
 
 /* Decodes the MIPS branch or jump at addr and returns its target address, or -1 if the monitor cannot follow it (jr/jalr use the thread's register value). */ u32 __rmonGetBranchTarget(int method, int thread, char *addr) {
     int insn;
 
     if (method == 1) {
-        insn = __rmonReadWordAt((u32 *)addr);
+        insn = rmonReadWordAt((u32 *)addr);
     } else {
         insn = *(u32 *)addr;
     }

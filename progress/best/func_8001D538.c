@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern int D_8008EBC0;
 void *getSlotRecord();
-s32 func_80023B50();
+s32 stepTween();
 s32 layoutSelectMenu();
-s32 func_800416D0();
-s32 func_80041700();
-s32 *func_80041730();
-s32 func_8004176C();
+s32 getMaxSlotValue();
+s32 hasUnsetSlot();
+s32 *getPfsEntry();
+s32 countActiveSlots();
 s32 sprintfToBuffer();
 extern char D_80075068[];
 extern char D_80075078[];
@@ -73,22 +73,22 @@ void func_8001D538(s32 arg0) {
             sprintfToBuffer(selectMenuText, D_80075068);
             var_a0 = selectMenuText + 0x20;
             sprintfToBuffer(var_a0, D_80075078);
-            sprintfToBuffer(selectMenuText + 0x40, D_80075084, func_80041730(pfsOpState, -1));
+            sprintfToBuffer(selectMenuText + 0x40, D_80075084, getPfsEntry(pfsOpState, -1));
         } else {
             sprintfToBuffer(selectMenuText, D_80075088);
             var_a0 = selectMenuText + 0x20;
             sprintfToBuffer(var_a0, D_80075098);
-            sprintfToBuffer(selectMenuText + 0x40, D_80075084, func_80041730(pfsOpState, -1));
+            sprintfToBuffer(selectMenuText + 0x40, D_80075084, getPfsEntry(pfsOpState, -1));
         }
         var_a2 = 3;
     } else {
-        if (func_80041700(pfsOpState) != 0) {
+        if (hasUnsetSlot(pfsOpState) != 0) {
             sprintfToBuffer(selectMenuText, D_800750A4);
             var_a0_2 = selectMenuText + 0x20;
             var_a1_2 = D_800750B4;
             goto block_14;
         }
-        temp_v0_2 = func_800416D0(pfsOpState);
+        temp_v0_2 = getMaxSlotValue(pfsOpState);
         D_800991A0 = temp_v0_2;
         switch (temp_v0_2) {                        /* irregular */
         case 0:
@@ -110,7 +110,7 @@ block_14:
             sprintfToBuffer(selectMenuText, D_800750C4);
             sprintfToBuffer(selectMenuText + 0x20, D_800750D4);
             sprintfToBuffer(selectMenuText + 0x40, D_80075124);
-            sprintfToBuffer(D_8007514C, func_8004176C(pfsOpState) >= 2 ? D_8007513C : D_80075144);
+            sprintfToBuffer(D_8007514C, countActiveSlots(pfsOpState) >= 2 ? D_8007513C : D_80075144);
             sprintfToBuffer(__base_D_8008DA4C + 0x20, D_80075158);
             sprintfToBuffer(__base_D_8008DA4C + 0x40, D_8007516C);
             var_a2 = 6;
@@ -118,5 +118,5 @@ block_14:
         }
     }
     layoutSelectMenu(D_80083A70, selectMenuEntries, var_a2);
-    func_80023B50(arg0);
+    stepTween(arg0);
 }

@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003694C();                            /* extern */
+M2C_UNK allocWorkBuffer();                            /* extern */
 M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
-M2C_UNK func_8004D5D0(s32, M2C_UNK);                /* extern */
+M2C_UNK initHeapBuffers(s32, M2C_UNK);                /* extern */
 M2C_UNK setupDisplay(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8004E000();                            /* extern */
 M2C_UNK initSiMesgQueue();                            /* extern */
@@ -32,9 +32,9 @@ M2C_UNK func_800713F0();                            /* extern */
     func_800526C0();
     initCartRomSystem();
     initAudio(1);
-    func_8004D5D0(modeArg, 0x4B000);
+    initHeapBuffers(modeArg, 0x4B000);
     func_8004E000();
     setupDisplay(modeArg, 1, 0, 0x80);
     initSiMesgQueue();
-    func_8003694C();
+    allocWorkBuffer();
 }

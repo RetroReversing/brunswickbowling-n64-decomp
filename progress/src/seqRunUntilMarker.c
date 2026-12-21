@@ -55,7 +55,7 @@ typedef struct Chan {
 } Chan;
 
 extern u8 *(*seqCommandTable[])(Chan *, u8 *);
-void func_8005BD58(s32);
+void queueSeqBankMessage(s32);
 void stepVoiceTimer(Chan *);
 void advanceVolumeSequence(Chan *);
 s32 startSeqBank(void);
@@ -148,6 +148,6 @@ extern Chan *voiceChannels;
             advanceVolumeSequence(chan);
         }
     }
-    func_8005BD58(handle);
+    queueSeqBankMessage(handle);
     return handle;
 }

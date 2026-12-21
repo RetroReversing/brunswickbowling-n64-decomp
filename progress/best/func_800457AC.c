@@ -6,8 +6,8 @@ extern s32 D_8008F2B0;
 extern s32 D_8008F2B4;
 extern s32 D_8008F2B8;
 extern s32 D_8008F2C0;
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
 extern Gfx *gfxDlCursor;
 
 typedef struct { unsigned char pad_0[10]; unsigned short field_A; unsigned short field_C; unsigned char pad_E[2]; unsigned int field_10; unsigned char pad_14[4]; unsigned int field_18; } __repair_record_arg0;
@@ -65,7 +65,7 @@ void func_800457AC(void *arg0_in) {
     p0->w0 = 0xE7000000; p0->w1 = 0;
 p0->w0 = 0xE7000000;
     p1->w0 = 0x06000000; p1->w1 = (u32) &D_8008F258;
-    p2->w0 = 0xED000000; p2->w1 = (((s32) ((f32) D_8009CBD0 * scale) & 0xFFF) << 12) | ((s32) ((f32) D_8009CBE4 * scale) & 0xFFF);
+    p2->w0 = 0xED000000; p2->w1 = (((s32) ((f32) defaultViewWidth * scale) & 0xFFF) << 12) | ((s32) ((f32) defaultViewHeight * scale) & 0xFFF);
     p3->w0 = 0xFD100000; p3->w1 = ((__repair_record_arg0*)arg0)->field_18;
     p4->w0 = 0xE8000000; p4->w1 = 0;
     p5->w0 = 0xF5000100; p5->w1 = 0x07000000;

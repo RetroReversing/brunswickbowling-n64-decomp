@@ -26,10 +26,10 @@ typedef struct {
 
 u32 osVirtualToPhysical(void *);
 s32 rmonReadWordUncached(u32 devAddr, u32 *data);
-s32 func_8006B040(u32 devAddr, u32 data);
+s32 rmonTryWriteWord(u32 devAddr, u32 data);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
-static __inline__ u32 __rmonReadWordAt(u32 *addr) {
+static __inline__ u32 rmonReadWordAt(u32 *addr) {
     u32 data;
 
     if ((u32)addr >= 0x04000000 && (u32)addr < 0x05000000) {
@@ -39,8 +39,8 @@ static __inline__ u32 __rmonReadWordAt(u32 *addr) {
     return 0;
 }
 
-static __inline__ void __rmonWriteWordTo(u32 *addr, u32 val) {
-    while (func_8006B040((u32)addr, val) != 0) {
+static __inline__ void rmonWriteWordBlocking(u32 *addr, u32 val) {
+    while (rmonTryWriteWord((u32)addr, val) != 0) {
     }
 }
 
@@ -71,7 +71,7 @@ static __inline__ void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
                 return -5;
             }
 
-            word = __rmonReadWordAt((u32 *)(request->writeAddress & ~3));
+            word = rmonReadWordAt((u32 *)(request->writeAddress & ~3));
 
             if (byteOffset == 1) {
                 word = (word & ~0xFF0000) | (request->buffer[0] << 16);
@@ -81,7 +81,7 @@ static __inline__ void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
                 word = (word & ~0xFF) | (request->buffer[0] << 0);
             }
 
-            __rmonWriteWordTo((u32 *)(request->writeAddress & ~3), word);
+            rmonWriteWordBlocking((u32 *)(request->writeAddress & ~3), word);
         } else {
             int numWords = request->nbytes / 4;
             u32 *nextWord = (u32 *)request->buffer;
@@ -91,7 +91,7 @@ static __inline__ void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
             }
 
             while (numWords--) {
-                __rmonWriteWordTo((u32 *)request->writeAddress, *(nextWord++));
+                rmonWriteWordBlocking((u32 *)request->writeAddress, *(nextWord++));
                 request->writeAddress += 4;
             }
         }

@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80023B50();                                /* extern */
+s32 stepTween();                                /* extern */
 
 /* Runs the tween step; once the tween has stopped and a finish callback is set, calls that callback and returns 0, otherwise returns the step result. */ /* Steps the tween on this object; once it has stopped and a finish callback is set, calls that callback and returns 0, otherwise returns the step result. */ s32 pollTweenDone(void *arg0) {
     s32 stepResult;
     void *owner;
 
-    stepResult = func_80023B50();
+    stepResult = stepTween();
     if ((M2C_FIELD(arg0, s32 *, 0x18) == 0) && (M2C_FIELD(arg0, s32 *, 0x60) != 0)) {
         owner = M2C_FIELD(arg0, void **, 0x10);
         M2C_FIELD(owner, M2C_UNK (**)(void *), 0x54)(arg0 + M2C_FIELD(owner, s16 *, 0x50));

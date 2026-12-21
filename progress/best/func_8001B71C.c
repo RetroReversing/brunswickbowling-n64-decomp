@@ -16,7 +16,7 @@ M2C_UNK func_800149E4(M2C_UNK *);                   /* extern */
 M2C_UNK queueItem(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK listInsertAfter(M2C_UNK *, M2C_UNK **);       /* extern */
 M2C_UNK placeCountTile(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8004217C(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK pushObjectSlot(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_80082040;
 extern M2C_UNK D_800825D8;
 extern M2C_UNK D_8008ABE0;
@@ -78,7 +78,7 @@ void func_8001B71C(M2C_UNK *arg0, M2C_UNK arg1) {
     (((Rec_func_8001B71C_arg0 *) arg0)->m28) = (s32) D_80082040;
     func_800149E4(&D_800825D8);
     D_8008E9CC = 0;
-    func_8004217C(held_D_8008ED80, 5);
+    pushObjectSlot(held_D_8008ED80, 5);
 for (;;)
 {
     __base_D_8008BA98 = &D_8008BA98;

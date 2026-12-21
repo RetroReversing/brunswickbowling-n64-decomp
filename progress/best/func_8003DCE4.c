@@ -20,7 +20,7 @@ s32 getPakEntry(s32, s32); /* matched callee */
 s32 getSlotRecord(s32, s32); /* matched callee */
 void initMenuRecord(void *); /* matched callee */
 s32 readControllerPakHeader(void *, s32, s32); /* caller reads the target's returned v0 */
-u8 func_8004FC3C(void); /* matched callee */
+u8 isPakPluggedIn(void); /* matched callee */
 s32 func_80035F18(M2C_UNK, M2C_UNK, s32);           /* extern */
 s32 func_80040780(void *, M2C_UNK *, M2C_UNK);              /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s32);   /* extern */
@@ -68,7 +68,7 @@ s32 func_8003DCE4(void *arg0_in) {
     s32 temp_copy;
   arg0 = arg0_in;
 
-    temp_s4 = func_8004FC3C();
+    temp_s4 = isPakPluggedIn();
     D_8008E854 = -1;
     var_s1 = 0;
     if (temp_s4 & 1) {

@@ -3,11 +3,11 @@ typedef s32 M2C_UNK;
 
 M2C_UNK func_800149E4(s32);
 M2C_UNK wrapMenuCursor(void *, M2C_UNK, M2C_UNK);
-M2C_UNK func_80032A74(void *, M2C_UNK, M2C_UNK);
+M2C_UNK setLaneTiming(void *, M2C_UNK, M2C_UNK);
 M2C_UNK setLaneFrame(void *, s16);
 M2C_UNK func_80032B14(void *, s32);
 M2C_UNK copyTileRun();
-M2C_UNK func_800473DC(M2C_UNK *, M2C_UNK *);
+M2C_UNK copyVec3ToDoubleNegZ(M2C_UNK *, M2C_UNK *);
 extern f64 D_800778B8;
 extern f64 D_800778C0;
 extern u8 D_80082198[];
@@ -82,7 +82,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
     if ((arg1 & 0xFF) == (((Rec_func_800333B8_arg0 *) arg0)->m31A)) {
         switch (arg2) {
         case 0x212:
-            do { func_800473DC(&D_80092484, &sp18); } while (0);
+            do { copyVec3ToDoubleNegZ(&D_80092484, &sp18); } while (0);
             if (D_800778B8 < sp28) {
                 temp_a0 = ((((Rec_func_800333B8_arg0 *) arg0)->m300) + 2) % 3;
                 (((Rec_func_800333B8_arg0 *) arg0)->m300) = temp_a0;
@@ -99,7 +99,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
             copyTileRun(var_a0_2, 0, 5, var_a3);
             return var_a3;
         case 0x211:
-            func_800473DC(&D_80092484, &sp18);
+            copyVec3ToDoubleNegZ(&D_80092484, &sp18);
             if (D_800778C0 < sp28) {
                 temp_a0_2 = ((((Rec_func_800333B8_arg0 *) arg0)->m300) + 1) % 3;
                 (((Rec_func_800333B8_arg0 *) arg0)->m300) = temp_a0_2;
@@ -140,7 +140,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                         if (arg2 != 0x214) {
                             return var_a3;
                         }
-                        func_80032A74(arg0, 2, 1);
+                        setLaneTiming(arg0, 2, 1);
                         setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
                         var_a3 = 0;
                         (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 1;
@@ -149,7 +149,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                         copyTileRun(var_a0_2, 0, 5, var_a3);
                         return var_a3;
                     }
-                    func_80032A74(arg0, -2, 1);
+                    setLaneTiming(arg0, -2, 1);
                     setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
                     var_a3 = 0;
                     (((Rec_func_800333B8_arg0 *) arg0)->m31C) = 1;
@@ -180,7 +180,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                         return var_a3;
                     }
                     if ((((Rec_func_800333B8_arg0 *) arg0)->m308) == 0) {
-                        func_80032A74(arg0, -1, 1);
+                        setLaneTiming(arg0, -1, 1);
                         setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
                     }
                     var_a0_2 = D_8008BA50.m0;
@@ -195,7 +195,7 @@ s32 func_800333B8(void *arg0_in, s32 arg1, s32 arg2) {
                 return var_a3;
             }
             if ((((Rec_func_800333B8_arg0 *) arg0)->m308) == 0) {
-                func_80032A74(arg0, 1, 1);
+                setLaneTiming(arg0, 1, 1);
                 setLaneFrame(arg0, (s16) (((Rec_func_800333B8_arg0 *) arg0)->m2FA));
             }
             var_a0_2 = D_8008BA70.m0;

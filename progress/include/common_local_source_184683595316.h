@@ -398,7 +398,7 @@ extern s32 func_80008430(s32);
 extern void func_80009148(s32);
 extern void func_80009030(s32, s32);
 extern void func_80008498(void);
-extern s32 __rmonReadWordAt(s32);
+extern s32 rmonReadWordAt(s32);
 extern void func_800091F0(s32);
 typedef struct { s32 pad[3]; s32 position; } FileState;
 
@@ -426,7 +426,7 @@ extern OSEventState __osEventStateTab[];
 
 /* func_800066B0+func_800066D0 INCLUDE_ASM moved to kernel_017.c on
  * 2026-05-05 to enable the 3-way merge with the parent fragment
- * __rmonReadWordAt. Per
+ * rmonReadWordAt. Per
  * feedback_cross_file_fragment_unblock_via_move_then_merge.md: moving
  * just the INCLUDE_ASM (no C body change) is layout-neutral when both
  * .o files reside in adjacent linker-script slots and the destination
@@ -487,8 +487,8 @@ extern OSEventState __osEventStateTab[];
  * hints + decl-order (buf/header/sp94 layout), shared SendHeader
  * epilogue (case 0 -> var_s1=1 -> wake), loop compare operand-order
  * (sp94->0xC != node->0x14) fixed temp-register numbering. */
-extern void __rmonWriteWordTo(s32, s32);
-extern s32 __rmonReadWordAt(s32);
+extern void rmonWriteWordBlocking(s32, s32);
+extern s32 rmonReadWordAt(s32);
 extern s32 __rmonGetBranchTarget(s32, s32, s32);
 extern void func_80008498(void);
 extern void __rmonRunRCP(void);

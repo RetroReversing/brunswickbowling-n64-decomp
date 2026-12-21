@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK streamBytes(); /* extern */
 M2C_UNK streamBits(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK serializeField(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK func_8002E8F0(s32);                         /* extern */
+M2C_UNK streamBowlerStats(s32);                         /* extern */
 extern M2C_UNK saveStream;
 
 /* Walks one bowler's fields through the stream saveStream (names, attribute slots, flags), then the team's child at index. */ void streamBowler(void *bowler, s32 team, s32 index) {
@@ -45,6 +45,6 @@ extern M2C_UNK saveStream;
     do { do { streamBits(&saveStream, team + 0x1F, 3); } while (0); } while (0);
     child = M2C_FIELD((team + ((index << 2))), s32 *, 0x48);
     if (child != 0) {
-        func_8002E8F0(child);
+        streamBowlerStats(child);
     }
 }

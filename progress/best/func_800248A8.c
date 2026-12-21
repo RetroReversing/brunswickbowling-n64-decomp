@@ -17,18 +17,18 @@ extern s32 D_80082760;
 extern s32 blinkListHead;
 extern s32 D_80082F78;
 extern s32 confirmMenu;
-extern s32 D_800892C0;
+extern s32 emptyRootObject;
 extern s32 D_80089890;
 extern s32 D_8008989C;
 extern s32 D_800898A8;
 extern s32 D_800898B0;
 extern s32 D_800898BC;
 extern s32 D_800898C8;
-extern s32 D_80089930;
+extern s32 matchState;
 extern s32 tallyDisabled;
-extern s32 D_8008AA80;
-extern s32 pinScoringDisabled;
-extern s32 D_8008AD08;
+extern s32 blinkEventContainer;
+extern s32 playerPinRecords;
+extern s32 emptyRootObject5;
 extern s32 statsEnabled;
 extern s32 D_8008C864;
 extern s32 D_8008C87C;
@@ -102,15 +102,15 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                 break;
             case 2:
                 func_80024818(arg0);
-                func_8002D664(&D_8008AA80, &blinkListHead);
+                func_8002D664(&blinkEventContainer, &blinkListHead);
                 break;
             case 3:
                 func_80024818(arg0);
-                func_8002E674(&D_8008AD08);
+                func_8002E674(&emptyRootObject5);
                 break;
             case 4:
                 func_80024818(arg0);
-                func_80029FE4(&D_80089930, &blinkListHead, 1);
+                func_80029FE4(&matchState, &blinkListHead, 1);
                 break;
             case 5:
                 func_80024818(arg0);
@@ -136,7 +136,7 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                 break;
             case 6:
                 func_80024818(arg0);
-                func_80022D08(&D_800892C0);
+                func_80022D08(&emptyRootObject);
                 break;
             case 7:
                 func_80024818(arg0);
@@ -153,7 +153,7 @@ __repair_addr = (char *)((s8 *) arg0 + ((s16) (((Rec_func_800248A8_arg0 *) arg0)
                     initOptionMenu(&confirmMenu, &D_80089890);
                 } else if (statsEnabled != 0) {
                     initOptionMenu(&confirmMenu, &D_8008989C);
-                } else if (pinScoringDisabled != 0) {
+                } else if (playerPinRecords != 0) {
                     initOptionMenu(&confirmMenu, &D_800898B0);
                 } else if (tallyDisabled != 0) {
                     initOptionMenu(&confirmMenu, &D_800898A8);

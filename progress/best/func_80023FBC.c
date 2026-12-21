@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 setActiveObject(void **, void *, s32);    /* extern */
 s32 queueItem(s32 *, s32);              /* extern */
 s32 queueSequenceNode(s32 *, s32);          /* extern */
-s32 func_8001C08C(s32 *, s32);          /* extern */
+s32 forwardToTarget(s32 *, s32);          /* extern */
 s32 startVoiceRequest(s32 *, s32);          /* extern */
 extern void *tempoEventObj;
 extern s32 D_80082F78;
@@ -39,14 +39,14 @@ s32 func_80023FBC(void *arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 0x20B:
         startVoiceRequest(&sharedVoiceRequest, 1);
-        func_8001C08C(&D_80082F78, 0);
+        forwardToTarget(&D_80082F78, 0);
 
         queueSequenceNode(&D_80082F78, 0);
         return 0;
     case 0x209:
     case 0x20A:
         startVoiceRequest(&D_8008C894, 1);
-        func_8001C08C(&D_80082F78, 0);
+        forwardToTarget(&D_80082F78, 0);
         temp_a1 = (*(s32 *)((s8 *)arg0 + 0x34));
         if (temp_a1 != 0) {
             do { queueItem(&D_80082F78, temp_a1); } while (0);

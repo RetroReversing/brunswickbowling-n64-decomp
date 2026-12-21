@@ -17,10 +17,10 @@ extern int D_8008D93C;
 extern int D_8008D94C;
 extern int D_8008D91C;
 s32 dispatchChildMessage();
-s32 func_80023B50();
+s32 stepTween();
 s32 getCurrentEventIndex(void *);
 s32 layoutSelectMenu();
-s32 *func_80041730();
+s32 *getPfsEntry();
 s32 sprintfToBuffer();
 extern char D_80078838[];
 extern char D_80078844[];
@@ -106,7 +106,7 @@ char *__repair_addr;
             if ((((Rec_func_8003C628_arg0 *) arg0)->m58) != 0) {
                 goto block_6;
             }
-            do { sprintfToBuffer(selectMenuText, D_80078878, func_80041730(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50))); } while (0);
+            do { sprintfToBuffer(selectMenuText, D_80078878, getPfsEntry(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50))); } while (0);
             sprintfToBuffer(selectMenuText + 0x20, D_8007887C);
             sprintfToBuffer(selectMenuText + 0x40, D_8007888C);
             sprintfToBuffer(selectMenuText + 0x60, D_80078848);
@@ -124,7 +124,7 @@ char *__repair_addr;
         } else {
 block_6:
             sprintfToBuffer(selectMenuText, D_80078838, table_text_base);
-            sprintfToBuffer(selectMenuText + 0x20, D_80078844, func_80041730(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
+            sprintfToBuffer(selectMenuText + 0x20, D_80078844, getPfsEntry(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
             sprintfToBuffer(selectMenuText + 0x40, D_80078848);
             sprintfToBuffer(selectMenuText + 0x60, D_8007884C);
             sprintfToBuffer(selectMenuText + 0x80, D_8007885C);
@@ -141,7 +141,7 @@ block_6:
     } else {
         sprintfToBuffer(selectMenuText, D_800788D8, table_text_base);
         sprintfToBuffer(selectMenuText + 0x20, D_800788E4);
-        sprintfToBuffer(selectMenuText + 0x40, D_80078878, func_80041730(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
+        sprintfToBuffer(selectMenuText + 0x40, D_80078878, getPfsEntry(pfsOpState, (((Rec_func_8003C628_arg0 *) arg0)->m50)));
         var_a2 = 3;
     }
     layoutSelectMenu(D_80083A70, selectMenuEntries, var_a2);
@@ -170,5 +170,5 @@ block_6:
             (((Rec_func_8003C628_arg0 *) arg0)->m54) = (s32) (temp_v0 - 1);
         }
     }
-    func_80023B50(arg0);
+    stepTween(arg0);
 }

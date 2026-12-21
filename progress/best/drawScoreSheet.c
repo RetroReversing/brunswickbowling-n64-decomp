@@ -47,7 +47,7 @@ typedef struct {
     char pad4[0x28];
     s32 m2C;
 } Rec_func_800256F0_D_8008AB10;
-extern Rec_func_800256F0_D_8008AB10 pinScoringDisabled;
+extern Rec_func_800256F0_D_8008AB10 playerPinRecords;
 typedef struct {
     char pad0[0x40];
     s16 m40;
@@ -110,7 +110,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     if (arg8 != 0) {
         arg1 += 0xA;
     }
-    if (pinScoringDisabled.m0 != 0) {
+    if (playerPinRecords.m0 != 0) {
         arg2 -= 0x64;
     }
     temp_s2 = arg1 + 2;
@@ -148,7 +148,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         temp_v1_2 = arg0 + arg2;
         drawHudRec(&hudRec, temp_v1_2 + 2, arg1 + 0xA, 0, (named_sum = var_s7 - 2) - temp_v1_2, 1, 8, 8, 8, 0, 0);
     }
-    if (pinScoringDisabled.m0 != 0) {
+    if (playerPinRecords.m0 != 0) {
         temp_s4 = arg1 + 2;
         drawHudRec(&hudRec, var_s7, temp_s4, 0, 0x64, 9, 0x58, 0, 0x80, 2, 0);
         drawHudRec(&hudRec, var_s7, arg1 + 0xB, 0, 0x64, 9, 0x68, 0, 0, 2, 0);
@@ -165,7 +165,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     drawTextLine(&assignControllerText, 0, 0, (s16) sum, (s32) temp_v0_2, *temp_s0);
     var_v1 = 0;
     if (tallyDisabled == 0) {
-        var_v1 = pinScoringDisabled.m0 == 0;
+        var_v1 = playerPinRecords.m0 == 0;
     }
     do { if (var_v1 != 0) {
         temp_v1_3 = M2C_FIELD(*temp_s0, void ***, 0x44);
@@ -185,7 +185,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             drawTextLine(&assignControllerText, 5, 0, (s16) (arg0 + arg3), (s32) (s16) (arg1 + 0xA), arg7);
         }
     }
-    if (pinScoringDisabled.m0 != 0) {
+    if (playerPinRecords.m0 != 0) {
         temp_s0_2 = M2C_FIELD(*(s32 *)((arg6 * 4) + (u8 *)&playerNameTable), M2C_UNK **, 0x44);
         formatDollarAmount((((Rec_func_800256F0_temp_s0_2 *) temp_s0_2)->m110), sp30);
         temp_v0_4 = var_s7 - 5;
@@ -219,9 +219,9 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
                     temp_s1 = arg5 + var_s3;
                     sprintfToBuffer(sp30, &strFmtInt, temp_s1);
                     var_s0_2 = 0;
-                    if (pinScoringDisabled.m0 != 0) {
+                    if (playerPinRecords.m0 != 0) {
                         var_s0_2 = 7;
-                        if ((pinScoringDisabled.m2C + 1) == temp_s1) {
+                        if ((playerPinRecords.m2C + 1) == temp_s1) {
                             var_s0_2 = 5;
                         }
                         if (temp_s1 >= 0xD) {
@@ -236,7 +236,7 @@ void drawScoreSheet(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
                     break;
                 }
             }
-            if (pinScoringDisabled.m0 != 0) {
+            if (playerPinRecords.m0 != 0) {
                 key_copy = (s16) (var_s2 + 0x22);
                 do { do { do { drawTextLine(&assignControllerText, 0, 1, key_copy, (s32) arg1, &D_800760B0); } while (0); } while (0); } while (0);
             }

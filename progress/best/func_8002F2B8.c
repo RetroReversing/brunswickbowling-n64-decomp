@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern int tvRoundCounter;
 extern volatile int rosterInitialized;
 extern int statsEnabled;
-s32 func_8002110C();
+s32 clearActiveEntry();
 s32 initPlayerBlock();
 s32 func_80021378();
 s32 applyAudioSettings();
@@ -23,14 +23,14 @@ s32 tickPlayerTimer();
 s32 func_80030EF8();
 s32 setActiveListItem();
 s32 isPlayerIdFree();
-s32 func_8003FD68();
+s32 testScoreBitmapFlag();
 s32 setupGameRound();
 s32 func_80043290();
 extern char saveStream[];
-extern char D_800891B0[];
-extern char D_8008B0D0[];
+extern char spareSlotTable[];
+extern char gameEventContainer[];
 extern char matchModeState[];
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern char D_8008E9B0[];
 extern s32 blinkTimer;
 extern char hudRec[];
@@ -45,15 +45,15 @@ s32 func_8002F2B8(void *arg0) {
     s32 var_v1;
 
     var_s1 = 0;
-    if (func_8003FD68(D_8008E9B0, 0xFF, 0x20A) != 0) {
+    if (testScoreBitmapFlag(D_8008E9B0, 0xFF, 0x20A) != 0) {
         var_s1 = (*(s16 *)((s8 *)arg0 + 0x18)) < 1;
     }
     temp_v0 = (u16) (*(s16 *)((s8 *)arg0 + 0x18)) - 1;
     (*(s16 *)((s8 *)arg0 + 0x18)) = temp_v0;
     if (temp_v0 == 0) {
         func_80043290(hudRec);
-        setupGameRound(hudRec, D_8008B3DC);
-        applyAudioSettings(D_800891B0);
+        setupGameRound(hudRec, oilPatternIndex);
+        applyAudioSettings(spareSlotTable);
         return 1;
     }
     var_v0 = 1;
@@ -87,11 +87,11 @@ block_13:
             }
         }
         if (var_s1_2 != 0) {
-            setActiveListItem(matchModeState, D_8008B0D0);
+            setActiveListItem(matchModeState, gameEventContainer);
             return 2;
         }
         if ((*(s32 *)&rosterInitialized) != 0) {
-            func_8002110C(saveStream);
+            clearActiveEntry(saveStream);
             func_80021378(saveStream);
         } else if ((*(int *)((char *)matchModeState + 0x18)) != 0) {
             initPlayerBlock(saveStream);

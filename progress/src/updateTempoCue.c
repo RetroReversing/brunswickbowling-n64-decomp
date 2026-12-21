@@ -20,7 +20,7 @@ s32 stopActiveSoundVoice();
 extern char D_80081CE8[];
 extern s32 tempoEventObj;
 extern char D_8008C8F4[];
-extern char D_8008F2F0[];
+extern char emptyRootObject7[];
 
 /* Plays this cue's sound when the tempo event reaches its threshold, switches sounds when it leaves, and then records the current tempo event. */ void updateTempoCue(void *cue) {
     s32 lastEvent;
@@ -33,11 +33,11 @@ extern char D_8008F2F0[];
         cueThreshold = (M2C_FIELD(cue, s16 *, 0x3C) << 6) + D_80081CE8;
         if (tempoEvent == cueThreshold) {
             freeVoiceRecord(D_8008C8F4);
-            playRandomSoundVariant(D_8008F2F0, 3, 0xB);
+            playRandomSoundVariant(emptyRootObject7, 3, 0xB);
             M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;
         } else {
             if (lastEvent == cueThreshold) {
-                stopActiveSoundVoice(D_8008F2F0);
+                stopActiveSoundVoice(emptyRootObject7);
                 startVoiceRequest(D_8008C8F4, 0);
             }
             M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;

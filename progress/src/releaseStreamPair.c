@@ -16,7 +16,7 @@ M2C_UNK func_80053330(s32);                         /* extern */
 extern s32 D_80097050;
 extern s32 D_80097054;
 
-void releaseStreamPair(void) {
+/* If the stream pair at D_80097050/D_80097054 is set, releases both entries through func_80053330 and clears them. */ void releaseStreamPair(void) {
     if (D_80097050 != 0) {
         func_80053330(D_80097050);
         D_80097050 = 0;

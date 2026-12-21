@@ -1,4 +1,4 @@
-s32 *func_8004F05C(s32, s32);
+s32 *allocDefaultScoreWindow(s32, s32);
 s32 freeScoreWindow(s32 *);
 extern s32 *activeScoreWindow;
 /* Opens the score window for id, freeing the previously active window first, and sets its flags 0x6 (bits 1 and 2). */ void openScoreWindow(s32 id)
@@ -9,7 +9,7 @@ extern s32 *activeScoreWindow;
   {
     freeScoreWindow(activeScoreWindow);
   }
-  window = func_8004F05C(id, 0);
+  window = allocDefaultScoreWindow(id, 0);
   flags = *window;
   activeScoreWindow = window;
   flags |= 6;

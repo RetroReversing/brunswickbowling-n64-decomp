@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *getSlotRecord(M2C_UNK *, s32);                /* extern */
-s32 func_80020620(M2C_UNK *, s32, s32);             /* extern */
+s32 getSlotAddress(M2C_UNK *, s32, s32);             /* extern */
 M2C_UNK layoutSelectMenu(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK strcpy(void *, s32);                 /* extern */
 extern M2C_UNK D_80075758;
@@ -55,7 +55,7 @@ void func_8001F59C(void *arg0) {
     temp_v0 = getSlotRecord(&saveStream, M2C_FIELD(arg0, s32 *, 0x50));
     if (M2C_FIELD(temp_v0, u8 *, 2) != 0) {
         temp_s0 = (0 << 5) + &selectMenuText;
-        strcpy(temp_s0, func_80020620(&saveStream, M2C_FIELD(arg0, s32 *, 0x50), 0) + 2);
+        strcpy(temp_s0, getSlotAddress(&saveStream, M2C_FIELD(arg0, s32 *, 0x50), 0) + 2);
         M2C_FIELD(((0 * 0x10) + &selectMenuEntries), void **, 0xC) = temp_s0;
         temp_a0 = (2 * 0x10) + &selectMenuEntries;
         M2C_FIELD(((1 * 0x10) + &selectMenuEntries), M2C_UNK **, 0xC) = &D_80075758;
@@ -85,7 +85,7 @@ void func_8001F59C(void *arg0) {
             M2C_FIELD(var_s0, s32 *, 4) = 1;
             M2C_FIELD(var_s0, M2C_UNK **, 8) = &D_8008CEB0;
             var_s3 += 1;
-            strcpy(var_s4, func_80020620(&saveStream, M2C_FIELD(arg0, s32 *, 0x50), temp_a2_2) + 2);
+            strcpy(var_s4, getSlotAddress(&saveStream, M2C_FIELD(arg0, s32 *, 0x50), temp_a2_2) + 2);
             M2C_FIELD(var_s0, void **, 0xC) = var_s4;
             var_s4 += 0x20;
             var_s0 += 0x10;

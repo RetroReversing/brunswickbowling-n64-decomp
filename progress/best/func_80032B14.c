@@ -20,7 +20,7 @@ s32 objBuildPoseMatrix();
 extern s32 blinkFrameCount;
 extern char D_8007B214[];
 extern char D_8007BB04[];
-extern s32 D_8007C3F4;
+extern s32 workBuffer;
 extern s32 D_8007C42C;
 extern char D_800904A4[];
 extern char D_80090C9C[];
@@ -67,14 +67,14 @@ void func_80032B14(void *arg0, u16 arg1) {
                     temp_v0 = var_s4 << 0x10;
                     var_s4 += 1;
                     temp_s0 = (temp_v0 >> 0x10) * 0x48;
-                    objBuildPoseMatrix(var_a0, D_8007C3F4 + temp_s0, 0);
-                    var_a1 = D_8007C3F4 + temp_s0;
+                    objBuildPoseMatrix(var_a0, workBuffer + temp_s0, 0);
+                    var_a1 = workBuffer + temp_s0;
                     objBuildPoseMatrix(var_s1, var_a1, 1);
                 } else if (var_s2 != 0xA) {
                     temp_s0_2 = arg0 + var_s2;
                     if (temp_v1 < *(s32 *)var_s5) {
-                        objBuildPoseMatrix(var_a0, D_8007C3F4 + (M2C_FIELD(temp_s0_2, u8 *, 0x310) * 0x48), 0);
-                        var_a1 = D_8007C3F4 + (M2C_FIELD(temp_s0_2, u8 *, 0x310) * 0x48);
+                        objBuildPoseMatrix(var_a0, workBuffer + (M2C_FIELD(temp_s0_2, u8 *, 0x310) * 0x48), 0);
+                        var_a1 = workBuffer + (M2C_FIELD(temp_s0_2, u8 *, 0x310) * 0x48);
                         objBuildPoseMatrix(var_s1, var_a1, 1);
                     }
                 }

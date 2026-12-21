@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *getPakEntry(void *, s32);                   /* extern */
-void *func_80020620(void *, s32, s32);              /* extern */
+void *getSlotAddress(void *, s32, s32);              /* extern */
 M2C_UNK func_800215AC(void *);                      /* extern */
 M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK, void *); /* extern */
 extern s32 D_8007DA40;
@@ -74,7 +74,7 @@ s32 func_80020D74(void *arg0, s32 arg1) {
         D_8007DA40 = 0;
 loop_10:
         if (D_8007DA40 < 6) {
-            temp_v0 = func_80020620(arg0, arg1, D_8007DA40);
+            temp_v0 = getSlotAddress(arg0, arg1, D_8007DA40);
             var_v1 = 0;
             if (M2C_FIELD(temp_v0, u8 *, 0) == 0) {
                 var_v1 = M2C_FIELD(temp_v0, u8 *, 1) == 0;

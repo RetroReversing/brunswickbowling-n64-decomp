@@ -4,7 +4,7 @@ typedef struct Heap { s32 pad; Node *next; } Heap;
 
 s32 func_80050EA4();
 void *poolPop(s32);
-s32 func_8007169C(s32, void *);
+s32 poolPush(s32, void *);
 s32 func_800716BC(Node *, void *, u32);
 extern u16 D_8009C790;
 extern s32 scoreHeap;
@@ -35,7 +35,7 @@ extern s32 D_8009DB00;
             D_8009DB00 = -1;
             func_80050EA4();
         }
-        func_8007169C(scoreHeap, blk);
+        poolPush(scoreHeap, blk);
         return NULL;
 found:
         blk->addr = addr;

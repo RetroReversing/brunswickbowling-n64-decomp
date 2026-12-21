@@ -1,4 +1,4 @@
-s32 func_8004217C(s32, s32);
+s32 pushObjectSlot(s32, s32);
 s32 stepSpriteMotion(s32 *);
 s32 func_80048478(s32);
 extern s32 D_800904A4;
@@ -18,7 +18,7 @@ void func_80044808(s32 arg0) {
     s32 i_b;
 
     D_80095B20 = 1;
-    func_8004217C(arg0, 0);
+    pushObjectSlot(arg0, 0);
     func_80048478(0x20);
     stepSpriteMotion(&D_800951F0);
     for (i_b = 0; i_b < D_80095B04; i_b++) {

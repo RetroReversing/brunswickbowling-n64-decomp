@@ -15,7 +15,7 @@
 /* identical to func_800489E0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetVol in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetVol in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-void *__allocParam();
+void *allocSynthParam();
 s32 timeToSamples(void *, s32, s32);
 
 /* Queues a set-volume parameter (type 0xB) on the voice's unit, timed from
@@ -32,7 +32,7 @@ s32 timeToSamples(void *, s32, s32);
     void (*handler)(void *, s32, void *);
 
     if (*(char **)((char *)voice + 8) != NULL) {
-        param = __allocParam();
+        param = allocSynthParam();
         if (param != NULL) {
             unit = *(char **)((char *)voice + 8);
             synthTime = *(s32 *)((char *)synth + 0x1C);

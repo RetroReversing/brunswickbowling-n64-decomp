@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 blinkFrameCount;
 extern s32 D_8007B214;
 extern s32 D_8007BB04;
-extern s32 D_8007C3F4;
+extern s32 workBuffer;
 extern u16 D_80099140;
 
 typedef struct { unsigned char pad[4]; int value; } __repair_field_4;
@@ -33,7 +33,7 @@ char *__repair_addr;
     var_t1 = 1;
     do {
         __repair_entry___repair_addr = __repair_addr;
-        var_a1 = (D_80099140 * 0x48) + D_8007C3F4;
+        var_a1 = (D_80099140 * 0x48) + workBuffer;
         { void *m = var_a1;
         var_a2 = m - 0x48;
         temp_a3 = m - 8;

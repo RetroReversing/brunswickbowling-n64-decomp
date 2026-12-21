@@ -18,15 +18,15 @@ s32 listInsertAfter();       /* extern */
 extern s32 * data_80081CE8;
 extern s32 *D_80081CE8;
 extern s32 tempoEventObj;
-extern s32 D_800891B0;
+extern s32 spareSlotTable;
 extern s32 D_80089D20;
 extern s32 D_80089D2C;
 extern s32 D_80089D30;
 extern s32 D_80089DC4;
 extern s32 *D_8008BA98;
-extern s32 func_800136C0;
-extern s32 func_800136FC;
-extern s32 func_80013758;
+extern s32 restartVoiceRecord;
+extern s32 applyMusicVolume;
+extern s32 updateVoiceSlotFlag;
 
 void func_80022D08(s32 *arg0) {
     s32 __p_tail = arg0;
@@ -55,12 +55,12 @@ s32 __repair_phase_D_80089D20_stage;
     { do { do { listInsertAfter(arg0, &sp40); } while (0); } while (0); }
     sp28 = sp30;
     var_s2 = &data_80081CE8;
-    { __base_D_800891B0 = &D_800891B0;
+    { __base_D_800891B0 = &spareSlotTable;
  (*(s32 *)((s8 *)__base_D_800891B0 + 0)) = (*(s32 (**)(void *, s32 *, s32, s32 *))((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 0xC))((*(s16 *)((s8 *)(*(void **)((s8 *)__base_D_800891B0 + 4)) + 8)) + __base_D_800891B0, __base_D_800891B0, 0, sp20); }
     __repair_phase_D_80089D20_stage = D_80089D20;
-    initMenuItem(&D_80081CE8, __repair_phase_D_80089D20_stage, (s32 *) ((s8 *) __base_D_800891B0 + 8), -1, &func_80013758);
-    initMenuItem(&D_80081CE8 + 0x40, D_80089D2C, (s32 *) ((s8 *) __base_D_800891B0 + 0x28), -1, &func_800136FC);
-    initMenuItem(&D_80081CE8 + 0x80, D_80089D30, (s32 *) ((s8 *) __base_D_800891B0 + 0x48), -1, &func_800136C0);
+    initMenuItem(&D_80081CE8, __repair_phase_D_80089D20_stage, (s32 *) ((s8 *) __base_D_800891B0 + 8), -1, &updateVoiceSlotFlag);
+    initMenuItem(&D_80081CE8 + 0x40, D_80089D2C, (s32 *) ((s8 *) __base_D_800891B0 + 0x28), -1, &applyMusicVolume);
+    initMenuItem(&D_80081CE8 + 0x80, D_80089D30, (s32 *) ((s8 *) __base_D_800891B0 + 0x48), -1, &restartVoiceRecord);
     initMenuItem(&D_80081CE8 + 0xC0, D_80089DC4, (s32 *) ((s8 *) __base_D_800891B0 + 0x78), -1, NULL);
     (*(s16 *)((s8 *)arg0 + 0x14)) = 0x5E;
 (*(s16 *)((s8 *)arg0 + 0x16)) = 0x49;

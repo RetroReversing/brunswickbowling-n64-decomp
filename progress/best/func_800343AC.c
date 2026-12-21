@@ -8,18 +8,18 @@ s32 applyAudioSettings();
 s32 runHudFrames();
 s32 startVoiceRequest();
 s32 initSceneObjects();
-s32 func_8003F2F0();
-s32 func_8003F6FC();
-s32 func_8004217C();
+s32 initScoreScreenObj();
+s32 initScoreScreenPanel();
+s32 pushObjectSlot();
 s32 func_800431D4();
 s32 randomizeUiSprite();
 s32 initMenuSprites();
 s32 stopActiveSoundVoice();
 s32 setupScene();
 s32 func_80048718();
-s32 func_8004DAF8();
+s32 presentGfxFrame();
 s32 setFillColor();
-s32 func_800527A0();
+s32 waitForGfxTasksIdle();
 extern s32 D_80077924;
 extern s32 D_80077934;
 extern s32 D_8007D704;
@@ -33,12 +33,12 @@ extern s32 D_800833B0;
 extern s32 scoreScreenObj;
 extern s32 saveStream;
 extern s32 D_800890E8;
-extern s32 D_800891B0;
+extern s32 spareSlotTable;
 extern s32 matchModeState;
 extern s32 D_8008C8F4;
 extern s32 D_8008CBAC;
 extern s32 hudRec;
-extern s32 D_8008F2F0;
+extern s32 emptyRootObject7;
 extern s32 D_800927B0;
 extern s32 D_80095CF0;
 extern s32 D_8009CC40;
@@ -70,17 +70,17 @@ void **__repair_phase_var_v1;
   void *var_v0;
   arg0 = arg0_in;
   var_s4 = var_a1;
-  func_800527A0();
+  waitForGfxTasksIdle();
   func_80048718();
   if (D_8007D704 != 0)
   {
     var_a1 = &D_80077924;
-    func_8003F6FC(&scoreScreenObj, var_a1);
+    initScoreScreenPanel(&scoreScreenObj, var_a1);
   }
   else
   {
     __repair_phase_var_a1 = &D_80077934;
-    func_8003F6FC(&scoreScreenObj, __repair_phase_var_a1);
+    initScoreScreenPanel(&scoreScreenObj, __repair_phase_var_a1);
   }
   runHudFrames(0x78);
   var_a0 = 5;
@@ -158,10 +158,10 @@ void **__repair_phase_var_v1;
     }
     while (0);
   }
-  stopActiveSoundVoice(&D_8008F2F0);
+  stopActiveSoundVoice(&emptyRootObject7);
   releaseVoiceSlots(&D_80082F00);
   func_800431D4(&hudRec);
-  func_8004DAF8();
+  presentGfxFrame();
   D_8009CC40 = 1;
   setupScene(5, 2, 0x5000, 0x10);
   setFillColor(&D_8009CE10, 0, 0, 0, 1);
@@ -172,13 +172,13 @@ void **__repair_phase_var_v1;
   }
   initMenuSprites(&hudRec);
   randomizeUiSprite(&hudRec);
-  applyAudioSettings(&D_800891B0);
+  applyAudioSettings(&spareSlotTable);
   initSceneObjects(&scoreScreenObj);
   func_800149E4(&D_800825D8);
   D_8008CBAC = 0;
   D_800927B0 = 0;
   func_80021480(&saveStream);
-  func_8003F2F0(&scoreScreenObj);
+  initScoreScreenObj(&scoreScreenObj);
   if ((*((s32 *) (((s8 *) D_800890E8) + 0x14))) != 0)
   {
     startLegalScreen();
@@ -196,7 +196,7 @@ void **__repair_phase_var_v1;
   sp38 = sp40;
   sp28 = sp30;
   queueItem(&D_80082F78, var_s4);
-  func_8004217C(&hudRec, 5);
+  pushObjectSlot(&hudRec, 5);
   startVoiceRequest(&D_8008C8F4, 0);
   *((s32 *) (((s8 *) scoreScreenObj) + 0xA0)) = 1;
 }

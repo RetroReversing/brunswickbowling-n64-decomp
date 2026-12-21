@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80012BA4(s32 *);                   /* extern */
+s32 clearRosterEntry(s32 *);                   /* extern */
 s8 randRange(s32);                          /* extern */
 s32 setActiveListItem(void *, s32 *);           /* extern */
 extern s32 playerNames;
@@ -27,7 +27,7 @@ extern s32 rosterList;
     if (rosterInitialized == 0) {
         i = 0;
         for (; i < 100; i++) {
-            { func_80012BA4(((&playerNames) + i * 23)); }
+            { clearRosterEntry(((&playerNames) + i * 23)); }
             *(i + playerOrder) = i;
         }
         (*(s8 *)((s8 *)entry + 0x48)) = 0x64;

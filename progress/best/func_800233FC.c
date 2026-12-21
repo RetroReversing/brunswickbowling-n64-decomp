@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80013824(M2C_UNK *, M2C_UNK **, s32, M2C_UNK, s32); /* extern */
+M2C_UNK initTempoEvent(M2C_UNK *, M2C_UNK **, s32, M2C_UNK, s32); /* extern */
 M2C_UNK listInsertAfter(M2C_UNK *, void **);          /* extern */
 extern M2C_UNK D_80075CC4;
 extern M2C_UNK tempoEventTable;
@@ -91,7 +91,7 @@ loop_13:
             sp30 = sp20;
             var_s0 += 19;
             temp_a2 = ((__repair_record_arg0*)arg0)->field_4C + var_s1;
-            func_80013824(temp_a0, ((__repair_record_arg0*)arg0)->field_44 + (temp_a2 * 0x10), temp_a2, arg1, var_s3);
+            initTempoEvent(temp_a0, ((__repair_record_arg0*)arg0)->field_44 + (temp_a2 * 0x10), temp_a2, arg1, var_s3);
             do { do { do { var_s1 += 1; } while (0); } while (0); } while (0);
             goto loop_13;
         }
@@ -100,6 +100,6 @@ loop_13:
         sp1C = M2C_FIELD(&D_80075CC4, s32 *, 4);
         sp20 = M2C_FIELD(&D_80075CC4, M2C_UNK **, 8);
         sp24 = M2C_FIELD(&D_80075CC4, s32 *, 0xC);
-        func_80013824(&tempoEventTable, &sp30, 0, arg1, var_s3);
+        initTempoEvent(&tempoEventTable, &sp30, 0, arg1, var_s3);
     }
 }

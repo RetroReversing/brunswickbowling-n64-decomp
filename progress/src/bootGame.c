@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK setRandomSeed(M2C_UNK);                     /* extern */
 M2C_UNK resetGameState(M2C_UNK *);                   /* extern */
 M2C_UNK runMainLoop(M2C_UNK *);                   /* extern */
-s32 func_800353F8(M2C_UNK);                         /* extern */
+s32 runControllerPakMenu(M2C_UNK);                         /* extern */
 M2C_UNK func_80035F18(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_80036924();                            /* extern */
+M2C_UNK runInitFunctions();                            /* extern */
 M2C_UNK func_80036CA8();                            /* extern */
 M2C_UNK setObjectParams(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK initMenuSprites(M2C_UNK *);                   /* extern */
@@ -37,7 +37,7 @@ extern u16 prevButtons;
 
     tvType = osTvType;
     initSystems(0);
-    func_80036924();
+    runInitFunctions();
     initControllers();
     if (tvType == 0) {
         func_80036CA8();
@@ -52,7 +52,7 @@ extern u16 prevButtons;
     M2C_FIELD(menuState, s32 *, 0xA0) = 1;
     M2C_FIELD(menuState, s32 *, 0x9C) = 1;
     if (prevButtons & 0x1000) {
-        pakOk = func_800353F8(0);
+        pakOk = runControllerPakMenu(0);
     } else {
         pakOk = 1;
     }

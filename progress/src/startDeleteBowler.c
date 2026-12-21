@@ -16,7 +16,7 @@ M2C_UNK func_8001D190(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, M2C_UNK *
 void *getPakEntry(M2C_UNK *, M2C_UNK);            /* extern */
 extern M2C_UNK deleteConfirmText;
 extern M2C_UNK D_80083280;
-extern M2C_UNK D_80083430;
+extern M2C_UNK sentinelNode;
 extern M2C_UNK D_800837F8;
 extern M2C_UNK saveStream;
 extern s32 pendingDeleteIndex;
@@ -33,7 +33,7 @@ extern M2C_UNK confirmDeleteBowler;
         slotEmpty = M2C_FIELD(entry, u8 *, 1) == 0;
     }
     if (slotEmpty != 0) {
-        dialogRecord = &D_80083430;
+        dialogRecord = &sentinelNode;
     } else {
         dialogRecord = &D_800837F8;
     }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 queueItem();
 s32 queueSequenceNode();
-s32 func_8001C08C();
+s32 forwardToTarget();
 s32 setRandomSeed();
 s32 startVoiceRequest();
 extern s32 tempoEventObj;
@@ -49,7 +49,7 @@ extern char D_8008C8AC[];
                         goto __shared_return_0;
                     }
                     queueSequenceNode(D_80082F78, M2C_FIELD(obj, void **, 0x34));
-                    func_8001C08C(D_80082F78, obj);
+                    forwardToTarget(D_80082F78, obj);
                     goto __shared_return_0;
                 }
                 goto block_13;

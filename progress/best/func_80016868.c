@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 extern short D_80082D52;
 extern short D_80082D54;
-extern int pinScoringDisabled;
+extern int playerPinRecords;
 extern int D_8008AB38;
 void listInsertAfter();
 s32 func_8000EC00();
-s32 func_80012B0C();
+s32 callSubobjectVirtualAt();
 s32 setActiveItem();
 s32 func_80016610();
 s32 playerValuesMatch();
@@ -45,7 +45,7 @@ extern char D_80082F00[];
 extern char D_80082F50[];
 extern s32 tallyDisabled;
 extern char D_8008A328[];
-extern char D_8008B0D0[];
+extern char gameEventContainer[];
 extern char matchModeState[];
 extern s32 statsEnabled;
 extern char D_8008B470[];
@@ -84,11 +84,11 @@ s32 __repair_phase_temp_s3;
         temp_v1 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
         temp_v0 = *temp_v1;
         var_v1 = M2C_FIELD(temp_v0, s32 (**)(void *), 0x3C)(temp_v1 + M2C_FIELD(temp_v0, s16 *, 0x38));
-        func_80012B0C(playerNameTable[currentPlayer]);
+        callSubobjectVirtualAt(playerNameTable[currentPlayer]);
         func_8000EC00(D_80082D54, 0);
         func_80032870(D_8008B470);
-        if (pinScoringDisabled != 0) {
-            func_8002DF30(&pinScoringDisabled);
+        if (playerPinRecords != 0) {
+            func_8002DF30(&playerPinRecords);
             temp_v1_2 = M2C_FIELD(playerNameTable[currentPlayer], void ***, 0x44);
             temp_v0_2 = *temp_v1_2;
             var_v0 = M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x2C)(temp_v1_2 + M2C_FIELD(temp_v0_2, s16 *, 0x28));
@@ -111,11 +111,11 @@ s32 __repair_phase_temp_s3;
     }
     temp_s3 = 0;
     do { if (D_80082D5C != 0) {
-        if (pinScoringDisabled != 0) {
+        if (playerPinRecords != 0) {
             var_s2 = D_8008AB38 == 1;
             if (var_s2 == 0) {
-                temp_s3 = nextTurnWraps(&pinScoringDisabled, currentPlayer);
-                currentPlayer = func_8002DD30(&pinScoringDisabled, currentPlayer);
+                temp_s3 = nextTurnWraps(&playerPinRecords, currentPlayer);
+                currentPlayer = func_8002DD30(&playerPinRecords, currentPlayer);
             }
         } else {
             temp_v1_4 = currentPlayer + 1;
@@ -156,7 +156,7 @@ s32 __repair_phase_temp_s3;
     } } while (0);
     D_8008E9CC = 0;
     if (var_s2 != 0) {
-        setActiveListItem(matchModeState, D_8008B0D0);
+        setActiveListItem(matchModeState, gameEventContainer);
         frame.sp18 = matchModeState;
         frame.sp30 = matchModeState;
         frame.sp28 = matchModeState;

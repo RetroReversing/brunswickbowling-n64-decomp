@@ -4,7 +4,7 @@ s32 func_800149E4();
 s32 blinkListProcess();
 s32 listInsertAfter();
 s32 finishPendingVoice();
-s32 func_8002CDEC();
+s32 resetFrameCounters();
 s32 placeCountTile();
 s32 setupObjectFromRecord();
 extern char blinkListHead[];
@@ -15,7 +15,7 @@ extern char D_8008A328[];
 extern char D_8008ABE0[];
 extern char D_8008B470[];
 extern char gameState[];
-extern s16 D_8008F098;
+extern s16 blinkValue;
 extern s32 D_80092524;
 extern s32 D_800925F0;
 extern s32 blinkActive;
@@ -74,7 +74,7 @@ void func_8002A28C(void *arg0)
     var_s0 = D_8008A328;
     do
     {
-      func_8002CDEC(var_s0);
+      resetFrameCounters(var_s0);
       var_s1 += 1;
       var_s0 += 0x18;
     }
@@ -103,7 +103,7 @@ void func_8002A28C(void *arg0)
   func_800149E4(*((s32 *) (((char *) arg0) + 0x38)));
   temp_v1 = *((s32 *) (((char *) arg0) + 0x34));
   __repair_narrow_temp_v1 = (s16) temp_v1;
-  D_8008F098 = __repair_narrow_temp_v1;
+  blinkValue = __repair_narrow_temp_v1;
   placeCountTile(D_8008ABE0, __repair_narrow_temp_v1);
   if ((*((s32 *) (((char *) arg0) + 0x24))) != 0)
   {

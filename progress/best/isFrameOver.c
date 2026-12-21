@@ -1,11 +1,11 @@
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 s32 isFrameOver(void *arg0)
 {
   s32 var_a0;
   s32 var_a2;
   u8 temp_v1;
   u8 temp_v1_2;
-  if ((*((s32 *) (((s8 *) pinScoringDisabled) + 0))) != 0)
+  if ((*((s32 *) (((s8 *) playerPinRecords) + 0))) != 0)
   {
     temp_v1 = *((u8 *) (((s8 *) arg0) + 0xD));
     switch (temp_v1)
@@ -14,7 +14,7 @@ s32 isFrameOver(void *arg0)
         return var_a2;
 
       case 1:
- do { var_a0 = 0; if (((*((s32 *) (((s8 *) pinScoringDisabled) + 8))) != 0) || ((*((u8 *) (((s8 *) arg0) + 6))) != 2)) { goto block_7; } return var_a0; } while (0);
+ do { var_a0 = 0; if (((*((s32 *) (((s8 *) playerPinRecords) + 8))) != 0) || ((*((u8 *) (((s8 *) arg0) + 6))) != 2)) { goto block_7; } return var_a0; } while (0);
 
       default:
         return 1;

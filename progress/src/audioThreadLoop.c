@@ -42,7 +42,7 @@ typedef struct {
 void osAiSetNextBuffer(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
 void dmaRetireRequests(void);
-s32 func_8005FA78(u32);
+s32 calcAudioBufLen(u32);
 u32 func_80060D50(void);
 s32 func_80060D60(void);
 s32 osVirtualToPhysical(s32);
@@ -82,7 +82,7 @@ void audioThreadLoop(void) {
             osAiSetNextBuffer(audPrevFrameBuf->addr, audPrevFrameBuf->len << 2);
         }
         frameBuf = &audFrameBufs[bufIndex];
-        frameBuf->len = func_8005FA78(frameLen);
+        frameBuf->len = calcAudioBufLen(frameLen);
         cmdEnd = alAudioFrame(audCmdList, &cmdBytes, osVirtualToPhysical(frameBuf->addr), frameBuf->len);
         if (cmdBytes != 0) {
             audMsg.size = (cmdEnd - audCmdList) * sizeof(Acmd);

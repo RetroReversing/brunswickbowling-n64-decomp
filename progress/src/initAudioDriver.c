@@ -21,8 +21,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005B354(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8005BC44(s32, s32);                    /* extern */
+M2C_UNK setAudioMixLevels(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK initSeqFallbackBank(s32, s32);                    /* extern */
 M2C_UNK relocateBankHeader(s32);                         /* extern */
 M2C_UNK initAudioRing(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
@@ -94,7 +94,7 @@ extern M2C_UNK updateAudioVoices;
     if (sampleTableA != 0) {
         sampleTableB = M2C_FIELD(audioConfig, const s32 *, 0x1C);
         if (sampleTableB != 0) {
-            func_8005BC44(sampleTableA, sampleTableB);
+            initSeqFallbackBank(sampleTableA, sampleTableB);
         }
     }
     envelopeTable = M2C_FIELD(audioConfig, const s32 *, 0x20);
@@ -106,7 +106,7 @@ extern M2C_UNK updateAudioVoices;
     actorCommandCallback = 0;
     eventValue = 2;
     setupAudioDriver(audioConfig, audioFrameRate, 2);
-    func_8005B354(3, 0x7FFF);
+    setAudioMixLevels(3, 0x7FFF);
     nextBankHandle = 1;
     randomSeed = 0x12345678;
     playerHandle = &D_800A5A40;

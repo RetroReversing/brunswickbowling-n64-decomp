@@ -296,7 +296,7 @@ s32 rmonThreadStatus(KKObjectRequest* req) ;
  * so jal func_80007A98 = __rmonGetThreadStatus = __rmonGetThreadStatus. It stays
  * an absolute undefined_syms_auto.txt entry.
  * Callees (all +0x400 names): 785C __rmonStopUserThreads, 8430
- * __rmonRCPrunning, 8454 __rmonIdleRCP, 6A98 __rmonReadWordAt(SP_PC_REG),
+ * __rmonRCPrunning, 8454 __rmonIdleRCP, 6A98 rmonReadWordAt(SP_PC_REG),
  * 898C (1, 1000, SP_IMEM + pc - 4), 8498 __rmonStepRCP, 73F8
  * __rmonSendReply. Shape copied from __rmonGetGRegisters above (msg home
  * + `p` copy, reply buffer 0x4C). */

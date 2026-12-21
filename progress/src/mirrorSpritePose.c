@@ -11,12 +11,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048B3C(u8 *, s32, u8 *);        /* extern */
+M2C_UNK pushSlotRecord(u8 *, s32, u8 *);        /* extern */
 
 typedef struct { s32 w[4]; } __repair_words4;
 typedef struct { s32 w[2]; } __repair_words2;
 
-/* Copies the 56-byte pose block of sprite record `index` into a local buffer, halves three of its bytes, mirrors the three vertices and passes them to func_80048B3C. */
+/* Copies the 56-byte pose block of sprite record `index` into a local buffer, halves three of its bytes, mirrors the three vertices and passes them to pushSlotRecord. */
 void mirrorSpritePose(s32 records, s32 index) {
     u8 pose[56];
     s32 vertCount;
@@ -47,5 +47,5 @@ void mirrorSpritePose(s32 records, s32 index) {
         M2C_FIELD(vert, s8 *, 0xA) = (s8) ((u8) M2C_FIELD(vert, u8 *, 0xE) >> 3);
         vert += 0x10;
     } if (vertCount < 3) { goto loop_1; }
-    func_80048B3C(pose, vertCount, poseOut);
+    pushSlotRecord(pose, vertCount, poseOut);
 }

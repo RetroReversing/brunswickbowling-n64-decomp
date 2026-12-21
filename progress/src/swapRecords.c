@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void swapRecords(s32 arg0, u8 *arg1, u8 *arg2) {
-    s32 var_a0;
-    u8 *var_a1;
-    u8 *var_a2;
-    u8 temp_v1;
+/* Swaps byteCount bytes between two records, one byte at a time. */ void swapRecords(s32 byteCount, u8 *recordA, u8 *recordB) {
+    s32 remaining;
+    u8 *ptrA;
+    u8 *ptrB;
+    u8 tmp;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a2 = arg2;
-    if (var_a0 != 0) {
+    remaining = byteCount;
+    ptrA = recordA;
+    ptrB = recordB;
+    if (remaining != 0) {
         do {
-            temp_v1 = *var_a1;
-            *var_a1 = *var_a2;
-            *var_a2 = temp_v1;
-            var_a1 += 1;
-            var_a0 -= 1;
-            var_a2 += 1;
-        } while (var_a0 != 0);
+            tmp = *ptrA;
+            *ptrA = *ptrB;
+            *ptrB = tmp;
+            ptrA += 1;
+            remaining -= 1;
+            ptrB += 1;
+        } while (remaining != 0);
     }
 }

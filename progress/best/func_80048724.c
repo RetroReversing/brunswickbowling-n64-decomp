@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80045B78();                            /* extern */
 M2C_UNK func_80045B98();                            /* extern */
 M2C_UNK setupCameraDisplayList();                            /* extern */
-M2C_UNK func_800486EC();                            /* extern */
+M2C_UNK emitGfxDlBranch();                            /* extern */
 M2C_UNK func_80049F14(s32, void *, s32, s32, s32, f32, s32, s32); /* extern */
 extern s32 D_80095B20;
 extern s32 D_80095B28;
@@ -123,6 +123,6 @@ loop_bottom:
         D_8009C788 = 0;
         D_8009C776 = 0;
     }
-    func_800486EC();
+    emitGfxDlBranch();
     D_80095B28 = D_80095B28 == 0;
 }

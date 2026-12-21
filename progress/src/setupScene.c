@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK allocScoreBuffers();                            /* extern */
 M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
 s32 allocDataBlock(M2C_UNK);                         /* extern */
-M2C_UNK func_8004D2E4(M2C_UNK);                     /* extern */
+M2C_UNK initScoreEntryPool(M2C_UNK);                     /* extern */
 M2C_UNK setupDisplay(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 M2C_UNK func_8004E00C(M2C_UNK);                     /* extern */
 M2C_UNK initScoreDisplay(M2C_UNK);                     /* extern */
 M2C_UNK loadRomRecordTable(s32, M2C_UNK);                /* extern */
 M2C_UNK initDrawQueue();                            /* extern */
-M2C_UNK func_80051204(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK appendRecord(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 fallbackDataBuf;
 extern M2C_UNK drawMenuTextRecords;
 
@@ -31,16 +31,16 @@ extern M2C_UNK drawMenuTextRecords;
     s32 dataBuf;
 
     initScoreNodePool(0x100);
-    func_8004D2E4(0x40);
+    initScoreEntryPool(0x40);
     setupDisplay(sceneId, sceneMode, sceneParam, sceneFlags);
     func_8004E00C(1);
     initScoreDisplay(8);
     allocScoreBuffers();
     initDrawQueue();
-    func_80051204(&drawMenuTextRecords, 0, 1);
-    func_80051204(&drawMenuTextRecords, 1, 1);
-    func_80051204(&drawMenuTextRecords, 2, 1);
-    func_80051204(&drawMenuTextRecords, 3, 1);
+    appendRecord(&drawMenuTextRecords, 0, 1);
+    appendRecord(&drawMenuTextRecords, 1, 1);
+    appendRecord(&drawMenuTextRecords, 2, 1);
+    appendRecord(&drawMenuTextRecords, 3, 1);
     dataBlock = allocDataBlock(0x3D090);
     dataBuf = dataBlock;
     if (dataBlock == 0) {

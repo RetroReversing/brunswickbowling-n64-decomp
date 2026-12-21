@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern int D_8008B3DC;
+extern int oilPatternIndex;
 typedef struct { s32 w[0x1C4 / 4]; } Rec1C4;
 typedef struct { s32 w[0x5C / 4]; } Rec5C;
 typedef struct {

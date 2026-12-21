@@ -1,6 +1,6 @@
-s32 func_8004CD7C();
-s32 func_8007169C();
-s32 func_80071700();
+s32 findScoreNodeByKey();
+s32 poolPush();
+s32 listRemoveNode();
 extern s32 scoreNodeList[];
 extern s32 scoreHeap;
 extern u32 scoreNodeCount;
@@ -13,10 +13,10 @@ s32 freeMatchingScoreNode(s32 key) {
 
     for (i = 0; i < scoreNodeCount; i++) {
         {
-            found = func_8004CD7C(scoreNodeList[i], key);
+            found = findScoreNodeByKey(scoreNodeList[i], key);
             if (found != 0) {
-                func_80071700(found);
-                func_8007169C(scoreHeap, found);
+                listRemoveNode(found);
+                poolPush(scoreHeap, found);
                 return -1;
             }
         }

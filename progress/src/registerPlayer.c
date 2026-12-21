@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80021A94(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK saveStream;
 
-void registerPlayer(s32 arg0) {
-    func_80021A94(&saveStream, arg0 + 8);
+/* Registers the player's +8 data block with saveStream via func_80021A94. */ void registerPlayer(s32 player) {
+    func_80021A94(&saveStream, player + 8);
 }

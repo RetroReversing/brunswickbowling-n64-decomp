@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 extern f32 D_80079CB4;
 extern f32 D_80079CB8;
 extern M2C_UNK D_80096FC0;
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
 extern s32 D_8009DB14;
 extern s32 D_8009DB18;
 
@@ -271,7 +271,7 @@ block_44:
                     if ((var_s1 < 0) || (unset_t9 < 0) || (temp_t7 < 0) || (temp_t8 < 0)) {
                         var_a1_2 = 1;
                     }
-                    if (((s32) D_8009CBD0 < var_s1) || ((s32) D_8009CBE4 < unset_t9) || ((s32) D_8009CBD0 < temp_t7) || ((s32) D_8009CBE4 < temp_t8)) {
+                    if (((s32) defaultViewWidth < var_s1) || ((s32) defaultViewHeight < unset_t9) || ((s32) defaultViewWidth < temp_t7) || ((s32) defaultViewHeight < temp_t8)) {
                         var_a1_2 = 1;
                     }
                     if (var_a1_2 != 0) {

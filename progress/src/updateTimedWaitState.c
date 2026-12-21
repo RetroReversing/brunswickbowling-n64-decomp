@@ -19,7 +19,7 @@ s32 playerValuesMatch(M2C_UNK *);                       /* extern */
 M2C_UNK resetTimedWaitState(M2C_UNK *);                   /* extern */
 M2C_UNK func_8003875C(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80038924(M2C_UNK *, M2C_UNK);          /* extern */
-s32 func_8003FD68(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+s32 testScoreBitmapFlag(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_8003FF5C(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK playerNameTable;
 extern M2C_UNK blinkListHead;
@@ -39,7 +39,7 @@ extern s32 blinkTimer;
     void *vt;
 
     skipPressed = 0;
-    if (func_8003FD68(&D_8008E9B0, 0xFF, 0x20A) != 0) {
+    if (testScoreBitmapFlag(&D_8008E9B0, 0xFF, 0x20A) != 0) {
         skipPressed = M2C_FIELD(state, s32 *, 0x14) < 1;
     }
     remaining = M2C_FIELD(state, s32 *, 0x14) - 1;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u32 randRange();
-s32 func_80010DD0();
+s32 isFewerThanSixBitsSet();
 extern f64 D_8007D6C0;
 extern char D_8007D6C8[];
 extern char D_8007D6E4[];
@@ -41,7 +41,7 @@ void func_80010E04(void **arg0, s16 arg1, s32 arg2, f64 *arg3, f64 *arg4, f64 *a
     void *var_v1_3;
 
     temp_a0 = (s32) (arg1 << 0x10) >> 0x15;
-    if (func_80010DD0(temp_a0) != 0)
+    if (isFewerThanSixBitsSet(temp_a0) != 0)
     {
         *arg7 = (s32) M2C_FIELD(*arg0, u8 *, 1);
     }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8001F59C();
 void *getSlotRecord();
-s32 func_80020620();
+s32 getSlotAddress();
 s32 initMenuRecord();
 s32 func_80023634();
 extern char D_8001F340[];
@@ -23,7 +23,7 @@ extern char D_80075794[];
 extern char D_800757AC[];
 extern char D_80083280[];
 extern char D_800833B0[];
-extern char D_80083430[];
+extern char sentinelNode[];
 extern char messageObjA[];
 extern char messageObjB[];
 extern char messageObjC[];
@@ -60,7 +60,7 @@ void func_8001F890(void *arg0) {
     if (arg0 == messageObjB) {
         var_fp = D_80075794;
         var_s5 = &confirmDeleteSlot;
-        var_s6 = D_80083430;
+        var_s6 = sentinelNode;
         goto block_6;
     }
     if (arg0 == messageObjC) {
@@ -83,7 +83,7 @@ loop_8:
             var_s1 += 1;
         } else {
             if (M2C_FIELD(temp_v0, u8 *, 2) != 0) {
-                var_v0 = func_80020620(saveStream, var_s1, 0) + 2;
+                var_v0 = getSlotAddress(saveStream, var_s1, 0) + 2;
             } else {
                 var_s3 = *(s32 *)((M2C_FIELD(temp_v0, u8 *, 3) * 0x1C) + __base_D_8008B130);
             }

@@ -8,11 +8,11 @@ typedef struct {
     u32 c;
 } RmonReply16;
 
-u32 __rmonSetComm(u8 *arg0) {
-    RmonReply16 s;
-    s.a = arg0[4];
-    s.c = 0;
-    s.b = 0;
-    __rmonSendReply(&s, 0x10, 1);
+/* Handles the rmon set-comm command: sends a 16-byte reply that echoes byte 4 of the request. */ u32 __rmonSetComm(u8 *request) {
+    RmonReply16 reply;
+    reply.a = request[4];
+    reply.c = 0;
+    reply.b = 0;
+    __rmonSendReply(&reply, 0x10, 1);
     return 0;
 }

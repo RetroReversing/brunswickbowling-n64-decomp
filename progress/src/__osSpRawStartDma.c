@@ -14,12 +14,12 @@
 /* identical to func_800C3280 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800634C0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A92C0 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8006B020(void);
+s32 isSpDmaBusy(void);
 s32 osVirtualToPhysical(s32);
 
-/* Starts a raw SP DMA by writing the SP memory address, DRAM physical address and length-1 to the SP registers; returns -1 if func_8006B020 reports the engine is busy. */ s32 __osSpRawStartDma(s32 direction, u32 spAddress, s32 dramAddress, u32 size) {
+/* Starts a raw SP DMA by writing the SP memory address, DRAM physical address and length-1 to the SP registers; returns -1 if isSpDmaBusy reports the engine is busy. */ s32 __osSpRawStartDma(s32 direction, u32 spAddress, s32 dramAddress, u32 size) {
     volatile u32 *lengthReg;
-    if (func_8006B020())
+    if (isSpDmaBusy())
         return -1;
     *(volatile u32 *)0xA4040000 = spAddress;
     *(volatile u32 *)0xA4040004 = osVirtualToPhysical(dramAddress);

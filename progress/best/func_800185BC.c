@@ -23,11 +23,11 @@ void setActiveItem();
 void blinkListProcess();
 void announcePinCount();
 void func_80023254();
-void func_8002D7E0();
+void initSpriteLayout();
 void advanceCountDisplay();
 void decrementCountDisplay();
-s32 func_8003FD68();
-void func_800479A0(void *, f32); /* matched callee */
+s32 testScoreBitmapFlag();
+void setRecordTenths(void *, f32); /* matched callee */
 void syncEntryTable();
 s32 func_80057660();
 s32 pollBlinkDelay();
@@ -137,13 +137,13 @@ char *__repair_addr;
     if ((((Rec_func_800185BC_arg0 *) arg0)->m48) != 0) {
         if (D_80089308 == 0) {
             (((Rec_func_800185BC_arg0 *) arg0)->m48) = 0;
-            func_8002D7E0(blinkSprite);
+            initSpriteLayout(blinkSprite);
         }
     }
 __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
 
-    temp_s2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(__repair_addr, u8 *, 0x2C), 0x202);
-    temp_s1 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x203);
+    temp_s2 = testScoreBitmapFlag(D_8008E9B0, (s32) M2C_FIELD(__repair_addr, u8 *, 0x2C), 0x202);
+    temp_s1 = testScoreBitmapFlag(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x203);
     var_s0 = pollBlinkDelay(temp_s2, arg0 + 0x14, arg0 + 0x24);
     if (var_s0 != pollBlinkDelay(temp_s1, arg0 + 0x18, arg0 + 0x28)) {
         if (temp_s2 != temp_s1) {
@@ -166,8 +166,8 @@ __repair_addr = (char *)(*(s32 *)((currentPlayer * 4) + playerNameTable));
         }
     }
     lookupTablePair(*(s32 *)((currentPlayer * 4) + playerNameTable), D_8008F09C == 0, &sp10, &sp18);
-    var_s2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x200);
-    var_s0_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x201);
+    var_s2 = testScoreBitmapFlag(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x200);
+    var_s0_2 = testScoreBitmapFlag(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x201);
     if ((((Rec_func_800185BC_arg0 *) arg0)->m34) != 0) {
         (((Rec_func_800185BC_arg0 *) arg0)->m34) = 0;
         var_s0_2 = 0;
@@ -290,8 +290,8 @@ block_70:
             syncEntryTable(D_800926E8);
         }
     }
-    temp_s2_2 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x204);
-    temp_s1_3 = func_8003FD68(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x205);
+    temp_s2_2 = testScoreBitmapFlag(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x204);
+    temp_s1_3 = testScoreBitmapFlag(D_8008E9B0, (s32) M2C_FIELD(*(s32 *)((currentPlayer * 4) + playerNameTable), u8 *, 0x2C), 0x205);
     temp_s0 = pollBlinkDelay(temp_s2_2, arg0 + 0x1C, arg0 + 0x2C);
     if ((temp_s0 != pollBlinkDelay(temp_s1_3, arg0 + 0x20, arg0 + 0x30)) && (temp_s2_2 != temp_s1_3)) {
         if (temp_s0 != 0) {
@@ -306,7 +306,7 @@ block_85:
                 (((Rec_func_800185BC_D_800827A4 *) blinkListHead)->m28) = var_v0;
             }
         }
-        func_800479A0(D_8009261C, (f32) D_800827CC);
+        setRecordTenths(D_8009261C, (f32) D_800827CC);
         (((Rec_func_800185BC_arg0 *) arg0)->m3C) = 1;
     }
     if ((((Rec_func_800185BC_arg0 *) arg0)->m3C) != 0) {

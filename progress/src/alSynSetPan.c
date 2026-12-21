@@ -9,7 +9,7 @@ typedef struct AlUnit { u8 pad00[0xC]; AlOwner *owner; u8 pad10[0xC8]; s32 timeO
 typedef struct AlVoice { u8 pad00[8]; AlUnit *unit; } AlVoice;
 typedef struct AlSynth { u8 pad00[0x1C]; s32 now; } AlSynth;
 
-void *__allocParam();
+void *allocSynthParam();
 
 /* Queues a pan change for a voice. If the voice has a unit and a parameter block can be
  * allocated, the block gets the pan event type, the pan value (low byte), and a time of the
@@ -20,7 +20,7 @@ void alSynSetPan(AlSynth *synth, AlVoice *voice, s32 pan) {
     s32 startTime;
 
     if (voice->unit != NULL) {
-        event = __allocParam();
+        event = allocSynthParam();
         if (event != NULL) {
             startTime = synth->now + voice->unit->timeOffset;
             event->type = AL_EVT_PAN;

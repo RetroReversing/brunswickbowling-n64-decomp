@@ -1,4 +1,4 @@
-s32 func_80063050();
+s32 alSaveInit();
 s32 alHeapDBAlloc();
 extern s32 alEnvmixerPull;
 extern s32 alEnvmixerParam;
@@ -6,7 +6,7 @@ extern s32 alEnvmixerParam;
 /* Initializes an envmixer: registers its pull and param callbacks, allocates its 0x50-byte work buffer from the heap, and sets the default state fields. */
 void alEnvmixerNew(void *mixer, s32 heap)
 {
-    func_80063050(mixer, &alEnvmixerPull, &alEnvmixerParam, 4);
+    alSaveInit(mixer, &alEnvmixerPull, &alEnvmixerParam, 4);
     *((s32 *) (((s8 *) mixer) + 0x14)) = alHeapDBAlloc(0, 0, heap, 1, 0x50);
     *((s32 *) (((s8 *) mixer) + 0x38)) = 1;
     *((s32 *) (((s8 *) mixer) + 0x48)) = 0;

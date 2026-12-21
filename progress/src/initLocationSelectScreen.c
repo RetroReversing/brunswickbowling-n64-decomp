@@ -22,9 +22,9 @@ extern char D_80081CE8[];
 extern char D_80083060[];
 extern char scoreScreenObj[];
 extern s32 tallyDisabled;
-extern char D_8008B2A4[];
+extern char oilPatternOrder[];
 extern char D_8008B3D8[];
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern s32 func_8002B2EC;
 
 /* Sets up the location select screen: the practice or match prompt is chosen by tallyDisabled, then the screen is initialized and its menu list is set from the current selection. */ void initLocationSelectScreen(void *screen) {
@@ -51,6 +51,6 @@ extern s32 func_8002B2EC;
     {
         goto loop_goto_1;
     }
-    __base_D_8008B2A4 = D_8008B2A4;
-    showOilSprite(scoreScreenObj, *(s32 *)((D_8008B3DC * 4) + __base_D_8008B2A4));
+    __base_D_8008B2A4 = oilPatternOrder;
+    showOilSprite(scoreScreenObj, *(s32 *)((oilPatternIndex * 4) + __base_D_8008B2A4));
 }

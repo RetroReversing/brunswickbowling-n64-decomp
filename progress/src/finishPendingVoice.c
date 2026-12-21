@@ -21,7 +21,7 @@ extern M2C_UNK gameState;
 extern M2C_UNK D_8008C864;
 extern M2C_UNK voiceSlotBase;
 extern s32 blinkTimer;
-extern M2C_UNK D_8008F2F0;
+extern M2C_UNK emptyRootObject7;
 
 /* If voiceObj has its pending flag set, clears it, optionally starts a voice request, finishes the voice slots and banks, and moves the game-state blink timer into blinkTimer. */ void finishPendingVoice(void *voiceObj, s32 playNow) {
     M2C_UNK *__base_D_8008BA90;
@@ -34,7 +34,7 @@ extern M2C_UNK D_8008F2F0;
         if (playFlag != 0) {
             startVoiceRequest(&D_8008C864, 0);
         }
-        triggerPendingVoice(&D_8008F2F0);
+        triggerPendingVoice(&emptyRootObject7);
         finishVoiceSlots(&D_80082F00);
         stopVoiceBanks(&voiceSlotBase);
         __base_D_8008BA90 = &gameState;

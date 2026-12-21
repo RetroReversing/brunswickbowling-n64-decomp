@@ -20,7 +20,7 @@ extern M2C_UNK blinkListHead;
 extern M2C_UNK pendingVoice;
 extern M2C_UNK D_8008ABE0;
 extern M2C_UNK gameState;
-extern s16 D_8008F098;
+extern s16 blinkValue;
 
 typedef struct { void * value; } __repair_field_0;
 void func_8002D708(void *arg0) {
@@ -44,7 +44,7 @@ s32 __repair_result_temp_a0;
     sp20 = sp28;
     finishPendingVoice(&pendingVoice, 1);
     temp_a0 = (s16)(M2C_FIELD(arg0, const s16 *, 0x18));
-    D_8008F098 = temp_a0;
+    blinkValue = temp_a0;
     placeCountTile(&D_8008ABE0, temp_a0);
     blinkListProcess(&blinkListHead);
 }

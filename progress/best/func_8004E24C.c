@@ -17,8 +17,8 @@ extern f32 D_80079BEC;
 extern f32 D_80079BF0;
 extern f32 D_80079BF4;
 extern f32 D_80079BF8;
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
 extern s32 D_8009CD84;
 
 void func_8004E24C(void *arg0) {
@@ -26,10 +26,10 @@ void func_8004E24C(void *arg0) {
     f32 temp_ft1;
     f32 temp_fv1;
 
-    temp_fv1 = (f32) D_8009CBE4;
+    temp_fv1 = (f32) defaultViewHeight;
     
     (D_80079BEC) *= temp_fv1;
-    temp_ft1 = (f32) D_8009CBD0;
+    temp_ft1 = (f32) defaultViewWidth;
     func_800663F0((temp_fv1 * D_80079BEC), arg0 + ((D_8009CD84 << 6) + 0xA0), -temp_ft1 * D_80079BEC, temp_ft1 * D_80079BEC, -temp_fv1 * D_80079BEC, (D_80079BEC), D_80079BF8);
     M2C_FIELD(arg0, u16 *, 0x70) = (u16) (M2C_FIELD(arg0, u16 *, 0x70) | 0x1000);
 }

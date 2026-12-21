@@ -37,7 +37,7 @@ extern s32 *digitChars;
 extern s8 keepTrailingZeros;
 extern u8 D_800A5920;
 extern u8 D_800A5921;
-extern char numberStringEnd[];
+extern char rngState[];
 
 s32 vformatToBuffer(s32 arg0, u8 *arg1, void *arg2) {
     s32 __repair_store_0;
@@ -222,7 +222,7 @@ block_112:
                 }
                 var_s2 = formatUnsignedBackward((s16) var_a0_2, sp34);
             }
-            var_s0_2 = (s32)&numberStringEnd - (s32)var_s2;
+            var_s0_2 = (s32)&rngState - (s32)var_s2;
 block_129:
             var_fp = 0;
             if (((keepTrailingZeros != 0) & (sp34 != 0xA)) && (sp2C == 0) && ((s8) *(u8 *)var_s2 != 0x30)) {

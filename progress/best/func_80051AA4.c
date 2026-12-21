@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s8 gfxDlCursor;
-extern M2C_UNK D_8009DB28;
-extern u32 D_8009DB58;
+extern M2C_UNK recordTable;
+extern u32 recordCount;
 
 void func_80051AA4(s32 arg0, s32 arg1) {
     s32 *__base_D_8009CC60;
@@ -24,9 +24,9 @@ void func_80051AA4(s32 arg0, s32 arg1) {
 
     __base_D_8009CC60 = gfxDlCursor;
     temp_v1 = (*__base_D_8009CC60);
-    if (D_8009DB58 != 0) {
+    if (recordCount != 0) {
         var_s1 = 0;
-        var_s0 = &D_8009DB28;
+        var_s0 = &recordTable;
         __repair_rows: {
             if ((M2C_FIELD(var_s0, u16 *, 6) == arg0) && (M2C_FIELD(var_s0, u16 *, 4) == arg1)) {
                 (*__base_D_8009CC60) = temp_v1;
@@ -35,7 +35,7 @@ void func_80051AA4(s32 arg0, s32 arg1) {
             var_s1 += 1;
             var_s0 += 2;
         }
-if (var_s1 < (u32) D_8009DB58) goto __repair_rows;
+if (var_s1 < (u32) recordCount) goto __repair_rows;
     }
     (*__base_D_8009CC60) = temp_v1;
 }

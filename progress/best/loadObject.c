@@ -1,7 +1,7 @@
 s32 resolveEntryAssets();
 s32 func_80046F80();
 s32 func_800474F0();
-s32 func_80047898();
+s32 setObjectPlacement();
 s32 func_80049A0C();
 void **getScoreRecordBuffer(s32, s32 *, s32, s32);
 s32 strcpy();
@@ -46,7 +46,7 @@ void **loadObject(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     slotHeapBlock = 0;
     *(s32 *)((s8 *)arg0 + 0xC4) = tmp20;
     func_800474F0(arg0);
-    func_80047898(arg0, 0, 0);
+    setObjectPlacement(arg0, 0, 0);
     func_80046F80(arg0, D_80079AC0, D_80095AF6, D_80095AFA, (s32)D_80095AFE);
     resolveEntryAssets(arg0);
     func_80049A0C(*(void **)((s8 *)arg0 + 0xC8));

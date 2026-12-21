@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80020540(M2C_UNK *);                   /* extern */
-M2C_UNK func_80020578(M2C_UNK *);                   /* extern */
-M2C_UNK func_80020D48(M2C_UNK *);                   /* extern */
+M2C_UNK resetSaveBuffer(M2C_UNK *);                   /* extern */
+M2C_UNK initSaveBuffer(M2C_UNK *);                   /* extern */
+M2C_UNK writeSaveStream(M2C_UNK *);                   /* extern */
 s32 randRange(M2C_UNK);                         /* extern */
 s32 func_80034BD8(s32, s32);                        /* extern */
-s32 func_800353F8(M2C_UNK);                         /* extern */
+s32 runControllerPakMenu(M2C_UNK);                         /* extern */
 M2C_UNK queueRecordDraw(M2C_UNK *);                   /* extern */
 M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *); /* extern */
 s32 findControllerPakSaveFile(M2C_UNK *, s32);                  /* extern */
@@ -235,7 +235,7 @@ block_21:
                     }
                     waitFrames(randRange(0x14) + 0x41);
                     temp_s0 = readBowlerFromPak(&pfsOpState, (*(&arg0)));
-                    func_80020540(&saveStream);
+                    resetSaveBuffer(&saveStream);
                     readControllerPakHeader(&pfsOpState, (*(&arg0)));
                     if (temp_s0 == 0)
                     {
@@ -272,8 +272,8 @@ block_21:
                     }
                     waitFrames(randRange(0x14) + 0x41);
                     scoreScreenObj.mA0 = 0;
-                    func_80020578(&saveStream);
-                    func_80020D48(&saveStream);
+                    initSaveBuffer(&saveStream);
+                    writeSaveStream(&saveStream);
                     scoreScreenObj.mA0 = 1;
                     D_80089070.value = 0;
                     D_8008BB30 = 1;
@@ -310,14 +310,14 @@ loop_40:
                     }
                     if (pressedButtons & 0x4000)
                     {
-                        func_80020578(&saveStream);
+                        initSaveBuffer(&saveStream);
                         D_8008BB30 = 0;
                         D_80089070.value = 1;
                         return 0;
                     }
                     if (pressedButtons & 4)
                     {
-                        temp_v0_5 = func_800353F8(0);
+                        temp_v0_5 = runControllerPakMenu(0);
                         sp58[0] = temp_v0_5;
                         var_s7 = 5;
                         var_s3 = temp_v0_5;

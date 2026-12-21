@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern s32 D_80099120;
+extern s32 osGlobalIntMask;
 
-void __osSetGlobalIntMask(s32 arg0) {
-    s32 temp_v0;
+/* Ors the given bits into the global interrupt mask with interrupts disabled, then restores the previous interrupt state. */ void __osSetGlobalIntMask(s32 mask) {
+    s32 savedIntState;
 
-    temp_v0 = __osDisableInt();
-    D_80099120 |= arg0;
-    __osRestoreInt(temp_v0);
+    savedIntState = __osDisableInt();
+    osGlobalIntMask |= mask;
+    __osRestoreInt(savedIntState);
 }

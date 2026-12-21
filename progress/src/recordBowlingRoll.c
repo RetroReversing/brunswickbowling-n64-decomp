@@ -1,11 +1,11 @@
 s32 isSplitLeave();
-s16 func_8002BE9C();
+s16 countKnockedPins();
 s32 updateFrameScore();
 s32 addFrameRoll();
-s32 func_8002E720();
-s32 func_8002E75C();
+s32 tallyRollCounts();
+s32 tallyRollStat();
 extern s32 rollTallyPending;
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 
 /* Records one roll into a bowler's frame: scores the pins knocked down, sets the roll's mark flags, and updates the stat tallies. */ void recordBowlingRoll(void *frame, s16 pinsStandingBefore, s16 pinsStandingAfter, s32 *statRecords) {
     s16 pinsKnocked;
@@ -14,9 +14,9 @@ extern s32 pinScoringDisabled;
     s32 j;
     s32 statRecord;
 
-    pinsKnocked = func_8002BE9C(frame, pinsStandingBefore, pinsStandingAfter);
+    pinsKnocked = countKnockedPins(frame, pinsStandingBefore, pinsStandingAfter);
     *(u8 *)((u8 *)frame + 0xE) += 1;
-    if (pinScoringDisabled != 0) {
+    if (playerPinRecords != 0) {
         if (pinsStandingAfter == 0) {
             *(s8 *)((u8 *)frame + *(u8 *)((u8 *)frame + 0xD) + 6) = 2;
             *(s8 *)((u8 *)frame + *(u8 *)((u8 *)frame + 0xD) + 0xF) = 0xA;
@@ -28,7 +28,7 @@ extern s32 pinScoringDisabled;
         for (j = 0; j < 3; j++) {
             do { statRecord = statRecords[j]; } while (0);
             if (statRecord != 0) {
-                func_8002E720(statRecord, pinsStandingAfter == 0);
+                tallyRollCounts(statRecord, pinsStandingAfter == 0);
             }
         }
         return;
@@ -52,7 +52,7 @@ extern s32 pinScoringDisabled;
         for (j = 0; j < 3; j++) {
             do { statRecord = statRecords[j]; } while (0);
             if (statRecord != 0) {
-                func_8002E720(statRecord, pinsStandingAfter == 0);
+                tallyRollCounts(statRecord, pinsStandingAfter == 0);
             }
         }
         break;
@@ -69,7 +69,7 @@ extern s32 pinScoringDisabled;
             for (k = 0; k < 3; k++) {
                 do { statRecord = statRecords[k]; } while (0);
                 if (statRecord != 0) {
-                    func_8002E720(statRecord, pinsStandingAfter == 0);
+                    tallyRollCounts(statRecord, pinsStandingAfter == 0);
                 }
             }
         } else {
@@ -79,7 +79,7 @@ extern s32 pinScoringDisabled;
             for (i = 0; i < 3; i++) {
                 do { statRecord = statRecords[i]; } while (0);
                 if (statRecord != 0) {
-                    func_8002E75C(statRecord, pinsStandingAfter == 0);
+                    tallyRollStat(statRecord, pinsStandingAfter == 0);
                 }
             }
         }
@@ -93,7 +93,7 @@ extern s32 pinScoringDisabled;
             for (i = 0; i < 3; i++) {
                 do { statRecord = statRecords[i]; } while (0);
                 if (statRecord != 0) {
-                    func_8002E75C(statRecord, pinsStandingAfter == 0);
+                    tallyRollStat(statRecord, pinsStandingAfter == 0);
                 }
             }
         } else {
@@ -108,7 +108,7 @@ extern s32 pinScoringDisabled;
             for (i = 0; i < 3; i++) {
                 do { statRecord = statRecords[i]; } while (0);
                 if (statRecord != 0) {
-                    func_8002E720(statRecord, pinsStandingAfter == 0);
+                    tallyRollCounts(statRecord, pinsStandingAfter == 0);
                 }
             }
         }

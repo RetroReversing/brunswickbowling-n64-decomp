@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getSlotRecord(s32 arg0, s32 arg1) {
-    return (arg1 * 0x94C) + arg0 + 0x1D1A;
+/* Returns the address of save slot index's record: 0x94C-byte entries starting at base + 0x1D1A. */ s32 getSlotRecord(s32 base, s32 index) {
+    return (index * 0x94C) + base + 0x1D1A;
 }

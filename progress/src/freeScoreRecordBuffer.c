@@ -16,16 +16,16 @@ M2C_UNK freeFromScoreHeap(s32, s32);                    /* extern */
 void *func_80050774();                              /* extern */
 extern s32 scoreHeap;
 
-void freeScoreRecordBuffer(void) {
-    s32 temp_a1;
-    void *temp_v0;
+/* Frees the score record's cached buffer back to scoreHeap, if it has one, and clears the record's buffer pointer at +0.1C. */ void freeScoreRecordBuffer(void) {
+    s32 buffer;
+    void *record;
 
-    temp_v0 = func_80050774();
-    if (temp_v0 != NULL) {
-        temp_a1 = M2C_FIELD(temp_v0, s32 *, 0x1C);
-        if (temp_a1 != 0) {
-            freeFromScoreHeap(scoreHeap, temp_a1);
+    record = func_80050774();
+    if (record != NULL) {
+        buffer = M2C_FIELD(record, s32 *, 0x1C);
+        if (buffer != 0) {
+            freeFromScoreHeap(scoreHeap, buffer);
         }
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = 0;
+        M2C_FIELD(record, s32 *, 0x1C) = 0;
     }
 }

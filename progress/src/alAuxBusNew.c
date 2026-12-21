@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80063050();
+s32 alSaveInit();
 extern s32 func_80062290;
-extern s32 func_8006236C;
+extern s32 appendTypeTwoEntry;
 
 /* Initializes an aux bus object: registers its base callbacks, clears its state, and stores the fx reference and output bus. */ void alAuxBusNew(void *auxBus, s32 fxRef, s32 outputBus) {
-    func_80063050(auxBus, &func_80062290, &func_8006236C, 6);
+    alSaveInit(auxBus, &func_80062290, &appendTypeTwoEntry, 6);
     M2C_FIELD(auxBus, s32 *, 0x14) = 0;
     M2C_FIELD(auxBus, s32 *, 0x18) = outputBus;
     M2C_FIELD(auxBus, s32 *, 0x1C) = fxRef;

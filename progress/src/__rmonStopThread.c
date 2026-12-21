@@ -32,7 +32,7 @@ typedef struct OSThread {
 } OSThread;
 
 typedef struct KKObjectRequest { KKHeader header; TVid object; } KKObjectRequest;
-extern u32 __rmonReadWordAt(u32);
+extern u32 rmonReadWordAt(u32);
 extern OSThread* __osGetActiveQueue(void);
 extern s32 rmonIsRspRunning(void);
 extern void func_8006A2E4(void);
@@ -77,7 +77,7 @@ extern void __rmonSendReply(KKHeader*, s32, s32);
     case 1:
         if (rmonIsRspRunning() != 0) {
             func_8006A2E4();
-            pc = __rmonReadWordAt(0x04080000);
+            pc = rmonReadWordAt(0x04080000);
             if (pc != 0) {
                 if ((__rmonGetBranchTarget(1, 0x3E8, pc + 0x04000FFC) & 3) == 0) {
                     func_8006A328();

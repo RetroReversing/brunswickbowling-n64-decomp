@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK alSynNew();                            /* extern */
 extern s32 audioSynthBlock;
 
-void alInit(s32 arg0) {
+/* Initializes the audio synth once: stores the synth block and creates the synth if none is set yet. */ void alInit(s32 synthBlock) {
     if (audioSynthBlock == 0) {
-        audioSynthBlock = arg0;
+        audioSynthBlock = synthBlock;
         alSynNew();
     }
 }

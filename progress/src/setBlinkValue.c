@@ -16,13 +16,13 @@ s32 blinkListProcess();
 s32 placeCountTile();
 extern char blinkListHead[];
 extern char D_8008ABE0[];
-extern s16 D_8008F098;
+extern s16 blinkValue;
 
-void setBlinkValue(void *arg0, s32 arg1) {
-    s32 converted;
-    M2C_FIELD(arg0, s16 *, 0x14) = arg1;
-    converted = (s16)arg1;
-    D_8008F098 = converted;
-    placeCountTile(D_8008ABE0, converted);
+/* Sets the blink value on a blink object and the global blinkValue, redraws the count tile with it, and refreshes the blink list. */ void setBlinkValue(void *blink, s32 value) {
+    s32 value16;
+    M2C_FIELD(blink, s16 *, 0x14) = value;
+    value16 = (s16)value;
+    blinkValue = value16;
+    placeCountTile(D_8008ABE0, value16);
     blinkListProcess(blinkListHead);
 }

@@ -1,6 +1,6 @@
 /* identical to func_8003CAE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to copyFromRomDma in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-u8 func_80054BDC(u32);
+u8 readRomByteForDma(u32);
 u32 readRomWord(u32);
 s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);
 s32 osRecvMesg(void *, void *, s32);
@@ -18,7 +18,7 @@ void copyFromRomDma(u32 src, u8 *dst, u32 len) {
         dmaStatus = -1;
     }
     while (len != 0 && (src & 3) != 0) {
-        *dst++ = func_80054BDC(src++);
+        *dst++ = readRomByteForDma(src++);
         len--;
     }
     while (len >= 4) {
@@ -39,7 +39,7 @@ void copyFromRomDma(u32 src, u8 *dst, u32 len) {
         }
     }
     while (len != 0) {
-        *dst++ = func_80054BDC(src++);
+        *dst++ = readRomByteForDma(src++);
         len--;
     }
 }

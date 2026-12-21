@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 s32 isSplitLeave(s16);                             /* extern */
 extern s32 tallyDisabled;
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 
 /* Sets the frame's split-leave score to 0, then, unless scoring or tallying is disabled and the pin mask is a split leave, adds 1 plus a bonus for the matching pin groups. */ void scoreSplitLeave(void *frame, s16 pinMask) {
     u16 baseScore;
 
     M2C_FIELD(frame, u16 *, 0x16) = 0U;
-    if ((pinScoringDisabled == 0) && (tallyDisabled == 0) && (isSplitLeave(pinMask) != 0)) {
+    if ((playerPinRecords == 0) && (tallyDisabled == 0) && (isSplitLeave(pinMask) != 0)) {
         baseScore = M2C_FIELD(frame, u16 *, 0x16);
         M2C_FIELD(frame, u16 *, 0x16) = (u16) (baseScore + 1);
         if ((pinMask & 0x2980) && (pinMask & 0x1260)) {

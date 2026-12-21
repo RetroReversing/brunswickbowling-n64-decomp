@@ -24,7 +24,7 @@ extern char playerNameTable[];
 extern char confirmMenu[];
 extern char D_80089890[];
 extern s32 currentFrame;
-extern s32 func_8001C8F0;
+extern s32 onConfirmYes;
 
 typedef struct { unsigned char head[0x4C]; int field; } __repair_view4C_s32;
 /* On message 0x20B, opens the Yes/No confirm menu if a player or flag is set; otherwise resets state and defers to the default handler. */ s32 handleConfirmMessage(s32 self, u8 input, s32 msg, s32 param) {
@@ -40,7 +40,7 @@ typedef struct { unsigned char head[0x4C]; int field; } __repair_view4C_s32;
         if (needsConfirm != 0) {
             (((__repair_view4C_s32 *)&confirmMenu)->field) = 0;
             initOptionMenu(confirmMenu, D_80089890);
-            menuAddItem(confirmMenu, 0x20A, strYes, &func_8001C8F0);
+            menuAddItem(confirmMenu, 0x20A, strYes, &onConfirmYes);
             menuAddItem(confirmMenu, 0x20B, strNo, NULL);
             return 0;
         }

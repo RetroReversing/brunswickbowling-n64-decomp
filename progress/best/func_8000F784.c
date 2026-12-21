@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 blinkFrameCount;
 extern M2C_UNK D_8007B214;
 extern M2C_UNK D_8007BB04;
-extern s32 D_8007C3F4;
+extern s32 workBuffer;
 extern M2C_UNK frameRecs;
 extern s32 D_8007CCD8;
 extern s32 idleTimedOut;
@@ -90,7 +90,7 @@ void func_8000F784(void) {
 var_a2 = D_8007CCD8 * 2;
     __repair_rows: {
         if (var_a2 < 0) {
-            temp_v0 = (D_8007C3F4) + ((D_80099140 * 0x48));
+            temp_v0 = (workBuffer) + ((D_80099140 * 0x48));
             loop_goto_1:
             {
  (((Rec_func_8000F784_temp_v0 *) temp_v0)->m0) = (f64) (((Rec_func_8000F784_var_a1 *) var_a1)->m0);
@@ -122,7 +122,7 @@ if ((s32) var_a1 < (s32) (symBase + 0x7D0)) goto __repair_rows;
     if (cameraFrame.m94 != 0) {
         temp_v1 = (blinkFrameCount * 2) + (u8 *)&D_8007B214;
         *temp_v1 |= 0x10;
-        temp_v0 = (D_80099140 * 0x48) + D_8007C3F4;
+        temp_v0 = (D_80099140 * 0x48) + workBuffer;
         do { do { (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m0) = (f64) cameraFrame.m0;
         (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m8) = (f64) cameraFrame.m8;
         (((Rec_func_8000F784_temp_v0_2 *) temp_v0)->m10) = (f64) cameraFrame.m10;

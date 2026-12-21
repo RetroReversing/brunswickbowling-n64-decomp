@@ -24,8 +24,8 @@ extern f64 D_80073D90;
 extern f64 D_80073D98;
 extern f64 D_80073DA0;
 extern u8 D_80081FE8[];
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
 extern void *gfxDlCursor;
 
 typedef struct { int field_0; unsigned char pad_4[4]; int field_8; } __repair_record_D_8009CC60;
@@ -199,7 +199,7 @@ void *__repair_cached_pointer = gfxDlCursor;
     {
         var_s1 = 1;
     }
-    if (((s32) D_8009CBD0 < temp_s0) || ((s32) D_8009CBE4 < temp_t9) || ((s32) D_8009CBD0 < temp_a3) || ((s32) D_8009CBE4 < temp_t0))
+    if (((s32) defaultViewWidth < temp_s0) || ((s32) defaultViewHeight < temp_t9) || ((s32) defaultViewWidth < temp_a3) || ((s32) defaultViewHeight < temp_t0))
     {
         var_s1 = 1;
     }

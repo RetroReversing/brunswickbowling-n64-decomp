@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8002DB00(M2C_UNK *);                   /* extern */
-extern M2C_UNK pinScoringDisabled;
+extern M2C_UNK playerPinRecords;
 
 void func_8002E37C(void) {
-    func_8002DB00(&pinScoringDisabled);
+    func_8002DB00(&playerPinRecords);
 }

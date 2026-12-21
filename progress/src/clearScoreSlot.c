@@ -1,0 +1,11 @@
+extern s32 scoreHeap;
+/* Frees the score node referenced by the slot at obj-0x10 (if any), then clears that slot. */
+/* Frees the score node pointed to by obj-0x10 if its first word is set, then zeroes that word. */ void clearScoreSlot(void *obj) {
+    s32 *node;
+
+    node = *(s32 **)((s8 *)obj - 0x10);
+    if (*node != 0) {
+        freeFromScoreHeap(scoreHeap, node);
+    }
+    *node = 0;
+}

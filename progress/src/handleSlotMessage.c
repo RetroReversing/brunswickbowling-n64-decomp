@@ -16,7 +16,7 @@ s32 registerPlayer();
 s32 packPlayerRecord();
 s32 func_80023FBC();
 s32 func_8002E700();
-s32 func_800386FC();
+s32 releaseAndFlushSlot();
 extern s32 D_8007DA40;
 extern char playerRecs[];
 extern struct { s32 value; } currentPlayer;
@@ -60,7 +60,7 @@ __repair_addr = (char *)(((currentPlayer.value * 0x1C4) + playerRecs));
             }
 block_9:
             D_80092788 = 1;
-            func_800386FC(D_8008CB50);
+            releaseAndFlushSlot(D_8008CB50);
         }
     }
     func_80023FBC(owner, flags & 0xFF, msgId, msgData);

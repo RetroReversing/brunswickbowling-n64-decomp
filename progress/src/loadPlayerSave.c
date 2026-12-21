@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 D_8007DA40;
 extern s32 playerRecs;
 extern char playerNames[];
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern s32 blinkTimer;
 
 typedef struct { s32 w[4]; } __repair_words4;
@@ -30,7 +30,7 @@ typedef struct { s32 v[23]; } Block23_s32;
 
     savedMode = M2C_FIELD(save, s32 *, 0x14);
     if (savedMode != -1) {
-        D_8008B3DC = savedMode;
+        oilPatternIndex = savedMode;
     }
     if (M2C_FIELD(save, s32 *, 0x10) != -1) {
         *(Block113_s32 *) (&playerRecs) = *(Block113_s32 *) (save + 0x18);

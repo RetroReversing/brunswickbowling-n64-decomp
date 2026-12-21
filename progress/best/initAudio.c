@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 *func_8004CDEC();
+s32 *allocFromHeapTop();
 s32 dmaReadUnaligned();
 s32 initAudioDriver();
-s32 func_8005B354();
-s32 func_8005BD80();
+s32 setAudioMixLevels();
+s32 pushValueEvent();
 extern s32 D_80097040[];
 extern s32 D_80097044;
 extern char D_8009DB88[];
@@ -32,8 +32,8 @@ void initAudio(void) {
     s32 sp10[18];
 
     if (D_80097040 == NULL) {
-        sp10[4] = (s32) (func_8004CDEC(0x29810, 0x40));
-        D_800A2110.value = func_8004CDEC(0x2000, 0x10);
+        sp10[4] = (s32) (allocFromHeapTop(0x29810, 0x40));
+        D_800A2110.value = allocFromHeapTop(0x2000, 0x10);
     }
     dmaReadUnaligned(D_B0099200, D_800A2110.value, D_B009A704 - D_B0099200);
     sp10[1] = 0x10;
@@ -51,8 +51,8 @@ void initAudio(void) {
     sp10[13] = 1;
     sp10[14] = 0x24;
     sp10[15] = 0x800; sp10[6] = (s32) (D_800A2110.value); initAudioDriver(sp10, D_800A2110.value); } while (0);
-    do { func_8005B354(1, 0x3FFF); } while (0);
-    func_8005B354(2, 0x3FFF);
-    func_8005BD80(0);
+    do { setAudioMixLevels(1, 0x3FFF); } while (0);
+    setAudioMixLevels(2, 0x3FFF);
+    pushValueEvent(0);
     (*(s32 *)((s8 *)D_80097040 + 0x4)) = 1;
 }

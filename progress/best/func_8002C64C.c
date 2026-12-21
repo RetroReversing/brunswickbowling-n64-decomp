@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 drawTextLine();
 s32 memsetBytes();
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 extern char assignControllerText[];
 
 void func_8002C64C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
@@ -55,7 +55,7 @@ void func_8002C64C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
                 var_s2 += 1;
                 var_v1 = 0;
                 if ((M2C_FIELD(arg0, u8 *, 0x12) ^ 9) != 0) {
-                    var_v1 = pinScoringDisabled == 0;
+                    var_v1 = playerPinRecords == 0;
                 }
                 var_a2 += 1;
                 if (var_v1 == 0) {

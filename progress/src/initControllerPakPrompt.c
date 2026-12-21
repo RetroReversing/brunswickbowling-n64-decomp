@@ -18,7 +18,7 @@ M2C_UNK func_80023634(void *, M2C_UNK *, M2C_UNK *, s32, M2C_UNK *, s32); /* ext
 extern M2C_UNK pakTextAddBowler;
 extern M2C_UNK pakTextSaveOptions;
 extern M2C_UNK D_80083060;
-extern M2C_UNK D_80083430;
+extern M2C_UNK sentinelNode;
 extern M2C_UNK D_800836F0;
 extern M2C_UNK D_80083744;
 extern s8 D_80083798;
@@ -32,7 +32,7 @@ extern M2C_UNK D_80099230;
 
     M2C_FIELD(promptObj, s32 *, 0x50) = -1;
     if (promptObj == &D_80083744) {
-        resultBuf = &D_80083430;
+        resultBuf = &sentinelNode;
     } else {
         resultBuf = &D_80083060;
     }

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern s32 D_80099120;
+extern s32 osGlobalIntMask;
 
-void __osResetGlobalIntMask(s32 arg0) {
+/* Clears the given bits from the global interrupt mask (keeping bits 0x401 set), with interrupts disabled while updating it. */ void __osResetGlobalIntMask(s32 clearMask) {
     s32 temp_v0;
 
     temp_v0 = __osDisableInt();
-    D_80099120 &= ~arg0 | 0x401;
+    osGlobalIntMask &= ~clearMask | 0x401;
     __osRestoreInt(temp_v0);
 }

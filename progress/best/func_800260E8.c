@@ -24,7 +24,7 @@ extern char D_80076518[];
 extern char D_80076524[];
 extern char D_80077004[];
 extern char playerNames[];
-extern char D_8008B060[];
+extern char matchStateBlock[];
 extern char D_8008CEB0[];
 extern char assignControllerText[];
 extern char hudRec[];
@@ -88,7 +88,7 @@ var_v0 = __repair_inline(6, var_s4);
         var_s0_a1 = temp_s0 + var_s5;
         drawHudRec(hudRec, var_s0_a1, temp_s3, 0, 0xBE, 0xB, 0x58, 0, 0x80, 1, 0);
         drawHudRec(hudRec, var_s0_a1, temp_s3 + 0xC, 0, 0xBE, 0xB, 0x68, 0, 0, 1, 0);
-        loadTableEntryFields(D_8008B060, var_s4, &sp30.data.outputs[0], &sp30.data.outputs[1], &sp30.data.outputs[2], &sp30.data.outputs[3], &sp30.data.outputs[4], &sp30.data.outputs[5]);
+        loadTableEntryFields(matchStateBlock, var_s4, &sp30.data.outputs[0], &sp30.data.outputs[1], &sp30.data.outputs[2], &sp30.data.outputs[3], &sp30.data.outputs[4], &sp30.data.outputs[5]);
         term = var_s5 + 4;
         temp_s1_2 = temp_s1 + term;
         { { var_s4 += 1; } }

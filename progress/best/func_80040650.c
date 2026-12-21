@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern unsigned char pakHeaderBuffer;
 extern unsigned char D_8008EB15;
 s32 func_80021A94();
-s32 func_8005A0E0();
+s32 nextRandom();
 s32 osPfsAllocateFile();
 extern char saveStream[];
 extern s32 blinkTimer;
@@ -40,7 +40,7 @@ s32 func_80040650(void *arg0, s32 arg1) {
     func_80021A94(arg0, (var_s1 = 0, saveStream), sp20);
     var_a2 = sp20;
     var_s0 = saveStream + 0x1680;
-    temp_a0 = func_8005A0E0() ^ blinkTimer;
+    temp_a0 = nextRandom() ^ blinkTimer;
     var_a3 = 1;
     sp20[1] ^= temp_a0;
     sp20[0] ^= temp_a0 >> 8;

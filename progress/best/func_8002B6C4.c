@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_800891B0;
-s32 func_80022AF4();
+extern int spareSlotTable;
+s32 isSmallBlockModified();
 s32 applyAudioSettings();
 s32 func_80023FBC();
 s32 setObjectPos();
-extern char D_80083430[];
+extern char sentinelNode[];
 extern char D_8008FD78[];
 
 void func_8002B6C4(void *arg0, u8 arg1, s32 arg2, s32 arg3) {
@@ -28,16 +28,16 @@ void func_8002B6C4(void *arg0, u8 arg1, s32 arg2, s32 arg3) {
     if (arg2 >= 0x209) {
         if (arg2 >= 0x20B) {
             if (arg2 == 0x20B) {
-                __base_D_800891B0 = &D_800891B0; do { } while (0);
-                M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s16 *, 8) + (s8 *)(&D_800891B0), (*(&D_800891B0)), (&D_800891B0));
-                applyAudioSettings((&D_800891B0));
+                __base_D_800891B0 = &spareSlotTable; do { } while (0);
+                M2C_FIELD(*(s32 *)(void * *)((*(&spareSlotTable)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(&spareSlotTable)) + 4), s16 *, 8) + (s8 *)(&spareSlotTable), (*(&spareSlotTable)), (&spareSlotTable));
+                applyAudioSettings((&spareSlotTable));
                 goto block_6;
             }
         } else {
-            __base_D_800891B0 = &D_800891B0;
+            __base_D_800891B0 = &spareSlotTable;
             applyAudioSettings(__base_D_800891B0);
-            if (func_80022AF4(__base_D_800891B0) == 0) {
-                M2C_FIELD(arg0, s32 **, 0x34) = D_80083430;
+            if (isSmallBlockModified(__base_D_800891B0) == 0) {
+                M2C_FIELD(arg0, s32 **, 0x34) = sentinelNode;
             }
 block_6:
             setObjectPos(D_8008FD78, 0, 0);

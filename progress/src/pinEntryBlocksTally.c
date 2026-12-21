@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 tallyDisabled;
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 
 /* Returns 1 if this scoring entry must not be tallied: tallying or pin scoring is disabled, the entry has no linked record, or the linked record is flagged. */ s32 pinEntryBlocksTally(void *entry) {
-    if ((tallyDisabled != 0) || (pinScoringDisabled != 0) || (M2C_FIELD(entry, u8 *, 0xD) == 0)) {
+    if ((tallyDisabled != 0) || (playerPinRecords != 0) || (M2C_FIELD(entry, u8 *, 0xD) == 0)) {
         return 1;
     }
     if ((M2C_FIELD(entry, u8 *, 0x12) ^ 9) != 0) {

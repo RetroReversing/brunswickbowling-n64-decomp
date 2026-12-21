@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void drawHudLabels(s32, s32, s32, s32); /* matched callee */
-void func_80030EBC(void *); /* matched callee */
+void buildPrevRoundTitle(void *); /* matched callee */
 M2C_UNK formatDollarAmount(s32, M2C_UNK *);              /* extern */
 M2C_UNK formatAverage(M2C_UNK *, s16, s16);         /* extern */
 M2C_UNK func_80030940(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
@@ -157,7 +157,7 @@ break;
     drawHudRec(&hudRec, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     drawHudRec(&hudRec, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     drawHudRec(&hudRec, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    func_80030EBC(&matchModeState);
+    buildPrevRoundTitle(&matchModeState);
     var_v1 = 0;
     if (matchModeState.m44 == 9) {
         var_v1 = isPlayerIdFree(&matchModeState) != 0;

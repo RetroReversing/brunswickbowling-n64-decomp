@@ -4,7 +4,7 @@ s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 void __rmonInit(void);
 void __rmonHitBreak(void);
 void __rmonHitSpBreak(void);
-void __rmonHitCpuFault(void);
+void rmonHandleCpuFault(void);
 
 extern s32 D_80097D90;
 extern OSMesgQueue rmonEventQueue;
@@ -39,7 +39,7 @@ void rmonMain(void *arg) {
         }
         if (rmonPendingEvents & 8) {
             rmonPendingEvents &= ~8;
-            __rmonHitCpuFault();
+            rmonHandleCpuFault();
         }
         if (rmonPendingEvents & 0x10) {
             rmonPendingEvents;

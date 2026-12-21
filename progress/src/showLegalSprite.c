@@ -1,5 +1,5 @@
 s32 initTextObject();
-s32 func_80036E8C();
+s32 freeObjectScoreEntry();
 s32 initSprite();
 s32 queueRecordDraw();
 s32 waitFrames();
@@ -26,6 +26,6 @@ extern s32 D_80095CF0;
     waitFrames(1);
     queueRecordDraw(spr);
     waitFrames(1);
-    func_80036E8C(spr);
+    freeObjectScoreEntry(spr);
     D_80095CF0 = savedFlag;
 }

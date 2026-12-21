@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8004DBC4();                            /* extern */
-M2C_UNK func_8004DE50();                            /* extern */
+M2C_UNK endGfxDisplayList();                            /* extern */
 void rotateFramePlane(void *, f32);              /* extern */
 void rotateVectorPairAngle(void *, f32);              /* extern */
 void rotateVectorPair(void *, f32);              /* extern */
@@ -25,8 +25,8 @@ extern f32 D_80079BFC;
 extern M2C_UNK D_80095E60;
 extern u8 D_80096F70[64] __attribute__((aligned(4)));
 extern M2C_UNK D_80096FB0;
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
 extern s32 D_8009CC48;
 extern void *gfxDlCursor;
 extern s32 D_8009CD84;
@@ -125,10 +125,10 @@ __repair_literal = 2U;
                     temp_s0_4 = temp_s0_6 + 8;
                     temp_s0_8 = temp_s0_4 + 8;
                     {
-                        u16 width = D_8009CBD0;
+                        u16 width = defaultViewWidth;
                         index = M2C_FIELD(second_node, s32 *, 0x9C);
                         f32 scaled_width = (f32)width * temp_fs0;
-                        u16 height = D_8009CBE4;
+                        u16 height = defaultViewHeight;
                         f32 scaled_height = (f32)height * temp_fs0;
                         M2C_FIELD(temp_s0_5, s32 *, 4) = index;
                         M2C_FIELD(temp_s0_5, s32 *, 8) = 0xED000000;
@@ -166,5 +166,5 @@ __repair_literal = 2U;
             sp60 = temp_v0_3;
         } while (temp_v0_3 != NULL);
     }
-    func_8004DE50();
+    endGfxDisplayList();
 }

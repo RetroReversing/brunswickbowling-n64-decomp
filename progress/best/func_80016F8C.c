@@ -1,4 +1,4 @@
-extern int pinScoringDisabled[3];
+extern int playerPinRecords[3];
 extern int D_8008AB40;
 s32 formatDollarAmount();
 s32 formatAverage();
@@ -76,15 +76,15 @@ u32 __repair_result___repair_result_r;
 
     rec = *(u8 **)(playerNameTable + currentPlayer * 4);
     s0 = *(u8 **)(rec + 0x50);
-    if (pinScoringDisabled[0] != 0) {
+    if (playerPinRecords[0] != 0) {
         v = 0;
-        if (pinScoringDisabled[1] != 0 || pinScoringDisabled[2] != 0) {
+        if (playerPinRecords[1] != 0 || playerPinRecords[2] != 0) {
             v = 1;
         }
         if (v != 0) {
-            if ((((__repair_view4_s32 *)&pinScoringDisabled)->field) == 1) {
+            if ((((__repair_view4_s32 *)&playerPinRecords)->field) == 1) {
                 s1 = &D_80073FE4;
-            } else if (allOtherPlayersDone(&pinScoringDisabled[0], currentPlayer) != 0) {
+            } else if (allOtherPlayersDone(&playerPinRecords[0], currentPlayer) != 0) {
                 s1 = &D_80073FEC;
             } else {
                 s1 = &D_80073FF4;

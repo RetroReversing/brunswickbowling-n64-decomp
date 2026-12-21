@@ -1,5 +1,5 @@
 s32 func_80037248();
-s32 func_80037360();
+s32 placeAndQueueDrawRecord();
 extern char D_80083980[];
 extern char D_8008C050[];
 extern char D_8008C090[];
@@ -49,7 +49,7 @@ void func_8001FE40(void *arg0)
             }
             var_s5 = var_s3;
             {
-              func_80037360(*((s32 **) (((char *) temp_s0) + 0)), ((s16) var_s5), var_a2, 1);
+              placeAndQueueDrawRecord(*((s32 **) (((char *) temp_s0) + 0)), ((s16) var_s5), var_a2, 1);
             }
             var_s3 += __repair_entry_var_s5;
           }
@@ -64,11 +64,11 @@ void func_8001FE40(void *arg0)
     {
       {
         {
-          func_80037360(D_8008C050, (s16) (((u16) (s16) (*((s16 *) (((char *) arg0) + 0x24)))) + 0x1E), 0xCC, 0);
+          placeAndQueueDrawRecord(D_8008C050, (s16) (((u16) (s16) (*((s16 *) (((char *) arg0) + 0x24)))) + 0x1E), 0xCC, 0);
         }
       }
     }
   }
-  func_80037360(D_8008C090, (s16) ((*((u16 *) (((char *) arg0) + 0x26))) + 0xA0), 0xDB, 0);
+  placeAndQueueDrawRecord(D_8008C090, (s16) ((*((u16 *) (((char *) arg0) + 0x26))) + 0xA0), 0xDB, 0);
 }
 

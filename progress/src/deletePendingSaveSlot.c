@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800211D8(M2C_UNK *, s32);              /* extern */
+M2C_UNK deleteSaveSlot(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_80040A5C(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK saveStream;
 extern M2C_UNK pfsOpState;
 extern s32 pendingDeleteSlot;
 
-s32 deletePendingSaveSlot(void) {
+/* Confirms a pending save-slot delete: closes the pfs menu state with -1, removes pendingDeleteSlot from saveStream, and returns 1. */ s32 deletePendingSaveSlot(void) {
     func_80040A5C(&pfsOpState, 2, -1);
-    func_800211D8(&saveStream, pendingDeleteSlot);
+    deleteSaveSlot(&saveStream, pendingDeleteSlot);
     return 1;
 }

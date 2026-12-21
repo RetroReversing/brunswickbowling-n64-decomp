@@ -10,7 +10,7 @@ extern s32 D_8008ABE0;
 extern s32 matchModeState;
 extern s32 D_8008E9CC;
 extern volatile unsigned long blinkTimer;
-extern s16 D_8008F098;
+extern s16 blinkValue;
 typedef struct 
 {
   char pad0[0x14];
@@ -40,7 +40,7 @@ inline static int inline_fn()
   func_800343AC(&gameState, 0);
   setActiveItem(&blinkListHead, 0);
   setActiveListItem(&matchModeState, 0);
-  D_8008F098 = inline_fn();
+  blinkValue = inline_fn();
   placeCountTile(&D_8008ABE0, -0xA0);
 }
 

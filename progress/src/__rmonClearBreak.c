@@ -29,8 +29,8 @@ typedef struct {
 } BREAKINFO;
 extern BREAKINFO tempBreakTarget[];
 extern BREAKINFO D_800A82F8[];
-u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 val);
+u32 rmonReadWordAt(u32 *addr);
+void rmonWriteWordBlocking(u32 *addr, u32 val);
 void osWritebackDCache(void *, s32);
 void osInvalICache(void *, s32);
 
@@ -49,9 +49,9 @@ void osInvalICache(void *, s32);
         if (whichBreak->breakAddress == NULL) {
             return -2;
         }
-        currentInsn = __rmonReadWordAt(whichBreak->breakAddress);
+        currentInsn = rmonReadWordAt(whichBreak->breakAddress);
         if ((currentInsn & 0xFC00003F) == 0xD) {
-            __rmonWriteWordTo(whichBreak->breakAddress, whichBreak->oldInstruction);
+            rmonWriteWordBlocking(whichBreak->breakAddress, whichBreak->oldInstruction);
         }
     } else {
         whichBreak = &tempBreakTarget[request->breakpoint];

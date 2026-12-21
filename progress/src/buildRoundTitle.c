@@ -26,7 +26,7 @@ extern s8 strChampionshipRound[];
 extern char strRoundNumber[];
 extern char strGameOfTotal[];
 extern s32 tallyDisabled;
-extern M2C_UNK pinScoringDisabled;
+extern M2C_UNK playerPinRecords;
 extern M2C_UNK strPractice;
 extern M2C_UNK strExhibitionGame;
 
@@ -82,8 +82,8 @@ block_10:
     } else {
         if (tallyDisabled != 0) {
             *outPlayerName = &strPractice;
-        } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
-            *outPlayerName = *M2C_FIELD(&pinScoringDisabled, M2C_UNK ***, 0xC4);
+        } else if (M2C_FIELD(&playerPinRecords, s32 *, 0) != 0) {
+            *outPlayerName = *M2C_FIELD(&playerPinRecords, M2C_UNK ***, 0xC4);
         } else {
             *outPlayerName = &strExhibitionGame;
         }

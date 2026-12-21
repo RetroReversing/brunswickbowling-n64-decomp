@@ -32,7 +32,7 @@ extern char D_8008BA80[];
 extern char D_8008BA88[];
 extern char gameState[];
 extern char hudRec[];
-extern s16 D_8008F098;
+extern s16 blinkValue;
 extern s32 D_80092524;
 extern s32 D_800925F0;
 extern s32 blinkActive;
@@ -94,7 +94,7 @@ void func_800330A4(void *arg0) {
     func_800149E4(FLD(arg0, 0x18));
     {
         s32 v = *(s16 *)((char *)arg0 + 0x2F8);
-        D_8008F098 = v;
+        blinkValue = v;
         placeCountTile(D_8008ABE0, v);
     }
     finishPendingVoice(pendingVoice, 1);

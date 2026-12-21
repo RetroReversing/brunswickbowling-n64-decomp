@@ -22,8 +22,8 @@ M2C_UNK drawHudRec(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s3
 extern M2C_UNK D_800762EC;
 extern s32 playerCount;
 extern M2C_UNK blinkListHead;
-extern M2C_UNK D_80089930;
-extern M2C_UNK pinScoringDisabled;
+extern M2C_UNK matchState;
+extern M2C_UNK playerPinRecords;
 extern M2C_UNK blankEntry;
 extern M2C_UNK hudRec;
 
@@ -41,10 +41,10 @@ void func_800271F8(void) {
     M2C_UNK *__base_D_8008AB10;
 
     var_s0 = 0;
-    __base_D_80089930 = &D_80089930;
+    __base_D_80089930 = &matchState;
     var_s3 = 1;
     var_s4 = 0xA;
-    __base_D_8008AB10 = &pinScoringDisabled;
+    __base_D_8008AB10 = &playerPinRecords;
     var_s2 = 0x34;
     var_s1 = 0x6E - ((playerCount - 1) * 8);
 loop_1:
@@ -53,9 +53,9 @@ loop_1:
             s32 var_v0_a1;
             var_v0_a1 = var_s0 == 0;
             drawScoreSheet(0, var_s1, 0x25C, 0x28, 0, var_s3, var_s0, 0, var_v0_a1);
-        } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
+        } else if (M2C_FIELD(&playerPinRecords, s32 *, 0) != 0) {
             s32 var_v0_a2;
-            var_v1 = M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C);
+            var_v1 = M2C_FIELD(&playerPinRecords, s32 *, 0x2C);
             if (var_v1 >= 0xD) {
                 var_v1 = 0xC;
             }

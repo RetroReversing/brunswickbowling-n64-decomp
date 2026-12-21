@@ -21,7 +21,7 @@ extern s32 D_80075668;
 extern s32 D_8007568C;
 extern s32 D_80083060;
 extern s32 D_80083280;
-extern s32 D_80083430;
+extern s32 sentinelNode;
 extern s32 D_800837A0;
 extern s32 saveStream;
 extern s32 D_8008CEB0;
@@ -83,7 +83,7 @@ s32 __repair_phase_var_s1;
     } else {
         var_s6 = &D_8007568C;
         var_s3 = &startDeleteBowler;
-        var_s5 = &D_80083430;
+        var_s5 = &sentinelNode;
         do { __repair_phase_var_s1 = 0; } while (0);
         var_s1 = 0;
     }

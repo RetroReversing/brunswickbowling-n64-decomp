@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 initMenuItem();
 s32 func_80023E08();
-s32 func_8002FF2C();
+s32 initScoreScreenGroup();
 extern char D_8002B8A0[];
 extern char D_800768B4[];
 extern char D_800768C8[];
@@ -52,5 +52,5 @@ extern char D_8008B428[];
     initMenuItem((var_s2++ << 6) + D_80081CE8, D_800768F0, D_8008B428 - 0x20, -1, NULL);
     initMenuItem((var_s2++ << 6) + D_80081CE8, D_80076904, D_8008B428 - 0x10, -1, NULL);
     func_80023E08(arg0, 0xA, var_s4, 0x14A, var_s2);
-    func_8002FF2C(D_8008B428 - 0x84);
+    initScoreScreenGroup(D_8008B428 - 0x84);
 }

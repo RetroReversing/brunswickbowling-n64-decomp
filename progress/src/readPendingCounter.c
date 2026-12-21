@@ -16,12 +16,12 @@ s32 __osDisableInt(void);
 void __osRestoreInt(s32);
 extern s32 *viPendingContext;
 
-s32 readPendingCounter(void) {
-    s32 temp_s0;
-    s32 temp_v0;
+/* Reads viPendingContext[1] with interrupts disabled, so the value is consistent with the VI interrupt handler. */ s32 readPendingCounter(void) {
+    s32 pendingCount;
+    s32 savedInt;
 
-    temp_v0 = __osDisableInt();
-    temp_s0 = viPendingContext[1];
-    __osRestoreInt(temp_v0);
-    return temp_s0;
+    savedInt = __osDisableInt();
+    pendingCount = viPendingContext[1];
+    __osRestoreInt(savedInt);
+    return pendingCount;
 }

@@ -4,7 +4,7 @@ static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 extern char D_80079A6C[];
 extern void *playerNameTable[];
 extern s32 currentPlayer;
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern u8 *D_8008F3DC[];
 extern s32 D_8008F494[];
 extern u8 D_8009C620[];
@@ -110,7 +110,7 @@ u8 *func_800468F4(void *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
                 a3v = B(e, 0x1F);
                 a3v = a3v + 0x61;
             }
-            sprintfToBuffer(D_8009C620, D_80079A6C, ((i == 12) ? 0x66 : 0x6C), a3v, ((D_8008B3DC == 0xE) ? 0x32 : 0x31));
+            sprintfToBuffer(D_8009C620, D_80079A6C, ((i == 12) ? 0x66 : 0x6C), a3v, ((oilPatternIndex == 0xE) ? 0x32 : 0x31));
         }
         s1 = D_8009C620 + stringLength(D_8009C620);
         break;

@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 extern u32 scoreRecordCount;
 extern void *scoreRecords;
 
-void onScoreRecordsLoaded(void) {
-    u32 var_a0;
-    void *var_v1;
+/* Called after the score record table loads: zeroes the word at +0x1C of every 0x28-byte score record. */ void onScoreRecordsLoaded(void) {
+    u32 recordIndex;
+    void *record;
 
-    var_v1 = scoreRecords;
-    var_a0 = 0;
+    record = scoreRecords;
+    recordIndex = 0;
     if (scoreRecordCount != 0) {
         do {
-            var_a0 += 1;
-            M2C_FIELD(var_v1, s32 *, 0x1C) = 0;
-            var_v1 += 0x28;
-        } while (var_a0 < (u32) scoreRecordCount);
+            recordIndex += 1;
+            M2C_FIELD(record, s32 *, 0x1C) = 0;
+            record += 0x28;
+        } while (recordIndex < (u32) scoreRecordCount);
     }
 }

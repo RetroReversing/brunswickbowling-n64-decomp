@@ -8,7 +8,7 @@ extern char legalScreenName[];
 s32 loadPlayerSave();
 s32 listInsertAfter();
 s32 countVoicesForSlots();
-s32 func_8003F2F0();
+s32 initScoreScreenObj();
 s32 showLegalSprite();
 s32 flashRecordFlag();
 
@@ -31,7 +31,7 @@ typedef struct { unsigned char head[0x9C]; int field; } __repair_view9C_s32;
     *(s32 *)((char *)screen + 0x14) = 1;
     flashRecordFlag(hudRec, 0);
     (((__repair_view9C_s32 *)&scoreScreenObj)->field) = 0;
-    func_8003F2F0(scoreScreenObj);
+    initScoreScreenObj(scoreScreenObj);
     countVoicesForSlots(voiceSlotBase);
     showLegalSprite(hudRec, legalScreenName);
 }

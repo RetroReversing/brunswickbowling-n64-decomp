@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void buildPlayerRecord(s32, s32); /* matched callee */
-void func_80016C40(s32); /* matched callee */
+void resetActiveSelection(s32); /* matched callee */
 void listInsertAfter(void *, void **); /* matched callee */
 u32 randRange(s32); /* matched callee */
 M2C_UNK func_8002EA58(void);            /* extern */
@@ -30,8 +30,8 @@ extern M2C_UNK playerNames;
 extern M2C_UNK playerOrder;
 extern M2C_UNK D_80081A6C;
 extern M2C_UNK blinkListHead;
-extern s32 pinScoringDisabled;
-extern M2C_UNK D_8008B060;
+extern s32 playerPinRecords;
+extern M2C_UNK matchStateBlock;
 extern M2C_UNK matchModeState;
 extern M2C_UNK gameState;
 
@@ -70,9 +70,9 @@ s32 __repair_result_temp_v0;
     void *join_arg;
 
     playerCount = 0;
-    if (M2C_FIELD(&D_8008B060, s32 *, 0x14) != 0) {
+    if (M2C_FIELD(&matchStateBlock, s32 *, 0x14) != 0) {
         func_8002EA58();
-        func_80016C40((s32) (&blinkListHead));
+        resetActiveSelection((s32) (&blinkListHead));
         M2C_FIELD(M2C_FIELD(&matchModeState, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&matchModeState, void ***, 4);
         *M2C_FIELD(&matchModeState, void ***, 4) = M2C_FIELD(&matchModeState, M2C_UNK **, 0);
         sp18 = (s32) (&blinkListHead);
@@ -82,7 +82,7 @@ s32 __repair_result_temp_v0;
         listInsertAfter((&blinkListHead), &sp38);
     } else {
         if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
-            if (pinScoringDisabled != 0) {
+            if (playerPinRecords != 0) {
                 if (D_8007DA40 != 1) {
                     goto block_17;
                 }
@@ -213,7 +213,7 @@ loop_38:
                 goto block_44;
             }
         }
-        func_80016C40((s32) (&blinkListHead));
+        resetActiveSelection((s32) (&blinkListHead));
         M2C_FIELD(M2C_FIELD(&matchModeState, M2C_UNK **, 0), void ***, 4) = (void **) M2C_FIELD(&matchModeState, void ***, 4);
         *M2C_FIELD(&matchModeState, void ***, 4) = M2C_FIELD(&matchModeState, M2C_UNK **, 0);
         sp18 = (s32) (&blinkListHead);

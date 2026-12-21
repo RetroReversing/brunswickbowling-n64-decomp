@@ -18,7 +18,7 @@ extern M2C_UNK saveStream;
 extern M2C_UNK pfsOpState;
 extern s32 pendingDeleteIndex;
 
-s32 confirmDeleteBowler(void) {
+/* Confirms a pending bowler delete: rebuilds the select menu (mode 2, no selection), removes pendingDeleteIndex from saveStream, and returns 1. */ /* Confirms a pending bowler delete: closes the pfs menu state with -1, removes pendingDeleteIndex from saveStream, and returns 1. */ s32 confirmDeleteBowler(void) {
     func_80040A5C(&pfsOpState, 2, -1);
     removeScoreEntry(&saveStream, pendingDeleteIndex);
     return 1;

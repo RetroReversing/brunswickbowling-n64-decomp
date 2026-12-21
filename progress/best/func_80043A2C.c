@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8004217C();
+s32 pushObjectSlot();
 s32 mirrorSpritePose();
 s32 func_80043620();
 s32 func_800437E0();
@@ -26,7 +26,7 @@ extern f64 D_800798B8;
 extern void *D_80082040;
 extern s32 D_80082688;
 extern s32 D_80082D60;
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern s32 D_8008ED34;
 extern s32 D_8008ED38;
 extern s32 D_8008ED3C;
@@ -143,12 +143,12 @@ void func_80043A2C(void *arg0) {
         __base_D_80091494 = D_80091494;
         D_80095B20 = 1;
         if (arg0 != 0) var_a0 = *(s32 * *)arg0;
-        func_8004217C(arg0, NULL);
+        pushObjectSlot(arg0, NULL);
         var_s3 = 0;
-        if (D_8008B3DC < 0xF) {
-            var_s3 = D_8008B3DC >= 5;
+        if (oilPatternIndex < 0xF) {
+            var_s3 = oilPatternIndex >= 5;
         }
-        temp_s5 = D_8008B3DC == 0xE;
+        temp_s5 = oilPatternIndex == 0xE;
         if (!(((u8) M2C_FIELD(D_80082040, u8 *, 0x38) >> 6) & 1)) {
             if (var_s3 != 0) {
                 func_80048478(0x20);
@@ -177,7 +177,7 @@ void func_80043A2C(void *arg0) {
                 var_s1_3 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
-                        func_8004217C(arg0, *(s32 *)var_s1_3);
+                        pushObjectSlot(arg0, *(s32 *)var_s1_3);
                     }
                     stepSpriteMotion(var_s2);
                     var_s2 -= 51;
@@ -185,7 +185,7 @@ void func_80043A2C(void *arg0) {
                     var_s1_3 -= 4;
                 } while (var_s0_3 >= 0);
                 if (temp_s5 != 0) {
-                    func_8004217C(arg0, 0);
+                    pushObjectSlot(arg0, 0);
                 }
                 var_s0_4 = 0;
                 if (var_s0_4 < (D_80095B04 - 1)) {
@@ -303,7 +303,7 @@ void func_80043A2C(void *arg0) {
                 var_s1_13 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
-                        func_8004217C(arg0, *(s32 *)var_s1_13);
+                        pushObjectSlot(arg0, *(s32 *)var_s1_13);
                     }
                     stepSpriteMotion(var_s2_2);
                     var_s2_2 -= 51;
@@ -311,7 +311,7 @@ void func_80043A2C(void *arg0) {
                     var_s1_13 -= 4;
                 } while (var_s0_3 >= 0);
                 if (temp_s5 != 0) {
-                    func_8004217C(arg0, 0);
+                    pushObjectSlot(arg0, 0);
                 }
                 if (D_8008ED74 != 0) {
                     stepSpriteMotion(D_800952BC);
@@ -366,7 +366,7 @@ void func_80043A2C(void *arg0) {
                 var_s1_16 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
-                        func_8004217C(arg0, *(s32 *)var_s1_16);
+                        pushObjectSlot(arg0, *(s32 *)var_s1_16);
                     }
                     stepSpriteMotion(var_s2_3);
                     var_s2_3 -= 51;
@@ -374,7 +374,7 @@ void func_80043A2C(void *arg0) {
                     var_s1_16 -= 4;
                 } while (var_s0_16 >= 0);
                 if (temp_s5 != 0) {
-                    func_8004217C(arg0, 0);
+                    pushObjectSlot(arg0, 0);
                 }
                 var_s0_11 = 0;
                 if (var_s0_11 < (D_80095B04 - 1)) {
@@ -473,7 +473,7 @@ void func_80043A2C(void *arg0) {
                 var_s1_25 = randomDelayTable + 0x24;
                 do {
                     if (temp_s5 != 0) {
-                        func_8004217C(arg0, *(s32 *)var_s1_25);
+                        pushObjectSlot(arg0, *(s32 *)var_s1_25);
                     }
                     stepSpriteMotion(var_s2_4);
                     var_s2_4 -= 51;
@@ -481,7 +481,7 @@ void func_80043A2C(void *arg0) {
                     var_s1_25 -= 4;
                 } while (var_s0_16 >= 0);
                 if (temp_s5 != 0) {
-                    func_8004217C(arg0, 0);
+                    pushObjectSlot(arg0, 0);
                 }
                 if (D_8008ED74 != 0) {
                     stepSpriteMotion(D_800952BC);
@@ -554,7 +554,7 @@ loop_152:
             }
         }
         func_80048478(0x50);
-        func_8004217C(arg0, 0);
+        pushObjectSlot(arg0, 0);
         if (D_8008ED5C != 0) {
             stepSpriteMotion(D_80093144);
             stepSpriteMotion(D_80093144 + 0xCC);
@@ -592,7 +592,7 @@ loop_182:
         if (var_s3_3 < 0xA) {
             if (*(s32 *)var_s1_28 == 0) {
                 if (temp_s5 != 0) {
-                    func_8004217C(arg0, *(s32 *)var_s2_6);
+                    pushObjectSlot(arg0, *(s32 *)var_s2_6);
                 }
                 stepSpriteMotion(var_s0_28);
             }
@@ -603,7 +603,7 @@ loop_182:
             goto loop_182;
         }
         if (temp_s5 != 0) {
-            func_8004217C(arg0, 0);
+            pushObjectSlot(arg0, 0);
         }
         var_a0_2 = D_80092484;
         if (M2C_FIELD(M2C_FIELD(D_80092484, void **, 0xB0), f64 *, 8) < D_800798B8) {

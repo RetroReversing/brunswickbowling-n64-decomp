@@ -31,8 +31,8 @@ typedef struct BreakInfo {
 } BreakInfo;
 extern void __rmonSendReply(KKHeader*, s32, s32);
 typedef KKObjectRequest KKObjectEvent;
-extern u32 __rmonReadWordAt(u32);
-extern void __rmonWriteWordTo(u32, u32);
+extern u32 rmonReadWordAt(u32);
+extern void rmonWriteWordBlocking(u32, u32);
 extern s32 rmonWriteBytes(u8*, u32, u32);
 extern void __rmonSendHeader(KKHeader*, s32, s32);
 extern void __rmonSendData(char*, u32);
@@ -68,28 +68,28 @@ extern u32 rmonSavedDmem3;
         sent += rmonWriteBytes(sizeBytes + sent, 4 - sent, 8);
     } while (sent < 4);
     __rmonSendHeader(&reply.header, 0x10, 1);
-    rmonSavedSpPc = __rmonReadWordAt(0x04080000);
-    rmonSavedImemWord = __rmonReadWordAt(0x04001000);
-    rmonSavedDmem0 = __rmonReadWordAt(0x04000000);
-    rmonSavedDmem1 = __rmonReadWordAt(0x04000004);
-    rmonSavedDmem2 = __rmonReadWordAt(0x04000008);
-    rmonSavedDmem3 = __rmonReadWordAt(0x0400000C);
+    rmonSavedSpPc = rmonReadWordAt(0x04080000);
+    rmonSavedImemWord = rmonReadWordAt(0x04001000);
+    rmonSavedDmem0 = rmonReadWordAt(0x04000000);
+    rmonSavedDmem1 = rmonReadWordAt(0x04000004);
+    rmonSavedDmem2 = rmonReadWordAt(0x04000008);
+    rmonSavedDmem3 = rmonReadWordAt(0x0400000C);
     for (i = 0; i < 32; i++) {
         storeInstr = 0xE8000000;
         storeInstr |= (i & 0x1F) << 16;
         storeInstr &= 0xFFFF07FF;
         storeInstr |= 0x2000;
-        __rmonWriteWordTo(0x04001000, storeInstr);
-        __rmonWriteWordTo(0x04080000, 0);
+        rmonWriteWordBlocking(0x04001000, storeInstr);
+        rmonWriteWordBlocking(0x04080000, 0);
         func_8006A328();
         __rmonSendData((char*)0x04000000, 0x10);
     }
-    __rmonWriteWordTo(0x04000000, rmonSavedDmem0);
-    __rmonWriteWordTo(0x04000004, rmonSavedDmem1);
-    __rmonWriteWordTo(0x04000008, rmonSavedDmem2);
-    __rmonWriteWordTo(0x0400000C, rmonSavedDmem2);
-    __rmonWriteWordTo(0x04001000, rmonSavedImemWord);
-    __rmonWriteWordTo(0x04080000, rmonSavedSpPc);
+    rmonWriteWordBlocking(0x04000000, rmonSavedDmem0);
+    rmonWriteWordBlocking(0x04000004, rmonSavedDmem1);
+    rmonWriteWordBlocking(0x04000008, rmonSavedDmem2);
+    rmonWriteWordBlocking(0x0400000C, rmonSavedDmem2);
+    rmonWriteWordBlocking(0x04001000, rmonSavedImemWord);
+    rmonWriteWordBlocking(0x04080000, rmonSavedSpPc);
     return 0;
 }
 

@@ -25,7 +25,7 @@ extern char D_8009719C[];
 extern s32 D_800A3350;
 extern u8 *streamReadPtr;
 extern s32 streamBufLimit;
-extern s32 D_800A3864;
+extern s32 streamDirectRead;
 extern s32 D_800A3870;
 extern s32 D_800A3874;
 extern u32 D_800A3880;
@@ -81,7 +81,7 @@ u32 func_80053D90(void) {
     var_s2 = D_800A3880;
     if (var_s1 < 5U) {
         do {
-            if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+            if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                 temp_v1 = *streamReadPtr;
                 streamReadPtr += 1;
                 var_s2 |= temp_v1 << var_s1;
@@ -96,7 +96,7 @@ u32 func_80053D90(void) {
     var_s1 = var_s2 >> 5;
     if (var_s1_2 < 5U) {
         do {
-            if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+            if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                 temp_v1_2 = *streamReadPtr;
                 streamReadPtr += 1;
                 var_s1 |= temp_v1_2 << var_s1_2;
@@ -111,7 +111,7 @@ u32 func_80053D90(void) {
     var_s2_3 = var_s1 >> 5;
     if (var_s1_2 < 4U) {
         do {
-            if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+            if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                 temp_v1_3 = *streamReadPtr;
                 streamReadPtr += 1;
                 var_s2_3 |= temp_v1_3 << var_s1_2;
@@ -133,7 +133,7 @@ u32 func_80053D90(void) {
         do {
 loop_31:
             if (var_s2_3 < 3U) {
-                if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                     temp_v1_4 = *streamReadPtr;
                     streamReadPtr += 1;
                     var_s2_4 |= temp_v1_4 << var_s2_3;
@@ -168,7 +168,7 @@ loop_31:
 loop_39:
             if (var_s2_3 < sp24) {
                 do {
-                    if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                    if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                         temp_v1_5 = *streamReadPtr;
                         streamReadPtr += 1;
                         var_s2_4 |= temp_v1_5 << var_s2_3;
@@ -195,7 +195,7 @@ loop_39:
                 var_v1_2 = var_s2_4 & 3;
                 do { if (var_s2_3 < 2U) {
                     do {
-                        if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                        if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                             temp_v1_7 = *streamReadPtr;
                             streamReadPtr += 1;
                             var_s2_4 |= temp_v1_7 << var_s2_3;
@@ -232,7 +232,7 @@ loop_39:
                 var_v1_3 = var_s2_4 & 7;
                 if (var_s2_3 < 3U) {
                     do {
-                        if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                        if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                             temp_v1_8 = *streamReadPtr;
                             streamReadPtr += 1;
                             var_s2_4 |= temp_v1_8 << var_s2_3;
@@ -266,7 +266,7 @@ loop_39:
             }
 loop_80:
             if (var_v0_4 != 0) {
-                if ((D_800A3864 != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
+                if ((streamDirectRead != 0) || (streamBufLimit -= 1, (streamBufLimit > 0))) {
                     temp_v1_9 = *streamReadPtr;
                     streamReadPtr += 1;
                     var_s2_4 |= temp_v1_9 << var_s2_3;

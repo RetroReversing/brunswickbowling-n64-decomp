@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int D_8008B3C4;
 extern int tvRoundCounter;
-extern int D_8008B3DC;
+extern int oilPatternIndex;
 extern int currentFrame;
 extern int D_8008903C;
 extern int D_80083BB0;
@@ -95,7 +95,7 @@ block_18:
         }
         if ((M2C_FIELD(arg0, s32 *, 0x14) == 1) && (allPlayersSettled(__base_D_8008B3A4) == 0)) {
             { setPointsFromConfig(__base_D_8008B3A4); }
-            if (D_8008F068 != D_8008B3DC) {
+            if (D_8008F068 != oilPatternIndex) {
                 M2C_FIELD(arg0, s32 *, 0x18) = 2;
             }
         }

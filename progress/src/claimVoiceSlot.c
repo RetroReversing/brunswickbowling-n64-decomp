@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 extern s32 blinkTimer;
 
 typedef struct { u8 pad_0[0x4]; void * f4; u8 pad_8[0x6C]; void * f74; u8 pad_78[0x3C]; s32 fB4; u8 pad_B8[0x3C]; s32 fF4; } PtrRec_temp_a0;
-s32 claimVoiceSlot(s32 arg0, void *arg1, s16 arg2) {
-    void *temp_a0;
+/* Stores a voice in the given slot of the slot table and stamps both the voice and the slot with the current blink timer. */ s32 claimVoiceSlot(s32 slotTable, void *voice, s16 slotIndex) {
+    void *slot;
 
-    temp_a0 = arg0 + (arg2 * 4);
-    ((PtrRec_temp_a0 *) temp_a0)->f4 = arg1;
-    ((PtrRec_temp_a0 *) temp_a0)->fB4 = (s32) blinkTimer;
-    M2C_FIELD(arg1, s16 *, 0xE) = arg2;
-    M2C_FIELD(arg1, s16 *, 0x14) = 0;
-    ((PtrRec_temp_a0 *) temp_a0)->f74 = arg1;
-    ((PtrRec_temp_a0 *) temp_a0)->fF4 = (s32) blinkTimer;
-    return (s32) arg2;
+    slot = slotTable + (slotIndex * 4);
+    ((PtrRec_temp_a0 *) slot)->f4 = voice;
+    ((PtrRec_temp_a0 *) slot)->fB4 = (s32) blinkTimer;
+    M2C_FIELD(voice, s16 *, 0xE) = slotIndex;
+    M2C_FIELD(voice, s16 *, 0x14) = 0;
+    ((PtrRec_temp_a0 *) slot)->f74 = voice;
+    ((PtrRec_temp_a0 *) slot)->fF4 = (s32) blinkTimer;
+    return (s32) slotIndex;
 }

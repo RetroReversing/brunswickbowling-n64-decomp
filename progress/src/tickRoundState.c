@@ -17,7 +17,7 @@ M2C_UNK resolveTiebreakRolls(M2C_UNK *);                   /* extern */
 M2C_UNK setupGameRound(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_800431D4(M2C_UNK *);                   /* extern */
 extern M2C_UNK matchModeState;
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern M2C_UNK hudRec;
 
 /* Advances a round state once per tick: runs the handler for its phase, counts down its timer, and when the timer reaches zero, sets up the next game round. */ s32 tickRoundState(void *state) {
@@ -36,7 +36,7 @@ extern M2C_UNK hudRec;
     M2C_FIELD(state, s32 *, 0x18) = remaining;
     if (remaining == 0) {
         func_800431D4(&hudRec);
-        setupGameRound(&hudRec, D_8008B3DC);
+        setupGameRound(&hudRec, oilPatternIndex);
     }
     return 1;
 }

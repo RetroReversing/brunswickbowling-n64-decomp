@@ -20,11 +20,11 @@ s32 func_80029FE4();
 s32 initScoreState();
 s32 func_80038754();
 s32 func_8003875C();
-s32 func_8003FD68();
+s32 testScoreBitmapFlag();
 extern char blinkListHead[];
 extern char D_80082D70[];
-extern char D_80089930[];
-extern s32 pinScoringDisabled;
+extern char matchState[];
+extern s32 playerPinRecords;
 extern char D_8008CB50[];
 extern char D_8008E9B0[];
 extern s32 blinkTimer;
@@ -35,7 +35,7 @@ s32 tickPinCountdown(void *timerState) {
     s32 var_s1;
 
     var_s1 = 0;
-    if (func_8003FD68(D_8008E9B0, 0xFF, 0x20A) != 0) {
+    if (testScoreBitmapFlag(D_8008E9B0, 0xFF, 0x20A) != 0) {
         var_s1 = M2C_FIELD(timerState, s32 *, 0x14) < 1;
     }
     temp_v0 = M2C_FIELD(timerState, s32 *, 0x14) - 1;
@@ -52,12 +52,12 @@ s32 tickPinCountdown(void *timerState) {
             }
         } else {
 block_8:
-            if (pinScoringDisabled != 0) {
-                initScoreState(&pinScoringDisabled);
+            if (playerPinRecords != 0) {
+                initScoreState(&playerPinRecords);
             }
             setActiveItem(blinkListHead, D_80082D70);
-            if ((((__repair_view14_s32 *)&D_80089930)->field) != 0) {
-                func_80029FE4(D_80089930, blinkListHead, 0);
+            if ((((__repair_view14_s32 *)&matchState)->field) != 0) {
+                func_80029FE4(matchState, blinkListHead, 0);
             }
             return 2;
         }

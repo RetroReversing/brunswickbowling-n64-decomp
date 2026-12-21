@@ -21,7 +21,7 @@ extern s32 currentPlayer;
 extern char playerNameTable[];
 extern s32 tallyDisabled;
 extern M2C_UNK D_8008AAC8;
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 
 /* Draws one scoreboard entry on screen, skipping it when it is below the visible area: picks the frame layout, scrolls the current player's frame window and calls drawScoreSheet. */ void drawScoreboardEntry(void *slot) {
     int named_sum;
@@ -50,7 +50,7 @@ extern s32 pinScoringDisabled;
             summaryText = &D_8008AAC8;
             if (M2C_FIELD(slot, s16 *, 0x26) == 0) {
                 boxWidth = 0x16E;
-                if (pinScoringDisabled != 0) {
+                if (playerPinRecords != 0) {
                     cellSize = 0x2C;
                     visibleFrames = 7;
                 } else {
@@ -60,7 +60,7 @@ extern s32 pinScoringDisabled;
                 }
             } else {
                 boxWidth = 0x12E;
-                if (pinScoringDisabled != 0) {
+                if (playerPinRecords != 0) {
                     cellSize = 4;
                     visibleFrames = 3;
                 } else {

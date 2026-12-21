@@ -1,8 +1,8 @@
 void listInsertAfter(void *, void **);
-void func_80023220(void *);
+void initBlinkObject(void *);
 u32 randRange(s32);
 void decrementCountDisplay(s32 *);
-void func_8003FEDC(void *);
+void copyWordsToObject(void *);
 void setObjectPos(void *, f32, f32, f32);
 void syncEntryTable(void *);
 s32 lookupTablePair(s32, s32, f64 *, f64 *);
@@ -40,7 +40,7 @@ extern s32 blinkCursor;
 extern s32 D_8008ABE0;
 extern s32 D_8008CB50;
 extern s32 D_8008F09C[];
-extern s32 D_8008F2F0;
+extern s32 emptyRootObject7;
 typedef struct 
 {
   char pad0[0x14];
@@ -150,7 +150,7 @@ void func_80017E7C(void *arg0_in)
   ((Rec_func_80017E7C_arg0 *) arg0)->m14 = 0;
   ((Rec_func_80017E7C_arg0 *) arg0)->m38 = 0;
   ((Rec_func_80017E7C_arg0 *) arg0)->m34 = 0;
-  func_8003FEDC(&D_8008E9B0);
+  copyWordsToObject(&D_8008E9B0);
   if (D_8007D704 == 0)
   {
     D_8008E9B0.m1C = 1;
@@ -162,7 +162,7 @@ void func_80017E7C(void *arg0_in)
   func_80038924(&D_8008CB50, 2);
   func_80038924(&D_8008CB50, 1);
   syncEntryTable(&D_800926E8);
-  func_80023220(&blinkCursor);
+  initBlinkObject(&blinkCursor);
   ((Rec_func_80017E7C_arg0 *) arg0)->m48 = 1;
   ((Rec_func_80017E7C_arg0 *) arg0)->m44 = 0;
   if (D_80082E5C != 0)
@@ -297,14 +297,14 @@ void func_80017E7C(void *arg0_in)
     }
     if (var_v1 != 0)
     {
-      playRandomSoundVariant(&D_8008F2F0, 3, 0xB);
+      playRandomSoundVariant(&emptyRootObject7, 3, 0xB);
       return;
     }
   }
   while (0);
   if (D_8008920C != 0)
   {
-    func_8004600C(&D_8008F2F0);
+    func_8004600C(&emptyRootObject7);
   }
 }
 

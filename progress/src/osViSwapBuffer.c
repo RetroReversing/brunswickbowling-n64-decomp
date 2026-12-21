@@ -16,11 +16,11 @@ s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *viActiveContext;
 
-void osViSwapBuffer(s32 arg0) {
-    s32 temp_v0;
+/* Queues frameBuffer as the next VI frame with interrupts disabled, and sets the update flag (0x10) in the active VI context. */ void osViSwapBuffer(s32 frameBuffer) {
+    s32 savedInt;
 
-    temp_v0 = __osDisableInt();
-    M2C_FIELD(viActiveContext, s32 *, 4) = arg0;
+    savedInt = __osDisableInt();
+    M2C_FIELD(viActiveContext, s32 *, 4) = frameBuffer;
     M2C_FIELD(viActiveContext, u16 *, 0) = (u16) (M2C_FIELD(viActiveContext, u16 *, 0) | 0x10);
-    __osRestoreInt(temp_v0);
+    __osRestoreInt(savedInt);
 }

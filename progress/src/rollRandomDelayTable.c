@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randRange();
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern s32 randomDelayTable;
 
 /* When the game state is 14, fills the 10-entry delay table with random delays of 6 to 11 frames. */ void rollRandomDelayTable(void) {
     char *entry;
     s32 i;
 
-    if ((D_8008B3DC ^ 0xE) == 0) {
+    if ((oilPatternIndex ^ 0xE) == 0) {
         i = 0;
         entry = &randomDelayTable;
         do {

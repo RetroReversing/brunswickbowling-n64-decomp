@@ -25,8 +25,8 @@ s32 initOptionMenu();
 s32 menuAddItem();
 s32 isPlayerIdFree();
 s32 func_80035F18();
-s32 func_8003F2F0();
-s32 func_8003F6FC();
+s32 initScoreScreenObj();
+s32 initScoreScreenPanel();
 s32 func_80040780();
 s32 readControllerPakHeader();
 extern s32 D_8001FFF0;
@@ -114,10 +114,10 @@ block_7:
             do { do { do { var_v1 = (u32) ~findSlotForKey(arg0, (*__g_D_8008B3A4) + 0x14) >> 0x1F; } while (0); } while (0); } while (0);
         }
         if (var_v1 != 0) {
-            func_8003F6FC(&scoreScreenObj, &D_800758B4);
+            initScoreScreenPanel(&scoreScreenObj, &D_800758B4);
             (*(s32 *)((s8 *)arg0 + 0x5490)) = 1;
             (*(s32 *)((s8 *)arg0 + 0x5498)) = func_800218BC(arg0);
-            func_8003F2F0(&scoreScreenObj);
+            initScoreScreenObj(&scoreScreenObj);
         }
     } else {
         if (func_800207E0(arg0) != 0) {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *getPakEntry(void *, s32);                   /* extern */
 void *getSlotRecord(void *, s32);                   /* extern */
-void *func_80020620(void *, s32, s32);              /* extern */
+void *getSlotAddress(void *, s32, s32);              /* extern */
 u8 randRange(M2C_UNK);                          /* extern */
 
 void func_80021A94(void *arg0, void *arg1) {
@@ -80,7 +80,7 @@ loop_13:
             var_v0_2 = 0 < 6;
 loop_18:
             if (var_v0_2 != 0) {
-                temp_v0_4 = func_80020620(arg0, var_s1, var_s0_2);
+                temp_v0_4 = getSlotAddress(arg0, var_s1, var_s0_2);
                 var_a0_3 = 0;
                 if (M2C_FIELD(arg1, u8 *, 0) == M2C_FIELD(temp_v0_4, u8 *, 0)) {
                     var_a0_3 = M2C_FIELD(arg1, u8 *, 1) == M2C_FIELD(temp_v0_4, u8 *, 1);

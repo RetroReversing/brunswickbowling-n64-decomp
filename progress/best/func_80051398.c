@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80051938(s32);                         /* extern */
 M2C_UNK func_80051AA4(s32, M2C_UNK);                /* extern */
 extern f32 D_80079CB0;
-extern u16 D_8009CBD0;
+extern u16 defaultViewWidth;
 typedef struct { u16 value; } __repair_global_u16;
-extern __repair_global_u16 D_8009CBE4;
+extern __repair_global_u16 defaultViewHeight;
 extern u16 D_8009CC3C;
 extern u16 D_8009CC4C;
 extern u16 D_8009CC4E;
@@ -32,9 +32,9 @@ void func_80051398(void) {
 
     if (D_8009CC4C == 0) {
         if (D_8009CC4E == 0) {
-            if (D_8009CC3C == D_8009CBD0) {
+            if (D_8009CC3C == defaultViewWidth) {
                 do { var_s0 = 0xA; } while (0);
-                if (D_8009CBE4.value != 0) {
+                if (defaultViewHeight.value != 0) {
                     goto block_4;
                 }
             } else {
@@ -49,7 +49,7 @@ block_4:
 block_5:
 block_6:
         __repair_phase_storage_pointer = gfxDlCursor;
-        M2C_FIELD(__repair_phase_storage_pointer, s32 *, 4) = (s32) ((((s32) ((f32) D_8009CBD0 * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) D_8009CBE4.value * 4.0f) & 0xFFF)); M2C_FIELD(__repair_phase_storage_pointer, s32 *, 0) = 0xED000000;
+        M2C_FIELD(__repair_phase_storage_pointer, s32 *, 4) = (s32) ((((s32) ((f32) defaultViewWidth * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) defaultViewHeight.value * 4.0f) & 0xFFF)); M2C_FIELD(__repair_phase_storage_pointer, s32 *, 0) = 0xED000000;
         gfxDlCursor += 8;
         do { var_s0 = 0xA; } while (0);
         __repair_phase_storage_value = 0xA;

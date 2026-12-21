@@ -7,10 +7,10 @@ extern Gfx2 *gfxDlCursor;
 extern u32 D_8009CC68[];
 extern s32 D_8009CD80;
 extern s32 D_8009CBC0[];
-extern u16 D_8009CBD0;
+extern u16 defaultViewWidth;
 extern s32 fallbackDataBuf;
 extern s32 gfxBufferIndex;
-extern u16 D_8009CBE4;
+extern u16 defaultViewHeight;
 extern u16 D_8009CC3C;
 extern u16 D_8009CC4C;
 extern u16 D_8009CC4E;
@@ -44,13 +44,13 @@ void func_8004DBC4(void) {
             ba->w0 = 0xBA001402;
             ba->w1 = 0x300000;
             fc->w1 = fallbackDataBuf;
-            fc->w0 = (((D_8009CBD0 - 1) & 0xFFF) | 0xFF100000);
+            fc->w0 = (((defaultViewWidth - 1) & 0xFFF) | 0xFF100000);
             e7c->w0 = 0xE7000000;
             e7c->w1 = 0;
             f7->w0 = 0xF7000000;
             f7->w1 = 0xFFFCFFFC;
             f6->w1 = 0;
-            f6->w0 = (0xF6000000 | ((D_8009CBD0 - 1) & 0x3FF) << 14 | ((D_8009CBE4 - 1) & 0x3FF) * 4);
+            f6->w0 = (0xF6000000 | ((defaultViewWidth - 1) & 0x3FF) << 14 | ((defaultViewHeight - 1) & 0x3FF) * 4);
         }
         d = cur++;
         d->w0 = 0xFE000000;
@@ -59,7 +59,7 @@ void func_8004DBC4(void) {
     e7 = cur++;
     do { e7->w0 = 0xE7000000; } while (0); e7->w1 = 0;
     ff = cur++;
-    ff->w0 = (((D_8009CBD0 - 1) & 0xFFF) | 0xFF100000);
+    ff->w0 = (((defaultViewWidth - 1) & 0xFFF) | 0xFF100000);
     ff->w1 = osVirtualToPhysical(D_8009CBC0[gfxBufferIndex]);
     ed = cur++;
     ed->w0 = ((((s32)((f32)D_8009CC4C * D_80079BCC) & 0xFFF) << 12) | (((s32)((f32)D_8009CC4E * D_80079BCC) & 0xFFF) | 0xED000000));

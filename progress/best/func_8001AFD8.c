@@ -21,7 +21,7 @@ M2C_UNK func_8001A12C(M2C_UNK *);                   /* extern */
 M2C_UNK replaceVoiceRequest(); /* extern */
 M2C_UNK updateScoreStats(void *);                      /* extern */
 s32 randRange(M2C_UNK);                         /* extern */
-M2C_UNK func_80032A74(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setLaneTiming(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK setLaneFrame(M2C_UNK *, M2C_UNK);          /* extern */
 s32 updateBlinkFrame(M2C_UNK *);                       /* extern */
 M2C_UNK func_80032DA0(s32);              /* extern */
@@ -29,7 +29,7 @@ M2C_UNK startVoiceRequest(s32, M2C_UNK);                /* extern */
 M2C_UNK freeVoiceRecord(s32);                         /* extern */
 M2C_UNK playAltVoiceCues(M2C_UNK *);                   /* extern */
 M2C_UNK queueVoiceObject();        /* extern */
-M2C_UNK func_800473DC(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK copyVec3ToDoubleNegZ(M2C_UNK *, M2C_UNK *);        /* extern */
 extern f64 D_800747A8;
 extern s32 D_8007C3F8;
 extern s32 D_8007C3FC;
@@ -46,7 +46,7 @@ extern M2C_UNK D_8008C670;
 extern M2C_UNK voiceSlotBase;
 extern s32 blinkTimer;
 extern s32 D_8008F0A0;
-extern M2C_UNK D_8008F2F0;
+extern M2C_UNK emptyRootObject7;
 extern M2C_UNK D_80092484;
 extern s32 D_80092524;
 extern s32 D_800925F0;
@@ -86,7 +86,7 @@ s32 func_8001AFD8(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0)
     {
         hoist_D_8008B470_own = &D_8008B470;
-        func_80032A74(hoist_D_8008B470_own, 1, 1);
+        setLaneTiming(hoist_D_8008B470_own, 1, 1);
         setLaneFrame(hoist_D_8008B470_own, 0);
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
         M2C_FIELD(arg0, s32 *, 0x40) = 0;
@@ -130,7 +130,7 @@ s32 func_8001AFD8(void *arg0) {
         func_80016868(&blinkListHead);
         return 2;
     }
-    func_800473DC(&D_80092484, &m2c_initial_frame.view_sp10.value);
+    copyVec3ToDoubleNegZ(&D_80092484, &m2c_initial_frame.view_sp10.value);
     if (500.0 < m2c_initial_frame.view_sp20.value)
     {
         temp_v1 = M2C_FIELD(arg0, s32 *, 0x3C);
@@ -183,7 +183,7 @@ s32 func_8001AFD8(void *arg0) {
         }
         if (var_a0_2 != 0)
         {
-            queueVoiceObject(&D_8008F2F0);
+            queueVoiceObject(&emptyRootObject7);
             replaceVoiceRequest(arg0, &D_8008C670);
         }
     }
@@ -213,7 +213,7 @@ s32 func_8001AFD8(void *arg0) {
         if (var_v1 != 0)
         {
             startVoiceRequest(M2C_FIELD(arg0, s32 *, 0x20), 0);
-            queueVoiceObject(&D_8008F2F0);
+            queueVoiceObject(&emptyRootObject7);
             if ((M2C_FIELD(arg0, s32 *, 0x38) >= 2) && (((s32) M2C_FIELD(arg0, s32 *, 0x30) >> 1) < M2C_FIELD(arg0, s32 *, 0x34)))
             {
                 playCueVoices(&D_80082ED0);

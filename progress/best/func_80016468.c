@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern signed char D_80089860;
 s32 func_800244FC();
-extern u8 D_80082D58;
+extern u8 pinScoringResetFlag;
 extern char pendingVoice[];
 
 s32 func_80016468(void *arg0, s8 arg1_in, s32 arg2, s32 arg3) {
@@ -23,7 +23,7 @@ s32 func_80016468(void *arg0, s8 arg1_in, s32 arg2, s32 arg3) {
     u8 temp_a0;
   arg1 = arg1_in;
 
-    if (D_80082D58 == 1) {
+    if (pinScoringResetFlag == 1) {
         var_v0 = 1;
         var_v0 = 1;
         if ((arg3 == 0x209) && ((temp_a0 = M2C_FIELD(arg0, u8 *, 0x1E), (temp_a0 == 0)) || (var_v0 = 1, (((u8) arg1) == temp_a0)))) {

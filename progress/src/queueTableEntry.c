@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80048B3C(u8 *, s32, u8 *);
+M2C_UNK pushSlotRecord(u8 *, s32, u8 *);
 
 typedef struct { s32 w[4]; } __repair_words4;
 typedef struct { s32 w[2]; } __repair_words2;
@@ -44,5 +44,5 @@ void queueTableEntry(s32 table, s32 index) {
         ((u8 *) (entryBuf) + i * 0x10)[0x11] = (u8)level;
         i += 1;
     } while (i < 3);
-    func_80048B3C(entryBuf, level, dst);
+    pushSlotRecord(entryBuf, level, dst);
 }

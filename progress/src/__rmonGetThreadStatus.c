@@ -30,7 +30,7 @@ typedef struct OSThread {
     u32 pc;
 } OSThread;
 
-extern u32 __rmonReadWordAt(u32);
+extern u32 rmonReadWordAt(u32);
 extern OSThread* __osGetActiveQueue(void);
 extern s32 rmonIsRspRunning(void);
 extern u8 D_800A8380;
@@ -59,8 +59,8 @@ extern u8 D_800A8380;
             reply->status.instr = 0;
         } else {
             reply->status.flags = method;
-            reply->status.info.addr = __rmonReadWordAt(0x04080000) + 0x04001000;
-            instWord = __rmonReadWordAt(reply->status.info.addr);
+            reply->status.info.addr = rmonReadWordAt(0x04080000) + 0x04001000;
+            instWord = rmonReadWordAt(reply->status.info.addr);
             if ((instWord & 0xFC00003F) == 0xD) {
                 instWord = 0xD;
             }

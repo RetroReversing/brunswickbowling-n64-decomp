@@ -1,5 +1,5 @@
 s32 getModeAdjustedPoints(s32 *);
-s32 func_80012BA4(s32 *);
+s32 clearRosterEntry(s32 *);
 s32 setRandomSeed(s32);
 s32 randRange(s32);
 s32 sortPlayerOrder(void *, u8, s32 *);
@@ -84,7 +84,7 @@ void func_800300D0(void *arg0)
   do
   {
     temp = var_s1_2 * 92;
-    func_80012BA4((s32 *) (((u8 *) (&playerNames)) + temp));
+    clearRosterEntry((s32 *) (((u8 *) (&playerNames)) + temp));
     var_s1_2 += 1;
   }
   while (var_s1_2 < 0x64);

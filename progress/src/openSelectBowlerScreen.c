@@ -1,7 +1,7 @@
 s32 initMenuRecord();
 s32 func_80023634();
-s32 func_8003C090();
-s32 func_8003C1EC();
+s32 buildPlayerMenuEntries();
+s32 buildCurrentSelectMenu();
 extern char selectBowlerPrompt[];
 extern s32 D_8007DA40;
 extern char D_80083060[];
@@ -33,7 +33,7 @@ typedef struct {
     } else {
         extraTable = (s32 *)D_80083060;
     }
-    func_8003C090(slot);
+    buildPlayerMenuEntries(slot);
     func_80023634(slot, promptText, D_8008E670, D_8007DA40, extraTable, 0);
     entry = (D_8008D8EC_entry *)&selectMenuEntries;
     i = 0;
@@ -48,5 +48,5 @@ typedef struct {
     ((D_8008D8EC_entry *)&selectMenuEntries)[1].field8 = (s32 *)D_8008CEB0;
     selectMenuEntries = 0;
     ((D_8008D8EC_entry *)&selectMenuEntries)[1].field0 = 7;
-    func_8003C1EC(slot);
+    buildCurrentSelectMenu(slot);
 }

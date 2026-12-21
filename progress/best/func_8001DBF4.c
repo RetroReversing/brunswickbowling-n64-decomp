@@ -16,7 +16,7 @@ s32 func_8001DAD8();
 s32 initMenuRecord();
 s32 func_80023634();
 s32 initFaceSprites();
-s32 func_8003F2B8();
+s32 freeObjectSpriteGroup();
 extern char D_80075304[];
 extern char D_8007531C[];
 extern char D_80075334[];
@@ -32,7 +32,7 @@ extern char scoreScreenObj[];
 extern char D_800991C0[];
 extern s32 GotoMapSpecial;
 extern s32 GotoMapByID;
-extern s32 func_8001DA9C;
+extern s32 setPendingVoiceValue;
 
 typedef struct {
     char pad0[0x50];
@@ -70,7 +70,7 @@ void func_8001DBF4(void *arg0) {
         } else if (arg0 == D_80083534) {
             (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &GotoMapByID;
         } else if (arg0 == selectMenuList) {
-            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &func_8001DA9C;
+            (((Rec_func_8001DBF4_var_a0 *) var_a0)->m8) = &setPendingVoiceValue;
         }
         do { old = var_a0; } while (0);
         (((Rec_func_8001DBF4_var_a0 *) var_a0)->mC) = 0x16;
@@ -86,7 +86,7 @@ void func_8001DBF4(void *arg0) {
             func_80023634(arg0, var_a1_2, D_800991C0, 7, selectMenuOwner, 0);
         } else if (arg0 == selectMenuList) {
             func_80023634(arg0, D_80075334, D_800991C0, 7, selectMenuOwner, 0);
-            func_8003F2B8(scoreScreenObj);
+            freeObjectSpriteGroup(scoreScreenObj);
             initFaceSprites(scoreScreenObj);
         }
     }

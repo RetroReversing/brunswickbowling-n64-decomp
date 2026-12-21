@@ -3,7 +3,7 @@ s32 copyMemory(s8 *, s8 *, s32);
 extern u8 *streamReadPtr;
 extern s8 *D_800A3854;
 extern s32 streamBufLimit;
-extern s32 D_800A3864;
+extern s32 streamDirectRead;
 extern s8 *D_800A3868;
 extern s32 D_800A386C;
 extern u32 D_800A3880;
@@ -31,7 +31,7 @@ s32 func_800538D0(void) {
     var_s1 >>= temp_s2;
     if (var_s0 < 0x10U) {
         do {
-            if ((D_800A3864 != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
+            if ((streamDirectRead != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
                 temp_v1 = *streamReadPtr;
                 do { streamReadPtr += 1; } while (0);
                 var_s1 |= temp_v1 << var_s0;
@@ -46,7 +46,7 @@ s32 func_800538D0(void) {
     var_s1 = var_s1 >> 0x10;
     if (var_s0_2 < 0x10U) {
         do {
-            if ((D_800A3864 != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
+            if ((streamDirectRead != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
                 temp_v1_2 = *streamReadPtr;
                 do { streamReadPtr += 1; } while (0);
                 var_s1 |= temp_v1_2 << var_s0_2;
@@ -63,7 +63,7 @@ s32 func_800538D0(void) {
         if (temp_s2 != -1) {
             do {
                 do { while (var_s0_3 < 8U) {
-                    if ((D_800A3864 != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
+                    if ((streamDirectRead != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
                         temp_v1_3 = *streamReadPtr;
                         do { streamReadPtr += 1; } while (0);
                         var_s1 |= temp_v1_3 << var_s0_3;

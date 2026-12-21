@@ -24,7 +24,7 @@ extern u8 D_800A7760;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 __osSiRawStartDma(s32, void *);
 void waitForSyncMessage(void);
-void func_8006C410(void);
+void signalSyncMesg(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
 /* Runs one rumble-pak command on the channel's 32-byte block. flag is the fill byte:
@@ -66,7 +66,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         }
     }
 
-    func_8006C410();
+    signalSyncMesg();
 
     return result;
 }

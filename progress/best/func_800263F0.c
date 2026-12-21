@@ -6,7 +6,7 @@ extern char D_8008C250[];
 extern char D_8008CEB0[];
 extern char blankEntry[];
 extern char hudRec[];
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 extern char *D_8008ABD4;
 extern char D_8008C2D0[];
 extern char D_800760C4[];
@@ -71,14 +71,14 @@ char *b;
         drawTextLine(D_8008CEB0, 5, 1, 0x140, 0xB1, (s32)sp18);
         sprintfToBuffer(sp18, D_80076108, *(s32 *)(D_8008B22C + rec[0x15] * 4));
         drawTextLine(D_8008CEB0, 5, 1, 0x140, 0xBD, (s32)sp18);
-    } else if (pinScoringDisabled != 0) {
+    } else if (playerPinRecords != 0) {
 char *b;
 
         b = D_8008C2D0;
         *(s16 *)(b + 0x10) = 0x100;
         *(s16 *)(b + 0x12) = 0x38;
         queueRecordDraw((s32)b);
-        rec = *(char **)((char *)&pinScoringDisabled + 0xC4);
+        rec = *(char **)((char *)&playerPinRecords + 0xC4);
         sprintfToBuffer(sp18, D_800760C4, *(s32 *)(rec + 0xC));
         if (*(s32 *)(rec + 8) != 0) {
             drawTextLine(blankEntry, 0, 1, 0x140, 0x7D, (s32)sp18);

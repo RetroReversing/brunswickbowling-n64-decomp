@@ -10,8 +10,8 @@ void alSynSetPan(void *synth, void *voice, s32 pan);
 void alSynSetVol(void *synth, void *voice, s16 vol, s32 t);
 extern u8 *voiceArray;
 extern s32 voiceVolTime;
-extern u16 D_800A5A6C;
-extern u16 D_800A5A6E;
+extern u16 audioMixLevelA;
+extern u16 audioMixLevelB;
 extern u8 alSynth[];
 
 /* Recomputes one voice's volume and pan from its channel and master levels, and
@@ -25,9 +25,9 @@ extern u8 alSynth[];
         volume = 0x7FFF;
     }
     if (*(s32 *) (chan + 0x78) == 0) {
-        masterVol = D_800A5A6E;
+        masterVol = audioMixLevelB;
     } else {
-        masterVol = D_800A5A6C;
+        masterVol = audioMixLevelA;
     }
     volume *= masterVol;
     volume >>= 15;

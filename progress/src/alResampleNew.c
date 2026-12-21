@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80063050();
+s32 alSaveInit();
 s32 alHeapDBAlloc();
 extern s32 alResamplePull;
 extern s32 alResampleParam;
 
 /* Initialises a resampler: attaches the pull and parameter callbacks, allocates its 0x20-byte state from heap, and clears the bookkeeping fields. */ void alResampleNew(void *resample, s32 heap) {
-    func_80063050(resample, &alResamplePull, &alResampleParam, 1);
+    alSaveInit(resample, &alResamplePull, &alResampleParam, 1);
     M2C_FIELD(resample, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x20);
     M2C_FIELD(resample, s32 *, 0x20) = 0;
     M2C_FIELD(resample, s32 *, 0x24) = 1;

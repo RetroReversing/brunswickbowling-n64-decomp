@@ -21,18 +21,18 @@ M2C_UNK setupPlayerOne();                            /* extern */
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_8007DA40;
 extern M2C_UNK scoreScreenObj;
-extern M2C_UNK pinScoringDisabled;
-extern s32 D_8008B3DC;
+extern M2C_UNK playerPinRecords;
+extern s32 oilPatternIndex;
 extern M2C_UNK D_8008C84C;
 
-/* Resets the score screen: reloads its object, starts the voice request, sets up player one if needed, and copies the pin-scoring flag into D_8008B3DC. Returns 1. */ s32 initScoreScreen(void) {
+/* Resets the score screen: reloads its object, starts the voice request, sets up player one if needed, and copies the pin-scoring flag into oilPatternIndex. Returns 1. */ s32 initScoreScreen(void) {
     loadIndexedPair(&scoreScreenObj, -1);
     startVoiceRequest(&D_8008C84C, 0);
     if (D_8007DA40 == 0) {
         setupPlayerOne();
     }
-    if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
-        D_8008B3DC = (s32) M2C_FIELD(M2C_FIELD(&pinScoringDisabled, M2C_UNK **, 0xC4), u8 *, 0x15);
+    if (M2C_FIELD(&playerPinRecords, s32 *, 0) != 0) {
+        oilPatternIndex = (s32) M2C_FIELD(M2C_FIELD(&playerPinRecords, M2C_UNK **, 0xC4), u8 *, 0x15);
     }
     return 1;
 }

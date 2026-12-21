@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern short D_8008C528;
 extern short D_8008C568;
-s32 func_80016D80();
+s32 byteSwapHalfwords();
 s32 initTextObject();
 s32 initSprite();
 s32 setSpriteFlags();
@@ -72,9 +72,9 @@ extern char D_80089A14[];
 extern char D_80089A54[];
 extern char D_80089A94[];
 extern char D_80089AD4[];
-extern char D_8008B2A4[];
+extern char oilPatternOrder[];
 extern char matchModeState[];
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern char D_8008B808[];
 extern char D_8008B848[];
 extern char D_8008B888[];
@@ -174,7 +174,7 @@ void func_8003A1C0(void) {
     setSpriteMode(countTileBuf, 1);
     initSprite(D_8008C090, D_800781BC, D_8007819C, 0);
     initSprite(D_8008C050, D_800781C4, D_8007819C, 0);
-    if (D_8008B3DC == 0xE) {
+    if (oilPatternIndex == 0xE) {
         var_a1 = D_800781CC;
     } else {
         var_a1 = D_800781D4;
@@ -213,25 +213,25 @@ void func_8003A1C0(void) {
     initSprite(D_80089AD4, D_80078274, D_8007819C, 0);
     initSprite(D_80089A94, D_8007827C, D_8007819C, 0);
     temp_s2 = matchModeState + 0x34;
-    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 0) {
+    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + oilPatternOrder) == 0) {
         copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_80078284, D_8007828C), 0x2C0);
-        func_80016D80(blinkListHead);
+        byteSwapHalfwords(blinkListHead);
     }
-    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 1) {
+    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + oilPatternOrder) == 1) {
         copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_80078294, D_8007828C), 0x2C0);
-        func_80016D80(blinkListHead);
+        byteSwapHalfwords(blinkListHead);
     }
-    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 2) {
+    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + oilPatternOrder) == 2) {
         copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_8007829C, D_8007828C), 0x2C0);
-        func_80016D80(blinkListHead);
+        byteSwapHalfwords(blinkListHead);
     }
-    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 3) {
+    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + oilPatternOrder) == 3) {
         copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_800782A4, D_8007828C), 0x2C0);
-        func_80016D80(blinkListHead);
+        byteSwapHalfwords(blinkListHead);
     }
-    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + D_8008B2A4) == 4) {
+    if (*((M2C_FIELD(temp_s2, s32 *, 4) * 4) + oilPatternOrder) == 4) {
         copyMemory(blinkListHead + 0x2EE, *getScoreRecordBuffer(D_800782AC, D_8007828C), 0x2C0);
-        func_80016D80(blinkListHead);
+        byteSwapHalfwords(blinkListHead);
     }
     var_a0 = blinkListHead + 0x2E;
     var_v1 = blinkListHead + 0x2EE;

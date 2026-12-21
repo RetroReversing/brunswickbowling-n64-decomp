@@ -10,12 +10,12 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-M2C_UNK func_80048B3C(u8 *, s32, s32);
+M2C_UNK pushSlotRecord(u8 *, s32, s32);
 
 typedef struct { s32 w[4]; } __repair_words4;
 typedef struct { s32 w[2]; } __repair_words2;
 
-/* Copies one 0x38-byte record from recordTable into a local buffer, rewrites the colour bytes of its first three 0x10-byte entries, and passes the buffer on to func_80048B3C. */ void submitRecordEntries(s32 recordTable, s32 recordIndex) {
+/* Copies one 0x38-byte record from recordTable into a local buffer, rewrites the colour bytes of its first three 0x10-byte entries, and passes the buffer on to pushSlotRecord. */ void submitRecordEntries(s32 recordTable, s32 recordIndex) {
     u8 record[0x38];
     u8 *dst;
     u32 recordAddr;
@@ -47,5 +47,5 @@ typedef struct { s32 w[2]; } __repair_words2;
         entry[0x11] = level;
         i += 1;
     } while (i < 3);
-    func_80048B3C(record, i, level);
+    pushSlotRecord(record, i, level);
 }

@@ -15,7 +15,7 @@ static inline char *inline_fn()
   return ((char *) __osRunningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Yields the running thread: marks it runnable and moves it to the back of the run queue, with interrupts disabled. */ void osYieldThread(void)
 {
   int new_var;
   s32 temp_s0;

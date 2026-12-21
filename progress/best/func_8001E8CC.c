@@ -17,8 +17,8 @@ s16 func_8001E4C0();
 void *getPakEntry();
 s32 findPakEntryMatch();
 s32 func_800233FC();
-s32 func_80023B50();
-s32 func_8004FC3C();
+s32 stepTween();
+s32 isPakPluggedIn();
 extern char D_8001E3D0[];
 extern char playerRecs[];
 extern s32 currentPlayer;
@@ -103,7 +103,7 @@ loop_4:
             {
               var_s3 = NULL;
             }
-            temp_a0 = func_8004FC3C();
+            temp_a0 = isPakPluggedIn();
             if (temp_v1 == &func_8001E3D8)
             {
                 if (temp_a0 & 1)
@@ -143,7 +143,7 @@ block_24:
     else
     {
         var_s1 = 0;
-        temp_a0_b2 = func_8004FC3C();
+        temp_a0_b2 = isPakPluggedIn();
         for (var_s1 = 0; var_s1 < M2C_FIELD(arg0, s16 *, 0x4A); var_s1 += 1)
         {
 
@@ -173,5 +173,5 @@ block_24:
                 } } while (0);
 }
     }
-    func_80023B50(arg0);
+    stepTween(arg0);
 }

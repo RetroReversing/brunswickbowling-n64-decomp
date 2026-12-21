@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 averageFrames();
 extern s32 blinkFrameCount;
 extern char D_8007BB04[];
-extern s32 D_8007C3F4;
+extern s32 workBuffer;
 
 void func_8000FB40(void) {
     int named_sum;
@@ -43,9 +43,9 @@ __repair_literal = 1;
             var_s1 = var_s4 + 4;
             temp_s2 = (var_s1 * 2) + __base_D_8007BB04;
             do { do { do { do { temp_s0 = ((var_s4 + 2) * 2) + __base_D_8007BB04; } while (0); } while (0); } while (0); } while (0);
-            do { do { do { do { do { averageFrames(D_8007C3F4 + (*temp_s1 * 0x48), D_8007C3F4 + (*temp_s2 * 0x48), D_8007C3F4 + (*temp_s0 * 0x48)); } while (0); } while (0); } while (0); } while (0); } while (0);
-            do { do { do { do { averageFrames(D_8007C3F4 + (*temp_s1 * 0x48), D_8007C3F4 + (*temp_s0 * 0x48), D_8007C3F4 + (*(u16 *)(((named_sum = var_s4 + 1) + ((var_s4 + 1) * 1)) + __base_D_8007BB04) * 0x48)); } while (0); } while (0); } while (0); } while (0);
-            averageFrames(D_8007C3F4 + (*temp_s0 * 0x48), D_8007C3F4 + (*temp_s2 * 0x48), D_8007C3F4 + (*(u16 *)(((temp = var_s4 + 3) * 2) + __base_D_8007BB04) * 0x48));
+            do { do { do { do { do { averageFrames(workBuffer + (*temp_s1 * 0x48), workBuffer + (*temp_s2 * 0x48), workBuffer + (*temp_s0 * 0x48)); } while (0); } while (0); } while (0); } while (0); } while (0);
+            do { do { do { do { averageFrames(workBuffer + (*temp_s1 * 0x48), workBuffer + (*temp_s0 * 0x48), workBuffer + (*(u16 *)(((named_sum = var_s4 + 1) + ((var_s4 + 1) * 1)) + __base_D_8007BB04) * 0x48)); } while (0); } while (0); } while (0); } while (0);
+            averageFrames(workBuffer + (*temp_s0 * 0x48), workBuffer + (*temp_s2 * 0x48), workBuffer + (*(u16 *)(((temp = var_s4 + 3) * 2) + __base_D_8007BB04) * 0x48));
             var_s4 = var_s1;
             var_s1 = var_s4 * 2;
         }

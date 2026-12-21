@@ -32,8 +32,8 @@ typedef struct {
     s32 object;
 } KKObjectEvent;
 
-u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 val);
+u32 rmonReadWordAt(u32 *addr);
+void rmonWriteWordBlocking(u32 *addr, u32 val);
 int rmonIsRspRunning(void);
 void func_8006A328(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
@@ -51,26 +51,26 @@ extern u32 rmonSavedDmem0;
         return -4;
     }
 
-    rmonSavedSpPc = __rmonReadWordAt((u32 *)0x04080000);
-    rmonSavedImemWord = __rmonReadWordAt((u32 *)0x04001000);
-    rmonSavedDmem0 = __rmonReadWordAt((u32 *)0x04000000);
+    rmonSavedSpPc = rmonReadWordAt((u32 *)0x04080000);
+    rmonSavedImemWord = rmonReadWordAt((u32 *)0x04001000);
+    rmonSavedDmem0 = rmonReadWordAt((u32 *)0x04000000);
     for (sregIndex = 0; sregIndex < 32; sregIndex++) {
-        __rmonWriteWordTo((u32 *)0x04000000, request->registers.sregs[sregIndex]);
+        rmonWriteWordBlocking((u32 *)0x04000000, request->registers.sregs[sregIndex]);
         loadInstr = 0x8C000000;
         loadInstr |= (sregIndex & 0x1F) << 16;
-        __rmonWriteWordTo((u32 *)0x04001000, loadInstr);
-        __rmonWriteWordTo((u32 *)0x04080000, 0);
+        rmonWriteWordBlocking((u32 *)0x04001000, loadInstr);
+        rmonWriteWordBlocking((u32 *)0x04080000, 0);
         func_8006A328();
     }
-    __rmonWriteWordTo((u32 *)0x04000000, rmonSavedDmem0);
-    __rmonWriteWordTo((u32 *)0x04001000, rmonSavedImemWord);
-    __rmonWriteWordTo((u32 *)0x04080000, rmonSavedSpPc);
+    rmonWriteWordBlocking((u32 *)0x04000000, rmonSavedDmem0);
+    rmonWriteWordBlocking((u32 *)0x04001000, rmonSavedImemWord);
+    rmonWriteWordBlocking((u32 *)0x04080000, rmonSavedSpPc);
 
-    __rmonWriteWordTo((u32 *)0x04040004, request->registers.sp_dram_addr);
-    __rmonWriteWordTo((u32 *)0x04040000, request->registers.sp_mem_addr);
-    __rmonWriteWordTo((u32 *)0x04080000, request->registers.sp_pc & 0xFFF);
-    __rmonWriteWordTo((u32 *)0x0404000C, request->registers.sp_wr_len);
-    __rmonWriteWordTo((u32 *)0x04040010, request->registers.sp_status);
+    rmonWriteWordBlocking((u32 *)0x04040004, request->registers.sp_dram_addr);
+    rmonWriteWordBlocking((u32 *)0x04040000, request->registers.sp_mem_addr);
+    rmonWriteWordBlocking((u32 *)0x04080000, request->registers.sp_pc & 0xFFF);
+    rmonWriteWordBlocking((u32 *)0x0404000C, request->registers.sp_wr_len);
+    rmonWriteWordBlocking((u32 *)0x04040010, request->registers.sp_status);
 
     replyEvent.object = request->tid;
     replyEvent.header.code = request->header.code;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8001ED08(void *);                      /* extern */
 M2C_UNK buildBowlerStats(void *);                      /* extern */
-M2C_UNK func_80023B50(void *);                      /* extern */
+M2C_UNK stepTween(void *);                      /* extern */
 s32 getCurrentEventIndex();                                /* extern */
 
 /* Keeps a bowler's stats in step with the current selection: rebuilds them when the selected index changes, then refreshes the view when the stored value differs. */ void syncBowlerStats(void *bowler) {
@@ -33,5 +33,5 @@ s32 getCurrentEventIndex();                                /* extern */
 block_5:
         func_8001ED08(bowler);
     }
-    func_80023B50(bowler);
+    stepTween(bowler);
 }

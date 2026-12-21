@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_800891B0;
+extern int spareSlotTable;
 s32 setActiveObject();
 s32 applyAudioSettings();
 s32 removeNodeAndDrainList();
@@ -36,16 +36,16 @@ char *__repair_addr;
 
     if ((arg1 & 0xFF) == D_80089860) {
         switch (arg2) {
-__repair_addr = (char *)(*(s32 *)(void * *)((*(&D_800891B0)) + 4));
+__repair_addr = (char *)(*(s32 *)(void * *)((*(&spareSlotTable)) + 4));
 
         case 0x20B:
-            M2C_FIELD(*(s32 *)(void * *)((*(&D_800891B0)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(__repair_addr, s16 *, 8) + (s8 *)(&D_800891B0), (*(&D_800891B0)), (&D_800891B0));
-            applyAudioSettings((&D_800891B0));
+            M2C_FIELD(*(s32 *)(void * *)((*(&spareSlotTable)) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(__repair_addr, s16 *, 8) + (s8 *)(&spareSlotTable), (*(&spareSlotTable)), (&spareSlotTable));
+            applyAudioSettings((&spareSlotTable));
             removeNodeAndDrainList(arg0, 1);
             break;
         case 0x209:
         case 0x20A:
-            applyAudioSettings((&D_800891B0));
+            applyAudioSettings((&spareSlotTable));
             removeNodeAndDrainList(arg0, 1);
             break;
         case 0x20F:

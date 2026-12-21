@@ -16,7 +16,7 @@ M2C_UNK __osPackReadData();                            /* extern */
 M2C_UNK osRecvMesg(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK waitForSyncMessage();                            /* extern */
-M2C_UNK func_8006C410();                            /* extern */
+M2C_UNK signalSyncMesg();                            /* extern */
 extern M2C_UNK __osContPifRam;
 extern u8 D_800A7760;
 
@@ -31,6 +31,6 @@ extern u8 D_800A7760;
     }
     result = __osSiRawStartDma(0, &__osContPifRam);
     D_800A7760 = 1;
-    func_8006C410();
+    signalSyncMesg();
     return result;
 }

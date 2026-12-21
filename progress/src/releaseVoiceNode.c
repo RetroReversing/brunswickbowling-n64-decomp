@@ -19,7 +19,7 @@ extern M2C_UNK D_80082F00;
 extern M2C_UNK gameState;
 extern M2C_UNK voiceSlotBase;
 extern s32 blinkTimer;
-extern M2C_UNK D_8008F2F0;
+extern M2C_UNK emptyRootObject7;
 
 /* Releases a voice node: if its pending flag is set, stops its voices and copies the saved timer into blinkTimer, then unlinks the node from its list. */ void releaseVoiceNode(void *node) {
     M2C_UNK *voiceState;
@@ -27,7 +27,7 @@ extern M2C_UNK D_8008F2F0;
 
     if (M2C_FIELD(node, s32 *, 0x18) != 0) {
         M2C_FIELD(node, s32 *, 0x18) = 0;
-        triggerPendingVoice(&D_8008F2F0);
+        triggerPendingVoice(&emptyRootObject7);
         finishVoiceSlots(&D_80082F00);
         stopVoiceBanks(&voiceSlotBase);
         voiceState = &gameState;

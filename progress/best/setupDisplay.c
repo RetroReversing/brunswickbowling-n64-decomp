@@ -38,11 +38,11 @@ extern M2C_UNK D_80095D84;
 extern M2C_UNK osViModeTable;
 extern s32 scoreHeap;
 extern f32 D_8009CBC8;
-extern u16 D_8009CBD0;
+extern u16 defaultViewWidth;
 extern f32 D_8009CBD4;
 extern s32 D_8009CBDC;
 extern s32 gfxBufferIndex;
-extern u16 D_8009CBE4;
+extern u16 defaultViewHeight;
 extern M2C_UNK *D_8009CC38;
 extern u16 D_8009CC3C;
 extern s32 D_8009CC40;
@@ -206,20 +206,20 @@ block_14:
         var_a0 = (s32) (temp_fv1 - D_80079BC4); var_a0 = var_a0 | 0x80000000;
     }
     temp_fv0_2 = (f32) (((Rec_func_8004D638_var_s0 *) var_s0)->m2) * D_8009CBD4;
-    D_8009CBD0 = (u16) var_a0;
+    defaultViewWidth = (u16) var_a0;
     if (!(D_80079BC8 <= temp_fv0_2)) {
         u16 var_v1_2_a1;
         var_v1_2_a1 = (s32) temp_fv0_2;
-        D_8009CBE4 = var_v1_2_a1;
+        defaultViewHeight = var_v1_2_a1;
     } else {
         u16 var_v1_2_a2;
         var_v1_2_a2 = (s32) (temp_fv0_2 - D_80079BC8) | 0x80000000;
-        D_8009CBE4 = var_v1_2_a2;
+        defaultViewHeight = var_v1_2_a2;
     }
     D_8009CC4E = 0;
     D_8009CC4C = 0;
-    D_8009CC3C = D_8009CBD0;
-    D_8009CC50 = D_8009CBE4;
+    D_8009CC3C = defaultViewWidth;
+    D_8009CC50 = defaultViewHeight;
     osViSetMode(&viModeConfig);
     if (D_8009CC40 == 0) {
         osViBlack(1);
@@ -227,7 +227,7 @@ block_14:
     }
     D_8009CC40 = 0;
     osViSetSpecialFeatures(2U);
-    temp_s1 = D_8009CBD0 * D_8009CBE4 * 2;
+    temp_s1 = defaultViewWidth * defaultViewHeight * 2;
     temp_v0 = heapAllocAligned(scoreHeap, temp_s1 * (((Rec_func_8004D638_var_s0 *) var_s0)->m4), 0x40);
     if (temp_v0 == NULL) {
         goto block_31;
@@ -235,7 +235,7 @@ block_14:
     temp_a1 = *temp_v0;
     D_8009CBC0.m0 = temp_a1;
     if ((((Rec_func_8004D638_var_s0 *) var_s0)->m4) == 1) {
-        D_8009CBC0.m4 = temp_a1 + (D_8009CBD0 * 2);
+        D_8009CBC0.m4 = temp_a1 + (defaultViewWidth * 2);
     } else {
         D_8009CBC0.m4 = temp_a1 + temp_s1;
     }

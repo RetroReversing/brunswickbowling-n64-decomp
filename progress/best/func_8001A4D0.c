@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int pinScoringDisabled[3];
+extern int playerPinRecords[3];
 extern int D_8008AB40;
 extern int D_8008AB30[2];
 s32 func_800149E4();
@@ -23,7 +23,7 @@ s32 randRange();
 s32 nextTurnWraps();
 s32 func_80038924();
 s32 syncEntryTable();
-s32 func_80047D74();
+s32 getSubObjectBytes();
 extern s32 currentPlayer;
 extern s32 playerNameTable[];
 extern s32 D_80082044;
@@ -61,15 +61,15 @@ void func_8001A4D0(void *arg0) {
 
     temp_s2 = randRange(2);
     scoreSplitLeave(arg0, D_80082D52);
-    if (pinScoringDisabled[0] != 0) {
+    if (playerPinRecords[0] != 0) {
         func_80019750();
     }
     D_80092788 = 0;
     M2C_FIELD(arg0, s16 *, 0x1A) = 0;
-    if (pinScoringDisabled[0] != 0) {
+    if (playerPinRecords[0] != 0) {
         var_s2 = 0;
         temp_s0 = M2C_FIELD((void *)(u32)((struct __table_0_u32 *)(playerNameTable))->a[currentPlayer], void **, 0x44);
-        if ((nextTurnWraps(&pinScoringDisabled[0], currentPlayer) != 0) || (D_8008AB40 == 2)) {
+        if ((nextTurnWraps(&playerPinRecords[0], currentPlayer) != 0) || (D_8008AB40 == 2)) {
             var_s2 = 1;
         }
         if (var_s2 != 0) {
@@ -88,7 +88,7 @@ void func_8001A4D0(void *arg0) {
             }
         } else if (M2C_FIELD(temp_s0, s32 *, 0x118) != 0) {
             var_v1 = 0;
-            if ((pinScoringDisabled[1] != 0) || (pinScoringDisabled[2] != 0)) {
+            if ((playerPinRecords[1] != 0) || (playerPinRecords[2] != 0)) {
                 var_v1 = 1;
             }
             if (var_v1 == 0) {
@@ -99,7 +99,7 @@ block_19:
             }
         } else {
             var_v1_2 = 0;
-            if ((pinScoringDisabled[1] != 0) || (pinScoringDisabled[2] != 0)) {
+            if ((playerPinRecords[1] != 0) || (playerPinRecords[2] != 0)) {
                 var_v1_2 = 1;
             }
             if (var_v1_2 == 0) {
@@ -189,7 +189,7 @@ block_55:
         syncEntryTable(D_800926E8);
         M2C_FIELD(arg0, s32 *, 0x1C) = 1;
         if (M2C_FIELD(arg0, s16 *, 0x1A) != 0) {
-            func_80047D74(D_800926E8, &sp10, &sp11);
+            getSubObjectBytes(D_800926E8, &sp10, &sp11);
             if (sp10 != 0) {
                 D_80082044 = (s32) sp11;
                 func_800149E4(D_800823A8);

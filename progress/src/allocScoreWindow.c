@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 *heapAllocAligned(s32, M2C_UNK, M2C_UNK);          /* extern */
-M2C_UNK func_8004CBD8(s32 *);                       /* extern */
+M2C_UNK freeScoreEntry(s32 *);                       /* extern */
 M2C_UNK func_8004F088(void *);                      /* extern */
 void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(s32, void *);                 /* extern */
@@ -55,7 +55,7 @@ extern s32 scoreTable;
             func_8004F088(window);
             return window;
         }
-        do { do { do { func_8004CBD8(buffer); } while (0); } while (0); } while (0);
+        do { do { do { freeScoreEntry(buffer); } while (0); } while (0); } while (0);
         goto block_4;
     }
 block_4:

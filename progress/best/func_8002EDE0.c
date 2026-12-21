@@ -5,7 +5,7 @@ extern int D_8008903C;
 extern int D_80083BB0;
 s32 recordScoreEvent();
 s32 func_80020178();
-s32 func_8002110C();
+s32 clearActiveEntry();
 s32 initPlayerBlock();
 s32 func_80030EF8();
 s32 setActiveListItem();
@@ -17,7 +17,7 @@ extern u8 playerCount[];
 extern void *playerNameTable;
 extern char saveStream[];
 extern s32 tallyDisabled;
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 extern char D_8008B110[];
 extern char matchModeState[];
 inline static int inline_fn(s32 arg0)
@@ -65,7 +65,7 @@ void func_8002EDE0(void *arg0)
     var_s1_arm = 0;
     if (rosterInitialized != 0)
     {
-      func_8002110C();
+      clearActiveEntry();
       var_a0 = 0;
     }
     else
@@ -128,7 +128,7 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
     return;
   }
   var_v1 = 0;
-  if (inline_fn(pinScoringDisabled))
+  if (inline_fn(playerPinRecords))
   {
     var_v1 = inline_fn(tallyDisabled);
   }
@@ -163,7 +163,7 @@ recordScoreEvent(temp_a0, *(hoist_D_8008B3E8), var_s1_2_arm, var_a3);
     }
   }
   var_v1_2 = 0;
-  if ((pinScoringDisabled != 0) || inline_fn(tallyDisabled))
+  if ((playerPinRecords != 0) || inline_fn(tallyDisabled))
   {
     var_v1_2 = 1;
   }

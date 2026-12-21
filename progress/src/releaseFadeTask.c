@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007169C(s32, void *);                 /* extern */
-M2C_UNK func_80071700(void *);                      /* extern */
+M2C_UNK poolPush(s32, void *);                 /* extern */
+M2C_UNK listRemoveNode(void *);                      /* extern */
 extern s32 entryPool;
 
 /* Releases a screen fade task: frees its sub-task if any, detaches it, and returns it to the entry pool. */ void releaseFadeTask(void *task) {
@@ -21,8 +21,8 @@ extern s32 entryPool;
 
     subTask = M2C_FIELD(task, s32 *, 0x14);
     if (subTask != 0) {
-        func_8007169C(subTask, M2C_FIELD(task, void **, 0x18));
+        poolPush(subTask, M2C_FIELD(task, void **, 0x18));
     }
-    func_80071700(task);
-    func_8007169C(entryPool, task);
+    listRemoveNode(task);
+    poolPush(entryPool, task);
 }

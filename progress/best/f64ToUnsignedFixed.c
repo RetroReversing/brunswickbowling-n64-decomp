@@ -1,4 +1,4 @@
-s32 func_80057D70(u32, s32, s32, s32);
+s32 compareInt64(u32, s32, s32, s32);
 f64 int64ToDouble(u32, s32);
 s32 f64ToUnsignedFixed(f64 arg0)
 {
@@ -16,7 +16,7 @@ s32 f64ToUnsignedFixed(f64 arg0)
   temp_fv0 = arg0 * 2.3283064365386963e-10;
   do { do { var_s0 = (u32) temp_fv0; } while (0); } while (0);
   temp_s0 = var_s0;
-  if (func_80057D70(temp_s0, 0, 0, 0) > 0)
+  if (compareInt64(temp_s0, 0, 0, 0) > 0)
   {
     var_fs0 = arg0 - int64ToDouble(temp_s0, 0);
   }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_800891B0;
+extern int spareSlotTable;
 s32 applyAudioSettings();
 s32 func_80023FBC();
 
@@ -21,11 +21,11 @@ void func_800464F0(s32 arg0, s32 arg1, s32 arg2_in, s32 arg3) {
   arg2 = arg2_in;
     if (arg2 >= 0x209) {
         if (arg2 < 0x20B) {
-            applyAudioSettings(&D_800891B0);
+            applyAudioSettings(&spareSlotTable);
         } else {
             if (arg2 == 0x20B) {
-                M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&D_800891B0) + 4), s16 *, 8) + (u8 *)&D_800891B0, (*(s32 *)&D_800891B0), &D_800891B0);
-                applyAudioSettings(&D_800891B0);
+                M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&spareSlotTable) + 4), s32 (**)(void *, s32, s32 *), 0xC)(M2C_FIELD(*(s32 *)(void * *)((*(s32 *)&spareSlotTable) + 4), s16 *, 8) + (u8 *)&spareSlotTable, (*(s32 *)&spareSlotTable), &spareSlotTable);
+                applyAudioSettings(&spareSlotTable);
             }
         }
     }

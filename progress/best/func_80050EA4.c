@@ -18,7 +18,7 @@ extern u32 scoreRecordCount;
 extern void *scoreRecords;
 extern char D_8009DA80[];
 extern s32 D_8009DB00;
-extern s32 func_80050E68;
+extern s32 compareScoreRecords;
 void func_80050EA4(void)
 {
   void *p8009DA70;
@@ -93,7 +93,7 @@ void func_80050EA4(void)
         }
         while (var_s1 < ((u32) (*(u32 *)((char *)D_8009DA80 - 0x20))));
       }
-      shellSortRecords(temp_s3, var_s4, 4, &func_80050E68);
+      shellSortRecords(temp_s3, var_s4, 4, &compareScoreRecords);
       var_s1_3 = 0;
       if (var_s4 != 0)
       {

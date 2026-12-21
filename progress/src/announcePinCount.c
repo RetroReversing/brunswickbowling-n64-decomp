@@ -1,6 +1,6 @@
 extern s32 currentPlayer;
 extern void *playerNameTable[];
-extern s32 pinScoringDisabled;
+extern s32 playerPinRecords;
 extern char voiceSlotBase[];
 
 /* Plays the voice line for the pin count of the current player's frame, unless pin scoring is disabled or the player's pin object reports no pins. */ void announcePinCount(void *pinState) {
@@ -10,7 +10,7 @@ extern char voiceSlotBase[];
     s16 pinCount;
 
     skipAnnounce = 0;
-    if (pinScoringDisabled != 0) {
+    if (playerPinRecords != 0) {
         skipAnnounce = 1;
     } else {
         playerObj = *(void ***)((char *)playerNameTable[currentPlayer] + 0x44);

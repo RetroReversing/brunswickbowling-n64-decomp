@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002BE9C(s32, s32, s32); /* matched callee */
-s32 func_8002C8E8(void *); /* matched callee */
+s16 countKnockedPins(s32, s32, s32); /* matched callee */
+s32 getBallsLeftInFrame(void *); /* matched callee */
 s32 allOtherPlayersDone(void *, s32); /* matched callee */
 s16 getNodeCoord();         /* extern */
 extern s32 playerCount;
@@ -42,7 +42,7 @@ typedef struct {
     s32 m2C;
     s32 m30;
 } Rec_func_80019ACC_D_8008AB10;
-extern Rec_func_80019ACC_D_8008AB10 pinScoringDisabled;
+extern Rec_func_80019ACC_D_8008AB10 playerPinRecords;
 typedef struct {
     char pad0[0x10C];
     s32 m10C;
@@ -117,10 +117,10 @@ void func_80019ACC(void *arg0) {
     (((Rec_func_80019ACC_arg0 *) arg0)->m14) = 0U;
     do { do { var_v0 = -1U; } while (0); } while (0);
     if (tallyDisabled == 0) {
-        if (pinScoringDisabled.m0 != 0) {
+        if (playerPinRecords.m0 != 0) {
             temp_a1 = M2C_FIELD((&playerNameTable)[currentPlayer], M2C_UNK **, 0x44);
             var_a0 = 0;
-            if ((pinScoringDisabled.m4 != 0) || (pinScoringDisabled.m8 != 0)) {
+            if ((playerPinRecords.m4 != 0) || (playerPinRecords.m8 != 0)) {
                 var_a0 = 1;
             }
             if (var_a0 == 0) {
@@ -136,22 +136,22 @@ void func_80019ACC(void *arg0) {
                 }
                 return;
             }
-            var_v0_3 = pinScoringDisabled.m18;
+            var_v0_3 = playerPinRecords.m18;
             if (var_v0_3 < 0) {
                 do { var_v0_3 += 3; } while (0);
             }
             var_a0 = (((Rec_func_80019ACC_arg0 *) arg0)->m14); var_s1 = (var_v0_3 >> 2); temp_a0_2 = var_a0 + var_s1;
             (((Rec_func_80019ACC_arg0 *) arg0)->m14) = temp_a0_2;
-            temp_v1 = (u32) temp_a0_2 + (u32) ((s32) pinScoringDisabled.m1C / (s32) ((((Rec_func_80019ACC_D_8008ABD4 *) D_8008ABD4[0])->m10) / 3));
+            temp_v1 = (u32) temp_a0_2 + (u32) ((s32) playerPinRecords.m1C / (s32) ((((Rec_func_80019ACC_D_8008ABD4 *) D_8008ABD4[0])->m10) / 3));
             (((Rec_func_80019ACC_arg0 *) arg0)->m14) = temp_v1;
             var_s1 = 0;
-            if (pinScoringDisabled.m8 != 0) {
+            if (playerPinRecords.m8 != 0) {
                 (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) (temp_v1 + 1);
-                if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
-                    var_s1 = (u32) (pinScoringDisabled.m30 ^ 1) > 0U;
+                if (allOtherPlayersDone(&playerPinRecords, currentPlayer) != 0) {
+                    var_s1 = (u32) (playerPinRecords.m30 ^ 1) > 0U;
                 }
                 if (var_s1 != 0) {
-                    source_value = pinScoringDisabled.m2C;
+                    source_value = playerPinRecords.m2C;
                     var_v1 = (s32) ((u32) source_value - 12U);
                     if (var_v1 < 0) {
                         var_v1 = (s32) ((u32) source_value - 9U);
@@ -170,7 +170,7 @@ void func_80019ACC(void *arg0) {
             temp_s7 = getNodeCoord(temp_s0, 1);
             temp_s0_2 = getNodeCoord(temp_s0, 0);
             temp_v1_2 = *temp_s4;
-            sp16 = func_8002BE9C(M2C_FIELD(temp_v1_2, s32 (**)(void *, M2C_UNK), 0x44)((s8 *) temp_s4 + (((Rec_func_80019ACC_temp_v1_2 *) temp_v1_2)->m40), -1), (s32) D_80082D52, 0);
+            sp16 = countKnockedPins(M2C_FIELD(temp_v1_2, s32 (**)(void *, M2C_UNK), 0x44)((s8 *) temp_s4 + (((Rec_func_80019ACC_temp_v1_2 *) temp_v1_2)->m40), -1), (s32) D_80082D52, 0);
 loop_19:
             if (var_s2 < playerCount) {
                 if (var_s2 != currentPlayer) {
@@ -252,7 +252,7 @@ block_50:
             temp_v0_6 = var_s5 - temp_s0_2;
             if ((playerCount >= 2) && (temp_v0_6 > 0)) {
                 if (temp_v0_6 < 0x1E) {
-                    if (temp_v0_6 < ((s16) func_8002C8E8(temp_s4) * sp16)) {
+                    if (temp_v0_6 < ((s16) getBallsLeftInFrame(temp_s4) * sp16)) {
                         (((Rec_func_80019ACC_arg0 *) arg0)->m14) = (u16) ((((Rec_func_80019ACC_arg0 *) arg0)->m14) + 1);
                     }
                 }

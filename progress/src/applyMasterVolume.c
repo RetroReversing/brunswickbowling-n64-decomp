@@ -28,7 +28,7 @@ extern M2C_UNK D_8008C688;
 extern M2C_UNK D_8008C6A0;
 extern M2C_UNK D_8008C84C;
 extern M2C_UNK voiceSlotBase;
-extern M2C_UNK D_8008F2F0;
+extern M2C_UNK emptyRootObject7;
 
 /* Scales the master volume (0-11) to the 0-127 voice range and applies it to every voice and voice group. */ void applyMasterVolume(void) {
     s32 scaledVolume;
@@ -45,5 +45,5 @@ extern M2C_UNK D_8008F2F0;
     setVoiceVolume(&D_8008C688, scaledVolume);
     setVoiceVolume(&D_8008C6A0, scaledVolume);
     setVoiceGroupVolumes(&voiceSlotBase, scaledVolume);
-    setVoiceLevel(&D_8008F2F0, scaledVolume);
+    setVoiceLevel(&emptyRootObject7, scaledVolume);
 }

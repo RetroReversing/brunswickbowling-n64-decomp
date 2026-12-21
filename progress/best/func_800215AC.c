@@ -1,7 +1,7 @@
 s32 streamBowler();
 void packPlayerRecord(void *, void *, s32);
 s32 streamBowlerRecord();
-s32 func_8002E8F0();
+s32 streamBowlerStats();
 s32 func_80031FD4();
 extern s32 D_8007DA40;
 extern char playerRecs[];
@@ -156,7 +156,7 @@ void func_800215AC(void *arg0)
   var_s1_3 = D_8008AE7C;
   do
   {
-    func_8002E8F0(var_s1_3);
+    streamBowlerStats(var_s1_3);
     var_s0_2 += 1;
     var_s1_3 += 0x2C;
   }

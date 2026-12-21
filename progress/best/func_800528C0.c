@@ -1,4 +1,4 @@
-s32 func_8004D60C();
+s32 applyViModeScale();
 s32 func_80052ABC(void);
 u64 func_800570C0(s32, s32, s32, s32);
 s32 readPendingCounter(void);
@@ -87,7 +87,7 @@ void func_800528C0(void)
       goto loop_3;
     }
     func_80052ABC();
-    func_8004D60C();
+    applyViModeScale();
     gfxFrameCount += 2;
     osViBlack(1);
     continue;

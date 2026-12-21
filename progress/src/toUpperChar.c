@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern char ctypeFlags[];
 
-s32 toUpperChar(s32 arg0) {
-    s32 var_a0;
+/* Returns the uppercase form of ch if it is a lowercase letter (ctypeFlags bit 4), otherwise ch. */ s32 toUpperChar(s32 ch) {
+    s32 upper;
 
-    var_a0 = arg0;
-    if (*(ctypeFlags + (var_a0 & 0xFF)) & 4) {
-        var_a0 -= 0x20;
+    upper = ch;
+    if (*(ctypeFlags + (upper & 0xFF)) & 4) {
+        upper -= 0x20;
     }
-    return var_a0;
+    return upper;
 }

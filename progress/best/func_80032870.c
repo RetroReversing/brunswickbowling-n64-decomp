@@ -3,7 +3,7 @@ extern f64 D_80077870;
 extern u16 D_8007B214;
 extern u16 D_8007BB04;
 extern u16 D_8007BB06;
-extern s32 D_8007C3F4;
+extern s32 workBuffer;
 extern s32 D_800904A4;
 extern s32 D_80090C9C;
 extern s32 D_80091494;
@@ -54,20 +54,20 @@ void func_80032870(void *arg0)
     {
       do
       {
-        do { do { objBuildPoseMatrix(var_s1, D_8007C3F4 + var_s0, 0, temp_a3); } while (0); } while (0); ((__repair_field_A0 *)var_s1)->value = 0; }
+        do { do { objBuildPoseMatrix(var_s1, workBuffer + var_s0, 0, temp_a3); } while (0); } while (0); ((__repair_field_A0 *)var_s1)->value = 0; }
       while (0);
       do
       {
         do
         {
-          objBuildPoseMatrix(var_s2, D_8007C3F4 + var_s0, 1);
+          objBuildPoseMatrix(var_s2, workBuffer + var_s0, 1);
         }
         while (0);
       }
       while (0);
       ((__repair_field_A0 *)var_s2)->value = 0;
       var_v1 = sp10;
-      var_v0 = var_s0 + D_8007C3F4;
+      var_v0 = var_s0 + workBuffer;
       temp_a0 = var_v0 + 0x40;
       loop_0:
       {
@@ -122,6 +122,6 @@ void func_80032870(void *arg0)
     goto loop_1;
   }
 
-  objBuildPoseMatrix(&D_80092484, D_8007C3F4 + (D_8007BB06 * 0x48), 1);
+  objBuildPoseMatrix(&D_80092484, workBuffer + (D_8007BB06 * 0x48), 1);
 }
 

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8003F358(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
 M2C_UNK func_80042B04(M2C_UNK *);                   /* extern */
-M2C_UNK func_800527A0(M2C_UNK);                     /* extern */
+M2C_UNK waitForGfxTasksIdle(M2C_UNK);                     /* extern */
 extern M2C_UNK scoreScreenObj;
 extern M2C_UNK hudRec;
 
@@ -25,7 +25,7 @@ extern M2C_UNK hudRec;
     func_80042B04(&hudRec);
     func_8003F358(&scoreScreenObj, 3);
     finishHudFrame(&hudRec);
-    func_800527A0(0);
+    waitForGfxTasksIdle(0);
     i = 0;
     if (extraFrames > 0) {
         do {

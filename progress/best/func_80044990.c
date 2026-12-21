@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void queueRecordDraw(s32); /* matched callee */
-f64 func_8001266C(s32);                             /* extern */
+f64 getIndexedThreshold(s32);                             /* extern */
 M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, s16, s32, s32); /* extern */
 M2C_UNK drawHudRec(void *, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK queueDrawRec(M2C_UNK *, M2C_UNK);          /* extern */
@@ -31,7 +31,7 @@ extern f64 D_800798F0;
 extern u16 D_8007B214;
 extern u16 D_8007BB04[];
 extern u16 D_8007BB06;
-extern s32 D_8007C3F4;
+extern s32 workBuffer;
 extern u8 D_8007D940[];
 extern s32 currentPlayer;
 extern u8 playerNameTable[];
@@ -258,9 +258,9 @@ s32 __repair_phase_temp_v1;
                 temp_v1_2 = var_v1 >> 0x10;
                 if (temp_v1_2 < D_8008B470.m2FE) {
                     temp_s1 = D_8007BB04[temp_v1_2] * 0x48;
-                    temp_s0 = temp_s1 + D_8007C3F4;
-                    if (!(func_8001266C((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0)) < (((Rec_func_80044990_temp_s0 *) temp_s0)->m10))) {
-                        temp_v0_3 = temp_s1 + D_8007C3F4;
+                    temp_s0 = temp_s1 + workBuffer;
+                    if (!(getIndexedThreshold((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0)) < (((Rec_func_80044990_temp_s0 *) temp_s0)->m10))) {
+                        temp_v0_3 = temp_s1 + workBuffer;
                         var_s3_2 += 1;
                         D_8008C390.m12 = (s16) (s32) ((D_800798D8 - ((((Rec_func_80044990_temp_v0_3 *) temp_v0_3)->m10) * D_800798C8)) - (f64) D_8008C390.m18);
                         D_8008C390.m10 = (s16) (s32) (((f64) (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + (((((Rec_func_80044990_temp_v0_3 *) temp_v0_3)->m0) * D_800798C0) + D_800798D0)) - (f64) ((u16) D_8008C390.m16 >> 1));
@@ -273,7 +273,7 @@ s32 __repair_phase_temp_v1;
             }
         }
         D_8008C3D0.m12 = 0xAD;
-        D_8008C3D0.m10 = (s16) (s32) (((f64) (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + (((((struct __rows_D_8007C3F4_48 *)D_8007C3F4)->e[D_8007BB06].m0) * D_800798E0) + D_800798E8)) - D_800798F0);
+        D_8008C3D0.m10 = (s16) (s32) (((f64) (s16) (((Rec_func_80044990_arg0 *) arg0)->m318) + (((((struct __rows_D_8007C3F4_48 *)workBuffer)->e[D_8007BB06].m0) * D_800798E0) + D_800798E8)) - D_800798F0);
         queueRecordDraw((s32) &D_8008C3D0);
     }
 }

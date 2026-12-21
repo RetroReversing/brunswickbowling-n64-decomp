@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 dmaReadUnaligned();
 s32 relocateChunk();
-s32 func_800548DC();
+s32 startStreamDecode();
 extern volatile s32 D_80095CF0;
 extern s32 D_8009DA78;
 extern s32 D_8009DA7C[];
@@ -38,7 +38,7 @@ void func_80050AE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     case 2:
         temp_s2 = (D_80095CF0);
         dmaReadUnaligned(arg0 + scoreRecordsRom, (D_8009DA7C[0]), (arg1 + 0xF) & ~0xF);
-        func_800548DC((D_8009DA7C[0]) + 4, arg2, (D_8009DA7C[0]) + (named_sum = D_8009DA78 + 0xFFFF0000), 0x10000);
+        startStreamDecode((D_8009DA7C[0]) + 4, arg2, (D_8009DA7C[0]) + (named_sum = D_8009DA78 + 0xFFFF0000), 0x10000);
         D_80095CF0 = temp_s2;
         D_80095CF0 = 0;
         break;

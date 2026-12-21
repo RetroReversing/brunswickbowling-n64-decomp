@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 numberStringEnd;
+extern s32 rngState;
 
 void func_8005A114(s32 arg0) {
-    numberStringEnd = arg0;
+    rngState = arg0;
 }

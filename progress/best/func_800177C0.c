@@ -40,8 +40,8 @@ extern M2C_UNK D_80074440;
 extern s32 currentPlayer;
 extern M2C_UNK playerNameTable;
 extern M2C_UNK blinkListHead;
-extern M2C_UNK D_80089B40;
-extern M2C_UNK pinScoringDisabled;
+extern M2C_UNK blinkContainer;
+extern M2C_UNK playerPinRecords;
 
 void func_800177C0(void) {
     u8 sp20[0x20];
@@ -56,78 +56,78 @@ void func_800177C0(void) {
     s32 var_s1;
 
     var_s1 = 0;
-    if (M2C_FIELD(&pinScoringDisabled, s32 *, 0) != 0) {
-        formatDollarAmount(M2C_FIELD(&pinScoringDisabled, s32 *, 0x1C), sp20);
-        if (M2C_FIELD(&pinScoringDisabled, s32 *, 8) != 0) {
-            if (M2C_FIELD(&pinScoringDisabled, s32 *, 0xC) == currentPlayer) {
-                sprintfToBuffer(sp40, &D_8007430C, M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C) - 0xB);
+    if (M2C_FIELD(&playerPinRecords, s32 *, 0) != 0) {
+        formatDollarAmount(M2C_FIELD(&playerPinRecords, s32 *, 0x1C), sp20);
+        if (M2C_FIELD(&playerPinRecords, s32 *, 8) != 0) {
+            if (M2C_FIELD(&playerPinRecords, s32 *, 0xC) == currentPlayer) {
+                sprintfToBuffer(sp40, &D_8007430C, M2C_FIELD(&playerPinRecords, s32 *, 0x2C) - 0xB);
                 var_s1 = 1;
                 sprintfToBuffer(sp80, &D_80074028);
                 sprintfToBuffer(spC0, &D_80074330, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
                 var_a3 = &D_80074028;
-                if (M2C_FIELD(&pinScoringDisabled, s32 *, 0x18) >= 2) {
+                if (M2C_FIELD(&playerPinRecords, s32 *, 0x18) >= 2) {
                     var_a3 = &D_80074024;
                 }
-                sprintfToBuffer(sp100, &D_80074348, M2C_FIELD(&pinScoringDisabled, s32 *, 0x18), var_a3, sp20);
-            } else if (M2C_FIELD(&pinScoringDisabled, s32 *, 0x30) == 1) {
-                sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C) - 0xB);
+                sprintfToBuffer(sp100, &D_80074348, M2C_FIELD(&playerPinRecords, s32 *, 0x18), var_a3, sp20);
+            } else if (M2C_FIELD(&playerPinRecords, s32 *, 0x30) == 1) {
+                sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&playerPinRecords, s32 *, 0x2C) - 0xB);
                 var_s1 = 1;
                 sprintfToBuffer(sp80, &D_80074028);
                 sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
                 sprintfToBuffer(sp100, &D_8007438C);
-            } else if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
-                sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&pinScoringDisabled, s32 *, 0x2C) - 0xB);
+            } else if (allOtherPlayersDone(&playerPinRecords, currentPlayer) != 0) {
+                sprintfToBuffer(sp40, &D_80074364, M2C_FIELD(&playerPinRecords, s32 *, 0x2C) - 0xB);
                 sprintfToBuffer(sp80, &D_80074028);
                 sprintfToBuffer(spC0, &D_800743A4, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
                 var_a3_2 = &D_80074028;
-                if (M2C_FIELD(&pinScoringDisabled, s32 *, 0x18) >= 2) {
+                if (M2C_FIELD(&playerPinRecords, s32 *, 0x18) >= 2) {
                     var_a3_2 = &D_80074024;
                 }
-                sprintfToBuffer(sp100, &D_800743B4, M2C_FIELD(&pinScoringDisabled, s32 *, 0x18), var_a3_2, sp20);
+                sprintfToBuffer(sp100, &D_800743B4, M2C_FIELD(&playerPinRecords, s32 *, 0x18), var_a3_2, sp20);
                 var_s1 = 1;
             }
-        } else do { if (M2C_FIELD(&pinScoringDisabled, s32 *, 4) != 0) {
-            if (1 == M2C_FIELD(&pinScoringDisabled, s32 *, 0x30)) {
-                if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
+        } else do { if (M2C_FIELD(&playerPinRecords, s32 *, 4) != 0) {
+            if (1 == M2C_FIELD(&playerPinRecords, s32 *, 0x30)) {
+                if (allOtherPlayersDone(&playerPinRecords, currentPlayer) != 0) {
                     sprintfToBuffer(sp40, &D_800743D0, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
                     sprintfToBuffer(spC0, &D_8007437C, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
                     var_a3_3 = NULL;
-                    if (M2C_FIELD(&pinScoringDisabled, s32 *, 0x18) >= 2) {
+                    if (M2C_FIELD(&playerPinRecords, s32 *, 0x18) >= 2) {
                         var_a3_3 = (M2C_UNK *)0x73;
                     }
                     var_a1 = &D_800743E8;
-                    sprintfToBuffer(sp100, var_a1, M2C_FIELD(&pinScoringDisabled, s32 *, 0x18), var_a3_3);
+                    sprintfToBuffer(sp100, var_a1, M2C_FIELD(&playerPinRecords, s32 *, 0x18), var_a3_3);
                     var_s1 = 1;
                 } else {
                     sprintfToBuffer(sp40, &D_800743FC, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
                     sprintfToBuffer(spC0, &D_800743A4, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
                     var_a3_3 = NULL;
-                    if (M2C_FIELD(&pinScoringDisabled, s32 *, 0x18) >= 2) {
+                    if (M2C_FIELD(&playerPinRecords, s32 *, 0x18) >= 2) {
                         var_a3_3 = (M2C_UNK *)0x73;
                     }
                     var_a1 = &D_80074410;
-                    sprintfToBuffer(sp100, var_a1, M2C_FIELD(&pinScoringDisabled, s32 *, 0x18), var_a3_3);
+                    sprintfToBuffer(sp100, var_a1, M2C_FIELD(&playerPinRecords, s32 *, 0x18), var_a3_3);
                     var_s1 = 1;
                 }
             } else {
-                if (allOtherPlayersDone(&pinScoringDisabled, currentPlayer) != 0) {
+                if (allOtherPlayersDone(&playerPinRecords, currentPlayer) != 0) {
                     sprintfToBuffer(sp40, &D_80074420, (s32) sp20);
                     sprintfToBuffer(sp80, &D_80074028);
                     sprintfToBuffer(spC0, &D_80074430, *(s32 *)((currentPlayer * 4) + (u8 *)&playerNameTable));
                     var_a3_3 = &D_80074028;
-                    if (M2C_FIELD(&pinScoringDisabled, s32 *, 0x18) >= 2) {
+                    if (M2C_FIELD(&playerPinRecords, s32 *, 0x18) >= 2) {
                         var_a3_3 = &D_80074024;
                     }
                     var_a1 = &D_80074440;
-                    sprintfToBuffer(sp100, var_a1, M2C_FIELD(&pinScoringDisabled, s32 *, 0x18), var_a3_3);
+                    sprintfToBuffer(sp100, var_a1, M2C_FIELD(&playerPinRecords, s32 *, 0x18), var_a3_3);
                     var_s1 = 1;
                 }
             }
         } } while (0);
     }
     if (var_s1 != 0) {
-        func_8002A890(&D_80089B40, &blinkListHead, 0x1388, sp40, sp80, spC0, sp100, 1);
+        func_8002A890(&blinkContainer, &blinkListHead, 0x1388, sp40, sp80, spC0, sp100, 1);
     }
 }

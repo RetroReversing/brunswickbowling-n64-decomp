@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80032A74(void *, s32, s32);    /* extern */
+void setLaneTiming(void *, s32, s32);    /* extern */
 void setLaneFrame(void *, s16);                 /* extern */
 void func_80032B14(void *, s32);                 /* extern */
-void func_800473DC(s32 *, s32 *);        /* extern */
+void copyVec3ToDoubleNegZ(s32 *, s32 *);        /* extern */
 extern f64 D_80077878;
 extern s32 blinkTimer;
 extern s32 D_80092484;
@@ -49,7 +49,7 @@ loop_goto_1:
     temp = var_s1 + 1;
     temp_s0 = temp;
     func_80032B14(arg0, temp_s0 & 0xFFFF);
-    func_800473DC(&D_80092484, &m2c_initial_frame.view_sp10.value);
+    copyVec3ToDoubleNegZ(&D_80092484, &m2c_initial_frame.view_sp10.value);
     var_s1_1 = temp_s0;
     if (!(m2c_initial_frame.view_sp20.value < temp_fs0))
       goto loop_goto_end_1;
@@ -59,7 +59,7 @@ if (temp_s0 < temp_s3)
     goto loop_goto_1;
 }
 loop_goto_end_1:;
-    func_80032A74(arg0, 1, 1);
+    setLaneTiming(arg0, 1, 1);
     var_s1 = (s16)temp_s0;
 setLaneFrame(arg0, var_s1);
 }

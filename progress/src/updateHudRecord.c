@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8001DAD8(void *);                      /* extern */
-M2C_UNK func_80023B50(void *);                      /* extern */
+M2C_UNK stepTween(void *);                      /* extern */
 s32 getCurrentEventIndex();                                /* extern */
 M2C_UNK func_80037900(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80037908(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK clearHudRecordSlot(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK freeSpriteGroup(M2C_UNK *);                   /* extern */
 M2C_UNK showFaceSprite(M2C_UNK *, s32);              /* extern */
 M2C_UNK flashRecordFlag(M2C_UNK *, M2C_UNK);          /* extern */
@@ -35,7 +35,7 @@ void updateHudRecord(void *hudRecord) {
         freeSpriteGroup(&scoreScreenObj);
         func_80037900(&D_8008C8F4, 0x19, 0x4E2);
         flashRecordFlag(&hudRec, 0);
-        func_80037908(&D_8008C8F4, 0x4E2);
+        clearHudRecordSlot(&D_8008C8F4, 0x4E2);
         D_800835E0 = -1;
     }
     if (D_800835DC != currentValue) {
@@ -49,5 +49,5 @@ void updateHudRecord(void *hudRecord) {
 block_6:
         func_8001DAD8(hudRecord);
     }
-    do { do { func_80023B50(hudRecord); } while (0); } while (0);
+    do { do { stepTween(hudRecord); } while (0); } while (0);
 }

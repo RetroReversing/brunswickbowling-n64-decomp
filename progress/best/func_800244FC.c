@@ -25,7 +25,7 @@ extern s32 playerNameTable[];
 extern s32 D_80082F00;
 extern s32 D_800898C8;
 typedef struct { char pad0[0x14]; s32 m14; char pad18[0x24]; u32 m3C; } D_80089930_rec;
-extern volatile D_80089930_rec D_80089930;
+extern volatile D_80089930_rec matchState;
 extern s32 matchModeState;
 extern s32 statsEnabled;
 extern s32 D_8008B470;
@@ -34,7 +34,7 @@ extern u8 gameState[];
 extern s32 D_8008C864;
 extern s32 voiceSlotBase;
 extern s32 blinkTimer;
-extern s32 D_8008F2F0;
+extern s32 emptyRootObject7;
 extern s32 frameCounter;
 
 typedef struct {
@@ -80,7 +80,7 @@ void func_800244FC(void *arg0, s32 arg1) {
     }
     waitVoiceSlots(&D_80082F00);
     loadVoiceTables(&voiceSlotBase);
-    updateSoundVoice(&D_8008F2F0);
+    updateSoundVoice(&emptyRootObject7);
     startVoiceRequest(&D_8008C864, 1);
     if (arg1_late != 0)
     {
@@ -127,9 +127,9 @@ void func_800244FC(void *arg0, s32 arg1) {
         (*(u16 *)((s8 *)arg0 + 0x14)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x14)) - 1);
     }
     var_v1_2 = 0;
-    if ((D_80089930.m14) != 0)
+    if ((matchState.m14) != 0)
     {
-        var_v1_2 = (u32) (D_80089930.m3C) > 0U;
+        var_v1_2 = (u32) (matchState.m3C) > 0U;
     }
     if (var_v1_2 != 0)
     {

@@ -15,11 +15,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80032A74(void *, s16, s16);
+void setLaneTiming(void *, s16, s16);
 void setLaneFrame(void *, s16);
 void copyTileRun(void *, s32, s32, s32, s32, s32);
-s32 func_8003FD68(void *, s32, s32);
-void func_800473DC(void *, void *);
+s32 testScoreBitmapFlag(void *, s32, s32);
+void copyVec3ToDoubleNegZ(void *, void *);
 M2C_UNK func_800149E4(s32);
 s32 updateBlinkFrame(void *);
 M2C_UNK func_800330A4(void *);
@@ -75,7 +75,7 @@ s32 func_800338F4(void *arg0) {
         goto block_10;
     }
 block_10:
-    func_800473DC(&D_80092484, result);
+    copyVec3ToDoubleNegZ(&D_80092484, result);
     if (result[2] > D_800778C8) {
         var_v0 = M2C_FIELD(arg0, s16 *, 0x300);
         temp_a0 = (&D_80082198)[var_v0];
@@ -88,18 +88,18 @@ block_10:
     }
     temp_a2 = M2C_FIELD(arg0, s32 *, 0x308);
     if (temp_a2 != 0) {
-        if (func_8003FD68(&D_8008E9B0, (s32) M2C_FIELD(arg0, u8 *, 0x31A), temp_a2) == 0) {
+        if (testScoreBitmapFlag(&D_8008E9B0, (s32) M2C_FIELD(arg0, u8 *, 0x31A), temp_a2) == 0) {
             temp_v1_4 = M2C_FIELD(arg0, s32 *, 0x30C);
             M2C_FIELD(arg0, s32 *, 0x308) = 0;
             switch (temp_v1_4) {
                 case 0x20a:
                     var_a1 = -1;
-                    func_80032A74(arg0, var_a1, 1);
+                    setLaneTiming(arg0, var_a1, 1);
                     setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                     break;
                 case 0x215:
                     var_a1 = 1;
-                    func_80032A74(arg0, var_a1, 1);
+                    setLaneTiming(arg0, var_a1, 1);
                     setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                     break;
             }
@@ -115,12 +115,12 @@ block_10:
                 if (temp_v1_5 != 0x20D) {
                     if (temp_v1_5 == 0x20E) {
                         var_a1_2 = -1;
-                        func_80032A74(arg0, var_a1_2, 6);
+                        setLaneTiming(arg0, var_a1_2, 6);
                         setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                     }
                 } else {
                     var_a1_2 = 1;
-                    func_80032A74(arg0, var_a1_2, 6);
+                    setLaneTiming(arg0, var_a1_2, 6);
                     setLaneFrame(arg0, M2C_FIELD(arg0, s16 *, 0x2FA));
                 }
                 M2C_FIELD(arg0, s32 *, 0x31C) = 1;

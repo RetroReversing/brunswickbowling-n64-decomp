@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern short D_80083764;
-s32 func_80020578();
-s32 func_800205B4();
+s32 initSaveBuffer();
+s32 runPakOpOnSaveStream();
 s32 saveBowlerToPak();
 s32 func_800233FC();
 s32 func_80040A5C();
-s32 func_80041690();
+s32 startPfsOpIfIdle();
 s32 func_800416B4();
 extern char playerRecs[];
 extern s32 currentPlayer;
@@ -39,9 +39,9 @@ s32 func_8001E3E0(void) {
         saveBowlerToPak(saveStream, (currentPlayer * 0x1C4) + playerRecs, *(s32 *)((currentPlayer * 4) + __base_D_80081AD0), currentPlayer);
     } else {
         func_800233FC(D_80083744);
-        func_80020578(saveStream);
-        func_800205B4(saveStream);
+        initSaveBuffer(saveStream);
+        runPakOpOnSaveStream(saveStream);
     }
-    func_80041690(pfsOpState);
+    startPfsOpIfIdle(pfsOpState);
     return 1;
 }

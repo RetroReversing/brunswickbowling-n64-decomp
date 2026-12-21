@@ -11,8 +11,8 @@ extern f32 D_80079BD8;
 extern f32 D_80079BDC;
 extern s32 scoreHeap;
 extern s32 entryPool;
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
 extern s16 spriteFlagBits;
 extern char D_8009CD98[];
 extern s32 spritePool;
@@ -31,8 +31,8 @@ void func_8004E00C(s32 arg0) {
     do { src.a = 0;
     src.b = 0;
     spriteFlagBits = 0;
-    src.c = D_8009CBD0;
-    src.d = D_8009CBE4;
+    src.c = defaultViewWidth;
+    src.d = defaultViewHeight;
     dst = src;
     temp_a0 = *heapAllocAligned(scoreHeap, ((arg0 - 1) * 4) + (temp = (arg0 * 0x1A8) + 0x14), 0x10);
     spritePool = temp_a0;
@@ -40,7 +40,7 @@ void func_8004E00C(s32 arg0) {
     *(s32 *) ((char *) addListEntry(func_8004E440, entryPool, 0) + 0x10) = 2;
     func_8004E304(D_8009CE10, &dst, 0x3FFF);
     func_8004D314(D_8009CDE0); } while (0);
-    temp_ft0 = (f32) D_8009CBD0;
-    temp_fv0 = (f32) D_8009CBE4;
+    temp_ft0 = (f32) defaultViewWidth;
+    temp_fv0 = (f32) defaultViewHeight;
     guOrtho(D_8009CD98, -D_80079BD0 * temp_ft0, temp_ft0 * D_80079BD0, -temp_fv0 * D_80079BD0, temp_fv0 * D_80079BD0, D_80079BDC, 5000.0f, D_80079BD8);
 }

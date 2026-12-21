@@ -17,7 +17,7 @@ extern int D_8008397C;
 extern int D_8008AAB4;
 extern signed char D_800827C2;
 s32 setActiveItem();
-s32 func_80019090();
+s32 copyBlinkPosition();
 s32 announcePinCount();
 s32 func_8001FBC0();
 s32 func_8001FBDC();
@@ -29,7 +29,7 @@ s32 func_80047B44();
 extern s32 currentPlayer;
 extern s32 playerNameTable[];
 extern char blinkListHead[];
-extern s8 D_80082D58;
+extern s8 pinScoringResetFlag;
 extern s32 D_80082D60;
 extern s32 D_80082EB8;
 extern s32 D_80082EC0;
@@ -78,7 +78,7 @@ s32 func_800193F4(void *arg0) {
     if ((M2C_FIELD(playerNameTable[currentPlayer], u8 *, 0x18) ^ 1) == 0) {
         if (D_80083978[0] != D_80083978[1]) {
             D_80082D60 = 0;
-            D_80082D58 = 1;
+            pinScoringResetFlag = 1;
             if (D_80082EB8 != 0) {
                 syncEntryTable(D_800926E8);
                 D_80082EB8 = 0;
@@ -134,7 +134,7 @@ s32 func_800193F4(void *arg0) {
                     M2C_FIELD(arg0, u16 *, 0x22) = 0U;
                 } else {
                     func_8001FBC0(D_80083950);
-                    func_80019090();
+                    copyBlinkPosition();
                     M2C_FIELD(arg0, u16 *, 0x22) = 0U;
                 }
 block_39:

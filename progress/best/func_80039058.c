@@ -21,7 +21,7 @@ extern unsigned char D_80089860;
 void packPlayerRecord();
 void startVoiceRequest();
 void releaseVoiceNode();
-s32 func_8003FE98();
+s32 findLowestSetBit();
 extern char playerRecs[];
 extern s32 currentPlayer;
 extern char playerNames[];
@@ -55,7 +55,7 @@ s32 func_80039058(void *arg0, u8 arg1, s32 arg2) {
         if (D_800827B8 == D_80082E90) {
             var_a0 = M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), u8 *, 0x18) == 1;
         }
-        if ((var_a0 != 0) && (M2C_FIELD(((func_8003FE98((s32) &D_8008E9B0, M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), u8 *, 0x2C)) * 4) + D_8008E9B0), s32 *, 0xC) == 0)) {
+        if ((var_a0 != 0) && (M2C_FIELD(((findLowestSetBit((s32) &D_8008E9B0, M2C_FIELD((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), u8 *, 0x2C)) * 4) + D_8008E9B0), s32 *, 0xC) == 0)) {
             temp_a1 = ((((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0) - (s32) &playerNames) / 92U) * 0x1C4) + playerRecs;
             M2C_FIELD(temp_a1, u8 *, 0x1B8) = arg1;
             packPlayerRecord((((struct __rows_D_80081AD0_4 *)playerNameTable)->e[currentPlayer].m0), temp_a1, 1);

@@ -9,7 +9,7 @@ extern char D_8007819C[];
 extern char D_80078428[];
 extern char D_80078430[];
 extern char D_80078438[];
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern char D_8008C3D0[];
 extern char D_8008C410[];
 extern char D_8008DC50[];
@@ -27,7 +27,7 @@ void func_8003AEBC(s32 arg0) {
     void *temp_s1;
     void *temp_s1_3;
 
-    if (D_8008B3DC == 0xE) {
+    if (oilPatternIndex == 0xE) {
         { u8 *bp = D_8008DC50; temp_s1 = bp + arg0 * 8; }
         initSprite(D_8008C410, (*(s32 *)((s8 *)temp_s1 + 4)), D_8007819C, D_8008DC80);
         initSprite(D_8008C3D0, ((*(s32 *)((s8 *)temp_s1 + 4))), D_8007819C, D_8008DC80);

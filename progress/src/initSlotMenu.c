@@ -1,7 +1,7 @@
 s32 initObjectAtPos ( ) ;
 extern char containerObjectType [ ] ;
 extern char D_80076580 [ ] ;
-extern char D_80089930 [ ] ;
+extern char matchState [ ] ;
 extern char D_80089A14 [ ] ;
 extern char D_80089A54 [ ] ;
 extern char D_80089A94 [ ] ;
@@ -13,7 +13,7 @@ extern char setupPanelD [ ] ;
 /* Builds the slot menu: a header record, four positioned items, and four entry records pointing at them. */ void initSlotMenu ( void ) {
     char * menu ;
     char * entry ;
-    menu = D_80089930 ;
+    menu = matchState ;
     * ( void * * ) ( menu + 0x10 ) = containerObjectType ;
     entry = menu + 8 ;
     * ( void * * ) ( entry + 4 ) = entry ;

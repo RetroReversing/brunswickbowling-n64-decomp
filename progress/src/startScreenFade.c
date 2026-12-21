@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK releaseFadeTask(s32);                         /* extern */
-s32 func_8004E814(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
+s32 addTypeTwoListEntry(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
 extern M2C_UNK D_8009CE10;
 extern s32 fadeTask;
 extern s32 fadeColor;
@@ -29,5 +29,5 @@ extern M2C_UNK func_8004F498;
     fadeColor = color & 0xFFFFFF;
     fadeDuration = duration;
     fadeElapsed = 0;
-    fadeTask = func_8004E814(&func_8004F498, &D_8009CE10, 0);
+    fadeTask = addTypeTwoListEntry(&func_8004F498, &D_8009CE10, 0);
 }

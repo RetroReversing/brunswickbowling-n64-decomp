@@ -7,7 +7,7 @@ extern void func_80071210(u32);
 extern void func_80071220(u32);
 extern void savePiTimingRegs();
 extern s32 readWordUncached(u32, u32 *);
-extern s32 func_800712A0(u32, u32);
+extern s32 piTryWriteWord(u32, u32);
 extern s32 func_800A2A30(u32, u32 *);
 extern u64 func_800570C0(u64, u64);
 extern void osInvalICache(void *, u32);
@@ -37,7 +37,7 @@ void func_80070E00(void) {
     func_80071210(0x01000800);
     while (readWordUncached(0x1FC007FC, &pifStatus)) {
     }
-    while (func_800712A0(0x1FC007FC, pifStatus | 8)) {
+    while (piTryWriteWord(0x1FC007FC, pifStatus | 8)) {
     }
     *(Vec4 *) 0x80000000 = func_80066DC0;
     *(Vec4 *) 0x80000080 = func_80066DC0;

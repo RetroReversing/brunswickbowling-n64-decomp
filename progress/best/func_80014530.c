@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK *updateCameraMatrix(M2C_UNK *);                  /* extern */
-M2C_UNK func_800473DC(s32, f64 *);                  /* extern */
+M2C_UNK copyVec3ToDoubleNegZ(s32, f64 *);                  /* extern */
 M2C_UNK func_80047C24(M2C_UNK *, u8, f64 *, f64 *, f64 *); /* extern */
 extern f64 D_80073E40;
 extern f64 D_80073E48;
@@ -102,7 +102,7 @@ f64 __repair_phase_var_fv0_2;
         if (M2C_FIELD(arg0, s32 *, 0) != 0) {
             M2C_FIELD(&D_800826B8, f64 *, 8) = M2C_FIELD(&D_800826B8, f64 *, 0x10) = (0.0f);
             do { do { M2C_FIELD(&D_800826B8, f64 *, 0) = __repair_fzero; } while (0); } while (0);
-            do { func_800473DC(M2C_FIELD(arg0, s32 *, 0), &m2c_initial_frame.view_sp18.value); } while (0);
+            do { copyVec3ToDoubleNegZ(M2C_FIELD(arg0, s32 *, 0), &m2c_initial_frame.view_sp18.value); } while (0);
             do { temp_v1 = M2C_FIELD(arg0, u8 *, 0x38); } while (0);
             if (temp_v1 & 0x20) {
                 f64 var_fv0_a1;
@@ -131,7 +131,7 @@ f64 __repair_phase_var_fv0_2;
         if (M2C_FIELD(arg0, s32 *, 4) != 0) {
             M2C_FIELD(hoist_D_800826A0, f64 *, 8) = M2C_FIELD(hoist_D_800826A0, f64 *, 0x10) = __repair_fzero;
             M2C_FIELD(hoist_D_800826A0, f64 *, 0) = __repair_fzero;
-            do { func_800473DC(M2C_FIELD(arg0, s32 *, 4), &m2c_initial_frame.view_sp18.value); } while (0);
+            do { copyVec3ToDoubleNegZ(M2C_FIELD(arg0, s32 *, 4), &m2c_initial_frame.view_sp18.value); } while (0);
             temp_v1_2 = M2C_FIELD(arg0, u8 *, 0x38);
             if (temp_v1_2 & 4) {
                 var_fv0_2 = m2c_initial_frame.view_sp18.value;

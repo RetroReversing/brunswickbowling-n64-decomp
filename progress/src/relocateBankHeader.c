@@ -4,7 +4,7 @@
 /* identical to func_80064FEC in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BF74 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C13C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80012B0C in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to callSubobjectVirtualAt in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FBCFC in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080BDC in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027D30 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */

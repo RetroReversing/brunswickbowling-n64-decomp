@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 *heapAllocAligned();
-s32 func_8004E814();
+s32 addTypeTwoListEntry();
 s32 memsetBytes();
 extern s32 scoreCellBuf;
 extern s32 D_8009C778;
@@ -51,5 +51,5 @@ void allocScoreBuffers(void) {
         scoreCellBuf = *cellBlock;
     }
     memsetBytes(scoreCellBuf, -1, 0xBB8);
-    func_8004E814(&func_80048724, D_8009CE10, 0x3FD3);
+    addTypeTwoListEntry(&func_80048724, D_8009CE10, 0x3FD3);
 }

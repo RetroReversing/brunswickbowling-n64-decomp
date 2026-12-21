@@ -32,14 +32,14 @@ typedef struct BreakInfo {
 extern void __rmonSendReply(KKHeader*, s32, s32);
 extern BreakInfo tempBreakTarget[];
 extern BreakInfo D_800A82F8[];
-extern u32 __rmonReadWordAt(u32*);
-extern void __rmonWriteWordTo(u32*, u32);
+extern u32 rmonReadWordAt(u32*);
+extern void rmonWriteWordBlocking(u32*, u32);
 extern void osWritebackDCache(void*, s32);
 extern void osInvalICache(void*, s32);
 
 /* Handles a remote-debugger request to set a software breakpoint at request->addr.
  * Uses a free slot in the break table (method 1 selects the safe table, which
- * writes through __rmonWriteWordTo), patches the instruction with a BREAK code
+ * writes through rmonWriteWordBlocking), patches the instruction with a BREAK code
  * encoding the slot index, and replies with the slot number and saved instruction. */
 /**
  * Comment only; the name and locals already read clearly.
@@ -76,8 +76,8 @@ s32 __rmonSetBreak(KKHeader* header) {
 
     if (whichBreak->breakAddress == NULL) {
         if (header->method == 1) {
-            whichBreak->oldInstruction = __rmonReadWordAt(request->addr);
-            __rmonWriteWordTo(request->addr, ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD);
+            whichBreak->oldInstruction = rmonReadWordAt(request->addr);
+            rmonWriteWordBlocking(request->addr, ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD);
         } else {
             whichBreak->oldInstruction = *request->addr;
             *request->addr = ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD;

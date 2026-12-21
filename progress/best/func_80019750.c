@@ -18,8 +18,8 @@ extern M2C_UNK D_800746F4;
 extern s32 currentPlayer;
 extern M2C_UNK playerNames;
 extern M2C_UNK blinkListHead;
-extern M2C_UNK D_80089B40;
-extern M2C_UNK pinScoringDisabled;
+extern M2C_UNK blinkContainer;
+extern M2C_UNK playerPinRecords;
 
 void func_80019750(void) {
     u8 sp20[0x20];
@@ -38,13 +38,13 @@ void func_80019750(void) {
     u8 *ab;
 
     var_s1 = 0;
-    if ((nextTurnWraps((ab = (u8 *)&pinScoringDisabled), currentPlayer) != 0) || (*(s32 *)(ab + 0x30) == 2))
+    if ((nextTurnWraps((ab = (u8 *)&playerPinRecords), currentPlayer) != 0) || (*(s32 *)(ab + 0x30) == 2))
     {
         var_s1 = 1;
     }
     if (var_s1 != 0)
     {
-        ab = (u8 *)&pinScoringDisabled;
+        ab = (u8 *)&playerPinRecords;
         if (*(s32 *)(ab + 0x30) == 1)
         {
             var_v1 = 0;
@@ -85,7 +85,7 @@ void func_80019750(void) {
                 }
                 sprintfToBuffer(sp100, &D_80074694, *(s32 *)(ab + 0x20), var_a3_4, sp20);
             }
-            var_a0 = &D_80089B40;
+            var_a0 = &blinkContainer;
             func_8002A890(var_a0, &blinkListHead, 0x1388, sp40, sp80, spC0, sp100, 0);
         }
         else
@@ -111,14 +111,14 @@ void func_80019750(void) {
             }
             else
             {
-                var_a0 = &D_80089B40;
+                var_a0 = &blinkContainer;
             }
             }
             else
             {
                 if (*(s32 *)(ab + 0x30) != 0)
                 {
-                    var_a0 = &D_80089B40;
+                    var_a0 = &blinkContainer;
                 }
                 else
                 {
@@ -154,7 +154,7 @@ void func_80019750(void) {
                     }
                 }
             }
-            var_a0 = &D_80089B40;
+            var_a0 = &blinkContainer;
             func_8002A890(var_a0, &blinkListHead, 0x1388, sp40, sp80, spC0, sp100, 0);
         }
     }

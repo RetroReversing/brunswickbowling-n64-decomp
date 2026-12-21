@@ -5,7 +5,7 @@ s32 func_800149E4();
 s32 queueItem();
 s32 listInsertAfter();
 s32 startVoiceRequest();
-s32 func_8004217C();
+s32 pushObjectSlot();
 extern char D_800825D8[];
 extern char D_80082F78[];
 extern char D_800833B0[];
@@ -41,7 +41,7 @@ s32 func_80022624(void *arg0, s32 arg1, s32 arg2) {
     
     { char *base = (char *)&D_8008C8F4; *(short *)(base + 0x12) = 0x14; startVoiceRequest(base, 0); }
     func_800149E4(D_800825D8);
-    func_8004217C(hudRec, 5);
+    pushObjectSlot(hudRec, 5);
     return 0;
     D_80083B8C = 1;
     D_80083B90 = 1;

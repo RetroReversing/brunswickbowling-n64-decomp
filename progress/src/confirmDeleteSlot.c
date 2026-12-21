@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 extern M2C_UNK deleteConfirmStrings;
 extern M2C_UNK D_80083280;
-extern M2C_UNK D_80083430;
+extern M2C_UNK sentinelNode;
 extern M2C_UNK messageObjB;
 extern M2C_UNK saveStream;
 extern s32 pendingDeleteSlot;
@@ -29,7 +29,7 @@ s32 confirmDeleteSlot(s32 slot) {
         isEmpty = *((u8 *)record + 1) == 0;
     }
     if (isEmpty != 0) {
-        menu = &D_80083430;
+        menu = &sentinelNode;
     } else {
         menu = &messageObjB;
     }

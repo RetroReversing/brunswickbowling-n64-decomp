@@ -1,5 +1,5 @@
 s32 getSlotLabel();
-s32 func_800386FC();
+s32 releaseAndFlushSlot();
 s32 loadObject();
 s32 setObjectTilt();
 s32 setObjectPos(s32, f32, f32, f32);
@@ -9,7 +9,7 @@ s32 func_8005A970();
 extern char D_80077FF8[];
 extern s32 currentPlayer;
 extern char playerNameTable[];
-extern s32 D_8008B3DC;
+extern s32 oilPatternIndex;
 extern char D_800926E8[];
 void func_8003875C(s32 arg0, s32 arg1)
 {
@@ -30,7 +30,7 @@ void func_8003875C(s32 arg0, s32 arg1)
   u16 temp_a0;
   u32 var_t4;
   void *temp_v0;
-  do { func_800386FC(); } while (0);
+  do { releaseAndFlushSlot(); } while (0);
   getSlotLabel(*((u8 *) (((s8 *) (*(s32 *)((currentPlayer * 4) + held_D_80081AD0))) + 0x19)), sp28, &sp30, &sp34);
   func_8005A970(sp18, sp28);
   if (arg1 != 0)
@@ -47,7 +47,7 @@ void func_8003875C(s32 arg0, s32 arg1)
   else
   {
     /*__repair_loop_weight*/do {do {do { var_t4 = 0; } while (0);} while (0);} while (0);
-    if (D_8008B3DC == 0xE)
+    if (oilPatternIndex == 0xE)
     {
       var_t2 = 0;
       loop_6:

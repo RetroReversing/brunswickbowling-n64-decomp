@@ -21,16 +21,16 @@ s32 func_80014530();
 s32 initPlayerList();
 s32 startLegalScreen();
 s32 applyAudioSettings();
-s32 func_800379D0();
+s32 clearFlagRun();
 s32 func_80038EF0();
 s32 updateSpriteSlots();
 s32 initSceneObjects();
-s32 func_8003F2F0();
+s32 initScoreScreenObj();
 s32 func_8003F358();
 s32 func_8003F8BC();
 s32 recordContPadSlot();
 s32 getChangedEntryMask();
-s32 func_80041690();
+s32 startPfsOpIfIdle();
 s32 showLegalSprite();
 s32 finishHudFrame();
 s32 randomizeUiSprite();
@@ -43,10 +43,10 @@ extern s32 D_80082040;
 extern char blinkListHead[];
 extern char scoreScreenObj[];
 extern char D_800890E8[];
-extern char D_800891B0[];
+extern char spareSlotTable[];
 extern char pendingVoice[];
 extern char voiceSlotBase[];
-extern char D_8008CC80[];
+extern char voiceContainer[];
 extern char D_8008E9B0[];
 extern char pfsOpState[];
 extern char hudRec[];
@@ -74,10 +74,10 @@ typedef struct { unsigned char head[0x8]; int field; } __repair_view8_s32;
     showLegalSprite(hudRec, D_8007795C);
     waitFrames(0x78);
     flashRecordFlag(hudRec, 1);
-    applyAudioSettings(D_800891B0);
-    func_80041690(pfsOpState);
+    applyAudioSettings(spareSlotTable);
+    startPfsOpIfIdle(pfsOpState);
     initPlayerList(blinkListHead);
-    func_8003F2F0(scoreScreenObj);
+    initScoreScreenObj(scoreScreenObj);
     startLegalScreen(D_800890E8);
     (((__repair_view9C_s32 *)&scoreScreenObj)->field) = 0;
     (((__repair_viewA0_s32 *)&scoreScreenObj)->field) = 0;
@@ -86,7 +86,7 @@ for (;;)
     buttons = getChangedEntryMask(D_8008E9B0) & 0xFF;
     loop_goto_1:
     {
- do { if ((buttons != 0) && ((*(int *)((char *)(__base_D_8008CC80 = D_8008CC80) + 0x1c)) == 0)) {
+ do { if ((buttons != 0) && ((*(int *)((char *)(__base_D_8008CC80 = voiceContainer) + 0x1c)) == 0)) {
         func_80038EF0(__base_D_8008CC80, buttons, (((__repair_view34_s32 *)&pendingVoice)->field) == 0);
     } } while (0);
     }
@@ -95,7 +95,7 @@ for (;;)
         goto loop_goto_1;
     }
     func_8003F8BC(D_8008E9B0, 1);
-    func_800379D0(voiceSlotBase);
+    clearFlagRun(voiceSlotBase);
     taskFuncs = M2C_FIELD(task, void **, 0x10);
     M2C_FIELD(taskFuncs, s32 (**)(void *), 0x14)(task + M2C_FIELD(taskFuncs, s16 *, 0x10));
     if (D_80082040 != 0) {

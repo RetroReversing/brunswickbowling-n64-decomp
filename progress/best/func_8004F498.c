@@ -5,8 +5,8 @@ extern f64 D_80079C08;
 extern f64 D_80079C10;
 extern f64 D_80079C18;
 extern f32 D_80079C20;
-extern u16 D_8009CBD0;
-extern u16 D_8009CBE4;
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
 extern void *fadeTask;
 extern s32 fadeColor;
 extern f32 fadeElapsed;
@@ -29,8 +29,8 @@ void func_8004F498(void) {
     src.b = 0;
     iv = D_8009DB84;
     dv = (f64) iv;
-    src.c = D_8009CBD0 - 1;
-    src.d = D_8009CBE4 - 1;
+    src.c = defaultViewWidth - 1;
+    src.d = defaultViewHeight - 1;
     dst = src;
     if (iv < 0) {
         dv += D_80079C00;

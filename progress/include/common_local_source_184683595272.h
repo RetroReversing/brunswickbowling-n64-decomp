@@ -99,8 +99,8 @@ s32 __rmonListBreak(s32 arg0) ;
  * kernel_022, joined by absolute .L label syms). The jal'd 0x80008454 /
  * 0x80008498 / 0x8000857C are other rmon functions 0x400 lower (kernel
  * jal targets sit 0x400 above our symbol numbering) and stay absolute
- * undefined_syms entries. Callees, real names: 6A98 __rmonReadWordAt,
- * 6A50 __rmonWriteWordTo, 31F0 osWritebackDCache, 5350 osInvalICache,
+ * undefined_syms entries. Callees, real names: 6A98 rmonReadWordAt,
+ * 6A50 rmonWriteWordBlocking, 31F0 osWritebackDCache, 5350 osInvalICache,
  * 73F8 __rmonSendReply. rmon_RCPbreakpoints = rspBreakpoints,
  * rmon_breakpoints = breakpoints (16 x {addr, old instruction}). */
 typedef struct { u32 *breakAddress; u32 oldInstruction; } BreakInfo;
@@ -108,8 +108,8 @@ typedef struct { s32 pad0; u8 code; u8 pad5[4]; u8 method; u8 padA[2]; s32 objec
 typedef struct { s32 pad0; u8 code; u8 pad5; s16 error; s32 pad8; s32 object; s32 bp; s32 pad14; } BkptReply;
 extern BreakInfo D_8001FEF8[];
 extern BreakInfo D_8001FE70[];
-extern u32 __rmonReadWordAt(u32 *);
-extern void __rmonWriteWordTo(u32 *, u32);
+extern u32 rmonReadWordAt(u32 *);
+extern void rmonWriteWordBlocking(u32 *, u32);
 extern void func_800031F0(void *, s32);
 extern void func_80005350(void *, s32);
 extern void __rmonSendReply(void *, s32, s32);

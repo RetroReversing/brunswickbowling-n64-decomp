@@ -2,9 +2,9 @@ s32 piWriteWord(u32, u32);
 s32 readRomWord(u32);
 void spinDelay(s32);
 void loadCartBlockToRam(void);
-s32 func_80056764(void);
+s32 getCpuStatus(void);
 void transferCartBlock(s32);
-void func_80056770(s32);
+void setCpuStatus(s32);
 extern s32 D_800A4EB8;
 extern u8 D_800A5060;
 extern u8 D_800A5062;
@@ -41,7 +41,7 @@ void serviceCartMailbox(void)
                     D_800A4EB8 &= ~1;
                     D_800A5060 = 0;
                     D_800A5062 = 0;
-                    func_80056770(func_80056764() & ~1);
+                    setCpuStatus(getCpuStatus() & ~1);
                     break;
                 case 19:
                     D_800A5062 = 0;

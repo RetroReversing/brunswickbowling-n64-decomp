@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002C8A4(M2C_UNK *);                   /* extern */
+M2C_UNK initBowlerEntries(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80076A68;
 extern M2C_UNK D_80076AB0;
 extern M2C_UNK D_80089E00;
@@ -34,7 +34,7 @@ extern M2C_UNK *D_8008A3B8;
     rec = &D_80089E00;
     recIndex = 5;
     do {
-        func_8002C8A4(rec);
+        initBowlerEntries(rec);
         recIndex -= 1;
         rec += 55;
     } while (recIndex != -1);

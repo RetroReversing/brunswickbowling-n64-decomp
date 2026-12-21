@@ -19,7 +19,7 @@ s32 isPlayerIdFree();
 extern s32 blinkListHead;
 extern s32 D_80082F78;
 extern char matchModeState[];
-extern char D_8008E7F0[];
+extern char sentinelRootObject[];
 
 s32 startMatchIfReady(void *gameState) {
     s32 playerFree;
@@ -42,7 +42,7 @@ __shared_return_0:
         }
         (*(s32 *)((s8 *)gameState + 0x548C)) = 1;
         (*(s32 *)((s8 *)gameState + 0x5488)) = 1;
-        startParams = (s8 *)D_8008E7F0;
+        startParams = (s8 *)sentinelRootObject;
         (*(s32 *)(startParams + 0x50)) = 2;
         (*(s32 *)(startParams + 0x54)) = 0;
         (*(s32 *)(startParams + 0x58)) = 0;
