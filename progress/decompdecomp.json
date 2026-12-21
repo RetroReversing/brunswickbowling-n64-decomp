@@ -14616,6 +14616,19 @@
    "timeout": 20,
    "function": "setAudioFuncs",
    "vram": 2147860172
+  },
+  "376756:2147860404": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "setActorCommandCallback",
+   "vram": 2147860404
   }
  },
  "instructions": "",
@@ -24399,6 +24412,11 @@
   },
   "setAudioFuncs": {
    "vram": 2147860172,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "setActorCommandCallback": {
+   "vram": 2147860404,
    "matched_by": "autopilot",
    "readable": true
   }
