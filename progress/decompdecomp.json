@@ -14182,6 +14182,22 @@
    "timeout": 20,
    "function": "readStreamByteToCA",
    "vram": 2147870052
+  },
+  "386660:2147870308": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "readFieldBcAndAdvance",
+   "vram": 2147870308
   }
  },
  "instructions": "",
@@ -23558,6 +23574,11 @@
   },
   "readStreamByteToCA": {
    "vram": 2147870052,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "readFieldBcAndAdvance": {
+   "vram": 2147870308,
    "matched_by": "autopilot",
    "readable": true
   }
