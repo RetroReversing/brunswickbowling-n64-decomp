@@ -14454,6 +14454,22 @@
    "timeout": 20,
    "function": "isObjectWord18Zero",
    "vram": 2147627892
+  },
+  "184184:2147667832": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "getRollStatePtr",
+   "vram": 2147667832
   }
  },
  "instructions": "",
@@ -14928,7 +14944,8 @@
   "code_8000EBB0_02A840": "common_code_8000EBB0_02A840.h",
   "code_8000EBB0_02A84C": "common_code_8000EBB0_02A84C.h",
   "code_8000EBB0_02A880": "common_code_8000EBB0_02A880.h",
-  "code_8000EBB0_02AAB4": "common_code_8000EBB0_02AAB4.h"
+  "code_8000EBB0_02AAB4": "common_code_8000EBB0_02AAB4.h",
+  "code_8000EBB0_02CF78": "common_code_8000EBB0_02CF78.h"
  },
  "functions": {
   "func_80003390": {
@@ -24067,6 +24084,11 @@
   },
   "getObjectWord114": {
    "vram": 2147658420,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "getRollStatePtr": {
+   "vram": 2147667832,
    "matched_by": "autopilot",
    "readable": true
   }
