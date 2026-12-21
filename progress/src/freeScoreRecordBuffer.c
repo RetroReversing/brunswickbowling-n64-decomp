@@ -16,7 +16,7 @@ M2C_UNK freeFromScoreHeap(s32, s32);                    /* extern */
 void *func_80050774();                              /* extern */
 extern s32 scoreHeap;
 
-/* Frees the score record's cached buffer back to scoreHeap, if it has one, and clears the record's buffer pointer at +0.1C. */ void freeScoreRecordBuffer(void) {
+/* Frees the score record's cached buffer back to scoreHeap, if it has one, and clears the record's buffer pointer at +0x1C. */ void freeScoreRecordBuffer(void) {
     s32 buffer;
     void *record;
 
