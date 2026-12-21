@@ -13446,6 +13446,22 @@
    "timeout": 20,
    "function": "stopSoundVoiceTask",
    "vram": 2147769960
+  },
+  "275088:2147758736": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "clearRoundStartState",
+   "vram": 2147758736
   }
  },
  "instructions": "",
@@ -22554,6 +22570,11 @@
   },
   "stopSoundVoiceTask": {
    "vram": 2147769960,
+   "matched_by": "autopilot",
+   "readable": true
+  },
+  "clearRoundStartState": {
+   "vram": 2147758736,
    "matched_by": "autopilot",
    "readable": true
   }
