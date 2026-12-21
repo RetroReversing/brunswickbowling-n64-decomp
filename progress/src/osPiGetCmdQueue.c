@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 piManagerReady;
 extern s32 D_80097908;
 
-s32 osPiGetCmdQueue(void) {
+/* Returns the PI command queue handle, or 0 if the PI manager has not been initialized yet. */ s32 osPiGetCmdQueue(void) {
     if (piManagerReady == 0) {
         return 0;
     }
