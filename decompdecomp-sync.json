@@ -3854,16 +3854,16 @@
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
     },
     {
-      "function": "alFxParamHdl",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (rmonEventQueue). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
     },
     {
       "function": "drawTextLine",
       "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x3977E (in or after func_80039738); sizes 8388608 vs 8388608\n"
+    },
+    {
+      "function": "alFxParamHdl",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x63856 (in or after alFxParamHdl); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
