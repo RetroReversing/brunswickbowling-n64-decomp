@@ -16968,6 +16968,22 @@
    "timeout": 20,
    "function": "func_8002F100",
    "vram": 2147676416
+  },
+  "117616:2147601264": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8001CB70",
+   "vram": 2147601264
   }
  },
  "instructions": "",
@@ -17561,7 +17577,8 @@
   "code_8000EBB0_02E5F8_02E600": "common_code_8000EBB0_02E5F8_02E600.h",
   "code_8000EBB0_02EBE8_02EBF0": "common_code_8000EBB0_02EBE8_02EBF0.h",
   "code_8000EBB0_017D3C_018E00": "common_code_8000EBB0_017D3C_018E00.h",
-  "code_8000EBB0_02F0F8_02F100": "common_code_8000EBB0_02F0F8_02F100.h"
+  "code_8000EBB0_02F0F8_02F100": "common_code_8000EBB0_02F0F8_02F100.h",
+  "code_8000EBB0_01C0BC_01CB70": "common_code_8000EBB0_01C0BC_01CB70.h"
  },
  "functions": {
   "func_80003390": {
@@ -27571,6 +27588,11 @@
   "func_8002F100": {
    "vram": 2147676416,
    "matched_by": "manual-9c416f51fdf54a95",
+   "readable": false
+  },
+  "func_8001CB70": {
+   "vram": 2147601264,
+   "matched_by": "manual-27ca6d3eef2349e1",
    "readable": false
   }
  },
