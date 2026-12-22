@@ -123133,6 +123133,108 @@
    "vram": 2147675120,
    "unit": "code_8000EBB0_02EBE8_02EBF0",
    "mode": "rom"
+  },
+  "func_80018E00": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "119081116a12457bbfec65d85bef1f1189f65e6cf72a072fb6bdef52e5139541",
+   "recorded_at": 1797965267.896939,
+   "attempt_id": 184683632632,
+   "source_sha256": "2cc4238d1234aa33cf7c25ba3057e2e35fac084199b2c5b2f949e3c99e117d64",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "a8d29a484a6ed225f5da4f07151ada4384927c0210e79d05076da28bdb8fc578",
+   "relocations_sha256": "2b2b1cb3e8c82eef691ccd204d6d69a36296747efdea23c069ef3e184a8d9323",
+   "vram": 2147585536,
+   "unit": "code_8000EBB0_017D3C_018E00",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -124782,7 +124884,8 @@
   "4f9eb285e14d4e163c44aced710855e7d66479af55630d3a0fe1ad6e4efe663a": "typedef struct { u8 pad[0x40]; } MenuItem;\ntypedef struct { s16 delta; s16 pad; s32 (*fn)(void *, void *, s32); } VEntry;\ntypedef struct { s32 value; VEntry *vtable; } PosList;\nextern MenuItem D_80081CE8[];\nextern u8 D_800891B8[][0x10];\nextern s32 D_80089D20, D_80089D24, D_80089D28, D_80089D2C, D_80089D30;\nextern char D_8008FD78[];\nextern char D_80013758[], D_80013490[], D_800134D0[], D_8001373C[], D_800136C0[];\nextern char D_80076830[], D_80083744[];\nvoid initMenuItem(void *, s32, void *, s32, void *);\nvoid setObjectPos(void *, f32, f32, f32);\nvoid func_80023E08(void *, s32, s32, s32, s32);\n\ntypedef struct { u8 pad[0x30]; void *unk30; void *unk34; s32 unk38; s16 unk3C; } Panel;\n\nvoid func_8002B550(Panel *arg0) {\n    s32 n;\n    MenuItem *items;\n    PosList *list;\n    u8 (*pos)[0x10];\n\n    arg0->unk38 = 0;\n    setObjectPos(D_8008FD78, -75.0f, -160.0f, 40.0f);\n    n = 3;\n    items = D_80081CE8;\n    pos = D_800891B8;\n    initMenuItem(&items[0], D_80089D20, pos[0], 0xE, D_80013758);\n    initMenuItem(&items[1], D_80089D24, pos[1], 0xE, D_80013490);\n    initMenuItem(&items[2], D_80089D28, pos[3], 0xE, D_800134D0);\n    arg0->unk3C = n;\n    initMenuItem(&items[n], D_80089D2C, pos[2], 0xE, D_8001373C);\n    n = 5;\n    initMenuItem(&items[4], D_80089D30, pos[4], 0xE, D_800136C0);\n    arg0->unk30 = D_80076830;\n    arg0->unk34 = D_80083744;\n    func_80023E08(arg0, 0xA, 0x4A, 0x14A, n);\n    list = (PosList *)((u8 *)pos - 8);\n    list->value = list->vtable[1].fn((char *)list + list->vtable[1].delta, list, 0);\n}\n",
   "2a6be6db72d78997da5d582ec9c74fb8de054361f5ab1f83db36d689c3ce2896": "extern char D_8008B3A4[];\nvoid initScoreScreenGroup(void *);\nvoid func_8002B8A0(void) {\n    initScoreScreenGroup(D_8008B3A4);\n}\n",
   "d4971b97cb822830f0564fd902cb84b7ef23d234266308470ad1f2950ea06f8f": "void unlinkBlinkNode(void *);\ns32 func_8002E600(void *ctx, s32 data, s32 eventId) {\n    if (eventId < 0x20C) {\n        if (eventId >= 0x209) {\n            unlinkBlinkNode(ctx);\n        }\n    }\n    return 0;\n}\n",
-  "a975566e53e2e32b0f5992d025731dd647934089dd95dc81047de3e036ca94b2": "typedef struct { u8 pad[0x5C]; } Sample;\nextern s32 D_80089028[];\nextern s32 D_8008AB10;\nextern s32 D_8007DA40;\nextern Sample D_8007F618[];\nvoid accumulateSampleTime(void *);\nvoid func_8002EDE0(void);\nvoid func_8002EBF0(s32 *arg0) {\n    s32 i;\n    arg0[5] = 0;\n    if (D_80089028[0] != 0) {\n        func_8002EDE0();\n    } else if (D_8008AB10 != 0) {\n        for (i = 0; i < D_8007DA40; i++) {\n            accumulateSampleTime(&D_8007F618[i]);\n        }\n    }\n}\n"
+  "a975566e53e2e32b0f5992d025731dd647934089dd95dc81047de3e036ca94b2": "typedef struct { u8 pad[0x5C]; } Sample;\nextern s32 D_80089028[];\nextern s32 D_8008AB10;\nextern s32 D_8007DA40;\nextern Sample D_8007F618[];\nvoid accumulateSampleTime(void *);\nvoid func_8002EDE0(void);\nvoid func_8002EBF0(s32 *arg0) {\n    s32 i;\n    arg0[5] = 0;\n    if (D_80089028[0] != 0) {\n        func_8002EDE0();\n    } else if (D_8008AB10 != 0) {\n        for (i = 0; i < D_8007DA40; i++) {\n            accumulateSampleTime(&D_8007F618[i]);\n        }\n    }\n}\n",
+  "2cc4238d1234aa33cf7c25ba3057e2e35fac084199b2c5b2f949e3c99e117d64": "typedef struct { u8 pad[0xA0]; s32 unkA0; u8 pad2[0xCC - 0xA4]; } Rec904A4;\ntypedef struct { u8 b[0x2C0]; } Block2C0;\ntypedef struct { u8 pad[0x2E]; Block2C0 current; Block2C0 saved; } State827A4;\nextern s8 D_80082D58[];\nextern s32 D_8008E9E0;\nextern s32 D_80092788[], D_800926BC[], D_80092524[], D_800925F0[];\nextern Rec904A4 D_800904A4[];\nextern u8 D_80082568[];\nextern State827A4 D_800827A4;\nextern u8 D_80082D70[];\nvoid func_800149E4(void *);\nvoid func_80017D3C(void *);\n\nvoid func_80018E00(s32 *arg0) {\n    s32 i = 0;\n\n    D_80082D58[0] = 0;\n    arg0[5] = 3;\n    arg0[6] = D_8008E9E0;\n    D_80092788[0] = 1;\n    D_800926BC[0] = 1;\n    D_80092524[0] = 1;\n    D_800925F0[0] = 1;\n    while (1) {\n        if (i < 10) {\n            D_800904A4[i].unkA0 = 1;\n            i++;\n        } else {\n            break;\n        }\n    }\n    func_800149E4(D_80082568);\n    {\n        State827A4 *state = &D_800827A4;\n        state->current = state->saved;\n    }\n    func_80017D3C(D_80082D70);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
