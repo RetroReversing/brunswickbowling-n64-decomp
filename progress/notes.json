@@ -3845,14 +3845,6 @@
   "score_after": 15062
  },
  {
-  "function": "drawTextLine",
-  "text": "Profile probe: this saved C scores 19256 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 23228 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345884.078631,
-  "score_before": 23228,
-  "score_after": 19256
- },
- {
   "function": "func_8000436C",
   "text": "Profile probe: this saved C scores 38367 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), 44608 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4051,14 +4043,6 @@
   "created_at": 1796346050.85006,
   "score_before": 17022,
   "score_after": 12835
- },
- {
-  "function": "drawTextLine",
-  "text": "Profile probe: this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 18609 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346056.59548,
-  "score_before": 18609,
-  "score_after": 14703
  },
  {
   "function": "func_80030EF8",
@@ -8126,15 +8110,6 @@
   "score_before": 8375,
   "score_after": 240,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af57b114367a9dac9f346d25c940191b008b078416bbeab520287aa6cfc8b2cc"
- },
- {
-  "function": "drawTextLine",
-  "text": "Profile probe: this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 18609 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002862.92046,
-  "score_before": 18609,
-  "score_after": 14703,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9eb4df924655ab88d4a775744a0ba52d9ff44329d19cb12cd5f376de0f15ddcf"
  },
  {
   "function": "func_800570C0",
@@ -17571,14 +17546,6 @@
   "score_after": 7545
  },
  {
-  "function": "drawTextLine",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 18609 under its own settings, so func_80039738 now builds with it (this function only; score 14703). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269097.8411,
-  "score_before": 18609,
-  "score_after": 14703
- },
- {
   "function": "func_800514B0",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 19780 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 26935 under its own settings, so func_800514B0 now builds with it (this function only; score 19780). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18348,15 +18315,6 @@
   "created_at": 1797277682.992318,
   "score_before": 1070,
   "score_after": 1070
- },
- {
-  "function": "drawTextLine",
-  "text": "Best is 305 (saved), down from the 335 draft. Written as a clean switch plus a per-entry loop, not m2c repairs. Remaining 3 rows, all in the switch-case layout: the target shares a store tail (lui v1 once, stores c,b,a from v0) for cases 0-3, and cases 4/6/9/10 share another tail (a,b,c order). My inline per-case stores don't reproduce that, so the two j targets differ (+0x154 vs +0xf4). Also one addu operand order (s2 + f5 at target insn 181) that is unchanged by swapping operands. Tried: goto-based shared tails for all cases (4920, worse), idx from *s4 (helped), temp for m18-4 (helped, 545->305), swapping f5 operand order (no effect).\ngoto shared tails for every case (4920, worse); tail only for cases 2/3 not yet tried\n305 saved; the case-layout rows remain",
-  "by": "claude-haiku-69",
-  "created_at": 1797277866.439085,
-  "score_before": 335,
-  "score_after": 305,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9eb4df924655ab88d4a775744a0ba52d9ff44329d19cb12cd5f376de0f15ddcf"
  },
  {
   "function": "func_80039C20",
@@ -20769,5 +20727,47 @@
   "score_before": 2567,
   "score_after": 2567,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6fe789cc522f6ac4394c4556323c6d9bbb3e145f81d805862c1483b20eba574c"
+ },
+ {
+  "function": "drawTextLine",
+  "text": "Profile probe: this saved C scores 19256 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 23228 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345884.078631,
+  "score_before": 23228,
+  "score_after": 19256
+ },
+ {
+  "function": "drawTextLine",
+  "text": "Profile probe: this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 18609 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346056.59548,
+  "score_before": 18609,
+  "score_after": 14703
+ },
+ {
+  "function": "drawTextLine",
+  "text": "Profile probe: this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 18609 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002862.92046,
+  "score_before": 18609,
+  "score_after": 14703,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9eb4df924655ab88d4a775744a0ba52d9ff44329d19cb12cd5f376de0f15ddcf"
+ },
+ {
+  "function": "drawTextLine",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 14703 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 18609 under its own settings, so func_80039738 now builds with it (this function only; score 14703). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269097.8411,
+  "score_before": 18609,
+  "score_after": 14703
+ },
+ {
+  "function": "drawTextLine",
+  "text": "Best is 305 (saved), down from the 335 draft. Written as a clean switch plus a per-entry loop, not m2c repairs. Remaining 3 rows, all in the switch-case layout: the target shares a store tail (lui v1 once, stores c,b,a from v0) for cases 0-3, and cases 4/6/9/10 share another tail (a,b,c order). My inline per-case stores don't reproduce that, so the two j targets differ (+0x154 vs +0xf4). Also one addu operand order (s2 + f5 at target insn 181) that is unchanged by swapping operands. Tried: goto-based shared tails for all cases (4920, worse), idx from *s4 (helped), temp for m18-4 (helped, 545->305), swapping f5 operand order (no effect).\ngoto shared tails for every case (4920, worse); tail only for cases 2/3 not yet tried\n305 saved; the case-layout rows remain",
+  "by": "claude-haiku-69",
+  "created_at": 1797277866.439085,
+  "score_before": 335,
+  "score_after": 305,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9eb4df924655ab88d4a775744a0ba52d9ff44329d19cb12cd5f376de0f15ddcf"
  }
 ]
