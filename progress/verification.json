@@ -121501,6 +121501,108 @@
    "vram": 2147736796,
    "unit": "code_8003C00C_03DCDC",
    "mode": "rom"
+  },
+  "func_8003FF5C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "119081116a12457bbfec65d85bef1f1189f65e6cf72a072fb6bdef52e5139541",
+   "recorded_at": 1797963472.668606,
+   "attempt_id": 184683632603,
+   "source_sha256": "13c432a6d1ebfaa0f69caaca356321f243ddef30f910140777e180f518cefffd",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "9cc7d1e060153a2a2dcb57862ccc944f12b03a105fb717587a577fcb7a883fcd",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147745628,
+   "unit": "code_8003C00C_03FF5C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -123134,7 +123236,8 @@
   "62cdbad08e1e2c09f75a3a3e37f111fa1b5582f1ef3a459df78108640206aa59": "s32 defaultMessageHandler(void *, s32, s32); /* matched callee */\nvoid func_8003DBCC(void *arg0, s32 arg1, s32 arg2) {\n    defaultMessageHandler(arg0, arg1 & 0xFF, arg2);\n}",
   "da8d97d836c0ad4f5d79e7aa3d3ad16c37e7089a6e761443d90cb7ef768e0a44": "extern char D_80075A20[];\nextern char D_80078BF8[];\nextern char D_8008E760[];\ntypedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_8E760;\nvoid func_8003DBE8(void) {\n    void *listHead;\n\n    ((PtrRec_8E760 *) D_8008E760)->f10 = (s32 *) D_80075A20;\n    listHead = D_8008E760 + 8;\n    *(void **) ((s8 *) listHead + 4) = listHead;\n    ((PtrRec_8E760 *) D_8008E760)->f8 = listHead;\n    ((PtrRec_8E760 *) D_8008E760)->f10 = (s32 *) D_80078BF8;\n}\n",
   "e7970c9189faf46ac63de6e962efc57ac970cc9cb582c66ca5f5038244c66b32": "void func_8003DC30(void) {\n\n}",
-  "d37208943f7f575283d6e7a32ae0e58387a3b383a6113f7214c5d7d6728206e4": "s32 func_8003DCDC(void) {\n    return 1;\n}"
+  "d37208943f7f575283d6e7a32ae0e58387a3b383a6113f7214c5d7d6728206e4": "s32 func_8003DCDC(void) {\n    return 1;\n}",
+  "13c432a6d1ebfaa0f69caaca356321f243ddef30f910140777e180f518cefffd": "extern s32 D_8008E9E0;\nvoid func_8003FF5C(s32 *arg0, s32 arg1) {\n    s32 v = D_8008E9E0;\n    arg0[9] = arg1;\n    arg0[10] = v;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
