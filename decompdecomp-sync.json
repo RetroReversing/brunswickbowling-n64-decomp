@@ -3768,10 +3768,14 @@
     {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (rmonEventQueue). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
+    },
+    {
+      "function": "drawTextLine",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x3977E (in or after func_80039738); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1313,
+  "matched_app": 1314,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
