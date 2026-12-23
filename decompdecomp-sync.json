@@ -1313,7 +1313,10 @@
     "src/code_8003C00C/func_8003ED40.c": "f0fbed331609ab518c79160b4ba638cd5f2df967df2626a451809658352c90b0",
     "src/code_8000EBB0_01A444/func_8001A948.c": "ff1bd89eeebb82b276cbd3f18158200838ce8cf638a9b8fc988f69ddbcade8b5",
     "src/code_8000EBB0_023634/func_80023634.c": "7ab9d0b45ca78e0c2f31e0769d526072205d7838be5930a3f52052c69e9c37dc",
-    "src/code_8000EBB0_010A28/func_80010A28.c": "58afe091f0f9473e500e680da69f38745c277a961e798a63c73061c5bc6a901e"
+    "src/code_8000EBB0_010A28/func_80010A28.c": "58afe091f0f9473e500e680da69f38745c277a961e798a63c73061c5bc6a901e",
+    "src/code_8000EBB0_039738/func_80039738.c": "68e3a1be3834e1704e069e22dda6beec6d7fe0dbfe5200535bec7ed960eb5ae5",
+    "src/code_80044808_063804/alFxParamHdl.c": "4ec932da2e7a5451f58386e41a0e141d34b93cdc2a22c48e286973f79f5ca0a5",
+    "src/code_80044808_04E83C/func_8004E954.c": "1ac33e5dbd310f37f6ad3da5d78f3cfb0e3d6f3aa525fdd0dfaea29de567b180"
   },
   "accepted": [
     "GotoMapByID",
@@ -1444,6 +1447,7 @@
     "alClose",
     "alEnvmixerNew",
     "alEnvmixerParam",
+    "alFxParamHdl",
     "alHeapDBAlloc",
     "alHeapInit",
     "alInit",
@@ -1654,6 +1658,7 @@
     "drawScoreEntries",
     "drawScoreboardCallback",
     "drawScoreboardEntry",
+    "drawTextLine",
     "echoTextChar",
     "emitDefaultViewDl",
     "emitGfxDlBranch",
@@ -2538,6 +2543,7 @@
     "func_8004E83C",
     "func_8004E898",
     "func_8004E8E4",
+    "func_8004E954",
     "func_8004E9C4",
     "func_8004EA00",
     "func_8004EA60",
@@ -3858,18 +3864,10 @@
     {
       "function": "__rmonInit",
       "reason": "The object also emits tentative COMMON storage (rmonEventQueue). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
-    },
-    {
-      "function": "drawTextLine",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x3977E (in or after func_80039738); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "alFxParamHdl",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x63856 (in or after alFxParamHdl); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1338,
+  "matched_app": 1339,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
