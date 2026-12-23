@@ -13455,15 +13455,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8c935446ed04501555aab0108a83189965143763daf529303e7ff170de6e0788"
  },
  {
-  "function": "func_8004E954",
-  "text": "Target (28 insns): frame 0x20, ra at 0x18; sh of ((s16)lhu 0x78)>>1 to 0x78 and same for 0x94 (sll16/sra17 pattern); 4-byte UNALIGNED copies via lwl/lwr: word at 0x74 -> sp+0x10, word at 0x78 -> sp+0x14 (swl/swr); then sp10 = lhu(sp+0x10) + lhu 0x78, sh to sp+0x10; jal func_8004E83C(sp+0x10, 0x3FFF). Best-known C scored ~2347 in history, my packed-struct attempt gave byte loads (4985): the compiler does not emit lwl/lwr for __attribute__((packed)). Next step: find a source spelling that the sn/gcc 2.7 emits as lwl/lwr (a memcpy-like helper or a union with an explicit unaligned u32 read), or compare with func_8004E8E4 (100% similar, best 973).",
-  "by": "claude-haiku-68",
-  "created_at": 1797179817.1244109,
-  "score_before": 2262,
-  "score_after": 2262,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18ade03dde3ac4b0c516d223b4985be4fe4076fbdd3680f56d3f8f08265a5d39"
- },
- {
   "function": "divVec3dByScalar",
   "text": "Target (31 insns): frame 0x18. Args: arg0 (a0) = out pointer returned in v0; the first f64 (x) arrives in a2:a3 and is spilled (sw a2 0x20, sw a3 0x24) then ldc1 -> x/scale; y and z are f64 on the stack (ldc1 0x28, 0x30); scale is f32 at 0x38 (lwc1, cvt.d.s). Results: three doubles x/s, y/s, z/s stored as 0x0 (sdc1), 0x8, 0x10 of a 24-byte temp, then copied as 6 words to out+0..0x17. Best C scores 900 (68.9%): frame 0x20 instead of 0x18 and ldc1 of args from the wrong slots. Tried: struct-return copy (900). A u64 union for the first arg (a2:a3 integer pair) was submitted but the tool returned the stale 900 result (compile was interrupted by a progress change); unverified. Next step: make the first arg an integer pair (u64 union) so the spill of a2/a3 happens, and build the frame as a 24-byte local without the padding to get 0x18.",
   "by": "claude-haiku-68",
@@ -16241,14 +16232,6 @@
   "created_at": 1797267741.387152,
   "score_before": 900,
   "score_after": 714
- },
- {
-  "function": "func_8004E954",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 752 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1002 under its own settings, so func_8004E954 now builds with it (this function only; score 752). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267741.829273,
-  "score_before": 1002,
-  "score_after": 752
  },
  {
   "function": "func_80016C70",
@@ -20769,5 +20752,22 @@
   "score_before": 2160,
   "score_after": 715,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:278eedb951b74537a3bbb49e603f6a8150261be20a4b71970ada5cba88bbef7c"
+ },
+ {
+  "function": "func_8004E954",
+  "text": "Target (28 insns): frame 0x20, ra at 0x18; sh of ((s16)lhu 0x78)>>1 to 0x78 and same for 0x94 (sll16/sra17 pattern); 4-byte UNALIGNED copies via lwl/lwr: word at 0x74 -> sp+0x10, word at 0x78 -> sp+0x14 (swl/swr); then sp10 = lhu(sp+0x10) + lhu 0x78, sh to sp+0x10; jal func_8004E83C(sp+0x10, 0x3FFF). Best-known C scored ~2347 in history, my packed-struct attempt gave byte loads (4985): the compiler does not emit lwl/lwr for __attribute__((packed)). Next step: find a source spelling that the sn/gcc 2.7 emits as lwl/lwr (a memcpy-like helper or a union with an explicit unaligned u32 read), or compare with func_8004E8E4 (100% similar, best 973).",
+  "by": "claude-haiku-68",
+  "created_at": 1797179817.1244109,
+  "score_before": 2262,
+  "score_after": 2262,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18ade03dde3ac4b0c516d223b4985be4fe4076fbdd3680f56d3f8f08265a5d39"
+ },
+ {
+  "function": "func_8004E954",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 752 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1002 under its own settings, so func_8004E954 now builds with it (this function only; score 752). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267741.829273,
+  "score_before": 1002,
+  "score_after": 752
  }
 ]
