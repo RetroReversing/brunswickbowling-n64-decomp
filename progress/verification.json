@@ -148106,6 +148106,108 @@
    "vram": 2147548508,
    "unit": "local_source_184683593748",
    "mode": "rom"
+  },
+  "func_800244FC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "5d38227b978d5928ca21e13b557f1cf59622f8a48e48115055faf2053ccd905a",
+   "recorded_at": 1798152877.15386,
+   "attempt_id": 184683633502,
+   "source_sha256": "64a69db16780d0336016e12b80900a01d8fbfca6ea438ff2fa72393c0c074ab8",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "8a0d597233d4efe398d81ed053121e07059ec998948cdb34d8dac34b4aa400cd",
+   "relocations_sha256": "5fe2a390c22f23d1ed57fa6386e0e2112276d3e68b61d1672e51732735361b5f",
+   "vram": 2147632380,
+   "unit": "code_8000EBB0_0244FC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -150003,7 +150105,8 @@
   "47f1bb056fe7dc9b4e659d39892e1213ee3e39eabf00f51635dd98a8228f6ecf": "typedef struct { s32 w[18]; } Rec48;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\nextern Rec48 *workBuffer;\nextern u16 D_80099140;\n\nvoid func_8000F968(void) {\n    s32 i;\n\n    for (i = 1; i < 4; i++) {\n        D_8007BB04[blinkFrameCount] = D_80099140;\n        D_8007B214[blinkFrameCount] = 0x10;\n        workBuffer[D_80099140] = workBuffer[D_80099140 - 1];\n        D_80099140++;\n        blinkFrameCount++;\n    }\n}\n",
   "b322c70957669d36c7942da05525b4ecfa81cf567280397988c77be6429d9f1f": "/* Partial candidate from function #867583396323 in project #202; rechecked locally. */\n/* draft from the matched look-alike func_80055CB0 (91% similar), tried by autopilot */\n/* identical to func_80055CB0 in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */\nextern s32 D_800971C0;\nextern u8 ioRequestQueue[];\nextern u8 D_800A38A0[];\n\nvoid osRecvMesg(void *, void *, s32);\nvoid osSendMesg(void *, void *, s32);\nvoid piWriteWord(s32 *, s32);\ns32 readRomWord(s32 *);\nvoid copyFromRomDma(u32, u8 *, u32);\nvoid copyToCartDma(u32, u8 *, u32);\n\n/* Drive thread main loop: receives a request, copies data to or from the drive buffer by DMA, updates the drive mailbox words, and posts a reply when one is requested. */ void func_80055CB0(void) {\n    void *request;\n    s32 romSize;\n\n    for (;;) {\n        osRecvMesg(ioRequestQueue, &request, 1);\n        if (*(u32 *)((s8 *)request + 4) != 0) {\n            if (*(s32 *)((s8 *)request + 8) == 1) {\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 0;\n                }\n                copyToCartDma(0xB1FF0000, *(u8 **)request, *(u32 *)((s8 *)request + 4));\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 1;\n                }\n            }\n        }\n        osRecvMesg(D_800A38A0, NULL, 0);\n        piWriteWord((s32 *)0xB1FFFFE4, *(s32 *)((s8 *)request + 0x10));\n        piWriteWord((s32 *)0xB1FFFFE8, *(s32 *)((s8 *)request + 0x14));\n        piWriteWord((s32 *)0xB1FFFFEC, *(s32 *)((s8 *)request + 0x18));\n        piWriteWord((s32 *)0xB1FFFFD8, 0x01010101);\n        piWriteWord((s32 *)0xB1FFFFE0, *(u16 *)((s8 *)request + 0xE));\n        osRecvMesg(D_800A38A0, NULL, 1);\n        if ((*(u32 *)((s8 *)request + 4) != 0) && (*(s32 *)((s8 *)request + 8) == 0)) {\n            romSize = readRomWord((s32 *)0xB1FFFFDC);\n            if (romSize != 0) {\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 0;\n                }\n                copyFromRomDma(0xB1FF0000, *(u8 **)request, (u32)romSize);\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 1;\n                }\n            }\n        }\n        if (*(s32 *)((s8 *)request + 0x1C) == 0) {\n            continue;\n        }\n        osSendMesg(*(void **)((s8 *)request + 0x1C), (void *)(s32)readRomWord((s32 *)0xB1FFFFDC), 1);\n    }\n}",
   "99bcccc92da30bdff2ac2b3b4386f8b5b541d90b45e7c02429b2a57014212868": "extern u32 disableInterrupts(void);\nextern void restoreInterrupts(u32);\nextern s32 sendDdCommand(s32, s32, s32, s32);\nextern s32 ioMode;\n\ns32 func_80055E64(void) {\n    u32 prev = disableInterrupts();\n    s32 result;\n\n    ioMode = 1;\n    result = sendDdCommand(0x101, 0, 0, 0);\n    restoreInterrupts(prev);\n    return result;\n}\n",
-  "d6bf78509998bb4d284fa2accb5ce2fb8bb7d541aad8bb9eefe171b9278ded0f": "typedef struct { f64 x, y, z; } Vec3d;\ntypedef struct {\n    Vec3d pos;\n    Vec3d vel;\n    f64 spinX;\n    u8 pad38[0x20];\n    f64 spinZ;\n} Cam;\nextern Cam cameraFrame;\nextern s32 D_8007C3F8;\nextern s32 blinkFrameCount;\n\nvoid func_8000FD5C(f64 arg0) {\n    f64 dx, dy, dist, scale;\n\n    if (-0.1937500000000001 < cameraFrame.pos.y) {\n        cameraFrame.pos.y = -0.1937500000000001;\n        cameraFrame.vel.y = 0.0;\n        D_8007C3F8 = blinkFrameCount;\n    }\n    if (D_8007C3F8 != 0) {\n        if (cameraFrame.pos.x < 0.0) {\n            if (cameraFrame.pos.x <= -1.15625) {\n                cameraFrame.pos.x = -1.15625;\n                cameraFrame.vel.x = 0.0;\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n                return;\n            }\n            if (arg0 / 0.0067013888888888895 * -0.0020833333333333333 < cameraFrame.vel.x) {\n                cameraFrame.vel.x -= arg0 * 0.5;\n            }\n            if (cameraFrame.spinX < 0.0) {\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n            }\n        } else {\n            if (11.53125 <= cameraFrame.pos.x) {\n                cameraFrame.pos.x = 11.53125;\n                cameraFrame.vel.x = 0.0;\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n                return;\n            }\n            if (cameraFrame.vel.x < arg0 / 0.0067013888888888895 * 0.0020833333333333333) {\n                cameraFrame.vel.x += arg0 * 0.5;\n            }\n            if (0.0 < cameraFrame.spinX) {\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n            }\n        }\n    } else {\n        cameraFrame.vel.y += arg0;\n        cameraFrame.pos.y += cameraFrame.vel.y;\n        if (cameraFrame.pos.x < 0.0) {\n            dx = -cameraFrame.pos.x;\n            dy = -cameraFrame.pos.y;\n            if (dy < dx) {\n                dist = dx * 0.9604 + dy * 0.3978;\n            } else {\n                dist = dy * 0.9604 + dx * 0.3978;\n            }\n            if (dist < 1.06875) {\n                scale = (1.06875 - dist) / dist;\n                dx *= scale;\n                dy *= scale;\n                cameraFrame.pos.x -= dx;\n                cameraFrame.pos.y -= dy;\n                cameraFrame.vel.x -= dx;\n                cameraFrame.vel.y -= dy;\n            } else if (cameraFrame.pos.x <= -1.15625) {\n                cameraFrame.pos.x = -1.15625;\n                cameraFrame.vel.x = 0.0;\n            }\n        } else {\n            dx = cameraFrame.pos.x - 10.375;\n            dy = -cameraFrame.pos.y;\n            if (dy < dx) {\n                dist = dx * 0.9604 + dy * 0.3978;\n            } else {\n                dist = dy * 0.9604 + dx * 0.3978;\n            }\n            if (dist < 1.06875) {\n                scale = (1.06875 - dist) / dist;\n                dx *= scale;\n                dy *= scale;\n                cameraFrame.pos.x += dx;\n                cameraFrame.pos.y -= dy;\n                cameraFrame.vel.x += dx;\n                cameraFrame.vel.y -= dy;\n            } else if (11.53125 <= cameraFrame.pos.x) {\n                cameraFrame.pos.x = 11.53125;\n                cameraFrame.vel.x = 0.0;\n            }\n        }\n    }\n}\n"
+  "d6bf78509998bb4d284fa2accb5ce2fb8bb7d541aad8bb9eefe171b9278ded0f": "typedef struct { f64 x, y, z; } Vec3d;\ntypedef struct {\n    Vec3d pos;\n    Vec3d vel;\n    f64 spinX;\n    u8 pad38[0x20];\n    f64 spinZ;\n} Cam;\nextern Cam cameraFrame;\nextern s32 D_8007C3F8;\nextern s32 blinkFrameCount;\n\nvoid func_8000FD5C(f64 arg0) {\n    f64 dx, dy, dist, scale;\n\n    if (-0.1937500000000001 < cameraFrame.pos.y) {\n        cameraFrame.pos.y = -0.1937500000000001;\n        cameraFrame.vel.y = 0.0;\n        D_8007C3F8 = blinkFrameCount;\n    }\n    if (D_8007C3F8 != 0) {\n        if (cameraFrame.pos.x < 0.0) {\n            if (cameraFrame.pos.x <= -1.15625) {\n                cameraFrame.pos.x = -1.15625;\n                cameraFrame.vel.x = 0.0;\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n                return;\n            }\n            if (arg0 / 0.0067013888888888895 * -0.0020833333333333333 < cameraFrame.vel.x) {\n                cameraFrame.vel.x -= arg0 * 0.5;\n            }\n            if (cameraFrame.spinX < 0.0) {\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n            }\n        } else {\n            if (11.53125 <= cameraFrame.pos.x) {\n                cameraFrame.pos.x = 11.53125;\n                cameraFrame.vel.x = 0.0;\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n                return;\n            }\n            if (cameraFrame.vel.x < arg0 / 0.0067013888888888895 * 0.0020833333333333333) {\n                cameraFrame.vel.x += arg0 * 0.5;\n            }\n            if (0.0 < cameraFrame.spinX) {\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n            }\n        }\n    } else {\n        cameraFrame.vel.y += arg0;\n        cameraFrame.pos.y += cameraFrame.vel.y;\n        if (cameraFrame.pos.x < 0.0) {\n            dx = -cameraFrame.pos.x;\n            dy = -cameraFrame.pos.y;\n            if (dy < dx) {\n                dist = dx * 0.9604 + dy * 0.3978;\n            } else {\n                dist = dy * 0.9604 + dx * 0.3978;\n            }\n            if (dist < 1.06875) {\n                scale = (1.06875 - dist) / dist;\n                dx *= scale;\n                dy *= scale;\n                cameraFrame.pos.x -= dx;\n                cameraFrame.pos.y -= dy;\n                cameraFrame.vel.x -= dx;\n                cameraFrame.vel.y -= dy;\n            } else if (cameraFrame.pos.x <= -1.15625) {\n                cameraFrame.pos.x = -1.15625;\n                cameraFrame.vel.x = 0.0;\n            }\n        } else {\n            dx = cameraFrame.pos.x - 10.375;\n            dy = -cameraFrame.pos.y;\n            if (dy < dx) {\n                dist = dx * 0.9604 + dy * 0.3978;\n            } else {\n                dist = dy * 0.9604 + dx * 0.3978;\n            }\n            if (dist < 1.06875) {\n                scale = (1.06875 - dist) / dist;\n                dx *= scale;\n                dy *= scale;\n                cameraFrame.pos.x += dx;\n                cameraFrame.pos.y -= dy;\n                cameraFrame.vel.x += dx;\n                cameraFrame.vel.y -= dy;\n            } else if (11.53125 <= cameraFrame.pos.x) {\n                cameraFrame.pos.x = 11.53125;\n                cameraFrame.vel.x = 0.0;\n            }\n        }\n    }\n}\n",
+  "64a69db16780d0336016e12b80900a01d8fbfca6ea438ff2fa72393c0c074ab8": "typedef struct { void *p; s32 pad; } Slot;\ntypedef struct {\n    char pad0[0x14];\n    s16 count;\n    s16 items[10];\n    s16 x2A;\n    s16 h;\n    s16 y;\n    u8 kind;\n    char pad31[3];\n    s32 pending;\n} Menu;\ntypedef struct { char pad0[8]; void *head; char padC[8]; s32 savedTimer; } Gs;\ntypedef struct { char pad0[0x18]; u8 type; char pad19[0xF]; s32 active; } PlayerRec;\ntypedef struct { char pad0[0x18]; u8 type; char pad19[0x43]; } Name;\ntypedef struct { char pad0[0x14]; s32 m14; char pad18[0x24]; u32 m3C; } MatchState;\n\nvoid waitVoiceSlots();\nvoid loadVoiceTables();\nvoid updateSoundVoice();\nvoid startVoiceRequest();\nvoid func_80032EC8();\nvoid listInsertAfter(Menu *, void **);\n\nextern const s32 D_8007DA40;\nextern s32 currentPlayer;\nextern Name playerNames[];\nextern PlayerRec *playerNameTable[];\nextern s32 D_80082F00;\nextern s32 D_800898C8;\nextern MatchState matchState;\nextern s32 matchModeState;\nextern s32 statsEnabled;\nextern u8 D_8008B470[];\nextern s16 D_8008B7A0[];\nextern Gs gameState;\nextern s32 D_8008C864;\nextern s32 voiceSlotBase;\nextern s32 blinkTimer;\nextern s32 emptyRootObject7;\nextern const s32 frameCounter;\n\nvoid func_800244FC(Menu *menu, s32 arg1) {\n    Slot slots[5];\n    void *headLink;\n    s16 n;\n    s32 flag;\n    PlayerRec *rec;\n    s32 i;\n    s32 found;\n    s32 count;\n    Name *p;\n\n    menu->pending = 1;\n    D_800898C8 = frameCounter;\n    if (gameState.savedTimer == 0) {\n        gameState.savedTimer = blinkTimer;\n    }\n    waitVoiceSlots(&D_80082F00);\n    loadVoiceTables(&voiceSlotBase);\n    updateSoundVoice(&emptyRootObject7);\n    startVoiceRequest(&D_8008C864, 1);\n    if (arg1 != 0) {\n        func_80032EC8(D_8008B470, &matchModeState);\n        D_8008B470[0x31A] = menu->kind;\n        return;\n    }\n    slots[1].p = menu;\n    slots[4].p = menu;\n    slots[3].p = menu;\n    headLink = gameState.head;\n    listInsertAfter(menu, &headLink);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n\n    menu->count = 10;\n    menu->x2A = 0;\n    menu->items[0] = 0;\n    n = 1;\n    if (D_8008B7A0[0] != 0) {\n        n = 2;\n        menu->items[1] = 1;\n    } else {\n        menu->count--;\n    }\n    menu->items[n++] = 2;\n    rec = playerNameTable[currentPlayer];\n    flag = 0;\n    if (rec->active != 0) {\n        flag = rec->type == 1;\n    }\n    if (flag) {\n        menu->items[n++] = 3;\n    } else {\n        menu->count--;\n    }\n    flag = 0;\n    if (matchState.m14 != 0) {\n        flag = matchState.m3C > 0;\n    }\n    if (flag) {\n        menu->items[n++] = 4;\n        menu->items[n++] = 5;\n    } else {\n        menu->count -= 2;\n    }\n    count = D_8007DA40;\n    menu->items[n++] = 6;\n    found = 0;\n    i = 0;\n    p = playerNames;\n    do {\n    for (;;) {\n        if (i < count) {\n            if ((p->type ^ 2) == 0) {\n                p++;\n                i++;\n                continue;\n            } else {\n                found = 1;\n            }\n        }\n        break;\n    }\n    } while (0);\n    if (found) {\n        menu->items[n++] = 7;\n    } else {\n        menu->count--;\n    }\n    if (statsEnabled != 0) {\n        menu->items[n++] = 8;\n    } else {\n        menu->count--;\n    }\n    menu->items[n] = 9;\n    menu->h = (menu->count + 1) * 14 + 0x1A;\n    menu->y = 0x78 - (menu->h >> 1);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

@@ -2610,14 +2610,6 @@
   "score_after": 1455
  },
  {
-  "function": "func_800244FC",
-  "text": "Profile probe: this saved C scores 4110 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 5590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345714.066779,
-  "score_before": 5590,
-  "score_after": 4110
- },
- {
   "function": "handleSlotMessage",
   "text": "Profile probe: this saved C scores 1010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5113,15 +5105,6 @@
   "score_before": 7780,
   "score_after": 4285,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
- },
- {
-  "function": "func_800244FC",
-  "text": "Profile probe: this saved C scores 3856 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 4991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002805.6906612,
-  "score_before": 4991,
-  "score_after": 3856,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34d8092d0519fd0bafda4abd61bede7ce8331d9c05e59d32b225bb04452cb432"
  },
  {
   "function": "initMenuSprites",
@@ -8328,15 +8311,6 @@
   "score_after": 5560
  },
  {
-  "function": "func_800244FC",
-  "text": "No match. Saved best stays at 4991 (m2c draft, rev 6a6a69450751d61fef56). My clean rewrites scored 16955-19205 under gcc-2.7.2-kmc and 13975 under sn-n64-281. Findings: (1) The target's struct bases are kept in callee-saved regs (s0 = &D_8008BA90, s1 = arg0, s2 = arg1, s3 = 1), with frame 0x58 and ra saved; my versions get a 0x30-0x38 frame, so the locals are wrong. (2) The target spills arg0 copies to the stack around the func_8001C210 call and reloads them, so the original likely has several locals live across calls. (3) D_8008B470 is an object base (sb to D_8008B470+0x31A), not a pointer deref. (4) The slot array is s16 at obj+0x16 indexed by a counter; the counter is u16 at obj+0x14. The end is cnt=(s16)cnt+1, *14, +0x1A, then 0x78-(t>>1). Next step: try a struct-typed local for ba, keep a copy of arg0 in a local that is live across func_8001C210, and check whether the D_8008F3B0 load is hoisted above the 0x34 store.\nclean C rewrite with slot array at obj+0x16 and counter at obj+0x14, under gcc-2.7.2-kmc and sn-n64-281; also a version with arg0 copies in locals\nno improvement: 16955-19205 (gcc-2.7.2-kmc), 13975 (sn-n64-281); frame 0x30-0x38 vs target 0x58",
-  "by": "claude-haiku-68",
-  "created_at": 1797194764.842617,
-  "score_before": 5705,
-  "score_after": 5705,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34d8092d0519fd0bafda4abd61bede7ce8331d9c05e59d32b225bb04452cb432"
- },
- {
   "function": "func_8001E4C0",
   "text": "Not matched. Best is 7970 (61.6%), revision 57093026d95455efd699: a clean rewrite with no ent-pointer local. Each entry is written as ((Ent *)D_80099230)[i] with Ent {f0 name, f4 ptr, f8 func, fC int}. Paths: r&1 with cond (t!=0 || func80040780==0) and a0 != 1 writes [0] with f8=&func_8001E3D8, fC=0xC, s0=1; a0==1 && D_8008BB30==1 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; cond==0 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; r&1==0 writes [0] with f8=D_8001E3D0, fC=0xC, s0=1. The tail writes [s0] with f8=&func_8001E4B8, fC=0xC, f0=D_800754B8, and returns s0+1. Tried: an explicit cond variable (scored 9000, worse, since it moves the cond register to s1 and changes the branch shape); an ent local (14354, worse, because it adds a live callee-saved reg and grows the frame to 0x30 vs 0x28). Remaining diff: the target keeps the index in s0 and r in s3; the target's cond flag is nonzero-tested via s1 and the beqz/bnel ordering differs. Next step (untested): try_local_repairs on revision 57093026d95455efd699 for the register/branch-order families, or try the tail's f4 select inverted (arg0==D_80083744 ? D_80083430 : D_80083060) with the r&1 branch moved to a separate if.",
   "by": "claude-haiku-68",
@@ -9100,14 +9074,6 @@
   "created_at": 1797268950.187364,
   "score_before": 6590,
   "score_after": 3385
- },
- {
-  "function": "func_800244FC",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3416 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5170 under its own settings, so func_800244FC now builds with it (this function only; score 3416). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268958.2738,
-  "score_before": 5170,
-  "score_after": 3416
  },
  {
   "function": "func_80070E00",
@@ -20769,5 +20735,39 @@
   "score_before": 10900,
   "score_after": 6015,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c16a1761d676bc0e1a6a21a884a4aafec55f519512dbe696eb3a6008d5c8dc79"
+ },
+ {
+  "function": "func_800244FC",
+  "text": "Profile probe: this saved C scores 4110 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 5590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345714.066779,
+  "score_before": 5590,
+  "score_after": 4110
+ },
+ {
+  "function": "func_800244FC",
+  "text": "Profile probe: this saved C scores 3856 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 4991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002805.6906612,
+  "score_before": 4991,
+  "score_after": 3856,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34d8092d0519fd0bafda4abd61bede7ce8331d9c05e59d32b225bb04452cb432"
+ },
+ {
+  "function": "func_800244FC",
+  "text": "No match. Saved best stays at 4991 (m2c draft, rev 6a6a69450751d61fef56). My clean rewrites scored 16955-19205 under gcc-2.7.2-kmc and 13975 under sn-n64-281. Findings: (1) The target's struct bases are kept in callee-saved regs (s0 = &D_8008BA90, s1 = arg0, s2 = arg1, s3 = 1), with frame 0x58 and ra saved; my versions get a 0x30-0x38 frame, so the locals are wrong. (2) The target spills arg0 copies to the stack around the func_8001C210 call and reloads them, so the original likely has several locals live across calls. (3) D_8008B470 is an object base (sb to D_8008B470+0x31A), not a pointer deref. (4) The slot array is s16 at obj+0x16 indexed by a counter; the counter is u16 at obj+0x14. The end is cnt=(s16)cnt+1, *14, +0x1A, then 0x78-(t>>1). Next step: try a struct-typed local for ba, keep a copy of arg0 in a local that is live across func_8001C210, and check whether the D_8008F3B0 load is hoisted above the 0x34 store.\nclean C rewrite with slot array at obj+0x16 and counter at obj+0x14, under gcc-2.7.2-kmc and sn-n64-281; also a version with arg0 copies in locals\nno improvement: 16955-19205 (gcc-2.7.2-kmc), 13975 (sn-n64-281); frame 0x30-0x38 vs target 0x58",
+  "by": "claude-haiku-68",
+  "created_at": 1797194764.842617,
+  "score_before": 5705,
+  "score_after": 5705,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34d8092d0519fd0bafda4abd61bede7ce8331d9c05e59d32b225bb04452cb432"
+ },
+ {
+  "function": "func_800244FC",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3416 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5170 under its own settings, so func_800244FC now builds with it (this function only; score 3416). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268958.2738,
+  "score_before": 5170,
+  "score_after": 3416
  }
 ]
