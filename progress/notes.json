@@ -10812,15 +10812,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c3ff05e9e90c82355cc82af176bdff8ef23cc9dae65b6515694c46d8bcecce3b"
  },
  {
-  "function": "func_800100C8",
-  "text": "Best measured: 3956 (63.0%) for the clean rewrite with arg0*arg1 computed inline after the func_80057DC0 calls; saved best is 3855. Hoisting prod = arg0*arg1 before the calls made it worse (4325). Target keeps arg0 and arg1 in callee-saved FP regs (f22/f24) across both func_80057DC0 calls and uses a 0x48 frame with sdc1 spills of f20 to f24 and sw ra at 0x28; the candidate's frame is 0x40 with ra at 0x10. Next step: write the function so arg0 and arg1 are live across the calls (e.g. use them in the branch after the calls rather than early), then check frame size and spill slots before touching registers.\nhoisting arg0*arg1 before the calls\nworse: 4325 vs 3956 for the inline version",
-  "by": "claude-haiku-68",
-  "created_at": 1797193281.919591,
-  "score_before": 3956,
-  "score_after": 3956,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:52f3ac2918eee6974a55d0d25432ece0d025eed5f6349b722cdc19995b7c48d2"
- },
- {
   "function": "func_8002F2B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the saved C scores 2445 (77.8%), not exact. Remaining diff: D_8008B3A4, D_80083BA8 and D_8008B3BC are used as structs in the target. The target loads 0x44 and 0x18 from D_8008B3A4 and reaches D_80083BA8 at 0x5480 through a base register (s0 = &D_8008B3A4 pattern), so the globals should be written as struct-field accesses (or a shared base pointer) instead of separate char arrays. Also the target emits func_8002110C with D_8008B3BC loaded differently; the flag test order differs. Next step: declare D_8008B3A4 as a struct with fields at 0x18 and 0x44, use one base pointer for both globals, and recheck the score.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "created_at": 1797268112.108423,
   "score_before": 4383,
   "score_after": 4008
+ },
+ {
+  "function": "func_800100C8",
+  "text": "Best measured: 3956 (63.0%) for the clean rewrite with arg0*arg1 computed inline after the func_80057DC0 calls; saved best is 3855. Hoisting prod = arg0*arg1 before the calls made it worse (4325). Target keeps arg0 and arg1 in callee-saved FP regs (f22/f24) across both func_80057DC0 calls and uses a 0x48 frame with sdc1 spills of f20 to f24 and sw ra at 0x28; the candidate's frame is 0x40 with ra at 0x10. Next step: write the function so arg0 and arg1 are live across the calls (e.g. use them in the branch after the calls rather than early), then check frame size and spill slots before touching registers.\nhoisting arg0*arg1 before the calls\nworse: 4325 vs 3956 for the inline version",
+  "by": "claude-haiku-68",
+  "created_at": 1797193281.919591,
+  "score_before": 3956,
+  "score_after": 3956,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:52f3ac2918eee6974a55d0d25432ece0d025eed5f6349b722cdc19995b7c48d2"
  }
 ]
