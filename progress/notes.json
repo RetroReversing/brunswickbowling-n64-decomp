@@ -4872,24 +4872,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f681c6e90b727830520f5fe1d1301f09d86f6263eea6e890d0c1668bee713f2a"
  },
  {
-  "function": "func_80051D94",
-  "text": "Hand-off of func_80051D94: best 45580 (699 differing rows) in /tmp/dd-br-dec11-4i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x40 | addiu $sp, $sp, -0x60\n  > |  | sw $s0, 0x38($sp)\n  r | move $t4, $a0 | move $s0, $a0\n  r | move $t1, $a1 | move $a3, $a1\n  r | move $t5, $zero | move $t9, $zero\n  > |  | sw $s4, 0x48($sp)\n  r | move $t6, $t5 | move $s4, $t9\n  i | sw $s6, 0x30($sp) | sw $fp, 0x58($sp)\n  r | addiu $s6, $zero, 1 | addiu $fp, $zero, 1\n  i | sw $fp, 0x38($sp) | sw $s7, 0x54($sp)\n  r | move $fp, $s6 | move $s7, $fp\n  o | move $v1, $t1 | lui $v0, 0x600\n  < | sw $s7, 0x34($sp) | \n  i | sw $s5, 0x2c($sp) | sw $s6, 0x50($sp)\n  i | sw $s4, 0x28($sp) | sw $s5, 0x4c($sp)\n  s | sw $s3, 0x24($sp) | sw $s3, 0x44($sp)\n  s | sw $s2, 0x20($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x1c($sp) | sw $s1, 0x3c($sp)\n  i | sw $s0, 0x18($sp) | sw $a2, 0x68($sp)\n  i | sw $a2, 0x48($sp) | sw $s7, 0x14($sp)\n  r | lhu $s4, 0xa($t4) | lhu $t8, 0xa($s0)\n  r | sw $s4, 0x10($sp) | sw $t8, 0x10($sp)\n  r | lhu $s7, 0xc($t4) | lhu $s7, 0xc($s0)\n  o | lui $v0, 0x600 | addiu $t8, $sp, 0x68\n  i | sw $s7, ($sp) | sw $s7, 4($sp)\n  r | sw $v0, ($v1) | sw $v0, ($a3)\n  > |  | sw $v0, 4($a3)\n  i | sw $v0, 4($v1) | sw $t8, ($sp)\n  r | lw $v0, ($t4) | lw $v0, ($s0)\n  i | beqz $v0, 0x8c | beqz $v0, 0x94\n  r | addiu $t1, $t1, 8 | addiu $a2, $a3, 8\n  r | lw $t5, 0x10($sp) | lw $t9, 0x10($sp)\n  r | addiu $s6, $zero, -1 | addiu $fp, $zero, -1\n  < | move $a2, $t1 | \n  < | addiu $t1, $t1, 8 | \n  < | move $a3, $t1 | \n  < | addiu $t1, $t1, 8 | \n  r | lui $t0, 0xba00 | lui $v1, 0xba00\n  r | ori $t0, $t0, 0x1402 | ori $v1, $v1, 0x1402\n  < | move $v1, $t1 | \n  ... 659 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (20 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f6 where the target has $f14 (14 rows):\n  $s0 where the target has $t4 (13 rows):\n  why not $t4: $t4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a1 (11 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t9 where the target has $t5 (10 rows):\n  why not $t5: $t5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t8 where the target has $s4 (10 rows):\n\nTried (approach: score):\n  - shared non-overlapping s16 temp_v0_3/4/5/6: 45580 (no codegen change)\n  - selector switch over arg2 values ",
-  "by": "manual-0d7f3f906dca4088",
-  "created_at": 1796978401.048361,
-  "score_before": 45580,
-  "score_after": 45580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
- },
- {
-  "function": "func_80051D94",
-  "text": "handed off at 45580: see the note (5 approaches tried)",
-  "by": "manual-0d7f3f906dca4088",
-  "created_at": 1796978401.449903,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
- },
- {
   "function": "initControlSetScreen",
   "text": "Range check #366: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_80046428 matches with it. Match func_80046428 as usual; then try_compiler(\"func_80046428\", \"sn-n64-281\", \"-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
@@ -11966,14 +11948,6 @@
   "score_after": 9956
  },
  {
-  "function": "func_80051D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not worked; no compile run. Existing C is a non-compiling m2c draft (score 45580, mismatched frame size and register allocation). Start from a fresh clean draft rather than the handed-off C.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278782.8722172,
-  "score_before": 42028,
-  "score_after": 42028
- },
- {
   "function": "func_80035F18",
   "text": "Low-effort session; no improvement made. Measured the rechecked candidate 58c22d7845f74226a500 at 13428 (76.9%): frame is 0x68 vs target 0x90, and the saved registers/stack slots and the D_8008ED80/D_8008CEEC prologue ordering differ from the first instructions. Many dead_count_* locals and sentinel_const0 scaffolding are not in the original. Next step (untested): rewrite the function top-down from the assembly with a fresh source (the D_8009D618 gate first, then the D_8009C090 loop, then the func_80034BD8 block), not by patching this draft.",
   "by": "claude-haiku-69",
@@ -12280,14 +12254,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aba4e93958dee8638354476e7136da53a1ab28a601fdb2465eb873f172b72c39"
  },
  {
-  "function": "func_80051D94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and candidate. Candidate rev 36f8082c78f7fc1a6e26 (score 42028) is a non-compiling m2c draft of a display-list generator (2344 bytes): it has duplicated var_* declarations, goto-based block labels, and a __repair_home2 hack. It is not a usable base. Next step: write a clean C version from the target assembly, starting with the outer loop structure (two nested loops over sp0/sp10 with a 3-way switch on *arg1-derived mode at the top of the inner body), then compile_and_diff in small pieces.",
-  "by": "claude-haiku-69",
-  "created_at": 1797284175.343296,
-  "score_before": 42028,
-  "score_after": 42028
- },
- {
   "function": "func_8000F968",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (459 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -12439,15 +12405,6 @@
   "score_before": 2649,
   "score_after": 2649,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b43d031195f5ddabbc99b05e0331ebf1bd5828194c04502f171928538907b03d"
- },
- {
-  "function": "func_80051D94",
-  "text": "Measured: the saved candidate compiles (sn-n64-281 profile, no-op patch) and scores 42028 (28.2%), 586 target insns vs 582 mine. Its frame is 0x70 where the target's is 0x40, so the draft's extra locals (sp0..sp14, many var_*) are the main cause. The `__repair_home2` mode switch, the `phantom_wide` dummies and the `dead_count` local are not in the target and should be removed. Next step (untested): replace the draft's variable soup with a few named locals (the per-quad x/y counters, the mode, the packet pointer) and check that the stack frame drops to 0x40 before tuning registers. Note the target's first real operation is `move $t4,$a0`, so arg0 is used as the packet pointer and arg1 should be the display list pointer.",
-  "by": "claude-haiku-69",
-  "created_at": 1797285372.760349,
-  "score_before": 42038,
-  "score_after": 42028,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
  },
  {
   "function": "func_8007178C",
@@ -20769,5 +20726,48 @@
   "created_at": 1797267920.911245,
   "score_before": 2540,
   "score_after": 1075
+ },
+ {
+  "function": "func_80051D94",
+  "text": "Hand-off of func_80051D94: best 45580 (699 differing rows) in /tmp/dd-br-dec11-4i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x40 | addiu $sp, $sp, -0x60\n  > |  | sw $s0, 0x38($sp)\n  r | move $t4, $a0 | move $s0, $a0\n  r | move $t1, $a1 | move $a3, $a1\n  r | move $t5, $zero | move $t9, $zero\n  > |  | sw $s4, 0x48($sp)\n  r | move $t6, $t5 | move $s4, $t9\n  i | sw $s6, 0x30($sp) | sw $fp, 0x58($sp)\n  r | addiu $s6, $zero, 1 | addiu $fp, $zero, 1\n  i | sw $fp, 0x38($sp) | sw $s7, 0x54($sp)\n  r | move $fp, $s6 | move $s7, $fp\n  o | move $v1, $t1 | lui $v0, 0x600\n  < | sw $s7, 0x34($sp) | \n  i | sw $s5, 0x2c($sp) | sw $s6, 0x50($sp)\n  i | sw $s4, 0x28($sp) | sw $s5, 0x4c($sp)\n  s | sw $s3, 0x24($sp) | sw $s3, 0x44($sp)\n  s | sw $s2, 0x20($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x1c($sp) | sw $s1, 0x3c($sp)\n  i | sw $s0, 0x18($sp) | sw $a2, 0x68($sp)\n  i | sw $a2, 0x48($sp) | sw $s7, 0x14($sp)\n  r | lhu $s4, 0xa($t4) | lhu $t8, 0xa($s0)\n  r | sw $s4, 0x10($sp) | sw $t8, 0x10($sp)\n  r | lhu $s7, 0xc($t4) | lhu $s7, 0xc($s0)\n  o | lui $v0, 0x600 | addiu $t8, $sp, 0x68\n  i | sw $s7, ($sp) | sw $s7, 4($sp)\n  r | sw $v0, ($v1) | sw $v0, ($a3)\n  > |  | sw $v0, 4($a3)\n  i | sw $v0, 4($v1) | sw $t8, ($sp)\n  r | lw $v0, ($t4) | lw $v0, ($s0)\n  i | beqz $v0, 0x8c | beqz $v0, 0x94\n  r | addiu $t1, $t1, 8 | addiu $a2, $a3, 8\n  r | lw $t5, 0x10($sp) | lw $t9, 0x10($sp)\n  r | addiu $s6, $zero, -1 | addiu $fp, $zero, -1\n  < | move $a2, $t1 | \n  < | addiu $t1, $t1, 8 | \n  < | move $a3, $t1 | \n  < | addiu $t1, $t1, 8 | \n  r | lui $t0, 0xba00 | lui $v1, 0xba00\n  r | ori $t0, $t0, 0x1402 | ori $v1, $v1, 0x1402\n  < | move $v1, $t1 | \n  ... 659 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (20 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f6 where the target has $f14 (14 rows):\n  $s0 where the target has $t4 (13 rows):\n  why not $t4: $t4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a1 (11 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t9 where the target has $t5 (10 rows):\n  why not $t5: $t5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t8 where the target has $s4 (10 rows):\n\nTried (approach: score):\n  - shared non-overlapping s16 temp_v0_3/4/5/6: 45580 (no codegen change)\n  - selector switch over arg2 values ",
+  "by": "manual-0d7f3f906dca4088",
+  "created_at": 1796978401.048361,
+  "score_before": 45580,
+  "score_after": 45580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
+ },
+ {
+  "function": "func_80051D94",
+  "text": "handed off at 45580: see the note (5 approaches tried)",
+  "by": "manual-0d7f3f906dca4088",
+  "created_at": 1796978401.449903,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
+ },
+ {
+  "function": "func_80051D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not worked; no compile run. Existing C is a non-compiling m2c draft (score 45580, mismatched frame size and register allocation). Start from a fresh clean draft rather than the handed-off C.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278782.8722172,
+  "score_before": 42028,
+  "score_after": 42028
+ },
+ {
+  "function": "func_80051D94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the brief and candidate. Candidate rev 36f8082c78f7fc1a6e26 (score 42028) is a non-compiling m2c draft of a display-list generator (2344 bytes): it has duplicated var_* declarations, goto-based block labels, and a __repair_home2 hack. It is not a usable base. Next step: write a clean C version from the target assembly, starting with the outer loop structure (two nested loops over sp0/sp10 with a 3-way switch on *arg1-derived mode at the top of the inner body), then compile_and_diff in small pieces.",
+  "by": "claude-haiku-69",
+  "created_at": 1797284175.343296,
+  "score_before": 42028,
+  "score_after": 42028
+ },
+ {
+  "function": "func_80051D94",
+  "text": "Measured: the saved candidate compiles (sn-n64-281 profile, no-op patch) and scores 42028 (28.2%), 586 target insns vs 582 mine. Its frame is 0x70 where the target's is 0x40, so the draft's extra locals (sp0..sp14, many var_*) are the main cause. The `__repair_home2` mode switch, the `phantom_wide` dummies and the `dead_count` local are not in the target and should be removed. Next step (untested): replace the draft's variable soup with a few named locals (the per-quad x/y counters, the mode, the packet pointer) and check that the stack frame drops to 0x40 before tuning registers. Note the target's first real operation is `move $t4,$a0`, so arg0 is used as the packet pointer and arg1 should be the display list pointer.",
+  "by": "claude-haiku-69",
+  "created_at": 1797285372.760349,
+  "score_before": 42038,
+  "score_after": 42028,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
  }
 ]
