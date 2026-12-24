@@ -5983,15 +5983,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
  },
  {
-  "function": "func_8002F63C",
-  "text": "Hand-off of func_8002F63C: best 1000 (15 differing rows) in /tmp/dd-br-dec11-2r/widen-handler-param.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | bnez $v1, 0x154\n  o |  | move $v0, $zero\n  o |  | lui $a0, %hi(D_8008B3A4)\n  o |  | jal func_800315E0\n  o |  | addiu $a0, $a0, %lo(D_8008B3A4)\n  i | beqz $v1, 0x13c | beqz $v0, 0x154\n  i | j func_8002F63C+0x15c | j func_8002F63C+0x148\n  | | beq $v1, $v0, 0x150 | bne $v1, $v0, 0x154\n  o | move $v0, $zero | \n  < | j func_8002F63C+0x15c | \n  < | nop | \n  o | lui $a0, %hi(D_8008B3A4) | \n  o | jal func_800315E0 | \n  o | addiu $a0, $a0, %lo(D_8008B3A4) | \n  < | beqz $v0, 0x15c | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - baseline m2c source: 1880\n  - bounded proof chain, initial run with incomplete exclusions: 1240\n  - one-argument func_800315E0 prototype and calls: 1240\n  - inverted call-result branch: 1200\n  - widen handler second parameter from s8 to s32: 1000\n  - shared return goto layout: 1000\n  - m14 equality and zero branch spellings: 1000\n  - 3-case m14 switch: 1480\n  - explicit m14 zero-equality arm: 1000, identical diff\n  - safe bounded proof with 12 family exclusions, 400 of 572 children: 1000, no improving child\n\nFindings:\nBest source and private before/after candidates are under /tmp/dd-br-dec11-2r; session report at /tmp/dd-br-dec11-2r/REPORT.md. Target m14 sequence emits beqz $v1 into zero case; best candidate emits bnez $v1 to return. Target has 93 instructions, candidate 91. The available func_800315E0 body overwrites a1 at entry and does not use an incoming second argument. No exact match found. The latest candidate m14-zero-equality.c did not change the diff. Prepared but unjudged else-if variant is m14-else-if-layout.c.",
-  "by": "manual-93c7cc4804a8456b",
-  "created_at": 1797004274.320096,
-  "score_before": 1880,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d9d2f910a25555a33cdfe9f8fb23184fa257802ce84f91787b680d223e67ff6a"
- },
- {
   "function": "loadPlayerSave",
   "text": "Pool resize handoff. Best remains score75 under SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; 57 instructions with 15 register-only rows. Target first-loop destination D_8007DA48 is v0 and source arg0+0x18 is v1; saved candidate is reversed. Completed target-backed data extent check (D_8007DA48 is 2712-byte BSS array; matched func_8001D920 declares char D_8007DA48[]), final-load lifetime test score220, register hint unchanged, array view unchanged, and split-destination-increment unchanged. Baseline rechecked; only 3 compile attempts remain before move-on. Scratch-role repairs declined because of type/source-line observer. Next evidence-backed experiment, if the pool resumes this claim, is typed arg0+0x18 field address (guess_struct confirms s32 field there) to change source pointer preference; do not use inline asm/fixed-register scaffolding.",
   "by": "manual-92f71f8fd66d4e92",
@@ -9761,14 +9752,6 @@
   "score_after": 1425
  },
  {
-  "function": "func_8002F63C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session ended by the agent before a compile): the handed-over candidate was not tested. Next step: compile the saved C under sn-n64-281 with try_compiler first, then fix the branch order around the func_800315E0 call (target: beqz on its return value at 0x13c; candidate branches to 0x154).",
-  "by": "claude-haiku-68",
-  "created_at": 1797192695.3840451,
-  "score_before": 1000,
-  "score_after": 1000
- },
- {
   "function": "func_80025568",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released untested to stop cleanly. Next step: try_compiler(sn-n64-281) on the saved C first (the handoff says a neighbour matches under that profile), then fix the two loop bodies around func_80039738 and the -1 clamp of D_80089928/D_80089924.",
   "by": "claude-haiku-68",
@@ -10968,15 +10951,6 @@
   "created_at": 1797268599.201706,
   "score_before": 2865,
   "score_after": 2115
- },
- {
-  "function": "func_8002F63C",
-  "text": "Saved best remains 1000 (revision 60cf11ff298849b9efb0). Tried, all worse: removing the goto block_13 fallthrough after the 0x215 branch -> 1678 (target keeps arg2 live across the func_800315E0 call, so the fallthrough must stay); 0x20A switch as temp==0 / temp==1||2 -> 1615; order 2,1,then !=0 return, zero case last -> 1080 (closest of the rewrites after 1000, branch order still differs near the 0x20A zero-case call). try_local_repairs variants 1-3: 1000, 1000, 1150. Next step: start from saved 1000 and reorder only the 0x20A block so the zero-case call (lw temp; beqz temp -> call func_800315E0) is the last test, with the temp==2 case folded into the shared call block; compare with last_diff rows 66-80.",
-  "by": "claude-haiku-69",
-  "created_at": 1797268784.119086,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d9d2f910a25555a33cdfe9f8fb23184fa257802ce84f91787b680d223e67ff6a"
  },
  {
   "function": "func_8000F784",
@@ -20769,5 +20743,31 @@
   "score_before": 8000,
   "score_after": 8000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff87540a40da7d495f3a06b16e073405b0cb1772d6be4d3b61d9f069d35679d7"
+ },
+ {
+  "function": "func_8002F63C",
+  "text": "Hand-off of func_8002F63C: best 1000 (15 differing rows) in /tmp/dd-br-dec11-2r/widen-handler-param.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | bnez $v1, 0x154\n  o |  | move $v0, $zero\n  o |  | lui $a0, %hi(D_8008B3A4)\n  o |  | jal func_800315E0\n  o |  | addiu $a0, $a0, %lo(D_8008B3A4)\n  i | beqz $v1, 0x13c | beqz $v0, 0x154\n  i | j func_8002F63C+0x15c | j func_8002F63C+0x148\n  | | beq $v1, $v0, 0x150 | bne $v1, $v0, 0x154\n  o | move $v0, $zero | \n  < | j func_8002F63C+0x15c | \n  < | nop | \n  o | lui $a0, %hi(D_8008B3A4) | \n  o | jal func_800315E0 | \n  o | addiu $a0, $a0, %lo(D_8008B3A4) | \n  < | beqz $v0, 0x15c | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - baseline m2c source: 1880\n  - bounded proof chain, initial run with incomplete exclusions: 1240\n  - one-argument func_800315E0 prototype and calls: 1240\n  - inverted call-result branch: 1200\n  - widen handler second parameter from s8 to s32: 1000\n  - shared return goto layout: 1000\n  - m14 equality and zero branch spellings: 1000\n  - 3-case m14 switch: 1480\n  - explicit m14 zero-equality arm: 1000, identical diff\n  - safe bounded proof with 12 family exclusions, 400 of 572 children: 1000, no improving child\n\nFindings:\nBest source and private before/after candidates are under /tmp/dd-br-dec11-2r; session report at /tmp/dd-br-dec11-2r/REPORT.md. Target m14 sequence emits beqz $v1 into zero case; best candidate emits bnez $v1 to return. Target has 93 instructions, candidate 91. The available func_800315E0 body overwrites a1 at entry and does not use an incoming second argument. No exact match found. The latest candidate m14-zero-equality.c did not change the diff. Prepared but unjudged else-if variant is m14-else-if-layout.c.",
+  "by": "manual-93c7cc4804a8456b",
+  "created_at": 1797004274.320096,
+  "score_before": 1880,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d9d2f910a25555a33cdfe9f8fb23184fa257802ce84f91787b680d223e67ff6a"
+ },
+ {
+  "function": "func_8002F63C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session (session ended by the agent before a compile): the handed-over candidate was not tested. Next step: compile the saved C under sn-n64-281 with try_compiler first, then fix the branch order around the func_800315E0 call (target: beqz on its return value at 0x13c; candidate branches to 0x154).",
+  "by": "claude-haiku-68",
+  "created_at": 1797192695.3840451,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "func_8002F63C",
+  "text": "Saved best remains 1000 (revision 60cf11ff298849b9efb0). Tried, all worse: removing the goto block_13 fallthrough after the 0x215 branch -> 1678 (target keeps arg2 live across the func_800315E0 call, so the fallthrough must stay); 0x20A switch as temp==0 / temp==1||2 -> 1615; order 2,1,then !=0 return, zero case last -> 1080 (closest of the rewrites after 1000, branch order still differs near the 0x20A zero-case call). try_local_repairs variants 1-3: 1000, 1000, 1150. Next step: start from saved 1000 and reorder only the 0x20A block so the zero-case call (lw temp; beqz temp -> call func_800315E0) is the last test, with the temp==2 case folded into the shared call block; compare with last_diff rows 66-80.",
+  "by": "claude-haiku-69",
+  "created_at": 1797268784.119086,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d9d2f910a25555a33cdfe9f8fb23184fa257802ce84f91787b680d223e67ff6a"
  }
 ]
