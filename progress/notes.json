@@ -2701,14 +2701,6 @@
   "score_after": 476
  },
  {
-  "function": "func_80032DA0",
-  "text": "Profile probe: this saved C scores 530 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (223 functions of this project were built with it), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345640.773178,
-  "score_before": 825,
-  "score_after": 530
- },
- {
   "function": "initSprite",
   "text": "Profile probe: this saved C scores 500 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4083,14 +4075,6 @@
   "created_at": 1796362830.193037,
   "score_before": 1155,
   "score_after": 510
- },
- {
-  "function": "func_80032DA0",
-  "text": "Profile probe: this saved C scores 530 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (252 functions of this project were built with it), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796363517.7327318,
-  "score_before": 825,
-  "score_after": 530
  },
  {
   "function": "writeFileChunked",
@@ -6934,15 +6918,6 @@
   "score_before": 1929,
   "score_after": 1719,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd0c4369f787ac05a7f0005408d1298bafe0dac4e8d720f0102e9fe4ef86bd24"
- },
- {
-  "function": "func_80032DA0",
-  "text": "Profile probe: this saved C scores 460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002294.263671,
-  "score_before": 755,
-  "score_after": 460,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d79e621b334776e8eae3c5be382db4363fa507b801b7f9431bc5b8b98f8a21e"
  },
  {
   "function": "func_8001318C",
@@ -13274,14 +13249,6 @@
   "score_after": 630
  },
  {
-  "function": "func_80032DA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session and not attempted. Release only. Saved C is 460 under sn-n64-281 (per handoff) and 755 under its own profile. Try that C with try_compiler under sn-n64-281 first. Its machine draft uses a union and goto junk; rewrite from the assembly if needed.",
-  "by": "claude-haiku-68",
-  "created_at": 1797191437.019787,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "drawMatchOilPattern",
   "text": "Best 320 (95.7%) at revision a642b4bb68b682f0e83b. Frame now matches 0x70 (sp18[0x48] + sp58 pointer local). Remaining diffs: (1) target spills v1 to 0x58(sp) before first call; ours does not. (2) Target computes s0 via lui D_8008B3A4; addiu %lo; addiu 0x34 (separate steps). With base var + 0x34 we fold the offset into loads (320). Folding directly as (s8*)D_8008B3A4+0x34 gives D_8008B3D8 in one addiu (700, worse). Tried: buffer 0x40 (708/328 history), no-op reassignment (no effect), keeping sp58 live across later call (same 320). Next step: find a source form that keeps base address in a register as a separate step (e.g. make the +0x34 depend on a runtime-opaque value), and force the spill of the first loaded value to 0x58.",
   "by": "claude-haiku-69",
@@ -14834,14 +14801,6 @@
   "score_after": 630
  },
  {
-  "function": "func_80032DA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler: handoff C scores 460 (93.8%), confirmed. Explicit (s16) cast on temp_s3 unchanged at 460. Remaining: target computes the s16 narrowing as addiu v1,1; sll 16; sra s3 (the +1 result is narrowed), and lui s4=%hi(D_80092484) is hoisted before the first ldc1. Mine loads lui for D_80092484 later and uses s4 for the +1 value (regalloc). Own profile best 755.",
-  "by": "claude-haiku-69",
-  "created_at": 1797220866.2328022,
-  "score_before": 755,
-  "score_after": 755
- },
- {
   "function": "func_80021480",
   "text": "Not matched. Best 6220 (17%) under sn-n64-281 (start_from above). Another source also scores 6220 (same shape, store of 0x12B8 after misal computed).\n\nKey finding: the unaligned lwl/lwr copies come from a packed struct: `typedef struct { s32 v; } __attribute__((packed)) U32;` with `((U32 *)p)[i].v` loads/stores compile to lwl/lwr pairs under sn-n64-281. The aligned path uses plain lw/sw. Load all 4 words into temps, then store (matches target's load-then-store order).\n\nTried and worse: explicit char* offsets with an end pointer (6480); while loops with the tail using arg0+0x12AC (7840); U32 for all loads (8030, 8100); the plain-C draft (10528 rechecked).\n\nRemaining diff: the compiler emits a pointer scheme with -8/-4 offsets from v0 plus extra addiu a0+0x2c and a0+0x978. Target keeps src in v1, dst in a1, end in v0 = a0+0x12AC.\n\nNext step: declare a local `char *end = arg0 + 0x12AC;` and compare src against it, so src stays in v1 and dst in a1. Untested.\n(The best attempt is now C that does what the game does, score 6220: the lower-scoring C before it doesn't.)\npacked U32 lwl/lwr unaligned copies with temps, if/else do-while loops, shared 3-word tail\nscore 6220 (17%); remaining diff is loop induction (-8/-4 offsets off v0, extra addiu a0+0x2c and a0+0x978)",
   "by": "claude-haiku-69",
@@ -15206,14 +15165,6 @@
   "created_at": 1797268039.708334,
   "score_before": 8280,
   "score_after": 3455
- },
- {
-  "function": "func_80032DA0",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 755 under its own settings, so func_80032DA0 now builds with it (this function only; score 460). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268041.276732,
-  "score_before": 755,
-  "score_after": 460
  },
  {
   "function": "func_80021480",
@@ -16894,15 +16845,6 @@
   "created_at": 1797280087.4439738,
   "score_before": 630,
   "score_after": 630
- },
- {
-  "function": "func_80032DA0",
-  "text": "Saved best 440 (200df6488e90a31c729d) still stands. -mfp32 profile via compiler_experiments: 440, no change. Clean do-while rewrite with frame[6] scored 1224 (rev 6303635aff8dd558ea8b). Its gap: target has a 0x48 frame saving s0-s4 and sdc1 $f20 (a live double across the loop, plus s4 holding lui of D_80092484 hoisted before the first ldc1). Candidate has 0x40 frame and uses only s0-s3. Next step: keep the saved-best loop shape, but force a live f64 temp for the D_80077878 compare, e.g. declare the loaded D_80077878 and the frame double as separate locals so $f20 is kept across the loop and the frame grows to 0x48.",
-  "by": "claude-haiku-69",
-  "created_at": 1797280154.50519,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d79e621b334776e8eae3c5be382db4363fa507b801b7f9431bc5b8b98f8a21e"
  },
  {
   "function": "func_8002949C",
@@ -20769,5 +20711,63 @@
   "created_at": 1797267987.564199,
   "score_before": 715,
   "score_after": 640
+ },
+ {
+  "function": "func_80032DA0",
+  "text": "Profile probe: this saved C scores 530 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (223 functions of this project were built with it), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345640.773178,
+  "score_before": 825,
+  "score_after": 530
+ },
+ {
+  "function": "func_80032DA0",
+  "text": "Profile probe: this saved C scores 530 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (252 functions of this project were built with it), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796363517.7327318,
+  "score_before": 825,
+  "score_after": 530
+ },
+ {
+  "function": "func_80032DA0",
+  "text": "Profile probe: this saved C scores 460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002294.263671,
+  "score_before": 755,
+  "score_after": 460,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d79e621b334776e8eae3c5be382db4363fa507b801b7f9431bc5b8b98f8a21e"
+ },
+ {
+  "function": "func_80032DA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session and not attempted. Release only. Saved C is 460 under sn-n64-281 (per handoff) and 755 under its own profile. Try that C with try_compiler under sn-n64-281 first. Its machine draft uses a union and goto junk; rewrite from the assembly if needed.",
+  "by": "claude-haiku-68",
+  "created_at": 1797191437.019787,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "func_80032DA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler: handoff C scores 460 (93.8%), confirmed. Explicit (s16) cast on temp_s3 unchanged at 460. Remaining: target computes the s16 narrowing as addiu v1,1; sll 16; sra s3 (the +1 result is narrowed), and lui s4=%hi(D_80092484) is hoisted before the first ldc1. Mine loads lui for D_80092484 later and uses s4 for the +1 value (regalloc). Own profile best 755.",
+  "by": "claude-haiku-69",
+  "created_at": 1797220866.2328022,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "func_80032DA0",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 755 under its own settings, so func_80032DA0 now builds with it (this function only; score 460). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268041.276732,
+  "score_before": 755,
+  "score_after": 460
+ },
+ {
+  "function": "func_80032DA0",
+  "text": "Saved best 440 (200df6488e90a31c729d) still stands. -mfp32 profile via compiler_experiments: 440, no change. Clean do-while rewrite with frame[6] scored 1224 (rev 6303635aff8dd558ea8b). Its gap: target has a 0x48 frame saving s0-s4 and sdc1 $f20 (a live double across the loop, plus s4 holding lui of D_80092484 hoisted before the first ldc1). Candidate has 0x40 frame and uses only s0-s3. Next step: keep the saved-best loop shape, but force a live f64 temp for the D_80077878 compare, e.g. declare the loaded D_80077878 and the frame double as separate locals so $f20 is kept across the loop and the frame grows to 0x48.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280154.50519,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d79e621b334776e8eae3c5be382db4363fa507b801b7f9431bc5b8b98f8a21e"
  }
 ]
