@@ -2445,14 +2445,6 @@
   "score_after": 841
  },
  {
-  "function": "func_80047B44",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1243 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345568.2540228,
-  "score_before": 1243,
-  "score_after": 585
- },
- {
   "function": "startLegalScreen",
   "text": "Profile probe: this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6921,15 +6913,6 @@
   "score_before": 310,
   "score_after": 90,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
- },
- {
-  "function": "func_80047B44",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), the saved C scores 1218 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002050.071396,
-  "score_before": 1218,
-  "score_after": 585,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
  },
  {
   "function": "dispatchChildMessage",
@@ -11691,24 +11674,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
  },
  {
-  "function": "func_80047B44",
-  "text": "Inherited 1218 draft leaves __base_D_80095B14 uninitialized when count is zero or no entry has flag 2, yet dereferences it for the post-loop call. Target always loads the global. It also writes destination word before reading source halfword, whereas target loads both before writing either; overlapping source/destination can differ. Corrected source /tmp/brunswick-terra3ab-evidence/fixed.c initializes the base and stages both loads; not yet judged.",
-  "by": "manual-72d1e1c28fe044ef",
-  "created_at": 1797061543.534656,
-  "score_before": 1723,
-  "score_after": 1218,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
- },
- {
-  "function": "func_80047B44",
-  "text": "IMPORTANT: historical best 1218 is unfaithful. Its __base_D_80095B14 is uninitialized if count is zero or no entry has flag 2, yet is dereferenced after loop; its copy writes destination word before reading source halfword, unlike target, which reads both before either store. Corrected attempt 184683624672 scores 1643 and is preserved /tmp/brunswick-terra3ab-evidence/fixed.c; the lower unsafe score remains saved only because the judge does not replace it with a higher score.",
-  "by": "manual-72d1e1c28fe044ef",
-  "created_at": 1797061574.50699,
-  "score_before": 1218,
-  "score_after": 1218,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
- },
- {
   "function": "func_80055CB0",
   "text": "Additional tested diagnostic: the combined direct-symbol and copy-length source is /tmp/dd-br-dec12-p3-08/start/candidate-globals-plus-arg.c, score 4938. The retained saved source rechecked at 4902 unchanged. Address evidence remains definitive: target uses D_800A4B50 at 0x800A4B50 for first queue and D_800A38A0 at 0x800A38A0 for later queues; status stores target D_800971C0 at 0x800971C0. The retained source uses different symbols/addresses and omits the third copy-length argument. Keep these as proven semantic defects even though the straightforward C correction did not improve this compiler score.",
   "by": "manual-1f209fd4d00849d6",
@@ -11716,15 +11681,6 @@
   "score_before": 4932,
   "score_after": 4902,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
- },
- {
-  "function": "func_80047B44",
-  "text": "Preferred corrected candidate is /tmp/brunswick-terra3ab-evidence/separate-locals.c, attempt 184683624676, score 1638: initializes global address, stages both source loads before either destination store, uses u32 wrapping addresses, and replaces phase union with independent locals. Historical saved 1218 is unfaithful on empty/no-flag path and overlapping copies. At clock-authorized release, use release_function(start_from=corrected source) so next agent inherits it; preserve historical score distinction. Integer-to-pointer conversions and effective record types remain target-specific assumptions.",
-  "by": "manual-72d1e1c28fe044ef",
-  "created_at": 1797061675.140475,
-  "score_before": 1218,
-  "score_after": 1218,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
  },
  {
   "function": "func_80055CB0",
@@ -11981,15 +11937,6 @@
   "created_at": 1797064068.328796,
   "score_before": 1235,
   "score_after": 1235
- },
- {
-  "function": "func_80047B44",
-  "text": "Historical 1218 source reads an uninitialized global-base pointer on empty/no-flag path and stores before loading overlapping source halfword. Corrected start_from scored 1638 and preserves target read/write order and u32 address wrapping. Integer-pointer and record effective types remain target-specific. Full evidence /tmp/brunswick-terra3ab-evidence/.\n(The best attempt is now C that does what the game does, score 1638: the lower-scoring C before it doesn't.)",
-  "by": "manual-72d1e1c28fe044ef",
-  "created_at": 1797064266.135633,
-  "score_before": 1218,
-  "score_after": 1218,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
  },
  {
   "function": "func_80030EF8",
@@ -15177,15 +15124,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8aaad7ab246755fec63c03b98ce24b5115432850fc63a18db5de397562734087"
  },
  {
-  "function": "func_80047B44",
-  "text": "(The best attempt is now C that does what the game does, score 1863: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-68",
-  "created_at": 1797198652.312659,
-  "score_before": 1218,
-  "score_after": 1218,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
- },
- {
   "function": "initDriveThread",
   "text": "Own-profile best 946 (saved best 640); under sn-n64-281 this source scores 686 (existing best there 480). The five libultra calls match in order. Remaining difference is frame/register: the target keeps only s0,s1,ra (frame 0x28) and recomputes D_800A48C0 per use, while mine caches it in s1 and spills s2. Two source variants (alias for the sp arg; direct symbol) gave no change. Released as stuck on register/frame allocation.\nown profile and sn-n64-281; alias for the osCreateThread sp arg\nno effect (946 own profile, 686 sn-n64-281)",
   "by": "claude-haiku-68",
@@ -15931,14 +15869,6 @@
   "created_at": 1797267895.653464,
   "score_before": 1455,
   "score_after": 840
- },
- {
-  "function": "func_80047B44",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1863 under its own settings, so func_80047B44 now builds with it (this function only; score 585). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267909.935717,
-  "score_before": 1863,
-  "score_after": 585
  },
  {
   "function": "isSplitLeave",
@@ -20769,5 +20699,75 @@
   "created_at": 1797268337.8894038,
   "score_before": 1286,
   "score_after": 290
+ },
+ {
+  "function": "func_80047B44",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1243 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345568.2540228,
+  "score_before": 1243,
+  "score_after": 585
+ },
+ {
+  "function": "func_80047B44",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), the saved C scores 1218 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002050.071396,
+  "score_before": 1218,
+  "score_after": 585,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
+ },
+ {
+  "function": "func_80047B44",
+  "text": "Inherited 1218 draft leaves __base_D_80095B14 uninitialized when count is zero or no entry has flag 2, yet dereferences it for the post-loop call. Target always loads the global. It also writes destination word before reading source halfword, whereas target loads both before writing either; overlapping source/destination can differ. Corrected source /tmp/brunswick-terra3ab-evidence/fixed.c initializes the base and stages both loads; not yet judged.",
+  "by": "manual-72d1e1c28fe044ef",
+  "created_at": 1797061543.534656,
+  "score_before": 1723,
+  "score_after": 1218,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
+ },
+ {
+  "function": "func_80047B44",
+  "text": "IMPORTANT: historical best 1218 is unfaithful. Its __base_D_80095B14 is uninitialized if count is zero or no entry has flag 2, yet is dereferenced after loop; its copy writes destination word before reading source halfword, unlike target, which reads both before either store. Corrected attempt 184683624672 scores 1643 and is preserved /tmp/brunswick-terra3ab-evidence/fixed.c; the lower unsafe score remains saved only because the judge does not replace it with a higher score.",
+  "by": "manual-72d1e1c28fe044ef",
+  "created_at": 1797061574.50699,
+  "score_before": 1218,
+  "score_after": 1218,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
+ },
+ {
+  "function": "func_80047B44",
+  "text": "Preferred corrected candidate is /tmp/brunswick-terra3ab-evidence/separate-locals.c, attempt 184683624676, score 1638: initializes global address, stages both source loads before either destination store, uses u32 wrapping addresses, and replaces phase union with independent locals. Historical saved 1218 is unfaithful on empty/no-flag path and overlapping copies. At clock-authorized release, use release_function(start_from=corrected source) so next agent inherits it; preserve historical score distinction. Integer-to-pointer conversions and effective record types remain target-specific assumptions.",
+  "by": "manual-72d1e1c28fe044ef",
+  "created_at": 1797061675.140475,
+  "score_before": 1218,
+  "score_after": 1218,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
+ },
+ {
+  "function": "func_80047B44",
+  "text": "Historical 1218 source reads an uninitialized global-base pointer on empty/no-flag path and stores before loading overlapping source halfword. Corrected start_from scored 1638 and preserves target read/write order and u32 address wrapping. Integer-pointer and record effective types remain target-specific. Full evidence /tmp/brunswick-terra3ab-evidence/.\n(The best attempt is now C that does what the game does, score 1638: the lower-scoring C before it doesn't.)",
+  "by": "manual-72d1e1c28fe044ef",
+  "created_at": 1797064266.135633,
+  "score_before": 1218,
+  "score_after": 1218,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
+ },
+ {
+  "function": "func_80047B44",
+  "text": "(The best attempt is now C that does what the game does, score 1863: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-68",
+  "created_at": 1797198652.312659,
+  "score_before": 1218,
+  "score_after": 1218,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5b7c77a1a6985bb10d990781124a2af2dda13dc7c1d9bfb0755dbaf1e58e21ac"
+ },
+ {
+  "function": "func_80047B44",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1863 under its own settings, so func_80047B44 now builds with it (this function only; score 585). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267909.935717,
+  "score_before": 1863,
+  "score_after": 585
  }
 ]
