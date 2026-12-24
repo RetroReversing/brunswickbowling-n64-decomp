@@ -10746,14 +10746,18 @@
   "206960:2147690608": {
    "vram": 2147690608,
    "function": "func_80032870",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20
   },
   "236576:2147720224": {
    "vram": 2147720224,
@@ -19310,7 +19314,8 @@
   "code_8000EBB0_0233FC": "common_code_8000EBB0_0233FC.h",
   "local_source_184683594781": "common_local_source_184683594781.h",
   "code_8000EBB0_038BF4": "common_code_8000EBB0_038BF4.h",
-  "local_source_184683593761": "common_local_source_184683593761.h"
+  "local_source_184683593761": "common_local_source_184683593761.h",
+  "local_source_184683594421": "common_local_source_184683594421.h"
  },
  "functions": {
   "func_80003390": {
@@ -22907,8 +22912,8 @@
   },
   "func_80032870": {
    "vram": 2147690608,
-   "best_score": 3884,
-   "best_by": ""
+   "matched_by": "manual-83445947c686447a",
+   "readable": false
   },
   "setLaneTiming": {
    "vram": 2147691124,

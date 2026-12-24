@@ -2642,14 +2642,6 @@
   "score_after": 2155
  },
  {
-  "function": "func_80032870",
-  "text": "Profile probe: this saved C scores 3723 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 5209 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345752.351956,
-  "score_before": 5209,
-  "score_after": 3723
- },
- {
   "function": "func_8002FA24",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 6778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7919,14 +7911,6 @@
   "score_after": 4030
  },
  {
-  "function": "func_80032870",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C has repair wrappers (__repair_field_A0, do{}while(0)) and a sp5E / sp5E_web split that the target does not have. Profile probe: 3723 under sn-n64-281 -mfp64, 5209 under its own settings. Next step: rewrite the 10-slot loop from the target: shift the u16 mask at D_8007B214, copy 0x48-byte records from D_8007C3F4 + index*0x48, set the 0x2FA/0x2FC flags, and write 0x310 with the slot index.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193847.537614,
-  "score_before": 3884,
-  "score_after": 3884
- },
- {
   "function": "buildRackStatsText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session; not worked on. Unverified machine draft in candidate (uses M2C_UNALIGNED32, sprintfToBuffer, appendString). Next step: compile the draft once to measure, then fix the type of arg0 (s16 field reads at 0x4..0x12) and the sprintf argument order.",
   "by": "claude-haiku-69",
@@ -8863,15 +8847,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
  },
  {
-  "function": "func_80032870",
-  "text": "Verified from the assembly: frame 0x88. Sets arg0+0x2FA = 1 (halfword) and +0x2FC = 0; s6 = u16 D_8007BB04; sp5E = u16 D_8007B214. Ten iterations: old = sp5E; sp5E = old*2; if (old*2 & 0x8000) == 0 -> else branch (stores 1 to A0 of s1/s2/s4/s5, 0 to arg0+0x310 byte). Taken branch: func(s1, D_8007C3F4+s0, 0, old), s1+0xA0 = 0, func(s2, D_8007C3F4+s0, 1), s2+0xA0 = 0; copy 0x48-byte record from D_8007C3F4+s0 to sp+0x10 (4 words x 4, then tail words a3/t0 from +0x40/+0x44); sdc1 D_80077870 to record+0x30; words +0x40 and +0x44 = 0; func(s4, sp+0x10, 0, (u16)tail0); s0 += 0x48; s4+0xA0 = 0; func(s5, sp+0x10, 1); s5+0xA0 = 0; arg0+0x310 byte = s6; s6++. Pointers s1,s2 step 0xCC from &D_800904A4 / &D_80090C9C; s4,s5 from &D_80091494 / &D_80091C8C; s3 = arg0 steps by 1. After the loop: func(&D_80092484, D_8007C3F4 + D_8007BB06*0x48, 1). Results: my C scored 13997 then 13826 under the function's own profile, worse than the saved 3884. Mismatch: the frame size (mine 0xa0 vs 0x88), pointer registers (s1..s5 live across calls, the target's a0 for the first pointer is s1 not a computed address), and the copy loop shape (target uses 16-byte pointer increments with end = base+0x40). Next step: write the pointers as s32/char pointers in the same order as the target prologue (s5, s4, s3, s2, s1 loaded from high to low), and copy the record with a non-dead tail; a first check: compile under sn-n64-281 -mfp32 via try_compiler to see whether the double constant (ldc1/sdc1) changes the frame.",
-  "by": "claude-haiku-69",
-  "created_at": 1797273976.005761,
-  "score_before": 9080,
-  "score_after": 9080,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
- },
- {
   "function": "func_800271F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: the session ended before any compile. Saved best 1190 (under sn-n64-281 -G0 -mips3 -O2 profile, per handoff notes). Next step: start from that saved best, try_compiler under sn-n64-281 first, and check the calls to func_800256F0 and func_80045050 argument counts against their declarations.",
   "by": "claude-haiku-69",
@@ -9282,15 +9257,6 @@
   "score_before": 1500,
   "score_after": 745,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
- },
- {
-  "function": "func_80032870",
-  "text": "Profile probe: this saved C scores 3425 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3884 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796717.4419332,
-  "score_before": 3884,
-  "score_after": 3425,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
  },
  {
   "function": "initSceneObjects",
@@ -20769,5 +20735,39 @@
   "created_at": 1797276604.2005792,
   "score_before": 2690,
   "score_after": 2690
+ },
+ {
+  "function": "func_80032870",
+  "text": "Profile probe: this saved C scores 3723 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 5209 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345752.351956,
+  "score_before": 5209,
+  "score_after": 3723
+ },
+ {
+  "function": "func_80032870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C has repair wrappers (__repair_field_A0, do{}while(0)) and a sp5E / sp5E_web split that the target does not have. Profile probe: 3723 under sn-n64-281 -mfp64, 5209 under its own settings. Next step: rewrite the 10-slot loop from the target: shift the u16 mask at D_8007B214, copy 0x48-byte records from D_8007C3F4 + index*0x48, set the 0x2FA/0x2FC flags, and write 0x310 with the slot index.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193847.537614,
+  "score_before": 3884,
+  "score_after": 3884
+ },
+ {
+  "function": "func_80032870",
+  "text": "Verified from the assembly: frame 0x88. Sets arg0+0x2FA = 1 (halfword) and +0x2FC = 0; s6 = u16 D_8007BB04; sp5E = u16 D_8007B214. Ten iterations: old = sp5E; sp5E = old*2; if (old*2 & 0x8000) == 0 -> else branch (stores 1 to A0 of s1/s2/s4/s5, 0 to arg0+0x310 byte). Taken branch: func(s1, D_8007C3F4+s0, 0, old), s1+0xA0 = 0, func(s2, D_8007C3F4+s0, 1), s2+0xA0 = 0; copy 0x48-byte record from D_8007C3F4+s0 to sp+0x10 (4 words x 4, then tail words a3/t0 from +0x40/+0x44); sdc1 D_80077870 to record+0x30; words +0x40 and +0x44 = 0; func(s4, sp+0x10, 0, (u16)tail0); s0 += 0x48; s4+0xA0 = 0; func(s5, sp+0x10, 1); s5+0xA0 = 0; arg0+0x310 byte = s6; s6++. Pointers s1,s2 step 0xCC from &D_800904A4 / &D_80090C9C; s4,s5 from &D_80091494 / &D_80091C8C; s3 = arg0 steps by 1. After the loop: func(&D_80092484, D_8007C3F4 + D_8007BB06*0x48, 1). Results: my C scored 13997 then 13826 under the function's own profile, worse than the saved 3884. Mismatch: the frame size (mine 0xa0 vs 0x88), pointer registers (s1..s5 live across calls, the target's a0 for the first pointer is s1 not a computed address), and the copy loop shape (target uses 16-byte pointer increments with end = base+0x40). Next step: write the pointers as s32/char pointers in the same order as the target prologue (s5, s4, s3, s2, s1 loaded from high to low), and copy the record with a non-dead tail; a first check: compile under sn-n64-281 -mfp32 via try_compiler to see whether the double constant (ldc1/sdc1) changes the frame.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273976.005761,
+  "score_before": 9080,
+  "score_after": 9080,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
+ },
+ {
+  "function": "func_80032870",
+  "text": "Profile probe: this saved C scores 3425 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3884 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796717.4419332,
+  "score_before": 3884,
+  "score_after": 3425,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
  }
 ]
