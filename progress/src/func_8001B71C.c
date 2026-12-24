@@ -87,7 +87,7 @@ for (;;)
     if ((*__base_D_8008BA98) != __base_D_8008BA98) {
         M2C_FIELD(M2C_FIELD((*__base_D_8008BA98), void **, 0), void ***, 4) = (void **) M2C_FIELD((*__base_D_8008BA98), void ***, 4);
         *M2C_FIELD((*__base_D_8008BA98), void ***, 4) = M2C_FIELD((*__base_D_8008BA98), void **, 0);
-        stack.p6 = held_D_8008ED80;
+        stack.p6 = (M2C_UNK *) ((s8 *) arg0 + 0x34);
         stack.p2 = stack.p0;
         stack.p5 = stack.p0;
         stack.p4 = stack.p0;

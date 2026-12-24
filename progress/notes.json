@@ -3189,14 +3189,6 @@
   "score_after": 3723
  },
  {
-  "function": "func_8001B71C",
-  "text": "Profile probe: this saved C scores 3527 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 4074 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345755.801569,
-  "score_before": 4074,
-  "score_after": 3527
- },
- {
   "function": "func_8002FA24",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 6778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5372,15 +5364,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bd035e4cb9603575d9d8fbb4cb125921601f5231ef9c0ce93b91c9efa8e9b2f5"
  },
  {
-  "function": "func_8001B71C",
-  "text": "Submitted exact local-record candidate revision a068256553050080ca6f via setup.py try; current saved best 2076 vs 3934. Target local stack values are pointers at sp+0x10,0x18,...,0x70 (8-byte stride); independent scalar temps were compacted to a 0x30 frame. Modeling them as one local struct with pointer+32-bit pad per field (candidate record-locals.c) reproduces the target 0x90 frame and yields 2076 under current KMC profile; same source scores 1705 under SN-N64-281 diagnostic profile. The app prompt asks recover one frame/stack access difference; frame was fixed. Remaining first mismatch: saved-register assignment swaps arg1 into s3 vs target s4 and global bases; target uses base D_8008ED80 in s0 then offset 0x318, candidate references D_8008F098. A separate base_ED80 pointer local did not help under current compiler. Changing sp40 to &D_8008ED80 alone worsened; a full record base variant scored 3681. Prove-chain reached 400-variant cap with no improvement. No library repair added.",
-  "by": "manual-bcef1428e6cc47be",
-  "created_at": 1796954112.011031,
-  "score_before": 3937,
-  "score_after": 2076,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c422d865da6e47003241e82135ba09a4faa0be9db5f198acbb1dc23baee8873"
- },
- {
   "function": "isFewerThanSixBitsSet",
   "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/dd-br-dec11-1/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - split loop shift into a new s32 temp_shift: 140\n  - split guard and loop shift into separate locals: 140\n  - dead_copy_source variant 1, temp_v0 reset after initial copy: 15, no diff changed\n  - dead_copy_source variant 2, temp_v0 reset after state copy: 45\n  - in-place arg0 shift combined with dead-copy variant: 45, same diff\n  - split loop shift while retaining the saved M2C copy chain: 140\n  - s16 loop-carried state: 200, extra srl\n  - s16 parameter, caller range verified 11-bit signed: 470, sign-extension instructions added\n  - s16 loop shift result: 345\n  - test shifted value before copying to loop state with comma condition: 140\n  - reverse initial copy order plus test-before-copy: 345\n\nFindings:\nHand-off allowed at 45.9 minutes; saved best is 15, 13 instructions, unchanged. SN ASN64 2.78, compiler sn-n64-281, flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; public compiler source is unavailable. Target only differs in three register rows: target sra/bnez/move through $v0; saved candidate through $a0. Baseline greg priorities: pseudo81 11 refs, 7 live, priority 4.714, prefs $v0/$a0, allocated $a0; pseudo84 loop state 7 refs, 10 live, priority 1.4, allocated $v1; pseudo83 counter 6 refs, 11 live, priority 1.091, allocated $a1. The dead-copy score-45 alternative changes allocation: pseudo81 8 refs, 3 live, priority 8, preference $v0 and allocated $v0; pseudo84 10 refs, 11 live, priority 2.727, preference $a0 and allocated $a0; pseudo83 counter allocated $v1. This fixes the shifted result register but moves the entry state and counter. The loop-test-before-copy form moves the late shifted-value branch closer but does not repair the entry allocation. Diagnostic flags: -fno-schedule-insns scored 15; -fno-delayed-branch scored 1085. Caller contract: func_80010E04 sets $a0 with sll/sra by 16/21, so argument is signed 11-bit; s16 parameter still scored 470 due emitted extension. No reusable repair family gap verified.",
   "by": "manual-06a6b7c531df408e",
@@ -7034,15 +7017,6 @@
   "score_before": 3456,
   "score_after": 2565,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1b349af24ab1286713a191cc14b90d725639f9a4fe1cfb0256901f2ae50b4bd1"
- },
- {
-  "function": "func_8001B71C",
-  "text": "Profile probe: this saved C scores 1705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2076 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002306.4664938,
-  "score_before": 2076,
-  "score_after": 1705,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c422d865da6e47003241e82135ba09a4faa0be9db5f198acbb1dc23baee8873"
  },
  {
   "function": "runPfsSlotOpWithWait",
@@ -13551,15 +13525,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:15e7261d481be55ac8fa98a1c393a2433a34d656666f7864dfadf3b59f454469"
  },
  {
-  "function": "func_8001B71C",
-  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 1856 (76.5%), not exact. Own-profile compile of the same C scores 3586, so measure with try_compiler(sn-n64-281), not compile_and_diff. Shape: ed=D_8008ED80 and ba=D_8008BA98 as char* locals (avoids lui/addiu folding of D_8008ED80+0x318 into a wrong %lo, about 250 points), a 13-pointer pad struct for the frame, the unlink loop over ba, then func_8001C210(arg0,&stack.p12) and func_8001BDE4(arg0,arg1). Tried: copying arg1 into an s32 local (no change under own profile; not yet measured under sn-n64-281). Remaining diff: target spills arg1 as s4 at 0x88 and keeps the arg0+0x34 sentinel in s0/s2; mine uses s3 and a different base order.\ned/ba char* locals and pointer-pad frame: 1856 under sn-n64-281\n1856 vs 2125 (plain fields) under sn-n64-281",
-  "by": "claude-haiku-68",
-  "created_at": 1797191994.634621,
-  "score_before": 2076,
-  "score_after": 2076,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c422d865da6e47003241e82135ba09a4faa0be9db5f198acbb1dc23baee8873"
- },
- {
   "function": "func_8001ED08",
   "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns: 1900 (75.9%), not exact (saved best 1895 under own profile). Own-profile compiles: 2020 with the pointer scan; 2274 with a separate scan pointer and tbase local (worse, extra 0x38 frame). Structure is right: outer loop over entries with (s16)arg0[0x4C], func_800205E0(D_80083BA8,var_s1), inner scan over D_8007DA48 entries of 0x1C4 comparing bytes +8 and +9 against the result, then func_800137B0((var_s1-arg0[0x4C])*0x4C + D_80081B20, D_8008B038 or NULL, -1, -1, 1). Remaining diff: target keeps D_8007DA48 as the inner-scan base in s3 (addiu s3,v0,%lo(D_8007DA48)), compares lbu 8(a2) and 1(a0) with a0=a2+8, and moves the inner counter into t1/t2 differently; mine folds the D_80081B20 base into the same %lo. The extra local made the frame 0x38 vs target 0x30. Next step: measure under sn-n64-281 via try_compiler (not own profile), keeping the scan base as D_8007DA48 directly and dropping the tbase local, then fix registers.\ntbase/scan local pointer version: 2274 own profile (worse)\nworse by 254 under own profile; frame grew to 0x38",
   "by": "claude-haiku-68",
@@ -15547,14 +15512,6 @@
   "created_at": 1797268112.6656692,
   "score_before": 2435,
   "score_after": 1715
- },
- {
-  "function": "func_8001B71C",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2076 under its own settings, so func_8001B71C now builds with it (this function only; score 1705). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268113.88908,
-  "score_before": 2076,
-  "score_after": 1705
  },
  {
   "function": "buildCurrentSelectMenu",
@@ -20769,5 +20726,48 @@
   "created_at": 1797269913.631642,
   "score_before": 350,
   "score_after": 290
+ },
+ {
+  "function": "func_8001B71C",
+  "text": "Profile probe: this saved C scores 3527 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 4074 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345755.801569,
+  "score_before": 4074,
+  "score_after": 3527
+ },
+ {
+  "function": "func_8001B71C",
+  "text": "Submitted exact local-record candidate revision a068256553050080ca6f via setup.py try; current saved best 2076 vs 3934. Target local stack values are pointers at sp+0x10,0x18,...,0x70 (8-byte stride); independent scalar temps were compacted to a 0x30 frame. Modeling them as one local struct with pointer+32-bit pad per field (candidate record-locals.c) reproduces the target 0x90 frame and yields 2076 under current KMC profile; same source scores 1705 under SN-N64-281 diagnostic profile. The app prompt asks recover one frame/stack access difference; frame was fixed. Remaining first mismatch: saved-register assignment swaps arg1 into s3 vs target s4 and global bases; target uses base D_8008ED80 in s0 then offset 0x318, candidate references D_8008F098. A separate base_ED80 pointer local did not help under current compiler. Changing sp40 to &D_8008ED80 alone worsened; a full record base variant scored 3681. Prove-chain reached 400-variant cap with no improvement. No library repair added.",
+  "by": "manual-bcef1428e6cc47be",
+  "created_at": 1796954112.011031,
+  "score_before": 3937,
+  "score_after": 2076,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c422d865da6e47003241e82135ba09a4faa0be9db5f198acbb1dc23baee8873"
+ },
+ {
+  "function": "func_8001B71C",
+  "text": "Profile probe: this saved C scores 1705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2076 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002306.4664938,
+  "score_before": 2076,
+  "score_after": 1705,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c422d865da6e47003241e82135ba09a4faa0be9db5f198acbb1dc23baee8873"
+ },
+ {
+  "function": "func_8001B71C",
+  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 1856 (76.5%), not exact. Own-profile compile of the same C scores 3586, so measure with try_compiler(sn-n64-281), not compile_and_diff. Shape: ed=D_8008ED80 and ba=D_8008BA98 as char* locals (avoids lui/addiu folding of D_8008ED80+0x318 into a wrong %lo, about 250 points), a 13-pointer pad struct for the frame, the unlink loop over ba, then func_8001C210(arg0,&stack.p12) and func_8001BDE4(arg0,arg1). Tried: copying arg1 into an s32 local (no change under own profile; not yet measured under sn-n64-281). Remaining diff: target spills arg1 as s4 at 0x88 and keeps the arg0+0x34 sentinel in s0/s2; mine uses s3 and a different base order.\ned/ba char* locals and pointer-pad frame: 1856 under sn-n64-281\n1856 vs 2125 (plain fields) under sn-n64-281",
+  "by": "claude-haiku-68",
+  "created_at": 1797191994.634621,
+  "score_before": 2076,
+  "score_after": 2076,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6c422d865da6e47003241e82135ba09a4faa0be9db5f198acbb1dc23baee8873"
+ },
+ {
+  "function": "func_8001B71C",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2076 under its own settings, so func_8001B71C now builds with it (this function only; score 1705). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268113.88908,
+  "score_before": 2076,
+  "score_after": 1705
  }
 ]
