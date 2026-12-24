@@ -3028,14 +3028,6 @@
   "score_after": 15062
  },
  {
-  "function": "func_8003C628",
-  "text": "Profile probe: this saved C scores 10855 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 15785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345887.2726421,
-  "score_before": 15785,
-  "score_after": 10855
- },
- {
   "function": "func_80030EF8",
   "text": "Profile probe: this saved C scores 16330 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 20180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7527,15 +7519,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
  },
  {
-  "function": "func_8003C628",
-  "text": "PROMINENT: the historical saved best (revision ea20ad254c8c702db1e, score 15785) still omits the required argument to func_80023DC0 and has an old-style empty prototype. Target at 0x8003C638 calls func_80023DC0 with incoming arg0 still in $a0 (entry first copies it to $s1; no instruction overwrites $a0); matched callee C is s32 func_80023DC0(void *arg0), which reads arg0+0x4C. Corrected source declares s32 func_80023DC0(void *) and calls func_80023DC0(arg0), preserved at /tmp/dd-br-dec12-p6i/missing_arg_fix.c, attempt 184683624686. It scored 15785, so it did not replace historical best. Do not restore/use the historical source without carrying this correction forward. Other pointer-type warnings and the broader 19-instruction excess remain unresolved.",
-  "by": "manual-c8287852c8ef4656",
-  "created_at": 1797062235.092963,
-  "score_before": 12105,
-  "score_after": 12105,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0b01361d6231515b4c55dc7fb5a547183852448f075143b377c103e11c8c7f42"
- },
- {
   "function": "func_80030EF8",
   "text": "Additional semantic audit: saved-best 1a796bd02e3ffa5144b2 also has wrong byte scaling for D_80081A08. In case 5, `var_s0_6 + &D_80081A08` scales by 4 because the global is M2C_UNK; target assembly forms a byte base then adds index (target lines 215 onward). Cases 6\u20139 similarly add the byte count to `&D_80081A08` before offsets -2/-1, so saved C forms 4*index-2/-1. Data-unit extent is 100 bytes, but do not assume loop count bounds; use raw 32-bit target-address arithmetic if exploring. The isolated one-use A08 fix was attempt 184683624678 (21705), and the broad all-four correction attempt 184683624671 regressed saved 17810 to 20620; do not repeat them unchanged. Saved 17810 should not be treated as semantically faithful even though the row-base correction ties its score.",
   "by": "manual-26e10f24f697449f",
@@ -7738,15 +7721,6 @@
   "score_before": 4505,
   "score_after": 4405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02049d4a8e567e242e55a5581de712b04c39adbc60a350f5dd7e5512522e7fc4"
- },
- {
-  "function": "func_8003C628",
-  "text": "Hand-off of func_8003C628: best 15320 (211 differing rows) in /tmp/br-dec12-p6i-handoff/best-15320-address-capture.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a1, $zero | move $a2, $zero\n  o | addiu $t1, $zero, 5 | lui $a0, %hi(D_8008D8EC)\n  i | addiu $t0, $zero, 1 | addiu $a0, $a0, %lo(D_8008D8EC)\n  i | lui $v0, %hi(D_8008CEB0) | lui $a1, %hi(D_8008D9EC)\n  i | addiu $a2, $v0, %lo(D_8008CEB0) | addiu $a1, $a1, %lo(D_8008D9EC)\n  i | lui $v0, %hi(D_8008D8EC) | lui $t2, %hi(D_8008CEB0)\n  i | addiu $v1, $v0, %lo(D_8008D8EC) | addiu $t2, $t2, %lo(D_8008CEB0)\n  o | lui $v0, %hi(D_8008D9EC) | addiu $t1, $zero, 5\n  > |  | addiu $t0, $zero, 1\n  i | addiu $a0, $v0, %lo(D_8008D9EC) | addiu $v1, $a0, 8\n  i | sw $a0, 0xc($v1) | sw $a1, 4($v1)\n  r | sw $t1, ($v1) | sw $t1, ($a0)\n  i | sw $t0, 4($v1) | sw $t0, -4($v1)\n  i | sw $a2, 8($v1) | sw $t2, ($v1)\n  i | addiu $a1, $a1, 1 | addiu $a0, $a0, 0x10\n  > |  | addiu $a2, $a2, 1\n  r | slti $v0, $a1, 7 | slti $v0, $a2, 7\n  r | addiu $a0, $a0, 0x20 | addiu $a1, $a1, 0x20\n  i | bne $a3, $v0, 0x214 | bne $a3, $v0, 0x254\n  o | lui $s0, %hi(D_8008D9EC) | nop\n  i | bnez $v0, 0x8c | bnez $v0, 0x170\n  o | addiu $s0, $s0, %lo(D_8008D9EC) | nop\n  | | beqz $v0, 0x150 | bnez $v0, 0x170\n  o | lui $s0, %hi(D_8008D9EC) | nop\n  o | addiu $s0, $s0, %lo(D_8008D9EC) | \n  o | move $a0, $s0 | \n  < | lui $a1, %hi(D_80078838) | \n  o | jal sprintfToBuffer | \n  < | addiu $a1, $a1, %lo(D_80078838) | \n  < | lui $a0, %hi(D_8008EB34) | \n  o | lw $a1, 0x50($s1) | \n  < | jal func_80041730 | \n  < | addiu $a0, $a0, %lo(D_8008EB34) | \n  < | addiu $a0, $s0, 0x20 | \n  < | lui $a1, %hi(D_80078844) | \n  < | addiu $a1, $a1, %lo(D_80078844) | \n  o | jal sprintfToBuffer | \n  o | move $a2, $v0 | \n  o | addiu $a0, $s0, 0x40 | \n  o | lui $a1, %hi(D_80078848) | \n  ... 171 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $a1 (2 rows):\n  why not $a1: pseudo 73 conflicts with it and was allocated first (priority 0.93 > 0.82) into $a1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 252 sets $a2 as argument 3 of the call to sprintfToBuffer (insn 256), C lines 78, 79, 80 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 277 sets $a2 as argument 3 of the call to sprintfToBuffer (insn 279), C lines 78, 79, 80 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 336 sets $a2 as argument 3 of the call to sprintfToBuffer (insn 338), C lines 78, 79, 80 while pseudo 76 is live: move that argument's computation or the value's last use.\n  $zero where the target has $a0 (2 rows):\n  $a0 where the target has $v1 (1 row):\n  why not $v1: pseudo 179 conflicts with it and was allocated first (priority 3.00 > 1.50) into $v1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $a1 where the target has $a0 (1 row):\n  why not $a0: pseudo 74 conflicts with it and was allocated first (priority 1.50 > 0.93) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a1 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v1 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is",
-  "by": "manual-c8287852c8ef4656",
-  "created_at": 1797064915.922838,
-  "score_before": 12105,
-  "score_after": 12105,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0b01361d6231515b4c55dc7fb5a547183852448f075143b377c103e11c8c7f42"
  },
  {
   "function": "setLaneFrame",
@@ -9340,15 +9314,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cd88dd13eca84e654f537838edf88dc3e894665240fd9616ce5330ae0d4d522"
  },
  {
-  "function": "func_8003C628",
-  "text": "Probe: the candidate (C with M2C_FIELD written as *(s32 *)((u8 *)arg0 + off)) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scores 10485 (49.8%), better than its own-profile 15320/15460. Judge that profile, not compile_and_diff. Not exact.\nFirst measured mismatch (own-profile compile): the initial 7-iteration loop over D_8008D8EC/D_8008D9EC. Target hoists 5 and 1 before the loop (addiu $t1,$zero,5; addiu $t0,$zero,1), keeps the table pointer in $v1 (sw $a0,0xC($v1); sw $t1,($v1); sw $t0,4($v1); sw $a2,8($v1)), and loads D_8008CEB0 into $a2 before the loop. Ours does the address calcs differently and steps $a0/$a1/$a2 separately.\nNext step: rewrite the initial loop as a struct-pointer loop over the 7 entries of D_8008D8EC (struct {s32 type; s32 n; char *text; char *buf;}, stride 0x10, buf stride 0x20 from D_8008D9EC) with the constants 5 and 1 as locals, then probe under sn-n64-281 with try_compiler before touching the if/else tree.",
-  "by": "claude-haiku-69",
-  "created_at": 1797194878.707842,
-  "score_before": 12105,
-  "score_after": 12105,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0b01361d6231515b4c55dc7fb5a547183852448f075143b377c103e11c8c7f42"
- },
- {
   "function": "func_8000FD5C",
   "text": "Not matched. Best 6015 (72.5%) at revision 5c46235d45f384968bc7 (down from the saved 9800). The rewrite uses a byte pointer s=(u8*)&D_8007C458 with *(f64*)(s+off) accesses and no gotos; the shared tail is duplicated as a block with local k=(B-v)/v. Remaining differences: (1) the target keeps the 0.0 constants as mtc1 $zero (4 times), but the candidate builds ?.rdata literals; the link error names D_800733A8 at .text 0x202, so check its type/size. (2) The (f64)*(s32*)(s+0x20) conversion (and the (s32)v store) emits trunc.w.d + mfc1 and an rdata constant, where the target does lw/ldc1 directly; try M2C_BITWISE or an int->double helper. (3) Register allocation: the target loads D_80073340 into $f2 (candidate $f1), and it reads D_8007B210/D_8007C3F8 after the first branch. Next step (untested): try_local_repairs on revision 5c46235d45f384968bc7 for scratch_role_reuse, and rewrite the conversion at +0x20 without a float cast.",
   "by": "claude-haiku-68",
@@ -10234,14 +10199,6 @@
   "created_at": 1797268958.2738,
   "score_before": 5170,
   "score_after": 3416
- },
- {
-  "function": "func_8003C628",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 10680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 15320 under its own settings, so func_8003C628 now builds with it (this function only; score 10680). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268988.0742688,
-  "score_before": 15320,
-  "score_after": 10680
  },
  {
   "function": "func_80070E00",
@@ -20769,5 +20726,48 @@
   "score_before": 3205,
   "score_after": 3205,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
+ },
+ {
+  "function": "func_8003C628",
+  "text": "Profile probe: this saved C scores 10855 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 15785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345887.2726421,
+  "score_before": 15785,
+  "score_after": 10855
+ },
+ {
+  "function": "func_8003C628",
+  "text": "PROMINENT: the historical saved best (revision ea20ad254c8c702db1e, score 15785) still omits the required argument to func_80023DC0 and has an old-style empty prototype. Target at 0x8003C638 calls func_80023DC0 with incoming arg0 still in $a0 (entry first copies it to $s1; no instruction overwrites $a0); matched callee C is s32 func_80023DC0(void *arg0), which reads arg0+0x4C. Corrected source declares s32 func_80023DC0(void *) and calls func_80023DC0(arg0), preserved at /tmp/dd-br-dec12-p6i/missing_arg_fix.c, attempt 184683624686. It scored 15785, so it did not replace historical best. Do not restore/use the historical source without carrying this correction forward. Other pointer-type warnings and the broader 19-instruction excess remain unresolved.",
+  "by": "manual-c8287852c8ef4656",
+  "created_at": 1797062235.092963,
+  "score_before": 12105,
+  "score_after": 12105,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0b01361d6231515b4c55dc7fb5a547183852448f075143b377c103e11c8c7f42"
+ },
+ {
+  "function": "func_8003C628",
+  "text": "Hand-off of func_8003C628: best 15320 (211 differing rows) in /tmp/br-dec12-p6i-handoff/best-15320-address-capture.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a1, $zero | move $a2, $zero\n  o | addiu $t1, $zero, 5 | lui $a0, %hi(D_8008D8EC)\n  i | addiu $t0, $zero, 1 | addiu $a0, $a0, %lo(D_8008D8EC)\n  i | lui $v0, %hi(D_8008CEB0) | lui $a1, %hi(D_8008D9EC)\n  i | addiu $a2, $v0, %lo(D_8008CEB0) | addiu $a1, $a1, %lo(D_8008D9EC)\n  i | lui $v0, %hi(D_8008D8EC) | lui $t2, %hi(D_8008CEB0)\n  i | addiu $v1, $v0, %lo(D_8008D8EC) | addiu $t2, $t2, %lo(D_8008CEB0)\n  o | lui $v0, %hi(D_8008D9EC) | addiu $t1, $zero, 5\n  > |  | addiu $t0, $zero, 1\n  i | addiu $a0, $v0, %lo(D_8008D9EC) | addiu $v1, $a0, 8\n  i | sw $a0, 0xc($v1) | sw $a1, 4($v1)\n  r | sw $t1, ($v1) | sw $t1, ($a0)\n  i | sw $t0, 4($v1) | sw $t0, -4($v1)\n  i | sw $a2, 8($v1) | sw $t2, ($v1)\n  i | addiu $a1, $a1, 1 | addiu $a0, $a0, 0x10\n  > |  | addiu $a2, $a2, 1\n  r | slti $v0, $a1, 7 | slti $v0, $a2, 7\n  r | addiu $a0, $a0, 0x20 | addiu $a1, $a1, 0x20\n  i | bne $a3, $v0, 0x214 | bne $a3, $v0, 0x254\n  o | lui $s0, %hi(D_8008D9EC) | nop\n  i | bnez $v0, 0x8c | bnez $v0, 0x170\n  o | addiu $s0, $s0, %lo(D_8008D9EC) | nop\n  | | beqz $v0, 0x150 | bnez $v0, 0x170\n  o | lui $s0, %hi(D_8008D9EC) | nop\n  o | addiu $s0, $s0, %lo(D_8008D9EC) | \n  o | move $a0, $s0 | \n  < | lui $a1, %hi(D_80078838) | \n  o | jal sprintfToBuffer | \n  < | addiu $a1, $a1, %lo(D_80078838) | \n  < | lui $a0, %hi(D_8008EB34) | \n  o | lw $a1, 0x50($s1) | \n  < | jal func_80041730 | \n  < | addiu $a0, $a0, %lo(D_8008EB34) | \n  < | addiu $a0, $s0, 0x20 | \n  < | lui $a1, %hi(D_80078844) | \n  < | addiu $a1, $a1, %lo(D_80078844) | \n  o | jal sprintfToBuffer | \n  o | move $a2, $v0 | \n  o | addiu $a0, $s0, 0x40 | \n  o | lui $a1, %hi(D_80078848) | \n  ... 171 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $a1 (2 rows):\n  why not $a1: pseudo 73 conflicts with it and was allocated first (priority 0.93 > 0.82) into $a1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $a1: $a1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a1.\n  cause: conflict: insn 252 sets $a2 as argument 3 of the call to sprintfToBuffer (insn 256), C lines 78, 79, 80 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 277 sets $a2 as argument 3 of the call to sprintfToBuffer (insn 279), C lines 78, 79, 80 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 336 sets $a2 as argument 3 of the call to sprintfToBuffer (insn 338), C lines 78, 79, 80 while pseudo 76 is live: move that argument's computation or the value's last use.\n  $zero where the target has $a0 (2 rows):\n  $a0 where the target has $v1 (1 row):\n  why not $v1: pseudo 179 conflicts with it and was allocated first (priority 3.00 > 1.50) into $v1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $a1 where the target has $a0 (1 row):\n  why not $a0: pseudo 74 conflicts with it and was allocated first (priority 1.50 > 0.93) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a1 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v1 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is",
+  "by": "manual-c8287852c8ef4656",
+  "created_at": 1797064915.922838,
+  "score_before": 12105,
+  "score_after": 12105,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0b01361d6231515b4c55dc7fb5a547183852448f075143b377c103e11c8c7f42"
+ },
+ {
+  "function": "func_8003C628",
+  "text": "Probe: the candidate (C with M2C_FIELD written as *(s32 *)((u8 *)arg0 + off)) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scores 10485 (49.8%), better than its own-profile 15320/15460. Judge that profile, not compile_and_diff. Not exact.\nFirst measured mismatch (own-profile compile): the initial 7-iteration loop over D_8008D8EC/D_8008D9EC. Target hoists 5 and 1 before the loop (addiu $t1,$zero,5; addiu $t0,$zero,1), keeps the table pointer in $v1 (sw $a0,0xC($v1); sw $t1,($v1); sw $t0,4($v1); sw $a2,8($v1)), and loads D_8008CEB0 into $a2 before the loop. Ours does the address calcs differently and steps $a0/$a1/$a2 separately.\nNext step: rewrite the initial loop as a struct-pointer loop over the 7 entries of D_8008D8EC (struct {s32 type; s32 n; char *text; char *buf;}, stride 0x10, buf stride 0x20 from D_8008D9EC) with the constants 5 and 1 as locals, then probe under sn-n64-281 with try_compiler before touching the if/else tree.",
+  "by": "claude-haiku-69",
+  "created_at": 1797194878.707842,
+  "score_before": 12105,
+  "score_after": 12105,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0b01361d6231515b4c55dc7fb5a547183852448f075143b377c103e11c8c7f42"
+ },
+ {
+  "function": "func_8003C628",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 10680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 15320 under its own settings, so func_8003C628 now builds with it (this function only; score 10680). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268988.0742688,
+  "score_before": 15320,
+  "score_after": 10680
  }
 ]
