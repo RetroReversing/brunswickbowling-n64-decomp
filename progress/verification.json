@@ -135278,6 +135278,108 @@
    "vram": 2147624016,
    "unit": "code_8000EBB0_022250",
    "mode": "rom"
+  },
+  "func_80014D9C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "44fb48b55a7216cb23ddb04c36ab6d987653438d99f42825768680265f5cecbe",
+   "recorded_at": 1798115029.449674,
+   "attempt_id": 184683633092,
+   "source_sha256": "a539ea73e1e738e9bb53be6e6613436c032a57bd40ea927154454617c6a5aebf",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 460,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683593839",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "74a020f8e7f49f6c5dd3ce45dcd76e742ddee0dff45c2caa67608b1d7c4b00b0",
+   "relocations_sha256": "77d8d8f5ff01764b515867eb2bc2d0f9618dbf3e54e4d5f8236327647b29fc3d",
+   "vram": 2147569052,
+   "unit": "local_source_184683593839",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -137049,7 +137151,8 @@
   "675deb6a234fa7d9b2ce32a1debcd305f43783eb85697f8545a3df4ea0b3f5be": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8003E4EC(void *arg0) {\n    return M2C_FIELD(arg0, s32 *, 0x50);\n}\n",
   "c2411a28db7489322d6788759627498f558736c5fbe2237474d187e2402e1367": "extern char containerObjectType[];\nextern char D_80078E50[];\nextern char sentinelRootObject[];\n\ntypedef struct { u8 pad_0[0x8]; void *head; u8 pad_C[0x4]; char *type; } SentinelRoot;\n\nvoid func_8003E4AC(void) {\n    char *listHead;\n\n    ((SentinelRoot *) sentinelRootObject)->type = containerObjectType;\n    listHead = sentinelRootObject + 8;\n    *(char **) (listHead + 4) = listHead;\n    ((SentinelRoot *) sentinelRootObject)->head = listHead;\n    ((SentinelRoot *) sentinelRootObject)->type = D_80078E50;\n}\n",
   "b3c003a72a1085fc3441f32129e36f17b7c530be68a0520bb2220b67b4b23b83": "void func_8003E4F8(s32 *arg0, s32 arg1) {\n    arg0[0x50 / 4] = arg1;\n}\n",
-  "287f1e0ab71be8bb65c381de1fb46c5de9c04271eae96eeb6eec449b60e269fc": "typedef struct Node { struct Node *next; } Node;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { u8 pad[8]; Node head; } List;\n\nstatic __inline__ Iter list_end(List *l) { return (Iter){ &l->head }; }\nstatic __inline__ Iter iter_inc(Iter *i) { Node *n = i->node; i->node = n->next; return (Iter){ n }; }\n\nstatic __inline__ s32 contains(List *list, Node *node) {\n    Iter it;\n    Iter tmp;\n    for (it.node = list->head.next; it.node != (tmp = list_end(list)).node; tmp = iter_inc(&it)) {\n        if (it.node == node) {\n            return 1;\n        }\n    }\n    return 0;\n}\n\ns32 func_80022450(List *list, Node *node)\n{\n    return contains(list, node);\n}\n"
+  "287f1e0ab71be8bb65c381de1fb46c5de9c04271eae96eeb6eec449b60e269fc": "typedef struct Node { struct Node *next; } Node;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { u8 pad[8]; Node head; } List;\n\nstatic __inline__ Iter list_end(List *l) { return (Iter){ &l->head }; }\nstatic __inline__ Iter iter_inc(Iter *i) { Node *n = i->node; i->node = n->next; return (Iter){ n }; }\n\nstatic __inline__ s32 contains(List *list, Node *node) {\n    Iter it;\n    Iter tmp;\n    for (it.node = list->head.next; it.node != (tmp = list_end(list)).node; tmp = iter_inc(&it)) {\n        if (it.node == node) {\n            return 1;\n        }\n    }\n    return 0;\n}\n\ns32 func_80022450(List *list, Node *node)\n{\n    return contains(list, node);\n}\n",
+  "a539ea73e1e738e9bb53be6e6613436c032a57bd40ea927154454617c6a5aebf": "typedef struct { f64 x, y, z; } Vec3;\nextern Vec3 D_800826A0, D_800826B8;\nextern f64 D_80082698;\nextern s32 D_8008268C;\nextern u8 D_800826D0[];\ns32 memsetBytes(s32, s32, u32);\nvoid normalizeVec3d(Vec3 *);\nvoid func_80014C08(void *, Vec3, Vec3, Vec3);\n\nstatic __inline__ void vecSub(Vec3 *dst, Vec3 *a, Vec3 *b) {\n    dst->x = a->x - b->x;\n    dst->y = a->y - b->y;\n    dst->z = a->z - b->z;\n}\nstatic __inline__ void vecCross(Vec3 *dst, Vec3 *a, Vec3 *b) {\n    dst->x = a->y * b->z - a->z * b->y;\n    dst->y = a->z * b->x - a->x * b->z;\n    dst->z = a->x * b->y - a->y * b->x;\n}\nstatic __inline__ void vecScale(Vec3 *v, f64 s) {\n    v->x *= s;\n    v->y *= s;\n    v->z *= s;\n}\nstatic __inline__ void vecScaled(Vec3 *dst, Vec3 *v, f64 s) {\n    dst->x = v->x * s;\n    dst->y = v->y * s;\n    dst->z = v->z * s;\n}\nstatic __inline__ void vecAdd(Vec3 *dst, Vec3 *v) {\n    dst->x += v->x;\n    dst->y += v->y;\n    dst->z += v->z;\n}\nstatic __inline__ void vecAddScaled(Vec3 *dst, Vec3 *v, f64 s) {\n    dst->x += v->x * s;\n    dst->y += v->y * s;\n    dst->z += v->z * s;\n}\n\nvoid func_80014D9C(void) {\n    Vec3 *eye;\n    Vec3 *at;\n\n    D_8008268C = 1;\n    {\n    Vec3 up = {0.0, -1.0, 0.0};\n    Vec3 delta, a, b, base, p, q, p1, p2, q1, q2;\n\n    memsetBytes((s32)&a, 0, sizeof(a));\n    eye = &D_800826A0;\n    at = &D_800826B8;\n    vecSub(&a, eye, at);\n    delta = a;\n    normalizeVec3d(&delta);\n    a.x = delta.y * up.z - delta.z * up.y;\n    a.y = delta.z * up.x - delta.x * up.z;\n    a.z = delta.x * up.y - delta.y * up.x;\n    normalizeVec3d(&a);\n    vecScale(&a, 32.0 / D_80082698);\n    vecCross(&b, &a, &delta);\n    normalizeVec3d(&b);\n    vecScale(&b, 32.0 / D_80082698);\n    vecScaled(&base, &delta, 32.0);\n    vecAdd(&base, at);\n    p = base;\n    q = base;\n    vecAddScaled(&p, &a, -320.0);\n    vecAddScaled(&q, &a, 320.0);\n    p1 = p;\n    p2 = p;\n    q1 = q;\n    q2 = q;\n    vecAddScaled(&p1, &b, 120.0);\n    vecAddScaled(&q1, &b, 120.0);\n    vecAddScaled(&p2, &b, -120.0);\n    vecAddScaled(&q2, &b, -120.0);\n    func_80014C08(D_800826D0, p2, q2, q1);\n    func_80014C08(D_800826D0 + 0x1c, *at, p1, p2);\n    func_80014C08(D_800826D0 + 0x38, *at, q2, q1);\n    func_80014C08(D_800826D0 + 0x54, *at, p2, q2);\n    func_80014C08(D_800826D0 + 0x70, *at, q1, p1);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
