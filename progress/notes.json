@@ -9016,14 +9016,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2bad14e4db0c88b58f56399f17aa11cbfc30c92268f6082e6427b6adc743079"
  },
  {
-  "function": "func_80030940",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved C is a repair-artifact mess (duplicated do-while wrappers, goto labels, phantom_wide). Recover a clean draft with redraft(function) before tuning. Saved-profile probe scores 2307 under sn-n64-281 -mfp64.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193395.512692,
-  "score_before": 2569,
-  "score_after": 2569
- },
- {
   "function": "func_80032B14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 flags (try_compiler): handoff C scores 3750 (67.9%), so the machine-draft structure is off. Target keeps the loop pointer in fp (move fp,a0), arg1 in v1 and s7 for the index; the 0x2FC/0x2FA store pair is hoisted before the loop; s5 holds &D_8007C42C; s4 is the running u16 counter (lhu s4,(v1)). Ours keeps arg0 in s3 and pulls D_8007B214/D_8007BB04 in the wrong order. Not attempted: rewriting the loop body. Next step: rewrite the loop with a u16 counter variable named for s4 and an explicit arg0 pointer variable (fp) declared before the loop, then compare the frame (0x40, saves at 0x38 fp, 0x34 s7, 0x30 s6, 0x2C s5, 0x28 s4).",
   "by": "claude-haiku-69",
@@ -9945,14 +9937,6 @@
   "score_after": 4654
  },
  {
-  "function": "func_80030940",
-  "text": "Profile probe: this saved C scores 2307 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2589 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268598.757744,
-  "score_before": 2589,
-  "score_after": 2307
- },
- {
   "function": "func_80031404",
   "text": "Profile probe: this saved C scores 3035 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4589 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10304,15 +10288,6 @@
   "score_before": 6575,
   "score_after": 2405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:23513d7922f1c4c8c1bf917bc4a67885f55b4700e17944107127d5b3ffea20e0"
- },
- {
-  "function": "func_80030940",
-  "text": "Not matched. Saved best is 1514 (historical; recheck not done here). My plain-C rewrite (revision e7d35825304dba4d0ca4) scores 4405 (62.3%), worse than saved. Structure as recovered: switch on arg0->0x44 (cases 4/5: s1=2*arg0->0x78+6, s0=0x64-s1; case 6: s0=2*arg0->0x78+1, s1=5, *arg1=min; cases 7-9: s0=1, *arg1=1, s1=0xB-field), then a forward loop i in [s1, s1+s0) collecting n=D_80081A08[i] into buf when rec(n)+0x28 != 0 or i < s1+*arg1 (rec = D_8007F618 + n*0x5C), then a backward loop writing arg2[n] for qualifying buf entries. Differences: (1) the `D_8007F618 + n*0x5C` expression folds the +0x28 into the symbol address (0x8007F640 instead of 0x8007F618) in the first draft, so keep the record base in a separate pointer; (2) the target writes the buffer through a computed pointer (sp+0x10 + k*4) and reads buf in the second loop with 0x10(sp) base; the candidate reorders that and misses the early `beqz $v0` guard around the second loop; (3) the delay-slot scheduling of the switch-case stores differs. Next step: from revision e7d35825304dba4d0ca4, restore the saved best (get_candidate base=saved_best) and make the buffer index an explicit pointer `s32 *bp = buf` advanced in the forward loop, then try the forward-loop exit test as `i < s1 + s0` with `s1 + s0` precomputed.",
-  "by": "claude-haiku-69",
-  "created_at": 1797271668.068217,
-  "score_before": 2307,
-  "score_after": 2307,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff7694da17a7eb9debf8bd6a2ad8fa2426bcb44b7f24fd729c7ead606387c273"
  },
  {
   "function": "func_80031404",
@@ -20769,5 +20744,30 @@
   "score_before": 2759,
   "score_after": 2759,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0d003f06ea4568b2e02af7d3dde7f10cbbf112a84884f74859d515396ce7a33"
+ },
+ {
+  "function": "func_80030940",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved C is a repair-artifact mess (duplicated do-while wrappers, goto labels, phantom_wide). Recover a clean draft with redraft(function) before tuning. Saved-profile probe scores 2307 under sn-n64-281 -mfp64.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193395.512692,
+  "score_before": 2569,
+  "score_after": 2569
+ },
+ {
+  "function": "func_80030940",
+  "text": "Profile probe: this saved C scores 2307 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2589 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268598.757744,
+  "score_before": 2589,
+  "score_after": 2307
+ },
+ {
+  "function": "func_80030940",
+  "text": "Not matched. Saved best is 1514 (historical; recheck not done here). My plain-C rewrite (revision e7d35825304dba4d0ca4) scores 4405 (62.3%), worse than saved. Structure as recovered: switch on arg0->0x44 (cases 4/5: s1=2*arg0->0x78+6, s0=0x64-s1; case 6: s0=2*arg0->0x78+1, s1=5, *arg1=min; cases 7-9: s0=1, *arg1=1, s1=0xB-field), then a forward loop i in [s1, s1+s0) collecting n=D_80081A08[i] into buf when rec(n)+0x28 != 0 or i < s1+*arg1 (rec = D_8007F618 + n*0x5C), then a backward loop writing arg2[n] for qualifying buf entries. Differences: (1) the `D_8007F618 + n*0x5C` expression folds the +0x28 into the symbol address (0x8007F640 instead of 0x8007F618) in the first draft, so keep the record base in a separate pointer; (2) the target writes the buffer through a computed pointer (sp+0x10 + k*4) and reads buf in the second loop with 0x10(sp) base; the candidate reorders that and misses the early `beqz $v0` guard around the second loop; (3) the delay-slot scheduling of the switch-case stores differs. Next step: from revision e7d35825304dba4d0ca4, restore the saved best (get_candidate base=saved_best) and make the buffer index an explicit pointer `s32 *bp = buf` advanced in the forward loop, then try the forward-loop exit test as `i < s1 + s0` with `s1 + s0` precomputed.",
+  "by": "claude-haiku-69",
+  "created_at": 1797271668.068217,
+  "score_before": 2307,
+  "score_after": 2307,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff7694da17a7eb9debf8bd6a2ad8fa2426bcb44b7f24fd729c7ead606387c273"
  }
 ]
