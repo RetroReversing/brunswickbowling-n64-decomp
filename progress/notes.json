@@ -7555,15 +7555,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ed6b5580ee1be1f1be3a6399f9a8bdf399e6df4646ce5e4680aa45440755f7e"
  },
  {
-  "function": "func_800218BC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8325 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9403 under its own settings (the saved C: 7913); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002526.219393,
-  "score_before": 7913,
-  "score_after": 8325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:348639034ec8d1b6c8495d91ff606abd2606e148abf497e33761a4fdd6a00456"
- },
- {
   "function": "formatFloatGeneral",
   "text": "Profile probe: this saved C scores 760 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (60 functions of this project were built with it), 3595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14502,14 +14493,6 @@
   "score_after": 3835
  },
  {
-  "function": "func_800218BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Machine draft scores 8325 under sn-n64-281 -O1 -mfp64 and 9403 under its own profile; the saved C is 7913. Next agent: try the draft under sn-n64-281 -mfp64 -O2 first (try_compiler), then fix the copy loop (16-byte unrolled copy, alignment branch) against the target assembly.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193429.595587,
-  "score_before": 7135,
-  "score_after": 7135
- },
- {
   "function": "func_8001E198",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for now. Saved C scores 2020 under sn-n64-281 -O2 -mfp64 (3006 under its own profile). Next agent: try_compiler with the sn-n64-281 flags first, then fix the strcpy/loop structure against the target assembly.",
   "by": "claude-haiku-68",
@@ -17456,23 +17439,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ff7694da17a7eb9debf8bd6a2ad8fa2426bcb44b7f24fd729c7ead606387c273"
  },
  {
-  "function": "func_800218BC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8325 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9403 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797272254.64013,
-  "score_before": 575,
-  "score_after": 8325
- },
- {
-  "function": "func_800218BC",
-  "text": "Best: revision 95bec9d8b6249d77859d (permuter-origin goto-loop source), verified now at 115 (99.0%). Diff: target has `move $s0,$zero` (i=0) and `move $s2,$v1` (g copied into s2 after the beqz) before `addiu $s3,$s2,0x14`; mine lacks the `move $s0` as a separate instruction and puts g in $s2 from the start. Tried this session (all worse or equal): i=0 declared at top vs in block (115 vs 170 when placed after h=g+0x14), h=&D_8008B3A4+0x14 (115), for(;;) with top break (635), value-form found/empty (635/575 in for-loop shapes). Backend very slow (400+ s calls). Next step: keep the goto-loop shape, try giving `g` a separate local assigned inside the if block (g2 = g; used for g2[0x14]) so the copy to $s2 appears after the beqz.\ni initialization placement and h as &D_8008B3A4+0x14 in goto-loop form\n115 unchanged or worse (170); remaining move $s2,$v1 / move $s0,$zero ordering not fixed",
-  "by": "claude-haiku-69",
-  "created_at": 1797272839.3861141,
-  "score_before": 8595,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:348639034ec8d1b6c8495d91ff606abd2606e148abf497e33761a4fdd6a00456"
- },
- {
   "function": "func_80031404",
   "text": "Not matched. Saved best is 3090 (rev 8dfc34bd55f714f18e4b). Two clean while-loop rewrites scored worse: 7855 (plain extern s32 D_8007DA40) and 7597 (extern const s32 D_8007DA40). Both use a 0x40 frame and reload lui/lw of D_8007DA40 every iteration; the target has a 0x30 frame, keeps &D_8007DA40 hoisted in $s4 (reused as $s5 in the tail loop), and loads D_8007D700 once into $s3. Next agent should start from the saved 3090 C and keep its goto/repair-marker loop shape, aiming at the frame layout and hoisted address rather than restructuring the loops.\nclean while-loop rewrite of all three loops, with extern s32 or extern const s32 for D_8007DA40\nworse: 7855 and 7597 against saved 3090; frame 0x40 instead of 0x30, DA40 address reloaded each iteration",
   "by": "claude-haiku-69",
@@ -18801,14 +18767,6 @@
   "created_at": 1797284571.364481,
   "score_before": 1295,
   "score_after": 885
- },
- {
-  "function": "func_800218BC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8325 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9403 under its own settings (the saved C: 115); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284573.0642529,
-  "score_before": 115,
-  "score_after": 8325
  },
  {
   "function": "func_80032B14",
@@ -20769,5 +20727,47 @@
   "created_at": 1797274480.3356018,
   "score_before": 340,
   "score_after": 340
+ },
+ {
+  "function": "func_800218BC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8325 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9403 under its own settings (the saved C: 7913); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002526.219393,
+  "score_before": 7913,
+  "score_after": 8325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:348639034ec8d1b6c8495d91ff606abd2606e148abf497e33761a4fdd6a00456"
+ },
+ {
+  "function": "func_800218BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Machine draft scores 8325 under sn-n64-281 -O1 -mfp64 and 9403 under its own profile; the saved C is 7913. Next agent: try the draft under sn-n64-281 -mfp64 -O2 first (try_compiler), then fix the copy loop (16-byte unrolled copy, alignment branch) against the target assembly.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193429.595587,
+  "score_before": 7135,
+  "score_after": 7135
+ },
+ {
+  "function": "func_800218BC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8325 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9403 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797272254.64013,
+  "score_before": 575,
+  "score_after": 8325
+ },
+ {
+  "function": "func_800218BC",
+  "text": "Best: revision 95bec9d8b6249d77859d (permuter-origin goto-loop source), verified now at 115 (99.0%). Diff: target has `move $s0,$zero` (i=0) and `move $s2,$v1` (g copied into s2 after the beqz) before `addiu $s3,$s2,0x14`; mine lacks the `move $s0` as a separate instruction and puts g in $s2 from the start. Tried this session (all worse or equal): i=0 declared at top vs in block (115 vs 170 when placed after h=g+0x14), h=&D_8008B3A4+0x14 (115), for(;;) with top break (635), value-form found/empty (635/575 in for-loop shapes). Backend very slow (400+ s calls). Next step: keep the goto-loop shape, try giving `g` a separate local assigned inside the if block (g2 = g; used for g2[0x14]) so the copy to $s2 appears after the beqz.\ni initialization placement and h as &D_8008B3A4+0x14 in goto-loop form\n115 unchanged or worse (170); remaining move $s2,$v1 / move $s0,$zero ordering not fixed",
+  "by": "claude-haiku-69",
+  "created_at": 1797272839.3861141,
+  "score_before": 8595,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:348639034ec8d1b6c8495d91ff606abd2606e148abf497e33761a4fdd6a00456"
+ },
+ {
+  "function": "func_800218BC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8325 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9403 under its own settings (the saved C: 115); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284573.0642529,
+  "score_before": 115,
+  "score_after": 8325
  }
 ]
