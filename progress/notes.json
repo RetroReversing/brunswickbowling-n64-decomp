@@ -2546,14 +2546,6 @@
   "score_after": 738
  },
  {
-  "function": "func_8001E198",
-  "text": "Profile probe: this saved C scores 2020 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3006 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345675.3943732,
-  "score_before": 3006,
-  "score_after": 2020
- },
- {
   "function": "handleConfirmMessage",
   "text": "Profile probe: this saved C scores 730 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8350,14 +8342,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2bad14e4db0c88b58f56399f17aa11cbfc30c92268f6082e6427b6adc743079"
  },
  {
-  "function": "func_8001E198",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for now. Saved C scores 2020 under sn-n64-281 -O2 -mfp64 (3006 under its own profile). Next agent: try_compiler with the sn-n64-281 flags first, then fix the strcpy/loop structure against the target assembly.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193441.476798,
-  "score_before": 3006,
-  "score_after": 3006
- },
- {
   "function": "func_80032EC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 flags (try_compiler): handoff C scores 4654 (60.9%). Changing the D_8008BA90/D_80092484/D_800926E8/D_8009261C/D_8008ABE0/D_8008ED80/D_8008BA60 externs from s32 to char arrays gives 4900 (worse) but the target does use lui/addiu address forms there (addiu v0,v0,%lo(D_8008BA90) then +8). Frame differs: target 0x58 (saves s1@0x4c, s0@0x48, ra@0x50, locals at 0x20/0x30/0x38/0x40); ours 0x30. The local sp array/struct layout is wrong, which drives the stack and load-order differences. Not attempted: rebuilding the locals. Next step: model the locals as one struct or an array (sp20..sp40 as a 0x20-byte block) so the frame grows to 0x58 before tuning operand order.",
   "by": "claude-haiku-69",
@@ -9432,15 +9416,6 @@
   "score_before": 3090,
   "score_after": 3090,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:52a8f7e10ef2fd3791b1f1e84cd054e0e391fa8db6cab8690161f3a68035b690"
- },
- {
-  "function": "func_8001E198",
-  "text": "Not matched. Clean direct rewrite of the three parts (table fill loop with strcpy, func_80023634 call, tail loop gated on arg0==D_800835F0) scores 9080 under gcc-2.7.2-kmc and 5910 under sn-n64-281 (SN64 GCC 2.8.1 reported). Saved best remains 2020 under sn-n64-281 (from the handoff notes). Differences: target frame is 0x40 with s5 holding arg0 (saved at 0x2c), mine reorders saves to s6/s5 and uses a 0x50 frame under the default profile. Target keeps D_80083690 in $s0 and D_8007DA48 in $s2 across the loop, and the if/else ternary for tab is laid out with the else arm's lui in the bne delay slot.\nclean direct C rewrite, compiled under gcc-2.7.2-kmc and sn-n64-281 (5910)\nworse: 9080 (own profile) and 5910 (sn-n64-281), against saved 2020 under sn-n64-281",
-  "by": "claude-haiku-69",
-  "created_at": 1797273047.6776278,
-  "score_before": 3198,
-  "score_after": 3198,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f78d84045e9c60786000b97b50286b3d5742ea648cbb46c394403a88902eaad2"
  },
  {
   "function": "func_80022D08",
@@ -20769,5 +20744,30 @@
   "score_before": 3764,
   "score_after": 3764,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:51726207e4589d041bdbf73ab2827d8e1fac792ddcbb09795aa2ddd979028321"
+ },
+ {
+  "function": "func_8001E198",
+  "text": "Profile probe: this saved C scores 2020 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3006 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345675.3943732,
+  "score_before": 3006,
+  "score_after": 2020
+ },
+ {
+  "function": "func_8001E198",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; stopping for now. Saved C scores 2020 under sn-n64-281 -O2 -mfp64 (3006 under its own profile). Next agent: try_compiler with the sn-n64-281 flags first, then fix the strcpy/loop structure against the target assembly.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193441.476798,
+  "score_before": 3006,
+  "score_after": 3006
+ },
+ {
+  "function": "func_8001E198",
+  "text": "Not matched. Clean direct rewrite of the three parts (table fill loop with strcpy, func_80023634 call, tail loop gated on arg0==D_800835F0) scores 9080 under gcc-2.7.2-kmc and 5910 under sn-n64-281 (SN64 GCC 2.8.1 reported). Saved best remains 2020 under sn-n64-281 (from the handoff notes). Differences: target frame is 0x40 with s5 holding arg0 (saved at 0x2c), mine reorders saves to s6/s5 and uses a 0x50 frame under the default profile. Target keeps D_80083690 in $s0 and D_8007DA48 in $s2 across the loop, and the if/else ternary for tab is laid out with the else arm's lui in the bne delay slot.\nclean direct C rewrite, compiled under gcc-2.7.2-kmc and sn-n64-281 (5910)\nworse: 9080 (own profile) and 5910 (sn-n64-281), against saved 2020 under sn-n64-281",
+  "by": "claude-haiku-69",
+  "created_at": 1797273047.6776278,
+  "score_before": 3198,
+  "score_after": 3198,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f78d84045e9c60786000b97b50286b3d5742ea648cbb46c394403a88902eaad2"
  }
 ]
