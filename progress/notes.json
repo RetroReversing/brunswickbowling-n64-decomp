@@ -11905,15 +11905,6 @@
   "score_after": 5535
  },
  {
-  "function": "func_80043620",
-  "text": "Best under kmc (function's own profile): 1515 (86.4%), from a plain-C version: a local f64 v[9] (v[0..2]=x0,y0,z0 from base+0x18/0x20/0x28 times 0x80079828; v[3..5] same with 0x80079830; v[6..8] = base+0,8,0x10 with 0x80079820 subtracted from v[8]); base pointer re-read as *(char **)(arg1+0xB0) at every access (a PT(off) macro); two early returns of 1 and a final v[4] += 0x80079858 side effect. Restore it with get_candidate(base=\"saved_best\"). Tried: volatile f64 v[9] -> 5705 (worse, dropped the target's order). Remaining diffs: the target's dead stores of v[] into the stack frame are missing in ours, and register choice (target keeps the base-point loads in $f6/$f8, ours in $f0). Next step: find a source form that keeps the stack stores without volatile (e.g. a struct local whose address is taken), or reorder so the v[1] store comes before the v[0] load. The sn-n64-281 profile was not tried for this function.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190793.394603,
-  "score_before": 6135,
-  "score_after": 1515,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aa32fe2970261ad4b03aa16be3dfcf1ac222ce722bf2c2e12fbbeb3d6db9f2ef"
- },
- {
   "function": "func_800437E0",
   "text": "Sibling of func_80043620 (same 0xB0 pointer, same frustum-style test shape). Target builds 8 corner values, each stored to the frame (sp0..sp58, with sp30/38/40/48/50/58 holding the raw base-point and offset loads), then tests: any of the first four >0 returns 0 (bc1tl with v0=0), then the box test against -arg0[0x18] < -arg0[0x30] and the D_80079880/888/890/898 bounds, returning 1 in the bc1fl delay slot. Saved best is 7380 under kmc. My rewrite (volatile f64 v[9] plus the bounds logic) scored 12755: the corner formulas and order were wrong (the target uses D_80079860/868 for the ft5/ft2 pairs and D_80079870 for the z base, and reloads 0xB0 before each load). Next step: rebuild from the saved best's corner list, and check every constant against the target's lui/ldc1 order before judging registers.",
   "by": "claude-haiku-69",
@@ -13740,14 +13731,6 @@
   "score_after": 2653
  },
  {
-  "function": "func_80043620",
-  "text": "Profile probe: this saved C scores 1045 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268513.293746,
-  "score_before": 1515,
-  "score_after": 1045
- },
- {
   "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15521,14 +15504,6 @@
   "created_at": 1797284529.050943,
   "score_before": 1560,
   "score_after": 3004
- },
- {
-  "function": "func_80043620",
-  "text": "Profile probe: this saved C scores 885 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284571.364481,
-  "score_before": 1295,
-  "score_after": 885
  },
  {
   "function": "func_80032B14",
@@ -20769,5 +20744,30 @@
   "score_before": 9160,
   "score_after": 1065,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a6ff794b7f8b911d898e7f09a69c3f3b30a17015503711648c236a6beb827afe"
+ },
+ {
+  "function": "func_80043620",
+  "text": "Best under kmc (function's own profile): 1515 (86.4%), from a plain-C version: a local f64 v[9] (v[0..2]=x0,y0,z0 from base+0x18/0x20/0x28 times 0x80079828; v[3..5] same with 0x80079830; v[6..8] = base+0,8,0x10 with 0x80079820 subtracted from v[8]); base pointer re-read as *(char **)(arg1+0xB0) at every access (a PT(off) macro); two early returns of 1 and a final v[4] += 0x80079858 side effect. Restore it with get_candidate(base=\"saved_best\"). Tried: volatile f64 v[9] -> 5705 (worse, dropped the target's order). Remaining diffs: the target's dead stores of v[] into the stack frame are missing in ours, and register choice (target keeps the base-point loads in $f6/$f8, ours in $f0). Next step: find a source form that keeps the stack stores without volatile (e.g. a struct local whose address is taken), or reorder so the v[1] store comes before the v[0] load. The sn-n64-281 profile was not tried for this function.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190793.394603,
+  "score_before": 6135,
+  "score_after": 1515,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aa32fe2970261ad4b03aa16be3dfcf1ac222ce722bf2c2e12fbbeb3d6db9f2ef"
+ },
+ {
+  "function": "func_80043620",
+  "text": "Profile probe: this saved C scores 1045 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268513.293746,
+  "score_before": 1515,
+  "score_after": 1045
+ },
+ {
+  "function": "func_80043620",
+  "text": "Profile probe: this saved C scores 885 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284571.364481,
+  "score_before": 1295,
+  "score_after": 885
  }
 ]
