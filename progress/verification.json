@@ -140264,6 +140264,108 @@
    "vram": 2147698876,
    "unit": "code_8000EBB0_034868",
    "mode": "rom"
+  },
+  "isSplitLeave": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "6d5c512ea1c3d7f063820d7ed3cdd69b7f8e553dbe3eebf21671da0b822eaf29",
+   "recorded_at": 1798134793.554677,
+   "attempt_id": 184683633179,
+   "source_sha256": "a5937cdf51fb42c88e3df5bcf51eb827e540d952c91b7b6771d612e9c4a3812d",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "5fc205f217af3596e7c534cd8d6d9fc7363c4a3682826abe28e86753c00ff5b5",
+   "relocations_sha256": "f79b399c8e4a365374cd449c7de4ef2d2598f0861bb24a66f7d1827d5be02d75",
+   "vram": 2147663232,
+   "unit": "code_8000EBB0_02BD80",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -142084,7 +142186,8 @@
   "5c0a7d742f6d63709b54c6963e1d65dfc025735a23fe89dc2a0c4fa6720b9ed2": "typedef struct {\n    u8 major;\n    u8 minor;\n} Version;\n\ntypedef struct {\n    u8 pad[0x1680];\n    Version version;\n} SaveStream;\n\ns32 readControllerPakHeader(s32 *, s32);\nextern Version pakHeaderBuffer;\nextern SaveStream saveStream;\n\nstatic inline s32 sameVersion(Version *a, Version *b) {\n    return a->major == b->major && a->minor == b->minor;\n}\n\ns32 func_80040780(s32 *state, s32 slot) {\n    Version v;\n    SaveStream *stream;\n\n    if (readControllerPakHeader(state, slot) != 0) {\n        return 0;\n    }\n    v.major = pakHeaderBuffer.major;\n    v.minor = pakHeaderBuffer.minor;\n    stream = &saveStream;\n    return sameVersion(&v, &stream->version);\n}\n",
   "6c7dbe3f12efc69f04d51f2fa5a2eef4a991aba184bf90ee238b441010f95fad": "typedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\n\ntypedef struct {\n    s16 x;\n    u16 y;\n    u16 u;\n    u16 page;\n    u8 img;\n    u8 w;\n    u8 h;\n    u8 r;\n    u8 g;\n    u8 b;\n} Glyph;\n\ntypedef struct {\n    char pad0[0x10];\n    s32 numStrips;\n    u16 width;\n    u16 height;\n    void *image;\n    char pad1C[0x4];\n    u16 widths[10];\n    Glyph *glyphs;\n    u16 count;\n} TextBatch;\n\ntypedef struct {\n    char pad0[0x8];\n    u16 **palettes;\n    char padC[0x18];\n    u16 *palette;\n} Font;\n\nextern Font currentFont;\nextern s32 D_8008CF64;\nextern Gfx D_8008CF68[];\nextern Gfx D_8008CFB0[];\nextern Gfx *gfxDlCursor;\n\n#define EMIT(a, b) { Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }\n\nvoid func_80039C20(TextBatch *batch, s32 page)\n{\n    Gfx *gfx;\n    s32 strip;\n    s32 i;\n    s32 left;\n    s32 loaded;\n    u16 *palette;\n    u16 *last = (u16 *) -1;\n\n    if (batch->count != 0) {\n        if (D_8008CF64 != 0) {\n            batch->count = 0;\n            return;\n        }\n        gfx = gfxDlCursor;\n        EMIT(0x06000000, (u32) D_8008CF68);\n        for (strip = 0; ; strip++) {\n            s32 strips = batch->numStrips;\n\n            if (strip >= strips) break;\n            left = 0;\n            loaded = 0;\n            for (i = 0; i < strip; i++) {\n                left += batch->widths[i];\n            }\n            EMIT(0xE7000000, 0);\n            for (i = 0; ; i++) {\n                s32 count = batch->count;\n\n                if (i >= count) break;\n                if (batch->glyphs[i].u >= left && batch->glyphs[i].u < left + batch->widths[strip] &&\n                    batch->glyphs[i].page == page) {\n                    if (!loaded) {\n                        EMIT(0xFC11FE23, 0xFFFFF3F9);\n                        EMIT(0xFD880000 | (((batch->width >> 1) - 1) & 0xFFF), (u32) batch->image);\n                        EMIT(0xF5880000 | (((((left + batch->widths[strip] - 1 - left + 1) >> 1) + 7) >> 3) & 0x1FF) << 9, 0x07000000);\n                        EMIT(0xE6000000, 0);\n                        EMIT(0xF4000000 | (((left << 1) & 0xFFF) << 12),\n                             0x07000000 | ((((left + batch->widths[strip] - 1) << 1) & 0xFFF) << 12) | (((batch->height - 1) << 2) & 0xFFF));\n                        EMIT(0xE7000000, 0);\n                        EMIT(0xF5800000 | (((((left + batch->widths[strip] - 1 - left + 1) >> 1) + 7) >> 3) & 0x1FF) << 9, 0);\n                        EMIT(0xF2000000, ((((left + batch->widths[strip] - 1 - left) << 2) & 0xFFF) << 12) | (((batch->height - 1) << 2) & 0xFFF));\n                        loaded = 1;\n                    }\n                    palette = currentFont.palettes[batch->glyphs[i].img];\n                    if (last != palette) {\n                        last = palette;\n                        currentFont.palette = last;\n                        EMIT(0xFD100000, (u32) currentFont.palette);\n                        EMIT(0xE8000000, 0);\n                        EMIT(0xF5000100, 0x07000000);\n                        EMIT(0xE6000000, 0);\n                        EMIT(0xF0000000, 0x0703C000);\n                        EMIT(0xE7000000, 0);\n                    }\n                    {\n                        s32 x = batch->glyphs[i].x;\n                        s32 y = batch->glyphs[i].y;\n                        s32 w = batch->glyphs[i].w;\n                        s32 h = batch->glyphs[i].h;\n                        s32 u = batch->glyphs[i].u;\n                        s32 x1 = x + w - 1;\n                        s32 y1 = y + h - 1;\n\n                        EMIT(0xFA000000, (batch->glyphs[i].r << 24) | (batch->glyphs[i].g << 16) | (batch->glyphs[i].b << 8) | 0xFF);\n                        EMIT(0xFB000000, 0);\n                        EMIT(0xE4000000 | (((x1 << 2) & 0xFFF) << 12) | ((y1 << 2) & 0xFFF),\n                             (((x << 2) & 0xFFF) << 12) | ((y << 2) & 0xFFF));\n                        EMIT(0xB4000000, (u32) (u - left) << 21);\n                        EMIT(0xB3000000, 0x04000400);\n                        EMIT(0xE7000000, 0);\n                    }\n                }\n            }\n        }\n        if (page == 0) {\n            batch->count = 0;\n        }\n        EMIT(0xE7000000, 0);\n        EMIT(0x06000000, (u32) D_8008CFB0);\n        gfxDlCursor = gfx;\n    }\n}\n",
   "63b2c3f8ca6743bdbffde8c6776b018cba02205d2bd05a2da6e425788110afdb": "void osCreateThread(void *, s32, void *, void *, void *, s32);\nvoid osStartThread(void *);\nvoid func_80070E00(void);\nvoid func_800348BC(void *);\nextern u8 D_800996A0[];\nextern u8 D_8009C090[];\n\nvoid main(void) {\n    func_80070E00();\n    osCreateThread(D_800996A0, 1, func_800348BC, 0, D_8009C090, 0xA);\n    osStartThread(D_800996A0);\n    while (1) {\n    }\n}\n",
-  "c94596c0c3ec2e4a410e465a6e54e0824dc6bfcc0c8429170c8f1b78594849ae": "extern char D_800994F0[];\nextern char D_8009C050[];\nextern void bootGame(void *);\nvoid osSetThreadPri(void *, s32);\nvoid func_800348BC(s32 arg0) {\n    osCreateThread(D_800994F0, 2, bootGame, arg0, &D_8009C050, 0x14);\n    osStartThread(D_800994F0);\n    while (1) {\n        osSetThreadPri(NULL, 0);\n    }\n}\n"
+  "c94596c0c3ec2e4a410e465a6e54e0824dc6bfcc0c8429170c8f1b78594849ae": "extern char D_800994F0[];\nextern char D_8009C050[];\nextern void bootGame(void *);\nvoid osSetThreadPri(void *, s32);\nvoid func_800348BC(s32 arg0) {\n    osCreateThread(D_800994F0, 2, bootGame, arg0, &D_8009C050, 0x14);\n    osStartThread(D_800994F0);\n    while (1) {\n        osSetThreadPri(NULL, 0);\n    }\n}\n",
+  "a5937cdf51fb42c88e3df5bcf51eb827e540d952c91b7b6771d612e9c4a3812d": "extern u8 D_80076B40[];\n\nstatic __inline__ s16 addPin(s32 m, s16 pins, s32 i) {\n    if ((pins >> (14 - i)) & 1) {\n        m |= D_80076B40[i];\n    }\n    return m;\n}\n\ns32 isSplitLeave(s16 arg0) {\n    s16 mask = 0;\n    s32 i;\n    s32 j;\n    s16 front;\n    s16 back;\n\n    if (!(arg0 & 0x4000)) {\n        for (i = 0; i < 10; i++) {\n            mask = addPin(mask, arg0, i);\n        }\n        for (i = 0; i < 5; i++) {\n            front = (1 << (i + 2)) + 1;\n            back = front ^ (0xFF >> (5 - i));\n            for (j = 0; j < 5 - i; j++) {\n                if ((s16)(mask & front) == front && !(s16)(mask & back)) {\n                    return 1;\n                }\n                front <<= 1;\n                back <<= 1;\n            }\n        }\n    }\n    return 0;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
