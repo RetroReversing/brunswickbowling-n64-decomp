@@ -9490,15 +9490,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0d003f06ea4568b2e02af7d3dde7f10cbbf112a84884f74859d515396ce7a33"
  },
  {
-  "function": "func_80014C08",
-  "text": "Not matched. Math is understood. Target: first double arg (arg2) comes in a2:a3 and is spilled to home slots 0x50/0x54 then ldc1 from 0x50; doubles arg4..arg18 are stack args at 0x58..0x90; frame 0x48 = nine f64 temps at 0..0x40 (sp[0..8]: ta=arg8-arg2, tb=arg10-arg4, tc=arg12-arg6, td=arg14-arg2, te=arg16-arg4, tf=arg18-arg6, n0=tb*tf-tc*te, n1=tc*td-ta*tf, n2=ta*te-tb*td). Stores rec[0..2]=(f32)n0,n1,n2; rec[3]=(f32)((n0*arg2+n1*arg4)+n2*arg6). Then 2x2x2 min search over rec[0..2] with best=D_80073E70, storing i,j,k into rec[4..6]. Best this claim: 7632 (frame 0x68, extra temps). Saved best 3503 still better. Union for a2:a3 plus an f64 sp[9] array got the temps in memory but added 0x20 of frame; cause not yet found.\nunion for a2:a3 plus f64 sp[9] array temps\n7632 with frame 0x68 instead of 0x48",
-  "by": "claude-haiku-69",
-  "created_at": 1797193014.257489,
-  "score_before": 6317,
-  "score_after": 6317,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:019aa6332006e09228b80c0268f43f751da0ec223e5aaab22655c01460532a1b"
- },
- {
   "function": "updateScoreStats",
   "text": "Not matched. Under sn-n64-281 (try_compiler) the best variant scores 305. Changes from the saved C that help there: declare `extern char D_800827A4[]` and read *(s16*)(D_800827A4 + 0x5AE). The old s32 read loads the value instead of the address. Hoisting the base into a local before the loops gives 490, and a local base after the first loop gives 630. Under the function's own profile this variant scores 1935 (saved best 1460). The remaining diff is register assignment: the target uses a1 for the first loop index and a2 for the D_8007C42C pointer in the second loop; it also hoists a3=0xE before the loop, and its beqz exit is one instruction off (0xa8 vs 0xa4).\nNext step: keep the sn-n64-281 source with the char-array D_800827A4 read, then swap the roles of var_a2 and var_a2_2 (or the a1/a2 loop indices) to fix the register order, and check the if/else exit order around temp_v1_2 < (obj+0x24).",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 2365,
   "score_after": 3399,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
+ },
+ {
+  "function": "func_80014C08",
+  "text": "Not matched. Math is understood. Target: first double arg (arg2) comes in a2:a3 and is spilled to home slots 0x50/0x54 then ldc1 from 0x50; doubles arg4..arg18 are stack args at 0x58..0x90; frame 0x48 = nine f64 temps at 0..0x40 (sp[0..8]: ta=arg8-arg2, tb=arg10-arg4, tc=arg12-arg6, td=arg14-arg2, te=arg16-arg4, tf=arg18-arg6, n0=tb*tf-tc*te, n1=tc*td-ta*tf, n2=ta*te-tb*td). Stores rec[0..2]=(f32)n0,n1,n2; rec[3]=(f32)((n0*arg2+n1*arg4)+n2*arg6). Then 2x2x2 min search over rec[0..2] with best=D_80073E70, storing i,j,k into rec[4..6]. Best this claim: 7632 (frame 0x68, extra temps). Saved best 3503 still better. Union for a2:a3 plus an f64 sp[9] array got the temps in memory but added 0x20 of frame; cause not yet found.\nunion for a2:a3 plus f64 sp[9] array temps\n7632 with frame 0x68 instead of 0x48",
+  "by": "claude-haiku-69",
+  "created_at": 1797193014.257489,
+  "score_before": 6317,
+  "score_after": 6317,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:019aa6332006e09228b80c0268f43f751da0ec223e5aaab22655c01460532a1b"
  }
 ]
