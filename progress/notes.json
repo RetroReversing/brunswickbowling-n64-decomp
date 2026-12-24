@@ -3202,14 +3202,6 @@
   "score_after": 450
  },
  {
-  "function": "func_80042E00",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5424 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6511 under its own settings (the saved C: 4556); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796360607.908043,
-  "score_before": 4556,
-  "score_after": 5424
- },
- {
   "function": "getModeAdjustedPoints",
   "text": "Profile probe: this saved C scores 1130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (251 functions of this project were built with it), 1895 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4953,15 +4945,6 @@
   "score_before": 190,
   "score_after": 130,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4335ea8d2a38eb26ff288f5e4b565bb3dd3687c1e010442028929dd00bd9a76f"
- },
- {
-  "function": "func_80042E00",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5424 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6511 under its own settings (the saved C: 3920); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002116.9034991,
-  "score_before": 3920,
-  "score_after": 5424,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
  },
  {
   "function": "initBoundsGrid",
@@ -8146,14 +8129,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c2ae5d5e56494d9b88c1e2fcca45f19734375da255f66e103bf8c62cb4df0edd"
  },
  {
-  "function": "func_80042E00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Frame-union draft is far off: under gcc-2.7.2-kmc -O1 (mgp32/mfp32) it scores 5742 (1.0%). The target reads its stack arguments from 0x68-0x7c and passes 0x10/0x14 as the stack words for func_80042CB4, while the draft puts the call in a different register/frame order and copies the result through $s0 with 0x40 offsets. Not attempted further. Next step: rebuild the frame from the callee's real argument list (guess_struct or get_function section=brief for the stack-passed args) before any statement-order work.",
-  "by": "claude-haiku-68",
-  "created_at": 1797182755.04289,
-  "score_before": 3920,
-  "score_after": 3920
- },
- {
   "function": "func_8001D7E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Start boundary suspect, not a C problem: the first two words at 0x8001D7E8 are 'xori $a0,$zero,0x6C69' and 'ldr $a1,0x800($s3)'. ldr is an unaligned doubleword load that the game's compiler does not emit, and 0x6C69 is ASCII data-like, so these look like data or padding before the real body. The real body begins at the 'lui $v0,%hi(D_8008E7F0)' word (0x8001D7F0): store D_80083430 into D_8008E7F0+0x54 and +0x58, store 5 at +0x50, return 1. Next step: a reviewer should check whether the function starts at 0x8001D7F0 (boundary review), then write C that stores the address of D_80083430 into two fields of D_8008E7F0 and returns 1.",
   "by": "claude-haiku-68",
@@ -9175,14 +9150,6 @@
   "score_after": 4405
  },
  {
-  "function": "func_80042E00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Analysis from the target, no compile run. Stack args are at 0x70-0x7C of the caller frame; the 64-bit arg2 is in a2:a3 and is spilled to 0x68/0x6C. Call 1 is func_80042DA0(hi, lo of arg2, arg3, arg4, arg5, arg6) with the result stored by swc1 to 0x20(sp). Call 2 passes &local40 in a0, leaves a1 unset (no load in the target), passes a2/a3 from 0x68/0x6C, and stack words 0x10-0x1C from 0x70-0x7C. The draft's signature for func_80042CB4 (f32 last) does not match this: the target writes four words at 0x10..0x1C, so the 6th parameter is not a stack word. Next step: determine func_80042CB4's real parameter list (especially what sits in a1 and where the float goes) before tuning the union copy.",
-  "by": "claude-haiku-69",
-  "created_at": 1797204750.425261,
-  "score_before": 3920,
-  "score_after": 3920
- },
- {
   "function": "showLegalSprite",
   "text": "Matched: D_8007972C is the literal-pool word 1.0f (ROM 0x7972C); writing 1.0f gives the target lui $at/lwc1 load. float_literal_global would have found it but the ROM tail was unread (PR #6528).",
   "by": "manual-526124c9bbd24ff0",
@@ -10083,14 +10050,6 @@
   "score_after": 4405
  },
  {
-  "function": "func_80042E00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session. I am releasing it unstarted to end the session cleanly. The saved C (score 3920) is a machine-draft-style union/view struct and is not a reasonable starting point. The handoff notes say the draft scores 5424 under gcc-2.7.2-kmc -O1, which is worth a try_compiler check first. Next step: rebuild the body from the target assembly with the 64-bit arg2 spilled to 0x68/0x6C, and the call to func_80042DA0 with its swc1 result to 0x20(sp).",
-  "by": "claude-haiku-69",
-  "created_at": 1797279615.262696,
-  "score_before": 3267,
-  "score_after": 3267
- },
- {
   "function": "func_8003875C",
   "text": "Cannot get closer in this pass. Saved best 1530 (revision 92c6ac20d36f787b5ce0) is kept. Two clean rewrites (scores 5215-5331) were worse: they put arg1 and &sp28 in the wrong saved registers and reloaded D_800926E8 via lui inside the loop. The next step (copy arg1 into a named local at entry, then use that local in all three `if (arg1 != 0)` spots) needs coordinated multi-site edits to the 1530 source, which I did not complete. Next step: from revision 92c6ac20d36f787b5ce0, introduce `s32 keep = arg1;` at entry and replace the three `arg1 != 0` tests with `keep != 0`, then compile.",
   "by": "claude-haiku-69",
@@ -10170,15 +10129,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:842a80a8ccc23bca7d0a43cf6f60ea1ec916c9d07d4f3b7197fdce04fb4f011a"
  },
  {
-  "function": "func_80042E00",
-  "text": "Best C scores 2577 (55.5%), revision e7d7617733d22c55b73a: outer args are a Blk* (6-word struct copied through a temp), a 64-bit arg2 in a2:a3, and a 16-byte V4 struct by value at the caller's stack slot 0x70; call1 is func_80042DA0(s64, s32 x4) and call2 is func_80042CB4(Blk*, s32, s64, V4) with an uninitialized a1 (the target never sets a1 before call2). Not a match. Remaining mismatch: frame 0x70 vs target 0x60; the candidate saves a2/a3 and arg words into s1/s2/s3 while the target reloads a2/a3 from home slots 0x68/0x6C and keeps only s0 saved. Tried and worse: dropping the temp Blk copy (4194), dropping the junk local and passing arg1 (2617), no V4 by-value (4477/4517). Next step: keep the 2577 source, read the V4 stack words in place (no s-register copies), and check whether the extra 0x10 frame bytes come from the junk local.\nBlk temp copy plus V4 by-value outer arg, uninitialized a1 for call2\nscore 2577 (55.5%); frame 0x70 vs target 0x60",
-  "by": "claude-haiku-69",
-  "created_at": 1797282379.7589068,
-  "score_before": 3267,
-  "score_after": 2577,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
- },
- {
   "function": "func_800271F8",
   "text": "Not matched. Best saved score 1190 (m2c-style draft, revision 7c85e800015402360c9b) is not reproduced by current source. Clean rewrite compiled this session (while (i < D_8007DA44) form, no volatile) scored 3780 with revision 36a419c239335c237eaa; the target loads D_80089930 and D_8007DA44 early (lui v0,%hi(D_80089930) at the top), keeps &D_80089930 in s6, and tests the loop at the bottom, while the candidate loads D_8007DA44 at the loop top. Move-on budget reached at 4/8 compiles with no improvement. Next step: restore saved_best 7c85e800015402360c9b and try a loop shape that tests at the bottom (do-while guarded by an initial check), with the first D_8007DA44 load hoisted before the loop.",
   "by": "claude-haiku-69",
@@ -10247,14 +10197,6 @@
   "created_at": 1797284492.1023,
   "score_before": 730,
   "score_after": 536
- },
- {
-  "function": "func_80042E00",
-  "text": "Profile probe: this saved C scores 2147 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (460 functions of this project were built with it), 2577 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797284497.076808,
-  "score_before": 2577,
-  "score_after": 2147
  },
  {
   "function": "func_8000FB40",
@@ -10387,15 +10329,6 @@
   "score_before": 2530,
   "score_after": 4075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
- },
- {
-  "function": "func_80042E00",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5424 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6511 under its own settings (the saved C: 1692); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743782.7126641,
-  "score_before": 1692,
-  "score_after": 5424,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
  },
  {
   "function": "func_8000FB40",
@@ -20769,5 +20702,72 @@
   "score_before": 1645,
   "score_after": 1645,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:54c4da305ac0759216109fa9ef78abf0a0c53597a43cf043c7235ca239800735"
+ },
+ {
+  "function": "func_80042E00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5424 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6511 under its own settings (the saved C: 4556); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796360607.908043,
+  "score_before": 4556,
+  "score_after": 5424
+ },
+ {
+  "function": "func_80042E00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5424 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6511 under its own settings (the saved C: 3920); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002116.9034991,
+  "score_before": 3920,
+  "score_after": 5424,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
+ },
+ {
+  "function": "func_80042E00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Frame-union draft is far off: under gcc-2.7.2-kmc -O1 (mgp32/mfp32) it scores 5742 (1.0%). The target reads its stack arguments from 0x68-0x7c and passes 0x10/0x14 as the stack words for func_80042CB4, while the draft puts the call in a different register/frame order and copies the result through $s0 with 0x40 offsets. Not attempted further. Next step: rebuild the frame from the callee's real argument list (guess_struct or get_function section=brief for the stack-passed args) before any statement-order work.",
+  "by": "claude-haiku-68",
+  "created_at": 1797182755.04289,
+  "score_before": 3920,
+  "score_after": 3920
+ },
+ {
+  "function": "func_80042E00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Analysis from the target, no compile run. Stack args are at 0x70-0x7C of the caller frame; the 64-bit arg2 is in a2:a3 and is spilled to 0x68/0x6C. Call 1 is func_80042DA0(hi, lo of arg2, arg3, arg4, arg5, arg6) with the result stored by swc1 to 0x20(sp). Call 2 passes &local40 in a0, leaves a1 unset (no load in the target), passes a2/a3 from 0x68/0x6C, and stack words 0x10-0x1C from 0x70-0x7C. The draft's signature for func_80042CB4 (f32 last) does not match this: the target writes four words at 0x10..0x1C, so the 6th parameter is not a stack word. Next step: determine func_80042CB4's real parameter list (especially what sits in a1 and where the float goes) before tuning the union copy.",
+  "by": "claude-haiku-69",
+  "created_at": 1797204750.425261,
+  "score_before": 3920,
+  "score_after": 3920
+ },
+ {
+  "function": "func_80042E00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session. I am releasing it unstarted to end the session cleanly. The saved C (score 3920) is a machine-draft-style union/view struct and is not a reasonable starting point. The handoff notes say the draft scores 5424 under gcc-2.7.2-kmc -O1, which is worth a try_compiler check first. Next step: rebuild the body from the target assembly with the 64-bit arg2 spilled to 0x68/0x6C, and the call to func_80042DA0 with its swc1 result to 0x20(sp).",
+  "by": "claude-haiku-69",
+  "created_at": 1797279615.262696,
+  "score_before": 3267,
+  "score_after": 3267
+ },
+ {
+  "function": "func_80042E00",
+  "text": "Best C scores 2577 (55.5%), revision e7d7617733d22c55b73a: outer args are a Blk* (6-word struct copied through a temp), a 64-bit arg2 in a2:a3, and a 16-byte V4 struct by value at the caller's stack slot 0x70; call1 is func_80042DA0(s64, s32 x4) and call2 is func_80042CB4(Blk*, s32, s64, V4) with an uninitialized a1 (the target never sets a1 before call2). Not a match. Remaining mismatch: frame 0x70 vs target 0x60; the candidate saves a2/a3 and arg words into s1/s2/s3 while the target reloads a2/a3 from home slots 0x68/0x6C and keeps only s0 saved. Tried and worse: dropping the temp Blk copy (4194), dropping the junk local and passing arg1 (2617), no V4 by-value (4477/4517). Next step: keep the 2577 source, read the V4 stack words in place (no s-register copies), and check whether the extra 0x10 frame bytes come from the junk local.\nBlk temp copy plus V4 by-value outer arg, uninitialized a1 for call2\nscore 2577 (55.5%); frame 0x70 vs target 0x60",
+  "by": "claude-haiku-69",
+  "created_at": 1797282379.7589068,
+  "score_before": 3267,
+  "score_after": 2577,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
+ },
+ {
+  "function": "func_80042E00",
+  "text": "Profile probe: this saved C scores 2147 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (460 functions of this project were built with it), 2577 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797284497.076808,
+  "score_before": 2577,
+  "score_after": 2147
+ },
+ {
+  "function": "func_80042E00",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5424 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6511 under its own settings (the saved C: 1692); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743782.7126641,
+  "score_before": 1692,
+  "score_after": 5424,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
  }
 ]
