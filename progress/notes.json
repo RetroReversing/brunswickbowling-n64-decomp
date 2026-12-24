@@ -8315,15 +8315,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9112d0ba56c01eeab31c34dd706f21eb7892753d7227f710fe2699fdfc5cd0f4"
  },
  {
-  "function": "func_8001ED08",
-  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns: 1900 (75.9%), not exact (saved best 1895 under own profile). Own-profile compiles: 2020 with the pointer scan; 2274 with a separate scan pointer and tbase local (worse, extra 0x38 frame). Structure is right: outer loop over entries with (s16)arg0[0x4C], func_800205E0(D_80083BA8,var_s1), inner scan over D_8007DA48 entries of 0x1C4 comparing bytes +8 and +9 against the result, then func_800137B0((var_s1-arg0[0x4C])*0x4C + D_80081B20, D_8008B038 or NULL, -1, -1, 1). Remaining diff: target keeps D_8007DA48 as the inner-scan base in s3 (addiu s3,v0,%lo(D_8007DA48)), compares lbu 8(a2) and 1(a0) with a0=a2+8, and moves the inner counter into t1/t2 differently; mine folds the D_80081B20 base into the same %lo. The extra local made the frame 0x38 vs target 0x30. Next step: measure under sn-n64-281 via try_compiler (not own profile), keeping the scan base as D_8007DA48 directly and dropping the tbase local, then fix registers.\ntbase/scan local pointer version: 2274 own profile (worse)\nworse by 254 under own profile; frame grew to 0x38",
-  "by": "claude-haiku-68",
-  "created_at": 1797192074.779072,
-  "score_before": 4706,
-  "score_after": 2020,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7180b04c94bad2132110bbbfe43cf0c43cdf45f552ea3a5b854a628e3746ff00"
- },
- {
   "function": "func_80023FBC",
   "text": "Not matched. Rewrote as a clean switch(arg2) with cases 0x209/0x20A (shared), 0x20B, 0x20F, 0x210 and default return 1. Scored 4331 (worse than saved 3138). Two issues: (1) the switch compiles to a jump table in .rodata; the ROM's table is at D_80075CE0 (lui/addiu at 0x80023FD4). Linker says the candidate refers to .rodata+0x0 with no ROM address, so the table has to be reachable as D_80075CE0, not a compiler-emitted table; the candidate can't link as written. (2) Frame is 0x48 with s0/s1/ra saved and a spill at 0x3c; mine is 0x20. Case 0x20F reads p=D_80082780, x=p->4, and if p==arg0->8 then x=(p->4)->4; case 0x210 reads x=p->0, if x==arg0+8 then x=arg0->8; both then call func_800162E0(&D_80082780, x, 1). Next step: check whether the switch is better expressed as an if-chain (the target has no sign-extended compare past sltiu) to avoid the emitted table, then fix the frame by keeping arg0 in s1 across calls.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 8474,
   "score_after": 7405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
+ },
+ {
+  "function": "func_8001ED08",
+  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns: 1900 (75.9%), not exact (saved best 1895 under own profile). Own-profile compiles: 2020 with the pointer scan; 2274 with a separate scan pointer and tbase local (worse, extra 0x38 frame). Structure is right: outer loop over entries with (s16)arg0[0x4C], func_800205E0(D_80083BA8,var_s1), inner scan over D_8007DA48 entries of 0x1C4 comparing bytes +8 and +9 against the result, then func_800137B0((var_s1-arg0[0x4C])*0x4C + D_80081B20, D_8008B038 or NULL, -1, -1, 1). Remaining diff: target keeps D_8007DA48 as the inner-scan base in s3 (addiu s3,v0,%lo(D_8007DA48)), compares lbu 8(a2) and 1(a0) with a0=a2+8, and moves the inner counter into t1/t2 differently; mine folds the D_80081B20 base into the same %lo. The extra local made the frame 0x38 vs target 0x30. Next step: measure under sn-n64-281 via try_compiler (not own profile), keeping the scan base as D_8007DA48 directly and dropping the tbase local, then fix registers.\ntbase/scan local pointer version: 2274 own profile (worse)\nworse by 254 under own profile; frame grew to 0x38",
+  "by": "claude-haiku-68",
+  "created_at": 1797192074.779072,
+  "score_before": 4706,
+  "score_after": 2020,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7180b04c94bad2132110bbbfe43cf0c43cdf45f552ea3a5b854a628e3746ff00"
  }
 ]
