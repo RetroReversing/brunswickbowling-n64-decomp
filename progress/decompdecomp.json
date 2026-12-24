@@ -9204,14 +9204,18 @@
   "64320:2147547968": {
    "vram": 2147547968,
    "function": "func_8000FB40",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20
   },
   "314860:2147798508": {
    "vram": 2147798508,
@@ -19166,7 +19170,8 @@
   "local_source_184683594792": "common_local_source_184683594792.h",
   "local_source_184683594843": "common_local_source_184683594843.h",
   "code_8000EBB0_039540": "common_code_8000EBB0_039540.h",
-  "local_source_184683593752": "common_local_source_184683593752.h"
+  "local_source_184683593752": "common_local_source_184683593752.h",
+  "local_source_184683593746": "common_local_source_184683593746.h"
  },
  "functions": {
   "func_80003390": {
@@ -19246,8 +19251,8 @@
   },
   "func_8000FB40": {
    "vram": 2147547968,
-   "best_score": 1560,
-   "best_by": ""
+   "matched_by": "manual-5b6488db262d4cb9",
+   "readable": false
   },
   "updateMainFrame": {
    "vram": 2147548368,

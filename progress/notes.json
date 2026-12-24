@@ -3250,14 +3250,6 @@
   "score_after": 2818
  },
  {
-  "function": "func_8000FB40",
-  "text": "Profile probe: this saved C scores 2653 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796377012.9384599,
-  "score_before": 3100,
-  "score_after": 2653
- },
- {
   "function": "func_800260E8",
   "text": "Profile probe: this saved C scores 4648 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 9735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8375,15 +8367,6 @@
   "score_after": 610
  },
  {
-  "function": "func_8000FB40",
-  "text": "Not matched. Structure is three calls to func_8000FA40 per loop iteration, args are D_8007C3F4 + u16 index*0x48 where indices come from a u16 table at D_8007BB04: loop i=1 while i < D_8007B210-1, step 4 (j = i+4). Args: call1 (tbl[i], tbl[i+4], tbl[i+2]); call2 (tbl[i], tbl[i+2], tbl[i+1]); call3 (tbl[i+2], tbl[i+4], tbl[i+3]). Best under own profile this claim: 3629 with base assigned inside the loop and pointers p1/p2/p0. Moving base out of the loop gave 3988 (worse). Saved best 1560 is still better. Target frame 0x30 with s0..s6 + ra saved; mine uses 0x28 and fewer pointer registers.\nu16 table pointer locals p0/p1/p2 with index i and j=i+4 as the loop step\nscores 3629, frame 0x28 instead of 0x30; hoisting base outside loop scored 3988",
-  "by": "claude-haiku-69",
-  "created_at": 1797192815.846227,
-  "score_before": 4522,
-  "score_after": 3629,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
- },
- {
   "function": "updateScoreStats",
   "text": "Not matched. Under sn-n64-281 (try_compiler) the best variant scores 305. Changes from the saved C that help there: declare `extern char D_800827A4[]` and read *(s16*)(D_800827A4 + 0x5AE). The old s32 read loads the value instead of the address. Hoisting the base into a local before the loops gives 490, and a local base after the first loop gives 630. Under the function's own profile this variant scores 1935 (saved best 1460). The remaining diff is register assignment: the target uses a1 for the first loop index and a2 for the D_8007C42C pointer in the second loop; it also hoists a3=0xE before the loop, and its beqz exit is one instruction off (0xa8 vs 0xa4).\nNext step: keep the sn-n64-281 source with the char-array D_800827A4 read, then swap the roles of var_a2 and var_a2_2 (or the a1/a2 loop indices) to fix the register order, and check the if/else exit order around temp_v1_2 < (obj+0x24).",
   "by": "claude-haiku-68",
@@ -9216,14 +9199,6 @@
   "score_after": 2418
  },
  {
-  "function": "func_8000FB40",
-  "text": "Profile probe: this saved C scores 2653 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (372 functions of this project were built with it), 3100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268384.585469,
-  "score_before": 3100,
-  "score_after": 2653
- },
- {
   "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9993,14 +9968,6 @@
   "score_after": 536
  },
  {
-  "function": "func_8000FB40",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3004 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (461 functions of this project were built with it), 5389 under its own settings (the saved C: 1560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284529.050943,
-  "score_before": 1560,
-  "score_after": 3004
- },
- {
   "function": "func_80022D08",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 5540 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 6444 under its own settings, so func_80022D08 now builds with it (this function only; score 5540). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
@@ -10125,15 +10092,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
  },
  {
-  "function": "func_8000FB40",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3004 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 5389 under its own settings (the saved C: 1560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743803.0525599,
-  "score_before": 1560,
-  "score_after": 3004,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
- },
- {
   "function": "func_80053338",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 26776 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 31766 under its own settings (the saved C: 19180); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10168,15 +10126,6 @@
   "score_before": 2530,
   "score_after": 4075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
- },
- {
-  "function": "func_8000FB40",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3004 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 5389 under its own settings (the saved C: 1560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796705.903085,
-  "score_before": 1560,
-  "score_after": 3004,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
  },
  {
   "function": "func_80032870",
@@ -20769,5 +20718,56 @@
   "score_before": 1638,
   "score_after": 1638,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8a43a977875d9ffbafd14756c2fbd912c3b802fd866af5ea665fa6b8e2118372"
+ },
+ {
+  "function": "func_8000FB40",
+  "text": "Profile probe: this saved C scores 2653 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796377012.9384599,
+  "score_before": 3100,
+  "score_after": 2653
+ },
+ {
+  "function": "func_8000FB40",
+  "text": "Not matched. Structure is three calls to func_8000FA40 per loop iteration, args are D_8007C3F4 + u16 index*0x48 where indices come from a u16 table at D_8007BB04: loop i=1 while i < D_8007B210-1, step 4 (j = i+4). Args: call1 (tbl[i], tbl[i+4], tbl[i+2]); call2 (tbl[i], tbl[i+2], tbl[i+1]); call3 (tbl[i+2], tbl[i+4], tbl[i+3]). Best under own profile this claim: 3629 with base assigned inside the loop and pointers p1/p2/p0. Moving base out of the loop gave 3988 (worse). Saved best 1560 is still better. Target frame 0x30 with s0..s6 + ra saved; mine uses 0x28 and fewer pointer registers.\nu16 table pointer locals p0/p1/p2 with index i and j=i+4 as the loop step\nscores 3629, frame 0x28 instead of 0x30; hoisting base outside loop scored 3988",
+  "by": "claude-haiku-69",
+  "created_at": 1797192815.846227,
+  "score_before": 4522,
+  "score_after": 3629,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
+ },
+ {
+  "function": "func_8000FB40",
+  "text": "Profile probe: this saved C scores 2653 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (372 functions of this project were built with it), 3100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268384.585469,
+  "score_before": 3100,
+  "score_after": 2653
+ },
+ {
+  "function": "func_8000FB40",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3004 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (461 functions of this project were built with it), 5389 under its own settings (the saved C: 1560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284529.050943,
+  "score_before": 1560,
+  "score_after": 3004
+ },
+ {
+  "function": "func_8000FB40",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3004 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 5389 under its own settings (the saved C: 1560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743803.0525599,
+  "score_before": 1560,
+  "score_after": 3004,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
+ },
+ {
+  "function": "func_8000FB40",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3004 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 5389 under its own settings (the saved C: 1560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796705.903085,
+  "score_before": 1560,
+  "score_after": 3004,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
  }
 ]
