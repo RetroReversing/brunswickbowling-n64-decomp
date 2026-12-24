@@ -19593,39 +19593,6 @@
   "score_after": 0
  },
  {
-  "function": "drawInfoPanel",
-  "text": "Profile probe: this saved C scores 1447 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345669.7271569,
-  "score_before": 2922,
-  "score_after": 1447
- },
- {
-  "function": "drawInfoPanel",
-  "text": "Profile probe: this saved C scores 1447 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796368723.722091,
-  "score_before": 2922,
-  "score_after": 1447
- },
- {
-  "function": "drawInfoPanel",
-  "text": "Profile probe: this saved C scores 755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002730.09499,
-  "score_before": 2060,
-  "score_after": 755,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:defcb23fff03cdcbd10d21c81101510ed9f444e3ca420bf634b843624ca6d745"
- },
- {
-  "function": "drawInfoPanel",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved C is a broken draft (755 under sn-n64-281 -O2 vs 2060 own profile). Next step: try_compiler on the saved C under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 first, then rewrite the sp30[4] array loop cleanly.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193930.765304,
-  "score_before": 2060,
-  "score_after": 2060
- },
- {
   "function": "showMatchInfo",
   "text": "Best: score 120 (99.4%), revision f14e1d3933e4eb549678 (sn-n64-281): the 330 source with `s32 t; t = D_8008B3E8;` before the cases 6-8 sprintf. Only 4 reordered rows remain: in switch-1 cases 5/6 the target emits `lui $a1,%hi(D_80076210)` before the `lui $s0,%hi(D_80081AD0)`/`lw $a2`/`addiu $s0` block; ours emits it after.\nTried with no gain or worse: `char *fmt = D_80076210` local inside cases 5/6 (120, no change); `fmt` hoisted to function top (940, and the jump-table data D_800762B0/D_800762C8 then differs); `Rec81AD0 *r = &D_80081AD0` (3025, jump-table data differs); do/while wrappers on the base-revision (330 base: no gain).\nNext step: only the scheduling of those two format loads is left; a source-level reorder that changes call order would not be allowed (calls are observable). Try compile_variants on the 120 revision with `D_80081AD0` read as `Rec81AD0 base = D_80081AD0;` in cases 4-6 only, and keep the jump table unchanged.",
   "by": "claude-haiku-69",
@@ -19633,23 +19600,6 @@
   "score_before": 3553,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b006a1b17efceab70a55f897662b6d04e5b7521af2549574f94b669c037a82b9"
- },
- {
-  "function": "drawInfoPanel",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1447 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2922 under its own settings, so func_80026C78 now builds with it (this function only; score 1447). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268842.787136,
-  "score_before": 2922,
-  "score_after": 1447
- },
- {
-  "function": "drawInfoPanel",
-  "text": "Best kept: saved m2c-based draft, 120 (revision 8e207c719506fe3a49a8). Tried this claim: clean for/while rewrites (2800, 3815), pointer-walk while loop (2650), do-while wraps via try_local_repairs (870, 1085, 283). None beat 120. Assembly: prologue saves ra, fp, s7..s0 at 0x64..0x40; frame 0x68; the 4 args are stored at 0x30..0x3C; s7 = 0x198 max-width seed is set before the arg stores; D_8008CF28 lui is hoisted into $s1 before the arg stores, while D_8008ED80 lui goes into $s2 at the loop head. Remaining diffs are register/order around those hoisted addresses and the bnel max update. Next step: start from saved_best 8e207c71 and change only the loop head so the D_8008ED80 pointer is a local assigned before the loop, then compile once.\nclean for/while rewrites, pointer-walk loop, do-while wraps\nall worse than saved 120 (2800, 3815, 2650, 870, 1085, 283)",
-  "by": "claude-haiku-69",
-  "created_at": 1797281323.810861,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:defcb23fff03cdcbd10d21c81101510ed9f444e3ca420bf634b843624ca6d745"
  },
  {
   "function": "updateAudioVoices",
@@ -20769,5 +20719,55 @@
   "created_at": 1797268597.2675579,
   "score_before": 1285,
   "score_after": 480
+ },
+ {
+  "function": "drawInfoPanel",
+  "text": "Profile probe: this saved C scores 1447 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345669.7271569,
+  "score_before": 2922,
+  "score_after": 1447
+ },
+ {
+  "function": "drawInfoPanel",
+  "text": "Profile probe: this saved C scores 1447 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796368723.722091,
+  "score_before": 2922,
+  "score_after": 1447
+ },
+ {
+  "function": "drawInfoPanel",
+  "text": "Profile probe: this saved C scores 755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002730.09499,
+  "score_before": 2060,
+  "score_after": 755,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:defcb23fff03cdcbd10d21c81101510ed9f444e3ca420bf634b843624ca6d745"
+ },
+ {
+  "function": "drawInfoPanel",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved C is a broken draft (755 under sn-n64-281 -O2 vs 2060 own profile). Next step: try_compiler on the saved C under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 first, then rewrite the sp30[4] array loop cleanly.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193930.765304,
+  "score_before": 2060,
+  "score_after": 2060
+ },
+ {
+  "function": "drawInfoPanel",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1447 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2922 under its own settings, so func_80026C78 now builds with it (this function only; score 1447). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268842.787136,
+  "score_before": 2922,
+  "score_after": 1447
+ },
+ {
+  "function": "drawInfoPanel",
+  "text": "Best kept: saved m2c-based draft, 120 (revision 8e207c719506fe3a49a8). Tried this claim: clean for/while rewrites (2800, 3815), pointer-walk while loop (2650), do-while wraps via try_local_repairs (870, 1085, 283). None beat 120. Assembly: prologue saves ra, fp, s7..s0 at 0x64..0x40; frame 0x68; the 4 args are stored at 0x30..0x3C; s7 = 0x198 max-width seed is set before the arg stores; D_8008CF28 lui is hoisted into $s1 before the arg stores, while D_8008ED80 lui goes into $s2 at the loop head. Remaining diffs are register/order around those hoisted addresses and the bnel max update. Next step: start from saved_best 8e207c71 and change only the loop head so the D_8008ED80 pointer is a local assigned before the loop, then compile once.\nclean for/while rewrites, pointer-walk loop, do-while wraps\nall worse than saved 120 (2800, 3815, 2650, 870, 1085, 283)",
+  "by": "claude-haiku-69",
+  "created_at": 1797281323.810861,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:defcb23fff03cdcbd10d21c81101510ed9f444e3ca420bf634b843624ca6d745"
  }
 ]

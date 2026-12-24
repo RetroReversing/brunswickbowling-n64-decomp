@@ -19,7 +19,7 @@ extern char assignControllerText[];
 extern char hudRec[];
 
 void drawInfoPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 sp30[4];
+    s32 sp30[4] = { arg0, arg1, arg2, arg3 };
     s32 var_a1;
     char *var_s0;
     char *var_s1;
@@ -33,25 +33,17 @@ void drawInfoPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s7;
     s32 var_v0;
 
-    do {
-    var_s7 = 0x198;
-    var_fp = 0;
-    sp30[0] = arg0;
-    var_s0 = sp30;
-    sp30[1] = arg1;
-    sp30[2] = arg2;
-    sp30[3] = arg3;
-    } while (0);
+var_s7 = 0x198;
+var_fp = 0;
     for (;;) {
         if (var_fp < 4) {
-            temp_a1 = *(s32 *)var_s0;
+            temp_a1 = sp30[var_fp];
             if (temp_a1 != 0) {
                 temp_v1 = measureTextWidth(assignControllerText, temp_a1) + 0x14;
                 if (var_s7 < temp_v1) {
                     var_s7 = temp_v1;
                 }
-                var_s0 += 4;
-                var_fp += 1;
+                                var_fp += 1;
                 continue;
             }
         }
@@ -65,20 +57,18 @@ void drawInfoPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     drawHudRec(hudRec, temp_s1, 0x95, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
     var_s2 = 0x78 - ((s32) (var_fp * 0xC) >> 1);
     var_s0_2 = 0;
-    var_s1 = sp30;
-    var_v0 = var_fp > 0;
-    while (1) {
-        if (var_v0 != 0) {
+    for (;;) {
+        if (var_s0_2 < var_fp) {
             var_a1 = 0;
             if (var_s0_2 != 0) {
                 var_a1 = 5;
             }
             temp_v0 = var_s2;
-            drawTextLine(assignControllerText, var_a1, 1, 0x140, temp_v0, (*(s32 *)var_s1));
-            var_s2 += 0xC; var_s1 += 4; var_s0_2 += 1;
-            var_v0 = var_s0_2 < var_fp;
-        } else {
-            break;
+            drawTextLine(assignControllerText, var_a1, 1, 0x140, temp_v0, sp30[var_s0_2]);
+            var_s2 += 0xC;
+            var_s0_2 += 1;
+            continue;
         }
+        break;
     }
 }
