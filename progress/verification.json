@@ -140672,6 +140672,108 @@
    "vram": 2147746040,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "isFrameOver": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "f0025cab17b2e68c554995806ddc5677028d5df487611b7cf348899875d5d1d6",
+   "recorded_at": 1798135265.7661839,
+   "attempt_id": 184683633184,
+   "source_sha256": "3bfdfe5eede8468dbf7dfa8208f2cdc234bf85e76ac470fa758df007fde7449f",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "85efbada5f9382e718210e17e434564a91cde64262341a4b1b507de0284b1c0f",
+   "relocations_sha256": "ba7604cf30169e3daa8ab296c2bf31d5f272aff7d036c1c2bab0a0771b6ba9b1",
+   "vram": 2147665120,
+   "unit": "code_8000EBB0_02C4E0",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -142496,7 +142598,8 @@
   "a5937cdf51fb42c88e3df5bcf51eb827e540d952c91b7b6771d612e9c4a3812d": "extern u8 D_80076B40[];\n\nstatic __inline__ s16 addPin(s32 m, s16 pins, s32 i) {\n    if ((pins >> (14 - i)) & 1) {\n        m |= D_80076B40[i];\n    }\n    return m;\n}\n\ns32 isSplitLeave(s16 arg0) {\n    s16 mask = 0;\n    s32 i;\n    s32 j;\n    s16 front;\n    s16 back;\n\n    if (!(arg0 & 0x4000)) {\n        for (i = 0; i < 10; i++) {\n            mask = addPin(mask, arg0, i);\n        }\n        for (i = 0; i < 5; i++) {\n            front = (1 << (i + 2)) + 1;\n            back = front ^ (0xFF >> (5 - i));\n            for (j = 0; j < 5 - i; j++) {\n                if ((s16)(mask & front) == front && !(s16)(mask & back)) {\n                    return 1;\n                }\n                front <<= 1;\n                back <<= 1;\n            }\n        }\n    }\n    return 0;\n}\n",
   "aa7367c62d4407dad3bf58bfe74bc230cb3be9fb7f3f4b0fc52929cd0e522aec": "extern s32 D_80095B28;\nextern u16 D_8009C776;\nextern u8 *D_8009C778;\nextern char D_8009C780[];\nextern u16 roundStartFlag;\ntypedef struct { s32 w[14]; } SlotRecord;\ntypedef struct { u8 pad[0x50]; s16 frames; s16 pad2; s32 slot; u8 pad3[0x14]; } RoundEntry;\nvoid pushSlotRecord(SlotRecord *record) {\n    s32 count;\n    s32 slot;\n    s32 round;\n    SlotRecord **table;\n    slot = D_8009C776;\n    if (slot < 0x20) {\n        round = roundStartFlag;\n        count = 3;\n        if (!(record->w[10] & ~0xFF)) {\n            count = 2;\n        }\n        if (!(record->w[6] & ~0xFF)) {\n            count = 1;\n        }\n        table = (SlotRecord **) D_8009C780;\n        ((RoundEntry *) D_8009C778)[round].frames = count;\n        table = (SlotRecord **) D_8009C780;\n        ((RoundEntry *) D_8009C778)[round].slot = slot;\n        table[D_80095B28][slot] = *record;\n        roundStartFlag++;\n        D_8009C776++;\n    }\n}\n",
   "60b27c04dae8e3290cea6d53f5d2f4f8ae899f417c885554de9aa1544798f5d8": "extern s32 pakErrors[];\n\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    u8 pad8[0x64];\n    s32 unk6C[4];\n    s32 unk7C[4];\n    s32 unk8C;\n} PakScreen;\n\nvoid func_8004005C(PakScreen *arg0) {\n    s32 i;\n\n    arg0->unk8C = 0;\n    arg0->unk4 = 0;\n    for (i = 0; i < 4; i++) {\n        arg0->unk7C[i] = 0;\n        switch (pakErrors[i]) {\n        case 0:\n        case 2:\n        case 9:\n            arg0->unk6C[i] = 3;\n            if (arg0->unk8C == -1) {\n                arg0->unk8C = i;\n            }\n            break;\n        case 1:\n            arg0->unk6C[i] = 0;\n            break;\n        case 7:\n            arg0->unk6C[i] = 1;\n            break;\n        default:\n            arg0->unk6C[i] = -2;\n            break;\n        }\n    }\n}\n",
-  "ab77e1f44db6710c36854b9ae1ff0a74b3481fa6f225871030b50acdafd9425c": "extern u8 isPakPluggedIn(void);\n\ns32 func_800400F8(void) {\n    return isPakPluggedIn() != 0;\n}\n"
+  "ab77e1f44db6710c36854b9ae1ff0a74b3481fa6f225871030b50acdafd9425c": "extern u8 isPakPluggedIn(void);\n\ns32 func_800400F8(void) {\n    return isPakPluggedIn() != 0;\n}\n",
+  "3bfdfe5eede8468dbf7dfa8208f2cdc234bf85e76ac470fa758df007fde7449f": "extern s32 playerPinRecords;\n\ntypedef struct {\n    u8 unk0[6];\n    u8 marks[7];\n    u8 ball;\n    u8 unkE;\n    u8 pins[3];\n    u8 frame;\n} FrameState;\n\nstatic __inline__ s32 isLastFrame(FrameState *f) {\n    return f->frame == 9;\n}\n\ns32 isFrameOver(FrameState *f) {\n    s32 *recs = &playerPinRecords;\n\n    if (recs[0] != 0) {\n        switch (f->ball) {\n        case 0:\n            return 0;\n        case 1:\n            return recs[2] != 0 || f->marks[0] != 2;\n        default:\n            return 1;\n        }\n    } else {\n        if (isLastFrame(f)) {\n            return f->ball == 3 || (f->ball == 2 && f->pins[0] + f->pins[1] < 10);\n        }\n        return f->ball >= 2 || (*(s32 *) ((u8 *) f + 0xC) & 0xFF00FF) == 0x1000A;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
