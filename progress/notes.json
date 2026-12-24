@@ -5470,15 +5470,6 @@
   "score_after": 2165
  },
  {
-  "function": "func_8004DBC4",
-  "text": "compile_and_diff reached its move-on threshold at 8/8 no-better compiles. Saved best score 4600; current semantically corrected one-argument source scored 4680 under the current profile and 4360 under the evidence-backed SN281 mfp32 diagnostic (trial 8efd15dbd123b762eb9a), not exact. Important semantic repair: target stores 0xBA001402 at the current command word0 paired with word1 0x300000; inherited m2c wrote BA through a later var_s2+8 location. Correcting it improved the typed-cursor candidate from 4750 to 4600. The saved-best source still declares/calls matched func_80065630 with an extra var_a1 argument; the callee osVirtualToPhysical takes one argument, and var_a1 may be uninitialized. Correcting that call is semantically faithful but currently 80 points worse than saved best. Typed 8-byte Gfx cursor records, sequential cursor advancement, captured next-command pointers, and BA destination correction yielded 4600; collapsing redundant pointer aliases and table types had no effect. A D_8009CBD8 local snapshot regressed to 5590; a shared E700 local across the function regressed to 5815; block-local E700 and typed command fields had no effect. try_local_repairs declined the suggested families because a type/source-line observer was present and submitted no variants. Next useful step: start from the correct one-argument, typed-cursor source and use the mfp32 diagnostic diff to tune pointer/constant lifetimes without restoring the bad extra argument.",
-  "by": "manual-07f307f64cd64f6f",
-  "created_at": 1797004265.382503,
-  "score_before": 8385,
-  "score_after": 4600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
- },
- {
   "function": "loadPlayerSave",
   "text": "Pool resize handoff. Best remains score75 under SN281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; 57 instructions with 15 register-only rows. Target first-loop destination D_8007DA48 is v0 and source arg0+0x18 is v1; saved candidate is reversed. Completed target-backed data extent check (D_8007DA48 is 2712-byte BSS array; matched func_8001D920 declares char D_8007DA48[]), final-load lifetime test score220, register hint unchanged, array view unchanged, and split-destination-increment unchanged. Baseline rechecked; only 3 compile attempts remain before move-on. Scratch-role repairs declined because of type/source-line observer. Next evidence-backed experiment, if the pool resumes this claim, is typed arg0+0x18 field address (guess_struct confirms s32 field there) to change source pointer preference; do not use inline asm/fixed-register scaffolding.",
   "by": "manual-92f71f8fd66d4e92",
@@ -9954,14 +9945,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b7d8a613bc2cd872d70155b832fc63216bc1d63412d7ea1b217932cdb49e38eb"
  },
  {
-  "function": "func_8004DBC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released to end the session cleanly. Handoff: the saved best is 4080 (historical). Start from the saved one-argument source (the semantic fix that the target stores 0xBA001402 at the command word0 is in the handoff notes) and compile under the sn-n64-281 mfp32 profile first; the draft here is m2c output with __repair_ artifacts that should be cleaned up before any register-level work.",
-  "by": "claude-haiku-69",
-  "created_at": 1797273496.940952,
-  "score_before": 4080,
-  "score_after": 4080
- },
- {
   "function": "objBuildPoseMatrix",
   "text": "Profile probe: this saved C scores 2870 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 3415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10269,14 +10252,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0f4ffc78757c224c30d51770c4c60303425e85b72aef01f051d49b2afc8aa8dc"
  },
  {
-  "function": "func_8004DBC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not worked; released so the lease does not sit idle. Start from the saved best (4080) and the handoff note on the 0xBA001402 command word.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281002.975913,
-  "score_before": 4080,
-  "score_after": 4080
- },
- {
   "function": "func_80016610",
   "text": "Not matched. Best saved stays at 3347 from the earlier draft. My clean rewrite (revision 26fad1b9 scored 6275, 996334db scored 6170) reads the global D_8007DA44 into a local once for the first max/min loop, which is right. The loop-shape mismatch is the main problem: the target keeps the count in $t1 and the index in $a3 through that loop, and the later loops reload D_8007DA44 each time. Frame layout: the u16 buffer at sp+0x10 must fit in 8 halfwords, because sp+0x20 to sp+0x40 hold saved s0..s7. Next step: rewrite the first loop with the count in a local and the index compared before the value load, then recompile against the 3347 draft's control flow.",
   "by": "claude-haiku-69",
@@ -10354,15 +10329,6 @@
   "score_before": 3267,
   "score_after": 2577,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
- },
- {
-  "function": "func_8004DBC4",
-  "text": "New best 3380 (vs saved 4080), from a clean rewrite: display-list writes via a Gfx2 {w0,w1} cursor, float scale uses D_80079BCC (not 4.0f), the osVirtualToPhysical slot is the FF word. Remaining diffs: the target loads D_8009CBE0 once before D_8009CC58 and reads D_8009CBD8 early into a register; candidate does not. Also target stores D_8009CC60 after the jal (in candidate it is placed before the ED float slot, which is still not the target order), and float-constant load order (CC4C/CC4E/CC3C/CC50 vs D_80079BCC) differs. Tried: local idx variable (3650 worse, reloads D_8009CBE0), moving the CC60 store to the end (3975 worse). Next step: keep the 3380 source, and try putting the trailing E7 slot store and CC60 assignment in the target's order (CC60 after the osVirtualToPhysical slot write, before the ED float writes).\nRewrite with Gfx2 cursor, D_8009CC60 = cur placed after e7b = cur++\nscore 3380 (no improvement over best 3380 at revision da59c0357536a1b4851d)",
-  "by": "claude-haiku-69",
-  "created_at": 1797282597.698933,
-  "score_before": 4600,
-  "score_after": 3380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
  },
  {
   "function": "func_800271F8",
@@ -10617,15 +10583,6 @@
   "score_before": 3815,
   "score_after": 23655,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d02b10cab11e850f02f4a7bcecc9616aa9046acc57efd10796ba3ebf950f9c97"
- },
- {
-  "function": "func_8004DBC4",
-  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 2475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743845.623342,
-  "score_before": 2475,
-  "score_after": 2145,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
  },
  {
   "function": "func_80053338",
@@ -20769,5 +20726,48 @@
   "score_before": 1505,
   "score_after": 1505,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
+ },
+ {
+  "function": "func_8004DBC4",
+  "text": "compile_and_diff reached its move-on threshold at 8/8 no-better compiles. Saved best score 4600; current semantically corrected one-argument source scored 4680 under the current profile and 4360 under the evidence-backed SN281 mfp32 diagnostic (trial 8efd15dbd123b762eb9a), not exact. Important semantic repair: target stores 0xBA001402 at the current command word0 paired with word1 0x300000; inherited m2c wrote BA through a later var_s2+8 location. Correcting it improved the typed-cursor candidate from 4750 to 4600. The saved-best source still declares/calls matched func_80065630 with an extra var_a1 argument; the callee osVirtualToPhysical takes one argument, and var_a1 may be uninitialized. Correcting that call is semantically faithful but currently 80 points worse than saved best. Typed 8-byte Gfx cursor records, sequential cursor advancement, captured next-command pointers, and BA destination correction yielded 4600; collapsing redundant pointer aliases and table types had no effect. A D_8009CBD8 local snapshot regressed to 5590; a shared E700 local across the function regressed to 5815; block-local E700 and typed command fields had no effect. try_local_repairs declined the suggested families because a type/source-line observer was present and submitted no variants. Next useful step: start from the correct one-argument, typed-cursor source and use the mfp32 diagnostic diff to tune pointer/constant lifetimes without restoring the bad extra argument.",
+  "by": "manual-07f307f64cd64f6f",
+  "created_at": 1797004265.382503,
+  "score_before": 8385,
+  "score_after": 4600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
+ },
+ {
+  "function": "func_8004DBC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released to end the session cleanly. Handoff: the saved best is 4080 (historical). Start from the saved one-argument source (the semantic fix that the target stores 0xBA001402 at the command word0 is in the handoff notes) and compile under the sn-n64-281 mfp32 profile first; the draft here is m2c output with __repair_ artifacts that should be cleaned up before any register-level work.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273496.940952,
+  "score_before": 4080,
+  "score_after": 4080
+ },
+ {
+  "function": "func_8004DBC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not worked; released so the lease does not sit idle. Start from the saved best (4080) and the handoff note on the 0xBA001402 command word.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281002.975913,
+  "score_before": 4080,
+  "score_after": 4080
+ },
+ {
+  "function": "func_8004DBC4",
+  "text": "New best 3380 (vs saved 4080), from a clean rewrite: display-list writes via a Gfx2 {w0,w1} cursor, float scale uses D_80079BCC (not 4.0f), the osVirtualToPhysical slot is the FF word. Remaining diffs: the target loads D_8009CBE0 once before D_8009CC58 and reads D_8009CBD8 early into a register; candidate does not. Also target stores D_8009CC60 after the jal (in candidate it is placed before the ED float slot, which is still not the target order), and float-constant load order (CC4C/CC4E/CC3C/CC50 vs D_80079BCC) differs. Tried: local idx variable (3650 worse, reloads D_8009CBE0), moving the CC60 store to the end (3975 worse). Next step: keep the 3380 source, and try putting the trailing E7 slot store and CC60 assignment in the target's order (CC60 after the osVirtualToPhysical slot write, before the ED float writes).\nRewrite with Gfx2 cursor, D_8009CC60 = cur placed after e7b = cur++\nscore 3380 (no improvement over best 3380 at revision da59c0357536a1b4851d)",
+  "by": "claude-haiku-69",
+  "created_at": 1797282597.698933,
+  "score_before": 4600,
+  "score_after": 3380,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
+ },
+ {
+  "function": "func_8004DBC4",
+  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 2475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743845.623342,
+  "score_before": 2475,
+  "score_after": 2145,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
  }
 ]

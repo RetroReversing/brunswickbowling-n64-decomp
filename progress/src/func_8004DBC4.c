@@ -1,0 +1,47 @@
+typedef struct { u32 w0; u32 w1; } Gfx2;
+extern u8 D_80095DD8[];
+extern s32 D_80095CF0;
+extern Gfx2 *gfxBufferStart[];
+extern Gfx2 *gfxDlCursor;
+extern u32 D_8009CC68[];
+extern s32 D_8009CD80;
+extern s32 D_8009CBC0[];
+extern u16 defaultViewWidth;
+extern s32 fallbackDataBuf;
+extern s32 gfxBufferIndex;
+extern u16 defaultViewHeight;
+extern u16 D_8009CC3C;
+extern u16 D_8009CC4C;
+extern u16 D_8009CC4E;
+extern u16 D_8009CC50;
+extern s32 osVirtualToPhysical(s32);
+
+#define PKT(a, b) { Gfx2 *_g = cur++; _g->w0 = (a); _g->w1 = (b); }
+
+void func_8004DBC4(void) {
+    Gfx2 *cur;
+
+    D_8009CD80 = D_8009CC68[gfxBufferIndex];
+    cur = gfxBufferStart[gfxBufferIndex];
+    PKT(0x06000000, (u32)D_80095DD8);
+    if (fallbackDataBuf != 0) {
+        if (D_80095CF0 != 0) {
+            PKT(0xE7000000, 0);
+            PKT(0xBA001402, 0x300000);
+            PKT(0xFF100000 | ((defaultViewWidth - 1) & 0xFFF), fallbackDataBuf);
+            PKT(0xE7000000, 0);
+            PKT(0xF7000000, 0xFFFCFFFC);
+            PKT(0xF6000000 | (((defaultViewWidth - 1) & 0x3FF) << 14) | (((defaultViewHeight - 1) & 0x3FF) << 2), 0);
+        }
+        PKT(0xFE000000, fallbackDataBuf);
+    }
+    PKT(0xE7000000, 0);
+    PKT(0xFF100000 | ((defaultViewWidth - 1) & 0xFFF), osVirtualToPhysical(D_8009CBC0[gfxBufferIndex]));
+    {
+        Gfx2 *_g = cur++;
+        _g->w0 = 0xED000000 | (((s32)((f32)D_8009CC4C * 4.0f) & 0xFFF) << 12) | ((s32)((f32)D_8009CC4E * 4.0f) & 0xFFF);
+        _g->w1 = (((s32)((f32)D_8009CC3C * 4.0f) & 0xFFF) << 12) | ((s32)((f32)D_8009CC50 * 4.0f) & 0xFFF);
+    }
+    PKT(0xE7000000, 0);
+    gfxDlCursor = cur;
+}
