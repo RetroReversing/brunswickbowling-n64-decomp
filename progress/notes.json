@@ -12303,15 +12303,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f8c6b3ea401bf0229be198f391405164172458c5b72e3df1a7d6165ebd7c4b8c"
  },
  {
-  "function": "func_80016468",
-  "text": "Semantics confirmed: if (D_80082D58==1 && arg3==0x209) { t=arg0[0x1E]; if (t==0 || t==(u8)arg1) { D_80089830[0x30]=arg1; func_800244FC(D_80089830,0); return 0; } } return 1. Target copies a1 into a2 first (move $a2,$a1, dead copy) so the 2nd param is kept in a register; the arg2=arg1 trick reproduces that. Remaining diffs: (a) the store to D_80089830+0x30 is emitted as direct symbol D_80089860 (lui $at / sb %lo) instead of lui $a0,%hi(D_80089830); addiu $a0 / sb 0x30($a0). Writing it through a char* local (p=D_80089830; p[0x30]=arg1) gives 830 (saved best 795). (b) the scheduling of lui/lbu for D_80082D58 and the bnel vs bne for arg3 check. Next step: try a struct/extern typed as the struct base for D_80089830 so the store uses a0 base register with offset 0x30 and the call reuses a0; or try_local_repairs on the 830 candidate for the register order.",
-  "by": "claude-haiku-69",
-  "created_at": 1797183492.443914,
-  "score_before": 1250,
-  "score_after": 830,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a6d88f79cc8ce1a6f70c9c2af310cb984c8a8c0898e73626603de5d8e66dc099"
- },
- {
   "function": "copyRecordKeepWord1",
   "text": "Semantics: if (arg2==NULL) arg2=D_80089110; saved=arg2[1]; copy 0xA0 bytes from arg1 to arg2 in 16-byte blocks (4 lw/4 sw per iter, loop end = arg1+0xA0); arg2[1]=saved; return arg2. Frame is 8 bytes, allocated in the bnez delay slot; saved word lives in 0($sp). My hand C (plain pointer loop, and the t0..t3 temporaries version) scored 2615 / 2160, worse than the m2c saved best 465. Target also loads 4($a2) right after the join, before the copy loop. Next step: write the loop with explicit `s32 saved` kept live across the loop so it spills to the stack slot, and make the NULL assignment a separate path (if (arg2==NULL) arg2 = ...; saved = arg2[1]) so the join is at the lw; or start from saved_best (465) and try_local_repairs with structured_backedge / guard_forward_jump.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
+ },
+ {
+  "function": "func_80016468",
+  "text": "Semantics confirmed: if (D_80082D58==1 && arg3==0x209) { t=arg0[0x1E]; if (t==0 || t==(u8)arg1) { D_80089830[0x30]=arg1; func_800244FC(D_80089830,0); return 0; } } return 1. Target copies a1 into a2 first (move $a2,$a1, dead copy) so the 2nd param is kept in a register; the arg2=arg1 trick reproduces that. Remaining diffs: (a) the store to D_80089830+0x30 is emitted as direct symbol D_80089860 (lui $at / sb %lo) instead of lui $a0,%hi(D_80089830); addiu $a0 / sb 0x30($a0). Writing it through a char* local (p=D_80089830; p[0x30]=arg1) gives 830 (saved best 795). (b) the scheduling of lui/lbu for D_80082D58 and the bnel vs bne for arg3 check. Next step: try a struct/extern typed as the struct base for D_80089830 so the store uses a0 base register with offset 0x30 and the call reuses a0; or try_local_repairs on the 830 candidate for the register order.",
+  "by": "claude-haiku-69",
+  "created_at": 1797183492.443914,
+  "score_before": 1250,
+  "score_after": 830,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a6d88f79cc8ce1a6f70c9c2af310cb984c8a8c0898e73626603de5d8e66dc099"
  }
 ]
