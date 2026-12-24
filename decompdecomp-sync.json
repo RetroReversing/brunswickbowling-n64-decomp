@@ -1522,7 +1522,17 @@
     "src/code_8000EBB0_01DAD8/func_8001E3E0.c": "9fa18d40b08635364582f3699478d3df34148f8f498bfce4828a19b27f139637",
     "src/code_8000EBB0_0149E4/func_800149E4.c": "196f9cfe0e49b22843aea1811558977e247ccdd26c9f1f75ece5618458e0816d",
     "src/code_8000EBB0_01EE44/func_8001F10C.c": "6f5a949fc3384b3fca8635165c4b5fd421e61370fdd0ef2d447990276320b80c",
-    "src/code_8000EBB0_01ED08/func_8001ED08.c": "709959f2df2a6d7d14f7acef2dcd2a43d4c59fc7b47c1683e771cd6467650fe3"
+    "src/code_8000EBB0_01ED08/func_8001ED08.c": "709959f2df2a6d7d14f7acef2dcd2a43d4c59fc7b47c1683e771cd6467650fe3",
+    "src/code_8000EBB0_01DAD8/func_8001E198.c": "49b6c1f243262c2131d0d0af2e0c72e2dce19c3d6d11afe26ec593bb4e267ba7",
+    "src/code_8000EBB0_00F968/func_8000F968.c": "c61e1f5ff2c2e3d1397dd60c20b3674959ad024c60c70c457b269cfd99d8d395",
+    "src/code_80044808_04E304/func_8004E440.c": "83684e920c45f24ee2586a3a685b47314bfac19695e14a341584796dcbacefd1",
+    "src/code_80044808_04DBC4/func_8004DBC4.c": "f5b31f1f87184f5c0d580336d711bb21be50e77d66bf57339c524337c269d061",
+    "src/code_8000EBB0_023FBC/func_80023FBC.c": "7f3461091146f6b8f5342a27bbc8cede4e2f4d4c7ebe76ba15842e372e2cb839",
+    "src/code_80044808_0457AC/func_800457AC.cpp": "a16a1dd0458e4ddf23d9e66135dbbbde4fd4e7b3399e3e25c75decc6b1f4f326",
+    "src/code_8000EBB0_00F784/func_8000F784.c": "b8233a954017435eea0623e28c3e589af9a60c01575eb7e00ca4480055bf4146",
+    "src/code_8000EBB0_0103D4/func_800103D4.c": "d90b23c1845c2f17fb51fae0deacedc87e56b71bc1a4b4c422103a88266c0202",
+    "src/code_8000EBB0_0244FC/func_800244FC.c": "c155e7cd65d3d4259e0a0094aacaa4fc2a094a66f9478cbfababe3f9bb3c2acb",
+    "src/code_80044808_04E194/func_8004E24C.c": "b8bbf2f0c00c104b6246ade6c28e1636a032121b3a4029ca32c2c61cc67c19a7"
   },
   "accepted": [
     "GotoMapByID",
@@ -1954,12 +1964,15 @@
     "func_8000EBB0",
     "func_8000EC00",
     "func_8000EF88",
+    "func_8000F784",
+    "func_8000F968",
     "func_8000FA40",
     "func_8000FB40",
     "func_8000FCD0",
     "func_800100C8",
     "func_80010274",
     "func_80010348",
+    "func_800103D4",
     "func_80010524",
     "func_800107E0",
     "func_8001092C",
@@ -2198,6 +2211,7 @@
     "func_8001DF40",
     "func_8001DF4C",
     "func_8001DF70",
+    "func_8001E198",
     "func_8001E378",
     "func_8001E3D8",
     "func_8001E3E0",
@@ -2344,6 +2358,7 @@
     "func_80023DC0",
     "func_80023E08",
     "func_80023F94",
+    "func_80023FBC",
     "func_80024108",
     "func_80024124",
     "func_80024280",
@@ -2362,6 +2377,7 @@
     "func_8002448C",
     "func_80024494",
     "func_800244DC",
+    "func_800244FC",
     "func_80024818",
     "func_80024834",
     "func_800248A8",
@@ -2803,6 +2819,7 @@
     "func_80045200",
     "func_80045278",
     "func_800452EC",
+    "func_800457AC",
     "func_80045B78",
     "func_80045B98",
     "func_80045CFC",
@@ -2905,12 +2922,15 @@
     "func_8004D60C",
     "func_8004DAF8",
     "func_8004DB1C",
+    "func_8004DBC4",
     "func_8004DE50",
     "func_8004DE88",
     "func_8004E000",
     "func_8004E00C",
     "func_8004E194",
+    "func_8004E24C",
     "func_8004E304",
+    "func_8004E440",
     "func_8004E814",
     "func_8004E83C",
     "func_8004E898",
@@ -4334,6 +4354,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80055E64",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "averageFrames",
       "reason": "This match now compiles only as C++, and the repository has src/code_8000EBB0_00FA40/func_8000FA40.c. Its source was kept."
     },
@@ -4348,6 +4372,10 @@
     {
       "function": "func_8000F198",
       "reason": "func_8000F198: not identical yet\n  - unverified constant at 0x80073288 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073290 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073298 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x800732A0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x800732A8 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x800732B0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x800732B8 (8 bytes); add a reviewed data mapping\n"
+    },
+    {
+      "function": "func_8000FD5C",
+      "reason": "func_8000FD5C: not identical yet\n  - unverified constant at 0x80073340 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073348 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073350 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073358 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073360 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073368 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073370 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073378 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80073380 (8 bytes); add a reviewed data mapping\n"
     },
     {
       "function": "main",
@@ -4370,32 +4398,16 @@
       "reason": "func_8004FD10: not identical yet"
     },
     {
-      "function": "func_800103D4",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x10406 (in or after func_800103D4); sizes 8388608 vs 8388608\n"
+      "function": "func_80055CB0",
+      "reason": "func_80055CB0: not identical yet"
     },
     {
-      "function": "func_80023FBC",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x23FDE (in or after func_80023FBC); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "func_800457AC",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4588E (in or after func_800457AC); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "func_8004DBC4",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4DD9A (in or after func_8004DBC4); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "func_8004E24C",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4E256 (in or after func_8004E24C); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "func_8004E440",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4E486 (in or after func_8004E440); sizes 8388608 vs 8388608\n"
+      "function": "func_8001AFD8",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x1B116 (in or after func_8001AFD8); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1575,
+  "matched_app": 1582,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
