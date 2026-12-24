@@ -2666,14 +2666,6 @@
   "score_after": 6305
  },
  {
-  "function": "func_80023FBC",
-  "text": "Profile probe: this saved C scores 2418 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3138 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345733.9805162,
-  "score_before": 3138,
-  "score_after": 2418
- },
- {
   "function": "func_80020178",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3032 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6598 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8315,15 +8307,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9112d0ba56c01eeab31c34dd706f21eb7892753d7227f710fe2699fdfc5cd0f4"
  },
  {
-  "function": "func_80023FBC",
-  "text": "Not matched. Rewrote as a clean switch(arg2) with cases 0x209/0x20A (shared), 0x20B, 0x20F, 0x210 and default return 1. Scored 4331 (worse than saved 3138). Two issues: (1) the switch compiles to a jump table in .rodata; the ROM's table is at D_80075CE0 (lui/addiu at 0x80023FD4). Linker says the candidate refers to .rodata+0x0 with no ROM address, so the table has to be reachable as D_80075CE0, not a compiler-emitted table; the candidate can't link as written. (2) Frame is 0x48 with s0/s1/ra saved and a spill at 0x3c; mine is 0x20. Case 0x20F reads p=D_80082780, x=p->4, and if p==arg0->8 then x=(p->4)->4; case 0x210 reads x=p->0, if x==arg0+8 then x=arg0->8; both then call func_800162E0(&D_80082780, x, 1). Next step: check whether the switch is better expressed as an if-chain (the target has no sign-extended compare past sltiu) to avoid the emitted table, then fix the frame by keeping arg0 in s1 across calls.",
-  "by": "claude-haiku-69",
-  "created_at": 1797192355.4695091,
-  "score_before": 5146,
-  "score_after": 4331,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2c42fbd655722adf752c130163e6e5c8706a58bb2ee3199b4b815a6670e0d655"
- },
- {
   "function": "initTournamentMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claim released unworked when the session was stopped. The machine draft is the only candidate; no compile was run on it.",
   "by": "claude-haiku-69",
@@ -9154,14 +9137,6 @@
   "created_at": 1797268111.841918,
   "score_before": 1829,
   "score_after": 1528
- },
- {
-  "function": "func_80023FBC",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2418 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2993 under its own settings, so func_80023FBC now builds with it (this function only; score 2418). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268198.029751,
-  "score_before": 2993,
-  "score_after": 2418
  },
  {
   "function": "updateScoreStats",
@@ -20769,5 +20744,30 @@
   "score_before": 4706,
   "score_after": 2020,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7180b04c94bad2132110bbbfe43cf0c43cdf45f552ea3a5b854a628e3746ff00"
+ },
+ {
+  "function": "func_80023FBC",
+  "text": "Profile probe: this saved C scores 2418 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3138 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345733.9805162,
+  "score_before": 3138,
+  "score_after": 2418
+ },
+ {
+  "function": "func_80023FBC",
+  "text": "Not matched. Rewrote as a clean switch(arg2) with cases 0x209/0x20A (shared), 0x20B, 0x20F, 0x210 and default return 1. Scored 4331 (worse than saved 3138). Two issues: (1) the switch compiles to a jump table in .rodata; the ROM's table is at D_80075CE0 (lui/addiu at 0x80023FD4). Linker says the candidate refers to .rodata+0x0 with no ROM address, so the table has to be reachable as D_80075CE0, not a compiler-emitted table; the candidate can't link as written. (2) Frame is 0x48 with s0/s1/ra saved and a spill at 0x3c; mine is 0x20. Case 0x20F reads p=D_80082780, x=p->4, and if p==arg0->8 then x=(p->4)->4; case 0x210 reads x=p->0, if x==arg0+8 then x=arg0->8; both then call func_800162E0(&D_80082780, x, 1). Next step: check whether the switch is better expressed as an if-chain (the target has no sign-extended compare past sltiu) to avoid the emitted table, then fix the frame by keeping arg0 in s1 across calls.",
+  "by": "claude-haiku-69",
+  "created_at": 1797192355.4695091,
+  "score_before": 5146,
+  "score_after": 4331,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2c42fbd655722adf752c130163e6e5c8706a58bb2ee3199b4b815a6670e0d655"
+ },
+ {
+  "function": "func_80023FBC",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2418 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2993 under its own settings, so func_80023FBC now builds with it (this function only; score 2418). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268198.029751,
+  "score_before": 2993,
+  "score_after": 2418
  }
 ]
