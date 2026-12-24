@@ -2749,14 +2749,6 @@
   "score_after": 1320
  },
  {
-  "function": "func_80046F80",
-  "text": "Profile probe: this saved C scores 1170 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345646.88344,
-  "score_before": 1305,
-  "score_after": 1170
- },
- {
   "function": "formatExponentDigits",
   "text": "Profile probe: this saved C scores 385 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 840 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4243,14 +4235,6 @@
   "created_at": 1796363782.112063,
   "score_before": 1065,
   "score_after": 476
- },
- {
-  "function": "func_80046F80",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796364142.216738,
-  "score_before": 1305,
-  "score_after": 755
  },
  {
   "function": "func_80040188",
@@ -7474,15 +7458,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:afdf20ac3cf780fbafbaf265db002eeb4cbcb748e8a00bda1e83f3af6fb0f89a"
  },
  {
-  "function": "func_80046F80",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002471.64463,
-  "score_before": 900,
-  "score_after": 755,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:65f0881a8a2ab35e64d6c8b28dbbbd0e138fffe4a0d6704b1c35ae62cfdf7c0c"
- },
- {
   "function": "func_80039058",
   "text": "Profile probe: this saved C scores 2975 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8325,15 +8300,6 @@
   "created_at": 1797007347.195334,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80046F80",
-  "text": "No exact match. Preserved caller-backed signature: void func_80046F80(void *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4), with matched stringCompare(const u8*, const u8*) type evidence. get_callers shows arg1 is D_80079AC0; guess_struct at arg0+0xC8 supports record offsets: 0x20 tile byte base, 0x28 row byte base, 0x2C u16 list, 0x30 string bytes, 0x58 u16 index list; preserve bounds. Target computes 0x58 entry as lhu then <<4; 0x2C cursor advances 2 bytes. Saved-best source attempt 184683623939 scored KMC 565; mapped SN64 GCC 2.8.1 diagnostic was 455 (not official setting). Target order around tile address: load u16 index from 0x58, shift 4, then load 0x20 and add; target then uses sll $v0,$v0,4; addu $a2,$v1,$v0. Typed record rewrite attempt 184683623952 scored 575; operand-order-only attempt 184683623959 tied 565 and removed one mismatch site; combined zero-carrier attempt 184683623962 tied 565; staged index/base attempt 184683623964 scored 570 and app reported move-on (7/6). Avoid repeating typed-record, operand-order, zero-carrier and simple staged-index/base probes. Pointer-to-integer warnings remain; prefer a fully typed faithful rewrite if pursuing. Candidate and trial sources preserved in /tmp/dd-br-dec11-5g. Next step: from saved best revision 9528b3727bce6f6c7976, explore register live range/reuse to emit target sll $v0,$v0,4; addu $a2,$v1,$v0 while preserving load order, callback/string lookup behavior, and record bounds.\nPreserved caller signature, corrected u16 width at 0x58, and verified 0xC8 record offsets from shared use.\nUntested, behavior-preserving live-range or temporary reuse so the scaled index remains in $v0 and the base add writes $a2 after field 0x20 is loaded.",
-  "by": "manual-9f127d857dba43b1",
-  "created_at": 1797007461.74822,
-  "score_before": 900,
-  "score_after": 565,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:65f0881a8a2ab35e64d6c8b28dbbbd0e138fffe4a0d6704b1c35ae62cfdf7c0c"
  },
  {
   "function": "loadAnimEntry",
@@ -15762,15 +15728,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5d5053f5ed25ad359a0b402416391cc274ab2af7b2fcf04a3f4ecaaa8fd40a0f"
  },
  {
-  "function": "func_80046F80",
-  "text": "Own-profile (gcc-2.7.2-kmc) best is now 1285 (revision 16550724edfb5d62f48b), up from 1305: the loop bound reads through a copy `entry_s0 = var_s0` taken before the do-loop. Under sn-n64-281 the same source family scores 480 (not exact); the sn-n64 profile did not change the match verdict. Tried and worse: making the second table load s32 (975 range), and reading the bound from a fresh var_s0 expression (630 under sn-n64-281). Remaining diff: register allocation (target keeps arg4 in $s5 and arg2 in $s7, ours swaps them; target has no `move $t3,$s0`), and one instruction of length difference so `beqz $a0` lands 0x168 with a different byte offset (0x23 vs 0x22). Next step: remove the extra `move $t3,$s0` by dropping entry_s0 and using var_s0 directly in the bound, then re-check the branch offset.",
-  "by": "claude-haiku-69",
-  "created_at": 1797216374.9444501,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:65f0881a8a2ab35e64d6c8b28dbbbd0e138fffe4a0d6704b1c35ae62cfdf7c0c"
- },
- {
   "function": "f64ToUnsignedFixed",
   "text": "Best under own profile: score 5245 (revision 72d69da4e81db5daee3d), from 5535. Two fixes: func_80057AC0 is f64 func_80057AC0(u32, s32) and func_80057D70 takes four args; the D_80079E10/18/20/28 externs cause a .rodata link error, so the constants are written as literals (2^-32 for the scale, 2^31 for the three compares; read_data shows these values). Still wrong: the target's 64-bit shift/compare tail is built from many `move $v1,$zero` / `or $v1,$v1,$v0` / `subu` steps, and our branch structure differs (blez/bc1f/bc1fl vs target bc1tl .L134 x2). Also the first multiply's constant load uses $f2 in the target (ldc1 $f2) but $f0 in ours, so the scale constant is loaded before the arg is copied. Next step: rewrite the tail as explicit 64-bit (hi,lo) unsigned ops using the two-word result of func_80057AC0 and compare the branch sequence with get_assembly(focus=mismatch) before tuning registers.",
   "by": "claude-haiku-69",
@@ -16582,14 +16539,6 @@
   "created_at": 1797268596.48962,
   "score_before": 6046,
   "score_after": 2725
- },
- {
-  "function": "func_80046F80",
-  "text": "Profile probe: this saved C scores 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268597.2675579,
-  "score_before": 1285,
-  "score_after": 480
  },
  {
   "function": "runMainLoop",
@@ -20769,5 +20718,56 @@
   "created_at": 1797284573.0642529,
   "score_before": 115,
   "score_after": 8325
+ },
+ {
+  "function": "func_80046F80",
+  "text": "Profile probe: this saved C scores 1170 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345646.88344,
+  "score_before": 1305,
+  "score_after": 1170
+ },
+ {
+  "function": "func_80046F80",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796364142.216738,
+  "score_before": 1305,
+  "score_after": 755
+ },
+ {
+  "function": "func_80046F80",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002471.64463,
+  "score_before": 900,
+  "score_after": 755,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:65f0881a8a2ab35e64d6c8b28dbbbd0e138fffe4a0d6704b1c35ae62cfdf7c0c"
+ },
+ {
+  "function": "func_80046F80",
+  "text": "No exact match. Preserved caller-backed signature: void func_80046F80(void *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4), with matched stringCompare(const u8*, const u8*) type evidence. get_callers shows arg1 is D_80079AC0; guess_struct at arg0+0xC8 supports record offsets: 0x20 tile byte base, 0x28 row byte base, 0x2C u16 list, 0x30 string bytes, 0x58 u16 index list; preserve bounds. Target computes 0x58 entry as lhu then <<4; 0x2C cursor advances 2 bytes. Saved-best source attempt 184683623939 scored KMC 565; mapped SN64 GCC 2.8.1 diagnostic was 455 (not official setting). Target order around tile address: load u16 index from 0x58, shift 4, then load 0x20 and add; target then uses sll $v0,$v0,4; addu $a2,$v1,$v0. Typed record rewrite attempt 184683623952 scored 575; operand-order-only attempt 184683623959 tied 565 and removed one mismatch site; combined zero-carrier attempt 184683623962 tied 565; staged index/base attempt 184683623964 scored 570 and app reported move-on (7/6). Avoid repeating typed-record, operand-order, zero-carrier and simple staged-index/base probes. Pointer-to-integer warnings remain; prefer a fully typed faithful rewrite if pursuing. Candidate and trial sources preserved in /tmp/dd-br-dec11-5g. Next step: from saved best revision 9528b3727bce6f6c7976, explore register live range/reuse to emit target sll $v0,$v0,4; addu $a2,$v1,$v0 while preserving load order, callback/string lookup behavior, and record bounds.\nPreserved caller signature, corrected u16 width at 0x58, and verified 0xC8 record offsets from shared use.\nUntested, behavior-preserving live-range or temporary reuse so the scaled index remains in $v0 and the base add writes $a2 after field 0x20 is loaded.",
+  "by": "manual-9f127d857dba43b1",
+  "created_at": 1797007461.74822,
+  "score_before": 900,
+  "score_after": 565,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:65f0881a8a2ab35e64d6c8b28dbbbd0e138fffe4a0d6704b1c35ae62cfdf7c0c"
+ },
+ {
+  "function": "func_80046F80",
+  "text": "Own-profile (gcc-2.7.2-kmc) best is now 1285 (revision 16550724edfb5d62f48b), up from 1305: the loop bound reads through a copy `entry_s0 = var_s0` taken before the do-loop. Under sn-n64-281 the same source family scores 480 (not exact); the sn-n64 profile did not change the match verdict. Tried and worse: making the second table load s32 (975 range), and reading the bound from a fresh var_s0 expression (630 under sn-n64-281). Remaining diff: register allocation (target keeps arg4 in $s5 and arg2 in $s7, ours swaps them; target has no `move $t3,$s0`), and one instruction of length difference so `beqz $a0` lands 0x168 with a different byte offset (0x23 vs 0x22). Next step: remove the extra `move $t3,$s0` by dropping entry_s0 and using var_s0 directly in the bound, then re-check the branch offset.",
+  "by": "claude-haiku-69",
+  "created_at": 1797216374.9444501,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:65f0881a8a2ab35e64d6c8b28dbbbd0e138fffe4a0d6704b1c35ae62cfdf7c0c"
+ },
+ {
+  "function": "func_80046F80",
+  "text": "Profile probe: this saved C scores 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268597.2675579,
+  "score_before": 1285,
+  "score_after": 480
  }
 ]
