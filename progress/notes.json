@@ -12228,15 +12228,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea0625cfe52a52949c773229866adf33e26a2ef8c1db4130e010653f8ea6d26b"
  },
  {
-  "function": "func_80042D28",
-  "text": "Target: arg2 (u64 in a2:a3) is address-taken, spilled to its caller-area home S+8/S+0xC (sw a2 0x20(sp), sw a3 0x24(sp)), then ldc1 from there. Args arg4/6/8/10/12 are stack doubles at S+0x10..S+0x30. Frame is 0x18 with struct r (3 doubles) at sp+0. Tried: (1) r.a=*(f64*)&arg2-arg8 first, r.b, r.c (score 902): spills match but candidate loads arg8 before arg2. (2) union u local (score 911): frame becomes 0x20, wrong. Saved best 767 has r.b first. Next step: keep 'union-free' *(f64*)&arg2 form, but find a statement order where arg2's ldc1 precedes arg8's ldc1 (e.g. compute r.a into a temp declared first, or r.c first); do not add locals (frame must stay 0x18).",
-  "by": "claude-haiku-68",
-  "created_at": 1797180806.273862,
-  "score_before": 767,
-  "score_after": 767,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02fa7b45b476be8ae2e4928b245a3b1c6e5591689b7d4e75dbeee2bcc269b616"
- },
- {
   "function": "queueDrawRecord",
   "text": "Function copies 3 blocks of 16 bytes (4 words each; all 4 loads before the 4 stores) from arg0 to D_8009DB1C + i*0x48? (i*0x30) while D_8009DB20 < 0x1C2 and arg0[4] != 0, then D_8009DB20++. Best: 360 (rev 72a1f088aa91) using Blk16 typedef {s32 w[4]}, i = D_8009DB20, end = (Blk16*)(arg0+12), dst = (Blk16*)(D_8009DB1C + i*0x30), do { *dst = *src; src++; dst++; } while (src != end). Remaining: compiler keeps src in a3 and reloads D_8009DB20 into a1 (target reads the global into a1 once, uses a0 as src and a2 as end). Using arg0 directly as the loop variable (515) made the compiler copy arg0 to a3. Not matched.\nBlk16 struct copy loop with src/dst/end locals\nscore 360; remaining: src copy into a3 and the global load register; loads of 4 words are grouped correctly",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 770,
   "score_after": 770,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:180b587d191d79b4037a40643cf9bbd26a58020cdb9662f3c9bb3a374188fca2"
+ },
+ {
+  "function": "func_80042D28",
+  "text": "Target: arg2 (u64 in a2:a3) is address-taken, spilled to its caller-area home S+8/S+0xC (sw a2 0x20(sp), sw a3 0x24(sp)), then ldc1 from there. Args arg4/6/8/10/12 are stack doubles at S+0x10..S+0x30. Frame is 0x18 with struct r (3 doubles) at sp+0. Tried: (1) r.a=*(f64*)&arg2-arg8 first, r.b, r.c (score 902): spills match but candidate loads arg8 before arg2. (2) union u local (score 911): frame becomes 0x20, wrong. Saved best 767 has r.b first. Next step: keep 'union-free' *(f64*)&arg2 form, but find a statement order where arg2's ldc1 precedes arg8's ldc1 (e.g. compute r.a into a temp declared first, or r.c first); do not add locals (frame must stay 0x18).",
+  "by": "claude-haiku-68",
+  "created_at": 1797180806.273862,
+  "score_before": 767,
+  "score_after": 767,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02fa7b45b476be8ae2e4928b245a3b1c6e5591689b7d4e75dbeee2bcc269b616"
  }
 ]
