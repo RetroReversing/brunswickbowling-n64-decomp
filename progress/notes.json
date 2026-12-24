@@ -3788,14 +3788,6 @@
   "score_after": 800
  },
  {
-  "function": "func_80037110",
-  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796355891.6233978,
-  "score_before": 1245,
-  "score_after": 890
- },
- {
   "function": "resetGameState",
   "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (249 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6140,15 +6132,6 @@
   "score_before": 220,
   "score_after": 150,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
- },
- {
-  "function": "func_80037110",
-  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002032.555527,
-  "score_before": 1245,
-  "score_after": 890,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c343b1f7c6b5a412ca46006a9591527598f62b14557140be4939f957ed17c0bf"
  },
  {
   "function": "unsignedToDigitString",
@@ -11917,15 +11900,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34fafb6120fc2ab51bd3ee3beeb826fdbd8c7429d57248a90824261bf50f0eb0"
  },
  {
-  "function": "func_80037110",
-  "text": "No match. Best under the function's own profile remains the saved 1245 (m2c-style C); under sn-n64-281 (use try_compiler) a hand-written if/else-if version scores 1310 (74.8%). Target shape: arg0+6 = 0 first; if (n != 0) with n = arg1 & 0xFFFF; k = func_8003707C(arg0, 0x18) & 0xFFFF; k==1 block (s2 = n<<9; p = func_8004CAD8(s2); arg0[0x3C] = p; if (p) func_800580A0(p, 0, s2); arg0[8] = func_8004CAD8(n*4)); the k==0 block (arg0[0x3C] = func_8004CAD8(n<<5); arg0[8] = func_8004CAD8(n*4)); the zero path stores 0x3C and 0x8 = 0 for n==0 and k>=2. Target branches on k==1 with beq, then slti k,2 / beql k==0 / bnel k!=0 into the zero path, so the zero path is shared by both n==0 and k>=2 and the k==0 path is the fallthrough. Ours duplicates the zero stores and branches the other way. Next step: write it with the zero path as one block that both `n == 0` and `k >= 2` reach (e.g. a flag or a single trailing else), and let k==0 be the fallthrough after `if (k == 1) {...}`. Compile under sn-n64-281 with try_compiler.",
-  "by": "claude-haiku-68",
-  "created_at": 1797187195.852731,
-  "score_before": 1295,
-  "score_after": 1295,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c343b1f7c6b5a412ca46006a9591527598f62b14557140be4939f957ed17c0bf"
- },
- {
   "function": "func_8000F968",
   "text": "No match. Target is a 4-iteration outer loop (i=1..3) with one 72-byte (0x48) entry copy per pass: entry[old] = entry[old-1], then D_80099140++. Per pass: BB04[B210]=old; B214[B210]=0x10 (both u16). Inner copy is 4x16-byte blocks from a1-0x48 to a1 while a2!=a1-8, then an 8-byte tail. Uses $s0 (saved in a frame of 8). Tried: struct copy (2820), word-pointer loop with end pointer (4410), word-pointer with a3 precomputed (4215), byte-pointer loop (4230). All lose the register/order details against the saved 2605 m2c-shaped C. Remaining diffs: the target computes a2/a3 before the BB04/B214 stores, reads D_80099140 twice (lhu for index and lhu for store value), and the dead D_8007B210 increment at the bottom (lw+addiu, no store) cannot be reproduced yet. Next step: start from the saved best (rev b86c0174c62d71c173b1) and try compile_variants that reorder the two u16 stores relative to the a2/a3 computation, leaving the inner loop unchanged.\nhand-written pointer loops (struct copy, word/byte pointers, end pointers)\nall scored 2820-4410, worse than saved 2605",
   "by": "claude-haiku-68",
@@ -13734,14 +13708,6 @@
   "created_at": 1797267807.148297,
   "score_before": 1000,
   "score_after": 2140
- },
- {
-  "function": "func_80037110",
-  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267810.204032,
-  "score_before": 1245,
-  "score_after": 890
  },
  {
   "function": "updateBlinkFrame",
@@ -15795,14 +15761,6 @@
   "score_after": 2140
  },
  {
-  "function": "func_80037110",
-  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284486.001717,
-  "score_before": 1235,
-  "score_after": 890
- },
- {
   "function": "stringLength",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1880 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -16397,15 +16355,6 @@
   "score_before": 1500,
   "score_after": 745,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
- },
- {
-  "function": "func_80037110",
-  "text": "Profile probe: this saved C scores 470 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796685.29745,
-  "score_before": 1235,
-  "score_after": 470,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c343b1f7c6b5a412ca46006a9591527598f62b14557140be4939f957ed17c0bf"
  },
  {
   "function": "func_8000F968",
@@ -20769,5 +20718,56 @@
   "score_before": 793,
   "score_after": 528,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fe0aaf2fe8f3a08a84e986f5bdc6b9d2c198dd7bdcf0de538a6c652f4443aa2f"
+ },
+ {
+  "function": "func_80037110",
+  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796355891.6233978,
+  "score_before": 1245,
+  "score_after": 890
+ },
+ {
+  "function": "func_80037110",
+  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002032.555527,
+  "score_before": 1245,
+  "score_after": 890,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c343b1f7c6b5a412ca46006a9591527598f62b14557140be4939f957ed17c0bf"
+ },
+ {
+  "function": "func_80037110",
+  "text": "No match. Best under the function's own profile remains the saved 1245 (m2c-style C); under sn-n64-281 (use try_compiler) a hand-written if/else-if version scores 1310 (74.8%). Target shape: arg0+6 = 0 first; if (n != 0) with n = arg1 & 0xFFFF; k = func_8003707C(arg0, 0x18) & 0xFFFF; k==1 block (s2 = n<<9; p = func_8004CAD8(s2); arg0[0x3C] = p; if (p) func_800580A0(p, 0, s2); arg0[8] = func_8004CAD8(n*4)); the k==0 block (arg0[0x3C] = func_8004CAD8(n<<5); arg0[8] = func_8004CAD8(n*4)); the zero path stores 0x3C and 0x8 = 0 for n==0 and k>=2. Target branches on k==1 with beq, then slti k,2 / beql k==0 / bnel k!=0 into the zero path, so the zero path is shared by both n==0 and k>=2 and the k==0 path is the fallthrough. Ours duplicates the zero stores and branches the other way. Next step: write it with the zero path as one block that both `n == 0` and `k >= 2` reach (e.g. a flag or a single trailing else), and let k==0 be the fallthrough after `if (k == 1) {...}`. Compile under sn-n64-281 with try_compiler.",
+  "by": "claude-haiku-68",
+  "created_at": 1797187195.852731,
+  "score_before": 1295,
+  "score_after": 1295,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c343b1f7c6b5a412ca46006a9591527598f62b14557140be4939f957ed17c0bf"
+ },
+ {
+  "function": "func_80037110",
+  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267810.204032,
+  "score_before": 1245,
+  "score_after": 890
+ },
+ {
+  "function": "func_80037110",
+  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284486.001717,
+  "score_before": 1235,
+  "score_after": 890
+ },
+ {
+  "function": "func_80037110",
+  "text": "Profile probe: this saved C scores 470 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796685.29745,
+  "score_before": 1235,
+  "score_after": 470,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c343b1f7c6b5a412ca46006a9591527598f62b14557140be4939f957ed17c0bf"
  }
 ]
