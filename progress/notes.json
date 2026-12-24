@@ -4412,14 +4412,6 @@
   "score_after": 965
  },
  {
-  "function": "func_8002D708",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1386 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1456 under its own settings, so func_8002D708 now builds with it (this function only; score 1386). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1796671487.351211,
-  "score_before": 1456,
-  "score_after": 1386
- },
- {
   "function": "promotePendingItem",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 941 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1151 under its own settings, so func_8001BFE4 now builds with it (this function only; score 941). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -10111,15 +10103,6 @@
   "score_before": 845,
   "score_after": 650,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c2a2dac9b2439c8b28cb6fc4d96dbe0efcf15ec9d77208a420f8949233c6271e"
- },
- {
-  "function": "func_8002D708",
-  "text": "Semantics: swap the list links: ((void**)arg0->0)[1] = arg0->4; ((void**)arg0->4)[0] = arg0->0; sp38 = (&D_8008BA90)+8; func_8001C210(arg0->0x14, &sp38); func_80024834(&D_80089830, 1); D_8008F098 = (s16)arg0->0x18; func_8002E428(&D_8008ABE0, D_8008F098); func_80016604(&D_800827A4). Frame is 0x48 with spills at 0x18,0x20,0x28,0x30,0x38 (sp38 is the pointer passed as &sp38), which my plain C does not reproduce (frame 0x20). Also `D_8008BA90 + 8` on a char array folded into D_8008BA98 (wrong symbol offset); the target keeps lui/addiu D_8008BA90 then addiu 8 in a register. Best attempt 777 (saved, m2c draft) remains. Next step: store the address in a local `void *base = D_8008BA90;` then `tmp = (char*)base + 8` so the +8 is not folded, and declare a second local (s32 sp28-like) carrying arg0->0x14 so the frame grows to 0x48.",
-  "by": "claude-haiku-69",
-  "created_at": 1797185899.833052,
-  "score_before": 1386,
-  "score_after": 1386,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6ff38914895c5cf2a8f05ca95607f49e8bcde4b4ada026028ed2c7443447db4d"
  },
  {
   "function": "formatAverage",
@@ -20769,5 +20752,22 @@
   "created_at": 1797276910.9013288,
   "score_before": 2216,
   "score_after": 2216
+ },
+ {
+  "function": "func_8002D708",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1386 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1456 under its own settings, so func_8002D708 now builds with it (this function only; score 1386). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796671487.351211,
+  "score_before": 1456,
+  "score_after": 1386
+ },
+ {
+  "function": "func_8002D708",
+  "text": "Semantics: swap the list links: ((void**)arg0->0)[1] = arg0->4; ((void**)arg0->4)[0] = arg0->0; sp38 = (&D_8008BA90)+8; func_8001C210(arg0->0x14, &sp38); func_80024834(&D_80089830, 1); D_8008F098 = (s16)arg0->0x18; func_8002E428(&D_8008ABE0, D_8008F098); func_80016604(&D_800827A4). Frame is 0x48 with spills at 0x18,0x20,0x28,0x30,0x38 (sp38 is the pointer passed as &sp38), which my plain C does not reproduce (frame 0x20). Also `D_8008BA90 + 8` on a char array folded into D_8008BA98 (wrong symbol offset); the target keeps lui/addiu D_8008BA90 then addiu 8 in a register. Best attempt 777 (saved, m2c draft) remains. Next step: store the address in a local `void *base = D_8008BA90;` then `tmp = (char*)base + 8` so the +8 is not folded, and declare a second local (s32 sp28-like) carrying arg0->0x14 so the frame grows to 0x48.",
+  "by": "claude-haiku-69",
+  "created_at": 1797185899.833052,
+  "score_before": 1386,
+  "score_after": 1386,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6ff38914895c5cf2a8f05ca95607f49e8bcde4b4ada026028ed2c7443447db4d"
  }
 ]
