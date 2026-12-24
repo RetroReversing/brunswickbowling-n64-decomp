@@ -4611,15 +4611,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c1383c26d5b3ed523b5abf5d6afc85bd79ef473d18d77e26cdfbb2ef920f52"
  },
  {
-  "function": "func_80045B98",
-  "text": "WARNING: Saved score 1505 (app attempt 184683623648, revision 43ca2e4827c5e363aab6) is semantically unfaithful and must not be used or treated as a valid improvement. The allocation_lever child swapped `temp_a1` and `temp_a1_2` cursor assignments without swapping dependent uses: BA001402 moved from Gfx slot 1 to slot 2 and 0F0A4020 moved from slot 2 to slot 1. This corrupts display-list command ordering/data. The 1350 all-family descendant is likewise unsafe. Faithful 2125 record-layout candidate is preserved at /tmp/brunswick-func_80045B98-unsafe-allocation-proof/faithful-2125-record-layout.c; both unsafe sources and exact diffs are preserved beside it. Repair family needs to retain pointer name-to-address mapping or reject this rewrite when dependent accesses exist. Sol has been asked to fix the repair; do not build on the 1505/1350 candidates.",
-  "by": "manual-21bfd7bfedda44ab",
-  "created_at": 1796986919.961313,
-  "score_before": 7135,
-  "score_after": 1505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
- },
- {
   "function": "func_800570C0",
   "text": "Hand-off of func_800570C0: best 9180 (259 differing rows) in /tmp/br-dec11-p3-8-evidence/best-kmc-9180.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $t1, $a3 | move $t2, $a2\n  r | move $t0, $a2 | move $a2, $a3\n  r | bnez $t0, 0x3ac | bnez $t2, 0x3b8\n  r | move $t3, $a1 | move $t4, $a1\n  r | sltu $v0, $a0, $t1 | sltu $v0, $a0, $a2\n  r | sltu $v0, $v0, $t1 | sltu $v0, $v0, $a2\n  r | move $v1, $a3 | move $a1, $a2\n  r | sltiu $v0, $t1, 0x100 | sltiu $v0, $a2, 0x100\n  r | sll $t0, $v0, 3 | sll $v1, $v0, 3\n  r | sltu $v0, $v0, $t1 | sltu $v0, $v0, $a2\n  | | bnez $v0, 0x50 | negu $v0, $v0\n  | | addiu $t0, $zero, 0x18 | andi $v0, $v0, 0x18\n  | | addiu $t0, $zero, 0x10 | ori $v1, $v0, 0x10\n  > |  | srlv $v0, $a1, $v1\n  r | lui $v0, %hi(D_80079CF0) | lui $at, %hi(D_80079CF0)\n  < | addiu $v0, $v0, %lo(D_80079CF0) | \n  < | srlv $v1, $v1, $t0 | \n  r | addu $v1, $v1, $v0 | addu $at, $at, $v0\n  i | lbu $v0, ($v1) | lbu $v0, %lo(D_80079CF0)($at)\n  > |  | addu $v0, $v0, $v1\n  < | addu $v0, $v0, $t0 | \n  r | subu $a2, $a1, $v0 | subu $t0, $a1, $v0\n  r | beqz $a2, 0x8c | beqz $t0, 0x88\n  r | sllv $v1, $a0, $a2 | sllv $v1, $a0, $t0\n  r | sllv $t1, $t1, $a2 | sllv $a2, $a2, $t0\n  r | subu $v0, $a1, $a2 | subu $v0, $a1, $t0\n  r | srlv $v0, $t3, $v0 | srlv $v0, $t4, $v0\n  r | sllv $t3, $t3, $a2 | sllv $t4, $t4, $t0\n  r | srl $a2, $t1, 0x10 | srl $a3, $a2, 0x10\n  > |  | andi $t1, $a2, 0xffff\n  r | divu $zero, $a0, $a2 | divu $zero, $a0, $a3\n  r | bnez $a2, 0xa0 | bnez $a3, 0xa0\n  r | mflo $a3 | mflo $t0\n  | | andi $t0, $t1, 0xffff | nop\n  r | mult $a3, $t0 | mult $t0, $t1\n  o |  | mflo $a1\n  o |  | sll $v1, $v1, 0x10\n  r | srl $v0, $t3, 0x10 | srl $v0, $t4, 0x10\n  o | sll $v1, $v1, 0x10 | \n  o | mflo $a1 | \n  ... 219 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $t1 (37 rows):\n  why not $t1: pseudo 263 conflicts with it and was allocated first (priority 2.10 > 1.77) into $t1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $t1: its own copy preference for $a2 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $t1: block-local: local-alloc gives quantities registers in priority order and $t1 was taken or tied up in that block (also in $t1: pseudo 103 (0.52), pseudo 131 (1.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 6 takes parameter 3 ($a2).\n  $t0 where the target has $a3 (26 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t2 where the target has $t0 (25 rows):\n  why not $t0: pseudo 96 conflicts with it and was allocated first (priority 3.03 > 2.00) into $t0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $t0: pseudo 163 conflicts with it and was allocated first (priority 2.13 > 1.14) into $t0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $t0: pseudo 163 conflicts with it and was allocated first (priority 2.13 > 0.46) into $t0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a3 where the target has $a2 (21 rows):\n  why not $a2: pseudo 79 conflicts with it and was allocated first (priority 1.77 > 1.43) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overl",
   "by": "manual-07644c23afbf4b37",
@@ -4636,15 +4627,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:636bdb9292066f836621583c0dc356f48f8d0acc0c4d94e0565015f7e15efe2d"
- },
- {
-  "function": "func_80045B98",
-  "text": "App move-on threshold reached (6/6 compiles without beating saved historical 1505). Saved 1505 remains semantically unfaithful: allocation_lever swapped temp_a1/temp_a1_2 cursor slots without swapping dependent uses; warning is recorded above and unsafe files/diffs are preserved at /tmp/brunswick-func_80045B98-unsafe-allocation-proof/. The faithful source at /tmp/brunswick-func_80045B98-unsafe-allocation-proof/faithful-2125-record-layout.c scored 2125. A game-backed scoped GfxPair block-local rewrite scored 1780 (attempt 184683623664, revision c5568cfa685099e31dd4); source and diff are preserved as faithful-1780-gfx-block-locals.c and faithful-1780-diff.txt. It preserves every command word, slot address, and store order; target and candidate are both 89/87 instructions. Continue from that 1780 source after honoring the unsafe 1505 warning.",
-  "by": "manual-24086f577b344811",
-  "created_at": 1796989068.322191,
-  "score_before": 1505,
-  "score_after": 1505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
  },
  {
   "function": "weightedTripleScore",
@@ -9442,15 +9424,6 @@
   "score_before": 2736,
   "score_after": 1555,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:972b9f1b39395e70a12638279879a1c7b558382af5c1ec242db71f12645c3cf6"
- },
- {
-  "function": "func_80045B98",
-  "text": "Not matched. Do NOT use saved 1505: it is the allocation_lever-unfaithful build (it swaps the two Gfx cursor slots and corrupts the display list). The faithful candidate is revision b3c47f6e6a63cbd504b9, score 2717.\n\nStructure confirmed from the asm: cursor = D_8009CC60; 9 Gfx slots taken in order (slot0..slot8, each via addu x,a1 / addiu a1,8); slot7 is the one computed from D_8009CE10 fields 0x74,0x76,0x78,0x7A; D_8009CC60 = cursor is stored after the slot7 w0 store and before its w1 store; D_80095B20 = 0 first. Constants: slot0 E7000000/0, slot1 BA001402/0, slot2 B900031D / 0F0A4020, slot3 B9000201 / 4, slot4 EE000000 / FFFC0000, slot5 FA000000 / 0, slot6 FCFFFFFF / FFFDF6FB, slot8 E7000000 / 0.\n\nRemaining diff (2717): target frame is 0x8 with only s0,s1 saved; the candidate spills s3 (frame 0x10), because too many slot pointers stay live. Target also hoists all the constant lui/ori pairs before the stores.\n\nNext step: reduce live pointers so no s3 spill is needed. Try writing each slot as a straight-line store with its pointer grabbed right before its stores (e.g. g = cursor; cursor++; g->w0 = ...), and check whether the constant loads then get hoisted as in the target.",
-  "by": "claude-haiku-69",
-  "created_at": 1797215117.2302,
-  "score_before": 1505,
-  "score_after": 1505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
  },
  {
   "function": "loadPlayerRecord",
@@ -20769,5 +20742,32 @@
   "score_before": 1320,
   "score_after": 1320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3170edbf1148c5137bab34aab7c2e25651ffa79f5e9e58d0f350b901812ca7a9"
+ },
+ {
+  "function": "func_80045B98",
+  "text": "WARNING: Saved score 1505 (app attempt 184683623648, revision 43ca2e4827c5e363aab6) is semantically unfaithful and must not be used or treated as a valid improvement. The allocation_lever child swapped `temp_a1` and `temp_a1_2` cursor assignments without swapping dependent uses: BA001402 moved from Gfx slot 1 to slot 2 and 0F0A4020 moved from slot 2 to slot 1. This corrupts display-list command ordering/data. The 1350 all-family descendant is likewise unsafe. Faithful 2125 record-layout candidate is preserved at /tmp/brunswick-func_80045B98-unsafe-allocation-proof/faithful-2125-record-layout.c; both unsafe sources and exact diffs are preserved beside it. Repair family needs to retain pointer name-to-address mapping or reject this rewrite when dependent accesses exist. Sol has been asked to fix the repair; do not build on the 1505/1350 candidates.",
+  "by": "manual-21bfd7bfedda44ab",
+  "created_at": 1796986919.961313,
+  "score_before": 7135,
+  "score_after": 1505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
+ },
+ {
+  "function": "func_80045B98",
+  "text": "App move-on threshold reached (6/6 compiles without beating saved historical 1505). Saved 1505 remains semantically unfaithful: allocation_lever swapped temp_a1/temp_a1_2 cursor slots without swapping dependent uses; warning is recorded above and unsafe files/diffs are preserved at /tmp/brunswick-func_80045B98-unsafe-allocation-proof/. The faithful source at /tmp/brunswick-func_80045B98-unsafe-allocation-proof/faithful-2125-record-layout.c scored 2125. A game-backed scoped GfxPair block-local rewrite scored 1780 (attempt 184683623664, revision c5568cfa685099e31dd4); source and diff are preserved as faithful-1780-gfx-block-locals.c and faithful-1780-diff.txt. It preserves every command word, slot address, and store order; target and candidate are both 89/87 instructions. Continue from that 1780 source after honoring the unsafe 1505 warning.",
+  "by": "manual-24086f577b344811",
+  "created_at": 1796989068.322191,
+  "score_before": 1505,
+  "score_after": 1505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
+ },
+ {
+  "function": "func_80045B98",
+  "text": "Not matched. Do NOT use saved 1505: it is the allocation_lever-unfaithful build (it swaps the two Gfx cursor slots and corrupts the display list). The faithful candidate is revision b3c47f6e6a63cbd504b9, score 2717.\n\nStructure confirmed from the asm: cursor = D_8009CC60; 9 Gfx slots taken in order (slot0..slot8, each via addu x,a1 / addiu a1,8); slot7 is the one computed from D_8009CE10 fields 0x74,0x76,0x78,0x7A; D_8009CC60 = cursor is stored after the slot7 w0 store and before its w1 store; D_80095B20 = 0 first. Constants: slot0 E7000000/0, slot1 BA001402/0, slot2 B900031D / 0F0A4020, slot3 B9000201 / 4, slot4 EE000000 / FFFC0000, slot5 FA000000 / 0, slot6 FCFFFFFF / FFFDF6FB, slot8 E7000000 / 0.\n\nRemaining diff (2717): target frame is 0x8 with only s0,s1 saved; the candidate spills s3 (frame 0x10), because too many slot pointers stay live. Target also hoists all the constant lui/ori pairs before the stores.\n\nNext step: reduce live pointers so no s3 spill is needed. Try writing each slot as a straight-line store with its pointer grabbed right before its stores (e.g. g = cursor; cursor++; g->w0 = ...), and check whether the constant loads then get hoisted as in the target.",
+  "by": "claude-haiku-69",
+  "created_at": 1797215117.2302,
+  "score_before": 1505,
+  "score_after": 1505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
  }
 ]
