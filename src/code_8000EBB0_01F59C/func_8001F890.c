@@ -1,0 +1,89 @@
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
+typedef struct {
+    u8 name0;
+    u8 name1;
+    u8 busy;
+    u8 type;
+} SlotRecord;
+
+typedef struct {
+    char *name;
+    u8 pad[0x18];
+} PointsConfig;
+
+typedef struct {
+    char *text;
+    void *extra;
+    void (*handler)();
+    s32 height;
+} MenuItem;
+
+SlotRecord *getSlotRecord();
+char *getSlotAddress();
+void initMenuRecord();
+void func_8001F59C();
+void func_80023634();
+void func_8001F340();
+void confirmDeleteSlot();
+void openDeleteGameConfirm();
+extern char D_80075780[];
+extern char D_80075794[];
+extern char D_800757AC[];
+extern char D_80083280[];
+extern char D_800833B0[];
+extern char sentinelNode[];
+extern char messageObjA[];
+extern char messageObjB[];
+extern char messageObjC[];
+extern char saveStream[];
+extern PointsConfig pointsConfigTable[];
+extern MenuItem D_800993E0[];
+
+static __inline__ s32 slotEmpty(SlotRecord *record) {
+    return record->name0 == 0 && record->name1 == 0;
+}
+
+void func_8001F890(void *menu) {
+    s32 i;
+    s32 count;
+    char *title;
+    void (*handler)();
+    void *back;
+    SlotRecord *record;
+
+    initMenuRecord();
+    *(s32 *)((char *)menu + 0x50) = 0;
+    func_8001F59C(menu);
+    if (menu == messageObjA) {
+        handler = func_8001F340;
+        title = D_80075780;
+        back = D_800833B0;
+    } else if (menu == messageObjB) {
+        title = D_80075794;
+        handler = confirmDeleteSlot;
+        back = sentinelNode;
+    } else if (menu == messageObjC) {
+        title = D_800757AC;
+        handler = openDeleteGameConfirm;
+        back = 0;
+    }
+    count = 0;
+    i = count;
+    while (1) {
+        if (i >= 6) {
+            break;
+        }
+        record = getSlotRecord(saveStream, i);
+        if (!slotEmpty(record)) {
+        D_800993E0[count].text = record->busy ? getSlotAddress(saveStream, i, 0) + 2 : pointsConfigTable[record->type].name;
+        D_800993E0[count].extra = menu != messageObjA ? D_80083280 : 0;
+        D_800993E0[count].handler = handler;
+        D_800993E0[count].height = 0x14;
+        count++;
+        }
+        i++;
+    }
+    func_80023634(menu, title, D_800993E0, count, back, 0);
+}
+
