@@ -7858,24 +7858,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8284d662735a2f8400392c676dbd50fa7cb7c06e9b467cb2b2c02471dc2a9d50"
  },
  {
-  "function": "func_8004FD10",
-  "text": "Boundary verdict (match-function skill \u00a7Triage): stop matching this extent; no boundary changed. Baseline only: candidate revision 8ab54d31a9044d4374b0 scored 2063, same as saved best; target extent is 0x78 (30 insns), candidate 10. Read-only target evidence in asm/nonmatchings/code_80044808_04FCC8/func_8004FD10.s: 0x8004FD10 begins stack decrement -0x18; 0x8004FD20 calls func_8004FC3C, then jumps unconditionally back to 0x8004FD20 with the D_80096F60 byte store in the delay slot. At 0x8004FD30 an unreachable second block begins with a separate -0x20 frame, consumes incoming a0 (copies to a3), builds osCreateThread arguments, passes func_8004FD10 as entry, calls thread start and returns. This strongly suggests an unlabelled second function beginning at +0x20, but there is no explicit symbol there. The app brief also flags a possible start-boundary problem at 0x8004FD10 and says no C can match this extent. Suggestion was not recorded: suggest_boundary refused because this case was not opened from Review function boundaries and directs users to propose_change (which requires approval). Do not tune C or apply a boundary edit; review boundaries in app. Clock at review was 2.7 min, keep-going; release is the skill's explicit boundary-problem triage, not a clock handoff. One baseline compile was already done; do not spend the remaining 2 move-on compiles on this boundary case.",
-  "by": "manual-c2649b21f0854201",
-  "created_at": 1797049071.415524,
-  "score_before": 2380,
-  "score_after": 2063,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
- },
- {
-  "function": "func_8004FD10",
-  "text": "Boundary verdict: target function extent 0x78 includes an infinite loop followed at 0x8004FD30 by unreachable thread-creation/return code that passes func_8004FD10 as entry, strongly indicating a swallowed second function. App brief independently flags a possible start boundary problem and says no C can match this extent. Advisory note saved; no boundary changed. Baseline revision 8ab54d31a9044d4374b0 scored 2063, equal to saved best. Skill boundary triage requires releasing instead of tuning. Review function boundaries in the app.",
-  "by": "manual-c2649b21f0854201",
-  "created_at": 1797049097.572284,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
- },
- {
   "function": "updateBlinkValue",
   "text": "Clock-authorized handoff. Keep sources distinct: clean target-shaped branch-polarity candidate is /tmp/dd-dec12-branch-polarity.c (verified score 45, SN64 GCC 2.8.1 mfp64; 50/50 instruction alignment, 9 register rows remain). The current saved score 25 revision f2acd013020177b97ce9 is NOT a faithful repair: automatic dead_copy_source local variant inserted var_s2=0 after var_v1 = var_s2; do not treat it as a match. Baseline 345. Diagnostic trials on current profile: temp_s0 as selected output (4862f9c447cc6dbba346) score 60; temp_v1/pointer carrier as selected output (60fe13b33f66ca213818) score 45, same 9-register diff; explicit target u32 wrap subtraction (791457c248cecaf7f550) score 45, same diff; u32 temp_v1 carrier on scaffold source (6bf8f3641694b106a721) score 25, unchanged from scaffold baseline. Target subu then sra confirms wrapping address difference then signed arithmetic shift. Target abs helper is plain signed abs. Final helper stores a1 as s16 at arg0+0x14 before side-effect calls. No direct callers (table/indirect). Remaining clean45 mismatch is step/phase allocation swap ($s1/$s2) and related call staging; do not invent register pinning or disturb memory/call order. Clock handoff permitted; current C remains saved score25 scaffold; preserve clean45 file outside session.",
   "by": "manual-f4476239e2e24823",
@@ -10855,15 +10837,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
  },
  {
-  "function": "func_8004FD10",
-  "text": "Released as start-boundary problem; no C tuned. Brief flags a possible start boundary: first word 0x8004FD10 allocates a 0x18 frame never restored, suggested start 0x8004FD14. Previous triage says the 0x78 extent includes an infinite loop followed by unreachable thread-creation code (osCreateThread with func_8004FD10 as entry), so this looks like a swallowed second function. My one compile of the loop-only candidate scored 2380 (worse than saved 2063) and only reflects the wrong extent. Recommend boundary review before any further C work.",
-  "by": "claude-haiku-68",
-  "created_at": 1797197778.602818,
-  "score_before": 2063,
-  "score_after": 2063,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
- },
- {
   "function": "updateFrameTiming",
   "text": "Stopped at the saved 340 (revision ea07838a387228ea53e1, 90.5%). This exact source has been reached 5 times already, so I did not spend more compiles. Remaining diff: register allocation for the 64-bit subtract/shift/or sequence. The target computes the high-word subu into a1 (from v1 - a1) and keeps v0/a0 for the low word, then sll a0,a0,6 and srl v0,a1,0x1a, while ours reuses v1 and a2. Next step (untested): write the 64-bit delta as explicit hi/lo u32 temporaries (hi = now_hi - base_hi, lo = now_lo - base_lo with borrow, then (hi<<6)|(lo>>26)) so the compiler allocates a1 for the high difference.",
   "by": "claude-haiku-68",
@@ -11255,14 +11228,6 @@
   "score_before": 240753,
   "score_after": 240743,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:107d22e10e8f6133ac8263b30ae3ca5c38c969f249b765639beb3515011c9814"
- },
- {
-  "function": "func_8004FD10",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (313 functions of this project were built with it), 2506 under its own settings (the saved C: 2063); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267734.820514,
-  "score_before": 2063,
-  "score_after": 2217
  },
  {
   "function": "func_8007178C",
@@ -12914,14 +12879,6 @@
   "score_after": 745
  },
  {
-  "function": "func_8004FD10",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (177 functions of this project were built with it), 2506 under its own settings (the saved C: 2063); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797286228.6461189,
-  "score_before": 2063,
-  "score_after": 2217
- },
- {
   "function": "objBuildPoseMatrix",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 590 under its own settings, so func_800475E8 now builds with it (this function only; score 350). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
@@ -12946,15 +12903,6 @@
   "score_before": 6210,
   "score_after": 0,
   "handoff_inputs": "7d6ab19fd43b588fb9bd67b9d84d10cd2a9748f024bfaf8e453c8df33558880f:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
- },
- {
-  "function": "func_8004FD10",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 2506 under its own settings (the saved C: 2063); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743768.1703942,
-  "score_before": 2063,
-  "score_after": 2217,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
  },
  {
   "function": "func_8007178C",
@@ -20769,5 +20717,57 @@
   "created_at": 1797269097.994387,
   "score_before": 26935,
   "score_after": 19780
+ },
+ {
+  "function": "func_8004FD10",
+  "text": "Boundary verdict (match-function skill \u00a7Triage): stop matching this extent; no boundary changed. Baseline only: candidate revision 8ab54d31a9044d4374b0 scored 2063, same as saved best; target extent is 0x78 (30 insns), candidate 10. Read-only target evidence in asm/nonmatchings/code_80044808_04FCC8/func_8004FD10.s: 0x8004FD10 begins stack decrement -0x18; 0x8004FD20 calls func_8004FC3C, then jumps unconditionally back to 0x8004FD20 with the D_80096F60 byte store in the delay slot. At 0x8004FD30 an unreachable second block begins with a separate -0x20 frame, consumes incoming a0 (copies to a3), builds osCreateThread arguments, passes func_8004FD10 as entry, calls thread start and returns. This strongly suggests an unlabelled second function beginning at +0x20, but there is no explicit symbol there. The app brief also flags a possible start-boundary problem at 0x8004FD10 and says no C can match this extent. Suggestion was not recorded: suggest_boundary refused because this case was not opened from Review function boundaries and directs users to propose_change (which requires approval). Do not tune C or apply a boundary edit; review boundaries in app. Clock at review was 2.7 min, keep-going; release is the skill's explicit boundary-problem triage, not a clock handoff. One baseline compile was already done; do not spend the remaining 2 move-on compiles on this boundary case.",
+  "by": "manual-c2649b21f0854201",
+  "created_at": 1797049071.415524,
+  "score_before": 2380,
+  "score_after": 2063,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
+ },
+ {
+  "function": "func_8004FD10",
+  "text": "Boundary verdict: target function extent 0x78 includes an infinite loop followed at 0x8004FD30 by unreachable thread-creation/return code that passes func_8004FD10 as entry, strongly indicating a swallowed second function. App brief independently flags a possible start boundary problem and says no C can match this extent. Advisory note saved; no boundary changed. Baseline revision 8ab54d31a9044d4374b0 scored 2063, equal to saved best. Skill boundary triage requires releasing instead of tuning. Review function boundaries in the app.",
+  "by": "manual-c2649b21f0854201",
+  "created_at": 1797049097.572284,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
+ },
+ {
+  "function": "func_8004FD10",
+  "text": "Released as start-boundary problem; no C tuned. Brief flags a possible start boundary: first word 0x8004FD10 allocates a 0x18 frame never restored, suggested start 0x8004FD14. Previous triage says the 0x78 extent includes an infinite loop followed by unreachable thread-creation code (osCreateThread with func_8004FD10 as entry), so this looks like a swallowed second function. My one compile of the loop-only candidate scored 2380 (worse than saved 2063) and only reflects the wrong extent. Recommend boundary review before any further C work.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197778.602818,
+  "score_before": 2063,
+  "score_after": 2063,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
+ },
+ {
+  "function": "func_8004FD10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (313 functions of this project were built with it), 2506 under its own settings (the saved C: 2063); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267734.820514,
+  "score_before": 2063,
+  "score_after": 2217
+ },
+ {
+  "function": "func_8004FD10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (177 functions of this project were built with it), 2506 under its own settings (the saved C: 2063); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797286228.6461189,
+  "score_before": 2063,
+  "score_after": 2217
+ },
+ {
+  "function": "func_8004FD10",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 2506 under its own settings (the saved C: 2063); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743768.1703942,
+  "score_before": 2063,
+  "score_after": 2217,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
  }
 ]
