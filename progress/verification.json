@@ -132390,6 +132390,108 @@
    "vram": 2147755220,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "stopActiveSoundVoice": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798103621.040621,
+   "attempt_id": 184683633033,
+   "source_sha256": "c7e3f97aa88b562388423fba2e0c342c221057b389d0f99cbb89ecb1681f8720",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "963ff566463b15d974ac90092048aba941b5bae32e7b509a95d59e604105ecc1",
+   "relocations_sha256": "41749f99e0273f2348b7f13e3b9586227be0cc4855bb9c801b8238520a1e5bdf",
+   "vram": 2147770760,
+   "unit": "code_80044808_046188",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -134132,7 +134234,8 @@
   "2e327df3c32e63d5120defff39470ff931d691032f6174879bd7424cef0692b4": "typedef struct {\n    u8 pad0[0x19];\n    u8 f19;\n    u8 f1A;\n    u8 f1B;\n    u8 f1C;\n    u8 f1D;\n    u8 f1E;\n    u8 f1F;\n    u8 f20;\n    u8 f21;\n    u8 pad22[2];\n    s32 f24;\n} PlayerRec;\n\nextern char D_80079A6C[];\nextern PlayerRec *playerNameTable[];\nextern s32 currentPlayer;\nextern s32 oilPatternIndex;\nextern u8 *D_8008F3DC[];\nextern s32 D_8008F494[];\nextern u8 D_8009C620[];\n\ns32 sprintfToBuffer(char *dst, const char *fmt, ...);\nchar *strcpy(char *dst, const char *src);\ns32 stringLength();\ns32 strncmp(u8 *str1, u8 *str2, u32 n);\n\nu8 *func_800468F4(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {\n    u8 *s1 = D_8009C620;\n    u8 *s2 = arg1;\n    s32 i;\n    s32 n;\n\n    *arg2 = 0;\n    *arg3 = 0;\n    if (*arg1 == '_') {\n        s2 = arg1 + 1;\n        *s1++ = '_';\n    }\n    if (*s2 >= '1' && *s2 <= '5') {\n        *s1++ = *s2++;\n        if (*s2 >= 'a' && *s2 <= 'c') {\n            s2++;\n        }\n        s2++;\n        *s1++ = '_';\n\n        i = 0;\n        while (1) {\n            if (i < 14) {\n                n = stringLength(D_8008F3DC[i]);\n            if (strncmp(s2, D_8008F3DC[i], n) == 0) {\n                strcpy(s1, D_8008F3DC[i]);\n                s1 += n;\n                break;\n            }\n                i++;\n            } else {\n                break;\n            }\n        }\n        switch (i) {\n        case 0:\n        {\n            s32 v = playerNameTable[currentPlayer]->f19;\n            v = v - 7;\n            if (playerNameTable[currentPlayer]->f24 != 0) {\n                v -= 15;\n            }\n            s1[-4] = v / 3 + '1';\n        }\n            *s1++ = playerNameTable[currentPlayer]->f1A + 'a';\n            *arg2 = D_8008F494[playerNameTable[currentPlayer]->f1C + 4];\n            *arg3 = D_8008F494[playerNameTable[currentPlayer]->f1B];\n            break;\n        case 1:\n        case 2:\n            *s1++ = playerNameTable[currentPlayer]->f1D + 'a';\n            break;\n        case 3:\n        case 4:\n            *s1++ = playerNameTable[currentPlayer]->f1E + 'a';\n            break;\n        case 5:\n        case 6:\n            *s1++ = '_';\n            *s1++ = 'f';\n            *s1++ = 'a';\n            *s1++ = playerNameTable[currentPlayer]->f1C + 'a';\n            break;\n        case 7:\n        case 8:\n            *s1++ = '_';\n            *s1++ = 'f';\n            *s1++ = 'a';\n            *s1++ = playerNameTable[currentPlayer]->f1C + 'a';\n            break;\n        case 9:\n            *s1++ = 'a';\n            break;\n        case 10:\n        case 11:\n            *s1++ = playerNameTable[currentPlayer]->f21 + 'a';\n            break;\n        case 12:\n        case 13:\n        {\n            s32 c;\n            s32 d;\n            if (arg0[6] == 'i') {\n                c = playerNameTable[currentPlayer] != 0 ? playerNameTable[currentPlayer]->f1F + 'a' : 'a';\n                sprintfToBuffer(D_8009C620, D_80079A6C, i == 12 ? 'f' : 'l', c, '1');\n            } else {\n                c = playerNameTable[currentPlayer] != 0 ? playerNameTable[currentPlayer]->f1F + 'a' : 'a';\n                d = oilPatternIndex == 14 ? '2' : '1';\n                sprintfToBuffer(D_8009C620, D_80079A6C, i == 12 ? 'f' : 'l', c, d);\n            }\n        }\n            s1 = D_8009C620 + stringLength(D_8009C620);\n            break;\n        default:\n            return arg1;\n        }\n        *s1 = 0;\n        return D_8009C620;\n    }\n    return arg1;\n}\n",
   "d6ade409583545dcb7e8d938cd4308599c5223b7d3b23374f79f0a002c7ac02a": "typedef struct { u8 pad0[4]; s32 unk4; u16 unk8; u8 padA[6]; s16 unk10; s16 unk12; s16 unk14; u8 pad16[8]; s16 unk1E; s16 unk20; s16 unk22; s16 unk24; } Rec80012414;\ntypedef struct { u8 name[0x2E]; u8 unk2E; u8 pad2F[9]; u16 unk38; u8 pad3A[2]; u16 unk3C; u8 unk3E; u8 unk3F; u8 unk40; u8 unk41; u8 pad42[6]; Rec80012414 *unk48; } Obj80012414;\ntypedef struct { u8 pad[0x14]; u8 unk14; u8 unk15; } State80012414;\nextern char matchModeState[];\nvoid setRandomSeed(s32);\ns32 randRange(s32);\nvoid clearRecordHeader(void *);\ns32 stringLength(void *);\n\nvoid func_80012414(Obj80012414 *arg0) {\n    Rec80012414 *rec = arg0->unk48;\n    s32 i;\n    s32 sum;\n    s32 total;\n    s32 total2;\n\n    clearRecordHeader(rec);\n    rec->unk8 = arg0->unk3E;\n    rec->unk10 = arg0->unk3F;\n    rec->unk12 = arg0->unk40;\n    rec->unk14 = arg0->unk41;\n    sum = 0;\n    rec->unk4 = arg0->unk38 - arg0->unk3C;\n    for (i = 0; i < stringLength(arg0); i++) {\n        sum += arg0->name[i];\n    }\n    sum += ((State80012414 *)matchModeState)->unk14 * 0x11;\n    setRandomSeed(sum + ((State80012414 *)matchModeState)->unk15 * 0x9D);\n    total = rec->unk8 * 0xB;\n    rec->unk1E = total * (randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + 0x1A9) / 1000;\n    rec->unk20 = total - rec->unk1E;\n    total2 = rec->unk8 * 5;\n    rec->unk22 = total2 * (randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + 0x307) / 1000;\n    rec->unk24 = total2 - rec->unk22;\n    setRandomSeed(-1);\n}\n",
   "e4bbe6fde0dd54044354e872c1dcbe9f7c40c4dc11421f17f962c28dfc0a697a": "typedef struct { u8 pad[0x1B8]; u8 unk1B8; u8 pad2[0x1C4 - 0x1B9]; } Player;\ntypedef struct { u8 pad[0x34]; void *unk34; u8 pad2[0x14]; } Slot81B20;\ntypedef struct { u8 pad[0x20]; u8 unk20; } Settings;\ntypedef struct { u8 pad[0x44]; s32 unk44; } Match;\nextern char D_80083BA8[];\nextern s32 D_8007DA40;\nextern Player D_8007DA48[];\nextern Settings D_8008E9B0;\nextern s32 D_80082760;\nextern Match D_8008B3A4;\nextern u8 D_80083110[];\nextern Slot81B20 D_80081B20[];\nvoid clearActiveEntry(void *);\ns32 initScoreScreen(s32);\ns32 isPlayerIdFree(void *);\nvoid func_80020D74(void *, s32);\n\nstatic __inline__ s32 isFreePlayerMatch(Match *m) {\n    return m->unk44 == 9 && isPlayerIdFree(m);\n}\n\nstatic __inline__ s32 isMatchOpen(Match *m) {\n    return m->unk44 == 0 || isFreePlayerMatch(m);\n}\n\ns32 func_8001F340(s32 arg0) {\n    s32 i;\n    s32 flag;\n\n    func_80020D74(D_80083BA8, arg0);\n    clearActiveEntry(D_80083BA8);\n    i = 0;\n    while (1) {\n        if (i >= D_8007DA40) {\n            break;\n        }\n        D_8007DA48[i].unk1B8 = D_8008E9B0.unk20;\n        i++;\n    }\n    flag = 0;\n    if (D_80082760 != 0 && isMatchOpen(&D_8008B3A4)) {\n        flag = 1;\n    }\n    if (flag) {\n        Slot81B20 *slot = &D_80081B20[arg0];\n        slot->unk34 = D_80083110;\n        return 1;\n    }\n    func_80020D74(D_80083BA8, arg0);\n    return initScoreScreen(arg0);\n}\n",
-  "2b9579b3546fa82ff3b50ecfdcbe31f299be74fa0534c7ce4c2b1a58de54d523": "typedef struct { char c[8]; } Str8;\nextern Str8 D_80079730;\ntypedef struct { char pad0[0x70]; u16 flags; } Gfx8009CE10;\nextern Gfx8009CE10 D_8009CE10;\ntypedef struct {\n    char pad0[0x38];\n    s32 unk38;\n    s32 unk3C;\n    char pad40[0x2E8 - 0x40];\n    s32 unk2E8;\n    s32 unk2EC[10];\n    char pad314[4];\n    s16 unk318;\n    char pad31A[6];\n    s32 unk320;\n} Screen;\nvoid setSlotLayout(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);\nvoid setupScene(s32, s32, s32, s32);\nvoid setFillColor(Gfx8009CE10 *, s32, s32, s32, s32);\n\nvoid func_800424D4(Screen *arg0) {\n    Str8 name = D_80079730;\n    s32 i;\n\n    arg0->unk2E8 = -1;\n    for (i = 9; i >= 0; i--) {\n        arg0->unk2EC[i] = 0;\n    }\n    arg0->unk320 = 0;\n    setupScene(5, 2, 0x5000, 0x10);\n    setFillColor(&D_8009CE10, 0x10, 0x10, 0x10, 1);\n    D_8009CE10.flags &= 0xBFFF;\n    arg0->unk38 = 0;\n    arg0->unk3C = 0;\n    setSlotLayout(arg0, (char *)arg0 + 0x48, 0xD8, 0xD8, 0xD8, 0xFF, 0xFF, 0xFF, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x80, 0x15, 0x15, 0x15, 0x14, 0x14, 0x14, 0, 0x64, -0x64, 0x14, 0x14, 0x14, 0, -0x32, -0x64, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0xB8, 0x6A, 0x35, 0xD5, 0x28, 0x14, 0x50, 0, 0x64, 0x64, 0x28, 0x14, 0x50, 0, 0x64, -0x64, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0xF0, 0, 0, 0, 0xA0, 0xA0, 0xA0, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x160, 0x80, 0x80, 0x80, 0xFF, 0xFF, 0xFF, 0x7F, 0x3F, 0x7F, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x198, 0xFF, 0x3F, 0x3F, 0xFF, 0x40, 0x40, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x1D0, 0, 0xFF, 0, 0, 0xFF, 0, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x208, 0xFF, 0x7F, 0, 0xFF, 0x80, 0, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x240, 0xFF, 0, 0xFF, 0xFF, 0, 0xFF, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x278, 0, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x2B0, 0xFF, 0xFF, 0x3F, 0xFF, 0xFF, 0x40, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    arg0->unk318 = -0xA0;\n}\n"
+  "2b9579b3546fa82ff3b50ecfdcbe31f299be74fa0534c7ce4c2b1a58de54d523": "typedef struct { char c[8]; } Str8;\nextern Str8 D_80079730;\ntypedef struct { char pad0[0x70]; u16 flags; } Gfx8009CE10;\nextern Gfx8009CE10 D_8009CE10;\ntypedef struct {\n    char pad0[0x38];\n    s32 unk38;\n    s32 unk3C;\n    char pad40[0x2E8 - 0x40];\n    s32 unk2E8;\n    s32 unk2EC[10];\n    char pad314[4];\n    s16 unk318;\n    char pad31A[6];\n    s32 unk320;\n} Screen;\nvoid setSlotLayout(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);\nvoid setupScene(s32, s32, s32, s32);\nvoid setFillColor(Gfx8009CE10 *, s32, s32, s32, s32);\n\nvoid func_800424D4(Screen *arg0) {\n    Str8 name = D_80079730;\n    s32 i;\n\n    arg0->unk2E8 = -1;\n    for (i = 9; i >= 0; i--) {\n        arg0->unk2EC[i] = 0;\n    }\n    arg0->unk320 = 0;\n    setupScene(5, 2, 0x5000, 0x10);\n    setFillColor(&D_8009CE10, 0x10, 0x10, 0x10, 1);\n    D_8009CE10.flags &= 0xBFFF;\n    arg0->unk38 = 0;\n    arg0->unk3C = 0;\n    setSlotLayout(arg0, (char *)arg0 + 0x48, 0xD8, 0xD8, 0xD8, 0xFF, 0xFF, 0xFF, 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x80, 0x15, 0x15, 0x15, 0x14, 0x14, 0x14, 0, 0x64, -0x64, 0x14, 0x14, 0x14, 0, -0x32, -0x64, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0xB8, 0x6A, 0x35, 0xD5, 0x28, 0x14, 0x50, 0, 0x64, 0x64, 0x28, 0x14, 0x50, 0, 0x64, -0x64, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0xF0, 0, 0, 0, 0xA0, 0xA0, 0xA0, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x160, 0x80, 0x80, 0x80, 0xFF, 0xFF, 0xFF, 0x7F, 0x3F, 0x7F, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x198, 0xFF, 0x3F, 0x3F, 0xFF, 0x40, 0x40, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x1D0, 0, 0xFF, 0, 0, 0xFF, 0, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x208, 0xFF, 0x7F, 0, 0xFF, 0x80, 0, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x240, 0xFF, 0, 0xFF, 0xFF, 0, 0xFF, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x278, 0, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    setSlotLayout(arg0, (char *)arg0 + 0x2B0, 0xFF, 0xFF, 0x3F, 0xFF, 0xFF, 0x40, 0, 0x64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);\n    arg0->unk318 = -0xA0;\n}\n",
+  "c7e3f97aa88b562388423fba2e0c342c221057b389d0f99cbb89ecb1681f8720": "typedef struct Node { struct Node *next; struct Node *prev; } Node;\ntypedef struct { Node *node; s32 unused; } Iter;\ns32 freeVoiceRecord();\nextern char gameState[];\nextern char soundVoiceRequest[];\nextern u8 soundVariantPlaying;\ntypedef struct { u8 pad0[8]; Node voices; } State;\ntypedef struct { Node link; u8 pad8[0xC]; u8 f14; u8 f15; } Voice;\nvoid stopActiveSoundVoice(Voice *arg0) {\n    State *state;\n    Iter it, tmp;\n    int found;\n    Node *list;\n    Node *n;\n    if (soundVariantPlaying != 0) {\n        freeVoiceRecord(soundVoiceRequest);\n        state = (State *) gameState;\n        list = &state->voices;\n        arg0->f14 = 0;\n        arg0->f15 = 0;\n        it.node = list->next;\n        found = 1;\n        soundVariantPlaying = 0;\n        while (1) {\n            n = it.node;\n            tmp.node = list;\n            if (n == list) {\n                found = 0;\n                break;\n            }\n            if (n == &arg0->link) {\n                break;\n            }\n            it.node = n->next;\n            tmp.node = n;\n        }\n        if (found) {\n            arg0->link.next->prev = arg0->link.prev;\n            arg0->link.prev->next = arg0->link.next;\n        }\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
