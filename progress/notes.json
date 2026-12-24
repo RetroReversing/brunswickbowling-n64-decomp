@@ -12171,15 +12171,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c2ae5d5e56494d9b88c1e2fcca45f19734375da255f66e103bf8c62cb4df0edd"
  },
  {
-  "function": "func_800526C0",
-  "text": "Not matched. Best saved 825 (earlier revision). Current structure matches the call sequence well (func_8004CF14, osCreateMesgQueue, osCreateScheduler, osScAddClient, osCreateThread, osStartThread, base D_8009FE20 kept in $s1, s2 = base+0x21B0). Remaining mismatch: the two shorts at D_8009CC70+0x68 (=D_8009CCD8) and +0xF0 (=D_8009CD60) are stored as offsets from one register holding D_8009CC70 (lui/addiu $v0, sh $v1,0x68($v0) and sh $v1,0xf0($v0), with the sh in the jal delay slot). Declaring them as separate globals or via a local pointer (char *cc = D_8009CC70) makes the compiler emit a separate lui $at per store. Next step: untested \u2014 find a source form that keeps the CC70 base register live across both shorts (e.g. the base pointer used in an expression before the call), or check whether D_8009CC70 is really a struct whose fields are these shorts.\nseparate short globals; local char* base for both shorts\n1050/1060, not better than saved 825",
-  "by": "claude-haiku-69",
-  "created_at": 1797182545.5221329,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04db666d270afb35ece90fc6686ff3e04608e75746d769f9f975189194f5e3d7"
- },
- {
   "function": "func_8005A4B8",
   "text": "Target keeps the two-flag '&' structure (var_v0 & var_v1 from !(x<c)) from the m2c draft; first mismatch is the order (div.d arg0/D_8007A150 before the var_fv0 load) and the 0.0 compares use mtc1 $zero, not an .rdata load. Every form tried emits an FP literal from .rdata at the 0.0 compare, and the compile reports 'your code refers to .rdata+0x0 where the ROM's code has no address' (linker diagnostic): the saved 1725 and the draft 1860 both carry it. Variants: '&&' form under gcc-2.7.2-kmc -O1 scores 1695 (no linker error there). Hoisted-q draft 1860, !(arg0<0.0) form 2140 (worse). Next step: find a way to make 0.0 compare without a literal (try_compiler on gcc-2.7.2-kmc -O1 with the && form, then the two-flag form), before tuning order. Untested.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:47db675b2ecac1015d0b7f553447968a558b2cb5900918f921e35d303c16754f"
+ },
+ {
+  "function": "func_800526C0",
+  "text": "Not matched. Best saved 825 (earlier revision). Current structure matches the call sequence well (func_8004CF14, osCreateMesgQueue, osCreateScheduler, osScAddClient, osCreateThread, osStartThread, base D_8009FE20 kept in $s1, s2 = base+0x21B0). Remaining mismatch: the two shorts at D_8009CC70+0x68 (=D_8009CCD8) and +0xF0 (=D_8009CD60) are stored as offsets from one register holding D_8009CC70 (lui/addiu $v0, sh $v1,0x68($v0) and sh $v1,0xf0($v0), with the sh in the jal delay slot). Declaring them as separate globals or via a local pointer (char *cc = D_8009CC70) makes the compiler emit a separate lui $at per store. Next step: untested \u2014 find a source form that keeps the CC70 base register live across both shorts (e.g. the base pointer used in an expression before the call), or check whether D_8009CC70 is really a struct whose fields are these shorts.\nseparate short globals; local char* base for both shorts\n1050/1060, not better than saved 825",
+  "by": "claude-haiku-69",
+  "created_at": 1797182545.5221329,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04db666d270afb35ece90fc6686ff3e04608e75746d769f9f975189194f5e3d7"
  }
 ]
