@@ -146882,6 +146882,108 @@
    "vram": 2147547968,
    "unit": "local_source_184683593746",
    "mode": "rom"
+  },
+  "func_800260E8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "86294e4246bfeed98fc6f33de1381c8caf4f19192eba5dfa86cc0489b54b4105",
+   "recorded_at": 1798148041.4296188,
+   "attempt_id": 184683633472,
+   "source_sha256": "a1bb1125cb4cc3abe2153de242d3cfea9d9fbd9320cf8e9b80a1a76b1f5aa23b",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "9f63233647e44d40a46ce55ce37086eec52e70565a4f5070397877b2952ff99f",
+   "relocations_sha256": "8cb392f9779c72eae62fb8c9a4d6cfad9cb06c245eaefbc398938772c9d0f128",
+   "vram": 2147639528,
+   "unit": "code_8000EBB0_0260E8",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -148767,7 +148869,8 @@
   "fa82fb3b1ce4fbd7d14fe994ae8a52130a046c18b5498d5c010e095357c178b3": "s32 strncmp();\nvoid dmaReadUnaligned();\nextern u32 scoreRecordCount;\nextern s32 D_8009DA68;\nextern char scoreRecordsRom[];\n\ntypedef struct {\n    char name[0x10];\n    s32 id;\n    s32 romOffset;\n    s32 value;\n    char pad1C[4];\n    s32 flags;\n    char pad24[4];\n} ScoreRec;\n\nextern ScoreRec *scoreRecords;\nextern ScoreRec *D_8009DA74;\n\nScoreRec *func_80050774(char *name, s32 *id) {\n    u32 i;\n    ScoreRec *rec = scoreRecords;\n\n    for (i = 0; i < scoreRecordCount; i++, rec++) {\n        if (rec->id == *id && strncmp(name, rec->name, 0x10) == 0) {\n            D_8009DA74 = rec;\n            if (rec->flags & 7) {\n                dmaReadUnaligned(rec->romOffset + scoreRecordsRom, &D_8009DA68, 4);\n                rec->value = D_8009DA68;\n            }\n            return rec;\n        }\n    }\n    return 0;\n}\n",
   "805383509361162c8ac7c016ae0414199611f3c39932337ecef6e0e979c18bf2": "typedef struct {\n    char pad0[0x8];\n    u16 **m8;\n    char padC[0x18];\n    u8 *m24;\n    char pad28[0x14];\n    u16 *m3C;\n} FontState;\n\nextern FontState currentFont;\n\nvoid buildFontSprite(void) {\n    s32 i;\n    s32 j;\n    s32 k;\n    s32 red;\n    s32 blue;\n\n    memcpy(currentFont.m3C, currentFont.m24, 32);\n    currentFont.m8[0] = currentFont.m3C;\n    for (k = 0; k < 16; k++) {\n        currentFont.m3C[k + 16] = currentFont.m3C[k];\n    }\n    currentFont.m3C[0x11] = currentFont.m3C[0];\n    currentFont.m3C[0x18] = currentFont.m3C[0];\n    currentFont.m8[1] = currentFont.m3C + 0x10;\n    i = 0;\n    while (1) {\n        if (i >= 2) {\n            break;\n        }\n        for (j = 0, blue = 0x1F; j < 8; j++) {\n            currentFont.m3C[0x20 + i * 16 + j] = 0xFFFF;\n        }\n        red = 0x1F << 11;\n        for (j = 8; j < 16; j++) {\n            currentFont.m3C[0x20 + i * 16 + j] = (red & 0xF800) | 0x7C0 | (blue << 1) | 1;\n        }\n        i++;\n    }\n    currentFont.m3C[0x20] = currentFont.m3C[0x30] = currentFont.m3C[0];\n    currentFont.m3C[0x21] = currentFont.m3C[1];\n    currentFont.m3C[0x31] = currentFont.m3C[0];\n    currentFont.m3C[0x28] = currentFont.m3C[1] | 1;\n    currentFont.m3C[0x38] = currentFont.m3C[0];\n    currentFont.m8[2] = currentFont.m3C + 0x20;\n    currentFont.m8[3] = currentFont.m3C + 0x30;\n}\n",
   "f82ec439bce515eb8b4d152f37cb6fea832917bcdd47783a5e61ced339fb7c72": "typedef struct {\n    f64 pos;\n    f64 unk8;\n    f64 frame;\n    u8 pad18[0x78];\n    s32 active;\n} CameraState;\n\ntypedef struct {\n    u8 pad0[0x48];\n    s32 state;\n    u8 pad4C[0xC];\n    f64 time;\n    u8 pad60[0x68];\n} FrameRec;\n\nextern CameraState cameraFrame;\nextern FrameRec frameRecs[];\nextern s32 blinkFrameCount;\nextern s32 D_8007C3FC;\nextern f64 D_8007CCC8;\nvoid updateBounce(void);\nvoid func_800100C8(f64, f64);\nvoid func_8000FD5C(f64);\n\nvoid func_800103D4(void) {\n    s32 i;\n\n    if (D_8007C3FC != 0) {\n        updateBounce();\n    } else if (cameraFrame.frame > 189.046875) {\n        D_8007C3FC = blinkFrameCount;\n        updateBounce();\n    } else if (cameraFrame.active != 0 && cameraFrame.pos >= 0.0 && cameraFrame.pos <= 10.375) {\n        func_800100C8(D_8007CCC8, 0.0067013888888888895);\n    } else if (cameraFrame.pos < 0.0 || cameraFrame.pos > 10.375) {\n        func_8000FD5C(0.0067013888888888895);\n    }\n    for (i = 0; i < 10; i++) {\n        if ((u32) (frameRecs[i].state - 2) < 2) {\n            frameRecs[i].time += 0.0067013888888888895;\n        }\n    }\n}\n",
-  "64557bd6a66c449ae44535a0167d5a542a78a48eacfb783d08c5e0b2b14778a5": "typedef struct { u8 data[0x48]; } Frame;\ns32 averageFrames();\nextern s32 blinkFrameCount;\nextern u16 D_8007BB04[];\nextern Frame *workBuffer;\n\nvoid func_8000FB40(void) {\n    s32 i;\n\n    for (i = 1; i < blinkFrameCount - 1; i += 4) {\n        averageFrames(&workBuffer[D_8007BB04[i]], &workBuffer[D_8007BB04[i + 4]], &workBuffer[D_8007BB04[i + 2]]);\n        averageFrames(&workBuffer[D_8007BB04[i]], &workBuffer[D_8007BB04[i + 2]], &workBuffer[D_8007BB04[i + 1]]);\n        averageFrames(&workBuffer[D_8007BB04[i + 2]], &workBuffer[D_8007BB04[i + 4]], &workBuffer[D_8007BB04[i + 3]]);\n    }\n}\n"
+  "64557bd6a66c449ae44535a0167d5a542a78a48eacfb783d08c5e0b2b14778a5": "typedef struct { u8 data[0x48]; } Frame;\ns32 averageFrames();\nextern s32 blinkFrameCount;\nextern u16 D_8007BB04[];\nextern Frame *workBuffer;\n\nvoid func_8000FB40(void) {\n    s32 i;\n\n    for (i = 1; i < blinkFrameCount - 1; i += 4) {\n        averageFrames(&workBuffer[D_8007BB04[i]], &workBuffer[D_8007BB04[i + 4]], &workBuffer[D_8007BB04[i + 2]]);\n        averageFrames(&workBuffer[D_8007BB04[i]], &workBuffer[D_8007BB04[i + 2]], &workBuffer[D_8007BB04[i + 1]]);\n        averageFrames(&workBuffer[D_8007BB04[i + 2]], &workBuffer[D_8007BB04[i + 4]], &workBuffer[D_8007BB04[i + 3]]);\n    }\n}\n",
+  "a1bb1125cb4cc3abe2153de242d3cfea9d9fbd9320cf8e9b80a1a76b1f5aa23b": "typedef struct {\n    s32 x0;\n    s32 color;\n} HudRec;\ntypedef struct {\n    char pad[0x20];\n    s32 mode;\n} MatchState;\ntypedef struct {\n    char name[0x5C];\n} PlayerName;\n\nvoid drawDialogScreen(HudRec *, s32);\nvoid drawHudRec(HudRec *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);\nvoid loadTableEntryFields(MatchState *, s32, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *);\nvoid drawTextLine(void *, s32, s32, s16, s16, void *);\nvoid sprintfToBuffer(char *, const char *, ...);\nextern HudRec hudRec;\nextern MatchState matchStateBlock;\nextern s32 D_8008B080;\nextern const s16 D_80076518[];\nextern s16 D_80076524[];\nextern s16 D_80077004[];\nextern u8 assignControllerText[];\nextern u8 D_8008CEB0[];\nextern char D_800760B8[];\nextern PlayerName playerNames[];\n\nstatic __inline__ int lt(int a, int b) { return a < b; }\nvoid func_800260E8(void) {\n    char text[0x10];\n    s16 fields[6];\n    s32 xoff;\n    s32 first;\n    s32 i;\n    s32 flag;\n    s32 row;\n    s16 x;\n    s16 y;\n    char *name;\n    s32 n;\n\n    drawDialogScreen(&hudRec, 0);\n    flag = D_8008B080 == 4;\n    do { xoff = flag ? -0x68 : 0; } while (0);\n    do { first = flag ? 3 : 0; } while (0);\n    for (row = first; lt(row, 6); row++) {\n        x = D_80076518[row];\n        y = D_80076524[row];\n        drawHudRec(&hudRec, x + xoff, y, 0, 0xBE, 0xB, 0x58, 0, 0x80, 1, 0);\n        drawHudRec(&hudRec, x + xoff, y + 0xC, 0, 0xBE, 0xB, 0x68, 0, 0, 1, 0);\n        loadTableEntryFields(&matchStateBlock, row, &fields[0], &fields[1], &fields[2], &fields[3], &fields[4], &fields[5]);\n        x = x + (s16)(xoff + 4);\n        name = playerNames[fields[2]].name;\n        drawTextLine(assignControllerText, 0, 0, x, y + 1, name);\n        name = playerNames[fields[3]].name;\n        drawTextLine(assignControllerText, 0, 0, x, y + 0xD, name);\n    }\n    for (i = matchStateBlock.mode == 4; lt(i, 3); i++) {\n        n = matchStateBlock.mode != 4;\n        sprintfToBuffer(text, D_800760B8, n + i);\n        drawTextLine(D_8008CEB0, 0, 1, D_80076518[D_80077004[i]] + xoff + 0x5F, 0x46, text);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

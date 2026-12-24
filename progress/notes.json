@@ -3250,14 +3250,6 @@
   "score_after": 2818
  },
  {
-  "function": "func_800260E8",
-  "text": "Profile probe: this saved C scores 4648 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 9735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796377503.766369,
-  "score_before": 9735,
-  "score_after": 4648
- },
- {
   "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 825 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4258,15 +4250,6 @@
   "score_after": 20
  },
  {
-  "function": "func_800260E8",
-  "text": "Move-on after 8/8 compile attempts; function remains unmatched. Best KMC source score 4886 (union output-buffer layout), 194 target vs 191 candidate instructions, frame -0x80 vs target -0x78. Under SN64 GCC 2.8.1 (`sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64`), the union source scores 4560; diagnostic only, not exact and profile not applied. A SN trial flipping only `if (temp_v0 == 0) var_s5=0; else var_s5=-0x68;` to the equivalent inverted assignment scored 4165 (trial a1cf6e50f63266009b12), still not exact; do not apply profile. Faithful stack evidence: target passes func_8002EB74 six u16 output pointers at stack offsets +0x40,+0x42,+0x44,+0x46,+0x48,+0x4A, then reuses the same region starting at +0x30 as the formatting buffer. Replacing distinct overlapping locals `sp30[7], sp42, sp44[2], sp4A[6]` with one 32-byte union containing `text[0x20]` and six u16 outputs at offset 0x10 is semantically faithful and improved KMC 5170\u21924886, SN 4588\u21924560. Matched func_8002EB74 prototype did not change score. Exact func_80045050 scalar-global/prototype attempt and branch switch/combined-if attempts worsened. Mode base pointer at D8B060+0x20 produced no KMC change; SN score4530 with that source. KMC O1 profile scored 13477 vs KMC O2 5170. Next experiment: continue from union source and investigate target condition/branch source shape and register lifetimes under SN profile; candidate trial a1cf is the closest recorded but not exact.",
-  "by": "manual-3186a7095d3246e8",
-  "created_at": 1796970131.580118,
-  "score_before": 9735,
-  "score_after": 4886,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
- },
- {
   "function": "func_80037248",
   "text": "Hand-off of func_80037248: best 25 (5 differing rows) in /tmp/dd-br-dec11-6c/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | andi $v0, $a1, 0xffff | andi $a1, $a1, 0xffff\n  r | lw $v1, 0x3c($a0) | lw $v0, 0x3c($a0)\n  r | sll $v0, $v0, 9 | sll $a1, $a1, 9\n  r | addu $v1, $v1, $v0 | addu $v0, $v0, $a1\n  r | sw $v1, 0x24($a0) | sw $v0, 0x24($a0)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.33), pseudo 89 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.33), pseudo 89 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.33), pseudo 89 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $v1 (3 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - prove_chain all: 133 children, best 25 unchanged\n  - prove_chain fp-flip (SN281 -mfp32): 133 children, best 25 unchanged\n  - fresh compile_and_diff saved best: 25; 5 register-only rows\n  - scratch_role_reuse: declined without compile, no supported conditions\n  - parameter_carriers: no applicable variants\n  - dead_copy_source: no useful variant, temp2=0 after temp_a1 copy remained 25\n  - later_local_reuse: no applicable variants\n  - SN281 O1 compiler_experiments: 25, same five rows\n  - SN281 O3 compiler_experiments: 25\n  - SN281 -fno-schedule-insns profile: 25, same rows\n  - SN281 -fno-schedule-insns2 profile: 220\n  - temp3 compound update (temp3 += temp2 << 9): 25, same instruction diff\n  - temp2 masked-and-shifted after base load: 25, same instruction diff\n  - inline masked shift and base load directly in final store: 25, same diff\n  - direct halfword field store instead of pointer local: 25, same diff\n  - register temp2 and temp3 declaration hints: 25, same diff\n  - score_permutations: all five alternate orders of halfword store, mask, base load scored 25\n\nFindings:\nTarget is 7 instructions, all forms/order already agree; remaining 5 rows are registers only. Exact profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. passes.py/explain_regs: compiler uses a1 and v0 for block-local pseudos; argument copy pseudo 82 (a1) has 3 refs/2 live, priority 1.50 and an incoming-argument copy preference. Mask/shift pseudos stay in a1; base/result pseudos use v0. Target needs mask/shift in v0 and base/add/store in v1. No calls or branches create another block. Compiler map reports SN281 as game default; KMC regions are elsewhere. Prior agents also tried precomputed masked s16, u16 parameter/direct shift, s32 parameter with explicit/inline mask, typed padded struct fields, reversed commutative operands, temp declaration order, and allocation_lever; all 25. Next useful angle is changing pseudo lifetimes/allocation order without adding target instructions, or confirming the target compiler range; register/storage-class hints and source-order variants are exhausted. Exact target and candidate source differ only in registers; bes",
   "by": "manual-f66175fd719942f3",
@@ -5170,15 +5153,6 @@
   "score_before": 7237,
   "score_after": 4172,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:10f116948b89f6841f629fb2d8a698a5a2ec4dae46712c48c8215527b372b715"
- },
- {
-  "function": "func_800260E8",
-  "text": "Profile probe: this saved C scores 4165 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 9735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002778.877407,
-  "score_before": 9735,
-  "score_after": 4165,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
  },
  {
   "function": "convertNumberToDigits",
@@ -9343,14 +9317,6 @@
   "score_after": 8378
  },
  {
-  "function": "func_800260E8",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 8474 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 9078 under its own settings, so func_800260E8 now builds with it (this function only; score 8474). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268927.1409569,
-  "score_before": 9078,
-  "score_after": 8474
- },
- {
   "function": "func_8002FA24",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5018 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5223 under its own settings, so func_8002FA24 now builds with it (this function only; score 5018). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -9640,14 +9606,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:87d76e85b6323bf1c08e8abff26e3616cd0b1ca7f60d359824862e28eeab87a9"
  },
  {
-  "function": "func_800260E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and not worked. Nothing was compiled. The saved C scores 4648 under sn-n64-281 -O2, and the draft still carries __repair_* artifacts. Next step: remove the artifacts from the draft, then compile under -O2 with the matched-neighbour profile.",
-  "by": "claude-haiku-69",
-  "created_at": 1797275383.248377,
-  "score_before": 3025,
-  "score_after": 3025
- },
- {
   "function": "func_8002FA24",
   "text": "My hand-written stub (rev 33d700d05c9d25ea758c) emits only 28 of 195 target instructions and scores 17236; it is not a usable candidate. Saved best 3348 is the handed-over draft lineage. Target structure from get_assembly: prologue saves s0/s1/s2/ra; loads 0x14(a0) as the state (switch on 0..3); state 0 loops on func_800315E0/func_8002FFC0 with guards on 0x20 and 0x38 of D_8008B3A4; state 1 and 2 call func_800316AC/func_80031F58/func_80030EF8; state 3 calls func_800343AC with D_80084E60 test; the tail calls func_800375C0(D_8008C864,0) when s2 != 0. Next step: rebuild the state-0 loop and branch chain from the asm (about 20 insns each for states 0 and 2) before touching registers, starting from the saved 3348 draft rather than this stub.",
   "by": "claude-haiku-69",
@@ -9905,15 +9863,6 @@
   "score_before": 1190,
   "score_after": 1190,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f681c6e90b727830520f5fe1d1301f09d86f6263eea6e890d0c1668bee713f2a"
- },
- {
-  "function": "func_800260E8",
-  "text": "Stopping: 4 hand rewrites are stuck at 7405-8320, all worse than saved 3025 (m2c draft). Best of mine is revision a38f13de9acc2ac5acc9 (7405). Remaining diff is ordering, not logic: the target loads fp = D_8008CF28 (lui/addiu) before it forms s7/s6 from D_80076524/D_80076518, and it hoists D_8008ED80 into a0 before the first func_80045050 call; my source gets the sll/lui pairs the other way round, so every rewrite misses the same prefix. Also the target's second loop reads D_8007F618 via fp-relative addressing I have not reproduced. Next step: start from the saved 3025 draft, and try try_local_repairs(spill_normalization) on it rather than another rewrite. Nothing from these rewrites beats 3025.",
-  "by": "claude-haiku-69",
-  "created_at": 1797283233.040513,
-  "score_before": 8474,
-  "score_after": 7405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
  },
  {
   "function": "func_8003F8BC",
@@ -20769,5 +20718,56 @@
   "score_before": 1560,
   "score_after": 3004,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
+ },
+ {
+  "function": "func_800260E8",
+  "text": "Profile probe: this saved C scores 4648 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 9735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796377503.766369,
+  "score_before": 9735,
+  "score_after": 4648
+ },
+ {
+  "function": "func_800260E8",
+  "text": "Move-on after 8/8 compile attempts; function remains unmatched. Best KMC source score 4886 (union output-buffer layout), 194 target vs 191 candidate instructions, frame -0x80 vs target -0x78. Under SN64 GCC 2.8.1 (`sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64`), the union source scores 4560; diagnostic only, not exact and profile not applied. A SN trial flipping only `if (temp_v0 == 0) var_s5=0; else var_s5=-0x68;` to the equivalent inverted assignment scored 4165 (trial a1cf6e50f63266009b12), still not exact; do not apply profile. Faithful stack evidence: target passes func_8002EB74 six u16 output pointers at stack offsets +0x40,+0x42,+0x44,+0x46,+0x48,+0x4A, then reuses the same region starting at +0x30 as the formatting buffer. Replacing distinct overlapping locals `sp30[7], sp42, sp44[2], sp4A[6]` with one 32-byte union containing `text[0x20]` and six u16 outputs at offset 0x10 is semantically faithful and improved KMC 5170\u21924886, SN 4588\u21924560. Matched func_8002EB74 prototype did not change score. Exact func_80045050 scalar-global/prototype attempt and branch switch/combined-if attempts worsened. Mode base pointer at D8B060+0x20 produced no KMC change; SN score4530 with that source. KMC O1 profile scored 13477 vs KMC O2 5170. Next experiment: continue from union source and investigate target condition/branch source shape and register lifetimes under SN profile; candidate trial a1cf is the closest recorded but not exact.",
+  "by": "manual-3186a7095d3246e8",
+  "created_at": 1796970131.580118,
+  "score_before": 9735,
+  "score_after": 4886,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
+ },
+ {
+  "function": "func_800260E8",
+  "text": "Profile probe: this saved C scores 4165 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 9735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002778.877407,
+  "score_before": 9735,
+  "score_after": 4165,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
+ },
+ {
+  "function": "func_800260E8",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 8474 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 9078 under its own settings, so func_800260E8 now builds with it (this function only; score 8474). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268927.1409569,
+  "score_before": 9078,
+  "score_after": 8474
+ },
+ {
+  "function": "func_800260E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of my session and not worked. Nothing was compiled. The saved C scores 4648 under sn-n64-281 -O2, and the draft still carries __repair_* artifacts. Next step: remove the artifacts from the draft, then compile under -O2 with the matched-neighbour profile.",
+  "by": "claude-haiku-69",
+  "created_at": 1797275383.248377,
+  "score_before": 3025,
+  "score_after": 3025
+ },
+ {
+  "function": "func_800260E8",
+  "text": "Stopping: 4 hand rewrites are stuck at 7405-8320, all worse than saved 3025 (m2c draft). Best of mine is revision a38f13de9acc2ac5acc9 (7405). Remaining diff is ordering, not logic: the target loads fp = D_8008CF28 (lui/addiu) before it forms s7/s6 from D_80076524/D_80076518, and it hoists D_8008ED80 into a0 before the first func_80045050 call; my source gets the sll/lui pairs the other way round, so every rewrite misses the same prefix. Also the target's second loop reads D_8007F618 via fp-relative addressing I have not reproduced. Next step: start from the saved 3025 draft, and try try_local_repairs(spill_normalization) on it rather than another rewrite. Nothing from these rewrites beats 3025.",
+  "by": "claude-haiku-69",
+  "created_at": 1797283233.040513,
+  "score_before": 8474,
+  "score_after": 7405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
  }
 ]
