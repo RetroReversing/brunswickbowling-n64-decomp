@@ -132900,6 +132900,108 @@
    "vram": 2147656332,
    "unit": "code_8000EBB0_02A28C",
    "mode": "rom"
+  },
+  "func_80042B04": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "256e8ab15aa96c4d7cfc81b31439b2e78b6bb0728220a95dffd69b4e5678ff30",
+   "recorded_at": 1798106690.8738549,
+   "attempt_id": 184683633044,
+   "source_sha256": "5de27c7f0d1c70c4a1bb16ff613a52085e8d7f31755706f68071341f06aec899",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "d50fe4dcc18eb73dfbe607d994f2e27fb7c6876a9205ed70faf60a44eeaac247",
+   "relocations_sha256": "929101e24a94d7e342cf1bc4d391c0ab611b01756edb15ec89596ae4f359a9ec",
+   "vram": 2147756804,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -134647,7 +134749,8 @@
   "14d89d7057d828bbf3b92651193e5ca1bd6ad49029e7ed758507d89d4fcf8226": "extern s32 D_80083BA0;\nextern u32 D_80083BA4;\nextern s32 D_8008906C;\nextern s32 D_8008BB30;\nextern u8 D_8008BB90[];\nextern s32 D_8008CEB0;\nextern u8 D_8009CE10;\nextern u8 hudRec;\nextern u16 pressedButtons;\nextern s32 blankEntry;\nextern char *bitEntryTable[];\nextern char D_8007797C[], D_800779A4[], D_800779BC[], D_800779DC[], D_800779F4[], D_80077A10[], D_80077A30[];\nextern char D_80077A50[], D_80077A64[], D_80077A84[], D_80077A98[], D_80077ABC[], D_80077ADC[], D_80077AF8[];\nextern char D_80077B14[], D_80077B2C[], D_80077B4C[], D_80077B64[], D_80077B78[], D_80077B98[], D_80077BAC[];\n\nvoid drawTextLine(void *, s32, s32, s32, u16, void *);\nvoid finishHudFrame(void *);\nvoid flashRecordFlag(void *, s32);\ns32 initControllerPak(s32);\ns32 tryInitControllerPak(s32);\nvoid setFillColor(void *, s32, s32, s32, s32);\nvoid waitFrames(s32);\ns32 func_80034918(s32);\ns32 sprintfToBuffer(void *, char *, ...);\n\ns32 func_80034BD8(s32 arg0, s32 arg1) {\n    s32 again;\n    s32 state;\n    s32 result;\n    s32 done;\n    s32 i;\n    u32 status;\n\n    again = 1;\n    do {\n        if (D_80083BA0 != 0) {\n            D_80083BA0 = 0;\n            status = D_80083BA4;\n        } else {\n            status = initControllerPak(arg0);\n        }\n        result = state = 0;\n        switch (status) {\n        case 0:\n            state = 0;\n            result = 1;\n            D_8008906C = 0;\n            break;\n        case 1:\n            if (arg1 == 1) {\n                state = 1;\n            }\n            D_8008906C = 1;\n            break;\n        case 2:\n            D_8008906C = state = 2;\n            break;\n        case 4:\n            D_8008906C = state = 3;\n            break;\n        case 10:\n        case 11:\n            if (tryInitControllerPak(arg0) != 0) {\n                state = D_8008906C = 4;\n            } else {\n                state = D_8008906C = 5;\n            }\n            break;\n        }\n        if (state != 0) {\n            setFillColor(&D_8009CE10, 0, 0, 0, 1);\n            flashRecordFlag(&hudRec, 0);\n            for (i = 0; i < 2; i++) {\n                switch (state) {\n                case 1:\n                    if (arg1 == 1) {\n                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, D_800779DC);\n                        sprintfToBuffer(D_8008BB90, D_800779F4, bitEntryTable[arg0]);\n                        drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, D_8008BB90);\n                        drawTextLine(&blankEntry, 5, 0, 0x64, 0x87, D_800779A4);\n                        drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0x94, D_80077A10);\n                        drawTextLine(&blankEntry, 5, 0, 0x64, 0xA3, D_8007797C);\n                        drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0xB0, D_800779BC);\n                    }\n                    break;\n                case 2:\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, D_80077A30);\n                    sprintfToBuffer(D_8008BB90, D_800779F4, bitEntryTable[arg0]);\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, D_8008BB90);\n                    drawTextLine(&blankEntry, 5, 0, 0x64, 0x87, D_80077A50);\n                    break;\n                case 3:\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, D_80077A64);\n                    sprintfToBuffer(D_8008BB90, D_80077A84, bitEntryTable[arg0]);\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, D_8008BB90);\n                    drawTextLine(&blankEntry, 5, 0, 0x64, 0x87, D_800779A4);\n                    drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0x94, D_80077A98);\n                    drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0x9F, D_80077ABC);\n                    break;\n                case 4:\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x46, D_80077ADC);\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x55, D_80077AF8);\n                    sprintfToBuffer(D_8008BB90, D_800779F4, bitEntryTable[arg0]);\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, D_8008BB90);\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, D_80077B14);\n                    drawTextLine(&blankEntry, 5, 0, 0x64, 0x87, D_800779A4);\n                    drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0x94, D_80077A98);\n                    drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0x9F, D_80077B2C);\n                    drawTextLine(&blankEntry, 5, 0, 0x64, 0xAE, D_8007797C);\n                    drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0xBB, D_800779BC);\n                    break;\n                case 5:\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x55, D_80077B4C);\n                    sprintfToBuffer(D_8008BB90, D_80077B64, bitEntryTable[arg0]);\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x64, D_8008BB90);\n                    drawTextLine(&blankEntry, 7, 1, 0x140, 0x73, D_80077B78);\n                    drawTextLine(&blankEntry, 5, 0, 0x64, 0x87, D_800779A4);\n                    drawTextLine(&blankEntry, 5, 0, 0x64, 0x9B, D_8007797C);\n                    drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0xA8, D_800779BC);\n                    drawTextLine(&blankEntry, 5, 0, 0x64, 0xB2, D_80077B98);\n                    drawTextLine(&D_8008CEB0, 7, 0, 0xA0, 0xBF, D_80077BAC);\n                    break;\n                }\n                finishHudFrame(&hudRec);\n            }\n            done = 0;\n            do {\n                switch (state) {\n                case 1:\n                    if (arg1 == 1) {\n                    if (pressedButtons & 0x8000) {\n                        done = 1;\n                        again = 1;\n                    }\n                    if (pressedButtons & 0x4000) {\n                        done = 1;\n                        result = again = 0;\n                    }\n                    }\n                    break;\n                case 4:\n                    if (pressedButtons & 0x8000) {\n                        done = 1;\n                        again = 1;\n                    }\n                    if (pressedButtons & 0x4000) {\n                        done = 1;\n                        result = again = 0;\n                    }\n                    break;\n                case 2:\n                    if (pressedButtons & 0x8000) {\n                        done = 1;\n                        again = 1;\n                    }\n                    break;\n                case 3:\n                    if (pressedButtons & 0x8000) {\n                        done = 1;\n                        again = 1;\n                    }\n                    break;\n                case 5:\n                    if (pressedButtons & 0x8000) {\n                        done = 1;\n                        again = done;\n                    }\n                    if (pressedButtons & 0x4000) {\n                        done = 1;\n                        result = again = 0;\n                    }\n                    if (pressedButtons & 4) {\n                        if (func_80034918(arg0) == 1) {\n                            done = 1;\n                            again = 1;\n                        } else {\n                            done = 1;\n                            result = again = 0;\n                        }\n                    }\n                    break;\n                }\n                waitFrames(1);\n            } while (done == 0);\n        } else {\n            again = 0;\n        }\n    } while (again == 1);\n    D_8008BB30 = result;\n    return result;\n}\n",
   "1b81d69f6d0f3ad142a28f5afe8e3a2f1dc93932322499a838d021562bac66d0": "typedef struct { f64 x, y, z; } Vec3d;\ntypedef struct {\n    Vec3d pos;\n    Vec3d a;\n    Vec3d b;\n    s32 state;\n    s32 pad4C;\n    Vec3d vel;\n    Vec3d acc;\n    Vec3d p1;\n    Vec3d p2;\n    Vec3d p3;\n} FrameRec;\n\nvoid normalizeVec3d(Vec3d *);\nu32 randRange(s32);\nvoid rollRandomDelayTable(void *);\nvoid func_8000F784(void);\nvoid orthonormalizeFrames(void);\nextern s32 D_8007C404[];\nextern s32 D_8007C42C[];\nextern s32 D_8007C4EC;\nextern FrameRec frameRecs[];\nextern s32 D_8007CCD8;\nextern s32 blinkFrameCount;\nextern s32 idleTimedOut;\nextern u16 D_80099140;\nextern u16 D_80099142;\nextern u8 hudRec[];\n\nstatic __inline__ void placeFrame(FrameRec *rec, f64 x, f64 z) {\n    rec->pos.x = x + 5.1875;\n    rec->pos.y = -1.5;\n    rec->pos.z = z + 180.0;\n    rec->p1.x = rec->pos.x;\n    rec->p1.y = -0.5625;\n    rec->p1.z = rec->pos.z;\n    rec->p2.x = rec->pos.x;\n    rec->p2.y = -3.3125;\n    rec->p2.z = rec->pos.z;\n    rec->p3.x = rec->pos.x;\n    rec->p3.y = -2.5;\n    rec->p3.z = rec->pos.z;\n}\n\nvoid func_8000EC00(s16 mask, s32 init) {\n    s32 i;\n    s32 col;\n    s32 row;\n    s16 bits;\n\n    bits = mask;\n    blinkFrameCount = 0;\n    D_80099140 = 0;\n    idleTimedOut = 0;\n    if (init) {\n        rollRandomDelayTable(hudRec);\n    }\n    D_8007CCD8 = mask << 16;\n    i = 0;\n    while (1) {\n        if (i >= 10) break;\n        bits <<= 1;\n        if (bits < 0) {\n            frameRecs[i].state = 1;\n            frameRecs[i].a.x = 0.0;\n            frameRecs[i].a.y = -1.0;\n            frameRecs[i].a.z = 0.0;\n            if (init) {\n                frameRecs[i].b.y = 0.0;\n                if (randRange(2)) {\n                    frameRecs[i].b.x = 1.0 - (s32) randRange(0x10) * 0.125;\n                    frameRecs[i].b.z = randRange(2) ? 1.0 : -1.0;\n                } else {\n                    frameRecs[i].b.x = randRange(2) ? 1.0 : -1.0;\n                    frameRecs[i].b.z = 1.0 - (s32) randRange(0x10) * 0.125;\n                }\n                normalizeVec3d(&frameRecs[i].a + 1);\n            }\n            frameRecs[i].vel.x = 0.0;\n            frameRecs[i].vel.y = 0.0;\n            frameRecs[i].vel.z = 0.0;\n            frameRecs[i].acc.x = 0.0;\n            frameRecs[i].acc.y = 0.0;\n            frameRecs[i].acc.z = 0.0;\n            switch (i) {\n            case 0: row = 0; col = row; break;\n            case 1: row = 1; col = -1; break;\n            case 2: row = 1; col = row; break;\n            case 3: row = 2; col = -2; break;\n            case 4: row = 2; col = 0; break;\n            case 5: row = 2; col = row; break;\n            case 6: row = 3; col = -3; break;\n            case 7: row = 3; col = -1; break;\n            case 8: row = 3; col = 1; break;\n            case 9: row = 3; col = row; break;\n            }\n            placeFrame(&frameRecs[i], col * 1.5, row * 2.598075);\n        } else {\n            frameRecs[i].state = 0;\n        }\n        D_8007C404[i] = 0;\n        D_8007C42C[i] = 0;\n        i++;\n    }\n    D_8007C4EC = 0;\n    func_8000F784();\n    D_80099142 = D_80099140;\n    orthonormalizeFrames();\n}\n",
   "cfe27762dafc201b5a11fc4de2df4f6a44b95f160ff662dedeec158b304d51ed": "extern void func_800215AC(void *);\n\ntypedef struct { u8 b[0x94C]; } BlockA;\ntypedef struct { s32 w[0x78]; } BlockB;\n\nvoid func_80021480(u8 *arg0) {\n    if (*(s32 *)(arg0 + 0x12B8) != 0) {\n        *(s32 *)(arg0 + 0x12B8) = 0;\n        *(BlockA *)(arg0 + 0x20) = *(BlockA *)(arg0 + 0x96C);\n        *(BlockB *)(arg0 + 0x12BC) = *(BlockB *)(arg0 + 0x149C);\n        *(s32 *)(arg0 + 8) = 0;\n        func_800215AC(arg0);\n    }\n}\n",
-  "5927e2e46f6a931e53ec0df0d3f9816aaec2e3bbc6267916ba28c78ae43edc43": "typedef struct Link { struct Link *next; struct Link *prev; } Link;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct Obj {\n    Link link;\n    char pad8[0x10];\n    u16 cur;\n    s16 prev;\n    s16 alt;\n    s16 pad1E;\n    void *item;\n    s32 voice;\n    s32 clear28;\n    s32 clear2C;\n    s32 clear30;\n    s32 value;\n    s32 arg38;\n} Obj;\ntypedef struct Menu {\n    char head[0x20];\n    char rec[0x58E];\n    u16 sel;\n} Menu;\n\nextern Menu blinkListHead;\nextern char gameState[];\nextern char D_8008A328[];\nextern char D_8008ABE0[];\nextern char D_8008B470[];\nextern char pendingVoice[];\nextern s32 D_80082DAC;\nextern s32 D_80092524;\nextern s32 D_800925F0;\nextern s32 D_80092788;\nextern s32 D_80092854;\nextern s32 blinkActive;\nextern s16 blinkValue;\n\nvoid listInsertAfter(void *item, void **head);\nvoid blinkListProcess(void *);\nvoid func_8000EC00(s32, s32);\nvoid resetFrameCounters(void *);\nvoid setupObjectFromRecord(void *, void *, s32);\nvoid func_800149E4(s32);\nvoid placeCountTile(void *, s32);\nvoid finishPendingVoice(void *, s32);\n\nstatic __inline__ char *nodeLinkOf(char *node)\n{\n    return node + 8;\n}\n\nvoid func_8002A28C(Obj *obj)\n{\n    Slot slots[5];\n    void *headLink;\n    s32 i;\n    s32 value;\n    void *item;\n\n    obj->link.next->prev = obj->link.prev;\n    obj->link.prev->next = obj->link.next;\n    item = obj->item;\n    slots[1].p = item;\n    slots[4].p = item;\n    slots[3].p = item;\n    headLink = nodeLinkOf(gameState);\n    listInsertAfter(item, &headLink);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n\n    blinkListHead.sel = obj->cur;\n    if ((s16)obj->cur != obj->prev) {\n        blinkListProcess(&blinkListHead);\n        func_8000EC00((s16)obj->cur, 0);\n        for (i = 0; i < 6; i++) {\n            resetFrameCounters(&D_8008A328[i * 0x18]);\n        }\n    } else {\n        func_8000EC00(obj->alt, 0);\n    }\n    setupObjectFromRecord(D_8008B470, blinkListHead.rec, 0);\n    do {\n        D_80082DAC = 1;\n    } while (0);\n    if (obj->clear28 == 0) {\n        D_80092524 = 0;\n        D_800925F0 = 0;\n    }\n    if (obj->clear2C == 0) {\n        D_80092788 = 0;\n    }\n    if (obj->clear30 == 0) {\n        blinkActive = 0;\n    }\n    do {\n        D_80092854 = 1;\n    } while (0);\n    func_800149E4(obj->arg38);\n    value = obj->value;\n    blinkValue = value;\n    placeCountTile(D_8008ABE0, (s16)value);\n    if (obj->voice != 0) {\n        finishPendingVoice(pendingVoice, 1);\n    }\n    blinkListProcess(&blinkListHead);\n}\n"
+  "5927e2e46f6a931e53ec0df0d3f9816aaec2e3bbc6267916ba28c78ae43edc43": "typedef struct Link { struct Link *next; struct Link *prev; } Link;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct Obj {\n    Link link;\n    char pad8[0x10];\n    u16 cur;\n    s16 prev;\n    s16 alt;\n    s16 pad1E;\n    void *item;\n    s32 voice;\n    s32 clear28;\n    s32 clear2C;\n    s32 clear30;\n    s32 value;\n    s32 arg38;\n} Obj;\ntypedef struct Menu {\n    char head[0x20];\n    char rec[0x58E];\n    u16 sel;\n} Menu;\n\nextern Menu blinkListHead;\nextern char gameState[];\nextern char D_8008A328[];\nextern char D_8008ABE0[];\nextern char D_8008B470[];\nextern char pendingVoice[];\nextern s32 D_80082DAC;\nextern s32 D_80092524;\nextern s32 D_800925F0;\nextern s32 D_80092788;\nextern s32 D_80092854;\nextern s32 blinkActive;\nextern s16 blinkValue;\n\nvoid listInsertAfter(void *item, void **head);\nvoid blinkListProcess(void *);\nvoid func_8000EC00(s32, s32);\nvoid resetFrameCounters(void *);\nvoid setupObjectFromRecord(void *, void *, s32);\nvoid func_800149E4(s32);\nvoid placeCountTile(void *, s32);\nvoid finishPendingVoice(void *, s32);\n\nstatic __inline__ char *nodeLinkOf(char *node)\n{\n    return node + 8;\n}\n\nvoid func_8002A28C(Obj *obj)\n{\n    Slot slots[5];\n    void *headLink;\n    s32 i;\n    s32 value;\n    void *item;\n\n    obj->link.next->prev = obj->link.prev;\n    obj->link.prev->next = obj->link.next;\n    item = obj->item;\n    slots[1].p = item;\n    slots[4].p = item;\n    slots[3].p = item;\n    headLink = nodeLinkOf(gameState);\n    listInsertAfter(item, &headLink);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n\n    blinkListHead.sel = obj->cur;\n    if ((s16)obj->cur != obj->prev) {\n        blinkListProcess(&blinkListHead);\n        func_8000EC00((s16)obj->cur, 0);\n        for (i = 0; i < 6; i++) {\n            resetFrameCounters(&D_8008A328[i * 0x18]);\n        }\n    } else {\n        func_8000EC00(obj->alt, 0);\n    }\n    setupObjectFromRecord(D_8008B470, blinkListHead.rec, 0);\n    do {\n        D_80082DAC = 1;\n    } while (0);\n    if (obj->clear28 == 0) {\n        D_80092524 = 0;\n        D_800925F0 = 0;\n    }\n    if (obj->clear2C == 0) {\n        D_80092788 = 0;\n    }\n    if (obj->clear30 == 0) {\n        blinkActive = 0;\n    }\n    do {\n        D_80092854 = 1;\n    } while (0);\n    func_800149E4(obj->arg38);\n    value = obj->value;\n    blinkValue = value;\n    placeCountTile(D_8008ABE0, (s16)value);\n    if (obj->voice != 0) {\n        finishPendingVoice(pendingVoice, 1);\n    }\n    blinkListProcess(&blinkListHead);\n}\n",
+  "5de27c7f0d1c70c4a1bb16ff613a52085e8d7f31755706f68071341f06aec899": "extern char *D_8009CBC0[];\nextern s32 gfxBufferIndex;\ntypedef struct { char pad[0x220C]; volatile s32 pending; } SpTaskState;\nextern SpTaskState spTaskState;\nvoid *memcpy(void *, const void *, unsigned int);\n\nvoid func_80042B04(void) {\n    while (spTaskState.pending != 0) {\n    }\n    memcpy(D_8009CBC0[gfxBufferIndex], D_8009CBC0[gfxBufferIndex ^ 1], 0x4B000);\n    memcpy(D_8009CBC0[gfxBufferIndex ^ 1], D_8009CBC0[gfxBufferIndex], 0x4B000);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
