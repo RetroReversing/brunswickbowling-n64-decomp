@@ -6661,15 +6661,6 @@
   "score_after": 525
  },
  {
-  "function": "func_80039C20",
-  "text": "Progress from initial22562 to saved10837: 1) snapshot D_8009CC60 once before first two output writes, matching target and preserving alias behavior; 2) hoist target recurrent pipe_sync E7000000, segment07000000 and per-outer tile F400 word, with u32 arithmetic for target wrapping shifts/adds; 3) replace temporary command-pointer chain by one advancing var_t3, preserving every command address, value, store order and intervening reads; 4) use verified D_8008CCB0 64-byte object base with +8 and +0x24 fields (addresses D_8008CCB8 and D_8008CCD4), matching target without invoking unsafe generic families; 5) reuse a reset counter local across two non-overlapping loops. Saved KMC score sequence 22562\u219220337\u219213317\u219210872\u219210837. Closer SN281 profile on current source is recorded as trial b3c9dcea20ff10428c88 score10219; no profile applied. KMC current source -O1=13577, scheduler1 off=12332, scheduler2 off=12252. Main residual stack/frame 0x20 vs target0x30 and register/control differences; do not add artificial stack padding or unproven source effects.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797019154.10701,
-  "score_before": 17057,
-  "score_after": 10837,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
   "function": "writeBits",
   "text": "Staging guarded `bit = arg1 >> var_a2;` before cursor update scores 235, then splitting `bit &= 1` before the cursor work scores 35 (from 390). No speculative negative shift or changed memory order. All remaining 7 rows are registers: target srav v0, lw v1, andi a0, versus candidate v1, v0, v1. SN pass: shifted bit pseudo84 priority 2.182 -> v1; cursor pseudo82 priority 8 -> v0. Target-backed separate shifted s32/u8 flag gives score 105 with all target registers/instructions except redundant andi ff before branch; s32 flag scores 500 due scheduling. u16 flag 105, s8/s16 615, u32 500; branch ==1 200, >0/!=0 105; scoped shift 500. Correcting cursor count from fake pointer to s32 retains 35 and preserves unsigned decrement. Reusing bit after branch for write mask 55; distinct cursor local and register hints 35; -g 35; SN272 0001/0004 575, 0006 35. Evidence /tmp/brunswick-terra3l-evidence/; no new scaffolding.",
   "by": "manual-e606ef720f6441d5",
@@ -6715,24 +6706,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
  },
  {
-  "function": "func_80039C20",
-  "text": "Latest faithful KMC candidate revision aec177007c0cfffa088c scores 4463. Target tail snapshots two sequential command pointers before stores; preserving exact store order plus final literal E7000000 improved 5633 to 4493; target-order initialization of sync/segment/base yielded 4463. SN281 diagnostic trial 81d26208571081d37ab8 scores 3306 on previous 4493 source with -G0 -mips3 -mgp32 -mfp32 -O2; not applied. Five declaration permutations of graphics_data/pipe_sync/segment compile identically. Remaining differences prominently arg1 and sp0 spilling and register allocation; do not fabricate stack padding or alter memory effects to force them.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797020411.359905,
-  "score_before": 10837,
-  "score_after": 4463,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
-  "function": "func_80039C20",
-  "text": "Further faithful initial cursor snapshot/advance improves KMC 4463 to 4418 revision 8d543142c4dea2be5f97. Recorded SN281 trial 99c4cb9ee991e3c7a4a5 scores 2791 (-G0 -mips3 -mgp32 -mfp32 -O2), without applying profile. SN scheduler diagnostics worsened: -fno-schedule-insns 6662, -fno-schedule-insns2 5068, -fno-delayed-branch 7834. SN full diff mostly stack/register allocation, notably original arg1 and evolving sp0 are spilled; avoid fabricated stack scaffolding.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797020568.599645,
-  "score_before": 4463,
-  "score_after": 4418,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
   "function": "func_80010E04",
   "text": "Update: saved best is now 3185 (revision 8deeea0db80a52796a2e), improved from 3685 by moving `var_v0 = 9` into the `else` arm of the `temp_a0 & 0x200` guard. In the other arm, every path assigns var_v0 before the table lookup. Control flow was reviewed; this preserves the prior uninitialized `$s1` warning and signed halfword table access. Remaining mismatch includes branch-likely/control flow, 92 differing rows, and the `.rdata+0x0` linker diagnostic.",
   "by": "manual-05df7b42982c4142",
@@ -6740,24 +6713,6 @@
   "score_before": 3685,
   "score_after": 3185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
-  "function": "func_80039C20",
-  "text": "More diagnostics on revision 8d543142c4dea2be5f97: typed row pointer and equality-only unsigned arg1 both tied KMC4418/SN2791; guarded for-loop changed scores to KMC4613/SN3006. Six register hints compiled identically under SN. Shared E600 command local tied KMC but worsened SN3375. SN flags -fno-strength-reduce and -fno-cse-follow-jumps tied 2791; -fno-gcse unsupported. SN allocation shows arg1 in fp (508 live instructions), and row pointer in t8, while target spills both; avoid invented stack scaffolding.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797020831.661748,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
-  "function": "func_80039C20",
-  "text": "Recorded SN281 trial 7a884d7e2aad7da875b5 scores 2186 on faithful texture-step local: target materializes 0x04000400 before record loads and later stores that value; KMC scores 4508, so saved KMC 4418 unchanged. SN2186 remains mostly stack spills/register allocation; earlier target-order F400 calculation ties. O1 worsens SN10127; O3 ties O2. Preserve alias-sensitive memory load/store order.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797021159.355119,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
   "function": "writeBits",
@@ -6785,15 +6740,6 @@
   "score_after": 525
  },
  {
-  "function": "func_80039C20",
-  "text": "Current KMC best 4098 revision de6a3db01338fbc2fbc4, attempt 184683624106: early target-backed texture-step constant plus unsigned rectangle x/y sum snapshots before RGB reads. Exact same source scores SN2066 in trial a19c9dda2812b331b400 (not applied). x-only staging KMC4508/SN2186; y-only KMC4118/SN2086; staging both best. Prepacking x/y before RGB worsens KMC4808/SN3566. Target still spills arg1 and row pointer; avoid artificial stack scaffolding.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797021885.505409,
-  "score_before": 4418,
-  "score_after": 4098,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
   "function": "func_8003F8BC",
   "text": "IMPORTANT: the recorded score-13149 candidate corrects byte arithmetic and 16-bit table reads, but retains inherited scalar declarations for globals used as arrays. In standard C, indexing beyond the scalar declaration is undefined. The target reset function func_8003FD9C establishes contiguous usage: a 62-word ring, four rows of 62 halfwords, a 16-word mapping, and flag bytes. The corrected same-score source uses array declarations and is at /tmp/dd-terra1j/arrays.c; preserve or resubmit it rather than treating the scalar declaration as valid.",
   "by": "manual-578ab57bd9c9461a",
@@ -6801,15 +6747,6 @@
   "score_before": 12488,
   "score_after": 12488,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49a052415f0eb223af3796405abe5d7819e8c2af4d946e921cfcc7e8d936b69d"
- },
- {
-  "function": "func_80039C20",
-  "text": "On KMC4098/SN2066 source, x/y coordinate addend commutation individually and together worsens KMC to 4103/4103/4108, SN to 2071/2071/2076; original order retained. Width narrowing for snapshotted signed/unsigned coordinates worsens SN to 2921/2286/3021.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797022116.379894,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
   "function": "func_8003F8BC",
@@ -6828,15 +6765,6 @@
   "score_before": 3185,
   "score_after": 3185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
-  "function": "func_80039C20",
-  "text": "Important alias-order finding in KMC4098 saved source: at F580 command target lhu sp0+0x20 occurs before writing command zero word, whereas saved C orders that load after the zero store. When output aliases row data, results can differ. A one-read second_span snapshot before that zero store corrects it, keeping later sp0 reloads. Diagnostic pending; do not treat saved source as fully alias-faithful until corrected.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797022300.078487,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
   "function": "func_80010E04",
@@ -6875,15 +6803,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7e1a78fdcdc1ba552bbed61082dec537e6a01d398934cef4b8620aed7f998884"
  },
  {
-  "function": "func_80039C20",
-  "text": "Alias-corrected F580 read-order source is attempt 184683624117 revision c9db5b0ff2f8350bf1ba, KMC4233, and SN trial 6edee887d9745cf2f465 score2006. Historical saved KMC4098 remains retained by app despite known alias mismatch. Please continue from corrected attempt/trial, not historical best. Moving second snapshot across the adjacent cursor increment or reusing the first snapshot local ties corrected score; narrowing either snapshot ties KMC and worsens SN.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797022710.812479,
-  "score_before": 4098,
-  "score_after": 4098,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
   "function": "func_8002C64C",
   "text": "Hand-off of func_8002C64C: best 2482 (81 differing rows) in /tmp/dd-br-dec11-6p/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $s3, 0x44($sp) | \n  r | move $s3, $a1 | move $v0, $a1\n  r | move $s5, $a2 | move $s5, $v0\n  > |  | sw $s6, 0x50($sp)\n  > |  | move $s6, $a2\n  r | sll $v1, $s3, 0x10 | sll $v0, $v0, 0x10\n  r | sll $v0, $a3, 0x10 | sll $v1, $a3, 0x10\n  r | sra $a3, $v1, 0x10 | sra $a3, $v0, 0x10\n  r | sra $v0, $v0, 0x10 | sra $v1, $v1, 0x10\n  < | sw $v0, 0x10($sp) | \n  s | sw $ra, 0x5c($sp) | sw $ra, 0x58($sp)\n  i | sw $fp, 0x58($sp) | sw $s7, 0x54($sp)\n  i | sw $s7, 0x54($sp) | sw $s4, 0x48($sp)\n  i | sw $s6, 0x50($sp) | sw $s3, 0x44($sp)\n  i | sw $s4, 0x48($sp) | sw $s2, 0x40($sp)\n  i | sw $s2, 0x40($sp) | sw $s0, 0x38($sp)\n  i | sw $s0, 0x38($sp) | sw $v1, 0x10($sp)\n  r | move $s2, $zero | move $s0, $zero\n  r | move $s0, $s2 | move $s2, $zero\n  o |  | move $a2, $s1\n  i | addiu $t3, $zero, 2 | addiu $a1, $sp, 0x20\n  i | addiu $t2, $zero, 0x58 | addiu $a0, $sp, 0x18\n  i | addiu $a3, $zero, 6 | addiu $t2, $zero, 2\n  < | lui $t1, %hi(D_8008AB10) | \n  i | addiu $t0, $zero, 0x2f | addiu $t1, $zero, 0x58\n  o | move $a2, $s1 | \n  i | addiu $a1, $sp, 0x20 | addiu $a3, $zero, 6\n  i | addiu $a0, $sp, 0x18 | addiu $t0, $zero, 0x2f\n  | | beqz $v0, 0x190 | beql $v0, $zero, 0x18c\n  r | bne $s0, $t3, 0xc4 | bne $s0, $t2, 0xc0\n  | | beqz $v0, 0x110 [bytes 10400010] | beqz $v0, 0x110 [bytes 10400011]\n  r | sb $t2, ($a0) | sb $t1, ($a0)\n  | | beqz $v0, 0x100 [bytes 10400003] | beqz $v0, 0x100 [bytes 10400004]\n  > |  | lui $v0, %hi(D_8008AB10)\n  r | lw $v0, %lo(D_8008AB10)($t1) | lw $v0, %lo(D_8008AB10)($v0)\n  o | move $v1, $a0 | addiu $v1, $zero, 6\n  r | sb $v0, ($v1) | sb $v0, ($a0)\n  | | beqz $v0, 0x170 | bnel $v0, $zero, 0x16c\n  o | addiu $v1, $zero, 6 | \n  r | addiu $s4, $zero, 0xe | addiu $s0, $zero, 0xe\n  ... 41 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s5 where the target has $s3 (4 rows):\n  why not $s3: pseudo 152 conflicts with it and was allocated first (priority 0.78 > 0.33) into $s3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s3 where the target has $s1 (4 rows):\n  why not $s1: pseudo 82 conflicts with it and was allocated first (priority 1.09 > 0.78) into $s1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s1: pseudo 82 conflicts with it and was allocated first (priority 1.09 > 0.27) into $s1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s0 where the target has $s4 (3 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $s5 (3 rows):\n  why not $s5: pseudo 80 conflicts with it and was allocated first (priority 0.33 > 0.16) into $s5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s5: pseudo 80 conflicts with it and was allocated first (priority 0.33 > 0.02) into $s5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $v0 where the target has $s3 (2 rows):\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 136 (0.27), pseudo 152 (0.78)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 136 (0.27), pseudo 152 (0.78)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 136 (0.27",
   "by": "manual-7ad5222a41dc4099",
@@ -6900,15 +6819,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fffa8930c50f8a91a25928b10c1dc211b050a0a3a394856ee3941bf49966eec4"
- },
- {
-  "function": "func_80039C20",
-  "text": "Corrected alias-safe source improved SN281 2006\u21921665 by sharing the E600 command constant and initializing it within row setup before sync stores; exact trial 869fcca4769a4a174797 with -G0 -mips3 -mgp32 -mfp32 -O2. KMC remains4233, no compiler applied. Saved KMC4098 has F580 read-order alias defect; corrected KMC attempt184683624117. Target and SN2000 both have 0x30 frame and spilled arg1 naturally, though they spill different other values.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797022979.905929,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
   "function": "func_8002C64C",
@@ -6947,15 +6857,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:87d76e85b6323bf1c08e8abff26e3616cd0b1ca7f60d359824862e28eeab87a9"
  },
  {
-  "function": "func_80039C20",
-  "text": "On alias-corrected SN1665 trial 869fcca4769a4a174797, normalized full diff shows remaining reordered/missing memory traffic confined to compiler stack spills; game-memory accesses align in this diff, not a formal equivalence proof. Branch-local E600 initialization worsens SN2416; moving F400 into its conditional use worsens SN2481; moving F400 before E600 worsens SN1835. Three register hints and six declaration orders compile identically. Corrected coordinate narrowing KMC4693/4333/4793; corrected span narrowing KMC4233 and SN2106/2106/2206.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797023639.023269,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
   "function": "func_80048724",
   "text": "handed off at 7075: see the note (23 approaches tried)",
   "by": "manual-df07399380474287",
@@ -6971,33 +6872,6 @@
   "created_at": 1797023888.188873,
   "score_before": 3185,
   "score_after": 3185
- },
- {
-  "function": "func_80039C20",
-  "text": "Closest alias-corrected KMC source is attempt 184683624122 revision bcd0ae4c4017a2f1ecf9 score4143: same target F580 read-before-zero and rect sums, without texture_step local. App retains alias-incorrect historical best4098: do not resume from that without restoring the second_span fix. Corrected SN1665 exact compiler trial 869fcca4769a4a174797 remains available, no profile applied. KMC4143 variants x-only4553, y-only4163, shared E600 ties, commutations 4148/4148/4153.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797024025.324232,
-  "score_before": 4098,
-  "score_after": 4098,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
-  "function": "func_80039C20",
-  "text": "Hand-off of func_80039C20: best 4143 (152 differing rows) in /tmp/dd-80039c20-evidence/span2notexture.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x30 | addiu $sp, $sp, -0x28\n  r | move $t8, $a0 | move $t5, $a0\n  s | sw $fp, 0x28($sp) | sw $fp, 0x20($sp)\n  s | sw $s7, 0x24($sp) | sw $s7, 0x1c($sp)\n  s | sw $s6, 0x20($sp) | sw $s6, 0x18($sp)\n  s | sw $s5, 0x1c($sp) | sw $s5, 0x14($sp)\n  s | sw $s4, 0x18($sp) | sw $s4, 0x10($sp)\n  s | sw $s3, 0x14($sp) | sw $s3, 0xc($sp)\n  s | sw $s2, 0x10($sp) | sw $s2, 8($sp)\n  s | sw $s1, 0xc($sp) | sw $s1, 4($sp)\n  i | sw $s0, 8($sp) | sw $s0, ($sp)\n  < | sw $a1, 0x34($sp) | \n  r | lhu $v0, 0x38($t8) | lhu $v0, 0x38($t5)\n  > |  | move $s7, $a1\n  r | addiu $s3, $zero, -1 | addiu $s2, $zero, -1\n  r | move $s2, $zero | move $s0, $zero\n  r | sh $zero, 0x38($t8) | sh $zero, 0x38($t5)\n  r | lui $s4, 0xe700 | lui $s3, 0xe700\n  i | lui $v0, %hi(D_8008CCB0) | lui $t4, %hi(D_8009CC60)\n  < | addiu $s5, $v0, %lo(D_8008CCB0) | \n  < | lui $v0, %hi(D_8009CC60) | \n  r | lw $t4, %lo(D_8009CC60)($v0) | lw $t4, %lo(D_8009CC60)($t4)\n  i | lui $v0, 0x600 | lui $s5, %hi(D_8008CCB0)\n  | | sw $t8, ($sp) | addiu $s5, $s5, %lo(D_8008CCB0)\n  > |  | move $t8, $t5\n  > |  | lui $v1, 0x600\n  r | move $v1, $t4 | move $v0, $t4\n  r | sw $v0, ($v1) | sw $v1, ($v0)\n  r | lui $v0, %hi(D_8008CF68) | lui $v1, %hi(D_8008CF68)\n  r | addiu $v0, $v0, %lo(D_8008CF68) | addiu $v1, $v1, %lo(D_8008CF68)\n  r | sw $v0, 4($v1) | sw $v1, 4($v0)\n  r | lw $v0, 0x10($t8) | lw $v0, 0x10($t5)\n  r | slt $v0, $s2, $v0 | slt $v0, $s0, $v0\n  i | beqz $v0, 0x448 | beqz $v0, 0x438\n  r | move $t5, $zero | move $t6, $zero\n  r | move $s1, $t5 | move $s4, $zero\n  r | blez $s2, 0xc4 | blez $s0, 0xc4\n  r | move $t6, $t5 | move $t7, $zero\n  r | move $v1, $t8 | move $v1, $t5\n  r | addiu $t6, $t6, 1 | addiu $t7, $t7, 1\n  ... 112 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $t5 where the target has $t8 (13 rows):\n  why not $t8: $t8 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t6 where the target has $t5 (11 rows):\n  why not $t5: pseudo 72 conflicts with it and was allocated first (priority 0.25 > 0.18) into $t5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $v1 where the target has $v0 (8 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 81 (0.50), pseudo 82 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 81 (0.50), pseudo 82 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t9 where the target has $t7 (8 rows):\n  why not $t7: pseudo 94 conflicts with it and was allocated first (priority 0.15 > 0.07) into $t7: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 116 (0.43), pseudo 122 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 116 (0.43), pseudo 122 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797024154.852995,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
- },
- {
-  "function": "func_80039C20",
-  "text": "Clock allows handoff after 45 minutes. Corrected KMC4143 attempt184683624122 and SN1665 trial869fcca4769a4a174797 preserve F580 halfword load before zero store; historical saved4098 differs under aliasing. Full evidence and diagnostics in function notes.",
-  "by": "manual-c98b92d1ef4c4212",
-  "created_at": 1797024169.713612,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
   "function": "heapAllocAligned",
@@ -11815,14 +11689,6 @@
   "score_after": 7545
  },
  {
-  "function": "func_80039C20",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2066 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4098 under its own settings, so func_80039C20 now builds with it (this function only; score 2066). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269117.983403,
-  "score_before": 4098,
-  "score_after": 2066
- },
- {
   "function": "func_80019ACC",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 6715 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11950 under its own settings, so func_80019ACC now builds with it (this function only; score 6715). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -12265,15 +12131,6 @@
   "created_at": 1797277682.992318,
   "score_before": 1070,
   "score_after": 1070
- },
- {
-  "function": "func_80039C20",
-  "text": "Stopped at low effort; no match. Compiled candidate f2448d7df75816fd8c05 (the do-while around goto loop_9 variant): 1495, 75 differing rows (57 register, 9 reordered, 2 inserted, 6 deleted, 1 branch target). Tried: the do-while around var_s3=-1 removed gives 1515 (worse). Target prologue differs: the target does `move $t8,$a0`, stores $t8 to ($sp) twice, reloads $t9 and $s7 from the stack; the candidate uses $t6 and has no equivalent spill. Next step: rewrite from the target assembly rather than patching the m2c draft, starting with the header store block and the spill/reload pattern for $t8 and $s7.\ndo-while wrapper around goto loop_9 (equal score); removing do-while around var_s3=-1\n1495 unchanged; 1515 worse",
-  "by": "claude-haiku-69",
-  "created_at": 1797277952.974067,
-  "score_before": 1495,
-  "score_after": 1495,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
   "function": "func_80019ACC",
@@ -20769,5 +20626,148 @@
   "score_before": 2087,
   "score_after": 1685,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8c935446ed04501555aab0108a83189965143763daf529303e7ff170de6e0788"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Progress from initial22562 to saved10837: 1) snapshot D_8009CC60 once before first two output writes, matching target and preserving alias behavior; 2) hoist target recurrent pipe_sync E7000000, segment07000000 and per-outer tile F400 word, with u32 arithmetic for target wrapping shifts/adds; 3) replace temporary command-pointer chain by one advancing var_t3, preserving every command address, value, store order and intervening reads; 4) use verified D_8008CCB0 64-byte object base with +8 and +0x24 fields (addresses D_8008CCB8 and D_8008CCD4), matching target without invoking unsafe generic families; 5) reuse a reset counter local across two non-overlapping loops. Saved KMC score sequence 22562\u219220337\u219213317\u219210872\u219210837. Closer SN281 profile on current source is recorded as trial b3c9dcea20ff10428c88 score10219; no profile applied. KMC current source -O1=13577, scheduler1 off=12332, scheduler2 off=12252. Main residual stack/frame 0x20 vs target0x30 and register/control differences; do not add artificial stack padding or unproven source effects.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797019154.10701,
+  "score_before": 17057,
+  "score_after": 10837,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Latest faithful KMC candidate revision aec177007c0cfffa088c scores 4463. Target tail snapshots two sequential command pointers before stores; preserving exact store order plus final literal E7000000 improved 5633 to 4493; target-order initialization of sync/segment/base yielded 4463. SN281 diagnostic trial 81d26208571081d37ab8 scores 3306 on previous 4493 source with -G0 -mips3 -mgp32 -mfp32 -O2; not applied. Five declaration permutations of graphics_data/pipe_sync/segment compile identically. Remaining differences prominently arg1 and sp0 spilling and register allocation; do not fabricate stack padding or alter memory effects to force them.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797020411.359905,
+  "score_before": 10837,
+  "score_after": 4463,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Further faithful initial cursor snapshot/advance improves KMC 4463 to 4418 revision 8d543142c4dea2be5f97. Recorded SN281 trial 99c4cb9ee991e3c7a4a5 scores 2791 (-G0 -mips3 -mgp32 -mfp32 -O2), without applying profile. SN scheduler diagnostics worsened: -fno-schedule-insns 6662, -fno-schedule-insns2 5068, -fno-delayed-branch 7834. SN full diff mostly stack/register allocation, notably original arg1 and evolving sp0 are spilled; avoid fabricated stack scaffolding.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797020568.599645,
+  "score_before": 4463,
+  "score_after": 4418,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "More diagnostics on revision 8d543142c4dea2be5f97: typed row pointer and equality-only unsigned arg1 both tied KMC4418/SN2791; guarded for-loop changed scores to KMC4613/SN3006. Six register hints compiled identically under SN. Shared E600 command local tied KMC but worsened SN3375. SN flags -fno-strength-reduce and -fno-cse-follow-jumps tied 2791; -fno-gcse unsupported. SN allocation shows arg1 in fp (508 live instructions), and row pointer in t8, while target spills both; avoid invented stack scaffolding.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797020831.661748,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Recorded SN281 trial 7a884d7e2aad7da875b5 scores 2186 on faithful texture-step local: target materializes 0x04000400 before record loads and later stores that value; KMC scores 4508, so saved KMC 4418 unchanged. SN2186 remains mostly stack spills/register allocation; earlier target-order F400 calculation ties. O1 worsens SN10127; O3 ties O2. Preserve alias-sensitive memory load/store order.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797021159.355119,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Current KMC best 4098 revision de6a3db01338fbc2fbc4, attempt 184683624106: early target-backed texture-step constant plus unsigned rectangle x/y sum snapshots before RGB reads. Exact same source scores SN2066 in trial a19c9dda2812b331b400 (not applied). x-only staging KMC4508/SN2186; y-only KMC4118/SN2086; staging both best. Prepacking x/y before RGB worsens KMC4808/SN3566. Target still spills arg1 and row pointer; avoid artificial stack scaffolding.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797021885.505409,
+  "score_before": 4418,
+  "score_after": 4098,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "On KMC4098/SN2066 source, x/y coordinate addend commutation individually and together worsens KMC to 4103/4103/4108, SN to 2071/2071/2076; original order retained. Width narrowing for snapshotted signed/unsigned coordinates worsens SN to 2921/2286/3021.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797022116.379894,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Important alias-order finding in KMC4098 saved source: at F580 command target lhu sp0+0x20 occurs before writing command zero word, whereas saved C orders that load after the zero store. When output aliases row data, results can differ. A one-read second_span snapshot before that zero store corrects it, keeping later sp0 reloads. Diagnostic pending; do not treat saved source as fully alias-faithful until corrected.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797022300.078487,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Alias-corrected F580 read-order source is attempt 184683624117 revision c9db5b0ff2f8350bf1ba, KMC4233, and SN trial 6edee887d9745cf2f465 score2006. Historical saved KMC4098 remains retained by app despite known alias mismatch. Please continue from corrected attempt/trial, not historical best. Moving second snapshot across the adjacent cursor increment or reusing the first snapshot local ties corrected score; narrowing either snapshot ties KMC and worsens SN.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797022710.812479,
+  "score_before": 4098,
+  "score_after": 4098,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Corrected alias-safe source improved SN281 2006\u21921665 by sharing the E600 command constant and initializing it within row setup before sync stores; exact trial 869fcca4769a4a174797 with -G0 -mips3 -mgp32 -mfp32 -O2. KMC remains4233, no compiler applied. Saved KMC4098 has F580 read-order alias defect; corrected KMC attempt184683624117. Target and SN2000 both have 0x30 frame and spilled arg1 naturally, though they spill different other values.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797022979.905929,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "On alias-corrected SN1665 trial 869fcca4769a4a174797, normalized full diff shows remaining reordered/missing memory traffic confined to compiler stack spills; game-memory accesses align in this diff, not a formal equivalence proof. Branch-local E600 initialization worsens SN2416; moving F400 into its conditional use worsens SN2481; moving F400 before E600 worsens SN1835. Three register hints and six declaration orders compile identically. Corrected coordinate narrowing KMC4693/4333/4793; corrected span narrowing KMC4233 and SN2106/2106/2206.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797023639.023269,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Closest alias-corrected KMC source is attempt 184683624122 revision bcd0ae4c4017a2f1ecf9 score4143: same target F580 read-before-zero and rect sums, without texture_step local. App retains alias-incorrect historical best4098: do not resume from that without restoring the second_span fix. Corrected SN1665 exact compiler trial 869fcca4769a4a174797 remains available, no profile applied. KMC4143 variants x-only4553, y-only4163, shared E600 ties, commutations 4148/4148/4153.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797024025.324232,
+  "score_before": 4098,
+  "score_after": 4098,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Hand-off of func_80039C20: best 4143 (152 differing rows) in /tmp/dd-80039c20-evidence/span2notexture.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x30 | addiu $sp, $sp, -0x28\n  r | move $t8, $a0 | move $t5, $a0\n  s | sw $fp, 0x28($sp) | sw $fp, 0x20($sp)\n  s | sw $s7, 0x24($sp) | sw $s7, 0x1c($sp)\n  s | sw $s6, 0x20($sp) | sw $s6, 0x18($sp)\n  s | sw $s5, 0x1c($sp) | sw $s5, 0x14($sp)\n  s | sw $s4, 0x18($sp) | sw $s4, 0x10($sp)\n  s | sw $s3, 0x14($sp) | sw $s3, 0xc($sp)\n  s | sw $s2, 0x10($sp) | sw $s2, 8($sp)\n  s | sw $s1, 0xc($sp) | sw $s1, 4($sp)\n  i | sw $s0, 8($sp) | sw $s0, ($sp)\n  < | sw $a1, 0x34($sp) | \n  r | lhu $v0, 0x38($t8) | lhu $v0, 0x38($t5)\n  > |  | move $s7, $a1\n  r | addiu $s3, $zero, -1 | addiu $s2, $zero, -1\n  r | move $s2, $zero | move $s0, $zero\n  r | sh $zero, 0x38($t8) | sh $zero, 0x38($t5)\n  r | lui $s4, 0xe700 | lui $s3, 0xe700\n  i | lui $v0, %hi(D_8008CCB0) | lui $t4, %hi(D_8009CC60)\n  < | addiu $s5, $v0, %lo(D_8008CCB0) | \n  < | lui $v0, %hi(D_8009CC60) | \n  r | lw $t4, %lo(D_8009CC60)($v0) | lw $t4, %lo(D_8009CC60)($t4)\n  i | lui $v0, 0x600 | lui $s5, %hi(D_8008CCB0)\n  | | sw $t8, ($sp) | addiu $s5, $s5, %lo(D_8008CCB0)\n  > |  | move $t8, $t5\n  > |  | lui $v1, 0x600\n  r | move $v1, $t4 | move $v0, $t4\n  r | sw $v0, ($v1) | sw $v1, ($v0)\n  r | lui $v0, %hi(D_8008CF68) | lui $v1, %hi(D_8008CF68)\n  r | addiu $v0, $v0, %lo(D_8008CF68) | addiu $v1, $v1, %lo(D_8008CF68)\n  r | sw $v0, 4($v1) | sw $v1, 4($v0)\n  r | lw $v0, 0x10($t8) | lw $v0, 0x10($t5)\n  r | slt $v0, $s2, $v0 | slt $v0, $s0, $v0\n  i | beqz $v0, 0x448 | beqz $v0, 0x438\n  r | move $t5, $zero | move $t6, $zero\n  r | move $s1, $t5 | move $s4, $zero\n  r | blez $s2, 0xc4 | blez $s0, 0xc4\n  r | move $t6, $t5 | move $t7, $zero\n  r | move $v1, $t8 | move $v1, $t5\n  r | addiu $t6, $t6, 1 | addiu $t7, $t7, 1\n  ... 112 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $t5 where the target has $t8 (13 rows):\n  why not $t8: $t8 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t6 where the target has $t5 (11 rows):\n  why not $t5: pseudo 72 conflicts with it and was allocated first (priority 0.25 > 0.18) into $t5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $v1 where the target has $v0 (8 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 81 (0.50), pseudo 82 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 81 (0.50), pseudo 82 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t9 where the target has $t7 (8 rows):\n  why not $t7: pseudo 94 conflicts with it and was allocated first (priority 0.15 > 0.07) into $t7: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 116 (0.43), pseudo 122 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 116 (0.43), pseudo 122 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797024154.852995,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Clock allows handoff after 45 minutes. Corrected KMC4143 attempt184683624122 and SN1665 trial869fcca4769a4a174797 preserve F580 halfword load before zero store; historical saved4098 differs under aliasing. Full evidence and diagnostics in function notes.",
+  "by": "manual-c98b92d1ef4c4212",
+  "created_at": 1797024169.713612,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2066 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4098 under its own settings, so func_80039C20 now builds with it (this function only; score 2066). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269117.983403,
+  "score_before": 4098,
+  "score_after": 2066
+ },
+ {
+  "function": "func_80039C20",
+  "text": "Stopped at low effort; no match. Compiled candidate f2448d7df75816fd8c05 (the do-while around goto loop_9 variant): 1495, 75 differing rows (57 register, 9 reordered, 2 inserted, 6 deleted, 1 branch target). Tried: the do-while around var_s3=-1 removed gives 1515 (worse). Target prologue differs: the target does `move $t8,$a0`, stores $t8 to ($sp) twice, reloads $t9 and $s7 from the stack; the candidate uses $t6 and has no equivalent spill. Next step: rewrite from the target assembly rather than patching the m2c draft, starting with the header store block and the spill/reload pattern for $t8 and $s7.\ndo-while wrapper around goto loop_9 (equal score); removing do-while around var_s3=-1\n1495 unchanged; 1515 worse",
+  "by": "claude-haiku-69",
+  "created_at": 1797277952.974067,
+  "score_before": 1495,
+  "score_after": 1495,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  }
 ]
