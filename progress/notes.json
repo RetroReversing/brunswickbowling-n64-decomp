@@ -3460,14 +3460,6 @@
   "score_after": 476
  },
  {
-  "function": "func_80032744",
-  "text": "Profile probe: this saved C scores 1719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2023 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796367721.954495,
-  "score_before": 2023,
-  "score_after": 1719
- },
- {
   "function": "func_8003051C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1575 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2092 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5429,15 +5421,6 @@
   "score_before": 306,
   "score_after": 306,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
- },
- {
-  "function": "func_80032744",
-  "text": "Profile probe: this saved C scores 1719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1929 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002279.536132,
-  "score_before": 1929,
-  "score_after": 1719,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd0c4369f787ac05a7f0005408d1298bafe0dac4e8d720f0102e9fe4ef86bd24"
  },
  {
   "function": "runPfsSlotOpWithWait",
@@ -9541,15 +9524,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9112d0ba56c01eeab31c34dd706f21eb7892753d7227f710fe2699fdfc5cd0f4"
  },
  {
-  "function": "func_80032744",
-  "text": "Not matched. Best under sn-n64-281 (try_compiler; lower score is better) is 1519 (79.7%): same as the 1720 variant but with `char *b2 = D_800827A4` used for the func_80057FA0 base and the final call (b2+0x2E). Its frame is 0x70 (target 0x68) because b2 is spilled to s3; the 1720 variant (no b2, final call uses D_800827A4+0x2E) keeps frame 0x68 but scores 1720. Shared source form: s0 = arg1 ? arg0+0x368 : arg0+0x338; s1 flag logic; if(arg1) func_80057FA0(...); func_8000EF88(*(f64*)s0, 0, D_8007D940, f64 s0+8, f64 s0+0x10, f64 s0+0x18, 0.0, f64 V+8, f64 V+0x10, u16 V+0x18, u16 V+0x1A, s32 V+0x1C, base+0x2E, s1) with V = D_8007D940 + ((s16)s0[0x20] << 5) recomputed per access; then *(u16*)(arg0+0x2FE)=D_8007B212. Tried: 2nd arg 0.0 (1836/1999), 2nd & 7th 0.0 (1999), 2nd 0 & 7th 0 (2198). Default kmc profile is 4922 (not useful). Target puts D_8007D940 in a0 (arg after two doubles), and 0.0 in f14 via mtc1 for 2nd arg. Next step: get the 2nd double arg to be a real zero-register double (mtc1 $zero) rather than rdata, and avoid the s3 spill by re-deriving D_800827A4+0x2E inline.\nb2 local for base; 0 vs 0.0 for 2nd arg\n1519 best; 2nd 0.0 gives rdata load and 1836",
-  "by": "claude-haiku-69",
-  "created_at": 1797191860.760802,
-  "score_before": 2235,
-  "score_after": 2235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd0c4369f787ac05a7f0005408d1298bafe0dac4e8d720f0102e9fe4ef86bd24"
- },
- {
   "function": "func_8001ED08",
   "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns: 1900 (75.9%), not exact (saved best 1895 under own profile). Own-profile compiles: 2020 with the pointer scan; 2274 with a separate scan pointer and tbase local (worse, extra 0x38 frame). Structure is right: outer loop over entries with (s16)arg0[0x4C], func_800205E0(D_80083BA8,var_s1), inner scan over D_8007DA48 entries of 0x1C4 comparing bytes +8 and +9 against the result, then func_800137B0((var_s1-arg0[0x4C])*0x4C + D_80081B20, D_8008B038 or NULL, -1, -1, 1). Remaining diff: target keeps D_8007DA48 as the inner-scan base in s3 (addiu s3,v0,%lo(D_8007DA48)), compares lbu 8(a2) and 1(a0) with a0=a2+8, and moves the inner counter into t1/t2 differently; mine folds the D_80081B20 base into the same %lo. The extra local made the frame 0x38 vs target 0x30. Next step: measure under sn-n64-281 via try_compiler (not own profile), keeping the scan base as D_8007DA48 directly and dropping the tbase local, then fix registers.\ntbase/scan local pointer version: 2274 own profile (worse)\nworse by 254 under own profile; frame grew to 0x38",
   "by": "claude-haiku-68",
@@ -10637,14 +10611,6 @@
   "created_at": 1797268016.65111,
   "score_before": 1718,
   "score_after": 1389
- },
- {
-  "function": "func_80032744",
-  "text": "Profile probe: this saved C scores 1519 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2023 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268025.2642949,
-  "score_before": 2023,
-  "score_after": 1519
  },
  {
   "function": "func_80021378",
@@ -11901,14 +11867,6 @@
   "created_at": 1797284512.8799412,
   "score_before": 1350,
   "score_after": 1190
- },
- {
-  "function": "func_80032744",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1929 under its own settings, so func_80032744 now builds with it (this function only; score 1719). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "permuter",
-  "created_at": 1797284513.223777,
-  "score_before": 1929,
-  "score_after": 1719
  },
  {
   "function": "func_8000FB40",
@@ -20769,5 +20727,47 @@
   "score_before": 25995,
   "score_after": 19527,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2d56d27d454207c404df752587d0e7f0d1c09b86a82e0cd9d96caaf446f7a86b"
+ },
+ {
+  "function": "func_80032744",
+  "text": "Profile probe: this saved C scores 1719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2023 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796367721.954495,
+  "score_before": 2023,
+  "score_after": 1719
+ },
+ {
+  "function": "func_80032744",
+  "text": "Profile probe: this saved C scores 1719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1929 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002279.536132,
+  "score_before": 1929,
+  "score_after": 1719,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd0c4369f787ac05a7f0005408d1298bafe0dac4e8d720f0102e9fe4ef86bd24"
+ },
+ {
+  "function": "func_80032744",
+  "text": "Not matched. Best under sn-n64-281 (try_compiler; lower score is better) is 1519 (79.7%): same as the 1720 variant but with `char *b2 = D_800827A4` used for the func_80057FA0 base and the final call (b2+0x2E). Its frame is 0x70 (target 0x68) because b2 is spilled to s3; the 1720 variant (no b2, final call uses D_800827A4+0x2E) keeps frame 0x68 but scores 1720. Shared source form: s0 = arg1 ? arg0+0x368 : arg0+0x338; s1 flag logic; if(arg1) func_80057FA0(...); func_8000EF88(*(f64*)s0, 0, D_8007D940, f64 s0+8, f64 s0+0x10, f64 s0+0x18, 0.0, f64 V+8, f64 V+0x10, u16 V+0x18, u16 V+0x1A, s32 V+0x1C, base+0x2E, s1) with V = D_8007D940 + ((s16)s0[0x20] << 5) recomputed per access; then *(u16*)(arg0+0x2FE)=D_8007B212. Tried: 2nd arg 0.0 (1836/1999), 2nd & 7th 0.0 (1999), 2nd 0 & 7th 0 (2198). Default kmc profile is 4922 (not useful). Target puts D_8007D940 in a0 (arg after two doubles), and 0.0 in f14 via mtc1 for 2nd arg. Next step: get the 2nd double arg to be a real zero-register double (mtc1 $zero) rather than rdata, and avoid the s3 spill by re-deriving D_800827A4+0x2E inline.\nb2 local for base; 0 vs 0.0 for 2nd arg\n1519 best; 2nd 0.0 gives rdata load and 1836",
+  "by": "claude-haiku-69",
+  "created_at": 1797191860.760802,
+  "score_before": 2235,
+  "score_after": 2235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd0c4369f787ac05a7f0005408d1298bafe0dac4e8d720f0102e9fe4ef86bd24"
+ },
+ {
+  "function": "func_80032744",
+  "text": "Profile probe: this saved C scores 1519 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2023 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268025.2642949,
+  "score_before": 2023,
+  "score_after": 1519
+ },
+ {
+  "function": "func_80032744",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1929 under its own settings, so func_80032744 now builds with it (this function only; score 1719). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "permuter",
+  "created_at": 1797284513.223777,
+  "score_before": 1929,
+  "score_after": 1719
  }
 ]
