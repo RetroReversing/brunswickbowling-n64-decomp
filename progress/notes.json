@@ -7004,15 +7004,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:201ba5ef258a91c9b11d7273ceef8a885de4903d65ac8d7d0e5300925e8ed352"
  },
  {
-  "function": "func_80036980",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8915 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 10060 under its own settings (the saved C: 8145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002160.340012,
-  "score_before": 8145,
-  "score_after": 8915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5c36559dba05faa9cda01bcbc4197e1c752e62f271c3835e317c9a4678e3a3cf"
- },
- {
   "function": "formatOrdinal",
   "text": "Profile probe: this saved C scores 2460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13832,14 +13823,6 @@
   "score_after": 8555
  },
  {
-  "function": "func_80036980",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Sibling of func_80042B04 (same framebuffer copy idea, sn profile). Target order: D_8008BB78 = D_8009DA7C is stored first (lw/sw before any wait), then the D_8009FE20+0x220C wait is tested, then the copy source is D_8009CBC0[idx^1] + 0x3E800 with length 0xC800 (lui 3 / ori 0xE800). Under sn-n64-281: a plain version with the wait first scored 4695 (29.9%); with the store-then-wait order and an inline end pointer 2985 (55.4%). Both have the wrong branch layout around the wait: the target tests D_8009FE20 with `lw 0x220c` and `beqz`/`bnez` in a block placed after the store, and reads D_8008BB78 again before the copy (lw/beqz), which my C does not reproduce. Next step: write the wait as `if (flag == 0) { ... }` nested around the copy with the second D_8008BB78 read, matching the 80042B04 packed-struct copies (PackedQ/Quad) which reached 85% there.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190933.95439,
-  "score_before": 7480,
-  "score_after": 7480
- },
- {
   "function": "func_80053B4C",
   "text": "No match. Saved best stays 3220 (rechecked). Fresh rewrites this claim: pointer-loop variant 7771, index-loop variant 6250 (best of mine, uses local `s32 *arr = D_800A2ED0` at top), hoisted-arr variant 7030. Structural gaps in every rewrite: target saves ra,s2,s1,s0 (frame 0x30) with s2 = arr held across the first func_80052C50 call (the 0x1E loop after it reads arr); mine saves only ra,s1,s0. Target folds D_800A2ED0+0x23C as lui/addiu then addiu 0x23C (base not folded into one constant); loop 1 is pointer v0 + counter s1 (bgez), loop 2 pointer v1 = arr+0x240. Argument order to func_80052C50 matches (D_800970E4 at 0x10(sp), &D_80097050 at 0x14, &D_800A3878 at 0x18). The declared func_80053330 must stay unprototyped (called with one arg). Next step: start from the 6250 index-loop variant, force arr to live in s2 across the first call (e.g. assign arr before the 7-loops and use it after the call), and check the 0x1E loop reads arr not D_800A2ED0 directly.\nindex loops with local arr hoisted to function top; arr lives in s1 not s2\nscore 6250, prologue saves ra/s1/s0 instead of ra/s2/s1/s0",
   "by": "claude-haiku-68",
@@ -17704,15 +17687,6 @@
   "score_after": 3267
  },
  {
-  "function": "func_80036980",
-  "text": "Best 320 (95.2%) at revision 0d957194ca69e96a72cc. Source: 16-byte block copy from base+0x3E800 to D_8008BB78 (length 0xC800): aligned branch (4 lw/sw, end computed in branch) and unaligned branch (packed struct, lwl/lwr). Wait loop on volatile *(D_8009FE20+0x220C) via a char* pointer; base = D_8009CBC0[D_8009CBE0^1] read before the wait. Remaining diff: target loads post-wait dst into v1 and tests it there, then moves to a0; mine loads straight into a0. Wait-loop skip branch is one insn shorter in target (beqz to 0x50, mine 0x54). Tried, no gain or worse: temp for dst (no effect), if(D_8008BB78) then dst=D_8008BB78 (420), while-form wait (415), for/break loop (2220, 1180), struct-cast global (320, equal). Next step: test a variant where the post-wait read is used only for the branch and dst is set in the branch body from a second read.",
-  "by": "claude-haiku-69",
-  "created_at": 1797279976.681325,
-  "score_before": 9310,
-  "score_after": 320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5c36559dba05faa9cda01bcbc4197e1c752e62f271c3835e317c9a4678e3a3cf"
- },
- {
   "function": "func_8001DAD8",
   "text": "Not matched. Saved best 819 (prior agent, under the sn-n64-281 profile) is still the best. My clean rewrite (for-loop scan over D_8007DA40 entries of 0x1C4 bytes checking byte at +0x1B9 == index+1 ... found flag; dest = D_80081B20 + (index - arg0->0x4C)*0x4C; call func_800137B0(dest, found?D_8008B038:0, 0x1F6, 0x9B, 0); index++) has the right operations but scores 1888 and 2601. Frame 0x30 with six saved regs (ra,s4,s3,s2,s1,s0) is what the target uses; my versions use 0x38 or save the wrong regs. Target keeps cursor base (lui/addiu D_8007DA48) in s3 and count base lui in s4 across the loop, with the dest computed from D_80081B20 in a separate addiu. Also the early-out compares arg0 against D_800834E0 and D_80083534 before the loop. Next step: start from the saved 819 C, not my rewrite, and fix the cursor/count register hoisting (a cursor pointer declared before the for-loop, count taken from D_8007DA40 once into a local used as the loop bound, and keep the lh 0x4C reload before the dest computation).",
   "by": "claude-haiku-69",
@@ -18272,14 +18246,6 @@
   "score_after": 360
  },
  {
-  "function": "func_80036980",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8580 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 10060 under its own settings (the saved C: 320); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797284496.7222989,
-  "score_before": 320,
-  "score_after": 8580
- },
- {
   "function": "func_80042E00",
   "text": "Profile probe: this saved C scores 2147 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (460 functions of this project were built with it), 2577 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -18753,15 +18719,6 @@
   "score_before": 615,
   "score_after": 375,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
- },
- {
-  "function": "func_80036980",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8580 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 10060 under its own settings (the saved C: 270); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743791.4057112,
-  "score_before": 270,
-  "score_after": 8580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5c36559dba05faa9cda01bcbc4197e1c752e62f271c3835e317c9a4678e3a3cf"
  },
  {
   "function": "func_80050090",
@@ -20769,5 +20726,48 @@
   "created_at": 1797267915.5628412,
   "score_before": 640,
   "score_after": 585
+ },
+ {
+  "function": "func_80036980",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8915 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 10060 under its own settings (the saved C: 8145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002160.340012,
+  "score_before": 8145,
+  "score_after": 8915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5c36559dba05faa9cda01bcbc4197e1c752e62f271c3835e317c9a4678e3a3cf"
+ },
+ {
+  "function": "func_80036980",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Sibling of func_80042B04 (same framebuffer copy idea, sn profile). Target order: D_8008BB78 = D_8009DA7C is stored first (lw/sw before any wait), then the D_8009FE20+0x220C wait is tested, then the copy source is D_8009CBC0[idx^1] + 0x3E800 with length 0xC800 (lui 3 / ori 0xE800). Under sn-n64-281: a plain version with the wait first scored 4695 (29.9%); with the store-then-wait order and an inline end pointer 2985 (55.4%). Both have the wrong branch layout around the wait: the target tests D_8009FE20 with `lw 0x220c` and `beqz`/`bnez` in a block placed after the store, and reads D_8008BB78 again before the copy (lw/beqz), which my C does not reproduce. Next step: write the wait as `if (flag == 0) { ... }` nested around the copy with the second D_8008BB78 read, matching the 80042B04 packed-struct copies (PackedQ/Quad) which reached 85% there.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190933.95439,
+  "score_before": 7480,
+  "score_after": 7480
+ },
+ {
+  "function": "func_80036980",
+  "text": "Best 320 (95.2%) at revision 0d957194ca69e96a72cc. Source: 16-byte block copy from base+0x3E800 to D_8008BB78 (length 0xC800): aligned branch (4 lw/sw, end computed in branch) and unaligned branch (packed struct, lwl/lwr). Wait loop on volatile *(D_8009FE20+0x220C) via a char* pointer; base = D_8009CBC0[D_8009CBE0^1] read before the wait. Remaining diff: target loads post-wait dst into v1 and tests it there, then moves to a0; mine loads straight into a0. Wait-loop skip branch is one insn shorter in target (beqz to 0x50, mine 0x54). Tried, no gain or worse: temp for dst (no effect), if(D_8008BB78) then dst=D_8008BB78 (420), while-form wait (415), for/break loop (2220, 1180), struct-cast global (320, equal). Next step: test a variant where the post-wait read is used only for the branch and dst is set in the branch body from a second read.",
+  "by": "claude-haiku-69",
+  "created_at": 1797279976.681325,
+  "score_before": 9310,
+  "score_after": 320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5c36559dba05faa9cda01bcbc4197e1c752e62f271c3835e317c9a4678e3a3cf"
+ },
+ {
+  "function": "func_80036980",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8580 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 10060 under its own settings (the saved C: 320); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797284496.7222989,
+  "score_before": 320,
+  "score_after": 8580
+ },
+ {
+  "function": "func_80036980",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8580 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 10060 under its own settings (the saved C: 270); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743791.4057112,
+  "score_before": 270,
+  "score_after": 8580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5c36559dba05faa9cda01bcbc4197e1c752e62f271c3835e317c9a4678e3a3cf"
  }
 ]
