@@ -3301,14 +3301,6 @@
   "score_after": 2146
  },
  {
-  "function": "func_8001C6C0",
-  "text": "Profile probe: this saved C scores 4895 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345777.110189,
-  "score_before": 5825,
-  "score_after": 4895
- },
- {
   "function": "func_8002A28C",
   "text": "Profile probe: this saved C scores 2592 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3537 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4636,24 +4628,6 @@
   "created_at": 1796590976.471113,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "func_8001C6C0",
-  "text": "Hand-off of func_8001C6C0: best 305 (13 differing rows) in /tmp/br-pool-8b-func_8001C6C0-best305.c.\n\nRemaining rows (marker | target | candidate):\n  r | addiu $t4, $zero, 1 | addiu $t2, $zero, 1\n  r | addiu $v0, $v0, %lo(D_8008CEB0) | addiu $t1, $v0, %lo(D_8008CEB0)\n  < | move $t1, $v0 | \n  r | addiu $v0, $v0, %lo(D_8007F504) | addiu $t0, $v0, %lo(D_8007F504)\n  r | addiu $t0, $v0, 0x114 | addiu $t0, $t0, 0x114\n  o | sw $zero, %lo(D_8008D8EC)($a1) | \n  < | move $a1, $t4 | \n  r | lw $t2, %lo(D_8007DA40)($v0) | lw $t4, %lo(D_8007DA40)($v0)\n  o |  | sw $zero, %lo(D_8008D8EC)($a1)\n  r | sw $a1, 4($v1) | sw $t2, 4($v1)\n  r | sw $a1, 4($v1) | sw $t2, 4($v1)\n  r | slt $v0, $v0, $t2 | slt $v0, $v0, $t4\n  r | sw $t4, 4($a3) | sw $t2, 4($a3)\n\nRegister pairs (explain_regs.py):\n  $t2 where the target has $t4 (2 rows):\n  why not $t4: $t4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t0 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $t4 where the target has $t2 (2 rows):\n  $t2 where the target has $a1 (2 rows):\n  why not $a1: pseudo 73 conflicts with it and was allocated first (priority 0.42 > 0.06) into $a1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t1 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n\nTried (approach: score):\n  - saved candidate under KMC 2.7.2: 5825; explicit SN 2.8.1 profile trial: 4895\n  - two callee signature fixes plus direct table base under KMC: 9260; SN: 4595\n  - cache resource, label, and D_8007DA40 values; route base flags via offsets: SN 3730\n  - split D_8007F504 base and offset; retain loop constants in locals: SN 2325\n  - pass &D_8008D8EC directly to func_80029B08; use temp_v0 for first resource store: SN 2070\n  - exact prototypes, pointer arg0, reordered constants: SN 2060\n  - reuse temp_v0 to load all constants: SN 2170\n  - standard register qualifiers on loop locals: SN 2060\n  - for-loop form: SN 4810\n  - use var_t1 for first resource store: SN 2060\n  - while-loop form: SN 4810\n  - typed s32* table pointers: SN 2210\n  - prove_chain fence_open: SN 920 from 2060\n  - prove_chain copy_use_fence: SN 315 from 920\n  - prove_chain run_weight_scope: SN 305 from 315\n  - run_weight_scope family, next 40 children: SN 305 unchanged\n\nFindings:\nCompiler/profile: SN64 GCC 2.8.1, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; the compiler map and 10/12 matched neighbours point to this profile. The 305 source is /tmp/br-pool-8b-func_8001C6C0-best305.c. The primary semantic fix was recognizing D_8008D8EC as the fixed record-table base, not a pointer variable; matched func_8001D488 confirms `var_a0 = &D_8008D8EC`. Correct signatures: func_800235F0(void*) and func_80029B08(s32,s32,s32), with the call's count as the third argument. Prove-chain improvements wrap real stores in one-shot nested scopes (`do { ... } while (0)`/blocks) to influence register allocation; they add no reads, stores, or dead behavior, but are compiler scaffolding. Remaining mismatch is 9 register-allocation rows plus 2 missing `move $t1,$v0` copies; specifically the cutoff and constant locals swap `$t2`/`$t4`. A focused 40-child run_weight_scope search did not improve. No profile change was applied; all SN results are diagnostic trials.",
-  "by": "manual-0002e7fcbcef42a5",
-  "created_at": 1796591115.459016,
-  "score_before": 5180,
-  "score_after": 5180,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
- },
- {
-  "function": "func_8001C6C0",
-  "text": "handed off at 305: see the note (16 approaches tried)",
-  "by": "manual-0002e7fcbcef42a5",
-  "created_at": 1796591127.608877,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
  },
  {
   "function": "resetGameState",
@@ -7425,15 +7399,6 @@
   "score_before": 1170,
   "score_after": 530,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
- },
- {
-  "function": "func_8001C6C0",
-  "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002612.2385302,
-  "score_before": 5825,
-  "score_after": 305,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
  },
  {
   "function": "func_80021FE8",
@@ -16241,14 +16206,6 @@
   "score_after": 4084
  },
  {
-  "function": "func_8001C6C0",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 4895 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5825 under its own settings, so func_8001C6C0 now builds with it (this function only; score 4895). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268665.573288,
-  "score_before": 5825,
-  "score_after": 4895
- },
- {
   "function": "func_8002DD30",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1430 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2023 under its own settings, so func_8002DD30 now builds with it (this function only; score 1430). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -16973,15 +16930,6 @@
   "score_before": 6444,
   "score_after": 6444,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d0aa2d7ffdaaf3098e25a4d35a15a2d7cf58bfd6a1cb4732b7612e97a5154a3"
- },
- {
-  "function": "func_8001C6C0",
-  "text": "Not matched. Best 305 (97.6%) under sn-n64-281 -mfp64 (the function's own profile now), revision ace066c5d766c003855a. try_local_repairs with compare=true found no gain (best variant 305, others 920). Remaining diffs: the target loads D_8008CEB0 into $v0, stores it at +8, then copies it to $t1 with an explicit move; the candidate folds that copy away (var_t1 = temp_v0). The target also keeps 1 in $t4 (candidate uses $t2) and loads D_8007F504 into $v0 before adding 0x114 to $t0.",
-  "by": "claude-haiku-69",
-  "created_at": 1797273165.1453729,
-  "score_before": 4895,
-  "score_after": 305,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
  },
  {
   "function": "func_8002DD30",
@@ -20769,5 +20717,57 @@
   "created_at": 1797268344.496445,
   "score_before": 4507,
   "score_after": 2200
+ },
+ {
+  "function": "func_8001C6C0",
+  "text": "Profile probe: this saved C scores 4895 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345777.110189,
+  "score_before": 5825,
+  "score_after": 4895
+ },
+ {
+  "function": "func_8001C6C0",
+  "text": "Hand-off of func_8001C6C0: best 305 (13 differing rows) in /tmp/br-pool-8b-func_8001C6C0-best305.c.\n\nRemaining rows (marker | target | candidate):\n  r | addiu $t4, $zero, 1 | addiu $t2, $zero, 1\n  r | addiu $v0, $v0, %lo(D_8008CEB0) | addiu $t1, $v0, %lo(D_8008CEB0)\n  < | move $t1, $v0 | \n  r | addiu $v0, $v0, %lo(D_8007F504) | addiu $t0, $v0, %lo(D_8007F504)\n  r | addiu $t0, $v0, 0x114 | addiu $t0, $t0, 0x114\n  o | sw $zero, %lo(D_8008D8EC)($a1) | \n  < | move $a1, $t4 | \n  r | lw $t2, %lo(D_8007DA40)($v0) | lw $t4, %lo(D_8007DA40)($v0)\n  o |  | sw $zero, %lo(D_8008D8EC)($a1)\n  r | sw $a1, 4($v1) | sw $t2, 4($v1)\n  r | sw $a1, 4($v1) | sw $t2, 4($v1)\n  r | slt $v0, $v0, $t2 | slt $v0, $v0, $t4\n  r | sw $t4, 4($a3) | sw $t2, 4($a3)\n\nRegister pairs (explain_regs.py):\n  $t2 where the target has $t4 (2 rows):\n  why not $t4: $t4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t0 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $t4 where the target has $t2 (2 rows):\n  $t2 where the target has $a1 (2 rows):\n  why not $a1: pseudo 73 conflicts with it and was allocated first (priority 0.42 > 0.06) into $a1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t1 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n\nTried (approach: score):\n  - saved candidate under KMC 2.7.2: 5825; explicit SN 2.8.1 profile trial: 4895\n  - two callee signature fixes plus direct table base under KMC: 9260; SN: 4595\n  - cache resource, label, and D_8007DA40 values; route base flags via offsets: SN 3730\n  - split D_8007F504 base and offset; retain loop constants in locals: SN 2325\n  - pass &D_8008D8EC directly to func_80029B08; use temp_v0 for first resource store: SN 2070\n  - exact prototypes, pointer arg0, reordered constants: SN 2060\n  - reuse temp_v0 to load all constants: SN 2170\n  - standard register qualifiers on loop locals: SN 2060\n  - for-loop form: SN 4810\n  - use var_t1 for first resource store: SN 2060\n  - while-loop form: SN 4810\n  - typed s32* table pointers: SN 2210\n  - prove_chain fence_open: SN 920 from 2060\n  - prove_chain copy_use_fence: SN 315 from 920\n  - prove_chain run_weight_scope: SN 305 from 315\n  - run_weight_scope family, next 40 children: SN 305 unchanged\n\nFindings:\nCompiler/profile: SN64 GCC 2.8.1, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; the compiler map and 10/12 matched neighbours point to this profile. The 305 source is /tmp/br-pool-8b-func_8001C6C0-best305.c. The primary semantic fix was recognizing D_8008D8EC as the fixed record-table base, not a pointer variable; matched func_8001D488 confirms `var_a0 = &D_8008D8EC`. Correct signatures: func_800235F0(void*) and func_80029B08(s32,s32,s32), with the call's count as the third argument. Prove-chain improvements wrap real stores in one-shot nested scopes (`do { ... } while (0)`/blocks) to influence register allocation; they add no reads, stores, or dead behavior, but are compiler scaffolding. Remaining mismatch is 9 register-allocation rows plus 2 missing `move $t1,$v0` copies; specifically the cutoff and constant locals swap `$t2`/`$t4`. A focused 40-child run_weight_scope search did not improve. No profile change was applied; all SN results are diagnostic trials.",
+  "by": "manual-0002e7fcbcef42a5",
+  "created_at": 1796591115.459016,
+  "score_before": 5180,
+  "score_after": 5180,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
+ },
+ {
+  "function": "func_8001C6C0",
+  "text": "handed off at 305: see the note (16 approaches tried)",
+  "by": "manual-0002e7fcbcef42a5",
+  "created_at": 1796591127.608877,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
+ },
+ {
+  "function": "func_8001C6C0",
+  "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002612.2385302,
+  "score_before": 5825,
+  "score_after": 305,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
+ },
+ {
+  "function": "func_8001C6C0",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 4895 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5825 under its own settings, so func_8001C6C0 now builds with it (this function only; score 4895). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268665.573288,
+  "score_before": 5825,
+  "score_after": 4895
+ },
+ {
+  "function": "func_8001C6C0",
+  "text": "Not matched. Best 305 (97.6%) under sn-n64-281 -mfp64 (the function's own profile now), revision ace066c5d766c003855a. try_local_repairs with compare=true found no gain (best variant 305, others 920). Remaining diffs: the target loads D_8008CEB0 into $v0, stores it at +8, then copies it to $t1 with an explicit move; the candidate folds that copy away (var_t1 = temp_v0). The target also keeps 1 in $t4 (candidate uses $t2) and loads D_8007F504 into $v0 before adding 0x114 to $t0.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273165.1453729,
+  "score_before": 4895,
+  "score_after": 305,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
  }
 ]
