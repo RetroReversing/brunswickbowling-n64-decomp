@@ -5858,15 +5858,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67f1af854f70f56c8de936253667ef3d060832bf64085b9a4b13df7dd81c68c6"
  },
  {
-  "function": "deleteSaveSlot",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8143 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9108 under its own settings (the saved C: 7843); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002353.471234,
-  "score_before": 7843,
-  "score_after": 8143,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:482130dd063914950ea29471a83ee96725f04fbf662e39ae8924c34eca6b8e0a"
- },
- {
   "function": "updateCameraMatrix",
   "text": "Profile probe: this saved C scores 738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1563 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10630,15 +10621,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7180b04c94bad2132110bbbfe43cf0c43cdf45f552ea3a5b854a628e3746ff00"
  },
  {
-  "function": "deleteSaveSlot",
-  "text": "Not matched. Best under the function's own profile: 6045 (plain s32 copy loop). The alignment-branch version with a byte-wise unaligned path scored 6490, worse. The target has lwl/lwr pairs in the unaligned path, not byte copies, so the else path should be written with unaligned word reads (lwl/lwr-shaped, e.g. a u32 read via a packed struct or the m2c M2C_UNALIGNED32 form) and the aligned path as plain s32 copies. Under sn-n64-281 the handoff draft scored 8143 (-O1 profile); not measured by me. Block layout: per i in [arg1,5): base=arg0+i*0x94C; dst=base+0x1B3A; src=base+0x2486; copy 16 bytes per step until src reaches base+0x2DC6, then a 12-byte tail copy; after the loop, func_800580A0(arg0+0x49B6,0,0x94C) and func_80040914(D_8008EB34, arg0+0x1680, 0, -1).\nbyte-wise unaligned path: 6490 (worse than 6045)\n+445 vs saved best",
-  "by": "claude-haiku-68",
-  "created_at": 1797192332.358252,
-  "score_before": 8358,
-  "score_after": 6045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:482130dd063914950ea29471a83ee96725f04fbf662e39ae8924c34eca6b8e0a"
- },
- {
   "function": "func_80023FBC",
   "text": "Not matched. Rewrote as a clean switch(arg2) with cases 0x209/0x20A (shared), 0x20B, 0x20F, 0x210 and default return 1. Scored 4331 (worse than saved 3138). Two issues: (1) the switch compiles to a jump table in .rodata; the ROM's table is at D_80075CE0 (lui/addiu at 0x80023FD4). Linker says the candidate refers to .rodata+0x0 with no ROM address, so the table has to be reachable as D_80075CE0, not a compiler-emitted table; the candidate can't link as written. (2) Frame is 0x48 with s0/s1/ra saved and a spill at 0x3c; mine is 0x20. Case 0x20F reads p=D_80082780, x=p->4, and if p==arg0->8 then x=(p->4)->4; case 0x210 reads x=p->0, if x==arg0+8 then x=arg0->8; both then call func_800162E0(&D_80082780, x, 1). Next step: check whether the switch is better expressed as an if-chain (the target has no sign-extended compare past sltiu) to avoid the emitted table, then fix the frame by keeping arg0 in s1 across calls.",
   "by": "claude-haiku-69",
@@ -12013,14 +11995,6 @@
   "created_at": 1797268116.6569521,
   "score_before": 1545,
   "score_after": 1545
- },
- {
-  "function": "deleteSaveSlot",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8143 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9108 under its own settings (the saved C: 6045); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268124.606546,
-  "score_before": 6045,
-  "score_after": 8143
  },
  {
   "function": "func_80023FBC",
@@ -13494,14 +13468,6 @@
   "created_at": 1797284497.076808,
   "score_before": 2577,
   "score_after": 2147
- },
- {
-  "function": "deleteSaveSlot",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8143 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9108 under its own settings (the saved C: 5510); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284498.6664698,
-  "score_before": 5510,
-  "score_after": 8143
  },
  {
   "function": "func_8003051C",
@@ -20769,5 +20735,39 @@
   "created_at": 1797267998.981075,
   "score_before": 2392,
   "score_after": 1722
+ },
+ {
+  "function": "deleteSaveSlot",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8143 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9108 under its own settings (the saved C: 7843); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002353.471234,
+  "score_before": 7843,
+  "score_after": 8143,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:482130dd063914950ea29471a83ee96725f04fbf662e39ae8924c34eca6b8e0a"
+ },
+ {
+  "function": "deleteSaveSlot",
+  "text": "Not matched. Best under the function's own profile: 6045 (plain s32 copy loop). The alignment-branch version with a byte-wise unaligned path scored 6490, worse. The target has lwl/lwr pairs in the unaligned path, not byte copies, so the else path should be written with unaligned word reads (lwl/lwr-shaped, e.g. a u32 read via a packed struct or the m2c M2C_UNALIGNED32 form) and the aligned path as plain s32 copies. Under sn-n64-281 the handoff draft scored 8143 (-O1 profile); not measured by me. Block layout: per i in [arg1,5): base=arg0+i*0x94C; dst=base+0x1B3A; src=base+0x2486; copy 16 bytes per step until src reaches base+0x2DC6, then a 12-byte tail copy; after the loop, func_800580A0(arg0+0x49B6,0,0x94C) and func_80040914(D_8008EB34, arg0+0x1680, 0, -1).\nbyte-wise unaligned path: 6490 (worse than 6045)\n+445 vs saved best",
+  "by": "claude-haiku-68",
+  "created_at": 1797192332.358252,
+  "score_before": 8358,
+  "score_after": 6045,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:482130dd063914950ea29471a83ee96725f04fbf662e39ae8924c34eca6b8e0a"
+ },
+ {
+  "function": "deleteSaveSlot",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8143 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9108 under its own settings (the saved C: 6045); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268124.606546,
+  "score_before": 6045,
+  "score_after": 8143
+ },
+ {
+  "function": "deleteSaveSlot",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8143 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 9108 under its own settings (the saved C: 5510); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284498.6664698,
+  "score_before": 5510,
+  "score_after": 8143
  }
 ]

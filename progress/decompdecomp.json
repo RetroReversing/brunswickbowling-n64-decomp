@@ -17832,6 +17832,22 @@
    "timeout": 20,
    "function": "func_8001496C",
    "vram": 2147567980
+  },
+  "135640:2147619288": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "deleteSaveSlot",
+   "vram": 2147619288
   }
  },
  "instructions": "",
@@ -18528,7 +18544,8 @@
   "code_8000EBB0_023780": "common_code_8000EBB0_023780.h",
   "local_source_184683593732": "common_local_source_184683593732.h",
   "local_source_184683593749": "common_local_source_184683593749.h",
-  "code_8000EBB0_01496C": "common_code_8000EBB0_01496C.h"
+  "code_8000EBB0_01496C": "common_code_8000EBB0_01496C.h",
+  "code_8000EBB0_0211D8": "common_code_8000EBB0_0211D8.h"
  },
  "functions": {
   "func_80003390": {
@@ -20251,8 +20268,8 @@
   },
   "deleteSaveSlot": {
    "vram": 2147619288,
-   "best_score": 5510,
-   "best_by": ""
+   "matched_by": "manual-7ef9da244fe14670",
+   "readable": false
   },
   "initPlayerBlock": {
    "vram": 2147619620,
