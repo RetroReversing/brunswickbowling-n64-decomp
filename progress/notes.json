@@ -9534,24 +9534,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cf55a0f4da41784b0d33ae7cd6c6496f12055204462caba31f45b30321092b0"
  },
  {
-  "function": "func_80023780",
-  "text": "Clock handoff at best 3969 (attempt 184683624776, revision 40e6ccd4b6eff58de4f6). Private source/trial evidence preserved at /tmp/br-func_80023780-evidence/. The initial draft failed at the second +0x74 callback call because it declared a fixed 3-argument prototype; target only sets a0 at both call sites, while a1/a2 on the first call are live values used for callback lookup/global base. Matched neighboring func_800233FC, func_80023634 and func_8001ED08 call +0x74 with one argument. One-arg callback source improved score 6088\u21924753; shared s32 count local (signed extension from target lh at 0x4A/0x4C) improved 4753\u21923969. Callback contract/object identity is still inferred, not proven. Remaining mismatch is frame 0x40 target vs 0x28 candidate. Target stores at sp+0x18/+0x20/+0x28 have no later loads and no stack address is passed, so do not add padding or invent locals. Source-order and branch-pointer-reuse probes were identical at 3969; global_head local regressed to 4199.",
-  "by": "manual-7c3b448aeb6c4355",
-  "created_at": 1797117311.31494,
-  "score_before": 6088,
-  "score_after": 3969,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea33bf176ae93b283e3299f6c69785c5f1dbca93b0eb62c20b3c09b4479b245d"
- },
- {
-  "function": "func_80023780",
-  "text": "Clock-authorized handoff; details are in the recorded function note and private evidence at /tmp/br-func_80023780-evidence/. Best remains 3969 (attempt 184683624776). Callback contract caveat and stack-padding warning are preserved.",
-  "by": "manual-7c3b448aeb6c4355",
-  "created_at": 1797117318.986852,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea33bf176ae93b283e3299f6c69785c5f1dbca93b0eb62c20b3c09b4479b245d"
- },
- {
   "function": "buildRotationMatrixX",
   "text": "Hand-off of func_8004C690: best 210 (4 differing rows) in /tmp/dd-br-dec12-p5g/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | neg.s $f4, $f20\n  < | neg.s $f20, $f20 | \n  r | swc1 $f20, 0x24($s0) | swc1 $f4, 0x24($s0)\n  r | swc1 $f20, 0x1c($s0) | swc1 $f4, 0x1c($s0)\n\nRegister pairs (explain_regs.py):\n  $f4 where the target has $f20 (2 rows):\n  why not $f20: block-local: local-alloc gives quantities registers in priority order and $f20 was taken or tied up in that block (also in $f20: pseudo 75 (0.33), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - baseline saved best: 210, four remaining negation rows\n  - f64 second-call return staged in temp_fv0_64 then cast after D_80079B98 load: 210, four rows\n  - staged f64 plus in-place temp_fs0_2 negate: 972; extra FPU save/frame\n  - in-place temp_fs0_2 negate on saved source: 972; pass dump maps first result to f22\n  - nested scope for separate negated local on staged source: 210, identical diff\n  - direct negated field expressions on staged source: 210, identical diff\n\nFindings:\nTarget uses the first helper result in $f20 and emits neg.s $f20,$f20 after storing positive m18. Saved 210 source emits neg.s $f4,$f20 and two stores via f4; only four rows remain. Pass dump for the exact 210 source maps first result pseudo75 to f20 (3 refs, 9 live) and separate neg pseudo76 to f4 (3 refs, 4 live). In-place source pass dump maps first result pseudo75 to f22 (6 refs, 12 live) while input pseudo77 holds f20 across helper two, triggering extra saved FPU register and score 972. Candidate scheduler truncates helper-one double result before helper two; target schedules cvt.s.d into helper-two call delay slot, apparently allowing f20 reuse after argument copy. No candidate reached better than 210; current saved best remains 210. Untested target-backed next idea: call helper one with temp_fs0 then helper two with (f64)arg0, so exact f32-to-f64 conversion is recomputed and input local may die earlier, while preserving argument values and call order. Parent directed no further judges after app move-on 4/4. Clock hand-off allowed at 45.3 minutes.",
   "by": "manual-ff8045b2a8814ce4",
@@ -11960,15 +11942,6 @@
   "created_at": 1797220620.9002318,
   "score_before": 390,
   "score_after": 390
- },
- {
-  "function": "func_80023780",
-  "text": "Not matched after 3 compiles. Best stays the saved 3969. My rewrites score 3984 (ee0ad1a2e30c) and 3989 (82c37ec2fc92). Both compile now; the callback cast `typedef s32 (*CbFn)(void *)` fixes the m2c 'too few arguments' error.\n\nWhy it stalls: the target frame is -0x40 with s0,s1,s2,ra saved at 0x30..0x3c (no s3). Candidates save s0..s3 and ra, so the frame and register roles are off. The target keeps &D_80082780 in s2 (passed as a0 to func_800162E0 via addu $a0,$s2,$zero). The candidates put &D_80082780 in s3. Padding the locals only grows the frame by saving more s-registers.\n\nNext step: pin &D_80082780 to a single local `void **gp = &D_80082780;` used for both calls, and drop the extra pointer temps so only s0..s2 are needed. Then re-tune locals for the 0x40 frame. Untested.",
-  "by": "claude-haiku-69",
-  "created_at": 1797221491.7632089,
-  "score_before": 3969,
-  "score_after": 3969,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea33bf176ae93b283e3299f6c69785c5f1dbca93b0eb62c20b3c09b4479b245d"
  },
  {
   "function": "handleSlotMenuEvent",
@@ -20769,5 +20742,32 @@
   "score_before": 42808,
   "score_after": 39025,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
+ },
+ {
+  "function": "func_80023780",
+  "text": "Clock handoff at best 3969 (attempt 184683624776, revision 40e6ccd4b6eff58de4f6). Private source/trial evidence preserved at /tmp/br-func_80023780-evidence/. The initial draft failed at the second +0x74 callback call because it declared a fixed 3-argument prototype; target only sets a0 at both call sites, while a1/a2 on the first call are live values used for callback lookup/global base. Matched neighboring func_800233FC, func_80023634 and func_8001ED08 call +0x74 with one argument. One-arg callback source improved score 6088\u21924753; shared s32 count local (signed extension from target lh at 0x4A/0x4C) improved 4753\u21923969. Callback contract/object identity is still inferred, not proven. Remaining mismatch is frame 0x40 target vs 0x28 candidate. Target stores at sp+0x18/+0x20/+0x28 have no later loads and no stack address is passed, so do not add padding or invent locals. Source-order and branch-pointer-reuse probes were identical at 3969; global_head local regressed to 4199.",
+  "by": "manual-7c3b448aeb6c4355",
+  "created_at": 1797117311.31494,
+  "score_before": 6088,
+  "score_after": 3969,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea33bf176ae93b283e3299f6c69785c5f1dbca93b0eb62c20b3c09b4479b245d"
+ },
+ {
+  "function": "func_80023780",
+  "text": "Clock-authorized handoff; details are in the recorded function note and private evidence at /tmp/br-func_80023780-evidence/. Best remains 3969 (attempt 184683624776). Callback contract caveat and stack-padding warning are preserved.",
+  "by": "manual-7c3b448aeb6c4355",
+  "created_at": 1797117318.986852,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea33bf176ae93b283e3299f6c69785c5f1dbca93b0eb62c20b3c09b4479b245d"
+ },
+ {
+  "function": "func_80023780",
+  "text": "Not matched after 3 compiles. Best stays the saved 3969. My rewrites score 3984 (ee0ad1a2e30c) and 3989 (82c37ec2fc92). Both compile now; the callback cast `typedef s32 (*CbFn)(void *)` fixes the m2c 'too few arguments' error.\n\nWhy it stalls: the target frame is -0x40 with s0,s1,s2,ra saved at 0x30..0x3c (no s3). Candidates save s0..s3 and ra, so the frame and register roles are off. The target keeps &D_80082780 in s2 (passed as a0 to func_800162E0 via addu $a0,$s2,$zero). The candidates put &D_80082780 in s3. Padding the locals only grows the frame by saving more s-registers.\n\nNext step: pin &D_80082780 to a single local `void **gp = &D_80082780;` used for both calls, and drop the extra pointer temps so only s0..s2 are needed. Then re-tune locals for the 0x40 frame. Untested.",
+  "by": "claude-haiku-69",
+  "created_at": 1797221491.7632089,
+  "score_before": 3969,
+  "score_after": 3969,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea33bf176ae93b283e3299f6c69785c5f1dbca93b0eb62c20b3c09b4479b245d"
  }
 ]
