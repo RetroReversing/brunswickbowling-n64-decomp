@@ -5227,15 +5227,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
  },
  {
-  "function": "func_800233B0",
-  "text": "SN64 baseline 1105 (12/19 instructions). func_800233B0 removes nodes from a circular doubly-linked list whose sentinel is arg0+8. The matched caller passes no explicit arguments but leaves $a0 unchanged, so the callee pointer models ambient $a0. Typed-link, node-slot, and two-slot traversals scored 1210, 1337 and 1597, all worse. Target uses 0x10 stack frame, node at 0(sp), sentinel at 8(sp), and loop back to +0x10. Private sources: /tmp/dd-br-dec11-5j-handoff.\nTyped link 1210; node slot 1337; two slots 1597.\nTry a nonvolatile local structure that preserves node/sentinel in stack slots 0 and 8 without changing ambient $a0.",
-  "by": "manual-81f81dea3ec347e3",
-  "created_at": 1796979476.348376,
-  "score_before": 1335,
-  "score_after": 1105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89663549b82c25bf83593e3ec1b09479d77b05393ad3213725bc30b6651cdc4f"
- },
- {
   "function": "formatOrdinal",
   "text": "Verified semantic error in saved best: its switch assigns case 3 -> 0x6E (n) and case 2 -> 0x72 (r), but target assembly does the reverse: the `beq v1,2` edge reaches .L80025168 with `addiu v0,0x6E`, while the case-3 edge reaches .L80025170 with `addiu v0,0x72`; case1 remains s,t. Swapping just these two constants produced KMC score3115 (saved best3095), so keep the better saved candidate until a faithful combined edit improves it. Tested source: /tmp/dd-br-dec11-2a/candidate_case_constants.c. Target evidence from `get_assembly` for func_80025084, lines around .L80025158-.L8002517C.",
   "by": "manual-19c29976b47a4ab8",
@@ -11682,14 +11673,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8cafc42588a02fc0bc8bc8c6dee40715783b1a5423d891a1a1a2d3d42c1c4997"
  },
  {
-  "function": "func_800233B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session reached its 10-claim maximum. No compile was run on this function.",
-  "by": "claude-haiku-68",
-  "created_at": 1797199033.213697,
-  "score_before": 1105,
-  "score_after": 1105
- },
- {
   "function": "func_8001496C",
   "text": "Struct-init of 16 args (arg3 unused, arg4 -> off 8, arg16 byte -> off 0x38, returns arg0). Target loads arg16 (0x40(sp)) into v1 first, then stores a1/a2 with v0=a0, then interleaves stack loads in pairs. Plain s32 *p stores (no volatile) gives 3541 and s0/s1 spills; volatile unsigned arg12/13 + volatile int arg16 with explicit stores gives 1831; the earlier saved best 1543 (same volatile prototype, 'do{}while(0)' style) is closer. Tried: 3 compiles, no progress past 1543 in ordering.\nvolatile prototype with explicit stores\nscore 1831; load/store order differs",
   "by": "claude-haiku-68",
@@ -11828,15 +11811,6 @@
   "created_at": 1797205363.035074,
   "score_before": 460,
   "score_after": 460
- },
- {
-  "function": "func_800233B0",
-  "text": "Plain list-unlink loop (sentinel = arg0+8, node = sentinel->next, next->prev = node->prev, node->prev->next = next, node = next) scores 1425, worse than the saved 1105. The target has a 0x10 stack frame: it stores the sentinel/arg0 at 8(sp) and spills a 4-byte value at 0(sp), reloading it as a pointer (`lw $v0,($sp); lw $v0,($v0)`), so the unlink goes through a local slot, not a plain pointer. Next step: model the spilled value as a local `Node *` whose address is taken (or a volatile slot) and see whether the load order matches.",
-  "by": "claude-haiku-69",
-  "created_at": 1797205523.119766,
-  "score_before": 1105,
-  "score_after": 1105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89663549b82c25bf83593e3ec1b09479d77b05393ad3213725bc30b6651cdc4f"
  },
  {
   "function": "resetMatchSession",
@@ -20769,5 +20743,31 @@
   "created_at": 1797267998.630676,
   "score_before": 1600,
   "score_after": 1580
+ },
+ {
+  "function": "func_800233B0",
+  "text": "SN64 baseline 1105 (12/19 instructions). func_800233B0 removes nodes from a circular doubly-linked list whose sentinel is arg0+8. The matched caller passes no explicit arguments but leaves $a0 unchanged, so the callee pointer models ambient $a0. Typed-link, node-slot, and two-slot traversals scored 1210, 1337 and 1597, all worse. Target uses 0x10 stack frame, node at 0(sp), sentinel at 8(sp), and loop back to +0x10. Private sources: /tmp/dd-br-dec11-5j-handoff.\nTyped link 1210; node slot 1337; two slots 1597.\nTry a nonvolatile local structure that preserves node/sentinel in stack slots 0 and 8 without changing ambient $a0.",
+  "by": "manual-81f81dea3ec347e3",
+  "created_at": 1796979476.348376,
+  "score_before": 1335,
+  "score_after": 1105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89663549b82c25bf83593e3ec1b09479d77b05393ad3213725bc30b6651cdc4f"
+ },
+ {
+  "function": "func_800233B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session reached its 10-claim maximum. No compile was run on this function.",
+  "by": "claude-haiku-68",
+  "created_at": 1797199033.213697,
+  "score_before": 1105,
+  "score_after": 1105
+ },
+ {
+  "function": "func_800233B0",
+  "text": "Plain list-unlink loop (sentinel = arg0+8, node = sentinel->next, next->prev = node->prev, node->prev->next = next, node = next) scores 1425, worse than the saved 1105. The target has a 0x10 stack frame: it stores the sentinel/arg0 at 8(sp) and spills a 4-byte value at 0(sp), reloading it as a pointer (`lw $v0,($sp); lw $v0,($v0)`), so the unlink goes through a local slot, not a plain pointer. Next step: model the spilled value as a local `Node *` whose address is taken (or a volatile slot) and see whether the load order matches.",
+  "by": "claude-haiku-69",
+  "created_at": 1797205523.119766,
+  "score_before": 1105,
+  "score_after": 1105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89663549b82c25bf83593e3ec1b09479d77b05393ad3213725bc30b6651cdc4f"
  }
 ]
