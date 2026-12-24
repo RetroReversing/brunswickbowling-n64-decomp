@@ -146576,6 +146576,108 @@
    "vram": 2147813236,
    "unit": "local_source_184683594843",
    "mode": "rom"
+  },
+  "buildFontSprite": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "86294e4246bfeed98fc6f33de1381c8caf4f19192eba5dfa86cc0489b54b4105",
+   "recorded_at": 1798147745.6556191,
+   "attempt_id": 184683633469,
+   "source_sha256": "805383509361162c8ac7c016ae0414199611f3c39932337ecef6e0e979c18bf2",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "692a0297458b6728572217a7d142a134bd6d9fa0e36c483465bdd449228b4ef6",
+   "relocations_sha256": "c737f0fc51d6cb92a724d2e608e4fd4226f564a23d2762220616aad82a0c3a24",
+   "vram": 2147718464,
+   "unit": "code_8000EBB0_039540",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -148458,7 +148560,8 @@
   "db70b34962a098fb5f369c17bae2af2a86c8b3203372e477468a752854103729": "typedef struct { f64 x, y, z; } Vec3d_80042E00;\nf32 vec3Length(Vec3d_80042E00 v);\nVec3d_80042E00 divVec3dByScalar(Vec3d_80042E00 v, f32 divisor);\n\nVec3d_80042E00 func_80042E00(Vec3d_80042E00 v) {\n    Vec3d_80042E00 result;\n    Vec3d_80042E00 temp;\n    temp = divVec3dByScalar(v, vec3Length(v));\n    result = temp;\n    return result;\n}\n",
   "9f16048c4d6c0ebc2376d32624ec4f596af67affc9509dab976f945c41aa90df": "typedef struct {\n    void (*func)(u32);\n    u16 type;\n    u16 id;\n} RecordEntry;\n\nextern RecordEntry recordTable[];\nextern u32 recordCount;\nextern s8 *gfxDlCursor;\n\nvoid func_80051AA4(s32 arg0, s32 arg1) {\n    s8 *gfx;\n    u32 i;\n\n    gfx = gfxDlCursor;\n    for (i = 0; i < recordCount; i++) {\n        RecordEntry *entry = &recordTable[i];\n        if (entry->id == arg0 && entry->type == arg1) {\n            gfxDlCursor = gfx;\n            entry->func(i);\n            gfx = gfxDlCursor;\n        }\n    }\n    gfxDlCursor = gfx;\n}\n",
   "f3b9fe419952c88fefd5737f310bcff868989d9e09dd1c08fdde62479419ea12": "typedef struct { u32 w0; u32 w1; } Words;\ntypedef union { Words words; long long force; } Gfx;\ntypedef struct { f32 m[4][4]; } MtxF;\ntypedef struct { s32 m[4][4]; } Mtx;\n\ntypedef struct Camera {\n    s32 pad0;\n    struct Camera *next;\n    s32 pad8[2];\n    f32 pos[3];\n    f32 rotZ;\n    f32 rotX;\n    f32 rotY;\n    u32 external;\n    u8 pad2C[0x70 - 0x2C];\n    u16 flags;\n    u16 id;\n    s16 x;\n    s16 y;\n    s16 w;\n    s16 h;\n    u8 pad7C[0x80 - 0x7C];\n    u8 viewport[0x10];\n    u8 pad90[0x9C - 0x90];\n    u32 fillColor;\n    Mtx projection[2];\n    Mtx view[2];\n    u16 perspNorm[4];\n} Camera;\n\nextern Camera *spritePool;\nextern Camera *D_8009CDDC;\nextern s32 D_8009CE08;\nextern s32 D_8009CC48;\nextern s32 D_8009CD84;\nextern s32 systemInitFlag;\nextern Gfx *gfxDlCursor;\nextern MtxF D_80096F70;\nextern Mtx D_80095E60;\nextern u8 D_8009CDE0[];\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\n\nextern void func_8004DBC4(void);\nextern void endGfxDisplayList(void);\nextern void rotateVectorPairAngle(MtxF *, f32);\nextern void rotateVectorPair(MtxF *, f32);\nextern void rotateFramePlane(MtxF *, f32);\nextern void mtxMulVec3(MtxF *, f32 *, f32 *);\nextern void guMtxF2L(MtxF *, Mtx *);\nextern void func_80071430(void *, s32);\nextern void osWritebackDCache(void *, s32);\n\n#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define gDma1p(pkt, c, s, l, p) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL((c), 24, 8) | _SHIFTL((p), 16, 8) | _SHIFTL((l), 0, 16)); _g->words.w1 = (u32)(s); }\n#define gSPViewport(pkt, v) gDma1p(pkt, 3, v, 0x10, 0x80)\n#define gSPMatrix(pkt, m, p) gDma1p(pkt, 1, m, 0x40, p)\n#define gImmp1(pkt, c, p0) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL((c), 24, 8); _g->words.w1 = (u32)(p0); }\n#define gSPClearGeometryMode(pkt, word) gImmp1(pkt, 0xB6, word)\n#define gSPTexture(pkt, s, t, level, tile, on) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xBB, 24, 8) | _SHIFTL((level), 11, 3) | _SHIFTL((tile), 8, 3) | _SHIFTL((on), 0, 8)); _g->words.w1 = (_SHIFTL((s), 16, 16) | _SHIFTL((t), 0, 16)); }\n#define gMoveWd(pkt, index, offset, data) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xBC, 24, 8) | _SHIFTL((offset), 8, 16) | _SHIFTL((index), 0, 8)); _g->words.w1 = (u32)(data); }\n#define gSPPerspNormalize(pkt, s) gMoveWd(pkt, 0x0E, 0, (s))\n#define gSPSetOtherMode(pkt, cmd, sft, len, data) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(cmd, 24, 8) | _SHIFTL(sft, 8, 8) | _SHIFTL(len, 0, 8)); _g->words.w1 = (u32)(data); }\n#define gDPSetRenderMode(pkt, c0, c1) gSPSetOtherMode(pkt, 0xB9, 3, 29, (c0) | (c1))\n#define gDPSetCycleType(pkt, type) gSPSetOtherMode(pkt, 0xBA, 20, 2, type)\n#define gDPSetColor(pkt, c, d) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(c, 24, 8); _g->words.w1 = (u32)(d); }\n#define gDPSetFillColor(pkt, d) gDPSetColor(pkt, 0xF7, d)\n#define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) { Gfx *_g = (Gfx *)(pkt); \\\n  _g->words.w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((int)((float)(ulx) * 4.0F), 12, 12) | _SHIFTL((int)((float)(uly) * 4.0F), 0, 12); \\\n  _g->words.w1 = _SHIFTL(mode, 24, 2) | _SHIFTL((int)((float)(lrx) * 4.0F), 12, 12) | _SHIFTL((int)((float)(lry) * 4.0F), 0, 12); }\n#define gDPFillRectangle(pkt, ulx, uly, lrx, lry) { Gfx *_g = (Gfx *)(pkt); \\\n  _g->words.w0 = (_SHIFTL(0xF6, 24, 8) | _SHIFTL((lrx), 14, 10) | _SHIFTL((lry), 2, 10)); \\\n  _g->words.w1 = (_SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10)); }\n#define gDPPipeSync(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xE7, 24, 8); _g->words.w1 = 0; }\n\nvoid func_8004E440(void) {\n    Camera *cam = spritePool;\n    Gfx *gfx;\n    MtxF mtx;\n    f32 pos[3];\n\n    func_8004DBC4();\n    for (cam = cam->next; cam != NULL; cam = cam->next) {\n        systemInitFlag++;\n        if (!(cam->flags & 0x8000)) {\n            gfx = gfxDlCursor;\n            D_8009CDDC = cam;\n            D_8009CE08 = cam->id;\n            if (cam->external == 0) {\n                mtx = D_80096F70;\n                rotateVectorPairAngle(&mtx, cam->rotX);\n                rotateVectorPair(&mtx, cam->rotY);\n                rotateFramePlane(&mtx, cam->rotZ);\n                pos[0] = cam->pos[0];\n                pos[1] = cam->pos[1];\n                pos[2] = cam->pos[2];\n                mtxMulVec3(&mtx, mtx.m[3], pos);\n                guMtxF2L(&mtx, &cam->view[D_8009CC48]);\n            }\n            gSPViewport(gfx++, cam->viewport);\n            gSPClearGeometryMode(gfx++, 0x1F3205);\n            gSPTexture(gfx++, 0, 0, 0, 0, 0);\n            if (!(cam->flags & 0x1000)) {\n                gSPPerspNormalize(gfx++, cam->perspNorm[D_8009CD84]);\n            }\n            if (cam->flags & 0x4000) {\n                gDPSetRenderMode(gfx++, 0x0F0A4000, 0);\n                gDPSetCycleType(gfx++, 3 << 20);\n                gDPSetFillColor(gfx++, cam->fillColor);\n                gDPSetScissor(gfx++, 0, 0, 0, defaultViewWidth, defaultViewHeight);\n                gDPFillRectangle(gfx++, cam->x, cam->y, cam->x + cam->w - 1, cam->y + cam->h - 1);\n                gDPPipeSync(gfx++);\n            }\n            gSPMatrix(gfx++, &cam->projection[D_8009CD84], 3);\n            gSPMatrix(gfx++, &cam->view[D_8009CC48], 1);\n            gSPMatrix(gfx++, &D_80095E60, 2);\n            gfxDlCursor = gfx;\n            func_80071430(D_8009CDE0, 0);\n            osWritebackDCache(&cam, sizeof(Camera));\n        }\n    }\n    endGfxDisplayList();\n}\n",
-  "fa82fb3b1ce4fbd7d14fe994ae8a52130a046c18b5498d5c010e095357c178b3": "s32 strncmp();\nvoid dmaReadUnaligned();\nextern u32 scoreRecordCount;\nextern s32 D_8009DA68;\nextern char scoreRecordsRom[];\n\ntypedef struct {\n    char name[0x10];\n    s32 id;\n    s32 romOffset;\n    s32 value;\n    char pad1C[4];\n    s32 flags;\n    char pad24[4];\n} ScoreRec;\n\nextern ScoreRec *scoreRecords;\nextern ScoreRec *D_8009DA74;\n\nScoreRec *func_80050774(char *name, s32 *id) {\n    u32 i;\n    ScoreRec *rec = scoreRecords;\n\n    for (i = 0; i < scoreRecordCount; i++, rec++) {\n        if (rec->id == *id && strncmp(name, rec->name, 0x10) == 0) {\n            D_8009DA74 = rec;\n            if (rec->flags & 7) {\n                dmaReadUnaligned(rec->romOffset + scoreRecordsRom, &D_8009DA68, 4);\n                rec->value = D_8009DA68;\n            }\n            return rec;\n        }\n    }\n    return 0;\n}\n"
+  "fa82fb3b1ce4fbd7d14fe994ae8a52130a046c18b5498d5c010e095357c178b3": "s32 strncmp();\nvoid dmaReadUnaligned();\nextern u32 scoreRecordCount;\nextern s32 D_8009DA68;\nextern char scoreRecordsRom[];\n\ntypedef struct {\n    char name[0x10];\n    s32 id;\n    s32 romOffset;\n    s32 value;\n    char pad1C[4];\n    s32 flags;\n    char pad24[4];\n} ScoreRec;\n\nextern ScoreRec *scoreRecords;\nextern ScoreRec *D_8009DA74;\n\nScoreRec *func_80050774(char *name, s32 *id) {\n    u32 i;\n    ScoreRec *rec = scoreRecords;\n\n    for (i = 0; i < scoreRecordCount; i++, rec++) {\n        if (rec->id == *id && strncmp(name, rec->name, 0x10) == 0) {\n            D_8009DA74 = rec;\n            if (rec->flags & 7) {\n                dmaReadUnaligned(rec->romOffset + scoreRecordsRom, &D_8009DA68, 4);\n                rec->value = D_8009DA68;\n            }\n            return rec;\n        }\n    }\n    return 0;\n}\n",
+  "805383509361162c8ac7c016ae0414199611f3c39932337ecef6e0e979c18bf2": "typedef struct {\n    char pad0[0x8];\n    u16 **m8;\n    char padC[0x18];\n    u8 *m24;\n    char pad28[0x14];\n    u16 *m3C;\n} FontState;\n\nextern FontState currentFont;\n\nvoid buildFontSprite(void) {\n    s32 i;\n    s32 j;\n    s32 k;\n    s32 red;\n    s32 blue;\n\n    memcpy(currentFont.m3C, currentFont.m24, 32);\n    currentFont.m8[0] = currentFont.m3C;\n    for (k = 0; k < 16; k++) {\n        currentFont.m3C[k + 16] = currentFont.m3C[k];\n    }\n    currentFont.m3C[0x11] = currentFont.m3C[0];\n    currentFont.m3C[0x18] = currentFont.m3C[0];\n    currentFont.m8[1] = currentFont.m3C + 0x10;\n    i = 0;\n    while (1) {\n        if (i >= 2) {\n            break;\n        }\n        for (j = 0, blue = 0x1F; j < 8; j++) {\n            currentFont.m3C[0x20 + i * 16 + j] = 0xFFFF;\n        }\n        red = 0x1F << 11;\n        for (j = 8; j < 16; j++) {\n            currentFont.m3C[0x20 + i * 16 + j] = (red & 0xF800) | 0x7C0 | (blue << 1) | 1;\n        }\n        i++;\n    }\n    currentFont.m3C[0x20] = currentFont.m3C[0x30] = currentFont.m3C[0];\n    currentFont.m3C[0x21] = currentFont.m3C[1];\n    currentFont.m3C[0x31] = currentFont.m3C[0];\n    currentFont.m3C[0x28] = currentFont.m3C[1] | 1;\n    currentFont.m3C[0x38] = currentFont.m3C[0];\n    currentFont.m8[2] = currentFont.m3C + 0x20;\n    currentFont.m8[3] = currentFont.m3C + 0x30;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

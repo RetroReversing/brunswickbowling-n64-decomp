@@ -8488,15 +8488,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
  },
  {
-  "function": "buildFontSprite",
-  "text": "Not matched. Best measured 1940 (84.9%): a 32-byte memcpy from D_8008CCB0.m24 to D_8008CCB0.m3C is inlined by the compiler as lwl/lwr/swl/swr, which matches the target. The 16-entry u16 copy loop, the 0xFFFF fill of indices 0x20..0x3F, and the tail stores match. Each loop reloads D_8008CCB0.m3C (the store aliases the struct), which is needed to match. Remaining diff: register allocation in the inlined copy (target t4..t7, mine t1..t5) and the stack/branch layout of the loop entry. Tried: local loop counter renames (1940, 1970, 1995), and the shared-variable variant (worse). Next step: try hoisting the first memcpy's temporaries or changing the counter type to get t4..t7 for the copy.\nLocal loop counter renames and a shared counter for the 0xFFFF fill.\nBest 1940 with the blk/i loop-counter rename; register diff persists.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193710.4448671,
-  "score_before": 11580,
-  "score_after": 1940,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:55b421652a90319e990713feb6c50c732e9c1a943a127d853c8e734e3c9a212b"
- },
- {
   "function": "serviceCartMailbox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C attempt this turn. The target is a state machine that polls MMIO at 0xB1FFFFF0 and writes 0xB1FFFFFC, with a 10-case switch (index r0-16, cases 16..25) dispatched through a jump table at D_80079CC0. read_data cannot read D_80079CC0 (\"not in a loaded part of the ROM\"), so the case-to-target mapping is unverified. The saved C's switch cases are guesses, and its repair artifacts (__fence_, __repair_rows) don't reflect the target. Next step: get the jump table bytes (split the ROM segment or report_data_region for D_80079CC0) before tuning the switch; then rewrite the outer loop as: wait while get()==0 (spinDelay 0x3E8); r0==2 branch; else store 0x101, spin while get()==r0, then dispatch on r0-16.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 3538,
   "score_after": 3319,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:695888a33a28335621a31fe346772f3b72eb418df33c12ab020c951f2abf726b"
+ },
+ {
+  "function": "buildFontSprite",
+  "text": "Not matched. Best measured 1940 (84.9%): a 32-byte memcpy from D_8008CCB0.m24 to D_8008CCB0.m3C is inlined by the compiler as lwl/lwr/swl/swr, which matches the target. The 16-entry u16 copy loop, the 0xFFFF fill of indices 0x20..0x3F, and the tail stores match. Each loop reloads D_8008CCB0.m3C (the store aliases the struct), which is needed to match. Remaining diff: register allocation in the inlined copy (target t4..t7, mine t1..t5) and the stack/branch layout of the loop entry. Tried: local loop counter renames (1940, 1970, 1995), and the shared-variable variant (worse). Next step: try hoisting the first memcpy's temporaries or changing the counter type to get t4..t7 for the copy.\nLocal loop counter renames and a shared counter for the 0xFFFF fill.\nBest 1940 with the blk/i loop-counter rename; register diff persists.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193710.4448671,
+  "score_before": 11580,
+  "score_after": 1940,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:55b421652a90319e990713feb6c50c732e9c1a943a127d853c8e734e3c9a212b"
  }
 ]
