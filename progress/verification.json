@@ -142703,6 +142703,108 @@
    "vram": 2147657872,
    "unit": "local_source_184683594232",
    "mode": "rom"
+  },
+  "func_80050204": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "f9f8ab1f87eebaacfe61b4c2e19f371334605ca397e08ef48ad2dc6b7cd1a86d",
+   "recorded_at": 1798138717.899683,
+   "attempt_id": 184683633253,
+   "source_sha256": "c92ab047fe89644d70427aad319b51c3f2614d80f6965192f99aa3ce007efd73",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 481,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594836",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "ee5b7e08b602f7c4c1d70fff08ad666c0e69c958edf5e861d6638a6f6ad5ff61",
+   "relocations_sha256": "1450581be6cda649c3590be57e7eee1974f0069271fa112e317c822c1bb406f4",
+   "vram": 2147811844,
+   "unit": "local_source_184683594836",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -144547,7 +144649,8 @@
   "7138e86173508c46321c5cff851935d6ee78166d54a0198cf91c029746688c78": "typedef struct {\n    s32 money;\n    s32 total;\n    u16 count;\n    u16 mA;\n    u16 mC;\n    u16 mE;\n    u16 m10;\n    u16 m12;\n    u16 m14;\n    u16 m16;\n    u16 m18;\n    u16 m1A;\n    u16 m1C;\n    u16 m1E;\n    u16 m20;\n    u16 m22;\n    u16 m24;\n    u16 m26;\n    u8 m28;\n} Stats;\ntypedef struct {\n    u8 pad0[0x24];\n    s32 m24;\n    u8 pad28[7];\n    s8 m2F;\n    u8 pad30[0x1C];\n    Stats *m4C;\n    Stats *m50;\n} Player;\ntypedef struct {\n    s32 m0;\n    s32 m4;\n} HudRec;\ntypedef struct {\n    Stats *r[2];\n} Pair;\n\nvoid sprintfToBuffer();\nvoid drawTextLine();\nvoid drawHudRec();\nvoid formatDollarAmount();\nvoid formatAverage();\nvoid formatOrdinal();\ns32 stringLength();\n\nextern HudRec hudRec;\nextern s32 hudSuppressFlag;\nextern s32 currentPlayer;\nextern Player *playerNameTable[];\nextern s32 D_80082760;\nextern s32 tvRoundCounter;\nextern char D_8008CEB0[];\nextern char assignControllerText[];\nextern char strFmtInt[];\nextern char averageNotAvailable[];\nextern char D_80076178[], D_80076384[], D_80076404[], D_8007640C[], D_80076414[], D_80076420[];\nextern char D_80076430[], D_8007643C[], D_80076444[], D_8007644C[], D_80076460[], D_80076474[];\nextern char D_80076484[], D_80076494[], D_800764A0[], D_800764B4[], D_800764BC[], D_800764C4[];\nextern char D_800764D0[], D_800764DC[], D_800764E8[];\n\nstatic __inline__ Stats *orNull(Stats **stats) {\n    Stats *result = NULL;\n    if (*stats != NULL) {\n        result = *stats;\n    }\n    return result;\n}\n\nvoid drawPlayerStatsSheet(void) {\n    char buf[0x100];\n    char ord[8];\n    s32 columnX[2];\n    char *titles[2];\n    Pair records;\n    Pair sources;\n    s32 savedMode;\n    s32 savedSuppress;\n    s32 i;\n    s32 number;\n    s16 labelX;\n    s32 line;\n    Player *player;\n    char *group;\n\n    savedSuppress = hudSuppressFlag;\n    savedMode = hudRec.m4;\n    hudSuppressFlag = 1;\n    hudRec.m4 = 1;\n    drawHudRec(&hudRec, 0x64, 0x23, 0, 0x1B8, 0xAA, 0, 0, 0, 2, 0);\n    player = playerNameTable[currentPlayer];\n    number = player->m2F + 1;\n    drawTextLine(D_8008CEB0, 1, 1, 0x140, 0x29, player);\n    if (playerNameTable[currentPlayer]->m24 != 0) {\n        group = D_80076404;\n    } else {\n        group = D_8007640C;\n    }\n    sprintfToBuffer(buf, D_80076414, group);\n    if (D_80082760 != 0) {\n        formatOrdinal(ord, number % 100000);\n        sprintfToBuffer(buf + stringLength(buf), D_80076420, ord);\n    }\n    drawTextLine(assignControllerText, 1, 1, 0x140, 0x37, buf);\n    labelX = 0x78;\n    columnX[0] = 0x172;\n    columnX[1] = 0x1E0;\n    if (D_80082760 == 0) {\n        labelX = 0xA5;\n        columnX[0] = 0x1B3;\n    }\n    titles[0] = D_80076430;\n    titles[1] = D_8007643C;\n    do { } while (0);\n    sources.r[0] = orNull(&playerNameTable[currentPlayer]->m50);\n    sources.r[1] = orNull(&playerNameTable[currentPlayer]->m4C);\n    records = sources;\n    i = 0;\n    while (1) {\n        if (i > D_80082760) {\n            break;\n        }\n        line = 0x4B;\n        drawTextLine(assignControllerText, 1, 1, (s16) columnX[i], (s16) line, titles[i]);\n        line = 0x55;\n        formatDollarAmount(records.r[i]->money, buf);\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_80076384);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        switch (records.r[i]->m26) {\n        case 0:\n            *(s32 *) buf = *(s32 *) averageNotAvailable;\n            break;\n        case 1:\n            formatOrdinal(ord, records.r[i]->m28);\n            sprintfToBuffer(buf, D_80076178, ord);\n            break;\n        default:\n            formatOrdinal(ord, records.r[i]->m28);\n            sprintfToBuffer(buf, D_80076444, ord, records.r[i]->m26);\n            break;\n        }\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_8007644C);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        sprintfToBuffer(buf, strFmtInt, records.r[i]->mA);\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_80076460);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        sprintfToBuffer(buf, strFmtInt, records.r[i]->mC);\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_80076474);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        sprintfToBuffer(buf, strFmtInt, records.r[i]->mE + (tvRoundCounter >= 6));\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_80076484);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        sprintfToBuffer(buf, D_80076494, records.r[i]->m10, records.r[i]->m12, records.r[i]->m14);\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_800764A0);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        formatAverage(buf, records.r[i]->total, records.r[i]->count);\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_800764B4);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        switch (records.r[i]->m18) {\n        case 0:\n            *(s32 *) buf = *(s32 *) averageNotAvailable;\n            break;\n        case 1:\n            sprintfToBuffer(buf, strFmtInt, records.r[i]->m16);\n            break;\n        default:\n            sprintfToBuffer(buf, D_800764BC, records.r[i]->m16, records.r[i]->m18);\n            break;\n        }\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_800764C4);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        switch (records.r[i]->m1C) {\n        case 0:\n            *(s32 *) buf = *(s32 *) averageNotAvailable;\n            break;\n        case 1:\n            sprintfToBuffer(buf, strFmtInt, records.r[i]->m1A);\n            break;\n        default:\n            sprintfToBuffer(buf, D_800764BC, records.r[i]->m1A, records.r[i]->m1C);\n            break;\n        }\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_800764D0);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        formatAverage(buf, records.r[i]->m1E * 100, records.r[i]->m1E + records.r[i]->m20);\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_800764DC);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        line += 10;\n        formatAverage(buf, records.r[i]->m22 * 100, records.r[i]->m22 + records.r[i]->m24);\n        if (i == 0) {\n            drawTextLine(assignControllerText, 1, 0, labelX, (s16) line, D_800764E8);\n        }\n        drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);\n        i++;\n    }\n    hudRec.m4 = savedMode;\n    hudSuppressFlag = savedSuppress;\n}\n",
   "76263e0c4e8bc535af0d5851a20c3b4bbf1c7718db0ab5c683c2e272ce6a66fd": "typedef struct { u8 pad[0x1C]; s32 count; } ItemList;\ntypedef struct { u8 pad[0x40]; s32 state; u8 pad44[8]; } TempoEvent;\ntypedef struct { u8 pad[0x2F]; s8 flag; } Player;\n\nvoid setTempoEventLayout(void *evt, s32 *entries, s16 x, s16 y, s32 fallback);\nvoid initMenuRecord(void *menu);\nvoid func_80023634(void *menu, s32 *a1, void *list, s16 count, s32 *entries, s32 a5);\n\nextern ItemList D_80083160;\nextern TempoEvent tempoEventTable[];\nextern Player *playerNameTable[];\nextern s32 currentPlayer;\nextern s32 currentFrame;\nextern u8 D_8007F631[];\nextern s32 D_80074CD8;\nextern s32 D_800833B0;\nextern s32 D_80083210;\nextern s32 D_8008B044;\n\nstatic __inline__ ItemList *getList(void) { return &D_80083160; }\n\nvoid func_8001C920(void *menu) {\n    ItemList *list = getList();\n    TempoEvent *evt;\n    s32 count;\n    s32 flag;\n\n    count = 0x10;\n    if (D_8007F631[0] < 7) {\n        count = 9;\n    }\n    list->count = count;\n    initMenuRecord(menu);\n    flag = 0;\n    if (playerNameTable[currentPlayer]->flag != 0 || currentFrame != 0) {\n        flag = 1;\n    }\n    if (flag != 0) {\n        func_80023634(menu, &D_80074CD8, &D_80083160, 3, &D_800833B0, 0);\n    } else {\n        func_80023634(menu, &D_80074CD8, &D_80083160, 3, &D_80083210, 0);\n    }\n    {\n        TempoEvent *first = tempoEventTable;\n        first->state = 2;\n        evt = &first[1];\n        evt->state = 2;\n    }\n    if (D_8007F631[0] < 7) {\n        setTempoEventLayout(evt, &D_8008B044, -1, -1, 2);\n    }\n}\n",
   "ffd19633b4b3d53ab8a6d1ccc5216555f781e31ae373cd7add74332a5506a2f6": "f64 sinF64(f64);\nf64 cosF64(f64);\n\nvoid func_80050090(f32 mf[4][4], f32 r, f32 p, f32 h) {\n    f32 sinr, sinp, sinh;\n    f32 cosr, cosp, cosh;\n\n    cosr = cosF64(r);\n    sinr = sinF64(r);\n    cosp = cosF64(p);\n    sinp = sinF64(p);\n    cosh = cosF64(h);\n    sinh = sinF64(h);\n\n    mf[0][0] = cosp * cosh;\n    mf[0][1] = cosp * sinh;\n    mf[0][2] = -sinp;\n\n    mf[1][0] = sinr * sinp * cosh - cosr * sinh;\n    mf[1][1] = sinr * sinp * sinh + cosr * cosh;\n    mf[1][2] = sinr * cosp;\n\n    mf[2][0] = cosr * sinp * cosh + sinr * sinh;\n    mf[2][1] = cosr * sinp * sinh - sinr * cosh;\n    mf[2][2] = cosr * cosp;\n\n    mf[0][3] = mf[1][3] = mf[2][3] = 0.0f;\n    mf[3][0] = mf[3][1] = mf[3][2] = 0.0f;\n    mf[3][3] = 1.0f;\n}\n",
-  "30836ff9a347fb94f7f66cb2a09019a8017fda9f28223bfdfc1a1007bf1e5380": "extern s32 blinkTimer;\nextern char D_800765C0[];\nvoid sprintfToBuffer(void *, char *, s32);\nvoid listInsertAfter(void *, s32 *);\n\ntypedef struct { void *p; s32 pad; } H;\ntypedef struct { s32 a, b; s32 head; } List;\ntypedef struct {\n    u8 pad0[0x14];\n    char text[4][0x40];\n    s32 unk114;\n    s32 unk118;\n    s32 unk11C;\n    s32 unk120;\n    List *list;\n} Obj;\n\nstatic __inline__ void push_back(List *list, void *node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.p = node;\n    y.p = node;\n    z.p = node;\n    head = list->head;\n    listInsertAfter(node, &head);\n    w.p = z.p;\n    v.p = x.p;\n}\n\nvoid func_8002A890(Obj *obj, List *list, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {\n    obj->list = list;\n    obj->unk11C = arg2;\n    obj->unk120 = blinkTimer;\n    sprintfToBuffer(obj->text[0], D_800765C0, arg3);\n    sprintfToBuffer(obj->text[1], D_800765C0, arg4);\n    sprintfToBuffer(obj->text[2], D_800765C0, arg5);\n    sprintfToBuffer(obj->text[3], D_800765C0, arg6);\n    obj->unk114 = 1;\n    push_back(obj->list, obj);\n    obj->unk118 = arg7;\n}\n"
+  "30836ff9a347fb94f7f66cb2a09019a8017fda9f28223bfdfc1a1007bf1e5380": "extern s32 blinkTimer;\nextern char D_800765C0[];\nvoid sprintfToBuffer(void *, char *, s32);\nvoid listInsertAfter(void *, s32 *);\n\ntypedef struct { void *p; s32 pad; } H;\ntypedef struct { s32 a, b; s32 head; } List;\ntypedef struct {\n    u8 pad0[0x14];\n    char text[4][0x40];\n    s32 unk114;\n    s32 unk118;\n    s32 unk11C;\n    s32 unk120;\n    List *list;\n} Obj;\n\nstatic __inline__ void push_back(List *list, void *node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.p = node;\n    y.p = node;\n    z.p = node;\n    head = list->head;\n    listInsertAfter(node, &head);\n    w.p = z.p;\n    v.p = x.p;\n}\n\nvoid func_8002A890(Obj *obj, List *list, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {\n    obj->list = list;\n    obj->unk11C = arg2;\n    obj->unk120 = blinkTimer;\n    sprintfToBuffer(obj->text[0], D_800765C0, arg3);\n    sprintfToBuffer(obj->text[1], D_800765C0, arg4);\n    sprintfToBuffer(obj->text[2], D_800765C0, arg5);\n    sprintfToBuffer(obj->text[3], D_800765C0, arg6);\n    obj->unk114 = 1;\n    push_back(obj->list, obj);\n    obj->unk118 = arg7;\n}\n",
+  "c92ab047fe89644d70427aad319b51c3f2614d80f6965192f99aa3ce007efd73": "extern f64 sinF64(f64);\nextern f64 cosF64(f64);\n\nvoid func_80050204(f32 m[4][4], f32 arg1, f32 arg2, f32 arg3) {\n    f32 cx = cosF64(arg1);\n    f32 sx = sinF64(arg1);\n    f32 cy = cosF64(arg2);\n    f32 sy = sinF64(arg2);\n    f32 cz = cosF64(arg3);\n    f32 sz = sinF64(arg3);\n\n    m[0][0] = cy * cz;\n    m[0][1] = -(cy * sz);\n    m[0][2] = -sy;\n    m[1][0] = sx * sy * cz;\n    m[1][1] = -(sx * sy * sz) + cx * cz;\n    m[1][2] = -(sx * cy);\n    m[2][0] = -(cx * sy * cz) + sx * sz;\n    m[2][1] = cx * sy * sz + sx * cz;\n    m[2][2] = cx * cy;\n    m[3][0] = m[3][1] = m[3][2] = m[0][3] = m[1][3] = m[2][3] = 0.0f;\n    m[3][3] = 1.0f;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

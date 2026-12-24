@@ -9369,15 +9369,6 @@
   "score_after": 3320
  },
  {
-  "function": "func_80050204",
-  "text": "Target is a 4x4 Euler-rotation builder: s1/c1 = sin/cos(arg1) via func_8005A420 (sin) and func_8005A340 (cos), same for arg2, arg3, then 16 f32 stores (0x3C = D_80079C54, rest zero). Call order in asm: A420(a1), A340(a1), A420(a2), A340(a2), A420(a3), A340(a3). Plain-C rewrite (a57b7190...) scores 3896 under kmc and 3203 under sn-n64-281, both worse than saved 2365. Target frame is 0x50 with six saved doubles fs0-fs5 and s0/ra; the sn build allocates f20-f30 with the arg1 value kept in $f14 (mtc1 $a1,$f14), which my plain C did not reproduce. Next step: under sn-n64-281 try keeping the six sin/cos results as separate f64 temporaries (not f32 casts) so six doubles stay live across the calls, and match the mtc1 $a1,$f14 entry move.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190498.933559,
-  "score_before": 3685,
-  "score_after": 3685,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
- },
- {
   "function": "func_800528C0",
   "text": "Cannot get closer from here with the current approach; releasing. Saved best stays 5230 (revision ffdb3bdbd52c423ddec2). Fresh rewrites this session scored worse: 9255, 9020, 7490 (revision 0b169fc878b1c81afdfa, best of the rewrites), and 8010 after a junk probe edit (revision 2dd6d75983e345c62c1f, ignore it). Verified facts for the next agent: (1) s1 = &D_800A1FD0 - 0x21B0 (state word at s1+0x220C); s5 = &D_800A1FD0 is the osRecvMesg queue arg. A local `s32 *mq = &D_800A1FD0` helps; inline address-of produces extra lui/addiu pairs. (2) Case 2 stores the low word of osGetTime into D_8009DB6C after the func_800570C0 call; the 64-bit delta is (hi - D_800A2100 - borrow, lo - D_800A2104), borrow = lo < D_800A2104, passed as ((dhi<<6)|(dlo>>26), dlo<<6, 0, 0xBB8); the return value is discarded. (3) D_800A2108 is volatile. The saved 5230 source already has the call/store structure right; the remaining gap is prologue register allocation (target hoists hi-halves of D_8009DE10, D_800A2108, D_8009CBC0 and the queue pointer into s2/s4/s7/s5), which the rewrites did not reproduce. Next step: permuter-style local repairs on the saved 5230 revision only, not new rewrites.",
   "by": "claude-haiku-68",
@@ -10532,14 +10523,6 @@
   "created_at": 1797268287.8421838,
   "score_before": 2355,
   "score_after": 2115
- },
- {
-  "function": "func_80050204",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3399 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (367 functions of this project were built with it), 3825 under its own settings (the saved C: 2365); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268301.3567,
-  "score_before": 2365,
-  "score_after": 3399
  },
  {
   "function": "func_8000FB40",
@@ -11892,15 +11875,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
  },
  {
-  "function": "func_80050204",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3399 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 3825 under its own settings (the saved C: 2365); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743803.785581,
-  "score_before": 2365,
-  "score_after": 3399,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
- },
- {
   "function": "func_8004EC84",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 23655 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 31961 under its own settings (the saved C: 3815); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11962,15 +11936,6 @@
   "score_before": 1560,
   "score_after": 3004,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
- },
- {
-  "function": "func_80050204",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3399 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 3825 under its own settings (the saved C: 2365); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796705.925225,
-  "score_before": 2365,
-  "score_after": 3399,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
  },
  {
   "function": "func_80032870",
@@ -20769,5 +20734,40 @@
   "score_before": 2533,
   "score_after": 1904,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96f3d3afa5009675ed81189edeadbb4fdd3cdb9ee9a08d27ee54a7f2c859d849"
+ },
+ {
+  "function": "func_80050204",
+  "text": "Target is a 4x4 Euler-rotation builder: s1/c1 = sin/cos(arg1) via func_8005A420 (sin) and func_8005A340 (cos), same for arg2, arg3, then 16 f32 stores (0x3C = D_80079C54, rest zero). Call order in asm: A420(a1), A340(a1), A420(a2), A340(a2), A420(a3), A340(a3). Plain-C rewrite (a57b7190...) scores 3896 under kmc and 3203 under sn-n64-281, both worse than saved 2365. Target frame is 0x50 with six saved doubles fs0-fs5 and s0/ra; the sn build allocates f20-f30 with the arg1 value kept in $f14 (mtc1 $a1,$f14), which my plain C did not reproduce. Next step: under sn-n64-281 try keeping the six sin/cos results as separate f64 temporaries (not f32 casts) so six doubles stay live across the calls, and match the mtc1 $a1,$f14 entry move.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190498.933559,
+  "score_before": 3685,
+  "score_after": 3685,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
+ },
+ {
+  "function": "func_80050204",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3399 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (367 functions of this project were built with it), 3825 under its own settings (the saved C: 2365); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268301.3567,
+  "score_before": 2365,
+  "score_after": 3399
+ },
+ {
+  "function": "func_80050204",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3399 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 3825 under its own settings (the saved C: 2365); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743803.785581,
+  "score_before": 2365,
+  "score_after": 3399,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
+ },
+ {
+  "function": "func_80050204",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3399 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 3825 under its own settings (the saved C: 2365); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796705.925225,
+  "score_before": 2365,
+  "score_after": 3399,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
  }
 ]
