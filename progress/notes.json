@@ -9301,15 +9301,6 @@
   "score_after": 777
  },
  {
-  "function": "func_8002D664",
-  "text": "Target (164 bytes, frame 0x50, s0/s1/ra saved at 0x40/0x44/0x48): unlink arg1 from a list (*(arg1[0]+4) = arg1[1]; *(arg1[1]) = arg1[0]); then func_8001C210(arg0, &local@0x38) with local = &D_8008BA90 + 8 and the 0x28/0x18->0x20/0x10 copy pattern as in func_800224D8/func_8001BE7C; then arg0[0x14] = arg1; arg0[0x18] (halfword) = D_8008ED80[0x318] (halfword, signed lh); D_8008ED80[0x318] = -0xA0; tail call func_8002E428(&D_8008ABE0, arg1). Best this claim: 1971 with s32-typed arg1 (saved best 1960 from an earlier source). Later variants with char* arg1 and typed D_ arrays were 3235 (wrong pointer types). Remaining: the s0/s1 save order and pointer typing of arg1; the lh vs lhu of the 0x318 field (target uses signed lh and sh of the same word). Next step: restore the s32 *arg1 form (revision of the 1971 attempt), keep the local pattern, and set the 0x318 field through a signed s16 lvalue to get lh.\nchar* arg1 with typed D_ arrays and s16 pointer for the 0x318 field\n3235 (worse); the 1971 s32-typed attempt is the better base",
-  "by": "claude-haiku-68",
-  "created_at": 1797185990.621782,
-  "score_before": 1885,
-  "score_after": 1885,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56984c646465dd7db8a93a74cb8548380b08c015b31b5ce85157ddf0f9350221"
- },
- {
   "function": "setActiveListItem",
   "text": "Best: 435 (90.3%), revision ac51fdf0517a058a1d37. Frame now matches 0x50 and the spill pattern is close. Source: `void *t[11]` locals (t[2],t[6],t[4] = arg1; t[10] = arg0+8 passed as &t[10] to func_8001C210; t[8]=t[4]; t[0]=t[2]), unlink via ((void**)old)[0]/[1], vtable calls at vt+0x4C (s16 at vt+0x48) and vt+0x44 (s16 at vt+0x40). Remaining diff: register allocation has one extra callee-saved reg. Ours saves s2 (=arg0), s1 (=arg1), s0 (=old) plus ra at 0x4c; target saves s1 (=arg0), s0 (=arg1), ra at 0x48. Tried: t[12] gave 435 with same diff; volatile locals 1150; plain locals 1150; try_local_repairs families address_temporary, temporary_hoist, temporary_hoist_block all 435 (no change). Next step: remove the `old` local shared across both blocks (reload ((void**)arg0)[7] into a fresh expression each time, or use a separate pointer in the second block) so only arg0 and arg1 are live across the call, and check that the saved set becomes s0,s1,ra.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "created_at": 1797268596.48962,
   "score_before": 6046,
   "score_after": 2725
+ },
+ {
+  "function": "func_8002D664",
+  "text": "Target (164 bytes, frame 0x50, s0/s1/ra saved at 0x40/0x44/0x48): unlink arg1 from a list (*(arg1[0]+4) = arg1[1]; *(arg1[1]) = arg1[0]); then func_8001C210(arg0, &local@0x38) with local = &D_8008BA90 + 8 and the 0x28/0x18->0x20/0x10 copy pattern as in func_800224D8/func_8001BE7C; then arg0[0x14] = arg1; arg0[0x18] (halfword) = D_8008ED80[0x318] (halfword, signed lh); D_8008ED80[0x318] = -0xA0; tail call func_8002E428(&D_8008ABE0, arg1). Best this claim: 1971 with s32-typed arg1 (saved best 1960 from an earlier source). Later variants with char* arg1 and typed D_ arrays were 3235 (wrong pointer types). Remaining: the s0/s1 save order and pointer typing of arg1; the lh vs lhu of the 0x318 field (target uses signed lh and sh of the same word). Next step: restore the s32 *arg1 form (revision of the 1971 attempt), keep the local pattern, and set the 0x318 field through a signed s16 lvalue to get lh.\nchar* arg1 with typed D_ arrays and s16 pointer for the 0x318 field\n3235 (worse); the 1971 s32-typed attempt is the better base",
+  "by": "claude-haiku-68",
+  "created_at": 1797185990.621782,
+  "score_before": 1885,
+  "score_after": 1885,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56984c646465dd7db8a93a74cb8548380b08c015b31b5ce85157ddf0f9350221"
  }
 ]
