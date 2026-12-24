@@ -2644,14 +2644,6 @@
   "score_after": 5255
  },
  {
-  "function": "func_80050EA4",
-  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345701.397552,
-  "score_before": 4485,
-  "score_after": 2145
- },
- {
   "function": "tickPinCountdown",
   "text": "Profile probe: this saved C scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3394,14 +3386,6 @@
   "created_at": 1796374259.334044,
   "score_before": 3327,
   "score_after": 2060
- },
- {
-  "function": "func_80050EA4",
-  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796375031.405942,
-  "score_before": 4485,
-  "score_after": 2145
  },
  {
   "function": "func_8000FB40",
@@ -5393,15 +5377,6 @@
   "score_before": 2655,
   "score_after": 1830,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f681c6e90b727830520f5fe1d1301f09d86f6263eea6e890d0c1668bee713f2a"
- },
- {
-  "function": "func_80050EA4",
-  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002707.307029,
-  "score_before": 3915,
-  "score_after": 2145,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2dcdccf2dffdf6c0ae1e9391dc39babb23a50651f697721e707c565962e852e3"
  },
  {
   "function": "func_80016610",
@@ -9335,14 +9310,6 @@
   "score_after": 4030
  },
  {
-  "function": "func_80050EA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing so the claim is not left to expire. Saved C is repair-artifact heavy (do{}while(0) wrappers, a bogus *(u32*)((char*)D_8009DA80 - 0x20) bound, and a volatile D_80096FB0 that the target does not use). Its profile probe is 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, not exact. Next step: rewrite from the target without the repair wrappers. The loop bound is D_8009DA60 as u32, the loop body is sprintf/writeFileChunked, and the sort comparator is &func_80050E68.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193773.876322,
-  "score_before": 3915,
-  "score_after": 3915
- },
- {
   "function": "func_80032870",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C has repair wrappers (__repair_field_A0, do{}while(0)) and a sp5E / sp5E_web split that the target does not have. Profile probe: 3723 under sn-n64-281 -mfp64, 5209 under its own settings. Next step: rewrite the 10-slot loop from the target: shift the u16 mask at D_8007B214, copy 0x48-byte records from D_8007C3F4 + index*0x48, set the 0x2FA/0x2FC flags, and write 0x310 with the slot index.",
   "by": "claude-haiku-68",
@@ -10285,14 +10252,6 @@
   "score_after": 2430
  },
  {
-  "function": "func_80050EA4",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2180 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3915 under its own settings, so func_80050EA4 now builds with it (this function only; score 2180). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268877.210043,
-  "score_before": 3915,
-  "score_after": 2180
- },
- {
   "function": "func_80038BF4",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5660 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 7237 under its own settings, so func_80038BF4 now builds with it (this function only; score 5660). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -10641,14 +10600,6 @@
   "score_before": 3400,
   "score_after": 2757,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b7d8a613bc2cd872d70155b832fc63216bc1d63412d7ea1b217932cdb49e38eb"
- },
- {
-  "function": "func_80050EA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Probed the saved C under the profile sn-n64-281 (try_compiler): 1730 (89.1%), not a match. Remaining diffs are regalloc (target keeps D_8009DA70 in $a0 and D_8009DA80 base in $s0; mine uses $s0/$s2/$s5 for the same values), the missing sltu $v0,$s4,$v1 before beqz, and the extra move $s1,$zero. The saved C is repair-heavy (do{}while(0) wrappers, *(u32*)((char*)D_8009DA80 - 0x20) bound, volatile-looking D_80096FB0). Next step: rewrite the loop cleanly with the bound read as D_8009DA60 (u32) and the sltu before the beqz, then compile under sn-n64-281 before any register-level edits.",
-  "by": "claude-haiku-69",
-  "created_at": 1797273445.55969,
-  "score_before": 1730,
-  "score_after": 1730
  },
  {
   "function": "func_8004DBC4",
@@ -20769,5 +20720,54 @@
   "created_at": 1797269366.163012,
   "score_before": 31502,
   "score_after": 14329
+ },
+ {
+  "function": "func_80050EA4",
+  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345701.397552,
+  "score_before": 4485,
+  "score_after": 2145
+ },
+ {
+  "function": "func_80050EA4",
+  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796375031.405942,
+  "score_before": 4485,
+  "score_after": 2145
+ },
+ {
+  "function": "func_80050EA4",
+  "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002707.307029,
+  "score_before": 3915,
+  "score_after": 2145,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2dcdccf2dffdf6c0ae1e9391dc39babb23a50651f697721e707c565962e852e3"
+ },
+ {
+  "function": "func_80050EA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing so the claim is not left to expire. Saved C is repair-artifact heavy (do{}while(0) wrappers, a bogus *(u32*)((char*)D_8009DA80 - 0x20) bound, and a volatile D_80096FB0 that the target does not use). Its profile probe is 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, not exact. Next step: rewrite from the target without the repair wrappers. The loop bound is D_8009DA60 as u32, the loop body is sprintf/writeFileChunked, and the sort comparator is &func_80050E68.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193773.876322,
+  "score_before": 3915,
+  "score_after": 3915
+ },
+ {
+  "function": "func_80050EA4",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2180 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3915 under its own settings, so func_80050EA4 now builds with it (this function only; score 2180). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268877.210043,
+  "score_before": 3915,
+  "score_after": 2180
+ },
+ {
+  "function": "func_80050EA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Probed the saved C under the profile sn-n64-281 (try_compiler): 1730 (89.1%), not a match. Remaining diffs are regalloc (target keeps D_8009DA70 in $a0 and D_8009DA80 base in $s0; mine uses $s0/$s2/$s5 for the same values), the missing sltu $v0,$s4,$v1 before beqz, and the extra move $s1,$zero. The saved C is repair-heavy (do{}while(0) wrappers, *(u32*)((char*)D_8009DA80 - 0x20) bound, volatile-looking D_80096FB0). Next step: rewrite the loop cleanly with the bound read as D_8009DA60 (u32) and the sltu before the beqz, then compile under sn-n64-281 before any register-level edits.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273445.55969,
+  "score_before": 1730,
+  "score_after": 1730
  }
 ]
