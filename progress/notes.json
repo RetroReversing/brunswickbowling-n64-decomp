@@ -2429,14 +2429,6 @@
   "score_after": 1322
  },
  {
-  "function": "func_800474F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3600 under its own settings (the saved C: 920); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345565.406284,
-  "score_before": 920,
-  "score_after": 2685
- },
- {
   "function": "resetGameState",
   "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (218 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -13485,14 +13477,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
  },
  {
-  "function": "func_800474F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session ended for low remaining effort budget). Saved C is the m2c draft; the sn-n64-281 -G8 profile probe scored 600. Next step: try_compiler(sn-n64-281, -G8 -mips3 -O2 ...) on the saved C before source edits.",
-  "by": "claude-haiku-68",
-  "created_at": 1797181150.79728,
-  "score_before": 920,
-  "score_after": 920
- },
- {
   "function": "func_800417A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved C scores 1237 under sn-n64-281 -G0 -mips3 -O2 (the profile neighbours use); the draft scores 1043 there. Next step: try_compiler(sn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) on the draft to get the real shape before editing; the function calls func_80016044 and func_8001C210 and sprintfToBuffer with stack temporaries.",
   "by": "claude-haiku-68",
@@ -15644,15 +15628,6 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
- },
- {
-  "function": "func_800474F0",
-  "text": "Under the function's own profile the best is 920 (75.7%). Under -G8 (sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) the same C scores 600 (84.2%). The only remaining diff in the -G8 build: the target has lwc1/swc1 pairs on 0x7C,0x80,0x84 (self-copies into f2/f4/f6) that the compiler deletes. Tried: volatile casts on the self-assignments (still 600, deleted); `* 1.0f` and `+ 0.0f` forms (under default profile 920/920/1130, no help); a struct copy via __repair_vec3 tmp (2510, worse, goes through int regs and stack frame).\nVolatile casts and float-identity forms on the 0x7C/0x80/0x84 self-assignments under -G8; struct copy\nStill 600 under -G8 (volatile dropped); struct copy 2510; identity forms 920/1130 under default profile",
-  "by": "claude-haiku-69",
-  "created_at": 1797203804.8890429,
-  "score_before": 2735,
-  "score_after": 920,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9b2c7aeab6bec63c50d4b5d6de264945727d4a130e23231b9de11071594f2d0e"
  },
  {
   "function": "func_800417A0",
@@ -18919,14 +18894,6 @@
   "score_after": 2140
  },
  {
-  "function": "func_800474F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3600 under its own settings (the saved C: 600); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284485.004148,
-  "score_before": 600,
-  "score_after": 2685
- },
- {
   "function": "func_80037110",
   "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -20769,5 +20736,38 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:05420eeefd5c91753aace461348d865a7901789cef316609147cc45d4c258c37"
+ },
+ {
+  "function": "func_800474F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3600 under its own settings (the saved C: 920); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345565.406284,
+  "score_before": 920,
+  "score_after": 2685
+ },
+ {
+  "function": "func_800474F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session ended for low remaining effort budget). Saved C is the m2c draft; the sn-n64-281 -G8 profile probe scored 600. Next step: try_compiler(sn-n64-281, -G8 -mips3 -O2 ...) on the saved C before source edits.",
+  "by": "claude-haiku-68",
+  "created_at": 1797181150.79728,
+  "score_before": 920,
+  "score_after": 920
+ },
+ {
+  "function": "func_800474F0",
+  "text": "Under the function's own profile the best is 920 (75.7%). Under -G8 (sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) the same C scores 600 (84.2%). The only remaining diff in the -G8 build: the target has lwc1/swc1 pairs on 0x7C,0x80,0x84 (self-copies into f2/f4/f6) that the compiler deletes. Tried: volatile casts on the self-assignments (still 600, deleted); `* 1.0f` and `+ 0.0f` forms (under default profile 920/920/1130, no help); a struct copy via __repair_vec3 tmp (2510, worse, goes through int regs and stack frame).\nVolatile casts and float-identity forms on the 0x7C/0x80/0x84 self-assignments under -G8; struct copy\nStill 600 under -G8 (volatile dropped); struct copy 2510; identity forms 920/1130 under default profile",
+  "by": "claude-haiku-69",
+  "created_at": 1797203804.8890429,
+  "score_before": 2735,
+  "score_after": 920,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9b2c7aeab6bec63c50d4b5d6de264945727d4a130e23231b9de11071594f2d0e"
+ },
+ {
+  "function": "func_800474F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2685 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3600 under its own settings (the saved C: 600); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284485.004148,
+  "score_before": 600,
+  "score_after": 2685
  }
 ]

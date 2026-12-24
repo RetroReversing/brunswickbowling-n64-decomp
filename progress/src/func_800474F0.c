@@ -21,6 +21,9 @@ void func_800474F0(void *arg0) {
     char *var_v0;
     void *var_v1;
 
+    f32 x = M2C_FIELD(arg0, f32 *, 0x7C);
+    f32 y = M2C_FIELD(arg0, f32 *, 0x80);
+    f32 z = M2C_FIELD(arg0, f32 *, 0x84);
     var_v1 = arg0 + 0x4C;
     var_v0 = identityMtx;
     do {
@@ -32,7 +35,9 @@ void func_800474F0(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x60) = (f32) (-1.0f);
         M2C_FIELD(arg0, f32 *, 0x74) = (f32) (-1.0f);
     }
-    M2C_FIELD(arg0, f32 *, 0x7C) = (f32) M2C_FIELD(arg0, f32 *, 0x7C);
+    M2C_FIELD(arg0, f32 *, 0x7C) = x;
+    M2C_FIELD(arg0, f32 *, 0x80) = y;
+    M2C_FIELD(arg0, f32 *, 0x84) = z;
     lit_0p0 = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x80) = (f32) M2C_FIELD(arg0, f32 *, 0x80);
     M2C_FIELD(arg0, f32 *, 0x84) = (f32) M2C_FIELD(arg0, f32 *, 0x84);
