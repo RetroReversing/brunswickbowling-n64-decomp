@@ -6360,24 +6360,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85891b2131229e457b60dd32f8ad44fade889b714413b2dc9063584be06f16f6"
  },
  {
-  "function": "func_80014530",
-  "text": "Hand-off of func_80014530: best 9427 (165 differing rows) in /tmp/br-func_80014530-handoff-20261212/saved-best-9427.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s0, 0x68($sp) | sw $s2, 0x70($sp)\n  r | move $s0, $zero | move $s2, $zero\n  > |  | sw $ra, 0x74($sp)\n  i | sw $ra, 0x70($sp) | sw $s0, 0x68($sp)\n  r | addiu $s1, $v0, %lo(D_800926E8) | addiu $s0, $v0, %lo(D_800926E8)\n  r | move $a0, $s1 | move $a0, $s0\n  r | ldc1 $f2, 0x60($sp) | ldc1 $f1, 0x60($sp)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  r | sdc1 $f2, %lo(D_80082698)($at) | sdc1 $f1, %lo(D_80082698)($at)\n  r | sdc1 $f2, %lo(D_8008EDC0)($at) | sdc1 $f1, %lo(D_8008EDC0)($at)\n  r | lwc1 $f0, 0x7c($s1) | lwc1 $f0, 0x7c($s0)\n  r | cvt.d.s $f6, $f0 | cvt.d.s $f3, $f0\n  r | add.d $f0, $f0, $f6 | add.d $f0, $f0, $f3\n  r | ldc1 $f2, ($v0) | ldc1 $f1, ($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  r | ldc1 $f2, 8($v0) | ldc1 $f1, 8($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  r | ldc1 $f2, 0x10($v0) | ldc1 $f1, 0x10($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  i | lui $v0, %hi(D_800826A0) | lui $v0, %hi(D_800826A8)\n  i | addiu $v0, $v0, %lo(D_800826A0) | addiu $v0, $v0, %lo(D_800826A8)\n  s | ldc1 $f0, 0x48($sp) | ldc1 $f0, 0x50($sp)\n  i | ldc1 $f2, 0x50($sp) | ldc1 $f1, 0x48($sp)\n  r | ldc1 $f4, 0x58($sp) | ldc1 $f2, 0x58($sp)\n  r | add.d $f0, $f0, $f6 | add.d $f1, $f1, $f3\n  i | sdc1 $f2, 8($v0) | sdc1 $f0, ($v0)\n  i | sdc1 $f4, 0x10($v0) | sdc1 $f2, 8($v0)\n  < | sdc1 $f0, ($v0) | \n  o | lui $at, %hi(D_800826A0) | \n  < | ldc1 $f4, %lo(D_800826A0)($at) | \n  > |  | sdc1 $f2, %lo(D_8008EDB0)($at)\n  i | sdc1 $f2, %lo(D_8008EDB0)($at) | sdc1 $f1, -8($v0)\n  r | sdc1 $f4, %lo(D_8008EDA0)($at) | sdc1 $f1, %lo(D_8008EDA0)($at)\n  r | add.d $f0, $f0, $f6 | add.d $f0, $f0, $f3\n  r | ldc1 $f2, ($v0) | ldc1 $f1, ($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  ... 125 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (24 rows):\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s0 (9 rows):\n  why not $s0: $s0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f0 where the target has $f2 (9 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f0 (6 rows):\n  why not $f0: $f0 was free in its conflicts; global.c",
-  "by": "manual-8b9d293cb2c74bcc",
-  "created_at": 1797058421.300637,
-  "score_before": 14002,
-  "score_after": 9427,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f58770b1614765c9327a1447f6c94d2e3641eeeb16acc663348e7deb7f883ee9"
- },
- {
-  "function": "func_80014530",
-  "text": "handed off at 9427: see the note (10 approaches tried)",
-  "by": "manual-8b9d293cb2c74bcc",
-  "created_at": 1797058421.6730082,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f58770b1614765c9327a1447f6c94d2e3641eeeb16acc663348e7deb7f883ee9"
- },
- {
   "function": "func_80027C44",
   "text": "Read-only data evidence: get_data_unit(D_80081A08) reports a 100-byte .bss unit ending at D_80081A6C; broad uses include +0/+1 u8 and one s32 at +0x18. This function's bounded loop reads only byte offsets 0..4 (var_fp 0..3) and increments a byte cursor once per iteration. Candidate /private/tmp/dd-dec12-8b-byte-array.c changed the local declaration to extern u8 D_80081A08[100] and made the corresponding array-decay/index forms, preserving read order. KMC exact judge attempt 184683624633 tied at 26306; app did not replace saved best. This proves extent, not a unique source-level aggregate/effective type. Existing saved best remains 8a68... with the unrelated sprintfToBuffer(&sp30) warning; the tied fixed pointer source remains /private/tmp/dd-dec12-8b-string-buffer-fixed.c.",
   "by": "manual-2cab29b0d6e34ee6",
@@ -8898,14 +8880,6 @@
   "created_at": 1797277415.9888058,
   "score_before": 3800,
   "score_after": 3800
- },
- {
-  "function": "func_80014530",
-  "text": "Not matched. Best 4619 under sn-n64-281 -G0 -mips3 -O2 (try_compiler, reproduced this session); saved-best 5058 under the function's own profile. Tried: stub rewrite (23434, worse); local repairs on 5058 (guard-tail hoist, volatile unwrap, fenced assignment: no change). Diff under 4619 shows the target does NOT hoist &D_800826A0 into a local in the first block: it reloads it per field (lui/addiu/ldc1 with %lo), and the first store is `sdc1 $f0, ($v0)` plus `lui $at,%hi(D_800826A0)`/`ldc1 $f4,%lo(D_800826A0)($at)` for the field at offset 0. Frame is 0x78 with ra/s0/s1 spills; our draft spills s2 at 0x70 where target has ra. Next step (untested): rewrite the first if-block (the D_800826A0 compare/store chain) to address D_800826A0 directly with no hoist_ local, and only then fix the saved-register set (target uses s1 for the arg0 copy, not s2).",
-  "by": "claude-haiku-69",
-  "created_at": 1797277544.4613702,
-  "score_before": 5058,
-  "score_after": 5058
  },
  {
   "function": "func_80030EF8",
@@ -20769,5 +20743,31 @@
   "created_at": 1797268926.812594,
   "score_before": 10150,
   "score_after": 9319
+ },
+ {
+  "function": "func_80014530",
+  "text": "Hand-off of func_80014530: best 9427 (165 differing rows) in /tmp/br-func_80014530-handoff-20261212/saved-best-9427.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s0, 0x68($sp) | sw $s2, 0x70($sp)\n  r | move $s0, $zero | move $s2, $zero\n  > |  | sw $ra, 0x74($sp)\n  i | sw $ra, 0x70($sp) | sw $s0, 0x68($sp)\n  r | addiu $s1, $v0, %lo(D_800926E8) | addiu $s0, $v0, %lo(D_800926E8)\n  r | move $a0, $s1 | move $a0, $s0\n  r | ldc1 $f2, 0x60($sp) | ldc1 $f1, 0x60($sp)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  r | sdc1 $f2, %lo(D_80082698)($at) | sdc1 $f1, %lo(D_80082698)($at)\n  r | sdc1 $f2, %lo(D_8008EDC0)($at) | sdc1 $f1, %lo(D_8008EDC0)($at)\n  r | lwc1 $f0, 0x7c($s1) | lwc1 $f0, 0x7c($s0)\n  r | cvt.d.s $f6, $f0 | cvt.d.s $f3, $f0\n  r | add.d $f0, $f0, $f6 | add.d $f0, $f0, $f3\n  r | ldc1 $f2, ($v0) | ldc1 $f1, ($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  r | ldc1 $f2, 8($v0) | ldc1 $f1, 8($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  r | ldc1 $f2, 0x10($v0) | ldc1 $f1, 0x10($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  r | addiu $s0, $zero, 1 | addiu $s2, $zero, 1\n  i | lui $v0, %hi(D_800826A0) | lui $v0, %hi(D_800826A8)\n  i | addiu $v0, $v0, %lo(D_800826A0) | addiu $v0, $v0, %lo(D_800826A8)\n  s | ldc1 $f0, 0x48($sp) | ldc1 $f0, 0x50($sp)\n  i | ldc1 $f2, 0x50($sp) | ldc1 $f1, 0x48($sp)\n  r | ldc1 $f4, 0x58($sp) | ldc1 $f2, 0x58($sp)\n  r | add.d $f0, $f0, $f6 | add.d $f1, $f1, $f3\n  i | sdc1 $f2, 8($v0) | sdc1 $f0, ($v0)\n  i | sdc1 $f4, 0x10($v0) | sdc1 $f2, 8($v0)\n  < | sdc1 $f0, ($v0) | \n  o | lui $at, %hi(D_800826A0) | \n  < | ldc1 $f4, %lo(D_800826A0)($at) | \n  > |  | sdc1 $f2, %lo(D_8008EDB0)($at)\n  i | sdc1 $f2, %lo(D_8008EDB0)($at) | sdc1 $f1, -8($v0)\n  r | sdc1 $f4, %lo(D_8008EDA0)($at) | sdc1 $f1, %lo(D_8008EDA0)($at)\n  r | add.d $f0, $f0, $f6 | add.d $f0, $f0, $f3\n  r | ldc1 $f2, ($v0) | ldc1 $f1, ($v0)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  ... 125 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (24 rows):\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s0 (9 rows):\n  why not $s0: $s0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f0 where the target has $f2 (9 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 123 (0.20), pseudo 130 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f0 (6 rows):\n  why not $f0: $f0 was free in its conflicts; global.c",
+  "by": "manual-8b9d293cb2c74bcc",
+  "created_at": 1797058421.300637,
+  "score_before": 14002,
+  "score_after": 9427,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f58770b1614765c9327a1447f6c94d2e3641eeeb16acc663348e7deb7f883ee9"
+ },
+ {
+  "function": "func_80014530",
+  "text": "handed off at 9427: see the note (10 approaches tried)",
+  "by": "manual-8b9d293cb2c74bcc",
+  "created_at": 1797058421.6730082,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f58770b1614765c9327a1447f6c94d2e3641eeeb16acc663348e7deb7f883ee9"
+ },
+ {
+  "function": "func_80014530",
+  "text": "Not matched. Best 4619 under sn-n64-281 -G0 -mips3 -O2 (try_compiler, reproduced this session); saved-best 5058 under the function's own profile. Tried: stub rewrite (23434, worse); local repairs on 5058 (guard-tail hoist, volatile unwrap, fenced assignment: no change). Diff under 4619 shows the target does NOT hoist &D_800826A0 into a local in the first block: it reloads it per field (lui/addiu/ldc1 with %lo), and the first store is `sdc1 $f0, ($v0)` plus `lui $at,%hi(D_800826A0)`/`ldc1 $f4,%lo(D_800826A0)($at)` for the field at offset 0. Frame is 0x78 with ra/s0/s1 spills; our draft spills s2 at 0x70 where target has ra. Next step (untested): rewrite the first if-block (the D_800826A0 compare/store chain) to address D_800826A0 directly with no hoist_ local, and only then fix the saved-register set (target uses s1 for the arg0 copy, not s2).",
+  "by": "claude-haiku-69",
+  "created_at": 1797277544.4613702,
+  "score_before": 5058,
+  "score_after": 5058
  }
 ]
