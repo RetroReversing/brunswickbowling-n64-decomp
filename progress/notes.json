@@ -2804,14 +2804,6 @@
   "score_after": 1025
  },
  {
-  "function": "func_80038924",
-  "text": "Profile probe: this saved C scores 1971 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345685.619536,
-  "score_before": 2238,
-  "score_after": 1971
- },
- {
   "function": "initPlayerSlot",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3730 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5095 under its own settings (the saved C: 3095); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3970,14 +3962,6 @@
   "created_at": 1796371656.902729,
   "score_before": 3095,
   "score_after": 1868
- },
- {
-  "function": "func_80038924",
-  "text": "Profile probe: this saved C scores 1971 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796371984.263863,
-  "score_before": 2238,
-  "score_after": 1971
  },
  {
   "function": "func_80049C50",
@@ -6747,15 +6731,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2176db1c7b8dd6341397943652c1a57feb2e9df6dac83e86b642908d4e99eece"
  },
  {
-  "function": "func_80038924",
-  "text": "Profile probe: this saved C scores 1775 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002511.090933,
-  "score_before": 2185,
-  "score_after": 1775,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
- },
- {
   "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8813,15 +8788,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2ea045d4b06ed53ad8a0281ab8650fa96a7861b8baa8e86035d206e6973e4560"
  },
  {
-  "function": "func_80038924",
-  "text": "WARNING historical score 2185 source is unfaithful: target returns when arg1 is zero, indexes word pointer tables with 4-byte stride (draft scales typed pointers twice), and sets buffer byte 0 to 0x76 after func_80038640, not before. Corrected diagnostic /tmp/terra1r-correct.c scores 4510 KMC; switch mapping still requires target jump table verification.",
-  "by": "manual-7112f9791a504a09",
-  "created_at": 1797035840.617922,
-  "score_before": 3673,
-  "score_after": 3673,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
- },
- {
   "function": "promotePendingItem",
   "text": "Hand-off of func_8001BFE4: best 110 (3 differing rows) in /tmp/dd-8001bfe4-evidence/exactproto.c.\n\nRemaining rows (marker | target | candidate):\n  r | lw $v0, 0x20($s0) | lw $v1, 0x20($s0)\n  < | move $v1, $v0 | \n  r | sw $v0, 0x1c($s0) | sw $v1, 0x1c($s0)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (1.43), pseudo 84 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (1.43), pseudo 84 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: return-value copy: insn 65 puts a value computed from pseudo 93 into $v0 (the function's result).\n\nTried (approach: score):\n  - Sibling-supported padded frame recovers target stack writes/reloads and frame: SN801 to110.\n  - Exact-matched helper prototype void(s32*,s32**) tied110; retained as attempt184683624272 because strict-best may retain prior prototype.\n  - Typed owner/node, natural control flow, register hints, declaration order, SN optimizer profiles tie or worsen; detailed notes.\n\nFindings:\nOnly remaining target lw v0 then move v1,v0 differs from candidate lw v1; both use same pointer with matching effects. Frame representation is corroborated by exact-matched siblings func_8001B858 and func_800163B0 but original high-level object identity remains inferred. Avoid added reads, fake volatile stack padding, dead copies or fixed registers.",
   "by": "manual-5870153b7c614273",
@@ -8838,15 +8804,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6df8fc18eb9c0991cb0dd4821d9ab4a13a35d5087ab06a9ca55030b5caa3df8d"
- },
- {
-  "function": "func_80038924",
-  "text": "Switch mapping verified directly from ROM 0x78000 by search_rom: 80038960 80038968 80038970 80038998 800389a8 800389b0 800389b8 80038980 80038990 80038978 800389a0 80038988, matching case mapping in corrected source exactly. Corrected target-order source /tmp/terra1r-order.c scores SN281 mfp64 615. get_data_unit misleadingly calls mapped D_80078000 BSS.",
-  "by": "manual-7112f9791a504a09",
-  "created_at": 1797035912.598429,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
  },
  {
   "function": "func_80022D08",
@@ -8932,24 +8889,6 @@
   "score_before": 2482,
   "score_after": 2482,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fffa8930c50f8a91a25928b10c1dc211b050a0a3a394856ee3941bf49966eec4"
- },
- {
-  "function": "func_80038924",
-  "text": "Hand-off of func_80038924: best 2655 (46 differing rows) in /tmp/terra1r-order.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s0, 0x20($sp) | sw $ra, 0x24($sp)\n  > |  | sw $s0, 0x20($sp)\n  > |  | beqz $a1, 0x154\n  < | beqz $a1, 0x168 | \n  < | sw $ra, 0x24($sp) | \n  r | addiu $v1, $a1, -1 | addiu $a1, $a1, -1\n  r | sltiu $v0, $v1, 0xc | sltiu $v0, $a1, 0xc\n  o |  | sll $v0, $a1, 2\n  i | lui $v0, %hi(D_80078000) | lui $at, %hi(?local)\n  < | addiu $v0, $v0, %lo(D_80078000) | \n  < | sll $v1, $v1, 2 | \n  r | addu $v1, $v1, $v0 | addu $at, $at, $v0\n  i | lw $v0, ($v1) | lw $v0, %lo(?local)($at)\n  i | lui $v1, %hi(D_80081AD0) | lui $v0, %hi(D_8007E4E0)\n  o |  | lw $v0, %lo(D_8007E4E0)($v0)\n  o |  | sll $v0, $v0, 2\n  i | lui $v0, %hi(D_8007E4E0) | lui $at, %hi(D_80081AD0)\n  o | lw $v0, %lo(D_8007E4E0)($v0) | \n  < | addiu $v1, $v1, %lo(D_80081AD0) | \n  o | sll $v0, $v0, 2 | \n  r | addu $v0, $v0, $v1 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_80081AD0)($at)\n  < | move $a1, $a0 | \n  r | slti $v0, $a1, 7 | slti $v0, $a0, 7\n  i | beqz $v0, 0x104 | beqz $v0, 0xf8\n  o |  | addiu $a1, $sp, 0x10\n  > |  | sll $v0, $a0, 2\n  o |  | lw $a0, ($s0)\n  r | lui $v1, %hi(D_8008CC20) | lui $a1, %hi(D_8008CC20)\n  < | addiu $v1, $v1, %lo(D_8008CC20) | \n  o | sll $v0, $a1, 2 | \n  r | addu $v0, $v0, $v1 | addu $a1, $a1, $v0\n  o | lw $a0, ($s0) | \n  i | lw $a1, ($v0) | lw $a1, %lo(D_8008CC20)($a1)\n  o |  | addiu $a0, $a0, %lo(D_800926E8)\n  > |  | j func_80038924+0x14c\n  < | j func_80038924+0x160 | \n  o | addiu $a0, $a0, %lo(D_800926E8) | \n  o | addiu $a1, $sp, 0x10 | \n  < | beqz $v0, 0x128 | \n  ... 6 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v1 (3 rows):\n  why not $v1: its own copy preference for $a1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1), C 12: {.\n  why not $v1: its own copy preference for $a1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $at where the target has $v1 (1 row):\n  $at where the target has $v0 (1 row):\n  $a0 where the target has $a1 (1 row):\n  why not $a1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 175 sets $a0 as argument 1 of the call to func_8005ACC0 (insn 181), C lines 88, 104 while pseudo 82 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 186 sets $a0 as argument 1 of the call to func_800479C8 (insn 190), C lines 89, 105 while pseudo 82 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 203 puts a copy of pseudo 82 into $a0 for the call to func_80038640 (insn 211), argument 1, C line 93. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1), C 12: {.\n  $a1 where the target has $v0 (1 row):\n  why not $v0: its own copy preference for $a1 won (a move to or from it): remo",
-  "by": "manual-7112f9791a504a09",
-  "created_at": 1797038525.448593,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
- },
- {
-  "function": "func_80038924",
-  "text": "handed off at 2655: see the note (3 approaches tried)",
-  "by": "manual-7112f9791a504a09",
-  "created_at": 1797038525.45932,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
  },
  {
   "function": "func_8000EF88",
@@ -14560,14 +14499,6 @@
   "score_after": 1430
  },
  {
-  "function": "func_80038924",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1475 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2185 under its own settings, so func_80038924 now builds with it (this function only; score 1475). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268343.8951948,
-  "score_before": 2185,
-  "score_after": 1475
- },
- {
   "function": "func_8000FB40",
   "text": "Profile probe: this saved C scores 2653 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (372 functions of this project were built with it), 3100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14649,14 +14580,6 @@
   "score_before": 780,
   "score_after": 780,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b42628b79fc06cf4fce0206ba35fa2230bc5059622dd4d35c09d19a6983681b9"
- },
- {
-  "function": "func_80038924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Recovered the claim with get_claims and get_candidate (saved best 935, revision 9a92727f8bbfc0773711, unchanged). Attempted the suggested try_compiler(sn-n64-281, -fno-schedule-insns) with the 330-score source. It never returned: the same call stayed \"still running\" for about 390 s across six repeats, so I have no score for it. Not checked: whether -fno-schedule-insns reproduces the target. The 330 source (early `if (arg1 == 0) return;`, D_80081AD0[] as pointers, `sp10[0] = 0x76` after the branch) is not known to be exact. Next step: rerun try_compiler once with the same flags when the tool is responsive. If it is still stuck, retry compile_and_diff with the 330 source under the function's own profile to get a comparable number.",
-  "by": "claude-haiku-69",
-  "created_at": 1797269824.496147,
-  "score_before": 935,
-  "score_after": 935
  },
  {
   "function": "func_8000F784",
@@ -16020,15 +15943,6 @@
   "created_at": 1797280221.15326,
   "score_before": 1350,
   "score_after": 1350
- },
- {
-  "function": "func_80038924",
-  "text": "Best 265 (97.1%): revision 21078a7dcffef5264b07. Structure matches the asm: arg1==0 returns early; switch maps arg1 1..12 to var_s0 0..11 (default 0); temp = byte at D_80081AD0[D_8007E4E0]+0x19; signed compare vs 7; then/else arms call func_8005ACC0/func_80038640/func_800479C8. Moving sp10[0]=0x76 to just before the func_8005ACC0 call helped (755 -> 275). Loading the byte into temp (not temp_a0) then temp_a0=temp gave 265. Tried without gain: temp_a0 as s32 or u8 (same score), temp_a0 loaded first then copied (275, worse), temp-indexed D_8008CC20 (same). Remaining diff: target's beqz offset is one word shorter, and the target copies the byte to $a1 before the compare while mine copies $a0 -> $a1 after the branch. Next step: try declaring the else-arm's temp_a0 locally inside the else block (so the first-arm copy is removed), or write the compare as `if (temp_a0 < 7)` with temp_a0 u8 and temp unused.",
-  "by": "claude-haiku-69",
-  "created_at": 1797280342.122804,
-  "score_before": 770,
-  "score_after": 265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
  },
  {
   "function": "func_8003875C",
@@ -20769,5 +20683,91 @@
   "score_before": 2136,
   "score_after": 61,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21f27e48f477853964dbff5ffcfe9469c1629c45b6cb4e0a38fbf6bef53e2651"
+ },
+ {
+  "function": "func_80038924",
+  "text": "Profile probe: this saved C scores 1971 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345685.619536,
+  "score_before": 2238,
+  "score_after": 1971
+ },
+ {
+  "function": "func_80038924",
+  "text": "Profile probe: this saved C scores 1971 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796371984.263863,
+  "score_before": 2238,
+  "score_after": 1971
+ },
+ {
+  "function": "func_80038924",
+  "text": "Profile probe: this saved C scores 1775 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002511.090933,
+  "score_before": 2185,
+  "score_after": 1775,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
+ },
+ {
+  "function": "func_80038924",
+  "text": "WARNING historical score 2185 source is unfaithful: target returns when arg1 is zero, indexes word pointer tables with 4-byte stride (draft scales typed pointers twice), and sets buffer byte 0 to 0x76 after func_80038640, not before. Corrected diagnostic /tmp/terra1r-correct.c scores 4510 KMC; switch mapping still requires target jump table verification.",
+  "by": "manual-7112f9791a504a09",
+  "created_at": 1797035840.617922,
+  "score_before": 3673,
+  "score_after": 3673,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
+ },
+ {
+  "function": "func_80038924",
+  "text": "Switch mapping verified directly from ROM 0x78000 by search_rom: 80038960 80038968 80038970 80038998 800389a8 800389b0 800389b8 80038980 80038990 80038978 800389a0 80038988, matching case mapping in corrected source exactly. Corrected target-order source /tmp/terra1r-order.c scores SN281 mfp64 615. get_data_unit misleadingly calls mapped D_80078000 BSS.",
+  "by": "manual-7112f9791a504a09",
+  "created_at": 1797035912.598429,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
+ },
+ {
+  "function": "func_80038924",
+  "text": "Hand-off of func_80038924: best 2655 (46 differing rows) in /tmp/terra1r-order.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s0, 0x20($sp) | sw $ra, 0x24($sp)\n  > |  | sw $s0, 0x20($sp)\n  > |  | beqz $a1, 0x154\n  < | beqz $a1, 0x168 | \n  < | sw $ra, 0x24($sp) | \n  r | addiu $v1, $a1, -1 | addiu $a1, $a1, -1\n  r | sltiu $v0, $v1, 0xc | sltiu $v0, $a1, 0xc\n  o |  | sll $v0, $a1, 2\n  i | lui $v0, %hi(D_80078000) | lui $at, %hi(?local)\n  < | addiu $v0, $v0, %lo(D_80078000) | \n  < | sll $v1, $v1, 2 | \n  r | addu $v1, $v1, $v0 | addu $at, $at, $v0\n  i | lw $v0, ($v1) | lw $v0, %lo(?local)($at)\n  i | lui $v1, %hi(D_80081AD0) | lui $v0, %hi(D_8007E4E0)\n  o |  | lw $v0, %lo(D_8007E4E0)($v0)\n  o |  | sll $v0, $v0, 2\n  i | lui $v0, %hi(D_8007E4E0) | lui $at, %hi(D_80081AD0)\n  o | lw $v0, %lo(D_8007E4E0)($v0) | \n  < | addiu $v1, $v1, %lo(D_80081AD0) | \n  o | sll $v0, $v0, 2 | \n  r | addu $v0, $v0, $v1 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_80081AD0)($at)\n  < | move $a1, $a0 | \n  r | slti $v0, $a1, 7 | slti $v0, $a0, 7\n  i | beqz $v0, 0x104 | beqz $v0, 0xf8\n  o |  | addiu $a1, $sp, 0x10\n  > |  | sll $v0, $a0, 2\n  o |  | lw $a0, ($s0)\n  r | lui $v1, %hi(D_8008CC20) | lui $a1, %hi(D_8008CC20)\n  < | addiu $v1, $v1, %lo(D_8008CC20) | \n  o | sll $v0, $a1, 2 | \n  r | addu $v0, $v0, $v1 | addu $a1, $a1, $v0\n  o | lw $a0, ($s0) | \n  i | lw $a1, ($v0) | lw $a1, %lo(D_8008CC20)($a1)\n  o |  | addiu $a0, $a0, %lo(D_800926E8)\n  > |  | j func_80038924+0x14c\n  < | j func_80038924+0x160 | \n  o | addiu $a0, $a0, %lo(D_800926E8) | \n  o | addiu $a1, $sp, 0x10 | \n  < | beqz $v0, 0x128 | \n  ... 6 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v1 (3 rows):\n  why not $v1: its own copy preference for $a1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1), C 12: {.\n  why not $v1: its own copy preference for $a1 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $at where the target has $v1 (1 row):\n  $at where the target has $v0 (1 row):\n  $a0 where the target has $a1 (1 row):\n  why not $a1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 175 sets $a0 as argument 1 of the call to func_8005ACC0 (insn 181), C lines 88, 104 while pseudo 82 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 186 sets $a0 as argument 1 of the call to func_800479C8 (insn 190), C lines 89, 105 while pseudo 82 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 203 puts a copy of pseudo 82 into $a0 for the call to func_80038640 (insn 211), argument 1, C line 93. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1), C 12: {.\n  $a1 where the target has $v0 (1 row):\n  why not $v0: its own copy preference for $a1 won (a move to or from it): remo",
+  "by": "manual-7112f9791a504a09",
+  "created_at": 1797038525.448593,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
+ },
+ {
+  "function": "func_80038924",
+  "text": "handed off at 2655: see the note (3 approaches tried)",
+  "by": "manual-7112f9791a504a09",
+  "created_at": 1797038525.45932,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
+ },
+ {
+  "function": "func_80038924",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1475 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2185 under its own settings, so func_80038924 now builds with it (this function only; score 1475). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268343.8951948,
+  "score_before": 2185,
+  "score_after": 1475
+ },
+ {
+  "function": "func_80038924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Recovered the claim with get_claims and get_candidate (saved best 935, revision 9a92727f8bbfc0773711, unchanged). Attempted the suggested try_compiler(sn-n64-281, -fno-schedule-insns) with the 330-score source. It never returned: the same call stayed \"still running\" for about 390 s across six repeats, so I have no score for it. Not checked: whether -fno-schedule-insns reproduces the target. The 330 source (early `if (arg1 == 0) return;`, D_80081AD0[] as pointers, `sp10[0] = 0x76` after the branch) is not known to be exact. Next step: rerun try_compiler once with the same flags when the tool is responsive. If it is still stuck, retry compile_and_diff with the 330 source under the function's own profile to get a comparable number.",
+  "by": "claude-haiku-69",
+  "created_at": 1797269824.496147,
+  "score_before": 935,
+  "score_after": 935
+ },
+ {
+  "function": "func_80038924",
+  "text": "Best 265 (97.1%): revision 21078a7dcffef5264b07. Structure matches the asm: arg1==0 returns early; switch maps arg1 1..12 to var_s0 0..11 (default 0); temp = byte at D_80081AD0[D_8007E4E0]+0x19; signed compare vs 7; then/else arms call func_8005ACC0/func_80038640/func_800479C8. Moving sp10[0]=0x76 to just before the func_8005ACC0 call helped (755 -> 275). Loading the byte into temp (not temp_a0) then temp_a0=temp gave 265. Tried without gain: temp_a0 as s32 or u8 (same score), temp_a0 loaded first then copied (275, worse), temp-indexed D_8008CC20 (same). Remaining diff: target's beqz offset is one word shorter, and the target copies the byte to $a1 before the compare while mine copies $a0 -> $a1 after the branch. Next step: try declaring the else-arm's temp_a0 locally inside the else block (so the first-arm copy is removed), or write the compare as `if (temp_a0 < 7)` with temp_a0 u8 and temp unused.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280342.122804,
+  "score_before": 770,
+  "score_after": 265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
  }
 ]

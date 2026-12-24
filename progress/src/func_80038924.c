@@ -13,7 +13,7 @@ void func_80038924(s32 arg0, s32 arg1)
 {
     s32 *tab1;
     s32 var_s0;
-    s32 temp;
+    s16 temp;
     s32 temp_a0;
     s8 sp10[8];
     s32 sp18;
@@ -39,9 +39,9 @@ void func_80038924(s32 arg0, s32 arg1)
     case 6:  var_s0 = 10; break;
     case 7:  var_s0 = 11; break;
     }
-    temp = *((u8 *)((char *)playerNameTable[currentPlayer]) + 0x19);
+    temp_a0 = *((u8 *)((char *)playerNameTable[currentPlayer]) + 0x19);
+    temp = temp_a0;
     if (temp < 7) {
-        temp_a0 = temp;
         tab1 = D_8008CC3C;
         temp_s0 = tab1 + var_s0;
         copyString(*temp_s0, D_8008CC20[temp], 2);
@@ -58,3 +58,4 @@ void func_80038924(s32 arg0, s32 arg1)
         reloadAnimTable(D_800926E8, temp_s0_2);
     }
 }
+
