@@ -1643,14 +1643,6 @@
   "score_after": 150
  },
  {
-  "function": "func_80032374",
-  "text": "Profile probe: this saved C scores 1600 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2200 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795635638.882963,
-  "score_before": 2200,
-  "score_after": 1600
- },
- {
   "function": "func_80049C50",
   "text": "Profile probe: this saved C scores 3392 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 5313 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -1803,14 +1795,6 @@
   "created_at": 1795642520.1041331,
   "score_before": 1130,
   "score_after": 680
- },
- {
-  "function": "func_80032374",
-  "text": "Profile probe: this saved C scores 695 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1335 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795642839.156904,
-  "score_before": 1335,
-  "score_after": 695
  },
  {
   "function": "setObjectPosVec",
@@ -5362,24 +5346,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
  },
  {
-  "function": "func_80032374",
-  "text": "Hand-off of func_80032374: best 1170 (21 differing rows) in /tmp/brunswickbowling-func_80032374-handoff-best.c.\n\nRemaining rows (marker | target | candidate):\n  o | mtc1 $v0, $f0 | \n  o | cvt.s.w $f0, $f0 | \n  o |  | mtc1 $v0, $f0\n  o |  | nop\n  o |  | cvt.s.w $f0, $f0\n  o |  | div.d $f0, $f0, $f22\n  o | div.d $f0, $f0, $f22 | \n  o |  | nop\n  o |  | nop\n  o |  | nop\n  o |  | nop\n  o | nop | div.d $f0, $f0, $f22\n  o |  | nop\n  o |  | nop\n  o |  | div.d $f0, $f0, $f22\n  o |  | nop\n  o | div.d $f0, $f0, $f22 | \n  r | cvt.s.d $f0, $f0 | cvt.s.d $f2, $f2\n  r | cvt.s.d $f2, $f2 | cvt.s.d $f0, $f0\n  o | lui $v0, %hi(D_8008F09C) | \n  o |  | lui $v0, %hi(D_8008F09C)\n\nRegister pairs (explain_regs.py):\n  $f2 where the target has $f0 (1 row):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 75 (1.43), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 75 (1.43), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 75 (1.43), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f0 where the target has $f2 (1 row):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 79 (0.38), pseudo 92 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 79 (0.38), pseudo 92 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 79 (0.38), pseudo 92 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - current KMC source baseline recheck: 1240; saved-best historical 1170 remains best\n  - SN64 mfp64 saved-best baseline: 590\n  - SN64 mfp64 remove negative branch do-while wrapper: 375\n  - SN64 mfp32 saved-best baseline: 445\n  - SN64 mfp32 remove negative branch do-while wrapper: 200\n  - SN64 mfp32 remove positive wrapper alone: 445, no effect\n  - SN64 mfp32 remove both wrappers: 200, no further effect\n  - SN64 mfp32 flatten nested else-if: 445, no effect\n  - SN64 mfp32 negative-wrapper plus else-if flatten: 200, no effect\n  - SN64 mfp32 explicit goto block layout: 200, no effect\n  - SN64 mfp32 -fno-schedule-insns2 with negative wrapper removed: 380\n  - KMC compile of 375-point SN source: 1240, no effect\n\nFindings:\nSN64 GCC 2.8.1 mapped profile is -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; mfp32 diagnostic profile scores better on saved-best and yields 200 after the negative sign branch wrapper is removed. Best SN mfp32 diagnostic source is preserved at /tmp/brunswickbowling-func_80032374-sn200.c; trial cf6105c6f846ca94319a. It is 98.3%, with six register allocation rows, one branch target (+4 byte offset), two reordered rows and one missing nop. Target has slti $v0,$s1,0x11 in the delay slot after beqz $v0,0xec; candidate puts that compare later, so the first and second branch targets are each 4 bytes short. Removing do-while wrappers, flattening nested if, an explicit three-way goto layout, and disabling schedule-insns2 do not fix it. Saved KMC best is unverified historical score 1170; current candidate recheck is 1240. Frozen",
-  "by": "manual-913a059430be420c",
-  "created_at": 1796963617.666447,
-  "score_before": 1170,
-  "score_after": 1170,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
- },
- {
-  "function": "func_80032374",
-  "text": "handed off at 1170: see the note (12 approaches tried)",
-  "by": "manual-913a059430be420c",
-  "created_at": 1796963618.566998,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
- },
- {
   "function": "toggleSlotBit",
   "text": "br-dec11-5e: preserve this semantic warning. Saved best 4825 (KMC). SN64 2.8.1 trial under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scored 3675, but no exact profile change applied. Bounded prove_chain under KMC and under SN reached score 4650 and 1620 respectively via same_line_store_reverse / symbol_address_local, but both children are unfaithful UB and were not submitted. The baseline already declares __base_D_800904A4 and __base_D_80092880 without initialization on the else path; both are dereferenced there. symbol_address_local further creates __base_D_80091494, __base_D_80090C9C, __base_D_80091C8C assigned only in the true arm and dereferenced in else. same_line_store_reverse moves __base_D_800904A4 assignment after its first dereference in the true arm. Keep these outputs only as evidence, not candidates. Private sources for Rust research were saved under /tmp/dd-br-dec11-5e: prove_all_best.c and prove_sn_best.c; exact diff/defect of same_line_store_reverse in same_line_store_reverse-evidence.txt.",
   "by": "manual-9745a16c6eec4ba5",
@@ -7037,15 +7003,6 @@
   "score_before": 6444,
   "score_after": 5540,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d0aa2d7ffdaaf3098e25a4d35a15a2d7cf58bfd6a1cb4732b7612e97a5154a3"
- },
- {
-  "function": "func_80032374",
-  "text": "Profile probe: this saved C scores 530 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002604.914027,
-  "score_before": 1170,
-  "score_after": 530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
  },
  {
   "function": "func_8002DD30",
@@ -15845,14 +15802,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f78d84045e9c60786000b97b50286b3d5742ea648cbb46c394403a88902eaad2"
  },
  {
-  "function": "func_80032374",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 the saved C scores 200 (98.3%). Remaining diffs: the target loads the f32 globals D_80077818/D_80077828/D_80077840 through $at (lui $at / lwc1 $f2,%lo($at)), while the candidate uses $v0; the target has one more instruction before the second beqz (beqz at 0xec vs 0xe8) and its slti $v0,$s1,0x11 sits after the first arm, not before it.",
-  "by": "claude-haiku-69",
-  "created_at": 1797273088.509258,
-  "score_before": 1170,
-  "score_after": 1170
- },
- {
   "function": "func_80022D08",
   "text": "Not matched. Clean rewrite (vtable call via D_800891B0 base, four func_80013B4C calls, 4-iteration record loop with func_8001C210 each pass) scores 8455 under the function's own profile, worse than the saved 6444. The target frame is 0x70 with spill slots at 0x20..0x38 holding arg0 and the record pointers; my version's frame is 0x48. The vtable call is loaded as lw from D_800891B0+4 then lh/lw at +8 and +0xC. The record loop uses stride 0x40 and the store offsets 0x18, 0x3A, 0x1A.\nclean direct rewrite with four func_80013B4C calls and a 4-pass record loop\nworse: 8455 against saved 6444; frame 0x48 instead of 0x70, spill slots absent",
   "by": "claude-haiku-69",
@@ -16559,15 +16508,6 @@
   "score_before": 5316,
   "score_after": 5316,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0f4ffc78757c224c30d51770c4c60303425e85b72aef01f051d49b2afc8aa8dc"
- },
- {
-  "function": "func_80032374",
-  "text": "Not matched. Best under the function's own profile: 1390 (revision c9ee4e6051b33d096771; the saved C from the handoff under that profile is 1170). Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (try_compiler), the same C scores 300 (97.5%). Structure now matches: |t| path, the three f32/f64 branches, the 0x348/0x340 pre-update, and the 0x360/0x364 stores. Remaining diffs are register and load placement: target keeps arg0 in s2 and the |t| value in s1 (mine swaps them); D_80077810 (fs1, $f22) is loaded after the first mul; target uses lui $at for D_80077818/D_80077828/D_80077840 (not lui $v0); the second-branch ldc1 of D_80077838 goes to $f4 and the branch lands one word later (beqz target off by one word, so the nop after the lwc1 branch differs). Tried: reordering the local declarations (no effect), try_local_repairs on paired_integer_lifetimes/pointer_integer_phase_union (no improvement). Next step: under sn-n64-281 -mfp32, try reordering the fs1 load so it follows the mul by D_80077808 with the 0x348 load after the division, and use a separate local for the s1 abs value so arg0 lands in s2.",
-  "by": "claude-haiku-69",
-  "created_at": 1797280657.132822,
-  "score_before": 1170,
-  "score_after": 1170,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
  },
  {
   "function": "func_8004DBC4",
@@ -17480,15 +17420,6 @@
   "score_before": 8675,
   "score_after": 10660,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ed6b5580ee1be1f1be3a6399f9a8bdf399e6df4646ce5e4680aa45440755f7e"
- },
- {
-  "function": "func_80032374",
-  "text": "Profile probe: this saved C scores 530 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743815.392055,
-  "score_before": 590,
-  "score_after": 530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
  },
  {
   "function": "func_80003390",
@@ -20769,5 +20700,74 @@
   "score_before": 960,
   "score_after": 960,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d2b04bd62a9981e2724473fc5152c9d18cfb733d8f1405242ee6cb85b849a4fe"
+ },
+ {
+  "function": "func_80032374",
+  "text": "Profile probe: this saved C scores 1600 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2200 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795635638.882963,
+  "score_before": 2200,
+  "score_after": 1600
+ },
+ {
+  "function": "func_80032374",
+  "text": "Profile probe: this saved C scores 695 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1335 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795642839.156904,
+  "score_before": 1335,
+  "score_after": 695
+ },
+ {
+  "function": "func_80032374",
+  "text": "Hand-off of func_80032374: best 1170 (21 differing rows) in /tmp/brunswickbowling-func_80032374-handoff-best.c.\n\nRemaining rows (marker | target | candidate):\n  o | mtc1 $v0, $f0 | \n  o | cvt.s.w $f0, $f0 | \n  o |  | mtc1 $v0, $f0\n  o |  | nop\n  o |  | cvt.s.w $f0, $f0\n  o |  | div.d $f0, $f0, $f22\n  o | div.d $f0, $f0, $f22 | \n  o |  | nop\n  o |  | nop\n  o |  | nop\n  o |  | nop\n  o | nop | div.d $f0, $f0, $f22\n  o |  | nop\n  o |  | nop\n  o |  | div.d $f0, $f0, $f22\n  o |  | nop\n  o | div.d $f0, $f0, $f22 | \n  r | cvt.s.d $f0, $f0 | cvt.s.d $f2, $f2\n  r | cvt.s.d $f2, $f2 | cvt.s.d $f0, $f0\n  o | lui $v0, %hi(D_8008F09C) | \n  o |  | lui $v0, %hi(D_8008F09C)\n\nRegister pairs (explain_regs.py):\n  $f2 where the target has $f0 (1 row):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 75 (1.43), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 75 (1.43), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 75 (1.43), pseudo 78 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f0 where the target has $f2 (1 row):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 79 (0.38), pseudo 92 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 79 (0.38), pseudo 92 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 79 (0.38), pseudo 92 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - current KMC source baseline recheck: 1240; saved-best historical 1170 remains best\n  - SN64 mfp64 saved-best baseline: 590\n  - SN64 mfp64 remove negative branch do-while wrapper: 375\n  - SN64 mfp32 saved-best baseline: 445\n  - SN64 mfp32 remove negative branch do-while wrapper: 200\n  - SN64 mfp32 remove positive wrapper alone: 445, no effect\n  - SN64 mfp32 remove both wrappers: 200, no further effect\n  - SN64 mfp32 flatten nested else-if: 445, no effect\n  - SN64 mfp32 negative-wrapper plus else-if flatten: 200, no effect\n  - SN64 mfp32 explicit goto block layout: 200, no effect\n  - SN64 mfp32 -fno-schedule-insns2 with negative wrapper removed: 380\n  - KMC compile of 375-point SN source: 1240, no effect\n\nFindings:\nSN64 GCC 2.8.1 mapped profile is -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; mfp32 diagnostic profile scores better on saved-best and yields 200 after the negative sign branch wrapper is removed. Best SN mfp32 diagnostic source is preserved at /tmp/brunswickbowling-func_80032374-sn200.c; trial cf6105c6f846ca94319a. It is 98.3%, with six register allocation rows, one branch target (+4 byte offset), two reordered rows and one missing nop. Target has slti $v0,$s1,0x11 in the delay slot after beqz $v0,0xec; candidate puts that compare later, so the first and second branch targets are each 4 bytes short. Removing do-while wrappers, flattening nested if, an explicit three-way goto layout, and disabling schedule-insns2 do not fix it. Saved KMC best is unverified historical score 1170; current candidate recheck is 1240. Frozen",
+  "by": "manual-913a059430be420c",
+  "created_at": 1796963617.666447,
+  "score_before": 1170,
+  "score_after": 1170,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
+ },
+ {
+  "function": "func_80032374",
+  "text": "handed off at 1170: see the note (12 approaches tried)",
+  "by": "manual-913a059430be420c",
+  "created_at": 1796963618.566998,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
+ },
+ {
+  "function": "func_80032374",
+  "text": "Profile probe: this saved C scores 530 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002604.914027,
+  "score_before": 1170,
+  "score_after": 530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
+ },
+ {
+  "function": "func_80032374",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 the saved C scores 200 (98.3%). Remaining diffs: the target loads the f32 globals D_80077818/D_80077828/D_80077840 through $at (lui $at / lwc1 $f2,%lo($at)), while the candidate uses $v0; the target has one more instruction before the second beqz (beqz at 0xec vs 0xe8) and its slti $v0,$s1,0x11 sits after the first arm, not before it.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273088.509258,
+  "score_before": 1170,
+  "score_after": 1170
+ },
+ {
+  "function": "func_80032374",
+  "text": "Not matched. Best under the function's own profile: 1390 (revision c9ee4e6051b33d096771; the saved C from the handoff under that profile is 1170). Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (try_compiler), the same C scores 300 (97.5%). Structure now matches: |t| path, the three f32/f64 branches, the 0x348/0x340 pre-update, and the 0x360/0x364 stores. Remaining diffs are register and load placement: target keeps arg0 in s2 and the |t| value in s1 (mine swaps them); D_80077810 (fs1, $f22) is loaded after the first mul; target uses lui $at for D_80077818/D_80077828/D_80077840 (not lui $v0); the second-branch ldc1 of D_80077838 goes to $f4 and the branch lands one word later (beqz target off by one word, so the nop after the lwc1 branch differs). Tried: reordering the local declarations (no effect), try_local_repairs on paired_integer_lifetimes/pointer_integer_phase_union (no improvement). Next step: under sn-n64-281 -mfp32, try reordering the fs1 load so it follows the mul by D_80077808 with the 0x348 load after the division, and use a separate local for the s1 abs value so arg0 lands in s2.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280657.132822,
+  "score_before": 1170,
+  "score_after": 1170,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
+ },
+ {
+  "function": "func_80032374",
+  "text": "Profile probe: this saved C scores 530 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743815.392055,
+  "score_before": 590,
+  "score_after": 530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
  }
 ]
