@@ -149330,6 +149330,108 @@
    "vram": 2147566896,
    "unit": "local_source_184683593835",
    "mode": "rom"
+  },
+  "func_8002FA24": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "7c8ef9738bb2bbfe64b298e0c8c38ee3453051f7cf93305558e9fc3cad72aa24",
+   "recorded_at": 1798156761.5001018,
+   "attempt_id": 184683633526,
+   "source_sha256": "65847cd4085b3ccdd82b272ee37a0b1e9e1c2c02d1a342c57b880dae2773be02",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "c707b5654d5be55a3ccf320e2a60009511ec552f96976ad4fd5136e700430fb6",
+   "relocations_sha256": "7c7a2e38d148c5d28003da0af852d0400d1ecde66bf378b57ee5ca7dd495cf21",
+   "vram": 2147678756,
+   "unit": "code_8000EBB0_02FA24",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -151239,7 +151341,8 @@
   "3cd0a695dca6d0b3ecf6fc597a95b53ed0a474b78c52bdaddde986724cea4e89": "extern s32 isFewerThanSixBitsSet(s32);\nextern u32 randRange(s32);\nextern f64 D_8007D6C0;\nextern s32 D_8007D6C8[];\nextern s16 D_8007D6E4[];\n\ntypedef struct {\n    s16 id;\n    f64 x;\n    f64 y;\n    f64 z;\n    f64 w;\n} Entry80010E04;\n\ntypedef struct {\n    u8 low;\n    u8 high;\n    s16 count;\n    Entry80010E04 entry[1];\n} List80010E04;\n\nvoid func_80010E04(List80010E04 **arg0, s16 arg1, s32 arg2, f64 *arg3, f64 *arg4, f64 *arg5, f64 *arg6, s32 *arg7) {\n    s16 bits;\n    s32 found;\n    s32 i;\n    s32 base;\n    s32 k;\n    s16 want;\n    s32 range;\n\n    if (isFewerThanSixBitsSet(bits = arg1 >> 5) != 0) {\n        *arg7 = (*arg0)->high;\n    } else {\n        *arg7 = (*arg0)->low;\n    }\n    found = -1;\n    for (i = (*arg0)->count - 1; i >= 0; i--) {\n        if (found != -1) {\n            break;\n        }\n        if (arg1 == (*arg0)->entry[i].id) {\n            found = i;\n        }\n    }\n    if (found == -1) {\n        if (bits & 0x200) {\n            want = 9;\n        } else {\n            if (bits & 0x180) {\n                base = 5;\n                bits = bits >> 7 & 3;\n            } else if (bits & 0x70) {\n                base = 3;\n                bits = bits >> 4 & 7;\n            } else {\n                base = 0;\n                bits &= 0xF;\n            }\n            if ((*arg0)->entry[1].w > 0.0) {\n                if (bits & 1) {\n                    k = 3;\n                } else if (bits & 2) {\n                    k = 2;\n                } else if (bits & 4) {\n                    k = 1;\n                } else if (bits & 8) {\n                    k = 0;\n                }\n            } else {\n                if (bits & 8) {\n                    k = 0;\n                } else if (bits & 4) {\n                    k = 1;\n                } else if (bits & 2) {\n                    k = 2;\n                } else if (bits & 1) {\n                    k = 3;\n                }\n            }\n            want = base + k;\n        }\n        for (i = 0; i < (*arg0)->count; i++) {\n            if (D_8007D6E4[want] == (*arg0)->entry[i].id) {\n                found = i;\n            }\n        }\n    }\n    range = D_8007D6C8[arg2];\n    i = (randRange(range) - range / 2);\n    *arg3 = (*arg0)->entry[found].x + D_8007D6C0 * i;\n    i = (randRange(range) - range / 2);\n    *arg4 = (*arg0)->entry[found].y + D_8007D6C0 * i;\n    i = (randRange(range) * 10 - range * 5);\n    *arg5 = (*arg0)->entry[found].z + D_8007D6C0 * i;\n    i = (randRange(range) - range / 2);\n    *arg6 = (*arg0)->entry[found].w + D_8007D6C0 * i;\n}\n",
   "d733fccd3f9012c1d23cfcddd9d7af5764b2b205b1f799460864a42e1a883e2c": "typedef struct { f64 v[9]; } Pose;\ntypedef struct { u8 pad[0xA0]; s32 hidden; u8 pad2[0x28]; } Obj;\ntypedef struct { u8 pad[0x2FA]; s16 busy; s16 frame; u8 pad2[0x12]; u8 slot[10]; } Lane;\nvoid objBuildPoseMatrix(void *, void *, s32);\nextern u16 D_8007B214;\nextern u16 D_8007BB04[];\nextern u16 D_8007BB06;\nextern Pose *workBuffer;\nextern Obj D_800904A4[];\nextern Obj D_80090C9C[];\nextern Obj D_80091494[];\nextern Obj D_80091C8C[];\nextern Obj D_80092484;\n\nvoid func_80032870(Lane *lane)\n{\n    Pose pose;\n    s16 pins;\n    s32 slot;\n    s32 i;\n\n    lane->busy = 1;\n    lane->frame = 0;\n    slot = D_8007BB04[0];\n    pins = D_8007B214;\n    i = 0;\n    while (1) {\n        if (i >= 10) {\n            break;\n        }\n        pins <<= 1;\n        if (pins < 0) {\n            objBuildPoseMatrix(&D_800904A4[i], &workBuffer[slot], 0);\n            D_800904A4[i].hidden = 0;\n            objBuildPoseMatrix(&D_80090C9C[i], &workBuffer[slot], 1);\n            D_80090C9C[i].hidden = 0;\n            pose = workBuffer[slot];\n            pose.v[6] = 1.0;\n            pose.v[8] = 0.0;\n            objBuildPoseMatrix(&D_80091494[i], &pose, 0);\n            D_80091494[i].hidden = 0;\n            objBuildPoseMatrix(&D_80091C8C[i], &pose, 1);\n            D_80091C8C[i].hidden = 0;\n            lane->slot[i] = slot;\n            slot++;\n        } else {\n            D_800904A4[i].hidden = 1;\n            D_80090C9C[i].hidden = 1;\n            lane->slot[i] = 0;\n            D_80091494[i].hidden = 1;\n            D_80091C8C[i].hidden = 1;\n        }\n        i++;\n    }\n    objBuildPoseMatrix(&D_80092484, &workBuffer[D_8007BB06], 1);\n}\n",
   "9bce179d1ac7bcf88cef1e1b181eb748b572a6a20936efef64c87ea9560fc335": "typedef struct { s32 unk0; s16 value; } Stat;\ntypedef struct { s16 delta; s16 index; Stat *(*fn)(void *, s32); } VtEntry;\ntypedef struct { char pad[0x40]; VtEntry get; } Vtable;\ntypedef struct { Vtable *vt; } Obj;\ntypedef struct { char pad[0x44]; Obj *stats; } Player;\ntypedef struct { char pad[0x18]; s32 enabled; char pad1C[0x28]; s32 round; } MatchState;\ntypedef struct { char pad0[8]; s32 f8; char padC[0x5474]; s32 active; char pad5484[0x10]; s32 f5494; } Save;\nextern MatchState matchModeState;\nextern Save saveStream;\nextern Player *playerNameTable[];\nextern s32 playerCount;\nextern s32 playerPinRecords;\nextern s32 tallyDisabled;\nextern s32 D_8007D704;\nextern char D_8008B110[];\nvoid clearActiveEntry();\nvoid recordScoreEvent(void *stats, s32 kind, s32 value, s32 target);\nvoid initPlayerBlock();\ns32 isPlayerIdFree();\nvoid awardPlacePoints();\ns32 anyPlayerMatchesGroup();\nvoid func_80030EF8();\nvoid setActiveListItem();\nvoid func_80020178();\n\nstatic __inline__ s32 statValue(Player *p)\n{\n    Obj *o = p->stats;\n    return o->vt->get.fn((char *) o + o->vt->get.delta, 9)->value;\n}\n\nvoid func_8002EDE0(s32 *arg0)\n{\n    s32 i;\n    s32 j;\n    s32 value;\n    s32 target;\n    s32 flag;\n    s32 tally;\n    s32 early;\n\n    if (matchModeState.enabled != 0) {\n        if (saveStream.active != 0) {\n            clearActiveEntry(&saveStream);\n        } else {\n            i = 0;\n            while (1) {\n                if (i >= playerCount) {\n                    break;\n                }\n                value = statValue(playerNameTable[i]);\n                target = -1;\n                if (playerCount >= 2) {\n                    target = statValue(playerNameTable[i == 0]);\n                }\n                if (matchModeState.round < 4) {\n                    target = -1;\n                }\n                recordScoreEvent(playerNameTable[i], matchModeState.round, value, target);\n                i++;\n            }\n            initPlayerBlock(&saveStream);\n        }\n        flag = 0;\n        if (matchModeState.round == 9) {\n            flag = isPlayerIdFree(&matchModeState) != 0;\n        }\n        if (flag) {\n            awardPlacePoints(&matchModeState);\n            setActiveListItem(&matchModeState, D_8008B110);\n        } else if (anyPlayerMatchesGroup(&matchModeState) != 0) {\n            func_80030EF8(&matchModeState);\n        } else {\n            setActiveListItem(&matchModeState, D_8008B110);\n        }\n        return;\n    }\n    tally = playerPinRecords == 0 && tallyDisabled == 0;\n    if (tally) {\n        j = 0;\n        while (1) {\n            if (j >= playerCount) {\n                break;\n            }\n            value = statValue(playerNameTable[j]);\n            target = -1;\n            if (playerCount >= 2) {\n                target = statValue(playerNameTable[j == 0]);\n            }\n            early = matchModeState.round < 4;\n            if (early < 4) {\n                target = -1;\n            }\n            recordScoreEvent(playerNameTable[j], matchModeState.round, value, target);\n            j++;\n        }\n    }\n    tally = playerPinRecords != 0 || tallyDisabled == 0;\n    if (tally) {\n        if (D_8007D704 == 0) {\n            saveStream.f5494 = 0;\n            saveStream.f8 = 1;\n            func_80020178(&saveStream);\n        }\n    }\n    arg0[5] = 1;\n}\n",
-  "a7db8316be060acc73ecff3705a6a2096f543a4b41d7916de32b15ed0a0fc623": "typedef struct {\n    f64 x, y, z;\n} Vec3d;\n\ntypedef struct {\n    void *eyeObj;\n    void *targetObj;\n    Vec3d eye;\n    Vec3d target;\n    u8 flags;\n} Camera;\n\ntypedef struct {\n    u8 pad00[0x7C];\n    f32 x;\n} Body;\n\nextern Camera D_800823A8;\nextern Body D_800926E8;\nextern u8 D_80082047;\nextern f64 D_80082698;\nextern Vec3d D_800826A0;\nextern Vec3d D_800826B8;\nextern f64 D_8008ED88;\nextern f64 D_8008ED90;\nextern f64 D_8008ED98;\nextern f64 D_8008EDA0;\nextern f64 D_8008EDA8;\nextern f64 D_8008EDB0;\nextern f64 D_8008EDC0;\nextern s32 D_8008F09C;\nextern f64 D_80073E40;\nextern f64 D_80073E48;\nextern s32 hudRec;\nvoid updateCameraMatrix(void *);\nstatic inline void mirrorVec(f64 *x, f64 *y, f64 *z, Vec3d *v) {\n    *x = v->x;\n    *y = -v->y;\n    *z = v->z;\n}\nvoid copyVec3ToDoubleNegZ(void *, void *);\nvoid func_80047C24(void *, u8, f64 *, f64 *, f64 *);\n\nvoid func_80014530(Camera *cam) {\n    Vec3d v;\n    Vec3d at;\n    Vec3d eye;\n    f64 dist;\n    f64 off;\n    s32 changed;\n\n    changed = 0;\n    if (cam == &D_800823A8) {\n        func_80047C24(&D_800926E8, D_80082047, &at.x, &eye.x, &dist);\n        if (dist != D_80082698) {\n            changed = 1;\n            D_80082698 = dist;\n            D_8008EDC0 = dist;\n        }\n        off = D_800926E8.x;\n        if (D_800826A0.x != eye.x + off || D_800826A0.y != eye.y || D_800826A0.z != eye.z) {\n            changed = 1;\n            D_800826A0.x = eye.x + off;\n            D_800826A0.y = eye.y;\n            D_800826A0.z = eye.z;\n            mirrorVec(&D_8008EDA0, &D_8008EDA8, &D_8008EDB0, &D_800826A0);\n        }\n        if (D_800826B8.x != at.x + off || D_800826B8.y != at.y || D_800826B8.z != at.z) {\n            D_800826B8.x = at.x + off;\n            D_800826B8.y = at.y;\n            D_800826B8.z = at.z;\n            mirrorVec(&D_8008ED88, &D_8008ED90, &D_8008ED98, &D_800826B8);\n            changed = 1;\n        }\n    } else {\n        if (cam->eyeObj != 0) {\n            D_800826B8.x = D_800826B8.y = D_800826B8.z = 0.0;\n            copyVec3ToDoubleNegZ(cam->eyeObj, &v);\n            if (cam->flags & 0x20) {\n                D_800826B8.x = v.x;\n            } else if ((cam->flags & 0x80) && D_8008F09C != 0) {\n                D_800826B8.x += D_80073E40;\n            }\n            if (cam->flags & 0x10) {\n                D_800826B8.y = v.y;\n            }\n            if (cam->flags & 8) {\n                D_800826B8.z = v.z;\n            }\n            D_800826B8.x += cam->eye.x;\n            D_800826B8.y += cam->eye.y;\n            D_800826B8.z += cam->eye.z;\n            mirrorVec(&D_8008ED88, &D_8008ED90, &D_8008ED98, &D_800826B8);\n            changed = 1;\n        }\n        if (cam->targetObj != 0) {\n            D_800826A0.x = D_800826A0.y = D_800826A0.z = 0.0;\n            copyVec3ToDoubleNegZ(cam->targetObj, &v);\n            if (cam->flags & 4) {\n                D_800826A0.x = v.x;\n            } else if ((cam->flags & 0x80) && D_8008F09C != 0) {\n                D_800826A0.x += D_80073E48;\n            }\n            if (cam->flags & 2) {\n                D_800826A0.y = v.y;\n            }\n            if (cam->flags & 1) {\n                D_800826A0.z = v.z;\n            }\n            D_800826A0.x += cam->target.x;\n            D_800826A0.y += cam->target.y;\n            D_800826A0.z += cam->target.z;\n            mirrorVec(&D_8008EDA0, &D_8008EDA8, &D_8008EDB0, &D_800826A0);\n            changed = 1;\n        }\n    }\n    if (changed != 0) {\n        updateCameraMatrix(&hudRec);\n    }\n}\n"
+  "a7db8316be060acc73ecff3705a6a2096f543a4b41d7916de32b15ed0a0fc623": "typedef struct {\n    f64 x, y, z;\n} Vec3d;\n\ntypedef struct {\n    void *eyeObj;\n    void *targetObj;\n    Vec3d eye;\n    Vec3d target;\n    u8 flags;\n} Camera;\n\ntypedef struct {\n    u8 pad00[0x7C];\n    f32 x;\n} Body;\n\nextern Camera D_800823A8;\nextern Body D_800926E8;\nextern u8 D_80082047;\nextern f64 D_80082698;\nextern Vec3d D_800826A0;\nextern Vec3d D_800826B8;\nextern f64 D_8008ED88;\nextern f64 D_8008ED90;\nextern f64 D_8008ED98;\nextern f64 D_8008EDA0;\nextern f64 D_8008EDA8;\nextern f64 D_8008EDB0;\nextern f64 D_8008EDC0;\nextern s32 D_8008F09C;\nextern f64 D_80073E40;\nextern f64 D_80073E48;\nextern s32 hudRec;\nvoid updateCameraMatrix(void *);\nstatic inline void mirrorVec(f64 *x, f64 *y, f64 *z, Vec3d *v) {\n    *x = v->x;\n    *y = -v->y;\n    *z = v->z;\n}\nvoid copyVec3ToDoubleNegZ(void *, void *);\nvoid func_80047C24(void *, u8, f64 *, f64 *, f64 *);\n\nvoid func_80014530(Camera *cam) {\n    Vec3d v;\n    Vec3d at;\n    Vec3d eye;\n    f64 dist;\n    f64 off;\n    s32 changed;\n\n    changed = 0;\n    if (cam == &D_800823A8) {\n        func_80047C24(&D_800926E8, D_80082047, &at.x, &eye.x, &dist);\n        if (dist != D_80082698) {\n            changed = 1;\n            D_80082698 = dist;\n            D_8008EDC0 = dist;\n        }\n        off = D_800926E8.x;\n        if (D_800826A0.x != eye.x + off || D_800826A0.y != eye.y || D_800826A0.z != eye.z) {\n            changed = 1;\n            D_800826A0.x = eye.x + off;\n            D_800826A0.y = eye.y;\n            D_800826A0.z = eye.z;\n            mirrorVec(&D_8008EDA0, &D_8008EDA8, &D_8008EDB0, &D_800826A0);\n        }\n        if (D_800826B8.x != at.x + off || D_800826B8.y != at.y || D_800826B8.z != at.z) {\n            D_800826B8.x = at.x + off;\n            D_800826B8.y = at.y;\n            D_800826B8.z = at.z;\n            mirrorVec(&D_8008ED88, &D_8008ED90, &D_8008ED98, &D_800826B8);\n            changed = 1;\n        }\n    } else {\n        if (cam->eyeObj != 0) {\n            D_800826B8.x = D_800826B8.y = D_800826B8.z = 0.0;\n            copyVec3ToDoubleNegZ(cam->eyeObj, &v);\n            if (cam->flags & 0x20) {\n                D_800826B8.x = v.x;\n            } else if ((cam->flags & 0x80) && D_8008F09C != 0) {\n                D_800826B8.x += D_80073E40;\n            }\n            if (cam->flags & 0x10) {\n                D_800826B8.y = v.y;\n            }\n            if (cam->flags & 8) {\n                D_800826B8.z = v.z;\n            }\n            D_800826B8.x += cam->eye.x;\n            D_800826B8.y += cam->eye.y;\n            D_800826B8.z += cam->eye.z;\n            mirrorVec(&D_8008ED88, &D_8008ED90, &D_8008ED98, &D_800826B8);\n            changed = 1;\n        }\n        if (cam->targetObj != 0) {\n            D_800826A0.x = D_800826A0.y = D_800826A0.z = 0.0;\n            copyVec3ToDoubleNegZ(cam->targetObj, &v);\n            if (cam->flags & 4) {\n                D_800826A0.x = v.x;\n            } else if ((cam->flags & 0x80) && D_8008F09C != 0) {\n                D_800826A0.x += D_80073E48;\n            }\n            if (cam->flags & 2) {\n                D_800826A0.y = v.y;\n            }\n            if (cam->flags & 1) {\n                D_800826A0.z = v.z;\n            }\n            D_800826A0.x += cam->target.x;\n            D_800826A0.y += cam->target.y;\n            D_800826A0.z += cam->target.z;\n            mirrorVec(&D_8008EDA0, &D_8008EDA8, &D_8008EDB0, &D_800826A0);\n            changed = 1;\n        }\n    }\n    if (changed != 0) {\n        updateCameraMatrix(&hudRec);\n    }\n}\n",
+  "65847cd4085b3ccdd82b272ee37a0b1e9e1c2c02d1a342c57b880dae2773be02": "typedef struct MatchMode {\n    char pad0[0x20];\n    s32 over;\n    char pad24[4];\n    s32 frameCounter;\n    char pad2C[0xC];\n    s32 pattern;\n    char pad3C[8];\n    s32 round;\n} MatchMode;\n\ntypedef struct RoundState {\n    char pad0[0x14];\n    s32 phase;\n    s32 timer;\n} RoundState;\n\ntypedef struct SaveStream {\n    char pad0[8];\n    s32 active;\n    char padC[0x5488];\n    s32 done;\n} SaveStream;\n\ntypedef struct PlayerName {\n    char text[0x5C];\n} PlayerName;\n\nextern MatchMode matchModeState;\nextern SaveStream saveStream;\nextern PlayerName playerNames[];\nextern PlayerName *playerNameTable[];\ntypedef struct FrameState {\n    s32 running;\n    s32 frame;\n} FrameState;\n\nextern FrameState D_80082760;\nextern s32 D_80084E60;\nextern s32 D_8008F068;\nextern s32 D_800994E0;\nextern s32 D_800994E4;\nextern s32 currentPlayer;\nextern char selectMenuListHead[];\nextern char gameState[];\nextern char D_8008C864[];\n\ns32 isPlayerIdFree();\nvoid tickPlayerTimer();\ns32 allPlayersSettled();\nvoid waitForPlayerSlot();\nvoid func_80030EF8();\nvoid setPointsFromConfig();\nvoid checkTiebreak();\nvoid advanceFrame();\nvoid func_80020178();\nvoid func_800343AC();\nvoid startVoiceRequest();\n\nstatic __inline__ s32 isLastRound(MatchMode *m) {\n    return m->round >= 6;\n}\n\nstatic __inline__ s32 isWaiting(MatchMode *m) {\n    return m->round == 9 && isPlayerIdFree(m);\n}\n\nstatic __inline__ char *currentList(void) {\n    if (D_80084E60 == 0) {\n        return selectMenuListHead;\n    }\n    return NULL;\n}\n\nvoid func_8002FA24(RoundState *self) {\n    s32 request = TRUE;\n    s32 i;\n\n    switch (self->phase) {\n    case 0:\n        while (1) {\n            if (!isPlayerIdFree(&matchModeState)) {\n                break;\n            }\n            tickPlayerTimer(&matchModeState);\n            if (matchModeState.over) {\n                break;\n            }\n        }\n        if (matchModeState.over) {\n            if (allPlayersSettled(&matchModeState)) {\n                waitForPlayerSlot(&matchModeState);\n                self->phase = 1;\n            } else if (isLastRound(&matchModeState)) {\n                self->phase = 1;\n            } else {\n                self->phase = 2;\n            }\n        } else if (isLastRound(&matchModeState)) {\n            self->phase = 1;\n        } else {\n            func_80030EF8(&matchModeState);\n        }\n        if (self->phase == 1 && !allPlayersSettled(&matchModeState)) {\n            setPointsFromConfig(&matchModeState);\n            if (matchModeState.pattern != D_8008F068) {\n                self->timer = 2;\n            }\n        }\n        break;\n    case 1:\n        if (isWaiting(&matchModeState)) {\n            self->phase = 2;\n        } else if (matchModeState.over) {\n            if (allPlayersSettled(&matchModeState)) {\n                waitForPlayerSlot(&matchModeState);\n            }\n            self->phase = 2;\n        } else {\n            func_80030EF8(&matchModeState);\n        }\n        break;\n    case 2:\n        if (allPlayersSettled(&matchModeState)) {\n            waitForPlayerSlot(&matchModeState);\n        }\n        if (isWaiting(&matchModeState)) {\n            self->phase = 3;\n            if (D_80082760.running) {\n                D_800994E0 = matchModeState.frameCounter;\n                D_800994E4 = matchModeState.pattern;\n                for (i = 0; i < 6; i++) {\n                    playerNameTable[i] = &playerNames[i];\n                }\n                currentPlayer = 0;\n                advanceFrame(&D_80082760);\n            }\n            saveStream.done = 0;\n            saveStream.active = 1;\n            func_80020178(&saveStream);\n        } else {\n            checkTiebreak(&matchModeState);\n            while (1) {\n                if (!isPlayerIdFree(&matchModeState)) {\n                    break;\n                }\n                tickPlayerTimer(&matchModeState);\n            }\n            func_80030EF8(&matchModeState);\n        }\n        break;\n    case 3:\n        request = FALSE;\n        if (D_80082760.running) {\n            func_800343AC(gameState, currentList());\n        } else {\n            func_800343AC(gameState, NULL);\n        }\n        break;\n    }\n    if (request) {\n        startVoiceRequest(D_8008C864, 0);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

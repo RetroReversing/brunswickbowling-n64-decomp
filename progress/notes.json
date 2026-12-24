@@ -2642,14 +2642,6 @@
   "score_after": 2155
  },
  {
-  "function": "func_8002FA24",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 6778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345755.824405,
-  "score_before": 6778,
-  "score_after": 5625
- },
- {
   "function": "loadPlayerRecord",
   "text": "Profile probe: this saved C scores 640 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3168 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7926,14 +7918,6 @@
   "score_after": 2315
  },
  {
-  "function": "func_8002FA24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. A hand-written switch-structured rewrite under sn-n64-281 scored 11630 and is a stub: it emits 97 of the target's 195 instructions, so the loop and branch structure is wrong (the target has many repeated calls to func_800315E0/func_800316AC/func_80031F58 guarded by loads of 0x20(s0) and 0x38(s0)). The handed-over m2c draft scores 5625 under sn-n64-281 and is the better starting point. Next step: rebuild from the target assembly's branch graph (get_assembly), not the m2c switch, and check the case-3 path first.",
-  "by": "claude-haiku-68",
-  "created_at": 1797194557.43593,
-  "score_before": 5080,
-  "score_after": 5080
- },
- {
   "function": "func_8001E8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The handed-over m2c draft is inconsistent: it uses temp_v1 before assignment, compares function addresses to data pointers (func_8001E3D8 vs temp_v1), and has an empty 'struct __rows_D_80099230_40' accessor. The saved C scores 5433 under sn-n64-281 and 5560 under its own profile. Next step: read get_assembly and build the loop over the 19-word (0x4C) entries from D_80081B20 and the 0x10-stride table D_80099230 from the target's branch structure, starting with the arg0 == D_800836F0 branch.",
   "by": "claude-haiku-68",
@@ -8618,14 +8602,6 @@
   "score_after": 8378
  },
  {
-  "function": "func_8002FA24",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5018 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5223 under its own settings, so func_8002FA24 now builds with it (this function only; score 5018). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268927.26673,
-  "score_before": 5223,
-  "score_after": 5018
- },
- {
   "function": "func_8001E8CC",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 5433 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5560 under its own settings, so func_8001E8CC now builds with it (this function only; score 5433). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -8845,15 +8821,6 @@
   "score_before": 7075,
   "score_after": 7075,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:87d76e85b6323bf1c08e8abff26e3616cd0b1ca7f60d359824862e28eeab87a9"
- },
- {
-  "function": "func_8002FA24",
-  "text": "My hand-written stub (rev 33d700d05c9d25ea758c) emits only 28 of 195 target instructions and scores 17236; it is not a usable candidate. Saved best 3348 is the handed-over draft lineage. Target structure from get_assembly: prologue saves s0/s1/s2/ra; loads 0x14(a0) as the state (switch on 0..3); state 0 loops on func_800315E0/func_8002FFC0 with guards on 0x20 and 0x38 of D_8008B3A4; state 1 and 2 call func_800316AC/func_80031F58/func_80030EF8; state 3 calls func_800343AC with D_80084E60 test; the tail calls func_800375C0(D_8008C864,0) when s2 != 0. Next step: rebuild the state-0 loop and branch chain from the asm (about 20 insns each for states 0 and 2) before touching registers, starting from the saved 3348 draft rather than this stub.",
-  "by": "claude-haiku-69",
-  "created_at": 1797275753.463274,
-  "score_before": 5018,
-  "score_after": 5018,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e94539bb37929bb43a9751c88816b5af7dc11dcfbe79c0f5e71a0cc1e31619b1"
  },
  {
   "function": "func_8001E8CC",
@@ -20769,5 +20736,38 @@
   "created_at": 1797277544.4613702,
   "score_before": 5058,
   "score_after": 5058
+ },
+ {
+  "function": "func_8002FA24",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 6778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345755.824405,
+  "score_before": 6778,
+  "score_after": 5625
+ },
+ {
+  "function": "func_8002FA24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. A hand-written switch-structured rewrite under sn-n64-281 scored 11630 and is a stub: it emits 97 of the target's 195 instructions, so the loop and branch structure is wrong (the target has many repeated calls to func_800315E0/func_800316AC/func_80031F58 guarded by loads of 0x20(s0) and 0x38(s0)). The handed-over m2c draft scores 5625 under sn-n64-281 and is the better starting point. Next step: rebuild from the target assembly's branch graph (get_assembly), not the m2c switch, and check the case-3 path first.",
+  "by": "claude-haiku-68",
+  "created_at": 1797194557.43593,
+  "score_before": 5080,
+  "score_after": 5080
+ },
+ {
+  "function": "func_8002FA24",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5018 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5223 under its own settings, so func_8002FA24 now builds with it (this function only; score 5018). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268927.26673,
+  "score_before": 5223,
+  "score_after": 5018
+ },
+ {
+  "function": "func_8002FA24",
+  "text": "My hand-written stub (rev 33d700d05c9d25ea758c) emits only 28 of 195 target instructions and scores 17236; it is not a usable candidate. Saved best 3348 is the handed-over draft lineage. Target structure from get_assembly: prologue saves s0/s1/s2/ra; loads 0x14(a0) as the state (switch on 0..3); state 0 loops on func_800315E0/func_8002FFC0 with guards on 0x20 and 0x38 of D_8008B3A4; state 1 and 2 call func_800316AC/func_80031F58/func_80030EF8; state 3 calls func_800343AC with D_80084E60 test; the tail calls func_800375C0(D_8008C864,0) when s2 != 0. Next step: rebuild the state-0 loop and branch chain from the asm (about 20 insns each for states 0 and 2) before touching registers, starting from the saved 3348 draft rather than this stub.",
+  "by": "claude-haiku-69",
+  "created_at": 1797275753.463274,
+  "score_before": 5018,
+  "score_after": 5018,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e94539bb37929bb43a9751c88816b5af7dc11dcfbe79c0f5e71a0cc1e31619b1"
  }
 ]
