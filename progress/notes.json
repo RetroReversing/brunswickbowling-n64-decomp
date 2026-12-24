@@ -3237,14 +3237,6 @@
   "score_after": 3719
  },
  {
-  "function": "func_80017D3C",
-  "text": "Profile probe: this saved C scores 2270 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3537 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345744.639232,
-  "score_before": 3537,
-  "score_after": 2270
- },
- {
   "function": "func_80045E84",
   "text": "Profile probe: this saved C scores 2200 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4507 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7251,15 +7243,6 @@
   "score_before": 3456,
   "score_after": 2565,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1b349af24ab1286713a191cc14b90d725639f9a4fe1cfb0256901f2ae50b4bd1"
- },
- {
-  "function": "func_80017D3C",
-  "text": "Profile probe: this saved C scores 2085 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3209 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002306.4505138,
-  "score_before": 3209,
-  "score_after": 2085,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dfb14ff4adc2808dcccb62adec1d222f43ac5200790987f3ca8b08ef2913e36c"
  },
  {
   "function": "func_8001B71C",
@@ -14185,15 +14168,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7180b04c94bad2132110bbbfe43cf0c43cdf45f552ea3a5b854a628e3746ff00"
  },
  {
-  "function": "func_80017D3C",
-  "text": "Not matched. Saved best is the handoff's 2085 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (not measured by me under that profile). Own-profile compile of the m2c candidate: 3209, frame 0x30 vs target 0x28. My next-step attempt did not build (\"too few arguments\" in the indirect call through *(temp_v0_2+0x44)): the draft passes three arguments there (object pointer, index expression, and a third pointer argument) and I dropped one. Next step: restore that third argument from the draft's indirect call, then measure under sn-n64-281 via try_compiler with a single obj local so D_8007E4E0 and the chain load once.\nobj local version failed to compile (arity of indirect call)\ncompile error; no score",
-  "by": "claude-haiku-68",
-  "created_at": 1797192143.460212,
-  "score_before": 3267,
-  "score_after": 3209,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dfb14ff4adc2808dcccb62adec1d222f43ac5200790987f3ca8b08ef2913e36c"
- },
- {
   "function": "deleteSaveSlot",
   "text": "Not matched. Best under the function's own profile: 6045 (plain s32 copy loop). The alignment-branch version with a byte-wise unaligned path scored 6490, worse. The target has lwl/lwr pairs in the unaligned path, not byte copies, so the else path should be written with unaligned word reads (lwl/lwr-shaped, e.g. a u32 read via a packed struct or the m2c M2C_UNALIGNED32 form) and the aligned path as plain s32 copies. Under sn-n64-281 the handoff draft scored 8143 (-O1 profile); not measured by me. Block layout: per i in [arg1,5): base=arg0+i*0x94C; dst=base+0x1B3A; src=base+0x2486; copy 16 bytes per step until src reaches base+0x2DC6, then a 12-byte tail copy; after the loop, func_800580A0(arg0+0x49B6,0,0x94C) and func_80040914(D_8008EB34, arg0+0x1680, 0, -1).\nbyte-wise unaligned path: 6490 (worse than 6045)\n+445 vs saved best",
   "by": "claude-haiku-68",
@@ -16265,14 +16239,6 @@
   "created_at": 1797268114.811456,
   "score_before": 1861,
   "score_after": 1443
- },
- {
-  "function": "func_80017D3C",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2085 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3209 under its own settings, so func_80017D3C now builds with it (this function only; score 2085). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268116.126291,
-  "score_before": 3209,
-  "score_after": 2085
  },
  {
   "function": "func_8002949C",
@@ -20769,5 +20735,39 @@
   "created_at": 1797268200.441901,
   "score_before": 2094,
   "score_after": 1456
+ },
+ {
+  "function": "func_80017D3C",
+  "text": "Profile probe: this saved C scores 2270 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3537 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345744.639232,
+  "score_before": 3537,
+  "score_after": 2270
+ },
+ {
+  "function": "func_80017D3C",
+  "text": "Profile probe: this saved C scores 2085 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3209 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002306.4505138,
+  "score_before": 3209,
+  "score_after": 2085,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dfb14ff4adc2808dcccb62adec1d222f43ac5200790987f3ca8b08ef2913e36c"
+ },
+ {
+  "function": "func_80017D3C",
+  "text": "Not matched. Saved best is the handoff's 2085 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (not measured by me under that profile). Own-profile compile of the m2c candidate: 3209, frame 0x30 vs target 0x28. My next-step attempt did not build (\"too few arguments\" in the indirect call through *(temp_v0_2+0x44)): the draft passes three arguments there (object pointer, index expression, and a third pointer argument) and I dropped one. Next step: restore that third argument from the draft's indirect call, then measure under sn-n64-281 via try_compiler with a single obj local so D_8007E4E0 and the chain load once.\nobj local version failed to compile (arity of indirect call)\ncompile error; no score",
+  "by": "claude-haiku-68",
+  "created_at": 1797192143.460212,
+  "score_before": 3267,
+  "score_after": 3209,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dfb14ff4adc2808dcccb62adec1d222f43ac5200790987f3ca8b08ef2913e36c"
+ },
+ {
+  "function": "func_80017D3C",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2085 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3209 under its own settings, so func_80017D3C now builds with it (this function only; score 2085). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268116.126291,
+  "score_before": 3209,
+  "score_after": 2085
  }
 ]
