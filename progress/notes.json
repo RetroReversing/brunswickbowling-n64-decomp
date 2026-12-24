@@ -10943,15 +10943,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:951615c00e72ec10bcceb6b3c9e02e3149aa32022ba8e99fbd3eb052a2aa434e"
  },
  {
-  "function": "func_800437E0",
-  "text": "Sibling of func_80043620 (same 0xB0 pointer, same frustum-style test shape). Target builds 8 corner values, each stored to the frame (sp0..sp58, with sp30/38/40/48/50/58 holding the raw base-point and offset loads), then tests: any of the first four >0 returns 0 (bc1tl with v0=0), then the box test against -arg0[0x18] < -arg0[0x30] and the D_80079880/888/890/898 bounds, returning 1 in the bc1fl delay slot. Saved best is 7380 under kmc. My rewrite (volatile f64 v[9] plus the bounds logic) scored 12755: the corner formulas and order were wrong (the target uses D_80079860/868 for the ft5/ft2 pairs and D_80079870 for the z base, and reloads 0xB0 before each load). Next step: rebuild from the saved best's corner list, and check every constant against the target's lui/ldc1 order before judging registers.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190837.085471,
-  "score_before": 8151,
-  "score_after": 8151,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a2102b1a52ceea123f5eeea19bde3d30f7afe2f7e84d1f2eb905c1f9b011ba7f"
- },
- {
   "function": "func_80021378",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 (not kmc) this is a near match: score 80 (98.8%), remaining diffs are register allocation only. Source shape: dst=arg0+0x96C, src=arg0+0x20; if ((src|dst)&3) loop of 16-byte packed copies (typedef struct { u32 w[4] __attribute__((packed)); }) else aligned 16-byte struct copies, each loop condition written inline as `src != arg0 + 0x960`; then one 12-byte packed tail copy (typedef struct { u32 w[3] __attribute__((packed)); }) at dst/src; then src=arg0+0x12BC, dst=arg0+0x149C, aligned 16-byte loop with `end = dst` (the loop ends when src reaches the dst start). Inline end-pointer in the first loops gave the jump 295 -> 80. Remaining: the target keeps arg0's register free by putting src in $a0 and dst in $v0 and end in $v1 for the second loop; declaring dst before src there gave 260 (worse). Next step: try the second loop with src = arg0 + 0x12BC assigned first and no local named end, and try a `char *base = arg0` local to force the target's register layout. Not exact yet, so not suggested.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 15901,
   "score_after": 15901,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
+ },
+ {
+  "function": "func_800437E0",
+  "text": "Sibling of func_80043620 (same 0xB0 pointer, same frustum-style test shape). Target builds 8 corner values, each stored to the frame (sp0..sp58, with sp30/38/40/48/50/58 holding the raw base-point and offset loads), then tests: any of the first four >0 returns 0 (bc1tl with v0=0), then the box test against -arg0[0x18] < -arg0[0x30] and the D_80079880/888/890/898 bounds, returning 1 in the bc1fl delay slot. Saved best is 7380 under kmc. My rewrite (volatile f64 v[9] plus the bounds logic) scored 12755: the corner formulas and order were wrong (the target uses D_80079860/868 for the ft5/ft2 pairs and D_80079870 for the z base, and reloads 0xB0 before each load). Next step: rebuild from the saved best's corner list, and check every constant against the target's lui/ldc1 order before judging registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190837.085471,
+  "score_before": 8151,
+  "score_after": 8151,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a2102b1a52ceea123f5eeea19bde3d30f7afe2f7e84d1f2eb905c1f9b011ba7f"
  }
 ]
