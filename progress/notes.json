@@ -2188,14 +2188,6 @@
   "score_after": 60
  },
  {
-  "function": "func_8004005C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2945 under its own settings (the saved C: 1380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345525.6138198,
-  "score_before": 1380,
-  "score_after": 2440
- },
- {
   "function": "unsignedToDigitString",
   "text": "Profile probe: this saved C scores 1021 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (439 functions of this project were built with it), 1291 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4304,14 +4296,6 @@
   "score_after": 610
  },
  {
-  "function": "func_8004005C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2945 under its own settings (the saved C: 1000); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796672000.882551,
-  "score_before": 1000,
-  "score_after": 2440
- },
- {
   "function": "startLegalScreen",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1785 under its own settings, so func_80022560 now builds with it (this function only; score 1405). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -6228,15 +6212,6 @@
   "created_at": 1797008351.082608,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_8004005C",
-  "text": "No exact match; app reached move-on 4/4. Baseline saved candidate attempt 184683623967 rechecked at 1000 (48 target insns vs 38 C) but has a semantic defect: var_a1=arg0 only occurs inside if(0), then var_a1 is dereferenced uninitialized. Target assembly explicitly moves $a0 to $a1 before the loop and advances it by 4. Correcting this produced score 1475 and a compiler-generated .rdata jump table; typed cursor and record variants scored 1740/1740; reordered cursor initialization scored 1735 (attempt 184683623983). None submitted. Target uses D_80079158 (40-byte .bss object) to indirect through a jump table; get_data_unit reports no ROM bytes and only this function as its user, so do not invent table contents or map original code addresses. The target out-of-line 10-insn path calls matched func_8004FC3C (u8, calls osPfsIsPlug) and returns its boolean; current source omits it. D_8009D858 is 24-byte .bss, accessed as s32 entries, and func_8004F8E8 stores osPfsInitPak results or 1 there; this function loops over its first four entries. Current switch source handles 0,1,2,7,9 but missing path/status is not established; do not guess. Preserved before/after private sources and full evidence in /tmp/dd-pool5-func8004005c/NOTES.txt (private game data). Next step: establish runtime D_80079158 dispatch values and identify which status reaches the helper-return path, then implement a behavior-complete source before further codegen matching.\nFixed and tested the uninitialized row cursor; tried typed s32 cursors, target-derived arg0 struct and cursor init ordering. None approached the target.\nUntested: inspect runtime values/control flow for D_80079158 to identify the indirect target and helper-return case; then add only the proven status path, preserving function behavior.",
-  "by": "manual-7bd99db9f37646a0",
-  "created_at": 1797008551.1095512,
-  "score_before": 2795,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8aaad7ab246755fec63c03b98ce24b5115432850fc63a18db5de397562734087"
  },
  {
   "function": "isFewerThanSixBitsSet",
@@ -10595,15 +10570,6 @@
   "score_after": 4405
  },
  {
-  "function": "func_8004005C",
-  "text": "Blocked by data, not by C. The target is a 10-case jump table (sltiu 0xA, jr through D_80079158) and the linker reports that the ROM has no bytes at D_80079158 for the table, so the switch cannot link to a matching table as things stand. Mapping read from the arms: cases 0,2,9 -> store 3 at +0x6C, and set +0x8C = i if it was -1; case 1 -> 0; case 7 -> 1; default -> -2. Each arm ends with a1 += 4 and the loop runs a2 0..3 with a3 over D_8009D858. Best saved 1000 used an invalid if(0) var_a1 form; my rewrite scored 2000 with the table problem. Next step: report the D_80079158 table in the data region (report_data_region) so the switch can link, then retry the switch form. Untested.\nclean switch loop with arg0 and p pointer\n2000; linker reports missing ROM bytes at D_80079158",
-  "by": "claude-haiku-68",
-  "created_at": 1797198381.1597881,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8aaad7ab246755fec63c03b98ce24b5115432850fc63a18db5de397562734087"
- },
- {
   "function": "copyMemory",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session: claimed while the session was ending, so I released it unchanged. Prior handoff's untested idea stands: replace the pointer subtraction in the alignment check with u32 integer subtraction (as in func_80057E60) and compile.",
   "by": "claude-haiku-68",
@@ -10940,14 +10906,6 @@
   "created_at": 1797267741.387152,
   "score_before": 900,
   "score_after": 714
- },
- {
-  "function": "func_8004005C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2140 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2645 under its own settings (the saved C: 1000); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267807.148297,
-  "score_before": 1000,
-  "score_after": 2140
  },
  {
   "function": "updateBlinkFrame",
@@ -12362,14 +12320,6 @@
   "created_at": 1797284175.343296,
   "score_before": 42028,
   "score_after": 42028
- },
- {
-  "function": "func_8004005C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2140 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2645 under its own settings (the saved C: 960); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284483.91919,
-  "score_before": 960,
-  "score_after": 2140
  },
  {
   "function": "func_8000F968",
@@ -20769,5 +20719,55 @@
   "created_at": 1797284492.3452458,
   "score_before": 730,
   "score_after": 3335
+ },
+ {
+  "function": "func_8004005C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2945 under its own settings (the saved C: 1380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345525.6138198,
+  "score_before": 1380,
+  "score_after": 2440
+ },
+ {
+  "function": "func_8004005C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2945 under its own settings (the saved C: 1000); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796672000.882551,
+  "score_before": 1000,
+  "score_after": 2440
+ },
+ {
+  "function": "func_8004005C",
+  "text": "No exact match; app reached move-on 4/4. Baseline saved candidate attempt 184683623967 rechecked at 1000 (48 target insns vs 38 C) but has a semantic defect: var_a1=arg0 only occurs inside if(0), then var_a1 is dereferenced uninitialized. Target assembly explicitly moves $a0 to $a1 before the loop and advances it by 4. Correcting this produced score 1475 and a compiler-generated .rdata jump table; typed cursor and record variants scored 1740/1740; reordered cursor initialization scored 1735 (attempt 184683623983). None submitted. Target uses D_80079158 (40-byte .bss object) to indirect through a jump table; get_data_unit reports no ROM bytes and only this function as its user, so do not invent table contents or map original code addresses. The target out-of-line 10-insn path calls matched func_8004FC3C (u8, calls osPfsIsPlug) and returns its boolean; current source omits it. D_8009D858 is 24-byte .bss, accessed as s32 entries, and func_8004F8E8 stores osPfsInitPak results or 1 there; this function loops over its first four entries. Current switch source handles 0,1,2,7,9 but missing path/status is not established; do not guess. Preserved before/after private sources and full evidence in /tmp/dd-pool5-func8004005c/NOTES.txt (private game data). Next step: establish runtime D_80079158 dispatch values and identify which status reaches the helper-return path, then implement a behavior-complete source before further codegen matching.\nFixed and tested the uninitialized row cursor; tried typed s32 cursors, target-derived arg0 struct and cursor init ordering. None approached the target.\nUntested: inspect runtime values/control flow for D_80079158 to identify the indirect target and helper-return case; then add only the proven status path, preserving function behavior.",
+  "by": "manual-7bd99db9f37646a0",
+  "created_at": 1797008551.1095512,
+  "score_before": 2795,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8aaad7ab246755fec63c03b98ce24b5115432850fc63a18db5de397562734087"
+ },
+ {
+  "function": "func_8004005C",
+  "text": "Blocked by data, not by C. The target is a 10-case jump table (sltiu 0xA, jr through D_80079158) and the linker reports that the ROM has no bytes at D_80079158 for the table, so the switch cannot link to a matching table as things stand. Mapping read from the arms: cases 0,2,9 -> store 3 at +0x6C, and set +0x8C = i if it was -1; case 1 -> 0; case 7 -> 1; default -> -2. Each arm ends with a1 += 4 and the loop runs a2 0..3 with a3 over D_8009D858. Best saved 1000 used an invalid if(0) var_a1 form; my rewrite scored 2000 with the table problem. Next step: report the D_80079158 table in the data region (report_data_region) so the switch can link, then retry the switch form. Untested.\nclean switch loop with arg0 and p pointer\n2000; linker reports missing ROM bytes at D_80079158",
+  "by": "claude-haiku-68",
+  "created_at": 1797198381.1597881,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8aaad7ab246755fec63c03b98ce24b5115432850fc63a18db5de397562734087"
+ },
+ {
+  "function": "func_8004005C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2140 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2645 under its own settings (the saved C: 1000); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267807.148297,
+  "score_before": 1000,
+  "score_after": 2140
+ },
+ {
+  "function": "func_8004005C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2140 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2645 under its own settings (the saved C: 960); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284483.91919,
+  "score_before": 960,
+  "score_after": 2140
  }
 ]
