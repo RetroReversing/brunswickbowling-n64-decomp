@@ -9692,14 +9692,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
  },
  {
-  "function": "func_8001C2E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clock handoff. Historical SN675 has artificial one-shot fence and scalar global declarations used as arrays; matched func_800235F0 is void(void *), func_80023634 contract remains unverified. Non-submitting SN diagnostics: fence removal 705, first-region 256-byte declaration plus corrected matched prototype 705, typed 16-row hypothesis 705, natural full loop 1305. Target writes sixteen 16-byte records; adjacent symbol spacing does not establish declared object or effective type. Second region 32-byte stride and extent unproven. Sources /tmp/terra1ai-evidence; no candidate submitted.",
-  "by": "manual-5cd882ed40fe4926",
-  "created_at": 1797126544.282713,
-  "score_before": 675,
-  "score_after": 675
- },
- {
   "function": "func_800149E4",
   "text": "Combined provisional byte-copy source permits unaligned input chunk reads; target uses lw and requires word-aligned addresses. A faithful C contract must establish the input record alignment as well as its extent. Byte-copy on unaligned inputs is not equivalent to the target fault behavior.",
   "by": "manual-31c954b34708408d",
@@ -11565,15 +11557,6 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
- },
- {
-  "function": "func_8001C2E0",
-  "text": "Plain-C rewrite scores 1435 under the own profile (saved best 675 from the fenced draft is kept). Target keeps arg0 in s1 and &D_80083060 in s0 across the first call; the loop wants data=&D_8008D9EC in a0 and &D_8008CEB0 in a2 (ours swaps those roles, so the raw address diff at row 35 shows). Next: express the loop with two separate pointer locals in the target's order (a0 data, v1 row), and keep the call's &D_80083060 in a local.",
-  "by": "claude-haiku-69",
-  "created_at": 1797206713.092087,
-  "score_before": 1145,
-  "score_after": 1145,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04d3f8f8d9fdcf66c35c6a9656175c1daecce5ff77cdd3bbaa26f81a17b4cb0e"
  },
  {
   "function": "loadPlayerSave",
@@ -20769,5 +20752,22 @@
   "created_at": 1797268286.627281,
   "score_before": 3745,
   "score_after": 965
+ },
+ {
+  "function": "func_8001C2E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clock handoff. Historical SN675 has artificial one-shot fence and scalar global declarations used as arrays; matched func_800235F0 is void(void *), func_80023634 contract remains unverified. Non-submitting SN diagnostics: fence removal 705, first-region 256-byte declaration plus corrected matched prototype 705, typed 16-row hypothesis 705, natural full loop 1305. Target writes sixteen 16-byte records; adjacent symbol spacing does not establish declared object or effective type. Second region 32-byte stride and extent unproven. Sources /tmp/terra1ai-evidence; no candidate submitted.",
+  "by": "manual-5cd882ed40fe4926",
+  "created_at": 1797126544.282713,
+  "score_before": 675,
+  "score_after": 675
+ },
+ {
+  "function": "func_8001C2E0",
+  "text": "Plain-C rewrite scores 1435 under the own profile (saved best 675 from the fenced draft is kept). Target keeps arg0 in s1 and &D_80083060 in s0 across the first call; the loop wants data=&D_8008D9EC in a0 and &D_8008CEB0 in a2 (ours swaps those roles, so the raw address diff at row 35 shows). Next: express the loop with two separate pointer locals in the target's order (a0 data, v1 row), and keep the call's &D_80083060 in a local.",
+  "by": "claude-haiku-69",
+  "created_at": 1797206713.092087,
+  "score_before": 1145,
+  "score_after": 1145,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04d3f8f8d9fdcf66c35c6a9656175c1daecce5ff77cdd3bbaa26f81a17b4cb0e"
  }
 ]
