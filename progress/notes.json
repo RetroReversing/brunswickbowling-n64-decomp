@@ -2717,14 +2717,6 @@
   "score_after": 60
  },
  {
-  "function": "func_8001FCF0",
-  "text": "Profile probe: this saved C scores 725 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345663.189595,
-  "score_before": 1935,
-  "score_after": 725
- },
- {
   "function": "announcePinCount",
   "text": "Profile probe: this saved C scores 945 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3651,14 +3643,6 @@
   "created_at": 1796345994.88221,
   "score_before": 3411,
   "score_after": 2886
- },
- {
-  "function": "func_8001FCF0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 1910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346000.6614752,
-  "score_before": 1910,
-  "score_after": 875
  },
  {
   "function": "func_80016868",
@@ -6627,15 +6611,6 @@
   "score_before": 435,
   "score_after": 235,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2477a2857c1726280f09c72496c66a40a4636aa2c037738e825b8a88a05bc532"
- },
- {
-  "function": "func_8001FCF0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002137.447478,
-  "score_before": 1910,
-  "score_after": 875,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edaddd7088a0ce3372f22349a84c026b55308b3dd429904ba0307b4658d4dade"
  },
  {
   "function": "func_80022624",
@@ -12713,15 +12688,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96f3d3afa5009675ed81189edeadbb4fdd3cdb9ee9a08d27ee54a7f2c859d849"
  },
  {
-  "function": "func_8001FCF0",
-  "text": "Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler), best is 785 (87.3%): the saved-draft structure with var_a2/temp_v1, index ((s32)(arg2<<16)>>20)*8 + arg1*0x50 + D_80083980, six-argument call func_80037264(*(s32*)temp, 0, var_a2, *(s32*)(temp+4), (arg2&0xF)*0x10, 0x10). Under the function's own profile (gcc 2.7.2 kmc) the same C scores 2095, so judge with try_compiler sn-n64-281. Remaining diffs: register allocation (target copies arg1->t1, arg2->t0, var_a2 in a2), and the target loads D_80083980 early into a1 (lui/addiu) and does andi t0,t0,0xf after the calls, which we do not reproduce. Writing D_80083980 as a local base pointer made it worse (1180).\nsn-n64-281 try_compiler: draft structure with var_a2/temp_v1 and expression orders; base pointer local; arg2 as s32 (no change)\nbest 785 (expression order D_80083980 last); local base 1180; original draft 875",
-  "by": "claude-haiku-69",
-  "created_at": 1797189086.049438,
-  "score_before": 1910,
-  "score_after": 1910,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edaddd7088a0ce3372f22349a84c026b55308b3dd429904ba0307b4658d4dade"
- },
- {
   "function": "func_80022624",
   "text": "Best 2492 (rev 3e2daac8f8320a3c7a48). Shape: ((void**)*(void**)(arg0+4))[0] = *(void**)arg0; ((void**)*(void**)arg0)[1] = *(void**)(arg0+4); arg0+0x14 = 0; struct Rec loc[5] with loc[1]/[3]/[4].p = D_80082F78 and loc[2].p = loc[3].p after func_8001C210; sp38 void*; func_8001BDE4(D_80082F78, D_800833B0, loc[1].p) and the tail D_8008C906/800375C0/800149E4/D_80083B8C/D_80083B90/8004217C. Frame 0x48 (s0, ra) matches. Why it can't get closer by source edits: the target materialises D_8008BA90 with lui/addiu and adds 8 with a separate addiu (sp38 = D_8008BA90 + 8). Every source form tried folds it to D_8008BA98: (void*)((s8*)D_8008BA90+8), (s32)D_8008BA90+8, tab=D_8008BA90 then tab+8, sp38=D_8008BA90 then sp38=(s8*)sp38+8. Also tried 2642 variants. Next step: find a non-foldable way to express the address (for example a different declared type for D_8008BA90 so the +8 is not a constant offset, or a data-unit view of that symbol), then re-check the lbu/lui block and reload order of the unlink stores (target reloads 4(a3) then (a3)).",
   "by": "claude-haiku-68",
@@ -14701,14 +14667,6 @@
   "created_at": 1797267998.981075,
   "score_before": 2392,
   "score_after": 1722
- },
- {
-  "function": "func_8001FCF0",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 885 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1910 under its own settings, so func_8001FCF0 now builds with it (this function only; score 885). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268013.461513,
-  "score_before": 1910,
-  "score_after": 885
  },
  {
   "function": "func_80051398",
@@ -20769,5 +20727,47 @@
   "score_before": 615,
   "score_after": 375,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
+ },
+ {
+  "function": "func_8001FCF0",
+  "text": "Profile probe: this saved C scores 725 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345663.189595,
+  "score_before": 1935,
+  "score_after": 725
+ },
+ {
+  "function": "func_8001FCF0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 1910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346000.6614752,
+  "score_before": 1910,
+  "score_after": 875
+ },
+ {
+  "function": "func_8001FCF0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002137.447478,
+  "score_before": 1910,
+  "score_after": 875,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edaddd7088a0ce3372f22349a84c026b55308b3dd429904ba0307b4658d4dade"
+ },
+ {
+  "function": "func_8001FCF0",
+  "text": "Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler), best is 785 (87.3%): the saved-draft structure with var_a2/temp_v1, index ((s32)(arg2<<16)>>20)*8 + arg1*0x50 + D_80083980, six-argument call func_80037264(*(s32*)temp, 0, var_a2, *(s32*)(temp+4), (arg2&0xF)*0x10, 0x10). Under the function's own profile (gcc 2.7.2 kmc) the same C scores 2095, so judge with try_compiler sn-n64-281. Remaining diffs: register allocation (target copies arg1->t1, arg2->t0, var_a2 in a2), and the target loads D_80083980 early into a1 (lui/addiu) and does andi t0,t0,0xf after the calls, which we do not reproduce. Writing D_80083980 as a local base pointer made it worse (1180).\nsn-n64-281 try_compiler: draft structure with var_a2/temp_v1 and expression orders; base pointer local; arg2 as s32 (no change)\nbest 785 (expression order D_80083980 last); local base 1180; original draft 875",
+  "by": "claude-haiku-69",
+  "created_at": 1797189086.049438,
+  "score_before": 1910,
+  "score_after": 1910,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:edaddd7088a0ce3372f22349a84c026b55308b3dd429904ba0307b4658d4dade"
+ },
+ {
+  "function": "func_8001FCF0",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 885 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1910 under its own settings, so func_8001FCF0 now builds with it (this function only; score 885). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268013.461513,
+  "score_before": 1910,
+  "score_after": 885
  }
 ]
