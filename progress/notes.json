@@ -5043,15 +5043,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4649920c7f5fb0391f8f90df7b741849adbe969e0811b609cb365dffc07c11c9"
  },
  {
-  "function": "func_80051938",
-  "text": "Target-proven callback branch ordering: when callback field at +0x2C is non-null, store D_8009CC60 = var_a2 in the jalr delay slot BEFORE invoking callback, then reload var_a2 = D_8009CC60 after return; target advances var_s3 by 0x30 in the jump delay slot after reload. Candidate moving the store before call and reloading after call scored 2441 (worse than saved best 1108); retain this semantic warning, but the codegen shape remains unresolved.",
-  "by": "manual-2ba4872aa6b24b50",
-  "created_at": 1796991817.584534,
-  "score_before": 3864,
-  "score_after": 1108,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
- },
- {
   "function": "removeNodeAndDrainList",
   "text": "Move on at app budget after 4 consecutive compiles with no improvement. Target remains 34 instructions; saved best 306. The saved m2c source declares func_80016604 with two parameters and calls it with a second `temp_a1`, but matched callee evidence is `void func_80016604(void *)` and all direct callers pass only a0. Corrected to a one-argument prototype/call in candidate revision 36f9cb36322f4a97ade0; score remains 306 and generated call is target-faithful. Remaining exact diff is frame 40 target vs 24 candidate: target has `sw $a1,0x18(sp)` and `sw $a0,0x10(sp)` in the list loop and saves/restores s0/ra at 0x20/0x24; candidate omits both loop stores and uses 0x10/0x14. Tried canonical for-loop (1306), typed list with while (1311), 32-bit address locals (306, identical diff), and typed list with original goto (306, identical diff). Automated `spill_normalization`, `stack_padding`, and `structured_backedge` probes had no applicable children. Do not add dummy uses to force spills. Next step: inspect GCC 2.7.2 local allocation/source and test a semantics-preserving local lifetime or alias shape that explains the two loop homes. Private evidence and sources: /tmp/br-dec11-6g-evidence/.",
   "by": "manual-94f5f65f67e7427a",
@@ -5059,15 +5050,6 @@
   "score_before": 306,
   "score_after": 306,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3357442c96d6b7d8170c6e6e4ab17917ad5cae96742d7658f58bf5e72766714b"
- },
- {
-  "function": "func_80051938",
-  "text": "App move-on threshold reached (6/6 non-improving compiles). Historical best 1075 from 1108: local_weight_ladder wraps guarded __base_D_8009DB1C=&D_8009DB1C in do/while(0), but is semantically unfaithful: target stores D_8009CC60=var_a2 in jalr delay slot BEFORE callback, reloads after callback, and increments index in following jump delay slot. Correct store/call/reload source scored 2441; moving private index increment before callback scored 2132; explicit goto topology 2432; comma-expression save 2442; void callback type no change (2442). Staging &D_8009CC60 produced 2240 and materialized address with addiu; target uses HI base and LO offsets. Typed u8** list-base staging tied 1075. Read private trial sources/evidence in /tmp/dd-br-dec11-5m-evidence/README.md. Preserve callback semantics; saved 1075 must not be submitted as a faithful match.",
-  "by": "manual-2ba4872aa6b24b50",
-  "created_at": 1796993143.954828,
-  "score_before": 1108,
-  "score_after": 1075,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
  },
  {
   "function": "func_8004EC84",
@@ -10662,15 +10644,6 @@
   "score_before": 1505,
   "score_after": 1505,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
- },
- {
-  "function": "func_80051938",
-  "text": "Not matched. Do NOT use saved 1075: it is the local_weight_ladder build whose store/call/reload order is semantically wrong (per the handoff). Faithful best is revision 2afcfeeae4983ee2bba1, score 2769.\n\nStructure confirmed from the asm: if (D_8009DB20 != 0) { i=0; off=0; cursor=D_8009CC60; do { e = D_8009DB1C + off; flags = e->w0; sel = (flags>>24)&7; if (e->id(0x28) == arg0) { if (e->cb(0x2C) != NULL) { D_8009CC60 = cursor; cb(e); cursor = D_8009CC60; } else if (flags&1) {store E7000000/0; cursor = func_800514B0(e, cursor+1, cursor);} else if (flags&2) {same with 800514A0} else cursor = func_80051D94(e, func_80051B5C(e, cursor), sel); } off += 0x30; i++; } while (i < D_8009DB20); tail: cursor = {06000000, &D_80096FF8}; D_8009CC60 = cursor+1; }. off += 0x30 runs once on every path.\n\nRemaining diff at 2769: the target frame is 0x38 with s1..s7 saved and arg0 held in s7; the candidate frame is 0x30 (s1..s5). Tried &D_8009CC60 / &D_8009DB1C pointer locals (3615, worse): the target does not keep those addresses in saved registers.\n\nNext step: find what keeps arg0 live across the loop (s7) and what makes the loop need 7 saved regs; try arg0 used once more (e.g. a copy stored to a local), before touching the store/call order.",
-  "by": "claude-haiku-69",
-  "created_at": 1797215184.0101671,
-  "score_before": 1075,
-  "score_after": 1075,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
  },
  {
   "function": "func_8004DE88",
@@ -20769,5 +20742,32 @@
   "score_before": 1000,
   "score_after": 1000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d9d2f910a25555a33cdfe9f8fb23184fa257802ce84f91787b680d223e67ff6a"
+ },
+ {
+  "function": "func_80051938",
+  "text": "Target-proven callback branch ordering: when callback field at +0x2C is non-null, store D_8009CC60 = var_a2 in the jalr delay slot BEFORE invoking callback, then reload var_a2 = D_8009CC60 after return; target advances var_s3 by 0x30 in the jump delay slot after reload. Candidate moving the store before call and reloading after call scored 2441 (worse than saved best 1108); retain this semantic warning, but the codegen shape remains unresolved.",
+  "by": "manual-2ba4872aa6b24b50",
+  "created_at": 1796991817.584534,
+  "score_before": 3864,
+  "score_after": 1108,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
+ },
+ {
+  "function": "func_80051938",
+  "text": "App move-on threshold reached (6/6 non-improving compiles). Historical best 1075 from 1108: local_weight_ladder wraps guarded __base_D_8009DB1C=&D_8009DB1C in do/while(0), but is semantically unfaithful: target stores D_8009CC60=var_a2 in jalr delay slot BEFORE callback, reloads after callback, and increments index in following jump delay slot. Correct store/call/reload source scored 2441; moving private index increment before callback scored 2132; explicit goto topology 2432; comma-expression save 2442; void callback type no change (2442). Staging &D_8009CC60 produced 2240 and materialized address with addiu; target uses HI base and LO offsets. Typed u8** list-base staging tied 1075. Read private trial sources/evidence in /tmp/dd-br-dec11-5m-evidence/README.md. Preserve callback semantics; saved 1075 must not be submitted as a faithful match.",
+  "by": "manual-2ba4872aa6b24b50",
+  "created_at": 1796993143.954828,
+  "score_before": 1108,
+  "score_after": 1075,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
+ },
+ {
+  "function": "func_80051938",
+  "text": "Not matched. Do NOT use saved 1075: it is the local_weight_ladder build whose store/call/reload order is semantically wrong (per the handoff). Faithful best is revision 2afcfeeae4983ee2bba1, score 2769.\n\nStructure confirmed from the asm: if (D_8009DB20 != 0) { i=0; off=0; cursor=D_8009CC60; do { e = D_8009DB1C + off; flags = e->w0; sel = (flags>>24)&7; if (e->id(0x28) == arg0) { if (e->cb(0x2C) != NULL) { D_8009CC60 = cursor; cb(e); cursor = D_8009CC60; } else if (flags&1) {store E7000000/0; cursor = func_800514B0(e, cursor+1, cursor);} else if (flags&2) {same with 800514A0} else cursor = func_80051D94(e, func_80051B5C(e, cursor), sel); } off += 0x30; i++; } while (i < D_8009DB20); tail: cursor = {06000000, &D_80096FF8}; D_8009CC60 = cursor+1; }. off += 0x30 runs once on every path.\n\nRemaining diff at 2769: the target frame is 0x38 with s1..s7 saved and arg0 held in s7; the candidate frame is 0x30 (s1..s5). Tried &D_8009CC60 / &D_8009DB1C pointer locals (3615, worse): the target does not keep those addresses in saved registers.\n\nNext step: find what keeps arg0 live across the loop (s7) and what makes the loop need 7 saved regs; try arg0 used once more (e.g. a copy stored to a local), before touching the store/call order.",
+  "by": "claude-haiku-69",
+  "created_at": 1797215184.0101671,
+  "score_before": 1075,
+  "score_after": 1075,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
  }
 ]
