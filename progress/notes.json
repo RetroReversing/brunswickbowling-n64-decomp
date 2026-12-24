@@ -3069,14 +3069,6 @@
   "score_after": 1750
  },
  {
-  "function": "func_8002BA18",
-  "text": "Profile probe: this saved C scores 1490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345718.043618,
-  "score_before": 1770,
-  "score_after": 1490
- },
- {
   "function": "initAudio",
   "text": "Profile probe: this saved C scores 3059 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3428 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4299,14 +4291,6 @@
   "created_at": 1796380866.0715141,
   "score_before": 2095,
   "score_after": 1750
- },
- {
-  "function": "func_8002BA18",
-  "text": "Profile probe: this saved C scores 1320 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796381410.381283,
-  "score_before": 1770,
-  "score_after": 1320
  },
  {
   "function": "initAudio",
@@ -7183,15 +7167,6 @@
   "score_before": 2955,
   "score_after": 1860,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c88b25be186e771d9b8fa097d3fd5a402ff56baf9ffd843ac6d4ab5c2e6a06b0"
- },
- {
-  "function": "func_8002BA18",
-  "text": "Profile probe: this saved C scores 1120 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002393.341658,
-  "score_before": 1465,
-  "score_after": 1120,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
  },
  {
   "function": "func_8004F498",
@@ -10349,15 +10324,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
-  "function": "func_8002BA18",
-  "text": "Inherited 1465 draft reads uninitialized temp_s0 into var_v1 before loading D_8008B3CC; target loads that global as index before pointer-table lookup and preserves it across the first renderer call. Third argument to func_80025084 is an incidental remainder numerator: matched callee has two arguments, target computes a1=a2%100000 immediately before call. Corrected source /tmp/brunswick-terra3w-evidence/fixed-index.c.",
-  "by": "manual-2df2623c5d314bdd",
-  "created_at": 1797049845.495291,
-  "score_before": 1965,
-  "score_after": 1465,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
- },
- {
   "function": "func_800468F4",
   "text": "Attempt 184683624536, revision 50539314a1968fdcb181, scored 17533 (improved from prior best 18653) by changing only the two D_8008F494 reads to `(s32 *)((u32)D_8008F494 + scaled_u32_selector)` and loading s32. This preserves arbitrary selector addresses and 32-bit address arithmetic without assuming selector bounds; target confirms lbu selector, add/shift, addu base, lw, then sw through the caller output pointers at 0x80046A94\u20130x80046ACC. The 32-byte BSS extent still does not prove selector range.\n\nIMPORTANT: this saved 17533 source is not fully faithful. It inherits the D_8008F3DC cursor bug: `var_s0 += 4` is before strncmp, so it advances by 16 bytes and strncmp reads the next pointer. Target uses the current pointer for both string_length and strncmp, then advances by 4 bytes in the beqz delay slot. Do not submit the 17533 source as a faithful final repair. Next target-backed experiment: preserve this raw 32-bit word-load correction while changing cursor to 4-byte stride after the strncmp read.",
   "by": "manual-33c94cdab841464f",
@@ -10376,15 +10342,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18f48b5726f7c4ef064d1ae457af4f3c48beb3157db9c86735cfd5156aaad57e"
  },
  {
-  "function": "func_8002BA18",
-  "text": "Corrected source /tmp/brunswick-terra3w-evidence/fixed-index.c scores 1720, attempt 184683624534; saved 1465 is unsafe because it reads uninitialized temp_s0. Correct version loads D_8008B3CC before table lookup and preserves its value over renderer call, uses wrapped 32-bit index arithmetic, and calls matched two-argument func_80025084. The third register a2 is just signed remainder numerator. Target reads index and table pointer as fields +4/+0xC of D_8008B3C8; neighboring func_8002B8C0 passes the same base to a descriptor setter, but the recorded data unit is only 4 bytes and true object extent is not proven. Do not invent a larger object solely to improve score. Short-circuit guard scored 2230 versus 1720.",
-  "by": "manual-2df2623c5d314bdd",
-  "created_at": 1797049951.036363,
-  "score_before": 1465,
-  "score_after": 1465,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
- },
- {
   "function": "func_800468F4",
   "text": "IMPORTANT saved-best semantic defect and corrected attempt: target at 0x800469A8\u20130x800469E0 loads the current D_8008F3DC entry for string_length, loads that SAME current entry for strncmp, then increments the cursor by 4 in the beqz delay slot after strncmp. The saved best (attempt 184683624536, score 17533; revision 50539314a1968fdcb181) still has `var_s0 += 4` before strncmp. That advances 16 bytes and compares the next entry; it is not source-faithful and must not be treated as a final repair.\n\nEarlier cursor-only attempt 184683624531 (score 18653) changed `+=4` to `+=1` but left the increment before strncmp, so it also compares the next entry and is unfaithful. Do not reuse it.\n\nLatest corrected source attempt 184683624539, revision 1454422e4c68c27d9c65, keeps the target-backed raw 32-bit D_8008F494 loads and represents D_8008F3DC as the 184-byte/46-pointer BSS table. It reads current entry for both calls, then increments one slot after strncmp before branching. This is the semantically faithful cursor ordering. It scored 19063 under KMC, worse than saved best 17533, so the historical best remains saved and the faithful attempt is the active continuation. Target assembly/order evidence supports the correction; the worse score is a source-shape/register-allocation difference, not proof the correction is wrong. Continue from revision 1454422e4c68c27d9c65 for faithful work; do not silently revert the cursor fix.",
   "by": "manual-33c94cdab841464f",
@@ -10392,15 +10349,6 @@
   "score_before": 17533,
   "score_after": 17533,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_8002BA18",
-  "text": "Exact formatter prototypes tie 1720 (attempt 184683624543, /tmp/brunswick-terra3w-evidence/prototypes.c). Removing inherited do-while call fences yields 1755, /tmp/brunswick-terra3w-evidence/no-fences.c; staging table entry locally scores 1825. Do not use historical 1465 because its temp_s0 is uninitialized. Target stores table entry to sp+0x78 in addition to call stack; its source purpose is unknown, so do not fabricate a volatile local or assume a larger descriptor object without evidence.",
-  "by": "manual-2df2623c5d314bdd",
-  "created_at": 1797050030.324666,
-  "score_before": 1465,
-  "score_after": 1465,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
  },
  {
   "function": "func_800468F4",
@@ -10742,24 +10690,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18f48b5726f7c4ef064d1ae457af4f3c48beb3157db9c86735cfd5156aaad57e"
- },
- {
-  "function": "func_8002BA18",
-  "text": "Hand-off of func_8002BA18: best 1720 (31 differing rows) in /tmp/brunswick-terra3w-evidence/prototypes.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | addiu $a1, $zero, 7\n  > |  | lui $s0, %hi(D_8008B3CC)\n  > |  | lw $s0, %lo(D_8008B3CC)($s0)\n  > |  | lui $v1, %hi(D_8008B3D4)\n  > |  | lw $v1, %lo(D_8008B3D4)($v1)\n  i | addiu $a1, $zero, 7 | addiu $v0, $zero, 0x83\n  o | addiu $a2, $zero, 1 | sw $v0, 0x10($sp)\n  < | lui $v0, %hi(D_8008B3C8) | \n  < | addiu $v0, $v0, %lo(D_8008B3C8) | \n  o | addiu $a3, $zero, 0x19f | \n  < | lw $s0, 4($v0) | \n  < | lw $v1, 0xc($v0) | \n  r | lw $v1, ($v0) | lw $v0, ($v0)\n  i | addiu $v0, $zero, 0x83 | addiu $a2, $zero, 1\n  o | sw $v1, 0x78($sp) | addiu $a3, $zero, 0x19f\n  o | sw $v0, 0x10($sp) | \n  r | sw $v1, 0x14($sp) | sw $v0, 0x14($sp)\n  i | lui $v1, %hi(D_80081AD0) | lui $v0, %hi(D_8007E4E0)\n  o |  | lw $v0, %lo(D_8007E4E0)($v0)\n  o |  | sll $v0, $v0, 2\n  i | lui $v0, %hi(D_8007E4E0) | lui $at, %hi(D_80081AD0)\n  o | lw $v0, %lo(D_8007E4E0)($v0) | \n  < | addiu $v1, $v1, %lo(D_80081AD0) | \n  o | sll $v0, $v0, 2 | \n  r | addu $v0, $v0, $v1 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_80081AD0)($at)\n  o |  | lb $a2, 0x2f($v0)\n  r | lui $v1, 0x14f8 | lui $v0, 0x14f8\n  o | lb $a2, 0x2f($v0) | \n  r | ori $v1, $v1, 0xb589 | ori $v0, $v0, 0xb589\n  r | mult $a2, $v1 | mult $a2, $v0\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.75), pseudo 82 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.75), pseudo 82 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.75), pseudo 82 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $at where the target has $v0 (1 row):\n\nTried (approach: score):\n  - correct uninitialized index, verified two-arg formatter and wrap: 1720, historical 1465 unsafe\n  - remove inherited call fences 1755; short-circuit guard 2230; table-entry local 1825; exact formatter prototypes tie 1720\n\nFindings:\nTarget loads D_8008B3CC as index before table lookup and preserves it across renderer; saved 1465 reads uninitialized temp_s0. Third register a2 is signed remainder numerator; matched formatter has two args. Target reads D_8008B3C8+4 and +0xC; adjacent referenced data-unit boundaries do not establish object extent. Do not fabricate a larger descriptor or volatile stack slot. Corrected exact-prototype source /tmp/brunswick-terra3w-evidence/prototypes.c retains inherited call fences; fence-free variant 1755.",
-  "by": "manual-2df2623c5d314bdd",
-  "created_at": 1797052593.304425,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
- },
- {
-  "function": "func_8002BA18",
-  "text": "handed off at 1720: see the note (2 approaches tried)",
-  "by": "manual-2df2623c5d314bdd",
-  "created_at": 1797052593.320618,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
  },
  {
   "function": "func_80020BA8",
@@ -15456,15 +15386,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:107d22e10e8f6133ac8263b30ae3ca5c38c969f249b765639beb3515011c9814"
  },
  {
-  "function": "func_8002BA18",
-  "text": "Not matched. Best current score 1755 (rev 2a869ea2de92ebd4aec4); saved best still 1465 from the m2c-based draft. Clean source that reads the asm: var_v1 two-step guard (D_80082760 != 0 then arg0->0x18 == 0), tbl = D_8008B3C8 (fields at [1], [3]), idx=tbl[1], func_80039738(D_8008CF28,7,1,0x19F,0x83,((s32*)tbl[3])[idx]), func_80025084(sp58, idx+1), b=*(s8*)(((s32*)D_80081AD0)[D_8007E4E0]+0x2F), func_80025084(sp68,(b+1)%100000), sprintfToBuffer(sp18,D_80076918,sp58,sp68), func_80039738(D_8008CF28,7,1,0x19F,0x8E,sp18). Frame layout sp18 0x40, sp58 0x10, sp68 0x18 matches. Declare func_80039738 unprototyped (its 6th arg is a pointer in one call and an int in the other). Tried: separate val temp (1825, worse); var_v1 variants via try_local_repairs (all worse than 1755). Remaining diff: target computes lui/addiu of D_8008CF28 into s1 before loading the table; the candidate uses s2 and sets a1/a2/a3 earlier. Next step: try an if/else arrangement or the saved_best draft's branch layout to get the first block's order right; the target's extra store is sw v1,0x78(sp) of the table value.\nvar_v1 guard + struct-pointer table reads; separate val temp; try_local_repairs families\nscore 1755 (best of this claim's clean rewrites); separate val temp 1825; local repairs all worse",
-  "by": "claude-haiku-69",
-  "created_at": 1797232577.003642,
-  "score_before": 1465,
-  "score_after": 1465,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
- },
- {
   "function": "func_8004FD10",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (313 functions of this project were built with it), 2506 under its own settings (the saved C: 2063); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15945,14 +15866,6 @@
   "created_at": 1797268281.641037,
   "score_before": 2486,
   "score_after": 1791
- },
- {
-  "function": "func_8002BA18",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1720 under its own settings, so func_8002BA18 now builds with it (this function only; score 1350). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268281.886071,
-  "score_before": 1720,
-  "score_after": 1350
  },
  {
   "function": "func_80013CD8",
@@ -20769,5 +20682,92 @@
   "score_before": 4895,
   "score_after": 305,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04c413fbda2e48969c4cd8818324bf18d9782db12d683dfe6272662e5e03e8e1"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Profile probe: this saved C scores 1490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345718.043618,
+  "score_before": 1770,
+  "score_after": 1490
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Profile probe: this saved C scores 1320 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796381410.381283,
+  "score_before": 1770,
+  "score_after": 1320
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Profile probe: this saved C scores 1120 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002393.341658,
+  "score_before": 1465,
+  "score_after": 1120,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Inherited 1465 draft reads uninitialized temp_s0 into var_v1 before loading D_8008B3CC; target loads that global as index before pointer-table lookup and preserves it across the first renderer call. Third argument to func_80025084 is an incidental remainder numerator: matched callee has two arguments, target computes a1=a2%100000 immediately before call. Corrected source /tmp/brunswick-terra3w-evidence/fixed-index.c.",
+  "by": "manual-2df2623c5d314bdd",
+  "created_at": 1797049845.495291,
+  "score_before": 1965,
+  "score_after": 1465,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Corrected source /tmp/brunswick-terra3w-evidence/fixed-index.c scores 1720, attempt 184683624534; saved 1465 is unsafe because it reads uninitialized temp_s0. Correct version loads D_8008B3CC before table lookup and preserves its value over renderer call, uses wrapped 32-bit index arithmetic, and calls matched two-argument func_80025084. The third register a2 is just signed remainder numerator. Target reads index and table pointer as fields +4/+0xC of D_8008B3C8; neighboring func_8002B8C0 passes the same base to a descriptor setter, but the recorded data unit is only 4 bytes and true object extent is not proven. Do not invent a larger object solely to improve score. Short-circuit guard scored 2230 versus 1720.",
+  "by": "manual-2df2623c5d314bdd",
+  "created_at": 1797049951.036363,
+  "score_before": 1465,
+  "score_after": 1465,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Exact formatter prototypes tie 1720 (attempt 184683624543, /tmp/brunswick-terra3w-evidence/prototypes.c). Removing inherited do-while call fences yields 1755, /tmp/brunswick-terra3w-evidence/no-fences.c; staging table entry locally scores 1825. Do not use historical 1465 because its temp_s0 is uninitialized. Target stores table entry to sp+0x78 in addition to call stack; its source purpose is unknown, so do not fabricate a volatile local or assume a larger descriptor object without evidence.",
+  "by": "manual-2df2623c5d314bdd",
+  "created_at": 1797050030.324666,
+  "score_before": 1465,
+  "score_after": 1465,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Hand-off of func_8002BA18: best 1720 (31 differing rows) in /tmp/brunswick-terra3w-evidence/prototypes.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | addiu $a1, $zero, 7\n  > |  | lui $s0, %hi(D_8008B3CC)\n  > |  | lw $s0, %lo(D_8008B3CC)($s0)\n  > |  | lui $v1, %hi(D_8008B3D4)\n  > |  | lw $v1, %lo(D_8008B3D4)($v1)\n  i | addiu $a1, $zero, 7 | addiu $v0, $zero, 0x83\n  o | addiu $a2, $zero, 1 | sw $v0, 0x10($sp)\n  < | lui $v0, %hi(D_8008B3C8) | \n  < | addiu $v0, $v0, %lo(D_8008B3C8) | \n  o | addiu $a3, $zero, 0x19f | \n  < | lw $s0, 4($v0) | \n  < | lw $v1, 0xc($v0) | \n  r | lw $v1, ($v0) | lw $v0, ($v0)\n  i | addiu $v0, $zero, 0x83 | addiu $a2, $zero, 1\n  o | sw $v1, 0x78($sp) | addiu $a3, $zero, 0x19f\n  o | sw $v0, 0x10($sp) | \n  r | sw $v1, 0x14($sp) | sw $v0, 0x14($sp)\n  i | lui $v1, %hi(D_80081AD0) | lui $v0, %hi(D_8007E4E0)\n  o |  | lw $v0, %lo(D_8007E4E0)($v0)\n  o |  | sll $v0, $v0, 2\n  i | lui $v0, %hi(D_8007E4E0) | lui $at, %hi(D_80081AD0)\n  o | lw $v0, %lo(D_8007E4E0)($v0) | \n  < | addiu $v1, $v1, %lo(D_80081AD0) | \n  o | sll $v0, $v0, 2 | \n  r | addu $v0, $v0, $v1 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_80081AD0)($at)\n  o |  | lb $a2, 0x2f($v0)\n  r | lui $v1, 0x14f8 | lui $v0, 0x14f8\n  o | lb $a2, 0x2f($v0) | \n  r | ori $v1, $v1, 0xb589 | ori $v0, $v0, 0xb589\n  r | mult $a2, $v1 | mult $a2, $v0\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.75), pseudo 82 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.75), pseudo 82 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 74 (0.75), pseudo 82 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $at where the target has $v0 (1 row):\n\nTried (approach: score):\n  - correct uninitialized index, verified two-arg formatter and wrap: 1720, historical 1465 unsafe\n  - remove inherited call fences 1755; short-circuit guard 2230; table-entry local 1825; exact formatter prototypes tie 1720\n\nFindings:\nTarget loads D_8008B3CC as index before table lookup and preserves it across renderer; saved 1465 reads uninitialized temp_s0. Third register a2 is signed remainder numerator; matched formatter has two args. Target reads D_8008B3C8+4 and +0xC; adjacent referenced data-unit boundaries do not establish object extent. Do not fabricate a larger descriptor or volatile stack slot. Corrected exact-prototype source /tmp/brunswick-terra3w-evidence/prototypes.c retains inherited call fences; fence-free variant 1755.",
+  "by": "manual-2df2623c5d314bdd",
+  "created_at": 1797052593.304425,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "handed off at 1720: see the note (2 approaches tried)",
+  "by": "manual-2df2623c5d314bdd",
+  "created_at": 1797052593.320618,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Not matched. Best current score 1755 (rev 2a869ea2de92ebd4aec4); saved best still 1465 from the m2c-based draft. Clean source that reads the asm: var_v1 two-step guard (D_80082760 != 0 then arg0->0x18 == 0), tbl = D_8008B3C8 (fields at [1], [3]), idx=tbl[1], func_80039738(D_8008CF28,7,1,0x19F,0x83,((s32*)tbl[3])[idx]), func_80025084(sp58, idx+1), b=*(s8*)(((s32*)D_80081AD0)[D_8007E4E0]+0x2F), func_80025084(sp68,(b+1)%100000), sprintfToBuffer(sp18,D_80076918,sp58,sp68), func_80039738(D_8008CF28,7,1,0x19F,0x8E,sp18). Frame layout sp18 0x40, sp58 0x10, sp68 0x18 matches. Declare func_80039738 unprototyped (its 6th arg is a pointer in one call and an int in the other). Tried: separate val temp (1825, worse); var_v1 variants via try_local_repairs (all worse than 1755). Remaining diff: target computes lui/addiu of D_8008CF28 into s1 before loading the table; the candidate uses s2 and sets a1/a2/a3 earlier. Next step: try an if/else arrangement or the saved_best draft's branch layout to get the first block's order right; the target's extra store is sw v1,0x78(sp) of the table value.\nvar_v1 guard + struct-pointer table reads; separate val temp; try_local_repairs families\nscore 1755 (best of this claim's clean rewrites); separate val temp 1825; local repairs all worse",
+  "by": "claude-haiku-69",
+  "created_at": 1797232577.003642,
+  "score_before": 1465,
+  "score_after": 1465,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89f4e95993479d765851ae4f6192f8193f922d4cb0cf9cb07167b229110f809f"
+ },
+ {
+  "function": "func_8002BA18",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1720 under its own settings, so func_8002BA18 now builds with it (this function only; score 1350). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268281.886071,
+  "score_before": 1720,
+  "score_after": 1350
  }
 ]

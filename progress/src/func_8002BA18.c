@@ -42,7 +42,6 @@ void func_8002BA18(void *arg0) {
     u8 sp18[0x40];
     u8 sp58[0x10];
     u8 sp68[0x18];
-    M2C_UNK *sp78;
     M2C_UNK *temp_v1;
     s32 temp_s0;
     s32 var_v1;
@@ -55,8 +54,8 @@ void func_8002BA18(void *arg0) {
     if (var_v1 != 0) {
         temp_s0 = D_8008B3C8.m4;
         temp_v1 = *(s32 *)((temp_s0 * 4) + D_8008B3C8.mC);
-        sp78 = temp_v1;
-        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x83, temp_v1);
+        *(M2C_UNK **)(sp68 + 0x10) = temp_v1;
+        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x83, *(M2C_UNK **)(sp68 + 0x10));
         formatOrdinal(sp58, temp_s0 + 1);
         formatOrdinal(sp68, (M2C_FIELD(playerNameTable[currentPlayer], s8 *, 0x2F) + 1) % 100000);
         sprintfToBuffer(sp18, &D_80076918, sp58, sp68);
