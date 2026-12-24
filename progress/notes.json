@@ -2964,14 +2964,6 @@
   "score_after": 2058
  },
  {
-  "function": "func_8001C39C",
-  "text": "Profile probe: this saved C scores 2585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 9665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345765.171236,
-  "score_before": 9665,
-  "score_after": 2585
- },
- {
   "function": "serviceCartMailbox",
   "text": "Profile probe: this saved C scores 4152 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4657 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6236,15 +6228,6 @@
   "score_before": 3000,
   "score_after": 1400,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422997448c2317228378ba6731fe6c8f97756a01fa4b596afa77ae925c30cd7c"
- },
- {
-  "function": "func_8001C39C",
-  "text": "Profile probe: this saved C scores 2585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 8509 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002751.508586,
-  "score_before": 8509,
-  "score_after": 2585,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8123f8b193f2b6fa0964a184d138561f9283292da4b9d72ef474104f008755d6"
  },
  {
   "function": "func_800343AC",
@@ -11458,14 +11441,6 @@
   "score_after": 11489
  },
  {
-  "function": "func_8001C39C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 1483 (92.2%). Same shape as func_8001D538 (matched-neighbour pattern): `u8 *p = D_8008EB34;` and the test `*(s32 *)(p + 0x8C) >= 0` (D_8008EBC0 is p+0x8C, not a separate extern); pass p to func_80041700/func_800416D0/func_8004176C/func_80041730; `buf = D_8008D9EC` assigned only inside the first (var_v1 != 0) branch, with literal D_8008D9EC + offsets in the other branches. Adding a local q = D_80083BA8 for both calls scored 1744 (worse); a buf in every branch scored 2403. Remaining diff: frame is 0x28 with s0..s3 saved, target is 0x20 with s0..s2 (arg0 in $s2, D_80083BA8 temp in $s0, EB34 pointer in $s1); the default-case string/sprintf order also differs slightly.\nNext step: try removing the var_v1 temporary (write the cond as if/else on the two loads directly) so one callee-saved register is freed and arg0 can take $s2; then recheck the frame size.",
-  "by": "claude-haiku-69",
-  "created_at": 1797194467.8553998,
-  "score_before": 8305,
-  "score_after": 8305
- },
- {
   "function": "func_8002EDE0",
   "text": "Not matched. Saved best 10330 (rev 0a0c9da08fb938e2a01b) is heavily garbled (e.g. `((*x) < 4) < 4`, `inline_fn` wrappers) and its structure does not match the target. My clean rewrite of the same control flow (rev 40c9e044370da8f075c0) scored 20489. The target has a 0x30 frame saving s0-s6 and ra, loads D_8008B3A4 and D_8008AB10 before branching, and its first branch arm copies loop state differently from the saved best. Global D_8008B3A4 is used as a struct pointer by the m2c draft (+0x18, +0x44), which is not confirmed. Next step: rebuild the function from the m2c draft's control flow, with struct types chosen from the callee-side loads, and check the stack-frame size first.\nclean rewrite of the saved best's control flow with simplified loop and no inline_fn wrappers\nscore 20489 (worse than saved best 10330); frame 0x40 vs target 0x30; register saves differ",
   "by": "claude-haiku-68",
@@ -12941,14 +12916,6 @@
   "score_after": 8378
  },
  {
-  "function": "func_8001C39C",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 4838 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 8509 under its own settings, so func_8001C39C now builds with it (this function only; score 4838). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268927.051796,
-  "score_before": 8509,
-  "score_after": 4838
- },
- {
   "function": "func_800260E8",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 8474 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 9078 under its own settings, so func_800260E8 now builds with it (this function only; score 8474). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -13967,15 +13934,6 @@
   "score_before": 11489,
   "score_after": 10204,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83040575d468f48d15d8bc8148f500acc0f97dd4883191edd6889711ce52c663"
- },
- {
-  "function": "func_8001C39C",
-  "text": "Not matched. Best this lease: 1645 (91.2%, revision 0d107c94), from the saved 3014 draft. The fix that helped: D_8008D8E8 = 1 is inside the if (field >= 0) arm, after the bltz; the earlier version set it before the branch and scored worse. Remaining diffs (15 rows): the field load goes to $v0 in the target (mine $v1, so the mode variable register differs), the target's default arm has the D_800749B8 address computed earlier, and the sprintf argument order in the first arm (move $a1,$zero before the lui). Next step: keep this source, reuse one local for the field value so the bltz register matches ($v0), then fix the argument-setup order with try_local_repairs.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281579.0828512,
-  "score_before": 4838,
-  "score_after": 1645,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8123f8b193f2b6fa0964a184d138561f9283292da4b9d72ef474104f008755d6"
  },
  {
   "function": "convertNumberToDigits",
@@ -20769,5 +20727,47 @@
   "score_before": 11450,
   "score_after": 9859,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e46c044ff58b38891812aec8f196090dc71788d0128217fce1e35f200587e1c3"
+ },
+ {
+  "function": "func_8001C39C",
+  "text": "Profile probe: this saved C scores 2585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 9665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345765.171236,
+  "score_before": 9665,
+  "score_after": 2585
+ },
+ {
+  "function": "func_8001C39C",
+  "text": "Profile probe: this saved C scores 2585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 8509 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002751.508586,
+  "score_before": 8509,
+  "score_after": 2585,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8123f8b193f2b6fa0964a184d138561f9283292da4b9d72ef474104f008755d6"
+ },
+ {
+  "function": "func_8001C39C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 1483 (92.2%). Same shape as func_8001D538 (matched-neighbour pattern): `u8 *p = D_8008EB34;` and the test `*(s32 *)(p + 0x8C) >= 0` (D_8008EBC0 is p+0x8C, not a separate extern); pass p to func_80041700/func_800416D0/func_8004176C/func_80041730; `buf = D_8008D9EC` assigned only inside the first (var_v1 != 0) branch, with literal D_8008D9EC + offsets in the other branches. Adding a local q = D_80083BA8 for both calls scored 1744 (worse); a buf in every branch scored 2403. Remaining diff: frame is 0x28 with s0..s3 saved, target is 0x20 with s0..s2 (arg0 in $s2, D_80083BA8 temp in $s0, EB34 pointer in $s1); the default-case string/sprintf order also differs slightly.\nNext step: try removing the var_v1 temporary (write the cond as if/else on the two loads directly) so one callee-saved register is freed and arg0 can take $s2; then recheck the frame size.",
+  "by": "claude-haiku-69",
+  "created_at": 1797194467.8553998,
+  "score_before": 8305,
+  "score_after": 8305
+ },
+ {
+  "function": "func_8001C39C",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 4838 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 8509 under its own settings, so func_8001C39C now builds with it (this function only; score 4838). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268927.051796,
+  "score_before": 8509,
+  "score_after": 4838
+ },
+ {
+  "function": "func_8001C39C",
+  "text": "Not matched. Best this lease: 1645 (91.2%, revision 0d107c94), from the saved 3014 draft. The fix that helped: D_8008D8E8 = 1 is inside the if (field >= 0) arm, after the bltz; the earlier version set it before the branch and scored worse. Remaining diffs (15 rows): the field load goes to $v0 in the target (mine $v1, so the mode variable register differs), the target's default arm has the D_800749B8 address computed earlier, and the sprintf argument order in the first arm (move $a1,$zero before the lui). Next step: keep this source, reuse one local for the field value so the bltz register matches ($v0), then fix the argument-setup order with try_local_repairs.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281579.0828512,
+  "score_before": 4838,
+  "score_after": 1645,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8123f8b193f2b6fa0964a184d138561f9283292da4b9d72ef474104f008755d6"
  }
 ]
