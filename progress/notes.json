@@ -1748,14 +1748,6 @@
   "score_after": 400
  },
  {
-  "function": "func_8005A4B8",
-  "text": "Profile probe: this saved C scores 1475 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795642456.58552,
-  "score_before": 1790,
-  "score_after": 1475
- },
- {
   "function": "stringLength",
   "text": "Profile probe: this saved C scores 680 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2466,14 +2458,6 @@
   "created_at": 1796345589.2978508,
   "score_before": 1625,
   "score_after": 1275
- },
- {
-  "function": "func_8005A4B8",
-  "text": "Profile probe: this saved C scores 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (437 functions of this project were built with it), 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345589.561594,
-  "score_before": 1725,
-  "score_after": 770
  },
  {
   "function": "placeCountTile",
@@ -3786,14 +3770,6 @@
   "created_at": 1796358244.700387,
   "score_before": 2224,
   "score_after": 1505
- },
- {
-  "function": "func_8005A4B8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796358616.5477371,
-  "score_before": 1725,
-  "score_after": 735
  },
  {
   "function": "func_8007178C",
@@ -6109,15 +6085,6 @@
   "score_before": 1155,
   "score_after": 1021,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
- },
- {
-  "function": "func_8005A4B8",
-  "text": "Profile probe: this saved C scores 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002037.01821,
-  "score_before": 1725,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
  },
  {
   "function": "func_8000F198",
@@ -11486,15 +11453,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c2ae5d5e56494d9b88c1e2fcca45f19734375da255f66e103bf8c62cb4df0edd"
  },
  {
-  "function": "func_8005A4B8",
-  "text": "Target keeps the two-flag '&' structure (var_v0 & var_v1 from !(x<c)) from the m2c draft; first mismatch is the order (div.d arg0/D_8007A150 before the var_fv0 load) and the 0.0 compares use mtc1 $zero, not an .rdata load. Every form tried emits an FP literal from .rdata at the 0.0 compare, and the compile reports 'your code refers to .rdata+0x0 where the ROM's code has no address' (linker diagnostic): the saved 1725 and the draft 1860 both carry it. Variants: '&&' form under gcc-2.7.2-kmc -O1 scores 1695 (no linker error there). Hoisted-q draft 1860, !(arg0<0.0) form 2140 (worse). Next step: find a way to make 0.0 compare without a literal (try_compiler on gcc-2.7.2-kmc -O1 with the && form, then the two-flag form), before tuning order. Untested.",
-  "by": "claude-haiku-68",
-  "created_at": 1797182588.312885,
-  "score_before": 1725,
-  "score_after": 1725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
- },
- {
   "function": "func_80042E00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Frame-union draft is far off: under gcc-2.7.2-kmc -O1 (mgp32/mfp32) it scores 5742 (1.0%). The target reads its stack arguments from 0x68-0x7c and passes 0x10/0x14 as the stack words for func_80042CB4, while the draft puts the call in a different register/frame order and copies the result through $s0 with 0x40 offsets. Not attempted further. Next step: rebuild the frame from the callee's real argument list (guess_struct or get_function section=brief for the stack-passed args) before any statement-order work.",
   "by": "claude-haiku-68",
@@ -13605,14 +13563,6 @@
   "score_after": 710
  },
  {
-  "function": "func_8005A4B8",
-  "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (311 functions of this project were built with it), 1430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267822.550783,
-  "score_before": 1430,
-  "score_after": 475
- },
- {
   "function": "func_8000F968",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (324 functions of this project were built with it), 4555 under its own settings (the saved C: 2605); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -15631,14 +15581,6 @@
   "score_after": 4075
  },
  {
-  "function": "func_8005A4B8",
-  "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284488.805001,
-  "score_before": 1230,
-  "score_after": 475
- },
- {
   "function": "func_80021378",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8955 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 13180 under its own settings (the saved C: 2020); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -16048,15 +15990,6 @@
   "score_before": 1692,
   "score_after": 5424,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
- },
- {
-  "function": "func_8005A4B8",
-  "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743782.824089,
-  "score_before": 1230,
-  "score_after": 475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
  },
  {
   "function": "func_80050090",
@@ -20769,5 +20702,72 @@
   "score_before": 1690,
   "score_after": 680,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Profile probe: this saved C scores 1475 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795642456.58552,
+  "score_before": 1790,
+  "score_after": 1475
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Profile probe: this saved C scores 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (437 functions of this project were built with it), 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345589.561594,
+  "score_before": 1725,
+  "score_after": 770
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796358616.5477371,
+  "score_before": 1725,
+  "score_after": 735
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Profile probe: this saved C scores 770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002037.01821,
+  "score_before": 1725,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Target keeps the two-flag '&' structure (var_v0 & var_v1 from !(x<c)) from the m2c draft; first mismatch is the order (div.d arg0/D_8007A150 before the var_fv0 load) and the 0.0 compares use mtc1 $zero, not an .rdata load. Every form tried emits an FP literal from .rdata at the 0.0 compare, and the compile reports 'your code refers to .rdata+0x0 where the ROM's code has no address' (linker diagnostic): the saved 1725 and the draft 1860 both carry it. Variants: '&&' form under gcc-2.7.2-kmc -O1 scores 1695 (no linker error there). Hoisted-q draft 1860, !(arg0<0.0) form 2140 (worse). Next step: find a way to make 0.0 compare without a literal (try_compiler on gcc-2.7.2-kmc -O1 with the && form, then the two-flag form), before tuning order. Untested.",
+  "by": "claude-haiku-68",
+  "created_at": 1797182588.312885,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (311 functions of this project were built with it), 1430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267822.550783,
+  "score_before": 1430,
+  "score_after": 475
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284488.805001,
+  "score_before": 1230,
+  "score_after": 475
+ },
+ {
+  "function": "func_8005A4B8",
+  "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743782.824089,
+  "score_before": 1230,
+  "score_after": 475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
  }
 ]

@@ -130892,6 +130892,91 @@
    "vram": 2147496848,
    "unit": "local_source_184683593730",
    "mode": "rom"
+  },
+  "func_8005A4B8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798095496.437303,
+   "attempt_id": 184683633000,
+   "source_sha256": "3f1c336e31ab50ba4f75e2a4671617c89364796137633673d0b05074b89f9718",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 441,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594981",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "085d523807088e5fc2728f242f00778b22fa43e59e6a39bbb1a7c268e22481b4",
+   "relocations_sha256": "c23e2f45842ac0f80a4c289976299782e009bcfdf40df70f205e100857df127a",
+   "vram": 2147853496,
+   "unit": "local_source_184683594981",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -132619,7 +132704,8 @@
   "9d2e8dfbc4b9adb28fad5601cf83e28611989414c2bd7a4623f99b265dabc519": "#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\nu32 getObjFlagBits(void *, s32);\nvoid *allocDataBlock(s32);\nvoid *memsetBytes(void *, s32, u32);\n\nvoid *func_80037110(void *obj, u16 count) {\n    s32 n;\n    s32 size;\n    void *data;\n\n    n = count;\n    if (n != 0) { size = n << 9; }\n    M2C_FIELD(obj, s16 *, 6) = 0;\n    if (n != 0) {\n        switch ((u16) getObjFlagBits(obj, 0x18)) {\n        case 0:\n            M2C_FIELD(obj, void **, 0x3C) = allocDataBlock(n << 5);\n                M2C_FIELD(obj, void **, 8) = allocDataBlock(n * 4);\n            break;\n        case 1:\n            size = n << 9;\n            data = allocDataBlock(size);\n            M2C_FIELD(obj, void **, 0x3C) = data;\n            if (data != 0) {\n                memsetBytes(data, 0, size);\n            }\n            M2C_FIELD(obj, void **, 8) = allocDataBlock(n * 4);\n            break;\n        case 2:\n        default:\n            M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n            break;\n        }\n    } else {\n        M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n    }\n    M2C_FIELD(obj, s16 *, 4) = count;\n    return M2C_FIELD(obj, void **, 0x3C);\n}\n",
   "3bf6ef73599ac0de6c531e1cccd2f68e004634a9d4c3af2192cab72d75f27c78": "void getActorBounds(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);\ntypedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 limit;\n    s32 index0;\n    s32 index1;\n    s32 index2;\n} PlaneRecord;\nextern PlaneRecord D_800826D0[];\ns32 func_80015540(void *actor) {\n    f32 xs[2], ys[2], zs[2];\n    s32 i;\n    getActorBounds(actor, &xs[0], &ys[0], &zs[0], &xs[1], &ys[1], &zs[1]);\ni = 0;\nwhile (1) {\nif (i >= 5) return 1;\nif (D_800826D0[i].limit < D_800826D0[i].x * xs[D_800826D0[i].index0] + D_800826D0[i].y * -ys[D_800826D0[i].index1 == 0] + D_800826D0[i].z * zs[D_800826D0[i].index2]) return 0;\ni++;\n}\n}\n",
   "06134008d531ca742e1e7616f3ab6e63d892da21be757f52a1657f8974852976": "typedef struct { char pad[0x50]; char *extra; char pad2[8]; } NameRec;\ntypedef struct { char d[0x2C]; } Extra;\ntypedef struct { char p0[0x1B8]; u8 flag; char p1[0xB]; } PlayerRec;\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern s32 currentPlayer;\nextern NameRec playerNames[];\nextern NameRec *playerNameTable[];\nextern char saveStream[];\nextern Extra D_8008AD48[];\nextern u8 D_8008E9D0;\n\ns32 startBowlerStream();\ns32 packPlayerRecord();\n\ns32 func_8001318C(s32 arg0) {\n    s32 idx;\n    u8 flag;\n\n    idx = D_8007DA40;\n    currentPlayer = idx;\n    playerNameTable[idx] = &playerNames[idx];\n    playerNames[idx].extra = D_8008AD48[idx].d;\n    D_8007DA40 = idx + 1;\n    startBowlerStream(saveStream, arg0, &playerRecs[idx], playerNameTable[idx]);\n    flag = D_8008E9D0;\n    playerRecs[currentPlayer].flag = flag;\n    packPlayerRecord(&playerNames[currentPlayer], &playerRecs[currentPlayer], 1);\n    return 1;\n}\n",
-  "dcfe0615be587e9ebac285397fd27e5e05dc536eb923aeac178bc570dd40c23b": "typedef struct {\n    char pad0[0x48];\n    s32 state;\n    char pad4C[0x7C];\n} FrameRec;\n\nextern s32 D_8007C4EC;\nextern FrameRec frameRecs[];\nvoid func_8000359C(s32);\nvoid func_80004B64(s32);\nvoid func_80007408(s32);\nvoid func_80008408(s32, s32);\n\nvoid func_80003390(void) {\n    s32 i;\n    s32 j;\n\n    for (i = 0; i < 9; i++) {\n        if (frameRecs[i].state == 2 || frameRecs[i].state == 3) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state != 0) {\n                    func_80008408(i, j);\n                }\n            }\n        } else if (frameRecs[i].state != 0) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state == 3 || frameRecs[i].state == 2) {\n                    func_80008408(i, j);\n                }\n            }\n        }\n    }\n    if (D_8007C4EC != 0) {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state != 0) {\n                func_8000359C(i);\n                if (frameRecs[i].state == 3) {\n                    func_80004B64(i);\n                } else if (frameRecs[i].state == 2) {\n                    func_80007408(i);\n                }\n            }\n        }\n    } else {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state == 3) {\n                func_80004B64(i);\n            } else if (frameRecs[i].state == 2) {\n                func_80007408(i);\n            }\n        }\n    }\n}\n"
+  "dcfe0615be587e9ebac285397fd27e5e05dc536eb923aeac178bc570dd40c23b": "typedef struct {\n    char pad0[0x48];\n    s32 state;\n    char pad4C[0x7C];\n} FrameRec;\n\nextern s32 D_8007C4EC;\nextern FrameRec frameRecs[];\nvoid func_8000359C(s32);\nvoid func_80004B64(s32);\nvoid func_80007408(s32);\nvoid func_80008408(s32, s32);\n\nvoid func_80003390(void) {\n    s32 i;\n    s32 j;\n\n    for (i = 0; i < 9; i++) {\n        if (frameRecs[i].state == 2 || frameRecs[i].state == 3) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state != 0) {\n                    func_80008408(i, j);\n                }\n            }\n        } else if (frameRecs[i].state != 0) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state == 3 || frameRecs[i].state == 2) {\n                    func_80008408(i, j);\n                }\n            }\n        }\n    }\n    if (D_8007C4EC != 0) {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state != 0) {\n                func_8000359C(i);\n                if (frameRecs[i].state == 3) {\n                    func_80004B64(i);\n                } else if (frameRecs[i].state == 2) {\n                    func_80007408(i);\n                }\n            }\n        }\n    } else {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state == 3) {\n                func_80004B64(i);\n            } else if (frameRecs[i].state == 2) {\n                func_80007408(i);\n            }\n        }\n    }\n}\n",
+  "3f1c336e31ab50ba4f75e2a4671617c89364796137633673d0b05074b89f9718": "void cordicSinCos(f64, f64 *, f64 *);\n\nf64 func_8005A4B8(f64 x) {\n    f64 s;\n    f64 c;\n    f64 r;\n    f64 q;\n    s32 n;\n\n    q = x / 3.14159265358979323846;\n    n = (s32) (q + (x >= 0.0 ? 0.5 : -0.5));\n    r = x - (f64) n * 3.14159265358979323846;\n    if (r < 1e-8 && r > -1e-8) {\n        return r;\n    }\n    cordicSinCos(r, &s, &c);\n    return s / c;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
