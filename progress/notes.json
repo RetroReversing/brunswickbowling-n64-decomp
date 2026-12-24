@@ -7117,15 +7117,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c88b25be186e771d9b8fa097d3fd5a402ff56baf9ffd843ac6d4ab5c2e6a06b0"
  },
  {
-  "function": "func_8004F498",
-  "text": "Profile probe: this saved C scores 4398 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002399.295938,
-  "score_before": 6121,
-  "score_after": 4398,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:97b5ed22f10c1b48d99ef0c9e1d82a650296e01caaf9e380a21999a85d215836"
- },
- {
   "function": "buildPlayerMenuEntries",
   "text": "Profile probe: this saved C scores 1656 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2341 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13345,15 +13336,6 @@
   "score_after": 1563
  },
  {
-  "function": "func_8004F498",
-  "text": "Asking again with reason: this claim's judge profile (gcc-2.7.2-kmc) cannot produce this target. The target needs the sn64 lwl/lwr struct copy and sn64 FP allocation; kmc scores the same source 3186 and cannot close the gap. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is 1080 (87.3%) with the func_8004F5EC-shaped source (see previous note); remaining rows are the same as func_8004F5EC (copy regs t0/t1 vs a2/a3, f0/f2 numbering, sh 0x1c/0x1e order). Next step (untested): under sn, test the copy-through-a2/a3 form and an f0-first cur load; if an exact sn result appears, suggest(compiler=sn-n64-281) saves it for this function only.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190256.772355,
-  "score_before": 6121,
-  "score_after": 3186,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:97b5ed22f10c1b48d99ef0c9e1d82a650296e01caaf9e380a21999a85d215836"
- },
- {
   "function": "func_80047C24",
   "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under sn-n64-281 -mfp32 (try_compiler), best plain-C score 2970 (saved own-profile best 1170). The target re-reads arg0->0xC8 and ->0x18 before each float access (stores through arg2/arg3 alias), so use a macro-like REC/BASE re-load form; that fixed the register-level CSE gap (5245 -> 2970). Remaining: the idx*160 scaling is computed in the target as idx<<1, (x<<2)+x, then <<4 after a base load; my variants (two temp, idx*0xA*0x10, (idx*2+(idx*2)<<2)<<4) all give 3115 or 2970 with the same shape. Also target loads the D_80079AE8 constant (lui $at / lwc1) before the first ld, ours after. Next step (untested): write off as ((idx*10)<<4) with the constant load hoisted to the top, and reorder the three arg2 stores to match ldc1/sdc1 order.",
   "by": "claude-haiku-68",
@@ -15607,14 +15589,6 @@
   "score_after": 2418
  },
  {
-  "function": "func_8004F498",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1080 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3186 under its own settings, so func_8004F498 now builds with it (this function only; score 1080). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268203.523656,
-  "score_before": 3186,
-  "score_after": 1080
- },
- {
   "function": "func_80013CD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session effort budget reached). Start from the saved 2424 candidate under sn-n64-281: run try_compiler with that profile first.",
   "by": "claude-haiku-69",
@@ -16520,14 +16494,6 @@
   "created_at": 1797269488.6822,
   "score_before": 335,
   "score_after": 860
- },
- {
-  "function": "func_8004F498",
-  "text": "Profile probe: this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797269913.631642,
-  "score_before": 350,
-  "score_after": 290
  },
  {
   "function": "func_80025568",
@@ -20769,5 +20735,39 @@
   "score_before": 945,
   "score_after": 945,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
+ },
+ {
+  "function": "func_8004F498",
+  "text": "Profile probe: this saved C scores 4398 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002399.295938,
+  "score_before": 6121,
+  "score_after": 4398,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:97b5ed22f10c1b48d99ef0c9e1d82a650296e01caaf9e380a21999a85d215836"
+ },
+ {
+  "function": "func_8004F498",
+  "text": "Asking again with reason: this claim's judge profile (gcc-2.7.2-kmc) cannot produce this target. The target needs the sn64 lwl/lwr struct copy and sn64 FP allocation; kmc scores the same source 3186 and cannot close the gap. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is 1080 (87.3%) with the func_8004F5EC-shaped source (see previous note); remaining rows are the same as func_8004F5EC (copy regs t0/t1 vs a2/a3, f0/f2 numbering, sh 0x1c/0x1e order). Next step (untested): under sn, test the copy-through-a2/a3 form and an f0-first cur load; if an exact sn result appears, suggest(compiler=sn-n64-281) saves it for this function only.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190256.772355,
+  "score_before": 6121,
+  "score_after": 3186,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:97b5ed22f10c1b48d99ef0c9e1d82a650296e01caaf9e380a21999a85d215836"
+ },
+ {
+  "function": "func_8004F498",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1080 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3186 under its own settings, so func_8004F498 now builds with it (this function only; score 1080). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268203.523656,
+  "score_before": 3186,
+  "score_after": 1080
+ },
+ {
+  "function": "func_8004F498",
+  "text": "Profile probe: this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797269913.631642,
+  "score_before": 350,
+  "score_after": 290
  }
 ]
