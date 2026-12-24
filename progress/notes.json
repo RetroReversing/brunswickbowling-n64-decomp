@@ -5510,15 +5510,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:afdf20ac3cf780fbafbaf265db002eeb4cbcb748e8a00bda1e83f3af6fb0f89a"
  },
  {
-  "function": "func_80039058",
-  "text": "Profile probe: this saved C scores 2975 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002480.0925682,
-  "score_before": 6300,
-  "score_after": 2975,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2176db1c7b8dd6341397943652c1a57feb2e9df6dac83e86b642908d4e99eece"
- },
- {
   "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9671,15 +9662,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0d003f06ea4568b2e02af7d3dde7f10cbbf112a84884f74859d515396ce7a33"
  },
  {
-  "function": "func_80039058",
-  "text": "Not matched. Under sn-n64-281 (try_compiler) the saved C scores 2975. With D_80089830 written as M2C_FIELD(D_80089830, s32*, 0x34) and M2C_FIELD(D_80089830, u8*, 0x30), it scores 2880. Under the function's own profile, the same source fails to link: MULTU_HI is an unknown symbol. Its 0xB21642C9 divide-by-92 is a compiler-generated multiply, so the MULTU_HI call should be written as plain C division (x / 92 on the (temp - &D_8007F618) value), not a macro.\nRemaining diffs under sn-n64-281: the D_8008E9B0 table access folds the +0xC into the symbol (D_8008E9BC), while the target keeps the base in a register and does lw 0xc($v1). The 0x1B8 store and the bnel/sltiu order differ, and the second half's register assignment is off.\nNext step: under sn-n64-281, replace MULTU_HI(...) with (s32)((x) / 92) and re-check the D_8008E9B0 indexing so the +0xC stays a register offset.",
-  "by": "claude-haiku-68",
-  "created_at": 1797192994.1318889,
-  "score_before": 6300,
-  "score_after": 6300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2176db1c7b8dd6341397943652c1a57feb2e9df6dac83e86b642908d4e99eece"
- },
- {
   "function": "func_80014C08",
   "text": "Not matched. Math is understood. Target: first double arg (arg2) comes in a2:a3 and is spilled to home slots 0x50/0x54 then ldc1 from 0x50; doubles arg4..arg18 are stack args at 0x58..0x90; frame 0x48 = nine f64 temps at 0..0x40 (sp[0..8]: ta=arg8-arg2, tb=arg10-arg4, tc=arg12-arg6, td=arg14-arg2, te=arg16-arg4, tf=arg18-arg6, n0=tb*tf-tc*te, n1=tc*td-ta*tf, n2=ta*te-tb*td). Stores rec[0..2]=(f32)n0,n1,n2; rec[3]=(f32)((n0*arg2+n1*arg4)+n2*arg6). Then 2x2x2 min search over rec[0..2] with best=D_80073E70, storing i,j,k into rec[4..6]. Best this claim: 7632 (frame 0x68, extra temps). Saved best 3503 still better. Union for a2:a3 plus an f64 sp[9] array got the temps in memory but added 0x20 of frame; cause not yet found.\nunion for a2:a3 plus f64 sp[9] array temps\n7632 with frame 0x68 instead of 0x48",
   "by": "claude-haiku-69",
@@ -10802,14 +10784,6 @@
   "created_at": 1797268596.237029,
   "score_before": 1960,
   "score_after": 305
- },
- {
-  "function": "func_80039058",
-  "text": "Profile probe: this saved C scores 2725 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6046 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268596.48962,
-  "score_before": 6046,
-  "score_after": 2725
  },
  {
   "function": "runMainLoop",
@@ -20769,5 +20743,31 @@
   "score_before": 2045,
   "score_after": 2045,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_80039058",
+  "text": "Profile probe: this saved C scores 2975 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002480.0925682,
+  "score_before": 6300,
+  "score_after": 2975,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2176db1c7b8dd6341397943652c1a57feb2e9df6dac83e86b642908d4e99eece"
+ },
+ {
+  "function": "func_80039058",
+  "text": "Not matched. Under sn-n64-281 (try_compiler) the saved C scores 2975. With D_80089830 written as M2C_FIELD(D_80089830, s32*, 0x34) and M2C_FIELD(D_80089830, u8*, 0x30), it scores 2880. Under the function's own profile, the same source fails to link: MULTU_HI is an unknown symbol. Its 0xB21642C9 divide-by-92 is a compiler-generated multiply, so the MULTU_HI call should be written as plain C division (x / 92 on the (temp - &D_8007F618) value), not a macro.\nRemaining diffs under sn-n64-281: the D_8008E9B0 table access folds the +0xC into the symbol (D_8008E9BC), while the target keeps the base in a register and does lw 0xc($v1). The 0x1B8 store and the bnel/sltiu order differ, and the second half's register assignment is off.\nNext step: under sn-n64-281, replace MULTU_HI(...) with (s32)((x) / 92) and re-check the D_8008E9B0 indexing so the +0xC stays a register offset.",
+  "by": "claude-haiku-68",
+  "created_at": 1797192994.1318889,
+  "score_before": 6300,
+  "score_after": 6300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2176db1c7b8dd6341397943652c1a57feb2e9df6dac83e86b642908d4e99eece"
+ },
+ {
+  "function": "func_80039058",
+  "text": "Profile probe: this saved C scores 2725 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6046 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268596.48962,
+  "score_before": 6046,
+  "score_after": 2725
  }
 ]
