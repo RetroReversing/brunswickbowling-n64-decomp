@@ -3076,14 +3076,6 @@
   "score_after": 23624
  },
  {
-  "function": "func_80016868",
-  "text": "Profile probe: this saved C scores 6804 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 14055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345833.6766331,
-  "score_before": 14055,
-  "score_after": 6804
- },
- {
   "function": "func_80012700",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10261 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), the saved C scores 13621 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3314,14 +3306,6 @@
   "created_at": 1796345979.094904,
   "score_before": 2955,
   "score_after": 1975
- },
- {
-  "function": "func_80016868",
-  "text": "Profile probe: this saved C scores 6102 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346024.126035,
-  "score_before": 13015,
-  "score_after": 6102
  },
  {
   "function": "func_8002744C",
@@ -10926,14 +10910,6 @@
   "score_after": 10686
  },
  {
-  "function": "func_80016868",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: claimed during automatic assignment and released unworked to end the session. Saved best is 13015 under the function's own profile; the draft has many unresolved D_* / func_* types (s32 (**)(void*) vtable-style calls via M2C_FIELD). Suggested first step: compile the draft once under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (saved probe 6102) before source edits, then replace the vtable calls with typed struct pointers.",
-  "by": "claude-haiku-68",
-  "created_at": 1797195257.519489,
-  "score_before": 9385,
-  "score_after": 9385
- },
- {
   "function": "func_800177C0",
   "text": "Best: revision 53ee1dab7af6eb7b535a, score 7195 (70.7%). Target frame is 0x150 with ra/s0/s1 saves at 0x144/0x140; ours differs in which of s0/s1 holds the &D_8008AB10 base versus the zero loop counter. Target indexes D_8007E4E0 with sll 2 six times; ours uses sll 4 in the same places, suggesting the index type or scaling in our sprintf argument expressions is off. Local repairs tried (try_local_repairs compare): dropping the D_8007E4E0 argument from func_8002DC00 (10336), struct-view M2C_FIELD macro (8566), default-expression-into-then (7500). All worse than the baseline. Next step: check the sll 4 sites in get_assembly and rewrite the three *(s32*)((D_8007E4E0*4)+&D_80081AD0) reads as an indexed array of the matching element type, then re-run compile_and_diff.",
   "by": "claude-haiku-69",
@@ -12251,14 +12227,6 @@
   "score_after": 8460
  },
  {
-  "function": "func_80016868",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 5905 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12579 under its own settings, so func_80016868 now builds with it (this function only; score 5905). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269021.670671,
-  "score_before": 12579,
-  "score_after": 5905
- },
- {
   "function": "func_8002DF30",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5040 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12849 under its own settings, so func_8002DF30 now builds with it (this function only; score 5040). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -12739,14 +12707,6 @@
   "created_at": 1797276604.2005792,
   "score_before": 2690,
   "score_after": 2690
- },
- {
-  "function": "func_80016868",
-  "text": "Stalled at best 2216 (revision 3ab01535e79685d2c877). Tried: table_p local, block-local bp table pointer, spare_0 sizing (1/2/6). Results 2216, 2228, 5866. Saved draft under sn-n64-281 profile scores 6102. Remaining diff is the D_80081AD0 table base: target keeps it in $s2, which is also the var_s2 flag register. Next step: rewrite the body so the table pointer shares var_s2's lifetime, then recheck the 0x58 frame and stack rows. Do not repeat the spare_0 or table_p repairs.\ntable_p local, block-local bp table pointer, spare_0 sizing 1/2/6\n2216 unchanged; 2228 and 5866 worse",
-  "by": "claude-haiku-69",
-  "created_at": 1797276910.9013288,
-  "score_before": 2216,
-  "score_after": 2216
  },
  {
   "function": "func_8001AFD8",
@@ -20769,5 +20729,45 @@
   "created_at": 1797268843.001471,
   "score_before": 2855,
   "score_after": 1400
+ },
+ {
+  "function": "func_80016868",
+  "text": "Profile probe: this saved C scores 6804 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 14055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345833.6766331,
+  "score_before": 14055,
+  "score_after": 6804
+ },
+ {
+  "function": "func_80016868",
+  "text": "Profile probe: this saved C scores 6102 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346024.126035,
+  "score_before": 13015,
+  "score_after": 6102
+ },
+ {
+  "function": "func_80016868",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: claimed during automatic assignment and released unworked to end the session. Saved best is 13015 under the function's own profile; the draft has many unresolved D_* / func_* types (s32 (**)(void*) vtable-style calls via M2C_FIELD). Suggested first step: compile the draft once under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (saved probe 6102) before source edits, then replace the vtable calls with typed struct pointers.",
+  "by": "claude-haiku-68",
+  "created_at": 1797195257.519489,
+  "score_before": 9385,
+  "score_after": 9385
+ },
+ {
+  "function": "func_80016868",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 5905 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12579 under its own settings, so func_80016868 now builds with it (this function only; score 5905). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269021.670671,
+  "score_before": 12579,
+  "score_after": 5905
+ },
+ {
+  "function": "func_80016868",
+  "text": "Stalled at best 2216 (revision 3ab01535e79685d2c877). Tried: table_p local, block-local bp table pointer, spare_0 sizing (1/2/6). Results 2216, 2228, 5866. Saved draft under sn-n64-281 profile scores 6102. Remaining diff is the D_80081AD0 table base: target keeps it in $s2, which is also the var_s2 flag register. Next step: rewrite the body so the table pointer shares var_s2's lifetime, then recheck the 0x58 frame and stack rows. Do not repeat the spare_0 or table_p repairs.\ntable_p local, block-local bp table pointer, spare_0 sizing 1/2/6\n2216 unchanged; 2228 and 5866 worse",
+  "by": "claude-haiku-69",
+  "created_at": 1797276910.9013288,
+  "score_before": 2216,
+  "score_after": 2216
  }
 ]
