@@ -6348,14 +6348,18 @@
   "227928:2147711576": {
    "vram": 2147711576,
    "function": "findFreeVoiceSlot",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20
   },
   "79908:2147563556": {
    "vram": 2147563556,
@@ -18593,7 +18597,8 @@
   "code_8000EBB0_0301F8": "common_code_8000EBB0_0301F8.h",
   "code_8000EBB0_016868": "common_code_8000EBB0_016868.h",
   "code_8000EBB0_02D708": "common_code_8000EBB0_02D708.h",
-  "code_8000EBB0_0271F8": "common_code_8000EBB0_0271F8.h"
+  "code_8000EBB0_0271F8": "common_code_8000EBB0_0271F8.h",
+  "local_source_184683594498": "common_local_source_184683594498.h"
  },
  "functions": {
   "func_80003390": {
@@ -22584,8 +22589,8 @@
   },
   "findFreeVoiceSlot": {
    "vram": 2147711576,
-   "best_score": 1380,
-   "best_by": ""
+   "matched_by": "manual-a8cf5a0164bf4949",
+   "readable": false
   },
   "claimVoiceSlot": {
    "vram": 2147711892,
