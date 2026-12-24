@@ -33,37 +33,28 @@ extern char selectMenuEntries[];
 extern char selectMenuText[];
 extern char D_8008E9B0[];
 
-typedef struct { unsigned char head[0x40]; signed char field; } __repair_view40_s8;
-void buildCurrentSelectMenu(void) {
-    signed char *__base_D_8008DA2C;
-    s32 *var_a0;
-    s32 *var_a1;
-    s32 var_s0;
-    void *temp_s0;
+void buildCurrentSelectMenu(void *record) {
+    s32 count;
+    void *player;
     s32 pad[8];
 
-    temp_s0 = (getCurrentEventIndex() * 0x5C) + playerNames;
-    sprintfToBuffer(selectMenuText, D_800786A4, temp_s0);
-    if ((M2C_FIELD(temp_s0, u8 *, 0x18) ^ 2) == 0) {
+    player = (getCurrentEventIndex(record) * 0x5C) + playerNames;
+    sprintfToBuffer(selectMenuText, D_800786A4, player);
+    if ((M2C_FIELD(player, u8 *, 0x18) ^ 2) == 0) {
         sprintfToBuffer(selectMenuText + 0x20, D_800786A8);
-        __base_D_8008DA2C = &(((__repair_view40_s8 *)&selectMenuText)->field);
-        (*__base_D_8008DA2C) = 0;
+        selectMenuText[0x40] = 0;
         sprintfToBuffer(selectMenuText + 0x60, D_800786B8);
         sprintfToBuffer(selectMenuText + 0x80, D_800786CC);
         sprintfToBuffer(selectMenuText + 0xA0, D_800786DC);
-        var_s0 = 7;
-        var_a1 = D_800786EC;
-        var_a0 = selectMenuText + 0xC0;
-      sprintfToBuffer(var_a0, var_a1);
+        count = 7;
+        sprintfToBuffer(selectMenuText + 0xC0, D_800786EC);
     } else {
-        
-        sprintfToBuffer((var_s0 = 6, selectMenuText + 0x20), D_800786F8, findFirstSetBitEntry(D_8008E9B0, M2C_FIELD(temp_s0, u8 *, 0x2C)));
-        (*__base_D_8008DA2C) = 0;
+        sprintfToBuffer(selectMenuText + 0x20, D_800786F8, findFirstSetBitEntry(D_8008E9B0, M2C_FIELD(player, u8 *, 0x2C)));
+        selectMenuText[0x40] = 0;
         sprintfToBuffer(selectMenuText + 0x60, D_80078710);
         sprintfToBuffer(selectMenuText + 0x80, D_80078720);
-        var_a0 = selectMenuText + 0xA0;
-        var_a1 = D_80078730;
-      sprintfToBuffer(var_a0, var_a1);
+        count = 6;
+        sprintfToBuffer(selectMenuText + 0xA0, D_80078730);
     }
-    layoutSelectMenu(D_80083A70, selectMenuEntries, var_s0);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, count);
 }

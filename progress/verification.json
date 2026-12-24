@@ -126671,6 +126671,108 @@
    "vram": 2147596060,
    "unit": "code_8000EBB0_01B71C",
    "mode": "rom"
+  },
+  "buildCurrentSelectMenu": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798075992.9987688,
+   "attempt_id": 184683632895,
+   "source_sha256": "319ea5d69bb75f4b48e0483aae61a07ae59f389e6e367411e3479b091a296735",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "795f83e70badbd78bd147206aeaac50fa66d9791d8895ec42bca6d12652d76e9",
+   "relocations_sha256": "bfc99090dad5da76ca3a987a9c2184f751ae9a921ca7f7d609864247813eea3a",
+   "vram": 2147729900,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -128356,7 +128458,8 @@
   "9b92c510a2f093e5f92d4b5ee58bd4b21222906ecb283f4be89d446c552cf016": "void releaseFadeTask(void *);\nvoid func_8004F380(s16 *, u32);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern void *fadeTask;\nextern s32 fadeColor;\nextern f32 fadeElapsed;\nextern f32 fadeDuration;\nextern u32 D_8009DB84;\n\ntypedef struct { s16 a; s16 b; s16 c; s16 d; } Quad;\n\nvoid updateScreenFade(void) {\n    Quad dst;\n    Quad src;\n    f32 ft;\n\n    src.a = 0;\n    src.b = 0;\n    src.c = defaultViewWidth - 1;\n    src.d = defaultViewHeight - 1;\n    dst = src;\n\n    fadeElapsed += D_8009DB84 * 0.01666666;\n    if (fadeDuration < fadeElapsed) {\n        fadeElapsed = fadeDuration;\n    }\n    ft = (fadeElapsed / fadeDuration) * 255.0;\n    if (255.0 < ft) {\n        ft = 255.0f;\n    }\n    func_8004F380((s16 *) &dst, fadeColor | ((s32) ft << 0x18));\n    if (fadeElapsed == fadeDuration) {\n        releaseFadeTask(fadeTask);\n        fadeTask = NULL;\n    }\n}\n",
   "c3bea4575c967227a97635ccd5e4180755057ef6c1b7b34de92f48a459acdce0": "s32 streamBowler();\nvoid packPlayerRecord(void *, void *, s32);\ns32 streamBowlerRecord();\ns32 streamBowlerStats();\ns32 func_80031FD4();\nextern s32 D_8007DA40;\nextern char playerRecs[];\nextern s32 currentPlayer;\nextern char playerNames[];\nextern s32 D_80082760;\nextern char D_8008AD1C[];\nextern char D_8008AD48[];\nextern char D_8008AE7C[];\nextern char matchModeState[];\ntypedef struct \n{\n  void *m0;\n  s32 m4;\n  s32 m8;\n  char padC[0x1F6];\n  u8 m202;\n} Rec_func_800215AC_arg0;\ntypedef struct \n{\n  char pad0[0x48];\n  void *m48;\n  void *m4C;\n  void *m50;\n} Rec_func_800215AC_D_8007F618;\ntypedef struct \n{\n  char pad0[0x48];\n  void *m48;\n  s32 m4C;\n  void *m50;\n} Rec_func_800215AC_temp_a1;\ninline static void *inline_fn(int arg0)\n{\n  return (void *) arg0;\n}\n\nvoid func_800215AC(void *arg0)\n{\n  u8 *__base_D_8007DA48;\n  u8 *__repair_phase___base_D_8007DA48;\n  s32 __index_D_8007DA48;\n  s32 *temp_a1;\n  char *var_s1_2;\n  char *var_s1_3;\n  s32 temp_a2;\n  s32 temp_fp;\n  s32 temp_v1;\n  s32 var_s0;\n  s32 var_s0_2;\n  s32 var_s0_2_entry;\n  s32 var_s1;\n  s32 var_v0;\n  s32 var_v0_2;\n  void *temp_v0;\n  void *temp_v0_1;\n  void *temp;\n  void *temp2;\n  __base_D_8007DA48 = 0;\n  temp_fp = currentPlayer;\n  if (((Rec_func_800215AC_arg0 *) arg0)->m8 != 0)\n  {\n    var_s0_2_entry = D_80082760;\n  }\n  else\n  {\n    var_s0_2_entry = (s32) ((Rec_func_800215AC_arg0 *) arg0)->m202;\n  }\n  if (var_s0_2_entry != 0)\n  {\n    s32 __block_temp_v1;\n    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m50 = D_8008AD48;\n    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m4C = D_8008AD1C;\n    currentPlayer = 0;\n    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m48 = D_8008AE7C;\n    var_s0 = 0;\n    for (;;)\n    {\n      if (var_s0 < 3)\n      {\n        temp_v0 = arg0;\n        temp_v0_1 = (void *) ((var_s0 * 80) + ((s32) temp_v0));\n        temp_v0_1 += 0x20;\n        ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0_1;\n        ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n        __index_D_8007DA48 = currentPlayer * 0x1C4;\n        __repair_phase___base_D_8007DA48 = playerRecs;\n        streamBowler(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, playerNames, var_s0);\n        var_s0 += 1;\n        continue;\n      }\n      break;\n    }\n\n    packPlayerRecord(playerNames, playerRecs, 1);\n  }\n  else\n  {\n    currentPlayer = 0;\n    while (1)\n    {\n      if (currentPlayer < D_8007DA40)\n      {\n        temp2 = (void *) ((currentPlayer * 0x50) + ((s32) arg0));\n        temp_v0 = (void *) temp2; temp_v0 = (void *) (((char *) temp_v0) + ((s32) 0x20));\n        temp_a1 = (currentPlayer * 0x5C) + playerNames;\n        temp_v1 = currentPlayer * 0x2C;\n        ((Rec_func_800215AC_temp_a1 *) temp_a1)->m50 = (void *) (temp_v1 + D_8008AD48);\n        ((Rec_func_800215AC_temp_a1 *) temp_a1)->m4C = 0;\n        ((Rec_func_800215AC_temp_a1 *) temp_a1)->m48 = (void *) (temp_v1 + D_8008AE7C);\n        ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0;\n        ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n        streamBowler((currentPlayer * 0x1C4) + playerRecs, temp_a1, 2, temp_v0);\n        ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n        ((Rec_func_800215AC_arg0 *) arg0)->m0 = inline_fn(((currentPlayer * 0x50) + ((s32) arg0)) + 0x12BC);\n        streamBowler((currentPlayer * 0x1C4) + playerRecs, (currentPlayer * 0x5C) + playerNames, 2);\n        packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);\n        currentPlayer += 1;\n      }\n      else\n      {\n        break;\n      }\n    }\n\n  }\n  ((Rec_func_800215AC_arg0 *) arg0)->m0 = (void *) (arg0 + 0x200);\n  ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n  func_80031FD4(matchModeState);\n  do\n  {\n    var_s0_2 = 0;\n  }\n  while (0);\n  var_s1_2 = playerNames;\n  do\n  {\n    streamBowlerRecord(var_s1_2);\n    var_s0_2 += 1;\n    var_s1_2 += 0x5C;\n  }\n  while (var_s0_2 < 0x64);\n  do\n  {\n    var_s0_2 = 0;\n  }\n  while (0);\n  var_s1_3 = D_8008AE7C;\n  do\n  {\n    streamBowlerStats(var_s1_3);\n    var_s0_2 += 1;\n    var_s1_3 += 0x2C;\n  }\n  while (var_s0_2 < 7);\n  currentPlayer = temp_fp;\n}\n\n",
   "207ad6da3bd0f31b5f3cfcaeead51a06fcd3c413517d73e504a85f6a50ae4acf": "void releaseFadeTask(void *);\nvoid func_8004F380(s16 *rect, u32 arg1);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern void *fadeTask;\nextern s32 fadeColor;\nextern f32 fadeElapsed;\nextern f32 fadeDuration;\nextern u32 D_8009DB84;\n\ntypedef struct { s16 a; s16 b; s16 c; s16 d; } Quad;\n\nvoid func_8004F498(void) {\n    Quad dst;\n    Quad src;\n    f32 ft;\n\n    src.a = 0;\n    src.b = 0;\n    src.c = defaultViewWidth - 1;\n    src.d = defaultViewHeight - 1;\n    dst = src;\n    fadeElapsed += D_8009DB84 * 0.01666666;\n    if (fadeDuration < fadeElapsed) {\n        fadeElapsed = fadeDuration;\n    }\n    ft = (1.0 - fadeElapsed / fadeDuration) * 255.0;\n    if (255.0 < ft) {\n        ft = 255.0f;\n    }\n    func_8004F380((s16 *) &dst, fadeColor | ((s32) ft << 0x18));\n    if (fadeElapsed == fadeDuration) {\n        releaseFadeTask(fadeTask);\n        fadeTask = 0;\n    }\n}\n",
-  "e356693a334818bf8a491d4638cf4ef0fb5ec5df2811bb7dddff56fffacf62f0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800149E4(M2C_UNK *);                   /* extern */\nM2C_UNK queueItem(M2C_UNK *, M2C_UNK);          /* extern */\nM2C_UNK listInsertAfter(M2C_UNK *, M2C_UNK **);       /* extern */\nM2C_UNK placeCountTile(M2C_UNK *, M2C_UNK);          /* extern */\nM2C_UNK pushObjectSlot(M2C_UNK *, M2C_UNK);          /* extern */\nextern s32 D_80082040;\nextern M2C_UNK D_800825D8;\nextern M2C_UNK D_8008ABE0;\nextern M2C_UNK D_8008BA98;\nextern s32 D_8008E9CC;\n\ntypedef struct {\n        M2C_UNK *p0;\n        s32 pad0;\n        M2C_UNK *p1;\n        s32 pad1;\n        M2C_UNK *p2;\n        s32 pad2;\n        M2C_UNK *p3;\n        s32 pad3;\n        M2C_UNK *p4;\n        s32 pad4;\n        M2C_UNK *p5;\n        s32 pad5;\n        M2C_UNK *p6;\n        s32 pad6;\n        M2C_UNK *p7;\n        s32 pad7;\n        M2C_UNK *p8;\n        s32 pad8;\n        M2C_UNK *p9;\n        s32 pad9;\n        M2C_UNK *p10;\n        s32 pad10;\n        M2C_UNK *p11;\n        s32 pad11;\n        M2C_UNK *p12;\n        s32 pad12;\n} func_8001B71C_locals;\n\ntypedef struct {\n    char pad0[0x318];\n    s16 m318;\n} Rec_func_8001B71C_D_8008ED80;\nextern Rec_func_8001B71C_D_8008ED80 hudRec;\ntypedef struct {\n    char pad0[0x28];\n    s32 m28;\n    s16 m2C;\n    char pad2E[0x2];\n    s32 m30;\n} Rec_func_8001B71C_arg0;\n\nvoid func_8001B71C(M2C_UNK *arg0, M2C_UNK arg1) {\n    Rec_func_8001B71C_D_8008ED80 *held_D_8008ED80 = &hudRec;\n    func_8001B71C_locals stack;\n    M2C_UNK *__base_D_8008BA98;\n    s32 temp;\n\n    temp = (s16) held_D_8008ED80->m318;\n    (((Rec_func_8001B71C_arg0 *) arg0)->m2C) = temp;\n    held_D_8008ED80->m318 = -0xA0;\n    placeCountTile(&D_8008ABE0, -0xA0);\n    (((Rec_func_8001B71C_arg0 *) arg0)->m28) = (s32) D_80082040;\n    func_800149E4(&D_800825D8);\n    D_8008E9CC = 0;\n    pushObjectSlot(held_D_8008ED80, 5);\nfor (;;)\n{\n    __base_D_8008BA98 = &D_8008BA98;\n    stack.p1 = __base_D_8008BA98;\n    stack.p0 = (*__base_D_8008BA98);\n    if ((*__base_D_8008BA98) != __base_D_8008BA98) {\n        M2C_FIELD(M2C_FIELD((*__base_D_8008BA98), void **, 0), void ***, 4) = (void **) M2C_FIELD((*__base_D_8008BA98), void ***, 4);\n        *M2C_FIELD((*__base_D_8008BA98), void ***, 4) = M2C_FIELD((*__base_D_8008BA98), void **, 0);\n        stack.p6 = (M2C_UNK *) ((s8 *) arg0 + 0x34);\n        stack.p2 = stack.p0;\n        stack.p5 = stack.p0;\n        stack.p4 = stack.p0;\n        loop_goto_1:\n        {\n listInsertAfter(stack.p0, &stack.p6);\n        }\n        if (0)\n        {\n            goto loop_goto_1;\n        }\n        stack.p3 = stack.p4;\n        stack.p1 = stack.p2;\n        continue;\n    }\nbreak;\n}\n    stack.p8 = arg0;\n    stack.p11 = arg0;\n    stack.p10 = arg0;\n    stack.p12 = __base_D_8008BA98;\n    listInsertAfter(arg0, &stack.p12);\n    stack.p9 = stack.p10;\n    stack.p7 = stack.p8;\n    (((Rec_func_8001B71C_arg0 *) arg0)->m30) = 1;\n    queueItem(arg0, arg1);\n}\n"
+  "e356693a334818bf8a491d4638cf4ef0fb5ec5df2811bb7dddff56fffacf62f0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800149E4(M2C_UNK *);                   /* extern */\nM2C_UNK queueItem(M2C_UNK *, M2C_UNK);          /* extern */\nM2C_UNK listInsertAfter(M2C_UNK *, M2C_UNK **);       /* extern */\nM2C_UNK placeCountTile(M2C_UNK *, M2C_UNK);          /* extern */\nM2C_UNK pushObjectSlot(M2C_UNK *, M2C_UNK);          /* extern */\nextern s32 D_80082040;\nextern M2C_UNK D_800825D8;\nextern M2C_UNK D_8008ABE0;\nextern M2C_UNK D_8008BA98;\nextern s32 D_8008E9CC;\n\ntypedef struct {\n        M2C_UNK *p0;\n        s32 pad0;\n        M2C_UNK *p1;\n        s32 pad1;\n        M2C_UNK *p2;\n        s32 pad2;\n        M2C_UNK *p3;\n        s32 pad3;\n        M2C_UNK *p4;\n        s32 pad4;\n        M2C_UNK *p5;\n        s32 pad5;\n        M2C_UNK *p6;\n        s32 pad6;\n        M2C_UNK *p7;\n        s32 pad7;\n        M2C_UNK *p8;\n        s32 pad8;\n        M2C_UNK *p9;\n        s32 pad9;\n        M2C_UNK *p10;\n        s32 pad10;\n        M2C_UNK *p11;\n        s32 pad11;\n        M2C_UNK *p12;\n        s32 pad12;\n} func_8001B71C_locals;\n\ntypedef struct {\n    char pad0[0x318];\n    s16 m318;\n} Rec_func_8001B71C_D_8008ED80;\nextern Rec_func_8001B71C_D_8008ED80 hudRec;\ntypedef struct {\n    char pad0[0x28];\n    s32 m28;\n    s16 m2C;\n    char pad2E[0x2];\n    s32 m30;\n} Rec_func_8001B71C_arg0;\n\nvoid func_8001B71C(M2C_UNK *arg0, M2C_UNK arg1) {\n    Rec_func_8001B71C_D_8008ED80 *held_D_8008ED80 = &hudRec;\n    func_8001B71C_locals stack;\n    M2C_UNK *__base_D_8008BA98;\n    s32 temp;\n\n    temp = (s16) held_D_8008ED80->m318;\n    (((Rec_func_8001B71C_arg0 *) arg0)->m2C) = temp;\n    held_D_8008ED80->m318 = -0xA0;\n    placeCountTile(&D_8008ABE0, -0xA0);\n    (((Rec_func_8001B71C_arg0 *) arg0)->m28) = (s32) D_80082040;\n    func_800149E4(&D_800825D8);\n    D_8008E9CC = 0;\n    pushObjectSlot(held_D_8008ED80, 5);\nfor (;;)\n{\n    __base_D_8008BA98 = &D_8008BA98;\n    stack.p1 = __base_D_8008BA98;\n    stack.p0 = (*__base_D_8008BA98);\n    if ((*__base_D_8008BA98) != __base_D_8008BA98) {\n        M2C_FIELD(M2C_FIELD((*__base_D_8008BA98), void **, 0), void ***, 4) = (void **) M2C_FIELD((*__base_D_8008BA98), void ***, 4);\n        *M2C_FIELD((*__base_D_8008BA98), void ***, 4) = M2C_FIELD((*__base_D_8008BA98), void **, 0);\n        stack.p6 = (M2C_UNK *) ((s8 *) arg0 + 0x34);\n        stack.p2 = stack.p0;\n        stack.p5 = stack.p0;\n        stack.p4 = stack.p0;\n        loop_goto_1:\n        {\n listInsertAfter(stack.p0, &stack.p6);\n        }\n        if (0)\n        {\n            goto loop_goto_1;\n        }\n        stack.p3 = stack.p4;\n        stack.p1 = stack.p2;\n        continue;\n    }\nbreak;\n}\n    stack.p8 = arg0;\n    stack.p11 = arg0;\n    stack.p10 = arg0;\n    stack.p12 = __base_D_8008BA98;\n    listInsertAfter(arg0, &stack.p12);\n    stack.p9 = stack.p10;\n    stack.p7 = stack.p8;\n    (((Rec_func_8001B71C_arg0 *) arg0)->m30) = 1;\n    queueItem(arg0, arg1);\n}\n",
+  "319ea5d69bb75f4b48e0483aae61a07ae59f389e6e367411e3479b091a296735": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern signed char D_8008DA2C;\ns32 getCurrentEventIndex();\ns32 layoutSelectMenu();\nvoid *findFirstSetBitEntry();\ns32 sprintfToBuffer();\nextern char D_800786A4[];\nextern char D_800786A8[];\nextern char D_800786B8[];\nextern char D_800786CC[];\nextern char D_800786DC[];\nextern char D_800786EC[];\nextern char D_800786F8[];\nextern char D_80078710[];\nextern char D_80078720[];\nextern char D_80078730[];\nextern char playerNames[];\nextern s32 D_80083A70;\nextern char selectMenuEntries[];\nextern char selectMenuText[];\nextern char D_8008E9B0[];\n\nvoid buildCurrentSelectMenu(void *record) {\n    s32 count;\n    void *player;\n    s32 pad[8];\n\n    player = (getCurrentEventIndex(record) * 0x5C) + playerNames;\n    sprintfToBuffer(selectMenuText, D_800786A4, player);\n    if ((M2C_FIELD(player, u8 *, 0x18) ^ 2) == 0) {\n        sprintfToBuffer(selectMenuText + 0x20, D_800786A8);\n        selectMenuText[0x40] = 0;\n        sprintfToBuffer(selectMenuText + 0x60, D_800786B8);\n        sprintfToBuffer(selectMenuText + 0x80, D_800786CC);\n        sprintfToBuffer(selectMenuText + 0xA0, D_800786DC);\n        count = 7;\n        sprintfToBuffer(selectMenuText + 0xC0, D_800786EC);\n    } else {\n        sprintfToBuffer(selectMenuText + 0x20, D_800786F8, findFirstSetBitEntry(D_8008E9B0, M2C_FIELD(player, u8 *, 0x2C)));\n        selectMenuText[0x40] = 0;\n        sprintfToBuffer(selectMenuText + 0x60, D_80078710);\n        sprintfToBuffer(selectMenuText + 0x80, D_80078720);\n        count = 6;\n        sprintfToBuffer(selectMenuText + 0xA0, D_80078730);\n    }\n    layoutSelectMenu(D_80083A70, selectMenuEntries, count);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
