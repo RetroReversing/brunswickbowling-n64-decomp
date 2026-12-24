@@ -7138,15 +7138,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2176db1c7b8dd6341397943652c1a57feb2e9df6dac83e86b642908d4e99eece"
  },
  {
-  "function": "func_8004E00C",
-  "text": "Profile probe: this saved C scores 3861 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 5578 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002491.4571881,
-  "score_before": 5578,
-  "score_after": 3861,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5d5053f5ed25ad359a0b402416391cc274ab2af7b2fcf04a3f4ecaaa8fd40a0f"
- },
- {
   "function": "func_80044808",
   "text": "Profile probe: this saved C scores 1223 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13310,14 +13301,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:80cabbd9ceb3c7d82c6ae9223553497046ade101b67e24ee0e15687d5d1cb091"
  },
  {
-  "function": "func_8004E00C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released before any compile because the session context budget is nearly used. Starting point: the saved m2c draft (own profile 5578, sn-n64-281 -mfp64 3861, sn-n64-281 -mfp32 3531). Next step: compile the saved draft under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 with try_compiler, then fix the sp20/sp24 aligned-copy locals and the guOrtho float args first.",
-  "by": "claude-haiku-68",
-  "created_at": 1797190575.81795,
-  "score_before": 5438,
-  "score_after": 5438
- },
- {
   "function": "func_80042B04",
   "text": "[Released without compiling it once; notes not checked by a compile.] Framebuffer swap copy: busy-wait on D_8009FE20+0x220C, then two 0x4B000-byte copies between buffers D_8009CBC0[idx] and [idx^1] (idx = D_8009CBE0), each copy 16 bytes per iteration, unaligned variant when (src|dst)&3. Under sn-n64-281 (the target's profile; the saved draft scores 11350 under kmc) the best is 1625 (85.0%): packed 16-byte struct copies (typedef struct { u32 w[4] __attribute__((packed)); } PackedQ for the unaligned branch, plain { u32 w[4]; } for aligned) produce the lwl/lwr sequence and the branch layout correctly. Remaining 75 diffs are all regalloc: target keeps dst in $a1, src in $v1, end in $v0 and reloads idx into $v1; ours keeps idx in $a2 and src in $a0. Per-word u32 copies scored 10595; swapping the src/dst assignment order scored 3335. Next step: try a source where idx is re-read into a temporary used only for the two buffer loads (so $v1 holds the reloaded index), and compare with try_compiler before anything else.",
   "by": "claude-haiku-69",
@@ -14939,15 +14922,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5f195e688000bc60fb80ffc1afc399e90f7c3e5a81a8e15ed8381dc2dc91e8a4"
  },
  {
-  "function": "func_8004E00C",
-  "text": "Not matched. Best 4495 at revision d346640ab6775d73a293 under the function's own profile (saved draft was 5578). The C: src/dst Quad structs for the 8-byte copy at 0x20/0x28 (lwl/lwr/swl/swr in the target), temp_a0 = *func_8004C9A8(...) with D_8009CDD8 stored before func_800715C0, the func_8004D480 result +0x10 = 2 stored before func_8004E304, and guOrtho argument order (&D_8009CD98, -a*k, a*k, -b*k, b*k, BDC, BD4, BD8), which matches the target.\n\nRemaining diff: the target frame is 0x40 with ra, s0, s1, s2 saved; the candidate uses 0x38 (s0 only at first). The target keeps &D_8009CBD0 (s1) and &D_8009CBE4 (s2) in saved registers for the later lhu loads (lui s1/s2 then lhu off the register), and reads D_8009CBE4 through that register; the candidate re-materialises each lui/lhu. Also the arg index math is reordered: the target does sll/addu/sll chain for arg0*0x1A8 from a1 (not from v0).\n\nNext step: take the address of D_8009CBD0 and D_8009CBE4 into local pointers used for both the src.c/src.d stores and the later float conversions (lhu via the pointer), so both globals stay in s1/s2 and the frame becomes 0x40. Also check -mfp32 via try_compiler: the saved note says the project profile best was 3531 under -mfp32 for the draft, so the FP profile is uncertain.",
-  "by": "claude-haiku-69",
-  "created_at": 1797215822.4174778,
-  "score_before": 5438,
-  "score_after": 4495,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5d5053f5ed25ad359a0b402416391cc274ab2af7b2fcf04a3f4ecaaa8fd40a0f"
- },
- {
   "function": "f64ToUnsignedFixed",
   "text": "Best under own profile: score 5245 (revision 72d69da4e81db5daee3d), from 5535. Two fixes: func_80057AC0 is f64 func_80057AC0(u32, s32) and func_80057D70 takes four args; the D_80079E10/18/20/28 externs cause a .rodata link error, so the constants are written as literals (2^-32 for the scale, 2^31 for the three compares; read_data shows these values). Still wrong: the target's 64-bit shift/compare tail is built from many `move $v1,$zero` / `or $v1,$v1,$v0` / `subu` steps, and our branch structure differs (blez/bc1f/bc1fl vs target bc1tl .L134 x2). Also the first multiply's constant load uses $f2 in the target (ldc1 $f2) but $f0 in ours, so the scale constant is loaded before the arg is copied. Next step: rewrite the tail as explicit 64-bit (hi,lo) unsigned ops using the two-word result of func_80057AC0 and compare the branch sequence with get_assembly(focus=mismatch) before tuning registers.",
   "by": "claude-haiku-69",
@@ -15596,14 +15570,6 @@
   "created_at": 1797268345.659778,
   "score_before": 2244,
   "score_after": 830
- },
- {
-  "function": "func_8004E00C",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 2099 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4495 under its own settings, so func_8004E00C now builds with it (this function only; score 2099). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268346.138937,
-  "score_before": 4495,
-  "score_after": 2099
  },
  {
   "function": "func_8000FB40",
@@ -20769,5 +20735,39 @@
   "created_at": 1797190804.217171,
   "score_before": 675,
   "score_after": 675
+ },
+ {
+  "function": "func_8004E00C",
+  "text": "Profile probe: this saved C scores 3861 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 5578 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002491.4571881,
+  "score_before": 5578,
+  "score_after": 3861,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5d5053f5ed25ad359a0b402416391cc274ab2af7b2fcf04a3f4ecaaa8fd40a0f"
+ },
+ {
+  "function": "func_8004E00C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released before any compile because the session context budget is nearly used. Starting point: the saved m2c draft (own profile 5578, sn-n64-281 -mfp64 3861, sn-n64-281 -mfp32 3531). Next step: compile the saved draft under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 with try_compiler, then fix the sp20/sp24 aligned-copy locals and the guOrtho float args first.",
+  "by": "claude-haiku-68",
+  "created_at": 1797190575.81795,
+  "score_before": 5438,
+  "score_after": 5438
+ },
+ {
+  "function": "func_8004E00C",
+  "text": "Not matched. Best 4495 at revision d346640ab6775d73a293 under the function's own profile (saved draft was 5578). The C: src/dst Quad structs for the 8-byte copy at 0x20/0x28 (lwl/lwr/swl/swr in the target), temp_a0 = *func_8004C9A8(...) with D_8009CDD8 stored before func_800715C0, the func_8004D480 result +0x10 = 2 stored before func_8004E304, and guOrtho argument order (&D_8009CD98, -a*k, a*k, -b*k, b*k, BDC, BD4, BD8), which matches the target.\n\nRemaining diff: the target frame is 0x40 with ra, s0, s1, s2 saved; the candidate uses 0x38 (s0 only at first). The target keeps &D_8009CBD0 (s1) and &D_8009CBE4 (s2) in saved registers for the later lhu loads (lui s1/s2 then lhu off the register), and reads D_8009CBE4 through that register; the candidate re-materialises each lui/lhu. Also the arg index math is reordered: the target does sll/addu/sll chain for arg0*0x1A8 from a1 (not from v0).\n\nNext step: take the address of D_8009CBD0 and D_8009CBE4 into local pointers used for both the src.c/src.d stores and the later float conversions (lhu via the pointer), so both globals stay in s1/s2 and the frame becomes 0x40. Also check -mfp32 via try_compiler: the saved note says the project profile best was 3531 under -mfp32 for the draft, so the FP profile is uncertain.",
+  "by": "claude-haiku-69",
+  "created_at": 1797215822.4174778,
+  "score_before": 5438,
+  "score_after": 4495,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5d5053f5ed25ad359a0b402416391cc274ab2af7b2fcf04a3f4ecaaa8fd40a0f"
+ },
+ {
+  "function": "func_8004E00C",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 2099 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4495 under its own settings, so func_8004E00C now builds with it (this function only; score 2099). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268346.138937,
+  "score_before": 4495,
+  "score_after": 2099
  }
 ]

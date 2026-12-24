@@ -2,7 +2,7 @@ typedef struct { s16 a; s16 b; u16 c; u16 d; } Quad;
 s32 *heapAllocAligned(s32, s32, s32);
 void *addListEntry(void *, s32, s32);
 s32 func_8004E304(void *, void *, s32);
-void func_8004D314(void *);
+void resetBoundsRecord(void *);
 s32 initNodeFreeList(s32, s32, s32);
 void guOrtho(void *, f32, f32, f32, f32, f32, f32, f32);
 extern f32 D_80079BD0;
@@ -39,8 +39,8 @@ void func_8004E00C(s32 arg0) {
     initNodeFreeList(temp_a0, arg0, 0x1A8);
     *(s32 *) ((char *) addListEntry(func_8004E440, entryPool, 0) + 0x10) = 2;
     func_8004E304(D_8009CE10, &dst, 0x3FFF);
-    func_8004D314(D_8009CDE0); } while (0);
+    resetBoundsRecord(D_8009CDE0); } while (0);
     temp_ft0 = (f32) defaultViewWidth;
     temp_fv0 = (f32) defaultViewHeight;
-    guOrtho(D_8009CD98, -D_80079BD0 * temp_ft0, temp_ft0 * D_80079BD0, -temp_fv0 * D_80079BD0, temp_fv0 * D_80079BD0, D_80079BDC, 5000.0f, D_80079BD8);
+    guOrtho(D_8009CD98, -temp_ft0 * 0.5f, temp_ft0 * 0.5f, -temp_fv0 * 0.5f, temp_fv0 * 0.5f, 10.0f, 5000.0f, 1.0f);
 }
