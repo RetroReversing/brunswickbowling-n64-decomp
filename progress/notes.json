@@ -8852,15 +8852,6 @@
   "score_after": 5560
  },
  {
-  "function": "func_800457AC",
-  "text": "Compiler: compiler map says SN64 GCC 2.8.1 (sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), not gcc-2.7.2-kmc. Best under that profile: 3505 via try_compiler (typed Gfx pointer version: `Gfx *gp = D_8009CC60;` with p0..p19 = gp++ upfront, pN->w0/w1 stores, `D_8009CC60 = gp` at end, `scale = D_80079920` local). Under the function's own profile the best is now 15902 (revision 73bdea5e1c8bdcd9da39), which is the typed-Gfx version with the seven repeated constants as u32 locals (c_f5, c_703, c_7014, c_14060, c_fcff, c_fffc, c_e49f).\nTarget facts: arg0 kept in fp (move $fp,$a0), 0x38 frame, s0..s7+fp saved; constants 0xF5000100, 0x703C000, 0x7014060, 0x14060, 0xFCFFFFFF, 0xFFFCF279, 0xE49FC3BC loaded into s3,s4,s6,s7,s5,t8,t9 before the pointer chain; D_80079920 loaded with lwc1 right after the gp load; the store-back `sw a0,D_8009CC60` sits mid-function.\nTried: local scale hoist (no gain, 3515 under sn); constant locals (15902 under function profile). The candidate's frame is 0x48 vs target 0x38, so the extra locals are costing stack slots: try fewer locals.\nNext step: run try_compiler(sn-n64-281) on the revision 73bdea5e1c8bdcd9da39 source with the constants as locals removed (back to literals), and target the 0x38 frame / fp-based arg0 loads.",
-  "by": "claude-haiku-69",
-  "created_at": 1797194672.997195,
-  "score_before": 19375,
-  "score_after": 15902,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9743aaebef66fd4c83f6a6ac80e81da30d17140029fd96bb6151b0c6c1c6dcd3"
- },
- {
   "function": "func_800244FC",
   "text": "No match. Saved best stays at 4991 (m2c draft, rev 6a6a69450751d61fef56). My clean rewrites scored 16955-19205 under gcc-2.7.2-kmc and 13975 under sn-n64-281. Findings: (1) The target's struct bases are kept in callee-saved regs (s0 = &D_8008BA90, s1 = arg0, s2 = arg1, s3 = 1), with frame 0x58 and ra saved; my versions get a 0x30-0x38 frame, so the locals are wrong. (2) The target spills arg0 copies to the stack around the func_8001C210 call and reloads them, so the original likely has several locals live across calls. (3) D_8008B470 is an object base (sb to D_8008B470+0x31A), not a pointer deref. (4) The slot array is s16 at obj+0x16 indexed by a counter; the counter is u16 at obj+0x14. The end is cnt=(s16)cnt+1, *14, +0x1A, then 0x78-(t>>1). Next step: try a struct-typed local for ba, keep a copy of arg0 in a local that is live across func_8001C210, and check whether the D_8008F3B0 load is hoisted above the 0x34 store.\nclean C rewrite with slot array at obj+0x16 and counter at obj+0x14, under gcc-2.7.2-kmc and sn-n64-281; also a version with arg0 copies in locals\nno improvement: 16955-19205 (gcc-2.7.2-kmc), 13975 (sn-n64-281); frame 0x30-0x38 vs target 0x58",
   "by": "claude-haiku-68",
@@ -9730,14 +9721,6 @@
   "created_at": 1797269003.093193,
   "score_before": 11945,
   "score_after": 9167
- },
- {
-  "function": "func_800457AC",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 8250 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 15902 under its own settings, so func_800457AC now builds with it (this function only; score 8250). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269016.619016,
-  "score_before": 15902,
-  "score_after": 8250
  },
  {
   "function": "func_8004EC84",
@@ -20769,5 +20752,22 @@
   "created_at": 1797270919.656163,
   "score_before": 3512,
   "score_after": 3512
+ },
+ {
+  "function": "func_800457AC",
+  "text": "Compiler: compiler map says SN64 GCC 2.8.1 (sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), not gcc-2.7.2-kmc. Best under that profile: 3505 via try_compiler (typed Gfx pointer version: `Gfx *gp = D_8009CC60;` with p0..p19 = gp++ upfront, pN->w0/w1 stores, `D_8009CC60 = gp` at end, `scale = D_80079920` local). Under the function's own profile the best is now 15902 (revision 73bdea5e1c8bdcd9da39), which is the typed-Gfx version with the seven repeated constants as u32 locals (c_f5, c_703, c_7014, c_14060, c_fcff, c_fffc, c_e49f).\nTarget facts: arg0 kept in fp (move $fp,$a0), 0x38 frame, s0..s7+fp saved; constants 0xF5000100, 0x703C000, 0x7014060, 0x14060, 0xFCFFFFFF, 0xFFFCF279, 0xE49FC3BC loaded into s3,s4,s6,s7,s5,t8,t9 before the pointer chain; D_80079920 loaded with lwc1 right after the gp load; the store-back `sw a0,D_8009CC60` sits mid-function.\nTried: local scale hoist (no gain, 3515 under sn); constant locals (15902 under function profile). The candidate's frame is 0x48 vs target 0x38, so the extra locals are costing stack slots: try fewer locals.\nNext step: run try_compiler(sn-n64-281) on the revision 73bdea5e1c8bdcd9da39 source with the constants as locals removed (back to literals), and target the 0x38 frame / fp-based arg0 loads.",
+  "by": "claude-haiku-69",
+  "created_at": 1797194672.997195,
+  "score_before": 19375,
+  "score_after": 15902,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9743aaebef66fd4c83f6a6ac80e81da30d17140029fd96bb6151b0c6c1c6dcd3"
+ },
+ {
+  "function": "func_800457AC",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 8250 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 15902 under its own settings, so func_800457AC now builds with it (this function only; score 8250). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269016.619016,
+  "score_before": 15902,
+  "score_after": 8250
  }
 ]
