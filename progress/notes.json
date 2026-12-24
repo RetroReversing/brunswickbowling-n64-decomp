@@ -9504,15 +9504,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:60f300ccf2402e3ef2f9c830b3f88877cbd45c95aba62e7788745406578534f6"
  },
  {
-  "function": "func_80057DC0",
-  "text": "Target (12 insns): mfc1 $v1,$f12; mfc1 $v0,$f13; lui $a0,0x7f00; and $a0,$v0,$a0; lui $a1,0xff; ori $a1,0xffff; and $v0,$v0,$a1; or $v0,$v0,$a0; mtc1 $v1,$f0; mtc1 $v0,$f1; jr ra. Semantics: argument is one f64 in $f12 (word in f12 = high word, passed through unchanged) and low word (f13) gets sign bit cleared (v & 0x7FFFFFFF written as two masks); returns f64 in $f0. Tried: f64 union with u.w[1] masked (score 1860, spills through stack: sdc1/lw/ldc1, no mfc1). Tried f32,f32 args with *(u32*)&arg casts (1960; f32 pair takes $f14, target uses $f13, so the arg is a single f64). Saved best (1000) is a void f32 stub. Next step: find a C form for a register-only f64 bit op (e.g. a union read via two u32 fields of an f64 parameter without a stack round-trip, or compile_patch on the union with -O2 flags via search_flags) to stop the stack spill; the signature should be f64 func(f64).",
-  "by": "claude-haiku-68",
-  "created_at": 1797179430.830251,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2cb93b73f6e929730db01c309429e266a5f1c04e37e47b762873d1d5ae723e04"
- },
- {
   "function": "endGfxDisplayList",
   "text": "Target (14 insns): lui a2,%hi(D); lw v0,%lo(D)(a2); lui v1,0xE900; move a0,v0; addiu v0,v0,8; move a1,v0; addiu v0,v0,8; sw v1,0(a0); lui v1,0xB800 (B8000000); sw zero,4(a0); sw v1,0(a1); sw zero,4(a1); jr ra; sw v0,%lo(D)(a2). Semantics: void, writes two 8-byte display-list-style words (E9000000,0) and (B8000000,0) at D, D+8, then D = D+16. Tried: u32 pointer arithmetic (825), char* offsets (825), Gfx struct a/b/c (825). Compiler always folds to lui a0 / 8($v0)-style offsets and uses one 0x10 addiu; the target keeps a0 = old D and a1 = D+8 as separate live copies, so the needed form forces the pointer copies to stay live (e.g. a0 read, then v0 incremented, then a1 copied). Next step: try a volatile-free form with explicit temporaries used across the stores via a helper, or search_flags for a profile that keeps the move copies; the 0xE9/0xB8 constants are the Gfx-style command words.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 1695,
   "score_after": 1540,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:51bc746d0591c4de6ae60a16d4551c57cbec69dd48b8f4a26b41211428bf4ba1"
+ },
+ {
+  "function": "func_80057DC0",
+  "text": "Target (12 insns): mfc1 $v1,$f12; mfc1 $v0,$f13; lui $a0,0x7f00; and $a0,$v0,$a0; lui $a1,0xff; ori $a1,0xffff; and $v0,$v0,$a1; or $v0,$v0,$a0; mtc1 $v1,$f0; mtc1 $v0,$f1; jr ra. Semantics: argument is one f64 in $f12 (word in f12 = high word, passed through unchanged) and low word (f13) gets sign bit cleared (v & 0x7FFFFFFF written as two masks); returns f64 in $f0. Tried: f64 union with u.w[1] masked (score 1860, spills through stack: sdc1/lw/ldc1, no mfc1). Tried f32,f32 args with *(u32*)&arg casts (1960; f32 pair takes $f14, target uses $f13, so the arg is a single f64). Saved best (1000) is a void f32 stub. Next step: find a C form for a register-only f64 bit op (e.g. a union read via two u32 fields of an f64 parameter without a stack round-trip, or compile_patch on the union with -O2 flags via search_flags) to stop the stack spill; the signature should be f64 func(f64).",
+  "by": "claude-haiku-68",
+  "created_at": 1797179430.830251,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2cb93b73f6e929730db01c309429e266a5f1c04e37e47b762873d1d5ae723e04"
  }
 ]
