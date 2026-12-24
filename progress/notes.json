@@ -11392,14 +11392,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:11d6462fd389a533f86ea1101e1d004a3fb624ab192a7c815de48c25a4bc8d70"
  },
  {
-  "function": "func_80040A5C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C is a stack of sprintfToBuffer calls with a switch on arg1 (0..3) and a shared block_19 label. Saved C scores 12318 under its own profile and 11450 under sn-n64-281 -mfp64. The m2c draft's struct-field loops are the wrong shape. Next step: rebuild the 6+3+4 record-initialisation loops from the target, then the arg1 switch, before tuning sprintf arguments.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193820.337654,
-  "score_before": 9564,
-  "score_after": 9564
- },
- {
   "function": "func_80032870",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C has repair wrappers (__repair_field_A0, do{}while(0)) and a sp5E / sp5E_web split that the target does not have. Profile probe: 3723 under sn-n64-281 -mfp64, 5209 under its own settings. Next step: rewrite the 10-slot loop from the target: shift the u16 mask at D_8007B214, copy 0x48-byte records from D_8007C3F4 + index*0x48, set the 0x2FA/0x2FC flags, and write 0x310 with the slot index.",
   "by": "claude-haiku-68",
@@ -12965,14 +12957,6 @@
   "score_after": 8474
  },
  {
-  "function": "func_80040A5C",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 11450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12318 under its own settings, so func_80040A5C now builds with it (this function only; score 11450). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268927.199918,
-  "score_before": 12318,
-  "score_after": 11450
- },
- {
   "function": "func_8002FA24",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5018 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5223 under its own settings, so func_8002FA24 now builds with it (this function only; score 5018). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -13427,15 +13411,6 @@
   "score_before": 6165,
   "score_after": 590,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
-  "function": "func_80040A5C",
-  "text": "Structure from the assembly, checked by a compile (score 9859, worse than the saved 6189, so not kept): (1) three record-init loops: records 0..5 (store 7, buf ptr at +0xC, D_8008CF28 at +8), 6..8 (store 6, D_8008CEB0 at +8), 9..12 (store 7, D_8008CF28 at +8); buffers at D_8008D9EC + i*0x20. (2) if arg2 == -1, arg2 = arg0->0x8C (the saved s4). (3) five sprintfToBuffer(buf[0..4], D_8007920C) plus D_8008D944 = 0 and buf[5]. (4) format from arg1: 1 -> D_80079248, 0 -> D_80079210, 2 -> D_80079258, 3 -> D_8007926C; otherwise skip the block. When taken: buf[6] fmt, buf[7] D_80079220, buf[8] D_80079234 with D_8008E9E4[arg2], S = 9; else S = 6. (5) rec[S].+8 = 0, then buf[S..S+3] with D_8007920C, D_8007927C, D_80079298, D_800792B0 (+ D_8008E9E4[arg2]), then func_80029B08(D_80083A70, D_8008D8EC, S+4) and func_8003E500(D_80083AF0, 0x18). Mismatch: the target keeps arg1 in s5 and arg2 in s4 and has a 0x30 frame saving s0..s5. The compiler here uses a 0x28 frame with s0..s4, and turns the loops into pointer-increment loops (record pointer +0x10, buffer pointer +0x20, constants in t0/a3). Next step: write the three loops with explicit record and buffer pointer variables (in the order of the target: v1 = rec, a1 = buf) and keep arg1/arg2 in locals so they are live across the calls.",
-  "by": "claude-haiku-69",
-  "created_at": 1797273902.1644979,
-  "score_before": 11450,
-  "score_after": 9859,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e46c044ff58b38891812aec8f196090dc71788d0128217fce1e35f200587e1c3"
  },
  {
   "function": "func_80032870",
@@ -20769,5 +20744,30 @@
   "score_before": 5700,
   "score_after": 4040,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18bdc4ae8a0a267e849a436cd19f4da69572c624e58dd6acad32167d0829b9f3"
+ },
+ {
+  "function": "func_80040A5C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C is a stack of sprintfToBuffer calls with a switch on arg1 (0..3) and a shared block_19 label. Saved C scores 12318 under its own profile and 11450 under sn-n64-281 -mfp64. The m2c draft's struct-field loops are the wrong shape. Next step: rebuild the 6+3+4 record-initialisation loops from the target, then the arg1 switch, before tuning sprintf arguments.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193820.337654,
+  "score_before": 9564,
+  "score_after": 9564
+ },
+ {
+  "function": "func_80040A5C",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 11450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12318 under its own settings, so func_80040A5C now builds with it (this function only; score 11450). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268927.199918,
+  "score_before": 12318,
+  "score_after": 11450
+ },
+ {
+  "function": "func_80040A5C",
+  "text": "Structure from the assembly, checked by a compile (score 9859, worse than the saved 6189, so not kept): (1) three record-init loops: records 0..5 (store 7, buf ptr at +0xC, D_8008CF28 at +8), 6..8 (store 6, D_8008CEB0 at +8), 9..12 (store 7, D_8008CF28 at +8); buffers at D_8008D9EC + i*0x20. (2) if arg2 == -1, arg2 = arg0->0x8C (the saved s4). (3) five sprintfToBuffer(buf[0..4], D_8007920C) plus D_8008D944 = 0 and buf[5]. (4) format from arg1: 1 -> D_80079248, 0 -> D_80079210, 2 -> D_80079258, 3 -> D_8007926C; otherwise skip the block. When taken: buf[6] fmt, buf[7] D_80079220, buf[8] D_80079234 with D_8008E9E4[arg2], S = 9; else S = 6. (5) rec[S].+8 = 0, then buf[S..S+3] with D_8007920C, D_8007927C, D_80079298, D_800792B0 (+ D_8008E9E4[arg2]), then func_80029B08(D_80083A70, D_8008D8EC, S+4) and func_8003E500(D_80083AF0, 0x18). Mismatch: the target keeps arg1 in s5 and arg2 in s4 and has a 0x30 frame saving s0..s5. The compiler here uses a 0x28 frame with s0..s4, and turns the loops into pointer-increment loops (record pointer +0x10, buffer pointer +0x20, constants in t0/a3). Next step: write the three loops with explicit record and buffer pointer variables (in the order of the target: v1 = rec, a1 = buf) and keep arg1/arg2 in locals so they are live across the calls.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273902.1644979,
+  "score_before": 11450,
+  "score_after": 9859,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e46c044ff58b38891812aec8f196090dc71788d0128217fce1e35f200587e1c3"
  }
 ]
