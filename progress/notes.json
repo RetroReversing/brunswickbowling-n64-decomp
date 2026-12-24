@@ -11873,14 +11873,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8621df87a66ca353e0822eeea54ffda1e4d1a5b7b4b0d3c05230a65026ae540e"
  },
  {
-  "function": "func_80048C3C",
-  "text": "Releasing without further compiles: the m2c draft needs a rewrite of its whole prototype and spill-slot layout (884 instructions, ~150 f32 stack temps, recursive self-call with mismatched args). The one patch tried (arg0/arg1 retyped) still fails to compile, so no measured score is possible from this candidate. Next step: guess_struct(func_80048C3C, \"arg0\") and check the real types of arg1/arg7 from the caller, then rebuild the body from the asm rather than patching the draft. Target suggests -mfp32 (see brief).",
-  "by": "claude-haiku-68",
-  "created_at": 1797196380.036194,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80043A2C",
   "text": "Not matched. Under -mfp32 (try_compiler on saved C) the score was 7173 (91.9%). Under the function's own -mfp64 profile, the compile_patch that split `var_s2 = D_80091C8C + 0x72C` into two statements gave 18396 (79.2%), worse than the saved 18411 only by 15, so the split is neutral but not exact. Remaining mismatch: the target's frame is 0x58 with 9 saved-register slots; the candidate's is 0xB0 under mfp64, so the profile is probably wrong. Next step: rerun the split-address candidate (revision 5e0a30bad9703ec48d4b) with try_compiler under -mfp32 and read the frame and address rows; if the frame matches, fix the remaining register order. Raw address notes: target uses D_80091C8C at row 85 and D_8008F2C4 at row 88, but the candidate's second base points to D_800923B8, so the global pointer arithmetic (D_8008F2C4 + 0x24, D_80091494) still needs checking.",
   "by": "claude-haiku-68",
@@ -20769,5 +20761,13 @@
   "score_before": 650,
   "score_after": 1520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "func_80048C3C",
+  "text": "Releasing without further compiles: the m2c draft needs a rewrite of its whole prototype and spill-slot layout (884 instructions, ~150 f32 stack temps, recursive self-call with mismatched args). The one patch tried (arg0/arg1 retyped) still fails to compile, so no measured score is possible from this candidate. Next step: guess_struct(func_80048C3C, \"arg0\") and check the real types of arg1/arg7 from the caller, then rebuild the body from the asm rather than patching the draft. Target suggests -mfp32 (see brief).",
+  "by": "claude-haiku-68",
+  "created_at": 1797196380.036194,
+  "score_before": null,
+  "score_after": null
  }
 ]

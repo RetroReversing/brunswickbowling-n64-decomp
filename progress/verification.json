@@ -133087,6 +133087,108 @@
    "vram": 2147855056,
    "unit": "local_source_184683594987",
    "mode": "rom"
+  },
+  "func_80048C3C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "256e8ab15aa96c4d7cfc81b31439b2e78b6bb0728220a95dffd69b4e5678ff30",
+   "recorded_at": 1798106957.312174,
+   "attempt_id": 184683633052,
+   "source_sha256": "622a8b5014e8c4b3341f101ea519a1092d4b9630d983d87ab544f7a875bbe0fe",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 453,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594732",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "1f886f477c758ba4cd72d47642614dea37e5c559eaccb18ddc1c5c3cd883dc49",
+   "relocations_sha256": "61669f8bf6d227a2968b06cd9096c96bf98ba0fe6b78e7b6a59b340c1bfb3e36",
+   "vram": 2147781692,
+   "unit": "local_source_184683594732",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -134836,7 +134938,8 @@
   "cfe27762dafc201b5a11fc4de2df4f6a44b95f160ff662dedeec158b304d51ed": "extern void func_800215AC(void *);\n\ntypedef struct { u8 b[0x94C]; } BlockA;\ntypedef struct { s32 w[0x78]; } BlockB;\n\nvoid func_80021480(u8 *arg0) {\n    if (*(s32 *)(arg0 + 0x12B8) != 0) {\n        *(s32 *)(arg0 + 0x12B8) = 0;\n        *(BlockA *)(arg0 + 0x20) = *(BlockA *)(arg0 + 0x96C);\n        *(BlockB *)(arg0 + 0x12BC) = *(BlockB *)(arg0 + 0x149C);\n        *(s32 *)(arg0 + 8) = 0;\n        func_800215AC(arg0);\n    }\n}\n",
   "5927e2e46f6a931e53ec0df0d3f9816aaec2e3bbc6267916ba28c78ae43edc43": "typedef struct Link { struct Link *next; struct Link *prev; } Link;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct Obj {\n    Link link;\n    char pad8[0x10];\n    u16 cur;\n    s16 prev;\n    s16 alt;\n    s16 pad1E;\n    void *item;\n    s32 voice;\n    s32 clear28;\n    s32 clear2C;\n    s32 clear30;\n    s32 value;\n    s32 arg38;\n} Obj;\ntypedef struct Menu {\n    char head[0x20];\n    char rec[0x58E];\n    u16 sel;\n} Menu;\n\nextern Menu blinkListHead;\nextern char gameState[];\nextern char D_8008A328[];\nextern char D_8008ABE0[];\nextern char D_8008B470[];\nextern char pendingVoice[];\nextern s32 D_80082DAC;\nextern s32 D_80092524;\nextern s32 D_800925F0;\nextern s32 D_80092788;\nextern s32 D_80092854;\nextern s32 blinkActive;\nextern s16 blinkValue;\n\nvoid listInsertAfter(void *item, void **head);\nvoid blinkListProcess(void *);\nvoid func_8000EC00(s32, s32);\nvoid resetFrameCounters(void *);\nvoid setupObjectFromRecord(void *, void *, s32);\nvoid func_800149E4(s32);\nvoid placeCountTile(void *, s32);\nvoid finishPendingVoice(void *, s32);\n\nstatic __inline__ char *nodeLinkOf(char *node)\n{\n    return node + 8;\n}\n\nvoid func_8002A28C(Obj *obj)\n{\n    Slot slots[5];\n    void *headLink;\n    s32 i;\n    s32 value;\n    void *item;\n\n    obj->link.next->prev = obj->link.prev;\n    obj->link.prev->next = obj->link.next;\n    item = obj->item;\n    slots[1].p = item;\n    slots[4].p = item;\n    slots[3].p = item;\n    headLink = nodeLinkOf(gameState);\n    listInsertAfter(item, &headLink);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n\n    blinkListHead.sel = obj->cur;\n    if ((s16)obj->cur != obj->prev) {\n        blinkListProcess(&blinkListHead);\n        func_8000EC00((s16)obj->cur, 0);\n        for (i = 0; i < 6; i++) {\n            resetFrameCounters(&D_8008A328[i * 0x18]);\n        }\n    } else {\n        func_8000EC00(obj->alt, 0);\n    }\n    setupObjectFromRecord(D_8008B470, blinkListHead.rec, 0);\n    do {\n        D_80082DAC = 1;\n    } while (0);\n    if (obj->clear28 == 0) {\n        D_80092524 = 0;\n        D_800925F0 = 0;\n    }\n    if (obj->clear2C == 0) {\n        D_80092788 = 0;\n    }\n    if (obj->clear30 == 0) {\n        blinkActive = 0;\n    }\n    do {\n        D_80092854 = 1;\n    } while (0);\n    func_800149E4(obj->arg38);\n    value = obj->value;\n    blinkValue = value;\n    placeCountTile(D_8008ABE0, (s16)value);\n    if (obj->voice != 0) {\n        finishPendingVoice(pendingVoice, 1);\n    }\n    blinkListProcess(&blinkListHead);\n}\n",
   "5de27c7f0d1c70c4a1bb16ff613a52085e8d7f31755706f68071341f06aec899": "extern char *D_8009CBC0[];\nextern s32 gfxBufferIndex;\ntypedef struct { char pad[0x220C]; volatile s32 pending; } SpTaskState;\nextern SpTaskState spTaskState;\nvoid *memcpy(void *, const void *, unsigned int);\n\nvoid func_80042B04(void) {\n    while (spTaskState.pending != 0) {\n    }\n    memcpy(D_8009CBC0[gfxBufferIndex], D_8009CBC0[gfxBufferIndex ^ 1], 0x4B000);\n    memcpy(D_8009CBC0[gfxBufferIndex ^ 1], D_8009CBC0[gfxBufferIndex], 0x4B000);\n}\n",
-  "1dd7416134c170a6e4855c029a1b0bde8b55250468b31fc9a7661908a5ce4062": "s32 stringLength(s8 *s) {\n    s8 *start;\n    s32 c;\n    s8 *base;\n    start = s;\n    if ((s32) s & 3) {\n        do {\n            if (*s == 0) return s - start;\n            s++;\n        } while ((s32) s & 3);\n    }\nloop:\n    c = *(s32 *) s;\n    if (!(c & 0xFF000000)) return s - start;\n    if (!(c & 0xFF0000)) { base = start - 1; goto sub; }\n    if (!(c & 0xFF00)) { base = start - 2; goto sub; }\n    if (!(c & 0xFF)) { base = start - 3; goto sub; }\n    s += 4;\n    goto loop;\nsub:\n    return s - base;\n}\n"
+  "1dd7416134c170a6e4855c029a1b0bde8b55250468b31fc9a7661908a5ce4062": "s32 stringLength(s8 *s) {\n    s8 *start;\n    s32 c;\n    s8 *base;\n    start = s;\n    if ((s32) s & 3) {\n        do {\n            if (*s == 0) return s - start;\n            s++;\n        } while ((s32) s & 3);\n    }\nloop:\n    c = *(s32 *) s;\n    if (!(c & 0xFF000000)) return s - start;\n    if (!(c & 0xFF0000)) { base = start - 1; goto sub; }\n    if (!(c & 0xFF00)) { base = start - 2; goto sub; }\n    if (!(c & 0xFF)) { base = start - 3; goto sub; }\n    s += 4;\n    goto loop;\nsub:\n    return s - base;\n}\n",
+  "622a8b5014e8c4b3341f101ea519a1092d4b9630d983d87ab544f7a875bbe0fe": "typedef struct Node {\n    f32 mtx[4][4];\n    f32 rot[3];\n    s32 dirty;\n    f32 world[4][4];\n    s32 pad90[4];\n} Node;\n\ntypedef struct Skeleton {\n    u8 pad0[0x18];\n    Node *nodes;\n    u16 *parents;\n} Skeleton;\n\nf64 func_8005A340(f64);\nf64 func_8005A420(f64);\n\nstatic __inline__ void mtxMul(f32 out[4][4], f32 a[4][4], f32 b[4][4]) {\n    out[0][0] = b[0][0] * a[0][0] + b[1][0] * a[0][1] + b[2][0] * a[0][2];\n    out[0][1] = b[0][1] * a[0][0] + b[1][1] * a[0][1] + b[2][1] * a[0][2];\n    out[0][2] = b[0][2] * a[0][0] + b[1][2] * a[0][1] + b[2][2] * a[0][2];\n    out[0][3] = 0.0f;\n    out[1][0] = b[0][0] * a[1][0] + b[1][0] * a[1][1] + b[2][0] * a[1][2];\n    out[1][1] = b[0][1] * a[1][0] + b[1][1] * a[1][1] + b[2][1] * a[1][2];\n    out[1][2] = b[0][2] * a[1][0] + b[1][2] * a[1][1] + b[2][2] * a[1][2];\n    out[1][3] = 0.0f;\n    out[2][0] = b[0][0] * a[2][0] + b[1][0] * a[2][1] + b[2][0] * a[2][2];\n    out[2][1] = b[0][1] * a[2][0] + b[1][1] * a[2][1] + b[2][1] * a[2][2];\n    out[2][2] = b[0][2] * a[2][0] + b[1][2] * a[2][1] + b[2][2] * a[2][2];\n    out[2][3] = 0.0f;\n    out[3][0] = b[0][0] * a[3][0] + b[1][0] * a[3][1] + b[2][0] * a[3][2] + b[3][0];\n    out[3][1] = b[0][1] * a[3][0] + b[1][1] * a[3][1] + b[2][1] * a[3][2] + b[3][1];\n    out[3][2] = b[0][2] * a[3][0] + b[1][2] * a[3][1] + b[2][2] * a[3][2] + b[3][2];\n    out[3][3] = 1.0f;\n}\n\nstatic __inline__ void mtxRotX(f32 m[4][4], f32 angle) {\n    f32 s = func_8005A340(angle);\n    f32 c = func_8005A420(angle);\n\n    m[0][0] = m[2][3] = m[3][3] = 1.0f;\n    m[1][2] = s;\n    m[0][1] = m[0][2] = m[0][3] = m[1][0] = m[2][0] = m[3][0] = m[3][1] = m[3][2] = 0.0f;\n    m[1][1] = m[2][2] = c;\n    m[1][3] = m[2][1] = -s;\n}\n\nstatic __inline__ void mtxRotY(f32 m[4][4], f32 angle) {\n    f32 s = func_8005A340(angle);\n    f32 c = func_8005A420(angle);\n\n    m[0][0] = m[2][2] = c;\n    m[0][1] = m[1][0] = m[1][2] = m[1][3] = m[2][1] = m[3][0] = m[3][1] = m[3][2] = 0.0f;\n    m[0][2] = -s;\n    m[2][0] = s;\n    m[0][3] = m[1][1] = m[2][3] = m[3][3] = 1.0f;\n}\n\nstatic __inline__ void mtxRotZ(f32 m[4][4], f32 angle) {\n    f32 s = func_8005A340(angle);\n    f32 c = func_8005A420(angle);\n\n    m[0][1] = s;\n    m[0][0] = m[1][1] = c;\n    m[1][0] = -s;\n    m[0][2] = m[0][3] = m[1][2] = m[1][3] = m[2][0] = m[2][1] = m[2][3] = m[3][0] = m[3][1] = m[3][2] = 0.0f;\n    m[2][2] = m[3][3] = 1.0f;\n}\n\nstatic __inline__ void mtxWorld(Node *n, f32 parent[4][4]) {\n    mtxMul(n->world, n->mtx, parent);\n}\n\nstatic __inline__ void mtxScale(f32 w[4][4], f32 scale, f32 *center) {\n    w[0][0] *= scale;\n    w[1][0] *= scale;\n    w[2][0] *= scale;\n    w[0][1] *= scale;\n    w[1][1] *= scale;\n    w[2][1] *= scale;\n    w[0][2] *= scale;\n    w[1][2] *= scale;\n    w[2][2] *= scale;\n    w[3][0] = center[0] + (w[3][0] - center[0]) * scale;\n    w[3][1] = -center[1] + (w[3][1] + center[1]) * scale;\n    w[3][2] = -center[2] + (w[3][2] + center[2]) * scale;\n}\n\nvoid func_80048C3C(Skeleton *skel, u16 index, f32 parent[4][4], s32 arg3, s32 arg4, s32 scaled, f32 scale, f32 *center) {\n    u16 next = skel->parents[index];\n\n    f32 unk20[4][4];\n    f32 xy[4][4];\n    f32 unkA0[4][4];\n    f32 x[4][4];\n    f32 y[4][4];\n    f32 z[4][4];\n    f32 px, py, pz;\n\n    if (skel->nodes[index].dirty != 0) {\n        Node *node = &skel->nodes[index];\n\n\n        px = node->mtx[3][0];\n        py = node->mtx[3][1];\n        pz = node->mtx[3][2];\n        mtxRotX(x, node->rot[0]);\n        mtxRotY(y, node->rot[1]);\n        mtxRotZ(z, node->rot[2]);\n        { s32 n; for (n = 0; n != 0; n++) {} }\n        mtxMul(xy, y, x);\n        mtxMul(node->mtx, z, xy);\n        { s32 n; for (n = 0; n != 0; n++) {} }\n        node->mtx[3][0] = px;\n        node->mtx[3][1] = py;\n        node->mtx[3][2] = pz;\n        node->dirty = 0;\n    }\n\n    if (next == 0xFFFF) {\n        mtxWorld(&skel->nodes[index], parent);\n    } else {\n        if (skel->nodes[next].dirty != 0) {\n            func_80048C3C(skel, next, parent, arg3, arg4, scaled, scale, center);\n        }\n        mtxWorld(&skel->nodes[index], skel->nodes[next].world);\n    }\n    skel->nodes[index].dirty = 0;\n\n    if (scaled != 0) {\n        s32 off = index * sizeof(Node) + 0x50;\n        mtxScale((f32 (*)[4]) (off + (u8 *) skel->nodes), scale, center);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
