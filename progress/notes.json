@@ -2828,14 +2828,6 @@
   "score_after": 3675
  },
  {
-  "function": "func_8001D538",
-  "text": "Profile probe: this saved C scores 2615 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 8300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345784.738388,
-  "score_before": 8300,
-  "score_after": 2615
- },
- {
   "function": "sortPlayerOrder",
   "text": "Profile probe: this saved C scores 4495 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9408,14 +9400,6 @@
   "score_after": 5144
  },
  {
-  "function": "func_8001D538",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 1965 (87.7%). Key fixes that got it there: D_8008EBC0 is the word at D_8008EB34+0x8C, so test `*(s32 *)(p + 0x8C) >= 0` with `u8 *p = D_8008EB34` (keep p in one register for all calls, passing p where D_8008EB34 is passed); keep `D_8008D8E8 = 1` inside the if-branch. Using a local buf=D_8008D9EC for the first branch only gave 2180; hoisting buf/buf2 at the top of the function gave 4539 (worse). The saved 2615 C scores 2566 under sn with the extern D_8008EBC0 form. Remaining diff: register choice in the prologue ($s2 holds arg0 in target, $s0 in ours), the `lw $v1,0x8c($s1)` temp, and the store of D_8008D8E8 in the bltz delay slot.\nNext step: try arg0 kept in $s2 via a copy used only in the final func_80023B50(arg0) call, and try moving `D_8008D8E8 = 1` after the temp_v0 call to see if the delay-slot placement follows.",
-  "by": "claude-haiku-69",
-  "created_at": 1797194334.1715,
-  "score_before": 7737,
-  "score_after": 7737
- },
- {
   "function": "func_80029FE4",
   "text": "Stopped at 3 no-improvement compiles. Rewrite at revision 5fddcb5885c944d0d0af scores 11890 (30%), worse than the saved 6589. The structure is right: list unlink of arg1 (arg1->f0->f4 = arg1->f4; arg1->f4->f0 = arg1->f0), func_8001C210(arg0, &sp40) with sp40 = &D_8008BA90 + 8, arg0+0x20 = arg1, the 0x1A/0x1C/0x28/0x2C/0x30 field copies, a 10-iteration loop with 0xCC and 0xC strides calling func_80047948 with int-to-float args, and the trailing calls with D_80089B14/1C/2C byte at +5. Gap: the target frame is 0x68 and keeps arg0 in s3, arg1 in s0, arg2 in s1, plus stack copies of arg0 at 0x20/0x30/0x38 (sp20/sp30/sp38). Mine spills into s5-s7 (frame 0x48). Next step (untested): write sp20 = sp30 = sp38 = arg0 as separate locals and take the local addresses so they get stack slots, and make arg1, arg2 locals copied from the arguments at entry so s0/s1 hold them.\ndirect struct-field rewrite with a 10-iteration for loop and unlink of arg1\n11890 (30%); worse than saved 6589; frame 0x48 vs target 0x68",
   "by": "claude-haiku-68",
@@ -10343,14 +10327,6 @@
   "score_after": 2180
  },
  {
-  "function": "func_8001D538",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2870 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 8295 under its own settings, so func_8001D538 now builds with it (this function only; score 2870). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268882.361541,
-  "score_before": 8295,
-  "score_after": 2870
- },
- {
   "function": "func_80038BF4",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5660 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 7237 under its own settings, so func_80038BF4 now builds with it (this function only; score 5660). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -11108,15 +11084,6 @@
   "score_before": 4187,
   "score_after": 4187,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cefa1b9e4da04acb850bc837625f4f1110fc4e1636d83d1ef09abc0ad600cec"
- },
- {
-  "function": "func_8001D538",
-  "text": "Not matched. Saved best stays 1065 (m2c draft). Clean rewrite progress this lease: 4127 -> 4450 -> 2785 (full clean source, revision afcd1f92, 82.5%) -> 2023 (adds an uninitialised `char *base` local, revision 0c8f4f22; it compiles but is wrong C, so don't keep it) -> 2418 when base = D_8008DA4C is assigned (revision 50a9054b). Facts that helped: the D_8008D8E8 = 1 store sits in the bltz delay slot, so it runs unconditionally after reading field 0x8C of D_8008EB34; keep s1 = D_8008EB34 as a base local. Remaining diffs: the frame is 0x20 in the target (saves s0,s1,s2,ra); mine is 0x28 with s3 and an extra spill, so drop the extra local (the `mode` reuse or `base`) to get the 0x20 frame; the target's default arm computes D_8008DA4C+0x20/+0x40 from s0 (= D_8008D9EC), not from D_8008DA4C. Next step: from afcd1f92, remove the `mode` reuse and keep a single s0 base for D_8008D9EC in the default arm, then fix the frame size before registers.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281518.352484,
-  "score_before": 1065,
-  "score_after": 1065,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:672abe5e80974ab6b27a35197caaec93a5ad07aa26272002f921b5e8cecce4a1"
  },
  {
   "function": "convertNumberToDigits",
@@ -20769,5 +20736,38 @@
   "created_at": 1797268281.641037,
   "score_before": 2486,
   "score_after": 1791
+ },
+ {
+  "function": "func_8001D538",
+  "text": "Profile probe: this saved C scores 2615 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 8300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345784.738388,
+  "score_before": 8300,
+  "score_after": 2615
+ },
+ {
+  "function": "func_8001D538",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 1965 (87.7%). Key fixes that got it there: D_8008EBC0 is the word at D_8008EB34+0x8C, so test `*(s32 *)(p + 0x8C) >= 0` with `u8 *p = D_8008EB34` (keep p in one register for all calls, passing p where D_8008EB34 is passed); keep `D_8008D8E8 = 1` inside the if-branch. Using a local buf=D_8008D9EC for the first branch only gave 2180; hoisting buf/buf2 at the top of the function gave 4539 (worse). The saved 2615 C scores 2566 under sn with the extern D_8008EBC0 form. Remaining diff: register choice in the prologue ($s2 holds arg0 in target, $s0 in ours), the `lw $v1,0x8c($s1)` temp, and the store of D_8008D8E8 in the bltz delay slot.\nNext step: try arg0 kept in $s2 via a copy used only in the final func_80023B50(arg0) call, and try moving `D_8008D8E8 = 1` after the temp_v0 call to see if the delay-slot placement follows.",
+  "by": "claude-haiku-69",
+  "created_at": 1797194334.1715,
+  "score_before": 7737,
+  "score_after": 7737
+ },
+ {
+  "function": "func_8001D538",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2870 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 8295 under its own settings, so func_8001D538 now builds with it (this function only; score 2870). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268882.361541,
+  "score_before": 8295,
+  "score_after": 2870
+ },
+ {
+  "function": "func_8001D538",
+  "text": "Not matched. Saved best stays 1065 (m2c draft). Clean rewrite progress this lease: 4127 -> 4450 -> 2785 (full clean source, revision afcd1f92, 82.5%) -> 2023 (adds an uninitialised `char *base` local, revision 0c8f4f22; it compiles but is wrong C, so don't keep it) -> 2418 when base = D_8008DA4C is assigned (revision 50a9054b). Facts that helped: the D_8008D8E8 = 1 store sits in the bltz delay slot, so it runs unconditionally after reading field 0x8C of D_8008EB34; keep s1 = D_8008EB34 as a base local. Remaining diffs: the frame is 0x20 in the target (saves s0,s1,s2,ra); mine is 0x28 with s3 and an extra spill, so drop the extra local (the `mode` reuse or `base`) to get the 0x20 frame; the target's default arm computes D_8008DA4C+0x20/+0x40 from s0 (= D_8008D9EC), not from D_8008DA4C. Next step: from afcd1f92, remove the `mode` reuse and keep a single s0 base for D_8008D9EC in the default arm, then fix the frame size before registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281518.352484,
+  "score_before": 1065,
+  "score_after": 1065,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:672abe5e80974ab6b27a35197caaec93a5ad07aa26272002f921b5e8cecce4a1"
  }
 ]
