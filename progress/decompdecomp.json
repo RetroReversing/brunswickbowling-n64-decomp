@@ -8686,7 +8686,7 @@
   },
   "160248:2147643896": {
    "vram": 2147643896,
-   "function": "func_800271F8",
+   "function": "drawScoreboard",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -8697,7 +8697,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "102580:2147586228": {
    "vram": 2147586228,
@@ -18591,7 +18592,8 @@
   "code_8000EBB0_02949C": "common_code_8000EBB0_02949C.h",
   "code_8000EBB0_0301F8": "common_code_8000EBB0_0301F8.h",
   "code_8000EBB0_016868": "common_code_8000EBB0_016868.h",
-  "code_8000EBB0_02D708": "common_code_8000EBB0_02D708.h"
+  "code_8000EBB0_02D708": "common_code_8000EBB0_02D708.h",
+  "code_8000EBB0_0271F8": "common_code_8000EBB0_0271F8.h"
  },
  "functions": {
   "func_80003390": {
@@ -28686,6 +28688,11 @@
   "func_8001D7F0": {
    "vram": 2147604464,
    "matched_by": "manual-e76e7b2abfa34e3b",
+   "readable": false
+  },
+  "drawScoreboard": {
+   "vram": 2147643896,
+   "matched_by": "manual-050642b5df99428c",
    "readable": false
   }
  },
