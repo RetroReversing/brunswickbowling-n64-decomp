@@ -4874,15 +4874,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
  },
  {
-  "function": "func_8001F59C",
-  "text": "Move-on after eight compile attempts; target not matched. Saved historical best 9040 is raw m2c source, but mandatory recompile of the same source under current inputs scored 12507 (169 target vs 136 candidate instructions), so do not treat 9040 as currently verified. Faithful pointer arithmetic findings: M2C_UNK *var_v1; var_v1 += 0x10 scales by 4 and produces 0x40 stride; target increments table base by 0x10 bytes. Changing var_v1 to s8* and assigning (s8 *)&D_8008D8EC is semantically correct and improved score 12507 to 12357. Separately, index*0x1C plus &D_8008B130 scaled by sizeof(M2C_UNK); correcting to *(M2C_UNK *)((s8 *)&D_8008B130 + index*0x1C) improved baseline to 12207. Combined byte-correct changes scored 12057 (same score as prior broad byte-address attempt; equal score does not prove same bytes). Other source expressions (n*0x10)+&D8EC and (n<<5)+&D9EC also need byte-address casts for faithful offsets. Dynamic table indices and variable reuse attempts worsened scores; explicit saved-register lifetime caused frame size -0x40 vs target -0x38. KMC O1 diagnostic scored 13477 vs KMC O2 rechecked baseline 12507; keep O2. Next experiment: apply byte-correct base casts to remaining D8EC/D9EC offsets in small isolated groups and compare exact diff; target true branch uses s3 as successive entry index and D9EC buffer offset.",
-  "by": "manual-c86ce252d0c340e2",
-  "created_at": 1796966808.557931,
-  "score_before": 12057,
-  "score_after": 12057,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:be02675ad18a9b461b19021729bd4da3cab80a478bc552a32334b1e0a33b43a3"
- },
- {
   "function": "isFewerThanSixBitsSet",
   "text": "Hand-off of func_80010DD0: best 15 (3 differing rows) in /tmp/br-dec11-4-evidence/best_for_handoff.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $v0, $v0, 0x11 | sra $a0, $v0, 0x11\n  r | bnez $v0, 0x10 | bnez $a0, 0x10\n  r | move $v1, $v0 | move $v1, $a0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - baseline: 15\n  - split loop shift into new s32 temp_shift: 140\n  - split guard and loop shift into separate locals: 140\n  - dead_copy_source variant 1: 15, no diff\n  - dead_copy_source variant 2: 45\n  - in-place arg0 shift plus dead-copy variant: 45\n  - split loop shift retaining saved M2C copy chain: 140\n  - s16 loop-carried state: 200\n  - s16 parameter: 470\n  - s16 loop shift result: 345\n  - test shifted value before copying with comma condition: 140\n  - reverse initial copy plus test-before-copy: 345\n  - loop-carried test after shift assignment: 345\n  - guarded return with arg0 == 0 fallback: 670\n  - direct arg0 guard plus separate temp_shift: 140\n  - redundant loop condition also checks arg0 << 16: 650\n  - separate temp_shift retaining temp_v0 guard: 140\n  - input-copy guard then temp_v0 shift in place: 140\n  - modify arg0 in place after copying loop state: 140\n  - keep guard live through return with guard == 0: 940\n  - split guard/next candidate: 140\n  - separate guard and loop next locals: 140\n  - in-place arg0 guard plus separate next: 140\n  - copy-chain guard with separate shift: 140\n  - guard tested as loop invariant: 270\n  - guarded while-loop form: 450\n  - break before copying loop state: 140\n  - minimal split using temp_v0 guard and var_a1 shift: 140\n  - auto local repair loop_weight_scope depth 1: 15\n  - auto local repair loop_weight_scope depth 2: 15\n  - auto local repair loop_weight_scope depth 3: 15\n  - loop_counter_init_sink: 15\n  - prove_chain all families: 216 judged of 223, no improvement, final 15\n  - prove_chain fp-flip: 216 judged of 223, no improvement, final 15\n  - guard_copy_hoist: no applicable variant\n  - last_use_shift_in_place: no applicable variant\n  - scratch_role_reuse: declined applicability\n  - parameter_carriers: no applicable variant\n  - loop_test_snapshot: no applicable variant\n\nFindings:\nsn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Compiler source unavailable. Baseline score 15, exactly three register differences: target sra/bnez/delay-slot move through $v0, best through $a0. Baseline greg: pseudo81 11 refs, 7 live, priority 4.714, preferences $v0/$a0, allocated $a0; pseudo84 state 7 refs/10 live, allocated $v1; pseudo83 counter 6 refs/11 live, allocated $a1. Split variants repeatedly coalesced the loop state with input, changing assignments to guard $v0, state $a0, counter $v1; best split dump is /tmp/br-dec11-4-evidence/split.greg. No verified reusable repair gap or improvement. Source evidence and failed candidate C files saved at /tmp/br-dec11-4-evidence.",
   "by": "manual-1d310294bd9944bf",
@@ -13094,14 +13085,6 @@
   "score_after": 3469
  },
  {
-  "function": "func_8001F59C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session; no compile was run. The handoff says the earlier 9040 source is not currently verified (it recompiles to 12507), so start from the machine draft under sn-n64-281 and check the table stride (0x10 pointer arithmetic on M2C_UNK *).",
-  "by": "claude-haiku-69",
-  "created_at": 1797274526.295509,
-  "score_before": 9040,
-  "score_after": 9040
- },
- {
   "function": "func_80034918",
   "text": "Rewrote from the asm as a clean control-flow version (score 1180, rev 7a225d8c46d22cf2bb5d; semantically faithful). Structure: for(;;){ s3=0; s1=0; if(osPfsRepairId(arg0*0x68+D_8009D630)==0) s3=1; else if(fp) s1=1; else { r=func_8004FC64(arg0); fp=1; if(r==2){D_80083BA4=r;D_80083BA0=1;return 1;} if(s4==1) continue; return s3; } block7: func_8004EA00/func_80045278; two-pass switch(s1) loops with func_80039738 calls and func_80042A1C; s4 updated from D_8009D5B0 bits 0x4000/0x8000 in case 1; if(s4==1){s3=0;continue;} return s3; }. Tried: clearing fp in the fp!=0 branch (fp=0 inside the else-if, both spellings) made it worse (1670). Saved best 691 is a permuter result whose case 0 sets s0=1 unconditionally and drops a condition, so it is not semantically faithful; do not take it as a reference. Remaining diff at 1180: the fp-flag register allocation (target keeps fp in $fp and clears it on the osPfsRepairId!=0 path, then uses bnez $fp) and a few extra moves of s1/s3. Next step: try keeping fp in a separate variable cleared right after the osPfsRepairId call in both branches, and try the switch-based s3 assignments in case 1 as separate ifs with s3 set before the osPfsRepairId test.",
   "by": "claude-haiku-69",
@@ -20769,5 +20752,22 @@
   "created_at": 1797268016.230154,
   "score_before": 3635,
   "score_after": 3555
+ },
+ {
+  "function": "func_8001F59C",
+  "text": "Move-on after eight compile attempts; target not matched. Saved historical best 9040 is raw m2c source, but mandatory recompile of the same source under current inputs scored 12507 (169 target vs 136 candidate instructions), so do not treat 9040 as currently verified. Faithful pointer arithmetic findings: M2C_UNK *var_v1; var_v1 += 0x10 scales by 4 and produces 0x40 stride; target increments table base by 0x10 bytes. Changing var_v1 to s8* and assigning (s8 *)&D_8008D8EC is semantically correct and improved score 12507 to 12357. Separately, index*0x1C plus &D_8008B130 scaled by sizeof(M2C_UNK); correcting to *(M2C_UNK *)((s8 *)&D_8008B130 + index*0x1C) improved baseline to 12207. Combined byte-correct changes scored 12057 (same score as prior broad byte-address attempt; equal score does not prove same bytes). Other source expressions (n*0x10)+&D8EC and (n<<5)+&D9EC also need byte-address casts for faithful offsets. Dynamic table indices and variable reuse attempts worsened scores; explicit saved-register lifetime caused frame size -0x40 vs target -0x38. KMC O1 diagnostic scored 13477 vs KMC O2 rechecked baseline 12507; keep O2. Next experiment: apply byte-correct base casts to remaining D8EC/D9EC offsets in small isolated groups and compare exact diff; target true branch uses s3 as successive entry index and D9EC buffer offset.",
+  "by": "manual-c86ce252d0c340e2",
+  "created_at": 1796966808.557931,
+  "score_before": 12057,
+  "score_after": 12057,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:be02675ad18a9b461b19021729bd4da3cab80a478bc552a32334b1e0a33b43a3"
+ },
+ {
+  "function": "func_8001F59C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session; no compile was run. The handoff says the earlier 9040 source is not currently verified (it recompiles to 12507), so start from the machine draft under sn-n64-281 and check the table stride (0x10 pointer arithmetic on M2C_UNK *).",
+  "by": "claude-haiku-69",
+  "created_at": 1797274526.295509,
+  "score_before": 9040,
+  "score_after": 9040
  }
 ]
