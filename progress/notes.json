@@ -2594,14 +2594,6 @@
   "score_after": 3716
  },
  {
-  "function": "func_8000F784",
-  "text": "Profile probe: this saved C scores 5255 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345698.276287,
-  "score_before": 5915,
-  "score_after": 5255
- },
- {
   "function": "tickPinCountdown",
   "text": "Profile probe: this saved C scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3216,14 +3208,6 @@
   "created_at": 1796371656.902729,
   "score_before": 3095,
   "score_after": 1868
- },
- {
-  "function": "func_8000F784",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 5085); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796372936.577193,
-  "score_before": 5085,
-  "score_after": 5465
  },
  {
   "function": "func_800233FC",
@@ -5038,15 +5022,6 @@
   "score_before": 3595,
   "score_after": 760,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f231c05f3f8366154d51c0799ab51c39cda9172099a8ac51673ad0f7b32ca06a"
- },
- {
-  "function": "func_8000F784",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 2495); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002551.295907,
-  "score_before": 2495,
-  "score_after": 5465,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49cdfbfc26735134cdaa5f898decc32ef21fbaf61aea298ec5768d121013fdf9"
  },
  {
   "function": "runMainLoop",
@@ -8358,15 +8333,6 @@
   "score_after": 2898
  },
  {
-  "function": "func_8000F784",
-  "text": "Not matched. Saved best 2345 (permuter, rev 43280660f403867ae754) is still the best. Three hand-written rewrites this session were all worse: 3520 (first version, flat pointer loop), 2735 (do-while loop with flag test), 3290 (hoisted end pointer and base). Target hoists the end pointer (&D_8007C4F0+0x7D0) and the D_8007C3F4 base into registers before the loop, and reloads the counter D_80099140 through its address each iteration. I could not get the register allocation or the ordering of the initial loads to match. Compile budget ran out at 3 non-improving compiles, so I moved on.\nHand-written C: do-while over Src200 (200-byte stride, 9 f64 + flag word), with the end pointer and the D_8007C3F4 base hoisted into locals; tail copy from D_8007C458 done as explicit assignments.\nScores 3520, 2735 and 3290, all worse than the saved 2345. The first mismatch is the initial register setup: target has a3=11, t0=&D_80099140, a1=&D_8007C4F0, t2=end.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193610.490377,
-  "score_before": 4985,
-  "score_after": 2735,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49cdfbfc26735134cdaa5f898decc32ef21fbaf61aea298ec5768d121013fdf9"
- },
- {
   "function": "func_80055CB0",
   "text": "Best remains 4247 (state-pointer local, corrected callee prototypes: storeWord(s32*,s32), copyToRamDma(u32,u8*,u32), func_800549E4(s32*)). Tried: direct D_800971C0 stores instead of state pointer -> 4938 (worse, frame 0x28 vs target 0x30). Target keeps s3=&D_800A38A0 for all queue calls, s1=0x80000000 hoisted, s2=1, frame 0x30 with s0..s3+ra saved; candidate lacks the extra 8 bytes of frame. try_local_repairs(spill_normalization, stack_padding) found no applicable repairs on 1abc.",
   "by": "claude-haiku-69",
@@ -9121,14 +9087,6 @@
   "score_after": 115
  },
  {
-  "function": "func_8000F784",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 2735); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268561.269307,
-  "score_before": 2735,
-  "score_after": 5465
- },
- {
   "function": "func_80022D08",
   "text": "Profile probe: this saved C scores 5506 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 7539 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9846,14 +9804,6 @@
   "created_at": 1797284606.0113769,
   "score_before": 3967,
   "score_after": 3755
- },
- {
-  "function": "func_8000F784",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 1955); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284622.812712,
-  "score_before": 1955,
-  "score_after": 5465
  },
  {
   "function": "convertNumberToDigits",
@@ -20769,5 +20719,55 @@
   "score_before": 3198,
   "score_after": 3198,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f78d84045e9c60786000b97b50286b3d5742ea648cbb46c394403a88902eaad2"
+ },
+ {
+  "function": "func_8000F784",
+  "text": "Profile probe: this saved C scores 5255 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345698.276287,
+  "score_before": 5915,
+  "score_after": 5255
+ },
+ {
+  "function": "func_8000F784",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 5085); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796372936.577193,
+  "score_before": 5085,
+  "score_after": 5465
+ },
+ {
+  "function": "func_8000F784",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 2495); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002551.295907,
+  "score_before": 2495,
+  "score_after": 5465,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49cdfbfc26735134cdaa5f898decc32ef21fbaf61aea298ec5768d121013fdf9"
+ },
+ {
+  "function": "func_8000F784",
+  "text": "Not matched. Saved best 2345 (permuter, rev 43280660f403867ae754) is still the best. Three hand-written rewrites this session were all worse: 3520 (first version, flat pointer loop), 2735 (do-while loop with flag test), 3290 (hoisted end pointer and base). Target hoists the end pointer (&D_8007C4F0+0x7D0) and the D_8007C3F4 base into registers before the loop, and reloads the counter D_80099140 through its address each iteration. I could not get the register allocation or the ordering of the initial loads to match. Compile budget ran out at 3 non-improving compiles, so I moved on.\nHand-written C: do-while over Src200 (200-byte stride, 9 f64 + flag word), with the end pointer and the D_8007C3F4 base hoisted into locals; tail copy from D_8007C458 done as explicit assignments.\nScores 3520, 2735 and 3290, all worse than the saved 2345. The first mismatch is the initial register setup: target has a3=11, t0=&D_80099140, a1=&D_8007C4F0, t2=end.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193610.490377,
+  "score_before": 4985,
+  "score_after": 2735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49cdfbfc26735134cdaa5f898decc32ef21fbaf61aea298ec5768d121013fdf9"
+ },
+ {
+  "function": "func_8000F784",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 2735); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268561.269307,
+  "score_before": 2735,
+  "score_after": 5465
+ },
+ {
+  "function": "func_8000F784",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5465 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6285 under its own settings (the saved C: 1955); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284622.812712,
+  "score_before": 1955,
+  "score_after": 5465
  }
 ]
