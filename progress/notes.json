@@ -2692,14 +2692,6 @@
   "score_after": 4730
  },
  {
-  "function": "func_8001C920",
-  "text": "Profile probe: this saved C scores 1315 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345710.890933,
-  "score_before": 1900,
-  "score_after": 1315
- },
- {
   "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 1455 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5353,15 +5345,6 @@
   "score_before": 625,
   "score_after": 4355,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc2b91aaf723669dc53c7bce95af0d30cdf8d31537768c8f6fbc215cf35c72a"
- },
- {
-  "function": "func_8001C920",
-  "text": "Profile probe: this saved C scores 1315 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1718 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002192.408799,
-  "score_before": 1718,
-  "score_after": 1315,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
  },
  {
   "function": "pollSlotState",
@@ -8632,15 +8615,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c0ec8796320ef2bb9cd9959a5e29148eef706c040572ea23a5dfcfa7a415de"
  },
  {
-  "function": "func_8001C920",
-  "text": "Clock handoff at 45.2 min. Historical 1718 best is semantically unsafe: var_v1 is uninitialized when D_8007F631 >= 7. Preserved it and corrected candidates/evidence in /tmp/dd-br-dec13-p5a-evidence. Exact func_800235F0(void*) correction was 1718 unchanged; corrected D_80083160 raw-address source was 2003; additional D_80081B20 base correction 2378; call factoring 3613; post-call D_80081AD0 base lifetime 2085 and target frame 0x20. Best remains unsafe historical source; current source/object extent/effective type caveats remain. Existing historical note says SN64 GCC 2.8.1 profile scored 1315 for saved C (10/12 neighbors) but it was not reverified during this claim. Do not treat lower score or candidate as exact/faithful without checking all paths and object bounds.",
-  "by": "manual-d3a1af29d861458b",
-  "created_at": 1797122914.219482,
-  "score_before": 2940,
-  "score_after": 1718,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
- },
- {
   "function": "getRunningScore",
   "text": "[Released without compiling it once; notes not checked by a compile.] Clock handoff, no new compilations. Prior evidence /tmp/dd-8002cc38-evidence: fully wrapper-free corrected modular source SN85, KMC595; historical SN0 exact is diagnostic only with five artificial one-shot scopes. Historical KMC best has stale row or signed overflow concerns; preserve prior notes and do not apply scaffolded profile. Record extents and conversion semantics remain uncertain.",
   "by": "manual-5eb8ba5e43e14f07",
@@ -10413,15 +10387,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:11b1130ebfd45a85441858814804c301ee442a37ee750a5fba376f65f0e68533"
  },
  {
-  "function": "func_8001C920",
-  "text": "Not matched. Own profile 3763/4138; sn-n64-281 1675. Compiler folds &D_80083160+0x1C and &D_80081B20+0x40 into symbol offsets; target keeps base in register with imm offsets. Saved 1718 candidate is semantically unsafe.\npointer-base and flag variants\nworse or unmatched",
-  "by": "claude-haiku-69",
-  "created_at": 1797220282.317172,
-  "score_before": 1718,
-  "score_after": 1718,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
- },
- {
   "function": "initPlayerSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler: best 1905 (74.3%) with Blk16 (s32 w[4]) pointer-compare copy loops: dst=arg0+0x18, src=D_8007DA48 up to +0x1C0; tail word; then dst=arg0+0x1DC copy from D_8007F618 up to +0x50; a1..a3 = D_8007F618[20..22] stored at dst. Index-based loops scored 3685. Remaining: target uses a shared base register for both copies and loads D_8007F618 before the second loop; register allocation and the tail store order differ. Own-profile not tried.",
   "by": "claude-haiku-69",
@@ -10528,14 +10493,6 @@
   "score_before": 2324,
   "score_after": 2324,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4dea1f33e579f5275e31dfaf45e6aa5219654b3117a7f7a7c1047df73b3c90c"
- },
- {
-  "function": "func_8001C920",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1389 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1718 under its own settings, so func_8001C920 now builds with it (this function only; score 1389). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268016.65111,
-  "score_before": 1718,
-  "score_after": 1389
  },
  {
   "function": "func_80021378",
@@ -20769,5 +20726,48 @@
   "created_at": 1797268336.076187,
   "score_before": 3954,
   "score_after": 2811
+ },
+ {
+  "function": "func_8001C920",
+  "text": "Profile probe: this saved C scores 1315 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345710.890933,
+  "score_before": 1900,
+  "score_after": 1315
+ },
+ {
+  "function": "func_8001C920",
+  "text": "Profile probe: this saved C scores 1315 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1718 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002192.408799,
+  "score_before": 1718,
+  "score_after": 1315,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
+ },
+ {
+  "function": "func_8001C920",
+  "text": "Clock handoff at 45.2 min. Historical 1718 best is semantically unsafe: var_v1 is uninitialized when D_8007F631 >= 7. Preserved it and corrected candidates/evidence in /tmp/dd-br-dec13-p5a-evidence. Exact func_800235F0(void*) correction was 1718 unchanged; corrected D_80083160 raw-address source was 2003; additional D_80081B20 base correction 2378; call factoring 3613; post-call D_80081AD0 base lifetime 2085 and target frame 0x20. Best remains unsafe historical source; current source/object extent/effective type caveats remain. Existing historical note says SN64 GCC 2.8.1 profile scored 1315 for saved C (10/12 neighbors) but it was not reverified during this claim. Do not treat lower score or candidate as exact/faithful without checking all paths and object bounds.",
+  "by": "manual-d3a1af29d861458b",
+  "created_at": 1797122914.219482,
+  "score_before": 2940,
+  "score_after": 1718,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
+ },
+ {
+  "function": "func_8001C920",
+  "text": "Not matched. Own profile 3763/4138; sn-n64-281 1675. Compiler folds &D_80083160+0x1C and &D_80081B20+0x40 into symbol offsets; target keeps base in register with imm offsets. Saved 1718 candidate is semantically unsafe.\npointer-base and flag variants\nworse or unmatched",
+  "by": "claude-haiku-69",
+  "created_at": 1797220282.317172,
+  "score_before": 1718,
+  "score_after": 1718,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
+ },
+ {
+  "function": "func_8001C920",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1389 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1718 under its own settings, so func_8001C920 now builds with it (this function only; score 1389). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268016.65111,
+  "score_before": 1718,
+  "score_after": 1389
  }
 ]
