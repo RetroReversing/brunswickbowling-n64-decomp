@@ -10372,15 +10372,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0fff07ea4bde10777e6f128ac7f2c9359259cc484b1b9f0fed91233aeb0159a"
  },
  {
-  "function": "func_80022450",
-  "text": "Target is a linked-list membership loop: a0+8 is a sentinel/head; p = *(a0+8); loop until p == a0+8 (return 0) or p == a1 (return 1, via v0=a0 where a0=1 set before the loop), else p = *p. Tried: (a) plain pointer loop, score 1775; (b) volatile sp0/sp8 with goto-style, score 1920; (c) while-loop with ret variable, score 1925 (saved best is 892 from another attempt). Remaining diffs: target spills p and end to stack (sp+0 / sp+8, frame 0x10) and reloads p from the stack; my versions keep p in registers without the frame. The return value lives in a0 (1 on match, 0 on end), which the compiler keeps in a0 across the loop.\nvolatile list-walk with ret variable and while loop\nscore 1925, worse than saved best 892; frame not spilled",
-  "by": "claude-haiku-68",
-  "created_at": 1797182985.679391,
-  "score_before": 1525,
-  "score_after": 1525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e57aa8dd49ce35c07b75e54b470f178ab5ebcb6d3ce58b893451668f50478cc5"
- },
- {
   "function": "func_8002E674",
   "text": "Not matched. Best saved 667 (m2c draft family; 715 under sn-n64-281 -O2). Target frame is 0x48 with ra at 0x40; it keeps six stack slots: a0 stored to 0x18, 0x28, 0x30 before the call; the address &local is at sp+0x38 (passed as a1, with D_8008BA98 loaded into it), and after the call it reloads 0x28 -> 0x20 and 0x18 -> 0x10. Plain scalar locals get dropped by the compiler (score 932, frame 0x20). Next step: untested \u2014 the slots at 0x10..0x38 look like a struct/array of 8-word or several-field locals (e.g. a struct with fields at 0x10, 0x18, 0x20, 0x28, 0x30, and a 0x38 member whose address is passed), so try a struct local and copy fields in/out of it.\nsix scalar locals, address of one passed\n932; frame 0x20 instead of 0x48; saved best 667",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 65438,
   "score_after": 65438,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f94a909419be4a3fe2d5867737e2d6044e0766cc56da31f1009db28340669db"
+ },
+ {
+  "function": "func_80022450",
+  "text": "Target is a linked-list membership loop: a0+8 is a sentinel/head; p = *(a0+8); loop until p == a0+8 (return 0) or p == a1 (return 1, via v0=a0 where a0=1 set before the loop), else p = *p. Tried: (a) plain pointer loop, score 1775; (b) volatile sp0/sp8 with goto-style, score 1920; (c) while-loop with ret variable, score 1925 (saved best is 892 from another attempt). Remaining diffs: target spills p and end to stack (sp+0 / sp+8, frame 0x10) and reloads p from the stack; my versions keep p in registers without the frame. The return value lives in a0 (1 on match, 0 on end), which the compiler keeps in a0 across the loop.\nvolatile list-walk with ret variable and while loop\nscore 1925, worse than saved best 892; frame not spilled",
+  "by": "claude-haiku-68",
+  "created_at": 1797182985.679391,
+  "score_before": 1525,
+  "score_after": 1525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e57aa8dd49ce35c07b75e54b470f178ab5ebcb6d3ce58b893451668f50478cc5"
  }
 ]
