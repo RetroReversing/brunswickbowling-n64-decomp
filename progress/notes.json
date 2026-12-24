@@ -3189,14 +3189,6 @@
   "score_after": 2424
  },
  {
-  "function": "func_800330A4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (225 functions of this project were built with it), the saved C scores 10455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345742.416367,
-  "score_before": 10455,
-  "score_after": 3719
- },
- {
   "function": "func_80045E84",
   "text": "Profile probe: this saved C scores 2200 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4507 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4395,14 +4387,6 @@
   "created_at": 1796388687.592445,
   "score_before": 6598,
   "score_after": 4428
- },
- {
-  "function": "func_800330A4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (259 functions of this project were built with it), the saved C scores 10455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796390182.4828002,
-  "score_before": 10455,
-  "score_after": 3719
  },
  {
   "function": "compareMemory",
@@ -7735,15 +7719,6 @@
   "score_before": 10232,
   "score_after": 9017,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
- },
- {
-  "function": "func_800330A4",
-  "text": "Profile probe: this saved C scores 3719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 10455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002805.682056,
-  "score_before": 10455,
-  "score_after": 3719,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8958f21a19caad51c255b7788c935605540ad8a508127f22670726408585b94f"
  },
  {
   "function": "func_800244FC",
@@ -14513,14 +14488,6 @@
   "score_after": 5080
  },
  {
-  "function": "func_800330A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Cleaned version under sn-n64-281 (same call sequence, arg0 fields read directly) scores 6106 (69%). Remaining: the target keeps arg0 in s3 (not s1) and builds a 4-entry void* array on the stack (sp20/28/30/38 stored from arg0+0x14, then passed to func_8001C210 with &array). The saved C's 'too many arguments to func_80037264' error means the 7-arg form in the m2c draft is wrong; the target passes the 7th argument (sp20 copy) through the 0x10($sp) slot. Next step: model the 4-pointer local array explicitly and reproduce the target's store order (sw $a0,0x30/0x38 before the func_80037264 loop) before tuning registers.",
-  "by": "claude-haiku-68",
-  "created_at": 1797194582.873394,
-  "score_before": 9577,
-  "score_after": 9577
- },
- {
   "function": "func_8001E8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The handed-over m2c draft is inconsistent: it uses temp_v1 before assignment, compares function addresses to data pointers (func_8001E3D8 vs temp_v1), and has an empty 'struct __rows_D_80099230_40' accessor. The saved C scores 5433 under sn-n64-281 and 5560 under its own profile. Next step: read get_assembly and build the loop over the 19-word (0x4C) entries from D_80081B20 and the 0x10-stride table D_80099230 from the target's branch structure, starting with the arg0 == D_800836F0 branch.",
   "by": "claude-haiku-68",
@@ -16705,14 +16672,6 @@
   "score_after": 3385
  },
  {
-  "function": "func_800330A4",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 9405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10455 under its own settings, so func_800330A4 now builds with it (this function only; score 9405). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268950.258858,
-  "score_before": 10455,
-  "score_after": 9405
- },
- {
   "function": "func_800244FC",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3416 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5170 under its own settings, so func_800244FC now builds with it (this function only; score 3416). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -17464,15 +17423,6 @@
   "score_before": 945,
   "score_after": 945,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
- },
- {
-  "function": "func_800330A4",
-  "text": "Best saved 470 (97.6%) at revision f91a2e4c75fd12a6f4b9. Only remaining diff: register choice at the end. Target keeps the D_800827A4 pointer in $s1 (lui/addiu s1 after the D_8008B470 calls) and the constant 1 in $s0 for the D_80092524/D_800925F0 stores; ours uses $s0 for the pointer and $v1 for the constant. Tried: swapping b/c declaration order (no change, 470); hoisting c before the b-block (1055, worse, reorders the lui/jal sequence); try_local_repairs families (stack_argument_record, sum_shape, char_table_halfword_read, paired_store_chain, block_head_fence, inferred_record_layout) all equal or worse. Frame/slot layout is right: slot[4] of {void *p; s32 pad;} at 0x20 with sp40 at 0x40 gives the 0x60 frame. The s32 v local for the 0x2F8 halfword (lh, not lhu) was the key fix (875 -> 470).\ndeclaration order swap of b/c; hoisting c before the D_8008B470 calls; local repair families\ndecl swap 470 (no change); hoist 1055 (worse); repairs equal/worse",
-  "by": "claude-haiku-69",
-  "created_at": 1797276394.2016902,
-  "score_before": 9405,
-  "score_after": 470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8958f21a19caad51c255b7788c935605540ad8a508127f22670726408585b94f"
  },
  {
   "function": "func_8001E8CC",
@@ -20769,5 +20719,55 @@
   "created_at": 1797268016.246182,
   "score_before": 2805,
   "score_after": 1635
+ },
+ {
+  "function": "func_800330A4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (225 functions of this project were built with it), the saved C scores 10455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345742.416367,
+  "score_before": 10455,
+  "score_after": 3719
+ },
+ {
+  "function": "func_800330A4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (259 functions of this project were built with it), the saved C scores 10455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796390182.4828002,
+  "score_before": 10455,
+  "score_after": 3719
+ },
+ {
+  "function": "func_800330A4",
+  "text": "Profile probe: this saved C scores 3719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 10455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002805.682056,
+  "score_before": 10455,
+  "score_after": 3719,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8958f21a19caad51c255b7788c935605540ad8a508127f22670726408585b94f"
+ },
+ {
+  "function": "func_800330A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Cleaned version under sn-n64-281 (same call sequence, arg0 fields read directly) scores 6106 (69%). Remaining: the target keeps arg0 in s3 (not s1) and builds a 4-entry void* array on the stack (sp20/28/30/38 stored from arg0+0x14, then passed to func_8001C210 with &array). The saved C's 'too many arguments to func_80037264' error means the 7-arg form in the m2c draft is wrong; the target passes the 7th argument (sp20 copy) through the 0x10($sp) slot. Next step: model the 4-pointer local array explicitly and reproduce the target's store order (sw $a0,0x30/0x38 before the func_80037264 loop) before tuning registers.",
+  "by": "claude-haiku-68",
+  "created_at": 1797194582.873394,
+  "score_before": 9577,
+  "score_after": 9577
+ },
+ {
+  "function": "func_800330A4",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 9405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10455 under its own settings, so func_800330A4 now builds with it (this function only; score 9405). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268950.258858,
+  "score_before": 10455,
+  "score_after": 9405
+ },
+ {
+  "function": "func_800330A4",
+  "text": "Best saved 470 (97.6%) at revision f91a2e4c75fd12a6f4b9. Only remaining diff: register choice at the end. Target keeps the D_800827A4 pointer in $s1 (lui/addiu s1 after the D_8008B470 calls) and the constant 1 in $s0 for the D_80092524/D_800925F0 stores; ours uses $s0 for the pointer and $v1 for the constant. Tried: swapping b/c declaration order (no change, 470); hoisting c before the b-block (1055, worse, reorders the lui/jal sequence); try_local_repairs families (stack_argument_record, sum_shape, char_table_halfword_read, paired_store_chain, block_head_fence, inferred_record_layout) all equal or worse. Frame/slot layout is right: slot[4] of {void *p; s32 pad;} at 0x20 with sp40 at 0x40 gives the 0x60 frame. The s32 v local for the 0x2F8 halfword (lh, not lhu) was the key fix (875 -> 470).\ndeclaration order swap of b/c; hoisting c before the D_8008B470 calls; local repair families\ndecl swap 470 (no change); hoist 1055 (worse); repairs equal/worse",
+  "by": "claude-haiku-69",
+  "created_at": 1797276394.2016902,
+  "score_before": 9405,
+  "score_after": 470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8958f21a19caad51c255b7788c935605540ad8a508127f22670726408585b94f"
  }
 ]
