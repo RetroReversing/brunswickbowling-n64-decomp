@@ -1584,15 +1584,6 @@
   "score_after": 2166
  },
  {
-  "function": "func_80025568",
-  "text": "Range check #364: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_80025568 matches with it. Match func_80025568 as usual; then try_compiler(\"func_80025568\", \"sn-n64-281\", \"-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
-  "by": "autopilot",
-  "created_at": 1795632168.4500601,
-  "score_before": 3682,
-  "score_after": 3512,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:13fa13b91fc26208e2eec769d1690d61f31f619564005a215fdc69ff0ceb0497"
- },
- {
   "function": "strncmp",
   "text": "Profile probe: this saved C scores 180 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 2005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8658,14 +8649,6 @@
   "score_after": 610
  },
  {
-  "function": "func_80025568",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released untested to stop cleanly. Next step: try_compiler(sn-n64-281) on the saved C first (the handoff says a neighbour matches under that profile), then fix the two loop bodies around func_80039738 and the -1 clamp of D_80089928/D_80089924.",
-  "by": "claude-haiku-68",
-  "created_at": 1797192730.834835,
-  "score_before": 3512,
-  "score_after": 3512
- },
- {
   "function": "func_8000FB40",
   "text": "Not matched. Structure is three calls to func_8000FA40 per loop iteration, args are D_8007C3F4 + u16 index*0x48 where indices come from a u16 table at D_8007BB04: loop i=1 while i < D_8007B210-1, step 4 (j = i+4). Args: call1 (tbl[i], tbl[i+4], tbl[i+2]); call2 (tbl[i], tbl[i+2], tbl[i+1]); call3 (tbl[i+2], tbl[i+4], tbl[i+3]). Best under own profile this claim: 3629 with base assigned inside the loop and pointers p1/p2/p0. Moving base out of the loop gave 3988 (worse). Saved best 1560 is still better. Target frame 0x30 with s0..s6 + ra saved; mine uses 0x28 and fewer pointer registers.\nu16 table pointer locals p0/p1/p2 with index i and j=i+4 as the loop step\nscores 3629, frame 0x28 instead of 0x30; hoisting base outside loop scored 3988",
   "by": "claude-haiku-69",
@@ -9899,14 +9882,6 @@
   "created_at": 1797269488.6822,
   "score_before": 335,
   "score_after": 860
- },
- {
-  "function": "func_80025568",
-  "text": "Tried 3 C variants (rev a3270b\u2026 saved best 4502 rechecked; b1126\u2026=4643 range). Target frame is 0x58 with all of s0..s7 saved and ra; my variants get 0x50 (too few live callee-saved regs). Target keeps D_8008ED80 base in a0, loads D_80089918 once into v0 and stores it to both D_8008D8E8 and ED80+4; s7=ED80[1] saved first, s6=D_8008D8E8 saved second. Loop: y is s1 (-6 per list entry, +0xC per call), x in s3 (shifted once, sra per call), D_8008CEB0 base in s5, D_800898FC base in s4. Next step: try forcing s0..s7 liveness (e.g. keep list pointer and &D_8008CEB0 as explicit locals across the call) and check frame size first; try_local_repairs returned nothing (time budget).",
-  "by": "claude-haiku-69",
-  "created_at": 1797270919.656163,
-  "score_before": 3512,
-  "score_after": 3512
  },
  {
   "function": "func_80031404",
@@ -20769,5 +20744,30 @@
   "score_before": 2475,
   "score_after": 2145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
+ },
+ {
+  "function": "func_80025568",
+  "text": "Range check #364: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_80025568 matches with it. Match func_80025568 as usual; then try_compiler(\"func_80025568\", \"sn-n64-281\", \"-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
+  "by": "autopilot",
+  "created_at": 1795632168.4500601,
+  "score_before": 3682,
+  "score_after": 3512,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:13fa13b91fc26208e2eec769d1690d61f31f619564005a215fdc69ff0ceb0497"
+ },
+ {
+  "function": "func_80025568",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released untested to stop cleanly. Next step: try_compiler(sn-n64-281) on the saved C first (the handoff says a neighbour matches under that profile), then fix the two loop bodies around func_80039738 and the -1 clamp of D_80089928/D_80089924.",
+  "by": "claude-haiku-68",
+  "created_at": 1797192730.834835,
+  "score_before": 3512,
+  "score_after": 3512
+ },
+ {
+  "function": "func_80025568",
+  "text": "Tried 3 C variants (rev a3270b\u2026 saved best 4502 rechecked; b1126\u2026=4643 range). Target frame is 0x58 with all of s0..s7 saved and ra; my variants get 0x50 (too few live callee-saved regs). Target keeps D_8008ED80 base in a0, loads D_80089918 once into v0 and stores it to both D_8008D8E8 and ED80+4; s7=ED80[1] saved first, s6=D_8008D8E8 saved second. Loop: y is s1 (-6 per list entry, +0xC per call), x in s3 (shifted once, sra per call), D_8008CEB0 base in s5, D_800898FC base in s4. Next step: try forcing s0..s7 liveness (e.g. keep list pointer and &D_8008CEB0 as explicit locals across the call) and check frame size first; try_local_repairs returned nothing (time budget).",
+  "by": "claude-haiku-69",
+  "created_at": 1797270919.656163,
+  "score_before": 3512,
+  "score_after": 3512
  }
 ]
