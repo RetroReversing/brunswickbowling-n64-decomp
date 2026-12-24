@@ -5519,15 +5519,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
  },
  {
-  "function": "func_80010E04",
-  "text": "Saved best is 3740 (sentinel + for guard + signed halfword table load). Semantic warning: source still reads `saved_reg_s1` without initializing it in two no-selector-bit fallback paths; target consumes incoming $s1 there. The only direct caller found (func_80017B98) sets $s1 = sp+0x20 and passes the same pointer as arg7, but this does not establish a general ABI contract or rule out indirect callers; D_80082D52 is not in a loaded ROM part, so reachability of those paths is unproven. Do not remove warning or model $s1 as arg7 without stronger evidence. The table access correction is target-backed: byte offset var_v0*2 followed by signed lh from D_8007D6E4.",
-  "by": "manual-05df7b42982c4142",
-  "created_at": 1797019954.249308,
-  "score_before": 11946,
-  "score_after": 3740,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
   "function": "writeBits",
   "text": "Additional trials: intermediate shifted value narrowed u8/u16/s16 all 500; signed/u32 flag separated 500, u8/u16 flag 105 (only extra andi ff before branch); explicit boolean conversion still 105. Distinct cursor local, unsigned wrap cursor with signed test, reusing consumed arg2 as flag, Stream {u8 *ptr; s32 count} type, and register hints all preserve 35. SN272 0006 -G0/-G8 -mips2 scores 35 / 105 on two candidates; -mips3 same. No speculative masked shift attempted. Exact allocation mismatch remains, with no new scaffolding.",
   "by": "manual-e606ef720f6441d5",
@@ -5537,15 +5528,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
  },
  {
-  "function": "func_80010E04",
-  "text": "Update: saved best is now 3685 (revision e4a0d189995ebdfaabdb), improved from 3740 by reusing temp_a0 for the extracted selector after its original argument-decoding uses are dead. This target-backed live-range change reduced 16 mismatch sites and 11 register rows. The previous note\u2019s uninitialized incoming-$s1 warning still applies; no alias fix was applied. Remaining diff is mostly register/control-flow plus .rdata+0 linker diagnostic.",
-  "by": "manual-05df7b42982c4142",
-  "created_at": 1797020267.323251,
-  "score_before": 3740,
-  "score_after": 3685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
   "function": "writeBits",
   "text": "Further target-backed trials: early widening u8 bit 500; u32 intermediate with u8/s32 flag 105/500; narrower u8/u16/s16 intermediate 500; explicit Boolean u8 105; output-mask local narrowed scope 35; reusing consumed arg2 as flag 35. SN281 no-first-scheduler scores 380/670 for best/u8 alternative; no-second-scheduler 35/105. Compiler profile remains unchanged.",
   "by": "manual-e606ef720f6441d5",
@@ -5553,15 +5535,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
- },
- {
-  "function": "func_80010E04",
-  "text": "Update: saved best is now 3185 (revision 8deeea0db80a52796a2e), improved from 3685 by moving `var_v0 = 9` into the `else` arm of the `temp_a0 & 0x200` guard. In the other arm, every path assigns var_v0 before the table lookup. Control flow was reviewed; this preserves the prior uninitialized `$s1` warning and signed halfword table access. Remaining mismatch includes branch-likely/control flow, 92 differing rows, and the `.rdata+0x0` linker diagnostic.",
-  "by": "manual-05df7b42982c4142",
-  "created_at": 1797020689.006331,
-  "score_before": 3685,
-  "score_after": 3185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
  },
  {
   "function": "writeBits",
@@ -5607,24 +5580,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49a052415f0eb223af3796405abe5d7819e8c2af4d946e921cfcc7e8d936b69d"
  },
  {
-  "function": "func_80010E04",
-  "text": "Semantic caveat on the saved 3185 source: `temp_a0 = (s32) (arg1 << 0x10) >> 0x15` left-shifts a promoted signed s16 and has C undefined behavior for negative inputs; target explicitly does 32-bit MIPS `sll` then arithmetic `sra`. Prepared `/tmp/dd-br-dec11-5j/unsigned_flag_shift.c` with `(s32) ((u32) arg1 << 0x10) >> 0x15`; faithful target-word-wrap spelling scored 3185 with identical diff under sn-n64-281, so no score change and it was not submitted. The historical best still contains the signed-shift UB. Separate unresolved warning remains: target consumes incoming callee-saved `$s1` on no-selector-bit paths; sole known direct caller passes a pointer in `$s1` and arg7, but this does not establish the general ABI or exclude indirect callers. Do not use fixed-register workarounds or assume alias without proof.",
-  "by": "manual-05df7b42982c4142",
-  "created_at": 1797022238.396287,
-  "score_before": 3185,
-  "score_after": 3185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
-  "function": "func_80010E04",
-  "text": "Additional defined-wrap experiment: `/tmp/dd-br-dec11-5j/unsigned_table_index.c` rewrites the D_8007D6E4 index from signed `var_v0 << 16` to `(u32)var_v0 << 16` followed by arithmetic right shift, matching target `sll`/`sra` semantics while avoiding signed-left-shift UB. It scored 3185 with identical diff under sn-n64-281; diagnostic-only, not submitted.",
-  "by": "manual-05df7b42982c4142",
-  "created_at": 1797022466.464799,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
   "function": "func_8003F8BC",
   "text": "Use revision 6ee76b55b0a3a2ef0bd5 (attempt 184683624116) rather than historical-best tie: it parenthesizes (identifier - 0x200) before adding to D_8009C220, avoiding a transient out-of-bounds pointer for in-range identifiers. Its SN 2.8.1 mfp32 score 9535 is recorded as compiler trial f2a271f21b62f41912ed; profile has not been applied. Earlier same-score revisions do not include this correction.",
   "by": "manual-578ab57bd9c9461a",
@@ -5652,24 +5607,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7e1a78fdcdc1ba552bbed61082dec537e6a01d398934cef4b8620aed7f998884"
  },
  {
-  "function": "func_80010E04",
-  "text": "Hand-off of func_80010E04: best 3185 (92 differing rows) in /tmp/dd-br-dec11-5j/app_best_3185.c.\n\nRemaining rows (marker | target | candidate):\n  r | sll $a0, $a1, 0x10 | sll $v0, $a1, 0x10\n  i | sw $s2, 0x18($sp) | sw $s0, 0x10($sp)\n  < | lw $s2, 0x54($sp) | \n  r | sra $a0, $a0, 0x15 | sra $s0, $v0, 0x15\n  i | sw $s0, 0x10($sp) | sw $s1, 0x14($sp)\n  > |  | lw $s1, 0x54($sp)\n  r | move $s0, $a0 | move $a0, $s0\n  i | sw $s5, 0x24($sp) | sw $s2, 0x18($sp)\n  r | move $s5, $a1 | move $s2, $a1\n  i | sw $s3, 0x1c($sp) | sw $s5, 0x24($sp)\n  i | sw $s1, 0x14($sp) | sw $s3, 0x1c($sp)\n  r | sw $v0, ($s2) | sw $v0, ($s1)\n  r | sw $v0, ($s2) | sw $v0, ($s1)\n  o |  | addiu $s3, $zero, -1\n  o | addiu $s3, $zero, -1 | \n  r | addu $a0, $v0, $s3 | addu $v1, $v0, $s3\n  r | bltz $a0, 0xc4 | bltz $v1, 0xc4\n  < | sll $v0, $s5, 0x10 | \n  o | sra $a1, $v0, 0x10 | \n  r | sll $v0, $a0, 2 | sll $v0, $v1, 2\n  r | addu $v0, $v0, $a0 | addu $v0, $v0, $v1\n  r | sll $v1, $v0, 3 | sll $a0, $v0, 3\n  > |  | sll $v0, $s2, 0x10\n  o |  | sra $a1, $v0, 0x10\n  r | addu $v0, $v0, $v1 | addu $v0, $v0, $a0\n  r | move $s3, $a0 | move $s3, $v1\n  r | addiu $a0, $a0, -1 | addiu $v1, $v1, -1\n  r | bgez $a0, 0x9c | bgez $v1, 0x9c\n  r | addiu $v1, $v1, -0x28 | addiu $a0, $a0, -0x28\n  < | addiu $v0, $zero, -1 | \n  r | bnel $s3, $v0, 0x1f4 | bnel $s3, $a2, 0x1f0\n  | | bnez $v0, 0x1a8 | bnel $v0, $zero, 0x1a0\n  r | addiu $v0, $zero, 9 | addiu $v1, $zero, 9\n  r | addiu $v1, $zero, 5 | addiu $a0, $zero, 5\n  r | addiu $v1, $zero, 3 | addiu $a0, $zero, 3\n  r | move $v1, $zero | move $a0, $zero\n  | | mtc1 $zero, $f0 | lui $at, %hi(?.rdata)\n  | | mtc1 $zero, $f1 | ldc1 $f0, %lo(?.rdata)($at)\n  r | ldc1 $f2, 0x50($v0) | ldc1 $f1, 0x50($v0)\n  r | c.lt.d $f0, $f2 | c.lt.d $f0, $f1\n  ... 52 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (14 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a0 (9 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 97 (1.59), pseudo 102 (0.62)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v1 (9 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a0 (8 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 97 (1.59), pseudo 102 (0.62)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc",
-  "by": "manual-05df7b42982c4142",
-  "created_at": 1797023514.447009,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
-  "function": "func_80010E04",
-  "text": "handed off at 3185: see the note (24 approaches tried)",
-  "by": "manual-05df7b42982c4142",
-  "created_at": 1797023514.480969,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
- },
- {
   "function": "func_80048724",
   "text": "Hand-off of func_80048724: best 7075 (130 differing rows) in /tmp/br-48724-guard-counter-compare.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | move $s4, $s0\n  r | lui $s1, %hi(D_8009CC60) | lui $s5, %hi(D_8009CC60)\n  r | lui $s5, 0xbc00 | lui $s3, 0xbc00\n  r | ori $s5, $s5, 2 | ori $s3, $s3, 2\n  r | lui $s4, 0x386 | lui $s2, 0x386\n  r | ori $s4, $s4, 0x10 | ori $s2, $s2, 0x10\n  i | lui $v0, %hi(D_8009C780) | lui $fp, %hi(D_80095B28)\n  > |  | lui $v0, %hi(D_8009C780)\n  r | addiu $fp, $v0, %lo(D_8009C780) | addiu $s7, $v0, %lo(D_8009C780)\n  i | lui $s7, %hi(D_80095B28) | lui $s1, 0x388\n  < | lui $s3, 0x388 | \n  r | ori $s3, $s3, 0x10 | ori $s1, $s1, 0x10\n  < | move $s2, $s0 | \n  r | lui $t2, %hi(D_8009C778) | lui $v0, %hi(D_8009C778)\n  r | lw $v0, %lo(D_8009C778)($t2) | lw $v0, %lo(D_8009C778)($v0)\n  r | addu $t1, $v0, $s2 | addu $t0, $v0, $s4\n  r | lhu $v0, 0x50($t1) | lhu $v0, 0x50($t0)\n  r | addiu $s2, $s2, 0x6c | addiu $s4, $s4, 0x6c\n  r | addiu $s2, $s2, 0x6c | addiu $s4, $s4, 0x6c\n  r | lw $v0, 0x60($t1) | lw $v0, 0x60($t0)\n  r | lwc1 $f0, 0x64($t1) | lwc1 $f0, 0x64($t0)\n  r | lw $v0, 0x68($t1) | lw $v0, 0x68($t0)\n  r | lhu $v0, 0x50($t1) | lhu $v0, 0x50($t0)\n  r | lw $a0, 0x54($t1) | lw $a0, 0x54($t0)\n  r | lw $a2, 0x58($t1) | lw $a2, 0x58($t0)\n  r | lw $a3, 0x5c($t1) | lw $a3, 0x5c($t0)\n  r | move $a1, $t1 | move $a1, $t0\n  r | addiu $s2, $s2, 0x6c | addiu $s4, $s4, 0x6c\n  r | lui $v1, 0x8000 | lui $a0, 0x8000\n  r | ori $v1, $v1, 0x40 | ori $a0, $a0, 0x40\n  r | lw $t0, %lo(D_8009CC60)($s1) | lw $v1, %lo(D_8009CC60)($s5)\n  r | lw $a0, %lo(D_80095B28)($s7) | lw $v0, %lo(D_80095B28)($fp)\n  < | move $v0, $t0 | \n  r | addiu $t0, $t0, 8 | addiu $t1, $v1, 8\n  < | move $a1, $t0 | \n  i | addiu $t0, $t0, 8 | addiu $t4, $v1, 0x10\n  r | sll $a0, $a0, 2 | sll $v0, $v0, 2\n  > |  | addu $t2, $v0, $s7\n  r | sw $s5, ($v0) | sw $s3, ($v1)\n  r | sw $v1, 4($v0) | sw $a0, 4($v1)\n  ... 90 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v1 (15 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 81 (3.60), pseudo 92 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 81 (3.60), pseudo 92 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 81 (3.60), pseudo 92 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t0 where the target has $t1 (14 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a0 (6 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 121 (0.80), pseudo 133 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 121 (0.80), pseudo 133 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 121 (0.80), pseudo 133 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s5 where the target has $s1 (5 rows):\n  why not $s1: $s1 was fr",
   "by": "manual-df07399380474287",
@@ -5686,14 +5623,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:87d76e85b6323bf1c08e8abff26e3616cd0b1ca7f60d359824862e28eeab87a9"
- },
- {
-  "function": "func_80010E04",
-  "text": "CORRECTION to the handoff source path: stopping holder br-dec11-5j removed `/tmp/dd-br-dec11-5j/app_best_3185.c`. The recovered durable 3185 candidate is now `/tmp/brunswick-func_80010E04-best-3185.c`, copied from the app saved-best source `/Users/a/Decomp-RetroReversing-dev/brunswickbowling/source/progress/best/func_80010E04.c`. It is the earlier tied 3185 source using `var_v1_2`; the app current C at handoff was another tied 3185 revision using `var_v1`. Preserve the ABI warning: target consumes incoming callee-saved `$s1` on no-selector-bit paths; the sole known direct caller passing the same pointer in `$s1` and arg7 does not establish a general ABI or rule out indirect callers. Preserve the C caveat: the best source has signed-left-shift UB in flags extraction and D_8007D6E4 index scaling; unsigned-wrap variants scored 3185 with identical diff and are documented in prior notes.",
-  "by": "manual-0e4d5dacf4834600",
-  "created_at": 1797023888.188873,
-  "score_before": 3185,
-  "score_after": 3185
  },
  {
   "function": "heapAllocAligned",
@@ -9002,14 +8931,6 @@
   "score_before": 5433,
   "score_after": 5433,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8751df5a5a8571c0599c7f950a28ef376453ff2ef3c941c3d44c85938c93baeb"
- },
- {
-  "function": "func_80010E04",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim: I read the target asm (225 lines) and confirmed the layout the handoff described, but did not write a new C version (24 prior approaches; best 3185, 2220 under sn-n64-281 -G0 -mips3 -O2). Verified from asm: prologue frame 0x38 saving s0-s7, ra; s4=arg0 (void **), s5=arg1 (s16, sign-shifted to a0 = (arg1<<16)>>21), s6=arg2, s7=arg7 (s32*), s2=arg7 slot from the 0x54 stack arg. The first branch calls func_80010DD0(a0) and stores either arg0[*][1] or arg0[*][0] (u8) into *arg7. Then a backward search over arg0's 0x28-stride entries (count s16 at +2, match s16 at +8 against arg1), last index in $s3, default -1. If not found: flag bits 0x200 / 0x180 / 0x70 / 0xF, with the f64 compare at arg0+0x50 (c.lt.d against 0.0) choosing the fallback index. The 4 tail blocks each call func_8002AB14 with the table entry D_8007D6C8[arg2] and multiply by D_8007D6C0 (f64), adding to arg0[index*0x28 + 0x10/0x18/0x20/0x28]. The tail call pattern is temp_s2 = temp_s1/2 with a sign-adjusted div, which the machine draft gets wrong for the 3rd store (temp_call*10 - temp_s1*5). Next step: keep the saved 3185 draft; the unverified suspect is the 0x20 store, whose expression is (x*10 - y*5) with temp_s1 in $s1, not temp_s2.",
-  "by": "claude-haiku-69",
-  "created_at": 1797276604.2005792,
-  "score_before": 2690,
-  "score_after": 2690
  },
  {
   "function": "func_8002DF30",
@@ -20769,5 +20690,84 @@
   "created_at": 1797274512.411218,
   "score_before": 3469,
   "score_after": 3469
+ },
+ {
+  "function": "func_80010E04",
+  "text": "Saved best is 3740 (sentinel + for guard + signed halfword table load). Semantic warning: source still reads `saved_reg_s1` without initializing it in two no-selector-bit fallback paths; target consumes incoming $s1 there. The only direct caller found (func_80017B98) sets $s1 = sp+0x20 and passes the same pointer as arg7, but this does not establish a general ABI contract or rule out indirect callers; D_80082D52 is not in a loaded ROM part, so reachability of those paths is unproven. Do not remove warning or model $s1 as arg7 without stronger evidence. The table access correction is target-backed: byte offset var_v0*2 followed by signed lh from D_8007D6E4.",
+  "by": "manual-05df7b42982c4142",
+  "created_at": 1797019954.249308,
+  "score_before": 11946,
+  "score_after": 3740,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
+ },
+ {
+  "function": "func_80010E04",
+  "text": "Update: saved best is now 3685 (revision e4a0d189995ebdfaabdb), improved from 3740 by reusing temp_a0 for the extracted selector after its original argument-decoding uses are dead. This target-backed live-range change reduced 16 mismatch sites and 11 register rows. The previous note\u2019s uninitialized incoming-$s1 warning still applies; no alias fix was applied. Remaining diff is mostly register/control-flow plus .rdata+0 linker diagnostic.",
+  "by": "manual-05df7b42982c4142",
+  "created_at": 1797020267.323251,
+  "score_before": 3740,
+  "score_after": 3685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
+ },
+ {
+  "function": "func_80010E04",
+  "text": "Update: saved best is now 3185 (revision 8deeea0db80a52796a2e), improved from 3685 by moving `var_v0 = 9` into the `else` arm of the `temp_a0 & 0x200` guard. In the other arm, every path assigns var_v0 before the table lookup. Control flow was reviewed; this preserves the prior uninitialized `$s1` warning and signed halfword table access. Remaining mismatch includes branch-likely/control flow, 92 differing rows, and the `.rdata+0x0` linker diagnostic.",
+  "by": "manual-05df7b42982c4142",
+  "created_at": 1797020689.006331,
+  "score_before": 3685,
+  "score_after": 3185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
+ },
+ {
+  "function": "func_80010E04",
+  "text": "Semantic caveat on the saved 3185 source: `temp_a0 = (s32) (arg1 << 0x10) >> 0x15` left-shifts a promoted signed s16 and has C undefined behavior for negative inputs; target explicitly does 32-bit MIPS `sll` then arithmetic `sra`. Prepared `/tmp/dd-br-dec11-5j/unsigned_flag_shift.c` with `(s32) ((u32) arg1 << 0x10) >> 0x15`; faithful target-word-wrap spelling scored 3185 with identical diff under sn-n64-281, so no score change and it was not submitted. The historical best still contains the signed-shift UB. Separate unresolved warning remains: target consumes incoming callee-saved `$s1` on no-selector-bit paths; sole known direct caller passes a pointer in `$s1` and arg7, but this does not establish the general ABI or exclude indirect callers. Do not use fixed-register workarounds or assume alias without proof.",
+  "by": "manual-05df7b42982c4142",
+  "created_at": 1797022238.396287,
+  "score_before": 3185,
+  "score_after": 3185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
+ },
+ {
+  "function": "func_80010E04",
+  "text": "Additional defined-wrap experiment: `/tmp/dd-br-dec11-5j/unsigned_table_index.c` rewrites the D_8007D6E4 index from signed `var_v0 << 16` to `(u32)var_v0 << 16` followed by arithmetic right shift, matching target `sll`/`sra` semantics while avoiding signed-left-shift UB. It scored 3185 with identical diff under sn-n64-281; diagnostic-only, not submitted.",
+  "by": "manual-05df7b42982c4142",
+  "created_at": 1797022466.464799,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
+ },
+ {
+  "function": "func_80010E04",
+  "text": "Hand-off of func_80010E04: best 3185 (92 differing rows) in /tmp/dd-br-dec11-5j/app_best_3185.c.\n\nRemaining rows (marker | target | candidate):\n  r | sll $a0, $a1, 0x10 | sll $v0, $a1, 0x10\n  i | sw $s2, 0x18($sp) | sw $s0, 0x10($sp)\n  < | lw $s2, 0x54($sp) | \n  r | sra $a0, $a0, 0x15 | sra $s0, $v0, 0x15\n  i | sw $s0, 0x10($sp) | sw $s1, 0x14($sp)\n  > |  | lw $s1, 0x54($sp)\n  r | move $s0, $a0 | move $a0, $s0\n  i | sw $s5, 0x24($sp) | sw $s2, 0x18($sp)\n  r | move $s5, $a1 | move $s2, $a1\n  i | sw $s3, 0x1c($sp) | sw $s5, 0x24($sp)\n  i | sw $s1, 0x14($sp) | sw $s3, 0x1c($sp)\n  r | sw $v0, ($s2) | sw $v0, ($s1)\n  r | sw $v0, ($s2) | sw $v0, ($s1)\n  o |  | addiu $s3, $zero, -1\n  o | addiu $s3, $zero, -1 | \n  r | addu $a0, $v0, $s3 | addu $v1, $v0, $s3\n  r | bltz $a0, 0xc4 | bltz $v1, 0xc4\n  < | sll $v0, $s5, 0x10 | \n  o | sra $a1, $v0, 0x10 | \n  r | sll $v0, $a0, 2 | sll $v0, $v1, 2\n  r | addu $v0, $v0, $a0 | addu $v0, $v0, $v1\n  r | sll $v1, $v0, 3 | sll $a0, $v0, 3\n  > |  | sll $v0, $s2, 0x10\n  o |  | sra $a1, $v0, 0x10\n  r | addu $v0, $v0, $v1 | addu $v0, $v0, $a0\n  r | move $s3, $a0 | move $s3, $v1\n  r | addiu $a0, $a0, -1 | addiu $v1, $v1, -1\n  r | bgez $a0, 0x9c | bgez $v1, 0x9c\n  r | addiu $v1, $v1, -0x28 | addiu $a0, $a0, -0x28\n  < | addiu $v0, $zero, -1 | \n  r | bnel $s3, $v0, 0x1f4 | bnel $s3, $a2, 0x1f0\n  | | bnez $v0, 0x1a8 | bnel $v0, $zero, 0x1a0\n  r | addiu $v0, $zero, 9 | addiu $v1, $zero, 9\n  r | addiu $v1, $zero, 5 | addiu $a0, $zero, 5\n  r | addiu $v1, $zero, 3 | addiu $a0, $zero, 3\n  r | move $v1, $zero | move $a0, $zero\n  | | mtc1 $zero, $f0 | lui $at, %hi(?.rdata)\n  | | mtc1 $zero, $f1 | ldc1 $f0, %lo(?.rdata)($at)\n  r | ldc1 $f2, 0x50($v0) | ldc1 $f1, 0x50($v0)\n  r | c.lt.d $f0, $f2 | c.lt.d $f0, $f1\n  ... 52 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (14 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a0 (9 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 97 (1.59), pseudo 102 (0.62)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v1 (9 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a0 (8 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 97 (1.59), pseudo 102 (0.62)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc",
+  "by": "manual-05df7b42982c4142",
+  "created_at": 1797023514.447009,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
+ },
+ {
+  "function": "func_80010E04",
+  "text": "handed off at 3185: see the note (24 approaches tried)",
+  "by": "manual-05df7b42982c4142",
+  "created_at": 1797023514.480969,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6a87e5c6d8e37b75dc137246479c478cd8eb74085ba6f83d260c630a2c6da550"
+ },
+ {
+  "function": "func_80010E04",
+  "text": "CORRECTION to the handoff source path: stopping holder br-dec11-5j removed `/tmp/dd-br-dec11-5j/app_best_3185.c`. The recovered durable 3185 candidate is now `/tmp/brunswick-func_80010E04-best-3185.c`, copied from the app saved-best source `/Users/a/Decomp-RetroReversing-dev/brunswickbowling/source/progress/best/func_80010E04.c`. It is the earlier tied 3185 source using `var_v1_2`; the app current C at handoff was another tied 3185 revision using `var_v1`. Preserve the ABI warning: target consumes incoming callee-saved `$s1` on no-selector-bit paths; the sole known direct caller passing the same pointer in `$s1` and arg7 does not establish a general ABI or rule out indirect callers. Preserve the C caveat: the best source has signed-left-shift UB in flags extraction and D_8007D6E4 index scaling; unsigned-wrap variants scored 3185 with identical diff and are documented in prior notes.",
+  "by": "manual-0e4d5dacf4834600",
+  "created_at": 1797023888.188873,
+  "score_before": 3185,
+  "score_after": 3185
+ },
+ {
+  "function": "func_80010E04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim: I read the target asm (225 lines) and confirmed the layout the handoff described, but did not write a new C version (24 prior approaches; best 3185, 2220 under sn-n64-281 -G0 -mips3 -O2). Verified from asm: prologue frame 0x38 saving s0-s7, ra; s4=arg0 (void **), s5=arg1 (s16, sign-shifted to a0 = (arg1<<16)>>21), s6=arg2, s7=arg7 (s32*), s2=arg7 slot from the 0x54 stack arg. The first branch calls func_80010DD0(a0) and stores either arg0[*][1] or arg0[*][0] (u8) into *arg7. Then a backward search over arg0's 0x28-stride entries (count s16 at +2, match s16 at +8 against arg1), last index in $s3, default -1. If not found: flag bits 0x200 / 0x180 / 0x70 / 0xF, with the f64 compare at arg0+0x50 (c.lt.d against 0.0) choosing the fallback index. The 4 tail blocks each call func_8002AB14 with the table entry D_8007D6C8[arg2] and multiply by D_8007D6C0 (f64), adding to arg0[index*0x28 + 0x10/0x18/0x20/0x28]. The tail call pattern is temp_s2 = temp_s1/2 with a sign-adjusted div, which the machine draft gets wrong for the 3rd store (temp_call*10 - temp_s1*5). Next step: keep the saved 3185 draft; the unverified suspect is the 0x20 store, whose expression is (x*10 - y*5) with temp_s1 in $s1, not temp_s2.",
+  "by": "claude-haiku-69",
+  "created_at": 1797276604.2005792,
+  "score_before": 2690,
+  "score_after": 2690
  }
 ]
