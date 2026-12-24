@@ -2397,14 +2397,6 @@
   "score_after": 210
  },
  {
-  "function": "func_80038EF0",
-  "text": "Profile probe: this saved C scores 1322 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1602 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345561.980267,
-  "score_before": 1602,
-  "score_after": 1322
- },
- {
   "function": "resetGameState",
   "text": "Profile probe: this saved C scores 225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (218 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3955,14 +3947,6 @@
   "created_at": 1796352718.294587,
   "score_before": 1370,
   "score_after": 800
- },
- {
-  "function": "func_80038EF0",
-  "text": "Profile probe: this saved C scores 1322 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1602 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796354695.70016,
-  "score_before": 1602,
-  "score_after": 1322
  },
  {
   "function": "func_80037110",
@@ -9150,15 +9134,6 @@
   "score_after": 625
  },
  {
-  "function": "func_80038EF0",
-  "text": "Correctness warning: saved historical best 950 forms D_8008E9B0-4 as an intermediate when func_8003FE98 returns -1 (e.g. selector 0), potentially undefined pointer arithmetic. Equivalent defined-offset candidate is attempt 184683624373, revision e822a50d26d9dd68a442; compute 4*index+12 before adding base (offsets 8..28). Exact SN281 O2 corrected-source score730 compiler experiment is 4ef47a517d67aa5812ef; it does not apply the compiler. Frame uses 8-byte-spaced stack slots supported by exact-matched siblings func_800163B0 and func_8001B858 and this target\u2019s loads/stores; original high-level object identity is inferred. Remaining structural mismatch is global addressing D_8008BA90+0x14 versus D_8008BAA4; excluded global_read_via_base family was not tried.",
-  "by": "manual-cd721a0825c544ac",
-  "created_at": 1797036738.354683,
-  "score_before": 1162,
-  "score_after": 950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
- },
- {
   "function": "initPlayerSlot",
   "text": "Historical saved-best semantic defect warning: after its conditional, saved best unconditionally reads and writes the __repair_view4_s32 view through __base_D_8007DA48; on the else path this local is uninitialized, and the target never accesses D_8007DA48 at this point. Target assembly at 0x80011220 explicitly forms base D_8008B3D8, loads offset +4 before the call, then stores the call result at +4. Independently, get_data_unit reports D_8008B3D8 at 0x8008B3D8 is exactly 4 bytes through D_8008B3DC; D_8008B3DC is a separately named 12-byte BSS unit at 0x8008B3DC with s32 at +0, used as s32 by 14 functions. Therefore do not encode D_8008B3D8+4 as a C access through the 4-byte object; candidate /tmp/dd-br-dec12-6/global_correction.c reads/writes the independently named D_8008B3DC symbol. This candidate also carries the target/caller-proven two-argument own prototype and single-argument func_8002AB14 correction from call_contract.c. Not yet compiled. Prior two identical compile attempts timed out at 20s (184683624375 and 184683624376), no scores.",
   "by": "manual-2bc5dba5830b4209",
@@ -9173,15 +9148,6 @@
   "created_at": 1797036839.261756,
   "score_before": 625,
   "score_after": 625
- },
- {
-  "function": "func_80038EF0",
-  "text": "Additional correctness warning: historical best declares func_8001AC48, func_8003812C and func_80046230 as s32 functions without parameter prototypes, whereas all three exact matched callees are void(void *). Corrected defined-offset and prototypes are KMC950 attempt 184683624380 revision 735c5bb7cbfddfff1179 and SN730 trial b9bca6969c1faa639899. Historical best remains different source. Original type of func_8003FE98 is uncertain, though target reads a1 and returns -1 or 0..4.",
-  "by": "manual-cd721a0825c544ac",
-  "created_at": 1797036927.740613,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
  },
  {
   "function": "initPlayerSlot",
@@ -9271,24 +9237,6 @@
   "score_before": 30241,
   "score_after": 30241,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85279fc2589736c65b36259ed42c71a622f32c2b65bb58fba466243999ec28e3"
- },
- {
-  "function": "func_80038EF0",
-  "text": "Hand-off of func_80038EF0: best 950 (13 differing rows) in /tmp/dd-80038ef0-evidence/matchedprotos.c.\n\nRemaining rows (marker | target | candidate):\n  i | beqz $a2, 0x64 | beqz $a2, 0x68\n  i | lui $v0, %hi(D_8008BA90) | lui $v1, %hi(D_8008BAA4)\n  i | addiu $v1, $v0, %lo(D_8008BA90) | addiu $v1, $v1, %lo(D_8008BAA4)\n  i | lw $v0, 0x14($v1) | lw $v0, ($v1)\n  o | lui $a0, %hi(D_80082F00) | nop\n  i | sw $v0, 0x14($v1) | sw $v0, ($v1)\n  o |  | lui $a0, %hi(D_80082F00)\n  o | move $a0, $s1 | \n  o |  | move $a0, $s1\n  o |  | andi $a1, $s2, 0xff\n  o |  | addiu $v0, $zero, 1\n  o | andi $a1, $s2, 0xff | \n  o | addiu $v0, $zero, 1 | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - Target-backed sibling frame: KMC 1602 to 1070; early base address formation: 950.\n  - Defined offset and exact matched void prototypes tie 950, attempt 184683624380; historical best remains different.\n  - SN281 O2 corrected source 730, trial b9bca6969c1faa639899; mapped full flags also 730. Scheduler flags, alternate O1, padded struct, selector and index locals did not improve.\n\nFindings:\nHistorical best may form base-4 for selector zero and has incompatible s32 declarations for three exact matched void callees. Corrected source and evidence preserved in /tmp/dd-80038ef0-evidence. Stack layout is supported by matching siblings and exact target operations; high-level object identity inferred. Remaining target D_8008BA90+0x14 addressing differs from D_8008BAA4; excluded global_read_via_base family was not tried. SN experiment does not apply the profile.",
-  "by": "manual-cd721a0825c544ac",
-  "created_at": 1797038888.507388,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
- },
- {
-  "function": "func_80038EF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clock-authorized handoff: corrected KMC950 attempt 184683624380 and SN730 trial b9bca6969c1faa639899. Historical best source has potentially undefined base-4 intermediate and incompatible declarations; use corrected source in /tmp/dd-80038ef0-evidence/matchedprotos.c. Full stack, profile and excluded global-base evidence recorded in notes.",
-  "by": "manual-cd721a0825c544ac",
-  "created_at": 1797038894.11831,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
  },
  {
   "function": "func_80020178",
@@ -10510,15 +10458,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bc85cef6969489c098f65282997e285750e5786c8dfdc404bb7d1e93e236e4e4"
  },
  {
-  "function": "func_80038EF0",
-  "text": "Current-claim diagnostics (br-dec12-8a): Current KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2 source/profile score remains 950. Argument-lifetime candidate trial 704da22025db54977632 (exact source SHA b90633e06028c8e4023a9ca43225c23c0a5c7f1e6ce30b3d8aa93310156e1c74) tied 950; compiler still placed `lui $a0,%hi(D_80082F00)` after the conditional rather than in target BNEZ delay slot. Target-shaped sentinel goto trial b78e44429cac4e92c242 also tied 950 with identical key mismatch. It preserved: nonzero sentinel skips D_8008E9E0 read/store; zero reads/stores before same calls. No candidate applied. Target/access evidence: target reads/writes D_8008BA90+0x14, while saved source uses D_8008BAA4 directly. Data units: BA90 extent 8 bytes, BA98 extent 16 bytes, BAA4 extent 4 bytes inside BA98 by address (+0xC). Six other functions use BA90+0x14 as s32. This supports address equivalence but not common C-object provenance; cross-object base/alias rewrite remains excluded.",
-  "by": "manual-e2971df566ed4ae2",
-  "created_at": 1797055702.787323,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
- },
- {
   "function": "func_80019ACC",
   "text": "Further corrected 12955 source /tmp/brunswick-terra3y-evidence/wrap-add.c (attempt 184683624601) includes target byte-adjusted virtual receivers, vtable load after the second func_8002BFC8, narrowing of func_8002C8E8 to s16, defined s16 comparison, direct D_8008ABD4 load and target-wrapping accumulator/subtraction arithmetic. Signed division retains C undefined behavior on invalid divisor/INT_MIN/-1, while target traps there. The exact original object effective types and D_80081AD0 array bounds remain unknown. Saved 12940 is not fully faithful as noted above.",
   "by": "manual-143ba59a66d842e0",
@@ -10553,24 +10492,6 @@
   "score_before": 12942,
   "score_after": 12942,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_80038EF0",
-  "text": "Hand-off of func_80038EF0: best 950 (13 differing rows) in /private/tmp/dd-br-dec12-8a/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  i | beqz $a2, 0x64 | beqz $a2, 0x68\n  i | lui $v0, %hi(D_8008BA90) | lui $v1, %hi(D_8008BAA4)\n  i | addiu $v1, $v0, %lo(D_8008BA90) | addiu $v1, $v1, %lo(D_8008BAA4)\n  i | lw $v0, 0x14($v1) | lw $v0, ($v1)\n  o | lui $a0, %hi(D_80082F00) | nop\n  i | sw $v0, 0x14($v1) | sw $v0, ($v1)\n  o |  | lui $a0, %hi(D_80082F00)\n  o | move $a0, $s1 | \n  o |  | move $a0, $s1\n  o |  | andi $a1, $s2, 0xff\n  o |  | addiu $v0, $zero, 1\n  o | andi $a1, $s2, 0xff | \n  o | addiu $v0, $zero, 1 | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - current saved KMC baseline: 950 (rechecked)\n  - corrected matched void prototypes and defined selector offset: KMC 950; SN281 O2 730\n  - temp_a0 argument-lifetime diagnostic 704da22025db54977632: KMC 950\n  - sentinel goto control-flow diagnostic b78e44429cac4e92c242: KMC 950\n  - declaration_order swap __base_D_8008E9B0 before __base_D_8008BAA4: KMC 950\n\nFindings:\nSaved source revision 176499a750fe632dbf09, SHA256 176499a750fe632dbf09bfa99b0372b41cfe3194172581b7e1b0409ef72871cd; path /private/tmp/dd-br-dec12-8a/start/best.c. The corrected defined-offset and exact matched void prototypes source is preserved at /private/tmp/pool5-38ef0-corrected.json (source body) and /private/tmp/dd-80038ef0-evidence/matchedprotos.c; temporary argument and goto candidates are /private/tmp/dd-dec12-8a-arg-lifetime.c and /private/tmp/dd-dec12-8a-sentinel-goto.c. Best remains 950, 13 differing rows. Target uses D_8008BA90+0x14; source uses D_8008BAA4. Data evidence: BA90 unit extent 8 bytes, BA98 unit extent 16 bytes, BAA4 separate 4-byte unit within BA98 by address (+0xC); six other functions use BA90+0x14 as s32. This confirms address equivalence but not common C object provenance; cross-object base/alias rewrite remains excluded. Historical source has a potentially undefined index-base-minus-four intermediate and incompatible s32 prototypes for three matched void callees; use the corrected source for future work. The tried goto form preserves conditional reads/stores and call sequence but scores unchanged. No compiler/profile was applied.",
-  "by": "manual-e2971df566ed4ae2",
-  "created_at": 1797056691.79955,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
- },
- {
-  "function": "func_80038EF0",
-  "text": "handed off at 950: see the note (5 approaches tried)",
-  "by": "manual-e2971df566ed4ae2",
-  "created_at": 1797056691.812774,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
  },
  {
   "function": "func_800468F4",
@@ -14491,15 +14412,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04d3f8f8d9fdcf66c35c6a9656175c1daecce5ff77cdd3bbaa26f81a17b4cb0e"
  },
  {
-  "function": "func_80038EF0",
-  "text": "Tried 4 compiles, none better than saved 950 (best candidate 1080-1130). Stack block matches the three-pair layout used in func_80022560 (struct {void*p0; s32 pad0; void*p1; s32 pad1;} t[3], 0x10 stride) and the arg2/arg1/0x1C/0x20 tail. Remaining diff: the D_8008BA90+0x14 access (target: lui v0,%hi(D_8008BA90); addiu v1,v0,%lo; lw 0x14(v1)); writing it as a named base pointer or s32 array index gets folded into D_8008BAA4 direct access. Next step: force the base pointer via a value the compiler cannot fold (e.g. a volatile-free helper or a struct member of a pointer-typed extern), then check the 0x20 tail (sll/addu from func_8003FE98 result) and the lui a0 D_80082F00 placement.",
-  "by": "claude-haiku-69",
-  "created_at": 1797207397.207018,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
- },
- {
   "function": "loadPlayerSave",
   "text": "Best this session: 880 (fresh C with a 16-byte block-copy loop helper: s32 w[4] struct copies, dst=&D_8007DA48 then D_8007F618, src=arg0+0x18 then arg0+0x1DC, 1-word and 3-word tails, D_8007DA40 = arg0[0x10]). Structure matches; remaining differences are register choice only: target uses v0=dst, v1=src, a1=loop end in the first loop; ours gives dst a1 and end a2. Declaration reordering (end first) gave the same 880. The saved 1020 candidate is a worse structure. Next step: try separate loop variables with explicit s32 pointer types (s32 *dst, *src, *end) or compile_patch on revision aa00569603dfa647ee5c swapping the first loop's dst/end roles.",
   "by": "claude-haiku-69",
@@ -14862,14 +14774,6 @@
   "created_at": 1797267871.221743,
   "score_before": 1310,
   "score_after": 1243
- },
- {
-  "function": "func_80038EF0",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 730 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 950 under its own settings, so func_80038EF0 now builds with it (this function only; score 730). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267876.5042639,
-  "score_before": 950,
-  "score_after": 730
  },
  {
   "function": "func_80015540",
@@ -20769,5 +20673,101 @@
   "score_before": 696,
   "score_after": 696,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:155b070a06450aa725cc95e33f10b5991c8293affa82bcb11d6bc779997de1ad"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Profile probe: this saved C scores 1322 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1602 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345561.980267,
+  "score_before": 1602,
+  "score_after": 1322
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Profile probe: this saved C scores 1322 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1602 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796354695.70016,
+  "score_before": 1602,
+  "score_after": 1322
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Correctness warning: saved historical best 950 forms D_8008E9B0-4 as an intermediate when func_8003FE98 returns -1 (e.g. selector 0), potentially undefined pointer arithmetic. Equivalent defined-offset candidate is attempt 184683624373, revision e822a50d26d9dd68a442; compute 4*index+12 before adding base (offsets 8..28). Exact SN281 O2 corrected-source score730 compiler experiment is 4ef47a517d67aa5812ef; it does not apply the compiler. Frame uses 8-byte-spaced stack slots supported by exact-matched siblings func_800163B0 and func_8001B858 and this target\u2019s loads/stores; original high-level object identity is inferred. Remaining structural mismatch is global addressing D_8008BA90+0x14 versus D_8008BAA4; excluded global_read_via_base family was not tried.",
+  "by": "manual-cd721a0825c544ac",
+  "created_at": 1797036738.354683,
+  "score_before": 1162,
+  "score_after": 950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Additional correctness warning: historical best declares func_8001AC48, func_8003812C and func_80046230 as s32 functions without parameter prototypes, whereas all three exact matched callees are void(void *). Corrected defined-offset and prototypes are KMC950 attempt 184683624380 revision 735c5bb7cbfddfff1179 and SN730 trial b9bca6969c1faa639899. Historical best remains different source. Original type of func_8003FE98 is uncertain, though target reads a1 and returns -1 or 0..4.",
+  "by": "manual-cd721a0825c544ac",
+  "created_at": 1797036927.740613,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Hand-off of func_80038EF0: best 950 (13 differing rows) in /tmp/dd-80038ef0-evidence/matchedprotos.c.\n\nRemaining rows (marker | target | candidate):\n  i | beqz $a2, 0x64 | beqz $a2, 0x68\n  i | lui $v0, %hi(D_8008BA90) | lui $v1, %hi(D_8008BAA4)\n  i | addiu $v1, $v0, %lo(D_8008BA90) | addiu $v1, $v1, %lo(D_8008BAA4)\n  i | lw $v0, 0x14($v1) | lw $v0, ($v1)\n  o | lui $a0, %hi(D_80082F00) | nop\n  i | sw $v0, 0x14($v1) | sw $v0, ($v1)\n  o |  | lui $a0, %hi(D_80082F00)\n  o | move $a0, $s1 | \n  o |  | move $a0, $s1\n  o |  | andi $a1, $s2, 0xff\n  o |  | addiu $v0, $zero, 1\n  o | andi $a1, $s2, 0xff | \n  o | addiu $v0, $zero, 1 | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - Target-backed sibling frame: KMC 1602 to 1070; early base address formation: 950.\n  - Defined offset and exact matched void prototypes tie 950, attempt 184683624380; historical best remains different.\n  - SN281 O2 corrected source 730, trial b9bca6969c1faa639899; mapped full flags also 730. Scheduler flags, alternate O1, padded struct, selector and index locals did not improve.\n\nFindings:\nHistorical best may form base-4 for selector zero and has incompatible s32 declarations for three exact matched void callees. Corrected source and evidence preserved in /tmp/dd-80038ef0-evidence. Stack layout is supported by matching siblings and exact target operations; high-level object identity inferred. Remaining target D_8008BA90+0x14 addressing differs from D_8008BAA4; excluded global_read_via_base family was not tried. SN experiment does not apply the profile.",
+  "by": "manual-cd721a0825c544ac",
+  "created_at": 1797038888.507388,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clock-authorized handoff: corrected KMC950 attempt 184683624380 and SN730 trial b9bca6969c1faa639899. Historical best source has potentially undefined base-4 intermediate and incompatible declarations; use corrected source in /tmp/dd-80038ef0-evidence/matchedprotos.c. Full stack, profile and excluded global-base evidence recorded in notes.",
+  "by": "manual-cd721a0825c544ac",
+  "created_at": 1797038894.11831,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Current-claim diagnostics (br-dec12-8a): Current KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2 source/profile score remains 950. Argument-lifetime candidate trial 704da22025db54977632 (exact source SHA b90633e06028c8e4023a9ca43225c23c0a5c7f1e6ce30b3d8aa93310156e1c74) tied 950; compiler still placed `lui $a0,%hi(D_80082F00)` after the conditional rather than in target BNEZ delay slot. Target-shaped sentinel goto trial b78e44429cac4e92c242 also tied 950 with identical key mismatch. It preserved: nonzero sentinel skips D_8008E9E0 read/store; zero reads/stores before same calls. No candidate applied. Target/access evidence: target reads/writes D_8008BA90+0x14, while saved source uses D_8008BAA4 directly. Data units: BA90 extent 8 bytes, BA98 extent 16 bytes, BAA4 extent 4 bytes inside BA98 by address (+0xC). Six other functions use BA90+0x14 as s32. This supports address equivalence but not common C-object provenance; cross-object base/alias rewrite remains excluded.",
+  "by": "manual-e2971df566ed4ae2",
+  "created_at": 1797055702.787323,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Hand-off of func_80038EF0: best 950 (13 differing rows) in /private/tmp/dd-br-dec12-8a/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  i | beqz $a2, 0x64 | beqz $a2, 0x68\n  i | lui $v0, %hi(D_8008BA90) | lui $v1, %hi(D_8008BAA4)\n  i | addiu $v1, $v0, %lo(D_8008BA90) | addiu $v1, $v1, %lo(D_8008BAA4)\n  i | lw $v0, 0x14($v1) | lw $v0, ($v1)\n  o | lui $a0, %hi(D_80082F00) | nop\n  i | sw $v0, 0x14($v1) | sw $v0, ($v1)\n  o |  | lui $a0, %hi(D_80082F00)\n  o | move $a0, $s1 | \n  o |  | move $a0, $s1\n  o |  | andi $a1, $s2, 0xff\n  o |  | addiu $v0, $zero, 1\n  o | andi $a1, $s2, 0xff | \n  o | addiu $v0, $zero, 1 | \n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - current saved KMC baseline: 950 (rechecked)\n  - corrected matched void prototypes and defined selector offset: KMC 950; SN281 O2 730\n  - temp_a0 argument-lifetime diagnostic 704da22025db54977632: KMC 950\n  - sentinel goto control-flow diagnostic b78e44429cac4e92c242: KMC 950\n  - declaration_order swap __base_D_8008E9B0 before __base_D_8008BAA4: KMC 950\n\nFindings:\nSaved source revision 176499a750fe632dbf09, SHA256 176499a750fe632dbf09bfa99b0372b41cfe3194172581b7e1b0409ef72871cd; path /private/tmp/dd-br-dec12-8a/start/best.c. The corrected defined-offset and exact matched void prototypes source is preserved at /private/tmp/pool5-38ef0-corrected.json (source body) and /private/tmp/dd-80038ef0-evidence/matchedprotos.c; temporary argument and goto candidates are /private/tmp/dd-dec12-8a-arg-lifetime.c and /private/tmp/dd-dec12-8a-sentinel-goto.c. Best remains 950, 13 differing rows. Target uses D_8008BA90+0x14; source uses D_8008BAA4. Data evidence: BA90 unit extent 8 bytes, BA98 unit extent 16 bytes, BAA4 separate 4-byte unit within BA98 by address (+0xC); six other functions use BA90+0x14 as s32. This confirms address equivalence but not common C object provenance; cross-object base/alias rewrite remains excluded. Historical source has a potentially undefined index-base-minus-four intermediate and incompatible s32 prototypes for three matched void callees; use the corrected source for future work. The tried goto form preserves conditional reads/stores and call sequence but scores unchanged. No compiler/profile was applied.",
+  "by": "manual-e2971df566ed4ae2",
+  "created_at": 1797056691.79955,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "handed off at 950: see the note (5 approaches tried)",
+  "by": "manual-e2971df566ed4ae2",
+  "created_at": 1797056691.812774,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Tried 4 compiles, none better than saved 950 (best candidate 1080-1130). Stack block matches the three-pair layout used in func_80022560 (struct {void*p0; s32 pad0; void*p1; s32 pad1;} t[3], 0x10 stride) and the arg2/arg1/0x1C/0x20 tail. Remaining diff: the D_8008BA90+0x14 access (target: lui v0,%hi(D_8008BA90); addiu v1,v0,%lo; lw 0x14(v1)); writing it as a named base pointer or s32 array index gets folded into D_8008BAA4 direct access. Next step: force the base pointer via a value the compiler cannot fold (e.g. a volatile-free helper or a struct member of a pointer-typed extern), then check the 0x20 tail (sll/addu from func_8003FE98 result) and the lui a0 D_80082F00 placement.",
+  "by": "claude-haiku-69",
+  "created_at": 1797207397.207018,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ba4e4821d2545b6cbc00c474492eeb3c279a23148672eac6dd7ac4977ee28e8f"
+ },
+ {
+  "function": "func_80038EF0",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 730 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 950 under its own settings, so func_80038EF0 now builds with it (this function only; score 730). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267876.5042639,
+  "score_before": 950,
+  "score_after": 730
  }
 ]

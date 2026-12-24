@@ -26,16 +26,15 @@ extern char D_8008E9B0[];
 extern s32 blinkTimer;
 extern char emptyRootObject7[];
 
+struct GS { char pad[0x14]; s32 f14; };
 void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
-    int *__base_D_8008BAA4;
     char *__base_D_8008E9B0;
     s32 *stack_slots[12];
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     if (arg2 != 0) {
-        __base_D_8008BAA4 = &D_8008BAA4;
-        if ((*__base_D_8008BAA4) == 0) {
-            (*__base_D_8008BAA4) = (s32) blinkTimer;
+        if (((struct GS *) gameState)->f14 == 0) {
+            ((struct GS *) gameState)->f14 = blinkTimer;
         }
         waitVoiceSlots(D_80082F00);
         loadVoiceTables(voiceSlotBase);
