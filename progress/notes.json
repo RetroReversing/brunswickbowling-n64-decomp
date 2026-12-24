@@ -2844,14 +2844,6 @@
   "score_after": 2826
  },
  {
-  "function": "func_80022624",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 3628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345728.570312,
-  "score_before": 3628,
-  "score_after": 2738
- },
- {
   "function": "func_80029FE4",
   "text": "Profile probe: this saved C scores 6305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 7825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3754,14 +3746,6 @@
   "created_at": 1796384907.427794,
   "score_before": 3305,
   "score_after": 2826
- },
- {
-  "function": "func_80022624",
-  "text": "Profile probe: this saved C scores 2738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796385813.6876318,
-  "score_before": 3628,
-  "score_after": 2738
  },
  {
   "function": "func_80031404",
@@ -5167,15 +5151,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b70be86c7fc1499b21e20aad0e2ebe1fe06af7a3f49f61fde6a7ae29738508cc"
  },
  {
-  "function": "func_80022624",
-  "text": "Hand-off of func_80022624: best 3238 (44 differing rows) in /tmp/dd-br-dec11-2i/start/split_guards.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x20\n  > |  | move $v1, $a2\n  r | move $a3, $a0 | move $a2, $a0\n  s | sw $ra, 0x44($sp) | sw $ra, 0x1c($sp)\n  s | sw $s0, 0x40($sp) | sw $s0, 0x18($sp)\n  r | bnel $a2, $v0, 0xe8 | bnel $v1, $v0, 0xd8\n  > |  | lw $v1, ($a2)\n  o |  | sw $v1, 0x10($sp)\n  > |  | lw $v0, 4($a2)\n  o |  | sw $v0, 4($v1)\n  i | lw $v1, ($a3) | lw $v1, 4($a2)\n  i | lw $v0, 4($a3) | lw $v0, ($a2)\n  o | sw $v0, 4($v1) | \n  < | lw $v1, 4($a3) | \n  < | lw $v0, ($a3) | \n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  i | lui $v0, %hi(D_8008BA90) | lui $v0, %hi(D_8008BA98)\n  i | addiu $v0, $v0, %lo(D_8008BA90) | addiu $v0, $v0, %lo(D_8008BA98)\n  < | addiu $v0, $v0, 8 | \n  < | sw $zero, 0x14($a3) | \n  < | sw $s0, 0x18($sp) | \n  < | sw $s0, 0x30($sp) | \n  i | sw $s0, 0x28($sp) | sw $zero, 0x14($a2)\n  s | sw $v0, 0x38($sp) | sw $v0, 0x10($sp)\n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  < | sw $v0, 0x20($sp) | \n  o | sw $v1, 0x10($sp) | move $a2, $a0\n  o |  | addiu $v0, $zero, 0x14\n  > |  | lui $at, %hi(D_8008C906)\n  > |  | sh $v0, %lo(D_8008C906)($at)\n  o |  | jal func_800375C0\n  o | addiu $v0, $zero, 0x14 | \n  o | jal func_800375C0 | \n  < | sh $v0, 0x12($a0) | \n  i | addiu $a1, $zero, 5 | addiu $v0, $zero, 1\n  i | lui $v0, %hi(D_80083AF0) | lui $at, %hi(D_80083B8C)\n  | | addiu $v0, $v0, %lo(D_80083AF0) | sw $v0, %lo(D_80083B8C)($at)\n  | | addiu $v1, $zero, 1 | lui $at, %hi(D_80083B90)\n  i | sw $v1, 0x9c($v0) | sw $v0, %lo(D_80083B90)($at)\n  ... 4 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $a3 (1 row):\n  why not $a3: its own copy preference for $a2 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-argument copy: insn 94 puts a copy of pseudo 75 into $a2 for the call to func_8001C210 (insn 96), argument 3, C line 56. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.86)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: pseudo 75 conflicts with it and was allocated first (priority 0.86 > 0.40) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: incoming-argument copy: insn 8 takes parameter 3 ($a2), C 32: s32 func_80022624(void *arg0_in, s32 arg1, s32 arg2) {.\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.86)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 94 sets $a2 as argument 3 of the call to func_8001C210 (insn 96), C line 56 while pseudo 85 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 94 puts a copy of pseudo 75 into $a2 for the call to func_8001C210 (insn 96), argument 3, C line 56. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - original saved best: 3568 (rechecked)\n  - C210 exact two-argument typed prototype + dropped arg0: 3828 on pre-split source\n  - C210 dropped arg0 with unprototyped declaration: 3828 on pre-split source\n  - BDE4 dropped third sp18 arg: 4337 on pre-split source\n  - BDE4 third actual changed to arg2: 4157 on pre-split source\n  - split early guards: 3238, new best\n  - D_80083AF0 base+offset stores: 3238, same diff\n  - split guards plus two-argument C210: 3327\n\nFindings:\nKMC gcc-2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2. Ta",
-  "by": "manual-4af5d192946a480a",
-  "created_at": 1796978839.069552,
-  "score_before": 3158,
-  "score_after": 3158,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
- },
- {
   "function": "formatOrdinal",
   "text": "Verified semantic error in saved best: its switch assigns case 3 -> 0x6E (n) and case 2 -> 0x72 (r), but target assembly does the reverse: the `beq v1,2` edge reaches .L80025168 with `addiu v0,0x6E`, while the case-3 edge reaches .L80025170 with `addiu v0,0x72`; case1 remains s,t. Swapping just these two constants produced KMC score3115 (saved best3095), so keep the better saved candidate until a faithful combined edit improves it. Tested source: /tmp/dd-br-dec11-2a/candidate_case_constants.c. Target evidence from `get_assembly` for func_80025084, lines around .L80025158-.L8002517C.",
   "by": "manual-19c29976b47a4ab8",
@@ -5756,15 +5731,6 @@
   "score_before": 435,
   "score_after": 235,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2477a2857c1726280f09c72496c66a40a4636aa2c037738e825b8a88a05bc532"
- },
- {
-  "function": "func_80022624",
-  "text": "Profile probe: this saved C scores 2693 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002137.457029,
-  "score_before": 3238,
-  "score_after": 2693,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
  },
  {
   "function": "pushSlotRecord",
@@ -10471,15 +10437,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96f3d3afa5009675ed81189edeadbb4fdd3cdb9ee9a08d27ee54a7f2c859d849"
  },
  {
-  "function": "func_80022624",
-  "text": "Best 2492 (rev 3e2daac8f8320a3c7a48). Shape: ((void**)*(void**)(arg0+4))[0] = *(void**)arg0; ((void**)*(void**)arg0)[1] = *(void**)(arg0+4); arg0+0x14 = 0; struct Rec loc[5] with loc[1]/[3]/[4].p = D_80082F78 and loc[2].p = loc[3].p after func_8001C210; sp38 void*; func_8001BDE4(D_80082F78, D_800833B0, loc[1].p) and the tail D_8008C906/800375C0/800149E4/D_80083B8C/D_80083B90/8004217C. Frame 0x48 (s0, ra) matches. Why it can't get closer by source edits: the target materialises D_8008BA90 with lui/addiu and adds 8 with a separate addiu (sp38 = D_8008BA90 + 8). Every source form tried folds it to D_8008BA98: (void*)((s8*)D_8008BA90+8), (s32)D_8008BA90+8, tab=D_8008BA90 then tab+8, sp38=D_8008BA90 then sp38=(s8*)sp38+8. Also tried 2642 variants. Next step: find a non-foldable way to express the address (for example a different declared type for D_8008BA90 so the +8 is not a constant offset, or a data-unit view of that symbol), then re-check the lbu/lui block and reload order of the unlink stores (target reloads 4(a3) then (a3)).",
-  "by": "claude-haiku-68",
-  "created_at": 1797189293.2806778,
-  "score_before": 3158,
-  "score_after": 2492,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
- },
- {
   "function": "accumulateFrameStep",
   "text": "Best 980 (84.4%) with sn-free own-profile compile: volatile f64 sp[3] holds the three cross products (sp[0]=a1[8]*a2[0x10]-a1[0x10]*a2[8], sp[1]=a1[0x10]*a2[0]-a1[0]*a2[0x10], sp[2]=a1[0]*a2[8]-a1[8]*a2[0]); base = D_8007C4F0 assigned after the spills; temp_v0 = arg0*0xC8 + base; then +=sp*D_80073498 into 0x68/0x70/0x78, += arg2[0]/arg2[8] into 0x50/0x58, and temp_copy load of 0x60 then 0x60 = arg2[0x10] + temp_copy. Remaining diff is register allocation of the f64 loads (target f6 for a1[8], our f4) and the order of the a2[0x10]/a1[0x10] loads; the target frame addiu sp is after the first loads. Tried: temp for the first product (no change), base before/after spills (980 after moving it). Next step (untested): try a 2-element spill split or swap the operand order in each product (a2*a1) to shift the f-register choice.",
   "by": "claude-haiku-69",
@@ -11975,14 +11932,6 @@
   "score_before": 2324,
   "score_after": 2324,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4dea1f33e579f5275e31dfaf45e6aa5219654b3117a7f7a7c1047df73b3c90c"
- },
- {
-  "function": "func_80022624",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1722 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2392 under its own settings, so func_80022624 now builds with it (this function only; score 1722). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267998.981075,
-  "score_before": 2392,
-  "score_after": 1722
  },
  {
   "function": "func_80051398",
@@ -20769,5 +20718,56 @@
   "score_before": 1561,
   "score_after": 1561,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d17b2d30078138a73550500ad477e8f8c9b5ed6c3be36aa21132581069fd95ab"
+ },
+ {
+  "function": "func_80022624",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 3628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345728.570312,
+  "score_before": 3628,
+  "score_after": 2738
+ },
+ {
+  "function": "func_80022624",
+  "text": "Profile probe: this saved C scores 2738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796385813.6876318,
+  "score_before": 3628,
+  "score_after": 2738
+ },
+ {
+  "function": "func_80022624",
+  "text": "Hand-off of func_80022624: best 3238 (44 differing rows) in /tmp/dd-br-dec11-2i/start/split_guards.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x20\n  > |  | move $v1, $a2\n  r | move $a3, $a0 | move $a2, $a0\n  s | sw $ra, 0x44($sp) | sw $ra, 0x1c($sp)\n  s | sw $s0, 0x40($sp) | sw $s0, 0x18($sp)\n  r | bnel $a2, $v0, 0xe8 | bnel $v1, $v0, 0xd8\n  > |  | lw $v1, ($a2)\n  o |  | sw $v1, 0x10($sp)\n  > |  | lw $v0, 4($a2)\n  o |  | sw $v0, 4($v1)\n  i | lw $v1, ($a3) | lw $v1, 4($a2)\n  i | lw $v0, 4($a3) | lw $v0, ($a2)\n  o | sw $v0, 4($v1) | \n  < | lw $v1, 4($a3) | \n  < | lw $v0, ($a3) | \n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  i | lui $v0, %hi(D_8008BA90) | lui $v0, %hi(D_8008BA98)\n  i | addiu $v0, $v0, %lo(D_8008BA90) | addiu $v0, $v0, %lo(D_8008BA98)\n  < | addiu $v0, $v0, 8 | \n  < | sw $zero, 0x14($a3) | \n  < | sw $s0, 0x18($sp) | \n  < | sw $s0, 0x30($sp) | \n  i | sw $s0, 0x28($sp) | sw $zero, 0x14($a2)\n  s | sw $v0, 0x38($sp) | sw $v0, 0x10($sp)\n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  < | sw $v0, 0x20($sp) | \n  o | sw $v1, 0x10($sp) | move $a2, $a0\n  o |  | addiu $v0, $zero, 0x14\n  > |  | lui $at, %hi(D_8008C906)\n  > |  | sh $v0, %lo(D_8008C906)($at)\n  o |  | jal func_800375C0\n  o | addiu $v0, $zero, 0x14 | \n  o | jal func_800375C0 | \n  < | sh $v0, 0x12($a0) | \n  i | addiu $a1, $zero, 5 | addiu $v0, $zero, 1\n  i | lui $v0, %hi(D_80083AF0) | lui $at, %hi(D_80083B8C)\n  | | addiu $v0, $v0, %lo(D_80083AF0) | sw $v0, %lo(D_80083B8C)($at)\n  | | addiu $v1, $zero, 1 | lui $at, %hi(D_80083B90)\n  i | sw $v1, 0x9c($v0) | sw $v0, %lo(D_80083B90)($at)\n  ... 4 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $a3 (1 row):\n  why not $a3: its own copy preference for $a2 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-argument copy: insn 94 puts a copy of pseudo 75 into $a2 for the call to func_8001C210 (insn 96), argument 3, C line 56. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.86)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: pseudo 75 conflicts with it and was allocated first (priority 0.86 > 0.40) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: incoming-argument copy: insn 8 takes parameter 3 ($a2), C 32: s32 func_80022624(void *arg0_in, s32 arg1, s32 arg2) {.\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.86)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 94 sets $a2 as argument 3 of the call to func_8001C210 (insn 96), C line 56 while pseudo 85 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 94 puts a copy of pseudo 75 into $a2 for the call to func_8001C210 (insn 96), argument 3, C line 56. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - original saved best: 3568 (rechecked)\n  - C210 exact two-argument typed prototype + dropped arg0: 3828 on pre-split source\n  - C210 dropped arg0 with unprototyped declaration: 3828 on pre-split source\n  - BDE4 dropped third sp18 arg: 4337 on pre-split source\n  - BDE4 third actual changed to arg2: 4157 on pre-split source\n  - split early guards: 3238, new best\n  - D_80083AF0 base+offset stores: 3238, same diff\n  - split guards plus two-argument C210: 3327\n\nFindings:\nKMC gcc-2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2. Ta",
+  "by": "manual-4af5d192946a480a",
+  "created_at": 1796978839.069552,
+  "score_before": 3158,
+  "score_after": 3158,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
+ },
+ {
+  "function": "func_80022624",
+  "text": "Profile probe: this saved C scores 2693 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3238 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002137.457029,
+  "score_before": 3238,
+  "score_after": 2693,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
+ },
+ {
+  "function": "func_80022624",
+  "text": "Best 2492 (rev 3e2daac8f8320a3c7a48). Shape: ((void**)*(void**)(arg0+4))[0] = *(void**)arg0; ((void**)*(void**)arg0)[1] = *(void**)(arg0+4); arg0+0x14 = 0; struct Rec loc[5] with loc[1]/[3]/[4].p = D_80082F78 and loc[2].p = loc[3].p after func_8001C210; sp38 void*; func_8001BDE4(D_80082F78, D_800833B0, loc[1].p) and the tail D_8008C906/800375C0/800149E4/D_80083B8C/D_80083B90/8004217C. Frame 0x48 (s0, ra) matches. Why it can't get closer by source edits: the target materialises D_8008BA90 with lui/addiu and adds 8 with a separate addiu (sp38 = D_8008BA90 + 8). Every source form tried folds it to D_8008BA98: (void*)((s8*)D_8008BA90+8), (s32)D_8008BA90+8, tab=D_8008BA90 then tab+8, sp38=D_8008BA90 then sp38=(s8*)sp38+8. Also tried 2642 variants. Next step: find a non-foldable way to express the address (for example a different declared type for D_8008BA90 so the +8 is not a constant offset, or a data-unit view of that symbol), then re-check the lbu/lui block and reload order of the unlink stores (target reloads 4(a3) then (a3)).",
+  "by": "claude-haiku-68",
+  "created_at": 1797189293.2806778,
+  "score_before": 3158,
+  "score_after": 2492,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
+ },
+ {
+  "function": "func_80022624",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1722 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2392 under its own settings, so func_80022624 now builds with it (this function only; score 1722). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267998.981075,
+  "score_before": 2392,
+  "score_after": 1722
  }
 ]
