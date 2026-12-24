@@ -1,0 +1,86 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 func_8001DAD8();
+s32 initMenuRecord();
+s32 func_80023634();
+s32 initFaceSprites();
+s32 freeObjectSpriteGroup();
+extern char D_80075304[];
+extern char D_8007531C[];
+extern char D_80075334[];
+
+extern char D_800834E0[];
+extern char D_80083534[];
+extern char selectMenuList[];
+extern s32 D_800835DC;
+extern s32 D_800835E0;
+extern s32 selectMenuListPtr;
+extern s32 selectMenuOwner;
+extern char scoreScreenObj[];
+
+extern s32 gotoMapSpecial;
+extern s32 addPlayerByConfigId;
+extern s32 setPendingVoiceValue;
+
+typedef struct {
+    char pad0[0x50];
+    s32 m50;
+} Rec_func_8001DBF4_arg0;
+typedef struct {
+    s32 m0;
+    s32 m4;
+    void *m8;
+    s32 mC;
+} Rec_func_8001DBF4_var_a0;
+
+typedef struct { s32 id; char pad[0x14]; } Cfg;
+typedef struct { s32 m0; s32 m4; void *m8; s32 mC; } Ent;
+extern Cfg playerConfigs[];
+extern Ent D_800991C0[];
+
+void func_8001DBF4(void *arg0) {
+    s32 i;
+
+    initMenuRecord(arg0);
+    D_800835DC = -2;
+    (((Rec_func_8001DBF4_arg0 *) arg0)->m50) = -1;
+    D_800835E0 = -1;
+    for (i = 0; i < 7; i++) {
+        D_800991C0[i].m0 = playerConfigs[i].id;
+        if (arg0 == selectMenuList) {
+            D_800991C0[i].m4 = -1;
+        } else {
+            D_800991C0[i].m4 = selectMenuListPtr;
+        }
+        if (arg0 == D_800834E0) {
+            D_800991C0[i].m8 = &gotoMapSpecial;
+        } else if (arg0 == D_80083534) {
+            D_800991C0[i].m8 = &addPlayerByConfigId;
+        } else if (arg0 == selectMenuList) {
+            D_800991C0[i].m8 = &setPendingVoiceValue;
+        }
+        D_800991C0[i].mC = 0x16;
+    }
+    if (arg0 == D_800834E0) {
+        func_80023634(arg0, D_80075304, D_800991C0, 7, selectMenuOwner, 0);
+    } else if (arg0 == D_80083534) {
+        func_80023634(arg0, D_8007531C, D_800991C0, 7, selectMenuOwner, 0);
+    } else if (arg0 == selectMenuList) {
+        func_80023634(arg0, D_80075334, D_800991C0, 7, selectMenuOwner, 0);
+        freeObjectSpriteGroup(scoreScreenObj);
+        initFaceSprites(scoreScreenObj);
+    }
+    func_8001DAD8(arg0);
+}

@@ -11725,14 +11725,6 @@
   "score_after": 11075
  },
  {
-  "function": "func_8001DBF4",
-  "text": "Historical saved score 4190 has target-proven defects: func_800235F0 receives original arg0, its seven-record destination advances by 16 bytes rather than s32* + 0x10 (64 bytes), and D_800835E4 is read once before arg0+0x50 store, not every loop iteration. Non-submitted provisional KMC3965 diagnostic at /tmp/dd-8001dbf4-evidence/provisional.c corrects these. It is NOT proven faithful: exact C record object/effective type and existing callback object-versus-function declarations remain unverified. Historical source remains saved.",
-  "by": "manual-0b182ea0dffe4882",
-  "created_at": 1797063216.707242,
-  "score_before": 2870,
-  "score_after": 2870
- },
- {
   "function": "func_80030EF8",
   "text": "E4E4 type diagnostic 184683624695 started from corrected current revision 3a7ed5882c680f99aeab (row + A08 corrections). Matched sibling func_80013070 declares D_8007E4E4 as char[]; data unit is 168 bytes; RNG proof bounds temp_a2 to 0..6, so array byte offsets temp_a2*0x18+4 are 4..148. Replacing scalar extern/raw address arithmetic with `extern char D_8007E4E4[]` and direct byte indexing preserved read point and bounds, but produced identical instruction diff and score 20620. Current continuation revision 91592990f8f3977f9a02, attempt 184683624695; no promotion.",
   "by": "manual-26e10f24f697449f",
@@ -11740,14 +11732,6 @@
   "score_before": 17810,
   "score_after": 17810,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
- },
- {
-  "function": "func_8001DBF4",
-  "text": "Correction to preceding note: retained historical score is 2870; the same saved source rechecks at 4190 under current inputs. Callback-typed provisional source /tmp/dd-8001dbf4-evidence/callback.c also scores KMC3965. GotoMapSpecial, GotoMapByID and func_8001DA9C all have verified matched signature s32(s32); record effective type and extent still need proof. Neither diagnostic was submitted.",
-  "by": "manual-0b182ea0dffe4882",
-  "created_at": 1797063323.503824,
-  "score_before": 2870,
-  "score_after": 2870
  },
  {
   "function": "func_80030EF8",
@@ -11891,14 +11875,6 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caa3b757da973c9a890d38ebe1507440291c6cb6ac108767ee00376e98ad22d2"
- },
- {
-  "function": "func_8001DBF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Historical 2870 rechecks 4190; proven argument, stride and snapshot defects. Provisional 3965 sources and effective-type/record-extent caveats in app notes and /tmp/dd-8001dbf4-evidence. No diagnostic submitted.",
-  "by": "manual-0b182ea0dffe4882",
-  "created_at": 1797067458.332949,
-  "score_before": 2870,
-  "score_after": 2870
  },
  {
   "function": "func_80040D50",
@@ -16979,15 +16955,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18bdc4ae8a0a267e849a436cd19f4da69572c624e58dd6acad32167d0829b9f3"
  },
  {
-  "function": "func_8001DBF4",
-  "text": "Plain-C rewrite of the 7-entry init loop (record stride 0x10 at D_800991C0, source stride 0x18 from D_8007E4E4, arg0 == D_80083588/D_800834E0/D_80083534 selects m4/m8, mC=0x16, then func_80023634 call chain and func_8001DAD8 tail). Best measured this session: revision d2fd843c61192759e9f0 at 885 (91.6% match). Mismatch is mostly register allocation: target keeps loop counter in $a2 and hoists D_80083588 into $a3, and the target uses an index-based loop body with the pointer increments in different places. Pointer-style do/while variant (revision 8e638b8a8398ec5dfa9f) scored 2075, worse; it puts the D_800991C0 and D_8007E4E4 address loads inside the loop. Saved historical best is 270 (different source, not rechecked here). Next step: from revision d2fd843c61192759e9f0, try the loop with counter and pointers in the order that keeps D_800991C0 and D_8007E4E4 addresses hoisted before the first func_800235F0 call and check whether the target's `bne $s1,$a3` ordering needs m4 assigned before m0.",
-  "by": "claude-haiku-69",
-  "created_at": 1797271514.923775,
-  "score_before": 885,
-  "score_after": 885,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1cd2f3a21f6632312f72ab1e1f8b8833fefd2a7acdfad4af5eecd91d84e268cb"
- },
- {
   "function": "func_8002F2B8",
   "text": "Best this session: revision 1d6fa0b46d96b58ff9e5 at 2405 (78.1%). Full body rewritten as plain C: s1 flag from func_8003FD68(D_8008E9B0,0xFF,0x20A) and (s16)arg0->0x18 < 1; s16 decrement of arg0->0x18 with n==0 tail calling func_80043290/func_80043108/func_80022B18 and returning 1; n<0 path with the 0x2329 window check against D_8008E9E0 - arg0->0x14; the D_8008B3A4 record checks use the field at byte offset 0x44 (==9 and func_800315E0), D_8008B3A4 byte offset 0x18 for the other branch; tail calls func_80031350/func_8002110C/func_80021378/func_80021324/func_8002FFC0/func_80030EF8. Remaining differences are mostly register allocation (target keeps the arg in s0 and the flag in s1; the candidate swaps them) plus the trailing move $v1,$s1 and the branch orientation. Tried: a stub body (6575, dropped control flow) and a field-offset fix to 0x44 (2560 after swapping the variable order, worse than 2405). Next step: from revision 1d6fa0b46d96b58ff9e5, make the flag variable s1 and the arg0 copy s0 by declaring arg0 as a local copy at function entry, then check the branch orientation at 0xbc/0xf4 with try_local_repairs(families=branch_orientation).",
   "by": "claude-haiku-69",
@@ -20769,5 +20736,38 @@
   "score_before": 270,
   "score_after": 8580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5c36559dba05faa9cda01bcbc4197e1c752e62f271c3835e317c9a4678e3a3cf"
+ },
+ {
+  "function": "func_8001DBF4",
+  "text": "Historical saved score 4190 has target-proven defects: func_800235F0 receives original arg0, its seven-record destination advances by 16 bytes rather than s32* + 0x10 (64 bytes), and D_800835E4 is read once before arg0+0x50 store, not every loop iteration. Non-submitted provisional KMC3965 diagnostic at /tmp/dd-8001dbf4-evidence/provisional.c corrects these. It is NOT proven faithful: exact C record object/effective type and existing callback object-versus-function declarations remain unverified. Historical source remains saved.",
+  "by": "manual-0b182ea0dffe4882",
+  "created_at": 1797063216.707242,
+  "score_before": 2870,
+  "score_after": 2870
+ },
+ {
+  "function": "func_8001DBF4",
+  "text": "Correction to preceding note: retained historical score is 2870; the same saved source rechecks at 4190 under current inputs. Callback-typed provisional source /tmp/dd-8001dbf4-evidence/callback.c also scores KMC3965. GotoMapSpecial, GotoMapByID and func_8001DA9C all have verified matched signature s32(s32); record effective type and extent still need proof. Neither diagnostic was submitted.",
+  "by": "manual-0b182ea0dffe4882",
+  "created_at": 1797063323.503824,
+  "score_before": 2870,
+  "score_after": 2870
+ },
+ {
+  "function": "func_8001DBF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Historical 2870 rechecks 4190; proven argument, stride and snapshot defects. Provisional 3965 sources and effective-type/record-extent caveats in app notes and /tmp/dd-8001dbf4-evidence. No diagnostic submitted.",
+  "by": "manual-0b182ea0dffe4882",
+  "created_at": 1797067458.332949,
+  "score_before": 2870,
+  "score_after": 2870
+ },
+ {
+  "function": "func_8001DBF4",
+  "text": "Plain-C rewrite of the 7-entry init loop (record stride 0x10 at D_800991C0, source stride 0x18 from D_8007E4E4, arg0 == D_80083588/D_800834E0/D_80083534 selects m4/m8, mC=0x16, then func_80023634 call chain and func_8001DAD8 tail). Best measured this session: revision d2fd843c61192759e9f0 at 885 (91.6% match). Mismatch is mostly register allocation: target keeps loop counter in $a2 and hoists D_80083588 into $a3, and the target uses an index-based loop body with the pointer increments in different places. Pointer-style do/while variant (revision 8e638b8a8398ec5dfa9f) scored 2075, worse; it puts the D_800991C0 and D_8007E4E4 address loads inside the loop. Saved historical best is 270 (different source, not rechecked here). Next step: from revision d2fd843c61192759e9f0, try the loop with counter and pointers in the order that keeps D_800991C0 and D_8007E4E4 addresses hoisted before the first func_800235F0 call and check whether the target's `bne $s1,$a3` ordering needs m4 assigned before m0.",
+  "by": "claude-haiku-69",
+  "created_at": 1797271514.923775,
+  "score_before": 885,
+  "score_after": 885,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1cd2f3a21f6632312f72ab1e1f8b8833fefd2a7acdfad4af5eecd91d84e268cb"
  }
 ]
