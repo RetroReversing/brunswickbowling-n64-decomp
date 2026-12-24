@@ -10646,15 +10646,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9112d0ba56c01eeab31c34dd706f21eb7892753d7227f710fe2699fdfc5cd0f4"
  },
  {
-  "function": "func_80022F78",
-  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 2563 (66.3%), not exact. Compile under the function's own profile scores 5228 and is not the right judge. Source (the 2563 one): switch on arg2 with a shared block5 (0x209/0x20A and 0x20B tail). 0x20B: obj=(char*)base[1]; indirect call via *(obj+0xC) with (base+(s16)obj[8], base[0], base); goto block5. block5: func_80022B18(&D_800891B0); func_80022EF0(arg0,1). 0x20F: head=D_80082780; next=head[1]; sp=next; if (head==arg0[2]) sp=next[1]; func_800162E0(&D_80082780,sp,1). 0x210: next=D_80082780[0]; sp=next; if (next==arg0+8) sp=arg0[2]; same call. Tried: goto vs fallthrough for 0x20B (both 2563). Target frame is 0x48 with s0/s1/ra saved and spills sp10..sp30, so the original has extra locals live across calls; my frame is 0x18. Also the jump table D_80075C08 differs from ROM under the own profile, which is why that profile can't match. Next step: add void* locals kept live across the call to grow the frame to 0x48 under sn-n64-281, match spill slots, then registers.\ngoto block5 for 0x20B vs fallthrough; head/next/sp locals\n2563 both ways (unchanged output)",
-  "by": "claude-haiku-68",
-  "created_at": 1797191812.2924988,
-  "score_before": 4558,
-  "score_after": 4558,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:07a4de9da45180462fdf67121d21e256c666cd106757ebf80cd48745d72c5c05"
- },
- {
   "function": "func_80032744",
   "text": "Not matched. Best under sn-n64-281 (try_compiler; lower score is better) is 1519 (79.7%): same as the 1720 variant but with `char *b2 = D_800827A4` used for the func_80057FA0 base and the final call (b2+0x2E). Its frame is 0x70 (target 0x68) because b2 is spilled to s3; the 1720 variant (no b2, final call uses D_800827A4+0x2E) keeps frame 0x68 but scores 1720. Shared source form: s0 = arg1 ? arg0+0x368 : arg0+0x338; s1 flag logic; if(arg1) func_80057FA0(...); func_8000EF88(*(f64*)s0, 0, D_8007D940, f64 s0+8, f64 s0+0x10, f64 s0+0x18, 0.0, f64 V+8, f64 V+0x10, u16 V+0x18, u16 V+0x1A, s32 V+0x1C, base+0x2E, s1) with V = D_8007D940 + ((s16)s0[0x20] << 5) recomputed per access; then *(u16*)(arg0+0x2FE)=D_8007B212. Tried: 2nd arg 0.0 (1836/1999), 2nd & 7th 0.0 (1999), 2nd 0 & 7th 0 (2198). Default kmc profile is 4922 (not useful). Target puts D_8007D940 in a0 (arg after two doubles), and 0.0 in f14 via mtc1 for 2nd arg. Next step: get the 2nd double arg to be a real zero-register double (mtc1 $zero) rather than rdata, and avoid the s3 spill by re-deriving D_800827A4+0x2E inline.\nb2 local for base; 0 vs 0.0 for 2nd arg\n1519 best; 2nd 0.0 gives rdata load and 1836",
   "by": "claude-haiku-69",
@@ -12083,14 +12074,6 @@
   "created_at": 1797268111.841918,
   "score_before": 1829,
   "score_after": 1528
- },
- {
-  "function": "func_80022F78",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 4008 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4383 under its own settings, so func_80022F78 now builds with it (this function only; score 4008). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268112.108423,
-  "score_before": 4383,
-  "score_after": 4008
  },
  {
   "function": "func_8002949C",
@@ -20769,5 +20752,22 @@
   "score_before": 27635,
   "score_after": 38113,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85279fc2589736c65b36259ed42c71a622f32c2b65bb58fba466243999ec28e3"
+ },
+ {
+  "function": "func_80022F78",
+  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 2563 (66.3%), not exact. Compile under the function's own profile scores 5228 and is not the right judge. Source (the 2563 one): switch on arg2 with a shared block5 (0x209/0x20A and 0x20B tail). 0x20B: obj=(char*)base[1]; indirect call via *(obj+0xC) with (base+(s16)obj[8], base[0], base); goto block5. block5: func_80022B18(&D_800891B0); func_80022EF0(arg0,1). 0x20F: head=D_80082780; next=head[1]; sp=next; if (head==arg0[2]) sp=next[1]; func_800162E0(&D_80082780,sp,1). 0x210: next=D_80082780[0]; sp=next; if (next==arg0+8) sp=arg0[2]; same call. Tried: goto vs fallthrough for 0x20B (both 2563). Target frame is 0x48 with s0/s1/ra saved and spills sp10..sp30, so the original has extra locals live across calls; my frame is 0x18. Also the jump table D_80075C08 differs from ROM under the own profile, which is why that profile can't match. Next step: add void* locals kept live across the call to grow the frame to 0x48 under sn-n64-281, match spill slots, then registers.\ngoto block5 for 0x20B vs fallthrough; head/next/sp locals\n2563 both ways (unchanged output)",
+  "by": "claude-haiku-68",
+  "created_at": 1797191812.2924988,
+  "score_before": 4558,
+  "score_after": 4558,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:07a4de9da45180462fdf67121d21e256c666cd106757ebf80cd48745d72c5c05"
+ },
+ {
+  "function": "func_80022F78",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 4008 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4383 under its own settings, so func_80022F78 now builds with it (this function only; score 4008). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268112.108423,
+  "score_before": 4383,
+  "score_after": 4008
  }
 ]
