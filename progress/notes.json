@@ -7638,14 +7638,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85279fc2589736c65b36259ed42c71a622f32c2b65bb58fba466243999ec28e3"
  },
  {
-  "function": "func_80050CD0",
-  "text": "Current saved candidate (historical score1900) fails to compile today with invalid pointer arithmetic. A target-backed unsigned-word relocation rewrite is retained as SN281 trial 78ff0efe5d04d40841e6, score460 (earlier simple rewrite trial fa8799064f794a9a2d17 scores1355); no profile applied. All header and record relocation arithmetic uses u32 modulo 2^32; record base at +0x30 and count at +0x10 are reloaded across writes as target requires, preserving overlap behavior. SN 460 has 44 register differences because header pseudo82 keeps incoming a0, target moves it to a3; counter gets a3 instead of target a2. Target also retains two count guards and stages +0x5c/+0x60 words differently. Natural header/record u32 pointer representation and input pointer reuse both scored460; SN -O1=6195, -fno-cse-follow-jumps and -fno-cse-skip-blocks=460, scheduler1/2/both disabled 2285/4660/6195. Matched caller supplies three arguments, but target overwrites a2 before reading it: do not add an unsupported argument just for allocation.",
-  "by": "manual-0423d8c90851422e",
-  "created_at": 1797015663.315197,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
   "function": "func_80022D08",
   "text": "Inherited score-6444 C has target-backed semantic defects: first func_8001C210 must receive (arg0, &sp40); D_80081CE8 record offsets 0x40/0x80/0xC0 are bytes rather than scaled s32-pointer increments; the loop bound is constant 4 rather than reused __repair_literal; the signed receiver adjustment loaded from vtable +8 is bytes, not s32-pointer elements. Combined corrections alone score 6849, adding receiver-byte fix scores 6954, so no candidate submitted. The virtual call is unresolved: target passes a0 = base plus signed byte adjustment, a1 = base, a2 = 0, and explicitly writes sp+0x18 before jalr; current C passes sp20 as a3. The constructor sets D_800891B0+4 to D_80075B70, but app data reader reports this vtable has no mapped ROM bytes. func_8001C210 leaves a3 unchanged, so virtual call sees entry a3; do not invent missing arguments. Full correct call contract remains to be recovered.",
   "by": "manual-fcaf4bcd57d24375",
@@ -7696,38 +7688,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85279fc2589736c65b36259ed42c71a622f32c2b65bb58fba466243999ec28e3"
- },
- {
-  "function": "func_80050CD0",
-  "text": "Closer SN281 trial 719c196a7d3922a13476 scores365 with 32-byte Record layout: target uses n<<5 and record words at 0x10/0x14. The source reloads header+0x30 before each record store, retains count reload each iteration, and uses u32 modular arithmetic. Target header a3 / loop counter a2 vs candidate header a2 / counter a3 accounts for most differences. SN record passes: header pseudo82 42 refs/66 live priority3.182\u2192a2; counter pseudo85 9/18 priority1.5\u2192a3; neither has stated hard preference. Changing loop increment to while(++n < reloaded count) still365; reusing n for initial count scored1015. Target reads a2 only after overwriting it, so caller passing a third value is insufficient evidence to invent a callee parameter. Mapped profile remains diagnostic only, not applied.",
-  "by": "manual-0423d8c90851422e",
-  "created_at": 1797016983.223895,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
-  "function": "func_80050CD0",
-  "text": "Handoff evidence for target-backed compiling rewrite: SN281 trial 719c196a7d3922a13476 scores365; earlier unsigned-word trial fa8799064f794a9a2d17 scores1355 and staged form trial 78ff0efe5d04d40841e6 scores460. Target relocates header u32 words modulo 2^32 and 32-byte record fields +0x10/+0x14; crucially it reloads header +0x30 between record stores and reloads count each iteration, so potential overlap must remain safe. The current historical KMC saved score1900 source fails to compile due invalid pointer arithmetic. The SN365 source uses evidenced 32-byte Record layout and retains those reloads. SN365 remaining: target header in a3 and loop counter a2; candidate header a2 and counter a3 (45 register rows); 0x5c/0x60 word staging swapped and one duplicate count guard omitted. SN allocation header pseudo82 refs42/live66 priority3.182, counter pseudo85 refs9/live18 priority1.5; no stated hard-register preference. Tested SN: simple byte-word source1355; header staging460; structured word pointers460; structured records365; record base variable reuse460; register hints460; for-preincrement structured records365; count-local reuse1015; -O1 6195, -fno-cse-follow-jumps and -fno-cse-skip-blocks each460; disabling scheduler1/2/both 2285/4660/6195. SN272 0001/0004 5340, 0006 460; KMC staged source5340. A third caller argument is not proven as a callee parameter because target overwrites incoming a2 before reading it. No compiler profile or source was applied.",
-  "by": "manual-0423d8c90851422e",
-  "created_at": 1797017214.449269,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
-  "function": "func_80050CD0",
-  "text": "Hand-off of func_80050CD0: best 1900 (50 differing rows) in /tmp/dd-terra2j/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a3, $a0 | move $t0, $a0\n  r | move $t0, $a3 | move $a3, $t0\n  o |  | addu $v1, $v1, $a3\n  > |  | sw $v0, 0x18($a3)\n  i | sw $v0, 0x18($a3) | sw $v1, 0x1c($a3)\n  > |  | lw $v1, 0x24($a3)\n  o |  | subu $v0, $v0, $a1\n  o |  | addu $v0, $v0, $a3\n  > |  | sw $v0, 0x20($a3)\n  o |  | subu $v1, $v1, $a1\n  i | sw $v1, 0x1c($a3) | sw $v1, 0x24($a3)\n  i | lw $v1, 0x24($a3) | lw $v0, 0x28($a3)\n  o | subu $v1, $v1, $a1 | \n  i | sw $v0, 0x20($a3) | sw $v0, 0x28($a3)\n  i | lw $v0, 0x28($a3) | lw $v0, 0x2c($a3)\n  > |  | lw $v1, 0x30($a3)\n  o |  | subu $v0, $v0, $a1\n  o |  | addu $v0, $v0, $a3\n  > |  | sw $v0, 0x2c($a3)\n  o |  | subu $v1, $v1, $a1\n  i | sw $v1, 0x24($a3) | sw $v1, 0x30($a3)\n  i | lw $v1, 0x2c($a3) | lw $v0, 0x3c($a3)\n  o | subu $v1, $v1, $a1 | \n  i | sw $v0, 0x28($a3) | sw $v0, 0x3c($a3)\n  i | lw $v0, 0x30($a3) | lw $v0, 0x58($a3)\n  o | addu $v1, $v1, $a3 | \n  < | sw $v1, 0x2c($a3) | \n  i | lw $v1, 0x3c($a3) | lw $v1, 0x60($a3)\n  o | addu $v0, $v0, $a3 | \n  o | subu $v1, $v1, $a1 | \n  < | sw $v0, 0x30($a3) | \n  < | lw $v0, 0x58($a3) | \n  r | addu $v1, $v1, $a3 | addu $v0, $v0, $a3\n  i | sw $v1, 0x3c($a3) | sw $v0, 0x58($a3)\n  r | lw $v1, 0x5c($a3) | lw $v0, 0x5c($a3)\n  r | subu $v0, $v0, $a1 | subu $v1, $v1, $a1\n  r | addu $v0, $v0, $a3 | addu $v1, $v1, $a3\n  i | sw $v0, 0x58($a3) | sw $v1, 0x60($a3)\n  i | lw $v0, 0x60($a3) | lw $v1, 0x10($a3)\n  r | subu $v1, $v1, $a1 | subu $v0, $v0, $a1\n  ... 10 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (5 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (0.20), pseudo 79 (2.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (0.20), pseudo 79 (2.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (0.20), pseudo 79 (2.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 80 (0.33), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 80 (0.33), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 80 (0.33), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t0 where the target has $a3 (2 rows):\n  why not $a3: pseudo 74 conflicts with it and was allocated first (priority 3.62 > 0.18) into $a3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a3 where the target has $t0 (1 row):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - faithful SN record source trial 719c196a7d3922a13476 scores365; full trials in preceding note\n\nFindings:\nHistorical saved best score1900 no longer compiles due ",
-  "by": "manual-0423d8c90851422e",
-  "created_at": 1797017392.545743,
-  "score_before": 1900,
-  "score_after": 1900
- },
- {
-  "function": "func_80050CD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 1900: see the note (1 approaches tried)",
-  "by": "manual-0423d8c90851422e",
-  "created_at": 1797017392.557951,
-  "score_before": 1900,
-  "score_after": 1900
  },
  {
   "function": "func_80022D08",
@@ -13756,15 +13716,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
  },
  {
-  "function": "func_80050CD0",
-  "text": "Compiler: must use sn-n64-281 (try_compiler), not the function's kmc profile. Under sn-n64-281 the best C is a header-relocation loop: 8 `W(h,off)=W(h,off)-arg1+base` stores for 0x18..0x3c, a 0x58/0x5c/0x60 block, then `if (W(h,0x10)) for (n=0;n<W(h,0x10);n++)` with rec=W(h,0x30)+(n<<5) reloaded before each +0x10/+0x14 fixup. Score 360 (94.9%) under sn-n64-281. Remaining diffs: (1) target has `move $a3,$a0` and uses a3 as header with t0=a3 copy; GCC emits a0 directly for every variant tried (u8*/void* header, base=(u32)arg0 or (u32)header). (2) lw 0x5c placement: target loads 0x5c right after 0x58 and stores it last; GCC keeps the 0x60 load there regardless of t58/t5c split. Tried: header/base variants, t58/t5c split, loop vs do-while (do-while was 365). Under the kmc profile the same source scores 5545 (not useful). Next step: untested - try a header local declared as a reassigned struct pointer (`u8 *p = arg0; ... header = p;`) to coax the a3 copy, and try reading 0x5c before the 0x18 group.",
-  "by": "claude-haiku-69",
-  "created_at": 1797210039.729385,
-  "score_before": 5145,
-  "score_after": 5145,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a0dceec6644279f58302718f5cf4a1089eae7b2f98692e75608c6d1d614d9a7d"
- },
- {
   "function": "func_80040650",
   "text": "Under sn-n64-281 (try_compiler) the best C is 360 (95.3%), not exact. Source: `extern unsigned char D_8008EB14[];` with D_8008EB14[0]=sp20[0]; D_8008EB14[1]=sp20[1] (fixes the lui/addiu %lo split; alone took 710 -> 360). Remaining diffs: (1) loop counter lives in a3 and -1 in t0 in target; ours uses a1 for counter. Declaration-order swap made no difference. (2) xor order: target does sp20[1]^=temp before loading sp20[0]; splitting temp as func_8005A0E0() then ^=D_8008E9E0 gave 650 (worse). (3) Under the kmc profile the same source scores 2005 (its own profile is the wrong one for this function). Next step: untested - write the loop as do {...} while (--cnt != -1) with cnt u32, or hold temp_a0 >> 8 in a separate u32 before the sp20 xors.",
   "by": "claude-haiku-69",
@@ -14074,14 +14025,6 @@
   "score_before": 2324,
   "score_after": 2324,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4dea1f33e579f5275e31dfaf45e6aa5219654b3117a7f7a7c1047df73b3c90c"
- },
- {
-  "function": "func_80050CD0",
-  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267985.897985,
-  "score_before": 1900,
-  "score_after": 360
  },
  {
   "function": "func_80050AE8",
@@ -16135,14 +16078,6 @@
   "score_after": 310
  },
  {
-  "function": "func_80050CD0",
-  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284490.342863,
-  "score_before": 1805,
-  "score_after": 360
- },
- {
   "function": "func_80021378",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8955 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 13180 under its own settings (the saved C: 2020); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -16740,15 +16675,6 @@
   "score_before": 2530,
   "score_after": 4075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
- },
- {
-  "function": "func_80050CD0",
-  "text": "Profile probe: this saved C scores 255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796691.609448,
-  "score_before": 1805,
-  "score_after": 255,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a0dceec6644279f58302718f5cf4a1089eae7b2f98692e75608c6d1d614d9a7d"
  },
  {
   "function": "func_80021480",
@@ -20769,5 +20695,79 @@
   "created_at": 1797284524.80429,
   "score_before": 1607,
   "score_after": 435
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Current saved candidate (historical score1900) fails to compile today with invalid pointer arithmetic. A target-backed unsigned-word relocation rewrite is retained as SN281 trial 78ff0efe5d04d40841e6, score460 (earlier simple rewrite trial fa8799064f794a9a2d17 scores1355); no profile applied. All header and record relocation arithmetic uses u32 modulo 2^32; record base at +0x30 and count at +0x10 are reloaded across writes as target requires, preserving overlap behavior. SN 460 has 44 register differences because header pseudo82 keeps incoming a0, target moves it to a3; counter gets a3 instead of target a2. Target also retains two count guards and stages +0x5c/+0x60 words differently. Natural header/record u32 pointer representation and input pointer reuse both scored460; SN -O1=6195, -fno-cse-follow-jumps and -fno-cse-skip-blocks=460, scheduler1/2/both disabled 2285/4660/6195. Matched caller supplies three arguments, but target overwrites a2 before reading it: do not add an unsupported argument just for allocation.",
+  "by": "manual-0423d8c90851422e",
+  "created_at": 1797015663.315197,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Closer SN281 trial 719c196a7d3922a13476 scores365 with 32-byte Record layout: target uses n<<5 and record words at 0x10/0x14. The source reloads header+0x30 before each record store, retains count reload each iteration, and uses u32 modular arithmetic. Target header a3 / loop counter a2 vs candidate header a2 / counter a3 accounts for most differences. SN record passes: header pseudo82 42 refs/66 live priority3.182\u2192a2; counter pseudo85 9/18 priority1.5\u2192a3; neither has stated hard preference. Changing loop increment to while(++n < reloaded count) still365; reusing n for initial count scored1015. Target reads a2 only after overwriting it, so caller passing a third value is insufficient evidence to invent a callee parameter. Mapped profile remains diagnostic only, not applied.",
+  "by": "manual-0423d8c90851422e",
+  "created_at": 1797016983.223895,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Handoff evidence for target-backed compiling rewrite: SN281 trial 719c196a7d3922a13476 scores365; earlier unsigned-word trial fa8799064f794a9a2d17 scores1355 and staged form trial 78ff0efe5d04d40841e6 scores460. Target relocates header u32 words modulo 2^32 and 32-byte record fields +0x10/+0x14; crucially it reloads header +0x30 between record stores and reloads count each iteration, so potential overlap must remain safe. The current historical KMC saved score1900 source fails to compile due invalid pointer arithmetic. The SN365 source uses evidenced 32-byte Record layout and retains those reloads. SN365 remaining: target header in a3 and loop counter a2; candidate header a2 and counter a3 (45 register rows); 0x5c/0x60 word staging swapped and one duplicate count guard omitted. SN allocation header pseudo82 refs42/live66 priority3.182, counter pseudo85 refs9/live18 priority1.5; no stated hard-register preference. Tested SN: simple byte-word source1355; header staging460; structured word pointers460; structured records365; record base variable reuse460; register hints460; for-preincrement structured records365; count-local reuse1015; -O1 6195, -fno-cse-follow-jumps and -fno-cse-skip-blocks each460; disabling scheduler1/2/both 2285/4660/6195. SN272 0001/0004 5340, 0006 460; KMC staged source5340. A third caller argument is not proven as a callee parameter because target overwrites incoming a2 before reading it. No compiler profile or source was applied.",
+  "by": "manual-0423d8c90851422e",
+  "created_at": 1797017214.449269,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Hand-off of func_80050CD0: best 1900 (50 differing rows) in /tmp/dd-terra2j/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a3, $a0 | move $t0, $a0\n  r | move $t0, $a3 | move $a3, $t0\n  o |  | addu $v1, $v1, $a3\n  > |  | sw $v0, 0x18($a3)\n  i | sw $v0, 0x18($a3) | sw $v1, 0x1c($a3)\n  > |  | lw $v1, 0x24($a3)\n  o |  | subu $v0, $v0, $a1\n  o |  | addu $v0, $v0, $a3\n  > |  | sw $v0, 0x20($a3)\n  o |  | subu $v1, $v1, $a1\n  i | sw $v1, 0x1c($a3) | sw $v1, 0x24($a3)\n  i | lw $v1, 0x24($a3) | lw $v0, 0x28($a3)\n  o | subu $v1, $v1, $a1 | \n  i | sw $v0, 0x20($a3) | sw $v0, 0x28($a3)\n  i | lw $v0, 0x28($a3) | lw $v0, 0x2c($a3)\n  > |  | lw $v1, 0x30($a3)\n  o |  | subu $v0, $v0, $a1\n  o |  | addu $v0, $v0, $a3\n  > |  | sw $v0, 0x2c($a3)\n  o |  | subu $v1, $v1, $a1\n  i | sw $v1, 0x24($a3) | sw $v1, 0x30($a3)\n  i | lw $v1, 0x2c($a3) | lw $v0, 0x3c($a3)\n  o | subu $v1, $v1, $a1 | \n  i | sw $v0, 0x28($a3) | sw $v0, 0x3c($a3)\n  i | lw $v0, 0x30($a3) | lw $v0, 0x58($a3)\n  o | addu $v1, $v1, $a3 | \n  < | sw $v1, 0x2c($a3) | \n  i | lw $v1, 0x3c($a3) | lw $v1, 0x60($a3)\n  o | addu $v0, $v0, $a3 | \n  o | subu $v1, $v1, $a1 | \n  < | sw $v0, 0x30($a3) | \n  < | lw $v0, 0x58($a3) | \n  r | addu $v1, $v1, $a3 | addu $v0, $v0, $a3\n  i | sw $v1, 0x3c($a3) | sw $v0, 0x58($a3)\n  r | lw $v1, 0x5c($a3) | lw $v0, 0x5c($a3)\n  r | subu $v0, $v0, $a1 | subu $v1, $v1, $a1\n  r | addu $v0, $v0, $a3 | addu $v1, $v1, $a3\n  i | sw $v0, 0x58($a3) | sw $v1, 0x60($a3)\n  i | lw $v0, 0x60($a3) | lw $v1, 0x10($a3)\n  r | subu $v1, $v1, $a1 | subu $v0, $v0, $a1\n  ... 10 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (5 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (0.20), pseudo 79 (2.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (0.20), pseudo 79 (2.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (0.20), pseudo 79 (2.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 80 (0.33), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 80 (0.33), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 80 (0.33), pseudo 81 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t0 where the target has $a3 (2 rows):\n  why not $a3: pseudo 74 conflicts with it and was allocated first (priority 3.62 > 0.18) into $a3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a3 where the target has $t0 (1 row):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - faithful SN record source trial 719c196a7d3922a13476 scores365; full trials in preceding note\n\nFindings:\nHistorical saved best score1900 no longer compiles due ",
+  "by": "manual-0423d8c90851422e",
+  "created_at": 1797017392.545743,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 1900: see the note (1 approaches tried)",
+  "by": "manual-0423d8c90851422e",
+  "created_at": 1797017392.557951,
+  "score_before": 1900,
+  "score_after": 1900
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Compiler: must use sn-n64-281 (try_compiler), not the function's kmc profile. Under sn-n64-281 the best C is a header-relocation loop: 8 `W(h,off)=W(h,off)-arg1+base` stores for 0x18..0x3c, a 0x58/0x5c/0x60 block, then `if (W(h,0x10)) for (n=0;n<W(h,0x10);n++)` with rec=W(h,0x30)+(n<<5) reloaded before each +0x10/+0x14 fixup. Score 360 (94.9%) under sn-n64-281. Remaining diffs: (1) target has `move $a3,$a0` and uses a3 as header with t0=a3 copy; GCC emits a0 directly for every variant tried (u8*/void* header, base=(u32)arg0 or (u32)header). (2) lw 0x5c placement: target loads 0x5c right after 0x58 and stores it last; GCC keeps the 0x60 load there regardless of t58/t5c split. Tried: header/base variants, t58/t5c split, loop vs do-while (do-while was 365). Under the kmc profile the same source scores 5545 (not useful). Next step: untested - try a header local declared as a reassigned struct pointer (`u8 *p = arg0; ... header = p;`) to coax the a3 copy, and try reading 0x5c before the 0x18 group.",
+  "by": "claude-haiku-69",
+  "created_at": 1797210039.729385,
+  "score_before": 5145,
+  "score_after": 5145,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a0dceec6644279f58302718f5cf4a1089eae7b2f98692e75608c6d1d614d9a7d"
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267985.897985,
+  "score_before": 1900,
+  "score_after": 360
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284490.342863,
+  "score_before": 1805,
+  "score_after": 360
+ },
+ {
+  "function": "func_80050CD0",
+  "text": "Profile probe: this saved C scores 255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1805 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796691.609448,
+  "score_before": 1805,
+  "score_after": 255,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a0dceec6644279f58302718f5cf4a1089eae7b2f98692e75608c6d1d614d9a7d"
  }
 ]
