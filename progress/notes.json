@@ -8279,15 +8279,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5cde0021d893c8d75a18e9fa1a9d6be05b798eee286a2949eb9963fce64a941a"
  },
  {
-  "function": "func_80050774",
-  "text": "Releasing as move-on: no path to a match from here. Saved best 2161 (kmc draft) remains best. My clean versions score 3319\u20133806 under both gcc-2.7.2-kmc and sn-n64-281; the pointer-local variant (addresses of D_8009DA60/68, D_B0287D00 and D_8009DA74 taken into locals) scored 3480, worse. Target keeps a 0x38 frame with s0\u2013s7/fp/ra saved and hoisted lui hi-parts of the globals in s-registers; I could not reproduce that frame or the register assignment. try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. Next step (untested): compile with the sn-n64-281 profile using the saved-best draft's do/while shape (var_s0 = s1+0x18 updated inside the loop) and force the 'count' load into the loop body via a volatile-free reread of D_8009DA60.",
-  "by": "claude-haiku-69",
-  "created_at": 1797189586.887727,
-  "score_before": 3538,
-  "score_after": 3319,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:695888a33a28335621a31fe346772f3b72eb418df33c12ab020c951f2abf726b"
- },
- {
   "function": "heapAllocAligned",
   "text": "No match. Best remains saved 415 (rev 77964c5a75efca1b8ec1); current pinned revision 6550a45 scores 1790 across 4 compiles, no improvement. Target keeps arg0 in $s4 (move $s4,$a0; sw $s4,0x20($sp)) and loads lui $v0,%hi(D_8009C898) before the loop; candidate reorders these and branch offset differs. Next step (untested): restore saved_best and try a local repair that makes arg0 live in s4 across the loop, e.g. a named s32 *head = arg0 used for the arg0 == D_8009C898 test and cur init.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 8460,
   "score_after": 8460,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_80050774",
+  "text": "Releasing as move-on: no path to a match from here. Saved best 2161 (kmc draft) remains best. My clean versions score 3319\u20133806 under both gcc-2.7.2-kmc and sn-n64-281; the pointer-local variant (addresses of D_8009DA60/68, D_B0287D00 and D_8009DA74 taken into locals) scored 3480, worse. Target keeps a 0x38 frame with s0\u2013s7/fp/ra saved and hoisted lui hi-parts of the globals in s-registers; I could not reproduce that frame or the register assignment. try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. Next step (untested): compile with the sn-n64-281 profile using the saved-best draft's do/while shape (var_s0 = s1+0x18 updated inside the loop) and force the 'count' load into the loop body via a volatile-free reread of D_8009DA60.",
+  "by": "claude-haiku-69",
+  "created_at": 1797189586.887727,
+  "score_before": 3538,
+  "score_after": 3319,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:695888a33a28335621a31fe346772f3b72eb418df33c12ab020c951f2abf726b"
  }
 ]
