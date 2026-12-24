@@ -8346,15 +8346,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cd88dd13eca84e654f537838edf88dc3e894665240fd9616ce5330ae0d4d522"
  },
  {
-  "function": "func_8000FD5C",
-  "text": "Not matched. Best 6015 (72.5%) at revision 5c46235d45f384968bc7 (down from the saved 9800). The rewrite uses a byte pointer s=(u8*)&D_8007C458 with *(f64*)(s+off) accesses and no gotos; the shared tail is duplicated as a block with local k=(B-v)/v. Remaining differences: (1) the target keeps the 0.0 constants as mtc1 $zero (4 times), but the candidate builds ?.rdata literals; the link error names D_800733A8 at .text 0x202, so check its type/size. (2) The (f64)*(s32*)(s+0x20) conversion (and the (s32)v store) emits trunc.w.d + mfc1 and an rdata constant, where the target does lw/ldc1 directly; try M2C_BITWISE or an int->double helper. (3) Register allocation: the target loads D_80073340 into $f2 (candidate $f1), and it reads D_8007B210/D_8007C3F8 after the first branch. Next step (untested): try_local_repairs on revision 5c46235d45f384968bc7 for scratch_role_reuse, and rewrite the conversion at +0x20 without a float cast.",
-  "by": "claude-haiku-68",
-  "created_at": 1797194911.412278,
-  "score_before": 10900,
-  "score_after": 6015,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c16a1761d676bc0e1a6a21a884a4aafec55f519512dbe696eb3a6008d5c8dc79"
- },
- {
   "function": "setupDisplay",
   "text": "Best measured: revision fe26e572ea1f0df7910f (ecde06f9d99762e32c26 + local repair variant 1: the D_80097E80 base is added as an explicit char-pointer offset), score 11510 under its own profile (was 11655). Under sn-n64-281 -mfp32 the earlier source scored 11285, so the profile matters. Remaining first diff is at function entry: target does `move $a2,$a0` and `move $s5,$a2` (it keeps arg2 in s5 and passes arg0 through a2), while ours keeps arg1 in s5. Parameter-width variant (arg0 as u16) was equal, not better. Masked_value_reuse variant was worse (12250). Next step: fix the parameter order/use at entry before touching the copy loop: make arg2 the saved value (s5) and arg0 the value passed into the func_8004C9A8 calls, then recheck the do/while copy of 0x10-byte records against the target's 4 lw/sw per iteration.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "created_at": 1797284606.0113769,
   "score_before": 3967,
   "score_after": 3755
+ },
+ {
+  "function": "func_8000FD5C",
+  "text": "Not matched. Best 6015 (72.5%) at revision 5c46235d45f384968bc7 (down from the saved 9800). The rewrite uses a byte pointer s=(u8*)&D_8007C458 with *(f64*)(s+off) accesses and no gotos; the shared tail is duplicated as a block with local k=(B-v)/v. Remaining differences: (1) the target keeps the 0.0 constants as mtc1 $zero (4 times), but the candidate builds ?.rdata literals; the link error names D_800733A8 at .text 0x202, so check its type/size. (2) The (f64)*(s32*)(s+0x20) conversion (and the (s32)v store) emits trunc.w.d + mfc1 and an rdata constant, where the target does lw/ldc1 directly; try M2C_BITWISE or an int->double helper. (3) Register allocation: the target loads D_80073340 into $f2 (candidate $f1), and it reads D_8007B210/D_8007C3F8 after the first branch. Next step (untested): try_local_repairs on revision 5c46235d45f384968bc7 for scratch_role_reuse, and rewrite the conversion at +0x20 without a float cast.",
+  "by": "claude-haiku-68",
+  "created_at": 1797194911.412278,
+  "score_before": 10900,
+  "score_after": 6015,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c16a1761d676bc0e1a6a21a884a4aafec55f519512dbe696eb3a6008d5c8dc79"
  }
 ]

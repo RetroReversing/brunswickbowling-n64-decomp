@@ -148004,6 +148004,108 @@
    "vram": 2147835492,
    "unit": "code_80044808_055BFC",
    "mode": "rom"
+  },
+  "func_8000FD5C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "5d38227b978d5928ca21e13b557f1cf59622f8a48e48115055faf2053ccd905a",
+   "recorded_at": 1798151058.511198,
+   "attempt_id": 184683633500,
+   "source_sha256": "d6bf78509998bb4d284fa2accb5ce2fb8bb7d541aad8bb9eefe171b9278ded0f",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 502,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683593748",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "8bb448852fadc6454eb1c4d3820c1e74793cfb09ff085719e544c176f248382f",
+   "relocations_sha256": "f639d440179bcb0c4cb43eccd09897f49adb42c5531f131473b3111a02939a4a",
+   "vram": 2147548508,
+   "unit": "local_source_184683593748",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -149900,7 +150002,8 @@
   "2ab42a2ad8b261f5617c72271a033711616ebb1ccd213597caadcee0838f0590": "typedef struct {\n    s32 w[12];\n} Block30;\n\ntypedef struct {\n    u8 pad0[0x2FA];\n    s16 frame;\n    s16 prevFrame;\n    u8 pad2FE[0x32];\n    u16 unk330;\n    u8 pad332[6];\n    Block30 current;\n    Block30 saved;\n} Anim;\n\ntypedef struct {\n    u8 pad0[0x1C];\n    s32 voiceA;\n    s32 voiceB;\n    s32 frameA;\n    s32 frameB;\n    s32 frameC;\n    s32 total;\n    s32 count;\n    s32 rank;\n    s32 step;\n    s32 request;\n    s32 pending;\n    s32 active;\n} Cue;\n\ntypedef struct {\n    f64 x, y, z;\n} Vec3d;\n\nvoid setLaneTiming(void *, s32, s32);\nvoid setLaneFrame(void *, s32);\nvoid func_80032DA0(void *, s32);\ns32 updateBlinkFrame(void *);\nvoid replaceVoiceRequest(void *, void *);\nvoid freeVoiceRecord(s32);\nvoid func_80016868(void *);\nvoid copyVec3ToDoubleNegZ(void *, Vec3d *);\ns32 randRange(s32);\nvoid func_800149E4(void *);\ns32 updateMainFrame(void);\ns16 getFrameRecActiveMask(void);\nvoid updateScoreStats(void *);\nvoid playAltVoiceCues(void *);\nvoid queueVoiceObject(void *);\nvoid func_8001A12C(void *);\nvoid startVoiceRequest(s32, s32);\nvoid playCueVoices(void *);\n\nextern s32 D_8007C3F8;\nextern s32 D_8007C3FC;\nextern s32 lastBounceFrame;\nextern void *D_80082198[];\nextern u8 blinkListHead[];\nextern u16 D_80082D52;\nextern s16 D_80082D54;\nextern u8 D_80082ED0[];\nextern s32 D_8008996C;\nextern Anim D_8008B470;\nextern u8 D_8008C5E0[];\nextern u8 D_8008C670[];\nextern u8 voiceSlotBase[];\nextern s32 blinkTimer;\nextern s32 D_8008F0A0;\nextern u8 emptyRootObject7[];\nextern u8 D_80092484[];\nextern s32 D_80092524;\nextern s32 D_800925F0;\n\nstatic inline s32 crossed(Anim *anim, s32 frame) {\n    return anim->frame >= frame && anim->prevFrame < frame;\n}\n\ns32 func_8001AFD8(Cue *cue) {\n    Vec3d pos;\n    Anim *anim;\n\n    if (cue->pending != 0) {\n        setLaneTiming(&D_8008B470, 1, 1);\n        setLaneFrame(&D_8008B470, 0);\n        cue->pending = 0;\n        cue->request = 0;\n    }\n    if (cue->request != 0) {\n        func_80032DA0(&D_8008B470, cue->request);\n        cue->request = 0;\n    }\n    anim = &D_8008B470;\n    if (updateBlinkFrame(anim) == 0) {\n        D_80092524 = 1;\n        D_800925F0 = 1;\n        anim->unk330 = D_80082D52;\n        anim->saved = anim->current;\n        D_8008996C = 1;\n        replaceVoiceRequest(cue, NULL);\n        if (cue->voiceB != 0) {\n            freeVoiceRecord(cue->voiceB);\n            cue->voiceB = 0;\n        }\n        if (cue->voiceA != 0) {\n            freeVoiceRecord(cue->voiceA);\n            cue->voiceA = 0;\n        }\n        func_80016868(blinkListHead);\n        return 2;\n    }\n    copyVec3ToDoubleNegZ(D_80092484, &pos);\n    if (pos.z > 500.0) {\n        if (cue->step == 0) {\n            func_800149E4(D_80082198[randRange(3) >= 2]);\n        } else if (cue->step == 3) {\n            if (D_8008F0A0 != 0) {\n                while (updateMainFrame() != 0) {\n                }\n                D_8008F0A0 = 0;\n                cue->request = blinkTimer;\n            }\n            D_80082D54 = getFrameRecActiveMask();\n            updateScoreStats(cue);\n        }\n        cue->step++;\n    }\n    if (D_8007C3F8 != 0 && crossed(&D_8008B470, D_8007C3F8)) {\n        replaceVoiceRequest(cue, D_8008C5E0);\n        playAltVoiceCues(voiceSlotBase);\n    }\n    if (lastBounceFrame != 0 && crossed(&D_8008B470, lastBounceFrame)) {\n        queueVoiceObject(emptyRootObject7);\n        replaceVoiceRequest(cue, D_8008C670);\n    }\n    if (D_8007C3FC != 0 && crossed(&D_8008B470, D_8007C3FC)) {\n        replaceVoiceRequest(cue, NULL);\n        if (cue->active == 0 || cue->frameC == 0) {\n            func_8001A12C(D_80082ED0);\n        }\n    }\n    if (cue->active != 0) {\n        if (crossed(&D_8008B470, cue->frameA)) {\n            startVoiceRequest(cue->voiceB, 0);\n            queueVoiceObject(emptyRootObject7);\n            if (cue->rank >= 2 && (cue->total >> 1) < cue->count) {\n                playCueVoices(D_80082ED0);\n            }\n        }\n        if (cue->active != 0) {\n            if (crossed(&D_8008B470, cue->frameB)) {\n                startVoiceRequest(cue->voiceA, 0);\n            }\n            if (cue->active != 0 && cue->frameC != 0 && crossed(&D_8008B470, cue->frameC)) {\n                func_8001A12C(D_80082ED0);\n            }\n        }\n    }\n    return 1;\n}\n",
   "47f1bb056fe7dc9b4e659d39892e1213ee3e39eabf00f51635dd98a8228f6ecf": "typedef struct { s32 w[18]; } Rec48;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\nextern Rec48 *workBuffer;\nextern u16 D_80099140;\n\nvoid func_8000F968(void) {\n    s32 i;\n\n    for (i = 1; i < 4; i++) {\n        D_8007BB04[blinkFrameCount] = D_80099140;\n        D_8007B214[blinkFrameCount] = 0x10;\n        workBuffer[D_80099140] = workBuffer[D_80099140 - 1];\n        D_80099140++;\n        blinkFrameCount++;\n    }\n}\n",
   "b322c70957669d36c7942da05525b4ecfa81cf567280397988c77be6429d9f1f": "/* Partial candidate from function #867583396323 in project #202; rechecked locally. */\n/* draft from the matched look-alike func_80055CB0 (91% similar), tried by autopilot */\n/* identical to func_80055CB0 in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */\nextern s32 D_800971C0;\nextern u8 ioRequestQueue[];\nextern u8 D_800A38A0[];\n\nvoid osRecvMesg(void *, void *, s32);\nvoid osSendMesg(void *, void *, s32);\nvoid piWriteWord(s32 *, s32);\ns32 readRomWord(s32 *);\nvoid copyFromRomDma(u32, u8 *, u32);\nvoid copyToCartDma(u32, u8 *, u32);\n\n/* Drive thread main loop: receives a request, copies data to or from the drive buffer by DMA, updates the drive mailbox words, and posts a reply when one is requested. */ void func_80055CB0(void) {\n    void *request;\n    s32 romSize;\n\n    for (;;) {\n        osRecvMesg(ioRequestQueue, &request, 1);\n        if (*(u32 *)((s8 *)request + 4) != 0) {\n            if (*(s32 *)((s8 *)request + 8) == 1) {\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 0;\n                }\n                copyToCartDma(0xB1FF0000, *(u8 **)request, *(u32 *)((s8 *)request + 4));\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 1;\n                }\n            }\n        }\n        osRecvMesg(D_800A38A0, NULL, 0);\n        piWriteWord((s32 *)0xB1FFFFE4, *(s32 *)((s8 *)request + 0x10));\n        piWriteWord((s32 *)0xB1FFFFE8, *(s32 *)((s8 *)request + 0x14));\n        piWriteWord((s32 *)0xB1FFFFEC, *(s32 *)((s8 *)request + 0x18));\n        piWriteWord((s32 *)0xB1FFFFD8, 0x01010101);\n        piWriteWord((s32 *)0xB1FFFFE0, *(u16 *)((s8 *)request + 0xE));\n        osRecvMesg(D_800A38A0, NULL, 1);\n        if ((*(u32 *)((s8 *)request + 4) != 0) && (*(s32 *)((s8 *)request + 8) == 0)) {\n            romSize = readRomWord((s32 *)0xB1FFFFDC);\n            if (romSize != 0) {\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 0;\n                }\n                copyFromRomDma(0xB1FF0000, *(u8 **)request, (u32)romSize);\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    D_800971C0 = 1;\n                }\n            }\n        }\n        if (*(s32 *)((s8 *)request + 0x1C) == 0) {\n            continue;\n        }\n        osSendMesg(*(void **)((s8 *)request + 0x1C), (void *)(s32)readRomWord((s32 *)0xB1FFFFDC), 1);\n    }\n}",
-  "99bcccc92da30bdff2ac2b3b4386f8b5b541d90b45e7c02429b2a57014212868": "extern u32 disableInterrupts(void);\nextern void restoreInterrupts(u32);\nextern s32 sendDdCommand(s32, s32, s32, s32);\nextern s32 ioMode;\n\ns32 func_80055E64(void) {\n    u32 prev = disableInterrupts();\n    s32 result;\n\n    ioMode = 1;\n    result = sendDdCommand(0x101, 0, 0, 0);\n    restoreInterrupts(prev);\n    return result;\n}\n"
+  "99bcccc92da30bdff2ac2b3b4386f8b5b541d90b45e7c02429b2a57014212868": "extern u32 disableInterrupts(void);\nextern void restoreInterrupts(u32);\nextern s32 sendDdCommand(s32, s32, s32, s32);\nextern s32 ioMode;\n\ns32 func_80055E64(void) {\n    u32 prev = disableInterrupts();\n    s32 result;\n\n    ioMode = 1;\n    result = sendDdCommand(0x101, 0, 0, 0);\n    restoreInterrupts(prev);\n    return result;\n}\n",
+  "d6bf78509998bb4d284fa2accb5ce2fb8bb7d541aad8bb9eefe171b9278ded0f": "typedef struct { f64 x, y, z; } Vec3d;\ntypedef struct {\n    Vec3d pos;\n    Vec3d vel;\n    f64 spinX;\n    u8 pad38[0x20];\n    f64 spinZ;\n} Cam;\nextern Cam cameraFrame;\nextern s32 D_8007C3F8;\nextern s32 blinkFrameCount;\n\nvoid func_8000FD5C(f64 arg0) {\n    f64 dx, dy, dist, scale;\n\n    if (-0.1937500000000001 < cameraFrame.pos.y) {\n        cameraFrame.pos.y = -0.1937500000000001;\n        cameraFrame.vel.y = 0.0;\n        D_8007C3F8 = blinkFrameCount;\n    }\n    if (D_8007C3F8 != 0) {\n        if (cameraFrame.pos.x < 0.0) {\n            if (cameraFrame.pos.x <= -1.15625) {\n                cameraFrame.pos.x = -1.15625;\n                cameraFrame.vel.x = 0.0;\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n                return;\n            }\n            if (arg0 / 0.0067013888888888895 * -0.0020833333333333333 < cameraFrame.vel.x) {\n                cameraFrame.vel.x -= arg0 * 0.5;\n            }\n            if (cameraFrame.spinX < 0.0) {\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n            }\n        } else {\n            if (11.53125 <= cameraFrame.pos.x) {\n                cameraFrame.pos.x = 11.53125;\n                cameraFrame.vel.x = 0.0;\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n                return;\n            }\n            if (cameraFrame.vel.x < arg0 / 0.0067013888888888895 * 0.0020833333333333333) {\n                cameraFrame.vel.x += arg0 * 0.5;\n            }\n            if (0.0 < cameraFrame.spinX) {\n                cameraFrame.spinX *= 0.5;\n                cameraFrame.spinZ *= 0.5;\n            }\n        }\n    } else {\n        cameraFrame.vel.y += arg0;\n        cameraFrame.pos.y += cameraFrame.vel.y;\n        if (cameraFrame.pos.x < 0.0) {\n            dx = -cameraFrame.pos.x;\n            dy = -cameraFrame.pos.y;\n            if (dy < dx) {\n                dist = dx * 0.9604 + dy * 0.3978;\n            } else {\n                dist = dy * 0.9604 + dx * 0.3978;\n            }\n            if (dist < 1.06875) {\n                scale = (1.06875 - dist) / dist;\n                dx *= scale;\n                dy *= scale;\n                cameraFrame.pos.x -= dx;\n                cameraFrame.pos.y -= dy;\n                cameraFrame.vel.x -= dx;\n                cameraFrame.vel.y -= dy;\n            } else if (cameraFrame.pos.x <= -1.15625) {\n                cameraFrame.pos.x = -1.15625;\n                cameraFrame.vel.x = 0.0;\n            }\n        } else {\n            dx = cameraFrame.pos.x - 10.375;\n            dy = -cameraFrame.pos.y;\n            if (dy < dx) {\n                dist = dx * 0.9604 + dy * 0.3978;\n            } else {\n                dist = dy * 0.9604 + dx * 0.3978;\n            }\n            if (dist < 1.06875) {\n                scale = (1.06875 - dist) / dist;\n                dx *= scale;\n                dy *= scale;\n                cameraFrame.pos.x += dx;\n                cameraFrame.pos.y -= dy;\n                cameraFrame.vel.x += dx;\n                cameraFrame.vel.y -= dy;\n            } else if (11.53125 <= cameraFrame.pos.x) {\n                cameraFrame.pos.x = 11.53125;\n                cameraFrame.vel.x = 0.0;\n            }\n        }\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
