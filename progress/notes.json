@@ -3421,14 +3421,6 @@
   "score_after": 1076
  },
  {
-  "function": "func_800284A8",
-  "text": "Profile probe: this saved C scores 7753 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13246 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345825.448738,
-  "score_before": 13246,
-  "score_after": 7753
- },
- {
   "function": "func_8001AFD8",
   "text": "Profile probe: this saved C scores 7731 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 11075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3723,14 +3715,6 @@
   "created_at": 1796346000.6614752,
   "score_before": 1910,
   "score_after": 875
- },
- {
-  "function": "func_800284A8",
-  "text": "Profile probe: this saved C scores 5441 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 12735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346016.670534,
-  "score_before": 12735,
-  "score_after": 5441
  },
  {
   "function": "func_80016868",
@@ -7514,15 +7498,6 @@
   "score_before": 51892,
   "score_after": 28894,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
- },
- {
-  "function": "func_800284A8",
-  "text": "Profile probe: this saved C scores 5441 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 12735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002950.510603,
-  "score_before": 12735,
-  "score_after": 5441,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:155b070a06450aa725cc95e33f10b5991c8293affa82bcb11d6bc779997de1ad"
  },
  {
   "function": "func_8003A1C0",
@@ -13932,14 +13907,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1ebb987d17b84e45f6f7979f2749525486991a9f89fdc396e5c016c569cc8f3e"
  },
  {
-  "function": "func_800284A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler), the best trial is 5294 (88.3%), not exact. Its own-profile best is 12735. Nothing exact yet.\nTrials this pass:\n- u8 sp[256] -> 5441; u8 sp[192] -> 5294 (the target's sp buffer is ~0xC0 bytes at sp+0x30; the target frame is 0x148, ours 0x150).\n- Rewriting D_8008ED84 accesses as ((s32*)&D_8008ED80)[1] gave the same 5294: the compiler already folds it. No change.\nRemaining differences: the target has no extra `lw $t0, D_8008D8E8` at the top and does `sw $v0, 4($s1)` with s1 = &D_8008ED80 (a base register, not a symbol). Target spills `sw $t0, 0x114` and `lw $t0, 4($s1)` near the top, which ours lacks, so there is one extra or missing live local around sp114/sp118.\nNext step: drop one of sp114/sp118 (use D_8008D8E8 and ((s32*)&D_8008ED80)[1] directly after the func_80030940 call) and recheck the frame size against 0x148 before tuning registers.",
-  "by": "claude-haiku-69",
-  "created_at": 1797195904.7664452,
-  "score_before": 12735,
-  "score_after": 12735
- },
- {
   "function": "func_80044990",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (via try_compiler, not the claim's own profile), the candidate scores 30963. Making each global object a block-scoped pointer, `{ void *p = &D_8008C510; ... }`, improves that to 21393 (45.4%). Plain `&D_X` inline folds offsets into the global (`sh ..., %lo(D_8008F218)($a1)`), and a function-wide pointer local keeps p in $s3 across calls, which the target does not do. Still differing: target frame is 0x58 and saves ra/fp/s6/s7, ours is 0x48 and saves fewer regs, so more values are live across calls in the original. The target also reloads 0x318 from arg0 ($s5) per block, where ours uses $s4. Not tried: -mfp64 profile with the same block-pointer source; a struct type for the D_8008C3xx objects (fields at 0x10/0x12).",
   "by": "claude-haiku-68",
@@ -15886,14 +15853,6 @@
   "score_after": 19874
  },
  {
-  "function": "func_800284A8",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 3819 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11055 under its own settings, so func_800284A8 now builds with it (this function only; score 3819). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269254.9721851,
-  "score_before": 11055,
-  "score_after": 3819
- },
- {
   "function": "func_80014D9C",
   "text": "Profile probe: this saved C scores 1617 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -16903,15 +16862,6 @@
   "created_at": 1797281937.308846,
   "score_before": 5765,
   "score_after": 5765
- },
- {
-  "function": "func_800284A8",
-  "text": "No match this session. Saved C (rev 27bfc914bbcf2b6eb8fb) scores 5441 under the project profile and 696 under try_compiler sn-n64-281 (GCC 2.8.1 label, same flags); the 696 result is a profile probe, not saved. Main gap is frame size: target frame is 0x148 with the arg0 spill at 0x148 and the a1 buffer at sp+0xF0; saved C is 0x1f8 (from the 256-byte u8 sp[] local). Replacing that array with &sp30[var_s3 & 0xF] (rev f84dbb4c7fb0438bb86a) made it worse (1146) and shrank the frame to 0xf8, so the array size is wrong in the other direction too. Not tried: a local buffer of about 0x100 bytes placed after the sp40/sp30 locals, to match the 0x148 frame. Next step: from the saved best (696), resize the local that feeds sp+0xF0 so the frame becomes 0x148, then recheck the spill offsets (a0 at 0x148, s4 at 0x130). Remaining outside-the-frame mismatches include the hoisted D_8008CF28 pointer and the 0x4E0000 start value of the row loop.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281965.698657,
-  "score_before": 696,
-  "score_after": 696,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:155b070a06450aa725cc95e33f10b5991c8293affa82bcb11d6bc779997de1ad"
  },
  {
   "function": "func_80028BB8",
@@ -20769,5 +20719,55 @@
   "created_at": 1797267917.348963,
   "score_before": 730,
   "score_after": 500
+ },
+ {
+  "function": "func_800284A8",
+  "text": "Profile probe: this saved C scores 7753 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13246 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345825.448738,
+  "score_before": 13246,
+  "score_after": 7753
+ },
+ {
+  "function": "func_800284A8",
+  "text": "Profile probe: this saved C scores 5441 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 12735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346016.670534,
+  "score_before": 12735,
+  "score_after": 5441
+ },
+ {
+  "function": "func_800284A8",
+  "text": "Profile probe: this saved C scores 5441 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 12735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002950.510603,
+  "score_before": 12735,
+  "score_after": 5441,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:155b070a06450aa725cc95e33f10b5991c8293affa82bcb11d6bc779997de1ad"
+ },
+ {
+  "function": "func_800284A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler), the best trial is 5294 (88.3%), not exact. Its own-profile best is 12735. Nothing exact yet.\nTrials this pass:\n- u8 sp[256] -> 5441; u8 sp[192] -> 5294 (the target's sp buffer is ~0xC0 bytes at sp+0x30; the target frame is 0x148, ours 0x150).\n- Rewriting D_8008ED84 accesses as ((s32*)&D_8008ED80)[1] gave the same 5294: the compiler already folds it. No change.\nRemaining differences: the target has no extra `lw $t0, D_8008D8E8` at the top and does `sw $v0, 4($s1)` with s1 = &D_8008ED80 (a base register, not a symbol). Target spills `sw $t0, 0x114` and `lw $t0, 4($s1)` near the top, which ours lacks, so there is one extra or missing live local around sp114/sp118.\nNext step: drop one of sp114/sp118 (use D_8008D8E8 and ((s32*)&D_8008ED80)[1] directly after the func_80030940 call) and recheck the frame size against 0x148 before tuning registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797195904.7664452,
+  "score_before": 12735,
+  "score_after": 12735
+ },
+ {
+  "function": "func_800284A8",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 3819 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11055 under its own settings, so func_800284A8 now builds with it (this function only; score 3819). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269254.9721851,
+  "score_before": 11055,
+  "score_after": 3819
+ },
+ {
+  "function": "func_800284A8",
+  "text": "No match this session. Saved C (rev 27bfc914bbcf2b6eb8fb) scores 5441 under the project profile and 696 under try_compiler sn-n64-281 (GCC 2.8.1 label, same flags); the 696 result is a profile probe, not saved. Main gap is frame size: target frame is 0x148 with the arg0 spill at 0x148 and the a1 buffer at sp+0xF0; saved C is 0x1f8 (from the 256-byte u8 sp[] local). Replacing that array with &sp30[var_s3 & 0xF] (rev f84dbb4c7fb0438bb86a) made it worse (1146) and shrank the frame to 0xf8, so the array size is wrong in the other direction too. Not tried: a local buffer of about 0x100 bytes placed after the sp40/sp30 locals, to match the 0x148 frame. Next step: from the saved best (696), resize the local that feeds sp+0xF0 so the frame becomes 0x148, then recheck the spill offsets (a0 at 0x148, s4 at 0x130). Remaining outside-the-frame mismatches include the hoisted D_8008CF28 pointer and the 0x4E0000 start value of the row loop.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281965.698657,
+  "score_before": 696,
+  "score_after": 696,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:155b070a06450aa725cc95e33f10b5991c8293affa82bcb11d6bc779997de1ad"
  }
 ]

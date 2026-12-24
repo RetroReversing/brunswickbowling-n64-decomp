@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void drawHudLabels(s32, s32, s32, s32); /* matched callee */
-void buildPrevRoundTitle(void *); /* matched callee */
+void buildPrevRoundTitle(); /* matched callee */
 M2C_UNK formatDollarAmount(s32, M2C_UNK *);              /* extern */
 M2C_UNK formatAverage(M2C_UNK *, s16, s16);         /* extern */
 M2C_UNK func_80030940(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
@@ -59,8 +59,8 @@ void func_800284A8(s32 arg0) {
     
     u8 sp30[0x10];
     u8 sp40[0x10];
-    s8 sp50[80];
-    M2C_UNK spA0;
+    s8 sp50[0x50];
+    s8 spA0[0x50];
     s32 spF0;
     s16 spF4;
     M2C_UNK *spF8;
@@ -108,46 +108,41 @@ void func_800284A8(s32 arg0) {
         drawTextLine(&assignControllerText, 0, 1, 0x208, 0x43, &D_8007639C);
     }
     var_s3 = 0;
-    var_s5 = 0x4E;
-    hoist_D_8008CF28 = &assignControllerText;
-    var_s6 = 0x4E0000;
 for (;;)
 {
     if (var_s3 < 0xE) {
+        var_s5 = var_s3 * 9 + 0x4E;
         if (var_s3 & 1) {
             drawHudRec(&hudRec, 0, var_s5, 0, 0x280, 9, 0xA8, 0x70, 0, 1, 0);
         } else {
             drawHudRec(&hudRec, 0, var_s5, 0, 0x280, 9, 0xFF, 0x70, 0xE8, 1, 0);
         }
         if (var_s3 < spF0) {
-      u8 sp[256];
-            loadPlayerRecord(&matchModeState, M2C_FIELD((sp + var_s3), u8 *, 0x30), &spF4, &spF8, &spFC, &spFE, &sp100, &sp102, &sp104, &sp106, &sp108, &sp10C);
+              loadPlayerRecord(&matchModeState, sp30[var_s3], &spF4, &spF8, &spFC, &spFE, &sp100, &sp102, &sp104, &sp106, &sp108, &sp10C);
             var_s0 = 4;
             if (sp10C != 0) {
                 var_s0 = 6;
             }
             sprintfToBuffer(sp40, &strFmtInt, spF4 + 1);
-            temp_s1 = var_s6 >> 0x10;
-            drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x50, temp_s1, sp40);
-            drawTextLine(hoist_D_8008CF28, var_s0, 0, 0x66, temp_s1, spF8);
+            temp_s1 = (s16) var_s5;
+            drawTextLine(&assignControllerText, var_s0, 1, 0x50, temp_s1, sp40);
+            drawTextLine(&assignControllerText, var_s0, 0, 0x66, temp_s1, spF8);
             if ((*(&arg0)) != 0) {
                 sprintfToBuffer(sp40, &strFmtInt, sp106);
-                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
+                drawTextLine(&assignControllerText, var_s0, 1, 0x134, temp_s1, sp40);
                 sprintfToBuffer(sp40, &strFmtInt, sp106 + spFE);
-                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
+                drawTextLine(&assignControllerText, var_s0, 1, 0x19E, temp_s1, sp40);
                 formatDollarAmount(sp108, sp40);
-                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
+                drawTextLine(&assignControllerText, var_s0, 1, 0x208, temp_s1, sp40);
             } else {
                 sprintfToBuffer(sp40, &strFmtInt, spFE);
-                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x134, temp_s1, sp40);
+                drawTextLine(&assignControllerText, var_s0, 1, 0x134, temp_s1, sp40);
                 formatAverage(sp40, spFE, spFC);
-                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x19E, temp_s1, sp40);
+                drawTextLine(&assignControllerText, var_s0, 1, 0x19E, temp_s1, sp40);
                 sprintfToBuffer(sp40, &D_800763A4, sp100, sp102, (s32) sp104);
-                drawTextLine(hoist_D_8008CF28, var_s0, 1, 0x208, temp_s1, sp40);
+                drawTextLine(&assignControllerText, var_s0, 1, 0x208, temp_s1, sp40);
             }
         }
-        var_s6 += 0x90000;
-        var_s5 += 9;
         var_s3 += 1;
         continue;
     }
@@ -157,7 +152,7 @@ break;
     drawHudRec(&hudRec, 0xFE, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     drawHudRec(&hudRec, 0x168, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
     drawHudRec(&hudRec, 0x1D2, 0x43, 0, 2, 0x89, 8, 8, 8, 0, 0);
-    buildPrevRoundTitle(&matchModeState);
+    buildPrevRoundTitle(&matchModeState, &sp110, sp50, spA0);
     var_v1 = 0;
     if (matchModeState.m44 == 9) {
         var_v1 = isPlayerIdFree(&matchModeState) != 0;
