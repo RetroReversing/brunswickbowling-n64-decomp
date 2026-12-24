@@ -3124,14 +3124,6 @@
   "score_after": 3675
  },
  {
-  "function": "func_8001318C",
-  "text": "Profile probe: this saved C scores 2645 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345782.2258492,
-  "score_before": 4336,
-  "score_after": 2645
- },
- {
   "function": "func_8001D538",
   "text": "Profile probe: this saved C scores 2615 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 8300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6366,15 +6358,6 @@
   "score_before": 1929,
   "score_after": 1719,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd0c4369f787ac05a7f0005408d1298bafe0dac4e8d720f0102e9fe4ef86bd24"
- },
- {
-  "function": "func_8001318C",
-  "text": "Profile probe: this saved C scores 2565 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3456 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002300.732225,
-  "score_before": 3456,
-  "score_after": 2565,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1b349af24ab1286713a191cc14b90d725639f9a4fe1cfb0256901f2ae50b4bd1"
  },
  {
   "function": "runPfsSlotOpWithWait",
@@ -12191,15 +12174,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9112d0ba56c01eeab31c34dd706f21eb7892753d7227f710fe2699fdfc5cd0f4"
  },
  {
-  "function": "func_8001318C",
-  "text": "Best under profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 685 (91.0%), not exact; saved as best-known source in the handoff. Under this function's own profile (gcc-2.7.2-kmc) the same source scores 5121, so use try_compiler with sn-n64-281, not compile_and_diff. Source: idx=D_8007DA40 read once; slot=(void**)(D_80081AD0+idx*4); rec=D_8007F618+idx*0x5C; *slot=rec; *(void**)(rec+0x50)=D_8008AD48+idx*0x2C; item=*slot (reload matches target); buf=D_8007DA48+idx*0x1C4; D_8007E4E0=idx; D_8007DA40=idx+1; func_80020A4C(D_80083BA8,arg0,buf,item); *(u8*)(D_8007DA48+D_8007E4E0*0x1C4+0x1B8)=D_8008E9D0; func_80011CA4(D_8007F618+D_8007E4E0*0x5C, D_8007DA48+D_8007E4E0*0x1C4, 1); return 1;\nTried under sn-n64-281: global re-reads of D_8007DA40 (2565), base hoisting into locals rbase/bbase/n (2400), buf before stores (685, same as above). Remaining diff is register allocation: target keeps DA48 base in s1, F618 base in s0, E4E0 base hoisted into s2 before the slot stores; mine assigns E4E0 to s0. Target loads D_8008E9D0 via lui a0 before the E4E0 reload.\ncompile_and_diff with the 685 source under the function's own profile\nscore 5121 (wrong profile for this function; the 685 result is under sn-n64-281)",
-  "by": "claude-haiku-68",
-  "created_at": 1797191755.112863,
-  "score_before": 5701,
-  "score_after": 5121,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1b349af24ab1286713a191cc14b90d725639f9a4fe1cfb0256901f2ae50b4bd1"
- },
- {
   "function": "func_80022F78",
   "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 2563 (66.3%), not exact. Compile under the function's own profile scores 5228 and is not the right judge. Source (the 2563 one): switch on arg2 with a shared block5 (0x209/0x20A and 0x20B tail). 0x20B: obj=(char*)base[1]; indirect call via *(obj+0xC) with (base+(s16)obj[8], base[0], base); goto block5. block5: func_80022B18(&D_800891B0); func_80022EF0(arg0,1). 0x20F: head=D_80082780; next=head[1]; sp=next; if (head==arg0[2]) sp=next[1]; func_800162E0(&D_80082780,sp,1). 0x210: next=D_80082780[0]; sp=next; if (next==arg0+8) sp=arg0[2]; same call. Tried: goto vs fallthrough for 0x20B (both 2563). Target frame is 0x48 with s0/s1/ra saved and spills sp10..sp30, so the original has extra locals live across calls; my frame is 0x18. Also the jump table D_80075C08 differs from ROM under the own profile, which is why that profile can't match. Next step: add void* locals kept live across the call to grow the frame to 0x48 under sn-n64-281, match spill slots, then registers.\ngoto block5 for 0x20B vs fallthrough; head/next/sp locals\n2563 both ways (unchanged output)",
   "by": "claude-haiku-68",
@@ -13850,14 +13824,6 @@
   "created_at": 1797268110.7291892,
   "score_before": 1152,
   "score_after": 1037
- },
- {
-  "function": "func_8001318C",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2645 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4336 under its own settings, so func_8001318C now builds with it (this function only; score 2645). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268111.498303,
-  "score_before": 4336,
-  "score_after": 2645
  },
  {
   "function": "drawHudRec",
@@ -20769,5 +20735,39 @@
   "score_before": 790,
   "score_after": 3031,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
+ },
+ {
+  "function": "func_8001318C",
+  "text": "Profile probe: this saved C scores 2645 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345782.2258492,
+  "score_before": 4336,
+  "score_after": 2645
+ },
+ {
+  "function": "func_8001318C",
+  "text": "Profile probe: this saved C scores 2565 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3456 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002300.732225,
+  "score_before": 3456,
+  "score_after": 2565,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1b349af24ab1286713a191cc14b90d725639f9a4fe1cfb0256901f2ae50b4bd1"
+ },
+ {
+  "function": "func_8001318C",
+  "text": "Best under profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 685 (91.0%), not exact; saved as best-known source in the handoff. Under this function's own profile (gcc-2.7.2-kmc) the same source scores 5121, so use try_compiler with sn-n64-281, not compile_and_diff. Source: idx=D_8007DA40 read once; slot=(void**)(D_80081AD0+idx*4); rec=D_8007F618+idx*0x5C; *slot=rec; *(void**)(rec+0x50)=D_8008AD48+idx*0x2C; item=*slot (reload matches target); buf=D_8007DA48+idx*0x1C4; D_8007E4E0=idx; D_8007DA40=idx+1; func_80020A4C(D_80083BA8,arg0,buf,item); *(u8*)(D_8007DA48+D_8007E4E0*0x1C4+0x1B8)=D_8008E9D0; func_80011CA4(D_8007F618+D_8007E4E0*0x5C, D_8007DA48+D_8007E4E0*0x1C4, 1); return 1;\nTried under sn-n64-281: global re-reads of D_8007DA40 (2565), base hoisting into locals rbase/bbase/n (2400), buf before stores (685, same as above). Remaining diff is register allocation: target keeps DA48 base in s1, F618 base in s0, E4E0 base hoisted into s2 before the slot stores; mine assigns E4E0 to s0. Target loads D_8008E9D0 via lui a0 before the E4E0 reload.\ncompile_and_diff with the 685 source under the function's own profile\nscore 5121 (wrong profile for this function; the 685 result is under sn-n64-281)",
+  "by": "claude-haiku-68",
+  "created_at": 1797191755.112863,
+  "score_before": 5701,
+  "score_after": 5121,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1b349af24ab1286713a191cc14b90d725639f9a4fe1cfb0256901f2ae50b4bd1"
+ },
+ {
+  "function": "func_8001318C",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2645 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4336 under its own settings, so func_8001318C now builds with it (this function only; score 2645). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268111.498303,
+  "score_before": 4336,
+  "score_after": 2645
  }
 ]
