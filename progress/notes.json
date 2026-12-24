@@ -6507,15 +6507,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83468cecafecab67c8f02067adf2975d03e2b1427c2b2ae16e0b21c543204f64"
  },
  {
-  "function": "func_800192F4",
-  "text": "Target performs linked-list traversal with a 16-byte stack frame: sw cursor to sp+0, reload it, and stores predecessor values to sp+8 in branch delay slots. Current best 1750 omits the frame and these stores and has many address/register differences; it contains inherited no-op loop fences. A natural Node {next,prev} representation with sentinel at D_80083950 and matched next/prev unlink updates scored 2725: compiler removes stack stores and restructures the loop. linked_list_node_match_walk and list_walk_ladder_unwrap emitted no children. Source reason for target stack storage is not yet known; do not invent volatile or unused stack locals merely for score. Optimization profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g; target 35 instructions.",
-  "by": "manual-3f7875f7437b4afc",
-  "created_at": 1797011336.88252,
-  "score_before": 2445,
-  "score_after": 1750,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
- },
- {
   "function": "func_80019750",
   "text": "WARNING: Do not use the 8764-score SN proof chain. Its branch_pointer_lifetimes step shadows var_a1 in three branch blocks; state-0/state-2 paths assign those shadowed locals then goto block_29, whose sprintfToBuffer reads the distinct function-scope label-block variable uninitialized. Its extern_unk_byte_array step also changes D_8007F618 from M2C_UNK plus & to u8[] without &, dropping the \u00d74 pointer scaling confirmed by target assembly. Minimized evidence: /tmp/dd-br-dec11-6k-evidence/unsafe-proof-families.md; full candidate/diff are in that directory. Do not submit this child. The intervening m2c_field_record_view was not independently verified.",
   "by": "manual-3b535d2836634932",
@@ -6567,24 +6558,6 @@
   "created_at": 1797012951.960847,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_800192F4",
-  "text": "Hand-off of func_800192F4: best 1750 (30 differing rows) in /tmp/dd-terra3i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | lui $v0, %hi(D_8008AAA0)\n  i | addiu $sp, $sp, -0x10 | addiu $v0, $v0, %lo(D_8008AAA0)\n  r | lui $v0, %hi(D_80083950) | lui $a3, %hi(D_80083950)\n  r | addiu $a2, $v0, %lo(D_80083950) | addiu $a3, $a3, %lo(D_80083950)\n  i | addiu $a1, $a0, 8 | addiu $v1, $zero, 1\n  r | lui $v1, %hi(D_80092788) | lui $at, %hi(D_80092788)\n  < | addiu $v0, $zero, 1 | \n  r | sw $v0, %lo(D_80092788)($v1) | sw $v1, %lo(D_80092788)($at)\n  o | lui $v0, %hi(D_8008AAA0) | \n  < | addiu $v0, $v0, %lo(D_8008AAA0) | \n  r | lw $v0, 8($a0) | lw $v1, 8($a0)\n  r | addiu $a0, $zero, 1 | addiu $a2, $zero, 1\n  | | sw $v0, ($sp) | addiu $v0, $a0, 8\n  < | lw $v1, ($sp) | \n  r | beq $v1, $a1, 0x5c | beq $v1, $v0, 0x50\n  | | sw $a1, 8($sp) | move $a1, $v1\n  r | beq $v1, $a2, 0x60 | beq $a1, $a3, 0x54\n  r | lw $v0, ($v1) | lw $v1, ($a1)\n  | | sw $v1, 8($sp) | nop\n  r | move $a0, $zero | move $a2, $zero\n  r | beqz $a0, 0x84 | beqz $a2, 0x78\n  > |  | nop\n  < | addiu $a1, $v1, %lo(D_80083950) | \n  r | lw $a0, %lo(D_80083950)($v1) | lw $v1, %lo(D_80083950)($v1)\n  r | lw $v0, 4($a1) | lw $v0, 4($a3)\n  r | sw $v0, 4($a0) | sw $v0, 4($v1)\n  r | lw $a0, 4($a1) | lw $v1, 4($a3)\n  i | lw $v0, %lo(D_80083950)($v1) | lw $v0, ($a3)\n  r | sw $v0, ($a0) | sw $v0, ($v1)\n  | | addiu $sp, $sp, 0x10 | nop\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (4 rows):\n  why not $a0: a lower-priority conflicting pseudo (72, 0.44) prefers $a0, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $a0).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.44)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.44)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 19: void func_800192F4(void *arg0) {.\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 77 (1.50), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 77 (1.50), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $a0 (3 rows):\n  why not $a0: pseudo 72 conflicts with it and was allocated first (priority 0.44 > 0.33) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 19: void func_800192F4(void *arg0) {.\n  $a3 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $a3 where the target has $a2 (2 rows):\n  why not $a2: pseudo 75 conflicts with it and was allocated first (priority 0.33 > 0.21) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $at where the target has $v1 (2 rows):\n\nTried (approach: score):\n  - typed doubly linked list 2725; saved best 1750\n  - wanted pointer plus address staging ",
-  "by": "manual-3f7875f7437b4afc",
-  "created_at": 1797013888.14802,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
- },
- {
-  "function": "func_800192F4",
-  "text": "handed off at 1750: see the note (3 approaches tried)",
-  "by": "manual-3f7875f7437b4afc",
-  "created_at": 1797013888.156826,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
  },
  {
   "function": "updateFrameScore",
@@ -11127,15 +11100,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b5953fddb768b07c7a8c9806f133d02cc0dff3e6facf39a0201f66a94c4b5e4"
- },
- {
-  "function": "func_800192F4",
-  "text": "Cannot get closer this session: both rewrites (2920, 3315) are far from the saved 1750, and the diffs show the sentinel/list structure is not what the target does (the target spills the cursor to 0x0(sp) and reloads it every pass, stores 1 to D_80092788 before taking the D_8008AAA0 base, and uses a1=arg0+8 as the head test). The earlier 1750 draft has the structure closer; the next agent should start from it (get_candidate saved_best) and fix the cursor spill, not rewrite the walk. Two compiles on this claim, both worse.",
-  "by": "claude-haiku-68",
-  "created_at": 1797200201.4450061,
-  "score_before": 1750,
-  "score_after": 1750,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
  },
  {
   "function": "resetGameState",
@@ -20769,5 +20733,41 @@
   "created_at": 1797268014.89385,
   "score_before": 2405,
   "score_after": 1850
+ },
+ {
+  "function": "func_800192F4",
+  "text": "Target performs linked-list traversal with a 16-byte stack frame: sw cursor to sp+0, reload it, and stores predecessor values to sp+8 in branch delay slots. Current best 1750 omits the frame and these stores and has many address/register differences; it contains inherited no-op loop fences. A natural Node {next,prev} representation with sentinel at D_80083950 and matched next/prev unlink updates scored 2725: compiler removes stack stores and restructures the loop. linked_list_node_match_walk and list_walk_ladder_unwrap emitted no children. Source reason for target stack storage is not yet known; do not invent volatile or unused stack locals merely for score. Optimization profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g; target 35 instructions.",
+  "by": "manual-3f7875f7437b4afc",
+  "created_at": 1797011336.88252,
+  "score_before": 2445,
+  "score_after": 1750,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
+ },
+ {
+  "function": "func_800192F4",
+  "text": "Hand-off of func_800192F4: best 1750 (30 differing rows) in /tmp/dd-terra3i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | lui $v0, %hi(D_8008AAA0)\n  i | addiu $sp, $sp, -0x10 | addiu $v0, $v0, %lo(D_8008AAA0)\n  r | lui $v0, %hi(D_80083950) | lui $a3, %hi(D_80083950)\n  r | addiu $a2, $v0, %lo(D_80083950) | addiu $a3, $a3, %lo(D_80083950)\n  i | addiu $a1, $a0, 8 | addiu $v1, $zero, 1\n  r | lui $v1, %hi(D_80092788) | lui $at, %hi(D_80092788)\n  < | addiu $v0, $zero, 1 | \n  r | sw $v0, %lo(D_80092788)($v1) | sw $v1, %lo(D_80092788)($at)\n  o | lui $v0, %hi(D_8008AAA0) | \n  < | addiu $v0, $v0, %lo(D_8008AAA0) | \n  r | lw $v0, 8($a0) | lw $v1, 8($a0)\n  r | addiu $a0, $zero, 1 | addiu $a2, $zero, 1\n  | | sw $v0, ($sp) | addiu $v0, $a0, 8\n  < | lw $v1, ($sp) | \n  r | beq $v1, $a1, 0x5c | beq $v1, $v0, 0x50\n  | | sw $a1, 8($sp) | move $a1, $v1\n  r | beq $v1, $a2, 0x60 | beq $a1, $a3, 0x54\n  r | lw $v0, ($v1) | lw $v1, ($a1)\n  | | sw $v1, 8($sp) | nop\n  r | move $a0, $zero | move $a2, $zero\n  r | beqz $a0, 0x84 | beqz $a2, 0x78\n  > |  | nop\n  < | addiu $a1, $v1, %lo(D_80083950) | \n  r | lw $a0, %lo(D_80083950)($v1) | lw $v1, %lo(D_80083950)($v1)\n  r | lw $v0, 4($a1) | lw $v0, 4($a3)\n  r | sw $v0, 4($a0) | sw $v0, 4($v1)\n  r | lw $a0, 4($a1) | lw $v1, 4($a3)\n  i | lw $v0, %lo(D_80083950)($v1) | lw $v0, ($a3)\n  r | sw $v0, ($a0) | sw $v0, ($v1)\n  | | addiu $sp, $sp, 0x10 | nop\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (4 rows):\n  why not $a0: a lower-priority conflicting pseudo (72, 0.44) prefers $a0, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $a0).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.44)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.44)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 19: void func_800192F4(void *arg0) {.\n  $v1 where the target has $v0 (3 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 77 (1.50), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 77 (1.50), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $a0 (3 rows):\n  why not $a0: pseudo 72 conflicts with it and was allocated first (priority 0.44 > 0.33) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 19: void func_800192F4(void *arg0) {.\n  $a3 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $a3 where the target has $a2 (2 rows):\n  why not $a2: pseudo 75 conflicts with it and was allocated first (priority 0.33 > 0.21) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $at where the target has $v1 (2 rows):\n\nTried (approach: score):\n  - typed doubly linked list 2725; saved best 1750\n  - wanted pointer plus address staging ",
+  "by": "manual-3f7875f7437b4afc",
+  "created_at": 1797013888.14802,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
+ },
+ {
+  "function": "func_800192F4",
+  "text": "handed off at 1750: see the note (3 approaches tried)",
+  "by": "manual-3f7875f7437b4afc",
+  "created_at": 1797013888.156826,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
+ },
+ {
+  "function": "func_800192F4",
+  "text": "Cannot get closer this session: both rewrites (2920, 3315) are far from the saved 1750, and the diffs show the sentinel/list structure is not what the target does (the target spills the cursor to 0x0(sp) and reloads it every pass, stores 1 to D_80092788 before taking the D_8008AAA0 base, and uses a1=arg0+8 as the head test). The earlier 1750 draft has the structure closer; the next agent should start from it (get_candidate saved_best) and fix the cursor spill, not rewrite the walk. Two compiles on this claim, both worse.",
+  "by": "claude-haiku-68",
+  "created_at": 1797200201.4450061,
+  "score_before": 1750,
+  "score_after": 1750,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
  }
 ]
