@@ -136502,6 +136502,108 @@
    "vram": 2147754176,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "func_80042090": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "d548f2c118b2e4618f0d03d5cac408037f10f9c100ffc85a113d3be42a6e2bbb",
+   "recorded_at": 1798119468.454824,
+   "attempt_id": 184683633107,
+   "source_sha256": "7d31babb74e23014dffff09e0abc538c792e0be0a843234c1ac65bd99ddcdabb",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "20f21b0976e6bde975afdc4a49f818a9b64fa03d31ee584e340a435e4fdc3a7f",
+   "relocations_sha256": "567eef1a3cae325c6a3a2956ae8bf01cca8976af3bc4bcfd47bf044ac8a93556",
+   "vram": 2147754128,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -138285,7 +138387,8 @@
   "c9a51b86283927b55a24f90414a1a567c83e6a7f33e37f0026bc6eb560670908": "int func_80041AC4(void) {\n    return 0;\n}\n",
   "27f56dd1554137e83b0b595725924c08a496637868b766a6f877d71e13dc5f25": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { s16 delta; s16 index; void (*pfn)(void *, s32, void *); } VtEntry;\ntypedef struct { s32 unk0; char *vtbl; } Table;\ntypedef struct { char pad0[8]; Node head; } Menu;\ns32 setActiveObject();\ns32 applyAudioSettings();\ns32 removeNodeAndDrainList();\nextern Table spareSlotTable;\nextern Iter tempoEventObj;\nextern u8 D_80089860;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter list_end(Node *l) { return (Iter){ l }; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\nstatic __inline__ void notify(Table *t) {\n    VtEntry *e = (VtEntry *)(t->vtbl + 8);\n    e->pfn((char *)t + e->delta, t->unk0, t);\n}\n\ns32 func_80022F78(Menu *m, u8 arg1, s32 arg2) {\n    Iter cur, tmp;\n    if (arg1 == D_80089860) {\n        switch (arg2) {\n        case 0x20B:\n            notify(&spareSlotTable);\n            applyAudioSettings(&spareSlotTable);\n            removeNodeAndDrainList(m, 1);\n            break;\n        case 0x209:\n        case 0x20A:\n            applyAudioSettings(&spareSlotTable);\n            removeNodeAndDrainList(m, 1);\n            break;\n        case 0x20F:\n            cur = tempoEventObj;\n            if ((tmp = iter_dec(&cur)).node == list_begin(&m->head).node) {\n                iter_dec(&cur);\n            }\n            setActiveObject(&tempoEventObj, cur.node, 1);\n            break;\n        case 0x210:\n            cur = tempoEventObj;\n            cur.node = cur.node->next.node;\n            if (cur.node == (tmp = list_end(&m->head)).node) {\n                cur.node = list_begin(&m->head).node;\n            }\n            setActiveObject(&tempoEventObj, cur.node, 1);\n            break;\n        }\n    }\n    return 0;\n}\n",
   "3d15ca1616c1585d0441b52eb030648eee99ec96973d4bc5baeb9dd0a255f2b9": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\n\ntypedef struct {\n    VEntry *vt;\n} Entry;\n\ntypedef struct {\n    u8 pad0[0x14];\n    Entry *entry;\n    u8 pad18[0x100];\n    s32 cursor;\n} NameScreen;\n\nvoid emptySpriteHook(void);\nvoid drawHudRec(void *, s32, s32, u16, s32, s32, u8, u8, u8, s32, s32);\nvoid drawTextLine(void *, u32, s32, s16, s16, void *);\ns32 stringLength(char *);\ns32 insertNameChar(Entry *, s32, s32);\nvoid removeNameChar(Entry *, s32);\ns32 measureTextWidth(void *, char *);\nvoid sprintfToBuffer(char *, void *, s32);\n\nextern s32 hudSuppressFlag;\nextern u8 D_8008E9A0;\nextern s16 D_8008ED26;\nextern s16 D_8008ED24;\nextern u8 D_8008ECEC[];\nextern u8 hudRec[];\nextern s32 blankEntry;\nextern char assignControllerText[];\nextern char D_8007967C[], D_8007968C[], D_80079690[], D_80079698[], D_800796A4[], D_800796B0[], D_800796BC[];\n\nvoid func_80041AC8(NameScreen *this) {\n    char buf[8];\n    char *name;\n    s32 i;\n    s32 j;\n    s32 k;\n    s32 color;\n\n    hudSuppressFlag = 0;\n    D_8008E9A0 = 1;\n    emptySpriteHook();\n    if (D_8008ED26 != 0) {\n        D_8008ED24 += 6;\n    } else {\n        D_8008ED24 -= 6;\n    }\n    if (D_8008ED24 < -0x37 || D_8008ED24 > 0x37) {\n        D_8008ED26 = !D_8008ED26;\n    }\n    this->entry->vt[2].fn((char *) this->entry + this->entry->vt[2].delta, &name);\n    drawHudRec(hudRec, 0x50, 0x38, 0, 0x1E0, 0x94, 0x58, 0x60, 0x60, 0, 0);\n    drawHudRec(hudRec, 0x50, 0x37, 0, 0x1E0, 1, 0x80, 0x88, 0x88, 0, 0);\n    drawHudRec(hudRec, 0x230, 0x37, 0, 1, 0x96, 0x30, 0x38, 0x38, 0, 0);\n    drawHudRec(hudRec, 0x50, 0xCC, 0, 0x1E0, 1, 0x30, 0x38, 0x38, 0, 0);\n    drawHudRec(hudRec, 0x4F, 0x37, 0, 1, 0x96, 0x80, 0x88, 0x88, 0, 0);\n    drawTextLine(&blankEntry, 0, 1, 0x140, 0x3C, D_8007967C);\n    drawHudRec(hudRec, 0x64, 0x50, 0, 0x1B8, 0x58, 0, 0, 0, 0, 0);\n    drawHudRec(hudRec, 0x64, 0xB0, 0, 0x1B8, 0x14, 0, 0, 0, 0, 0);\n    i = 0;\n    while (1) {\n        if (i >= 4) {\n            break;\n        }\n        j = 0;\n        while (1) {\n            if (j >= 10) {\n                break;\n            }\n            k = i * 10 + j;\n            color = 7;\n            if (k == this->cursor) {\n                drawHudRec(hudRec, j * 0x28 + 0x78, i * 0x12 + 0x57, 0, 0x28, 0x12, (D_8008ED24 + 0x50), (D_8008ED24 + 0x50), (D_8008ED24 + 0x68), 0, 0);\n                color = 2;\n            }\n            sprintfToBuffer(buf, D_8007968C, D_8008ECEC[k]);\n            drawTextLine(&blankEntry, color, 1, j * 0x28 + 0x8C, i * 0x12 + 0x58, buf);\n            j++;\n        }\n        i++;\n    }\n    drawTextLine(&blankEntry, 0, 0, 0x6E, 0xB2, D_80079690);\n    drawTextLine(&blankEntry, 5, 0, 0xD2, 0xB2, name);\n    if (insertNameChar(this->entry, D_8008ECEC[this->cursor], stringLength(name))) {\n        removeNameChar(this->entry, stringLength(name) - 1);\n        drawHudRec(hudRec, measureTextWidth(&blankEntry, name) + 0xD6, 0xBD, 0, 0x10, 2, (D_8008ED24 + 0x50), (D_8008ED24 + 0x50), (D_8008ED24 + 0x68), 0, 0);\n    }\n    drawHudRec(hudRec, 0, 0xCE, 0, 0x280, 0x16, 0x20, 0x20, 0x40, 0, 0);\n    drawTextLine(assignControllerText, 0, 0, 0x2D, 0xD4, D_80079698);\n    drawTextLine(assignControllerText, 0, 1, 0xDC, 0xD4, D_800796A4);\n    drawTextLine(assignControllerText, 0, 1, 0x1A4, 0xD4, D_800796B0);\n    drawTextLine(assignControllerText, 0, 2, 0x253, 0xD4, D_800796BC);\n    emptySpriteHook();\n}\n",
-  "83ba74ce0c8ac7a0271e99c2131d5f639bcc0210cf27b76a26dd2dc74efc724b": "void func_800420C0(void) {\n}\n"
+  "83ba74ce0c8ac7a0271e99c2131d5f639bcc0210cf27b76a26dd2dc74efc724b": "void func_800420C0(void) {\n}\n",
+  "7d31babb74e23014dffff09e0abc538c792e0be0a843234c1ac65bd99ddcdabb": "typedef struct ListNode {\n    struct ListNode *next;\n    struct ListNode *prev;\n} ListNode;\n\ntypedef struct {\n    u8 pad0[8];\n    ListNode node;\n    void *type;\n} Container;\n\nextern u8 containerObjectType[];\nextern u8 D_800796C8[];\nextern Container D_8008EBD0;\n\nvoid func_80042090(void) {\n    Container *obj = &D_8008EBD0;\n    ListNode *node = &obj->node;\n\n    obj->type = containerObjectType;\n    node->prev = node;\n    obj->node.next = node;\n    obj->type = D_800796C8;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
