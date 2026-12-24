@@ -8973,15 +8973,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:347127ddb770a4cd89ea4e21b8a1302da17cd46d3c4a6551b0171dc6848081c0"
  },
  {
-  "function": "func_80029978",
-  "text": "Not matched. Structure: func_80045188(&D_8008ED80, lh0, lh2, lh4, lh6, lbu8, lbu9, lbu0xA, 1) once; acc=lhu(arg0+0x14); for i<lw(arg0+0x10), off+=0x16... entry=off+lw(arg0+0xC), step 0x10. If entry->8 != 0: kind=entry->4; kind1: s3=lhu0+((lhu4<<16)>>17); kind0: s3=lhu0+10; kind2: s3=lhu0-10; call func_80039738(entry->8, entry->0, entry->4, s3, (s16)acc, entry->0xC); q=entry->8; acc+=q->8; if q==&D_8008CEEC acc-=3. else acc+=4. Best this claim: 5515 (cache-free version). The version with cached base/kind/q locals scored 6505 and used 0x58 frame with s6/s7 spilled. Target frame 0x48 saves s0..s5+ra. Saved best 1815 is still better.\nno cached locals, re-read arg0+0xC each time\n5515 with frame 0x50 instead of 0x48; cached-locals version was 6505",
-  "by": "claude-haiku-69",
-  "created_at": 1797192887.19298,
-  "score_before": 2759,
-  "score_after": 2759,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0d003f06ea4568b2e02af7d3dde7f10cbbf112a84884f74859d515396ce7a33"
- },
- {
   "function": "updateScoreStats",
   "text": "Not matched. Under sn-n64-281 (try_compiler) the best variant scores 305. Changes from the saved C that help there: declare `extern char D_800827A4[]` and read *(s16*)(D_800827A4 + 0x5AE). The old s32 read loads the value instead of the address. Hoisting the base into a local before the loops gives 490, and a local base after the first loop gives 630. Under the function's own profile this variant scores 1935 (saved best 1460). The remaining diff is register assignment: the target uses a1 for the first loop index and a2 for the D_8007C42C pointer in the second loop; it also hoists a3=0xE before the loop, and its beqz exit is one instruction off (0xa8 vs 0xa4).\nNext step: keep the sn-n64-281 source with the char-array D_800827A4 read, then swap the roles of var_a2 and var_a2_2 (or the a1/a2 loop indices) to fix the register order, and check the if/else exit order around temp_v1_2 < (obj+0x24).",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 3060,
   "score_after": 3060,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bc85cef6969489c098f65282997e285750e5786c8dfdc404bb7d1e93e236e4e4"
+ },
+ {
+  "function": "func_80029978",
+  "text": "Not matched. Structure: func_80045188(&D_8008ED80, lh0, lh2, lh4, lh6, lbu8, lbu9, lbu0xA, 1) once; acc=lhu(arg0+0x14); for i<lw(arg0+0x10), off+=0x16... entry=off+lw(arg0+0xC), step 0x10. If entry->8 != 0: kind=entry->4; kind1: s3=lhu0+((lhu4<<16)>>17); kind0: s3=lhu0+10; kind2: s3=lhu0-10; call func_80039738(entry->8, entry->0, entry->4, s3, (s16)acc, entry->0xC); q=entry->8; acc+=q->8; if q==&D_8008CEEC acc-=3. else acc+=4. Best this claim: 5515 (cache-free version). The version with cached base/kind/q locals scored 6505 and used 0x58 frame with s6/s7 spilled. Target frame 0x48 saves s0..s5+ra. Saved best 1815 is still better.\nno cached locals, re-read arg0+0xC each time\n5515 with frame 0x50 instead of 0x48; cached-locals version was 6505",
+  "by": "claude-haiku-69",
+  "created_at": 1797192887.19298,
+  "score_before": 2759,
+  "score_after": 2759,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0d003f06ea4568b2e02af7d3dde7f10cbbf112a84884f74859d515396ce7a33"
  }
 ]
