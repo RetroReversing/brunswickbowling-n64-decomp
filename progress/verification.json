@@ -131079,6 +131079,108 @@
    "vram": 2147658576,
    "unit": "code_8000EBB0_02AB44_02AB50",
    "mode": "rom"
+  },
+  "initAudio": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798096552.8739378,
+   "attempt_id": 184683633002,
+   "source_sha256": "ca48227402886d53bc76e4b8fd4d08714ca91acf7faeb7322b65deae000fa01d",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "77144c502915ac2b95c918d6e2c39dc571719662cbfe97cd766e5d6258e478de",
+   "relocations_sha256": "ee5c80b8de973a9290f2f4e93431d8ac5f6832f6ee802671447687cbe0e3df1c",
+   "vram": 2147822324,
+   "unit": "code_80044808_052AF4",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -132808,7 +132910,8 @@
   "06134008d531ca742e1e7616f3ab6e63d892da21be757f52a1657f8974852976": "typedef struct { char pad[0x50]; char *extra; char pad2[8]; } NameRec;\ntypedef struct { char d[0x2C]; } Extra;\ntypedef struct { char p0[0x1B8]; u8 flag; char p1[0xB]; } PlayerRec;\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern s32 currentPlayer;\nextern NameRec playerNames[];\nextern NameRec *playerNameTable[];\nextern char saveStream[];\nextern Extra D_8008AD48[];\nextern u8 D_8008E9D0;\n\ns32 startBowlerStream();\ns32 packPlayerRecord();\n\ns32 func_8001318C(s32 arg0) {\n    s32 idx;\n    u8 flag;\n\n    idx = D_8007DA40;\n    currentPlayer = idx;\n    playerNameTable[idx] = &playerNames[idx];\n    playerNames[idx].extra = D_8008AD48[idx].d;\n    D_8007DA40 = idx + 1;\n    startBowlerStream(saveStream, arg0, &playerRecs[idx], playerNameTable[idx]);\n    flag = D_8008E9D0;\n    playerRecs[currentPlayer].flag = flag;\n    packPlayerRecord(&playerNames[currentPlayer], &playerRecs[currentPlayer], 1);\n    return 1;\n}\n",
   "dcfe0615be587e9ebac285397fd27e5e05dc536eb923aeac178bc570dd40c23b": "typedef struct {\n    char pad0[0x48];\n    s32 state;\n    char pad4C[0x7C];\n} FrameRec;\n\nextern s32 D_8007C4EC;\nextern FrameRec frameRecs[];\nvoid func_8000359C(s32);\nvoid func_80004B64(s32);\nvoid func_80007408(s32);\nvoid func_80008408(s32, s32);\n\nvoid func_80003390(void) {\n    s32 i;\n    s32 j;\n\n    for (i = 0; i < 9; i++) {\n        if (frameRecs[i].state == 2 || frameRecs[i].state == 3) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state != 0) {\n                    func_80008408(i, j);\n                }\n            }\n        } else if (frameRecs[i].state != 0) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state == 3 || frameRecs[i].state == 2) {\n                    func_80008408(i, j);\n                }\n            }\n        }\n    }\n    if (D_8007C4EC != 0) {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state != 0) {\n                func_8000359C(i);\n                if (frameRecs[i].state == 3) {\n                    func_80004B64(i);\n                } else if (frameRecs[i].state == 2) {\n                    func_80007408(i);\n                }\n            }\n        }\n    } else {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state == 3) {\n                func_80004B64(i);\n            } else if (frameRecs[i].state == 2) {\n                func_80007408(i);\n            }\n        }\n    }\n}\n",
   "3f1c336e31ab50ba4f75e2a4671617c89364796137633673d0b05074b89f9718": "void cordicSinCos(f64, f64 *, f64 *);\n\nf64 func_8005A4B8(f64 x) {\n    f64 s;\n    f64 c;\n    f64 r;\n    f64 q;\n    s32 n;\n\n    q = x / 3.14159265358979323846;\n    n = (s32) (q + (x >= 0.0 ? 0.5 : -0.5));\n    r = x - (f64) n * 3.14159265358979323846;\n    if (r < 1e-8 && r > -1e-8) {\n        return r;\n    }\n    cordicSinCos(r, &s, &c);\n    return s / c;\n}\n",
-  "76efc2d3b70f2234439799b52b29ae575eb55fc209731056b27c93401008fc93": "typedef struct { s16 delta; s16 pad; s32 (*fn)(void *, void *, s32); } VEntry;\ntypedef struct { s32 value; VEntry *vtable; u8 pad8[4]; u8 name[0x10]; u8 p1C[252]; u8 f118[0x10]; u8 f128[0x10]; u8 f138[0x10]; u8 f148[0x10]; u8 f158[0x10]; u8 f168[0x10]; u8 f178[0x10]; u8 f188[0x10]; u8 f198[0x10]; u8 f1A8[0x10]; u8 end[0xC]; } Player;\ntypedef struct { u8 pad[0x28]; s32 unk28; u8 pad2[0x14]; } MenuItem;\ntypedef struct { u8 pad[0x5C]; } Rec;\ntypedef struct { u8 pad[0x30]; void *unk30; void *unk34; } Panel;\nextern u8 D_80083AF0[];\nextern u8 D_80089C70[];\nextern s32 D_80082760;\nextern s32 D_8007DA40;\nextern Player D_8007DA48[];\nextern s32 D_8007E4E0;\nextern u8 D_80076624[], D_8007662C[], D_8007663C[];\nextern Rec D_8007F618[];\nextern Rec *D_80081AD0[];\nextern u8 D_8008CB50[];\nextern s32 D_80092788[];\nextern MenuItem D_80081CE8[];\nextern u8 D_80083110[], D_800836F0[];\nextern u8 D_80013404[];\nextern u8 D_80076648[], D_80076650[], D_8007665C[], D_80076668[], D_80076670[], D_80076678[], D_80076684[], D_8007668C[], D_80076698[], D_800766A0[], D_800766A8[];\nvoid freeSpriteGroup(void *);\nvoid resetPlayerTables(s32);\nvoid initRandomPlayerRec(void *);\nvoid setPlayerName(void *, void *);\nvoid textSetCharPadded(void *, u8, s32);\nvoid packPlayerRecord(void *, void *, s32);\nvoid emptyPinCountdownHook(void *);\nvoid func_8003875C(void *, s32);\nvoid func_80038924(void *, s32);\nvoid initMenuItem(void *, void *, void *, s32, void *);\nvoid func_80023E08(void *, s32, s32, s32, s32);\n\nvoid func_8002AB50(Panel *arg0) {\n    MenuItem *items;\n    Player *p;\n    s32 n;\n    MenuItem *m0, *m1, *m2, *m3, *m4, *m5, *m6, *m7, *m8, *m9, *m10;\n\n    freeSpriteGroup(D_80083AF0);\n    if (arg0 == (Panel *)D_80089C70) {\n        if (D_80082760 != 0) {\n            resetPlayerTables(0);\n        }\n        D_8007E4E0 = D_8007DA40;\n        D_8007DA40 = D_8007E4E0 + 1;\n        initRandomPlayerRec(&D_8007DA48[D_8007E4E0]);\n        setPlayerName(D_8007DA48[D_8007E4E0].name, D_80076624);\n        textSetCharPadded(D_8007DA48[D_8007E4E0].name, D_8007DA40 + 0x30, -1);\n        D_80081AD0[D_8007E4E0] = &D_8007F618[D_8007E4E0];\n        packPlayerRecord(&D_8007F618[D_8007E4E0], &D_8007DA48[D_8007E4E0], 1);\n        arg0->unk30 = D_8007662C;\n    } else {\n        p = &D_8007DA48[D_8007E4E0];\n        p->value = p->vtable[1].fn((u8 *)p + p->vtable[1].delta, p, 0);\n        arg0->unk30 = D_8007663C;\n    }\n    emptyPinCountdownHook(D_8008CB50);\n    func_8003875C(D_8008CB50, 1);\n    func_80038924(D_8008CB50, 0);\n    items = D_80081CE8;\n    D_80092788[0] = 0;\n    n = 0;\n    initMenuItem(&items[n], D_80076648, D_8007DA48[D_8007E4E0].name, 0x13, 0);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076650, D_8007DA48[D_8007E4E0].f198, 0x13, 0);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_8007665C, D_8007DA48[D_8007E4E0].f1A8, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076668, D_8007DA48[D_8007E4E0].f128, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076670, D_8007DA48[D_8007E4E0].f118, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076678, D_8007DA48[D_8007E4E0].f148, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076684, D_8007DA48[D_8007E4E0].f138, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_8007668C, D_8007DA48[D_8007E4E0].f158, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076698, D_8007DA48[D_8007E4E0].f168, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_800766A0, D_8007DA48[D_8007E4E0].f178, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_800766A8, D_8007DA48[D_8007E4E0].f188, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    if (D_80082760 != 0) {\n        arg0->unk34 = D_80083110;\n    } else {\n        arg0->unk34 = D_800836F0;\n    }\n    func_80023E08(arg0, 0x55, 9, 0xFE, n);\n}\n"
+  "76efc2d3b70f2234439799b52b29ae575eb55fc209731056b27c93401008fc93": "typedef struct { s16 delta; s16 pad; s32 (*fn)(void *, void *, s32); } VEntry;\ntypedef struct { s32 value; VEntry *vtable; u8 pad8[4]; u8 name[0x10]; u8 p1C[252]; u8 f118[0x10]; u8 f128[0x10]; u8 f138[0x10]; u8 f148[0x10]; u8 f158[0x10]; u8 f168[0x10]; u8 f178[0x10]; u8 f188[0x10]; u8 f198[0x10]; u8 f1A8[0x10]; u8 end[0xC]; } Player;\ntypedef struct { u8 pad[0x28]; s32 unk28; u8 pad2[0x14]; } MenuItem;\ntypedef struct { u8 pad[0x5C]; } Rec;\ntypedef struct { u8 pad[0x30]; void *unk30; void *unk34; } Panel;\nextern u8 D_80083AF0[];\nextern u8 D_80089C70[];\nextern s32 D_80082760;\nextern s32 D_8007DA40;\nextern Player D_8007DA48[];\nextern s32 D_8007E4E0;\nextern u8 D_80076624[], D_8007662C[], D_8007663C[];\nextern Rec D_8007F618[];\nextern Rec *D_80081AD0[];\nextern u8 D_8008CB50[];\nextern s32 D_80092788[];\nextern MenuItem D_80081CE8[];\nextern u8 D_80083110[], D_800836F0[];\nextern u8 D_80013404[];\nextern u8 D_80076648[], D_80076650[], D_8007665C[], D_80076668[], D_80076670[], D_80076678[], D_80076684[], D_8007668C[], D_80076698[], D_800766A0[], D_800766A8[];\nvoid freeSpriteGroup(void *);\nvoid resetPlayerTables(s32);\nvoid initRandomPlayerRec(void *);\nvoid setPlayerName(void *, void *);\nvoid textSetCharPadded(void *, u8, s32);\nvoid packPlayerRecord(void *, void *, s32);\nvoid emptyPinCountdownHook(void *);\nvoid func_8003875C(void *, s32);\nvoid func_80038924(void *, s32);\nvoid initMenuItem(void *, void *, void *, s32, void *);\nvoid func_80023E08(void *, s32, s32, s32, s32);\n\nvoid func_8002AB50(Panel *arg0) {\n    MenuItem *items;\n    Player *p;\n    s32 n;\n    MenuItem *m0, *m1, *m2, *m3, *m4, *m5, *m6, *m7, *m8, *m9, *m10;\n\n    freeSpriteGroup(D_80083AF0);\n    if (arg0 == (Panel *)D_80089C70) {\n        if (D_80082760 != 0) {\n            resetPlayerTables(0);\n        }\n        D_8007E4E0 = D_8007DA40;\n        D_8007DA40 = D_8007E4E0 + 1;\n        initRandomPlayerRec(&D_8007DA48[D_8007E4E0]);\n        setPlayerName(D_8007DA48[D_8007E4E0].name, D_80076624);\n        textSetCharPadded(D_8007DA48[D_8007E4E0].name, D_8007DA40 + 0x30, -1);\n        D_80081AD0[D_8007E4E0] = &D_8007F618[D_8007E4E0];\n        packPlayerRecord(&D_8007F618[D_8007E4E0], &D_8007DA48[D_8007E4E0], 1);\n        arg0->unk30 = D_8007662C;\n    } else {\n        p = &D_8007DA48[D_8007E4E0];\n        p->value = p->vtable[1].fn((u8 *)p + p->vtable[1].delta, p, 0);\n        arg0->unk30 = D_8007663C;\n    }\n    emptyPinCountdownHook(D_8008CB50);\n    func_8003875C(D_8008CB50, 1);\n    func_80038924(D_8008CB50, 0);\n    items = D_80081CE8;\n    D_80092788[0] = 0;\n    n = 0;\n    initMenuItem(&items[n], D_80076648, D_8007DA48[D_8007E4E0].name, 0x13, 0);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076650, D_8007DA48[D_8007E4E0].f198, 0x13, 0);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_8007665C, D_8007DA48[D_8007E4E0].f1A8, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076668, D_8007DA48[D_8007E4E0].f128, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076670, D_8007DA48[D_8007E4E0].f118, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076678, D_8007DA48[D_8007E4E0].f148, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076684, D_8007DA48[D_8007E4E0].f138, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_8007668C, D_8007DA48[D_8007E4E0].f158, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_80076698, D_8007DA48[D_8007E4E0].f168, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_800766A0, D_8007DA48[D_8007E4E0].f178, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    initMenuItem(&items[n], D_800766A8, D_8007DA48[D_8007E4E0].f188, 0x13, D_80013404);\n    n++;\n    items[n-1].unk28 = 1;\n    if (D_80082760 != 0) {\n        arg0->unk34 = D_80083110;\n    } else {\n        arg0->unk34 = D_800836F0;\n    }\n    func_80023E08(arg0, 0x55, 9, 0xFE, n);\n}\n",
+  "ca48227402886d53bc76e4b8fd4d08714ca91acf7faeb7322b65deae000fa01d": "u32 allocFromHeapTop(s32 size, s32 align);\nvoid dmaReadUnaligned(s32 romAddr, s32 dstAddr, u32 size);\nvoid initAudioDriver(void *audioConfig);\nvoid setAudioMixLevels(s32 levelMask, s16 level);\nvoid pushValueEvent(s32 value);\nextern u32 D_80097040;\nextern s32 D_80097044;\nextern u8 D_8009DB88[];\nextern u32 D_800A2110;\nextern u8 D_800A2118[];\nextern u8 D_B0099200[];\nextern u8 D_B009A704[];\nextern u8 D_B009A800[];\nextern u8 D_B0287900[];\nextern u8 D_B0287C3E[];\n\ntypedef struct {\n    s32 f0;\n    s32 f4;\n    u8 *f8;\n    s32 fC;\n    u32 heap;\n    s32 heapSize;\n    u32 buf;\n    u8 *sfx;\n    u8 *bank;\n    s32 f24;\n    s32 f28;\n    s32 f2C;\n    s32 f30;\n    s32 f34;\n    s32 f38;\n    s32 f3C;\n    s32 f40;\n    s32 f44;\n} AudioConfig;\n\nvoid initAudio(void) {\n    AudioConfig cfg;\n\n    if (D_80097040 == 0) {\n        D_80097040 = allocFromHeapTop(0x29810, 0x40);\n        D_800A2110 = allocFromHeapTop(0x2000, 0x10);\n    }\n    dmaReadUnaligned((s32)D_B0099200, D_800A2110, D_B009A704 - D_B0099200);\n    dmaReadUnaligned((s32)D_B0287900, (s32)D_800A2118, D_B0287C3E - D_B0287900);\n    cfg.f0 = 0;\n    cfg.f4 = 0x10;\n    cfg.f8 = D_8009DB88;\n    cfg.fC = 0x28;\n    cfg.f24 = 0x40;\n    cfg.heap = D_80097040;\n    cfg.heapSize = 0x29810;\n    cfg.buf = D_800A2110;\n    cfg.sfx = D_B009A800;\n    cfg.bank = D_800A2118;\n    cfg.f2C = 0x2B11;\n    cfg.f28 = 0x100;\n    cfg.f30 = 0x1000;\n    cfg.f34 = 1;\n    cfg.f38 = 0x24;\n    cfg.f3C = 0x800;\n    initAudioDriver(&cfg);\n    setAudioMixLevels(1, 0x3FFF);\n    setAudioMixLevels(2, 0x3FFF);\n    pushValueEvent(0);\n    D_80097044 = 1;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
