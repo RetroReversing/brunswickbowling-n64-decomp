@@ -2820,14 +2820,6 @@
   "score_after": 5255
  },
  {
-  "function": "func_80003390",
-  "text": "Profile probe: this saved C scores 1710 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (225 functions of this project were built with it), 3240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345699.362674,
-  "score_before": 3240,
-  "score_after": 1710
- },
- {
   "function": "func_80050EA4",
   "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3906,14 +3898,6 @@
   "created_at": 1796374259.334044,
   "score_before": 3327,
   "score_after": 2060
- },
- {
-  "function": "func_80003390",
-  "text": "Profile probe: this saved C scores 1710 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (258 functions of this project were built with it), 3240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796374812.998823,
-  "score_before": 3240,
-  "score_after": 1710
  },
  {
   "function": "func_80050EA4",
@@ -6558,15 +6542,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0359e2ed3f126427e4e8bd1eacdc3743c8db6668f322b9cb86749bdda9933b51"
  },
  {
-  "function": "func_80003390",
-  "text": "Profile probe: this saved C scores 830 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002638.867043,
-  "score_before": 1690,
-  "score_after": 830,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
- },
- {
   "function": "func_80012414",
   "text": "Profile probe: this saved C scores 900 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8145,24 +8120,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
-  "function": "func_80003390",
-  "text": "Hand-off of func_80003390: best 1690 (28 differing rows) in /tmp/br-80003390-best.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | sw $s5, 0x24($sp)\n  r | lui $v0, %hi(D_8007C4F0) | lui $s5, %hi(D_8007C4F0)\n  o | sw $s5, 0x24($sp) | \n  r | addiu $s5, $v0, %lo(D_8007C4F0) | addiu $s5, $s5, %lo(D_8007C4F0)\n  i | addiu $s4, $s4, 0xc8 | addiu $s2, $s2, 1\n  i | addiu $s4, $s4, 0xc8 | addiu $s2, $s2, 1\n  i | addiu $s4, $s4, 0xc8 | addiu $s2, $s2, 1\n  < | addiu $s2, $s2, 1 | \n  | | bnez $v0, 0x40 [bytes 1440ffcb] | bnez $v0, 0x40 [bytes 1440ffcc]\n  > |  | addiu $s4, $s4, 0xc8\n  > |  | lui $s0, %hi(D_8007C4F0)\n  i | addiu $s3, $zero, 3 | addiu $s0, $s0, %lo(D_8007C4F0)\n  i | addiu $s1, $zero, 2 | addiu $s3, $zero, 3\n  < | lui $v0, %hi(D_8007C4F0) | \n  i | addiu $s0, $v0, %lo(D_8007C4F0) | addiu $s1, $zero, 2\n  i | addiu $s0, $s0, 0xc8 | addiu $s0, $s0, 0x32\n  > |  | move $s3, $s5\n  r | addiu $s3, $zero, 3 | addiu $s1, $zero, 3\n  < | addiu $s1, $zero, 2 | \n  < | lui $v0, %hi(D_8007C4F0) | \n  i | addiu $s0, $v0, %lo(D_8007C4F0) | addiu $s0, $zero, 2\n  r | lw $v0, 0x48($s0) | lw $v0, 0x48($s3)\n  r | bne $v0, $s3, 0x1bc | bne $v0, $s1, 0x1b8\n  r | addiu $s0, $s0, 0xc8 | addiu $s3, $s3, 0xc8\n  i | bnel $v0, $s1, 0x1d0 | bnel $v0, $s0, 0x1cc\n  r | addiu $s0, $s0, 0xc8 | addiu $s3, $s3, 0xc8\n  r | addiu $s0, $s0, 0xc8 | addiu $s3, $s3, 0xc8\n  > |  | move $s2, $zero\n\nRegister pairs (explain_regs.py):\n  $s3 where the target has $s0 (4 rows):\n  why not $s0: pseudo 80 conflicts with it and was allocated first (priority 4.19 > 1.83) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s0: pseudo 74 conflicts with it and was allocated first (priority 1.95 > 0.08) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $s1 where the target has $s3 (2 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: pseudo 73 conflicts with it and was allocated first (priority 1.83 > 0.09) into $s3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - KMC baseline recheck: score 1690, attempt 184683624218\n  - SN64 mfp64 profile trial on saved best: score 830, trial 499bf80a23f4f89990c9, non-exact\n  - type char cursor plus byte stride 0xC8 under KMC: score 2390, attempt 184683624221; rejected\n  - literal-only byte increment change 50 to 0xC8 under KMC: score 2390, attempt 184683624222, no improvement\n  - outer cursor moved to for-loop step under KMC: score 1690, attempt 184683624227\n  - corrected byte stride under SN64 mfp64: score 680, trial 99bfa265716c357e0182, non-exact and profile-specific\n  - narrow_load_subtraction local repair: no untried applicable children\n  - safe loop/control proof (structured_backedge, loop_tail_update_order, increment_ref_split, branch_orientation): 20 children, none improved\n  - paired_integer_lifetimes plus disjoint_local_merge: 18 children, none improved\n  - address_temporary plus shared_address_split: 8 children, none improved\n\nFindings:\nSaved KMC best source preserved at /tmp/br-80003390-best.c, SHA-256 daad33ee4c8ef8ed275ad7ade571ffd4922afd86875e5bd9cb650a50343ba908, revision daad33ee4c8ef8ed275a. Current project address range compiler is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2; exact compiler map evidence, so the closer SN64 mfp64 trial cannot be applied. Target body advances the table ",
-  "by": "manual-9e6d44fb5d1d40b9",
-  "created_at": 1797032615.523508,
-  "score_before": 3896,
-  "score_after": 1690,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
- },
- {
-  "function": "func_80003390",
-  "text": "handed off at 1690: see the note (10 approaches tried)",
-  "by": "manual-9e6d44fb5d1d40b9",
-  "created_at": 1797032631.109055,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
  },
  {
   "function": "func_80040D50",
@@ -14092,14 +14049,6 @@
   "score_after": 1430
  },
  {
-  "function": "func_80003390",
-  "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (388 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268718.108546,
-  "score_before": 1690,
-  "score_after": 680
- },
- {
   "function": "func_80012414",
   "text": "Profile probe: this saved C scores 900 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14805,15 +14754,6 @@
   "score_before": 9080,
   "score_after": 9080,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
- },
- {
-  "function": "func_80003390",
-  "text": "Verified structure (from the assembly, frame 0x38): base = D_8007C4F0, records 0xC8 bytes, state word at +0x48. Part 1: for i in 0..8 with row = base + i*0xC8: st = row->state. If st is 2 or 3: for j in i+1..9, if base[j]->state != 0 then func(i, j). Else if st != 0: for j in i+1..9, if (base[j]->state == 3 || row->state == 2) func(i, j). Part 2: if D_8007C4EC != 0: for i in 0..9 with st = base[i]->state: if st != 0 { func_8000359C(i); if st == 3 func_80004B64(i); else if st == 2 func_80007408(i); }. Else (D_8007C4EC == 0): for i in 0..9: if st == 3 func_80004B64(i); else if st == 2 func_80007408(i). Results under the function's own profile: 5067 (folding D_8007C4F0 + j*0xC8 + 0x48 into one symbol: lui D_8007C538, which the target does not do), then 6240 with a local base pointer and a row pointer p (the compiler then keeps extra registers, e.g. fp/s6/s7 in the frame). Saved best 1690 under its own profile; 680 under sn-n64-281 -mfp64. Mismatch: frame 0x38 (saves s0..s7, ra), and the target keeps the 0xC8 step in a pointer register (s4) across the calls, with 3 and 2 in s7/s6. Next step: rebuild from the saved best (get_candidate base=saved_best), and only change the part 1 loop's j-pointer; first try_compiler with the -mfp64 profile on the saved C (680) to confirm it is the best starting point before editing.",
-  "by": "claude-haiku-69",
-  "created_at": 1797274023.0711849,
-  "score_before": 1690,
-  "score_after": 1690,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
  },
  {
   "function": "func_8000EF88",
@@ -16155,15 +16095,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ed6b5580ee1be1f1be3a6399f9a8bdf399e6df4646ce5e4680aa45440755f7e"
  },
  {
-  "function": "func_80003390",
-  "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743815.622339,
-  "score_before": 1690,
-  "score_after": 680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
- },
- {
   "function": "func_80007408",
   "text": "Profile probe: this saved C scores 4684 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 7150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16306,15 +16237,6 @@
   "score_before": 5700,
   "score_after": 4040,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18bdc4ae8a0a267e849a436cd19f4da69572c624e58dd6acad32167d0829b9f3"
- },
- {
-  "function": "func_80003390",
-  "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796716.933702,
-  "score_before": 1690,
-  "score_after": 680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
  },
  {
   "function": "func_80012414",
@@ -20769,5 +20691,83 @@
   "created_at": 1797268111.498303,
   "score_before": 4336,
   "score_after": 2645
+ },
+ {
+  "function": "func_80003390",
+  "text": "Profile probe: this saved C scores 1710 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (225 functions of this project were built with it), 3240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345699.362674,
+  "score_before": 3240,
+  "score_after": 1710
+ },
+ {
+  "function": "func_80003390",
+  "text": "Profile probe: this saved C scores 1710 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (258 functions of this project were built with it), 3240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796374812.998823,
+  "score_before": 3240,
+  "score_after": 1710
+ },
+ {
+  "function": "func_80003390",
+  "text": "Profile probe: this saved C scores 830 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002638.867043,
+  "score_before": 1690,
+  "score_after": 830,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
+ },
+ {
+  "function": "func_80003390",
+  "text": "Hand-off of func_80003390: best 1690 (28 differing rows) in /tmp/br-80003390-best.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | sw $s5, 0x24($sp)\n  r | lui $v0, %hi(D_8007C4F0) | lui $s5, %hi(D_8007C4F0)\n  o | sw $s5, 0x24($sp) | \n  r | addiu $s5, $v0, %lo(D_8007C4F0) | addiu $s5, $s5, %lo(D_8007C4F0)\n  i | addiu $s4, $s4, 0xc8 | addiu $s2, $s2, 1\n  i | addiu $s4, $s4, 0xc8 | addiu $s2, $s2, 1\n  i | addiu $s4, $s4, 0xc8 | addiu $s2, $s2, 1\n  < | addiu $s2, $s2, 1 | \n  | | bnez $v0, 0x40 [bytes 1440ffcb] | bnez $v0, 0x40 [bytes 1440ffcc]\n  > |  | addiu $s4, $s4, 0xc8\n  > |  | lui $s0, %hi(D_8007C4F0)\n  i | addiu $s3, $zero, 3 | addiu $s0, $s0, %lo(D_8007C4F0)\n  i | addiu $s1, $zero, 2 | addiu $s3, $zero, 3\n  < | lui $v0, %hi(D_8007C4F0) | \n  i | addiu $s0, $v0, %lo(D_8007C4F0) | addiu $s1, $zero, 2\n  i | addiu $s0, $s0, 0xc8 | addiu $s0, $s0, 0x32\n  > |  | move $s3, $s5\n  r | addiu $s3, $zero, 3 | addiu $s1, $zero, 3\n  < | addiu $s1, $zero, 2 | \n  < | lui $v0, %hi(D_8007C4F0) | \n  i | addiu $s0, $v0, %lo(D_8007C4F0) | addiu $s0, $zero, 2\n  r | lw $v0, 0x48($s0) | lw $v0, 0x48($s3)\n  r | bne $v0, $s3, 0x1bc | bne $v0, $s1, 0x1b8\n  r | addiu $s0, $s0, 0xc8 | addiu $s3, $s3, 0xc8\n  i | bnel $v0, $s1, 0x1d0 | bnel $v0, $s0, 0x1cc\n  r | addiu $s0, $s0, 0xc8 | addiu $s3, $s3, 0xc8\n  r | addiu $s0, $s0, 0xc8 | addiu $s3, $s3, 0xc8\n  > |  | move $s2, $zero\n\nRegister pairs (explain_regs.py):\n  $s3 where the target has $s0 (4 rows):\n  why not $s0: pseudo 80 conflicts with it and was allocated first (priority 4.19 > 1.83) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s0: pseudo 74 conflicts with it and was allocated first (priority 1.95 > 0.08) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $s1 where the target has $s3 (2 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: pseudo 73 conflicts with it and was allocated first (priority 1.83 > 0.09) into $s3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - KMC baseline recheck: score 1690, attempt 184683624218\n  - SN64 mfp64 profile trial on saved best: score 830, trial 499bf80a23f4f89990c9, non-exact\n  - type char cursor plus byte stride 0xC8 under KMC: score 2390, attempt 184683624221; rejected\n  - literal-only byte increment change 50 to 0xC8 under KMC: score 2390, attempt 184683624222, no improvement\n  - outer cursor moved to for-loop step under KMC: score 1690, attempt 184683624227\n  - corrected byte stride under SN64 mfp64: score 680, trial 99bfa265716c357e0182, non-exact and profile-specific\n  - narrow_load_subtraction local repair: no untried applicable children\n  - safe loop/control proof (structured_backedge, loop_tail_update_order, increment_ref_split, branch_orientation): 20 children, none improved\n  - paired_integer_lifetimes plus disjoint_local_merge: 18 children, none improved\n  - address_temporary plus shared_address_split: 8 children, none improved\n\nFindings:\nSaved KMC best source preserved at /tmp/br-80003390-best.c, SHA-256 daad33ee4c8ef8ed275ad7ade571ffd4922afd86875e5bd9cb650a50343ba908, revision daad33ee4c8ef8ed275a. Current project address range compiler is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2; exact compiler map evidence, so the closer SN64 mfp64 trial cannot be applied. Target body advances the table ",
+  "by": "manual-9e6d44fb5d1d40b9",
+  "created_at": 1797032615.523508,
+  "score_before": 3896,
+  "score_after": 1690,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
+ },
+ {
+  "function": "func_80003390",
+  "text": "handed off at 1690: see the note (10 approaches tried)",
+  "by": "manual-9e6d44fb5d1d40b9",
+  "created_at": 1797032631.109055,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
+ },
+ {
+  "function": "func_80003390",
+  "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (388 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268718.108546,
+  "score_before": 1690,
+  "score_after": 680
+ },
+ {
+  "function": "func_80003390",
+  "text": "Verified structure (from the assembly, frame 0x38): base = D_8007C4F0, records 0xC8 bytes, state word at +0x48. Part 1: for i in 0..8 with row = base + i*0xC8: st = row->state. If st is 2 or 3: for j in i+1..9, if base[j]->state != 0 then func(i, j). Else if st != 0: for j in i+1..9, if (base[j]->state == 3 || row->state == 2) func(i, j). Part 2: if D_8007C4EC != 0: for i in 0..9 with st = base[i]->state: if st != 0 { func_8000359C(i); if st == 3 func_80004B64(i); else if st == 2 func_80007408(i); }. Else (D_8007C4EC == 0): for i in 0..9: if st == 3 func_80004B64(i); else if st == 2 func_80007408(i). Results under the function's own profile: 5067 (folding D_8007C4F0 + j*0xC8 + 0x48 into one symbol: lui D_8007C538, which the target does not do), then 6240 with a local base pointer and a row pointer p (the compiler then keeps extra registers, e.g. fp/s6/s7 in the frame). Saved best 1690 under its own profile; 680 under sn-n64-281 -mfp64. Mismatch: frame 0x38 (saves s0..s7, ra), and the target keeps the 0xC8 step in a pointer register (s4) across the calls, with 3 and 2 in s7/s6. Next step: rebuild from the saved best (get_candidate base=saved_best), and only change the part 1 loop's j-pointer; first try_compiler with the -mfp64 profile on the saved C (680) to confirm it is the best starting point before editing.",
+  "by": "claude-haiku-69",
+  "created_at": 1797274023.0711849,
+  "score_before": 1690,
+  "score_after": 1690,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
+ },
+ {
+  "function": "func_80003390",
+  "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743815.622339,
+  "score_before": 1690,
+  "score_after": 680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
+ },
+ {
+  "function": "func_80003390",
+  "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796716.933702,
+  "score_before": 1690,
+  "score_after": 680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
  }
 ]
