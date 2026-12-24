@@ -3092,14 +3092,6 @@
   "score_after": 17903
  },
  {
-  "function": "func_8001A4D0",
-  "text": "Profile probe: this saved C scores 9525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 12286 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345866.610712,
-  "score_before": 12286,
-  "score_after": 9525
- },
- {
   "function": "func_80008408",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 302042 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 401490 under its own settings (the saved C: 241368); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5974,15 +5966,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:828ce4ca2d9a7ffbfb34289877a01b48a5851ffa9485c1ba8eca58fa0fbc421f"
  },
  {
-  "function": "func_8001A4D0",
-  "text": "Partial pool handoff before match. Current saved best: machine draft KMC GCC 2.7.2 O2 score 12286; mandatory baseline recheck reproduced 12286, target 282 instructions vs candidate 275, 178 differing rows (8 opcode, 36 register, 6 stack, 10 branch-target, 21 operand, 41 reordered, 25 inserted, 31 deleted). Frame target -0x30 vs candidate -0x40. One exact matched callee is `u32 func_8002AB14(s32 arg0)`; target call at .L8001A5BC passes only $a0=2, no $a1 setup. Candidate with exact prototype and removing extra var_a1 scored 12636 (trial revision 44301f020a6b9b5f68dc). Isolated removal of the extra argument while retaining old-style `s32 func_8002AB14();` scored 12296 (revision a21d77277cdd79ed109b), 10 worse than saved best; no change applied. Target assembly explicitly indexes D_80081AD0 as pointer table: index from D_8007E4E0, shift left 2, add base, load word pointer; source currently uses char-array byte arithmetic and emits pointer-from-integer warnings at lines 73 and 139. Proposed typed-table rewrite `extern void *D_80081AD0[]; D_80081AD0[D_8007E4E0]` remains untested due pool resizing; preserve this as the next target-backed hypothesis. Linker warning: .rodata+0 used for two different ROM addresses. No exact match or source/profile application.",
-  "by": "manual-9a42db4b9d104f10",
-  "created_at": 1797004328.404095,
-  "score_before": 12286,
-  "score_after": 12286,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
   "function": "setBlinkValue",
   "text": "Inherited best 70 passes untruncated arg1 as callee argument 2, but target sign-extends low 16 bits; matched func_8002E428 takes two s32 parameters, so the third argument is unsupported. Faithful cast/short-local/global-readback two-argument forms score 180; reading the stored arg0 field scores 490 (extra load). Narrowing assigned back to s32 arg1 scores 400: store reaches call delay slot, but the sign-extension is moved too early. Combined assignment arg1 = (field = arg1) also scores 400. passes.py shows first SN scheduler already places the shifts before global address; second scheduler moves the first shift ahead of the initial store. SN compiler source unavailable. -g and -fno-schedule-insns2 retain 400; -fno-schedule-insns gives 460; O1 gives 190 for reassignment and 390 for cast; O3 gives 400 and 180. Three callers pass -160; one adds a full-width value to a signed halfword, so narrowing must be preserved for all inputs.",
   "by": "manual-4dc31bd3bc6749a0",
@@ -7468,15 +7451,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
  },
  {
-  "function": "func_8001A4D0",
-  "text": "On the new raw-table best (11821, revision 235c65effc3f8dcbebe9), one verified-callee diagnostic tested `u32 func_8002AB14(s32)` and removed the single extra var_a1 call argument. Explicit `(s32)` casts preserved target signed `slti` comparisons for both `func_8002AB14(3) >= 2` uses and signed consumers; unsigned addition retained target wrap for +2/+0xA. Trial d731b713bd1aad0eb943 scored 11831 (10 worse); no source applied. The old extra-arg/prototype family was already negative on the prior 12286 source (scores 12636 and 12296), and this rerun is also negative with raw pointer table fix. Keep current 11821 best.",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797051240.958813,
-  "score_before": 12286,
-  "score_after": 11821,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
   "function": "objBuildPoseMatrix",
   "text": "Additional semantic correction after prior warning: /tmp/br-func_800475E8-cross-products.c (attempt 184683624557, score 7252) also fixes uninitialized temp_ft1 by computing sp40 = sp18*sp38 - temp_fa1 and using f64 sp40/sp48/sp50 for the f32 output stores. This matches target multiply/subtract order, double stores at 0x40/0x48/0x50, conversions, and stores at 0xB8/0xBC/0xC0. Same assembly/score as sp10-only correction, still not promoted. This is the most complete preserved semantically corrected source. The saved-best source still has both uninitialized-double defects.",
   "by": "manual-b4a80d260a9249ab",
@@ -7484,33 +7458,6 @@
   "score_before": 7133,
   "score_after": 7133,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "On current raw-table best revision235c65effc3f8dcbebe9 (11821), a target-read/store-order preserving nested rewrite of the final field14/field16 selection tested the target sequence exactly: if field14<3 load field16 and if ==1 store it and skip later reads; otherwise load field16 again and if ==2 store 2 and skip final read; otherwise reload field14 and store 2 iff >=3. This preserves target path-specific load counts and stores but trial 55797efe0d7edf22a400 scored 11946 (worse by125); no source applied. Do not repeat this branch-shape rewrite.",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797051662.386773,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "On current raw-table best revision235c65effc3f8dcbebe9 (11821), correcting matched func_8001A028 prototype from old-style s32() to `void func_8001A028(void *, s16)` (call arguments already matched target and return unused) scored 11821 unchanged, trial a484c354aea78a519540. No source applied; do not repeat this isolated prototype change.",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797051716.553957,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "On current raw-table best revision235c65effc3f8dcbebe9 (11821), changing only matched prototype declarations to `void func_80047A68(void *)` and `void func_80047D74(void *, u8 *, u8 *)` (call args already correct, return values unused) scored 11821 unchanged, trial 7d43d2ab5b9f54f05e42. No source applied; do not repeat these isolated prototype changes.",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797051783.301785,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
   "function": "objBuildPoseMatrix",
@@ -7556,51 +7503,6 @@
   "score_before": 722,
   "score_after": 722,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:486aa367a51006f919a4d0bc513f94fd7890b254b2b7b4f33915046d46c4b73f"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "Current raw-table best remains 11821, revision 235c65effc3f8dcbebe9, source /tmp/dd-dec12-7a-raw-table.c. Additional current-revision diagnostics (none applied): exact func_8002DC80 prototype s32(void *,s32), f98fbec728a025c86e72, 11821; func_80038924 prototype void(char *,s32), abd455230484bf48a759, 11821; combined exact prototypes for 1A028/2DC80/47A68/47D74, c109335638665ddc87b7, 11821; SN281 mapped profile exact flags, 7c2eb583c7681fec25a4, 9125; exact one-arg u32 func_8002AB14 with extra var_a1 dropped and signed conversions preserved: KMC d731b713bd1aad0eb943=11831, SN281 1266bf9559ce77746591=9135; return-type-only u32 with calls unchanged a71be2f060817d0a9d0d=12161. Lifetime/control probes: share var_v1 booleans ef87199501ce59344dff=11821; share temp_v0/temp_v0_3 fb781447b081dd31f9f7=11821; share var_v1_4/var_v1_3 d07cbd7f85d881de167a=12451; share var_a1/var_a1_2 8aa2f3855f09435d0a5c=11821; block-scope var_a1 df01daf4dcd098ad5195=11821; direct short-circuit condition replacing var_s2 staging 2830b3e2d36cd0ff0e9f=13621. No source/profile applied. `branch_scalar_lifetime` generated zero children. Do not form a typed/aliased base spanning D_8008AB10 offsets into separately evidenced globals: D_8008AB10 extent is 24 bytes, and coordinator rejects cross-global base/alias rewrites. Target does set a0=&D_8008AB10 before func_80019750, but its target overwrites incoming a0 before reading; do not add an unsupported argument just to shape registers. Existing best passes D_8008AB10 by pointer to the matched one-arg? func_8002AB14 uses matched u32(s32), but a single call passes extra var_a1; exact one-arg correction tested and worsened, so preserve as unresolved ABI caveat. SN closer candidate is improved to 9125 on current raw-table source; no exact match.",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797053272.46415,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "Correction to the previous note: the current source passes `&D_8008AB10` to `func_8002DC80` (verified prototype s32(void *,s32)). Separately, the matched `func_8002AB14` is u32(s32); one call site in the saved source still supplies an extra var_a1 argument, retained only because the faithful one-arg correction scored worse. Treat this as an unresolved source-interface caveat, not evidence that the extra argument is part of the callee contract.",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797053281.756656,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "Follow-up since the previous note: combined the four verified prototypes under mapped SN281 too; trial 48693158dc478e87b109 stayed 9125, unchanged from the raw-table source. Target-order dual load of arg0+0x18 (`lh` then `lhu`) via a separate u16 temp scored 11821 unchanged (trial 1a14442764401840f120). The library `branch_scalar_lifetime` generator produced no child for current source. No profile/source applied.",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797053493.204209,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "Hand-off of func_8001A4D0: best 11821 (174 differing rows) in /tmp/dd-dec12-7a-raw-table.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x30 | addiu $sp, $sp, -0x40\n  s | sw $s1, 0x1c($sp) | sw $s1, 0x34($sp)\n  s | sw $ra, 0x28($sp) | sw $ra, 0x3c($sp)\n  i | sw $s3, 0x24($sp) | sw $s2, 0x38($sp)\n  < | sw $s2, 0x20($sp) | \n  s | sw $s0, 0x18($sp) | sw $s0, 0x30($sp)\n  o | move $a0, $s1 | \n  r | lui $v1, %hi(D_80082D52) | lui $a1, %hi(D_80082D52)\n  r | lh $a1, %lo(D_80082D52)($v1) | lh $a1, %lo(D_80082D52)($a1)\n  o |  | move $a0, $s1\n  r | move $s2, $v0 | move $s0, $v0\n  r | lui $s0, %hi(D_8008AB10) | lui $v0, %hi(D_8008AB10)\n  r | lw $v0, %lo(D_8008AB10)($s0) | lw $v0, %lo(D_8008AB10)($v0)\n  o | addiu $s3, $s0, %lo(D_8008AB10) | nop\n  r | lui $v0, %hi(D_80092788) | lui $at, %hi(D_80092788)\n  r | sw $zero, %lo(D_80092788)($v0) | sw $zero, %lo(D_80092788)($at)\n  > |  | lui $v0, %hi(D_8008AB10)\n  r | lw $v0, %lo(D_8008AB10)($s0) | lw $v0, %lo(D_8008AB10)($v0)\n  o | lui $v1, %hi(D_80081AD0) | nop\n  < | move $s2, $zero | \n  r | lui $v0, %hi(D_8007E4E0) | lui $a1, %hi(D_8007E4E0)\n  r | lw $a1, %lo(D_8007E4E0)($v0) | lw $a1, %lo(D_8007E4E0)($a1)\n  < | addiu $v1, $v1, %lo(D_80081AD0) | \n  > |  | lui $at, %hi(D_80081AD0)\n  r | addu $v0, $v0, $v1 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_80081AD0)($at)\n  > |  | lui $a0, %hi(D_8008AB10)\n  > |  | addiu $a0, $a0, %lo(D_8008AB10)\n  r | move $a0, $s3 | move $s2, $zero\n  > |  | lui $v1, %hi(D_8008AB40)\n  i | lw $v1, 0x30($s3) | lw $v1, %lo(D_8008AB40)($v1)\n  | | beqz $v0, 0x2e4 [bytes 1040008b] | beqz $v0, 0x2e4 [bytes 10400089]\n  i | lui $v1, %hi(D_8008AB10) | lui $v1, %hi(D_8008AB34)\n  < | addiu $a0, $v1, %lo(D_8008AB10) | \n  i | lw $v1, 0x24($a0) | lw $v1, %lo(D_8008AB34)($v1)\n  > |  | lui $v0, %hi(D_8008AB30)\n  i | lw $v0, 0x20($a0) | lw $v0, %lo(D_8008AB30)($v0)\n  | | beqz $a1, 0x154 | beql $a1, $zero, 0x2e8\n  > |  | j func_8001A4D0+0x2e8\n  o | j func_8001A4D0+0x2ec | \n  ... 134 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $at where the target has $v0 (6 rows):\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v1 (5 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  cause: conflict: insn 471 sets $a0 as argument 1 of the call to a pointer (insn 475) while pseudo 78 is live: move that argument's computation or the value's last use.\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 471 puts a value computed from pseudo 173 into $a0 for the call to a pointer (insn 475), argument 1. If that call should not take this argument (check signatures.py), drop it; otherwise",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797053914.312671,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_8001A4D0",
-  "text": "handed off at 11821: see the note (18 approaches tried)",
-  "by": "manual-1785d7c8d0324033",
-  "created_at": 1797053914.325225,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
   "function": "startLegalScreen",
@@ -11254,14 +11156,6 @@
   "score_after": 3044
  },
  {
-  "function": "func_8001A4D0",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 7545 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10331 under its own settings, so func_8001A4D0 now builds with it (this function only; score 7545). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269097.814255,
-  "score_before": 10331,
-  "score_after": 7545
- },
- {
   "function": "func_80019ACC",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 6715 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11950 under its own settings, so func_80019ACC now builds with it (this function only; score 6715). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -11670,15 +11564,6 @@
   "created_at": 1797277600.796475,
   "score_before": 12476,
   "score_after": 12476
- },
- {
-  "function": "func_8001A4D0",
-  "text": "Not matched. Best 2045 (autopilot address-probe candidate, revision fa0ee60c69d563f4e446); the 7545 draft is superseded. try_local_repairs on it: 6 families, none better (best variant equal at 2045, the rest 2065-3671). First real mismatch is structural, not registers: the candidate loads D_8008AB40 as a global (lui/lw %lo) in the D_8008AB10[0] branch, but the target reads field 0x30 off a pointer (lw $v1, 0x30($s3)) and then tests bnel $v0,$zero. The draft's `D_8008AB40 == 2` test should be a load through the pointer from D_8007E4E0 / D_80081AD0 table, with the fields at 0x118 and 0x44 coming from that same record. Next step (untested): rebuild that one branch with a local record pointer (void *rec = table[D_8007E4E0]) and compile that branch alone before touching the switch on temp_v0_3 (jump table D_80074708 also differs from ROM, so case bodies are not yet in the same order).",
-  "by": "claude-haiku-69",
-  "created_at": 1797277667.012753,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
   "function": "func_8001B978",
@@ -20769,5 +20654,120 @@
   "score_before": 1075,
   "score_after": 1075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Profile probe: this saved C scores 9525 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 12286 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345866.610712,
+  "score_before": 12286,
+  "score_after": 9525
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Partial pool handoff before match. Current saved best: machine draft KMC GCC 2.7.2 O2 score 12286; mandatory baseline recheck reproduced 12286, target 282 instructions vs candidate 275, 178 differing rows (8 opcode, 36 register, 6 stack, 10 branch-target, 21 operand, 41 reordered, 25 inserted, 31 deleted). Frame target -0x30 vs candidate -0x40. One exact matched callee is `u32 func_8002AB14(s32 arg0)`; target call at .L8001A5BC passes only $a0=2, no $a1 setup. Candidate with exact prototype and removing extra var_a1 scored 12636 (trial revision 44301f020a6b9b5f68dc). Isolated removal of the extra argument while retaining old-style `s32 func_8002AB14();` scored 12296 (revision a21d77277cdd79ed109b), 10 worse than saved best; no change applied. Target assembly explicitly indexes D_80081AD0 as pointer table: index from D_8007E4E0, shift left 2, add base, load word pointer; source currently uses char-array byte arithmetic and emits pointer-from-integer warnings at lines 73 and 139. Proposed typed-table rewrite `extern void *D_80081AD0[]; D_80081AD0[D_8007E4E0]` remains untested due pool resizing; preserve this as the next target-backed hypothesis. Linker warning: .rodata+0 used for two different ROM addresses. No exact match or source/profile application.",
+  "by": "manual-9a42db4b9d104f10",
+  "created_at": 1797004328.404095,
+  "score_before": 12286,
+  "score_after": 12286,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "On the new raw-table best (11821, revision 235c65effc3f8dcbebe9), one verified-callee diagnostic tested `u32 func_8002AB14(s32)` and removed the single extra var_a1 call argument. Explicit `(s32)` casts preserved target signed `slti` comparisons for both `func_8002AB14(3) >= 2` uses and signed consumers; unsigned addition retained target wrap for +2/+0xA. Trial d731b713bd1aad0eb943 scored 11831 (10 worse); no source applied. The old extra-arg/prototype family was already negative on the prior 12286 source (scores 12636 and 12296), and this rerun is also negative with raw pointer table fix. Keep current 11821 best.",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797051240.958813,
+  "score_before": 12286,
+  "score_after": 11821,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "On current raw-table best revision235c65effc3f8dcbebe9 (11821), a target-read/store-order preserving nested rewrite of the final field14/field16 selection tested the target sequence exactly: if field14<3 load field16 and if ==1 store it and skip later reads; otherwise load field16 again and if ==2 store 2 and skip final read; otherwise reload field14 and store 2 iff >=3. This preserves target path-specific load counts and stores but trial 55797efe0d7edf22a400 scored 11946 (worse by125); no source applied. Do not repeat this branch-shape rewrite.",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797051662.386773,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "On current raw-table best revision235c65effc3f8dcbebe9 (11821), correcting matched func_8001A028 prototype from old-style s32() to `void func_8001A028(void *, s16)` (call arguments already matched target and return unused) scored 11821 unchanged, trial a484c354aea78a519540. No source applied; do not repeat this isolated prototype change.",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797051716.553957,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "On current raw-table best revision235c65effc3f8dcbebe9 (11821), changing only matched prototype declarations to `void func_80047A68(void *)` and `void func_80047D74(void *, u8 *, u8 *)` (call args already correct, return values unused) scored 11821 unchanged, trial 7d43d2ab5b9f54f05e42. No source applied; do not repeat these isolated prototype changes.",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797051783.301785,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Current raw-table best remains 11821, revision 235c65effc3f8dcbebe9, source /tmp/dd-dec12-7a-raw-table.c. Additional current-revision diagnostics (none applied): exact func_8002DC80 prototype s32(void *,s32), f98fbec728a025c86e72, 11821; func_80038924 prototype void(char *,s32), abd455230484bf48a759, 11821; combined exact prototypes for 1A028/2DC80/47A68/47D74, c109335638665ddc87b7, 11821; SN281 mapped profile exact flags, 7c2eb583c7681fec25a4, 9125; exact one-arg u32 func_8002AB14 with extra var_a1 dropped and signed conversions preserved: KMC d731b713bd1aad0eb943=11831, SN281 1266bf9559ce77746591=9135; return-type-only u32 with calls unchanged a71be2f060817d0a9d0d=12161. Lifetime/control probes: share var_v1 booleans ef87199501ce59344dff=11821; share temp_v0/temp_v0_3 fb781447b081dd31f9f7=11821; share var_v1_4/var_v1_3 d07cbd7f85d881de167a=12451; share var_a1/var_a1_2 8aa2f3855f09435d0a5c=11821; block-scope var_a1 df01daf4dcd098ad5195=11821; direct short-circuit condition replacing var_s2 staging 2830b3e2d36cd0ff0e9f=13621. No source/profile applied. `branch_scalar_lifetime` generated zero children. Do not form a typed/aliased base spanning D_8008AB10 offsets into separately evidenced globals: D_8008AB10 extent is 24 bytes, and coordinator rejects cross-global base/alias rewrites. Target does set a0=&D_8008AB10 before func_80019750, but its target overwrites incoming a0 before reading; do not add an unsupported argument just to shape registers. Existing best passes D_8008AB10 by pointer to the matched one-arg? func_8002AB14 uses matched u32(s32), but a single call passes extra var_a1; exact one-arg correction tested and worsened, so preserve as unresolved ABI caveat. SN closer candidate is improved to 9125 on current raw-table source; no exact match.",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797053272.46415,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Correction to the previous note: the current source passes `&D_8008AB10` to `func_8002DC80` (verified prototype s32(void *,s32)). Separately, the matched `func_8002AB14` is u32(s32); one call site in the saved source still supplies an extra var_a1 argument, retained only because the faithful one-arg correction scored worse. Treat this as an unresolved source-interface caveat, not evidence that the extra argument is part of the callee contract.",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797053281.756656,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Follow-up since the previous note: combined the four verified prototypes under mapped SN281 too; trial 48693158dc478e87b109 stayed 9125, unchanged from the raw-table source. Target-order dual load of arg0+0x18 (`lh` then `lhu`) via a separate u16 temp scored 11821 unchanged (trial 1a14442764401840f120). The library `branch_scalar_lifetime` generator produced no child for current source. No profile/source applied.",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797053493.204209,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Hand-off of func_8001A4D0: best 11821 (174 differing rows) in /tmp/dd-dec12-7a-raw-table.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x30 | addiu $sp, $sp, -0x40\n  s | sw $s1, 0x1c($sp) | sw $s1, 0x34($sp)\n  s | sw $ra, 0x28($sp) | sw $ra, 0x3c($sp)\n  i | sw $s3, 0x24($sp) | sw $s2, 0x38($sp)\n  < | sw $s2, 0x20($sp) | \n  s | sw $s0, 0x18($sp) | sw $s0, 0x30($sp)\n  o | move $a0, $s1 | \n  r | lui $v1, %hi(D_80082D52) | lui $a1, %hi(D_80082D52)\n  r | lh $a1, %lo(D_80082D52)($v1) | lh $a1, %lo(D_80082D52)($a1)\n  o |  | move $a0, $s1\n  r | move $s2, $v0 | move $s0, $v0\n  r | lui $s0, %hi(D_8008AB10) | lui $v0, %hi(D_8008AB10)\n  r | lw $v0, %lo(D_8008AB10)($s0) | lw $v0, %lo(D_8008AB10)($v0)\n  o | addiu $s3, $s0, %lo(D_8008AB10) | nop\n  r | lui $v0, %hi(D_80092788) | lui $at, %hi(D_80092788)\n  r | sw $zero, %lo(D_80092788)($v0) | sw $zero, %lo(D_80092788)($at)\n  > |  | lui $v0, %hi(D_8008AB10)\n  r | lw $v0, %lo(D_8008AB10)($s0) | lw $v0, %lo(D_8008AB10)($v0)\n  o | lui $v1, %hi(D_80081AD0) | nop\n  < | move $s2, $zero | \n  r | lui $v0, %hi(D_8007E4E0) | lui $a1, %hi(D_8007E4E0)\n  r | lw $a1, %lo(D_8007E4E0)($v0) | lw $a1, %lo(D_8007E4E0)($a1)\n  < | addiu $v1, $v1, %lo(D_80081AD0) | \n  > |  | lui $at, %hi(D_80081AD0)\n  r | addu $v0, $v0, $v1 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_80081AD0)($at)\n  > |  | lui $a0, %hi(D_8008AB10)\n  > |  | addiu $a0, $a0, %lo(D_8008AB10)\n  r | move $a0, $s3 | move $s2, $zero\n  > |  | lui $v1, %hi(D_8008AB40)\n  i | lw $v1, 0x30($s3) | lw $v1, %lo(D_8008AB40)($v1)\n  | | beqz $v0, 0x2e4 [bytes 1040008b] | beqz $v0, 0x2e4 [bytes 10400089]\n  i | lui $v1, %hi(D_8008AB10) | lui $v1, %hi(D_8008AB34)\n  < | addiu $a0, $v1, %lo(D_8008AB10) | \n  i | lw $v1, 0x24($a0) | lw $v1, %lo(D_8008AB34)($v1)\n  > |  | lui $v0, %hi(D_8008AB30)\n  i | lw $v0, 0x20($a0) | lw $v0, %lo(D_8008AB30)($v0)\n  | | beqz $a1, 0x154 | beql $a1, $zero, 0x2e8\n  > |  | j func_8001A4D0+0x2e8\n  o | j func_8001A4D0+0x2ec | \n  ... 134 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $at where the target has $v0 (6 rows):\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v1 (5 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  cause: conflict: insn 471 sets $a0 as argument 1 of the call to a pointer (insn 475) while pseudo 78 is live: move that argument's computation or the value's last use.\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.00), pseudo 85 (0.40)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 471 puts a value computed from pseudo 173 into $a0 for the call to a pointer (insn 475), argument 1. If that call should not take this argument (check signatures.py), drop it; otherwise",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797053914.312671,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "handed off at 11821: see the note (18 approaches tried)",
+  "by": "manual-1785d7c8d0324033",
+  "created_at": 1797053914.325225,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 7545 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10331 under its own settings, so func_8001A4D0 now builds with it (this function only; score 7545). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269097.814255,
+  "score_before": 10331,
+  "score_after": 7545
+ },
+ {
+  "function": "func_8001A4D0",
+  "text": "Not matched. Best 2045 (autopilot address-probe candidate, revision fa0ee60c69d563f4e446); the 7545 draft is superseded. try_local_repairs on it: 6 families, none better (best variant equal at 2045, the rest 2065-3671). First real mismatch is structural, not registers: the candidate loads D_8008AB40 as a global (lui/lw %lo) in the D_8008AB10[0] branch, but the target reads field 0x30 off a pointer (lw $v1, 0x30($s3)) and then tests bnel $v0,$zero. The draft's `D_8008AB40 == 2` test should be a load through the pointer from D_8007E4E0 / D_80081AD0 table, with the fields at 0x118 and 0x44 coming from that same record. Next step (untested): rebuild that one branch with a local record pointer (void *rec = table[D_8007E4E0]) and compile that branch alone before touching the switch on temp_v0_3 (jump table D_80074708 also differs from ROM, so case bodies are not yet in the same order).",
+  "by": "claude-haiku-69",
+  "created_at": 1797277667.012753,
+  "score_before": 2045,
+  "score_after": 2045,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  }
 ]
