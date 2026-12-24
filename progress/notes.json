@@ -11928,14 +11928,6 @@
   "score_after": 35791
  },
  {
-  "function": "func_80034BD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile. The machine draft does not build: jump tables jtbl_80077BF0 and jtbl_80077C08 are undeclared, and the flowgraph is non-reducible with the switch bodies unparsed. The draft needs a hand rewrite of the switch arms (case bodies follow the jump tables at 0x80077BC0/0x80077BF0/0x80077C08) before any compile is meaningful. Left for the next agent with a clean slate.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196040.708545,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80015628",
   "text": "Not matched. Best current C is revision 9ce4c920c1ae709ef1a8 at score 45552 (saved best from the earlier 48031 draft). What changed: the 16 call sites use s32 *p = D_<struct> pointer reads for the 6-word blocks instead of per-field globals. That gave a better score than per-field access, which produced lw %lo(sym)($v0) x28 vs the target's lw ($t1) from one addiu base. Still differs: target sets a0/a1/a2 (&D_80082078, 0, 0) before loading the first struct block; ours evaluates D_80082060 first (lui t0 / addiu a2). Frame size is 0x58 in target with only s0/s1 saved; ours saves s3/s4 and has 0x60 frame. Tried, all worse: explicit per-call Blk * locals (50260), try_local_repairs families call_carrier_pointer_reuse_split, pointer_reload_web_split, block_head_fence (best 47018 and no better option).",
   "by": "claude-haiku-69",
@@ -14095,14 +14087,6 @@
   "score_after": 35437
  },
  {
-  "function": "func_80034BD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; nothing compiled. The machine draft does not build: jump tables jtbl_80077BC0, jtbl_80077BF0 and jtbl_80077C08 are undeclared, and the switch arms are unparsed, so the flowgraph needs a hand rewrite from the jump-table targets before any compile means anything. Next step: read the jump tables at 0x80077BC0/0x80077BF0/0x80077C08 and rewrite the switch arms by hand.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278634.200323,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80016F8C",
   "text": "Best 10515 (79.9%) at revision f29b90a8b499bc19cce6: hand-cleaned C that compiles (the m2c draft is not C89-valid; M2C_FIELD is not defined in this context, use plain casts). Changes that helped: sp18[0x20] (frame 0x58 -> 0x60 closer to target). Tried: ternary on pointer constants D_800740AC/D_800740A8 in case 3 -> 10520, worse. Remaining differences: target keeps the string-base address in a hoisted register (lui once, then addiu $a3,$s3,0x40a8 and addiu $a3,$s2,0x40ac), ours re-materialises with lui/ori per use. Also the jump tables at D_800742B0 and D_800742E8 differ only because code layout differs. Next step: try writing the string arguments as offsets from one shared base pointer so the compiler hoists the lui, and check the register order of s1/s3 in the first branch.",
   "by": "claude-haiku-69",
@@ -14493,14 +14477,6 @@
   "created_at": 1797283896.73615,
   "score_before": 35437,
   "score_after": 35437
- },
- {
-  "function": "func_80034BD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; no compile verdict. The machine draft does not build (undeclared jtbl_80077BC0, jtbl_80077BF0, jtbl_80077C08, and the switch arms are unparsed). Needs a hand rewrite from the jump-table targets at 0x80077BC0 / 0x80077BF0 / 0x80077C08 before any compile is meaningful. Next step: read those three tables and rewrite the first switch (on var_v1 with 12 cases) as a plain if/else chain to get a buildable candidate.",
-  "by": "claude-haiku-69",
-  "created_at": 1797283907.7844632,
-  "score_before": null,
-  "score_after": null
  },
  {
   "function": "func_800263F0",
@@ -20769,5 +20745,29 @@
   "score_before": 638,
   "score_after": 638,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb48ea168024069ac56afa56bc9aad1a3a30eaff07524d4f8671d591fb4aa914"
+ },
+ {
+  "function": "func_80034BD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile. The machine draft does not build: jump tables jtbl_80077BF0 and jtbl_80077C08 are undeclared, and the flowgraph is non-reducible with the switch bodies unparsed. The draft needs a hand rewrite of the switch arms (case bodies follow the jump tables at 0x80077BC0/0x80077BF0/0x80077C08) before any compile is meaningful. Left for the next agent with a clean slate.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196040.708545,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80034BD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; nothing compiled. The machine draft does not build: jump tables jtbl_80077BC0, jtbl_80077BF0 and jtbl_80077C08 are undeclared, and the switch arms are unparsed, so the flowgraph needs a hand rewrite from the jump-table targets before any compile means anything. Next step: read the jump tables at 0x80077BC0/0x80077BF0/0x80077C08 and rewrite the switch arms by hand.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278634.200323,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80034BD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; no compile verdict. The machine draft does not build (undeclared jtbl_80077BC0, jtbl_80077BF0, jtbl_80077C08, and the switch arms are unparsed). Needs a hand rewrite from the jump-table targets at 0x80077BC0 / 0x80077BF0 / 0x80077C08 before any compile is meaningful. Next step: read those three tables and rewrite the first switch (on var_v1 with 12 cases) as a plain if/else chain to get a buildable candidate.",
+  "by": "claude-haiku-69",
+  "created_at": 1797283907.7844632,
+  "score_before": null,
+  "score_after": null
  }
 ]
