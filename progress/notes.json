@@ -2620,14 +2620,6 @@
   "score_after": 1445
  },
  {
-  "function": "func_800301F8",
-  "text": "Profile probe: this saved C scores 2122 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345670.4886029,
-  "score_before": 3300,
-  "score_after": 2122
- },
- {
   "function": "func_8003051C",
   "text": "Profile probe: this saved C scores 1822 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2092 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6030,15 +6022,6 @@
   "score_before": 2482,
   "score_after": 1740,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fffa8930c50f8a91a25928b10c1dc211b050a0a3a394856ee3941bf49966eec4"
- },
- {
-  "function": "func_800301F8",
-  "text": "Profile probe: this saved C scores 1400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002731.511184,
-  "score_before": 3000,
-  "score_after": 1400,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422997448c2317228378ba6731fe6c8f97756a01fa4b596afa77ae925c30cd7c"
  },
  {
   "function": "func_800343AC",
@@ -10823,15 +10806,6 @@
   "score_after": 5144
  },
  {
-  "function": "func_800301F8",
-  "text": "Not matched after 4 sn-n64-281 variants: best 8295 (direct D_* symbols, shared post-switch store, goto skip for default, hoisted base pointers after the switch). Also tried a local alias of arg0 (8320) and declaration reordering (no change). Remaining diff is register allocation: target keeps arg0 in $s1, index in $s0 (set to 0 before the func_800318E4 branch), n in $s5, and hoists base/table pointers into $s3/$s4/$s6/$s7 with a 0x38 frame; ours gives arg0 $s2 and zero $s1, and the beqz for the jump-table range lands one instruction off. Hoisting pointers before the switch spilled more (9550). The kmc own-profile scores were worse (10568-11635). Next step: try a source shape that makes arg0 the most-used callee-saved value (e.g. reading the 0x44 state through arg0 only) or compile the saved 3000-score C under other gcc-2.8.1 flag variants with search_flags.",
-  "by": "claude-haiku-69",
-  "created_at": 1797194143.906966,
-  "score_before": 8283,
-  "score_after": 8283,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422997448c2317228378ba6731fe6c8f97756a01fa4b596afa77ae925c30cd7c"
- },
- {
   "function": "func_8001D538",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 1965 (87.7%). Key fixes that got it there: D_8008EBC0 is the word at D_8008EB34+0x8C, so test `*(s32 *)(p + 0x8C) >= 0` with `u8 *p = D_8008EB34` (keep p in one register for all calls, passing p where D_8008EB34 is passed); keep `D_8008D8E8 = 1` inside the if-branch. Using a local buf=D_8008D9EC for the first branch only gave 2180; hoisting buf/buf2 at the top of the function gave 4539 (worse). The saved 2615 C scores 2566 under sn with the extern D_8008EBC0 form. Remaining diff: register choice in the prologue ($s2 holds arg0 in target, $s0 in ours), the `lw $v1,0x8c($s1)` temp, and the store of D_8008D8E8 in the bltz delay slot.\nNext step: try arg0 kept in $s2 via a copy used only in the final func_80023B50(arg0) call, and try moving `D_8008D8E8 = 1` after the temp_v0 call to see if the delay-slot placement follows.",
   "by": "claude-haiku-69",
@@ -12091,14 +12065,6 @@
   "created_at": 1797268842.7814028,
   "score_before": 5189,
   "score_after": 4237
- },
- {
-  "function": "func_800301F8",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2855 under its own settings, so func_800301F8 now builds with it (this function only; score 1400). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268843.001471,
-  "score_before": 2855,
-  "score_after": 1400
  },
  {
   "function": "func_8002C64C",
@@ -20769,5 +20735,39 @@
   "score_before": 780,
   "score_after": 780,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2e7d072b98e91f590ac73da29bb8f0f42041e22068115770eb69e2f9adda68dc"
+ },
+ {
+  "function": "func_800301F8",
+  "text": "Profile probe: this saved C scores 2122 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345670.4886029,
+  "score_before": 3300,
+  "score_after": 2122
+ },
+ {
+  "function": "func_800301F8",
+  "text": "Profile probe: this saved C scores 1400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002731.511184,
+  "score_before": 3000,
+  "score_after": 1400,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422997448c2317228378ba6731fe6c8f97756a01fa4b596afa77ae925c30cd7c"
+ },
+ {
+  "function": "func_800301F8",
+  "text": "Not matched after 4 sn-n64-281 variants: best 8295 (direct D_* symbols, shared post-switch store, goto skip for default, hoisted base pointers after the switch). Also tried a local alias of arg0 (8320) and declaration reordering (no change). Remaining diff is register allocation: target keeps arg0 in $s1, index in $s0 (set to 0 before the func_800318E4 branch), n in $s5, and hoists base/table pointers into $s3/$s4/$s6/$s7 with a 0x38 frame; ours gives arg0 $s2 and zero $s1, and the beqz for the jump-table range lands one instruction off. Hoisting pointers before the switch spilled more (9550). The kmc own-profile scores were worse (10568-11635). Next step: try a source shape that makes arg0 the most-used callee-saved value (e.g. reading the 0x44 state through arg0 only) or compile the saved 3000-score C under other gcc-2.8.1 flag variants with search_flags.",
+  "by": "claude-haiku-69",
+  "created_at": 1797194143.906966,
+  "score_before": 8283,
+  "score_after": 8283,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422997448c2317228378ba6731fe6c8f97756a01fa4b596afa77ae925c30cd7c"
+ },
+ {
+  "function": "func_800301F8",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2855 under its own settings, so func_800301F8 now builds with it (this function only; score 1400). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268843.001471,
+  "score_before": 2855,
+  "score_after": 1400
  }
 ]
