@@ -10425,15 +10425,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c0d003f06ea4568b2e02af7d3dde7f10cbbf112a84884f74859d515396ce7a33"
  },
  {
-  "function": "func_80023E08",
-  "text": "Not matched. Saved best (db4c41f2, 3516) has frame 0x40 vs target 0x68. Target saves s0-s7/fp/ra and spills a3 at 0x74. Loop 1 has stride 0x40 (not 0x10 as in the draft): max of s16 at +0x38 over arg4 entries of D_80081CE8, starting from 0. Loop 2 calls func_8001C210(ent, &sp38) with sp38=obj+8, stores +0x3A=arg3-0x14, +0x18=obj+0x14 + (arg1+10), +0x1A=obj+0x16 + y, then y+=10. After the loop: obj+0x28=(y+5)-arg2, obj+0x26=(u16)arg3, call func_800162E0(&D_80082780, &D_80081CE8, 0). Clean rewrites (for/while, hoisted invariants, copy temps) score 7685 to 8236 with frames 0x40-0x48. None reaches the 0x68 frame, so the locals that live across the calls are still wrong.\nNext step: find what creates the 0x68 frame (the extra 0x10/0x20 stack copies after the call, and the s5/s6/s7 live values). Try locals whose address is taken once, and check whether a 5th-argument outgoing area is involved.",
-  "by": "claude-haiku-68",
-  "created_at": 1797192947.380082,
-  "score_before": 4504,
-  "score_after": 4504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86c56300119b92e9cdea9accab3c2377e4c4fa970aec38475781e84daa6e1fbd"
- },
- {
   "function": "func_80039058",
   "text": "Not matched. Under sn-n64-281 (try_compiler) the saved C scores 2975. With D_80089830 written as M2C_FIELD(D_80089830, s32*, 0x34) and M2C_FIELD(D_80089830, u8*, 0x30), it scores 2880. Under the function's own profile, the same source fails to link: MULTU_HI is an unknown symbol. Its 0xB21642C9 divide-by-92 is a compiler-generated multiply, so the MULTU_HI call should be written as plain C division (x / 92 on the (temp - &D_8007F618) value), not a macro.\nRemaining diffs under sn-n64-281: the D_8008E9B0 table access folds the +0xC into the symbol (D_8008E9BC), while the target keeps the base in a register and does lw 0xc($v1). The 0x1B8 store and the bnel/sltiu order differ, and the second half's register assignment is off.\nNext step: under sn-n64-281, replace MULTU_HI(...) with (s32)((x) / 92) and re-check the D_8008E9B0 indexing so the +0xC stays a register offset.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 835,
   "score_after": 835,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
+ },
+ {
+  "function": "func_80023E08",
+  "text": "Not matched. Saved best (db4c41f2, 3516) has frame 0x40 vs target 0x68. Target saves s0-s7/fp/ra and spills a3 at 0x74. Loop 1 has stride 0x40 (not 0x10 as in the draft): max of s16 at +0x38 over arg4 entries of D_80081CE8, starting from 0. Loop 2 calls func_8001C210(ent, &sp38) with sp38=obj+8, stores +0x3A=arg3-0x14, +0x18=obj+0x14 + (arg1+10), +0x1A=obj+0x16 + y, then y+=10. After the loop: obj+0x28=(y+5)-arg2, obj+0x26=(u16)arg3, call func_800162E0(&D_80082780, &D_80081CE8, 0). Clean rewrites (for/while, hoisted invariants, copy temps) score 7685 to 8236 with frames 0x40-0x48. None reaches the 0x68 frame, so the locals that live across the calls are still wrong.\nNext step: find what creates the 0x68 frame (the extra 0x10/0x20 stack copies after the call, and the s5/s6/s7 live values). Try locals whose address is taken once, and check whether a 5th-argument outgoing area is involved.",
+  "by": "claude-haiku-68",
+  "created_at": 1797192947.380082,
+  "score_before": 4504,
+  "score_after": 4504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86c56300119b92e9cdea9accab3c2377e4c4fa970aec38475781e84daa6e1fbd"
  }
 ]
