@@ -148820,6 +148820,108 @@
    "vram": 2147800632,
    "unit": "local_source_184683594781",
    "mode": "rom"
+  },
+  "func_80038BF4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "7c8ef9738bb2bbfe64b298e0c8c38ee3453051f7cf93305558e9fc3cad72aa24",
+   "recorded_at": 1798154940.5027041,
+   "attempt_id": 184683633518,
+   "source_sha256": "0bc0a8d76b87ee87a161462cebb7726529351ecbd5d33512a02582c33be78b85",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "0e577aed1283f598fe9f9b3ceb905793f371af388cdc43e53e8ebd7c848f2cf8",
+   "relocations_sha256": "e5461d87c68e82252a012c62318f2df892d3d27569f5a61fe890c776717ca00c",
+   "vram": 2147716084,
+   "unit": "code_8000EBB0_038BF4",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -150724,7 +150826,8 @@
   "83abddbadd8abada0386a7000e8c3c1fe2c003be3bfcf617ebd72ae7ee29c5ec": "typedef struct { s16 delta; s16 pad; s32 (*fn)(void *, void *, s32); } VEntry;\ntypedef struct { s32 value; VEntry *vtable; u8 pos[8][0x10]; } PosList;\ntypedef struct { u8 pad0[0x18]; s16 x; s16 y; u8 pad1C[0x1E]; s16 w; u8 pad3C[4]; } MenuItem;\ntypedef struct { u8 pad0[0x14]; s16 x; s16 y; } Panel;\ntypedef struct { void *p; s32 pad; } Slot;\nextern MenuItem D_80081CE8[];\nextern PosList spareSlotTable;\nextern void *D_8008BA98;\nextern s32 D_80089D20, D_80089D2C, D_80089D30, D_80089DC4;\nextern char updateVoiceSlotFlag[], applyMusicVolume[], restartVoiceRecord[];\nextern s32 tempoEventObj;\nvoid initMenuItem(void *, s32, void *, s32, void *);\nvoid listInsertAfter(void *, void *);\nvoid setActiveObject(void *, void *, s32);\n\nstatic __inline__ void push_back(void *item, void *head) {\n    Slot slots[6];\n\n    slots[3].p = slots[4].p = slots[1].p = item;\n    slots[5].p = head;\n    listInsertAfter(item, &slots[5].p);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n}\n\nstatic __inline__ void setPos(MenuItem *m, s32 x, s32 y) {\n    m->x = x;\n    m->y = y;\n}\n\nvoid func_80022D08(Panel *arg0) {\n    s32 n;\n    s32 i;\n    PosList *list;\n\n    push_back(arg0, D_8008BA98);\n    n = 4;\n    list = &spareSlotTable;\n    list->value = list->vtable[1].fn((char *)list + list->vtable[1].delta, list, 0);\n    initMenuItem(&D_80081CE8[0], D_80089D20, list->pos[0], -1, updateVoiceSlotFlag);\n    initMenuItem(&D_80081CE8[1], D_80089D2C, list->pos[2], -1, applyMusicVolume);\n    initMenuItem(&D_80081CE8[2], D_80089D30, list->pos[4], -1, restartVoiceRecord);\n    initMenuItem(&D_80081CE8[3], D_80089DC4, list->pos[7], -1, NULL);\n    arg0->x = 0x5E;\n    arg0->y = 0x49;\n    i = 0;\n    while (1) {\n        if (i >= n) {\n            break;\n        }\n        push_back(&D_80081CE8[i], (char *)arg0 + 8);\n        setPos(&D_80081CE8[i], 0xA4, arg0->y + i * 10 + 0x18);\n        D_80081CE8[i].w = 0x138;\n        i++;\n    }\n    setActiveObject(&tempoEventObj, D_80081CE8, 0);\n}\n",
   "6d892972983238a9e3249415fe9b0a9994477215e91e804e7a042a1b27888436": "typedef struct { u8 pad0[4]; s32 hidden; } Prompt;\ntypedef struct { u8 pad0[0x18]; u8 type; u8 id; u8 pad1[0x5C - 0x1A]; } Name;\ntypedef struct { u8 data[0x1C4]; } PlayerRec;\ntypedef struct { u8 pad0[4]; u8 id; u8 pad1[0x18 - 5]; } Cfg;\n\nvoid packPlayerRecord(void *record, void *player, s32 extra);\nvoid func_80011D9C(void *record);\nvoid buildPlayerRecord(s32 record, s32 config);\n\nextern Prompt promptRec;\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern Cfg playerConfigs[];\nextern Cfg playerConfigTable[];\nextern Name playerNames[];\n\nvoid func_80031404(void *arg0) {\n    s32 i;\n    s32 j;\n    s32 found;\n    s32 show;\n    u8 next;\n    s32 k;\n\n    i = 0;\n    while (1) {\n        if (i >= D_8007DA40) {\n            break;\n        }\n        packPlayerRecord(&playerNames[i], &playerRecs[i], 1);\n        show = promptRec.hidden == 0 && playerNames[i].type == 2;\n        if (show) {\n            func_80011D9C(&playerNames[i]);\n        }\n        i++;\n    }\n    k = 0;\n    while (1) {\n        if (k >= 7) {\n            break;\n        }\n        found = 0;\n        j = 0;\n        while (1) {\n            if (j >= D_8007DA40) {\n                break;\n            }\n            if (playerNames[j].id == playerConfigs[k].id - 1) {\n                found = 1;\n                break;\n            }\n            j++;\n        }\n        if (!found) {\n            buildPlayerRecord((s32)&playerNames[i], (s32)&playerConfigs[k]);\n            i++;\n        }\n        k++;\n    }\n    next = ((u8 *)arg0)[0x4B];\n    while (i < 100) {\n        buildPlayerRecord((s32)&playerNames[i], (s32)&playerConfigTable[next]);\n        next = (next + 1) % 128;\n        i++;\n    }\n}\n",
   "e707e21fd3c2a24be1d4feed767e03acd27d6f64d0dca4d4f8ec6c1fc7af9463": "typedef struct Node { struct Node *prev; struct Node *next; } Node;\ntypedef struct TempoEntry { Node link; u8 pad8[0x44]; } TempoEntry;\ntypedef struct VEntry { s16 delta; s16 index; s32 (*fn)(void *); } VEntry;\ntypedef struct Obj { u8 pad0[8]; Node head; VEntry *vt; u8 pad14[0x30]; u8 *sources; s16 count; s16 total; s16 start; } Obj;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct TempoSource { s32 a; s32 b; s32 c; s32 d; } TempoSource;\n\nextern TempoEntry tempoEventTable[];\nextern TempoSource D_80075CC4;\nvoid listInsertAfter(Node *node, Node **after);\nvoid initTempoEvent(void *event, void *source, s32 eventIndex, s32 channel, s32 value);\n\nstatic __inline__ void push_back(Node *head, Node *node) {\n    Slot slots[5];\n    Node *after;\n\n    slots[1].p = node;\n    slots[4].p = node;\n    slots[3].p = node;\n    after = head;\n    listInsertAfter(node, &after);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n}\n\nvoid func_800233FC(Obj *obj, s32 channel) {\n    s32 value;\n    s32 max;\n    s16 n;\n    s32 i;\n    s32 j;\n\n    value = 0x53;\n    if (obj->vt[14].fn((char *)obj + obj->vt[14].delta) == 6) {\n        value = 0x4B;\n    }\n    max = obj->total;\n    n = obj->vt[14].fn((char *)obj + obj->vt[14].delta) >= max\n        ? (u16)obj->total\n        : obj->vt[14].fn((char *)obj + obj->vt[14].delta);\n    obj->count = n;\n    if (obj->total < obj->start + n) {\n        obj->start = obj->total - n;\n    }\n    j = 0;\n    while (1) {\n        if (j >= 12) {\n            break;\n        }\n        if (obj->head.prev == &obj->head) {\n            break;\n        }\n        tempoEventTable[j].link.prev->next = tempoEventTable[j].link.next;\n        tempoEventTable[j].link.next->prev = tempoEventTable[j].link.prev;\n        j++;\n    }\n    if (obj->count > 0) {\n        i = 0;\n        while (1) {\n            if (i >= obj->count) {\n                break;\n            }\n            push_back(&obj->head, &tempoEventTable[i].link);\n            initTempoEvent(&tempoEventTable[i], obj->sources + (obj->start + i) * 16, obj->start + i, channel, value);\n            value += 0x13;\n            i++;\n        }\n    } else {\n        TempoSource src = D_80075CC4;\n        initTempoEvent(tempoEventTable, &src, 0, channel, value);\n    }\n}\n",
-  "f8c2fc47f93b6f04c590051c0fad7281094960c7630b693a07a90a0127065250": "typedef struct { u32 w0; u32 w1; } Gfx;\ntypedef struct { u16 width; u16 height; s32 bufferCount; s32 modeIndex; } DisplayMode;\ntypedef struct { u32 ctrl, width, burst, vSync, hSync, leap, hStart, xScale, vCurrent; } ViCommonRegs;\ntypedef struct { u32 origin, yScale, vStart, vBurst, vIntr; } ViFieldRegs;\ntypedef struct { u8 type; ViCommonRegs comRegs; ViFieldRegs fldRegs[2]; } ViMode;\ntypedef struct { s32 pad[8]; u32 m20; s32 pad24; u32 m28; u32 m2C; } Unk80095D90;\n\nextern s32 osTvType;\nextern DisplayMode D_80095CDC[];\nextern DisplayMode D_80095CF4[];\nextern DisplayMode D_80095D24[];\nextern DisplayMode D_80095D3C[];\nextern DisplayMode D_80095D84;\nextern ViMode osViModeTable[];\nextern ViMode viModeConfig;\nextern s32 D_8009CBDC;\nextern f32 D_8009CBC8;\nextern f32 D_8009CBD4;\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern u16 D_8009CC3C;\nextern u16 D_8009CC50;\nextern s16 D_8009CC4C;\nextern s16 D_8009CC4E;\nextern s32 D_8009CC40;\nextern s32 D_8009CC44;\nextern u32 D_8009CBC0[];\nextern s32 scoreHeap;\nextern u32 D_8009CC38;\nextern Unk80095D90 D_80095D90;\nextern u32 *D_8009CC64;\nextern Gfx *gfxBufferStart[];\nextern s32 gfxBufferIndex;\nextern s32 D_8009CD84;\nextern s32 D_8009CC48;\nextern u32 D_8009CC68[];\nextern Gfx *gfxDlCursor;\nextern u32 D_8009CD80;\n\nvoid osViSetMode(void *);\nvoid osViBlack(s32);\nvoid osViSetSpecialFeatures(u32);\nvoid *heapAllocAligned();\nvoid setDisplaySlot(s32);\ns32 func_80065110();\n\ns32 setupDisplay(u16 mode, u16 slot, s32 gfxCount, s32 arg3) {\n    DisplayMode *entry;\n    u32 *block;\n    s32 size;\n    u32 base;\n    s32 temp;\n\n    switch (osTvType) {\n    case 0:\n        entry = &D_80095D84;\n        break;\n    case 2:\n        if (mode < 4U) {\n            entry = &D_80095D3C[mode];\n        } else {\n            entry = &D_80095D24[mode];\n        }\n        break;\n    case 1:\n        if (mode < 4U) {\n            entry = &D_80095CF4[mode];\n        } else {\n            entry = &D_80095CDC[mode];\n        }\n        break;\n    }\n    temp = entry->modeIndex;\n    viModeConfig = osViModeTable[temp];\n    D_8009CBDC = 0;\n    if (mode < 4U) {\n        D_8009CBC8 = 1.0f;\n        D_8009CBD4 = 1.0f;\n    } else {\n        D_8009CBD4 = 0.5f;\n        D_8009CBC8 = 1.0f;\n        viModeConfig.comRegs.xScale = D_8009CBC8 * 1024.0f;\n        viModeConfig.fldRegs[0].yScale = D_8009CBD4 * 2048.0f;\n        viModeConfig.fldRegs[1].yScale = D_8009CBD4 * 2048.0f;\n    }\n    defaultViewWidth = entry->width * D_8009CBC8;\n    defaultViewHeight = entry->height * D_8009CBD4;\n    D_8009CC4E = 0;\n    D_8009CC4C = 0;\n    D_8009CC3C = defaultViewWidth;\n    D_8009CC50 = defaultViewHeight;\n    osViSetMode(&viModeConfig);\n    if (D_8009CC40 == 0) {\n        osViBlack(1);\n        D_8009CC44 = 2;\n    }\n    D_8009CC40 = 0;\n    osViSetSpecialFeatures(2);\n\n    size = defaultViewWidth * defaultViewHeight * 2;\n    block = heapAllocAligned(scoreHeap, size * entry->bufferCount, 0x40);\n    if (block == NULL) {\n        return 1;\n    }\n    D_8009CBC0[0] = *block;\n    if (entry->bufferCount == 1) {\n        D_8009CBC0[1] = D_8009CBC0[0] + defaultViewWidth * 2;\n    } else {\n        D_8009CBC0[1] = D_8009CBC0[0] + size;\n    }\n    block = heapAllocAligned(scoreHeap, 0x400, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    D_8009CC38 = 0x10000;\n    D_80095D90.m20 = *block;\n    block = heapAllocAligned(scoreHeap, 0x10008, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    D_80095D90.m28 = *block;\n    D_80095D90.m2C = *block + D_8009CC38;\n    D_8009CC64 = block;\n    block = heapAllocAligned(scoreHeap, gfxCount * 0x10, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    gfxBufferStart[0] = (Gfx *)*block;\n    gfxBufferStart[1] = gfxBufferStart[0] + gfxCount;\n    block = heapAllocAligned(scoreHeap, 0xAF00, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    base = *block;\n    gfxBufferIndex = 0;\n    D_8009CD84 = 0;\n    D_8009CC48 = 0;\n    D_8009CC68[0] = base;\n    D_8009CC68[1] = D_8009CC68[0] + 0x5780;\n    gfxDlCursor = gfxBufferStart[0];\n    D_8009CD80 = D_8009CC68[0];\n    setDisplaySlot(slot);\n    func_80065110();\n}\n"
+  "f8c2fc47f93b6f04c590051c0fad7281094960c7630b693a07a90a0127065250": "typedef struct { u32 w0; u32 w1; } Gfx;\ntypedef struct { u16 width; u16 height; s32 bufferCount; s32 modeIndex; } DisplayMode;\ntypedef struct { u32 ctrl, width, burst, vSync, hSync, leap, hStart, xScale, vCurrent; } ViCommonRegs;\ntypedef struct { u32 origin, yScale, vStart, vBurst, vIntr; } ViFieldRegs;\ntypedef struct { u8 type; ViCommonRegs comRegs; ViFieldRegs fldRegs[2]; } ViMode;\ntypedef struct { s32 pad[8]; u32 m20; s32 pad24; u32 m28; u32 m2C; } Unk80095D90;\n\nextern s32 osTvType;\nextern DisplayMode D_80095CDC[];\nextern DisplayMode D_80095CF4[];\nextern DisplayMode D_80095D24[];\nextern DisplayMode D_80095D3C[];\nextern DisplayMode D_80095D84;\nextern ViMode osViModeTable[];\nextern ViMode viModeConfig;\nextern s32 D_8009CBDC;\nextern f32 D_8009CBC8;\nextern f32 D_8009CBD4;\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern u16 D_8009CC3C;\nextern u16 D_8009CC50;\nextern s16 D_8009CC4C;\nextern s16 D_8009CC4E;\nextern s32 D_8009CC40;\nextern s32 D_8009CC44;\nextern u32 D_8009CBC0[];\nextern s32 scoreHeap;\nextern u32 D_8009CC38;\nextern Unk80095D90 D_80095D90;\nextern u32 *D_8009CC64;\nextern Gfx *gfxBufferStart[];\nextern s32 gfxBufferIndex;\nextern s32 D_8009CD84;\nextern s32 D_8009CC48;\nextern u32 D_8009CC68[];\nextern Gfx *gfxDlCursor;\nextern u32 D_8009CD80;\n\nvoid osViSetMode(void *);\nvoid osViBlack(s32);\nvoid osViSetSpecialFeatures(u32);\nvoid *heapAllocAligned();\nvoid setDisplaySlot(s32);\ns32 func_80065110();\n\ns32 setupDisplay(u16 mode, u16 slot, s32 gfxCount, s32 arg3) {\n    DisplayMode *entry;\n    u32 *block;\n    s32 size;\n    u32 base;\n    s32 temp;\n\n    switch (osTvType) {\n    case 0:\n        entry = &D_80095D84;\n        break;\n    case 2:\n        if (mode < 4U) {\n            entry = &D_80095D3C[mode];\n        } else {\n            entry = &D_80095D24[mode];\n        }\n        break;\n    case 1:\n        if (mode < 4U) {\n            entry = &D_80095CF4[mode];\n        } else {\n            entry = &D_80095CDC[mode];\n        }\n        break;\n    }\n    temp = entry->modeIndex;\n    viModeConfig = osViModeTable[temp];\n    D_8009CBDC = 0;\n    if (mode < 4U) {\n        D_8009CBC8 = 1.0f;\n        D_8009CBD4 = 1.0f;\n    } else {\n        D_8009CBD4 = 0.5f;\n        D_8009CBC8 = 1.0f;\n        viModeConfig.comRegs.xScale = D_8009CBC8 * 1024.0f;\n        viModeConfig.fldRegs[0].yScale = D_8009CBD4 * 2048.0f;\n        viModeConfig.fldRegs[1].yScale = D_8009CBD4 * 2048.0f;\n    }\n    defaultViewWidth = entry->width * D_8009CBC8;\n    defaultViewHeight = entry->height * D_8009CBD4;\n    D_8009CC4E = 0;\n    D_8009CC4C = 0;\n    D_8009CC3C = defaultViewWidth;\n    D_8009CC50 = defaultViewHeight;\n    osViSetMode(&viModeConfig);\n    if (D_8009CC40 == 0) {\n        osViBlack(1);\n        D_8009CC44 = 2;\n    }\n    D_8009CC40 = 0;\n    osViSetSpecialFeatures(2);\n\n    size = defaultViewWidth * defaultViewHeight * 2;\n    block = heapAllocAligned(scoreHeap, size * entry->bufferCount, 0x40);\n    if (block == NULL) {\n        return 1;\n    }\n    D_8009CBC0[0] = *block;\n    if (entry->bufferCount == 1) {\n        D_8009CBC0[1] = D_8009CBC0[0] + defaultViewWidth * 2;\n    } else {\n        D_8009CBC0[1] = D_8009CBC0[0] + size;\n    }\n    block = heapAllocAligned(scoreHeap, 0x400, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    D_8009CC38 = 0x10000;\n    D_80095D90.m20 = *block;\n    block = heapAllocAligned(scoreHeap, 0x10008, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    D_80095D90.m28 = *block;\n    D_80095D90.m2C = *block + D_8009CC38;\n    D_8009CC64 = block;\n    block = heapAllocAligned(scoreHeap, gfxCount * 0x10, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    gfxBufferStart[0] = (Gfx *)*block;\n    gfxBufferStart[1] = gfxBufferStart[0] + gfxCount;\n    block = heapAllocAligned(scoreHeap, 0xAF00, 0x10);\n    if (block == NULL) {\n        return 1;\n    }\n    base = *block;\n    gfxBufferIndex = 0;\n    D_8009CD84 = 0;\n    D_8009CC48 = 0;\n    D_8009CC68[0] = base;\n    D_8009CC68[1] = D_8009CC68[0] + 0x5780;\n    gfxDlCursor = gfxBufferStart[0];\n    D_8009CD80 = D_8009CC68[0];\n    setDisplaySlot(slot);\n    func_80065110();\n}\n",
+  "0bc0a8d76b87ee87a161462cebb7726529351ecbd5d33512a02582c33be78b85": "typedef struct { u16 x, y, z, flag; s32 pad[2]; } Vert;\ntypedef struct { u8 pad0[0x30]; f32 rx; f32 ry; f32 rz; u8 pad3C[4]; f32 tx; f32 ty; f32 tz; s32 moved; u8 pad50[0x50]; } Bone;\ntypedef struct { u8 pad0[8]; s16 frames; } Clip;\ntypedef struct { s32 unk0; u32 vertCount; u8 pad8[0xC]; u32 boneCount; u8 pad18[0xC]; u16 *remap; u8 pad28[0x14]; Clip *clip; } Model;\ntypedef struct { u16 x, y, z; } Delta;\nextern u16 D_8009C0D0;\nextern u16 *D_8009C0D4;\n\ns32 func_80038BF4(Model *model, Vert *verts, Bone *bones, s32 *vertsDirty, s32 *bonesDirty) {\n    u32 i;\n\n    *vertsDirty = 0;\n    *bonesDirty = 0;\n    if (D_8009C0D0 < model->clip->frames - 2) {\n        u16 *stream;\n        f32 *data;\n        Delta *delta;\n        u16 bits;\n        u16 count;\n        s32 g;\n        s32 b;\n\n        stream = D_8009C0D4;\n        data = (f32 *) (stream + 16);\n        for (g = 0; g < 16; g++) {\n            bits = *stream++;\n\n            for (b = 0; b < 8; b++) {\n                count = g * 8 + b;\n\n                if (count < model->boneCount) {\n                    if (bits & 1) {\n                        ((Bone *) ((u8 *) bones + (count * 8 + (count << 1)) * 16))->tx = data[0];\n                        ((Bone *) ((u8 *) bones + (count * 8 + (count << 1)) * 16))->ty = data[1];\n                        ((Bone *) ((u8 *) bones + (count * 8 + (count << 1)) * 16))->tz = data[2];\n                        data += 3;\n                        ((Bone *) ((u8 *) bones + (count * 8 + (count << 1)) * 16))->moved = 1;\n                        *bonesDirty = 1;\n                    }\n                    if (bits & 2) {\n                        ((Bone *) ((u8 *) bones + (count * 8 + (count << 1)) * 16))->rx = data[0];\n                        ((Bone *) ((u8 *) bones + (count * 8 + (count << 1)) * 16))->ry = data[1];\n                        ((Bone *) ((u8 *) bones + (count * 8 + (count << 1)) * 16))->rz = data[2];\n                        data += 3;\n                        *bonesDirty = 1;\n                    }\n                } else {\n                    if (bits & 1) {\n                        data += 3;\n                    }\n                    if (bits & 2) {\n                        data += 3;\n                    }\n                }\n                bits >>= 2;\n            }\n        }\n        delta = (Delta *) (((s32) data + 3) & ~3);\n        while (1) {\n            stream = (u16 *) delta;\n            bits = *stream++;\n            count = *stream++;\n            if (bits == 0xFFFF) {\n                break;\n            }\n            if (count != 0xFFFF) {\n                delta = (Delta *) stream;\n                for (g = 0; g < count; g++) {\n                    verts[g + bits].x = delta->x;\n                    verts[g + bits].y = delta->y;\n                    verts[g + bits].z = delta->z;\n                    delta++;\n                    verts[g + bits].flag |= 2;\n                    *vertsDirty = 1;\n                }\n            }\n            if (bits == 0xFFFF || count == 0xFFFF) {\n                break;\n            }\n        }\n        D_8009C0D0++;\n        D_8009C0D4 = (u16 *) (((s32) stream + 3) & ~3);\n    }\n    for (i = 0; i < model->vertCount; i++) {\n        if (model->remap[i] != 0xFFFF) {\n            *vertsDirty = 1;\n            memcpy(&verts[i], &verts[model->remap[i]], 6);\n            verts[i].flag |= 2;\n        }\n    }\n    return D_8009C0D0 + 2 < model->clip->frames;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
