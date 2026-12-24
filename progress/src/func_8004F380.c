@@ -5,7 +5,7 @@ typedef struct {
 
 extern void *gfxDlCursor;
 
-void func_8004F380(u16 low_y, u32 arg1) {
+void func_8004F380(s16 *rect, u32 arg1) {
     GfxPair *gdl;
     GfxPair *g0;
     GfxPair *g1;
@@ -19,9 +19,8 @@ void func_8004F380(u16 low_y, u32 arg1) {
     u32 cmd_cycle;
     u32 cmd_othermode;
     u16 low_x;
-    void *arg0;
+    u16 low_y;
 
-    do { arg0 = (void *)(u16)low_y; } while (0);
     cmd_ba = 0xBA001402;
     cmd_b9 = 0xB900031D;
     cmd_color = 0x00504240;
@@ -42,10 +41,10 @@ void func_8004F380(u16 low_y, u32 arg1) {
     g3->w1 = ((arg1 << 24) | (((arg1 >> 8) & 0xFF) << 16)) | ((arg1 & 0xFF0000) >> 8) | (arg1 >> 24);
     pixel = gdl++;
     pixel->w0 = 0xF6000000
-        | ((((s32)*(s16 *)((u8 *)arg0 + 0) + (s32)*(s16 *)((u8 *)arg0 + 4)) & 0x3FF) << 14)
-        | (((((s32)*(s16 *)((u8 *)arg0 + 2) + (s32)*(s16 *)((u8 *)arg0 + 6))) & 0x3FF) << 2);
-    low_x = *(u16 *)((u8 *)arg0 + 0);
-    low_y = *(u16 *)((u8 *)arg0 + 2);
+        | ((((s32)rect[0] + (s32)rect[2]) & 0x3FF) << 14)
+        | (((((s32)rect[1] + (s32)rect[3])) & 0x3FF) << 2);
+    low_x = (u16)rect[0];
+    low_y = (u16)rect[1];
     clear = gdl++;
     gfxDlCursor = gdl;
     pixel->w1 = (((u32)low_x & 0x3FF) << 14) | (((u32)low_y & 0x3FF) << 2);
