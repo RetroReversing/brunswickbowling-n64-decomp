@@ -29,25 +29,25 @@ s32 func_80034918(s32 arg0) {
 
     fp = 0;
     s4 = 1;
-    for (;;) {
+    do {
         s3 = 0;
+        r = osPfsRepairId(arg0 * 0x68 + controllerPaks);
         s1 = 0;
-        if (osPfsRepairId(arg0 * 0x68 + controllerPaks) == 0) {
+        if (r == 0) {
             s3 = 1;
-        } else if (fp != 0) {
-            s1 = 1;
         } else {
-            r = initControllerPak(arg0);
-            if (r == 2) {
+            if (fp == 0) {
+                r = initControllerPak(arg0);
+                if (r != 2) {
+                    fp = 1;
+                    continue;
+                }
                 D_80083BA4 = r;
                 D_80083BA0 = 1;
                 return 1;
             }
-            fp = 1;
-            if (s4 == 1) {
-                continue;
-            }
-            return s3;
+            fp = 0;
+            s1 = 1;
         }
         setFillColor(D_8009CE10, 0, 0, 0, 1);
         flashRecordFlag(hudRec, 0);
@@ -72,7 +72,8 @@ s32 func_80034918(s32 arg0) {
         do {
             switch (s1) {
             case 0:
-                s0 = 1; if (pressedButtons & 0x4000) {
+                if (pressedButtons & 0x4000) {
+                    s0 = 1;
                     s4 = 0;
                 }
                 break;
@@ -91,10 +92,6 @@ s32 func_80034918(s32 arg0) {
             }
             waitFrames(1);
         } while (s0 == 0);
-        if (s4 == 1) {
-            s3 = 0;
-            continue;
-        }
-        return s3;
-    }
+    } while (s4 == 1);
+    return s3;
 }
