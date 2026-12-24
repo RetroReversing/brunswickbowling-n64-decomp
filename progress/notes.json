@@ -2997,14 +2997,6 @@
   "score_after": 1693
  },
  {
-  "function": "func_8001FE40",
-  "text": "Profile probe: this saved C scores 1456 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345698.057002,
-  "score_before": 2094,
-  "score_after": 1456
- },
- {
   "function": "func_8002C64C",
   "text": "Profile probe: this saved C scores 2420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3327 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4331,14 +4323,6 @@
   "created_at": 1796374259.334044,
   "score_before": 3327,
   "score_after": 2060
- },
- {
-  "function": "func_8001FE40",
-  "text": "Profile probe: this saved C scores 1130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796374274.6037319,
-  "score_before": 2094,
-  "score_after": 1130
  },
  {
   "function": "func_80003390",
@@ -7339,15 +7323,6 @@
   "score_before": 1563,
   "score_after": 738,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:972b9f1b39395e70a12638279879a1c7b558382af5c1ec242db71f12645c3cf6"
- },
- {
-  "function": "func_8001FE40",
-  "text": "Profile probe: this saved C scores 1130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002373.971963,
-  "score_before": 1973,
-  "score_after": 1130,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:692d3d674439c8d9b4ed8e8fa9c61ce36fad025ff0e7739997632ee085b6f506"
  },
  {
   "function": "initAudio",
@@ -14254,15 +14229,6 @@
   "score_after": 610
  },
  {
-  "function": "func_8001FE40",
-  "text": "Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) best is score 735 (not exact): while(side<2) outer loop, do-while inner loop with off=base (base+=0x50 per side), s7=arg0 advanced by 2 per side, x/step/a2 set in if/else. Remaining diffs: target has a top-tested outer loop (slti $v0,$s4,2; beqz at head) that gcc does not emit for my forms; register assignment differs (target: s1=off, s2=i, s3=x, s5=step, s6=a2<<16, s4=side, fp=base); target reloads arg0 from the stack for side-0 x. Declaration order does not change regalloc. A for-loop form with off=side*0x50 scored 1246, the for+base form 950. Under gcc-2.7.2-kmc (own profile) the similar shape scored 3830. Next step: try a goto-based outer loop (label at head, if (side>=2) goto end) to reproduce the slti/beqz head, then adjust variable lifetimes so off, i, x, step are live across the calls in the target's registers.\nwhile(side<2) outer loop with do-while inner loop, off=base per side, s7 pointer advanced by 2; compiled under sn-n64-281\nscore 735 (91.2%), not a match; register allocation and outer-loop head still differ",
-  "by": "claude-haiku-68",
-  "created_at": 1797192537.066746,
-  "score_before": 1778,
-  "score_after": 1778,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:692d3d674439c8d9b4ed8e8fa9c61ce36fad025ff0e7739997632ee085b6f506"
- },
- {
   "function": "func_8002949C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): the handed-over candidate (advertised 780) compiled as 1225 in my retyped copy, not exact. Other attempts: a split-variable rewrite scored 1235; a counter-based second loop with running y scored 1675. Mismatch is mainly in the second loop: target keeps a running pointer s1=arg2 and counter s0=0xA with s0 += s4, and the first loop's max sits in s1 with the 0x28 add before the loop. Target also has a top-tested while loop (slt/beql at head) for the max loop. Next step: express the max loop as while(i<arg3) with max in s1 and pointer in s0, and keep the second-loop running offset in a separate variable (s0 starts at 0xA, += temp_s4 per iteration) so the calls take (s16)(temp_s3+s0).",
   "by": "claude-haiku-68",
@@ -16339,14 +16305,6 @@
   "created_at": 1797268198.029751,
   "score_before": 2993,
   "score_after": 2418
- },
- {
-  "function": "func_8001FE40",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1456 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2094 under its own settings, so func_8001FE40 now builds with it (this function only; score 1456). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268200.441901,
-  "score_before": 2094,
-  "score_after": 1456
  },
  {
   "function": "func_8004F498",
@@ -20769,5 +20727,47 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:defcb23fff03cdcbd10d21c81101510ed9f444e3ca420bf634b843624ca6d745"
+ },
+ {
+  "function": "func_8001FE40",
+  "text": "Profile probe: this saved C scores 1456 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345698.057002,
+  "score_before": 2094,
+  "score_after": 1456
+ },
+ {
+  "function": "func_8001FE40",
+  "text": "Profile probe: this saved C scores 1130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796374274.6037319,
+  "score_before": 2094,
+  "score_after": 1130
+ },
+ {
+  "function": "func_8001FE40",
+  "text": "Profile probe: this saved C scores 1130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002373.971963,
+  "score_before": 1973,
+  "score_after": 1130,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:692d3d674439c8d9b4ed8e8fa9c61ce36fad025ff0e7739997632ee085b6f506"
+ },
+ {
+  "function": "func_8001FE40",
+  "text": "Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) best is score 735 (not exact): while(side<2) outer loop, do-while inner loop with off=base (base+=0x50 per side), s7=arg0 advanced by 2 per side, x/step/a2 set in if/else. Remaining diffs: target has a top-tested outer loop (slti $v0,$s4,2; beqz at head) that gcc does not emit for my forms; register assignment differs (target: s1=off, s2=i, s3=x, s5=step, s6=a2<<16, s4=side, fp=base); target reloads arg0 from the stack for side-0 x. Declaration order does not change regalloc. A for-loop form with off=side*0x50 scored 1246, the for+base form 950. Under gcc-2.7.2-kmc (own profile) the similar shape scored 3830. Next step: try a goto-based outer loop (label at head, if (side>=2) goto end) to reproduce the slti/beqz head, then adjust variable lifetimes so off, i, x, step are live across the calls in the target's registers.\nwhile(side<2) outer loop with do-while inner loop, off=base per side, s7 pointer advanced by 2; compiled under sn-n64-281\nscore 735 (91.2%), not a match; register allocation and outer-loop head still differ",
+  "by": "claude-haiku-68",
+  "created_at": 1797192537.066746,
+  "score_before": 1778,
+  "score_after": 1778,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:692d3d674439c8d9b4ed8e8fa9c61ce36fad025ff0e7739997632ee085b6f506"
+ },
+ {
+  "function": "func_8001FE40",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1456 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2094 under its own settings, so func_8001FE40 now builds with it (this function only; score 1456). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268200.441901,
+  "score_before": 2094,
+  "score_after": 1456
  }
 ]
