@@ -3356,14 +3356,6 @@
   "score_after": 25746
  },
  {
-  "function": "func_800468F4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 13124 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 19453 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345878.8630981,
-  "score_before": 19453,
-  "score_after": 13124
- },
- {
   "function": "func_80019750",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 15062 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 17584 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3514,14 +3506,6 @@
   "created_at": 1796346042.3128471,
   "score_before": 12110,
   "score_after": 9167
- },
- {
-  "function": "func_800468F4",
-  "text": "Profile probe: this saved C scores 11719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 18653 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346048.356431,
-  "score_before": 18653,
-  "score_after": 11719
  },
  {
   "function": "func_80019750",
@@ -5653,30 +5637,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f25096812fc53ae9d463617ef9b6c5015265f1c98ebf6084784d6920d51d1992"
  },
  {
-  "function": "func_800468F4",
-  "text": "Prior worker br-dec11-2p did not reach exact. Target-backed findings: (1) func_8005978C is a matched variadic formatter; target passes 5th stack arg at 0x10(sp): 0x31 on arg0[6]=='i' path, otherwise 0x31 except 0x32 when D_8008B3DC==0xE. (2) D_8008F494 is a 32-bit word table (target lw); declaring s32[] and indexing by field values improved SN score to 7510. (3) target D_8008F3DC table pointer advances 4 bytes; C u8** cursor should use +=1, not +=4. (4) target D_80081AD0 behaves as pointer array. (5) conditional lowercase test advances output cursor before writing underscore. Strongest source /tmp/br-dec11-2p-evidence/best-measured.c score 7510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but `switch` emits unmapped .rdata+0 table; faithful if/else avoids warning but is 8790 with word-table correction. Avoid computed-goto through original absolute code addresses unless address equivalence is proven.",
-  "by": "manual-9b89fefc878245cc",
-  "created_at": 1797000747.75112,
-  "score_before": 18653,
-  "score_after": 18653
- },
- {
-  "function": "func_800468F4",
-  "text": "Hand-off of func_800468F4: best 15135 (246 differing rows) in /tmp/dd-br-dec11-2p/word-table.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x40 | addiu $sp, $sp, -0x58\n  s | sw $s7, 0x34($sp) | sw $s7, 0x4c($sp)\n  i | sw $s6, 0x30($sp) | sw $fp, 0x50($sp)\n  r | move $s6, $a1 | move $fp, $a2\n  i | sw $fp, 0x38($sp) | sw $ra, 0x54($sp)\n  < | move $fp, $a2 | \n  < | lui $v1, %hi(D_8009C620) | \n  i | sw $s1, 0x1c($sp) | sw $s6, 0x48($sp)\n  < | addiu $s1, $v1, %lo(D_8009C620) | \n  i | sw $ra, 0x3c($sp) | sw $s5, 0x44($sp)\n  i | sw $s5, 0x2c($sp) | sw $s4, 0x40($sp)\n  i | sw $s4, 0x28($sp) | sw $s3, 0x3c($sp)\n  i | sw $s3, 0x24($sp) | sw $s2, 0x38($sp)\n  i | sw $s2, 0x20($sp) | sw $s1, 0x34($sp)\n  s | sw $s0, 0x18($sp) | sw $s0, 0x30($sp)\n  s | sw $a3, 0x4c($sp) | sw $a3, 0x1c($sp)\n  i | lw $t1, 0x4c($sp) | lw $t0, 0x1c($sp)\n  > |  | move $s5, $a1\n  > |  | lui $s0, %hi(D_8009C620)\n  > |  | addiu $s0, $s0, %lo(D_8009C620)\n  r | sw $zero, ($t1) | sw $zero, ($t0)\n  r | lbu $v0, ($s6) | lbu $v1, ($s5)\n  r | addiu $a0, $zero, 0x5f | addiu $v0, $zero, 0x5f\n  r | bne $v0, $a0, 0x6c | bne $v1, $v0, 0x74\n  r | move $s2, $s6 | move $s1, $s5\n  r | addiu $s2, $s6, 1 | addiu $s1, $s5, 1\n  > |  | addiu $v0, $zero, 0x5f\n  > |  | lui $at, %hi(D_8009C620)\n  r | sb $a0, %lo(D_8009C620)($v1) | sb $v0, %lo(D_8009C620)($at)\n  r | addiu $s1, $s1, 1 | addiu $s0, $s0, 1\n  r | lbu $v1, ($s2) | lbu $v1, ($s1)\n  r | addiu $s2, $s2, 1 | addiu $s1, $s1, 1\n  r | sb $v1, ($s1) | sb $v1, ($s0)\n  i | lbu $v0, ($s2) | lbu $v0, 1($s1)\n  i | beqz $v0, 0x9c | beqz $v0, 0xa8\n  r | addiu $s1, $s1, 1 | addiu $s0, $s0, 1\n  r | addiu $s2, $s2, 1 | addiu $s1, $s1, 1\n  r | addiu $s2, $s2, 1 | addiu $s0, $s0, 1\n  > |  | addiu $v0, $zero, 0x5f\n  r | sb $a0, ($s1) | sb $v0, ($s0)\n  ... 206 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $s1 (13 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s1: block-local: local-alloc gives quantities registers in priority order and $s1 was taken or tied up in that block (also in $s1: pseudo 88 (0.69)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $at where the target has $v0 (10 rows):\n  $v0 where the target has $v1 (9 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 82 (1.00), pseudo 89 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s3 where the target has $s4 (6 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a0 (5 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 79 (0.42), pseudo 84 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 161 puts a copy of pseudo 84 into $a0 for",
-  "by": "manual-9b89fefc878245cc",
-  "created_at": 1797000767.463957,
-  "score_before": 18653,
-  "score_after": 18653
- },
- {
-  "function": "func_800468F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 15135: see the note (9 approaches tried)",
-  "by": "manual-9b89fefc878245cc",
-  "created_at": 1797000767.474535,
-  "score_before": 18653,
-  "score_after": 18653
- },
- {
   "function": "func_800452EC",
   "text": "Hand-off of func_800452EC: best 24605 (353 differing rows) in /tmp/func_800452EC_byte_pointers.c.\n\nRemaining rows (marker | target | candidate):\n  r | lw $v1, 0x31c($a0) | lw $v0, 0x31c($a0)\n  r | ldc1 $f6, %lo(D_80079910)($at) | ldc1 $f8, %lo(D_80079910)($at)\n  r | beqz $v1, 0x1c | beqz $v0, 0x1c\n  r | move $a3, $zero | move $a1, $zero\n  r | ldc1 $f6, %lo(D_80079918)($at) | ldc1 $f8, %lo(D_80079918)($at)\n  | | addiu $t1, $zero, 1 | sltiu $v0, $v0, 1\n  < | lui $v0, %hi(D_800942CC) | \n  < | addiu $a2, $v0, %lo(D_800942CC) | \n  < | sltu $v0, $v1, $t1 | \n  i | lui $a0, %hi(D_800951F0) | lui $at, %hi(D_8009526C)\n  | | addiu $a0, $a0, %lo(D_800951F0) | lwc1 $f4, %lo(D_8009526C)($at)\n  < | move $v0, $t1 | \n  i | lui $a1, %hi(D_80095124) | lui $v1, %hi(D_800942CC)\n  i | addiu $a1, $a1, %lo(D_80095124) | addiu $v1, $v1, %lo(D_800942CC)\n  i | lui $v1, %hi(D_80095454) | lui $at, %hi(D_800951A0)\n  < | sw $v0, 0x9c($a0) | \n  < | sw $v0, 0x9c($a1) | \n  < | lwc1 $f4, 0x7c($a0) | \n  < | addiu $v1, $v1, %lo(D_80095454) | \n  o | sw $v0, 0x9c($v1) | \n  o | lui $v0, %hi(D_80095B04) | \n  o | lw $v0, %lo(D_80095B04)($v0) | \n  < | lwc1 $f2, 0x7c($a1) | \n  o | cvt.d.s $f4, $f4 | \n  < | add.d $f4, $f4, $f6 | \n  i | lwc1 $f0, 0x7c($v1) | lwc1 $f2, %lo(D_800951A0)($at)\n  r | cvt.d.s $f2, $f2 | cvt.d.s $f4, $f4\n  r | add.d $f2, $f2, $f6 | add.d $f4, $f4, $f8\n  i | addiu $t0, $v0, -1 | addiu $v0, $zero, 1\n  > |  | lui $at, %hi(D_800954D0)\n  > |  | lwc1 $f0, %lo(D_800954D0)($at)\n  r | cvt.d.s $f0, $f0 | cvt.d.s $f2, $f2\n  r | add.d $f0, $f0, $f6 | add.d $f2, $f2, $f8\n  > |  | lui $at, %hi(D_8009528C)\n  > |  | sw $v0, %lo(D_8009528C)($at)\n  > |  | lui $at, %hi(D_800951C0)\n  > |  | sw $v0, %lo(D_800951C0)($at)\n  o |  | cvt.d.s $f0, $f0\n  > |  | add.d $f0, $f0, $f8\n  > |  | lui $at, %hi(D_800954F0)\n  ... 313 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f8 where the target has $f6 (17 rows):\n  why not $f6: $f6 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $f6.\n  $a0 where the target has $a3 (16 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (14 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a3 (8 rows):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use",
   "by": "manual-7a7276cfe0fc4f07",
@@ -6510,15 +6470,6 @@
   "score_before": 11945,
   "score_after": 9167,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8fdb15bdda2bb6ed569a33b722be9f261d5c30bc433df96a9d5799ab9dc07a07"
- },
- {
-  "function": "func_800468F4",
-  "text": "Profile probe: this saved C scores 11719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), 18653 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002845.5660648,
-  "score_before": 18653,
-  "score_after": 11719,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_80012700",
@@ -8683,33 +8634,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
  },
  {
-  "function": "func_800468F4",
-  "text": "Target-backed table finding and candidate status (func_800468F4, holder br-dec12-p6f):\n\nBaseline attempt 184683624530 / revision 0aea6c33655fcbd6ed50 rechecked at 18653. Target reads the D_8008F3DC table entry for string_length, reads that SAME entry again for strncmp, then increments cursor by four bytes in the beqz delay slot at 0x800469D4 before branching. The loop's var_s4 is bounded 0..13. get_data_unit(D_8008F3DC) reports a 184-byte BSS object ending at D_8008F494 (46 four-byte slots), so these 14 accesses stay in-bounds.\n\nAttempt 184683624531 / revision 8ea417f31f6b94b3b94a / table_cursor.c changed `var_s0 += 4` to `var_s0 += 1`, which reflects 4-byte stride for u8 **. HOWEVER its increment remained before strncmp, so strncmp reads the NEXT table entry instead of the target's current entry. It scored 18653 (tie) and is semantically unsafe; do not treat it as a faithful correction.\n\nAttempt 184683624532 / revision 74421ef640f5b64ac3a9 / typed_table.c declared `extern u8 *D_8008F3DC[46]`, initialized cursor from the array, assigned strncmp(current entry) before incrementing cursor, then branched; the later strcpy indexes the array directly. Thus it preserves target read order and stays in the data-unit bounds. It scored 20183 and regressed. The app continuation currently retains this latest candidate/revision 74421ef640f5b64ac3a9 (attempt 532); saved historical best remains score 18653 and is the earlier machine draft. Both C sources are retained under /tmp/dd-br-dec12-p6f.\n\nDo not repeat the cursor-only source. Typed-table candidate was faithful but worse and still has a .rodata+0 linker warning; fix that warning / other first mismatch before another trial. The exact baseline KMC output also warns pointer-from-integer assignments at source lines 61, 91, 143, 153. No boundary issue.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797049424.5737,
-  "score_before": 18653,
-  "score_after": 18653,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "D_8008F494 width and selector-range caution: get_data_unit confirms a 32-byte BSS region (8 words) ending at D_8008F4B4. Target case 0 loads byte selectors from the active D_80081AD0[D_8007E4E0] record at +0x1C and +0x1B, adds 4 to the first selector, shifts by 2 and issues `lw` from D_8008F494; the second also scales by 4 and `lw`s. Current saved C declares `extern char D_8008F494[]` and reads one char, so width is wrong. However the values loaded from the record fields are not proven to stay in 0..3 (or indices 0..7): object bounds and switch case alone do not bound them. Initializer/call-chain inspection did not establish range. Do not convert to `s32[8]` indexed accesses unless field-value bounds are independently proven. Preserve raw target address semantics and record uncertainty; a 32-bit load through integer-computed address could be explored separately if authorized.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797049821.415465,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Attempt 184683624536, revision 50539314a1968fdcb181, scored 17533 (improved from prior best 18653) by changing only the two D_8008F494 reads to `(s32 *)((u32)D_8008F494 + scaled_u32_selector)` and loading s32. This preserves arbitrary selector addresses and 32-bit address arithmetic without assuming selector bounds; target confirms lbu selector, add/shift, addu base, lw, then sw through the caller output pointers at 0x80046A94\u20130x80046ACC. The 32-byte BSS extent still does not prove selector range.\n\nIMPORTANT: this saved 17533 source is not fully faithful. It inherits the D_8008F3DC cursor bug: `var_s0 += 4` is before strncmp, so it advances by 16 bytes and strncmp reads the next pointer. Target uses the current pointer for both string_length and strncmp, then advances by 4 bytes in the beqz delay slot. Do not submit the 17533 source as a faithful final repair. Next target-backed experiment: preserve this raw 32-bit word-load correction while changing cursor to 4-byte stride after the strncmp read.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797049905.19042,
-  "score_before": 18653,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_800424D4",
   "text": "D_8009CE10 data extent is 288 bytes; target accesses +0x70 and calls func_8004EA00 which writes +0x98/+0x9C. Current continuation 18a166cf4c896b0c2ef0 correctly declares a byte array, whereas historical tied source uses a scalar. Target repeatedly writes 23 outgoing argument words for func_800423DC, but matched callee consumes only 20 arguments. Original declaration and extra slots remain uncertain; non-submitting 20-arg trial scored 10987. Target also copies eight static bytes into an apparently unused stack local; do not invent dead-stack scaffolding merely for score.",
   "by": "manual-96321700e72c449e",
@@ -8717,42 +8641,6 @@
   "score_before": 8581,
   "score_after": 8581,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18f48b5726f7c4ef064d1ae457af4f3c48beb3157db9c86735cfd5156aaad57e"
- },
- {
-  "function": "func_800468F4",
-  "text": "IMPORTANT saved-best semantic defect and corrected attempt: target at 0x800469A8\u20130x800469E0 loads the current D_8008F3DC entry for string_length, loads that SAME current entry for strncmp, then increments the cursor by 4 in the beqz delay slot after strncmp. The saved best (attempt 184683624536, score 17533; revision 50539314a1968fdcb181) still has `var_s0 += 4` before strncmp. That advances 16 bytes and compares the next entry; it is not source-faithful and must not be treated as a final repair.\n\nEarlier cursor-only attempt 184683624531 (score 18653) changed `+=4` to `+=1` but left the increment before strncmp, so it also compares the next entry and is unfaithful. Do not reuse it.\n\nLatest corrected source attempt 184683624539, revision 1454422e4c68c27d9c65, keeps the target-backed raw 32-bit D_8008F494 loads and represents D_8008F3DC as the 184-byte/46-pointer BSS table. It reads current entry for both calls, then increments one slot after strncmp before branching. This is the semantically faithful cursor ordering. It scored 19063 under KMC, worse than saved best 17533, so the historical best remains saved and the faithful attempt is the active continuation. Target assembly/order evidence supports the correction; the worse score is a source-shape/register-allocation difference, not proof the correction is wrong. Continue from revision 1454422e4c68c27d9c65 for faithful work; do not silently revert the cursor fix.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797049963.205085,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Output buffer declaration diagnostic: get_data_unit(D_8009C620) confirms a 32-byte BSS object. Target forms its base once (`lui/addiu` into s1), writes the optional leading underscore at byte 0, advances the same cursor, stores parser output through it, and passes the same base to sprintfToBuffer and the final return. Candidate 184683624544 / revision e5038e20797906b5415a declares `u8 D_8009C620[32]`, uses array decay/base+1, and indexes byte 0; this preserves those addresses/call order and removes one pointer-from-integer warning. Score 19238, worse than the corrected-cursor candidate 19063; not saved best. Active continuation is e503; historical best 17533 still has the known D_8008F3DC cursor bug. Preserve the corrected source; score differences are compiler allocation/layout, not evidence to revert semantic corrections.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797050106.333893,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "D_80081AD0 pointer-load diagnostic: target repeatedly loads `D_80081AD0 + (D_8007E4E0 << 2)` then `lw`s the pointer before reading fields. The data unit is 24-byte BSS with 4-byte entries; no selector bound was assumed. Candidate 184683624545 / revision 6460147999d8d67bf9ba replaced 11 `*(s32 *)((D_8007E4E0*4)+D_80081AD0)` forms with `*(void **)((u32)D_80081AD0 + ((u32)D_8007E4E0 << 2))`, preserving each separate load point and target 32-bit address arithmetic/pointer width. It removed all pointer-from-integer warnings but scored 20048, worse than the 19238 array-buffer candidate and the 17533 saved best. Current active continuation is 6460147999d8d67bf9ba; saved best 17533 remains semantically unsafe because its D_8008F3DC cursor advances before strncmp. Keep the faithful cursor correction in current source despite score, and do not use the saved best as a faithful result.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797050178.771875,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Target assembly at 0x80046C40-0x80046CD0 proves the variadic formatter receives a fifth stack argument: 0x31 when arg0[6]==0x69; otherwise 0x31, changed to 0x32 when D_8008B3DC==0xE. Both paths store at 0x10($sp) before shared jal sprintfToBuffer. Historical and active C omitted this argument; active had an empty if for D_8008B3DC==0xE. Prepared faithful correction in /tmp/dd-br-dec12-p6f/fifth_vararg.c, attempt 184683624546, revision 5657ad1174243eaeacb7, score 19038 (saved best remains 17533). Source preserves distinct pointer-read branch order and case-specific format/character values. Existing raw pointer loads for D_80081AD0 were already explicit 32-bit address-based void** loads at each target read point; a typed 6-element pointer array would assume unproven selector bounds/effective type. Current raw pointer load shape retained. Saved best 17533 is independently known to have the D_8008F3DC cursor increment before strncmp, unlike target delay-slot increment after the compare; faithful cursor fix was attempt 184683624539. Thus saved best retains semantic defect; corrected candidates do not beat it.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797050533.333435,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "updateBlinkValue",
@@ -8771,24 +8659,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36a7f1c9196963d6510ebe1824d23c8912092f4fe0dddf8214bddaab5ec551dc"
- },
- {
-  "function": "func_800468F4",
-  "text": "Additional review: attempt 184683624547 reuses the same `void *temp_v0_3` in the mutually exclusive case 12/13 branches; exact target pointer-load sites remain in place. Score/diff unchanged at 19038, so reuse did not help. `last_diff` on this candidate shows target dispatch at 0x80046A04 loads a jump address from 0x80079A78 and `jr`s, while C switch emits a local `?local` table in `.rodata`, causing the linker warning `.rodata+0x0`; source address resolution returns unknown for 0x80079A78, so its object identity/type is not independently supported. D_8008F3DC is the string list used by the preceding loop; D_80079A78 is the observed dispatch-table address only. Next useful work needs a faithful source/compiler shape for dispatch without inventing a typed object or hard-coded label table.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797050659.953519,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Additional compiler evidence (read-only): installed GCC 2.7.2 KMC `stmt.c` around lines 4979-5050 lowers dense switches with `do_tablejump`/`gen_casesi`, constructs a label vector, and emits `ADDR_VEC`/`ADDR_DIFF_VEC` of local label refs. This explains the C `switch` local `.rodata` table and linker `.rodata+0x0` warning. Target instead reads dispatch address at 0x80079A78 and `jr`s. `resolve_addresses` identifies 0x80079A78 as unknown, so no object/type contract supports declaring an external table. No safe standard-C source shape for reusing that target address is known; do not hardcode table/labels or invent an extern object. Clock at 26.4 minutes, 13.7 since best improvement; still `keep going` (31.3 minutes until handoff threshold). Move-on count is 5/10.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797050706.932,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_80052C50",
@@ -8817,24 +8687,6 @@
   "score_after": 22353
  },
  {
-  "function": "func_800468F4",
-  "text": "Mapped-profile diagnostic (not applied): compiler_map places this function within the confirmed SN64 GCC 2.8.1 -O1 range 0x800463F0-0x800473DC. On corrected current revision d305b7488020eaa5679a, exact `sn-n64-281` flags `-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` scored 13200 (diagnostic trial d30d770bd38f1bb9fc7c), improving from KMC 19038 and saved-best 17533 but not exact. Source and profile were not changed. The target jump table at 0x80079A78 remains unresolved as a C/source linkage issue.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797050865.678614,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Target-backed case-0 base lifetime trial: target forms the D_80081AD0 base once before four pointer-table reads; attempt 184683624554 (`/tmp/dd-br-dec12-p6f/case0_base_local.c`) uses one local u32 base address and repeats the independently reloaded D_8007E4E0 selector and each dereference at the original source point. Score 19038 -> 18208 (improved), but still 675 worse than saved-best 17533; .rodata warning remains. No array length/effective type assumption is added. Parent has the target basis and current slot is released.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051160.553598,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "objBuildPoseMatrix",
   "text": "WARNING: saved-best revision 2f8548c28e07d3f5c326 (score 7133) has an uninitialized double in source: the true branch writes sp10, but later cross-product expressions read __repair_sp10_1; the compiler also warns this helper may be uninitialized. Do not treat the saved-best source as semantically verified. The target stores the branch value at $sp+0x10 on both paths and later loads that slot. A faithful correction replacing the separate variable with sp10 in the false branch and both expressions was preserved as /tmp/br-func_800475E8-sp10-lifetime.c, attempt 184683624553, score 7252 (worse; not promoted). The matrix candidate source underlying saved best is /tmp/br-func_800475E8-matrix-layout.c; target-backed 4x4 bounds, copied row 3 and callee 16-byte row stride were verified. Saved best still has the corrected three-pointer callee call and matrix types.",
   "by": "manual-b4a80d260a9249ab",
@@ -8853,24 +8705,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
-  "function": "func_800468F4",
-  "text": "Follow-up attempt 184683624555 (`/tmp/dd-br-dec12-p6f/all_arm_bases.c`) added separate integer base locals before pointer reads in the other switch arms while retaining all D_8007E4E0 loads and memory reads. It scored 18208 with identical diff to case0-only base attempt 554; no additional effect. Case0-only base attempt 554 remains the lower-score corrected candidate (18208).",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051252.843902,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Target-backed underscore cursor trial 184683624556 (`/tmp/dd-br-dec12-p6f/underscore_cursor_increment.c`) replaced the redundant `var_s1 = D_8009C620 + 1` with `var_s1 += 1`, preserving the direct D_8009C620[0] store and one-byte cursor step. It scored 18208 with identical diff to case0-base 554; no effect. Move-on count 8/10.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051312.390028,
-  "score_before": 17533,
-  "score_after": 17533,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "objBuildPoseMatrix",
   "text": "Additional semantic correction after prior warning: /tmp/br-func_800475E8-cross-products.c (attempt 184683624557, score 7252) also fixes uninitialized temp_ft1 by computing sp40 = sp18*sp38 - temp_fa1 and using f64 sp40/sp48/sp50 for the f32 output stores. This matches target multiply/subtract order, double stores at 0x40/0x48/0x50, conversions, and stores at 0xB8/0xBC/0xC0. Same assembly/score as sp10-only correction, still not promoted. This is the most complete preserved semantically corrected source. The saved-best source still has both uninitialized-double defects.",
   "by": "manual-b4a80d260a9249ab",
@@ -8878,24 +8712,6 @@
   "score_before": 7133,
   "score_after": 7133,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
-  "function": "func_800468F4",
-  "text": "Mapped SN profile recheck on reviewed base-lifetime source: the first compiler_experiments request for stale revision 7df0... was rejected before compiling; retried on current revision ff697b45d771d8a58202, which still includes case0 integer base lifetime and the behavior-equivalent underscore cursor increment. `sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` scored 12670 (trial 9e1390fa2d278ae12aeb), vs 13200 on the pre-base source. Diagnostic only, no match/profile change; current exact source still has unresolved saved-best cursor defect and target dispatch-table caveat.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051445.842562,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Verified corrected output-cursor lifetime source, attempt 184683624559 at `/tmp/dd-br-dec12-p6f/output_cursor_lifetime_fixed.c`: score 18208 -> 15765, replacing saved-best 17533. Reuses var_s1 as the sole output cursor across prefix, loop copy, switch-arm bytes, and final terminator; each byte write and target pointer read remains in the same order. Case0 still uses integer base-local from attempt 554; variadic formatter still has correct fifth arg from attempt 546. Semantic caveat remains historical sources are not all faithful, but this attempt keeps known fixes. Remaining frame -0x50 vs target -0x40; linker .rodata+0 warning still present.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051621.334582,
-  "score_before": 17533,
-  "score_after": 15765,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_8001A4D0",
@@ -8916,15 +8732,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
-  "function": "func_800468F4",
-  "text": "Verified input-cursor lifetime attempt 184683624561 (`/tmp/dd-br-dec12-p6f/input_cursor_lifetime.c`) scored 15765 -> 15460 and replaced saved best. Merged var_s2_2 into the single input cursor var_s2: after reading the digit, increments once, reads optional a-c byte from current cursor, increments conditionally, then increments once before strncmp. Compared address remains start+2 or start+3 exactly, and target byte reads/control order are preserved. Current frame still -0x50 vs target -0x40; .rodata relocation warning remains.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051766.033811,
-  "score_before": 15765,
-  "score_after": 15460,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_8001A4D0",
   "text": "On current raw-table best revision235c65effc3f8dcbebe9 (11821), changing only matched prototype declarations to `void func_80047A68(void *)` and `void func_80047D74(void *, u8 *, u8 *)` (call args already correct, return values unused) scored 11821 unchanged, trial 7d43d2ab5b9f54f05e42. No source applied; do not repeat these isolated prototype changes.",
   "by": "manual-1785d7c8d0324033",
@@ -8932,15 +8739,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_800468F4",
-  "text": "Disjoint-arm pointer lifetime trial 184683624563 (`/tmp/dd-br-dec12-p6f/disjoint_arm_pointer_reuse.c`) reused temp_v0_2 (`void *`, case0) for cases12/13; all pointer loads remained at their original branch points. Score/diff identical to 15460 saved best; no effect. Move-on 1/10.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051819.94412,
-  "score_before": 15460,
-  "score_after": 15460,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_8004152C",
@@ -8961,24 +8759,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b823291a4ec5ccb647cc05fedfc4d67f594fa9e3a26210b0e5cdd11e7455113a"
  },
  {
-  "function": "func_800468F4",
-  "text": "Confirmed-map profile diagnostic on latest corrected source revision 23f94ffb773dd5fc67b7: `sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` scored 10870 (trial 175073280b1d7b21a5ce), improving from earlier corrected-source SN 12670 and KMC best 15460. Diagnostic only; not exact, no source or profile change applied.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051850.165099,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Byte temporary reuse attempt 184683624564 (`/tmp/dd-br-dec12-p6f/byte_temp_reuse.c`) merged the u8 `var_v0_3` into `var_v0_2`, adding 0x61 into the same local in block_21. Branch lifetimes and byte conversions preserved; pointer reads/output order unchanged. Score/diff identical at 15460; no effect. Move-on 2/10.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797051924.20725,
-  "score_before": 15460,
-  "score_after": 15460,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_800452EC",
   "text": "Historical best 24605 is semantically wrong: all 12 loops increment before comparing, whereas target compares zero-based counter then increments in branch delay, so e.g. fixed bound 3 executes three iterations in target and two in saved C. Target snapshots each global count at a specific point before its loop, while historical source rereads per iteration; aliasing can make this observable. First-loop-only partial correction KMC25740 attempt 184683624566 snapshots D_80095B04 after the initial status stores, handles subtract wrap and orders loop FP add/status/store as target. Remaining loops and fixed-object FP read/store sequencing still need review; do not treat partial source as faithful.",
   "by": "manual-2729a53cd8774288",
@@ -8997,15 +8777,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
  },
  {
-  "function": "func_800468F4",
-  "text": "Natural-search loop attempt 184683624568 (`/tmp/dd-br-dec12-p6f/natural_search_loop.c`) scored 15460 -> 15283, replacing saved best and reducing frame from -0x50 to -0x48. The while loop increments var_s0 immediately after every strncmp, including the match path; it increments var_s4 only on mismatch; dispatches under `var_s4<14`; on exhaustion returns arg1. This preserves all calls, byte reads, and match/mismatch cursor values. Target mismatch sites: 27 removed, 7 added. New linker warning: `.rodata+0x0 is used for two different ROM addresses`. Move-on reset to 0/10.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797052103.793667,
-  "score_before": 15460,
-  "score_after": 15283,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_800452EC",
   "text": "Provisional full 12-loop reconstruction /tmp/dd-800452ec-evidence/ordered.c scores KMC24085 but was NOT submitted: target-specific loop bounds and per-loop snapshots are reflected, and source stages FP loads/adds/status/conversion/stores, yet emitted SN code reorders some fixed-address FP loads before status writes. The symbols are s32 globals accessed through offset/stride casts, so object bounds, effective alias identity, FP exception/fault observability need proof before claiming full faithfulness. Historical saved 24605 still has all loops off by one and reloads counts. First-loop partial 184683624566 is also not a full fix.",
   "by": "manual-2729a53cd8774288",
@@ -9022,24 +8793,6 @@
   "score_before": 7133,
   "score_after": 6487,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
- },
- {
-  "function": "func_800468F4",
-  "text": "Confirmed-map SN281 O1 profile on natural-search source c33bab172f12be2965fa scored 11195 (trial efed3b52f22c0ce5fef4), versus 10870 on the preceding corrected-source SN diagnostic, despite KMC exact-judge improvement to 15283. Diagnostic only; no profile applied. The KMC linker warns .rodata+0x0 is used for two different ROM addresses; target dispatch address 0x80079A78 remains unknown and unbacked in loaded ROM data.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797052183.543894,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Matched formatter prototype trial 184683624571 (`/tmp/dd-br-dec12-p6f/formatter_prototype.c`) changed `s32 sprintfToBuffer();` to `void sprintfToBuffer(char *dst, const char *fmt, ...);`, confirmed from the matched callee C. Destination/format conversions and the three s32 varargs are ABI-compatible. Score/diff unchanged at 15283; no effect. Move-on 1/10.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797052265.005093,
-  "score_before": 15283,
-  "score_after": 15283,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "objBuildPoseMatrix",
@@ -9096,15 +8849,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:486aa367a51006f919a4d0bc513f94fd7890b254b2b7b4f33915046d46c4b73f"
  },
  {
-  "function": "func_800468F4",
-  "text": "Read-only callee evidence: matched string_length_8003aea0 is s32 f(s8*); matched strcpy is char* strcpy(char*, const char*); matched strncmp is s32 strncmp(u8*, u8*, u32). Return-use review: strcpy and sprintfToBuffer results are ignored; string_length results feed length/address arithmetic; strncmp result controls match. Exact prototypes plus pointer casts were tried in /tmp/dd-br-dec12-p6f/matched_prototypes.c (revision 400c225dca4fef8c9a86), score 15283 equal to best; no improvement/effect, app reports same diff reached before. Local cursor snapshot trial /tmp/dd-br-dec12-p6f/local_cursor_snapshot.c scored 15568 vs 15283; its preincremented local cursor reaches at most D_8008F3DC+14 (one-past within 46-pointer table), keeps both element loads around string_length, but codegen still used indexed loads and worsened. Do not repeat these shapes.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797053162.131509,
-  "score_before": 15283,
-  "score_after": 15283,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_8001A4D0",
   "text": "Current raw-table best remains 11821, revision 235c65effc3f8dcbebe9, source /tmp/dd-dec12-7a-raw-table.c. Additional current-revision diagnostics (none applied): exact func_8002DC80 prototype s32(void *,s32), f98fbec728a025c86e72, 11821; func_80038924 prototype void(char *,s32), abd455230484bf48a759, 11821; combined exact prototypes for 1A028/2DC80/47A68/47D74, c109335638665ddc87b7, 11821; SN281 mapped profile exact flags, 7c2eb583c7681fec25a4, 9125; exact one-arg u32 func_8002AB14 with extra var_a1 dropped and signed conversions preserved: KMC d731b713bd1aad0eb943=11831, SN281 1266bf9559ce77746591=9135; return-type-only u32 with calls unchanged a71be2f060817d0a9d0d=12161. Lifetime/control probes: share var_v1 booleans ef87199501ce59344dff=11821; share temp_v0/temp_v0_3 fb781447b081dd31f9f7=11821; share var_v1_4/var_v1_3 d07cbd7f85d881de167a=12451; share var_a1/var_a1_2 8aa2f3855f09435d0a5c=11821; block-scope var_a1 df01daf4dcd098ad5195=11821; direct short-circuit condition replacing var_s2 staging 2830b3e2d36cd0ff0e9f=13621. No source/profile applied. `branch_scalar_lifetime` generated zero children. Do not form a typed/aliased base spanning D_8008AB10 offsets into separately evidenced globals: D_8008AB10 extent is 24 bytes, and coordinator rejects cross-global base/alias rewrites. Target does set a0=&D_8008AB10 before func_80019750, but its target overwrites incoming a0 before reading; do not add an unsupported argument just to shape registers. Existing best passes D_8008AB10 by pointer to the matched one-arg? func_8002AB14 uses matched u32(s32), but a single call passes extra var_a1; exact one-arg correction tested and worsened, so preserve as unresolved ABI caveat. SN closer candidate is improved to 9125 on current raw-table source; no exact match.",
   "by": "manual-1785d7c8d0324033",
@@ -9121,15 +8865,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
- },
- {
-  "function": "func_800468F4",
-  "text": "Allocation diagnostics: KMC O2 `passes.py` result was explicitly gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (not SN); dump in /tmp/dd-br-dec12-p6f/passes-greg. Exact mapped SN O1 `op=passes` request used sn-n64-281 with -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; dump in /tmp/dd-br-dec12-p6f/passes-sn281-greg. SN pseudo 93 (s1; 37 refs/196 live) priority .944, pseudo 88 (s4; 12/73) .493; a2/a3 argument pseudos prefer their own argument registers. Neither report supports forced stack layout; do not interpret the earlier KMC report as SN evidence.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797053394.115148,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_8001A4D0",
@@ -9159,51 +8894,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
-  "function": "func_800468F4",
-  "text": "New faithful best: match-offset attempt 184683624584, source /tmp/dd-br-dec12-p6f/match_offset.c, improved 15283\u219213700. Target computes `sll s5,s4,2` in the strlen call delay slot and reuses that offset for the post-match string-table load. SN O1 pass dump showed pointer-cursor loop (load/reload element around strlen, increment after strncmp); source now assigns `match_offset=(u32)var_s4<<2` at each iteration and uses `*(u8 **)((u8 *)D_8008F3DC+match_offset)` only after a successful match. Guard proves index 0\u201313; offsets 0\u201352 remain within the 46-pointer/184-byte table, aligned and read as u8* elements. On exhaustion var_s4=14 skips the copy, so stale last offset is not used. Table read/call order unchanged. This candidate is the saved best; do not undo it.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054150.607113,
-  "score_before": 15283,
-  "score_after": 13700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Explicit top-check/back-edge goto variant /tmp/dd-br-dec12-p6f/target_loop.c scored 13825 vs saved match-offset best 13700. It preserved match/mismatch/exhaustion semantics and read order but increased diffs via remapped counter/cursor registers and extra branches; do not repeat. Saved best remains /tmp/dd-br-dec12-p6f/match_offset.c at 13700.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054246.259613,
-  "score_before": 13700,
-  "score_after": 13700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Exact mapped SN O1 diagnostic on new saved match-offset revision 71a31f7b1f107ebb4971: compiler_experiments trial e219c99aaeacd34617f3 scored 10090 (flags -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), better than the previous natural-search source score 11195. Diagnostic only; not exact, profile not applied. Retrieve with get_compiler_trial(function=func_800468F4, trial_id=e219c99aaeacd34617f3).",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054342.553071,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "SN O1 passes dump for saved match_offset source: /tmp/dd-br-dec12-p6f/passes-sn281-match-offset/. Final cc1 assembly exactly matches target search-loop scheduling for strlen delay-slot sll s5,s4,2, reload of *cursor after strlen, strncmp delay-slot length move, branch-on-match delay-slot cursor increment, and post-match table load through scaled offset. Remaining mapped-profile loop difference is the compiler bottom-tested count (count++, slt, bne) versus target top-check plus unconditional back-edge. This supports keeping the saved match_offset C, but trial score 10090 is not exact; do not apply profile.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054445.919705,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Distinct-source SN O1 diagnostic: reviewed target_loop.c explicit top-check/back-edge form scored 10345 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, worse than saved match_offset source diagnostic 10090. Linker warning .rdata+0x0 has no ROM address. No source/profile applied; do not assume a C goto fixes the mapped-profile loop.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054477.61186,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_800452EC",
   "text": "Hand-off of func_800452EC: best 25740 (354 differing rows) in /tmp/dd-800452ec-evidence/firstloop.c.\n\nRemaining rows (marker | target | candidate):\n  r | lw $v1, 0x31c($a0) | lw $v0, 0x31c($a0)\n  r | ldc1 $f6, %lo(D_80079910)($at) | ldc1 $f8, %lo(D_80079910)($at)\n  r | beqz $v1, 0x1c | beqz $v0, 0x1c\n  r | move $a3, $zero | move $a1, $zero\n  r | ldc1 $f6, %lo(D_80079918)($at) | ldc1 $f8, %lo(D_80079918)($at)\n  > |  | sltiu $v0, $v0, 1\n  > |  | sw $v0, 0x31c($a0)\n  > |  | lui $at, %hi(D_8009526C)\n  > |  | lwc1 $f4, %lo(D_8009526C)($at)\n  > |  | lui $v1, %hi(D_800942CC)\n  > |  | addiu $v1, $v1, %lo(D_800942CC)\n  r | addiu $t1, $zero, 1 | addiu $v0, $zero, 1\n  i | lui $v0, %hi(D_800942CC) | lui $at, %hi(D_800951A0)\n  | | addiu $a2, $v0, %lo(D_800942CC) | lwc1 $f2, %lo(D_800951A0)($at)\n  | | sltu $v0, $v1, $t1 | lui $at, %hi(D_800954D0)\n  > |  | lwc1 $f0, %lo(D_800954D0)($at)\n  o |  | cvt.d.s $f4, $f4\n  > |  | add.d $f4, $f4, $f8\n  > |  | lui $at, %hi(D_8009528C)\n  i | sw $v0, 0x31c($a0) | sw $v0, %lo(D_8009528C)($at)\n  i | lui $a0, %hi(D_800951F0) | lui $at, %hi(D_800951C0)\n  | | addiu $a0, $a0, %lo(D_800951F0) | sw $v0, %lo(D_800951C0)($at)\n  o | move $v0, $t1 | cvt.d.s $f2, $f2\n  > |  | add.d $f2, $f2, $f8\n  i | lui $a1, %hi(D_80095124) | lui $at, %hi(D_800954F0)\n  < | addiu $a1, $a1, %lo(D_80095124) | \n  < | lui $v1, %hi(D_80095454) | \n  < | sw $v0, 0x9c($a0) | \n  < | sw $v0, 0x9c($a1) | \n  < | lwc1 $f4, 0x7c($a0) | \n  < | addiu $v1, $v1, %lo(D_80095454) | \n  i | sw $v0, 0x9c($v1) | sw $v0, %lo(D_800954F0)($at)\n  < | lwc1 $f2, 0x7c($a1) | \n  o | cvt.d.s $f4, $f4 | \n  < | add.d $f4, $f4, $f6 | \n  o | lwc1 $f0, 0x7c($v1) | \n  r | cvt.d.s $f2, $f2 | cvt.d.s $f0, $f0\n  r | add.d $f2, $f2, $f6 | add.d $f0, $f0, $f8\n  r | addiu $t0, $v0, -1 | addiu $a0, $v0, -1\n  o | cvt.d.s $f0, $f0 | \n  ... 314 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f8 where the target has $f6 (16 rows):\n  why not $f6: $f6 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $f6.\n  $a0 where the target has $a3 (16 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (13 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a1 (8 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 86 (0.21)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 86 (0.21)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that ",
   "by": "manual-2729a53cd8774288",
@@ -9231,24 +8921,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
  },
  {
-  "function": "func_800468F4",
-  "text": "New saved best: underscore_local.c, attempt 184683624587, score 13700\u219213057. Reuses one u8 local value 0x5f for the initial byte comparison and conditional D_8009C620[0] store. It preserves both operations and their ordering; the store remains on the underscore branch at output cursor D_8009C620. The app diff removes 31 target mismatch sites, adds 2. Source at /tmp/dd-br-dec12-p6f/underscore_local.c; do not revert to match_offset.c.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054724.56991,
-  "score_before": 13700,
-  "score_after": 13057,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Mapped SN O1 diagnostic on underscore_local saved revision 3fa062e3e3a26507c9ed: trial 799553110862f5199c85 scored 10090, identical to match_offset source under SN O1. The local underscore value improves KMC saved score but has no effect on SN O1 score/diff. Diagnostic only; no profile applied.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054755.891087,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_8001DAD8",
   "text": "Update: corrected scan KMC1276 attempt 184683624588 revision e84ebd8d9597175003e0 replaced the defective historical 1965 source; first record is read before advance, found starts zero, and count snapshots/callback reloads and modular arithmetic follow target. SN833 trial 10bdfc8af0b4d351b0e3 records the same corrected source without applying profile.",
   "by": "manual-0798bcd3f762441a",
@@ -9256,51 +8928,6 @@
   "score_before": 2482,
   "score_after": 1276,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
- },
- {
-  "function": "func_800468F4",
-  "text": "New saved best: output_cursor_schedule.c, attempt 184683624589, score 13057\u219212942. It materializes the optional a\u2013c byte/predicate, advances only the local output cursor once before the conditional input increment, then stores the underscore at the same p+1 address and advances output cursor to p+2. The optional byte read remains after digit store and before underscore store; input cursor advances conditionally and then unconditionally exactly as before. Object/memory reads and writes are preserved; the local pointer move is unobservable.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054921.581873,
-  "score_before": 13057,
-  "score_after": 12942,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Confirmed-map SN O1 diagnostic on output_cursor_schedule saved revision f9552b6eee601ada1661: trial ece51a1f02e3929212cc scored 9540, better than underscore_local at 10090, not exact. Profile remains unapplied; retrieve exact pair with get_compiler_trial.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797054948.974683,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Input-byte reuse variant /tmp/dd-br-dec12-p6f/input_byte_reuse_fixed.c (revision 6750f175a2670795cf8c) scored 13072 vs saved 12942. It preserved the first input read and equal-branch store value but introduced extra zero-extension/register work (andi) and worsened. Do not repeat; saved best remains output_cursor_schedule.c at 12942.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797055144.76004,
-  "score_before": 12942,
-  "score_after": 12942,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Exact SN O1 tempv1_wide diagnostic trial 698e619962465bd591db scored 9445, 95 closer than output_cursor_schedule at 9540 (not exact). Its diff shows the target-relevant `andi ...,0xff` is gone after both byte loads; remaining differences include register allocation/control flow. KMC score was 12947 (5 worse than saved KMC 12942). Diagnostic only; no profile applied. Retrieve exact pair with get_compiler_trial.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797055253.168499,
-  "score_before": 12942,
-  "score_after": 12942,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "SN O1 passes report for tempv1_wide source is saved at /tmp/dd-br-dec12-p6f/passes-sn281-tempv1-wide/. It confirms lbu directly feeds subtraction (no redundant andi), and the optional-byte branch has the target-aligned output-cursor increment in the delay slot followed by conditional/unconditional input increments. Remaining parser differences include compare opcode and late reload of constant 95. Source diagnostic 9445, not exact; no profile applied.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797055303.925196,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_80020BA8",
@@ -9391,33 +9018,6 @@
   "score_before": 12940,
   "score_after": 12625,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bc85cef6969489c098f65282997e285750e5786c8dfdc404bb7d1e93e236e4e4"
- },
- {
-  "function": "func_800468F4",
-  "text": "Semantic contract note: the only matched caller passes addresses of two `void *` locals, then tests and dereferences the returned values as pointers. Target stores zero to both output slots, and in case 0 performs the two 32-bit D_8008F494 loads and stores in that order. The historical best declares both outputs as `s32 *`; candidate revision b5995a17802e0f49ceaf corrects them to `void **` while preserving raw target-address arithmetic, 32-bit loads, and read/store order (no D_8008F494 bounds inferred). KMC score tied at 12942; it is not the saved best. The unresolved .rodata+0 table diagnostic is from the switch's generated jump table; target dispatches via D_80079A78, but computed-goto binding to target code addresses would be unsafe while code layout differs.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797056397.538666,
-  "score_before": 12942,
-  "score_after": 12942,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Current-profile counter check: changing only var_s4 from s32 to u32 (candidate revision 0af50a614409d4406603) scored 14337 vs saved KMC best 12942 and worsened the loop register/compare rows. Use the actual target KMC assembly, which has signed slti at the loop bound; the earlier SN O1 sltiu observation is a non-authoritative profile diagnostic. Do not repeat this width trial.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797056636.906669,
-  "score_before": 12942,
-  "score_after": 12942,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_800468F4",
-  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 197 differing rows (3 opcode, 37 register, 17 stack, 12 branch target, 39 operand, 36 reordered, 22 inserted, 31 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x50\ns T: sw $s7, 0x34($sp) | C: sw $s7, 0x44($sp)\n  = move $s7, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-33c94cdab841464f",
-  "created_at": 1797056829.746958,
-  "score_before": 12942,
-  "score_after": 12942,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_8001DAD8",
@@ -13913,14 +13513,6 @@
   "score_after": 11182
  },
  {
-  "function": "func_800468F4",
-  "text": "Profile probe: this saved C scores 6385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (431 functions of this project were built with it), 12942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797269053.69235,
-  "score_before": 12942,
-  "score_after": 6385
- },
- {
   "function": "resolveTiebreakRolls",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 5925 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 9638 under its own settings, so func_80031B08 now builds with it (this function only; score 5925). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -14478,15 +14070,6 @@
   "score_before": 5040,
   "score_after": 4440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83b8abcd8b8f5e0329091defa80f2f18d6aa3ed57768e9413725314873dd35cf"
- },
- {
-  "function": "func_800468F4",
-  "text": "Tried two clean rewrites from the target asm (plain C, no repair artifacts). Structure is right: digit/letter prefix copy, pointer-walk loop over D_8008F3DC with strncmp, switch on index with 14 cases, sprintf tail for 12/13. Scores: 12442 (index loop) and 14208 (pointer loop). Both worse than saved best 8353.\n\nWhat still differs: (1) register allocation: target keeps arg0 in $s7, arg1 in $s6, arg2 in $fp, and spills arg3 to its caller home slot 0x4C($sp), reloading it via $t1 at each use. Frame is 0x40; both rewrites give 0x48-0x50. (2) The jump table at D_80079A78 differs only because case-body addresses differ, so it will follow once the code matches.\n\nNext step: start from saved best 8353 (not these rewrites). Try to get arg3 spilled to the caller home slot by using *arg3 after the sprintf/strcpy calls, and declare arg0/arg1/arg2 so the first saves line up with s7/s6/fp.\nclean plain-C rewrite of case table and sprintf tail; index loop and pointer-walk loop variants\n12442 and 14208 vs saved best 8353; register order and frame size 0x50/0x48 vs target 0x40",
-  "by": "claude-haiku-69",
-  "created_at": 1797277258.611834,
-  "score_before": 12797,
-  "score_after": 12442,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_800452EC",
@@ -15260,14 +14843,6 @@
   "score_after": 23655
  },
  {
-  "function": "func_800468F4",
-  "text": "Profile probe: this saved C scores 5215 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (467 functions of this project were built with it), 12442 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797284699.9101188,
-  "score_before": 12442,
-  "score_after": 5215
- },
- {
   "function": "func_80053338",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 20859 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 25266 under its own settings, so func_80053338 now builds with it (this function only; score 20859). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
@@ -15541,15 +15116,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2aedb3630df6231dbebc16ac3a214e4017aed85b03ec938efcf69726a7a89c0"
  },
  {
-  "function": "func_800468F4",
-  "text": "Profile probe: this saved C scores 4445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 10125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743850.7745779,
-  "score_before": 10125,
-  "score_after": 4445,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
   "function": "func_80053338",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 26776 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 31766 under its own settings (the saved C: 19180); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15665,15 +15231,6 @@
   "score_before": 3884,
   "score_after": 3425,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
- },
- {
-  "function": "func_800468F4",
-  "text": "Profile probe: this saved C scores 4225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 10125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796733.329355,
-  "score_before": 10125,
-  "score_after": 4225,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  },
  {
   "function": "func_8000436C",
@@ -20769,5 +20326,448 @@
   "score_before": 10565,
   "score_after": 2445,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13124 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 19453 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345878.8630981,
+  "score_before": 19453,
+  "score_after": 13124
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Profile probe: this saved C scores 11719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 18653 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346048.356431,
+  "score_before": 18653,
+  "score_after": 11719
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Prior worker br-dec11-2p did not reach exact. Target-backed findings: (1) func_8005978C is a matched variadic formatter; target passes 5th stack arg at 0x10(sp): 0x31 on arg0[6]=='i' path, otherwise 0x31 except 0x32 when D_8008B3DC==0xE. (2) D_8008F494 is a 32-bit word table (target lw); declaring s32[] and indexing by field values improved SN score to 7510. (3) target D_8008F3DC table pointer advances 4 bytes; C u8** cursor should use +=1, not +=4. (4) target D_80081AD0 behaves as pointer array. (5) conditional lowercase test advances output cursor before writing underscore. Strongest source /tmp/br-dec11-2p-evidence/best-measured.c score 7510 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, but `switch` emits unmapped .rdata+0 table; faithful if/else avoids warning but is 8790 with word-table correction. Avoid computed-goto through original absolute code addresses unless address equivalence is proven.",
+  "by": "manual-9b89fefc878245cc",
+  "created_at": 1797000747.75112,
+  "score_before": 18653,
+  "score_after": 18653
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Hand-off of func_800468F4: best 15135 (246 differing rows) in /tmp/dd-br-dec11-2p/word-table.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x40 | addiu $sp, $sp, -0x58\n  s | sw $s7, 0x34($sp) | sw $s7, 0x4c($sp)\n  i | sw $s6, 0x30($sp) | sw $fp, 0x50($sp)\n  r | move $s6, $a1 | move $fp, $a2\n  i | sw $fp, 0x38($sp) | sw $ra, 0x54($sp)\n  < | move $fp, $a2 | \n  < | lui $v1, %hi(D_8009C620) | \n  i | sw $s1, 0x1c($sp) | sw $s6, 0x48($sp)\n  < | addiu $s1, $v1, %lo(D_8009C620) | \n  i | sw $ra, 0x3c($sp) | sw $s5, 0x44($sp)\n  i | sw $s5, 0x2c($sp) | sw $s4, 0x40($sp)\n  i | sw $s4, 0x28($sp) | sw $s3, 0x3c($sp)\n  i | sw $s3, 0x24($sp) | sw $s2, 0x38($sp)\n  i | sw $s2, 0x20($sp) | sw $s1, 0x34($sp)\n  s | sw $s0, 0x18($sp) | sw $s0, 0x30($sp)\n  s | sw $a3, 0x4c($sp) | sw $a3, 0x1c($sp)\n  i | lw $t1, 0x4c($sp) | lw $t0, 0x1c($sp)\n  > |  | move $s5, $a1\n  > |  | lui $s0, %hi(D_8009C620)\n  > |  | addiu $s0, $s0, %lo(D_8009C620)\n  r | sw $zero, ($t1) | sw $zero, ($t0)\n  r | lbu $v0, ($s6) | lbu $v1, ($s5)\n  r | addiu $a0, $zero, 0x5f | addiu $v0, $zero, 0x5f\n  r | bne $v0, $a0, 0x6c | bne $v1, $v0, 0x74\n  r | move $s2, $s6 | move $s1, $s5\n  r | addiu $s2, $s6, 1 | addiu $s1, $s5, 1\n  > |  | addiu $v0, $zero, 0x5f\n  > |  | lui $at, %hi(D_8009C620)\n  r | sb $a0, %lo(D_8009C620)($v1) | sb $v0, %lo(D_8009C620)($at)\n  r | addiu $s1, $s1, 1 | addiu $s0, $s0, 1\n  r | lbu $v1, ($s2) | lbu $v1, ($s1)\n  r | addiu $s2, $s2, 1 | addiu $s1, $s1, 1\n  r | sb $v1, ($s1) | sb $v1, ($s0)\n  i | lbu $v0, ($s2) | lbu $v0, 1($s1)\n  i | beqz $v0, 0x9c | beqz $v0, 0xa8\n  r | addiu $s1, $s1, 1 | addiu $s0, $s0, 1\n  r | addiu $s2, $s2, 1 | addiu $s1, $s1, 1\n  r | addiu $s2, $s2, 1 | addiu $s0, $s0, 1\n  > |  | addiu $v0, $zero, 0x5f\n  r | sb $a0, ($s1) | sb $v0, ($s0)\n  ... 206 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $s1 (13 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s1: block-local: local-alloc gives quantities registers in priority order and $s1 was taken or tied up in that block (also in $s1: pseudo 88 (0.69)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $at where the target has $v0 (10 rows):\n  $v0 where the target has $v1 (9 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 82 (1.00), pseudo 89 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s3 where the target has $s4 (6 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a0 (5 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 79 (0.42), pseudo 84 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 161 puts a copy of pseudo 84 into $a0 for",
+  "by": "manual-9b89fefc878245cc",
+  "created_at": 1797000767.463957,
+  "score_before": 18653,
+  "score_after": 18653
+ },
+ {
+  "function": "func_800468F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 15135: see the note (9 approaches tried)",
+  "by": "manual-9b89fefc878245cc",
+  "created_at": 1797000767.474535,
+  "score_before": 18653,
+  "score_after": 18653
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Profile probe: this saved C scores 11719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), 18653 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002845.5660648,
+  "score_before": 18653,
+  "score_after": 11719,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Target-backed table finding and candidate status (func_800468F4, holder br-dec12-p6f):\n\nBaseline attempt 184683624530 / revision 0aea6c33655fcbd6ed50 rechecked at 18653. Target reads the D_8008F3DC table entry for string_length, reads that SAME entry again for strncmp, then increments cursor by four bytes in the beqz delay slot at 0x800469D4 before branching. The loop's var_s4 is bounded 0..13. get_data_unit(D_8008F3DC) reports a 184-byte BSS object ending at D_8008F494 (46 four-byte slots), so these 14 accesses stay in-bounds.\n\nAttempt 184683624531 / revision 8ea417f31f6b94b3b94a / table_cursor.c changed `var_s0 += 4` to `var_s0 += 1`, which reflects 4-byte stride for u8 **. HOWEVER its increment remained before strncmp, so strncmp reads the NEXT table entry instead of the target's current entry. It scored 18653 (tie) and is semantically unsafe; do not treat it as a faithful correction.\n\nAttempt 184683624532 / revision 74421ef640f5b64ac3a9 / typed_table.c declared `extern u8 *D_8008F3DC[46]`, initialized cursor from the array, assigned strncmp(current entry) before incrementing cursor, then branched; the later strcpy indexes the array directly. Thus it preserves target read order and stays in the data-unit bounds. It scored 20183 and regressed. The app continuation currently retains this latest candidate/revision 74421ef640f5b64ac3a9 (attempt 532); saved historical best remains score 18653 and is the earlier machine draft. Both C sources are retained under /tmp/dd-br-dec12-p6f.\n\nDo not repeat the cursor-only source. Typed-table candidate was faithful but worse and still has a .rodata+0 linker warning; fix that warning / other first mismatch before another trial. The exact baseline KMC output also warns pointer-from-integer assignments at source lines 61, 91, 143, 153. No boundary issue.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797049424.5737,
+  "score_before": 18653,
+  "score_after": 18653,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "D_8008F494 width and selector-range caution: get_data_unit confirms a 32-byte BSS region (8 words) ending at D_8008F4B4. Target case 0 loads byte selectors from the active D_80081AD0[D_8007E4E0] record at +0x1C and +0x1B, adds 4 to the first selector, shifts by 2 and issues `lw` from D_8008F494; the second also scales by 4 and `lw`s. Current saved C declares `extern char D_8008F494[]` and reads one char, so width is wrong. However the values loaded from the record fields are not proven to stay in 0..3 (or indices 0..7): object bounds and switch case alone do not bound them. Initializer/call-chain inspection did not establish range. Do not convert to `s32[8]` indexed accesses unless field-value bounds are independently proven. Preserve raw target address semantics and record uncertainty; a 32-bit load through integer-computed address could be explored separately if authorized.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797049821.415465,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Attempt 184683624536, revision 50539314a1968fdcb181, scored 17533 (improved from prior best 18653) by changing only the two D_8008F494 reads to `(s32 *)((u32)D_8008F494 + scaled_u32_selector)` and loading s32. This preserves arbitrary selector addresses and 32-bit address arithmetic without assuming selector bounds; target confirms lbu selector, add/shift, addu base, lw, then sw through the caller output pointers at 0x80046A94\u20130x80046ACC. The 32-byte BSS extent still does not prove selector range.\n\nIMPORTANT: this saved 17533 source is not fully faithful. It inherits the D_8008F3DC cursor bug: `var_s0 += 4` is before strncmp, so it advances by 16 bytes and strncmp reads the next pointer. Target uses the current pointer for both string_length and strncmp, then advances by 4 bytes in the beqz delay slot. Do not submit the 17533 source as a faithful final repair. Next target-backed experiment: preserve this raw 32-bit word-load correction while changing cursor to 4-byte stride after the strncmp read.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797049905.19042,
+  "score_before": 18653,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "IMPORTANT saved-best semantic defect and corrected attempt: target at 0x800469A8\u20130x800469E0 loads the current D_8008F3DC entry for string_length, loads that SAME current entry for strncmp, then increments the cursor by 4 in the beqz delay slot after strncmp. The saved best (attempt 184683624536, score 17533; revision 50539314a1968fdcb181) still has `var_s0 += 4` before strncmp. That advances 16 bytes and compares the next entry; it is not source-faithful and must not be treated as a final repair.\n\nEarlier cursor-only attempt 184683624531 (score 18653) changed `+=4` to `+=1` but left the increment before strncmp, so it also compares the next entry and is unfaithful. Do not reuse it.\n\nLatest corrected source attempt 184683624539, revision 1454422e4c68c27d9c65, keeps the target-backed raw 32-bit D_8008F494 loads and represents D_8008F3DC as the 184-byte/46-pointer BSS table. It reads current entry for both calls, then increments one slot after strncmp before branching. This is the semantically faithful cursor ordering. It scored 19063 under KMC, worse than saved best 17533, so the historical best remains saved and the faithful attempt is the active continuation. Target assembly/order evidence supports the correction; the worse score is a source-shape/register-allocation difference, not proof the correction is wrong. Continue from revision 1454422e4c68c27d9c65 for faithful work; do not silently revert the cursor fix.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797049963.205085,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Output buffer declaration diagnostic: get_data_unit(D_8009C620) confirms a 32-byte BSS object. Target forms its base once (`lui/addiu` into s1), writes the optional leading underscore at byte 0, advances the same cursor, stores parser output through it, and passes the same base to sprintfToBuffer and the final return. Candidate 184683624544 / revision e5038e20797906b5415a declares `u8 D_8009C620[32]`, uses array decay/base+1, and indexes byte 0; this preserves those addresses/call order and removes one pointer-from-integer warning. Score 19238, worse than the corrected-cursor candidate 19063; not saved best. Active continuation is e503; historical best 17533 still has the known D_8008F3DC cursor bug. Preserve the corrected source; score differences are compiler allocation/layout, not evidence to revert semantic corrections.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797050106.333893,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "D_80081AD0 pointer-load diagnostic: target repeatedly loads `D_80081AD0 + (D_8007E4E0 << 2)` then `lw`s the pointer before reading fields. The data unit is 24-byte BSS with 4-byte entries; no selector bound was assumed. Candidate 184683624545 / revision 6460147999d8d67bf9ba replaced 11 `*(s32 *)((D_8007E4E0*4)+D_80081AD0)` forms with `*(void **)((u32)D_80081AD0 + ((u32)D_8007E4E0 << 2))`, preserving each separate load point and target 32-bit address arithmetic/pointer width. It removed all pointer-from-integer warnings but scored 20048, worse than the 19238 array-buffer candidate and the 17533 saved best. Current active continuation is 6460147999d8d67bf9ba; saved best 17533 remains semantically unsafe because its D_8008F3DC cursor advances before strncmp. Keep the faithful cursor correction in current source despite score, and do not use the saved best as a faithful result.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797050178.771875,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Target assembly at 0x80046C40-0x80046CD0 proves the variadic formatter receives a fifth stack argument: 0x31 when arg0[6]==0x69; otherwise 0x31, changed to 0x32 when D_8008B3DC==0xE. Both paths store at 0x10($sp) before shared jal sprintfToBuffer. Historical and active C omitted this argument; active had an empty if for D_8008B3DC==0xE. Prepared faithful correction in /tmp/dd-br-dec12-p6f/fifth_vararg.c, attempt 184683624546, revision 5657ad1174243eaeacb7, score 19038 (saved best remains 17533). Source preserves distinct pointer-read branch order and case-specific format/character values. Existing raw pointer loads for D_80081AD0 were already explicit 32-bit address-based void** loads at each target read point; a typed 6-element pointer array would assume unproven selector bounds/effective type. Current raw pointer load shape retained. Saved best 17533 is independently known to have the D_8008F3DC cursor increment before strncmp, unlike target delay-slot increment after the compare; faithful cursor fix was attempt 184683624539. Thus saved best retains semantic defect; corrected candidates do not beat it.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797050533.333435,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Additional review: attempt 184683624547 reuses the same `void *temp_v0_3` in the mutually exclusive case 12/13 branches; exact target pointer-load sites remain in place. Score/diff unchanged at 19038, so reuse did not help. `last_diff` on this candidate shows target dispatch at 0x80046A04 loads a jump address from 0x80079A78 and `jr`s, while C switch emits a local `?local` table in `.rodata`, causing the linker warning `.rodata+0x0`; source address resolution returns unknown for 0x80079A78, so its object identity/type is not independently supported. D_8008F3DC is the string list used by the preceding loop; D_80079A78 is the observed dispatch-table address only. Next useful work needs a faithful source/compiler shape for dispatch without inventing a typed object or hard-coded label table.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797050659.953519,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Additional compiler evidence (read-only): installed GCC 2.7.2 KMC `stmt.c` around lines 4979-5050 lowers dense switches with `do_tablejump`/`gen_casesi`, constructs a label vector, and emits `ADDR_VEC`/`ADDR_DIFF_VEC` of local label refs. This explains the C `switch` local `.rodata` table and linker `.rodata+0x0` warning. Target instead reads dispatch address at 0x80079A78 and `jr`s. `resolve_addresses` identifies 0x80079A78 as unknown, so no object/type contract supports declaring an external table. No safe standard-C source shape for reusing that target address is known; do not hardcode table/labels or invent an extern object. Clock at 26.4 minutes, 13.7 since best improvement; still `keep going` (31.3 minutes until handoff threshold). Move-on count is 5/10.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797050706.932,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Mapped-profile diagnostic (not applied): compiler_map places this function within the confirmed SN64 GCC 2.8.1 -O1 range 0x800463F0-0x800473DC. On corrected current revision d305b7488020eaa5679a, exact `sn-n64-281` flags `-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` scored 13200 (diagnostic trial d30d770bd38f1bb9fc7c), improving from KMC 19038 and saved-best 17533 but not exact. Source and profile were not changed. The target jump table at 0x80079A78 remains unresolved as a C/source linkage issue.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797050865.678614,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Target-backed case-0 base lifetime trial: target forms the D_80081AD0 base once before four pointer-table reads; attempt 184683624554 (`/tmp/dd-br-dec12-p6f/case0_base_local.c`) uses one local u32 base address and repeats the independently reloaded D_8007E4E0 selector and each dereference at the original source point. Score 19038 -> 18208 (improved), but still 675 worse than saved-best 17533; .rodata warning remains. No array length/effective type assumption is added. Parent has the target basis and current slot is released.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051160.553598,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Follow-up attempt 184683624555 (`/tmp/dd-br-dec12-p6f/all_arm_bases.c`) added separate integer base locals before pointer reads in the other switch arms while retaining all D_8007E4E0 loads and memory reads. It scored 18208 with identical diff to case0-only base attempt 554; no additional effect. Case0-only base attempt 554 remains the lower-score corrected candidate (18208).",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051252.843902,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Target-backed underscore cursor trial 184683624556 (`/tmp/dd-br-dec12-p6f/underscore_cursor_increment.c`) replaced the redundant `var_s1 = D_8009C620 + 1` with `var_s1 += 1`, preserving the direct D_8009C620[0] store and one-byte cursor step. It scored 18208 with identical diff to case0-base 554; no effect. Move-on count 8/10.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051312.390028,
+  "score_before": 17533,
+  "score_after": 17533,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Mapped SN profile recheck on reviewed base-lifetime source: the first compiler_experiments request for stale revision 7df0... was rejected before compiling; retried on current revision ff697b45d771d8a58202, which still includes case0 integer base lifetime and the behavior-equivalent underscore cursor increment. `sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` scored 12670 (trial 9e1390fa2d278ae12aeb), vs 13200 on the pre-base source. Diagnostic only, no match/profile change; current exact source still has unresolved saved-best cursor defect and target dispatch-table caveat.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051445.842562,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Verified corrected output-cursor lifetime source, attempt 184683624559 at `/tmp/dd-br-dec12-p6f/output_cursor_lifetime_fixed.c`: score 18208 -> 15765, replacing saved-best 17533. Reuses var_s1 as the sole output cursor across prefix, loop copy, switch-arm bytes, and final terminator; each byte write and target pointer read remains in the same order. Case0 still uses integer base-local from attempt 554; variadic formatter still has correct fifth arg from attempt 546. Semantic caveat remains historical sources are not all faithful, but this attempt keeps known fixes. Remaining frame -0x50 vs target -0x40; linker .rodata+0 warning still present.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051621.334582,
+  "score_before": 17533,
+  "score_after": 15765,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Verified input-cursor lifetime attempt 184683624561 (`/tmp/dd-br-dec12-p6f/input_cursor_lifetime.c`) scored 15765 -> 15460 and replaced saved best. Merged var_s2_2 into the single input cursor var_s2: after reading the digit, increments once, reads optional a-c byte from current cursor, increments conditionally, then increments once before strncmp. Compared address remains start+2 or start+3 exactly, and target byte reads/control order are preserved. Current frame still -0x50 vs target -0x40; .rodata relocation warning remains.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051766.033811,
+  "score_before": 15765,
+  "score_after": 15460,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Disjoint-arm pointer lifetime trial 184683624563 (`/tmp/dd-br-dec12-p6f/disjoint_arm_pointer_reuse.c`) reused temp_v0_2 (`void *`, case0) for cases12/13; all pointer loads remained at their original branch points. Score/diff identical to 15460 saved best; no effect. Move-on 1/10.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051819.94412,
+  "score_before": 15460,
+  "score_after": 15460,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Confirmed-map profile diagnostic on latest corrected source revision 23f94ffb773dd5fc67b7: `sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` scored 10870 (trial 175073280b1d7b21a5ce), improving from earlier corrected-source SN 12670 and KMC best 15460. Diagnostic only; not exact, no source or profile change applied.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051850.165099,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Byte temporary reuse attempt 184683624564 (`/tmp/dd-br-dec12-p6f/byte_temp_reuse.c`) merged the u8 `var_v0_3` into `var_v0_2`, adding 0x61 into the same local in block_21. Branch lifetimes and byte conversions preserved; pointer reads/output order unchanged. Score/diff identical at 15460; no effect. Move-on 2/10.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797051924.20725,
+  "score_before": 15460,
+  "score_after": 15460,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Natural-search loop attempt 184683624568 (`/tmp/dd-br-dec12-p6f/natural_search_loop.c`) scored 15460 -> 15283, replacing saved best and reducing frame from -0x50 to -0x48. The while loop increments var_s0 immediately after every strncmp, including the match path; it increments var_s4 only on mismatch; dispatches under `var_s4<14`; on exhaustion returns arg1. This preserves all calls, byte reads, and match/mismatch cursor values. Target mismatch sites: 27 removed, 7 added. New linker warning: `.rodata+0x0 is used for two different ROM addresses`. Move-on reset to 0/10.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797052103.793667,
+  "score_before": 15460,
+  "score_after": 15283,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Confirmed-map SN281 O1 profile on natural-search source c33bab172f12be2965fa scored 11195 (trial efed3b52f22c0ce5fef4), versus 10870 on the preceding corrected-source SN diagnostic, despite KMC exact-judge improvement to 15283. Diagnostic only; no profile applied. The KMC linker warns .rodata+0x0 is used for two different ROM addresses; target dispatch address 0x80079A78 remains unknown and unbacked in loaded ROM data.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797052183.543894,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Matched formatter prototype trial 184683624571 (`/tmp/dd-br-dec12-p6f/formatter_prototype.c`) changed `s32 sprintfToBuffer();` to `void sprintfToBuffer(char *dst, const char *fmt, ...);`, confirmed from the matched callee C. Destination/format conversions and the three s32 varargs are ABI-compatible. Score/diff unchanged at 15283; no effect. Move-on 1/10.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797052265.005093,
+  "score_before": 15283,
+  "score_after": 15283,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Read-only callee evidence: matched string_length_8003aea0 is s32 f(s8*); matched strcpy is char* strcpy(char*, const char*); matched strncmp is s32 strncmp(u8*, u8*, u32). Return-use review: strcpy and sprintfToBuffer results are ignored; string_length results feed length/address arithmetic; strncmp result controls match. Exact prototypes plus pointer casts were tried in /tmp/dd-br-dec12-p6f/matched_prototypes.c (revision 400c225dca4fef8c9a86), score 15283 equal to best; no improvement/effect, app reports same diff reached before. Local cursor snapshot trial /tmp/dd-br-dec12-p6f/local_cursor_snapshot.c scored 15568 vs 15283; its preincremented local cursor reaches at most D_8008F3DC+14 (one-past within 46-pointer table), keeps both element loads around string_length, but codegen still used indexed loads and worsened. Do not repeat these shapes.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797053162.131509,
+  "score_before": 15283,
+  "score_after": 15283,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Allocation diagnostics: KMC O2 `passes.py` result was explicitly gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (not SN); dump in /tmp/dd-br-dec12-p6f/passes-greg. Exact mapped SN O1 `op=passes` request used sn-n64-281 with -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; dump in /tmp/dd-br-dec12-p6f/passes-sn281-greg. SN pseudo 93 (s1; 37 refs/196 live) priority .944, pseudo 88 (s4; 12/73) .493; a2/a3 argument pseudos prefer their own argument registers. Neither report supports forced stack layout; do not interpret the earlier KMC report as SN evidence.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797053394.115148,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "New faithful best: match-offset attempt 184683624584, source /tmp/dd-br-dec12-p6f/match_offset.c, improved 15283\u219213700. Target computes `sll s5,s4,2` in the strlen call delay slot and reuses that offset for the post-match string-table load. SN O1 pass dump showed pointer-cursor loop (load/reload element around strlen, increment after strncmp); source now assigns `match_offset=(u32)var_s4<<2` at each iteration and uses `*(u8 **)((u8 *)D_8008F3DC+match_offset)` only after a successful match. Guard proves index 0\u201313; offsets 0\u201352 remain within the 46-pointer/184-byte table, aligned and read as u8* elements. On exhaustion var_s4=14 skips the copy, so stale last offset is not used. Table read/call order unchanged. This candidate is the saved best; do not undo it.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054150.607113,
+  "score_before": 15283,
+  "score_after": 13700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Explicit top-check/back-edge goto variant /tmp/dd-br-dec12-p6f/target_loop.c scored 13825 vs saved match-offset best 13700. It preserved match/mismatch/exhaustion semantics and read order but increased diffs via remapped counter/cursor registers and extra branches; do not repeat. Saved best remains /tmp/dd-br-dec12-p6f/match_offset.c at 13700.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054246.259613,
+  "score_before": 13700,
+  "score_after": 13700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Exact mapped SN O1 diagnostic on new saved match-offset revision 71a31f7b1f107ebb4971: compiler_experiments trial e219c99aaeacd34617f3 scored 10090 (flags -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), better than the previous natural-search source score 11195. Diagnostic only; not exact, profile not applied. Retrieve with get_compiler_trial(function=func_800468F4, trial_id=e219c99aaeacd34617f3).",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054342.553071,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "SN O1 passes dump for saved match_offset source: /tmp/dd-br-dec12-p6f/passes-sn281-match-offset/. Final cc1 assembly exactly matches target search-loop scheduling for strlen delay-slot sll s5,s4,2, reload of *cursor after strlen, strncmp delay-slot length move, branch-on-match delay-slot cursor increment, and post-match table load through scaled offset. Remaining mapped-profile loop difference is the compiler bottom-tested count (count++, slt, bne) versus target top-check plus unconditional back-edge. This supports keeping the saved match_offset C, but trial score 10090 is not exact; do not apply profile.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054445.919705,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Distinct-source SN O1 diagnostic: reviewed target_loop.c explicit top-check/back-edge form scored 10345 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, worse than saved match_offset source diagnostic 10090. Linker warning .rdata+0x0 has no ROM address. No source/profile applied; do not assume a C goto fixes the mapped-profile loop.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054477.61186,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "New saved best: underscore_local.c, attempt 184683624587, score 13700\u219213057. Reuses one u8 local value 0x5f for the initial byte comparison and conditional D_8009C620[0] store. It preserves both operations and their ordering; the store remains on the underscore branch at output cursor D_8009C620. The app diff removes 31 target mismatch sites, adds 2. Source at /tmp/dd-br-dec12-p6f/underscore_local.c; do not revert to match_offset.c.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054724.56991,
+  "score_before": 13700,
+  "score_after": 13057,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Mapped SN O1 diagnostic on underscore_local saved revision 3fa062e3e3a26507c9ed: trial 799553110862f5199c85 scored 10090, identical to match_offset source under SN O1. The local underscore value improves KMC saved score but has no effect on SN O1 score/diff. Diagnostic only; no profile applied.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054755.891087,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "New saved best: output_cursor_schedule.c, attempt 184683624589, score 13057\u219212942. It materializes the optional a\u2013c byte/predicate, advances only the local output cursor once before the conditional input increment, then stores the underscore at the same p+1 address and advances output cursor to p+2. The optional byte read remains after digit store and before underscore store; input cursor advances conditionally and then unconditionally exactly as before. Object/memory reads and writes are preserved; the local pointer move is unobservable.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054921.581873,
+  "score_before": 13057,
+  "score_after": 12942,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Confirmed-map SN O1 diagnostic on output_cursor_schedule saved revision f9552b6eee601ada1661: trial ece51a1f02e3929212cc scored 9540, better than underscore_local at 10090, not exact. Profile remains unapplied; retrieve exact pair with get_compiler_trial.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797054948.974683,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Input-byte reuse variant /tmp/dd-br-dec12-p6f/input_byte_reuse_fixed.c (revision 6750f175a2670795cf8c) scored 13072 vs saved 12942. It preserved the first input read and equal-branch store value but introduced extra zero-extension/register work (andi) and worsened. Do not repeat; saved best remains output_cursor_schedule.c at 12942.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797055144.76004,
+  "score_before": 12942,
+  "score_after": 12942,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Exact SN O1 tempv1_wide diagnostic trial 698e619962465bd591db scored 9445, 95 closer than output_cursor_schedule at 9540 (not exact). Its diff shows the target-relevant `andi ...,0xff` is gone after both byte loads; remaining differences include register allocation/control flow. KMC score was 12947 (5 worse than saved KMC 12942). Diagnostic only; no profile applied. Retrieve exact pair with get_compiler_trial.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797055253.168499,
+  "score_before": 12942,
+  "score_after": 12942,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "SN O1 passes report for tempv1_wide source is saved at /tmp/dd-br-dec12-p6f/passes-sn281-tempv1-wide/. It confirms lbu directly feeds subtraction (no redundant andi), and the optional-byte branch has the target-aligned output-cursor increment in the delay slot followed by conditional/unconditional input increments. Remaining parser differences include compare opcode and late reload of constant 95. Source diagnostic 9445, not exact; no profile applied.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797055303.925196,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Semantic contract note: the only matched caller passes addresses of two `void *` locals, then tests and dereferences the returned values as pointers. Target stores zero to both output slots, and in case 0 performs the two 32-bit D_8008F494 loads and stores in that order. The historical best declares both outputs as `s32 *`; candidate revision b5995a17802e0f49ceaf corrects them to `void **` while preserving raw target-address arithmetic, 32-bit loads, and read/store order (no D_8008F494 bounds inferred). KMC score tied at 12942; it is not the saved best. The unresolved .rodata+0 table diagnostic is from the switch's generated jump table; target dispatches via D_80079A78, but computed-goto binding to target code addresses would be unsafe while code layout differs.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797056397.538666,
+  "score_before": 12942,
+  "score_after": 12942,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Current-profile counter check: changing only var_s4 from s32 to u32 (candidate revision 0af50a614409d4406603) scored 14337 vs saved KMC best 12942 and worsened the loop register/compare rows. Use the actual target KMC assembly, which has signed slti at the loop bound; the earlier SN O1 sltiu observation is a non-authoritative profile diagnostic. Do not repeat this width trial.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797056636.906669,
+  "score_before": 12942,
+  "score_after": 12942,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 0; 197 differing rows (3 opcode, 37 register, 17 stack, 12 branch target, 39 operand, 36 reordered, 22 inserted, 31 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x50\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x50\ns T: sw $s7, 0x34($sp) | C: sw $s7, 0x44($sp)\n  = move $s7, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-33c94cdab841464f",
+  "created_at": 1797056829.746958,
+  "score_before": 12942,
+  "score_after": 12942,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Profile probe: this saved C scores 6385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (431 functions of this project were built with it), 12942 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797269053.69235,
+  "score_before": 12942,
+  "score_after": 6385
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Tried two clean rewrites from the target asm (plain C, no repair artifacts). Structure is right: digit/letter prefix copy, pointer-walk loop over D_8008F3DC with strncmp, switch on index with 14 cases, sprintf tail for 12/13. Scores: 12442 (index loop) and 14208 (pointer loop). Both worse than saved best 8353.\n\nWhat still differs: (1) register allocation: target keeps arg0 in $s7, arg1 in $s6, arg2 in $fp, and spills arg3 to its caller home slot 0x4C($sp), reloading it via $t1 at each use. Frame is 0x40; both rewrites give 0x48-0x50. (2) The jump table at D_80079A78 differs only because case-body addresses differ, so it will follow once the code matches.\n\nNext step: start from saved best 8353 (not these rewrites). Try to get arg3 spilled to the caller home slot by using *arg3 after the sprintf/strcpy calls, and declare arg0/arg1/arg2 so the first saves line up with s7/s6/fp.\nclean plain-C rewrite of case table and sprintf tail; index loop and pointer-walk loop variants\n12442 and 14208 vs saved best 8353; register order and frame size 0x50/0x48 vs target 0x40",
+  "by": "claude-haiku-69",
+  "created_at": 1797277258.611834,
+  "score_before": 12797,
+  "score_after": 12442,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Profile probe: this saved C scores 5215 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (467 functions of this project were built with it), 12442 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797284699.9101188,
+  "score_before": 12442,
+  "score_after": 5215
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Profile probe: this saved C scores 4445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 10125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743850.7745779,
+  "score_before": 10125,
+  "score_after": 4445,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
+ },
+ {
+  "function": "func_800468F4",
+  "text": "Profile probe: this saved C scores 4225 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 10125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796733.329355,
+  "score_before": 10125,
+  "score_after": 4225,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
  }
 ]
