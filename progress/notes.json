@@ -11967,14 +11967,6 @@
   "score_after": 1000
  },
  {
-  "function": "func_80021A94",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released untested to stop the session cleanly. Next step: compile the machine draft under sn-n64-281 with try_compiler, then rewrite the three nested search loops (func_800205E0 up to 0xF entries, func_800205F8 up to 6, func_80020620 up to 6x6) as plain for loops with explicit early goto to the loop_1 retry.",
-  "by": "claude-haiku-68",
-  "created_at": 1797192711.250409,
-  "score_before": 780,
-  "score_after": 780
- },
- {
   "function": "func_80025568",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released untested to stop cleanly. Next step: try_compiler(sn-n64-281) on the saved C first (the handoff says a neighbour matches under that profile), then fix the two loop bodies around func_80039738 and the -1 clamp of D_80089928/D_80089924.",
   "by": "claude-haiku-68",
@@ -13675,15 +13667,6 @@
   "score_before": 1000,
   "score_after": 1000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d9d2f910a25555a33cdfe9f8fb23184fa257802ce84f91787b680d223e67ff6a"
- },
- {
-  "function": "func_80021A94",
-  "text": "One compile of a plain-loop rewrite of the machine draft scored 5890 (revision d126a9b5f19a742e3c42), far worse than the saved 780. The target keeps the first byte in $a2 and reads arg0+0x1680 / +0x1681 via $s3 with a xor/sltiu pair, not a beq chain. Saved 780 (under the sn-n64-281 profile, per the earlier handoff) is the start to use. Next step: restore saved 780 with get_candidate(base=\"saved_best\") and fix the first-byte compare as xor + sltiu to match the target's $a2 register use, then the three search loops.",
-  "by": "claude-haiku-69",
-  "created_at": 1797268959.8692229,
-  "score_before": 780,
-  "score_after": 780,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b42628b79fc06cf4fce0206ba35fa2230bc5059622dd4d35c09d19a6983681b9"
  },
  {
   "function": "func_8000F784",
@@ -20769,5 +20752,22 @@
   "created_at": 1797284604.2083688,
   "score_before": 952,
   "score_after": 667
+ },
+ {
+  "function": "func_80021A94",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released untested to stop the session cleanly. Next step: compile the machine draft under sn-n64-281 with try_compiler, then rewrite the three nested search loops (func_800205E0 up to 0xF entries, func_800205F8 up to 6, func_80020620 up to 6x6) as plain for loops with explicit early goto to the loop_1 retry.",
+  "by": "claude-haiku-68",
+  "created_at": 1797192711.250409,
+  "score_before": 780,
+  "score_after": 780
+ },
+ {
+  "function": "func_80021A94",
+  "text": "One compile of a plain-loop rewrite of the machine draft scored 5890 (revision d126a9b5f19a742e3c42), far worse than the saved 780. The target keeps the first byte in $a2 and reads arg0+0x1680 / +0x1681 via $s3 with a xor/sltiu pair, not a beq chain. Saved 780 (under the sn-n64-281 profile, per the earlier handoff) is the start to use. Next step: restore saved 780 with get_candidate(base=\"saved_best\") and fix the first-byte compare as xor + sltiu to match the target's $a2 register use, then the three search loops.",
+  "by": "claude-haiku-69",
+  "created_at": 1797268959.8692229,
+  "score_before": 780,
+  "score_after": 780,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b42628b79fc06cf4fce0206ba35fa2230bc5059622dd4d35c09d19a6983681b9"
  }
 ]
