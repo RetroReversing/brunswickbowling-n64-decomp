@@ -1504,7 +1504,25 @@
     "src/code_80003390/func_8000436C.c": "a83f7ae8d68b409a728a479e0aa43e17caefc70936931b6e94af9cf6f21cd10c",
     "src/code_8000EBB0_0256F0/func_800256F0.c": "3c6a4ed0a877926a892fda7ea394a4e5b6a2043b3c0992b716705420aa4cc5e6",
     "src/code_80044808_05A420/func_8005A420.c": "2a24e28ab34e4fcf320fb9983c64b87bf816c0bf272e365250666123912090c1",
-    "src/code_8003C00C/func_80040188.c": "4a9c5d65074805998c4a7e87eeee50bdc71a7a12de145c12da6c0a76058e33d7"
+    "src/code_8003C00C/func_80040188.c": "4a9c5d65074805998c4a7e87eeee50bdc71a7a12de145c12da6c0a76058e33d7",
+    "src/code_80044808_045B98/func_80045B98.c": "08cc46a757d8f6899a7bec994a611d86e63b6f99a13719f8a196025e888eaa18",
+    "src/code_8000EBB0_017D3C/func_800193F4.c": "ea9085fe8992315113c6b39dd3f307af3f5067a683d1b12b6b606ce84053489c",
+    "src/code_8000EBB0_025484/func_80025568.c": "7eb2092f3a9e280a6383335e64791a63eab436c5ec68895ec57d1582b91975c2",
+    "src/code_80044808_050774/func_80050774.c": "f308aea78240eefa01f56d5e322081174f9f027d961670a5e3863a90e2624d1b",
+    "src/code_8003C00C/func_8003F358.c": "1149d0b20caf5b4a843f4d7ac7885b873a2f2f350c3c146b5f4b60225d0d5770",
+    "src/code_8000EBB0_01A12C/func_8001A12C.c": "c0125fcc8a63e869f6ec43ad9fca7150daac2cff4d30536d916dcdefaa1a1f22",
+    "src/code_8003C00C/func_80042E00.c": "66d8b12364f1d12d8cee5de6c60e5842ec175387fd32800ae0076cbce0dea133",
+    "src/code_8000EBB0_030940/func_80030940.c": "2b76a1904f87484a19b21ef3179aca805a3f9310263964bdef1cc199958c89f9",
+    "src/code_80044808_04EC84/func_8004EC84.c": "e5ac0a938231ce53f82fb8c181b114381e178f868fe2ebae0c7108e4c1a84ed7",
+    "src/code_80044808_051AA4/func_80051AA4.c": "7e460f8dd8f83f3ae5c96e41c4fc4f585b8facb0505a6b1ffa82b65bd94361e2",
+    "src/code_8000EBB0_014C08/func_80014C08.c": "023ea2b14a6f33abcc789d4bae21f19e2edda810718d4800b9ccba17610bfe86",
+    "src/code_8000EBB0_00FB40/func_8000FB40.c": "4ada26a76e9aaa97c0486846ca60ec844a729177f7a506d8d58dd3788b7221dc",
+    "src/code_8000EBB0_039540/func_80039540.c": "fcae28d34ae3d2bb83781f994c089624453a0441cbbb38d3891777346e660204",
+    "src/code_8000EBB0_0260E8/func_800260E8.c": "6d1a5db5e8db144589c57e34efd9b30a90a540278a6ec1d2c26d2737ce1c4bd1",
+    "src/code_8000EBB0_01DAD8/func_8001E3E0.c": "9fa18d40b08635364582f3699478d3df34148f8f498bfce4828a19b27f139637",
+    "src/code_8000EBB0_0149E4/func_800149E4.c": "196f9cfe0e49b22843aea1811558977e247ccdd26c9f1f75ece5618458e0816d",
+    "src/code_8000EBB0_01EE44/func_8001F10C.c": "6f5a949fc3384b3fca8635165c4b5fd421e61370fdd0ef2d447990276320b80c",
+    "src/code_8000EBB0_01ED08/func_8001ED08.c": "709959f2df2a6d7d14f7acef2dcd2a43d4c59fc7b47c1683e771cd6467650fe3"
   },
   "accepted": [
     "GotoMapByID",
@@ -1718,6 +1736,7 @@
     "bootGame",
     "buildBowlerStats",
     "buildCurrentSelectMenu",
+    "buildFontSprite",
     "buildPlayerMenuEntries",
     "buildPlayerRecord",
     "buildPrevRoundTitle",
@@ -1936,6 +1955,7 @@
     "func_8000EC00",
     "func_8000EF88",
     "func_8000FA40",
+    "func_8000FB40",
     "func_8000FCD0",
     "func_800100C8",
     "func_80010274",
@@ -2021,6 +2041,8 @@
     "func_80014518",
     "func_80014520",
     "func_8001496C",
+    "func_800149E4",
+    "func_80014C08",
     "func_80014D9C",
     "func_80015540",
     "func_80015DD0",
@@ -2081,6 +2103,7 @@
     "func_800190B4",
     "func_800192F4",
     "func_80019380",
+    "func_800193F4",
     "func_80019700",
     "func_80019730",
     "func_8001973C",
@@ -2088,6 +2111,7 @@
     "func_80019ACC",
     "func_8001A028",
     "func_8001A0C4",
+    "func_8001A12C",
     "func_8001A318",
     "func_8001A444",
     "func_8001A4D0",
@@ -2176,13 +2200,16 @@
     "func_8001DF70",
     "func_8001E378",
     "func_8001E3D8",
+    "func_8001E3E0",
     "func_8001E4B8",
     "func_8001E800",
     "func_8001EBE4",
     "func_8001EC30",
     "func_8001EC70",
+    "func_8001ED08",
     "func_8001EE44",
     "func_8001F098",
+    "func_8001F10C",
     "func_8001F2F0",
     "func_8001F468",
     "func_8001F4A8",
@@ -2351,6 +2378,8 @@
     "func_800251A0",
     "func_8002529C",
     "func_80025438",
+    "func_80025568",
+    "func_800260E8",
     "func_80026EC4",
     "func_80027420",
     "func_8002744C",
@@ -2537,6 +2566,7 @@
     "func_8003051C",
     "func_80030688",
     "func_800307D4",
+    "func_80030940",
     "func_80030B14",
     "func_80030C18",
     "func_80030EBC",
@@ -2702,6 +2732,7 @@
     "func_8003F2B8",
     "func_8003F2F0",
     "func_8003F328",
+    "func_8003F358",
     "func_8003F6FC",
     "func_8003F730",
     "func_8003F780",
@@ -2751,6 +2782,7 @@
     "func_80042CB4",
     "func_80042D28",
     "func_80042DA0",
+    "func_80042E00",
     "func_80042EE8",
     "func_80042F80",
     "func_80042FC4",
@@ -2772,6 +2804,7 @@
     "func_80045278",
     "func_800452EC",
     "func_80045B78",
+    "func_80045B98",
     "func_80045CFC",
     "func_80045D40",
     "func_80045D84",
@@ -2888,6 +2921,7 @@
     "func_8004EA60",
     "func_8004EAB8",
     "func_8004EBD0",
+    "func_8004EC84",
     "func_8004F05C",
     "func_8004F088",
     "func_8004F0A8",
@@ -2925,6 +2959,7 @@
     "func_800504D8",
     "func_8005061C",
     "func_800506C0",
+    "func_80050774",
     "func_8005087C",
     "func_80050988",
     "func_80050A18",
@@ -2948,6 +2983,7 @@
     "func_800514A0",
     "func_800514B0",
     "func_80051938",
+    "func_80051AA4",
     "func_80051B5C",
     "func_80051D94",
     "func_800526C0",
@@ -4334,20 +4370,32 @@
       "reason": "func_8004FD10: not identical yet"
     },
     {
-      "function": "func_800149E4",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x14A62 (in or after func_800149E4); sizes 8388608 vs 8388608\n"
+      "function": "func_800103D4",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x10406 (in or after func_800103D4); sizes 8388608 vs 8388608\n"
     },
     {
-      "function": "func_80014C08",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x14CFA (in or after func_80014C08); sizes 8388608 vs 8388608\n"
+      "function": "func_80023FBC",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x23FDE (in or after func_80023FBC); sizes 8388608 vs 8388608\n"
     },
     {
-      "function": "func_80030940",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x309A6 (in or after func_80030940); sizes 8388608 vs 8388608\n"
+      "function": "func_800457AC",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4588E (in or after func_800457AC); sizes 8388608 vs 8388608\n"
+    },
+    {
+      "function": "func_8004DBC4",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4DD9A (in or after func_8004DBC4); sizes 8388608 vs 8388608\n"
+    },
+    {
+      "function": "func_8004E24C",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4E256 (in or after func_8004E24C); sizes 8388608 vs 8388608\n"
+    },
+    {
+      "function": "func_8004E440",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4E486 (in or after func_8004E440); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1555,
+  "matched_app": 1575,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
