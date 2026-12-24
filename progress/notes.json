@@ -8421,15 +8421,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a9511d397246dbe900a174dbf5695f54ff783a3860dbedc05a2efa8282b04f9"
  },
  {
-  "function": "func_8001E3E0",
-  "text": "No match after 4 compiles. Best is 1930 (revision 7023f0c4a4f2e7e8c45c, 64%). Flipping the if (branch_orientation, revision eff445398ffa5903d252) scores 3400 and loses the D_80082F8C/D_800836F0 compare block, so do not use it as-is. Remaining diffs in the 1930 candidate: (1) the lh 0x20(a0) of D_80083744 is folded to a symbolic lui/%lo(D_80083764) load; the target instead reuses the address register from the first call argument (a local char* pointer does not stop the fold). (2) Order: target loads D_80082F8C before the lui of D_800836F0 and compares with the addiu-materialised address. Next step: keep the 1930 if/else layout and find a source form where the struct address for D_80083744 is used as the call argument and the 0x20 offset is read from that same register (e.g. a s16 read via a helper pointer variable passed through a function argument); the branch-orientation layout is correct and worth a combined retry only after that.",
-  "by": "claude-haiku-68",
-  "created_at": 1797187882.1000278,
-  "score_before": 1645,
-  "score_after": 1645,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:54c4da305ac0759216109fa9ef78abf0a0c53597a43cf043c7235ca239800735"
- },
- {
   "function": "updateVoicePhase",
   "text": "Not matched. Best 2090 (63.3%) under the function's own profile, revision 737d2a61759a4051a720. Facts: struct field f1A must be u16 (target does lhu + addiu 2 + sll/sra 16 to form the s16 switch value), and the later test is (s16)f1A != 0. f1C is an s32 flag cleared at entry. Switch on temp_v0 has cases 0,1 (func_80037DCC), 3,4 (func_80037F38), 5 (func_80037E40), default empty, through a jump table at D_80074720; the tail calls func_80016868(D_800827A4) and returns 2. Under -mfp64 via try_compiler a lh variant scored 1380 (signed load differs). Remaining diff: switch lowering (target builds the table index with lui/addu, we get an lui at / sll order and a different branch-to-exit layout), and the return-1 path (target returns 1 through a shared exit, we have two separate returns: the target merges them into one 'addiu v0,zero,1' block). Next step: merge the two 'return 1' paths into one exit variable (var_v0 = 1 then goto) and check the switch index is computed as (u16)f1A + 2 with s16 cast after.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 3815,
   "score_after": 23655,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d02b10cab11e850f02f4a7bcecc9616aa9046acc57efd10796ba3ebf950f9c97"
+ },
+ {
+  "function": "func_8001E3E0",
+  "text": "No match after 4 compiles. Best is 1930 (revision 7023f0c4a4f2e7e8c45c, 64%). Flipping the if (branch_orientation, revision eff445398ffa5903d252) scores 3400 and loses the D_80082F8C/D_800836F0 compare block, so do not use it as-is. Remaining diffs in the 1930 candidate: (1) the lh 0x20(a0) of D_80083744 is folded to a symbolic lui/%lo(D_80083764) load; the target instead reuses the address register from the first call argument (a local char* pointer does not stop the fold). (2) Order: target loads D_80082F8C before the lui of D_800836F0 and compares with the addiu-materialised address. Next step: keep the 1930 if/else layout and find a source form where the struct address for D_80083744 is used as the call argument and the 0x20 offset is read from that same register (e.g. a s16 read via a helper pointer variable passed through a function argument); the branch-orientation layout is correct and worth a combined retry only after that.",
+  "by": "claude-haiku-68",
+  "created_at": 1797187882.1000278,
+  "score_before": 1645,
+  "score_after": 1645,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:54c4da305ac0759216109fa9ef78abf0a0c53597a43cf043c7235ca239800735"
  }
 ]
