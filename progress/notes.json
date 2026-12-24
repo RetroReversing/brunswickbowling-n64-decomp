@@ -3444,14 +3444,6 @@
   "score_after": 26389
  },
  {
-  "function": "func_8000F198",
-  "text": "Profile probe: this saved C scores 18552 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 26475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345967.4059021,
-  "score_before": 26475,
-  "score_after": 18552
- },
- {
   "function": "func_80013E40",
   "text": "Profile probe: this saved C scores 26985 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 30225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3578,14 +3570,6 @@
   "created_at": 1796346077.250627,
   "score_before": 29235,
   "score_after": 25995
- },
- {
-  "function": "func_8000F198",
-  "text": "Profile probe: this saved C scores 13524 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 22975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346077.769844,
-  "score_before": 22975,
-  "score_after": 13524
  },
  {
   "function": "func_800263F0",
@@ -5534,23 +5518,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bdf2f8a21ea22c176a50447ee32d5922ff3c114d224eadbd30d55cefbbac62c1"
  },
  {
-  "function": "func_8000F198",
-  "text": "WARNING: Do not submit the KMC prove_chain helper_live_arguments candidate. It rewrites the target no-argument `func_80010274()` call as a three-argument call (`temp_a0_3, var_a2_2, temp_ft5_4`). Target/callee evidence shows func_80010274 operates on global D_8007C458, with no incoming arguments. Unsafe full candidate and diff preserved at /tmp/dd-br-dec11-4n/unsafe-helper-live-arguments.c and .diff. Proof-chain score 11877 is not faithful. The saved best remains the faithful 21282 source.",
-  "by": "manual-cd9684109b794ff5",
-  "created_at": 1796990221.884777,
-  "score_before": 22975,
-  "score_after": 21282,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
-  "function": "func_8000F198",
-  "text": "WARNING: A second KMC prove_chain candidate must not be submitted. The 160-family chain (unsafe final 12262 at /tmp/brunswick-func_8000F198-helper-live-arguments/unsafe-extern-ptr-to-array-final-12262.c) changes D_8007CCD0 from an external pointer variable to an external array, but target assembly loads the pointer stored at D_8007CCD0. The extern_ptr_to_array step is semantically unfaithful. The first symbol_address_local step may be faithful but needs an isolated proof.",
-  "by": "manual-ec5146f8cc0f4740",
-  "created_at": 1796990745.475872,
-  "score_before": 21282,
-  "score_after": 21282
- },
- {
   "function": "updateBounce",
   "text": "Hand-off of func_80010348: best 250 (12 differing rows) in /tmp/dd-br-dec11-7i/staged-field20.c.\n\nRemaining rows (marker | target | candidate):\n  r | ldc1 $f2, 0x20($a0) | ldc1 $f1, 0x20($a0)\n  r | ldc1 $f4, 0x10($a0) | ldc1 $f2, 0x10($a0)\n  r | add.d $f2, $f2, $f0 | add.d $f1, $f1, $f0\n  r | add.d $f4, $f4, $f0 | add.d $f2, $f2, $f0\n  r | sdc1 $f2, 0x20($a0) | sdc1 $f1, 0x20($a0)\n  r | c.le.d $f0, $f4 | c.le.d $f0, $f2\n  > |  | sub.d $f2, $f2, $f0\n  r | ldc1 $f2, %lo(D_80073440)($at) | ldc1 $f1, %lo(D_80073440)($at)\n  < | sub.d $f4, $f4, $f0 | \n  r | mul.d $f0, $f0, $f2 | mul.d $f0, $f1, $f0\n  r | mul.d $f4, $f4, $f2 | mul.d $f1, $f1, $f2\n  r | sub.d $f2, $f2, $f4 | sub.d $f2, $f2, $f1\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (4 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 82 (1.56), pseudo 83 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 82 (1.56), pseudo 83 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 82 (1.56), pseudo 83 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f4 (3 rows):\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f4 (2 rows):\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $f0 where the target has $f2 (1 row):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 82 (1.56), pseudo 83 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 82 (1.56), pseudo 83 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f1 where the target has $f0 (1 row):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 85 (2.00), pseudo 86 (0.33)). Move it: change its refs/le",
   "by": "manual-072c7291c8bd4138",
@@ -5587,14 +5554,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8284d662735a2f8400392c676dbd50fa7cb7c06e9b467cb2b2c02471dc2a9d50"
  },
  {
-  "function": "func_8000F198",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Coordinator-directed temporary pause to free the worker slot for the Rust safety repair. Faithful saved best remains 21282 at /tmp/brunswick-func_8000F198-helper-live-arguments/faithful-saved-21282.c. Exclude helper_live_arguments and allocation_lever (known unsafe) and extern_ptr_to_array for this function; proof candidates are preserved and warnings are on the function. Exact not reached; resume from faithful saved best after the repair and pin are available.",
-  "by": "manual-ec5146f8cc0f4740",
-  "created_at": 1796990830.251701,
-  "score_before": 21282,
-  "score_after": 21282
- },
- {
   "function": "updateFrameTiming",
   "text": "Hand-off of func_800527D0: best 340 (10 differing rows) in /tmp/br-527d0-u64-timestamp-a0.c.\n\nRemaining rows (marker | target | candidate):\n  r | subu $a1, $v1, $a1 | subu $v1, $v1, $a1\n  r | subu $a0, $v0, $a0 | subu $v0, $v0, $a0\n  r | subu $a0, $a0, $a2 | subu $v0, $v0, $a2\n  r | sll $a0, $a0, 6 | sll $a0, $v0, 6\n  r | srl $v0, $a1, 0x1a | srl $a2, $v1, 0x1a\n  r | or $a0, $a0, $v0 | or $a0, $a0, $a2\n  > |  | sll $a1, $v1, 6\n  | | sll $a1, $a1, 6 | nop\n  r | lui $a1, %hi(D_8009DB70) | lui $v0, %hi(D_8009DB70)\n  r | sw $v1, %lo(D_8009DB70)($a1) | sw $v1, %lo(D_8009DB70)($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  cause: call-argument copy: insn 21 puts a value computed from pseudo 84 into $a0 for the call to func_800570C0 (insn 25), argument 1, C line 12. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 83 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (0.50), pseudo 84 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 82 (0.50), pseudo 84 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  $v0 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 17 takes a value computed from the result ($v0) of the call to osGetTime (insn 8), C lines 11, 14.\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - u64 timestamp global plus u64 quotient/division arguments: 440 (attempt 184683623658; 1115 -> 440)\n  - added the evidence-backed a0=0 argument to func_800527A0: 340 (attempt 184683623661; 440 -> 340)\n  - old_time assigned before osGetTime then updated in place: 718 (attempt 184683623663; frame grew to 0x20)\n  - separate now, old_time and elapsed snapshots a",
   "by": "manual-521961ed29ee48e5",
@@ -5622,33 +5581,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1c521c12dca9908249f911bd226ef0a83a18b1f9949cdb8fa049167a78f6cfe0"
  },
  {
-  "function": "func_8000F198",
-  "text": "WARNING: Do not submit the 11095 KMC proof candidate at /tmp/brunswick-func_8000F198-helper-live-arguments/unsafe-pointer-local-merge-final-11095.c. pointer_local_merge reuses `__base_D_80099132` (initially &D_80099132) as a table-cell pointer in the else-if branch, then later loop iterations dereference it as the global counter. This changes behavior. The bounded chain also had repeated_block_order_swap_one 12100\u219211600 and pointer_update_load_first\u219211395; those edits need isolated review.",
-  "by": "manual-f1032fe36a8d41b7",
-  "created_at": 1796991867.640933,
-  "score_before": 21282,
-  "score_after": 12100,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
-  "function": "func_8000F198",
-  "text": "Minimal pointer_local_merge safety repro is preserved at /tmp/brunswick-func_8000F198-helper-live-arguments/pointer-local-merge-minimal-{base-11395.c,unsafe.c,diff,evidence.txt}. It overwrites the saved &D_80099132 pointer local with a table-cell pointer, then the next loop iteration uses that table cell as the counter; target reloads D_80099132 through $s2. Exclude pointer_local_merge on this source until the family handles alias/lifetime correctly. Full proof candidate 11095 is unsafe and must not be submitted.",
-  "by": "manual-f1032fe36a8d41b7",
-  "created_at": 1796991961.741088,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
-  "function": "func_8000F198",
-  "text": "Coordinator-directed temporary release for Sol to fix pointer_local_merge safety. Faithful best is 12100. Unsafe pointer_local_merge evidence is in /tmp/brunswick-func_8000F198-helper-live-arguments/pointer-local-merge-minimal-evidence.txt. Exclude helper_live_arguments, allocation_lever, extern_ptr_to_array, and pointer_local_merge in future proof searches until safe. Exact not reached.",
-  "by": "manual-f1032fe36a8d41b7",
-  "created_at": 1796991968.75729,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
   "function": "removeNodeAndDrainList",
   "text": "Move on at app budget after 4 consecutive compiles with no improvement. Target remains 34 instructions; saved best 306. The saved m2c source declares func_80016604 with two parameters and calls it with a second `temp_a1`, but matched callee evidence is `void func_80016604(void *)` and all direct callers pass only a0. Corrected to a one-argument prototype/call in candidate revision 36f9cb36322f4a97ade0; score remains 306 and generated call is target-faithful. Remaining exact diff is frame 40 target vs 24 candidate: target has `sw $a1,0x18(sp)` and `sw $a0,0x10(sp)` in the list loop and saves/restores s0/ra at 0x20/0x24; candidate omits both loop stores and uses 0x10/0x14. Tried canonical for-loop (1306), typed list with while (1311), 32-bit address locals (306, identical diff), and typed list with original goto (306, identical diff). Automated `spill_normalization`, `stack_padding`, and `structured_backedge` probes had no applicable children. Do not add dummy uses to force spills. Next step: inspect GCC 2.7.2 local allocation/source and test a semantics-preserving local lifetime or alias shape that explains the two loop homes. Private evidence and sources: /tmp/br-dec11-6g-evidence/.",
   "by": "manual-94f5f65f67e7427a",
@@ -5674,24 +5606,6 @@
   "score_before": 20260,
   "score_after": 20260,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1870382a8b724f19298694fc98ed51de376f6331f3f40c3afbcb441ce9253277"
- },
- {
-  "function": "func_8000F198",
-  "text": "WARNING: Do not submit the 11130 `inner_loop_invariant_inline` proof candidate at /tmp/brunswick-func_8000F198-helper-live-arguments/unsafe-inner-loop-invariant-inline-11130.c without proving D_80073288 immutable across calls. It moves `temp_fs1 = D_80073288` from before the loop into each iteration. Target loads D_80073288 once into $fs1 before loop label .L8000F200; re-reading after helper calls may change behavior. Exclude inner_loop_invariant_inline for this function unless the global lifetime is established.",
-  "by": "manual-2e734dd4a73441eb",
-  "created_at": 1796993093.229384,
-  "score_before": 12100,
-  "score_after": 11140,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
-  "function": "func_8000F198",
-  "text": "Coordinator-directed temporary pause for Sol to repair inner_loop_invariant_inline safety. Faithful saved best is 11140 at /tmp/brunswick-func_8000F198-helper-live-arguments/faithful-saved-11140.c. The unsafe 11130 candidate and minimal target/source repro are in the same evidence directory; exclude inner_loop_invariant_inline here until D_80073288 immutability is established. Also continue excluding the other stale unsafe families documented above. Exact not reached.",
-  "by": "manual-2e734dd4a73441eb",
-  "created_at": 1796993126.466847,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
  },
  {
   "function": "func_80051938",
@@ -5924,15 +5838,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36c1383c26d5b3ed523b5abf5d6afc85bd79ef473d18d77e26cdfbb2ef920f52"
  },
  {
-  "function": "func_8000F198",
-  "text": "Unsafe family warning: bogus_base_ptr_deref_strip produced a lower score by changing `(*__base_D_80099130) += var_a2_2` into `(char *)__base_D_80099130 += var_a2_2`. The former writes through the pointer to the global value; the latter mutates the local pointer. This changes program behavior. Do not submit or use this family for this function until repaired. Repro: /tmp/brunswick-func_8000F198-bogus-base-ptr-deref-strip/. Alternate-profile safe proof began at 9750; this child scored 9370, but is unfaithful.",
-  "by": "manual-4943a8fcebe34df6",
-  "created_at": 1797001990.513148,
-  "score_before": 11140,
-  "score_after": 11135,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
   "function": "freeMatchingScoreNode",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1734 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2074 under its own settings (the saved C: 240); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6003,15 +5908,6 @@
   "score_before": 1155,
   "score_after": 1021,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
- },
- {
-  "function": "func_8000F198",
-  "text": "Released for safety repair; see the app warning and preserved repro at /tmp/brunswick-func_8000F198-bogus-base-ptr-deref-strip/.",
-  "by": "manual-4943a8fcebe34df6",
-  "created_at": 1797002045.031337,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
  },
  {
   "function": "weightedTripleScore",
@@ -6695,15 +6591,6 @@
   "score_before": 29235,
   "score_after": 25995,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2d56d27d454207c404df752587d0e7f0d1c09b86a82e0cd9d96caaf446f7a86b"
- },
- {
-  "function": "func_8000F198",
-  "text": "Profile probe: this saved C scores 7795 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 11135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002914.577129,
-  "score_before": 11135,
-  "score_after": 7795,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
  },
  {
   "function": "func_80053D90",
@@ -10909,24 +10796,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
  },
  {
-  "function": "func_8000F198",
-  "text": "Hand-off of func_8000F198: best 10905 (221 differing rows) in /tmp/dd-br-dec13-p5b-evidence/saved-best-10905.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s4, 0x20($sp) | sw $ra, 0x2c($sp)\n  < | move $s4, $zero | \n  < | lui $v0, %hi(D_8007CCD8) | \n  i | sw $ra, 0x2c($sp) | sw $s6, 0x28($sp)\n  i | sw $s6, 0x28($sp) | sw $s5, 0x24($sp)\n  i | sw $s5, 0x24($sp) | sw $s4, 0x20($sp)\n  > |  | lui $at, %hi(D_8007CCD8)\n  > |  | sw $zero, %lo(D_8007CCD8)($at)\n  | | sw $zero, %lo(D_8007CCD8)($v0) | move $s3, $zero\n  r | lui $v0, %hi(D_8007C458) | lui $s0, %hi(D_8007C458)\n  r | addiu $s0, $v0, %lo(D_8007C458) | addiu $s0, $s0, %lo(D_8007C458)\n  i | addiu $s5, $zero, 1 | addiu $s6, $s6, %lo(D_8007CCD4)\n  r | lui $s3, %hi(D_8007CCD0) | lui $s2, %hi(D_8007CCD0)\n  > |  | addiu $s2, $s2, %lo(D_8007CCD0)\n  > |  | addiu $s1, $s1, %lo(D_80099130)\n  r | lui $s2, %hi(D_80099132) | lui $s4, %hi(D_80099132)\n  > |  | addiu $s4, $s4, %lo(D_80099132)\n  o |  | lui $at, %hi(D_80073288)\n  > |  | ldc1 $f20, %lo(D_80073288)($at)\n  r | mtc1 $zero, $f20 | mtc1 $zero, $f22\n  r | mtc1 $zero, $f21 | mtc1 $zero, $f23\n  o | lui $at, %hi(D_80073288) | addiu $s5, $zero, 1\n  < | ldc1 $f22, %lo(D_80073288)($at) | \n  r | bnez $s4, 0x5bc | bnez $s3, 0x5c4\n  o |  | nop\n  r | c.le.d $f20, $f0 | c.le.d $f22, $f0\n  i | bc1f .Lac | bc1f .Lc0\n  o | lui $v0, %hi(D_8007C3F8) | nop\n  r | c.lt.d $f0, $f22 | c.lt.d $f0, $f20\n  o |  | lui $v0, %hi(D_8007C3F8)\n  r | ldc1 $f6, 0x10($s0) | ldc1 $f4, 0x10($s0)\n  r | c.lt.d $f6, $f0 | c.lt.d $f4, $f0\n  o |  | nop\n  r | ldc1 $f4, %lo(D_80073298)($at) | ldc1 $f0, %lo(D_80073298)($at)\n  r | mul.d $f4, $f6, $f4 | mul.d $f0, $f4, $f0\n  > |  | trunc.w.d $f2, $f0\n  > |  | mfc1 $t0, $f2\n  < | lw $v0, %lo(D_8007CCD4)($s6) | \n  r | trunc.w.d $f18, $f0 | trunc.w.d $f2, $f0\n  r | mfc1 $a3, $f18 | mfc1 $a3, $f2\n  ... 181 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (17 rows):\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (1.60), pseudo 88 (1.71)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $f4 where the target has $f6 (8 rows):\n  why not $f6: block-local: local-alloc gives quantities registers in priority order and $f6 was taken or tied up in that block (also in $f6: pseudo 252 (0.67), pseudo 260 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f6: block-local: local-alloc gives quantities registers in priority order and $f6 was taken or tied up in that block (also in $f6: pseudo 252 (0.67), pseudo 260 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f6: $f6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (7 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 84 (1.30), pseudo 87 (1.71)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 84 (1.30), pseudo 87 (1.71)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in ",
-  "by": "manual-b28c10ce7c4b4a9d",
-  "created_at": 1797125922.98361,
-  "score_before": 11135,
-  "score_after": 10905,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
-  "function": "func_8000F198",
-  "text": "handed off at 10905: see the note (6 approaches tried)",
-  "by": "manual-b28c10ce7c4b4a9d",
-  "created_at": 1797125923.02844,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
   "function": "func_800149E4",
   "text": "Additional extent caveat: D_8008ED80 is recorded as a 4-byte data unit, but downstream func_80042FC4 reads through base+0x40 and writes base+0x324. Those accesses suggest a larger runtime structure, but adjacent accesses alone do not establish its declared C object extent; do not infer a larger object without independent evidence.",
   "by": "manual-31c954b34708408d",
@@ -14124,14 +13993,6 @@
   "score_after": 6715
  },
  {
-  "function": "func_8000F198",
-  "text": "Profile probe: this saved C scores 7185 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (442 functions of this project were built with it), 10905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797269196.917284,
-  "score_before": 10905,
-  "score_after": 7185
- },
- {
   "function": "func_80013E40",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 29235 under its own settings, so func_80013E40 now builds with it (this function only; score 25995). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -14723,14 +14584,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f25096812fc53ae9d463617ef9b6c5015265f1c98ebf6084784d6920d51d1992"
  },
  {
-  "function": "func_8000F198",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched. Own profile (gcc-2.7.2-kmc) best stays 10565. try_compiler with sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) scores a cleaned base-pointer rewrite (char *b = D_8007C458, offsets 0x0/0x10/0x18/0x28/0x60-0x88/0x90, lim = D_80073288) at 4465, then 2445 (93.5%). Remaining diffs: target keeps 0.0 in $f20 via mtc1 $zero and lim in $f22; a local f64 zero = 0.0 moved the constant to rdata with no gain. The 2445 source was not saved as a candidate.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278241.671385,
-  "score_before": 10565,
-  "score_after": 10565
- },
- {
   "function": "func_80013E40",
   "text": "Unmatched, not worked. One compile_patch (a no-op trailing newline) on revision fc46b5d18813472b6682 gave 19527 (48.4%) under the function's own profile. Target 379 insns vs 343. First diff: stack frame -0x10 target vs -0x18 candidate, and the RDP command pointer register ($t7 in target, $a2 in candidate). Next step: try_local_repairs(stack_padding, spill_normalization) on revision b6acc686e5ae5854d92b, then test try_compiler sn-n64-281 -mfp64 with the candidate source.",
   "by": "claude-haiku-69",
@@ -15154,15 +15007,6 @@
   "score_after": 1070
  },
  {
-  "function": "func_8000F198",
-  "text": "Not matched. Under its own profile (gcc-2.7.2-kmc) the zero-local rewrite scored 12822, worse than saved best 10565 (restore saved best before continuing). Under sn-n64-281 (try_compiler) the cleaned base-pointer C scored 2445, the best measured so far. Remaining diff there: target keeps 0.0 live in $f20 (mtc1 $zero,$f20 twice) and D_80073288 in $f22; the candidate loads lim into $f20. Target also loads D_80099130 before D_80099132 and uses a 0x40 frame with s3-s6 saved. Next step: under sn-n64-281 only, apply the zero-local change and check whether the 0.0 live register moves to $f20; then fix the frame size (0x40) and callee-saved set before touching the D_80099130/32 load order.\nhoisted 0.0 to a live local f64 zero and rewrote the comparisons to use it (compiled under function's own profile)\nscore 12822 vs saved best 10565: worse; frame 0x30 instead of 0x40, missing sw s3-s6 saves",
-  "by": "claude-haiku-69",
-  "created_at": 1797283604.507998,
-  "score_before": 10905,
-  "score_after": 10905,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
   "function": "func_80052C50",
   "text": "Cannot get closer in this session: the saved best (14531) is a 440-instruction m2c draft full of artifacts, and the only real compile I ran so far (a stub, 43865) shows there is no working structure to tune. Matching needs a full structural rewrite from the 440-instruction target asm (Huffman-style code-table builder: length counting into D_800A2920[17], offset table in D_800A2E80, per-sub-table allocation via func_80054624 with failure path calling func_80053330). That is more than this session's remaining effort allows, so I am releasing it for a later pass. Next step: get_assembly in chunks, then write a clean structured version of the count/offset/fill loops and compile it before touching registers. Also: my verification compile replaced the working candidate with a stub (rev 31b71bcd79ba34e5584a, 43865); the saved best 14531 (rev ba0d31da1b6525d71b64) is untouched.",
   "by": "claude-haiku-69",
@@ -15422,14 +15266,6 @@
   "created_at": 1797284699.9101188,
   "score_before": 12442,
   "score_after": 5215
- },
- {
-  "function": "func_8000F198",
-  "text": "Profile probe: this saved C scores 2445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (467 functions of this project were built with it), 10565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284741.5178182,
-  "score_before": 10565,
-  "score_after": 2445
  },
  {
   "function": "func_80053338",
@@ -15723,15 +15559,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b539925fae4d97ceec9143ee4370501e7b214a0469d259abcbef6de220249319"
  },
  {
-  "function": "func_8000F198",
-  "text": "Profile probe: this saved C scores 2445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 10565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743855.957673,
-  "score_before": 10565,
-  "score_after": 2445,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
- },
- {
   "function": "func_8000436C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 38113 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 43284 under its own settings (the saved C: 27635); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15847,15 +15674,6 @@
   "score_before": 10125,
   "score_after": 4225,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_8000F198",
-  "text": "Profile probe: this saved C scores 2445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 10565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796744.442285,
-  "score_before": 10565,
-  "score_after": 2445,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
  },
  {
   "function": "func_8000436C",
@@ -20769,5 +20587,187 @@
   "score_before": 7150,
   "score_after": 4684,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3544ff43f2def55905d5ceeb2ef542096ce8b773f00a166fba87fd3b92ad6e0a"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Profile probe: this saved C scores 18552 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 26475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345967.4059021,
+  "score_before": 26475,
+  "score_after": 18552
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Profile probe: this saved C scores 13524 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 22975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346077.769844,
+  "score_before": 22975,
+  "score_after": 13524
+ },
+ {
+  "function": "func_8000F198",
+  "text": "WARNING: Do not submit the KMC prove_chain helper_live_arguments candidate. It rewrites the target no-argument `func_80010274()` call as a three-argument call (`temp_a0_3, var_a2_2, temp_ft5_4`). Target/callee evidence shows func_80010274 operates on global D_8007C458, with no incoming arguments. Unsafe full candidate and diff preserved at /tmp/dd-br-dec11-4n/unsafe-helper-live-arguments.c and .diff. Proof-chain score 11877 is not faithful. The saved best remains the faithful 21282 source.",
+  "by": "manual-cd9684109b794ff5",
+  "created_at": 1796990221.884777,
+  "score_before": 22975,
+  "score_after": 21282,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "WARNING: A second KMC prove_chain candidate must not be submitted. The 160-family chain (unsafe final 12262 at /tmp/brunswick-func_8000F198-helper-live-arguments/unsafe-extern-ptr-to-array-final-12262.c) changes D_8007CCD0 from an external pointer variable to an external array, but target assembly loads the pointer stored at D_8007CCD0. The extern_ptr_to_array step is semantically unfaithful. The first symbol_address_local step may be faithful but needs an isolated proof.",
+  "by": "manual-ec5146f8cc0f4740",
+  "created_at": 1796990745.475872,
+  "score_before": 21282,
+  "score_after": 21282
+ },
+ {
+  "function": "func_8000F198",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Coordinator-directed temporary pause to free the worker slot for the Rust safety repair. Faithful saved best remains 21282 at /tmp/brunswick-func_8000F198-helper-live-arguments/faithful-saved-21282.c. Exclude helper_live_arguments and allocation_lever (known unsafe) and extern_ptr_to_array for this function; proof candidates are preserved and warnings are on the function. Exact not reached; resume from faithful saved best after the repair and pin are available.",
+  "by": "manual-ec5146f8cc0f4740",
+  "created_at": 1796990830.251701,
+  "score_before": 21282,
+  "score_after": 21282
+ },
+ {
+  "function": "func_8000F198",
+  "text": "WARNING: Do not submit the 11095 KMC proof candidate at /tmp/brunswick-func_8000F198-helper-live-arguments/unsafe-pointer-local-merge-final-11095.c. pointer_local_merge reuses `__base_D_80099132` (initially &D_80099132) as a table-cell pointer in the else-if branch, then later loop iterations dereference it as the global counter. This changes behavior. The bounded chain also had repeated_block_order_swap_one 12100\u219211600 and pointer_update_load_first\u219211395; those edits need isolated review.",
+  "by": "manual-f1032fe36a8d41b7",
+  "created_at": 1796991867.640933,
+  "score_before": 21282,
+  "score_after": 12100,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Minimal pointer_local_merge safety repro is preserved at /tmp/brunswick-func_8000F198-helper-live-arguments/pointer-local-merge-minimal-{base-11395.c,unsafe.c,diff,evidence.txt}. It overwrites the saved &D_80099132 pointer local with a table-cell pointer, then the next loop iteration uses that table cell as the counter; target reloads D_80099132 through $s2. Exclude pointer_local_merge on this source until the family handles alias/lifetime correctly. Full proof candidate 11095 is unsafe and must not be submitted.",
+  "by": "manual-f1032fe36a8d41b7",
+  "created_at": 1796991961.741088,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Coordinator-directed temporary release for Sol to fix pointer_local_merge safety. Faithful best is 12100. Unsafe pointer_local_merge evidence is in /tmp/brunswick-func_8000F198-helper-live-arguments/pointer-local-merge-minimal-evidence.txt. Exclude helper_live_arguments, allocation_lever, extern_ptr_to_array, and pointer_local_merge in future proof searches until safe. Exact not reached.",
+  "by": "manual-f1032fe36a8d41b7",
+  "created_at": 1796991968.75729,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "WARNING: Do not submit the 11130 `inner_loop_invariant_inline` proof candidate at /tmp/brunswick-func_8000F198-helper-live-arguments/unsafe-inner-loop-invariant-inline-11130.c without proving D_80073288 immutable across calls. It moves `temp_fs1 = D_80073288` from before the loop into each iteration. Target loads D_80073288 once into $fs1 before loop label .L8000F200; re-reading after helper calls may change behavior. Exclude inner_loop_invariant_inline for this function unless the global lifetime is established.",
+  "by": "manual-2e734dd4a73441eb",
+  "created_at": 1796993093.229384,
+  "score_before": 12100,
+  "score_after": 11140,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Coordinator-directed temporary pause for Sol to repair inner_loop_invariant_inline safety. Faithful saved best is 11140 at /tmp/brunswick-func_8000F198-helper-live-arguments/faithful-saved-11140.c. The unsafe 11130 candidate and minimal target/source repro are in the same evidence directory; exclude inner_loop_invariant_inline here until D_80073288 immutability is established. Also continue excluding the other stale unsafe families documented above. Exact not reached.",
+  "by": "manual-2e734dd4a73441eb",
+  "created_at": 1796993126.466847,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Unsafe family warning: bogus_base_ptr_deref_strip produced a lower score by changing `(*__base_D_80099130) += var_a2_2` into `(char *)__base_D_80099130 += var_a2_2`. The former writes through the pointer to the global value; the latter mutates the local pointer. This changes program behavior. Do not submit or use this family for this function until repaired. Repro: /tmp/brunswick-func_8000F198-bogus-base-ptr-deref-strip/. Alternate-profile safe proof began at 9750; this child scored 9370, but is unfaithful.",
+  "by": "manual-4943a8fcebe34df6",
+  "created_at": 1797001990.513148,
+  "score_before": 11140,
+  "score_after": 11135,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Released for safety repair; see the app warning and preserved repro at /tmp/brunswick-func_8000F198-bogus-base-ptr-deref-strip/.",
+  "by": "manual-4943a8fcebe34df6",
+  "created_at": 1797002045.031337,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Profile probe: this saved C scores 7795 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 11135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002914.577129,
+  "score_before": 11135,
+  "score_after": 7795,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Hand-off of func_8000F198: best 10905 (221 differing rows) in /tmp/dd-br-dec13-p5b-evidence/saved-best-10905.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s4, 0x20($sp) | sw $ra, 0x2c($sp)\n  < | move $s4, $zero | \n  < | lui $v0, %hi(D_8007CCD8) | \n  i | sw $ra, 0x2c($sp) | sw $s6, 0x28($sp)\n  i | sw $s6, 0x28($sp) | sw $s5, 0x24($sp)\n  i | sw $s5, 0x24($sp) | sw $s4, 0x20($sp)\n  > |  | lui $at, %hi(D_8007CCD8)\n  > |  | sw $zero, %lo(D_8007CCD8)($at)\n  | | sw $zero, %lo(D_8007CCD8)($v0) | move $s3, $zero\n  r | lui $v0, %hi(D_8007C458) | lui $s0, %hi(D_8007C458)\n  r | addiu $s0, $v0, %lo(D_8007C458) | addiu $s0, $s0, %lo(D_8007C458)\n  i | addiu $s5, $zero, 1 | addiu $s6, $s6, %lo(D_8007CCD4)\n  r | lui $s3, %hi(D_8007CCD0) | lui $s2, %hi(D_8007CCD0)\n  > |  | addiu $s2, $s2, %lo(D_8007CCD0)\n  > |  | addiu $s1, $s1, %lo(D_80099130)\n  r | lui $s2, %hi(D_80099132) | lui $s4, %hi(D_80099132)\n  > |  | addiu $s4, $s4, %lo(D_80099132)\n  o |  | lui $at, %hi(D_80073288)\n  > |  | ldc1 $f20, %lo(D_80073288)($at)\n  r | mtc1 $zero, $f20 | mtc1 $zero, $f22\n  r | mtc1 $zero, $f21 | mtc1 $zero, $f23\n  o | lui $at, %hi(D_80073288) | addiu $s5, $zero, 1\n  < | ldc1 $f22, %lo(D_80073288)($at) | \n  r | bnez $s4, 0x5bc | bnez $s3, 0x5c4\n  o |  | nop\n  r | c.le.d $f20, $f0 | c.le.d $f22, $f0\n  i | bc1f .Lac | bc1f .Lc0\n  o | lui $v0, %hi(D_8007C3F8) | nop\n  r | c.lt.d $f0, $f22 | c.lt.d $f0, $f20\n  o |  | lui $v0, %hi(D_8007C3F8)\n  r | ldc1 $f6, 0x10($s0) | ldc1 $f4, 0x10($s0)\n  r | c.lt.d $f6, $f0 | c.lt.d $f4, $f0\n  o |  | nop\n  r | ldc1 $f4, %lo(D_80073298)($at) | ldc1 $f0, %lo(D_80073298)($at)\n  r | mul.d $f4, $f6, $f4 | mul.d $f0, $f4, $f0\n  > |  | trunc.w.d $f2, $f0\n  > |  | mfc1 $t0, $f2\n  < | lw $v0, %lo(D_8007CCD4)($s6) | \n  r | trunc.w.d $f18, $f0 | trunc.w.d $f2, $f0\n  r | mfc1 $a3, $f18 | mfc1 $a3, $f2\n  ... 181 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (17 rows):\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (1.60), pseudo 88 (1.71)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $f4 where the target has $f6 (8 rows):\n  why not $f6: block-local: local-alloc gives quantities registers in priority order and $f6 was taken or tied up in that block (also in $f6: pseudo 252 (0.67), pseudo 260 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f6: block-local: local-alloc gives quantities registers in priority order and $f6 was taken or tied up in that block (also in $f6: pseudo 252 (0.67), pseudo 260 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f6: $f6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (7 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 84 (1.30), pseudo 87 (1.71)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 84 (1.30), pseudo 87 (1.71)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in ",
+  "by": "manual-b28c10ce7c4b4a9d",
+  "created_at": 1797125922.98361,
+  "score_before": 11135,
+  "score_after": 10905,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "handed off at 10905: see the note (6 approaches tried)",
+  "by": "manual-b28c10ce7c4b4a9d",
+  "created_at": 1797125923.02844,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Profile probe: this saved C scores 7185 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (442 functions of this project were built with it), 10905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797269196.917284,
+  "score_before": 10905,
+  "score_after": 7185
+ },
+ {
+  "function": "func_8000F198",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched. Own profile (gcc-2.7.2-kmc) best stays 10565. try_compiler with sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) scores a cleaned base-pointer rewrite (char *b = D_8007C458, offsets 0x0/0x10/0x18/0x28/0x60-0x88/0x90, lim = D_80073288) at 4465, then 2445 (93.5%). Remaining diffs: target keeps 0.0 in $f20 via mtc1 $zero and lim in $f22; a local f64 zero = 0.0 moved the constant to rdata with no gain. The 2445 source was not saved as a candidate.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278241.671385,
+  "score_before": 10565,
+  "score_after": 10565
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Not matched. Under its own profile (gcc-2.7.2-kmc) the zero-local rewrite scored 12822, worse than saved best 10565 (restore saved best before continuing). Under sn-n64-281 (try_compiler) the cleaned base-pointer C scored 2445, the best measured so far. Remaining diff there: target keeps 0.0 live in $f20 (mtc1 $zero,$f20 twice) and D_80073288 in $f22; the candidate loads lim into $f20. Target also loads D_80099130 before D_80099132 and uses a 0x40 frame with s3-s6 saved. Next step: under sn-n64-281 only, apply the zero-local change and check whether the 0.0 live register moves to $f20; then fix the frame size (0x40) and callee-saved set before touching the D_80099130/32 load order.\nhoisted 0.0 to a live local f64 zero and rewrote the comparisons to use it (compiled under function's own profile)\nscore 12822 vs saved best 10565: worse; frame 0x30 instead of 0x40, missing sw s3-s6 saves",
+  "by": "claude-haiku-69",
+  "created_at": 1797283604.507998,
+  "score_before": 10905,
+  "score_after": 10905,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Profile probe: this saved C scores 2445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (467 functions of this project were built with it), 10565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284741.5178182,
+  "score_before": 10565,
+  "score_after": 2445
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Profile probe: this saved C scores 2445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 10565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743855.957673,
+  "score_before": 10565,
+  "score_after": 2445,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
+ },
+ {
+  "function": "func_8000F198",
+  "text": "Profile probe: this saved C scores 2445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 10565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796744.442285,
+  "score_before": 10565,
+  "score_after": 2445,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d6f40c330e9de29de549ef00fea1d8b8c63fe716e354525470c0830a33bc6a2e"
  }
 ]
