@@ -1740,14 +1740,6 @@
   "score_after": 110
  },
  {
-  "function": "sinF64",
-  "text": "Profile probe: this saved C scores 1105 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795642007.491689,
-  "score_before": 1455,
-  "score_after": 1105
- },
- {
   "function": "startFormattedTextBlock",
   "text": "Profile probe: this saved C scores 160 under sn-n64-281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2346,14 +2338,6 @@
   "created_at": 1796345555.718302,
   "score_before": 1551,
   "score_after": 1247
- },
- {
-  "function": "sinF64",
-  "text": "Profile probe: this saved C scores 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345559.881475,
-  "score_before": 1455,
-  "score_after": 825
  },
  {
   "function": "waitFrames",
@@ -6398,15 +6382,6 @@
   "score_before": 75,
   "score_after": 2805,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:828ce4ca2d9a7ffbfb34289877a01b48a5851ffa9485c1ba8eca58fa0fbc421f"
- },
- {
-  "function": "sinF64",
-  "text": "Profile probe: this saved C scores 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002081.546731,
-  "score_before": 1455,
-  "score_after": 825,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
  },
  {
   "function": "awardPlacePoints",
@@ -11860,15 +11835,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
  },
  {
-  "function": "sinF64",
-  "text": "Same cordic family as func_8005A4B8. Fixed the linker diagnostic ('refers to .rdata+0x0'): the -0.5 literal caused it; using the extern D_8007A108 as the default for var_fv0_2 (and D_8007A110 under arg0>=0) removes it. Current C (q=arg0/D_8007A100 hoisted, temp_fv1=(s32)(q+var_fv0_2), two-flag &, cordicSinCos branch with negate on temp_fv1&1) scores 1710 under gcc-2.7.2-kmc -O2 mgp32/mfp32, vs saved 1455 under its own profile. Remaining diff: the target emits the D_8007A108 load and the D_8007A100 load in a different order (lui/ldc1 D_8007A108 at the top and again at row 17), and it keeps 0.0 as mtc1 $zero, not a literal. Next step: move the D_8007A108 load into the var_fv0_2 select so it is loaded once at the start, then check the add.d operand order. Untested.",
-  "by": "claude-haiku-68",
-  "created_at": 1797182696.230572,
-  "score_before": 1455,
-  "score_after": 1455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
- },
- {
   "function": "func_80042E00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Frame-union draft is far off: under gcc-2.7.2-kmc -O1 (mgp32/mfp32) it scores 5742 (1.0%). The target reads its stack arguments from 0x68-0x7c and passes 0x10/0x14 as the stack words for func_80042CB4, while the draft puts the call in a different register/frame order and copies the result through $s0 with 0x40 offsets. Not attempted further. Next step: rebuild the frame from the callee's real argument list (guess_struct or get_function section=brief for the stack-passed args) before any statement-order work.",
   "by": "claude-haiku-68",
@@ -14123,14 +14089,6 @@
   "score_after": 3031
  },
  {
-  "function": "sinF64",
-  "text": "Profile probe: this saved C scores 840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (310 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267895.653464,
-  "score_before": 1455,
-  "score_after": 840
- },
- {
   "function": "isSplitLeave",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1175 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1420 under its own settings, so func_8002BD80 now builds with it (this function only; score 1175). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -16215,14 +16173,6 @@
   "score_after": 4075
  },
  {
-  "function": "sinF64",
-  "text": "Profile probe: this saved C scores 345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284488.673453,
-  "score_before": 1155,
-  "score_after": 345
- },
- {
   "function": "func_8005A4B8",
   "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -16680,15 +16630,6 @@
   "score_before": 790,
   "score_after": 3031,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
- },
- {
-  "function": "sinF64",
-  "text": "Profile probe: this saved C scores 345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743782.6877382,
-  "score_before": 1155,
-  "score_after": 345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
  },
  {
   "function": "func_80042E00",
@@ -20769,5 +20710,64 @@
   "created_at": 1797267752.9541519,
   "score_before": 850,
   "score_after": 775
+ },
+ {
+  "function": "sinF64",
+  "text": "Profile probe: this saved C scores 1105 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795642007.491689,
+  "score_before": 1455,
+  "score_after": 1105
+ },
+ {
+  "function": "sinF64",
+  "text": "Profile probe: this saved C scores 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345559.881475,
+  "score_before": 1455,
+  "score_after": 825
+ },
+ {
+  "function": "sinF64",
+  "text": "Profile probe: this saved C scores 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002081.546731,
+  "score_before": 1455,
+  "score_after": 825,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
+ },
+ {
+  "function": "sinF64",
+  "text": "Same cordic family as func_8005A4B8. Fixed the linker diagnostic ('refers to .rdata+0x0'): the -0.5 literal caused it; using the extern D_8007A108 as the default for var_fv0_2 (and D_8007A110 under arg0>=0) removes it. Current C (q=arg0/D_8007A100 hoisted, temp_fv1=(s32)(q+var_fv0_2), two-flag &, cordicSinCos branch with negate on temp_fv1&1) scores 1710 under gcc-2.7.2-kmc -O2 mgp32/mfp32, vs saved 1455 under its own profile. Remaining diff: the target emits the D_8007A108 load and the D_8007A100 load in a different order (lui/ldc1 D_8007A108 at the top and again at row 17), and it keeps 0.0 as mtc1 $zero, not a literal. Next step: move the D_8007A108 load into the var_fv0_2 select so it is loaded once at the start, then check the add.d operand order. Untested.",
+  "by": "claude-haiku-68",
+  "created_at": 1797182696.230572,
+  "score_before": 1455,
+  "score_after": 1455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
+ },
+ {
+  "function": "sinF64",
+  "text": "Profile probe: this saved C scores 840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (310 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267895.653464,
+  "score_before": 1455,
+  "score_after": 840
+ },
+ {
+  "function": "sinF64",
+  "text": "Profile probe: this saved C scores 345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284488.673453,
+  "score_before": 1155,
+  "score_after": 345
+ },
+ {
+  "function": "sinF64",
+  "text": "Profile probe: this saved C scores 345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743782.6877382,
+  "score_before": 1155,
+  "score_after": 345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
  }
 ]
