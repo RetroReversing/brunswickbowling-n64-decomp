@@ -9905,15 +9905,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a129af23dab10c7eb3ee7d940efa0315775acee00e27bab5f6b5651b3f768885"
  },
  {
-  "function": "func_800207E0",
-  "text": "Loop logic decoded: for i<0xF: t=func_800205E0(arg0,i,arg2,arg3) (a2/a3 carry over between outer iterations); return 0 if t[0]==0&&t[1]==0; then inner scan of table D_8007DA48 (stride 0x1C4, count D_8007DA40) matching t[0]==p[8] && t[1]==p[9] returns 1. Clean C scores 3582-4943; the saved m2c 1465 is the best. Target keeps arg0 in s3, table base in s1, D40 hoisted in s2, no extra frame slot; ours put arg0 in s1 and grew the frame to 0x30.",
-  "by": "claude-haiku-69",
-  "created_at": 1797187162.97502,
-  "score_before": 1489,
-  "score_after": 1489,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34fafb6120fc2ab51bd3ee3beeb826fdbd8c7429d57248a90824261bf50f0eb0"
- },
- {
   "function": "func_8000F968",
   "text": "No match. Target is a 4-iteration outer loop (i=1..3) with one 72-byte (0x48) entry copy per pass: entry[old] = entry[old-1], then D_80099140++. Per pass: BB04[B210]=old; B214[B210]=0x10 (both u16). Inner copy is 4x16-byte blocks from a1-0x48 to a1 while a2!=a1-8, then an 8-byte tail. Uses $s0 (saved in a frame of 8). Tried: struct copy (2820), word-pointer loop with end pointer (4410), word-pointer with a3 precomputed (4215), byte-pointer loop (4230). All lose the register/order details against the saved 2605 m2c-shaped C. Remaining diffs: the target computes a2/a3 before the BB04/B214 stores, reads D_80099140 twice (lhu for index and lhu for store value), and the dead D_8007B210 increment at the bottom (lw+addiu, no store) cannot be reproduced yet. Next step: start from the saved best (rev b86c0174c62d71c173b1) and try compile_variants that reorder the two u16 stores relative to the a2/a3 computation, leaving the inner loop unchanged.\nhand-written pointer loops (struct copy, word/byte pointers, end pointers)\nall scored 2820-4410, worse than saved 2605",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 2063,
   "score_after": 2217,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
+ },
+ {
+  "function": "func_800207E0",
+  "text": "Loop logic decoded: for i<0xF: t=func_800205E0(arg0,i,arg2,arg3) (a2/a3 carry over between outer iterations); return 0 if t[0]==0&&t[1]==0; then inner scan of table D_8007DA48 (stride 0x1C4, count D_8007DA40) matching t[0]==p[8] && t[1]==p[9] returns 1. Clean C scores 3582-4943; the saved m2c 1465 is the best. Target keeps arg0 in s3, table base in s1, D40 hoisted in s2, no extra frame slot; ours put arg0 in s1 and grew the frame to 0x30.",
+  "by": "claude-haiku-69",
+  "created_at": 1797187162.97502,
+  "score_before": 1489,
+  "score_after": 1489,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34fafb6120fc2ab51bd3ee3beeb826fdbd8c7429d57248a90824261bf50f0eb0"
  }
 ]
