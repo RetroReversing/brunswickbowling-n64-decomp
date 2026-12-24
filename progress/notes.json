@@ -3245,14 +3245,6 @@
   "score_after": 3341
  },
  {
-  "function": "decompressStream",
-  "text": "Profile probe: this saved C scores 4313 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 5493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345779.268406,
-  "score_before": 5493,
-  "score_after": 4313
- },
- {
   "function": "objBuildPoseMatrix",
   "text": "Profile probe: this saved C scores 6585 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -13430,15 +13422,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:55b421652a90319e990713feb6c50c732e9c1a943a127d853c8e734e3c9a212b"
  },
  {
-  "function": "decompressStream",
-  "text": "Hand-rewritten C (for-loop, flattened do/while, no __base_ temporaries, D_800A3864 read directly) scored 6822, worse than the saved 5493 m2c-style draft; the target keeps many more callee-saved regs (s0-s7, fp, frame 0x38), so the variable set in the draft is closer than my rewrite. Compile error with M2C_UNK (undefined in plain source) \u2014 use s32. Next step: start from the saved 5493 draft and do not flatten; the closer 4313 result under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is still untested with try_compiler.\nhand-flattened rewrite of the decompression loop\n6822 worse than saved 5493; compile error on M2C_UNK fixed",
-  "by": "claude-haiku-69",
-  "created_at": 1797193738.050239,
-  "score_before": 6377,
-  "score_after": 6377,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86af5ec6e0dfe9b22cc876b76cb915f31d1dc59b01eda7cfd6ea77d74f3be194"
- },
- {
   "function": "serviceCartMailbox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C attempt this turn. The target is a state machine that polls MMIO at 0xB1FFFFF0 and writes 0xB1FFFFFC, with a 10-case switch (index r0-16, cases 16..25) dispatched through a jump table at D_80079CC0. read_data cannot read D_80079CC0 (\"not in a loaded part of the ROM\"), so the case-to-target mapping is unverified. The saved C's switch cases are guesses, and its repair artifacts (__fence_, __repair_rows) don't reflect the target. Next step: get the jump table bytes (split the ROM segment or report_data_region for D_80079CC0) before tuning the switch; then rewrite the outer loop as: wait while get()==0 (spinDelay 0x3E8); r0==2 branch; else store 0x101, spin while get()==r0, then dispatch on r0-16.",
   "by": "claude-haiku-68",
@@ -15333,14 +15316,6 @@
   "score_after": 9420
  },
  {
-  "function": "decompressStream",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 4313 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5493 under its own settings, so func_800546B8 now builds with it (this function only; score 4313). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268746.248842,
-  "score_before": 5493,
-  "score_after": 4313
- },
- {
   "function": "handleSlotMessage",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4601 under its own settings, so func_8002B078 now builds with it (this function only; score 1010). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -17193,14 +17168,6 @@
   "score_after": 3755
  },
  {
-  "function": "decompressStream",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2980 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4917 under its own settings (the saved C: 675); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284608.50634,
-  "score_before": 675,
-  "score_after": 2980
- },
- {
   "function": "func_8001A12C",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3110 under its own settings, so func_8001A12C now builds with it (this function only; score 2420). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
@@ -17616,15 +17583,6 @@
   "score_before": 1690,
   "score_after": 680,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffdc4daa7c0be7bba0bfc75320e8946156da1a9ad9c3870dc2e9a8e387ee06ee"
- },
- {
-  "function": "decompressStream",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2980 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4917 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743816.502521,
-  "score_before": 560,
-  "score_after": 2980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86af5ec6e0dfe9b22cc876b76cb915f31d1dc59b01eda7cfd6ea77d74f3be194"
  },
  {
   "function": "func_80049C50",
@@ -20769,5 +20727,47 @@
   "created_at": 1797267876.5042639,
   "score_before": 950,
   "score_after": 730
+ },
+ {
+  "function": "decompressStream",
+  "text": "Profile probe: this saved C scores 4313 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 5493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345779.268406,
+  "score_before": 5493,
+  "score_after": 4313
+ },
+ {
+  "function": "decompressStream",
+  "text": "Hand-rewritten C (for-loop, flattened do/while, no __base_ temporaries, D_800A3864 read directly) scored 6822, worse than the saved 5493 m2c-style draft; the target keeps many more callee-saved regs (s0-s7, fp, frame 0x38), so the variable set in the draft is closer than my rewrite. Compile error with M2C_UNK (undefined in plain source) \u2014 use s32. Next step: start from the saved 5493 draft and do not flatten; the closer 4313 result under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is still untested with try_compiler.\nhand-flattened rewrite of the decompression loop\n6822 worse than saved 5493; compile error on M2C_UNK fixed",
+  "by": "claude-haiku-69",
+  "created_at": 1797193738.050239,
+  "score_before": 6377,
+  "score_after": 6377,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86af5ec6e0dfe9b22cc876b76cb915f31d1dc59b01eda7cfd6ea77d74f3be194"
+ },
+ {
+  "function": "decompressStream",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 4313 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5493 under its own settings, so func_800546B8 now builds with it (this function only; score 4313). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268746.248842,
+  "score_before": 5493,
+  "score_after": 4313
+ },
+ {
+  "function": "decompressStream",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2980 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4917 under its own settings (the saved C: 675); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284608.50634,
+  "score_before": 675,
+  "score_after": 2980
+ },
+ {
+  "function": "decompressStream",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2980 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4917 under its own settings (the saved C: 560); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743816.502521,
+  "score_before": 560,
+  "score_after": 2980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86af5ec6e0dfe9b22cc876b76cb915f31d1dc59b01eda7cfd6ea77d74f3be194"
  }
 ]
