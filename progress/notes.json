@@ -8375,15 +8375,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:51726207e4589d041bdbf73ab2827d8e1fac792ddcbb09795aa2ddd979028321"
  },
  {
-  "function": "func_8001A12C",
-  "text": "Saved best 4833 is the handoff C (machine draft with M2C_FIELD(&D_800827A4, ...)); the sn-n64-281 probe gave 4707. Rewriting the reads with `base = D_800827A4` and raw offsets gave 5715 and 6225 (worse): the compiler folds D_800827A4+0x5AE to the absolute D_80082D52, but the target keeps base in s0 and loads lh 0x5ae(s0). Target also keeps arg0 in s3 (move s3,a0 before the first call) and saves it at 0x1c; ours keeps it in s0. Next step: keep the handoff's M2C_FIELD(&D_800827A4, s16 *, ...) reads, and copy arg0 into a local before the first call so it lands in s3.\nbase local for D_800827A4 reads\n5715 worse than 4833",
-  "by": "claude-haiku-69",
-  "created_at": 1797193554.792397,
-  "score_before": 4278,
-  "score_after": 4278,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:554298c748dffe7381b44a2127ab0dfe8107aa56aef7b7b98bb4339fcc78e0d5"
- },
- {
   "function": "func_800233FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 flags, a cleaned rewrite of the handoff C (M2C_FIELD kept, dead do-while wrappers removed) scores 3166 (74.7%); handoff saved 2748 is better. Target frame is 0x68 with saves s2@0x50, s5@0x5c, ra@0x60, s4@0x58, s3@0x54, s1@0x4c, s0@0x48; ours is 0x40. The frame needs the sp18..sp40 locals as one block of about 0x30 bytes (a struct with 4-byte fields at 0x18..0x40 plus 0x50 pointer). Next step: model those locals as one struct to reach frame 0x68, then fix s2 = arg0 and s3 = 0x53 allocation.",
   "by": "claude-haiku-69",
@@ -9195,14 +9186,6 @@
   "score_after": 3035
  },
  {
-  "function": "func_8001A12C",
-  "text": "Profile probe: this saved C scores 4562 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268641.286626,
-  "score_before": 5635,
-  "score_after": 4562
- },
- {
   "function": "func_800233FC",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 4084 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4489 under its own settings, so func_800233FC now builds with it (this function only; score 4084). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -9897,14 +9880,6 @@
   "created_at": 1797284606.0113769,
   "score_before": 3967,
   "score_after": 3755
- },
- {
-  "function": "func_8001A12C",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3110 under its own settings, so func_8001A12C now builds with it (this function only; score 2420). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "permuter",
-  "created_at": 1797284610.7521448,
-  "score_before": 3110,
-  "score_after": 2420
  },
  {
   "function": "func_8000F784",
@@ -20769,5 +20744,30 @@
   "created_at": 1797268198.029751,
   "score_before": 2993,
   "score_after": 2418
+ },
+ {
+  "function": "func_8001A12C",
+  "text": "Saved best 4833 is the handoff C (machine draft with M2C_FIELD(&D_800827A4, ...)); the sn-n64-281 probe gave 4707. Rewriting the reads with `base = D_800827A4` and raw offsets gave 5715 and 6225 (worse): the compiler folds D_800827A4+0x5AE to the absolute D_80082D52, but the target keeps base in s0 and loads lh 0x5ae(s0). Target also keeps arg0 in s3 (move s3,a0 before the first call) and saves it at 0x1c; ours keeps it in s0. Next step: keep the handoff's M2C_FIELD(&D_800827A4, s16 *, ...) reads, and copy arg0 into a local before the first call so it lands in s3.\nbase local for D_800827A4 reads\n5715 worse than 4833",
+  "by": "claude-haiku-69",
+  "created_at": 1797193554.792397,
+  "score_before": 4278,
+  "score_after": 4278,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:554298c748dffe7381b44a2127ab0dfe8107aa56aef7b7b98bb4339fcc78e0d5"
+ },
+ {
+  "function": "func_8001A12C",
+  "text": "Profile probe: this saved C scores 4562 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268641.286626,
+  "score_before": 5635,
+  "score_after": 4562
+ },
+ {
+  "function": "func_8001A12C",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2420 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3110 under its own settings, so func_8001A12C now builds with it (this function only; score 2420). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "permuter",
+  "created_at": 1797284610.7521448,
+  "score_before": 3110,
+  "score_after": 2420
  }
 ]
