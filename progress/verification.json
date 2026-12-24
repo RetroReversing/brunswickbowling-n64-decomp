@@ -127385,6 +127385,108 @@
    "vram": 2147691936,
    "unit": "code_8000EBB0_032DA0",
    "mode": "rom"
+  },
+  "func_8004E304": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798078136.328423,
+   "attempt_id": 184683632909,
+   "source_sha256": "37dadb4fbcd5ea6d82aff65438635a1f65604964e16c2255dccf28cee34056e7",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "f538b8b457c2eb0746c6b3bbed62a6ce809ae59a5dd00427d4348f491c255b07",
+   "relocations_sha256": "9d31ea5c91633a0cc4bd5819965ab9fc2936e187cbbbb63620869e87aea289ba",
+   "vram": 2147803908,
+   "unit": "code_80044808_04E304",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -129077,7 +129179,8 @@
   "8ef1824d6531fd962d9388ac2ab327ce4327ab7eaba09fb6e3197e8b9e90ec98": "typedef struct {\n    unsigned char pad_0[20];\n    s32 field_14;\n    s16 field_18;\n    u16 field_1A;\n    unsigned char pad_1C[12];\n    s32 field_28;\n    s32 field_2C;\n    unsigned char pad_30[4];\n    char *field_34;\n    unsigned char pad_38[2];\n    u16 field_3A;\n} Rec;\n\nextern s32 hudSuppressFlag;\nextern s32 tempoEventObj;\nextern char D_8008BE90[];\nextern char assignControllerText[];\nextern char D_80073D70[];\n\ns32 queueRecordDraw(void *);\nvoid setSpriteMode(void *, s32);\ns32 drawTextLine(void *, s32, s32, s32, s32, void *);\nvoid sprintfToBuffer(char *, const char *, ...);\n\nvoid func_80013CD8(Rec *arg0) {\n    char sp18[0x80];\n    s32 *sp98;\n    s32 s1;\n    s32 a1;\n    s32 old;\n    char *obj;\n    char *vt;\n    char *base;\n\n    s1 = arg0->field_18;\n    if (arg0->field_28 != -1) {\n        arg0->field_2C = hudSuppressFlag;\n        hudSuppressFlag = arg0->field_28;\n        setSpriteMode(D_8008BE90, arg0->field_28);\n    }\n    if (tempoEventObj == (s32)arg0) {\n        base = D_8008BE90;\n        *(u16 *)(base + 0x10) = arg0->field_18;\n        *(s16 *)(base + 0x12) = arg0->field_1A + 2;\n        queueRecordDraw(D_8008BE90);\n    }\n    s1 += 0x10;\n    sprintfToBuffer(sp18, D_80073D70, arg0->field_14);\n    a1 = (tempoEventObj == (s32)arg0) ? 2 : 7;\n    drawTextLine(assignControllerText, a1, 0, (s16)s1, (s16)arg0->field_1A, sp18);\n    obj = arg0->field_34;\n    vt = *(char **)obj;\n    ((void (*)(void *, s32 **))(*(void **)(vt + 0x14)))(obj + *(s16 *)(vt + 0x10), &sp98);\n    a1 = (tempoEventObj == (s32)arg0) ? 2 : 5;\n    drawTextLine(assignControllerText, a1, 2, (s16)(arg0->field_18 + arg0->field_3A), (s16)arg0->field_1A, sp98);\n    if (arg0->field_28 != -1) {\n        hudSuppressFlag = arg0->field_2C;\n    }\n}\n",
   "a849af9b83fad846633317ae32a2eabb580a5015cc315db8fadaf907ab7cd8e5": "s32 pushObjectSlot(s32, s32);\ns32 stepSpriteMotion(s32 *);\ns32 setDrawPass(s32);\nextern s32 D_800904A4;\nextern s32 D_80090C9C;\nextern s32 D_800927B4;\nextern s32 D_80092880;\nextern s32 D_80093078;\nextern s32 D_80093870;\nextern s32 D_80093C6C;\nextern s32 D_800951F0;\nextern s32 D_80095454;\nextern s32 D_80095B04;\nextern s32 D_80095B20;\n\nvoid func_80044808(s32 arg0) {\n    s32 i;\n    s32 i_b;\n    s32 k;\n\n    D_80095B20 = 1;\n    pushObjectSlot(arg0, 0);\n    setDrawPass(0x20);\n    stepSpriteMotion(&D_800951F0);\n    for (i_b = 0; i_b < D_80095B04; i_b++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80093078 + i_b * 204));\n    }\n    setDrawPass(0x40);\n    for (i = 9; i >= 0; i--) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80090C9C + i * 204));\n    }\n    stepSpriteMotion(&D_80095454);\n    setDrawPass(0x20);\n    for (i = 0; i <= D_80095B04; i++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80093870 + i * 204));\n    }\n    for (i = 0; i <= D_80095B04; i++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80093C6C + i * 204));\n    }\n    setDrawPass(0x10);\n    stepSpriteMotion(&D_800927B4);\n    for (k = 0; k < 0xA; k++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80092880 + k * 204));\n        stepSpriteMotion((s32 *)((u8 *)&D_800904A4 + k * 204));\n    }\n}\n",
   "e3e298ff37c18c7ffc7771a23d4a4a87d34c7fe44d321f369eeaddd86b60b2a6": "extern u8 currentDrawPass;\nextern u8 drawFlag;\nextern u16 roundStartFlag;\n\ntypedef struct {\n    s32 w[20];\n} SpriteHead_48578;\n\ntypedef struct {\n    s32 w[12];\n    f32 x, y, z;\n    s32 rest[5];\n} SpriteBody_48578;\n\ntypedef struct {\n    SpriteBody_48578 body;\n    s16 pass;\n    s32 a, b, c, d;\n    f32 e;\n    s32 f;\n} Entry_48578;\n\nextern Entry_48578 *D_8009C778;\n\nstatic inline void sc(SpriteBody_48578 *b) {\n    f32 x = b->x * 4.0f;\n    f32 y = b->y * 4.0f;\n    f32 z = b->z * 4.0f;\n    roundStartFlag++;\n    b->x = x;\n    b->y = y;\n    b->z = z;\n}\n\nvoid func_80048578(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, s32 arg6) {\n    Entry_48578 *entry;\n    s32 i = roundStartFlag;\n\n    if (i < 0x6E) {\n        D_8009C778[i].pass = currentDrawPass;\n        if (drawFlag != 0) {\n            D_8009C778[i].pass = currentDrawPass | 0x8000;\n        }\n        D_8009C778[i].a = arg0;\n        D_8009C778[i].b = arg2;\n        D_8009C778[i].c = arg3;\n        D_8009C778[i].d = arg4;\n        D_8009C778[i].e = arg5;\n        D_8009C778[i].f = arg6;\n        D_8009C778[i].body = *(SpriteBody_48578 *)arg1;\n        sc(&D_8009C778[i].body);\n    }\n}\n",
-  "fbad25d187b15a6a8b42c671d4bbb6081ef267219deb611fc704c7989b4f404c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid setLaneTiming(void *, s32, s32);    /* extern */\nvoid setLaneFrame(void *, s16);                 /* extern */\nvoid func_80032B14(void *, s32);                 /* extern */\nvoid copyVec3ToDoubleNegZ(s32 *, f64 *);        /* extern */\nextern f64 D_80077878;\nextern s32 blinkTimer;\nextern s32 D_80092484;\n\nvoid func_80032DA0(void *arg0, s32 arg1) {\n    f64 pos[3];\n    s16 end;\n    s16 frame;\n    s32 next;\n    f64 limit;\n\n    frame = ((u32) ((arg1 - M2C_FIELD(arg0, s32 *, 0x2E4)) * M2C_FIELD(arg0, s32 *, 0x2DC)) / M2C_FIELD(arg0, u32 *, 0x2E0)) + 1;\n    end = ((u32) ((blinkTimer - M2C_FIELD(arg0, s32 *, 0x2E4)) * M2C_FIELD(arg0, s32 *, 0x2DC)) / M2C_FIELD(arg0, u32 *, 0x2E0)) + 1;\n    limit = D_80077878;\n    do {\n        func_80032B14(arg0, (u16) ++frame);\n        copyVec3ToDoubleNegZ(&D_80092484, pos);\n    } while (pos[2] < limit && frame < end);\n    setLaneTiming(arg0, 1, 1);\n    setLaneFrame(arg0, frame);\n}\n"
+  "fbad25d187b15a6a8b42c671d4bbb6081ef267219deb611fc704c7989b4f404c": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid setLaneTiming(void *, s32, s32);    /* extern */\nvoid setLaneFrame(void *, s16);                 /* extern */\nvoid func_80032B14(void *, s32);                 /* extern */\nvoid copyVec3ToDoubleNegZ(s32 *, f64 *);        /* extern */\nextern f64 D_80077878;\nextern s32 blinkTimer;\nextern s32 D_80092484;\n\nvoid func_80032DA0(void *arg0, s32 arg1) {\n    f64 pos[3];\n    s16 end;\n    s16 frame;\n    s32 next;\n    f64 limit;\n\n    frame = ((u32) ((arg1 - M2C_FIELD(arg0, s32 *, 0x2E4)) * M2C_FIELD(arg0, s32 *, 0x2DC)) / M2C_FIELD(arg0, u32 *, 0x2E0)) + 1;\n    end = ((u32) ((blinkTimer - M2C_FIELD(arg0, s32 *, 0x2E4)) * M2C_FIELD(arg0, s32 *, 0x2DC)) / M2C_FIELD(arg0, u32 *, 0x2E0)) + 1;\n    limit = D_80077878;\n    do {\n        func_80032B14(arg0, (u16) ++frame);\n        copyVec3ToDoubleNegZ(&D_80092484, pos);\n    } while (pos[2] < limit && frame < end);\n    setLaneTiming(arg0, 1, 1);\n    setLaneFrame(arg0, frame);\n}\n",
+  "37dadb4fbcd5ea6d82aff65438635a1f65604964e16c2255dccf28cee34056e7": "typedef struct { u8 b[8]; } ByteRecord8;\n\ns32 func_8004CF14();\ns32 func_8004E194(s32, f32);\ns32 func_800661D0();\ns32 func_8007175C();\nextern s32 D_8009CC48;\nextern u16 spriteFlagBits;\nextern s32 spritePool;\n\nvoid func_8004E304(void *arg0, void *arg1, s32 arg2) {\n    s32 bit;\n    u32 i;\n\n    func_8004CF14(arg0, 0, 0x1A8);\n    bit = 1;\n    *(s32 *) arg0 = arg2;\n    *(s16 *) ((u8 *) arg0 + 0x70) = 0x6000;\n    *(ByteRecord8 *) ((u8 *) arg0 + 0x74) = *(ByteRecord8 *) arg1;\n    *(s16 *) ((u8 *) arg0 + 0x94) = (s16) *(u16 *) ((u8 *) arg1 + 4) >> 1;\n    *(s16 *) ((u8 *) arg0 + 0x96) = (s16) *(u16 *) ((u8 *) arg1 + 6) >> 1;\n    *(s64 *) ((u8 *) arg0 + 0x98) = 0x10001;\n    *(s16 *) ((u8 *) arg0 + 0x80) = *(s16 *) ((u8 *) arg0 + 0x88) = *(u16 *) ((u8 *) arg1 + 4) * 2;\n    *(s16 *) ((u8 *) arg0 + 0x82) = *(s16 *) ((u8 *) arg0 + 0x8A) = *(u16 *) ((u8 *) arg1 + 6) * 2;\n    *(s16 *) ((u8 *) arg0 + 0x8C) = 0x1FF;\n    *(s16 *) ((u8 *) arg0 + 0x84) = 0x1FF;\n    for (i = 0; i < 16; i++, bit *= 2) {\n        if (!(spriteFlagBits & bit)) {\n            *(s16 *) ((u8 *) arg0 + 0x72) = bit;\n            spriteFlagBits |= bit;\n            break;\n        }\n    }\n    func_800661D0((u8 *) arg0 + ((D_8009CC48 << 6) + 0x120), bit);\n    func_8004E194(arg0, 25.0f);\n    func_8007175C(spritePool, arg0);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

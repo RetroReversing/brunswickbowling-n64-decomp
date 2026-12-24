@@ -7878,15 +7878,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:705372b172ff0a66d5815ceac6656e7621d31c0fe041f7da7bad0d1a3642925c"
  },
  {
-  "function": "func_8004E304",
-  "text": "Hand-off of func_8004E304: best 2435 (50 differing rows) in /tmp/dd-br-dec11-6j/widen-mask-to-s32.c.\n\nRemaining rows (marker | target | candidate):\n  i | addiu $a1, $zero, 1 | addiu $v0, $zero, 0x6000\n  < | addiu $v0, $zero, 0x6000 | \n  > |  | lwl $a3, ($s0)\n  > |  | lwr $a3, 3($s0)\n  r | lwl $a3, ($s0) | lwl $v0, ($s0)\n  r | lwr $a3, 3($s0) | lwr $v0, 3($s0)\n  r | lwl $t0, 4($s0) | lwl $v1, 4($s0)\n  r | lwr $t0, 7($s0) | lwr $v1, 7($s0)\n  r | swl $a3, 0x74($s2) | swl $v0, 0x74($s2)\n  r | swr $a3, 0x77($s2) | swr $v0, 0x77($s2)\n  r | swl $t0, 0x78($s2) | swl $v1, 0x78($s2)\n  r | swr $t0, 0x7b($s2) | swr $v1, 0x7b($s2)\n  o | move $a2, $zero | \n  o | sll $v0, $v0, 0x10 | \n  o | sra $v0, $v0, 0x11 | \n  < | sh $v0, 0x94($s2) | \n  < | lhu $a0, 6($s0) | \n  < | addiu $v0, $zero, 0 | \n  r | sw $v0, 0x98($s2) | sw $zero, 0x98($s2)\n  r | sll $a0, $a0, 0x10 | sll $v0, $v0, 0x10\n  r | sra $a0, $a0, 0x11 | sra $v0, $v0, 0x11\n  i | sh $a0, 0x96($s2) | sh $v0, 0x94($s2)\n  i | lhu $v0, 4($s0) | lhu $v0, 6($s0)\n  o |  | sll $v0, $v0, 0x10\n  o |  | sra $v0, $v0, 0x11\n  > |  | sh $v0, 0x96($s2)\n  > |  | lhu $v0, 4($s0)\n  | | sllv $v0, $v0, $a1 | sh $v1, 0x8c($s2)\n  > |  | sh $v1, 0x84($s2)\n  > |  | sll $v0, $v0, 1\n  | | lui $a0, %hi(D_8009CD90) | addiu $a1, $zero, 1\n  o |  | move $a2, $zero\n  > |  | sll $v0, $v0, 1\n  i | sh $v1, 0x8c($s2) | sh $v0, 0x8a($s2)\n  i | sh $v1, 0x84($s2) | sh $v0, 0x82($s2)\n  | | sllv $v0, $v0, $a1 | lui $v1, %hi(D_8009CD90)\n  < | sh $v0, 0x8a($s2) | \n  < | sh $v0, 0x82($s2) | \n  r | lhu $v1, %lo(D_8009CD90)($a0) | lhu $v1, %lo(D_8009CD90)($v1)\n  > |  | lui $at, %hi(D_8009CD90)\n  ... 10 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a3 (4 rows):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 75 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 75 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 75 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 170 puts a copy of pseudo 75 into $a3 for the call to func_800661D0 (insn 172), argument 4, C line 62. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $t0 (4 rows):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $v0 (4 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 76 (1.00), pseudo 77 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 76 (1.00), pseudo 77 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  ca",
-  "by": "manual-2c7306775e8c4c4e",
-  "created_at": 1797009705.708505,
-  "score_before": 3930,
-  "score_after": 2435,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c907da4fb1ebff464b227f58663c2e0087c9728d123c5b1e6fd1f1e178eb154b"
- },
- {
   "function": "isFewerThanSixBitsSet",
   "text": "On defined-unsigned-shift for/break source, -fno-cse-follow-jumps and -fno-cse-skip-blocks each score 15; -fno-regmove gave no verdict. No profile or source applied.",
   "by": "manual-9e378ebab7324e50",
@@ -13095,15 +13086,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:31be761633a70db1116ee0bcc6b2bc054bbe2dd6f94f4278c2452ef28ee7e08d"
  },
  {
-  "function": "func_8004E304",
-  "text": "Releasing: this function's judge profile (gcc-2.7.2-kmc) cannot emit the lwl/lwr + swl/swr unaligned 8-byte copy the target uses, so kmc compiles score 2435 at best and cannot match. The correct profile looks like sn-n64-281 (the draft's compiler map says so); under it my best is 2195 (72%, try_compiler, not saved). Remaining sn diffs: var_a1=1 scheduled late and constant-propagated (target keeps a1 live, sllv $v0,$v0,$a1 twice, addiu a1,1 right after the jal), 0x6000 store ordering, loop register choice. Next step (untested): keep the shift amount non-constant (sllv) and re-check the scheduling under sn-n64-281 via try_compiler; if a sn exact result appears, suggest(compiler=sn-n64-281) to save it for this function only.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190094.657004,
-  "score_before": 2435,
-  "score_after": 2435,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c907da4fb1ebff464b227f58663c2e0087c9728d123c5b1e6fd1f1e178eb154b"
- },
- {
   "function": "updateCameraMatrix",
   "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, the 364 C rewritten with s32 sp68[16] (lookAt/mtxF2L target) and two extra local arrays scores 214 (97.4%). Target frame is 0x138 with sp68 at sp+0x68 and saves at 0x128; ours is 0x150 with sp68 at 0xa8 or 0x80 depending on declaration order, so the local layout is off by 0x18. Remaining diffs: target `lui $at,%hi(D_80079750)` then lwc1 from $at, ours loads through $v0, and the outgoing move $a0,$s0 pair. Next step (untested): find local array sizes giving sp68 at 0x68 with 0x128 saves; try an f32 Mtx-like 4x4 (64 bytes) for sp68 and a single 0x80 pad instead of two arrays.",
   "by": "claude-haiku-68",
@@ -15214,14 +15196,6 @@
   "created_at": 1797268112.108423,
   "score_before": 4383,
   "score_after": 4008
- },
- {
-  "function": "func_8004E304",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1715 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2435 under its own settings, so func_8004E304 now builds with it (this function only; score 1715). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268112.6656692,
-  "score_before": 2435,
-  "score_after": 1715
  },
  {
   "function": "func_8002949C",
@@ -20769,5 +20743,31 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4d79e621b334776e8eae3c5be382db4363fa507b801b7f9431bc5b8b98f8a21e"
+ },
+ {
+  "function": "func_8004E304",
+  "text": "Hand-off of func_8004E304: best 2435 (50 differing rows) in /tmp/dd-br-dec11-6j/widen-mask-to-s32.c.\n\nRemaining rows (marker | target | candidate):\n  i | addiu $a1, $zero, 1 | addiu $v0, $zero, 0x6000\n  < | addiu $v0, $zero, 0x6000 | \n  > |  | lwl $a3, ($s0)\n  > |  | lwr $a3, 3($s0)\n  r | lwl $a3, ($s0) | lwl $v0, ($s0)\n  r | lwr $a3, 3($s0) | lwr $v0, 3($s0)\n  r | lwl $t0, 4($s0) | lwl $v1, 4($s0)\n  r | lwr $t0, 7($s0) | lwr $v1, 7($s0)\n  r | swl $a3, 0x74($s2) | swl $v0, 0x74($s2)\n  r | swr $a3, 0x77($s2) | swr $v0, 0x77($s2)\n  r | swl $t0, 0x78($s2) | swl $v1, 0x78($s2)\n  r | swr $t0, 0x7b($s2) | swr $v1, 0x7b($s2)\n  o | move $a2, $zero | \n  o | sll $v0, $v0, 0x10 | \n  o | sra $v0, $v0, 0x11 | \n  < | sh $v0, 0x94($s2) | \n  < | lhu $a0, 6($s0) | \n  < | addiu $v0, $zero, 0 | \n  r | sw $v0, 0x98($s2) | sw $zero, 0x98($s2)\n  r | sll $a0, $a0, 0x10 | sll $v0, $v0, 0x10\n  r | sra $a0, $a0, 0x11 | sra $v0, $v0, 0x11\n  i | sh $a0, 0x96($s2) | sh $v0, 0x94($s2)\n  i | lhu $v0, 4($s0) | lhu $v0, 6($s0)\n  o |  | sll $v0, $v0, 0x10\n  o |  | sra $v0, $v0, 0x11\n  > |  | sh $v0, 0x96($s2)\n  > |  | lhu $v0, 4($s0)\n  | | sllv $v0, $v0, $a1 | sh $v1, 0x8c($s2)\n  > |  | sh $v1, 0x84($s2)\n  > |  | sll $v0, $v0, 1\n  | | lui $a0, %hi(D_8009CD90) | addiu $a1, $zero, 1\n  o |  | move $a2, $zero\n  > |  | sll $v0, $v0, 1\n  i | sh $v1, 0x8c($s2) | sh $v0, 0x8a($s2)\n  i | sh $v1, 0x84($s2) | sh $v0, 0x82($s2)\n  | | sllv $v0, $v0, $a1 | lui $v1, %hi(D_8009CD90)\n  < | sh $v0, 0x8a($s2) | \n  < | sh $v0, 0x82($s2) | \n  r | lhu $v1, %lo(D_8009CD90)($a0) | lhu $v1, %lo(D_8009CD90)($v1)\n  > |  | lui $at, %hi(D_8009CD90)\n  ... 10 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a3 (4 rows):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 75 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 75 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block (also in $a3: pseudo 75 (0.04)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 170 puts a copy of pseudo 75 into $a3 for the call to func_800661D0 (insn 172), argument 4, C line 62. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $t0 (4 rows):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $v0 (4 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 76 (1.00), pseudo 77 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 76 (1.00), pseudo 77 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  ca",
+  "by": "manual-2c7306775e8c4c4e",
+  "created_at": 1797009705.708505,
+  "score_before": 3930,
+  "score_after": 2435,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c907da4fb1ebff464b227f58663c2e0087c9728d123c5b1e6fd1f1e178eb154b"
+ },
+ {
+  "function": "func_8004E304",
+  "text": "Releasing: this function's judge profile (gcc-2.7.2-kmc) cannot emit the lwl/lwr + swl/swr unaligned 8-byte copy the target uses, so kmc compiles score 2435 at best and cannot match. The correct profile looks like sn-n64-281 (the draft's compiler map says so); under it my best is 2195 (72%, try_compiler, not saved). Remaining sn diffs: var_a1=1 scheduled late and constant-propagated (target keeps a1 live, sllv $v0,$v0,$a1 twice, addiu a1,1 right after the jal), 0x6000 store ordering, loop register choice. Next step (untested): keep the shift amount non-constant (sllv) and re-check the scheduling under sn-n64-281 via try_compiler; if a sn exact result appears, suggest(compiler=sn-n64-281) to save it for this function only.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190094.657004,
+  "score_before": 2435,
+  "score_after": 2435,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c907da4fb1ebff464b227f58663c2e0087c9728d123c5b1e6fd1f1e178eb154b"
+ },
+ {
+  "function": "func_8004E304",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1715 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2435 under its own settings, so func_8004E304 now builds with it (this function only; score 1715). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268112.6656692,
+  "score_before": 2435,
+  "score_after": 1715
  }
 ]
