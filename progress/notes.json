@@ -9299,15 +9299,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4335ea8d2a38eb26ff288f5e4b565bb3dd3687c1e010442028929dd00bd9a76f"
  },
  {
-  "function": "func_8002A890",
-  "text": "Best 1904 (rev d1b784df26b9f9be71e5), restore with get_candidate(base=\"saved_best\"). Structure: struct Rec {void *p; s32 q;} loc[5]; loc[1].p/loc[3].p/loc[4].p = arg0 before the sprintf calls; loc[2].p = loc[3].p and loc[0].p = loc[1].p after func_8001C210; sp38 is s32 with &sp38. Frame now matches (0x60, s0-s5, ra). Remaining diff is ordering: target does the 0x124/0x11c/0x120 stores (with lui/lw of D_8008E9E0) and the loc stores differently. Tried and worse: loc stores at top (2151); loc stores after 0x120 store (2151); plain void* locals (2503); void* loc[5] (3048); try_local_repairs families (none better than 1904). Next step: keep the struct version and try a non-struct stride-8 layout, or a local struct holding arg0 only in fields that feed the 0x18/0x28/0x30 stores, to change the scheduling of the first sprintf.",
-  "by": "claude-haiku-68",
-  "created_at": 1797189073.8201358,
-  "score_before": 2533,
-  "score_after": 1904,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96f3d3afa5009675ed81189edeadbb4fdd3cdb9ee9a08d27ee54a7f2c859d849"
- },
- {
   "function": "accumulateFrameStep",
   "text": "Best 980 (84.4%) with sn-free own-profile compile: volatile f64 sp[3] holds the three cross products (sp[0]=a1[8]*a2[0x10]-a1[0x10]*a2[8], sp[1]=a1[0x10]*a2[0]-a1[0]*a2[0x10], sp[2]=a1[0]*a2[8]-a1[8]*a2[0]); base = D_8007C4F0 assigned after the spills; temp_v0 = arg0*0xC8 + base; then +=sp*D_80073498 into 0x68/0x70/0x78, += arg2[0]/arg2[8] into 0x50/0x58, and temp_copy load of 0x60 then 0x60 = arg2[0x10] + temp_copy. Remaining diff is register allocation of the f64 loads (target f6 for a1[8], our f4) and the order of the a2[0x10]/a1[0x10] loads; the target frame addiu sp is after the first loads. Tried: temp for the first product (no change), base before/after spills (980 after moving it). Next step (untested): try a 2-element spill split or swap the operand order in each product (a2*a1) to shift the f-register choice.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 1015,
   "score_after": 3405,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5f1e373b47c8216ee326f9ae1faa0580093f35e60787eb56040602433be6ab08"
+ },
+ {
+  "function": "func_8002A890",
+  "text": "Best 1904 (rev d1b784df26b9f9be71e5), restore with get_candidate(base=\"saved_best\"). Structure: struct Rec {void *p; s32 q;} loc[5]; loc[1].p/loc[3].p/loc[4].p = arg0 before the sprintf calls; loc[2].p = loc[3].p and loc[0].p = loc[1].p after func_8001C210; sp38 is s32 with &sp38. Frame now matches (0x60, s0-s5, ra). Remaining diff is ordering: target does the 0x124/0x11c/0x120 stores (with lui/lw of D_8008E9E0) and the loc stores differently. Tried and worse: loc stores at top (2151); loc stores after 0x120 store (2151); plain void* locals (2503); void* loc[5] (3048); try_local_repairs families (none better than 1904). Next step: keep the struct version and try a non-struct stride-8 layout, or a local struct holding arg0 only in fields that feed the 0x18/0x28/0x30 stores, to change the scheduling of the first sprintf.",
+  "by": "claude-haiku-68",
+  "created_at": 1797189073.8201358,
+  "score_before": 2533,
+  "score_after": 1904,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96f3d3afa5009675ed81189edeadbb4fdd3cdb9ee9a08d27ee54a7f2c859d849"
  }
 ]
