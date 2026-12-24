@@ -12746,14 +12746,6 @@
   "score_after": 3734
  },
  {
-  "function": "func_800190B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved C scores 5290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 vs 5616 under its own profile. Next step: try_compiler with that flag set on the saved C, then fix the loop_2 / loop_11 control flow.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193895.9810188,
-  "score_before": 5616,
-  "score_after": 5616
- },
- {
   "function": "func_80016610",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved draft has a broken nested while/do structure and undefined var_s4/var_s5 use before set. Next step: try_compiler with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the 4187 C, then rewrite the sort loop from get_assembly.",
   "by": "claude-haiku-69",
@@ -14417,14 +14409,6 @@
   "score_after": 3545
  },
  {
-  "function": "func_800190B4",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 3919 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4914 under its own settings, so func_800190B4 now builds with it (this function only; score 3919). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268782.60988,
-  "score_before": 4914,
-  "score_after": 3919
- },
- {
   "function": "func_80016610",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 4237 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5189 under its own settings, so func_80016610 now builds with it (this function only; score 4237). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -15670,15 +15654,6 @@
   "created_at": 1797281002.975913,
   "score_before": 4080,
   "score_after": 4080
- },
- {
-  "function": "func_800190B4",
-  "text": "Not matched. Clean rewrite (revision 382be7419fefd6cd086f, score 5180) is far worse than saved best 630, so restore saved best before continuing. Findings: frame is 0x78 bytes (saved s0..s5 at 0x58..0x70, ra at 0x70); the locals occupy 8-byte pairs at 0x10..0x50 (cur, prev, and 0x20..0x48 slots), with sp50/sp51 as u8 out-params of func_80047D74. Loop over the list at arg0+8 has sentinel head==arg0+8 and stops at D_80083950; if found it skips the func_8001C210 block. The target keeps arg0 in s0 (not s1), and reads D_80081AD0[D_8007E4E0] twice (once for the 0x18 test, again for 0x2C). Tried: frame-struct version (5180), plain-locals version (6651). Next step: from the saved 630 C, fix the frame size first by making the locals match the 8-byte slots (sp10..sp48) and keep arg0 in $s0, then judge control flow of the list loop with try_local_repairs.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281180.848806,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e5f4e15d13eb1aaeb485c63c83b681e7fe8fc752bcfb41c1851e7450420815dd"
  },
  {
   "function": "func_80016610",
@@ -20769,5 +20744,30 @@
   "score_before": 930,
   "score_after": 930,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
+ },
+ {
+  "function": "func_800190B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved C scores 5290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 vs 5616 under its own profile. Next step: try_compiler with that flag set on the saved C, then fix the loop_2 / loop_11 control flow.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193895.9810188,
+  "score_before": 5616,
+  "score_after": 5616
+ },
+ {
+  "function": "func_800190B4",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 3919 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4914 under its own settings, so func_800190B4 now builds with it (this function only; score 3919). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268782.60988,
+  "score_before": 4914,
+  "score_after": 3919
+ },
+ {
+  "function": "func_800190B4",
+  "text": "Not matched. Clean rewrite (revision 382be7419fefd6cd086f, score 5180) is far worse than saved best 630, so restore saved best before continuing. Findings: frame is 0x78 bytes (saved s0..s5 at 0x58..0x70, ra at 0x70); the locals occupy 8-byte pairs at 0x10..0x50 (cur, prev, and 0x20..0x48 slots), with sp50/sp51 as u8 out-params of func_80047D74. Loop over the list at arg0+8 has sentinel head==arg0+8 and stops at D_80083950; if found it skips the func_8001C210 block. The target keeps arg0 in s0 (not s1), and reads D_80081AD0[D_8007E4E0] twice (once for the 0x18 test, again for 0x2C). Tried: frame-struct version (5180), plain-locals version (6651). Next step: from the saved 630 C, fix the frame size first by making the locals match the 8-byte slots (sp10..sp48) and keep arg0 in $s0, then judge control flow of the list loop with try_local_repairs.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281180.848806,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e5f4e15d13eb1aaeb485c63c83b681e7fe8fc752bcfb41c1851e7450420815dd"
  }
 ]
