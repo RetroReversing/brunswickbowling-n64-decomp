@@ -2714,14 +2714,6 @@
   "score_after": 2475
  },
  {
-  "function": "func_8002EDE0",
-  "text": "Profile probe: this saved C scores 8359 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 10330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345795.0555992,
-  "score_before": 10330,
-  "score_after": 8359
- },
- {
   "function": "func_800343AC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8016 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), the saved C scores 10054 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7936,15 +7928,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4c0b7913bee7fb21713ce1205c0e50cdf9ebce79947bb2fd4268deebb2b0496f"
  },
  {
-  "function": "func_8002EDE0",
-  "text": "Not matched. Saved best 10330 (rev 0a0c9da08fb938e2a01b) is heavily garbled (e.g. `((*x) < 4) < 4`, `inline_fn` wrappers) and its structure does not match the target. My clean rewrite of the same control flow (rev 40c9e044370da8f075c0) scored 20489. The target has a 0x30 frame saving s0-s6 and ra, loads D_8008B3A4 and D_8008AB10 before branching, and its first branch arm copies loop state differently from the saved best. Global D_8008B3A4 is used as a struct pointer by the m2c draft (+0x18, +0x44), which is not confirmed. Next step: rebuild the function from the m2c draft's control flow, with struct types chosen from the callee-side loads, and check the stack-frame size first.\nclean rewrite of the saved best's control flow with simplified loop and no inline_fn wrappers\nscore 20489 (worse than saved best 10330); frame 0x40 vs target 0x30; register saves differ",
-  "by": "claude-haiku-68",
-  "created_at": 1797194481.223382,
-  "score_before": 11254,
-  "score_after": 11254,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d2e1dff77a7c2fa37f681ea1bb7064ae0b5c3746c230fb43e43e01a4d1d290b"
- },
- {
   "function": "convertNumberToDigits",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best from my own C (written from the assembly, not from the matched-neighbour text): 7405 (62.6%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 via try_compiler. Structure confirmed from the asm: args value=f12, ndigit=a2, decpt=a3->s4, sign=stack 0x58; value<0 sets sign; cond D_80079F98 <= value chooses the first 9-step table loop (test D_80097478[i], multiply D_800974C0[i], exp10 += bit), else the second loop (test D_800974C0[i] < value, multiply D_80097478[i], exp10 -= bit) followed by value *= D_80079FA0 and exp10 -= 1; the x fixup is `again:` with FA8/FB0 (exp10++) and FB8/FC0 (exp10--); digits loop uses FC8 as ten and (s32)ip + '0' with while(--n >= 0). Remaining diffs: prologue register/order (target saves ra first, n=s2=ndigit copy), and the bit pattern read: target does mfc1 directly from $f12/$f13 while the union bits.d = value forces a stack round trip (lw 0x20/0x24 and sdc1). Also the zero path and the NaN/inf memcpy use lwl/lwr in target.\nNext step: try reading the high and low words without a union (e.g. take the hi/lo words via a u32 pair on value's address after a volatile copy is NOT allowed to change order) or move the switch on bits before the sign test; check whether the zero-path loop (blez ndigit) is hoisted before the switch.",
   "by": "claude-haiku-69",
@@ -8643,14 +8626,6 @@
   "created_at": 1797268890.847091,
   "score_before": 6165,
   "score_after": 13766
- },
- {
-  "function": "func_8002EDE0",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 9319 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10150 under its own settings, so func_8002EDE0 now builds with it (this function only; score 9319). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268926.812594,
-  "score_before": 10150,
-  "score_after": 9319
  },
  {
   "function": "func_800343AC",
@@ -20769,5 +20744,30 @@
   "score_before": 3884,
   "score_after": 3425,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
+ },
+ {
+  "function": "func_8002EDE0",
+  "text": "Profile probe: this saved C scores 8359 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 10330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345795.0555992,
+  "score_before": 10330,
+  "score_after": 8359
+ },
+ {
+  "function": "func_8002EDE0",
+  "text": "Not matched. Saved best 10330 (rev 0a0c9da08fb938e2a01b) is heavily garbled (e.g. `((*x) < 4) < 4`, `inline_fn` wrappers) and its structure does not match the target. My clean rewrite of the same control flow (rev 40c9e044370da8f075c0) scored 20489. The target has a 0x30 frame saving s0-s6 and ra, loads D_8008B3A4 and D_8008AB10 before branching, and its first branch arm copies loop state differently from the saved best. Global D_8008B3A4 is used as a struct pointer by the m2c draft (+0x18, +0x44), which is not confirmed. Next step: rebuild the function from the m2c draft's control flow, with struct types chosen from the callee-side loads, and check the stack-frame size first.\nclean rewrite of the saved best's control flow with simplified loop and no inline_fn wrappers\nscore 20489 (worse than saved best 10330); frame 0x40 vs target 0x30; register saves differ",
+  "by": "claude-haiku-68",
+  "created_at": 1797194481.223382,
+  "score_before": 11254,
+  "score_after": 11254,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d2e1dff77a7c2fa37f681ea1bb7064ae0b5c3746c230fb43e43e01a4d1d290b"
+ },
+ {
+  "function": "func_8002EDE0",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 9319 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10150 under its own settings, so func_8002EDE0 now builds with it (this function only; score 9319). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268926.812594,
+  "score_before": 10150,
+  "score_after": 9319
  }
 ]
