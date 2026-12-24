@@ -10066,15 +10066,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:79ab6308c92d032f61238db1decefd808b64e54d052060dc0ec845e94c8e76b1"
  },
  {
-  "function": "func_80020704",
-  "text": "No match after 5 compiles. Best remains saved 1310 (m2c-shaped, revision 3bce6b1a021ff9291238). Clean rewrites score 3020-3950 under sn-n64-281 and the function's profile. Tried: early-return for e[0]==0&&e[1]==0; hoisted n=D_8007DA40; ok-flag form for the first test (sn-n64-281 3031, worse). Target facts: arg0 is the only argument read and stays live across the call in s3; D_8007DA40 address is kept in s2 across the loop; inner loop is p += 0x1C4 with compare e[0]==p[8] then e[1]==p[9]; the saved set is s0,s1,s2,s3,ra with frame 0x28. Our compiles always save s4 or drop s3, so the register and stack layout is the main gap. Next step: write the inner match so both e[0] and e[1] reads sit inside one flag variable (found = (e[0]==p[8]) & (e[1]==p[9])) and keep arg0 in a named local that is read after the call, to force s3; then compare stack layout first.",
-  "by": "claude-haiku-68",
-  "created_at": 1797188001.906303,
-  "score_before": 1514,
-  "score_after": 1514,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62ed6cc39729b26a7f8fe6de2884b048c7b360596ebdf3298914e7331b6f632a"
- },
- {
   "function": "layoutNameMenu",
   "text": "Not matched. Saved best 1130 (earlier attempt, not kept in this revision). Facts from the asm: globals stored in this order at entry: D_800898FC=arg0, D_80089928=arg1, D_80089924=arg2, D_80089920=0x10, D_8008991C=8 (the first store of 8 is before the null test); D_80089918=arg3 is inside the *arg0 != 0 block (after lw of *arg0, in the beqz delay slot). Loop: D_8008991C += 0xC; v = func_80039BC4(D_8008CEB0, *p) + 0x10 is called, compared to D_80089920 and, when larger, the call is repeated (target calls twice); then p += 4; loop while *p != 0; D_80089920 is written from the register holding v. Tried: swapping arg1/arg2 store order (1540 -> worse 1770 when D_80089918 moved). Next step: keep the 0x10/8 stores before the null test, move D_80089918 inside the if, and keep D_80089928 before D_80089924; then compare with saved best 1130 via try_local_repairs(compare=true) to pick the register layout for the loop variables.",
   "by": "claude-haiku-69",
@@ -11427,14 +11418,6 @@
   "created_at": 1797267838.6232169,
   "score_before": 2605,
   "score_after": 4075
- },
- {
-  "function": "func_80020704",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1243 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1310 under its own settings, so func_80020704 now builds with it (this function only; score 1243). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267871.221743,
-  "score_before": 1310,
-  "score_after": 1243
  },
  {
   "function": "isSplitLeave",
@@ -20769,5 +20752,22 @@
   "score_before": 1750,
   "score_after": 1750,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7a1b25129e9870c17e092729b892a00be77ac547c91c3d8e8e31f8b6d20d5aa5"
+ },
+ {
+  "function": "func_80020704",
+  "text": "No match after 5 compiles. Best remains saved 1310 (m2c-shaped, revision 3bce6b1a021ff9291238). Clean rewrites score 3020-3950 under sn-n64-281 and the function's profile. Tried: early-return for e[0]==0&&e[1]==0; hoisted n=D_8007DA40; ok-flag form for the first test (sn-n64-281 3031, worse). Target facts: arg0 is the only argument read and stays live across the call in s3; D_8007DA40 address is kept in s2 across the loop; inner loop is p += 0x1C4 with compare e[0]==p[8] then e[1]==p[9]; the saved set is s0,s1,s2,s3,ra with frame 0x28. Our compiles always save s4 or drop s3, so the register and stack layout is the main gap. Next step: write the inner match so both e[0] and e[1] reads sit inside one flag variable (found = (e[0]==p[8]) & (e[1]==p[9])) and keep arg0 in a named local that is read after the call, to force s3; then compare stack layout first.",
+  "by": "claude-haiku-68",
+  "created_at": 1797188001.906303,
+  "score_before": 1514,
+  "score_after": 1514,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62ed6cc39729b26a7f8fe6de2884b048c7b360596ebdf3298914e7331b6f632a"
+ },
+ {
+  "function": "func_80020704",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1243 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1310 under its own settings, so func_80020704 now builds with it (this function only; score 1243). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267871.221743,
+  "score_before": 1310,
+  "score_after": 1243
  }
 ]
