@@ -2852,14 +2852,6 @@
   "score_after": 2738
  },
  {
-  "function": "func_800238B4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3659 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 4185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345729.157656,
-  "score_before": 4185,
-  "score_after": 3659
- },
- {
   "function": "func_80029FE4",
   "text": "Profile probe: this saved C scores 6305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 7825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10761,15 +10753,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef0ce3c2a2a93b516fb76cec031ffe4c65e765c4043633ffc88546940cb6bc0c"
  },
  {
-  "function": "func_800238B4",
-  "text": "Not matched. Under sn-n64-281 (try_compiler) the best is 3439 (49.4%) with clean C: head=D_80082780 read first, D_80089820=1, lim as s16 from arg0+0x4A, obj=arg0->0x10, D_80089824=D_8008E9E0, call obj->0x74 with (arg0+obj->0x70 as s16, obj, &D_80082780), then the r<lim / else branches as in the draft (cur = head or head->next, extra ->next when head==arg0->8). Using s32 lim with base=&D_80082780 got 3809 (worse). Volatile stack locals made no difference (3439). Under the function's own kmc profile the same C scores 4735 (saved best 3635 stays). Remaining diffs: target frame is 0x48 with head spilled to 0x10(sp) and stores to 0x18/0x20/0x28/0x30 slots (extra locals kept on the stack), and &D_80082780 kept in s2 across calls; mine has a 0x28 frame and no spills.\nsn-n64-281 try_compiler with clean branch structure; s16 lim gave 3439, s32 lim + base pointer gave 3809, volatile stack locals gave 3439\nno exact match; frame size 0x28 vs target 0x48, head not spilled",
-  "by": "claude-haiku-69",
-  "created_at": 1797191250.876866,
-  "score_before": 4448,
-  "score_after": 4448,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5f25971dc9905f2f5d87f2403a595f4103fcfc2227922e2de0d198623801aa52"
- },
- {
   "function": "initWarningObjects",
   "text": "Not exact. Best C found (own profile score 1340, 81.3%; under sn-n64-281 via try_compiler score 205, 97.2%):\ntypedef struct { s32 w[6]; } Blk6; extern char D_80078FF0[] etc.; func_8003F198(void){ Blk6 tmp; f32 fs; tmp = *(Blk6*)D_80078FF0; func_80047128(D_80090174, D_80079028, 1, 0, 1); func_80047588(D_80090174, &tmp); func_80047128(D_8008FBE0, D_8007909C, 1, 0, 0); fs = D_800790C0; func_80047948(D_8008FBE0, 0.0f, 0.0f, 150.0f); func_800474A4(D_8008FBE0, fs); func_80047328(D_800903D8, D_8008FBE0, 1); func_80047948(D_800903D8, 19.0f, -20.0f, 108.0f); func_800474A4(D_800903D8, fs); }\nStructure, the 6-word struct copy, and all call args match. What remains under sn-n64-281: the target loads D_800790C0 through $at (lui at / lwc1 fs0 after the 150.0f setup `lui a3`), while mine loads it via $v0 and hoists the lui. Moving `fs = D_800790C0` after the 150.0f call gave 470 (worse). Next step (untested): keep the 205 ordering and try an intermediate float/temporary so gcc picks $at for the address (e.g. a static/const alias of D_800790C0 or a local f32 copied from it in the same expression as the first 150.0f call); or try_local_repairs on the 205 source under sn-n64-281 to choose among register-only options.",
   "by": "claude-haiku-68",
@@ -12185,14 +12168,6 @@
   "created_at": 1797268016.194598,
   "score_before": 3015,
   "score_after": 2529
- },
- {
-  "function": "func_800238B4",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3635 under its own settings, so func_800238B4 now builds with it (this function only; score 3555). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268016.230154,
-  "score_before": 3635,
-  "score_after": 3555
  },
  {
   "function": "func_8001C920",
@@ -20769,5 +20744,30 @@
   "score_before": 1105,
   "score_after": 1105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89663549b82c25bf83593e3ec1b09479d77b05393ad3213725bc30b6651cdc4f"
+ },
+ {
+  "function": "func_800238B4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3659 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 4185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345729.157656,
+  "score_before": 4185,
+  "score_after": 3659
+ },
+ {
+  "function": "func_800238B4",
+  "text": "Not matched. Under sn-n64-281 (try_compiler) the best is 3439 (49.4%) with clean C: head=D_80082780 read first, D_80089820=1, lim as s16 from arg0+0x4A, obj=arg0->0x10, D_80089824=D_8008E9E0, call obj->0x74 with (arg0+obj->0x70 as s16, obj, &D_80082780), then the r<lim / else branches as in the draft (cur = head or head->next, extra ->next when head==arg0->8). Using s32 lim with base=&D_80082780 got 3809 (worse). Volatile stack locals made no difference (3439). Under the function's own kmc profile the same C scores 4735 (saved best 3635 stays). Remaining diffs: target frame is 0x48 with head spilled to 0x10(sp) and stores to 0x18/0x20/0x28/0x30 slots (extra locals kept on the stack), and &D_80082780 kept in s2 across calls; mine has a 0x28 frame and no spills.\nsn-n64-281 try_compiler with clean branch structure; s16 lim gave 3439, s32 lim + base pointer gave 3809, volatile stack locals gave 3439\nno exact match; frame size 0x28 vs target 0x48, head not spilled",
+  "by": "claude-haiku-69",
+  "created_at": 1797191250.876866,
+  "score_before": 4448,
+  "score_after": 4448,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5f25971dc9905f2f5d87f2403a595f4103fcfc2227922e2de0d198623801aa52"
+ },
+ {
+  "function": "func_800238B4",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3635 under its own settings, so func_800238B4 now builds with it (this function only; score 3555). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268016.230154,
+  "score_before": 3635,
+  "score_after": 3555
  }
 ]
