@@ -8098,15 +8098,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
  },
  {
-  "function": "func_80052C50",
-  "text": "WARNING: the current byte-offset candidate is target-shape evidence, not yet proven defined/faithful C. The three D_800A2974 accesses now use byte scaling, matching target index*4 + base and improving score to 22468 (attempt 184683624442; prior best 23048). However var_s7 starts at -1, so the source can address D_800A2974-4 (0x800A2970). get_data_unit establishes only a 76-byte unit starting at 0x800A2974. The preceding D_800A2920 unit ends at 0x800A2974 and includes 0x800A2970 as its final word, but evidence lists the units separately; full dynamic index bounds and C object provenance are unresolved. Preserve this candidate as evidence of target byte scaling, but do not claim the negative sentinel access is object-safe or semantic until resolved. The s32-array trial scored 23553, worse than the prior best.",
-  "by": "manual-967a8dbfdf1c4e14",
-  "created_at": 1797041591.211267,
-  "score_before": 23048,
-  "score_after": 22468,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
- },
- {
   "function": "func_80020178",
   "text": "Hand-off of func_80020178: best 6599 (139 differing rows) in /tmp/dd-80020178-evidence/args.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x58 | \n  < | sw $s2, 0x48($sp) | \n  < | move $s2, $a0 | \n  < | addiu $a0, $s2, 0xc | \n  i | addiu $a1, $sp, 0x38 | addiu $sp, $sp, -0x30\n  s | sw $s3, 0x4c($sp) | sw $s3, 0x24($sp)\n  i | sw $s0, 0x40($sp) | sw $s2, 0x20($sp)\n  r | move $s0, $s3 | move $s2, $a0\n  s | sw $ra, 0x50($sp) | sw $ra, 0x28($sp)\n  s | sw $s1, 0x44($sp) | sw $s1, 0x1c($sp)\n  r | sw $a0, 0x18($sp) | sw $s0, 0x18($sp)\n  i | sw $a0, 0x30($sp) | sw $v0, 0x10($sp)\n  > |  | addiu $s0, $s2, 0xc\n  o |  | move $a0, $s0\n  o |  | jal func_8001C210\n  > |  | addiu $a1, $sp, 0x10\n  > |  | addiu $v0, $zero, 1\n  i | sw $a0, 0x28($sp) | sw $zero, 0x548c($s2)\n  o | jal func_8001C210 | sw $zero, 0x5488($s2)\n  o |  | sw $zero, 0x5490($s2)\n  > |  | lui $at, %hi(D_80083B90)\n  i | sw $v0, 0x38($sp) | sw $v0, %lo(D_80083B90)($at)\n  r | lui $v0, %hi(D_8008EB34) | lui $s1, %hi(D_8008EB34)\n  r | addiu $s1, $v0, %lo(D_8008EB34) | addiu $s1, $s1, %lo(D_8008EB34)\n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  r | move $a1, $s3 | move $a1, $zero\n  o | sw $v1, 0x10($sp) | jal func_800407F0\n  o |  | move $a2, $s0\n  i | lui $v1, %hi(D_80083B90) | lui $at, %hi(D_80083BA4)\n  i | sw $v0, 0x20($sp) | sw $v0, %lo(D_80083BA4)($at)\n  > |  | bnel $v0, $zero, 0x94\n  r | addiu $v0, $zero, 1 | addiu $s3, $zero, 1\n  < | sw $zero, 0x548c($s2) | \n  o | sw $zero, 0x5488($s2) | \n  o | sw $zero, 0x5490($s2) | \n  o | jal func_800407F0 | \n  < | sw $v0, %lo(D_80083B90)($v1) | \n  < | lui $v1, %hi(D_80083BA4) | \n  < | bnez $v0, 0xa4 | \n  ... 99 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $at where the target has $v0 (4 rows):\n  cause: call-result copy: insn 84 takes a copy of the result ($v0) of the call to func_800407F0 (insn 82), C line 81.\n  cause: call-result copy: insn 334 takes a value computed from the result ($v0) of the call to func_8002113C (insn 331), C lines 101, 115.\n  $zero where the target has $s3 (3 rows):\n  $s0 where the target has $s1 (3 rows):\n  why not $s1: block-local: local-alloc gives quantities registers in priority order and $s1 was taken or tied up in that block (also in $s1: pseudo 87 (0.56)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s1: block-local: local-alloc gives quantities registers in priority order and $s1 was taken or tied up in that block (also in $s1: pseudo 87 (0.56)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-result copy: insn 84 takes a copy of the result ($v0) of the call to func_800407F0 (insn 82), C line 81.\n  cause: call-result copy: insn 334 takes a value computed from the result ($v0) of the call to func_8002113C (insn 331), C lines 101, 115.\n  $v1 where the target has $s0 (2 rows):\n  why not $s0: $s0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s0: $s0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 80 (0.77), pseudo 83 (0.21)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a1 where the target ",
   "by": "manual-d1f94ef3f91744d6",
@@ -8141,15 +8132,6 @@
   "score_before": 3035,
   "score_after": 1400,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
-  "function": "func_80052C50",
-  "text": "UPDATE to byte-offset evidence: current saved best is attempt 184683624451, score 22353. It adds byte-based offsets for D_800A29C0 via the precomputed var_s7*4 (target computes sll index,2 then adds base), improving prior 22468 by 115. WARNING: this is target-shape evidence, not proven object-safe C. var_s7 starts -1, and target writes/reads D_800A29C0-4 = 0x800A29BC; get_data_unit says D_800A29C0 is a 64-byte unit starting 0x29C0, while the preceding D_800A2974 unit ends at 0x29C0. The negative offset therefore crosses the listed unit boundary; runtime index range and C object provenance are unresolved. Keep this explicit caveat. D_800A2974 has the same -4 sentinel issue noted earlier.",
-  "by": "manual-967a8dbfdf1c4e14",
-  "created_at": 1797041983.72853,
-  "score_before": 22468,
-  "score_after": 22353,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
  },
  {
   "function": "getRunningScore",
@@ -8444,32 +8426,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36a7f1c9196963d6510ebe1824d23c8912092f4fe0dddf8214bddaab5ec551dc"
- },
- {
-  "function": "func_80052C50",
-  "text": "Hand-off of func_80052C50: best 23048 (428 differing rows) in /tmp/dd-br-dec12-p3-03/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x80 | addiu $sp, $sp, -0xa8\n  < | addiu $t6, $zero, 0x10 | \n  < | sw $a1, 0x84($sp) | \n  < | sltiu $v0, $a1, 0x101 | \n  s | sw $ra, 0x7c($sp) | sw $ra, 0xa4($sp)\n  s | sw $fp, 0x78($sp) | sw $fp, 0xa0($sp)\n  s | sw $s7, 0x74($sp) | sw $s7, 0x9c($sp)\n  s | sw $s6, 0x70($sp) | sw $s6, 0x98($sp)\n  s | sw $s5, 0x6c($sp) | sw $s5, 0x94($sp)\n  s | sw $s4, 0x68($sp) | sw $s4, 0x90($sp)\n  s | sw $s3, 0x64($sp) | sw $s3, 0x8c($sp)\n  s | sw $s2, 0x60($sp) | sw $s2, 0x88($sp)\n  s | sw $s1, 0x5c($sp) | sw $s1, 0x84($sp)\n  s | sw $s0, 0x58($sp) | sw $s0, 0x80($sp)\n  > |  | move $t5, $a1\n  s | sw $a2, 0x88($sp) | sw $a2, 0x14($sp)\n  > |  | sw $a3, 0x1c($sp)\n  > |  | lw $t6, 0xc0($sp)\n  > |  | sltiu $v0, $t5, 0x101\n  | | sw $a3, 0x8c($sp) | addiu $t9, $zero, 0x10\n  r | lw $t6, 0x400($a0) | lw $t9, 0x400($a0)\n  r | move $s3, $zero | move $a1, $zero\n  r | lui $v0, %hi(D_800A2920) | lui $v1, %hi(D_800A2920)\n  r | addiu $v1, $v0, %lo(D_800A2920) | addiu $v1, $v1, %lo(D_800A2920)\n  r | addiu $s3, $s3, 1 | addiu $a1, $a1, 1\n  r | sltiu $v0, $s3, 0x11 | sltiu $v0, $a1, 0x11\n  r | move $s6, $a0 | move $a2, $a0\n  | | lw $s3, 0x84($sp) | move $a1, $t5\n  r | lui $v0, %hi(D_800A2920) | lui $a3, %hi(D_800A2920)\n  r | addiu $a1, $v0, %lo(D_800A2920) | addiu $a3, $a3, %lo(D_800A2920)\n  r | lw $v1, ($s6) | lw $v1, ($a2)\n  r | addiu $s6, $s6, 4 | addiu $a2, $a2, 4\n  r | addu $v1, $v1, $a1 | addu $v1, $v1, $a3\n  > |  | addiu $a1, $a1, -1\n  < | addiu $s3, $s3, -1 | \n  r | bnez $s3, 0x78 | bnez $a1, 0x7c\n  r | lui $v1, %hi(D_800A2920) | lui $v0, %hi(D_800A2920)\n  r | lw $v0, %lo(D_800A2920)($v1) | lw $v0, %lo(D_800A2920)($v0)\n  < | lw $t5, 0x84($sp) | \n  i | bne $v0, $t5, 0xc8 | bne $v0, $t5, 0xc4\n  ... 388 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (24 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 112 (0.60), pseudo 114 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 112 (0.60), pseudo 114 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $s1 where the target has $s2 (16 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $s6 (9 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $t2 (9 rows):\n  why not $t2: pseudo 95 conflicts with it and was allocated first (priority 0.27 > 0.14) into $t2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $v0 where the target has $t8 (9 rows):\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block (also in $t8: pseudo 81 (0.03)). Move it: change it",
-  "by": "manual-967a8dbfdf1c4e14",
-  "created_at": 1797050727.612601,
-  "score_before": 22353,
-  "score_after": 22353,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
- },
- {
-  "function": "func_80052C50",
-  "text": "handed off at 23048: see the note (10 approaches tried)",
-  "by": "manual-967a8dbfdf1c4e14",
-  "created_at": 1797050727.620441,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
- },
- {
-  "function": "func_80052C50",
-  "text": "CORRECTION to hand-off note dated 2026-12-12: the handoff helper used stale /tmp/dd-br-dec12-p3-03/start/best.c and reported score 23048; that diff/register section is stale and must not be used as current evidence. The authoritative saved best at handoff was attempt 184683624451, score 22353; current score was rechecked in setup.py try/status. Preserved current-best exact diagnostics and candidate evidence under /tmp/br-func_80052C50-*. Target-offset caveat: byte scaling is supported by MIPS, but index -1 reaches 0x800A2970 for D_800A2974 and 0x800A29BC for D_800A29C0, outside each separately listed data unit. Adjacent unit extent does not prove common C object/effective type; do not infer array/struct from adjacency. Existing handoff findings paragraph also states this; only its diff/register header/body came from stale 23048 source.",
-  "by": "manual-3521d15ad7a14cb0",
-  "created_at": 1797050779.136805,
-  "score_before": 22353,
-  "score_after": 22353
  },
  {
   "function": "objBuildPoseMatrix",
@@ -13140,14 +13096,6 @@
   "score_after": 31128
  },
  {
-  "function": "func_80052C50",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 19874 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 22353 under its own settings, so func_80052C50 now builds with it (this function only; score 19874). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269247.5669272,
-  "score_before": 22353,
-  "score_after": 19874
- },
- {
   "function": "func_80014D9C",
   "text": "Profile probe: this saved C scores 1617 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -13680,14 +13628,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e01adcab9bfccbd5688feb34f7b5b809fb780ebef2f28f24690dedfa266733a7"
  },
  {
-  "function": "func_80052C50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session but not started. Its saved best (19874 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is untested by me. Release it so the lease doesn't sit idle.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278375.957494,
-  "score_before": 14531,
-  "score_after": 14531
- },
- {
   "function": "func_80053D90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session but not started. Saved best 9165 (under the sn-n64-281 -G0 -mips3 -O2 profile). Release it so the lease doesn't sit idle.",
   "by": "claude-haiku-69",
@@ -14066,15 +14006,6 @@
   "created_at": 1797283559.104486,
   "score_before": 1070,
   "score_after": 1070
- },
- {
-  "function": "func_80052C50",
-  "text": "Cannot get closer in this session: the saved best (14531) is a 440-instruction m2c draft full of artifacts, and the only real compile I ran so far (a stub, 43865) shows there is no working structure to tune. Matching needs a full structural rewrite from the 440-instruction target asm (Huffman-style code-table builder: length counting into D_800A2920[17], offset table in D_800A2E80, per-sub-table allocation via func_80054624 with failure path calling func_80053330). That is more than this session's remaining effort allows, so I am releasing it for a later pass. Next step: get_assembly in chunks, then write a clean structured version of the count/offset/fill loops and compile it before touching registers. Also: my verification compile replaced the working candidate with a stub (rev 31b71bcd79ba34e5584a, 43865); the saved best 14531 (rev ba0d31da1b6525d71b64) is untouched.",
-  "by": "claude-haiku-69",
-  "created_at": 1797283673.71123,
-  "score_before": 15901,
-  "score_after": 15901,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
  },
  {
   "function": "func_80053D90",
@@ -20769,5 +20700,74 @@
   "score_before": 4838,
   "score_after": 1645,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8123f8b193f2b6fa0964a184d138561f9283292da4b9d72ef474104f008755d6"
+ },
+ {
+  "function": "func_80052C50",
+  "text": "WARNING: the current byte-offset candidate is target-shape evidence, not yet proven defined/faithful C. The three D_800A2974 accesses now use byte scaling, matching target index*4 + base and improving score to 22468 (attempt 184683624442; prior best 23048). However var_s7 starts at -1, so the source can address D_800A2974-4 (0x800A2970). get_data_unit establishes only a 76-byte unit starting at 0x800A2974. The preceding D_800A2920 unit ends at 0x800A2974 and includes 0x800A2970 as its final word, but evidence lists the units separately; full dynamic index bounds and C object provenance are unresolved. Preserve this candidate as evidence of target byte scaling, but do not claim the negative sentinel access is object-safe or semantic until resolved. The s32-array trial scored 23553, worse than the prior best.",
+  "by": "manual-967a8dbfdf1c4e14",
+  "created_at": 1797041591.211267,
+  "score_before": 23048,
+  "score_after": 22468,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
+ },
+ {
+  "function": "func_80052C50",
+  "text": "UPDATE to byte-offset evidence: current saved best is attempt 184683624451, score 22353. It adds byte-based offsets for D_800A29C0 via the precomputed var_s7*4 (target computes sll index,2 then adds base), improving prior 22468 by 115. WARNING: this is target-shape evidence, not proven object-safe C. var_s7 starts -1, and target writes/reads D_800A29C0-4 = 0x800A29BC; get_data_unit says D_800A29C0 is a 64-byte unit starting 0x29C0, while the preceding D_800A2974 unit ends at 0x29C0. The negative offset therefore crosses the listed unit boundary; runtime index range and C object provenance are unresolved. Keep this explicit caveat. D_800A2974 has the same -4 sentinel issue noted earlier.",
+  "by": "manual-967a8dbfdf1c4e14",
+  "created_at": 1797041983.72853,
+  "score_before": 22468,
+  "score_after": 22353,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
+ },
+ {
+  "function": "func_80052C50",
+  "text": "Hand-off of func_80052C50: best 23048 (428 differing rows) in /tmp/dd-br-dec12-p3-03/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x80 | addiu $sp, $sp, -0xa8\n  < | addiu $t6, $zero, 0x10 | \n  < | sw $a1, 0x84($sp) | \n  < | sltiu $v0, $a1, 0x101 | \n  s | sw $ra, 0x7c($sp) | sw $ra, 0xa4($sp)\n  s | sw $fp, 0x78($sp) | sw $fp, 0xa0($sp)\n  s | sw $s7, 0x74($sp) | sw $s7, 0x9c($sp)\n  s | sw $s6, 0x70($sp) | sw $s6, 0x98($sp)\n  s | sw $s5, 0x6c($sp) | sw $s5, 0x94($sp)\n  s | sw $s4, 0x68($sp) | sw $s4, 0x90($sp)\n  s | sw $s3, 0x64($sp) | sw $s3, 0x8c($sp)\n  s | sw $s2, 0x60($sp) | sw $s2, 0x88($sp)\n  s | sw $s1, 0x5c($sp) | sw $s1, 0x84($sp)\n  s | sw $s0, 0x58($sp) | sw $s0, 0x80($sp)\n  > |  | move $t5, $a1\n  s | sw $a2, 0x88($sp) | sw $a2, 0x14($sp)\n  > |  | sw $a3, 0x1c($sp)\n  > |  | lw $t6, 0xc0($sp)\n  > |  | sltiu $v0, $t5, 0x101\n  | | sw $a3, 0x8c($sp) | addiu $t9, $zero, 0x10\n  r | lw $t6, 0x400($a0) | lw $t9, 0x400($a0)\n  r | move $s3, $zero | move $a1, $zero\n  r | lui $v0, %hi(D_800A2920) | lui $v1, %hi(D_800A2920)\n  r | addiu $v1, $v0, %lo(D_800A2920) | addiu $v1, $v1, %lo(D_800A2920)\n  r | addiu $s3, $s3, 1 | addiu $a1, $a1, 1\n  r | sltiu $v0, $s3, 0x11 | sltiu $v0, $a1, 0x11\n  r | move $s6, $a0 | move $a2, $a0\n  | | lw $s3, 0x84($sp) | move $a1, $t5\n  r | lui $v0, %hi(D_800A2920) | lui $a3, %hi(D_800A2920)\n  r | addiu $a1, $v0, %lo(D_800A2920) | addiu $a3, $a3, %lo(D_800A2920)\n  r | lw $v1, ($s6) | lw $v1, ($a2)\n  r | addiu $s6, $s6, 4 | addiu $a2, $a2, 4\n  r | addu $v1, $v1, $a1 | addu $v1, $v1, $a3\n  > |  | addiu $a1, $a1, -1\n  < | addiu $s3, $s3, -1 | \n  r | bnez $s3, 0x78 | bnez $a1, 0x7c\n  r | lui $v1, %hi(D_800A2920) | lui $v0, %hi(D_800A2920)\n  r | lw $v0, %lo(D_800A2920)($v1) | lw $v0, %lo(D_800A2920)($v0)\n  < | lw $t5, 0x84($sp) | \n  i | bne $v0, $t5, 0xc8 | bne $v0, $t5, 0xc4\n  ... 388 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (24 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 112 (0.60), pseudo 114 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 112 (0.60), pseudo 114 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $s1 where the target has $s2 (16 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $s6 (9 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $t2 (9 rows):\n  why not $t2: pseudo 95 conflicts with it and was allocated first (priority 0.27 > 0.14) into $t2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $v0 where the target has $t8 (9 rows):\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block (also in $t8: pseudo 81 (0.03)). Move it: change it",
+  "by": "manual-967a8dbfdf1c4e14",
+  "created_at": 1797050727.612601,
+  "score_before": 22353,
+  "score_after": 22353,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
+ },
+ {
+  "function": "func_80052C50",
+  "text": "handed off at 23048: see the note (10 approaches tried)",
+  "by": "manual-967a8dbfdf1c4e14",
+  "created_at": 1797050727.620441,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
+ },
+ {
+  "function": "func_80052C50",
+  "text": "CORRECTION to hand-off note dated 2026-12-12: the handoff helper used stale /tmp/dd-br-dec12-p3-03/start/best.c and reported score 23048; that diff/register section is stale and must not be used as current evidence. The authoritative saved best at handoff was attempt 184683624451, score 22353; current score was rechecked in setup.py try/status. Preserved current-best exact diagnostics and candidate evidence under /tmp/br-func_80052C50-*. Target-offset caveat: byte scaling is supported by MIPS, but index -1 reaches 0x800A2970 for D_800A2974 and 0x800A29BC for D_800A29C0, outside each separately listed data unit. Adjacent unit extent does not prove common C object/effective type; do not infer array/struct from adjacency. Existing handoff findings paragraph also states this; only its diff/register header/body came from stale 23048 source.",
+  "by": "manual-3521d15ad7a14cb0",
+  "created_at": 1797050779.136805,
+  "score_before": 22353,
+  "score_after": 22353
+ },
+ {
+  "function": "func_80052C50",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 19874 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 22353 under its own settings, so func_80052C50 now builds with it (this function only; score 19874). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269247.5669272,
+  "score_before": 22353,
+  "score_after": 19874
+ },
+ {
+  "function": "func_80052C50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session but not started. Its saved best (19874 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is untested by me. Release it so the lease doesn't sit idle.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278375.957494,
+  "score_before": 14531,
+  "score_after": 14531
+ },
+ {
+  "function": "func_80052C50",
+  "text": "Cannot get closer in this session: the saved best (14531) is a 440-instruction m2c draft full of artifacts, and the only real compile I ran so far (a stub, 43865) shows there is no working structure to tune. Matching needs a full structural rewrite from the 440-instruction target asm (Huffman-style code-table builder: length counting into D_800A2920[17], offset table in D_800A2E80, per-sub-table allocation via func_80054624 with failure path calling func_80053330). That is more than this session's remaining effort allows, so I am releasing it for a later pass. Next step: get_assembly in chunks, then write a clean structured version of the count/offset/fill loops and compile it before touching registers. Also: my verification compile replaced the working candidate with a stub (rev 31b71bcd79ba34e5584a, 43865); the saved best 14531 (rev ba0d31da1b6525d71b64) is untouched.",
+  "by": "claude-haiku-69",
+  "created_at": 1797283673.71123,
+  "score_before": 15901,
+  "score_after": 15901,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:af5d115e0aba2f1db049ec4f631a2e70ba6c27fd7e3214b22ae83bb65f7058d3"
  }
 ]
