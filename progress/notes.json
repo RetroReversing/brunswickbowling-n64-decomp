@@ -9203,15 +9203,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:31a31ef2b55a1b28da21689a0dd82584a27e0be61b195bdda02ae0cfc34cf9b3"
  },
  {
-  "function": "func_80045200",
-  "text": "Control flow matches: if (D_8008ED30==0) { D_8008F2C0 = arg1 (volatile); 3 byte stores 0x41,0x4E,0x68 to D_8008F0A8+0xC..0xE; func_8003732C(D_8008F17C, 9); func_80037310(D_8008F17C); D_8009C77C = 1; }. Problem: the compiler folds the byte stores into direct %lo(D_8008F0B4)-style symbol offsets; the target computes base &D_8008F0A8 in a register (lui/addiu v1) then sb 0xc/0xd/0xe(v1). Tried: char array index (1690), local char* p = D_8008F0A8 (1690, folded), struct with pad[0xC] (1690, folded), try_compiler sn-n64-281 (1540). Saved best 1150 is from older source. Next step: find a way to keep the base in a register (e.g. declare D_8008F0A8 with an opaque pointer or a larger struct type so the compiler does not fold the offset), and check the order of the sw to D_8008F2C0 vs the base load.",
-  "by": "claude-haiku-69",
-  "created_at": 1797180743.986198,
-  "score_before": 1280,
-  "score_after": 1280,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea0625cfe52a52949c773229866adf33e26a2ef8c1db4130e010653f8ea6d26b"
- },
- {
   "function": "queueDrawRecord",
   "text": "Function copies 3 blocks of 16 bytes (4 words each; all 4 loads before the 4 stores) from arg0 to D_8009DB1C + i*0x48? (i*0x30) while D_8009DB20 < 0x1C2 and arg0[4] != 0, then D_8009DB20++. Best: 360 (rev 72a1f088aa91) using Blk16 typedef {s32 w[4]}, i = D_8009DB20, end = (Blk16*)(arg0+12), dst = (Blk16*)(D_8009DB1C + i*0x30), do { *dst = *src; src++; dst++; } while (src != end). Remaining: compiler keeps src in a3 and reloads D_8009DB20 into a1 (target reads the global into a1 once, uses a0 as src and a2 as end). Using arg0 directly as the loop variable (515) made the compiler copy arg0 to a3. Not matched.\nBlk16 struct copy loop with src/dst/end locals\nscore 360; remaining: src copy into a3 and the global load register; loads of 4 words are grouped correctly",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 42038,
   "score_after": 42028,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
+ },
+ {
+  "function": "func_80045200",
+  "text": "Control flow matches: if (D_8008ED30==0) { D_8008F2C0 = arg1 (volatile); 3 byte stores 0x41,0x4E,0x68 to D_8008F0A8+0xC..0xE; func_8003732C(D_8008F17C, 9); func_80037310(D_8008F17C); D_8009C77C = 1; }. Problem: the compiler folds the byte stores into direct %lo(D_8008F0B4)-style symbol offsets; the target computes base &D_8008F0A8 in a register (lui/addiu v1) then sb 0xc/0xd/0xe(v1). Tried: char array index (1690), local char* p = D_8008F0A8 (1690, folded), struct with pad[0xC] (1690, folded), try_compiler sn-n64-281 (1540). Saved best 1150 is from older source. Next step: find a way to keep the base in a register (e.g. declare D_8008F0A8 with an opaque pointer or a larger struct type so the compiler does not fold the offset), and check the order of the sw to D_8008F2C0 vs the base load.",
+  "by": "claude-haiku-69",
+  "created_at": 1797180743.986198,
+  "score_before": 1280,
+  "score_after": 1280,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea0625cfe52a52949c773229866adf33e26a2ef8c1db4130e010653f8ea6d26b"
  }
 ]
