@@ -3260,14 +3260,6 @@
   "score_after": 24
  },
  {
-  "function": "func_80048324",
-  "text": "Profile probe: this saved C scores 5507 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 6780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345819.737227,
-  "score_before": 6780,
-  "score_after": 5507
- },
- {
   "function": "func_8001B978",
   "text": "Profile probe: this saved C scores 3044 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 5281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5189,24 +5181,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:41b1696f6d8060a7dd803870bfcc83e778559f7d769a4b0d21bf0000adac3f47"
  },
  {
-  "function": "func_80048324",
-  "text": "Hand-off of func_80048324: best 2085 (69 differing rows) in /tmp/dd-br-dec11-1c/prove_chain_commute_best.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x20 | \n  r | lwc1 $f8, %lo(D_8009C690)($v0) | lwc1 $f2, %lo(D_8009C690)($v0)\n  > |  | mul.s $f2, $f2, $f12\n  < | sdc1 $f26, 0x18($sp) | \n  < | sdc1 $f24, 0x10($sp) | \n  < | mul.s $f8, $f8, $f12 | \n  < | sdc1 $f22, 8($sp) | \n  < | sdc1 $f20, ($sp) | \n  r | lwc1 $f26, 0x10($v0) | lwc1 $f13, 0x10($v0)\n  r | mul.s $f26, $f26, $f14 | mul.s $f13, $f13, $f14\n  r | mtc1 $a2, $f24 | mtc1 $a2, $f11\n  r | lwc1 $f22, 0x20($v0) | lwc1 $f10, 0x20($v0)\n  r | mul.s $f22, $f22, $f24 | mul.s $f10, $f10, $f11\n  r | lwc1 $f6, 4($v0) | lwc1 $f8, 4($v0)\n  r | mul.s $f6, $f6, $f12 | mul.s $f8, $f8, $f12\n  r | lwc1 $f20, 0x24($v0) | lwc1 $f6, 0x24($v0)\n  r | mul.s $f20, $f20, $f24 | mul.s $f6, $f6, $f11\n  r | lwc1 $f16, 0x18($v0) | lwc1 $f9, 0x18($v0)\n  r | mul.s $f16, $f16, $f14 | mul.s $f9, $f9, $f14\n  r | lwc1 $f18, 0x28($v0) | lwc1 $f3, 0x28($v0)\n  r | mul.s $f18, $f18, $f24 | mul.s $f3, $f3, $f11\n  r | lwc1 $f2, 0xc($v0) | lwc1 $f1, 0xc($v0)\n  r | mul.s $f2, $f2, $f12 | mul.s $f1, $f1, $f12\n  r | lwc1 $f10, 0x1c($v0) | lwc1 $f5, 0x1c($v0)\n  r | mul.s $f10, $f10, $f14 | mul.s $f5, $f5, $f14\n  r | lwc1 $f12, 0x2c($v0) | lwc1 $f7, 0x2c($v0)\n  r | mul.s $f12, $f12, $f24 | mul.s $f7, $f7, $f11\n  r | add.s $f8, $f8, $f26 | add.s $f2, $f2, $f13\n  r | add.s $f6, $f6, $f0 | add.s $f8, $f8, $f0\n  r | add.s $f4, $f4, $f16 | add.s $f4, $f4, $f9\n  r | add.s $f2, $f2, $f10 | add.s $f1, $f1, $f5\n  r | add.s $f8, $f8, $f22 | add.s $f2, $f2, $f10\n  r | add.s $f6, $f6, $f20 | add.s $f6, $f6, $f8\n  r | add.s $f4, $f4, $f18 | add.s $f3, $f3, $f4\n  r | add.s $f2, $f2, $f12 | add.s $f1, $f1, $f7\n  r | add.s $f8, $f8, $f0 | add.s $f2, $f2, $f0\n  r | add.s $f4, $f4, $f0 | add.s $f3, $f3, $f0\n  i | lw $v1, 0x30($sp) | lw $a0, 0x10($sp)\n  r | add.s $f10, $f2, $f0 | add.s $f4, $f1, $f0\n  i | lw $v0, 0x34($sp) | lw $v1, 0x14($sp)\n  ... 29 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (8 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f8 (5 rows):\n  why not $f8: block-local: local-alloc gives quantities registers in priority order and $f8 was taken or tied up in that block (also in $f8: pseudo 95 (0.10), pseudo 96 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f8: block-local: local-alloc gives quantities registers in priority order and $f8 was taken or tied up in that block (also in $f8: pseudo 95 (0.10), pseudo 96 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f8: block-local: local-alloc gives quantities registers in priority order and $f8 was taken or tied up in that block (also in $f8: pseudo 95 (0.10), pseudo 96 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f11 where the target has $f24 (5 rows):\n  why not $f24: block-local: local-alloc gives quantities registers in priority order and $f24 was taken or tied up in that block. Move it: change its refs/length against those, ",
-  "by": "manual-de293f1faa1e4246",
-  "created_at": 1796963434.394444,
-  "score_before": 7560,
-  "score_after": 2085,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
- },
- {
-  "function": "func_80048324",
-  "text": "handed off at 2085: see the note (23 approaches tried)",
-  "by": "manual-de293f1faa1e4246",
-  "created_at": 1796963435.24078,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
- },
- {
   "function": "toggleSlotBit",
   "text": "br-dec11-5e: preserve this semantic warning. Saved best 4825 (KMC). SN64 2.8.1 trial under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scored 3675, but no exact profile change applied. Bounded prove_chain under KMC and under SN reached score 4650 and 1620 respectively via same_line_store_reverse / symbol_address_local, but both children are unfaithful UB and were not submitted. The baseline already declares __base_D_800904A4 and __base_D_80092880 without initialization on the else path; both are dereferenced there. symbol_address_local further creates __base_D_80091494, __base_D_80090C9C, __base_D_80091C8C assigned only in the true arm and dereferenced in else. same_line_store_reverse moves __base_D_800904A4 assignment after its first dereference in the true arm. Keep these outputs only as evidence, not candidates. Private sources for Rust research were saved under /tmp/dd-br-dec11-5e: prove_all_best.c and prove_sn_best.c; exact diff/defect of same_line_store_reverse in same_line_store_reverse-evidence.txt.",
   "by": "manual-9745a16c6eec4ba5",
@@ -5627,24 +5601,6 @@
   "score_before": 3158,
   "score_after": 3158,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7d902cc8dc6061be7a04917dc2c67a3d60bf3e5cf7e8db9a08bf71173b4b2d24"
- },
- {
-  "function": "func_80048324",
-  "text": "Hand-off of func_80048324: best 2085 (69 differing rows) in /tmp/dd-br-dec11-6e/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x20 | \n  r | lwc1 $f8, %lo(D_8009C690)($v0) | lwc1 $f2, %lo(D_8009C690)($v0)\n  > |  | mul.s $f2, $f2, $f12\n  < | sdc1 $f26, 0x18($sp) | \n  < | sdc1 $f24, 0x10($sp) | \n  < | mul.s $f8, $f8, $f12 | \n  < | sdc1 $f22, 8($sp) | \n  < | sdc1 $f20, ($sp) | \n  r | lwc1 $f26, 0x10($v0) | lwc1 $f13, 0x10($v0)\n  r | mul.s $f26, $f26, $f14 | mul.s $f13, $f13, $f14\n  r | mtc1 $a2, $f24 | mtc1 $a2, $f11\n  r | lwc1 $f22, 0x20($v0) | lwc1 $f10, 0x20($v0)\n  r | mul.s $f22, $f22, $f24 | mul.s $f10, $f10, $f11\n  r | lwc1 $f6, 4($v0) | lwc1 $f8, 4($v0)\n  r | mul.s $f6, $f6, $f12 | mul.s $f8, $f8, $f12\n  r | lwc1 $f20, 0x24($v0) | lwc1 $f6, 0x24($v0)\n  r | mul.s $f20, $f20, $f24 | mul.s $f6, $f6, $f11\n  r | lwc1 $f16, 0x18($v0) | lwc1 $f9, 0x18($v0)\n  r | mul.s $f16, $f16, $f14 | mul.s $f9, $f9, $f14\n  r | lwc1 $f18, 0x28($v0) | lwc1 $f3, 0x28($v0)\n  r | mul.s $f18, $f18, $f24 | mul.s $f3, $f3, $f11\n  r | lwc1 $f2, 0xc($v0) | lwc1 $f1, 0xc($v0)\n  r | mul.s $f2, $f2, $f12 | mul.s $f1, $f1, $f12\n  r | lwc1 $f10, 0x1c($v0) | lwc1 $f5, 0x1c($v0)\n  r | mul.s $f10, $f10, $f14 | mul.s $f5, $f5, $f14\n  r | lwc1 $f12, 0x2c($v0) | lwc1 $f7, 0x2c($v0)\n  r | mul.s $f12, $f12, $f24 | mul.s $f7, $f7, $f11\n  r | add.s $f8, $f8, $f26 | add.s $f2, $f2, $f13\n  r | add.s $f6, $f6, $f0 | add.s $f8, $f8, $f0\n  r | add.s $f4, $f4, $f16 | add.s $f4, $f4, $f9\n  r | add.s $f2, $f2, $f10 | add.s $f1, $f1, $f5\n  r | add.s $f8, $f8, $f22 | add.s $f2, $f2, $f10\n  r | add.s $f6, $f6, $f20 | add.s $f6, $f6, $f8\n  r | add.s $f4, $f4, $f18 | add.s $f3, $f3, $f4\n  r | add.s $f2, $f2, $f12 | add.s $f1, $f1, $f7\n  r | add.s $f8, $f8, $f0 | add.s $f2, $f2, $f0\n  r | add.s $f4, $f4, $f0 | add.s $f3, $f3, $f0\n  i | lw $v1, 0x30($sp) | lw $a0, 0x10($sp)\n  r | add.s $f10, $f2, $f0 | add.s $f4, $f1, $f0\n  i | lw $v0, 0x34($sp) | lw $v1, 0x14($sp)\n  ... 29 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f0 where the target has $f2 (7 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f2 (6 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f0 (6 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 86 (2.00), pseudo 97 (0.11)). Move it: change",
-  "by": "manual-365a1d48a2a44aad",
-  "created_at": 1796979432.720242,
-  "score_before": 2085,
-  "score_after": 2085,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
- },
- {
-  "function": "func_80048324",
-  "text": "handed off at 2085: see the note (5 approaches tried)",
-  "by": "manual-365a1d48a2a44aad",
-  "created_at": 1796979434.1879811,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
  },
  {
   "function": "func_800233B0",
@@ -6597,15 +6553,6 @@
   "score_before": 400,
   "score_after": 2020,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67f1af854f70f56c8de936253667ef3d060832bf64085b9a4b13df7dd81c68c6"
- },
- {
-  "function": "func_80048324",
-  "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 2085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002342.418549,
-  "score_before": 2085,
-  "score_after": 305,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
  },
  {
   "function": "deleteSaveSlot",
@@ -13844,15 +13791,6 @@
   "score_after": 1170
  },
  {
-  "function": "func_80048324",
-  "text": "Not matched. Under the function's own profile the handoff C (y/z reordered) scores 2085 (75.4%). Target has a stack frame (addiu $sp,-0x20; sdc1 saves of $f20/$f22/$f24/$f26) and uses f26/f24/f22/f20 across the block, while the candidate has no frame and uses f2/f10/f11/f13. So the own-profile mismatch is FP register pressure: the target keeps the 4 products live across the divide. Under -mfp32 try_compiler, the non-inverted if scores 715 and the inverted if scores 1220. Compiles are slow (several minutes each). Next step: restructure so each of the x/y/z/w sums is computed in order with the constant loads (D_8009C710/D_8009C714/D_8009C718/D_8009C71C) hoisted before the divides, then judge under the own profile.\nown-profile judge of the handoff C; try_compiler -mfp32 variants (715 non-inverted, 1220 inverted)\n2085 on own profile; target needs a stack frame with FP saves (f20-f26), which the candidate lacks",
-  "by": "claude-haiku-69",
-  "created_at": 1797213500.9975522,
-  "score_before": 2085,
-  "score_after": 2085,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
- },
- {
   "function": "func_8004152C",
   "text": "Not matched. Best 3745 at revision ba93cd5e7c9551378b0b: the saved switch form plus an unused local `s32 unused[32];`. The unused array is what gives the target frame (addiu sp,-0xa0). Without it the frame is 0x20 and the score is 3751.\n\nTried: if/else-if chain matching the target's compare order (beq action,2 then slti action,3), 4786 without the array and 4780 with it. The target keeps action in $s1 (sw $s1,0x94) and base in $s0 (sw $s0,0x90); the candidates swap these, so register allocation is still off. local repairs (stack_padding, spill_normalization) had nothing applicable on 86cbb699ecf4c93ed983.\n\nTarget shape (for the next agent): the switch is an if-chain: action==2 first (value==2 sets D_8008EB3C=1 and returns); action<3 then action==1 (the D_8008EB34 test); action==3 then value==0 -> value=9; then the common tail. The tail stores action into D_8008EB3C via base+8.\n\nNext step: keep the 3745 switch base and fix only the action/base register swap, e.g. by copying action into a separate s32 before the switch so it lives in $s1.",
   "by": "claude-haiku-69",
@@ -16275,14 +16213,6 @@
   "created_at": 1797284513.223777,
   "score_before": 1929,
   "score_after": 1719
- },
- {
-  "function": "func_80048324",
-  "text": "Profile probe: this saved C scores 435 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284524.80429,
-  "score_before": 1607,
-  "score_after": 435
  },
  {
   "function": "func_8000FB40",
@@ -20769,5 +20699,75 @@
   "score_before": 1155,
   "score_after": 345,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
+ },
+ {
+  "function": "func_80048324",
+  "text": "Profile probe: this saved C scores 5507 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 6780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345819.737227,
+  "score_before": 6780,
+  "score_after": 5507
+ },
+ {
+  "function": "func_80048324",
+  "text": "Hand-off of func_80048324: best 2085 (69 differing rows) in /tmp/dd-br-dec11-1c/prove_chain_commute_best.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x20 | \n  r | lwc1 $f8, %lo(D_8009C690)($v0) | lwc1 $f2, %lo(D_8009C690)($v0)\n  > |  | mul.s $f2, $f2, $f12\n  < | sdc1 $f26, 0x18($sp) | \n  < | sdc1 $f24, 0x10($sp) | \n  < | mul.s $f8, $f8, $f12 | \n  < | sdc1 $f22, 8($sp) | \n  < | sdc1 $f20, ($sp) | \n  r | lwc1 $f26, 0x10($v0) | lwc1 $f13, 0x10($v0)\n  r | mul.s $f26, $f26, $f14 | mul.s $f13, $f13, $f14\n  r | mtc1 $a2, $f24 | mtc1 $a2, $f11\n  r | lwc1 $f22, 0x20($v0) | lwc1 $f10, 0x20($v0)\n  r | mul.s $f22, $f22, $f24 | mul.s $f10, $f10, $f11\n  r | lwc1 $f6, 4($v0) | lwc1 $f8, 4($v0)\n  r | mul.s $f6, $f6, $f12 | mul.s $f8, $f8, $f12\n  r | lwc1 $f20, 0x24($v0) | lwc1 $f6, 0x24($v0)\n  r | mul.s $f20, $f20, $f24 | mul.s $f6, $f6, $f11\n  r | lwc1 $f16, 0x18($v0) | lwc1 $f9, 0x18($v0)\n  r | mul.s $f16, $f16, $f14 | mul.s $f9, $f9, $f14\n  r | lwc1 $f18, 0x28($v0) | lwc1 $f3, 0x28($v0)\n  r | mul.s $f18, $f18, $f24 | mul.s $f3, $f3, $f11\n  r | lwc1 $f2, 0xc($v0) | lwc1 $f1, 0xc($v0)\n  r | mul.s $f2, $f2, $f12 | mul.s $f1, $f1, $f12\n  r | lwc1 $f10, 0x1c($v0) | lwc1 $f5, 0x1c($v0)\n  r | mul.s $f10, $f10, $f14 | mul.s $f5, $f5, $f14\n  r | lwc1 $f12, 0x2c($v0) | lwc1 $f7, 0x2c($v0)\n  r | mul.s $f12, $f12, $f24 | mul.s $f7, $f7, $f11\n  r | add.s $f8, $f8, $f26 | add.s $f2, $f2, $f13\n  r | add.s $f6, $f6, $f0 | add.s $f8, $f8, $f0\n  r | add.s $f4, $f4, $f16 | add.s $f4, $f4, $f9\n  r | add.s $f2, $f2, $f10 | add.s $f1, $f1, $f5\n  r | add.s $f8, $f8, $f22 | add.s $f2, $f2, $f10\n  r | add.s $f6, $f6, $f20 | add.s $f6, $f6, $f8\n  r | add.s $f4, $f4, $f18 | add.s $f3, $f3, $f4\n  r | add.s $f2, $f2, $f12 | add.s $f1, $f1, $f7\n  r | add.s $f8, $f8, $f0 | add.s $f2, $f2, $f0\n  r | add.s $f4, $f4, $f0 | add.s $f3, $f3, $f0\n  i | lw $v1, 0x30($sp) | lw $a0, 0x10($sp)\n  r | add.s $f10, $f2, $f0 | add.s $f4, $f1, $f0\n  i | lw $v0, 0x34($sp) | lw $v1, 0x14($sp)\n  ... 29 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (8 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f8 (5 rows):\n  why not $f8: block-local: local-alloc gives quantities registers in priority order and $f8 was taken or tied up in that block (also in $f8: pseudo 95 (0.10), pseudo 96 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f8: block-local: local-alloc gives quantities registers in priority order and $f8 was taken or tied up in that block (also in $f8: pseudo 95 (0.10), pseudo 96 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f8: block-local: local-alloc gives quantities registers in priority order and $f8 was taken or tied up in that block (also in $f8: pseudo 95 (0.10), pseudo 96 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f11 where the target has $f24 (5 rows):\n  why not $f24: block-local: local-alloc gives quantities registers in priority order and $f24 was taken or tied up in that block. Move it: change its refs/length against those, ",
+  "by": "manual-de293f1faa1e4246",
+  "created_at": 1796963434.394444,
+  "score_before": 7560,
+  "score_after": 2085,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
+ },
+ {
+  "function": "func_80048324",
+  "text": "handed off at 2085: see the note (23 approaches tried)",
+  "by": "manual-de293f1faa1e4246",
+  "created_at": 1796963435.24078,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
+ },
+ {
+  "function": "func_80048324",
+  "text": "Hand-off of func_80048324: best 2085 (69 differing rows) in /tmp/dd-br-dec11-6e/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x20 | \n  r | lwc1 $f8, %lo(D_8009C690)($v0) | lwc1 $f2, %lo(D_8009C690)($v0)\n  > |  | mul.s $f2, $f2, $f12\n  < | sdc1 $f26, 0x18($sp) | \n  < | sdc1 $f24, 0x10($sp) | \n  < | mul.s $f8, $f8, $f12 | \n  < | sdc1 $f22, 8($sp) | \n  < | sdc1 $f20, ($sp) | \n  r | lwc1 $f26, 0x10($v0) | lwc1 $f13, 0x10($v0)\n  r | mul.s $f26, $f26, $f14 | mul.s $f13, $f13, $f14\n  r | mtc1 $a2, $f24 | mtc1 $a2, $f11\n  r | lwc1 $f22, 0x20($v0) | lwc1 $f10, 0x20($v0)\n  r | mul.s $f22, $f22, $f24 | mul.s $f10, $f10, $f11\n  r | lwc1 $f6, 4($v0) | lwc1 $f8, 4($v0)\n  r | mul.s $f6, $f6, $f12 | mul.s $f8, $f8, $f12\n  r | lwc1 $f20, 0x24($v0) | lwc1 $f6, 0x24($v0)\n  r | mul.s $f20, $f20, $f24 | mul.s $f6, $f6, $f11\n  r | lwc1 $f16, 0x18($v0) | lwc1 $f9, 0x18($v0)\n  r | mul.s $f16, $f16, $f14 | mul.s $f9, $f9, $f14\n  r | lwc1 $f18, 0x28($v0) | lwc1 $f3, 0x28($v0)\n  r | mul.s $f18, $f18, $f24 | mul.s $f3, $f3, $f11\n  r | lwc1 $f2, 0xc($v0) | lwc1 $f1, 0xc($v0)\n  r | mul.s $f2, $f2, $f12 | mul.s $f1, $f1, $f12\n  r | lwc1 $f10, 0x1c($v0) | lwc1 $f5, 0x1c($v0)\n  r | mul.s $f10, $f10, $f14 | mul.s $f5, $f5, $f14\n  r | lwc1 $f12, 0x2c($v0) | lwc1 $f7, 0x2c($v0)\n  r | mul.s $f12, $f12, $f24 | mul.s $f7, $f7, $f11\n  r | add.s $f8, $f8, $f26 | add.s $f2, $f2, $f13\n  r | add.s $f6, $f6, $f0 | add.s $f8, $f8, $f0\n  r | add.s $f4, $f4, $f16 | add.s $f4, $f4, $f9\n  r | add.s $f2, $f2, $f10 | add.s $f1, $f1, $f5\n  r | add.s $f8, $f8, $f22 | add.s $f2, $f2, $f10\n  r | add.s $f6, $f6, $f20 | add.s $f6, $f6, $f8\n  r | add.s $f4, $f4, $f18 | add.s $f3, $f3, $f4\n  r | add.s $f2, $f2, $f12 | add.s $f1, $f1, $f7\n  r | add.s $f8, $f8, $f0 | add.s $f2, $f2, $f0\n  r | add.s $f4, $f4, $f0 | add.s $f3, $f3, $f0\n  i | lw $v1, 0x30($sp) | lw $a0, 0x10($sp)\n  r | add.s $f10, $f2, $f0 | add.s $f4, $f1, $f0\n  i | lw $v0, 0x34($sp) | lw $v1, 0x14($sp)\n  ... 29 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f0 where the target has $f2 (7 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f2 (6 rows):\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 89 (0.08), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f0 (6 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 86 (2.00), pseudo 97 (0.11)). Move it: change",
+  "by": "manual-365a1d48a2a44aad",
+  "created_at": 1796979432.720242,
+  "score_before": 2085,
+  "score_after": 2085,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
+ },
+ {
+  "function": "func_80048324",
+  "text": "handed off at 2085: see the note (5 approaches tried)",
+  "by": "manual-365a1d48a2a44aad",
+  "created_at": 1796979434.1879811,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
+ },
+ {
+  "function": "func_80048324",
+  "text": "Profile probe: this saved C scores 305 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 2085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002342.418549,
+  "score_before": 2085,
+  "score_after": 305,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
+ },
+ {
+  "function": "func_80048324",
+  "text": "Not matched. Under the function's own profile the handoff C (y/z reordered) scores 2085 (75.4%). Target has a stack frame (addiu $sp,-0x20; sdc1 saves of $f20/$f22/$f24/$f26) and uses f26/f24/f22/f20 across the block, while the candidate has no frame and uses f2/f10/f11/f13. So the own-profile mismatch is FP register pressure: the target keeps the 4 products live across the divide. Under -mfp32 try_compiler, the non-inverted if scores 715 and the inverted if scores 1220. Compiles are slow (several minutes each). Next step: restructure so each of the x/y/z/w sums is computed in order with the constant loads (D_8009C710/D_8009C714/D_8009C718/D_8009C71C) hoisted before the divides, then judge under the own profile.\nown-profile judge of the handoff C; try_compiler -mfp32 variants (715 non-inverted, 1220 inverted)\n2085 on own profile; target needs a stack frame with FP saves (f20-f26), which the candidate lacks",
+  "by": "claude-haiku-69",
+  "created_at": 1797213500.9975522,
+  "score_before": 2085,
+  "score_after": 2085,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5395cda6b0a608b4034f8c5546fc2355bae00c17aa11c8e8e38c8569ec2dd516"
+ },
+ {
+  "function": "func_80048324",
+  "text": "Profile probe: this saved C scores 435 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284524.80429,
+  "score_before": 1607,
+  "score_after": 435
  }
 ]
