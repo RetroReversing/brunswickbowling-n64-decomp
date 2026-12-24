@@ -125549,6 +125549,108 @@
    "vram": 2147623720,
    "unit": "code_8000EBB0_022250",
    "mode": "rom"
+  },
+  "initDriveThread": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798071627.349557,
+   "attempt_id": 184683632856,
+   "source_sha256": "171bdb4c15e699c4dfb1c5552fa27ff14e5bfb0b19afc8f8665e6304c8f07534",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "29d141d67e6489890e360671536b5b0e20fb84f556238d90e6bc391e2c7f58da",
+   "relocations_sha256": "af225feab2db80d7d3d4bd477c38bef484e604e0c51769581ea04705c0c38fee",
+   "vram": 2147834644,
+   "unit": "code_80044808_055B14",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -127223,7 +127325,8 @@
   "cdf1b7da9f7a42fa3728778866cfe361f418272f20e6ffd237a27cd83071e266": "void guPerspective(void *, u16 *, f32, f32, f32, f32, f32);\nextern u16 defaultViewWidth;\nextern f32 D_8009CBD4;\nextern u16 defaultViewHeight;\nextern s32 D_8009CD84;\nvoid func_8004E194(void *arg0, f32 fovy)\n{\n    D_8009CD84 ^= 1;\n    guPerspective((char *) arg0 + ((D_8009CD84 << 6) + 0xA0), (u16 *) ((char *) arg0 + (D_8009CD84 * 2 + 0x1A0)), fovy,\n                  (f32) defaultViewWidth / ((f32) defaultViewHeight / D_8009CBD4), 10.0f, 5000.0f, 1.0f);\n    *(u16 *) ((char *) arg0 + 0x70) &= 0xEFFF;\n}\n",
   "f3b5718265e267e5c19834f74be987da488d440116970fde9bae03aa0473d72f": "extern u8 slotNextTable[];\nextern u8 slotCycleIndex[];\n\nvoid func_80029C2C(void *arg0)\n{\n  s32 i;\n  s32 n;\n  s32 t;\n\n  if (*(s32 *)((u8 *)arg0 + 0x40) == 0) {\n    slotNextTable[0] = 0;\n    slotNextTable[1] = 1;\n    slotNextTable[2] = 3;\n    slotNextTable[3] = 6;\n    return;\n  }\n  for (i = slotCycleIndex[*(s32 *)((u8 *)arg0 + 0x40)] + 1; i < 4; i++) {\n    n = slotNextTable[i];\n    t = slotNextTable[i - 1] + i;\n    if (t >= n) {\n      slotNextTable[i] = t;\n    } else {\n      slotNextTable[i] = t + 1;\n    }\n  }\n  for (i = slotCycleIndex[*(s32 *)((u8 *)arg0 + 0x40)] - 1; i > 0; i--) {\n    if (slotNextTable[i] < slotNextTable[i + 1] - i - 1) {\n      slotNextTable[i] = slotNextTable[i + 1] - i - 2;\n    }\n    if (slotNextTable[i + 1] - i - 1 < slotNextTable[i]) {\n      slotNextTable[i] = slotNextTable[i + 1] - i - 1;\n    }\n  }\n}\n",
   "c5b87904048babe79f7127b60b8ef5d97bee354576700ef1cfa49072745f973f": "#define WORD(p) (*(s32 *)(p))\n#define FLD(p, o) (*(s32 *)((char *)(p) + (o)))\n#define BYTE(p, o) (*(unsigned char *)((char *)(p) + (o)))\n#define HALF(p, o) (*(s16 *)((char *)(p) + (o)))\ns32 func_8000EC00();\ns32 func_800149E4();\ns32 blinkListProcess();\ns32 listInsertAfter();\ns32 finishPendingVoice();\ns32 setRandomSeed();\ns32 placeCountTile();\ns32 func_80032744();\ns32 func_80032870();\ns32 copyTileRun();\ns32 func_8003AEBC();\ns32 func_800452EC();\nextern s32 currentPlayer;\nextern char playerNameTable[];\nextern char blinkListHead[];\nextern char pendingVoice[];\nextern char D_8008ABE0[];\nextern char D_8008B470[];\nextern char D_8008BA48[];\nextern char D_8008BA50[];\nextern char D_8008BA58[];\nextern char D_8008BA60[];\nextern char D_8008BA68[];\nextern char D_8008BA70[];\nextern char D_8008BA78[];\nextern char D_8008BA80[];\nextern char D_8008BA88[];\nextern char gameState[];\nextern char hudRec[];\nextern s16 blinkValue;\nextern s32 D_80092524;\nextern s32 D_800925F0;\nextern s32 blinkActive;\nextern s32 D_80092788;\ntypedef struct \n{\n  void *p;\n  s32 pad;\n} Slot;\ninline static char *inline_fn(char *arg0)\n{\n  return (char *) arg0;\n}\n\n\nvoid func_800330A4(void *arg0)\n{\n  Slot slot[5];\n  void *sp40;\n  void *t;\n  char *q;\n  char *b;\n  char *c;\n  s32 on;\n  *((void ***) (((char *) (*((void **) arg0))) + 4)) = *((void ***) (inline_fn(arg0) + 4));\n  *((void **) (*((void ***) (inline_fn(arg0) + 4)))) = *((void **) arg0);\n  t = *((void **) (inline_fn(arg0) + 0x14));\n  q = gameState;\n  sp40 = q;\n  sp40 = ((char *) sp40) + 8;\n  slot[1].p = t; slot[4].p = t; slot[3].p = t;\n  listInsertAfter(t, &sp40);\n  slot[2].p = slot[3].p;\n  slot[0].p = slot[1].p;\n  copyTileRun(WORD(D_8008BA48), 0, 1, 0, *((unsigned char *) (((char *) D_8008BA48) + 5)), 4);\n  copyTileRun(WORD(D_8008BA50), 0, 1, 0, *((unsigned char *) (inline_fn(D_8008BA50) + 5)), 4);\n  copyTileRun(WORD(D_8008BA58), 0, 1, 0, *((unsigned char *) (inline_fn(D_8008BA58) + 5)), 4);\n  copyTileRun(WORD(D_8008BA60), 0, 1, 0, *((unsigned char *) (inline_fn(D_8008BA60) + 5)), 4);\n  copyTileRun(WORD(D_8008BA68), 0, 1, 0, *((unsigned char *) (inline_fn(D_8008BA68) + 5)), 4);\n  copyTileRun(WORD(D_8008BA70), 0, 1, 0, *((unsigned char *) (inline_fn(D_8008BA70) + 5)), 4);\n  copyTileRun(WORD(D_8008BA78), 0, 1, 0, *((unsigned char *) (((char *) D_8008BA78) + 5)), 4);\n  copyTileRun(WORD(D_8008BA80), 0, 1, 0, *((unsigned char *) (((char *) D_8008BA80) + 5)), 4);\n  copyTileRun(WORD(D_8008BA80), 0, 1, 0, *((unsigned char *) (((char *) D_8008BA80) + 6)), 4);\n  copyTileRun(WORD(D_8008BA88), 0, 1, 0, *((unsigned char *) (inline_fn(D_8008BA88) + 5)), 4);\n  func_8003AEBC(*((unsigned char *) (((char *) (*((s32 *) (inline_fn(playerNameTable) + (currentPlayer * 4))))) + 0x1F)));\n  b = D_8008B470;\n  setRandomSeed(*((s16 *) (((char *) b) + 0x35C)));\n  func_8000EC00(*((s16 *) (inline_fn(b) + 0x35E)), 1);\n  c = blinkListHead;\n  func_8000EC00(*((s16 *) (((char *) c) + 0x5AE)), 1);\n  on = 1;\n  func_80032870(arg0);\n  func_80032744(arg0, 0, 0);\n  if ((*((s32 *) (inline_fn(arg0) + 0x320))) != 0)\n  {\n    D_80092524 = on; D_800925F0 = on;\n  }\n  if ((*((s32 *) (inline_fn(arg0) + 0x324))) == 0)\n  {\n    D_80092788 = 0;\n  }\n  if ((*((s32 *) (((char *) arg0) + 0x328))) == 0)\n  {\n    blinkActive = 0;\n  }\n  if ((*((s32 *) (inline_fn(arg0) + 0x32C))) != 0)\n  {\n    func_800452EC(hudRec);\n  }\n  func_800149E4(*((s32 *) (inline_fn(arg0) + 0x18)));\n  {\n    s32 v = *((s16 *) (((char *) arg0) + 0x2F8));\n    blinkValue = v;\n    placeCountTile(D_8008ABE0, v);\n  }\n  finishPendingVoice(pendingVoice, 1);\n  blinkListProcess(blinkListHead);\n}\n\n",
-  "eb46bcd562aef03bc08ec471ab03be4b9c66c330d8842238f640b036c849834b": "s32 func_80022328(void *owner) {\n    void *nodeCursor[2];\n    s32 headCopy[2];\n    s32 listHead;\n    s32 result;\n    void *nodeType;\n    void *ownerType;\n\n    listHead = (s32)((u8 *)owner + 8); do { } while (0);\n    nodeCursor[0] = *(void **)((u8 *)owner + 8);\n    (void)nodeCursor;\n    (void)headCopy;\n    for (;;) {\n        headCopy[0] = listHead;\n        if (nodeCursor[0] != (void *)listHead) {\n            nodeType = *(void **)((u8 *)nodeCursor[0] + 0x10);\n            result = (*(s32 (**)(void *))((u8 *)nodeType + 0x14))((u8 *)nodeCursor[0] + *(s16 *)((u8 *)nodeType + 0x10));\n            if (result == 0) {\n                return 0;\n            }\n            if (result != 2) {\n                nodeCursor[0] = *(void **)nodeCursor[0];\n                continue;\n            }\n            goto block_7;\n        }\n        break;\n    }\nblock_7:\n    ownerType = *(void **)((u8 *)owner + 0x10);\n    return (*(s32 (**)(void *))((u8 *)ownerType + 0x24))((u8 *)owner + *(s16 *)((u8 *)ownerType + 0x20));\n}\n"
+  "eb46bcd562aef03bc08ec471ab03be4b9c66c330d8842238f640b036c849834b": "s32 func_80022328(void *owner) {\n    void *nodeCursor[2];\n    s32 headCopy[2];\n    s32 listHead;\n    s32 result;\n    void *nodeType;\n    void *ownerType;\n\n    listHead = (s32)((u8 *)owner + 8); do { } while (0);\n    nodeCursor[0] = *(void **)((u8 *)owner + 8);\n    (void)nodeCursor;\n    (void)headCopy;\n    for (;;) {\n        headCopy[0] = listHead;\n        if (nodeCursor[0] != (void *)listHead) {\n            nodeType = *(void **)((u8 *)nodeCursor[0] + 0x10);\n            result = (*(s32 (**)(void *))((u8 *)nodeType + 0x14))((u8 *)nodeCursor[0] + *(s16 *)((u8 *)nodeType + 0x10));\n            if (result == 0) {\n                return 0;\n            }\n            if (result != 2) {\n                nodeCursor[0] = *(void **)nodeCursor[0];\n                continue;\n            }\n            goto block_7;\n        }\n        break;\n    }\nblock_7:\n    ownerType = *(void **)((u8 *)owner + 0x10);\n    return (*(s32 (**)(void *))((u8 *)ownerType + 0x24))((u8 *)owner + *(s16 *)((u8 *)ownerType + 0x20));\n}\n",
+  "171bdb4c15e699c4dfb1c5552fa27ff14e5bfb0b19afc8f8665e6304c8f07534": "/* Partial candidate from function #1073741824431 in project #250; rechecked locally. */\n/* identical to initDriveThread in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct { s32 pad[6]; } Mq;\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osCreateThread();\nvoid osSetEventMesg();\nvoid osStartThread();\nextern volatile s32 D_800971C0;\nextern u8 D_800A3894[];\nextern u8 D_800A38C0[];\nextern u8 D_800A38A0[];\nextern u8 D_80083AF0[];\nextern u8 D_800A48C0[];\nextern u8 D_800A48C4[];\nextern u8 D_800A48D0[];\nextern u8 ioRequestQueue[];\nextern u8 D_800A4B68[];\nextern u8 D_800A4B70[];\nextern u8 ioReplyQueue[];\nvoid func_80055CB0(void *);\n\n/* Creates the drive message queues and starts the drive thread with the given priority, once only. */ void initDriveThread(s32 priority) {\n    if (D_800971C0 == 0) {\n        D_800971C0 = 1;\n        osCreateMesgQueue(D_800A48D0, D_800A48C4, 1);\n        osCreateMesgQueue(ioRequestQueue, D_800A48C0, 1);\n        osCreateMesgQueue(ioReplyQueue, D_800A4B68, 1);\n        osCreateMesgQueue(D_800A38A0, D_800A3894, 1);\n        osSetEventMesg(0, D_800A38A0, 1);\n        osCreateThread(D_800A4B70, 0x4653, func_80055CB0, 0, D_800A38C0 + 0x1000, priority);\n        osStartThread(D_800A4B70);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
