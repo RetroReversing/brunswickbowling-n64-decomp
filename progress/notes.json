@@ -3029,14 +3029,6 @@
   "score_after": 1315
  },
  {
-  "function": "func_80044808",
-  "text": "Profile probe: this saved C scores 1223 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345712.921141,
-  "score_before": 3305,
-  "score_after": 1223
- },
- {
   "function": "updateScoreStats",
   "text": "Profile probe: this saved C scores 1455 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7119,15 +7111,6 @@
   "score_before": 6300,
   "score_after": 2975,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2176db1c7b8dd6341397943652c1a57feb2e9df6dac83e86b642908d4e99eece"
- },
- {
-  "function": "func_80044808",
-  "text": "Profile probe: this saved C scores 1223 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002500.7165198,
-  "score_before": 1493,
-  "score_after": 1223,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:80cabbd9ceb3c7d82c6ae9223553497046ade101b67e24ee0e15687d5d1cb091"
  },
  {
   "function": "func_80038924",
@@ -13275,15 +13258,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a52c6a7dbd64515e1d990d36ff6d1c8fbf5aba9a9413e4a26701f0419438f9c"
  },
  {
-  "function": "func_80044808",
-  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 830 (91.5%). Under the function's own profile the saved draft is 1493 and my rewrite was 2244, so the own profile is the wrong one. Source shape that scored 830: D_80095B20=1 then func_8004217C(arg0,0); func_80048478(0x20); func_80047370(&D_800951F0); loop i<D_80095B04 over (u8*)&D_80093078+i*204; func_80048478(0x40); loop i=9..0 over (u8*)&D_80090C9C+i*204; func_80047370(&D_80095454); func_80048478(0x20); loop i<=D_80095B04 over &D_80093870; loop i<=D_80095B04 over &D_80093C6C; func_80048478(0x10); func_80047370(&D_800927B4); loop i<10 calling func_80047370(&D_80092880) then func_80047370((u8*)&D_800904A4+i*204). Remaining diffs: loop increments should be the delay slot of the loop branch (addiu s1,s1,0xcc), pointer s1 is loaded as &D_80090C9C+0x72C directly, and the last loop keeps &D_80092880 in a register (s0) and D_800904A4 in s1 advanced by 0xCC. Using explicit pointer variables for the last loop gave 950, and pointer variables throughout gave 3095. Next step: write the loops as do-while pointer loops with the increment after the call, matching the bltz/bgez guards on D_80095B04, and keep the 830 structure.\nsn64 profile, index-form loops (830) vs pointer-variable loops (950, 3095)\n830 best; pointer versions worse",
-  "by": "claude-haiku-68",
-  "created_at": 1797190563.236855,
-  "score_before": 3385,
-  "score_after": 2244,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:80cabbd9ceb3c7d82c6ae9223553497046ade101b67e24ee0e15687d5d1cb091"
- },
- {
   "function": "func_80042B04",
   "text": "[Released without compiling it once; notes not checked by a compile.] Framebuffer swap copy: busy-wait on D_8009FE20+0x220C, then two 0x4B000-byte copies between buffers D_8009CBC0[idx] and [idx^1] (idx = D_8009CBE0), each copy 16 bytes per iteration, unaligned variant when (src|dst)&3. Under sn-n64-281 (the target's profile; the saved draft scores 11350 under kmc) the best is 1625 (85.0%): packed 16-byte struct copies (typedef struct { u32 w[4] __attribute__((packed)); } PackedQ for the unaligned branch, plain { u32 w[4]; } for aligned) produce the lwl/lwr sequence and the branch layout correctly. Remaining 75 diffs are all regalloc: target keeps dst in $a1, src in $v1, end in $v0 and reloads idx into $v1; ours keeps idx in $a2 and src in $a0. Per-word u32 copies scored 10595; swapping the src/dst assignment order scored 3335. Next step: try a source where idx is re-read into a temporary used only for the two buffer loads (so $v1 holds the reloaded index), and compare with try_compiler before anything else.",
   "by": "claude-haiku-69",
@@ -15521,14 +15495,6 @@
   "created_at": 1797268343.8951948,
   "score_before": 2185,
   "score_after": 1475
- },
- {
-  "function": "func_80044808",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 830 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2244 under its own settings, so func_80044808 now builds with it (this function only; score 830). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268345.659778,
-  "score_before": 2244,
-  "score_after": 830
  },
  {
   "function": "func_8000FB40",
@@ -20769,5 +20735,39 @@
   "score_before": 1020,
   "score_after": 675,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ac6fae0bb0cead7b5160e32363e123eaa97b42a90d999749b119635a07cfb05b"
+ },
+ {
+  "function": "func_80044808",
+  "text": "Profile probe: this saved C scores 1223 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345712.921141,
+  "score_before": 3305,
+  "score_after": 1223
+ },
+ {
+  "function": "func_80044808",
+  "text": "Profile probe: this saved C scores 1223 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002500.7165198,
+  "score_before": 1493,
+  "score_after": 1223,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:80cabbd9ceb3c7d82c6ae9223553497046ade101b67e24ee0e15687d5d1cb091"
+ },
+ {
+  "function": "func_80044808",
+  "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 830 (91.5%). Under the function's own profile the saved draft is 1493 and my rewrite was 2244, so the own profile is the wrong one. Source shape that scored 830: D_80095B20=1 then func_8004217C(arg0,0); func_80048478(0x20); func_80047370(&D_800951F0); loop i<D_80095B04 over (u8*)&D_80093078+i*204; func_80048478(0x40); loop i=9..0 over (u8*)&D_80090C9C+i*204; func_80047370(&D_80095454); func_80048478(0x20); loop i<=D_80095B04 over &D_80093870; loop i<=D_80095B04 over &D_80093C6C; func_80048478(0x10); func_80047370(&D_800927B4); loop i<10 calling func_80047370(&D_80092880) then func_80047370((u8*)&D_800904A4+i*204). Remaining diffs: loop increments should be the delay slot of the loop branch (addiu s1,s1,0xcc), pointer s1 is loaded as &D_80090C9C+0x72C directly, and the last loop keeps &D_80092880 in a register (s0) and D_800904A4 in s1 advanced by 0xCC. Using explicit pointer variables for the last loop gave 950, and pointer variables throughout gave 3095. Next step: write the loops as do-while pointer loops with the increment after the call, matching the bltz/bgez guards on D_80095B04, and keep the 830 structure.\nsn64 profile, index-form loops (830) vs pointer-variable loops (950, 3095)\n830 best; pointer versions worse",
+  "by": "claude-haiku-68",
+  "created_at": 1797190563.236855,
+  "score_before": 3385,
+  "score_after": 2244,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:80cabbd9ceb3c7d82c6ae9223553497046ade101b67e24ee0e15687d5d1cb091"
+ },
+ {
+  "function": "func_80044808",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 830 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2244 under its own settings, so func_80044808 now builds with it (this function only; score 830). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268345.659778,
+  "score_before": 2244,
+  "score_after": 830
  }
 ]
