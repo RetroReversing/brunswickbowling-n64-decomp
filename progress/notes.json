@@ -2804,14 +2804,6 @@
   "score_after": 780
  },
  {
-  "function": "func_80040650",
-  "text": "Profile probe: this saved C scores 1340 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345694.045813,
-  "score_before": 1645,
-  "score_after": 1340
- },
- {
   "function": "func_800233FC",
   "text": "Profile probe: this saved C scores 3716 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4522 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5182,14 +5174,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
  },
  {
-  "function": "func_80040650",
-  "text": "br-dec11-5f found an inherited semantic defect in the saved m2c source. It contains `if (var_s1 == 9) { }` but later calls `func_80021A94((var_s1 = 0, D_80083BA8), sp20)`, clearing the allocator result unconditionally; this makes the return always 0. Target assembly instead uses `beql $s1, 9; move $s1,$zero`, so only result 9 is replaced by 0, while other allocator results are preserved. A faithful source is `if (var_s1 == 9) var_s1 = 0; func_80021A94(D_80083BA8,sp20);` but KMC score worsened 1500\u21922053 due `xori/sltu/negu/and` lowering rather than branch. Do not submit the lower source. Start from /tmp/dd-br-dec11-5f/faithful_alloc_result.c if continuing; function result and surrounding saved candidate are game-derived scratch, not a repair.",
-  "by": "manual-4852b9852aff41da",
-  "created_at": 1796966045.951866,
-  "score_before": 1500,
-  "score_after": 1500
- },
- {
   "function": "func_8001F59C",
   "text": "Move-on after eight compile attempts; target not matched. Saved historical best 9040 is raw m2c source, but mandatory recompile of the same source under current inputs scored 12507 (169 target vs 136 candidate instructions), so do not treat 9040 as currently verified. Faithful pointer arithmetic findings: M2C_UNK *var_v1; var_v1 += 0x10 scales by 4 and produces 0x40 stride; target increments table base by 0x10 bytes. Changing var_v1 to s8* and assigning (s8 *)&D_8008D8EC is semantically correct and improved score 12507 to 12357. Separately, index*0x1C plus &D_8008B130 scaled by sizeof(M2C_UNK); correcting to *(M2C_UNK *)((s8 *)&D_8008B130 + index*0x1C) improved baseline to 12207. Combined byte-correct changes scored 12057 (same score as prior broad byte-address attempt; equal score does not prove same bytes). Other source expressions (n*0x10)+&D8EC and (n<<5)+&D9EC also need byte-address casts for faithful offsets. Dynamic table indices and variable reuse attempts worsened scores; explicit saved-register lifetime caused frame size -0x40 vs target -0x38. KMC O1 diagnostic scored 13477 vs KMC O2 rechecked baseline 12507; keep O2. Next experiment: apply byte-correct base casts to remaining D8EC/D9EC offsets in small isolated groups and compare exact diff; target true branch uses s3 as successive entry index and D9EC buffer offset.",
   "by": "manual-c86ce252d0c340e2",
@@ -5197,22 +5181,6 @@
   "score_before": 12057,
   "score_after": 12057,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:be02675ad18a9b461b19021729bd4da3cab80a478bc552a32334b1e0a33b43a3"
- },
- {
-  "function": "func_80040650",
-  "text": "Hand-off of func_80040650: best 2005 (33 differing rows) in /tmp/dd-br-dec11-5f-handoff/faithful_sn360.c.\n\nRemaining rows (marker | target | candidate):\n  | | addiu $v0, $zero, 9 | xori $v0, $s1, 9\n  | | beql $s1, $v0, 0x8c | sltu $v0, $zero, $v0\n  | | move $s1, $zero | negu $v0, $v0\n  > |  | and $s1, $s1, $v0\n  i | addiu $a3, $zero, 1 | addiu $a3, $sp, 0x20\n  i | addiu $a2, $sp, 0x20 | addiu $a2, $zero, 1\n  o |  | addiu $t0, $zero, -1\n  o | addiu $t0, $zero, -1 | \n  r | lw $a0, %lo(D_8008E9E0)($v1) | lw $v1, %lo(D_8008E9E0)($v1)\n  r | lbu $v1, 0x21($sp) | lbu $a0, 0x21($sp)\n  > |  | lbu $a1, 0x20($sp)\n  > |  | xor $v1, $v1, $v0\n  r | xor $a0, $a0, $v0 | xor $a0, $a0, $v1\n  r | srl $a1, $a0, 8 | srl $v1, $v1, 8\n  < | lbu $v0, 0x20($sp) | \n  r | xor $v1, $v1, $a0 | xor $a1, $a1, $v1\n  r | sb $v1, 0x21($sp) | sb $a0, 0x21($sp)\n  < | xor $v0, $v0, $a1 | \n  r | sb $v0, 0x20($sp) | sb $a1, 0x20($sp)\n  r | lbu $v0, ($a2) | lbu $v0, ($a3)\n  r | addiu $a2, $a2, 1 | addiu $a3, $a3, 1\n  r | addiu $a3, $a3, -1 | addiu $a2, $a2, -1\n  r | bne $a3, $t0, 0xdc | bne $a2, $t0, 0xe0\n  > |  | lbu $v1, 0x20($sp)\n  o |  | lbu $a0, 0x21($sp)\n  < | lbu $a0, 0x20($sp) | \n  r | lui $v1, %hi(D_8008EB14) | lui $at, %hi(D_8008EB14)\n  r | sb $a0, %lo(D_8008EB14)($v1) | sb $v1, %lo(D_8008EB14)($at)\n  o | lbu $a0, 0x21($sp) | \n  i | addiu $v1, $v1, %lo(D_8008EB14) | addiu $v1, $zero, 1\n  > |  | lui $at, %hi(D_8008EB15)\n  i | sb $a0, 1($v1) | sb $a0, %lo(D_8008EB15)($at)\n  < | addiu $v1, $zero, 1 | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (4 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (1.00), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (1.00), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (1.00), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 73 (0.67), pseudo 76 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 73 (0.67), pseudo 76 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 73 (0.67), pseudo 76 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a3 where the target has $a2 (2 rows):\n  why not $a2: pseudo 74 conflicts with it and was allocated first (priority 0.82 > 0.78) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a2 where the target has $a3 (2 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $at where the target has $v1 (2 rows):\n  $v1 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (2.00), pseudo 86 (0.50)). Move it: change its refs/length against those",
-  "by": "manual-4852b9852aff41da",
-  "created_at": 1796968643.691251,
-  "score_before": 1500,
-  "score_after": 1500
- },
- {
-  "function": "func_80040650",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 2005: see the note (6 approaches tried)",
-  "by": "manual-4852b9852aff41da",
-  "created_at": 1796968643.705053,
-  "score_before": 1500,
-  "score_after": 1500
  },
  {
   "function": "isFewerThanSixBitsSet",
@@ -6430,15 +6398,6 @@
   "score_before": 1040,
   "score_after": 470,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4109d0f6a19a96d9a09ef35ad3c786dfac5b87f0a720bbee9147a5ac35272fe9"
- },
- {
-  "function": "func_80040650",
-  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002244.508509,
-  "score_before": 1500,
-  "score_after": 360,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e8789d86bd13f766cfc9b95065a0458a9fc68cb6ac4d1a20eee3c91fe5aa274c"
  },
  {
   "function": "applyMusicVolume",
@@ -13647,15 +13606,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:326f22c5e7683c04262c890604352eedb97f4496eaf54e69168863546245b221"
  },
  {
-  "function": "func_80040650",
-  "text": "Under sn-n64-281 (try_compiler) the best C is 360 (95.3%), not exact. Source: `extern unsigned char D_8008EB14[];` with D_8008EB14[0]=sp20[0]; D_8008EB14[1]=sp20[1] (fixes the lui/addiu %lo split; alone took 710 -> 360). Remaining diffs: (1) loop counter lives in a3 and -1 in t0 in target; ours uses a1 for counter. Declaration-order swap made no difference. (2) xor order: target does sp20[1]^=temp before loading sp20[0]; splitting temp as func_8005A0E0() then ^=D_8008E9E0 gave 650 (worse). (3) Under the kmc profile the same source scores 2005 (its own profile is the wrong one for this function). Next step: untested - write the loop as do {...} while (--cnt != -1) with cnt u32, or hold temp_a0 >> 8 in a separate u32 before the sp20 xors.",
-  "by": "claude-haiku-69",
-  "created_at": 1797210312.194268,
-  "score_before": 2864,
-  "score_after": 2005,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e8789d86bd13f766cfc9b95065a0458a9fc68cb6ac4d1a20eee3c91fe5aa274c"
- },
- {
   "function": "updateCameraMatrix",
   "text": "Best 1555 (revision e015038766f34121c78c). Frame matches with `s32 pad1[16]; s32 sp68[16]; s32 pad2[32];` (order matters). `char *base = D_8009CF30` used for guMtxF2L and the -0xF8 store gave 1563->1555. No gain: base assigned before guLookAtF, cbuf temp for D_8009CE10, try_local_repairs on e015. base[-0xF8] char store is worse (1705). Remaining diff: target does lui $a0,%hi(D_8009CE10) before cvt.s.d of the atan result, ours after mfc1; an extra nop after mtc1 $zero,$f1; neg.d/mul.d scheduling for arg0+0x18. Next step: compute the atan result into a separate f32 before the call so the address load can schedule earlier.",
   "by": "claude-haiku-69",
@@ -14020,14 +13970,6 @@
   "created_at": 1797268025.2642949,
   "score_before": 2023,
   "score_after": 1519
- },
- {
-  "function": "func_80040650",
-  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268038.690471,
-  "score_before": 1500,
-  "score_after": 360
  },
  {
   "function": "func_80021378",
@@ -16022,14 +15964,6 @@
   "created_at": 1797284492.3452458,
   "score_before": 730,
   "score_after": 3335
- },
- {
-  "function": "func_80040650",
-  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284495.2356632,
-  "score_before": 1410,
-  "score_after": 360
  },
  {
   "function": "func_80042E00",
@@ -20769,5 +20703,71 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e5f4e15d13eb1aaeb485c63c83b681e7fe8fc752bcfb41c1851e7450420815dd"
+ },
+ {
+  "function": "func_80040650",
+  "text": "Profile probe: this saved C scores 1340 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345694.045813,
+  "score_before": 1645,
+  "score_after": 1340
+ },
+ {
+  "function": "func_80040650",
+  "text": "br-dec11-5f found an inherited semantic defect in the saved m2c source. It contains `if (var_s1 == 9) { }` but later calls `func_80021A94((var_s1 = 0, D_80083BA8), sp20)`, clearing the allocator result unconditionally; this makes the return always 0. Target assembly instead uses `beql $s1, 9; move $s1,$zero`, so only result 9 is replaced by 0, while other allocator results are preserved. A faithful source is `if (var_s1 == 9) var_s1 = 0; func_80021A94(D_80083BA8,sp20);` but KMC score worsened 1500\u21922053 due `xori/sltu/negu/and` lowering rather than branch. Do not submit the lower source. Start from /tmp/dd-br-dec11-5f/faithful_alloc_result.c if continuing; function result and surrounding saved candidate are game-derived scratch, not a repair.",
+  "by": "manual-4852b9852aff41da",
+  "created_at": 1796966045.951866,
+  "score_before": 1500,
+  "score_after": 1500
+ },
+ {
+  "function": "func_80040650",
+  "text": "Hand-off of func_80040650: best 2005 (33 differing rows) in /tmp/dd-br-dec11-5f-handoff/faithful_sn360.c.\n\nRemaining rows (marker | target | candidate):\n  | | addiu $v0, $zero, 9 | xori $v0, $s1, 9\n  | | beql $s1, $v0, 0x8c | sltu $v0, $zero, $v0\n  | | move $s1, $zero | negu $v0, $v0\n  > |  | and $s1, $s1, $v0\n  i | addiu $a3, $zero, 1 | addiu $a3, $sp, 0x20\n  i | addiu $a2, $sp, 0x20 | addiu $a2, $zero, 1\n  o |  | addiu $t0, $zero, -1\n  o | addiu $t0, $zero, -1 | \n  r | lw $a0, %lo(D_8008E9E0)($v1) | lw $v1, %lo(D_8008E9E0)($v1)\n  r | lbu $v1, 0x21($sp) | lbu $a0, 0x21($sp)\n  > |  | lbu $a1, 0x20($sp)\n  > |  | xor $v1, $v1, $v0\n  r | xor $a0, $a0, $v0 | xor $a0, $a0, $v1\n  r | srl $a1, $a0, 8 | srl $v1, $v1, 8\n  < | lbu $v0, 0x20($sp) | \n  r | xor $v1, $v1, $a0 | xor $a1, $a1, $v1\n  r | sb $v1, 0x21($sp) | sb $a0, 0x21($sp)\n  < | xor $v0, $v0, $a1 | \n  r | sb $v0, 0x20($sp) | sb $a1, 0x20($sp)\n  r | lbu $v0, ($a2) | lbu $v0, ($a3)\n  r | addiu $a2, $a2, 1 | addiu $a3, $a3, 1\n  r | addiu $a3, $a3, -1 | addiu $a2, $a2, -1\n  r | bne $a3, $t0, 0xdc | bne $a2, $t0, 0xe0\n  > |  | lbu $v1, 0x20($sp)\n  o |  | lbu $a0, 0x21($sp)\n  < | lbu $a0, 0x20($sp) | \n  r | lui $v1, %hi(D_8008EB14) | lui $at, %hi(D_8008EB14)\n  r | sb $a0, %lo(D_8008EB14)($v1) | sb $v1, %lo(D_8008EB14)($at)\n  o | lbu $a0, 0x21($sp) | \n  i | addiu $v1, $v1, %lo(D_8008EB14) | addiu $v1, $zero, 1\n  > |  | lui $at, %hi(D_8008EB15)\n  i | sb $a0, 1($v1) | sb $a0, %lo(D_8008EB15)($at)\n  < | addiu $v1, $zero, 1 | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (4 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (1.00), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (1.00), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 81 (1.00), pseudo 82 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 73 (0.67), pseudo 76 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 73 (0.67), pseudo 76 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 73 (0.67), pseudo 76 (0.75)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a3 where the target has $a2 (2 rows):\n  why not $a2: pseudo 74 conflicts with it and was allocated first (priority 0.82 > 0.78) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a2 where the target has $a3 (2 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $at where the target has $v1 (2 rows):\n  $v1 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (2.00), pseudo 86 (0.50)). Move it: change its refs/length against those",
+  "by": "manual-4852b9852aff41da",
+  "created_at": 1796968643.691251,
+  "score_before": 1500,
+  "score_after": 1500
+ },
+ {
+  "function": "func_80040650",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 2005: see the note (6 approaches tried)",
+  "by": "manual-4852b9852aff41da",
+  "created_at": 1796968643.705053,
+  "score_before": 1500,
+  "score_after": 1500
+ },
+ {
+  "function": "func_80040650",
+  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002244.508509,
+  "score_before": 1500,
+  "score_after": 360,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e8789d86bd13f766cfc9b95065a0458a9fc68cb6ac4d1a20eee3c91fe5aa274c"
+ },
+ {
+  "function": "func_80040650",
+  "text": "Under sn-n64-281 (try_compiler) the best C is 360 (95.3%), not exact. Source: `extern unsigned char D_8008EB14[];` with D_8008EB14[0]=sp20[0]; D_8008EB14[1]=sp20[1] (fixes the lui/addiu %lo split; alone took 710 -> 360). Remaining diffs: (1) loop counter lives in a3 and -1 in t0 in target; ours uses a1 for counter. Declaration-order swap made no difference. (2) xor order: target does sp20[1]^=temp before loading sp20[0]; splitting temp as func_8005A0E0() then ^=D_8008E9E0 gave 650 (worse). (3) Under the kmc profile the same source scores 2005 (its own profile is the wrong one for this function). Next step: untested - write the loop as do {...} while (--cnt != -1) with cnt u32, or hold temp_a0 >> 8 in a separate u32 before the sp20 xors.",
+  "by": "claude-haiku-69",
+  "created_at": 1797210312.194268,
+  "score_before": 2864,
+  "score_after": 2005,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e8789d86bd13f766cfc9b95065a0458a9fc68cb6ac4d1a20eee3c91fe5aa274c"
+ },
+ {
+  "function": "func_80040650",
+  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268038.690471,
+  "score_before": 1500,
+  "score_after": 360
+ },
+ {
+  "function": "func_80040650",
+  "text": "Profile probe: this saved C scores 360 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284495.2356632,
+  "score_before": 1410,
+  "score_after": 360
  }
 ]

@@ -130193,6 +130193,108 @@
    "vram": 2147586228,
    "unit": "code_8000EBB0_017D3C",
    "mode": "rom"
+  },
+  "func_80040650": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798091829.924555,
+   "attempt_id": 184683632992,
+   "source_sha256": "77e9c6a06ca99620059db17eae2b95eda0a33a8688d7d4e96c1e38c8b23d8665",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 435,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594610",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "740c36f6e5b63d2070c806fd8f8fbd766b05dc646733e9351227ffa1898b9693",
+   "relocations_sha256": "43c519537b3df2f57dc4f16f7ba9f96acc1b38bd60baec2f54271f595f038a5f",
+   "vram": 2147747408,
+   "unit": "local_source_184683594610",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -131913,7 +132015,8 @@
   "d6f2412d2a83d7bd2290a0f5c74d06a67f77dfc86ae4fd5d99b972469ab77af3": "extern f32 D_8009C690[];\nextern f32 D_8009C710;\nextern f32 D_8009C714;\nextern f32 D_8009C718;\nextern f32 D_8009C71C;\n\nvoid func_80048324(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5) {\n    f32 x, y, z, w;\n\n    x = D_8009C690[0] * arg0 + D_8009C690[4] * arg1 + D_8009C690[8] * arg2 + D_8009C690[12];\n    y = D_8009C690[1] * arg0 + D_8009C690[5] * arg1 + D_8009C690[9] * arg2 + D_8009C690[13];\n    z = D_8009C690[2] * arg0 + D_8009C690[6] * arg1 + D_8009C690[10] * arg2 + D_8009C690[14];\n    w = D_8009C690[3] * arg0 + D_8009C690[7] * arg1 + D_8009C690[11] * arg2 + D_8009C690[15];\n    if (w != 0.0f) {\n        *arg5 = z / w;\n        *arg3 = x / w * D_8009C710 + D_8009C718;\n        *arg4 = y / w * D_8009C714 + D_8009C71C;\n    } else {\n        *arg3 = 10.0f;\n        *arg4 = 10.0f;\n        *arg5 = 10.0f;\n    }\n}\n",
   "2ccb9ab314d41d2ed4c7ac0f14f55d8cb8bec73b4e5a753d5de2d1a30f9711ac": "typedef struct { u32 w[8]; } Rec;\n#define W(p, off) (*(u32 *)((u8 *)(p) + (off)))\nstatic inline void reloc(void *p, u32 off, u32 old, u32 base) { W(p, off) = W(p, off) - old + base; }\nvoid func_80050CD0(void *arg0, u32 arg1) {\n    u8 *header = arg0;\n    u32 base = (u32)arg0;\n    u32 n;\n    reloc(header, 0x18, arg1, base);\n    reloc(header, 0x1c, arg1, base);\n    reloc(header, 0x20, arg1, base);\n    reloc(header, 0x24, arg1, base);\n    reloc(header, 0x28, arg1, base);\n    reloc(header, 0x2c, arg1, base);\n    reloc(header, 0x30, arg1, base);\n    reloc(header, 0x3c, arg1, base);\n    reloc(header, 0x58, arg1, base);\n    reloc(header, 0x5c, arg1, base);\n    reloc(header, 0x60, arg1, base);\n    if (W(header, 0x10) != 0) {\n        do { for (n = 0; n < W(header, 0x10); n++) {\n            reloc(&((Rec *)W(header, 0x30))[n], 0x10, arg1, base);\n            reloc(&((Rec *)W(header, 0x30))[n], 0x14, arg1, base);\n        }\n } while (0);\n    }\n}\n",
   "fca39382fb898bd62631da2f519cab811158f4fd9fe971c4ecd8844b73041892": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\ns32 applyAudioSettings();\ns32 func_80023FBC();\n\nvoid func_800464F0(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {\n    switch (arg2) {\n    case 0x20B: {\n        Block *p = &spareSlotTable;\n        p->vtbl->reset.fn((u8 *)p + p->vtbl->reset.delta, p->data, p);\n        applyAudioSettings(p);\n        break;\n    }\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        break;\n    }\n    func_80023FBC(arg0, arg1, arg2, arg3);\n}\n",
-  "80fd72ea81f9fed35075d52bc9f9d35dd8e382983a7e1c3d0ffc06b94a3daed9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 func_800149E4();\ns32 listInsertAfter();\ns32 initBoundsGrid();\nu32 randRange();\ns32 initSpriteLayout();\ns32 func_80038924();\ns32 syncEntryTable();\ns32 getSubObjectBytes();\ntypedef struct Node { struct Node *next; struct Node *prev; } Node;\ntypedef struct Slot { Node *p; s32 pad; } Slot;\ntypedef struct Player { char pad[0x18]; u8 unk18; char pad19[0x13]; u8 unk2C; } Player;\ntypedef struct Obj { char pad[8]; Node head; char pad10[4]; s32 unk14; s32 unk18; s32 unk1C; s16 unk20; s16 unk22; s16 unk24; s16 unk26; } Obj;\ntypedef struct { char pad[0x98]; s32 unk98; } Slots98;\nextern s32 currentPlayer;\nextern Player *playerNameTable[];\nextern s32 D_80082044;\nextern char D_800823A8[];\nextern u8 D_800827C2[];\nextern s8 pinScoringResetFlag;\nextern s32 D_80082EB8;\nextern u8 D_80082EBC;\nextern s32 D_80082EC0;\nextern u8 D_80082950[];\nextern Node D_80083950;\nextern Slots98 spareSlotTable;\nextern char blinkSprite[];\nextern char D_8008CB50[];\nextern char D_800926E8[];\n\nstatic inline s32 listContains(Node *head, Node *item) {\n    Slot cur;\n    Slot tmp;\n    Node *n;\n    cur.p = head->next;\n    while (1) {\n        tmp.p = head;\n        if (cur.p == tmp.p) {\n            break;\n        }\n        if (cur.p == item) {\n            return 1;\n        }\n        n = cur.p->next;\n        tmp.p = cur.p;\n        cur.p = n;\n    }\n    return 0;\n}\n\nstatic inline Player **playerSlot(Player **base, s32 i) {\n    return base + i;\n}\n\nvoid func_800190B4(Obj *obj) {\n    s32 i;\n    u8 count;\n    u32 pick;\n    s32 temp;\n    Player **pp;\n    Node *item;\n\n    obj->unk1C = 1;\n    D_80082EC0 = 2;\n    func_80038924(D_8008CB50, 2);\n    if (((*(Player * volatile *)(pp = playerSlot(playerNameTable, currentPlayer)))->unk18 ^ 1) == 0) {\n        Node *it = &D_80083950;\n        Player *p;\n        p = *pp;\n        pinScoringResetFlag = 0;\n        D_800827C2[0] = p->unk2C;\n        if (!listContains(&obj->head, it)) {\n            Slot s[6];\nNode **pos;\nNode *first;\n            pos = &s[5].p;\ndo { s[1].p = &D_80083950; } while (0);\nitem = &D_80083950;\n            s[5].p = &obj->head;\n            s[4].p = item;\n            if (obj != 0) { s[3].p = item; } else { s[3].p = item; }\n            listInsertAfter(item, pos); \n            s[2].p = s[3].p;\n            s[0].p = s[1].p;\n        }\n        obj->unk18 = 0;\n        obj->unk14 = 0;\n        obj->unk26 = -1;\n        obj->unk24 = -1;\n        obj->unk20 = 0;\n        obj->unk22 = 0;\n        item = &D_80083950;\n        initBoundsGrid(item, 4, 4, 0x10);\n    } else {\n        initSpriteLayout(blinkSprite);\n    }\n    {\n    u8 sp50;\n    u8 sp51;\n    getSubObjectBytes(D_800926E8, &sp50, &sp51);\n    i = 0;\n    count = sp50 - sp51;\n    for (;;) {\n        if (i < 0xA) {\n            if ((spareSlotTable.unk98 ^ 1) == 0) {\n                pick = randRange(sp51);\n            } else if ((spareSlotTable.unk98 ^ 2) == 0) {\n                pick = sp51 + randRange(count);\n            } else {\n                pick = randRange(sp51 + count);\n            }\n            i++;\n            if ((u8) pick == D_80082EBC) {\n                continue;\n            }\n        }\n        break;\n    }\n    temp = (u8) pick;\n    D_80082EBC = pick;\n    D_80082044 = temp;\n    func_800149E4(D_800823A8);\n    syncEntryTable(D_800926E8);\n    D_80082EB8 = 1;\n    }\n}\n"
+  "80fd72ea81f9fed35075d52bc9f9d35dd8e382983a7e1c3d0ffc06b94a3daed9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 func_800149E4();\ns32 listInsertAfter();\ns32 initBoundsGrid();\nu32 randRange();\ns32 initSpriteLayout();\ns32 func_80038924();\ns32 syncEntryTable();\ns32 getSubObjectBytes();\ntypedef struct Node { struct Node *next; struct Node *prev; } Node;\ntypedef struct Slot { Node *p; s32 pad; } Slot;\ntypedef struct Player { char pad[0x18]; u8 unk18; char pad19[0x13]; u8 unk2C; } Player;\ntypedef struct Obj { char pad[8]; Node head; char pad10[4]; s32 unk14; s32 unk18; s32 unk1C; s16 unk20; s16 unk22; s16 unk24; s16 unk26; } Obj;\ntypedef struct { char pad[0x98]; s32 unk98; } Slots98;\nextern s32 currentPlayer;\nextern Player *playerNameTable[];\nextern s32 D_80082044;\nextern char D_800823A8[];\nextern u8 D_800827C2[];\nextern s8 pinScoringResetFlag;\nextern s32 D_80082EB8;\nextern u8 D_80082EBC;\nextern s32 D_80082EC0;\nextern u8 D_80082950[];\nextern Node D_80083950;\nextern Slots98 spareSlotTable;\nextern char blinkSprite[];\nextern char D_8008CB50[];\nextern char D_800926E8[];\n\nstatic inline s32 listContains(Node *head, Node *item) {\n    Slot cur;\n    Slot tmp;\n    Node *n;\n    cur.p = head->next;\n    while (1) {\n        tmp.p = head;\n        if (cur.p == tmp.p) {\n            break;\n        }\n        if (cur.p == item) {\n            return 1;\n        }\n        n = cur.p->next;\n        tmp.p = cur.p;\n        cur.p = n;\n    }\n    return 0;\n}\n\nstatic inline Player **playerSlot(Player **base, s32 i) {\n    return base + i;\n}\n\nvoid func_800190B4(Obj *obj) {\n    s32 i;\n    u8 count;\n    u32 pick;\n    s32 temp;\n    Player **pp;\n    Node *item;\n\n    obj->unk1C = 1;\n    D_80082EC0 = 2;\n    func_80038924(D_8008CB50, 2);\n    if (((*(Player * volatile *)(pp = playerSlot(playerNameTable, currentPlayer)))->unk18 ^ 1) == 0) {\n        Node *it = &D_80083950;\n        Player *p;\n        p = *pp;\n        pinScoringResetFlag = 0;\n        D_800827C2[0] = p->unk2C;\n        if (!listContains(&obj->head, it)) {\n            Slot s[6];\nNode **pos;\nNode *first;\n            pos = &s[5].p;\ndo { s[1].p = &D_80083950; } while (0);\nitem = &D_80083950;\n            s[5].p = &obj->head;\n            s[4].p = item;\n            if (obj != 0) { s[3].p = item; } else { s[3].p = item; }\n            listInsertAfter(item, pos); \n            s[2].p = s[3].p;\n            s[0].p = s[1].p;\n        }\n        obj->unk18 = 0;\n        obj->unk14 = 0;\n        obj->unk26 = -1;\n        obj->unk24 = -1;\n        obj->unk20 = 0;\n        obj->unk22 = 0;\n        item = &D_80083950;\n        initBoundsGrid(item, 4, 4, 0x10);\n    } else {\n        initSpriteLayout(blinkSprite);\n    }\n    {\n    u8 sp50;\n    u8 sp51;\n    getSubObjectBytes(D_800926E8, &sp50, &sp51);\n    i = 0;\n    count = sp50 - sp51;\n    for (;;) {\n        if (i < 0xA) {\n            if ((spareSlotTable.unk98 ^ 1) == 0) {\n                pick = randRange(sp51);\n            } else if ((spareSlotTable.unk98 ^ 2) == 0) {\n                pick = sp51 + randRange(count);\n            } else {\n                pick = randRange(sp51 + count);\n            }\n            i++;\n            if ((u8) pick == D_80082EBC) {\n                continue;\n            }\n        }\n        break;\n    }\n    temp = (u8) pick;\n    D_80082EBC = pick;\n    D_80082044 = temp;\n    func_800149E4(D_800823A8);\n    syncEntryTable(D_800926E8);\n    D_80082EB8 = 1;\n    }\n}\n",
+  "77e9c6a06ca99620059db17eae2b95eda0a33a8688d7d4e96c1e38c8b23d8665": "extern unsigned char pakHeaderBuffer;\ns32 func_80021A94();\ns32 nextRandom();\ns32 osPfsAllocateFile();\nextern char saveStream[];\nextern s32 blinkTimer;\nextern char D_8008EB00[];\nextern char D_8008EB10[];\nextern char pakFileHandles[];\nextern char controllerPaks[];\n\ns32 func_80040650(void *arg0, s32 arg1) {\n    u8 sp20[2];\n    s32 i;\n    s32 status;\n    u32 key;\n    u8 *src;\n    u8 *dst;\n\n    status = osPfsAllocateFile((arg1 * 0x68) + controllerPaks, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, 0x3E00, (arg1 * 4) + pakFileHandles);\n    if (status == 9) {\n        status = 0;\n    }\n    func_80021A94(saveStream, sp20);\n    dst = (u8 *) (saveStream + 0x1680);\n    key = blinkTimer ^ nextRandom();\n    i = 1;\n    src = sp20;\n    sp20[0] ^= key >> 8;\n    sp20[1] ^= key;\n    do {\n        *dst++ = *src++;\n        i -= 1;\n    } while (i != -1);\n    (&pakHeaderBuffer)[0] = sp20[0];\n    (&pakHeaderBuffer)[1] = sp20[1];\n    *(s32 *) ((u8 *) arg0 + 4) = 1;\n    return status;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
