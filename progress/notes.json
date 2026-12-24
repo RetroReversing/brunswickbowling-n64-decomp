@@ -2933,14 +2933,6 @@
   "score_after": 3730
  },
  {
-  "function": "loadObject",
-  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1486 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345686.79546,
-  "score_before": 1486,
-  "score_after": 490
- },
- {
   "function": "func_80024124",
   "text": "Profile probe: this saved C scores 1963 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2333 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7459,15 +7451,6 @@
   "score_before": 2185,
   "score_after": 1775,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0949f383dc273e665fd009624185db5f5d214b68ca4d4baf9c4a28252601b45f"
- },
- {
-  "function": "loadObject",
-  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1441 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002512.6480472,
-  "score_before": 1441,
-  "score_after": 490,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
  },
  {
   "function": "updateScoreStats",
@@ -13918,15 +13901,6 @@
   "score_after": 3320
  },
  {
-  "function": "loadObject",
-  "text": "Releasing with a sn-profile near-match, not saved. The kmc judge scores the best source 1286 (its frame and register choice are kmc's); under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 it is 290 (96.8%). Source deltas from the saved draft: (1) loop reads value pointer each iteration: ((u16 *)*(void **)((s8 *)*(void **)((s8 *)arg0 + 0xC8) + 0x1C))[i] != 0xFFFF, bound *(u32 *)(value + 0x14); (2) tmp20 = value->0x20 loaded before 'D_80095B10 = 0', stored to arg0+0xC4 after it; (3) post-loop value reads re-derive the pointer from arg0+0xC8; the 0x5D8912FE/FF/456 chain is if / else-if. Remaining 2 sn rows: target materialises the zero for func_80047898 via 'mtc1 $zero,$f0; mfc1 $a1,$f0' then a2=a1, a3=a1. Tried: f32 fz = 0.0f via *(s32*)&fz (599, worse). Next step (untested): find the source form that gives the FPU zero (e.g. the float constant used in an earlier comparison), then suggest(compiler=sn-n64-281) if exact.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190359.39271,
-  "score_before": 2002,
-  "score_after": 1286,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
- },
- {
   "function": "func_80050090",
   "text": "Stalled. Derived call/store mapping (A420(arg1),A340(arg1),A420(arg2),A340(arg2),A420(arg3),A340(arg3) cast to f32 t0..t5; m[0..15] as 4x4 f32, m0=t2*t4, m1=t2*t5, m2=-t3, m4=t1*t3*t4-t0*t5, m5=t1*t3*t5+t0*t4, m6=t1*t2, m8=t0*t3*t4+t1*t5, m9=t0*t3*t5-t1*t4, m10=t0*t2, m15=D_80079C50, others 0.0f via a float local z=0.0f) is correct in op content, but every fresh C scored worse than saved 1015: 1375 (ed974bbffa3c78da95a6), 2485 (plain 0.0f gives sw $zero), 1585 (store-order rearranged, 504032bfa9a2d9dfb88b). Local repairs (call_site_prototype, block_head_fence, paired_store_chain) and the prototype-arg variant gave 1375/3241/3500. Remaining diff is register allocation: target loads arg1 into $f10, we pick $f14, and the multiply order differs. Likely needs the original's statement grouping for the 4x4 products rather than my per-element order.\nfresh C from derived mapping, float zero local, store reorder, local repairs\nall worse than saved 1015",
   "by": "claude-haiku-68",
@@ -16391,14 +16365,6 @@
   "created_at": 1797268337.728935,
   "score_before": 2144,
   "score_after": 1430
- },
- {
-  "function": "loadObject",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1286 under its own settings, so func_80047128 now builds with it (this function only; score 290). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268337.8894038,
-  "score_before": 1286,
-  "score_after": 290
  },
  {
   "function": "func_80038924",
@@ -20769,5 +20735,39 @@
   "created_at": 1797268116.126291,
   "score_before": 3209,
   "score_after": 2085
+ },
+ {
+  "function": "loadObject",
+  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1486 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345686.79546,
+  "score_before": 1486,
+  "score_after": 490
+ },
+ {
+  "function": "loadObject",
+  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1441 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002512.6480472,
+  "score_before": 1441,
+  "score_after": 490,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
+ },
+ {
+  "function": "loadObject",
+  "text": "Releasing with a sn-profile near-match, not saved. The kmc judge scores the best source 1286 (its frame and register choice are kmc's); under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 it is 290 (96.8%). Source deltas from the saved draft: (1) loop reads value pointer each iteration: ((u16 *)*(void **)((s8 *)*(void **)((s8 *)arg0 + 0xC8) + 0x1C))[i] != 0xFFFF, bound *(u32 *)(value + 0x14); (2) tmp20 = value->0x20 loaded before 'D_80095B10 = 0', stored to arg0+0xC4 after it; (3) post-loop value reads re-derive the pointer from arg0+0xC8; the 0x5D8912FE/FF/456 chain is if / else-if. Remaining 2 sn rows: target materialises the zero for func_80047898 via 'mtc1 $zero,$f0; mfc1 $a1,$f0' then a2=a1, a3=a1. Tried: f32 fz = 0.0f via *(s32*)&fz (599, worse). Next step (untested): find the source form that gives the FPU zero (e.g. the float constant used in an earlier comparison), then suggest(compiler=sn-n64-281) if exact.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190359.39271,
+  "score_before": 2002,
+  "score_after": 1286,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
+ },
+ {
+  "function": "loadObject",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1286 under its own settings, so func_80047128 now builds with it (this function only; score 290). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268337.8894038,
+  "score_before": 1286,
+  "score_after": 290
  }
 ]
