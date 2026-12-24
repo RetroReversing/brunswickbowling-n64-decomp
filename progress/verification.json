@@ -128201,6 +128201,108 @@
    "vram": 2147757352,
    "unit": "local_source_184683594638",
    "mode": "rom"
+  },
+  "buildPlayerMenuEntries": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798080807.78957,
+   "attempt_id": 184683632919,
+   "source_sha256": "098336a21c0b8010639e153e23af4be4e5906eef54c3a53d5c8fa9b164e9693d",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "a6c5393eda56ff4f9c8516eac84f2ce44f712edb222c763fc4a9c403d6ee2643",
+   "relocations_sha256": "9ca351f77b3061f4eb85fade1bd001e426571bc3fbff70f20f1f0e2a42f999f9",
+   "vram": 2147729552,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -129901,7 +130003,8 @@
   "1006e8707eaa060421eed098aa5703a62b4b7adcb608f96fc472a20b9c8b1505": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern int D_8008BAA4;\ns32 waitVoiceSlots();\nvoid listInsertAfter(s32 *, s32 **);\ns32 loadVoiceTables();\ns32 findLowestSetBit();\ns32 updateSoundVoice();\nextern char D_80082F00[];\nextern char gameState[];\nextern s32 *D_8008BA98;\nextern char voiceSlotBase[];\nextern char D_8008E9B0[];\nextern s32 blinkTimer;\nextern char emptyRootObject7[];\n\nstruct GS { char pad[0x14]; s32 f14; };\nvoid func_80038EF0(void *arg0, s8 arg1, s32 arg2) {\n    char *__base_D_8008E9B0;\n    s32 *stack_slots[12];\n\n    M2C_FIELD(arg0, s32 *, 0x18) = arg2;\n    if (arg2 != 0) {\n        if (((struct GS *) gameState)->f14 == 0) {\n            ((struct GS *) gameState)->f14 = blinkTimer;\n        }\n        waitVoiceSlots(D_80082F00);\n        loadVoiceTables(voiceSlotBase);\n        updateSoundVoice(emptyRootObject7);\n    }\n    stack_slots[2] = arg0;\n    stack_slots[8] = arg0;\n    stack_slots[6] = arg0;\n    stack_slots[10] = D_8008BA98;\n    listInsertAfter(arg0, &stack_slots[10]);\n    __base_D_8008E9B0 = D_8008E9B0;\n    stack_slots[4] = stack_slots[6];\n    stack_slots[0] = stack_slots[2];\n    M2C_FIELD(arg0, s8 *, 0x14) = arg1;\n    M2C_FIELD(arg0, s32 *, 0x1C) = 1;\n    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(((findLowestSetBit(__base_D_8008E9B0, M2C_FIELD(arg0, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);\n}\n",
   "f4ae335d95f47b96742e23a9308eca317d6b8b1d4e0c9066dfd9efeb135acee0": "u8 refillStreamBuffer(void);\ns32 func_800538D0(void);\ns32 func_80053B4C(void);\ns32 func_80053D90(void);\nvoid releaseStreamPair(void);\ns32 setBufferLayout(s32, s32, s32);\nvoid copyMemory(s32, s32, s32);\nextern u8 *streamReadPtr;\nextern s32 D_800A3854;\nextern s32 streamBufLimit;\nextern s32 streamDirectRead;\nextern s32 D_800A3868;\nextern s32 D_800A386C;\nextern u32 D_800A3880;\nextern u32 D_800A3884;\n\n#define NEXTBYTE() ((streamDirectRead != 0 || streamBufLimit-- > 0) ? *streamReadPtr++ : refillStreamBuffer())\n#define NEEDBITS(n) while (k < (n)) { \\\n    if (streamDirectRead != 0 || streamBufLimit-- > 0) { \\\n        u32 c = *streamReadPtr; \\\n        do { streamReadPtr += 1; } while (0); \\\n        b |= c << k; \\\n    } else { \\\n        b |= (refillStreamBuffer() & 0xFF) << k; \\\n    } \\\n    k += 8; \\\n}\n#define DUMPBITS(n) b >>= (n); k -= (n);\n\ns32 decompressStream(s32 dest, s32 size, s32 maxSize) {\n    s32 r;\n    s32 e;\n    u32 t;\n    u32 b;\n    u32 k;\n\n    D_800A3854 = dest;\n    r = setBufferLayout(size, maxSize, streamDirectRead);\n    if (r != 0) return r;\n    D_800A386C = 0;\n    D_800A3884 = 0;\n    D_800A3880 = 0;\n    do {\n        b = D_800A3880;\n        k = D_800A3884;\n        NEEDBITS(1)\n        e = b & 1;\n        DUMPBITS(1)\n        NEEDBITS(2)\n        t = b & 3;\n        DUMPBITS(2)\n        do { D_800A3880 = b; D_800A3884 = k; } while (0);\n        if (t == 2) r = func_80053D90();\n        else if (t == 0) r = func_800538D0();\n        else if (t == 1) r = func_80053B4C();\n        else r = 5;\n    } while (r == 0 && e == 0);\n    do { copyMemory(D_800A3854, D_800A3868, D_800A386C); } while (0);\n    D_800A3854 += D_800A386C;\n    releaseStreamPair();\n    return r;\n}\n",
   "5737df959c91a68e672f956ae8c57e0e8e6d498afa925eebc8127a67a456da69": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\nextern char sentinelNode[];\nextern char D_8008FD78[];\ns32 isSmallBlockModified();\ns32 applyAudioSettings();\ns32 func_80023FBC();\ns32 setObjectPos(void *, float, float, float);\n\nvoid func_8002B6C4(void *arg0, u8 arg1, s32 arg2, s32 arg3) {\n    switch (arg2) {\n    case 0x20B:\n        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);\n        applyAudioSettings(&spareSlotTable);\n        setObjectPos(D_8008FD78, 0.0f, 0.0f, 0.0f);\n        break;\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        if (isSmallBlockModified(&spareSlotTable) == 0) {\n            *(void **)((u8 *)arg0 + 0x34) = sentinelNode;\n        }\n        setObjectPos(D_8008FD78, 0.0f, 0.0f, 0.0f);\n        break;\n    }\n    func_80023FBC(arg0, arg1, arg2, arg3);\n}\n",
-  "e0069140ed133423b1ef55d2116baec702736cb9d356bba949843b6b3e92b87d": "typedef struct { f64 x; f64 y; f64 z; } Vec3d_func80042D28;\n\nVec3d_func80042D28 *func_80042D28(Vec3d_func80042D28 *result, Vec3d_func80042D28 lhs, Vec3d_func80042D28 rhs)\n{\n    Vec3d_func80042D28 difference;\n\n    difference.x = lhs.x - rhs.x;\n    difference.y = lhs.y - rhs.y;\n    difference.z = lhs.z - rhs.z;\n    *result = difference;\n    return result;\n}\n"
+  "e0069140ed133423b1ef55d2116baec702736cb9d356bba949843b6b3e92b87d": "typedef struct { f64 x; f64 y; f64 z; } Vec3d_func80042D28;\n\nVec3d_func80042D28 *func_80042D28(Vec3d_func80042D28 *result, Vec3d_func80042D28 lhs, Vec3d_func80042D28 rhs)\n{\n    Vec3d_func80042D28 difference;\n\n    difference.x = lhs.x - rhs.x;\n    difference.y = lhs.y - rhs.y;\n    difference.z = lhs.z - rhs.z;\n    *result = difference;\n    return result;\n}\n",
+  "098336a21c0b8010639e153e23af4be4e5906eef54c3a53d5c8fa9b164e9693d": "s32 setTempoEventLayout();\ns32 func_800233FC();\nvoid *findFirstSetBitEntry();\ns32 sprintfToBuffer();\ntypedef struct { char pad0[0x18]; u8 type; char pad19[0x2C - 0x19]; u8 mask; char pad2D[0x5C - 0x2D]; } PlayerName;\ntypedef struct { char pad0[0x14]; char name[0x1C4 - 0x14]; } PlayerRec;\ntypedef struct { char pad0[0x4C]; } Tempo;\ntypedef struct { char *text; char pad4[0xC]; } Entry;\ntypedef struct { char pad0[0x20]; s16 x20; char pad22[0x2E]; char text[1][0x20]; } Menu;\nextern char D_80078694[];\nextern char D_8007869C[];\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern PlayerName playerNames[];\nextern Tempo tempoEventTable[];\nextern char D_8008AFB0[];\nextern Entry D_8008E670[];\nextern char D_8008E9B0[];\nvoid buildPlayerMenuEntries(Menu *menu)\n{\n  s32 i;\n  s32 j;\n\n  i = 0;\n  for (;;) {\n    if (i < D_8007DA40) {\n      PlayerName *p = &playerNames[i];\n      PlayerRec *r = &playerRecs[i];\n    if ((p->type ^ 2) == 0)\n    {\n      sprintfToBuffer(menu->text[i], D_80078694, r->name);\n    }\n    else\n    {\n      sprintfToBuffer(menu->text[i], D_8007869C, findFirstSetBitEntry(D_8008E9B0, p->mask), r->name);\n    }\n    D_8008E670[i].text = menu->text[i];\n    i++;\n    continue;\n    }\n    break;\n  }\n  func_800233FC(menu, menu->x20);\n  j = 0;\n  for (;;) {\n    if (j < D_8007DA40) {\n      if ((playerNames[j].type ^ 2) == 0)\n      {\n        setTempoEventLayout(&tempoEventTable[j], D_8008AFB0, -1, -1, 2);\n      }\n      j++;\n      continue;\n    }\n    break;\n  }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
