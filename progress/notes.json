@@ -12412,15 +12412,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4dd9cbcff724d52d98a1cd98bc94a4952cc083a56191832294d277e0d2f95b7c"
  },
  {
-  "function": "func_80007408",
-  "text": "Key finding: arg0 is an s32 (target does move $s0,$a0 and computes arg0*200 via sll/addu chain), not f64 as the m2c draft assumes. Signature void func_80007408(s32 arg0) took best score 9826 (revision c95766f4fc3739fda82c), down from 13519. Remaining diff: target frame is 0x80 with ra at 0x5c, s0 at 0x58, and f20/f22/f24/f26 spilled at 0x60-0x78; ours is 0x60 with only f20-f28 spilled. Target also reloads the table pointer via lui/addiu of D_8007C4F0 after the sll chain. Next step: make the 9 f64 locals (sp10..sp50 and temps) live across the func_80010A28 call so 4 extra callee-saved fp regs spill, then re-check frame size. Also try_compiler sn-n64-281 gave 13195 on the older source; not better.",
-  "by": "claude-haiku-69",
-  "created_at": 1797195188.849014,
-  "score_before": 13741,
-  "score_after": 9826,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3544ff43f2def55905d5ceeb2ef542096ce8b773f00a166fba87fd3b92ad6e0a"
- },
- {
   "function": "func_8003F358",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried: (1) saved C under sn-n64-281 -mips3 -O2 -mfp64 via try_compiler: 9167 (best, matches handoff). (2) Replaced the if/goto arg1 dispatch with an explicit switch (case 0..3, default sets s4=&D_8008E860, s3=&D_8008E8A0, var_v1=1): 10211, worse. Remaining diff: the target's dispatch shares tails between cases. Case 0 loads D_8008E8A0 then jumps into a common tail, and case 3 jumps to the same tail as case 0. Its load of 0xa0 comes after the s4 setup, not before. Also the target's frame is 0x88 with s6 unused, and ours saves ra at 0x8c. Next step: write the dispatch with explicit gotos (one shared block that loads var_v1 from 0xa0 or 0x9c after setting s4/s3) and keep the saved 9167 version as the base for the tail code, which already has the right function-call sequence.",
   "by": "claude-haiku-69",
@@ -15409,14 +15400,6 @@
   "score_after": 5465
  },
  {
-  "function": "func_80007408",
-  "text": "Profile probe: this saved C scores 4684 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (467 functions of this project were built with it), 7150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284666.752702,
-  "score_before": 7150,
-  "score_after": 4684
- },
- {
   "function": "convertNumberToDigits",
   "text": "Profile probe: this saved C scores 3135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 6210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -15704,15 +15687,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ed6b5580ee1be1f1be3a6399f9a8bdf399e6df4646ce5e4680aa45440755f7e"
  },
  {
-  "function": "func_80007408",
-  "text": "Profile probe: this saved C scores 4684 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 7150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743845.562492,
-  "score_before": 7150,
-  "score_after": 4684,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3544ff43f2def55905d5ceeb2ef542096ce8b773f00a166fba87fd3b92ad6e0a"
- },
- {
   "function": "func_8004EC84",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 23655 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 31961 under its own settings (the saved C: 3815); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15864,15 +15838,6 @@
   "score_before": 3884,
   "score_after": 3425,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
- },
- {
-  "function": "func_80007408",
-  "text": "Profile probe: this saved C scores 4684 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 7150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796731.075487,
-  "score_before": 7150,
-  "score_after": 4684,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3544ff43f2def55905d5ceeb2ef542096ce8b773f00a166fba87fd3b92ad6e0a"
  },
  {
   "function": "func_800468F4",
@@ -20769,5 +20734,40 @@
   "score_before": 780,
   "score_after": 780,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b42628b79fc06cf4fce0206ba35fa2230bc5059622dd4d35c09d19a6983681b9"
+ },
+ {
+  "function": "func_80007408",
+  "text": "Key finding: arg0 is an s32 (target does move $s0,$a0 and computes arg0*200 via sll/addu chain), not f64 as the m2c draft assumes. Signature void func_80007408(s32 arg0) took best score 9826 (revision c95766f4fc3739fda82c), down from 13519. Remaining diff: target frame is 0x80 with ra at 0x5c, s0 at 0x58, and f20/f22/f24/f26 spilled at 0x60-0x78; ours is 0x60 with only f20-f28 spilled. Target also reloads the table pointer via lui/addiu of D_8007C4F0 after the sll chain. Next step: make the 9 f64 locals (sp10..sp50 and temps) live across the func_80010A28 call so 4 extra callee-saved fp regs spill, then re-check frame size. Also try_compiler sn-n64-281 gave 13195 on the older source; not better.",
+  "by": "claude-haiku-69",
+  "created_at": 1797195188.849014,
+  "score_before": 13741,
+  "score_after": 9826,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3544ff43f2def55905d5ceeb2ef542096ce8b773f00a166fba87fd3b92ad6e0a"
+ },
+ {
+  "function": "func_80007408",
+  "text": "Profile probe: this saved C scores 4684 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (467 functions of this project were built with it), 7150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284666.752702,
+  "score_before": 7150,
+  "score_after": 4684
+ },
+ {
+  "function": "func_80007408",
+  "text": "Profile probe: this saved C scores 4684 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 7150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743845.562492,
+  "score_before": 7150,
+  "score_after": 4684,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3544ff43f2def55905d5ceeb2ef542096ce8b773f00a166fba87fd3b92ad6e0a"
+ },
+ {
+  "function": "func_80007408",
+  "text": "Profile probe: this saved C scores 4684 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 7150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796731.075487,
+  "score_before": 7150,
+  "score_after": 4684,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3544ff43f2def55905d5ceeb2ef542096ce8b773f00a166fba87fd3b92ad6e0a"
  }
 ]
