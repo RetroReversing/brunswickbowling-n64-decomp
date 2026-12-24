@@ -10212,24 +10212,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8284d662735a2f8400392c676dbd50fa7cb7c06e9b467cb2b2c02471dc2a9d50"
  },
  {
-  "function": "func_80022328",
-  "text": "Hand-off of func_80022328: best 873 (26 differing rows) in /tmp/dd-evidence-br-dec12-p6c/baseline_873.c.\n\nRemaining rows (marker | target | candidate):\n  s | sw $s1, 0x24($sp) | sw $s1, 0x1c($sp)\n  r | sw $s0, 0x20($sp) | sw $s2, 0x20($sp)\n  r | addiu $s0, $s1, 8 | addiu $s2, $s1, 8\n  s | sw $ra, 0x2c($sp) | sw $ra, 0x28($sp)\n  i | sw $s2, 0x28($sp) | sw $s3, 0x24($sp)\n  o |  | sw $s0, 0x18($sp)\n  r | lw $v0, 8($s1) | lw $s0, 8($s1)\n  r | addiu $s2, $zero, 2 | addiu $s3, $zero, 2\n  o | sw $v0, 0x10($sp) | \n  < | lw $v1, 0x10($sp) | \n  r | beq $v1, $s0, 0x70 | beq $s0, $s2, 0x64\n  o | sw $s0, 0x18($sp) | nop\n  r | lw $v0, 0x10($v1) | lw $v0, 0x10($s0)\n  r | addu $a0, $v1, $a0 | addu $a0, $s0, $a0\n  o | nop | sw $v0, 0x10($sp)\n  r | beq $v0, $s2, 0x70 | beq $v0, $s3, 0x64\n  o |  | j func_80022328+0x28\n  i | lw $v0, 0x10($sp) | lw $s0, ($s0)\n  < | lw $v0, ($v0) | \n  o | j func_80022328+0x28 | \n  o | sw $v0, 0x10($sp) | \n  s | lw $ra, 0x2c($sp) | lw $ra, 0x28($sp)\n  i | lw $s2, 0x28($sp) | lw $s3, 0x24($sp)\n  i | lw $s1, 0x24($sp) | lw $s2, 0x20($sp)\n  i | lw $s0, 0x20($sp) | lw $s1, 0x1c($sp)\n  > |  | lw $s0, 0x18($sp)\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s0 (3 rows):\n  why not $s0: pseudo 73 conflicts with it and was allocated first (priority 2.36 > 0.20) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s0 where the target has $v1 (3 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s3 where the target has $s2 (2 rows):\n  why not $s2: pseudo 75 conflicts with it and was allocated first (priority 0.20 > 0.12) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-result copy: insn 44 takes a copy of the result ($v0) of the call to a pointer (insn 42).\n  cause: return-value copy: insn 42 puts a value computed from pseudo 83 into $v0 (the function's result).\n\nTried (approach: score):\n  - baseline source, best 873\n  - typed pointer sentinel with address-taken return local removed, 1100\n  - typed pointer sentinel with address-taken return local retained, 873\n  - explicit current-node local and adjusted sentinel assignment, 873\n  - natural counted loop with two break exits, 1491\n\nFindings:\nKMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2. App move-on budget reached 4/4, so no more compile attempts. Target holds arg0 in s1, sentinel arg0+8 in s0, current node in sp+0x10, status constant 2 in s2; saved best allocates sentinel/node roles differently. Target stores sentinel at sp+0x18 in the beq delay slot. Typed pointer correction fixes pointer/integer warnings without changing score. Function traverses circular nodes; target directly establishes one callback argument (node plus signed16 offset from callback object+0x10), callback at object+0x14, statuses 0 and 2, and shared exit callback at arg0+0x10 with offset from +0x20. Related drafts corroborate field offsets but have differing callback argument counts, so ABI/object layout is not universally proven. Baseline C carries a machine-draft address-taking artifact; removing it changed frame/score. Preserved variants and target assembly: /tmp/dd-evidence-br-dec12-p6c/.",
-  "by": "manual-9b4fe5bb5d7840ef",
-  "created_at": 1797045987.0679,
-  "score_before": 1158,
-  "score_after": 873,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c5ecdfd802052d8c0d95a952fc0006acbc143ab5b3951bce40b05cb5764ae160"
- },
- {
-  "function": "func_80022328",
-  "text": "handed off at 873: see the note (5 approaches tried)",
-  "by": "manual-9b4fe5bb5d7840ef",
-  "created_at": 1797045987.080631,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c5ecdfd802052d8c0d95a952fc0006acbc143ab5b3951bce40b05cb5764ae160"
- },
- {
   "function": "runPfsSlotOpWithWait",
   "text": "Update: corrected KMC2633 attempt 184683624487 revision d43792f067cd26c9a3c2 replaced the prior defective 2815 historical best. It initializes the selected index correctly and loads the full 32-bit table entry. SN505 trial c2ca9a5abfb4f44a8dca records the same corrected source; profile not applied.",
   "by": "manual-e093f20fa7974fc2",
@@ -15257,15 +15239,6 @@
   "score_before": 1105,
   "score_after": 1105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:89663549b82c25bf83593e3ec1b09479d77b05393ad3213725bc30b6651cdc4f"
- },
- {
-  "function": "func_80022328",
-  "text": "Addressed locals: (void)&node spills the node pointer to the stack; (void)&spare[2] adds the 8-byte pad that makes the frame 0x30. Also tried (void)&sentinel (worse, 1189), a for(;;) form with a spare store (no change), and reordering the (void)&spare / (void)&node lines (no change).\nScore 873 -> 792 (79.6%). Frame size now matches (0x30). Remaining diff: the target keeps arg0+8 in s0 and reloads node from 0x10($sp); ours spills node to 0x18($sp) and has a different s0/s2 assignment, with the constant 2 hoisted to s2 differently.",
-  "by": "claude-haiku-69",
-  "created_at": 1797205824.996222,
-  "score_before": 873,
-  "score_after": 792,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c5ecdfd802052d8c0d95a952fc0006acbc143ab5b3951bce40b05cb5764ae160"
  },
  {
   "function": "resetMatchSession",
@@ -20769,5 +20742,32 @@
   "score_before": 9405,
   "score_after": 470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8958f21a19caad51c255b7788c935605540ad8a508127f22670726408585b94f"
+ },
+ {
+  "function": "func_80022328",
+  "text": "Hand-off of func_80022328: best 873 (26 differing rows) in /tmp/dd-evidence-br-dec12-p6c/baseline_873.c.\n\nRemaining rows (marker | target | candidate):\n  s | sw $s1, 0x24($sp) | sw $s1, 0x1c($sp)\n  r | sw $s0, 0x20($sp) | sw $s2, 0x20($sp)\n  r | addiu $s0, $s1, 8 | addiu $s2, $s1, 8\n  s | sw $ra, 0x2c($sp) | sw $ra, 0x28($sp)\n  i | sw $s2, 0x28($sp) | sw $s3, 0x24($sp)\n  o |  | sw $s0, 0x18($sp)\n  r | lw $v0, 8($s1) | lw $s0, 8($s1)\n  r | addiu $s2, $zero, 2 | addiu $s3, $zero, 2\n  o | sw $v0, 0x10($sp) | \n  < | lw $v1, 0x10($sp) | \n  r | beq $v1, $s0, 0x70 | beq $s0, $s2, 0x64\n  o | sw $s0, 0x18($sp) | nop\n  r | lw $v0, 0x10($v1) | lw $v0, 0x10($s0)\n  r | addu $a0, $v1, $a0 | addu $a0, $s0, $a0\n  o | nop | sw $v0, 0x10($sp)\n  r | beq $v0, $s2, 0x70 | beq $v0, $s3, 0x64\n  o |  | j func_80022328+0x28\n  i | lw $v0, 0x10($sp) | lw $s0, ($s0)\n  < | lw $v0, ($v0) | \n  o | j func_80022328+0x28 | \n  o | sw $v0, 0x10($sp) | \n  s | lw $ra, 0x2c($sp) | lw $ra, 0x28($sp)\n  i | lw $s2, 0x28($sp) | lw $s3, 0x24($sp)\n  i | lw $s1, 0x24($sp) | lw $s2, 0x20($sp)\n  i | lw $s0, 0x20($sp) | lw $s1, 0x1c($sp)\n  > |  | lw $s0, 0x18($sp)\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s0 (3 rows):\n  why not $s0: pseudo 73 conflicts with it and was allocated first (priority 2.36 > 0.20) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s0 where the target has $v1 (3 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s3 where the target has $s2 (2 rows):\n  why not $s2: pseudo 75 conflicts with it and was allocated first (priority 0.20 > 0.12) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-result copy: insn 44 takes a copy of the result ($v0) of the call to a pointer (insn 42).\n  cause: return-value copy: insn 42 puts a value computed from pseudo 83 into $v0 (the function's result).\n\nTried (approach: score):\n  - baseline source, best 873\n  - typed pointer sentinel with address-taken return local removed, 1100\n  - typed pointer sentinel with address-taken return local retained, 873\n  - explicit current-node local and adjusted sentinel assignment, 873\n  - natural counted loop with two break exits, 1491\n\nFindings:\nKMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2. App move-on budget reached 4/4, so no more compile attempts. Target holds arg0 in s1, sentinel arg0+8 in s0, current node in sp+0x10, status constant 2 in s2; saved best allocates sentinel/node roles differently. Target stores sentinel at sp+0x18 in the beq delay slot. Typed pointer correction fixes pointer/integer warnings without changing score. Function traverses circular nodes; target directly establishes one callback argument (node plus signed16 offset from callback object+0x10), callback at object+0x14, statuses 0 and 2, and shared exit callback at arg0+0x10 with offset from +0x20. Related drafts corroborate field offsets but have differing callback argument counts, so ABI/object layout is not universally proven. Baseline C carries a machine-draft address-taking artifact; removing it changed frame/score. Preserved variants and target assembly: /tmp/dd-evidence-br-dec12-p6c/.",
+  "by": "manual-9b4fe5bb5d7840ef",
+  "created_at": 1797045987.0679,
+  "score_before": 1158,
+  "score_after": 873,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c5ecdfd802052d8c0d95a952fc0006acbc143ab5b3951bce40b05cb5764ae160"
+ },
+ {
+  "function": "func_80022328",
+  "text": "handed off at 873: see the note (5 approaches tried)",
+  "by": "manual-9b4fe5bb5d7840ef",
+  "created_at": 1797045987.080631,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c5ecdfd802052d8c0d95a952fc0006acbc143ab5b3951bce40b05cb5764ae160"
+ },
+ {
+  "function": "func_80022328",
+  "text": "Addressed locals: (void)&node spills the node pointer to the stack; (void)&spare[2] adds the 8-byte pad that makes the frame 0x30. Also tried (void)&sentinel (worse, 1189), a for(;;) form with a spare store (no change), and reordering the (void)&spare / (void)&node lines (no change).\nScore 873 -> 792 (79.6%). Frame size now matches (0x30). Remaining diff: the target keeps arg0+8 in s0 and reloads node from 0x10($sp); ours spills node to 0x18($sp) and has a different s0/s2 assignment, with the constant 2 hoisted to s2 differently.",
+  "by": "claude-haiku-69",
+  "created_at": 1797205824.996222,
+  "score_before": 873,
+  "score_after": 792,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c5ecdfd802052d8c0d95a952fc0006acbc143ab5b3951bce40b05cb5764ae160"
  }
 ]
