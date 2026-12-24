@@ -2589,14 +2589,6 @@
   "score_after": 1130
  },
  {
-  "function": "func_8004FB6C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1990 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345611.132582,
-  "score_before": 3235,
-  "score_after": 1990
- },
- {
   "function": "loadMatchPointsConfig",
   "text": "Profile probe: this saved C scores 940 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4977,14 +4969,6 @@
   "score_after": 1735
  },
  {
-  "function": "func_8004FB6C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1990 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796671809.917137,
-  "score_before": 3085,
-  "score_after": 1990
- },
- {
   "function": "updateBlinkFrame",
   "text": "Profile probe: this saved C scores 610 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (299 functions of this project were built with it), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5533,14 +5517,6 @@
   "score_after": 35
  },
  {
-  "function": "func_8004FB6C",
-  "text": "Inherited saved candidate has a semantic bug: it decrements *temp_a1 into temp_v0, stores temp_v0, then tests ((*temp_a1 - 1) & 0xffff) == 0xffff, decrementing again. Target assembly decrements once, stores the result, then andi v0,v0,0xffff and compares to 0xffff; use temp_v0 for that test. Historical SN64 2.8.1 exact-profile compiler_experiments trial d2f7f4dbf90726170f76 tested this correction against saved revision 4a0cc27cf87862f35991 but scored 3570, not exact. No profile or source applied. The earlier machine draft under SN (score 1990) already tests temp_v0 directly.",
-  "by": "manual-c7e2b62c7444482b",
-  "created_at": 1796972393.393266,
-  "score_before": 3085,
-  "score_after": 3085
- },
- {
   "function": "func_8001D0DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary verdict: candidate compiles to every target instruction except the leading target word at 0x8001D0DC, `sll $t1,$zero,0` (0x00004800), before the ordinary prologue at 0x8001D0E0. The previous matched function ends normally at 0x8001D0D8 (`jr ra` with its store delay slot); this is not that delay slot. The source candidate omits the sll under both SN281 O2 (exact profile; score100 with only this row missing) and KMC 2.7.2 O2 (score1105, also missing it). The word has no later read of t1. Proposed, low-confidence trim_start to 0x8001D0E0; target symbol currently starts at 0x8001D0DC and no original object/link map proves it is padding, so user review is needed. No inline assembly or compiler-profile change was applied.",
   "by": "manual-2635ecfc563f4edf",
@@ -5592,22 +5568,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de231c32d9519f86ad77b30c5e1aa4a8d3ca73f51b5d893207e21b39bb743ab2"
- },
- {
-  "function": "func_8004FB6C",
-  "text": "Hand-off of func_8004FB6C: best 4025 (46 differing rows) in /tmp/dd-br-dec11-4g/typed-array-candidate.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $a3, $a0 | \n  r | lui $v1, %hi(D_8009D5E0) | lui $v0, %hi(D_8009D5E0)\n  r | addiu $v1, $v1, %lo(D_8009D5E0) | addiu $v0, $v0, %lo(D_8009D5E0)\n  r | sll $a2, $a3, 1 | sll $a2, $a0, 1\n  r | addu $v1, $a2, $v1 | addu $a3, $a2, $v0\n  > |  | lhu $v1, ($a3)\n  > |  | lui $v0, %hi(D_8009D5F8)\n  > |  | addu $v0, $v0, $a2\n  > |  | lhu $v0, %lo(D_8009D5F8)($v0)\n  > |  | bne $v1, $v0, 0x6c\n  o |  | ori $v1, $zero, 0xffff\n  i | lui $v0, %hi(D_8009D5F8) | lui $v0, %hi(D_8009D608)\n  i | addiu $v0, $v0, %lo(D_8009D5F8) | addiu $v0, $v0, %lo(D_8009D608)\n  r | addu $a0, $a2, $v0 | addu $a1, $a2, $v0\n  r | lhu $v1, ($v1) | lhu $v0, ($a1)\n  < | lhu $v0, ($a0) | \n  < | bne $v1, $v0, 0x78 | \n  < | lui $v0, %hi(D_8009D608) | \n  < | addiu $v0, $v0, %lo(D_8009D608) | \n  < | addu $a1, $a2, $v0 | \n  < | lhu $v0, ($a1) | \n  o | ori $v1, $zero, 0xffff | \n  | | bnel $v0, $v1, 0x90 | bne $v0, $v1, 0x84\n  | | lui $a0, %hi(D_8009D5E0) | sll $v1, $a0, 1\n  | | lui $v0, %hi(D_8009D5B0) | lhu $v0, ($a3)\n  < | addiu $v0, $v0, %lo(D_8009D5B0) | \n  i | lhu $a0, ($a0) | lhu $v1, %lo(D_8009D838)($v1)\n  | | lhu $v1, %lo(D_8009D838)($v1) | lui $at, %hi(D_8009D5B0)\n  r | addu $v0, $a2, $v0 | addu $at, $at, $a2\n  i | sh $a0, ($v0) | sh $v0, %lo(D_8009D5B0)($at)\n  i | j func_8004FB6C+0x8c | j func_8004FB6C+0x80\n  < | addiu $v0, $v0, %lo(D_8009D608) | \n  r | lui $v1, %hi(D_8009D884) | lui $v0, %hi(D_8009D884)\n  r | lhu $v1, %lo(D_8009D884)($v1) | lhu $v0, %lo(D_8009D884)($v0)\n  > |  | lui $at, %hi(D_8009D608)\n  r | addu $v0, $a2, $v0 | addu $at, $at, $a2\n  i | sh $v1, ($v0) | sh $v0, %lo(D_8009D608)($at)\n  < | lui $a0, %hi(D_8009D5E0) | \n  < | addiu $a0, $a0, %lo(D_8009D5E0) | \n  r | sll $v1, $a3, 1 | sll $v1, $a0, 1\n  ... 6 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (7 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 84 (0.67), pseudo 97 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 84 (0.67), pseudo 97 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 84 (0.67), pseudo 97 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $a3 (2 rows):\n  why not $a3: pseudo 77 conflicts with it and was allocated first (priority 0.23 > 0.14) into $a3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 22: void func_8004FB6C(s32 arg0) {.\n  $at where the target has $a2 (2 rows):\n  $a2 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $at where the target has $v0 (2 rows):\n  $a3 where the target has $v1 (1 row):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n\nTried (approach: score):\n  - single-decrement correction against saved C under SN64 2.8.1 -mfp64: 3570\n  - faithful typed-u16 direct-index arrays, single decrement under SN64 2.8.1 -mfp64: 30 (trial 54ce321f42706d4fb415)\n  - staged u16 pointers reused through tail: 1495\n  - swapped equality operands: 40\n  - initial-comparison pointer locals only: 90\n  - regist",
-  "by": "manual-c7e2b62c7444482b",
-  "created_at": 1796975038.739847,
-  "score_before": 3085,
-  "score_after": 3085
- },
- {
-  "function": "func_8004FB6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 4025: see the note (13 approaches tried)",
-  "by": "manual-c7e2b62c7444482b",
-  "created_at": 1796975038.749694,
-  "score_before": 3085,
-  "score_after": 3085
  },
  {
   "function": "func_80037248",
@@ -6404,15 +6364,6 @@
   "score_before": 780,
   "score_after": 2165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caeb3f418ecd83cf3d07f11e08f752ddbc99fc23f140748f86eae6c15edc0c20"
- },
- {
-  "function": "func_8004FB6C",
-  "text": "Profile probe: this saved C scores 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002017.0195122,
-  "score_before": 3085,
-  "score_after": 30,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a4053923b9cd0bad53fdb1e2e49086d975aa613a770d680c6a854309b54a229d"
  },
  {
   "function": "resetGameState",
@@ -13866,14 +13817,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
  },
  {
-  "function": "func_8004FB6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 (try_compiler) the simple source (D_8009D5E0[arg0] == D_8009D5F8[arg0] compare, temp_v0 for the decrement, D_8009D608/D_8009D838/D_8009D884 stores, D_8009D5E0 = D_8009D5F8 at the end) scores 30 (99.3%). The remaining 6 rows are register allocation only: target puts the D_8009D5E0 base in $v1 and the D_8009D5F8 base in $v0. Tried: swapping compare operands (40), a local cur copy of D_8009D5E0 (335, worse), the same source again (30). Under the function's own profile (gcc-2.7.2-kmc -O2) the saved best is 3085, so the sn-n64-281 result is the one to suggest once exact. Next step: find a statement order that puts the D_8009D5E0 base in $v1 (e.g. compute the D_8009D5F8 load first). Untested.",
-  "by": "claude-haiku-68",
-  "created_at": 1797198235.457527,
-  "score_before": 3085,
-  "score_after": 3085
- },
- {
   "function": "func_80071504",
   "text": "[Released without compiling it once; notes not checked by a compile.] Start-boundary problem, not C. The first instruction at 0x80071504 is `bgez $zero` with its delay slot storing $ra at 0x1C($a0). That branch lands at 0x800714AC, which is inside the preceding func_80071430 (marked asm). The current 3-instruction stub is not a body. get_boundary_evidence shows the mapped body continues past the 0xBC extent (sw $zero/ori 0x7FFF table setup at 0x800715xx) and includes a self-call. Left for boundary review; no C was tuned.",
   "by": "claude-haiku-68",
@@ -14030,14 +13973,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:caeb3f418ecd83cf3d07f11e08f752ddbc99fc23f140748f86eae6c15edc0c20"
- },
- {
-  "function": "func_8004FB6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler) the simple source (D_8009D5E0[arg0] == D_8009D5F8[arg0], temp_v0 decrement, D_8009D608/D_8009D838/D_8009D884 stores, D_8009D5E0[arg0] = D_8009D5F8[arg0] at end) scores 30 (99.3%), 6 register-only rows: target holds the D_8009D5E0 address in $v1 and the D_8009D5F8 address in $a0, and recomputes the D_8009D5E0 address at the end. Tried this session under the same profile, both worse: (a) separate src/dst base pointers loaded first: 1115; (b) pointer temps pa=D_8009D5E0+arg0, pb=D_8009D5F8+arg0: 1495 (CSE removes the recomputation the target keeps). Not tried: local-repair families on the 30 source (no revision saved under that profile), and declaring the arrays with different element types. Next step: run try_local_repairs on the 30 source saved as a revision under that profile, targeting the register allocation of the 5E0 and 5F8 bases.",
-  "by": "claude-haiku-69",
-  "created_at": 1797204652.824668,
-  "score_before": 3085,
-  "score_after": 3085
  },
  {
   "function": "func_80071504",
@@ -16236,14 +16171,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b150c5ad9502586f090528bbbbdc0a19391564fd2b4a5c6243d922444914cb4f"
  },
  {
-  "function": "func_8004FB6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler), the simple source scores 30 (99.3%). Six rows differ, all register allocation: the target keeps the D_8009D5E0 base in $v1, and the D_8009D5F8 base in $v0 for the second load. Tried this session: staging both bases into local pointers cur/nxt first, which scored 1555 (worse). Not tried: a different statement order for the final store, or a temp for the decrement.",
-  "by": "claude-haiku-69",
-  "created_at": 1797279585.970607,
-  "score_before": 3085,
-  "score_after": 3085
- },
- {
   "function": "func_80071504",
   "text": "[Released without compiling it once; notes not checked by a compile.] Start-boundary problem, not a C problem. The first instruction at 0x80071504 is bgez $zero, whose branch lands at 0x800714AC, inside the preceding func_80071430 (offset 0x7C). The current 3-instruction stub covers only a small part of the 47 target instructions. I did not change the extent or write C. Left for boundary review.",
   "by": "claude-haiku-69",
@@ -17029,15 +16956,6 @@
   "created_at": 1797286348.4206772,
   "score_before": 590,
   "score_after": 350
- },
- {
-  "function": "func_8004FB6C",
-  "text": "Under sn-n64-281 (try_compiler, flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), best = score 30 (99.3%), 6 regalloc-only rows. Source: if(D_8009D5E0[arg0]==D_8009D5F8[arg0]) { if (--D_8009D608[arg0]==0xFFFF) {D_8009D5B0[arg0]=D_8009D5E0[arg0]; D_8009D608[arg0]=D_8009D838;} } else D_8009D608[arg0]=D_8009D884; D_8009D5E0[arg0]=D_8009D5F8[arg0]; Target keeps the D_8009D5E0 element address in $v1 and the D_8009D5F8 element in $a0; mine has them the other way round. Tried and worse under sn-n64-281: swapped compare operands (40); pointer alias p=D_8009D5E0 (665); hoisted D5F8 read into temp (980); inverted if/else (735); single pointer e=D_8009D5E0+arg0 (1210). Target's end block re-materialises lui $a0,%hi(D_8009D5E0) and its bnel delay slot, which no form reproduced. Under the function's own profile (gcc-2.7.2-kmc) every candidate is far worse (3085 saved best). Next step: try compiler_experiments on the sn-n64-281 profile for register-allocation flags, or accept 30 and leave for a human.",
-  "by": "claude-haiku-69",
-  "created_at": 1797286514.990628,
-  "score_before": 3155,
-  "score_after": 3155,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a4053923b9cd0bad53fdb1e2e49086d975aa613a770d680c6a854309b54a229d"
  },
  {
   "function": "func_80071504",
@@ -20769,5 +20687,87 @@
   "score_before": 910,
   "score_after": 910,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04db666d270afb35ece90fc6686ff3e04608e75746d769f9f975189194f5e3d7"
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1990 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345611.132582,
+  "score_before": 3235,
+  "score_after": 1990
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1990 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796671809.917137,
+  "score_before": 3085,
+  "score_after": 1990
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "Inherited saved candidate has a semantic bug: it decrements *temp_a1 into temp_v0, stores temp_v0, then tests ((*temp_a1 - 1) & 0xffff) == 0xffff, decrementing again. Target assembly decrements once, stores the result, then andi v0,v0,0xffff and compares to 0xffff; use temp_v0 for that test. Historical SN64 2.8.1 exact-profile compiler_experiments trial d2f7f4dbf90726170f76 tested this correction against saved revision 4a0cc27cf87862f35991 but scored 3570, not exact. No profile or source applied. The earlier machine draft under SN (score 1990) already tests temp_v0 directly.",
+  "by": "manual-c7e2b62c7444482b",
+  "created_at": 1796972393.393266,
+  "score_before": 3085,
+  "score_after": 3085
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "Hand-off of func_8004FB6C: best 4025 (46 differing rows) in /tmp/dd-br-dec11-4g/typed-array-candidate.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $a3, $a0 | \n  r | lui $v1, %hi(D_8009D5E0) | lui $v0, %hi(D_8009D5E0)\n  r | addiu $v1, $v1, %lo(D_8009D5E0) | addiu $v0, $v0, %lo(D_8009D5E0)\n  r | sll $a2, $a3, 1 | sll $a2, $a0, 1\n  r | addu $v1, $a2, $v1 | addu $a3, $a2, $v0\n  > |  | lhu $v1, ($a3)\n  > |  | lui $v0, %hi(D_8009D5F8)\n  > |  | addu $v0, $v0, $a2\n  > |  | lhu $v0, %lo(D_8009D5F8)($v0)\n  > |  | bne $v1, $v0, 0x6c\n  o |  | ori $v1, $zero, 0xffff\n  i | lui $v0, %hi(D_8009D5F8) | lui $v0, %hi(D_8009D608)\n  i | addiu $v0, $v0, %lo(D_8009D5F8) | addiu $v0, $v0, %lo(D_8009D608)\n  r | addu $a0, $a2, $v0 | addu $a1, $a2, $v0\n  r | lhu $v1, ($v1) | lhu $v0, ($a1)\n  < | lhu $v0, ($a0) | \n  < | bne $v1, $v0, 0x78 | \n  < | lui $v0, %hi(D_8009D608) | \n  < | addiu $v0, $v0, %lo(D_8009D608) | \n  < | addu $a1, $a2, $v0 | \n  < | lhu $v0, ($a1) | \n  o | ori $v1, $zero, 0xffff | \n  | | bnel $v0, $v1, 0x90 | bne $v0, $v1, 0x84\n  | | lui $a0, %hi(D_8009D5E0) | sll $v1, $a0, 1\n  | | lui $v0, %hi(D_8009D5B0) | lhu $v0, ($a3)\n  < | addiu $v0, $v0, %lo(D_8009D5B0) | \n  i | lhu $a0, ($a0) | lhu $v1, %lo(D_8009D838)($v1)\n  | | lhu $v1, %lo(D_8009D838)($v1) | lui $at, %hi(D_8009D5B0)\n  r | addu $v0, $a2, $v0 | addu $at, $at, $a2\n  i | sh $a0, ($v0) | sh $v0, %lo(D_8009D5B0)($at)\n  i | j func_8004FB6C+0x8c | j func_8004FB6C+0x80\n  < | addiu $v0, $v0, %lo(D_8009D608) | \n  r | lui $v1, %hi(D_8009D884) | lui $v0, %hi(D_8009D884)\n  r | lhu $v1, %lo(D_8009D884)($v1) | lhu $v0, %lo(D_8009D884)($v0)\n  > |  | lui $at, %hi(D_8009D608)\n  r | addu $v0, $a2, $v0 | addu $at, $at, $a2\n  i | sh $v1, ($v0) | sh $v0, %lo(D_8009D608)($at)\n  < | lui $a0, %hi(D_8009D5E0) | \n  < | addiu $a0, $a0, %lo(D_8009D5E0) | \n  r | sll $v1, $a3, 1 | sll $v1, $a0, 1\n  ... 6 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (7 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 84 (0.67), pseudo 97 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 84 (0.67), pseudo 97 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 84 (0.67), pseudo 97 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $a3 (2 rows):\n  why not $a3: pseudo 77 conflicts with it and was allocated first (priority 0.23 > 0.14) into $a3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 22: void func_8004FB6C(s32 arg0) {.\n  $at where the target has $a2 (2 rows):\n  $a2 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $at where the target has $v0 (2 rows):\n  $a3 where the target has $v1 (1 row):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n\nTried (approach: score):\n  - single-decrement correction against saved C under SN64 2.8.1 -mfp64: 3570\n  - faithful typed-u16 direct-index arrays, single decrement under SN64 2.8.1 -mfp64: 30 (trial 54ce321f42706d4fb415)\n  - staged u16 pointers reused through tail: 1495\n  - swapped equality operands: 40\n  - initial-comparison pointer locals only: 90\n  - regist",
+  "by": "manual-c7e2b62c7444482b",
+  "created_at": 1796975038.739847,
+  "score_before": 3085,
+  "score_after": 3085
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 4025: see the note (13 approaches tried)",
+  "by": "manual-c7e2b62c7444482b",
+  "created_at": 1796975038.749694,
+  "score_before": 3085,
+  "score_after": 3085
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "Profile probe: this saved C scores 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3085 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002017.0195122,
+  "score_before": 3085,
+  "score_after": 30,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a4053923b9cd0bad53fdb1e2e49086d975aa613a770d680c6a854309b54a229d"
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 (try_compiler) the simple source (D_8009D5E0[arg0] == D_8009D5F8[arg0] compare, temp_v0 for the decrement, D_8009D608/D_8009D838/D_8009D884 stores, D_8009D5E0 = D_8009D5F8 at the end) scores 30 (99.3%). The remaining 6 rows are register allocation only: target puts the D_8009D5E0 base in $v1 and the D_8009D5F8 base in $v0. Tried: swapping compare operands (40), a local cur copy of D_8009D5E0 (335, worse), the same source again (30). Under the function's own profile (gcc-2.7.2-kmc -O2) the saved best is 3085, so the sn-n64-281 result is the one to suggest once exact. Next step: find a statement order that puts the D_8009D5E0 base in $v1 (e.g. compute the D_8009D5F8 load first). Untested.",
+  "by": "claude-haiku-68",
+  "created_at": 1797198235.457527,
+  "score_before": 3085,
+  "score_after": 3085
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler) the simple source (D_8009D5E0[arg0] == D_8009D5F8[arg0], temp_v0 decrement, D_8009D608/D_8009D838/D_8009D884 stores, D_8009D5E0[arg0] = D_8009D5F8[arg0] at end) scores 30 (99.3%), 6 register-only rows: target holds the D_8009D5E0 address in $v1 and the D_8009D5F8 address in $a0, and recomputes the D_8009D5E0 address at the end. Tried this session under the same profile, both worse: (a) separate src/dst base pointers loaded first: 1115; (b) pointer temps pa=D_8009D5E0+arg0, pb=D_8009D5F8+arg0: 1495 (CSE removes the recomputation the target keeps). Not tried: local-repair families on the 30 source (no revision saved under that profile), and declaring the arrays with different element types. Next step: run try_local_repairs on the 30 source saved as a revision under that profile, targeting the register allocation of the 5E0 and 5F8 bases.",
+  "by": "claude-haiku-69",
+  "created_at": 1797204652.824668,
+  "score_before": 3085,
+  "score_after": 3085
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler), the simple source scores 30 (99.3%). Six rows differ, all register allocation: the target keeps the D_8009D5E0 base in $v1, and the D_8009D5F8 base in $v0 for the second load. Tried this session: staging both bases into local pointers cur/nxt first, which scored 1555 (worse). Not tried: a different statement order for the final store, or a temp for the decrement.",
+  "by": "claude-haiku-69",
+  "created_at": 1797279585.970607,
+  "score_before": 3085,
+  "score_after": 3085
+ },
+ {
+  "function": "func_8004FB6C",
+  "text": "Under sn-n64-281 (try_compiler, flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64), best = score 30 (99.3%), 6 regalloc-only rows. Source: if(D_8009D5E0[arg0]==D_8009D5F8[arg0]) { if (--D_8009D608[arg0]==0xFFFF) {D_8009D5B0[arg0]=D_8009D5E0[arg0]; D_8009D608[arg0]=D_8009D838;} } else D_8009D608[arg0]=D_8009D884; D_8009D5E0[arg0]=D_8009D5F8[arg0]; Target keeps the D_8009D5E0 element address in $v1 and the D_8009D5F8 element in $a0; mine has them the other way round. Tried and worse under sn-n64-281: swapped compare operands (40); pointer alias p=D_8009D5E0 (665); hoisted D5F8 read into temp (980); inverted if/else (735); single pointer e=D_8009D5E0+arg0 (1210). Target's end block re-materialises lui $a0,%hi(D_8009D5E0) and its bnel delay slot, which no form reproduced. Under the function's own profile (gcc-2.7.2-kmc) every candidate is far worse (3085 saved best). Next step: try compiler_experiments on the sn-n64-281 profile for register-allocation flags, or accept 30 and leave for a human.",
+  "by": "claude-haiku-69",
+  "created_at": 1797286514.990628,
+  "score_before": 3155,
+  "score_after": 3155,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a4053923b9cd0bad53fdb1e2e49086d975aa613a770d680c6a854309b54a229d"
  }
 ]
