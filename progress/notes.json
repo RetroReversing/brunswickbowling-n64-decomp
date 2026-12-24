@@ -3165,14 +3165,6 @@
   "score_after": 2155
  },
  {
-  "function": "func_80013CD8",
-  "text": "Profile probe: this saved C scores 2424 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345741.011491,
-  "score_before": 3690,
-  "score_after": 2424
- },
- {
   "function": "func_80032870",
   "text": "Profile probe: this saved C scores 3723 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 5209 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7073,15 +7065,6 @@
   "score_before": 2341,
   "score_after": 1656,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bab628eb651ca88c8575bb53e6396529e27e39285cf59dcae9280c7d54f285be"
- },
- {
-  "function": "func_80013CD8",
-  "text": "Profile probe: this saved C scores 2424 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002413.3444748,
-  "score_before": 3470,
-  "score_after": 2424,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ac6fae0bb0cead7b5160e32363e123eaa97b42a90d999749b119635a07cfb05b"
  },
  {
   "function": "func_8003051C",
@@ -13518,14 +13501,6 @@
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bab628eb651ca88c8575bb53e6396529e27e39285cf59dcae9280c7d54f285be"
  },
  {
-  "function": "func_80013CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): a clean struct-based rewrite scored 2594 (71.2%), better than the 3494 of its successor. The best kept form uses __repair_record_arg0 with field_28/field_2C/field_18/field_1A/field_14/field_34/field_3A, an if (v != -1) block that saves old=D_8008D8E8 and calls func_8003732C(D_8008BE90, v, &D_8008D8E8), then the D_80082780 == arg0 branch that stores u16 at BE90+0x10 and s16 at BE90+0x12 before func_80037310(BE90). Remaining diffs: frame size (target 0xB8, mine 0xC0: the sp18 buffer or sp98 slot layout), register order (target keeps the field_18 value in s1 and the -1 constant in s4, the BE90 pointer in a0 across the store), and the callback-pointer call through the vtable at +0x14 (target loads it as p->vtbl[0x14/4]). Next step: shrink sp18 to fit the 0xB8 frame, keep s1 = field_18 live across the first call, then fix the vtable call setup.",
-  "by": "claude-haiku-68",
-  "created_at": 1797192641.1113222,
-  "score_before": 3470,
-  "score_after": 3470
- },
- {
   "function": "func_8003051C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: released unattempted to end the session cleanly. The handed-over candidate (advertised 1190 under sn-n64-281) was not tested. Next step: try_compiler(sn-n64-281) on the saved C first, then compare the store to the D_8008A328/D_8008A3B8/D_80089E00 table selection (arg2 * 0x18 / 0x11C / 0xDC) against the target's branch order.",
   "by": "claude-haiku-68",
@@ -15452,14 +15427,6 @@
   "score_after": 2418
  },
  {
-  "function": "func_80013CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session effort budget reached). Start from the saved 2424 candidate under sn-n64-281: run try_compiler with that profile first.",
-  "by": "claude-haiku-69",
-  "created_at": 1797268205.7682822,
-  "score_before": 3470,
-  "score_after": 3470
- },
- {
   "function": "initAudio",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1218 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1956 under its own settings, so func_80052AF4 now builds with it (this function only; score 1218). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -15490,14 +15457,6 @@
   "created_at": 1797268281.641037,
   "score_before": 2486,
   "score_after": 1791
- },
- {
-  "function": "func_80013CD8",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2919 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3470 under its own settings, so func_80013CD8 now builds with it (this function only; score 2919). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268284.159968,
-  "score_before": 3470,
-  "score_after": 2919
  },
  {
   "function": "func_8004152C",
@@ -17093,14 +17052,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2e7d072b98e91f590ac73da29bb8f0f42041e22068115770eb69e2f9adda68dc"
  },
  {
-  "function": "func_80013CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) on the saved candidate scores 920 (89.8%), not exact. Mismatch: target loads field_28 into $v0 and tests it against sentinel with beq $v0,$s4; the store D_8008D8E8 = field_28 is issued after the lui for D_8008D8E8 and the field_2C write (target: sw $v1 to %lo(D_8008D8E8) using $a2 as base); mine reloads D_8008D8E8 through $v0. Also target keeps field_18 in $s1 (addiu $s1,$s1,0x10 later), mine in $s3; and mine computes an extra addiu $a3,$s3,0x10 before the sll that the target does not. Next step: move the D_8008D8E8 store and the field_2C write so the D_8008D8E8 address lui is hoisted before the first field_28 load, and drop the extra field_18+0x10 temp before the second func_80039738 call.",
-  "by": "claude-haiku-69",
-  "created_at": 1797280208.4445739,
-  "score_before": 920,
-  "score_after": 920
- },
- {
   "function": "func_8003051C",
   "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) on the saved candidate (source default) scores 1680 (81.5%), not exact; the 1190 handoff figure did not reproduce under this probe. Mismatch: target stores D_80081AD0 slot (temp) and the temp_s0 store to +0x44 are ordered differently; target computes the D_8008A3B8 table index as (arg2*0x11C) with sll/addu chain (sll 3, addu, sll 3, subu, sll 2) that mine emits into $a1 instead of $a0; target emits sw $zero,0x4c($s1) before 0x50 while mine is reversed, and mine has an extra sll $v1,$v1,2 after lh $v1,8($v0). Next step: fix the index-expression temp to use $a0 for the table base sum and drop the extra sll on field 8, then recheck with try_compiler.",
   "by": "claude-haiku-69",
@@ -17302,15 +17253,6 @@
   "score_before": 3267,
   "score_after": 2577,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dd1198456e66d0f647369a4c8cb8f2841bf73c98626104a036f9c92e56436da7"
- },
- {
-  "function": "func_80013CD8",
-  "text": "Best C scores 675 (92.5%), revision b47ff602c49dc1e8c547, not a match. Structure is right: field_28 sentinel block (D_8008D8E8 swap plus func_8003732C), D_80082780 block writing base+0x10/0x12 then func_80037310, sprintfToBuffer, two func_80039738 calls, vtable call through field_34. Remaining differences: (1) the first block should keep field_28 in v0 for the -1 compare and copy it to a1 (target: lw v0; beq v0,s4; move a1,v0), while the best version reloads it into a1; (2) the target uses one bnel (branch-likely) for the D_80082780 test with s1+=0x10 in its delay slot; the compiler does not emit bnel from either placement of s1+=0x10; (3) the second block's D_8008D8E8 store uses a2 for the lui. Tried and worse: f28 kept live across calls (1514; extra s-reg and frame 0xC0), a separate base pointer on the first block (1514), a separate temp t with a1 copy (725), s1+=0x10 duplicated in both branches (725). Next step: try the bnel shape via a flag-like `if (cond) { ... } else { s1 += 0x10; }` form and swap the two sh stores; keep the 675 source otherwise.\nsentinel block with a1 copy, base pointer for sh stores, s1 += 0x10 in both branches\nscore 675 (92.5%); variants 725/1514 worse",
-  "by": "claude-haiku-69",
-  "created_at": 1797282448.445348,
-  "score_before": 1020,
-  "score_after": 675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ac6fae0bb0cead7b5160e32363e123eaa97b42a90d999749b119635a07cfb05b"
  },
  {
   "function": "func_8003051C",
@@ -20769,5 +20711,63 @@
   "created_at": 1797268346.138937,
   "score_before": 4495,
   "score_after": 2099
+ },
+ {
+  "function": "func_80013CD8",
+  "text": "Profile probe: this saved C scores 2424 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345741.011491,
+  "score_before": 3690,
+  "score_after": 2424
+ },
+ {
+  "function": "func_80013CD8",
+  "text": "Profile probe: this saved C scores 2424 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002413.3444748,
+  "score_before": 3470,
+  "score_after": 2424,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ac6fae0bb0cead7b5160e32363e123eaa97b42a90d999749b119635a07cfb05b"
+ },
+ {
+  "function": "func_80013CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): a clean struct-based rewrite scored 2594 (71.2%), better than the 3494 of its successor. The best kept form uses __repair_record_arg0 with field_28/field_2C/field_18/field_1A/field_14/field_34/field_3A, an if (v != -1) block that saves old=D_8008D8E8 and calls func_8003732C(D_8008BE90, v, &D_8008D8E8), then the D_80082780 == arg0 branch that stores u16 at BE90+0x10 and s16 at BE90+0x12 before func_80037310(BE90). Remaining diffs: frame size (target 0xB8, mine 0xC0: the sp18 buffer or sp98 slot layout), register order (target keeps the field_18 value in s1 and the -1 constant in s4, the BE90 pointer in a0 across the store), and the callback-pointer call through the vtable at +0x14 (target loads it as p->vtbl[0x14/4]). Next step: shrink sp18 to fit the 0xB8 frame, keep s1 = field_18 live across the first call, then fix the vtable call setup.",
+  "by": "claude-haiku-68",
+  "created_at": 1797192641.1113222,
+  "score_before": 3470,
+  "score_after": 3470
+ },
+ {
+  "function": "func_80013CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session effort budget reached). Start from the saved 2424 candidate under sn-n64-281: run try_compiler with that profile first.",
+  "by": "claude-haiku-69",
+  "created_at": 1797268205.7682822,
+  "score_before": 3470,
+  "score_after": 3470
+ },
+ {
+  "function": "func_80013CD8",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2919 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3470 under its own settings, so func_80013CD8 now builds with it (this function only; score 2919). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268284.159968,
+  "score_before": 3470,
+  "score_after": 2919
+ },
+ {
+  "function": "func_80013CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) on the saved candidate scores 920 (89.8%), not exact. Mismatch: target loads field_28 into $v0 and tests it against sentinel with beq $v0,$s4; the store D_8008D8E8 = field_28 is issued after the lui for D_8008D8E8 and the field_2C write (target: sw $v1 to %lo(D_8008D8E8) using $a2 as base); mine reloads D_8008D8E8 through $v0. Also target keeps field_18 in $s1 (addiu $s1,$s1,0x10 later), mine in $s3; and mine computes an extra addiu $a3,$s3,0x10 before the sll that the target does not. Next step: move the D_8008D8E8 store and the field_2C write so the D_8008D8E8 address lui is hoisted before the first field_28 load, and drop the extra field_18+0x10 temp before the second func_80039738 call.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280208.4445739,
+  "score_before": 920,
+  "score_after": 920
+ },
+ {
+  "function": "func_80013CD8",
+  "text": "Best C scores 675 (92.5%), revision b47ff602c49dc1e8c547, not a match. Structure is right: field_28 sentinel block (D_8008D8E8 swap plus func_8003732C), D_80082780 block writing base+0x10/0x12 then func_80037310, sprintfToBuffer, two func_80039738 calls, vtable call through field_34. Remaining differences: (1) the first block should keep field_28 in v0 for the -1 compare and copy it to a1 (target: lw v0; beq v0,s4; move a1,v0), while the best version reloads it into a1; (2) the target uses one bnel (branch-likely) for the D_80082780 test with s1+=0x10 in its delay slot; the compiler does not emit bnel from either placement of s1+=0x10; (3) the second block's D_8008D8E8 store uses a2 for the lui. Tried and worse: f28 kept live across calls (1514; extra s-reg and frame 0xC0), a separate base pointer on the first block (1514), a separate temp t with a1 copy (725), s1+=0x10 duplicated in both branches (725). Next step: try the bnel shape via a flag-like `if (cond) { ... } else { s1 += 0x10; }` form and swap the two sh stores; keep the 675 source otherwise.\nsentinel block with a1 copy, base pointer for sh stores, s1 += 0x10 in both branches\nscore 675 (92.5%); variants 725/1514 worse",
+  "by": "claude-haiku-69",
+  "created_at": 1797282448.445348,
+  "score_before": 1020,
+  "score_after": 675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ac6fae0bb0cead7b5160e32363e123eaa97b42a90d999749b119635a07cfb05b"
  }
 ]
