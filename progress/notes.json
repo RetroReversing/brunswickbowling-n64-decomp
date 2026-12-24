@@ -2957,14 +2957,6 @@
   "score_after": 2145
  },
  {
-  "function": "func_8002BC5C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345703.0861871,
-  "score_before": 1030,
-  "score_after": 880
- },
- {
   "function": "tickPinCountdown",
   "text": "Profile probe: this saved C scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -16457,15 +16449,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b150c5ad9502586f090528bbbbdc0a19391564fd2b4a5c6243d922444914cb4f"
  },
  {
-  "function": "func_8002BC5C",
-  "text": "Not matched. Saved best stays 770 (the earlier restored draft). Four hand-written variants scored 1140 to 1235. Their skeleton matches (arg2 branches, vtable call, func_80022B18/func_80022AF4, store to arg0+0x34, func_80047948 with 0.0f, tail call to func_80023FBC). The unresolved difference is the D_800891B0 base: the target keeps s0=&D and loads 4(s0) and %lo(D)(v1), while mine loads from D+4 or D-4. A struct declared as {s32 a; s32 *vt;} gave the same 1140. Register numbering is also wrong (target s3=arg0, s2=arg1 ordering). Next step: compile with the base held in one local (not a field of a struct) and match the arg0/arg1 save order before tuning the vtable call.\nStruct-based vtable access on D_800891B0 with a {s32 a; s32 *vt;} layout; char-array and char* base variants; a plain D+4 cast.\nScores 1140 to 1235; no match. The struct layout gave the same 1140 result.",
-  "by": "claude-haiku-69",
-  "created_at": 1797279568.3582458,
-  "score_before": 960,
-  "score_after": 960,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d2b04bd62a9981e2724473fc5152c9d18cfb733d8f1405242ee6cb85b849a4fe"
- },
- {
   "function": "func_8004FB6C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler), the simple source scores 30 (99.3%). Six rows differ, all register allocation: the target keeps the D_8009D5E0 base in $v1, and the D_8009D5F8 base in $v0 for the second load. Tried this session: staging both bases into local pointers cur/nxt first, which scored 1555 (worse). Not tried: a different statement order for the final store, or a temp for the decrement.",
   "by": "claude-haiku-69",
@@ -20769,5 +20752,22 @@
   "created_at": 1797268280.599145,
   "score_before": 2341,
   "score_after": 1656
+ },
+ {
+  "function": "func_8002BC5C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345703.0861871,
+  "score_before": 1030,
+  "score_after": 880
+ },
+ {
+  "function": "func_8002BC5C",
+  "text": "Not matched. Saved best stays 770 (the earlier restored draft). Four hand-written variants scored 1140 to 1235. Their skeleton matches (arg2 branches, vtable call, func_80022B18/func_80022AF4, store to arg0+0x34, func_80047948 with 0.0f, tail call to func_80023FBC). The unresolved difference is the D_800891B0 base: the target keeps s0=&D and loads 4(s0) and %lo(D)(v1), while mine loads from D+4 or D-4. A struct declared as {s32 a; s32 *vt;} gave the same 1140. Register numbering is also wrong (target s3=arg0, s2=arg1 ordering). Next step: compile with the base held in one local (not a field of a struct) and match the arg0/arg1 save order before tuning the vtable call.\nStruct-based vtable access on D_800891B0 with a {s32 a; s32 *vt;} layout; char-array and char* base variants; a plain D+4 cast.\nScores 1140 to 1235; no match. The struct layout gave the same 1140 result.",
+  "by": "claude-haiku-69",
+  "created_at": 1797279568.3582458,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d2b04bd62a9981e2724473fc5152c9d18cfb733d8f1405242ee6cb85b849a4fe"
  }
 ]
