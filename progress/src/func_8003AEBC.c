@@ -15,8 +15,9 @@ extern char D_8008C410[];
 extern char D_8008DC50[];
 extern char D_8008DC80[];
 extern char D_80092484[];
-extern char D_800926E8[];
+extern struct S800926E8 { char pad[0xC8]; struct Inner *p; } D_800926E8;
 
+struct Inner { char pad[0x10]; u32 count; char pad2[0x1C]; s32 recs; };
 void func_8003AEBC(s32 arg0) {
     char *base1;
     char *__base_D_800926E8;
@@ -49,23 +50,16 @@ void func_8003AEBC(s32 arg0) {
         copyMemory((*(s32 *)((s8 *)(*(void **)(base1 + 0xC8)) + 0x30)) + temp_s0 + 0x10, *getScoreRecordBuffer(temp_s1_3, D_80078428), 0x10);
         var_s2 += 1;
     } while (var_s2 < 2);
-    var_s2 = 0;
-    __base_D_800926E8 = D_800926E8;
-    if ((*(u32 *)((s8 *)(*(void **)((s8 *)__base_D_800926E8 + 0xC8)) + 0x10)) != 0) {
-        do {
-            var_s0 = 0;
-            temp_s1_3 = (*(s32 *)((s8 *)(*(void **)((s8 *)__base_D_800926E8 + 0xC8)) + 0x30)) + ((s32) (var_s2 << 5));
-            if (strncmp(D_80078430, temp_s1_3, 4) == 0) {
-                var_s0 = 1;
-            } else if (strncmp(D_80078438, temp_s1_3, 4) == 0) {
-                var_s0 = 1;
-            }
-            do { do { if (var_s0 != 0) {
-                freeScoreRecordBuffer(temp_s1_3, D_80078428);
-                (*(s8 *)((s8 *)temp_s1_3 + 4)) = (s8) (arg0 + 0x61);
-                copyMemory((*(s32 *)((s8 *)(*(void **)((s8 *)__base_D_800926E8 + 0xC8)) + 0x30)) + ((s32) (var_s2 << 5)) + 0x10, *getScoreRecordBuffer(temp_s1_3, D_80078428), 0x10);
-            } } while (0); } while (0);
-            var_s2 += 1;
-        } while (var_s2 < (u32) (*(u32 *)((s8 *)(*(void **)((s8 *)__base_D_800926E8 + 0xC8)) + 0x10)));
+    for (var_s2 = 0; var_s2 < D_800926E8.p->count; var_s2++) {
+        temp_s1_3 = D_800926E8.p->recs + (var_s2 << 5);
+        var_s0 = 0;
+        if (strncmp(D_80078430, temp_s1_3, 4) == 0 || strncmp(D_80078438, temp_s1_3, 4) == 0) {
+            var_s0 = 1;
+        }
+        if (var_s0 != 0) {
+            freeScoreRecordBuffer(temp_s1_3, D_80078428);
+            *(s8 *)((s8 *)temp_s1_3 + 4) = arg0 + 0x61;
+            copyMemory(D_800926E8.p->recs + (var_s2 << 5) + 0x10, *getScoreRecordBuffer(temp_s1_3, D_80078428), 0x10);
+        }
     }
 }
