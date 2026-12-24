@@ -3914,15 +3914,6 @@
   "score_after": 1420
  },
  {
-  "function": "func_8003DCE4",
-  "text": "Boundary review needed before matching: target body contains `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8, immediately followed at 0x8003E0EC by a fresh prologue (`addiu $sp,$sp,-0x28; sw $s1,0x1C($sp); addu $s1,$a0,zero; ...`). Current function record is 519 instructions / 0x81C bytes from 0x8003DCE4 and includes this following routine. The candidate C returns at its own epilogue near instruction 209; this explains the persistent large unmatched tail. Please review/split the function boundary before further matching. No split was made.",
-  "by": "manual-f22f185145ec45ab",
-  "created_at": 1796589612.431964,
-  "score_before": 37135,
-  "score_after": 35791,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de5740948ecf6cee50070f1c7a13b26103cae5e20f6c4c2c4a22b6f51b01d4e6"
- },
- {
   "function": "isSplitLeave",
   "text": "A targeted edit improved the SN profile trial from 1175 to 890: cast the first-loop accumulator copy from `var_v1 = var_t1;` to `var_v1 = (s16)var_t1;`. Durable compiler_experiments trial_id=e145e628c5648ae9c6e3 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Its diff now includes the target sll/sra sign-extension of t1; remaining major issues are register allocation and subsequent loop branch/layout. Retrieve exact source/diff from get_compiler_trial. The trial is diagnostic only; not applied or exact.",
   "by": "manual-07b0d1cbed154bc7",
@@ -11562,14 +11553,6 @@
   "score_after": 19760
  },
  {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. Boundary problem: the target contains `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8, followed at 0x8003E0EC by a new prologue (`addiu $sp,$sp,-0x28`, `sw $s1,0x1C($sp)`), so the current extent (519 insns, 0x81C bytes from 0x8003DCE4) runs into a second routine. The candidate C returns at its own epilogue, so no C can match this extent. Left for boundary review (report_boundary / split_gap); I did not change the extent.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196021.846219,
-  "score_before": 35791,
-  "score_after": 35791
- },
- {
   "function": "func_80015628",
   "text": "Not matched. Best current C is revision 9ce4c920c1ae709ef1a8 at score 45552 (saved best from the earlier 48031 draft). What changed: the 16 call sites use s32 *p = D_<struct> pointer reads for the 6-word blocks instead of per-field globals. That gave a better score than per-field access, which produced lw %lo(sym)($v0) x28 vs the target's lw ($t1) from one addiu base. Still differs: target sets a0/a1/a2 (&D_80082078, 0, 0) before loading the first struct block; ours evaluates D_80082060 first (lui t0 / addiu a2). Frame size is 0x58 in target with only s0/s1 saved; ours saves s3/s4 and has 0x60 frame. Tried, all worse: explicit per-call Blk * locals (50260), try_local_repairs families call_carrier_pointer_reuse_split, pointer_reload_web_split, block_head_fence (best 47018 and no better option).",
   "by": "claude-haiku-69",
@@ -13578,14 +13561,6 @@
   "score_after": 39495
  },
  {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Boundary problem: the target has `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8, then a new prologue at 0x8003E0EC, so the recorded extent (519 insns, 0x81C bytes from 0x8003DCE4) runs into a second routine. The candidate returns at its own epilogue, so no C can match this extent. Needs a boundary review (split at 0x8003E0EC) before anyone tunes the C. Candidate compile also fails on incompatible pointer assignments in the draft.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278623.167062,
-  "score_before": 35437,
-  "score_after": 35437
- },
- {
   "function": "func_80016F8C",
   "text": "Best 10515 (79.9%) at revision f29b90a8b499bc19cce6: hand-cleaned C that compiles (the m2c draft is not C89-valid; M2C_FIELD is not defined in this context, use plain casts). Changes that helped: sp18[0x20] (frame 0x58 -> 0x60 closer to target). Tried: ternary on pointer constants D_800740AC/D_800740A8 in case 3 -> 10520, worse. Remaining differences: target keeps the string-base address in a hoisted register (lui once, then addiu $a3,$s3,0x40a8 and addiu $a3,$s2,0x40ac), ours re-materialises with lui/ori per use. Also the jump tables at D_800742B0 and D_800742E8 differ only because code layout differs. Next step: try writing the string arguments as offsets from one shared base pointer so the compiler hoists the lui, and check the register order of s1/s3 in the first branch.",
   "by": "claude-haiku-69",
@@ -13952,14 +13927,6 @@
   "score_after": 39495
  },
  {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched and not worked on in this session: no compile of the candidate gave a verdict (the last SN64 build exited with status 33 under the candidate's compiler profile). Boundary problem, as in the earlier handoffs: the target has `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8 and a new prologue at 0x8003E0EC (addiu $sp,$sp,-0x28; sw $s1,0x1C($sp)), so the recorded extent (519 insns from 0x8003DCE4) runs into a second routine. Leave the boundary decision to review; propose split at 0x8003E0EC if confirmed. Do not tune the candidate until then.",
-  "by": "claude-haiku-69",
-  "created_at": 1797283896.73615,
-  "score_before": 35437,
-  "score_after": 35437
- },
- {
   "function": "func_800263F0",
   "text": "Stalled at saved best 4467d55dd8da1bcbaf0d (6055, 88.9%). Full clean C from the assembly: arms A/B/C, 6-case switch on D_8007DA40 and shared tail are present. Tried without gain: p+0x24 ordering in arm A (6210 to 6055, kept); sprintf-from-p variant (6430); rec from p+4 after the call (6131); local repairs (none under 6055; the u8 sp18 variant is 9802). Still open: target keeps p=B3A4+0x24 in s0 across arm A; the compiler folds it into offsets. About 41 target-only instructions in the arm C/switch region, not yet located with last_diff. Jump-table data at D_800761F8 is off by a constant, expected to follow once code length matches. Next step: run last_diff from instruction 300 to find the 41 missing instructions before changing the switch shape again.",
   "by": "claude-haiku-69",
@@ -14171,14 +14138,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
  },
  {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: the saved candidate fails to build (sn64 exit 33 on `goto *table[...]` / pointer assignments), and the extent is wrong. Boundary: the function ends at 0x8003E118 (epilogue `jr $ra; addiu $sp,$sp,0x28` at 0x8003E110/0x8003E114, next prologue at 0x8003E118), 1076 bytes, not 2076. A boundary report is filed. Next step: after the boundary is approved, rewrite the C without computed gotos. The jump tables are D_80078CC0, D_80078CD8 and D_80078CF0 (5 entries each, case index = field 0x50 - 2), and the switch cases write to D_8009C170 entries of 0x10 bytes (fields +0, +4, +8, +0xC).",
-  "by": "claude-haiku-69",
-  "created_at": 1797285301.3924239,
-  "score_before": 35437,
-  "score_after": 35437
- },
- {
   "function": "func_80051D94",
   "text": "Measured: the saved candidate compiles (sn-n64-281 profile, no-op patch) and scores 42028 (28.2%), 586 target insns vs 582 mine. Its frame is 0x70 where the target's is 0x40, so the draft's extra locals (sp0..sp14, many var_*) are the main cause. The `__repair_home2` mode switch, the `phantom_wide` dummies and the `dead_count` local are not in the target and should be removed. Next step (untested): replace the draft's variable soup with a few named locals (the per-quad x/y counters, the mode, the packet pointer) and check that the stack frame drops to 0x40 before tuning registers. Note the target's first real operation is `move $t4,$a0`, so arg0 is used as the packet pointer and arg1 should be the display list pointer.",
   "by": "claude-haiku-69",
@@ -14219,47 +14178,6 @@
   "score_before": 4405,
   "score_after": 4405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02049d4a8e567e242e55a5581de712b04c39adbc60a350f5dd7e5512522e7fc4"
- },
- {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary question, left for review; no C tuned. get_boundary_evidence reports no incomplete-end warning for the recorded 2076-byte extent (0x8003DCE4-0x8003E500), but the prior handoff said the function ends at 0x8003E118 (1076 bytes, epilogue jr $ra/addiu $sp,0x28 at 0x8003E110, new prologue at 0x8003E118). The evidence is mixed: the body has branches to 0x8003E19C, 0x8003E2AC, 0x8003E488 and 0x8003E3FC, which lie past 0x8003E118, so the shorter extent may be wrong. Left unresolved; no report_boundary filed. The saved candidate also fails to build under sn-n64-281 (SN64 exit 33 on goto *table and pointer-type assignments), so it needs a rewrite. Next step: have a reviewer decide the true end, then rebuild the switch dispatch without computed goto.",
-  "by": "claude-haiku-69",
-  "created_at": 1797286668.451276,
-  "score_before": 35437,
-  "score_after": 35437
- },
- {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary question, left for review; no C tuned. get_boundary_evidence reports no incomplete-end warning for the recorded 2076-byte extent (0x8003DCE4-0x8003E500), but the earlier handoff said the function ends at 0x8003E118 (1076 bytes, epilogue jr $ra/addiu $sp,0x28 at 0x8003E110, next prologue at 0x8003E118). The evidence is mixed: the body branches to 0x8003E19C, 0x8003E2AC, 0x8003E488 and 0x8003E3FC, which lie past 0x8003E118, so the shorter extent may be wrong. No report_boundary filed. The saved candidate fails to build under sn-n64-281 (SN64 exit 33 on goto *table and pointer-type assignments), so it needs a rewrite. Next step: have a reviewer decide the true end, then rebuild the switch dispatch without computed goto.",
-  "by": "claude-haiku-69",
-  "created_at": 1797286814.4282932,
-  "score_before": 35437,
-  "score_after": 35437
- },
- {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary, not C: the epilogue (jr $ra / addiu $sp,0x28) ends near 0x8003E110, and a new prologue starts at 0x8003E118. report_boundary(end=0x8003E118) is filed for review. The 553-line body with jump tables is far from matched (saved score 35437). No C tuning was done on this claim.",
-  "by": "claude-haiku-69",
-  "created_at": 1797287816.84193,
-  "score_before": 35437,
-  "score_after": 35437
- },
- {
-  "function": "func_8003DCE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Boundary evidence for the recorded 2076-byte extent (0x8003DCE4-0x8003E500) shows no incomplete-end warning; internal jumps reach 0x8003E000, E0E0, E19C, E2AC, E380, E3FC, E488, all inside the extent, and func_8003E500 is a separate matched neighbour. The earlier handoff's claim that the function ends at 0x8003E118 is not supported by this evidence, so do not truncate it. The m2c draft does not compile (sn64 exit 33; goto into jump-table arrays D_80078CC0/CD8/CF0 and stray labels). No compile_and_diff was run this session. Next step: rewrite the body by hand from the assembly, starting with the prologue and the first call to func_8004FC3C, and model the three jump tables as switch statements instead of gotos.",
-  "by": "claude-haiku-69",
-  "created_at": 1797413590.568158,
-  "score_before": 35437,
-  "score_after": 35437
- },
- {
-  "function": "func_8003DCE4",
-  "text": "Not matched; releasing without a passing compile. Restored saved_best (score 35437, m2c draft at revision 29e6f1e1afce7a732cd0). That draft is not a clean compile: the last compile of it failed (wibo exit 33) with only pointer-type warnings shown, so the cause is unconfirmed. A hand-written stub (~48 insns, revision 96f47b5867d39fc0938a, score 48570) covers only the prologue/first call and is far from the 519-insn target. The body is a 553-line switch-heavy function with jump tables (D_80078CC0/CD8/CF0), and the saved draft's control flow is not verified against the assembly. Target prologue uses s3 for arg0 copy and saves s1-s4/ra. Next step: rebuild the switch3 jump-table section from get_assembly, starting with the three jump tables, and compile the full draft with the extern block from the saved candidate to find the real compile error first.",
-  "by": "claude-haiku-69",
-  "created_at": 1797414522.830701,
-  "score_before": 35791,
-  "score_after": 35791,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de5740948ecf6cee50070f1c7a13b26103cae5e20f6c4c2c4a22b6f51b01d4e6"
  },
  {
   "function": "convertNumberToDigits",
@@ -20769,5 +20687,87 @@
   "score_before": 20260,
   "score_after": 20260,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1870382a8b724f19298694fc98ed51de376f6331f3f40c3afbcb441ce9253277"
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "Boundary review needed before matching: target body contains `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8, immediately followed at 0x8003E0EC by a fresh prologue (`addiu $sp,$sp,-0x28; sw $s1,0x1C($sp); addu $s1,$a0,zero; ...`). Current function record is 519 instructions / 0x81C bytes from 0x8003DCE4 and includes this following routine. The candidate C returns at its own epilogue near instruction 209; this explains the persistent large unmatched tail. Please review/split the function boundary before further matching. No split was made.",
+  "by": "manual-f22f185145ec45ab",
+  "created_at": 1796589612.431964,
+  "score_before": 37135,
+  "score_after": 35791,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de5740948ecf6cee50070f1c7a13b26103cae5e20f6c4c2c4a22b6f51b01d4e6"
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. Boundary problem: the target contains `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8, followed at 0x8003E0EC by a new prologue (`addiu $sp,$sp,-0x28`, `sw $s1,0x1C($sp)`), so the current extent (519 insns, 0x81C bytes from 0x8003DCE4) runs into a second routine. The candidate C returns at its own epilogue, so no C can match this extent. Left for boundary review (report_boundary / split_gap); I did not change the extent.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196021.846219,
+  "score_before": 35791,
+  "score_after": 35791
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Boundary problem: the target has `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8, then a new prologue at 0x8003E0EC, so the recorded extent (519 insns, 0x81C bytes from 0x8003DCE4) runs into a second routine. The candidate returns at its own epilogue, so no C can match this extent. Needs a boundary review (split at 0x8003E0EC) before anyone tunes the C. Candidate compile also fails on incompatible pointer assignments in the draft.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278623.167062,
+  "score_before": 35437,
+  "score_after": 35437
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched and not worked on in this session: no compile of the candidate gave a verdict (the last SN64 build exited with status 33 under the candidate's compiler profile). Boundary problem, as in the earlier handoffs: the target has `jr $ra; addiu $sp,$sp,0x28` at 0x8003E0E8 and a new prologue at 0x8003E0EC (addiu $sp,$sp,-0x28; sw $s1,0x1C($sp)), so the recorded extent (519 insns from 0x8003DCE4) runs into a second routine. Leave the boundary decision to review; propose split at 0x8003E0EC if confirmed. Do not tune the candidate until then.",
+  "by": "claude-haiku-69",
+  "created_at": 1797283896.73615,
+  "score_before": 35437,
+  "score_after": 35437
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: the saved candidate fails to build (sn64 exit 33 on `goto *table[...]` / pointer assignments), and the extent is wrong. Boundary: the function ends at 0x8003E118 (epilogue `jr $ra; addiu $sp,$sp,0x28` at 0x8003E110/0x8003E114, next prologue at 0x8003E118), 1076 bytes, not 2076. A boundary report is filed. Next step: after the boundary is approved, rewrite the C without computed gotos. The jump tables are D_80078CC0, D_80078CD8 and D_80078CF0 (5 entries each, case index = field 0x50 - 2), and the switch cases write to D_8009C170 entries of 0x10 bytes (fields +0, +4, +8, +0xC).",
+  "by": "claude-haiku-69",
+  "created_at": 1797285301.3924239,
+  "score_before": 35437,
+  "score_after": 35437
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary question, left for review; no C tuned. get_boundary_evidence reports no incomplete-end warning for the recorded 2076-byte extent (0x8003DCE4-0x8003E500), but the prior handoff said the function ends at 0x8003E118 (1076 bytes, epilogue jr $ra/addiu $sp,0x28 at 0x8003E110, new prologue at 0x8003E118). The evidence is mixed: the body has branches to 0x8003E19C, 0x8003E2AC, 0x8003E488 and 0x8003E3FC, which lie past 0x8003E118, so the shorter extent may be wrong. Left unresolved; no report_boundary filed. The saved candidate also fails to build under sn-n64-281 (SN64 exit 33 on goto *table and pointer-type assignments), so it needs a rewrite. Next step: have a reviewer decide the true end, then rebuild the switch dispatch without computed goto.",
+  "by": "claude-haiku-69",
+  "created_at": 1797286668.451276,
+  "score_before": 35437,
+  "score_after": 35437
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary question, left for review; no C tuned. get_boundary_evidence reports no incomplete-end warning for the recorded 2076-byte extent (0x8003DCE4-0x8003E500), but the earlier handoff said the function ends at 0x8003E118 (1076 bytes, epilogue jr $ra/addiu $sp,0x28 at 0x8003E110, next prologue at 0x8003E118). The evidence is mixed: the body branches to 0x8003E19C, 0x8003E2AC, 0x8003E488 and 0x8003E3FC, which lie past 0x8003E118, so the shorter extent may be wrong. No report_boundary filed. The saved candidate fails to build under sn-n64-281 (SN64 exit 33 on goto *table and pointer-type assignments), so it needs a rewrite. Next step: have a reviewer decide the true end, then rebuild the switch dispatch without computed goto.",
+  "by": "claude-haiku-69",
+  "created_at": 1797286814.4282932,
+  "score_before": 35437,
+  "score_after": 35437
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary, not C: the epilogue (jr $ra / addiu $sp,0x28) ends near 0x8003E110, and a new prologue starts at 0x8003E118. report_boundary(end=0x8003E118) is filed for review. The 553-line body with jump tables is far from matched (saved score 35437). No C tuning was done on this claim.",
+  "by": "claude-haiku-69",
+  "created_at": 1797287816.84193,
+  "score_before": 35437,
+  "score_after": 35437
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Boundary evidence for the recorded 2076-byte extent (0x8003DCE4-0x8003E500) shows no incomplete-end warning; internal jumps reach 0x8003E000, E0E0, E19C, E2AC, E380, E3FC, E488, all inside the extent, and func_8003E500 is a separate matched neighbour. The earlier handoff's claim that the function ends at 0x8003E118 is not supported by this evidence, so do not truncate it. The m2c draft does not compile (sn64 exit 33; goto into jump-table arrays D_80078CC0/CD8/CF0 and stray labels). No compile_and_diff was run this session. Next step: rewrite the body by hand from the assembly, starting with the prologue and the first call to func_8004FC3C, and model the three jump tables as switch statements instead of gotos.",
+  "by": "claude-haiku-69",
+  "created_at": 1797413590.568158,
+  "score_before": 35437,
+  "score_after": 35437
+ },
+ {
+  "function": "func_8003DCE4",
+  "text": "Not matched; releasing without a passing compile. Restored saved_best (score 35437, m2c draft at revision 29e6f1e1afce7a732cd0). That draft is not a clean compile: the last compile of it failed (wibo exit 33) with only pointer-type warnings shown, so the cause is unconfirmed. A hand-written stub (~48 insns, revision 96f47b5867d39fc0938a, score 48570) covers only the prologue/first call and is far from the 519-insn target. The body is a 553-line switch-heavy function with jump tables (D_80078CC0/CD8/CF0), and the saved draft's control flow is not verified against the assembly. Target prologue uses s3 for arg0 copy and saves s1-s4/ra. Next step: rebuild the switch3 jump-table section from get_assembly, starting with the three jump tables, and compile the full draft with the extern block from the saved candidate to find the real compile error first.",
+  "by": "claude-haiku-69",
+  "created_at": 1797414522.830701,
+  "score_before": 35791,
+  "score_after": 35791,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:de5740948ecf6cee50070f1c7a13b26103cae5e20f6c4c2c4a22b6f51b01d4e6"
  }
 ]
