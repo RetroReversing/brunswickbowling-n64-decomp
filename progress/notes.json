@@ -10128,15 +10128,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:54c4da305ac0759216109fa9ef78abf0a0c53597a43cf043c7235ca239800735"
  },
  {
-  "function": "func_80036A8C",
-  "text": "Not matched; best 5435 (0.0% match, far). Facts: the copy is 0xC800 bytes in 16-byte blocks; dst = *(u32*)(D_8009CBC0 + ((D_8009CBE0 ^ 1) * 4)) + 0x3E800 (target folds 0x3E800 as lui 3 / ori 0xe800). src = D_8008BB78. Target has a null test on src (beqz after loading D_8008BB78). Two copy paths: unaligned (lwl/lwr pairs, selected by ((src|dst)&3)) using a packed-struct u32 access, and aligned lw/sw. The packed-struct form produces lwl/lwr as intended. Current mismatch is ordering and where the 0x3E800 / 0xC800 constants are computed; the loads of D_8009CBE0 and D_8008BB78 are scheduled differently. Next step: keep the null test on src, compute dst first (target does lui v1 D_8009CBC0 first), and use end = src + 0xC800 as addu of a loaded constant, then try_local_repairs on the branch orientation.",
-  "by": "claude-haiku-69",
-  "created_at": 1797187951.679103,
-  "score_before": 7690,
-  "score_after": 5435,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4909af82dbac62f4c7f23e01004e22a04914f942c990d3102812263d4bba21a8"
- },
- {
   "function": "updateVoicePhase",
   "text": "Not matched. Best 2090 (63.3%) under the function's own profile, revision 737d2a61759a4051a720. Facts: struct field f1A must be u16 (target does lhu + addiu 2 + sll/sra 16 to form the s16 switch value), and the later test is (s16)f1A != 0. f1C is an s32 flag cleared at entry. Switch on temp_v0 has cases 0,1 (func_80037DCC), 3,4 (func_80037F38), 5 (func_80037E40), default empty, through a jump table at D_80074720; the tail calls func_80016868(D_800827A4) and returns 2. Under -mfp64 via try_compiler a lh variant scored 1380 (signed load differs). Remaining diff: switch lowering (target builds the table index with lui/addu, we get an lui at / sll order and a different branch-to-exit layout), and the return-1 path (target returns 1 through a shared exit, we have two separate returns: the target merges them into one 'addiu v0,zero,1' block). Next step: merge the two 'return 1' paths into one exit variable (var_v0 = 1 then goto) and check the switch index is computed as (u16)f1A + 2 with s16 cast after.",
   "by": "claude-haiku-69",
@@ -11551,14 +11542,6 @@
   "created_at": 1797267838.6232169,
   "score_before": 2605,
   "score_after": 4075
- },
- {
-  "function": "func_80036A8C",
-  "text": "Profile probe: this saved C scores 2975 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267854.6369762,
-  "score_before": 5435,
-  "score_after": 2975
  },
  {
   "function": "func_80020704",
@@ -20769,5 +20752,22 @@
   "score_before": 1043,
   "score_after": 1043,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3859a91887cee18bf434ab0774562f97693ba3631e926703e27277d543eda8b8"
+ },
+ {
+  "function": "func_80036A8C",
+  "text": "Not matched; best 5435 (0.0% match, far). Facts: the copy is 0xC800 bytes in 16-byte blocks; dst = *(u32*)(D_8009CBC0 + ((D_8009CBE0 ^ 1) * 4)) + 0x3E800 (target folds 0x3E800 as lui 3 / ori 0xe800). src = D_8008BB78. Target has a null test on src (beqz after loading D_8008BB78). Two copy paths: unaligned (lwl/lwr pairs, selected by ((src|dst)&3)) using a packed-struct u32 access, and aligned lw/sw. The packed-struct form produces lwl/lwr as intended. Current mismatch is ordering and where the 0x3E800 / 0xC800 constants are computed; the loads of D_8009CBE0 and D_8008BB78 are scheduled differently. Next step: keep the null test on src, compute dst first (target does lui v1 D_8009CBC0 first), and use end = src + 0xC800 as addu of a loaded constant, then try_local_repairs on the branch orientation.",
+  "by": "claude-haiku-69",
+  "created_at": 1797187951.679103,
+  "score_before": 7690,
+  "score_after": 5435,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4909af82dbac62f4c7f23e01004e22a04914f942c990d3102812263d4bba21a8"
+ },
+ {
+  "function": "func_80036A8C",
+  "text": "Profile probe: this saved C scores 2975 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267854.6369762,
+  "score_before": 5435,
+  "score_after": 2975
  }
 ]
