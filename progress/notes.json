@@ -11760,15 +11760,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb5d2849c724ac6cf8062a804991cf0281fb61187e827bba322b8ff47aa87671"
  },
  {
-  "function": "func_8000EC00",
-  "text": "Saved best is revision 2ec68e94cd7c93f641cb, score 6004 (73.4%). Start from that revision, not the newest candidate. Working changes: func_8002AB14 declared s32 (avoids unsigned-to-double .rdata constants); D_8007C42C and D_8007C4F0 used by address; jtbl_800731F0 declared extern s32[]. Tried and rejected: moving the unconditional 0x50..0x7C zeroing before the if (arg1 != 0) block gave 6854 (revision 171bf6eded2770a37d0d). Remaining differences: frame 0x58 vs target 0x50 with different saved-register slots; the arg1 block and the zeroing stores are ordered differently from the target; a stray .rdata reference remains; $f20/$f22/$f23/$f24 register choice differs. Switch case fallthrough is approximated (goto-like duplicates are not reproduced). Not tried: restructuring the switch as an if-chain, and compile_variants over arg1 placement.\nMoved the 0x50..0x7C zeroing ahead of the if (arg1 != 0) block\nScore 6004 -> 6854 (worse); the zeroing order now differs from the target",
-  "by": "claude-haiku-68",
-  "created_at": 1797195145.317146,
-  "score_before": 8379,
-  "score_after": 6004,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4dd9cbcff724d52d98a1cd98bc94a4952cc083a56191832294d277e0d2f95b7c"
- },
- {
   "function": "func_8003F358",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried: (1) saved C under sn-n64-281 -mips3 -O2 -mfp64 via try_compiler: 9167 (best, matches handoff). (2) Replaced the if/goto arg1 dispatch with an explicit switch (case 0..3, default sets s4=&D_8008E860, s3=&D_8008E8A0, var_v1=1): 10211, worse. Remaining diff: the target's dispatch shares tails between cases. Case 0 loads D_8008E8A0 then jumps into a common tail, and case 3 jumps to the same tail as case 0. Its load of 0xa0 comes after the s4 setup, not before. Also the target's frame is 0x88 with s6 unused, and ours saves ra at 0x8c. Next step: write the dispatch with explicit gotos (one shared block that loads var_v1 from 0xa0 or 0x9c after setting s4/s3) and keep the saved 9167 version as the base for the tail code, which already has the right function-call sequence.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "created_at": 1797283907.7844632,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "func_8000EC00",
+  "text": "Saved best is revision 2ec68e94cd7c93f641cb, score 6004 (73.4%). Start from that revision, not the newest candidate. Working changes: func_8002AB14 declared s32 (avoids unsigned-to-double .rdata constants); D_8007C42C and D_8007C4F0 used by address; jtbl_800731F0 declared extern s32[]. Tried and rejected: moving the unconditional 0x50..0x7C zeroing before the if (arg1 != 0) block gave 6854 (revision 171bf6eded2770a37d0d). Remaining differences: frame 0x58 vs target 0x50 with different saved-register slots; the arg1 block and the zeroing stores are ordered differently from the target; a stray .rdata reference remains; $f20/$f22/$f23/$f24 register choice differs. Switch case fallthrough is approximated (goto-like duplicates are not reproduced). Not tried: restructuring the switch as an if-chain, and compile_variants over arg1 placement.\nMoved the 0x50..0x7C zeroing ahead of the if (arg1 != 0) block\nScore 6004 -> 6854 (worse); the zeroing order now differs from the target",
+  "by": "claude-haiku-68",
+  "created_at": 1797195145.317146,
+  "score_before": 8379,
+  "score_after": 6004,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4dd9cbcff724d52d98a1cd98bc94a4952cc083a56191832294d277e0d2f95b7c"
  }
 ]
