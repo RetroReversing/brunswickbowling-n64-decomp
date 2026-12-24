@@ -10858,15 +10858,6 @@
   "score_after": 5281
  },
  {
-  "function": "func_800248A8",
-  "text": "Best saved: 8645 (67.2%), revision f22050bfe583c94fc2ac. Rewrote the switch and the 0x216 copy loop; the byte-loop copy scores better than the earlier u32 version.\nBlocking issues:\n1. The target's 0x2E/0x2EE/0x5AE copy uses lwl/lwr/swl/swr unaligned words on the unaligned path. The toolchain rejects __attribute__((packed)) (parse error), so this shape cannot be produced by plain C tried so far. Adding an explicit aligned/unaligned dispatch (candidate 7833776fb0c4) scored 8770, worse.\n2. The jump tables at D_80075F98 and D_80075FB8 differ from the ROM. Our entries are shifted by the smaller block size, so the outer switch's default/cases layout is off. Entries for 0x20C-0x20E should go to the common return label.\n3. Prologue frame is 0x20 in the target and 0x28 here; the extra stack slot comes from the copy loop's temporaries.\nNext step: probe the unaligned copy with compiler_experiments or a struct copy of a 4-byte member at a non-aligned offset; then fix the outer switch's default branch so the jump table entries match.",
-  "by": "claude-haiku-69",
-  "created_at": 1797195639.095315,
-  "score_before": 9678,
-  "score_after": 8645,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20c36d77900362101582f3437263c954aa1aa906c0152168f1f028e9c26a89b2"
- },
- {
   "function": "func_80053338",
   "text": "Best saved: 26206 (26.7%), revision e12121d0c0a069857229 (compiles; M2C_FIELD macro added to the machine draft). Function is an inflate/LZ-style bit-stream decoder (globals D_800A3850 input ptr, D_800A3860 counter, D_800A3864 mode flag, D_800A3880 bit buffer, D_800A3884 bit count, D_800A386C output pos, 0x8000 window flush via func_80057FA0).\nBlocking issues:\n1. Frame size: target 0x40 with s0-s7 saved; candidate 0x60. Too many live locals across the calls to func_80054644, so regalloc spills differ.\n2. Global typing: D_800A3868 is a u8 buffer pointer in the draft but was declared s32 in the candidate header; keep it as u8 * (also D_800A3850).\n3. A lean rewrite with fewer named locals (revision 16620f31e85c16b13c68) was a stub at 33974 and was discarded.\nNext step: rebuild the decode as one pass using the target's own load order (D_800A3860 first, then D_800A3850, then D_800A3880/D_800A3884), keeping the NEEDBITS loop for the arg2 and arg3 tables, and check the frame size before register tuning.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "created_at": 1797267854.6369762,
   "score_before": 5435,
   "score_after": 2975
+ },
+ {
+  "function": "func_800248A8",
+  "text": "Best saved: 8645 (67.2%), revision f22050bfe583c94fc2ac. Rewrote the switch and the 0x216 copy loop; the byte-loop copy scores better than the earlier u32 version.\nBlocking issues:\n1. The target's 0x2E/0x2EE/0x5AE copy uses lwl/lwr/swl/swr unaligned words on the unaligned path. The toolchain rejects __attribute__((packed)) (parse error), so this shape cannot be produced by plain C tried so far. Adding an explicit aligned/unaligned dispatch (candidate 7833776fb0c4) scored 8770, worse.\n2. The jump tables at D_80075F98 and D_80075FB8 differ from the ROM. Our entries are shifted by the smaller block size, so the outer switch's default/cases layout is off. Entries for 0x20C-0x20E should go to the common return label.\n3. Prologue frame is 0x20 in the target and 0x28 here; the extra stack slot comes from the copy loop's temporaries.\nNext step: probe the unaligned copy with compiler_experiments or a struct copy of a 4-byte member at a non-aligned offset; then fix the outer switch's default branch so the jump table entries match.",
+  "by": "claude-haiku-69",
+  "created_at": 1797195639.095315,
+  "score_before": 9678,
+  "score_after": 8645,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20c36d77900362101582f3437263c954aa1aa906c0152168f1f028e9c26a89b2"
  }
 ]
