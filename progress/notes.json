@@ -2946,14 +2946,6 @@
   "score_after": 302042
  },
  {
-  "function": "func_8003F358",
-  "text": "Profile probe: this saved C scores 7387 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 12421 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345869.052233,
-  "score_before": 12421,
-  "score_after": 7387
- },
- {
   "function": "runControllerPakMenu",
   "text": "Profile probe: this saved C scores 25746 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 33400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3040,14 +3032,6 @@
   "created_at": 1796346036.484915,
   "score_before": 23930,
   "score_after": 9520
- },
- {
-  "function": "func_8003F358",
-  "text": "Profile probe: this saved C scores 9167 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 12110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346042.3128471,
-  "score_before": 12110,
-  "score_after": 9167
  },
  {
   "function": "func_80030EF8",
@@ -5282,15 +5266,6 @@
   "score_before": 2315,
   "score_after": 24,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:67eb4cfcea918e33a1070016d5c22330488f555b78f3dfab693d5fe9cba72935"
- },
- {
-  "function": "func_8003F358",
-  "text": "Profile probe: this saved C scores 9167 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 11945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002835.4717262,
-  "score_before": 11945,
-  "score_after": 9167,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8fdb15bdda2bb6ed569a33b722be9f261d5c30bc433df96a9d5799ab9dc07a07"
  },
  {
   "function": "func_80012700",
@@ -8879,14 +8854,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c16a1761d676bc0e1a6a21a884a4aafec55f519512dbe696eb3a6008d5c8dc79"
  },
  {
-  "function": "func_8003F358",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried: (1) saved C under sn-n64-281 -mips3 -O2 -mfp64 via try_compiler: 9167 (best, matches handoff). (2) Replaced the if/goto arg1 dispatch with an explicit switch (case 0..3, default sets s4=&D_8008E860, s3=&D_8008E8A0, var_v1=1): 10211, worse. Remaining diff: the target's dispatch shares tails between cases. Case 0 loads D_8008E8A0 then jumps into a common tail, and case 3 jumps to the same tail as case 0. Its load of 0xa0 comes after the s4 setup, not before. Also the target's frame is 0x88 with s6 unused, and ours saves ra at 0x8c. Next step: write the dispatch with explicit gotos (one shared block that loads var_v1 from 0xa0 or 0x9c after setting s4/s3) and keep the saved 9167 version as the base for the tail code, which already has the right function-call sequence.",
-  "by": "claude-haiku-69",
-  "created_at": 1797195245.2739031,
-  "score_before": 10686,
-  "score_after": 10686
- },
- {
   "function": "setupDisplay",
   "text": "Best measured: revision fe26e572ea1f0df7910f (ecde06f9d99762e32c26 + local repair variant 1: the D_80097E80 base is added as an explicit char-pointer offset), score 11510 under its own profile (was 11655). Under sn-n64-281 -mfp32 the earlier source scored 11285, so the profile matters. Remaining first diff is at function entry: target does `move $a2,$a0` and `move $s5,$a2` (it keeps arg2 in s5 and passes arg0 through a2), while ours keeps arg1 in s5. Parameter-width variant (arg0 as u16) was equal, not better. Masked_value_reuse variant was worse (12250). Next step: fix the parameter order/use at entry before touching the copy loop: make arg2 the saved value (s5) and arg0 the value passed into the func_8004C9A8 calls, then recheck the do/while copy of 0x10-byte records against the target's 4 lw/sw per iteration.",
   "by": "claude-haiku-69",
@@ -9715,14 +9682,6 @@
   "score_after": 15193
  },
  {
-  "function": "func_8003F358",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 9167 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11945 under its own settings, so func_8003F358 now builds with it (this function only; score 9167). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269003.093193,
-  "score_before": 11945,
-  "score_after": 9167
- },
- {
   "function": "func_8004EC84",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 23655 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 31961 under its own settings (the saved C: 4345); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10235,15 +10194,6 @@
   "score_before": 6590,
   "score_after": 6210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f1e0eac8ad6bbdb09aa1d74b02653f07980488803cae7e1830e95943d6ad66ad"
- },
- {
-  "function": "func_8003F358",
-  "text": "Cannot get closer from here. Saved best 3265 (m2c draft, revision 78a2381b1ce7d0ed2f85). Tried: (1) clean if-chain rewrite (revision 105b2591c23891f03199): 10514, worse. Target is 233 insns with a 0x90 frame and 8 saved regs, versus 147 insns with a 0x88 frame for the rewrite. The target repeats `lui $v0,%hi(D_8008E8A0)` 13 times and `jal func_80039738` 6 times, which points to heavy per-arm inlining or duplicated tails that neither the m2c draft nor the rewrite reproduces. (2) try_local_repairs on 78a2 with 6 variants (sp30 as scalar/address, wide_sum temp, D_8008D8E8 as struct, var_v0 removal, shared-tail copy): best 3385, all worse than 3265. Next step: obtain the full target listing with get_assembly and map each D_8008E8A0/D_8008E860 store to its arm before writing any more C; do not spend more compiles on the m2c draft's dispatch shape.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281695.971745,
-  "score_before": 9167,
-  "score_after": 9167,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8fdb15bdda2bb6ed569a33b722be9f261d5c30bc433df96a9d5799ab9dc07a07"
  },
  {
   "function": "func_80012700",
@@ -20769,5 +20719,55 @@
   "created_at": 1797269016.619016,
   "score_before": 15902,
   "score_after": 8250
+ },
+ {
+  "function": "func_8003F358",
+  "text": "Profile probe: this saved C scores 7387 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 12421 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345869.052233,
+  "score_before": 12421,
+  "score_after": 7387
+ },
+ {
+  "function": "func_8003F358",
+  "text": "Profile probe: this saved C scores 9167 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 12110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346042.3128471,
+  "score_before": 12110,
+  "score_after": 9167
+ },
+ {
+  "function": "func_8003F358",
+  "text": "Profile probe: this saved C scores 9167 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 11945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002835.4717262,
+  "score_before": 11945,
+  "score_after": 9167,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8fdb15bdda2bb6ed569a33b722be9f261d5c30bc433df96a9d5799ab9dc07a07"
+ },
+ {
+  "function": "func_8003F358",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried: (1) saved C under sn-n64-281 -mips3 -O2 -mfp64 via try_compiler: 9167 (best, matches handoff). (2) Replaced the if/goto arg1 dispatch with an explicit switch (case 0..3, default sets s4=&D_8008E860, s3=&D_8008E8A0, var_v1=1): 10211, worse. Remaining diff: the target's dispatch shares tails between cases. Case 0 loads D_8008E8A0 then jumps into a common tail, and case 3 jumps to the same tail as case 0. Its load of 0xa0 comes after the s4 setup, not before. Also the target's frame is 0x88 with s6 unused, and ours saves ra at 0x8c. Next step: write the dispatch with explicit gotos (one shared block that loads var_v1 from 0xa0 or 0x9c after setting s4/s3) and keep the saved 9167 version as the base for the tail code, which already has the right function-call sequence.",
+  "by": "claude-haiku-69",
+  "created_at": 1797195245.2739031,
+  "score_before": 10686,
+  "score_after": 10686
+ },
+ {
+  "function": "func_8003F358",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 9167 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11945 under its own settings, so func_8003F358 now builds with it (this function only; score 9167). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269003.093193,
+  "score_before": 11945,
+  "score_after": 9167
+ },
+ {
+  "function": "func_8003F358",
+  "text": "Cannot get closer from here. Saved best 3265 (m2c draft, revision 78a2381b1ce7d0ed2f85). Tried: (1) clean if-chain rewrite (revision 105b2591c23891f03199): 10514, worse. Target is 233 insns with a 0x90 frame and 8 saved regs, versus 147 insns with a 0x88 frame for the rewrite. The target repeats `lui $v0,%hi(D_8008E8A0)` 13 times and `jal func_80039738` 6 times, which points to heavy per-arm inlining or duplicated tails that neither the m2c draft nor the rewrite reproduces. (2) try_local_repairs on 78a2 with 6 variants (sp30 as scalar/address, wide_sum temp, D_8008D8E8 as struct, var_v0 removal, shared-tail copy): best 3385, all worse than 3265. Next step: obtain the full target listing with get_assembly and map each D_8008E8A0/D_8008E860 store to its arm before writing any more C; do not spend more compiles on the m2c draft's dispatch shape.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281695.971745,
+  "score_before": 9167,
+  "score_after": 9167,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8fdb15bdda2bb6ed569a33b722be9f261d5c30bc433df96a9d5799ab9dc07a07"
  }
 ]

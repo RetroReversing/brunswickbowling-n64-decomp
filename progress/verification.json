@@ -145865,6 +145865,108 @@
    "vram": 2147768236,
    "unit": "local_source_184683594662",
    "mode": "rom"
+  },
+  "func_8003F358": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "86294e4246bfeed98fc6f33de1381c8caf4f19192eba5dfa86cc0489b54b4105",
+   "recorded_at": 1798145924.087434,
+   "attempt_id": 184683633436,
+   "source_sha256": "f21b4eac01888e20c9096fa4e17fdf21e9b4475e660eedfe99269652fb09781c",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "fb2cfa3b8ab690d6e68e684591300641570e25eb2368ca279d690b9f897e217f",
+   "relocations_sha256": "8f1014157ab6ab98c67e51de43b4064ece0936498b5b499a645cdceaeebe04b8",
+   "vram": 2147742552,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -147740,7 +147842,8 @@
   "69d30bb4bced98d91a2bc4f72370fd969352aa27a36759260a90117bbd09c22a": "typedef struct { u32 w0; u32 w1; } Gfx;\nextern Gfx *gfxDlCursor;\nextern s32 D_80095B20;\ntypedef struct { u8 pad[0x74]; s16 x; s16 y; s16 w; s16 h; } View;\nextern View D_8009CE10;\n\n#define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n\nvoid func_80045B98(void) {\n    Gfx *gfx;\n    View *v;\n\n    D_80095B20 = 0;\n    gfx = gfxDlCursor;\n    CMD(gfx++, 0xE7000000, 0);\n    CMD(gfx++, 0xBA001402, 0);\n    CMD(gfx++, 0xB900031D, 0x0F0A4020);\n    CMD(gfx++, 0xB9000201, 4);\n    CMD(gfx++, 0xEE000000, 0xFFFC0000);\n    CMD(gfx++, 0xFA000000, 0);\n    CMD(gfx++, 0xFCFFFFFF, 0xFFFDF6FB);\n    v = &D_8009CE10;\n    CMD(gfx++, 0xF6000000 | (((v->x + v->w - 1) & 0x3FF) << 14) | (((v->y + v->h - 1) & 0x3FF) << 2),\n        ((v->x & 0x3FF) << 14) | ((v->y & 0x3FF) << 2));\n    CMD(gfx++, 0xE7000000, 0);\n    gfxDlCursor = gfx;\n}\n",
   "33d2ce4cce2d19f28d52424aba1ab45c3f29c98a5c59ab1b9e9e5b944fd7c3b8": "typedef struct { u32 w0; u32 w1; } Gfx2;\nextern u8 D_80095DD8[];\nextern s32 D_80095CF0;\nextern Gfx2 *gfxBufferStart[];\nextern Gfx2 *gfxDlCursor;\nextern u32 D_8009CC68[];\nextern s32 D_8009CD80;\nextern s32 D_8009CBC0[];\nextern u16 defaultViewWidth;\nextern s32 fallbackDataBuf;\nextern s32 gfxBufferIndex;\nextern u16 defaultViewHeight;\nextern u16 D_8009CC3C;\nextern u16 D_8009CC4C;\nextern u16 D_8009CC4E;\nextern u16 D_8009CC50;\nextern s32 osVirtualToPhysical(s32);\n\n#define PKT(a, b) { Gfx2 *_g = cur++; _g->w0 = (a); _g->w1 = (b); }\n\nvoid func_8004DBC4(void) {\n    Gfx2 *cur;\n\n    D_8009CD80 = D_8009CC68[gfxBufferIndex];\n    cur = gfxBufferStart[gfxBufferIndex];\n    PKT(0x06000000, (u32)D_80095DD8);\n    if (fallbackDataBuf != 0) {\n        if (D_80095CF0 != 0) {\n            PKT(0xE7000000, 0);\n            PKT(0xBA001402, 0x300000);\n            PKT(0xFF100000 | ((defaultViewWidth - 1) & 0xFFF), fallbackDataBuf);\n            PKT(0xE7000000, 0);\n            PKT(0xF7000000, 0xFFFCFFFC);\n            PKT(0xF6000000 | (((defaultViewWidth - 1) & 0x3FF) << 14) | (((defaultViewHeight - 1) & 0x3FF) << 2), 0);\n        }\n        PKT(0xFE000000, fallbackDataBuf);\n    }\n    PKT(0xE7000000, 0);\n    PKT(0xFF100000 | ((defaultViewWidth - 1) & 0xFFF), osVirtualToPhysical(D_8009CBC0[gfxBufferIndex]));\n    {\n        Gfx2 *_g = cur++;\n        _g->w0 = 0xED000000 | (((s32)((f32)D_8009CC4C * 4.0f) & 0xFFF) << 12) | ((s32)((f32)D_8009CC4E * 4.0f) & 0xFFF);\n        _g->w1 = (((s32)((f32)D_8009CC3C * 4.0f) & 0xFFF) << 12) | ((s32)((f32)D_8009CC50 * 4.0f) & 0xFFF);\n    }\n    PKT(0xE7000000, 0);\n    gfxDlCursor = cur;\n}\n",
   "6b87f5461cb5ec9acc16f9337645856d841be3ab7331df0755a23c8620601098": "typedef struct {\n    s32 x0;\n    s32 color;\n} HudRec;\n\nvoid drawTextLine(void *, s32, s32, s16, s16, char *);\nvoid drawHudRec(HudRec *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);\nextern char **D_800898FC;\nextern s32 D_80089918;\nextern s32 D_8008991C;\nextern s32 D_80089920;\nextern s32 D_80089924;\nextern s32 D_80089928;\nextern u8 D_8008CEB0[];\nextern s32 hudSuppressFlag;\nextern HudRec hudRec;\n\n#define DRAW_PANEL(x, y, w, h) \\\n    do { drawHudRec(&hudRec, (x) - ((w) >> 1), (y) - ((h) >> 1), 0, w, h, 8, 8, 8, 2, 0); } while (0)\n\nvoid func_80025568(void) {\n    s32 savedColor;\n    s32 savedSuppress;\n    s32 x;\n    s32 y;\n    s32 count;\n    s32 i;\n\n    savedColor = hudRec.color;\n    savedSuppress = hudSuppressFlag;\n    hudSuppressFlag = D_80089918;\n    hudRec.color = D_80089918;\n    if (D_800898FC != NULL && D_800898FC[0] != NULL) {\n        x = D_80089928;\n        if (x < 0) {\n            x = 0x1C4;\n        }\n        y = D_80089924;\n        if (y < 0) {\n            y = 0x82;\n        }\n        DRAW_PANEL(x, y, D_80089920, D_8008991C);\n        for (count = 0; D_800898FC[count] != NULL; count++) {\n            y -= 6;\n        }\n        for (i = 0; i < count; i++) {\n            drawTextLine(D_8008CEB0, 0, 1, x, y, D_800898FC[i]);\n            y += 12;\n        }\n    }\n    hudSuppressFlag = savedSuppress;\n    hudRec.color = savedColor;\n}\n",
-  "92745ef630b11a234fa74bf0880d0051cad7d52a49c056fbb523367ca14a7784": "typedef unsigned int u32;\ntypedef int s32;\ntypedef unsigned short u16;\ntypedef struct { u32 w0; u32 w1; } Gfx;\ntypedef struct { unsigned char pad0[10]; u16 width; u16 height; u16 padE; void *image; u32 pad14; void *tlut; } Backdrop;\n\nextern s32 D_8008F2B0;\nextern s32 D_8008F2B4;\nextern s32 D_8008F2B8;\nextern s32 D_8008F2C0;\nextern u32 D_8008F258[];\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern Gfx *gfxDlCursor;\n\n#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define PKT2(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n#define gDPPipeSync(pkt) PKT2(pkt, 0xE7000000, 0)\n#define gDPTileSync(pkt) PKT2(pkt, 0xE8000000, 0)\n#define gDPLoadSync(pkt) PKT2(pkt, 0xE6000000, 0)\n#define gSPDisplayList(pkt, dl) PKT2(pkt, 0x06000000, (u32)(dl))\n#define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) \\\n    PKT2(pkt, _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((float)(ulx) * 4.0F), 12, 12) | _SHIFTL((s32)((float)(uly) * 4.0F), 0, 12), \\\n         _SHIFTL(mode, 24, 2) | _SHIFTL((s32)((float)(lrx) * 4.0F), 12, 12) | _SHIFTL((s32)((float)(lry) * 4.0F), 0, 12))\n#define gDPSetTextureImage(pkt, f, s, w, i) PKT2(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w) - 1, 0, 12), (u32)(i))\n#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \\\n    PKT2(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \\\n         _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \\\n             _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))\n#define gDPLoadTile(pkt, tile, uls, ult, lrs, lrt) \\\n    PKT2(pkt, _SHIFTL(0xF4, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(tile, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))\n#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) \\\n    PKT2(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))\n#define gDPLoadTLUTCmd(pkt, tile, count) PKT2(pkt, _SHIFTL(0xF0, 24, 8), _SHIFTL(tile, 24, 3) | _SHIFTL(count, 14, 10))\n#define gDPLoadTLUT_pal16(pkt, pal, dram) { \\\n    gDPSetTextureImage(pkt, 0, 2, 1, dram); \\\n    gDPTileSync(pkt); \\\n    gDPSetTile(pkt, 0, 0, 0, (256 + (((pal) & 0xf) * 16)), 7, 0, 0, 0, 0, 0, 0, 0); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadTLUTCmd(pkt, 7, 15); \\\n    gDPPipeSync(pkt); }\n#define gDPLoadTextureTile_4b(pkt, timg, fmt, width, height, uls, ult, lrs, lrt, pal, cms, cmt, masks, maskt, shifts, shiftt) { \\\n    gDPSetTextureImage(pkt, fmt, 1, ((width) >> 1), timg); \\\n    gDPSetTile(pkt, fmt, 1, (((((lrs) - (uls) + 1) >> 1) + 7) >> 3), 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadTile(pkt, 7, (uls) << 1, (ult) << 2, (lrs) << 1, (lrt) << 2); \\\n    gDPPipeSync(pkt); \\\n    gDPSetTile(pkt, fmt, 0, (((((lrs) - (uls) + 1) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPSetTileSize(pkt, 0, (uls) << 2, (ult) << 2, (lrs) << 2, (lrt) << 2); }\n#define gDPSetCombine(pkt, a, b) PKT2(pkt, a, b)\n#define gSPTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { \\\n    PKT2(pkt, _SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12), _SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); \\\n    PKT2(pkt, 0xB4000000, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \\\n    PKT2(pkt, 0xB3000000, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }\n\nvoid func_800457AC(Backdrop *bg) {\n    Gfx *gfx;\n\n    if (D_8008F2C0 != 0) {\n        if (--D_8008F2B4 == 0) {\n            D_8008F2B4 = bg->width;\n        }\n        if (D_8008F2B0 != 0) {\n            if (--D_8008F2B8 == 0) {\n                D_8008F2B8 = bg->height;\n            }\n        }\n        D_8008F2B0 = D_8008F2B0 == 0;\n    }\n\n    gfx = gfxDlCursor;\n    gDPPipeSync(gfx++);\n    gSPDisplayList(gfx++, D_8008F258);\n    gDPSetScissor(gfx++, 0, 0, 0, defaultViewWidth, defaultViewHeight);\n    gDPLoadTLUT_pal16(gfx++, 0, bg->tlut);\n    gDPLoadTextureTile_4b(gfx++, bg->image, 2, bg->width, bg->height, 0, 0, bg->width - 1, bg->height - 1, 0, 0, 0, 6, 5, 0, 0);\n    gDPSetCombine(gfx++, 0xFCFFFFFF, 0xFFFCF279);\n    gSPTextureRectangle(gfx++, 0, 0, 639 << 2, 239 << 2, 0, D_8008F2B4 << 5, D_8008F2B8 << 5, 1 << 10, 1 << 10);\n    gDPPipeSync(gfx++);\n    gfxDlCursor = gfx;\n}\n"
+  "92745ef630b11a234fa74bf0880d0051cad7d52a49c056fbb523367ca14a7784": "typedef unsigned int u32;\ntypedef int s32;\ntypedef unsigned short u16;\ntypedef struct { u32 w0; u32 w1; } Gfx;\ntypedef struct { unsigned char pad0[10]; u16 width; u16 height; u16 padE; void *image; u32 pad14; void *tlut; } Backdrop;\n\nextern s32 D_8008F2B0;\nextern s32 D_8008F2B4;\nextern s32 D_8008F2B8;\nextern s32 D_8008F2C0;\nextern u32 D_8008F258[];\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern Gfx *gfxDlCursor;\n\n#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define PKT2(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n#define gDPPipeSync(pkt) PKT2(pkt, 0xE7000000, 0)\n#define gDPTileSync(pkt) PKT2(pkt, 0xE8000000, 0)\n#define gDPLoadSync(pkt) PKT2(pkt, 0xE6000000, 0)\n#define gSPDisplayList(pkt, dl) PKT2(pkt, 0x06000000, (u32)(dl))\n#define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) \\\n    PKT2(pkt, _SHIFTL(0xED, 24, 8) | _SHIFTL((s32)((float)(ulx) * 4.0F), 12, 12) | _SHIFTL((s32)((float)(uly) * 4.0F), 0, 12), \\\n         _SHIFTL(mode, 24, 2) | _SHIFTL((s32)((float)(lrx) * 4.0F), 12, 12) | _SHIFTL((s32)((float)(lry) * 4.0F), 0, 12))\n#define gDPSetTextureImage(pkt, f, s, w, i) PKT2(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w) - 1, 0, 12), (u32)(i))\n#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \\\n    PKT2(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \\\n         _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | \\\n             _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))\n#define gDPLoadTile(pkt, tile, uls, ult, lrs, lrt) \\\n    PKT2(pkt, _SHIFTL(0xF4, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(tile, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))\n#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) \\\n    PKT2(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))\n#define gDPLoadTLUTCmd(pkt, tile, count) PKT2(pkt, _SHIFTL(0xF0, 24, 8), _SHIFTL(tile, 24, 3) | _SHIFTL(count, 14, 10))\n#define gDPLoadTLUT_pal16(pkt, pal, dram) { \\\n    gDPSetTextureImage(pkt, 0, 2, 1, dram); \\\n    gDPTileSync(pkt); \\\n    gDPSetTile(pkt, 0, 0, 0, (256 + (((pal) & 0xf) * 16)), 7, 0, 0, 0, 0, 0, 0, 0); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadTLUTCmd(pkt, 7, 15); \\\n    gDPPipeSync(pkt); }\n#define gDPLoadTextureTile_4b(pkt, timg, fmt, width, height, uls, ult, lrs, lrt, pal, cms, cmt, masks, maskt, shifts, shiftt) { \\\n    gDPSetTextureImage(pkt, fmt, 1, ((width) >> 1), timg); \\\n    gDPSetTile(pkt, fmt, 1, (((((lrs) - (uls) + 1) >> 1) + 7) >> 3), 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadTile(pkt, 7, (uls) << 1, (ult) << 2, (lrs) << 1, (lrt) << 2); \\\n    gDPPipeSync(pkt); \\\n    gDPSetTile(pkt, fmt, 0, (((((lrs) - (uls) + 1) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPSetTileSize(pkt, 0, (uls) << 2, (ult) << 2, (lrs) << 2, (lrt) << 2); }\n#define gDPSetCombine(pkt, a, b) PKT2(pkt, a, b)\n#define gSPTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { \\\n    PKT2(pkt, _SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12), _SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); \\\n    PKT2(pkt, 0xB4000000, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \\\n    PKT2(pkt, 0xB3000000, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }\n\nvoid func_800457AC(Backdrop *bg) {\n    Gfx *gfx;\n\n    if (D_8008F2C0 != 0) {\n        if (--D_8008F2B4 == 0) {\n            D_8008F2B4 = bg->width;\n        }\n        if (D_8008F2B0 != 0) {\n            if (--D_8008F2B8 == 0) {\n                D_8008F2B8 = bg->height;\n            }\n        }\n        D_8008F2B0 = D_8008F2B0 == 0;\n    }\n\n    gfx = gfxDlCursor;\n    gDPPipeSync(gfx++);\n    gSPDisplayList(gfx++, D_8008F258);\n    gDPSetScissor(gfx++, 0, 0, 0, defaultViewWidth, defaultViewHeight);\n    gDPLoadTLUT_pal16(gfx++, 0, bg->tlut);\n    gDPLoadTextureTile_4b(gfx++, bg->image, 2, bg->width, bg->height, 0, 0, bg->width - 1, bg->height - 1, 0, 0, 0, 6, 5, 0, 0);\n    gDPSetCombine(gfx++, 0xFCFFFFFF, 0xFFFCF279);\n    gSPTextureRectangle(gfx++, 0, 0, 639 << 2, 239 << 2, 0, D_8008F2B4 << 5, D_8008F2B8 << 5, 1 << 10, 1 << 10);\n    gDPPipeSync(gfx++);\n    gfxDlCursor = gfx;\n}\n",
+  "f21b4eac01888e20c9096fa4e17fdf21e9b4475e660eedfe99269652fb09781c": "typedef struct {\n    char pad0[0x10];\n    s16 x;\n    s16 y;\n} TextSlot;\n\ntypedef struct {\n    char pad0[4];\n    s32 m4;\n} HudRec;\n\ntypedef struct {\n    char pad0[0x78];\n    char *title;\n    char pad7C[4];\n    s32 x;\n    s32 y;\n    char pad88[3];\n    u8 r;\n    char pad8C[3];\n    u8 g;\n    char pad90[3];\n    u8 b;\n    s32 offsetX;\n    s32 width;\n    s32 m9C;\n    s32 mA0;\n    s32 mA4;\n    s32 mA8;\n} Screen;\n\nvoid drawCenteredBox(s32, s32, s32, s32);\nvoid queueRecordDraw(void *);\nvoid drawTextLine(void *, u32, s32, s32, s32, char *);\nvoid drawHudRec();\nvoid sprintfToBuffer(char *, const char *, ...);\nextern char D_800790C4[];\nextern char D_800790DC[];\nextern s32 D_80082FB4;\nextern s32 D_8008CEB0[];\nextern s32 assignControllerText[];\nextern s32 hudSuppressFlag;\nextern TextSlot D_8008E860;\nextern TextSlot D_8008E8A0;\nextern TextSlot D_8008E8E0;\nextern TextSlot D_8008E920;\nextern TextSlot D_8008E960;\nextern s32 D_8008E9A4;\nextern char *bitEntryTable[];\nextern s32 D_8008EBC0;\nextern HudRec hudRec;\n\nstatic inline void drawAt(TextSlot *slot, s16 x, s16 y) {\n    slot->x = x;\n    slot->y = y;\n    queueRecordDraw(slot);\n}\n\ns32 func_8003F358(Screen *screen, s32 mode) {\n    char text[0x40];\n    TextSlot *left;\n    TextSlot *right;\n    s32 saved;\n\n    switch (mode) {\n    case 0:\n        left = &D_8008E8A0;\n        right = &D_8008E860;\n        if (screen->mA0 == 0) {\n            return 0;\n        }\n        break;\n    case 1:\n        left = &D_8008E860;\n        right = &D_8008E8A0;\n        if (screen->mA0 == 0) {\n            return 0;\n        }\n        break;\n    case 2:\n        left = &D_8008E8E0;\n        right = &D_8008E860;\n        if (screen->m9C == 0) {\n            return 0;\n        }\n        break;\n    case 3:\n        left = &D_8008E960;\n        right = &D_8008E860;\n        if (screen->m9C == 0) {\n            return 0;\n        }\n        break;\n    }\n\n    if (screen->mA4 != 0) {\n        screen->width = D_80082FB4 + 2;\n        if (screen->width < 0x5C) {\n            screen->width = 0x5C;\n        }\n    } else {\n        screen->width = 0x5C;\n        if (screen->mA8 != 0) {\n            if (mode == 1) {\n                saved = hudRec.m4;\n                hudRec.m4 = 0;\n                drawCenteredBox(0x140, 0x50, 0, 0);\n                hudSuppressFlag = 0;\n                hudRec.m4 = saved;\n                screen->y = 0x6B;\n                if (screen->title != 0) {\n                    drawTextLine(D_8008CEB0, 0, 1, 0x140, 0x58, screen->title);\n                }\n                drawTextLine(assignControllerText, 7, 1, 0x140, 0x83, D_800790C4);\n                sprintfToBuffer(text, D_800790DC, bitEntryTable[D_8008EBC0]);\n                drawTextLine(assignControllerText, 7, 1, 0x140, 0x8D, text);\n                hudRec.m4 = saved;\n            } else {\n                drawCenteredBox(0x12C, 0x3C, 0, 0);\n                screen->y = 0x78;\n                hudSuppressFlag = 0;\n                if (screen->title != 0) {\n                    drawTextLine(D_8008CEB0, 0, 1, 0x140, 0x64, screen->title);\n                }\n            }\n        }\n    }\n\n    drawHudRec(&hudRec, screen->x + screen->offsetX, screen->y, 0, screen->width + 0x1E, 0x15,\n               screen->r, screen->g, screen->b, 0, 0);\n    drawAt(left, screen->x, screen->y + 3);\n    drawAt(right, screen->x + 0x4C, screen->y + 3);\n    if (D_8008E9A4 > 10) {\n        drawAt(&D_8008E920, screen->x + 0x24, screen->y + 7);\n        if (D_8008E9A4 > 20) {\n            drawAt(&D_8008E920, screen->x + 0x30, screen->y + 7);\n            if (D_8008E9A4 > 30) {\n                drawAt(&D_8008E920, screen->x + 0x3C, screen->y + 7);\n            }\n        }\n    }\n    D_8008E9A4++;\n    if (D_8008E9A4 > 40) {\n        D_8008E9A4 = 0;\n    }\n    return 1;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
