@@ -63,7 +63,7 @@ void func_80011D9C(void *arg0) {
 
     
     temp_s4 = M2C_FIELD(arg0, s32 **, 0x50);
-    func_8002E700((var_s0 = 0, temp_s4));
+    clearRecordHeader((var_s0 = 0, temp_s4));
     var_s3 = 0;
     while (1) {
         if (var_s3 < stringLength(arg0)) {
@@ -77,32 +77,21 @@ void func_80011D9C(void *arg0) {
     setRandomSeed(var_s0);
     temp_v0_2 = randRange(0xCU);
     M2C_FIELD(arg0, s8 *, 0x2F) = temp_v0_2;
-    if (temp_v0_2 != 9) {
-        if (temp_v0_2 < 0xA) {
-            var_a0 = 5;
-            if (temp_v0_2 != 8) {
-                M2C_FIELD(temp_s4, u16 *, 0xA) = 0U;
-            } else {
-                goto block_12;
-            }
-        } else if (temp_v0_2 != 0xA) {
-            var_a0 = 0x14;
-            if (temp_v0_2 != 0xB) {
-                M2C_FIELD(temp_s4, u16 *, 0xA) = 0U;
-            } else {
-                goto block_12;
-            }
-        } else {
-            var_a0 = 0xF;
-            goto block_12;
-        }
-    } else {
-        var_a0 = 0xA;
-block_12:
-        random_value = randRange(var_a0);
-        M2C_FIELD(arg0, s8 *, 0x2F) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0x2F) + random_value);
-        M2C_FIELD(temp_s4, u16 *, 0xA) = 0U;
+    switch (temp_v0_2) {
+    case 8:
+        M2C_FIELD(arg0, s8 *, 0x2F) += randRange(5);
+        break;
+    case 9:
+        M2C_FIELD(arg0, s8 *, 0x2F) += randRange(10);
+        break;
+    case 10:
+        M2C_FIELD(arg0, s8 *, 0x2F) += randRange(15);
+        break;
+    case 11:
+        M2C_FIELD(arg0, s8 *, 0x2F) += randRange(20);
+        break;
     }
+    M2C_FIELD(temp_s4, u16 *, 0xA) = 0U;
     var_s3 = 0;
     if (M2C_FIELD(arg0, s8 *, 0x2F) > 0) {
         do {
@@ -137,8 +126,7 @@ block_12:
                     var_s1 = 1;
                     M2C_FIELD(temp_s4, s32 *, 0) = (s32) ((u32) M2C_FIELD(temp_s4, s32 *, 0) + (((u32) random_value + 1) * 0x4650U));
                 } else {
-                    temp_s0_2 = randRange(7U);
-                    temp_lo = ((randRange(3U) + 1) * 0x3E8) * (temp_s0_2 + 3);
+                    temp_s0_2 = randRange(7U); temp_lo = (temp_s0_2 + 3) * 0x3E8 * (randRange(3U) + 1);
                     M2C_FIELD(temp_s4, s32 *, 0) = (s32) ((u32) M2C_FIELD(temp_s4, s32 *, 0) + (u32) temp_lo);
                     var_s0_2 = randRange(var_s2);
                     var_s1 = randRange(4U) + 2;

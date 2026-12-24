@@ -3645,14 +3645,6 @@
   "score_after": 10261
  },
  {
-  "function": "func_80011D9C",
-  "text": "Profile probe: this saved C scores 12958 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 14824 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345837.019686,
-  "score_before": 14824,
-  "score_after": 12958
- },
- {
   "function": "func_80027C44",
   "text": "Profile probe: this saved C scores 23188 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 27511 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8091,15 +8083,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85279fc2589736c65b36259ed42c71a622f32c2b65bb58fba466243999ec28e3"
  },
  {
-  "function": "func_80011D9C",
-  "text": "Profile probe: this saved C scores 8473 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 12569 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002906.207753,
-  "score_before": 12569,
-  "score_after": 8473,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
- },
- {
   "function": "func_80013E40",
   "text": "Profile probe: this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 29235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10580,24 +10563,6 @@
   "score_after": null
  },
  {
-  "function": "func_80011D9C",
-  "text": "Current saved best 6205 attempt 184683624508. Inherited draft called nonexistent MULT_HI and passed incidental mflo/mfhi values as extra arguments to one-argument matched func_8002AB14. Corrected signed /1000 after wrapped low-word products, target call-before-field-read order, defined wrapped checksum/score arithmetic, target-local loop constants, and single increment in extrema/tie loops. Exact source /tmp/brunswick-terra3v-evidence/single-increment.c. Earlier 9394 source precedes further wrap/order fixes. Reusing all six sequential indices scored 6390. Match not achieved.",
-  "by": "manual-44aec0fb490746f9",
-  "created_at": 1797047063.831837,
-  "score_before": 12569,
-  "score_after": 6205,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
- },
- {
-  "function": "func_80011D9C",
-  "text": "Matched func_8002AB14 is u32(s32), and func_8002AAC0 is void(s32). Explicit-prototype diagnostic /tmp/brunswick-terra3v-evidence/matched-prototypes.c scored 6895 versus saved 6205 because compiler changes signedness/branches; it is the more accurate source contract. RNG result always <=0x1FFFF (u32 >> 15), so converted comparisons remain value-equivalent. Call-before-field-read and wrapped low-word arithmetic are documented in prior note.",
-  "by": "manual-44aec0fb490746f9",
-  "created_at": 1797047105.687105,
-  "score_before": 6205,
-  "score_after": 6205,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
- },
- {
   "function": "func_80048578",
   "text": "WARNING historical best 680 source reads D_8009C774 after the first destination store and can reread D_80095B24; target reads both bytes before storing and reuses the first value. It may differ under destination/global aliasing. Target-order snapshot source /tmp/terra1v-flags.c scores 810. Source also retains nested repair fences and pointer/integer casts. Target counter snapshot and field-first FP operand order were corrected from 940.",
   "by": "manual-743eeb2011764d3b",
@@ -10731,24 +10696,6 @@
   "score_before": 18653,
   "score_after": 18653,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c47d9aeaab05036040d4124d599b6ac92cc1780734a7bddd33930d8345c54fcd"
- },
- {
-  "function": "func_80011D9C",
-  "text": "Hand-off of func_80011D9C: best 6205 (129 differing rows) in /tmp/brunswick-terra3v-evidence/prototype-signed-div.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $s6, 0x28($sp) | \n  < | move $s6, $a0 | \n  i | sw $s0, 0x10($sp) | sw $s6, 0x28($sp)\n  r | move $s0, $zero | move $s6, $a0\n  > |  | sw $s0, 0x10($sp)\n  > |  | move $s1, $zero\n  r | move $s3, $s0 | move $s0, $zero\n  r | slt $v0, $s3, $v0 | slt $v0, $s0, $v0\n  r | addu $v0, $s6, $s3 | addu $v0, $s6, $s0\n  r | addiu $s3, $s3, 1 | addiu $s0, $s0, 1\n  r | addu $s0, $s0, $v0 | addu $s1, $s1, $v0\n  r | move $a0, $s0 | move $a0, $s1\n  i | beq $v1, $v0, 0xc0 | beq $v1, $v0, 0xc8\n  i | beq $v1, $v0, 0xc8 | beq $v1, $v0, 0xc0\n  i | addiu $a0, $zero, 0xa | addiu $a0, $zero, 0xf\n  i | addiu $a0, $zero, 0xf | addiu $a0, $zero, 0xa\n  r | move $s3, $zero | move $s1, $zero\n  r | addiu $s3, $s3, 1 | addiu $s1, $s1, 1\n  r | slt $v0, $s3, $v0 | slt $v0, $s1, $v0\n  < | lui $s5, 0x51eb | \n  < | ori $s5, $s5, 0x851f | \n  r | lhu $v0, 0xa($s4) | lhu $a0, 0xa($s4)\n  r | slt $v0, $s3, $v0 | slt $v0, $s3, $a0\n  | | beql $v0, $zero, 0x374 | beqz $v0, 0x384\n  o | addiu $s5, $zero, 0x7d0 | sll $v0, $a0, 1\n  | | beqz $v0, 0x29c [bytes 10400046] | beqz $v0, 0x29c [bytes 10400048]\n  > |  | lhu $v1, 0xe($s4)\n  < | lhu $v0, 0xe($s4) | \n  r | addiu $v0, $v0, 1 | addiu $v1, $v1, 1\n  r | sh $v0, 0xe($s4) | sh $v1, 0xe($s4)\n  i | addiu $a0, $zero, 3 | addiu $s1, $zero, 1\n  i | addiu $s1, $zero, 1 | addiu $a0, $zero, 3\n  o | addu $v0, $v0, $s1 | addiu $v0, $v0, 1\n  o | addu $v0, $v0, $s1 | addiu $v0, $v0, 1\n  r | sll $v0, $v1, 4 | sll $a0, $v1, 4\n  r | subu $v0, $v0, $v1 | subu $a0, $a0, $v1\n  r | sll $v1, $v0, 4 | sll $v0, $a0, 4\n  > |  | lw $v1, ($s4)\n  r | subu $v1, $v1, $v0 | subu $v0, $v0, $a0\n  o | lw $v0, ($s4) | \n  ... 89 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (12 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 84 (1.00), pseudo 113 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 84 (1.00), pseudo 113 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 84 (1.00), pseudo 113 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 503 takes a value computed from the result ($v0) of the call to func_8002AB14 (insn 499), C lines 83, 107, 114.\n  $a0 where the target has $v0 (8 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: conflict: insn 295 sets $a0 as argument 1 of the call to func_8002AB14 (insn 297), C lines 83, 107, 114 while pseudo 158 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 313 sets $a0 as argument 1 of the call to func_8002AB14 (insn 315), C lines 83, 107, 114 while pseudo 158 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 327 sets $a0 as argument 1 of the call to func_8002AB14 (insn 329), C lines 83, 107, 114 while pseudo 158 is live: move that argument's computation or the value's last use.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 164 puts a copy of pseudo 114 into $a0 for the call to func_8002AB14 (insn 166), argument 1, C lines 83, 107, 114. If that call ",
-  "by": "manual-44aec0fb490746f9",
-  "created_at": 1797049751.279198,
-  "score_before": 6205,
-  "score_after": 6205,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
- },
- {
-  "function": "func_80011D9C",
-  "text": "handed off at 6205: see the note (3 approaches tried)",
-  "by": "manual-44aec0fb490746f9",
-  "created_at": 1797049751.292257,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
  },
  {
   "function": "func_80048578",
@@ -17425,14 +17372,6 @@
   "score_after": 31128
  },
  {
-  "function": "func_80011D9C",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1805 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 6205 under its own settings, so func_80011D9C now builds with it (this function only; score 1805). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269210.531571,
-  "score_before": 6205,
-  "score_after": 1805
- },
- {
   "function": "func_80052C50",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 19874 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 22353 under its own settings, so func_80052C50 now builds with it (this function only; score 19874). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18191,15 +18130,6 @@
   "created_at": 1797278375.957494,
   "score_before": 14531,
   "score_after": 14531
- },
- {
-  "function": "func_80011D9C",
-  "text": "Saved best 80 (99.8%, revision fef36ffe9a42daee5368), 414 insns. First mismatch is the early switch on temp_v0_2 (sra 0x18, compare with 9 then 0xA/0xB). Target sends ==9 to the block that sets a0=0xA, and our block order is swapped (a0=0xA/0xF). Also the mult operand order differs in the later loop (s0 vs v0). target_constant has no applicable repairs. Next step: rewrite the 0x9/0xA/0xB switch as an explicit if-chain so the 0xA block comes first in the layout, then re-measure.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278402.016504,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
  },
  {
   "function": "func_80053D90",
@@ -20769,5 +20699,75 @@
   "score_before": 80,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a1a1b2fa817d79951694e8a10bce47d7f9d733ca40a36b3db8d3db2d58ca46e1"
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "Profile probe: this saved C scores 12958 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 14824 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345837.019686,
+  "score_before": 14824,
+  "score_after": 12958
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "Profile probe: this saved C scores 8473 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 12569 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002906.207753,
+  "score_before": 12569,
+  "score_after": 8473,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "Current saved best 6205 attempt 184683624508. Inherited draft called nonexistent MULT_HI and passed incidental mflo/mfhi values as extra arguments to one-argument matched func_8002AB14. Corrected signed /1000 after wrapped low-word products, target call-before-field-read order, defined wrapped checksum/score arithmetic, target-local loop constants, and single increment in extrema/tie loops. Exact source /tmp/brunswick-terra3v-evidence/single-increment.c. Earlier 9394 source precedes further wrap/order fixes. Reusing all six sequential indices scored 6390. Match not achieved.",
+  "by": "manual-44aec0fb490746f9",
+  "created_at": 1797047063.831837,
+  "score_before": 12569,
+  "score_after": 6205,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "Matched func_8002AB14 is u32(s32), and func_8002AAC0 is void(s32). Explicit-prototype diagnostic /tmp/brunswick-terra3v-evidence/matched-prototypes.c scored 6895 versus saved 6205 because compiler changes signedness/branches; it is the more accurate source contract. RNG result always <=0x1FFFF (u32 >> 15), so converted comparisons remain value-equivalent. Call-before-field-read and wrapped low-word arithmetic are documented in prior note.",
+  "by": "manual-44aec0fb490746f9",
+  "created_at": 1797047105.687105,
+  "score_before": 6205,
+  "score_after": 6205,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "Hand-off of func_80011D9C: best 6205 (129 differing rows) in /tmp/brunswick-terra3v-evidence/prototype-signed-div.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $s6, 0x28($sp) | \n  < | move $s6, $a0 | \n  i | sw $s0, 0x10($sp) | sw $s6, 0x28($sp)\n  r | move $s0, $zero | move $s6, $a0\n  > |  | sw $s0, 0x10($sp)\n  > |  | move $s1, $zero\n  r | move $s3, $s0 | move $s0, $zero\n  r | slt $v0, $s3, $v0 | slt $v0, $s0, $v0\n  r | addu $v0, $s6, $s3 | addu $v0, $s6, $s0\n  r | addiu $s3, $s3, 1 | addiu $s0, $s0, 1\n  r | addu $s0, $s0, $v0 | addu $s1, $s1, $v0\n  r | move $a0, $s0 | move $a0, $s1\n  i | beq $v1, $v0, 0xc0 | beq $v1, $v0, 0xc8\n  i | beq $v1, $v0, 0xc8 | beq $v1, $v0, 0xc0\n  i | addiu $a0, $zero, 0xa | addiu $a0, $zero, 0xf\n  i | addiu $a0, $zero, 0xf | addiu $a0, $zero, 0xa\n  r | move $s3, $zero | move $s1, $zero\n  r | addiu $s3, $s3, 1 | addiu $s1, $s1, 1\n  r | slt $v0, $s3, $v0 | slt $v0, $s1, $v0\n  < | lui $s5, 0x51eb | \n  < | ori $s5, $s5, 0x851f | \n  r | lhu $v0, 0xa($s4) | lhu $a0, 0xa($s4)\n  r | slt $v0, $s3, $v0 | slt $v0, $s3, $a0\n  | | beql $v0, $zero, 0x374 | beqz $v0, 0x384\n  o | addiu $s5, $zero, 0x7d0 | sll $v0, $a0, 1\n  | | beqz $v0, 0x29c [bytes 10400046] | beqz $v0, 0x29c [bytes 10400048]\n  > |  | lhu $v1, 0xe($s4)\n  < | lhu $v0, 0xe($s4) | \n  r | addiu $v0, $v0, 1 | addiu $v1, $v1, 1\n  r | sh $v0, 0xe($s4) | sh $v1, 0xe($s4)\n  i | addiu $a0, $zero, 3 | addiu $s1, $zero, 1\n  i | addiu $s1, $zero, 1 | addiu $a0, $zero, 3\n  o | addu $v0, $v0, $s1 | addiu $v0, $v0, 1\n  o | addu $v0, $v0, $s1 | addiu $v0, $v0, 1\n  r | sll $v0, $v1, 4 | sll $a0, $v1, 4\n  r | subu $v0, $v0, $v1 | subu $a0, $a0, $v1\n  r | sll $v1, $v0, 4 | sll $v0, $a0, 4\n  > |  | lw $v1, ($s4)\n  r | subu $v1, $v1, $v0 | subu $v0, $v0, $a0\n  o | lw $v0, ($s4) | \n  ... 89 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $v0 (12 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 84 (1.00), pseudo 113 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 84 (1.00), pseudo 113 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 84 (1.00), pseudo 113 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-result copy: insn 503 takes a value computed from the result ($v0) of the call to func_8002AB14 (insn 499), C lines 83, 107, 114.\n  $a0 where the target has $v0 (8 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: conflict: insn 295 sets $a0 as argument 1 of the call to func_8002AB14 (insn 297), C lines 83, 107, 114 while pseudo 158 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 313 sets $a0 as argument 1 of the call to func_8002AB14 (insn 315), C lines 83, 107, 114 while pseudo 158 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 327 sets $a0 as argument 1 of the call to func_8002AB14 (insn 329), C lines 83, 107, 114 while pseudo 158 is live: move that argument's computation or the value's last use.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 164 puts a copy of pseudo 114 into $a0 for the call to func_8002AB14 (insn 166), argument 1, C lines 83, 107, 114. If that call ",
+  "by": "manual-44aec0fb490746f9",
+  "created_at": 1797049751.279198,
+  "score_before": 6205,
+  "score_after": 6205,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "handed off at 6205: see the note (3 approaches tried)",
+  "by": "manual-44aec0fb490746f9",
+  "created_at": 1797049751.292257,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1805 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 6205 under its own settings, so func_80011D9C now builds with it (this function only; score 1805). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269210.531571,
+  "score_before": 6205,
+  "score_after": 1805
+ },
+ {
+  "function": "func_80011D9C",
+  "text": "Saved best 80 (99.8%, revision fef36ffe9a42daee5368), 414 insns. First mismatch is the early switch on temp_v0_2 (sra 0x18, compare with 9 then 0xA/0xB). Target sends ==9 to the block that sets a0=0xA, and our block order is swapped (a0=0xA/0xF). Also the mult operand order differs in the later loop (s0 vs v0). target_constant has no applicable repairs. Next step: rewrite the 0x9/0xA/0xB switch as an explicit if-chain so the 0xA block comes first in the layout, then re-measure.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278402.016504,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:73bc21e33b5516ffb1349ae760b808ff6f6257dc0241632de310538a16477496"
  }
 ]
