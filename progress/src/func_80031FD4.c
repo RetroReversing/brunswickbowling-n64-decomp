@@ -32,16 +32,12 @@ typedef struct {
     s32 m18;
 } Rec_func_80031FD4_arg0;
 
+typedef struct { u8 pad[0x4C]; u16 h[4][2]; u8 b[4][2]; } Rec2;
 void func_80031FD4(void *arg0) {
-  void *D_80083BA8_arg;
     u8 sp10;
-    s32 var_s0;
-    s32 var_s3;
-    s32 var_s4;
-    s32 var_s5;
-    u32 var_s1;
-    u32 var_s1_2;
-    void *var_s1_3;
+    s32 i;
+    s32 j;
+    u32 k;
 
     if (saveStream.m8 == 0) {
         (((Rec_func_80031FD4_arg0 *) arg0)->m18) = 1;
@@ -63,33 +59,19 @@ void func_80031FD4(void *arg0) {
     serializeField(&saveStream, arg0 + 0x78, 4);
     serializeField(&saveStream, arg0 + 0x88, 2);
     serializeValue(&saveStream, &playerCount, 3);
-    for (var_s1_2 = 0; var_s1_2 < 0x64U; var_s1_2++) {
-        streamBits(&saveStream, &playerOrder[var_s1_2], 7);
+    for (k = 0; k < 0x64U; k++) {
+        streamBits(&saveStream, &playerOrder[k], 7);
     }
-    var_s1_2 = 0;
-    do {
-        streamBits(&saveStream, &D_80081A6C[var_s1_2], 7);
-        var_s1_2 += 1;
-    } while (var_s1_2 < 0x64U);
-D_80083BA8_arg = &saveStream;
-    var_s5 = 0;
-    /*__repair_loop_weight*/do {do {do { var_s4 = 0x4C; } while (0);} while (0); var_s3 = 0x5C; } while (0);
-for (;;)
-{
-    var_s0 = 0;
-    if (var_s5 < 4) {
-        var_s1_3 = arg0 + var_s4;
-        do {
-            streamBits(D_80083BA8_arg, arg0 + var_s3 + var_s0, 7);
-            streamBitsValue(D_80083BA8_arg, var_s1_3, 9);
-            var_s0 += 1;
-            var_s1_3 += 2;
-        } while (var_s0 < 2);
-        var_s4 += 4;
-        var_s3 += 2;
-        var_s5 += 1;
-        continue;
+    for (k = 0; k < 0x64U; k++) {
+        streamBits(&saveStream, &D_80081A6C[k], 7);
     }
-break;
-}
+    i = 0;
+    while (1) {
+        if (i >= 4) break;
+        for (j = 0; j < 2; j++) {
+            streamBits(&saveStream, &((Rec2 *) arg0)->b[i][j], 7);
+            streamBitsValue(&saveStream, &((Rec2 *) arg0)->h[i][j], 9);
+        }
+        i++;
+    }
 }

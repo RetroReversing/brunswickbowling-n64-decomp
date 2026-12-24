@@ -3093,14 +3093,6 @@
   "score_after": 1315
  },
  {
-  "function": "func_80031FD4",
-  "text": "Profile probe: this saved C scores 2255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345711.0421739,
-  "score_before": 3835,
-  "score_after": 2255
- },
- {
   "function": "func_80044808",
   "text": "Profile probe: this saved C scores 1223 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14877,14 +14869,6 @@
   "score_after": 5616
  },
  {
-  "function": "func_80031FD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved C is a broken draft (scores 2255 under sn-n64-281 -O2 vs 3835 own profile). Next step: rewrite from the draft after reading get_assembly; the loop structure (two 0x64 loops, 4-iteration outer loop with 2 inner steps) is the first thing to check.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193918.589748,
-  "score_before": 2025,
-  "score_after": 2025
- },
- {
   "function": "func_80016610",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved draft has a broken nested while/do structure and undefined var_s4/var_s5 use before set. Next step: try_compiler with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the 4187 C, then rewrite the sort loop from get_assembly.",
   "by": "claude-haiku-69",
@@ -17094,14 +17078,6 @@
   "score_after": 3545
  },
  {
-  "function": "func_80031FD4",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3835 under its own settings, so func_80031FD4 now builds with it (this function only; score 2255). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268782.566928,
-  "score_before": 3835,
-  "score_after": 2255
- },
- {
   "function": "func_800190B4",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 3919 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4914 under its own settings, so func_800190B4 now builds with it (this function only; score 3919). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -18635,15 +18611,6 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e5f4e15d13eb1aaeb485c63c83b681e7fe8fc752bcfb41c1851e7450420815dd"
- },
- {
-  "function": "func_80031FD4",
-  "text": "Not matched. Best kept is 25 (revision 6a738c1df03e54698a6b, rechecked). The remaining 5 differences are register allocation only: the 0x4C counter lives in $s2 instead of $s4, which shifts $s3/$s7/$s5 too. A clean rewrite (obj=D_80083BA8 local, u32 loop counters, do-while loops) scored 2420 to 2755 and is worse; its main miss was that the target keeps the struct base in $s2 and arg0 in $s6. try_local_repairs compare=true on the 25 candidate (allocation_schedule_bridge x3, plus a D_80083BA8_arg pointer-carrier variant) all stayed at 25. Next step: from revision 6a738c1df03e54698a6b, make the outer-loop counter s4 (0x4C) a separate local declared after s5 and before s3, or try the 0x4C/0x5C induction variables as s16 offsets so the allocator orders them as the target does.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281220.810706,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:05420eeefd5c91753aace461348d865a7901789cef316609147cc45d4c258c37"
  },
  {
   "function": "func_80016610",
@@ -20769,5 +20736,38 @@
   "created_at": 1797268199.791681,
   "score_before": 2105,
   "score_after": 1505
+ },
+ {
+  "function": "func_80031FD4",
+  "text": "Profile probe: this saved C scores 2255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345711.0421739,
+  "score_before": 3835,
+  "score_after": 2255
+ },
+ {
+  "function": "func_80031FD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved C is a broken draft (scores 2255 under sn-n64-281 -O2 vs 3835 own profile). Next step: rewrite from the draft after reading get_assembly; the loop structure (two 0x64 loops, 4-iteration outer loop with 2 inner steps) is the first thing to check.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193918.589748,
+  "score_before": 2025,
+  "score_after": 2025
+ },
+ {
+  "function": "func_80031FD4",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3835 under its own settings, so func_80031FD4 now builds with it (this function only; score 2255). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268782.566928,
+  "score_before": 3835,
+  "score_after": 2255
+ },
+ {
+  "function": "func_80031FD4",
+  "text": "Not matched. Best kept is 25 (revision 6a738c1df03e54698a6b, rechecked). The remaining 5 differences are register allocation only: the 0x4C counter lives in $s2 instead of $s4, which shifts $s3/$s7/$s5 too. A clean rewrite (obj=D_80083BA8 local, u32 loop counters, do-while loops) scored 2420 to 2755 and is worse; its main miss was that the target keeps the struct base in $s2 and arg0 in $s6. try_local_repairs compare=true on the 25 candidate (allocation_schedule_bridge x3, plus a D_80083BA8_arg pointer-carrier variant) all stayed at 25. Next step: from revision 6a738c1df03e54698a6b, make the outer-loop counter s4 (0x4C) a separate local declared after s5 and before s3, or try the 0x4C/0x5C induction variables as s16 offsets so the allocator orders them as the target does.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281220.810706,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:05420eeefd5c91753aace461348d865a7901789cef316609147cc45d4c258c37"
  }
 ]
