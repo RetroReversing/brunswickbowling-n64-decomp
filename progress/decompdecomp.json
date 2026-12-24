@@ -6780,14 +6780,18 @@
   "256412:2147740060": {
    "vram": 2147740060,
    "function": "initSpriteGroup",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20
   },
   "102212:2147585860": {
    "vram": 2147585860,
@@ -17791,7 +17795,8 @@
   "local_source_184683594246": "common_local_source_184683594246.h",
   "local_source_184683594638": "common_local_source_184683594638.h",
   "local_source_184683594253": "common_local_source_184683594253.h",
-  "local_source_184683594418": "common_local_source_184683594418.h"
+  "local_source_184683594418": "common_local_source_184683594418.h",
+  "local_source_184683594576": "common_local_source_184683594576.h"
  },
  "functions": {
   "func_80003390": {
@@ -22172,8 +22177,8 @@
   },
   "initSpriteGroup": {
    "vram": 2147740060,
-   "best_score": 615,
-   "best_by": ""
+   "matched_by": "manual-b6b6f45b43d1404e",
+   "readable": false
   },
   "initOilSprite": {
    "vram": 2147740348,

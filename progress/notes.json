@@ -2637,14 +2637,6 @@
   "score_after": 510
  },
  {
-  "function": "initSpriteGroup",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345636.214421,
-  "score_before": 615,
-  "score_after": 385
- },
- {
   "function": "setupScene",
   "text": "Profile probe: this saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9398,24 +9390,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:725b5c632b21ef704b31a9909c8fc7e8522701372eb56c1e7e231cef69b4ab3e"
  },
  {
-  "function": "initSpriteGroup",
-  "text": "Hand-off of func_8003E99C: best 615 (14 differing rows) in /tmp/dd-br-dec12-5p/callee_arg_only.c.\n\nRemaining rows (marker | target | candidate):\n  o | lui $s1, %hi(D_80078EF8) | nop\n  o | addiu $s1, $s1, %lo(D_80078EF8) | \n  < | move $a2, $s1 | \n  r | lui $v0, %hi(D_80078F5C) | lui $a1, %hi(D_80078F5C)\n  r | addiu $v0, $v0, %lo(D_80078F5C) | addiu $a1, $a1, %lo(D_80078F5C)\n  o | sw $v0, 0x34($s2) | lui $s1, %hi(D_80078EF8)\n  o |  | addiu $s1, $s1, %lo(D_80078EF8)\n  r | move $a1, $v0 | move $a2, $s1\n  o |  | lw $a1, 0x34($s2)\n  o | lw $a1, 0x34($s2) | \n  o |  | lhu $v1, 0x16($s0)\n  o | lhu $v1, 0x16($s0) | \n  o | srl $a0, $a0, 1 | \n  o |  | srl $a0, $a0, 1\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v0 (2 rows):\n  $s1 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 74 (1.00), pseudo 75 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $a1 (1 row):\n\nTried (approach: score):\n  - saved KMC baseline: 615\n  - SN64 GCC 2.8.1 exact profile, closer source: 385 (trial 3af26ad94b277473c99f)\n  - SN local for D_80078EF8 across both calls: 385, unchanged (83ee588d788e68c83a14)\n  - SN move EF8 address assignment before callback: 545 (58a65f182540b572ffac)\n  - SN local for field 0x34 store and first helper arg: 385, unchanged (ea54eccdc4a9799ebb53)\n  - SN matched func_80036F08 prototype: 385, unchanged (7e7cb39a349ccc7ae8af)\n  - SN combined EF8/F5C address locals: 385, unchanged (e320687cbd0ed58e379a)\n  - SN typed arg0 context record: 385, unchanged (298cce9d6caf8d24ee5c)\n  - SN void* field/local for 0x34: 385, unchanged (07f6ad91040f3ea34709)\n  - SN early-return guard: 385, unchanged (279b0b8e5f8fae512140)\n  - SN explicit 32-bit casts for helper integer arguments: 1225 (8afbdaa5e5b91db861b1)\n  - whole closer SN source under KMC: 2330 (attempt 184683624459)\n  - corrected func_8003E740 signature and arg0 on saved KMC source: 615, tied (attempt 184683624466)\n  - add field 0x34 store through local on corrected KMC source: 715 (attempt 184683624472)\n  - void* type for that field local: 715, unchanged (attempt 184683624474)\n  - direct field 0x34 store: 715, unchanged (attempt 184683624476)\n\nFindings:\nCurrent saved best 615 under KMC GCC 2.7.2. The historical best source omits the verified arg0 argument to matched void func_8003E740(void *); the tied 615 source /tmp/dd-br-dec12-5p/callee_arg_only.c fixes it and is the source for this handoff. The visible caller func_8003ECB8 carries its incoming a0 unchanged into jal func_8003E99C but its matched C omits an argument; this one caller does not establish the general ABI or exclude indirect callers. Closest source under mapped SN64 GCC 2.8.1 profile is 385. Exact SN pass dump is preserved at /tmp/br-func_8003E99C-evidence/passes385. Remaining SN difference is scheduling/register preference: target computes D_80078EF8 address in s1 in the callback delay slot and completes it/moves to a2 before constructing D_80078F5C in v0, storing arg0+0x34, then moving v0 to a1; candidate constructs D_80078F5C directly in a1 before the EF8 low half. Single/combined target-backed locals, matched helper prototype, record typing and guard rewrite did not alter code; explicit pointer-to-word casts and moving address setup before the guard regressed. Field readback and synthetic register hints were held for alias/semantic reasons.",
-  "by": "manual-49ecc378636d4889",
-  "created_at": 1797044161.078,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
- },
- {
-  "function": "initSpriteGroup",
-  "text": "handed off at 615: see the note (16 approaches tried)",
-  "by": "manual-49ecc378636d4889",
-  "created_at": 1797044161.095922,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
- },
- {
   "function": "handleNameEntryMessage",
   "text": "Hand-off of func_800183C4: best 265 (14 differing rows) in /tmp/terra1t-pointer.c.\n\nRemaining rows (marker | target | candidate):\n  r | lbu $v1, 0x20($a1) | lbu $a0, 0x20($a1)\n  i | bne $a3, $v0, 0x118 | bne $a3, $v0, 0x114\n  < | move $a2, $a1 | \n  r | addiu $v1, $v1, 1 | addiu $a0, $a0, 1\n  < | lui $v0, 0x2aaa | \n  r | addiu $v1, $v1, 5 | addiu $a0, $a0, 5\n  r | mult $v1, $v0 | mult $a0, $v0\n  r | sra $v0, $v1, 0x1f | sra $v1, $a0, 0x1f\n  r | mfhi $t0 | mfhi $a2\n  r | subu $a0, $t0, $v0 | subu $v1, $a2, $v1\n  r | sll $v0, $a0, 1 | sll $v0, $v1, 1\n  r | addu $v0, $v0, $a0 | addu $v0, $v0, $v1\n  r | subu $a0, $v1, $v0 | subu $a0, $a0, $v0\n  r | sb $a0, 0x1f($a2) | sb $a0, 0x1f($a1)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v1 (6 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 90 (0.33), pseudo 91 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 90 (0.33), pseudo 91 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 85 (1.60), pseudo 87 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 85 (1.60), pseudo 87 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 85 (1.60), pseudo 87 (0.38)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 93 (0.50), pseudo 94 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 93 (0.50), pseudo 94 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 93 (0.50), pseudo 94 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $t0 (2 rows):\n  $a1 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 16 takes parameter 2 ($a1).\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - Added target-required default return and typed controller pointer, SN281 score 635 to 265\n  - Shared modulo expression 770, signed int spelling tied 265, remainder families generated no children\n  - SN272 0004 and 0",
   "by": "manual-3f74e41bcf7f482e",
@@ -14451,14 +14425,6 @@
   "score_after": 1235
  },
  {
-  "function": "initSpriteGroup",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler: best 375 (94.8%) with: func_8003E740(arg0); tmp=&D_80078EF8 (local void*); arg0->0x34=&D_80078F5C; arg0->4=arg0+0x34; arg0->0x38..0x54 = &D_80078F64..&D_80078F9C; *arg0=2; func_80036F08(&D_8008C250,&D_80078F5C,tmp,0); func_80036F08(&D_8008BCD0,arg0->0x34,tmp,0); two s16 stores to D_8008BCD0+0x10/+0x12. Remaining: target computes &D_80078EF8 into s1 before the F5C load and passes it as a2; stores of 0x34 come before the move a1. Moving *arg0=2 earlier gave 385/395. Own-profile (gcc-2.7.2-kmc) best 615 unchanged.",
-  "by": "claude-haiku-69",
-  "created_at": 1797220536.3420851,
-  "score_before": 615,
-  "score_after": 615
- },
- {
   "function": "initPlayerSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler: best 1905 (74.3%) with Blk16 (s32 w[4]) pointer-compare copy loops: dst=arg0+0x18, src=D_8007DA48 up to +0x1C0; tail word; then dst=arg0+0x1DC copy from D_8007F618 up to +0x50; a1..a3 = D_8007F618[20..22] stored at dst. Index-based loops scored 3685. Remaining: target uses a shared base register for both copies and loads D_8007F618 before the second loop; register allocation and the tail store order differ. Own-profile not tried.",
   "by": "claude-haiku-69",
@@ -14735,14 +14701,6 @@
   "created_at": 1797267998.981075,
   "score_before": 2392,
   "score_after": 1722
- },
- {
-  "function": "initSpriteGroup",
-  "text": "Profile probe: this saved C scores 375 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268003.6055481,
-  "score_before": 615,
-  "score_after": 375
  },
  {
   "function": "func_8001FCF0",
@@ -16431,15 +16389,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
  },
  {
-  "function": "initSpriteGroup",
-  "text": "Not matched. Best stays the saved 375 under sn-n64-281 via try_compiler with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (re-verified this session, still 375, 94.8%). Remaining diff in that C: the target keeps tmp (s1 = &D_80078EF8, computed with addiu after the lui) live and passes it as the 3rd arg to the first func_80036F08 call, while the value &D_80078F5C is materialised in v0 and used for both the 0x34 store and the a1 arg; in ours the lui/addiu for D_80078F5C go into a1 and the 0x34 store is scheduled after the calls. Also the target uses s2 for arg0 and s0 for the constant 2, ours the reverse. Tried: storing &D_80078F5C through a local p and passing p to the first call (2325 under the function's own profile; the function's own profile scores worse than the 375 profile, so compare only under try_compiler). Next step: under try_compiler, reorder so the 0x34 store follows the first func_80036F08 call (the call's 2nd arg is the same &D_80078F5C value), then check the 16-byte block of 0x38..0x54 stores against the target's order.",
-  "by": "claude-haiku-69",
-  "created_at": 1797280057.815736,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
- },
- {
   "function": "func_800300D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays saved 440 (sn-n64-281 via try_compiler, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 94.1%, re-verified). Loop shape finding: a top-tested loop written with goto labels (loop1: if (i>=100) goto done1; body; p += 0x5C; i++; goto loop1) matches the target's slti/beql-at-top and j-back-edge layout, but it scores 539 under that profile because the frame is 0x28 vs 0x20 and the loop is missing the lui s3 hoisted before the loop. Adding cnt = &D_8007DA40 gives the s3 hoist but loads via lw ($s3) instead of lw %lo(D_8007DA40)($s3), and scores 470 when placed after the func_8002AAC0 call (730 when before it). Next step: under try_compiler, find a spelling that makes the global load use %lo(D_8007DA40)($s3) with s3 = lui-only base (e.g. a data-typed array reference like ((s32 *)D_8007DA40-array)[0]), keeping the goto-labelled loop; then check the block order around the 0x64 compare and the final func_80012BA4 loop.",
   "by": "claude-haiku-69",
@@ -17375,15 +17324,6 @@
   "score_before": 1230,
   "score_after": 475,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
- },
- {
-  "function": "initSpriteGroup",
-  "text": "Profile probe: this saved C scores 375 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743788.5602329,
-  "score_before": 615,
-  "score_after": 375,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
  },
  {
   "function": "func_80050090",
@@ -20769,5 +20709,65 @@
   "score_before": 590,
   "score_after": 530,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
+ },
+ {
+  "function": "initSpriteGroup",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345636.214421,
+  "score_before": 615,
+  "score_after": 385
+ },
+ {
+  "function": "initSpriteGroup",
+  "text": "Hand-off of func_8003E99C: best 615 (14 differing rows) in /tmp/dd-br-dec12-5p/callee_arg_only.c.\n\nRemaining rows (marker | target | candidate):\n  o | lui $s1, %hi(D_80078EF8) | nop\n  o | addiu $s1, $s1, %lo(D_80078EF8) | \n  < | move $a2, $s1 | \n  r | lui $v0, %hi(D_80078F5C) | lui $a1, %hi(D_80078F5C)\n  r | addiu $v0, $v0, %lo(D_80078F5C) | addiu $a1, $a1, %lo(D_80078F5C)\n  o | sw $v0, 0x34($s2) | lui $s1, %hi(D_80078EF8)\n  o |  | addiu $s1, $s1, %lo(D_80078EF8)\n  r | move $a1, $v0 | move $a2, $s1\n  o |  | lw $a1, 0x34($s2)\n  o | lw $a1, 0x34($s2) | \n  o |  | lhu $v1, 0x16($s0)\n  o | lhu $v1, 0x16($s0) | \n  o | srl $a0, $a0, 1 | \n  o |  | srl $a0, $a0, 1\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v0 (2 rows):\n  $s1 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 74 (1.00), pseudo 75 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $a1 (1 row):\n\nTried (approach: score):\n  - saved KMC baseline: 615\n  - SN64 GCC 2.8.1 exact profile, closer source: 385 (trial 3af26ad94b277473c99f)\n  - SN local for D_80078EF8 across both calls: 385, unchanged (83ee588d788e68c83a14)\n  - SN move EF8 address assignment before callback: 545 (58a65f182540b572ffac)\n  - SN local for field 0x34 store and first helper arg: 385, unchanged (ea54eccdc4a9799ebb53)\n  - SN matched func_80036F08 prototype: 385, unchanged (7e7cb39a349ccc7ae8af)\n  - SN combined EF8/F5C address locals: 385, unchanged (e320687cbd0ed58e379a)\n  - SN typed arg0 context record: 385, unchanged (298cce9d6caf8d24ee5c)\n  - SN void* field/local for 0x34: 385, unchanged (07f6ad91040f3ea34709)\n  - SN early-return guard: 385, unchanged (279b0b8e5f8fae512140)\n  - SN explicit 32-bit casts for helper integer arguments: 1225 (8afbdaa5e5b91db861b1)\n  - whole closer SN source under KMC: 2330 (attempt 184683624459)\n  - corrected func_8003E740 signature and arg0 on saved KMC source: 615, tied (attempt 184683624466)\n  - add field 0x34 store through local on corrected KMC source: 715 (attempt 184683624472)\n  - void* type for that field local: 715, unchanged (attempt 184683624474)\n  - direct field 0x34 store: 715, unchanged (attempt 184683624476)\n\nFindings:\nCurrent saved best 615 under KMC GCC 2.7.2. The historical best source omits the verified arg0 argument to matched void func_8003E740(void *); the tied 615 source /tmp/dd-br-dec12-5p/callee_arg_only.c fixes it and is the source for this handoff. The visible caller func_8003ECB8 carries its incoming a0 unchanged into jal func_8003E99C but its matched C omits an argument; this one caller does not establish the general ABI or exclude indirect callers. Closest source under mapped SN64 GCC 2.8.1 profile is 385. Exact SN pass dump is preserved at /tmp/br-func_8003E99C-evidence/passes385. Remaining SN difference is scheduling/register preference: target computes D_80078EF8 address in s1 in the callback delay slot and completes it/moves to a2 before constructing D_80078F5C in v0, storing arg0+0x34, then moving v0 to a1; candidate constructs D_80078F5C directly in a1 before the EF8 low half. Single/combined target-backed locals, matched helper prototype, record typing and guard rewrite did not alter code; explicit pointer-to-word casts and moving address setup before the guard regressed. Field readback and synthetic register hints were held for alias/semantic reasons.",
+  "by": "manual-49ecc378636d4889",
+  "created_at": 1797044161.078,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
+ },
+ {
+  "function": "initSpriteGroup",
+  "text": "handed off at 615: see the note (16 approaches tried)",
+  "by": "manual-49ecc378636d4889",
+  "created_at": 1797044161.095922,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
+ },
+ {
+  "function": "initSpriteGroup",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler: best 375 (94.8%) with: func_8003E740(arg0); tmp=&D_80078EF8 (local void*); arg0->0x34=&D_80078F5C; arg0->4=arg0+0x34; arg0->0x38..0x54 = &D_80078F64..&D_80078F9C; *arg0=2; func_80036F08(&D_8008C250,&D_80078F5C,tmp,0); func_80036F08(&D_8008BCD0,arg0->0x34,tmp,0); two s16 stores to D_8008BCD0+0x10/+0x12. Remaining: target computes &D_80078EF8 into s1 before the F5C load and passes it as a2; stores of 0x34 come before the move a1. Moving *arg0=2 earlier gave 385/395. Own-profile (gcc-2.7.2-kmc) best 615 unchanged.",
+  "by": "claude-haiku-69",
+  "created_at": 1797220536.3420851,
+  "score_before": 615,
+  "score_after": 615
+ },
+ {
+  "function": "initSpriteGroup",
+  "text": "Profile probe: this saved C scores 375 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268003.6055481,
+  "score_before": 615,
+  "score_after": 375
+ },
+ {
+  "function": "initSpriteGroup",
+  "text": "Not matched. Best stays the saved 375 under sn-n64-281 via try_compiler with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (re-verified this session, still 375, 94.8%). Remaining diff in that C: the target keeps tmp (s1 = &D_80078EF8, computed with addiu after the lui) live and passes it as the 3rd arg to the first func_80036F08 call, while the value &D_80078F5C is materialised in v0 and used for both the 0x34 store and the a1 arg; in ours the lui/addiu for D_80078F5C go into a1 and the 0x34 store is scheduled after the calls. Also the target uses s2 for arg0 and s0 for the constant 2, ours the reverse. Tried: storing &D_80078F5C through a local p and passing p to the first call (2325 under the function's own profile; the function's own profile scores worse than the 375 profile, so compare only under try_compiler). Next step: under try_compiler, reorder so the 0x34 store follows the first func_80036F08 call (the call's 2nd arg is the same &D_80078F5C value), then check the 16-byte block of 0x38..0x54 stores against the target's order.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280057.815736,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
+ },
+ {
+  "function": "initSpriteGroup",
+  "text": "Profile probe: this saved C scores 375 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743788.5602329,
+  "score_before": 615,
+  "score_after": 375,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c11cd502d115c01becd476ab4b1633007bd9252c5c5bceff75b3548334e77a27"
  }
 ]

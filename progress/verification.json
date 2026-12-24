@@ -128507,6 +128507,108 @@
    "vram": 2147689332,
    "unit": "local_source_184683594418",
    "mode": "rom"
+  },
+  "initSpriteGroup": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798082259.395243,
+   "attempt_id": 184683632922,
+   "source_sha256": "c07a5cfd77fba0d141956a023e62cdd4e8e6a5230bb64bbd38fc139e75825d9a",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 423,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c++",
+    "context_unit": "local_source_184683594576",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "c88141ae7cebfe20aa6c21e051c500d1e9ea87f7bb0d0d5ff12dd14edc0ecd22",
+   "relocations_sha256": "cfaf5cf8bacaacf7a232ea39331a946e6f7f6965d044cdbd34ed8e17445f48b3",
+   "vram": 2147740060,
+   "unit": "local_source_184683594576",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -130210,7 +130312,8 @@
   "e0069140ed133423b1ef55d2116baec702736cb9d356bba949843b6b3e92b87d": "typedef struct { f64 x; f64 y; f64 z; } Vec3d_func80042D28;\n\nVec3d_func80042D28 *func_80042D28(Vec3d_func80042D28 *result, Vec3d_func80042D28 lhs, Vec3d_func80042D28 rhs)\n{\n    Vec3d_func80042D28 difference;\n\n    difference.x = lhs.x - rhs.x;\n    difference.y = lhs.y - rhs.y;\n    difference.z = lhs.z - rhs.z;\n    *result = difference;\n    return result;\n}\n",
   "098336a21c0b8010639e153e23af4be4e5906eef54c3a53d5c8fa9b164e9693d": "s32 setTempoEventLayout();\ns32 func_800233FC();\nvoid *findFirstSetBitEntry();\ns32 sprintfToBuffer();\ntypedef struct { char pad0[0x18]; u8 type; char pad19[0x2C - 0x19]; u8 mask; char pad2D[0x5C - 0x2D]; } PlayerName;\ntypedef struct { char pad0[0x14]; char name[0x1C4 - 0x14]; } PlayerRec;\ntypedef struct { char pad0[0x4C]; } Tempo;\ntypedef struct { char *text; char pad4[0xC]; } Entry;\ntypedef struct { char pad0[0x20]; s16 x20; char pad22[0x2E]; char text[1][0x20]; } Menu;\nextern char D_80078694[];\nextern char D_8007869C[];\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern PlayerName playerNames[];\nextern Tempo tempoEventTable[];\nextern char D_8008AFB0[];\nextern Entry D_8008E670[];\nextern char D_8008E9B0[];\nvoid buildPlayerMenuEntries(Menu *menu)\n{\n  s32 i;\n  s32 j;\n\n  i = 0;\n  for (;;) {\n    if (i < D_8007DA40) {\n      PlayerName *p = &playerNames[i];\n      PlayerRec *r = &playerRecs[i];\n    if ((p->type ^ 2) == 0)\n    {\n      sprintfToBuffer(menu->text[i], D_80078694, r->name);\n    }\n    else\n    {\n      sprintfToBuffer(menu->text[i], D_8007869C, findFirstSetBitEntry(D_8008E9B0, p->mask), r->name);\n    }\n    D_8008E670[i].text = menu->text[i];\n    i++;\n    continue;\n    }\n    break;\n  }\n  func_800233FC(menu, menu->x20);\n  j = 0;\n  for (;;) {\n    if (j < D_8007DA40) {\n      if ((playerNames[j].type ^ 2) == 0)\n      {\n        setTempoEventLayout(&tempoEventTable[j], D_8008AFB0, -1, -1, 2);\n      }\n      j++;\n      continue;\n    }\n    break;\n  }\n}\n",
   "58172cb7dc5981e177bdff687a01549841438c54e399d8baa44679a0e6a220a8": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\nextern char sentinelNode[];\nextern char D_8008FE44[];\ns32 isSmallBlockModified();\ns32 applyAudioSettings();\ns32 func_80023FBC();\ns32 setObjectPos(void *, float, float, float);\n\nvoid func_8002BC5C(void *arg0, u8 arg1, s32 arg2, s32 arg3) {\n    switch (arg2) {\n    case 0x20B:\n        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);\n        applyAudioSettings(&spareSlotTable);\n        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);\n        break;\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        if (isSmallBlockModified(&spareSlotTable) == 0) {\n            *(void **)((u8 *)arg0 + 0x34) = sentinelNode;\n        }\n        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);\n        break;\n    }\n    func_80023FBC(arg0, arg1, arg2, arg3);\n}\n\n",
-  "d0844038a1ad12b5e3b393e70b1dff2689aec21015e02d930ef495191a454025": "s32 randRange(s32);\nextern s32 D_8008F09C;\n\nvoid func_80032374(void *arg0, void *arg1) {\n    s32 pin = *(s16 *)((u8 *)arg1 + 2) - 0x80;\n    s32 n = -pin;\n    s32 amount;\n    s32 sign;\n    f32 r;\n    f32 scale;\n    f32 v;\n\n    if (n < 0) {\n        amount = pin;\n        sign = -1;\n    } else {\n        amount = n;\n        sign = 1;\n    }\n    r = (f32)randRange(10000) * 0.00005 / 10000.0;\n    *(f64 *)((u8 *)arg0 + 0x348) -= *(f64 *)((u8 *)arg0 + 0x348) * r;\n    *(f64 *)((u8 *)arg0 + 0x340) += *(f64 *)((u8 *)arg0 + 0x340) * r;\n    if (amount < 5) {\n        scale = n * 0.25f;\n        v = (f32)randRange(10000) * scale * 0.00125 / 10000.0;\n    } else if (amount < 0x11) {\n        scale = n * 0.0625f;\n        v = (f32)((f32)randRange(10000) * scale * 0.008 / 10000.0) + (f32)(sign * 0.00125);\n    } else {\n        scale = n * 0.0625f;\n        v = (f32)((f32)randRange(10000) * scale * 0.035 / 10000.0) + (f32)(sign * 0.00925);\n    }\n    *(s32 *)((u8 *)arg0 + 0x360) = 0;\n    *(f64 *)((u8 *)arg0 + 0x340) += *(f64 *)((u8 *)arg0 + 0x348) * v;\n    *(s32 *)((u8 *)arg0 + 0x364) = D_8008F09C;\n}\n"
+  "d0844038a1ad12b5e3b393e70b1dff2689aec21015e02d930ef495191a454025": "s32 randRange(s32);\nextern s32 D_8008F09C;\n\nvoid func_80032374(void *arg0, void *arg1) {\n    s32 pin = *(s16 *)((u8 *)arg1 + 2) - 0x80;\n    s32 n = -pin;\n    s32 amount;\n    s32 sign;\n    f32 r;\n    f32 scale;\n    f32 v;\n\n    if (n < 0) {\n        amount = pin;\n        sign = -1;\n    } else {\n        amount = n;\n        sign = 1;\n    }\n    r = (f32)randRange(10000) * 0.00005 / 10000.0;\n    *(f64 *)((u8 *)arg0 + 0x348) -= *(f64 *)((u8 *)arg0 + 0x348) * r;\n    *(f64 *)((u8 *)arg0 + 0x340) += *(f64 *)((u8 *)arg0 + 0x340) * r;\n    if (amount < 5) {\n        scale = n * 0.25f;\n        v = (f32)randRange(10000) * scale * 0.00125 / 10000.0;\n    } else if (amount < 0x11) {\n        scale = n * 0.0625f;\n        v = (f32)((f32)randRange(10000) * scale * 0.008 / 10000.0) + (f32)(sign * 0.00125);\n    } else {\n        scale = n * 0.0625f;\n        v = (f32)((f32)randRange(10000) * scale * 0.035 / 10000.0) + (f32)(sign * 0.00925);\n    }\n    *(s32 *)((u8 *)arg0 + 0x360) = 0;\n    *(f64 *)((u8 *)arg0 + 0x340) += *(f64 *)((u8 *)arg0 + 0x348) * v;\n    *(s32 *)((u8 *)arg0 + 0x364) = D_8008F09C;\n}\n",
+  "c07a5cfd77fba0d141956a023e62cdd4e8e6a5230bb64bbd38fc139e75825d9a": "typedef int s32; typedef short s16; typedef unsigned short u16; typedef unsigned char u8;\n\ntypedef struct {\n    s32 initialized;\n    void **names;\n    u8 pad8[0x2C];\n    void *namesBuf[9];\n} SpriteGroup;\n\ntypedef struct {\n    u8 pad0[0x10];\n    s16 x;\n    s16 y;\n    u8 pad14[2];\n    u16 width;\n    u16 height;\n} Sprite;\n\nvoid freeSpriteGroup(void *);\nint initSprite(void *, void *, void *, void *);\nextern s32 spriteTag;\nextern s32 D_80078F5C, D_80078F64, D_80078F6C, D_80078F74, D_80078F7C, D_80078F84, D_80078F8C, D_80078F94, D_80078F9C;\nextern Sprite D_8008BCD0;\nextern Sprite D_8008C250;\n\nvoid initSpriteGroup(SpriteGroup *group) {\n    if (group->initialized != 2) {\n        freeSpriteGroup(group);\n        group->initialized = 2;\n        group->names = group->namesBuf;\n        group->namesBuf[0] = &D_80078F5C;\n        group->namesBuf[1] = &D_80078F64;\n        group->namesBuf[2] = &D_80078F6C;\n        group->namesBuf[3] = &D_80078F74;\n        group->namesBuf[4] = &D_80078F7C;\n        group->namesBuf[5] = &D_80078F84;\n        group->namesBuf[6] = &D_80078F8C;\n        group->namesBuf[7] = &D_80078F94;\n        group->namesBuf[8] = &D_80078F9C;\n        initSprite(&D_8008C250, group->namesBuf[0], &spriteTag, 0);\n        initSprite(&D_8008BCD0, group->namesBuf[0], &spriteTag, 0);\n        D_8008BCD0.x = 0x19F - (D_8008BCD0.width >> 1);\n        D_8008BCD0.y = 0x64 - (D_8008BCD0.height >> 1);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
