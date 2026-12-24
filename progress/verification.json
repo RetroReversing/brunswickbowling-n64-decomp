@@ -137216,6 +137216,108 @@
    "vram": 2147599072,
    "unit": "code_8000EBB0_01C0BC",
    "mode": "rom"
+  },
+  "func_8002E674": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "d548f2c118b2e4618f0d03d5cac408037f10f9c100ffc85a113d3be42a6e2bbb",
+   "recorded_at": 1798122880.958689,
+   "attempt_id": 184683633115,
+   "source_sha256": "0ec71ca777b1e232b988f5420b84899a5f8abe28bc35b8e0f609d45d29c84ce9",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 464,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594343",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "8dc771c029e952ffc17d49d3573af97a90dfa51f4f2614b7395b71e119117665",
+   "relocations_sha256": "79d189f9860e313c2ad79d5230f87520825de98ab93bc4b066fe63bc5d8da162",
+   "vram": 2147673716,
+   "unit": "local_source_184683594343",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -139006,7 +139108,8 @@
   "e93a7e5f08717c5bada106eba055c57bc0eee32becf7c6d3906428de31fc4c03": "struct Node;\ntypedef struct Node { struct Node *prev; struct Node *next; } Node;\ntypedef struct { Node link; char pad8[0xC]; s32 active; } Screen;\ntypedef struct { char pad0[0x9C]; s32 f9C; s32 fA0; } ScoreScreen;\ntypedef struct { char pad0[0x12]; s16 f12; } Voice;\ntypedef struct { Node *p; s32 pad; } Slot;\ns32 func_800149E4();\ns32 queueItem();\ns32 listInsertAfter();\ns32 startVoiceRequest();\ns32 pushObjectSlot();\nextern char D_800825D8[];\nextern Node D_80082F78;\nextern char D_800833B0[];\nextern ScoreScreen scoreScreenObj;\nextern u8 pressStartHidden;\nextern char gameState[];\nextern Voice D_8008C8F4;\nextern char hudRec[];\n\ns32 func_80022624(Screen *screen, s32 arg1, s32 arg2) {\n    Slot slot[5];\n    char *head;\n    char *state;\n\n    if (pressStartHidden != 0) {\n        return 1;\n    }\n    if (arg2 != 0x209) {\n        return 1;\n    }\n    ((void **)*(void **)screen)[1] = ((void **)screen)[1];\n    ((void **)((void **)screen)[1])[0] = *(void **)screen;\n    screen->active = 0;\n    slot[1].p = &D_80082F78;\n    slot[4].p = &D_80082F78;\n    slot[3].p = &D_80082F78;\n    state = gameState;\n    head = state + 8;\n    listInsertAfter(&D_80082F78, &head);\n    slot[2].p = slot[3].p;\n    slot[0].p = slot[1].p;\n    queueItem(&D_80082F78, D_800833B0);\n    D_8008C8F4.f12 = 0x14;\n    startVoiceRequest(&D_8008C8F4, 0);\n    func_800149E4(D_800825D8);\n    scoreScreenObj.f9C = 1;\n    scoreScreenObj.fA0 = 1;\n    pushObjectSlot(hudRec, 5);\n    return 0;\n}\n",
   "f27cd85fd6f9f142a3f4e6dae0cbf2872f4677d1189ffef49884bc836d395689": "extern void runPfsSlotOpWithWait(void *, void *, s32, s32);\nextern void memsetBytes(void *, s32, s32);\nextern char pfsOpState[];\n\ntypedef struct { u8 data[0x94C]; } SaveSlot;\ntypedef struct {\n    u8 pad0[0x1B3A];\n    SaveSlot slots[6];\n} SaveFile;\n\nvoid deleteSaveSlot(SaveFile *arg0, s32 arg1) {\n    s32 i;\n\n    for (i = arg1; i < 5; i++) {\n        arg0->slots[i] = *(arg0->slots + i + 1);\n    }\n    memsetBytes(&arg0->slots[5], 0, sizeof(SaveSlot));\n    runPfsSlotOpWithWait(pfsOpState, (u8 *)arg0 + 0x1680, 0, -1);\n}\n",
   "ef624b23315a5f21658a4da4d1844c14f1431e7f0014dfc595c07996005b668c": "typedef struct {\n    s32 busy;\n    s32 unk4;\n    s32 mode;\n    u8 pad[0x60];\n    s32 results[4];\n} PfsOpStateView;\n\nextern char pfsOpState[];\nextern s32 D_8009C5D0;\nextern u8 D_8009D5C4;\ns32 func_80040188();\n\nvoid func_8004152C(s32 action, s32 value) {\n    u8 buf[0x80];\n\n    switch (action) {\n    case 1:\n        if (value == 2 || ((PfsOpStateView *) pfsOpState)->results[D_8009C5D0] == -1) {\n            func_80040188(pfsOpState, D_8009C5D0, value);\n            ((PfsOpStateView *) pfsOpState)->mode = action;\n            return;\n        }\n        break;\n    case 2:\n        if (value == 2) {\n            ((PfsOpStateView *) pfsOpState)->mode = 1;\n            return;\n        }\n        break;\n    case 3:\n        if (value == 0) {\n            value = 9;\n        }\n        break;\n    }\n    func_80040188(pfsOpState, D_8009C5D0, value);\n    D_8009C5D0 = (D_8009C5D0 + 1) % 4;\n    if (D_8009C5D0 == 1 && (D_8009D5C4 & 8)) {\n        D_8009C5D0 = 4;\n        func_80040188(pfsOpState, 1, 10);\n        func_80040188(pfsOpState, 2, 10);\n        func_80040188(pfsOpState, 3, 10);\n    }\n    ((PfsOpStateView *) pfsOpState)->mode = 0;\n}\n",
-  "211201a4c50e679a05cc0033591ef75490f9921bb77ce75b903c09764429c21c": "typedef struct { s32 count; s32 visible; void *data; char *text; } SelectEntry;\nvoid initMenuRecord();\nvoid func_80023634();\nextern s32 D_800749A4;\nextern s32 D_80081B60;\nextern s32 D_80083014;\nextern s32 D_80083060;\nextern s32 *selectMenuListPtr;\nextern s32 selectMenuOwner;\nextern s32 D_8008CEB0;\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\n\nvoid func_8001C2E0(s32 arg0) {\n    s32 *list;\n    s32 i;\n\n    list = &D_80083060;\n    D_80081B60 = 2;\n    initMenuRecord(arg0);\n    func_80023634(arg0, &D_800749A4, &D_80083014, 4, list, 0);\n    selectMenuOwner = arg0;\n    selectMenuListPtr = list;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].count = 5;\n        selectMenuEntries[i].visible = 1;\n        selectMenuEntries[i].data = &D_8008CEB0;\n    }\n}\n"
+  "211201a4c50e679a05cc0033591ef75490f9921bb77ce75b903c09764429c21c": "typedef struct { s32 count; s32 visible; void *data; char *text; } SelectEntry;\nvoid initMenuRecord();\nvoid func_80023634();\nextern s32 D_800749A4;\nextern s32 D_80081B60;\nextern s32 D_80083014;\nextern s32 D_80083060;\nextern s32 *selectMenuListPtr;\nextern s32 selectMenuOwner;\nextern s32 D_8008CEB0;\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\n\nvoid func_8001C2E0(s32 arg0) {\n    s32 *list;\n    s32 i;\n\n    list = &D_80083060;\n    D_80081B60 = 2;\n    initMenuRecord(arg0);\n    func_80023634(arg0, &D_800749A4, &D_80083014, 4, list, 0);\n    selectMenuOwner = arg0;\n    selectMenuListPtr = list;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].count = 5;\n        selectMenuEntries[i].visible = 1;\n        selectMenuEntries[i].data = &D_8008CEB0;\n    }\n}\n",
+  "0ec71ca777b1e232b988f5420b84899a5f8abe28bc35b8e0f609d45d29c84ce9": "void listInsertAfter(s32, s32 *);\nextern s32 D_8008BA98;\ntypedef struct { s32 a; s32 b; } H;\nvoid func_8002E674(s32 node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.a = node;\n    y.a = node;\n    z.a = node;\n    head = D_8008BA98;\n    listInsertAfter(node, &head);\n    w.a = z.a;\n    v.a = x.a;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
