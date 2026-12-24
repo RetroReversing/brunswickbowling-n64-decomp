@@ -8144,24 +8144,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
-  "function": "func_8001DAD8",
-  "text": "Historical best 1965 is semantically wrong: it advances the record pointer before the first scan read, whereas target reads record 0 before advancing; it initializes var_a2_entry but tests uninitialized var_a2 when no match, whereas target initializes found=0. It also uses signed overflow-prone callback limit/index arithmetic and synthetic wrappers. Clean target-backed KMC2482 attempt 184683624586 revision 0f639b6801c3466c61fa preserves callback reads, post-callback count snapshot, post-scan arg0+0x4c reload and modular arithmetic. Historical wrong best remains retained.",
-  "by": "manual-0798bcd3f762441a",
-  "created_at": 1797054696.140366,
-  "score_before": 3705,
-  "score_after": 2482,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
- },
- {
-  "function": "func_8001DAD8",
-  "text": "Update: corrected scan KMC1276 attempt 184683624588 revision e84ebd8d9597175003e0 replaced the defective historical 1965 source; first record is read before advance, found starts zero, and count snapshots/callback reloads and modular arithmetic follow target. SN833 trial 10bdfc8af0b4d351b0e3 records the same corrected source without applying profile.",
-  "by": "manual-0798bcd3f762441a",
-  "created_at": 1797054831.562819,
-  "score_before": 2482,
-  "score_after": 1276,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
- },
- {
   "function": "startLegalScreen",
   "text": "Hand-off of func_80022560: best 1155 (27 differing rows) in /tmp/brunswick-terra3x-evidence/correct-call.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x50 | addiu $sp, $sp, -0x28\n  i | sw $s1, 0x44($sp) | sw $s2, 0x20($sp)\n  r | move $s1, $a0 | move $s2, $a0\n  i | sw $s2, 0x48($sp) | sw $s1, 0x1c($sp)\n  r | addiu $s2, $zero, 1 | addiu $s1, $zero, 1\n  s | sw $ra, 0x4c($sp) | sw $ra, 0x24($sp)\n  s | sw $s0, 0x40($sp) | sw $s0, 0x18($sp)\n  r | sw $s2, %lo(D_80089100)($v0) | sw $s1, %lo(D_80089100)($v0)\n  r | move $a0, $s1 | move $a0, $s2\n  s | addiu $a1, $sp, 0x38 | addiu $a1, $sp, 0x10\n  i | lui $v0, %hi(D_8008BA90) | lui $v0, %hi(D_8008BA98)\n  i | addiu $v0, $v0, %lo(D_8008BA90) | addiu $v0, $v0, %lo(D_8008BA98)\n  < | addiu $v0, $v0, 8 | \n  < | sw $s1, 0x18($sp) | \n  < | sw $s1, 0x30($sp) | \n  < | sw $s1, 0x28($sp) | \n  s | sw $v0, 0x38($sp) | sw $v0, 0x10($sp)\n  < | lw $v0, 0x28($sp) | \n  < | lw $v1, 0x18($sp) | \n  < | sw $v0, 0x20($sp) | \n  < | sw $v1, 0x10($sp) | \n  r | sw $s2, 0x14($s1) | sw $s1, 0x14($s2)\n  s | lw $ra, 0x4c($sp) | lw $ra, 0x24($sp)\n  s | lw $s2, 0x48($sp) | lw $s2, 0x20($sp)\n  s | lw $s1, 0x44($sp) | lw $s1, 0x1c($sp)\n  s | lw $s0, 0x40($sp) | lw $s0, 0x18($sp)\n  s | addiu $sp, $sp, 0x50 | addiu $sp, $sp, 0x28\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s1 (3 rows):\n  why not $s1: block-local: local-alloc gives quantities registers in priority order and $s1 was taken or tied up in that block (also in $s1: pseudo 88 (0.11)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s1 where the target has $s2 (3 rows):\n  why not $s2: block-local: local-alloc gives quantities registers in priority order and $s2 was taken or tied up in that block (also in $s2: pseudo 80 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - target first argument D_8007D700 and exact list slot: 1155; correcting first arg alone 755 vs unsafe 722\n  - matched zero-argument func_80045278 diagnostic 2056; target explicitly initializes unused argument registers\n\nFindings:\nHistorical 722 passes arg0 to func_80011278, but target passes D_8007D700 and callee immediately reads through a0; do not use saved source unchanged. Target stack locals +18/+28/+30 and later copies +28 to +20 and +18 to +10 remain unexplained; only +38 escapes to linked-list helper. D_80083AF0 unit spans +0x9C; D_8008BA90 is split at +8 but object boundaries remain unproven. Evidence /tmp/brunswick-terra3x-evidence/.",
   "by": "manual-c81a3cf63ecf4224",
@@ -8232,24 +8214,6 @@
   "score_before": 12940,
   "score_after": 12625,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bc85cef6969489c098f65282997e285750e5786c8dfdc404bb7d1e93e236e4e4"
- },
- {
-  "function": "func_8001DAD8",
-  "text": "Hand-off of func_8001DAD8: best 1276 (36 differing rows) in /tmp/dd-8001dad8-evidence/scangoto.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $ra, 0x2c($sp) | \n  r | sw $s4, 0x28($sp) | sw $ra, 0x28($sp)\n  i | lui $s4, %hi(D_8007DA40) | lui $s3, %hi(D_80081B20)\n  < | lui $v0, %hi(D_8007DA48) | \n  i | addiu $s3, $v0, %lo(D_8007DA48) | addiu $s3, $s3, %lo(D_80081B20)\n  i | lh $s0, 0x4c($s2) | lh $a0, 0x70($v0)\n  o |  | lw $v0, 0x74($v0)\n  i | lh $a0, 0x70($v0) | lh $s0, 0x4c($s2)\n  o | lw $v0, 0x74($v0) | \n  r | move $a0, $a2 | move $a0, $zero\n  > |  | lui $a1, %hi(D_8007DA40)\n  r | lw $a1, %lo(D_8007DA40)($s4) | lw $a1, %lo(D_8007DA40)($a1)\n  | | move $v1, $s3 | lui $v1, %hi(D_8007DA48)\n  > |  | addiu $v1, $v1, %lo(D_8007DA48)\n  r | lh $v0, 0x4c($s2) | lh $v1, 0x4c($s2)\n  o |  | move $a1, $zero\n  r | subu $v0, $s1, $v0 | subu $v1, $s1, $v1\n  r | sll $v1, $v0, 2 | sll $v0, $v1, 2\n  r | addu $v1, $v1, $v0 | addu $v0, $v0, $v1\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  r | subu $v1, $v1, $v0 | subu $v0, $v0, $v1\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  < | lui $v0, %hi(D_80081B20) | \n  < | addiu $v0, $v0, %lo(D_80081B20) | \n  i | beqz $a2, 0xe0 | beqz $a2, 0xd8\n  r | addu $a0, $v1, $v0 | addu $a0, $v0, $s3\n  r | lui $v0, %hi(D_8008B038) | lui $a1, %hi(D_8008B038)\n  < | j func_8001DAD8+0xe4 | \n  r | addiu $a1, $v0, %lo(D_8008B038) | addiu $a1, $a1, %lo(D_8008B038)\n  o | move $a1, $zero | \n  s | lw $ra, 0x2c($sp) | lw $ra, 0x28($sp)\n  i | lw $s4, 0x28($sp) | lw $s3, 0x24($sp)\n  i | lw $s3, 0x24($sp) | lw $s2, 0x20($sp)\n  i | lw $s2, 0x20($sp) | lw $s1, 0x1c($sp)\n  i | lw $s1, 0x1c($sp) | lw $s0, 0x18($sp)\n  < | lw $s0, 0x18($sp) | \n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (2.67), pseudo 81 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (2.67), pseudo 81 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (2.67), pseudo 81 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (5 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (2.00), pseudo 84 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (2.00), pseudo 84 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $a1 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 155 puts a copy of pseudo 110 into $a1 for the call to func_800137B0 (insn 161), argument 2, C line 54. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $ra where the target has $s4 (1 row):\n  $zero where the targ",
-  "by": "manual-0798bcd3f762441a",
-  "created_at": 1797057555.896593,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
- },
- {
-  "function": "func_8001DAD8",
-  "text": "handed off at 1276: see the note (2 approaches tried)",
-  "by": "manual-0798bcd3f762441a",
-  "created_at": 1797057555.908657,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
  },
  {
   "function": "func_80027C44",
@@ -11436,14 +11400,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4b46a028b5827435745d828654126b31d03b92a03e64423f87b697c93061b2e4"
  },
  {
-  "function": "func_8001DAD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. sn-n64-281 try_compiler: saved 833 variant 833 (frame 0x38 with extra sw ra at 0x30; target 0x30 frame, ra at 0x2c; target uses lui s4=%hi(D_8007DA40) shared for count load and lui for D_8007DA48 cursor). Top-tested loop with goto labels is the right shape (target: slt/beqz at top, j back-edge). Variants with while/for loops scored 1465, 2075 (blez guard + bottom test: wrong shape).",
-  "by": "claude-haiku-69",
-  "created_at": 1797220412.94209,
-  "score_before": 1235,
-  "score_after": 1235
- },
- {
   "function": "initPlayerSlot",
   "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler: best 1905 (74.3%) with Blk16 (s32 w[4]) pointer-compare copy loops: dst=arg0+0x18, src=D_8007DA48 up to +0x1C0; tail word; then dst=arg0+0x1DC copy from D_8007F618 up to +0x50; a1..a3 = D_8007F618[20..22] stored at dst. Index-based loops scored 3685. Remaining: target uses a shared base register for both copies and loads D_8007F618 before the second loop; register allocation and the tail store order differ. Own-profile not tried.",
   "by": "claude-haiku-69",
@@ -11614,14 +11570,6 @@
   "created_at": 1797268016.65111,
   "score_before": 1718,
   "score_after": 1389
- },
- {
-  "function": "func_8001DAD8",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1153 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1235 under its own settings, so func_8001DAD8 now builds with it (this function only; score 1153). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268018.403574,
-  "score_before": 1235,
-  "score_after": 1153
  },
  {
   "function": "func_80032744",
@@ -12743,15 +12691,6 @@
   "created_at": 1797279615.262696,
   "score_before": 3267,
   "score_after": 3267
- },
- {
-  "function": "func_8001DAD8",
-  "text": "Not matched. Saved best 819 (prior agent, under the sn-n64-281 profile) is still the best. My clean rewrite (for-loop scan over D_8007DA40 entries of 0x1C4 bytes checking byte at +0x1B9 == index+1 ... found flag; dest = D_80081B20 + (index - arg0->0x4C)*0x4C; call func_800137B0(dest, found?D_8008B038:0, 0x1F6, 0x9B, 0); index++) has the right operations but scores 1888 and 2601. Frame 0x30 with six saved regs (ra,s4,s3,s2,s1,s0) is what the target uses; my versions use 0x38 or save the wrong regs. Target keeps cursor base (lui/addiu D_8007DA48) in s3 and count base lui in s4 across the loop, with the dest computed from D_80081B20 in a separate addiu. Also the early-out compares arg0 against D_800834E0 and D_80083534 before the loop. Next step: start from the saved 819 C, not my rewrite, and fix the cursor/count register hoisting (a cursor pointer declared before the for-loop, count taken from D_8007DA40 once into a local used as the loop bound, and keep the lh 0x4C reload before the dest computation).",
-  "by": "claude-haiku-69",
-  "created_at": 1797280021.8208199,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
  },
  {
   "function": "func_8003051C",
@@ -20769,5 +20708,66 @@
   "score_before": 9678,
   "score_after": 8645,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20c36d77900362101582f3437263c954aa1aa906c0152168f1f028e9c26a89b2"
+ },
+ {
+  "function": "func_8001DAD8",
+  "text": "Historical best 1965 is semantically wrong: it advances the record pointer before the first scan read, whereas target reads record 0 before advancing; it initializes var_a2_entry but tests uninitialized var_a2 when no match, whereas target initializes found=0. It also uses signed overflow-prone callback limit/index arithmetic and synthetic wrappers. Clean target-backed KMC2482 attempt 184683624586 revision 0f639b6801c3466c61fa preserves callback reads, post-callback count snapshot, post-scan arg0+0x4c reload and modular arithmetic. Historical wrong best remains retained.",
+  "by": "manual-0798bcd3f762441a",
+  "created_at": 1797054696.140366,
+  "score_before": 3705,
+  "score_after": 2482,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
+ },
+ {
+  "function": "func_8001DAD8",
+  "text": "Update: corrected scan KMC1276 attempt 184683624588 revision e84ebd8d9597175003e0 replaced the defective historical 1965 source; first record is read before advance, found starts zero, and count snapshots/callback reloads and modular arithmetic follow target. SN833 trial 10bdfc8af0b4d351b0e3 records the same corrected source without applying profile.",
+  "by": "manual-0798bcd3f762441a",
+  "created_at": 1797054831.562819,
+  "score_before": 2482,
+  "score_after": 1276,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
+ },
+ {
+  "function": "func_8001DAD8",
+  "text": "Hand-off of func_8001DAD8: best 1276 (36 differing rows) in /tmp/dd-8001dad8-evidence/scangoto.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $ra, 0x2c($sp) | \n  r | sw $s4, 0x28($sp) | sw $ra, 0x28($sp)\n  i | lui $s4, %hi(D_8007DA40) | lui $s3, %hi(D_80081B20)\n  < | lui $v0, %hi(D_8007DA48) | \n  i | addiu $s3, $v0, %lo(D_8007DA48) | addiu $s3, $s3, %lo(D_80081B20)\n  i | lh $s0, 0x4c($s2) | lh $a0, 0x70($v0)\n  o |  | lw $v0, 0x74($v0)\n  i | lh $a0, 0x70($v0) | lh $s0, 0x4c($s2)\n  o | lw $v0, 0x74($v0) | \n  r | move $a0, $a2 | move $a0, $zero\n  > |  | lui $a1, %hi(D_8007DA40)\n  r | lw $a1, %lo(D_8007DA40)($s4) | lw $a1, %lo(D_8007DA40)($a1)\n  | | move $v1, $s3 | lui $v1, %hi(D_8007DA48)\n  > |  | addiu $v1, $v1, %lo(D_8007DA48)\n  r | lh $v0, 0x4c($s2) | lh $v1, 0x4c($s2)\n  o |  | move $a1, $zero\n  r | subu $v0, $s1, $v0 | subu $v1, $s1, $v1\n  r | sll $v1, $v0, 2 | sll $v0, $v1, 2\n  r | addu $v1, $v1, $v0 | addu $v0, $v0, $v1\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  r | subu $v1, $v1, $v0 | subu $v0, $v0, $v1\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  < | lui $v0, %hi(D_80081B20) | \n  < | addiu $v0, $v0, %lo(D_80081B20) | \n  i | beqz $a2, 0xe0 | beqz $a2, 0xd8\n  r | addu $a0, $v1, $v0 | addu $a0, $v0, $s3\n  r | lui $v0, %hi(D_8008B038) | lui $a1, %hi(D_8008B038)\n  < | j func_8001DAD8+0xe4 | \n  r | addiu $a1, $v0, %lo(D_8008B038) | addiu $a1, $a1, %lo(D_8008B038)\n  o | move $a1, $zero | \n  s | lw $ra, 0x2c($sp) | lw $ra, 0x28($sp)\n  i | lw $s4, 0x28($sp) | lw $s3, 0x24($sp)\n  i | lw $s3, 0x24($sp) | lw $s2, 0x20($sp)\n  i | lw $s2, 0x20($sp) | lw $s1, 0x1c($sp)\n  i | lw $s1, 0x1c($sp) | lw $s0, 0x18($sp)\n  < | lw $s0, 0x18($sp) | \n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (2.67), pseudo 81 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (2.67), pseudo 81 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (2.67), pseudo 81 (2.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (5 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (2.00), pseudo 84 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 83 (2.00), pseudo 84 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $a1 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 155 puts a copy of pseudo 110 into $a1 for the call to func_800137B0 (insn 161), argument 2, C line 54. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $ra where the target has $s4 (1 row):\n  $zero where the targ",
+  "by": "manual-0798bcd3f762441a",
+  "created_at": 1797057555.896593,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
+ },
+ {
+  "function": "func_8001DAD8",
+  "text": "handed off at 1276: see the note (2 approaches tried)",
+  "by": "manual-0798bcd3f762441a",
+  "created_at": 1797057555.908657,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
+ },
+ {
+  "function": "func_8001DAD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. sn-n64-281 try_compiler: saved 833 variant 833 (frame 0x38 with extra sw ra at 0x30; target 0x30 frame, ra at 0x2c; target uses lui s4=%hi(D_8007DA40) shared for count load and lui for D_8007DA48 cursor). Top-tested loop with goto labels is the right shape (target: slt/beqz at top, j back-edge). Variants with while/for loops scored 1465, 2075 (blez guard + bottom test: wrong shape).",
+  "by": "claude-haiku-69",
+  "created_at": 1797220412.94209,
+  "score_before": 1235,
+  "score_after": 1235
+ },
+ {
+  "function": "func_8001DAD8",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1153 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1235 under its own settings, so func_8001DAD8 now builds with it (this function only; score 1153). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268018.403574,
+  "score_before": 1235,
+  "score_after": 1153
+ },
+ {
+  "function": "func_8001DAD8",
+  "text": "Not matched. Saved best 819 (prior agent, under the sn-n64-281 profile) is still the best. My clean rewrite (for-loop scan over D_8007DA40 entries of 0x1C4 bytes checking byte at +0x1B9 == index+1 ... found flag; dest = D_80081B20 + (index - arg0->0x4C)*0x4C; call func_800137B0(dest, found?D_8008B038:0, 0x1F6, 0x9B, 0); index++) has the right operations but scores 1888 and 2601. Frame 0x30 with six saved regs (ra,s4,s3,s2,s1,s0) is what the target uses; my versions use 0x38 or save the wrong regs. Target keeps cursor base (lui/addiu D_8007DA48) in s3 and count base lui in s4 across the loop, with the dest computed from D_80081B20 in a separate addiu. Also the early-out compares arg0 against D_800834E0 and D_80083534 before the loop. Next step: start from the saved 819 C, not my rewrite, and fix the cursor/count register hoisting (a cursor pointer declared before the for-loop, count taken from D_8007DA40 once into a local used as the loop bound, and keep the lh 0x4C reload before the dest computation).",
+  "by": "claude-haiku-69",
+  "created_at": 1797280021.8208199,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
  }
 ]
