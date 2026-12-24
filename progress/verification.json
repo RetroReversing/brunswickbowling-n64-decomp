@@ -129207,6 +129207,91 @@
    "vram": 2147810156,
    "unit": "local_source_184683594826",
    "mode": "rom"
+  },
+  "cosF64": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798085909.33344,
+   "attempt_id": 184683632948,
+   "source_sha256": "5e67c112b5563680fd59264dc810387c1a43ed6bdfc643eecd5664a393390cae",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 429,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683594980",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "14cd9007faaafcc212652f1b58134d1283b87bf77fe78939a1f918ec3168c495",
+   "relocations_sha256": "aa3572799d92eeb3b5125158ef9caf8442fb693cb3818eb1ce3c4642851ffe74",
+   "vram": 2147853344,
+   "unit": "local_source_184683594980",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -130917,7 +131002,8 @@
   "1b816d37d711c55fba762f27a0aa4a9f53148d81fbeac0f95444ce5114968fb0": "extern u8 pinScoringResetFlag;\nextern char pendingVoice[];\ns32 func_800244FC();\ntypedef struct { u8 pad[0x1E]; u8 m1E; } O;\n\ns32 func_80016468(O *o, char ch, s32 a2, s32 key) {\n    if (pinScoringResetFlag == 1 && key == 0x209 && (o->m1E == 0 || ch == o->m1E)) {\n        pendingVoice[0x30] = ch;\n        func_800244FC(pendingVoice, 0);\n        return 0;\n    }\n    return 1;\n}\n",
   "39d4193767166c7230f92557bcfe17327b814548a217903d048f0dd695932421": "s32 getModeAdjustedPoints(void *);\nvoid clearRosterEntry(void *);\nvoid setRandomSeed(s32);\nu32 randRange(s32);\nvoid sortPlayerOrder(void *, u8, u8 *);\ntypedef struct {\n    u8 pad0[0x18];\n    u8 kind;\n    u8 level;\n    u8 pad1A[0x1E];\n    u16 score;\n    u8 pad3A[0x22];\n} Rec;\nextern s32 D_8007DA40;\nextern Rec playerNames[];\nextern u8 playerOrder[];\n\nvoid func_800300D0(u8 *arg0)\n{\n    s32 i;\n    s32 range;\n\n    setRandomSeed((((arg0[0x14] << 8) + arg0[0x15]) * 0xC) & 0x7FFC);\n    i = 0;\n    for (;;) {\n        if (i < 100) {\n        if ((playerNames[i].kind ^ 2) != 0 || i < D_8007DA40) {\n            playerNames[i].score += 0xBB8;\n        } else {\n            range = (getModeAdjustedPoints(&playerNames[i]) & 0xFF) * 10;\n            range += 20;\n            if (playerNames[i].level < 7) {\n                range += 5;\n            }\n            playerNames[i].score += randRange(range);\n        }\n        i++;\n            continue;\n        }\n        break;\n    }\n    sortPlayerOrder(arg0, arg0[0x48], playerOrder);\n    for (i = 0; i < 100; i++) {\n        clearRosterEntry(&playerNames[i]);\n    }\n}\n",
   "da77cc78697d9dd3f9acd4019a59380b8319a74945058c67a3545e27dfb09e02": "typedef struct { char pad[0x68]; short a; char pad2[0xF0 - 0x6A]; short b; } Cfg;\ns32 func_8004CF14();\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osCreateScheduler();\nvoid osScAddClient();\nvoid osCreateThread();\nvoid osStartThread();\nextern Cfg D_8009CC70;\nextern char D_8009DB78[];\nextern char D_8009DB88[];\nextern char D_8009FE18[];\nextern char spTaskState[];\nvoid func_800528C0();\n\nvoid func_800526C0(void) {\n    D_8009CC70.a = 2;\n    D_8009CC70.b = 2;\n    func_8004CF14(spTaskState, 0, 0x2220);\n    osCreateMesgQueue(spTaskState + 0x21B0, spTaskState + 0x21C8, 0x10);\n    osCreateScheduler(D_8009DB88, D_8009FE18, 0x32, 2, 1);\n    osScAddClient(D_8009DB88, D_8009DB78, spTaskState + 0x21B0);\n    osCreateThread(spTaskState, 3, &func_800528C0, 0, spTaskState + 0x21B0, 0x1E);\n    osStartThread(spTaskState);\n}\n",
-  "5819b52657d3da86c5d8dd9146b2528aa373cf7d79789f133249c3d8fad3837a": "extern u16 pressedButtons[];\nextern u16 D_8009D5E0[];\nextern u16 prevButtons[];\nextern u16 D_8009D608[];\nextern u16 D_8009D838;\nextern u16 D_8009D884;\n\nvoid func_8004FB6C(s32 arg0) {\n    if (D_8009D5E0[arg0] == prevButtons[arg0]) {\n        if (--D_8009D608[arg0] == 0xFFFF) {\n            pressedButtons[arg0] = prevButtons[arg0];\n            D_8009D608[arg0] = D_8009D838;\n        }\n    } else {\n        D_8009D608[arg0] = D_8009D884;\n    }\n    D_8009D5E0[arg0] = prevButtons[arg0];\n}\n"
+  "5819b52657d3da86c5d8dd9146b2528aa373cf7d79789f133249c3d8fad3837a": "extern u16 pressedButtons[];\nextern u16 D_8009D5E0[];\nextern u16 prevButtons[];\nextern u16 D_8009D608[];\nextern u16 D_8009D838;\nextern u16 D_8009D884;\n\nvoid func_8004FB6C(s32 arg0) {\n    if (D_8009D5E0[arg0] == prevButtons[arg0]) {\n        if (--D_8009D608[arg0] == 0xFFFF) {\n            pressedButtons[arg0] = prevButtons[arg0];\n            D_8009D608[arg0] = D_8009D838;\n        }\n    } else {\n        D_8009D608[arg0] = D_8009D884;\n    }\n    D_8009D5E0[arg0] = prevButtons[arg0];\n}\n",
+  "5e67c112b5563680fd59264dc810387c1a43ed6bdfc643eecd5664a393390cae": "void cordicSinCos(f64, f64 *, f64 *);\n\nf64 cosF64(f64 x) {\n    f64 s;\n    f64 c;\n    f64 r;\n    f64 q;\n    s32 n;\n\n    q = x / 3.14159265358979323846;\n    n = (s32) (q + (x >= 0.0 ? 0.5 : -0.5));\n    cordicSinCos(x - (f64) n * 3.14159265358979323846, &s, &c);\n    r = c;\n    if (n & 1) {\n        r = -r;\n    }\n    return r;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
