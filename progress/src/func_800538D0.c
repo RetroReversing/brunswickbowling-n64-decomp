@@ -31,7 +31,7 @@ s32 func_800538D0(void) {
     var_s1 >>= temp_s2;
     if (var_s0 < 0x10U) {
         do {
-            if ((streamDirectRead != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
+            if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {
                 temp_v1 = *streamReadPtr;
                 do { streamReadPtr += 1; } while (0);
                 var_s1 |= temp_v1 << var_s0;
@@ -46,7 +46,7 @@ s32 func_800538D0(void) {
     var_s1 = var_s1 >> 0x10;
     if (var_s0_2 < 0x10U) {
         do {
-            if ((streamDirectRead != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
+            if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {
                 temp_v1_2 = *streamReadPtr;
                 do { streamReadPtr += 1; } while (0);
                 var_s1 |= temp_v1_2 << var_s0_2;
@@ -63,7 +63,7 @@ s32 func_800538D0(void) {
         if (temp_s2 != -1) {
             do {
                 do { while (var_s0_3 < 8U) {
-                    if ((streamDirectRead != 0) || ((old_count = streamBufLimit), (streamBufLimit = old_count - 1, old_count > 0))) {
+                    if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {
                         temp_v1_3 = *streamReadPtr;
                         do { streamReadPtr += 1; } while (0);
                         var_s1 |= temp_v1_3 << var_s0_3;
