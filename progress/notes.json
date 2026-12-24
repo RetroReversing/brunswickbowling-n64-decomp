@@ -1627,14 +1627,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21f27e48f477853964dbff5ffcfe9469c1629c45b6cb4e0a38fbf6bef53e2651"
  },
  {
-  "function": "func_8004E194",
-  "text": "Profile probe: this saved C scores 1130 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 1495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795633881.476043,
-  "score_before": 1495,
-  "score_after": 1130
- },
- {
   "function": "strncmp",
   "text": "Profile probe: this saved C scores 180 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 2005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -1771,14 +1763,6 @@
   "created_at": 1795641901.3067992,
   "score_before": 510,
   "score_after": 110
- },
- {
-  "function": "func_8004E194",
-  "text": "Profile probe: this saved C scores 685 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795642005.237762,
-  "score_before": 865,
-  "score_after": 685
  },
  {
   "function": "sinF64",
@@ -5289,14 +5273,6 @@
   "created_at": 1796671900.3027918,
   "score_before": 940,
   "score_after": 610
- },
- {
-  "function": "func_8004E194",
-  "text": "Profile probe: this saved C scores 585 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796671909.6209018,
-  "score_before": 765,
-  "score_after": 585
  },
  {
   "function": "func_8004005C",
@@ -13163,15 +13139,6 @@
   "score_after": 638
  },
  {
-  "function": "func_8004E194",
-  "text": "Under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (try_compiler, sn-n64-281) the saved candidate scores 725 (84.2%), better than 765 under the function's own -mfp64 profile. Remaining diff: target does mtc1 $a1,$f6 / mfc1 $a2,$f6 (arg1 copied through an FPU register into guPerspective's 3rd arg) and saves $ra at 0x24 after the lwc1 loads. Tried: float local `tmp=(f32)arg1` then `(s32)tmp` -> cvt.s.w/trunc.w.s inserted, score 1650, worse. Next step: find a C form that emits a bare mtc1/mfc1 copy of arg1 (a bit-cast of arg1 through f32, not a value conversion), under -mfp32.",
-  "by": "claude-haiku-68",
-  "created_at": 1797181678.652083,
-  "score_before": 1495,
-  "score_after": 765,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5245905f2abc1582efdea8717c319614d3f0b47e2dd03f50cbbe291c9f667f8f"
- },
- {
   "function": "func_8004E24C",
   "text": "Target calls guOrtho (jal guOrtho), not func_800663F0 as the m2c draft assumes. Arg layout from the asm: a0=arg0+((D_8009CD84<<6)+0xA0), a1/a2/a3 are the -/+ products (stack 0x10=fa0, 0x14=D_80079BF8). Draft with a guOrtho prototype scored 2286 (saved best 1681 from the m2c draft). Splitting the scale into D_80079BEC/BF0/BF4 products scored 4610, worse: it adds mul.s ops the target does not have, and the target loads only D_80079BEC once into $f4. Tried, no gain: separate-local scale variant (2286), multi-constant product (4610). Next step: keep the m2c draft's single-product structure, swap only the function name to guOrtho, and fix the argument count (guOrtho takes 8 args; the target passes 4 in a1-a3 plus stack), before touching the constant expressions.",
   "by": "claude-haiku-68",
@@ -18402,14 +18369,6 @@
   "score_after": 475
  },
  {
-  "function": "func_8004E194",
-  "text": "Profile probe: this saved C scores 200 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284488.87659,
-  "score_before": 250,
-  "score_after": 200
- },
- {
   "function": "func_80015540",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3031 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 3556 under its own settings (the saved C: 790); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -20769,5 +20728,46 @@
   "created_at": 1797267909.935717,
   "score_before": 1863,
   "score_after": 585
+ },
+ {
+  "function": "func_8004E194",
+  "text": "Profile probe: this saved C scores 1130 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 1495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795633881.476043,
+  "score_before": 1495,
+  "score_after": 1130
+ },
+ {
+  "function": "func_8004E194",
+  "text": "Profile probe: this saved C scores 685 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795642005.237762,
+  "score_before": 865,
+  "score_after": 685
+ },
+ {
+  "function": "func_8004E194",
+  "text": "Profile probe: this saved C scores 585 under sn-n64-281 -G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (the target reads its float pool through $at (small data) and uses the other FP register file), 765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796671909.6209018,
+  "score_before": 765,
+  "score_after": 585
+ },
+ {
+  "function": "func_8004E194",
+  "text": "Under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (try_compiler, sn-n64-281) the saved candidate scores 725 (84.2%), better than 765 under the function's own -mfp64 profile. Remaining diff: target does mtc1 $a1,$f6 / mfc1 $a2,$f6 (arg1 copied through an FPU register into guPerspective's 3rd arg) and saves $ra at 0x24 after the lwc1 loads. Tried: float local `tmp=(f32)arg1` then `(s32)tmp` -> cvt.s.w/trunc.w.s inserted, score 1650, worse. Next step: find a C form that emits a bare mtc1/mfc1 copy of arg1 (a bit-cast of arg1 through f32, not a value conversion), under -mfp32.",
+  "by": "claude-haiku-68",
+  "created_at": 1797181678.652083,
+  "score_before": 1495,
+  "score_after": 765,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5245905f2abc1582efdea8717c319614d3f0b47e2dd03f50cbbe291c9f667f8f"
+ },
+ {
+  "function": "func_8004E194",
+  "text": "Profile probe: this saved C scores 200 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284488.87659,
+  "score_before": 250,
+  "score_after": 200
  }
 ]
