@@ -10990,16 +10990,18 @@
   "264064:2147747712": {
    "vram": 2147747712,
    "function": "func_80040780",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
     "-O2",
-    "-fno-schedule-insns",
-    "-fno-schedule-insns2"
-   ]
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20
   },
   "302868:2147786516": {
    "vram": 2147786516,
@@ -18765,7 +18767,8 @@
   "local_source_184683594951": "common_local_source_184683594951.h",
   "code_80044808_0514B0": "common_code_80044808_0514B0.h",
   "code_80044808_04FCC8": "common_code_80044808_04FCC8.h",
-  "local_source_184683594054": "common_local_source_184683594054.h"
+  "local_source_184683594054": "common_local_source_184683594054.h",
+  "local_source_184683594611": "common_local_source_184683594611.h"
  },
  "functions": {
   "func_80003390": {
@@ -23323,8 +23326,8 @@
   },
   "func_80040780": {
    "vram": 2147747712,
-   "best_score": 1672,
-   "best_by": ""
+   "matched_by": "manual-4d745a3c44414578",
+   "readable": false
   },
   "readControllerPakHeader": {
    "vram": 2147747824,

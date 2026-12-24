@@ -9514,15 +9514,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7b66ed2ab96425ae2241ee2977c2ae2a46c943a8ef4a0cadd5799cbf95dc7d37"
  },
  {
-  "function": "func_80040780",
-  "text": "Target: jal func_800407F0; bnez v0 -> return 0 (frame 0x20, ra at 0x18). Else: a1=0; a0=lbu D_8008EB14 (b0); v0=lbu D_8008EB15 (b1); sb b1 -> 0x11(sp); sb b0 -> 0x10(sp); a2=(&D_80083BA8)+0x1680 via lui/addiu of D_80083BA8; v0=lbu 0x1680(v0); a0&=0xff; if a0 != v0 skip; else v1=sp+0x10; r = (lbu 1(sp+0x10)) ^ (lbu 1(a2)) == 0. Return r. Compiler folds D_80083BA8+0x1680 to D_80085228 (same address) and emits a direct lbu %lo, not the lui/addiu/0x1680 form; the frame stores come out at 0x11/0x10 swapped or the wrong order. Best candidate ~1672-1686 (bad, mostly register/order). Tried: u8 buf[2] (1686), b0/buf order swap (1685), p = D_80083BA8+0x1680 pointer (1686). Next step: declare D_80083BA8 with a type so the 0x1680 offset is not folded to D_80085228 (e.g. extern u8 D_80083BA8[]; and index via (u8*)&D_80083BA8 + 0x1680 with a volatile-free cast), and write the frame as a struct {u8 f0; u8 f1;} local stored f1 first.",
-  "by": "claude-haiku-68",
-  "created_at": 1797179792.685187,
-  "score_before": 2087,
-  "score_after": 1685,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8c935446ed04501555aab0108a83189965143763daf529303e7ff170de6e0788"
- },
- {
   "function": "divVec3dByScalar",
   "text": "Target (31 insns): frame 0x18. Args: arg0 (a0) = out pointer returned in v0; the first f64 (x) arrives in a2:a3 and is spilled (sw a2 0x20, sw a3 0x24) then ldc1 -> x/scale; y and z are f64 on the stack (ldc1 0x28, 0x30); scale is f32 at 0x38 (lwc1, cvt.d.s). Results: three doubles x/s, y/s, z/s stored as 0x0 (sdc1), 0x8, 0x10 of a 24-byte temp, then copied as 6 words to out+0..0x17. Best C scores 900 (68.9%): frame 0x20 instead of 0x18 and ldc1 of args from the wrong slots. Tried: struct-return copy (900). A u64 union for the first arg (a2:a3 integer pair) was submitted but the tool returned the stale 900 result (compile was interrupted by a progress change); unverified. Next step: make the first arg an integer pair (u64 union) so the spill of a2/a3 happens, and build the frame as a 24-byte local without the padding to get 0x18.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 1489,
   "score_after": 1489,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34fafb6120fc2ab51bd3ee3beeb826fdbd8c7429d57248a90824261bf50f0eb0"
+ },
+ {
+  "function": "func_80040780",
+  "text": "Target: jal func_800407F0; bnez v0 -> return 0 (frame 0x20, ra at 0x18). Else: a1=0; a0=lbu D_8008EB14 (b0); v0=lbu D_8008EB15 (b1); sb b1 -> 0x11(sp); sb b0 -> 0x10(sp); a2=(&D_80083BA8)+0x1680 via lui/addiu of D_80083BA8; v0=lbu 0x1680(v0); a0&=0xff; if a0 != v0 skip; else v1=sp+0x10; r = (lbu 1(sp+0x10)) ^ (lbu 1(a2)) == 0. Return r. Compiler folds D_80083BA8+0x1680 to D_80085228 (same address) and emits a direct lbu %lo, not the lui/addiu/0x1680 form; the frame stores come out at 0x11/0x10 swapped or the wrong order. Best candidate ~1672-1686 (bad, mostly register/order). Tried: u8 buf[2] (1686), b0/buf order swap (1685), p = D_80083BA8+0x1680 pointer (1686). Next step: declare D_80083BA8 with a type so the 0x1680 offset is not folded to D_80085228 (e.g. extern u8 D_80083BA8[]; and index via (u8*)&D_80083BA8 + 0x1680 with a volatile-free cast), and write the frame as a struct {u8 f0; u8 f1;} local stored f1 first.",
+  "by": "claude-haiku-68",
+  "created_at": 1797179792.685187,
+  "score_before": 2087,
+  "score_after": 1685,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8c935446ed04501555aab0108a83189965143763daf529303e7ff170de6e0788"
  }
 ]
