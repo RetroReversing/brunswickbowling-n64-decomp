@@ -2995,14 +2995,6 @@
   "score_after": 25746
  },
  {
-  "function": "func_80019750",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 15062 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 17584 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345879.039309,
-  "score_before": 17584,
-  "score_after": 15062
- },
- {
   "function": "func_80030EF8",
   "text": "Profile probe: this saved C scores 16330 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 20180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3089,14 +3081,6 @@
   "created_at": 1796346042.3128471,
   "score_before": 12110,
   "score_after": 9167
- },
- {
-  "function": "func_80019750",
-  "text": "Profile probe: this saved C scores 12835 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 17022 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346050.85006,
-  "score_before": 17022,
-  "score_after": 12835
  },
  {
   "function": "func_80030EF8",
@@ -5377,15 +5361,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34d8092d0519fd0bafda4abd61bede7ce8331d9c05e59d32b225bb04452cb432"
  },
  {
-  "function": "func_80019750",
-  "text": "Profile probe: this saved C scores 12570 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 16918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002813.551251,
-  "score_before": 16918,
-  "score_after": 12570,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
- },
- {
   "function": "func_800193F4",
   "text": "Profile probe: this saved C scores 4545 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5790,15 +5765,6 @@
   "score_after": 15
  },
  {
-  "function": "func_80019750",
-  "text": "WARNING: Do not use the m2c_refinement proof child on this function. It improved the KMC proof-chain score 15092\u219214642 but changed `extern M2C_UNK D_8007F618; (index * 0x5c) + &D_8007F618` to `extern char D_8007F618[]; (index * 0x5c) + D_8007F618`, dropping pointer scaling by sizeof(M2C_UNK)=4. Target assembly explicitly multiplies index by 0x5c then shifts left 2 before adding D_8007F618, so the child computes the wrong address. Evidence and minimized source/assembly excerpt: /tmp/dd-br-dec11-6k-evidence/unsafe-m2c-refinement.md. Full proof candidate/diff also in that directory. Branch orientation/polarity children looked logically equivalent, but the full combined chain is not semantically safe.",
-  "by": "manual-3b535d2836634932",
-  "created_at": 1797010285.949624,
-  "score_before": 13989,
-  "score_after": 13989,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
- },
- {
   "function": "isFewerThanSixBitsSet",
   "text": "gcc-2.8.1-pm-sn-as with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on defined-shift source scored 15, same register rows; no profile applied.",
   "by": "manual-9e378ebab7324e50",
@@ -5832,15 +5798,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83468cecafecab67c8f02067adf2975d03e2b1427c2b2ae16e0b21c543204f64"
  },
  {
-  "function": "func_80019750",
-  "text": "WARNING: Do not use the 8764-score SN proof chain. Its branch_pointer_lifetimes step shadows var_a1 in three branch blocks; state-0/state-2 paths assign those shadowed locals then goto block_29, whose sprintfToBuffer reads the distinct function-scope label-block variable uninitialized. Its extern_unk_byte_array step also changes D_8007F618 from M2C_UNK plus & to u8[] without &, dropping the \u00d74 pointer scaling confirmed by target assembly. Minimized evidence: /tmp/dd-br-dec11-6k-evidence/unsafe-proof-families.md; full candidate/diff are in that directory. Do not submit this child. The intervening m2c_field_record_view was not independently verified.",
-  "by": "manual-3b535d2836634932",
-  "created_at": 1797011815.933041,
-  "score_before": 13989,
-  "score_after": 13989,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
- },
- {
   "function": "updateFrameScore",
   "text": "Current KMC saved 75, faithful target-order loads, sum and variadic printer declaration. SN281 trial f669025c55d32ef2029d stores faithful earlier inplace.c and scores 25 (only 0x10/0x11 snapshot a1/a2 registers swapped), flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; do not apply without exact and review. Six SN read-order permutations scored 25,35,45,50,45,45. SN byte-local type variants scored 30,35,25,30; SN scheduler1 off 35, scheduler2 off 25, both off 35. SN sum/format-local forms 25,60,60. KMC byte local variants 95,105,95,95 on prior source; six declaration orders 95; reusing extra local for final sum brought 95 to 75. KMC scheduler 1/2/both enabled 180/135/180. No exact candidate.",
   "by": "manual-556b09b789d24b1c",
@@ -5866,15 +5823,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0c4fcc2091699c9ec6f5d3fbdf10029a619e307751119af7deafbf52a1d09bd5"
- },
- {
-  "function": "func_80019750",
-  "text": "Hand-off of func_80019750: best 14512 (186 differing rows) in /tmp/dd-br-dec11-6k/branch-only.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | lui $a1, %hi(D_8007E4E0)\n  > |  | lw $a1, %lo(D_8007E4E0)($a1)\n  i | sw $s1, 0x144($sp) | sw $s0, 0x140($sp)\n  r | move $s1, $zero | move $s0, $zero\n  i | lui $v0, %hi(D_8007E4E0) | lui $a0, %hi(D_8008AB10)\n  < | lw $a1, %lo(D_8007E4E0)($v0) | \n  < | lui $v0, %hi(D_8008AB10) | \n  < | sw $s0, 0x140($sp) | \n  r | addiu $s0, $v0, %lo(D_8008AB10) | addiu $a0, $a0, %lo(D_8008AB10)\n  < | move $a0, $s0 | \n  s | sw $ra, 0x14c($sp) | sw $ra, 0x148($sp)\n  i | sw $s2, 0x148($sp) | sw $s1, 0x144($sp)\n  r | addiu $s1, $zero, 1 | addiu $s0, $zero, 1\n  > |  | lui $v1, %hi(D_8008AB40)\n  i | lw $v1, 0x30($s0) | lw $v1, %lo(D_8008AB40)($v1)\n  r | addiu $s1, $zero, 1 | addiu $s0, $zero, 1\n  r | beqz $s1, 0x364 | beqz $s0, 0x2fc\n  o |  | addiu $v0, $zero, 1\n  i | lui $v0, %hi(D_8008AB10) | lui $v1, %hi(D_8008AB40)\n  < | addiu $s1, $v0, %lo(D_8008AB10) | \n  i | lw $v1, 0x30($s1) | lw $v1, %lo(D_8008AB40)($v1)\n  o | addiu $v0, $zero, 1 | bne $v1, $v0, 0x1cc\n  < | beq $v1, $v0, 0x90 | \n  < | move $a0, $v1 | \n  < | beqz $v0, 0x80 | \n  o | addiu $v0, $zero, 2 | \n  < | beqz $v1, 0x248 | \n  i | lui $a0, %hi(D_80089B40) | lui $v0, %hi(D_8008AB18)\n  < | j func_80019750+0x334 | \n  < | addiu $a0, $a0, %lo(D_80089B40) | \n  < | beq $a0, $v0, 0x1d8 | \n  < | lui $a0, %hi(D_80089B40) | \n  < | j func_80019750+0x334 | \n  < | addiu $a0, $a0, %lo(D_80089B40) | \n  i | lw $v0, 8($s1) | lw $v0, %lo(D_8008AB18)($v0)\n  > |  | lui $v0, %hi(D_8008AB38)\n  i | lw $v0, 0x28($s1) | lw $v0, %lo(D_8008AB38)($v0)\n  i | beqz $v1, 0x120 | beqz $v1, 0x104\n  > |  | lui $a0, %hi(D_8008AB2C)\n  i | lw $a0, 0x1c($s1) | lw $a0, %lo(D_8008AB2C)($a0)\n  ... 146 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $v0 (6 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a3 where the target has $v0 (6 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 561 puts a copy of pseudo 75 into $a3 for the call to sprintfToBuffer (insn 563), argument 4, C lines 68, 69, 74. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 390 puts a copy of pseudo 74 into $a3 for the call to sprintfToBuffer (insn 392), argument 4, C lines 68, 69, 74. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 146 puts a copy of pseudo 76 into $a3 for the call to sprintfToBuffer (insn 148), argument 4, C lines 68, 69, 74. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $s0 where the target has $s1 (4 rows):\n  why not $s1: $s1 ",
-  "by": "manual-3b535d2836634932",
-  "created_at": 1797012590.084611,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
  },
  {
   "function": "buildRotationMatrixZ",
@@ -9159,15 +9107,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c16a1761d676bc0e1a6a21a884a4aafec55f519512dbe696eb3a6008d5c8dc79"
  },
  {
-  "function": "func_80019750",
-  "text": "Best: 12716 under the function's own profile (revision 6edf18d13ded6017a179; was 14512 saved). Not exact. Source: `u8 *ab = (u8 *)&D_8008AB10;` used for every field access, flag var_s1 set from func_8002DC80(ab, D_8007E4E0) || ab[0x30]==2. Still wrong: the target takes &D_8008AB10 into $s0 via `lui $v0`/`addiu $s0,$v0` and loads D_8007E4E0 into $a1 via `lui $v0`/`lw` first; ours takes the struct address into $s2 and reads D_8007E4E0 later. The target also stores $s0 to 0x140($sp) before the call; ours spills $s2 to 0x148. The later branch `lui $v1,%hi(D_8008AB40)` in ours is absent in the target (the target reads 0x30 through $s0).\nTried: `u8 *ab` local (14383 -> 12716). Earlier attempt with `var_s1` as the first branch flag had no effect on the ordering.\nNext step: reduce to one base pointer (no extra D_8008AB40 read: check the `*(s32 *)(ab + 0x30)` for the 0x30 branch reuses the same value), and compile with `ab` declared as `u8 *ab = (u8 *)&D_8008AB10;` at the top of the block so the address goes to $s0.",
-  "by": "claude-haiku-69",
-  "created_at": 1797194973.824957,
-  "score_before": 13989,
-  "score_after": 12716,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
- },
- {
   "function": "func_8003F358",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried: (1) saved C under sn-n64-281 -mips3 -O2 -mfp64 via try_compiler: 9167 (best, matches handoff). (2) Replaced the if/goto arg1 dispatch with an explicit switch (case 0..3, default sets s4=&D_8008E860, s3=&D_8008E8A0, var_v1=1): 10211, worse. Remaining diff: the target's dispatch shares tails between cases. Case 0 loads D_8008E8A0 then jumps into a common tail, and case 3 jumps to the same tail as case 0. Its load of 0xa0 comes after the s4 setup, not before. Also the target's frame is 0x88 with s6 unused, and ours saves ra at 0x8c. Next step: write the dispatch with explicit gotos (one shared block that loads var_v1 from 0xa0 or 0x9c after setting s4/s3) and keep the saved 9167 version as the base for the tail code, which already has the right function-call sequence.",
   "by": "claude-haiku-69",
@@ -10035,14 +9974,6 @@
   "created_at": 1797268988.109188,
   "score_before": 15575,
   "score_after": 15193
- },
- {
-  "function": "func_80019750",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 9699 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12296 under its own settings, so func_80019750 now builds with it (this function only; score 9699). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268988.648929,
-  "score_before": 12296,
-  "score_after": 9699
  },
  {
   "function": "func_8003F358",
@@ -20769,5 +20700,74 @@
   "created_at": 1797284576.677907,
   "score_before": 3630,
   "score_after": 3355
+ },
+ {
+  "function": "func_80019750",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 15062 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 17584 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345879.039309,
+  "score_before": 17584,
+  "score_after": 15062
+ },
+ {
+  "function": "func_80019750",
+  "text": "Profile probe: this saved C scores 12835 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 17022 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346050.85006,
+  "score_before": 17022,
+  "score_after": 12835
+ },
+ {
+  "function": "func_80019750",
+  "text": "Profile probe: this saved C scores 12570 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 16918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002813.551251,
+  "score_before": 16918,
+  "score_after": 12570,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
+ },
+ {
+  "function": "func_80019750",
+  "text": "WARNING: Do not use the m2c_refinement proof child on this function. It improved the KMC proof-chain score 15092\u219214642 but changed `extern M2C_UNK D_8007F618; (index * 0x5c) + &D_8007F618` to `extern char D_8007F618[]; (index * 0x5c) + D_8007F618`, dropping pointer scaling by sizeof(M2C_UNK)=4. Target assembly explicitly multiplies index by 0x5c then shifts left 2 before adding D_8007F618, so the child computes the wrong address. Evidence and minimized source/assembly excerpt: /tmp/dd-br-dec11-6k-evidence/unsafe-m2c-refinement.md. Full proof candidate/diff also in that directory. Branch orientation/polarity children looked logically equivalent, but the full combined chain is not semantically safe.",
+  "by": "manual-3b535d2836634932",
+  "created_at": 1797010285.949624,
+  "score_before": 13989,
+  "score_after": 13989,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
+ },
+ {
+  "function": "func_80019750",
+  "text": "WARNING: Do not use the 8764-score SN proof chain. Its branch_pointer_lifetimes step shadows var_a1 in three branch blocks; state-0/state-2 paths assign those shadowed locals then goto block_29, whose sprintfToBuffer reads the distinct function-scope label-block variable uninitialized. Its extern_unk_byte_array step also changes D_8007F618 from M2C_UNK plus & to u8[] without &, dropping the \u00d74 pointer scaling confirmed by target assembly. Minimized evidence: /tmp/dd-br-dec11-6k-evidence/unsafe-proof-families.md; full candidate/diff are in that directory. Do not submit this child. The intervening m2c_field_record_view was not independently verified.",
+  "by": "manual-3b535d2836634932",
+  "created_at": 1797011815.933041,
+  "score_before": 13989,
+  "score_after": 13989,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
+ },
+ {
+  "function": "func_80019750",
+  "text": "Hand-off of func_80019750: best 14512 (186 differing rows) in /tmp/dd-br-dec11-6k/branch-only.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | lui $a1, %hi(D_8007E4E0)\n  > |  | lw $a1, %lo(D_8007E4E0)($a1)\n  i | sw $s1, 0x144($sp) | sw $s0, 0x140($sp)\n  r | move $s1, $zero | move $s0, $zero\n  i | lui $v0, %hi(D_8007E4E0) | lui $a0, %hi(D_8008AB10)\n  < | lw $a1, %lo(D_8007E4E0)($v0) | \n  < | lui $v0, %hi(D_8008AB10) | \n  < | sw $s0, 0x140($sp) | \n  r | addiu $s0, $v0, %lo(D_8008AB10) | addiu $a0, $a0, %lo(D_8008AB10)\n  < | move $a0, $s0 | \n  s | sw $ra, 0x14c($sp) | sw $ra, 0x148($sp)\n  i | sw $s2, 0x148($sp) | sw $s1, 0x144($sp)\n  r | addiu $s1, $zero, 1 | addiu $s0, $zero, 1\n  > |  | lui $v1, %hi(D_8008AB40)\n  i | lw $v1, 0x30($s0) | lw $v1, %lo(D_8008AB40)($v1)\n  r | addiu $s1, $zero, 1 | addiu $s0, $zero, 1\n  r | beqz $s1, 0x364 | beqz $s0, 0x2fc\n  o |  | addiu $v0, $zero, 1\n  i | lui $v0, %hi(D_8008AB10) | lui $v1, %hi(D_8008AB40)\n  < | addiu $s1, $v0, %lo(D_8008AB10) | \n  i | lw $v1, 0x30($s1) | lw $v1, %lo(D_8008AB40)($v1)\n  o | addiu $v0, $zero, 1 | bne $v1, $v0, 0x1cc\n  < | beq $v1, $v0, 0x90 | \n  < | move $a0, $v1 | \n  < | beqz $v0, 0x80 | \n  o | addiu $v0, $zero, 2 | \n  < | beqz $v1, 0x248 | \n  i | lui $a0, %hi(D_80089B40) | lui $v0, %hi(D_8008AB18)\n  < | j func_80019750+0x334 | \n  < | addiu $a0, $a0, %lo(D_80089B40) | \n  < | beq $a0, $v0, 0x1d8 | \n  < | lui $a0, %hi(D_80089B40) | \n  < | j func_80019750+0x334 | \n  < | addiu $a0, $a0, %lo(D_80089B40) | \n  i | lw $v0, 8($s1) | lw $v0, %lo(D_8008AB18)($v0)\n  > |  | lui $v0, %hi(D_8008AB38)\n  i | lw $v0, 0x28($s1) | lw $v0, %lo(D_8008AB38)($v0)\n  i | beqz $v1, 0x120 | beqz $v1, 0x104\n  > |  | lui $a0, %hi(D_8008AB2C)\n  i | lw $a0, 0x1c($s1) | lw $a0, %lo(D_8008AB2C)($a0)\n  ... 146 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s0 where the target has $v0 (6 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 85 (0.50), pseudo 88 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a3 where the target has $v0 (6 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 561 puts a copy of pseudo 75 into $a3 for the call to sprintfToBuffer (insn 563), argument 4, C lines 68, 69, 74. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 390 puts a copy of pseudo 74 into $a3 for the call to sprintfToBuffer (insn 392), argument 4, C lines 68, 69, 74. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 146 puts a copy of pseudo 76 into $a3 for the call to sprintfToBuffer (insn 148), argument 4, C lines 68, 69, 74. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $s0 where the target has $s1 (4 rows):\n  why not $s1: $s1 ",
+  "by": "manual-3b535d2836634932",
+  "created_at": 1797012590.084611,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
+ },
+ {
+  "function": "func_80019750",
+  "text": "Best: 12716 under the function's own profile (revision 6edf18d13ded6017a179; was 14512 saved). Not exact. Source: `u8 *ab = (u8 *)&D_8008AB10;` used for every field access, flag var_s1 set from func_8002DC80(ab, D_8007E4E0) || ab[0x30]==2. Still wrong: the target takes &D_8008AB10 into $s0 via `lui $v0`/`addiu $s0,$v0` and loads D_8007E4E0 into $a1 via `lui $v0`/`lw` first; ours takes the struct address into $s2 and reads D_8007E4E0 later. The target also stores $s0 to 0x140($sp) before the call; ours spills $s2 to 0x148. The later branch `lui $v1,%hi(D_8008AB40)` in ours is absent in the target (the target reads 0x30 through $s0).\nTried: `u8 *ab` local (14383 -> 12716). Earlier attempt with `var_s1` as the first branch flag had no effect on the ordering.\nNext step: reduce to one base pointer (no extra D_8008AB40 read: check the `*(s32 *)(ab + 0x30)` for the 0x30 branch reuses the same value), and compile with `ab` declared as `u8 *ab = (u8 *)&D_8008AB10;` at the top of the block so the address goes to $s0.",
+  "by": "claude-haiku-69",
+  "created_at": 1797194973.824957,
+  "score_before": 13989,
+  "score_after": 12716,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
+ },
+ {
+  "function": "func_80019750",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 9699 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12296 under its own settings, so func_80019750 now builds with it (this function only; score 9699). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268988.648929,
+  "score_before": 12296,
+  "score_after": 9699
  }
 ]
