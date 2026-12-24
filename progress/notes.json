@@ -2826,14 +2826,6 @@
   "score_after": 24
  },
  {
-  "function": "func_8001AFD8",
-  "text": "Profile probe: this saved C scores 7731 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 11075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345830.9777238,
-  "score_before": 11075,
-  "score_after": 7731
- },
- {
   "function": "func_800263F0",
   "text": "Profile probe: this saved C scores 23624 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 33159 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6776,14 +6768,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
  },
  {
-  "function": "func_8001AFD8",
-  "text": "Historical candidate scales &D_8008B470 + 0x338/0x368 as s32 pointer arithmetic rather than target byte offsets, and similarly scales &D_80082198 + 4*selection incorrectly. Non-submitting corrected diagnostic KMC13250 trial 37074ce73f89ba692e99 stages target four loads then four stores, fixes byte addresses and matched func_8001AA60 contract, but is NOT verified faithful: func_8001AD98 passes &D_8008B470 to func_80032558, which writes f64 at offsets 0x338..0x350, so s32* bit-copy accesses can violate C effective-type semantics. Separate func_800244FC passes this exact global to func_80032EC8, which reads 0x394, proving target address extent through 0x397. Correct object representation/alias semantics still need proof; historical source remains retained.",
-  "by": "manual-874469ae6ae64eaa",
-  "created_at": 1797060607.849034,
-  "score_before": 11075,
-  "score_after": 11075
- },
- {
   "function": "initScoreDisplay",
   "text": "Follow-up diagnostic: tested one unsigned parenthesized offset expression, `(((u32)arg0 - 1) << 2) + (((u32)arg0 << 6) + 0x14)`, preserving defined modulo-32 value. SN O2 reassociated it to `arg0*4 + 0x10` plus `arg0*0x40`, eliminating the target's `(arg0-1)` intermediate; score regressed 60 to 525 (69 vs 70 instructions). Saved at /tmp/dd-br-dec12-p6h/unsigned_expression.c; do not reuse without a source shape that blocks this reassociation while preserving the target arithmetic chain.",
   "by": "manual-91f4e9884f764e15",
@@ -7043,22 +7027,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
- },
- {
-  "function": "func_8001AFD8",
-  "text": "Hand-off of func_8001AFD8: best 13970 (176 differing rows) in /tmp/dd-8001afd8-evidence/historical.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s1, 0x2c($sp) | sw $ra, 0x30($sp)\n  o | move $s1, $a0 | \n  i | sw $ra, 0x30($sp) | sw $s1, 0x2c($sp)\n  o |  | move $s1, $a0\n  > |  | addiu $a1, $zero, 1\n  o |  | jal func_80032A74\n  r | addiu $a1, $zero, 1 | addiu $a2, $zero, 1\n  o | jal func_80032A74 | \n  < | move $a2, $a1 | \n  > |  | nop\n  r | lui $v0, %hi(D_8008B470) | lui $s0, %hi(D_8008B470)\n  r | addiu $s0, $v0, %lo(D_8008B470) | addiu $s0, $s0, %lo(D_8008B470)\n  i | bnez $v0, 0x12c | bnez $v0, 0x140\n  o | lui $a0, %hi(D_80092484) | \n  i | addiu $a2, $s0, 0x368 | addiu $a2, $s0, 0xda0\n  i | addiu $a1, $s0, 0x338 | addiu $a1, $s0, 0xce0\n  o |  | addiu $v0, $zero, 1\n  r | lui $v0, %hi(D_80092524) | lui $at, %hi(D_80092524)\n  | | addiu $a0, $zero, 1 | sw $v0, %lo(D_80092524)($at)\n  > |  | lui $at, %hi(D_800925F0)\n  i | sw $a0, %lo(D_80092524)($v0) | sw $v0, %lo(D_800925F0)($at)\n  r | lhu $v1, %lo(D_80082D52)($v0) | lhu $v0, %lo(D_80082D52)($v0)\n  i | lui $v0, %hi(D_800925F0) | lui $at, %hi(D_8008B7A0)\n  < | sw $a0, %lo(D_800925F0)($v0) | \n  i | sh $v1, 0x330($s0) | sh $v0, %lo(D_8008B7A0)($at)\n  | | lw $t0, ($a1) | addiu $v1, $s0, 0xdac\n  | | lw $t1, 4($a1) | addiu $a0, $s0, 0xcec\n  < | lw $t2, 8($a1) | \n  i | lw $t3, 0xc($a1) | lw $v0, ($a1)\n  r | sw $t0, ($a2) | sw $v0, ($a2)\n  > |  | lw $v0, -8($a0)\n  i | sw $t1, 4($a2) | sw $v0, -8($v1)\n  > |  | lw $v0, -4($a0)\n  i | sw $t2, 8($a2) | sw $v0, -4($v1)\n  > |  | lw $v0, ($a0)\n  i | sw $t3, 0xc($a2) | sw $v0, ($v1)\n  > |  | addiu $a0, $a0, 0x10\n  > |  | addiu $a1, $a1, 0x10\n  r | addiu $a1, $a1, 0x10 | addiu $v1, $v1, 0x10\n  i | bne $a1, $a3, 0xa4 | bne $a1, $a3, 0xb0\n  ... 136 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v1 (5 rows):\n  why not $v1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $v1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-argument copy: insn 252 puts a value computed from pseudo 108 into $a0 for the call to func_800149E4 (insn 254), argument 1, C line 124. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-argument copy: insn 169 puts a copy of pseudo 73 into $a0 for the call to func_80037744 (insn 171), argument 1, C lines 109, 114. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $v0 (5 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v1 where the target has $a0 (4 rows):\n  why not $a0: pseudo 205 conflicts with it and was allocated first (priority 2.20 > 2.06) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $a0: a lower-priority conflicting pseudo (77, 0.67) prefers $a0, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $a0).\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a regis",
-  "by": "manual-874469ae6ae64eaa",
-  "created_at": 1797063094.319144,
-  "score_before": 11075,
-  "score_after": 11075
- },
- {
-  "function": "func_8001AFD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 13970: see the note (1 approaches tried)",
-  "by": "manual-874469ae6ae64eaa",
-  "created_at": 1797063094.331996,
-  "score_before": 11075,
-  "score_after": 11075
  },
  {
   "function": "func_80030EF8",
@@ -9247,14 +9215,6 @@
   "score_after": 5040
  },
  {
-  "function": "func_8001AFD8",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 7731 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11075 under its own settings, so func_8001AFD8 now builds with it (this function only; score 7731). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269032.920732,
-  "score_before": 11075,
-  "score_after": 7731
- },
- {
   "function": "func_8003F8BC",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 9585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12869 under its own settings, so func_8003F8BC now builds with it (this function only; score 9585). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -9503,15 +9463,6 @@
   "created_at": 1797276604.2005792,
   "score_before": 2690,
   "score_after": 2690
- },
- {
-  "function": "func_8001AFD8",
-  "text": "Release request with reason: this function cannot be brought closer in this session with the approach tried. Evidence: saved best 1796 (other-profile variant); the clean FLD-macro rewrite scored 8544 in its own profile (1 compile, 0 improvements). The draft's structure (repair artifacts, many hoisted pointers) differs from the target's register plan ($s0 = &D_8008B470 held across the function, $s1 = arg0, 0x38 frame), and fixing that needs a full rewrite I did not finish. Next step for the next agent: restructure with a function-level `char *base = D_8008B470;` and arg0 as a long-lived local (see the earlier handoff in this note), then recheck the prologue frame first.",
-  "by": "claude-haiku-69",
-  "created_at": 1797276970.286658,
-  "score_before": 1796,
-  "score_after": 1796,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8d1bbb3f9334c2d7ae6cd34fe2c710a3d37990d870d1d3f51441b15734458419"
  },
  {
   "function": "func_8002DF30",
@@ -20769,5 +20720,54 @@
   "created_at": 1797284622.812712,
   "score_before": 1955,
   "score_after": 5465
+ },
+ {
+  "function": "func_8001AFD8",
+  "text": "Profile probe: this saved C scores 7731 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 11075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345830.9777238,
+  "score_before": 11075,
+  "score_after": 7731
+ },
+ {
+  "function": "func_8001AFD8",
+  "text": "Historical candidate scales &D_8008B470 + 0x338/0x368 as s32 pointer arithmetic rather than target byte offsets, and similarly scales &D_80082198 + 4*selection incorrectly. Non-submitting corrected diagnostic KMC13250 trial 37074ce73f89ba692e99 stages target four loads then four stores, fixes byte addresses and matched func_8001AA60 contract, but is NOT verified faithful: func_8001AD98 passes &D_8008B470 to func_80032558, which writes f64 at offsets 0x338..0x350, so s32* bit-copy accesses can violate C effective-type semantics. Separate func_800244FC passes this exact global to func_80032EC8, which reads 0x394, proving target address extent through 0x397. Correct object representation/alias semantics still need proof; historical source remains retained.",
+  "by": "manual-874469ae6ae64eaa",
+  "created_at": 1797060607.849034,
+  "score_before": 11075,
+  "score_after": 11075
+ },
+ {
+  "function": "func_8001AFD8",
+  "text": "Hand-off of func_8001AFD8: best 13970 (176 differing rows) in /tmp/dd-8001afd8-evidence/historical.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s1, 0x2c($sp) | sw $ra, 0x30($sp)\n  o | move $s1, $a0 | \n  i | sw $ra, 0x30($sp) | sw $s1, 0x2c($sp)\n  o |  | move $s1, $a0\n  > |  | addiu $a1, $zero, 1\n  o |  | jal func_80032A74\n  r | addiu $a1, $zero, 1 | addiu $a2, $zero, 1\n  o | jal func_80032A74 | \n  < | move $a2, $a1 | \n  > |  | nop\n  r | lui $v0, %hi(D_8008B470) | lui $s0, %hi(D_8008B470)\n  r | addiu $s0, $v0, %lo(D_8008B470) | addiu $s0, $s0, %lo(D_8008B470)\n  i | bnez $v0, 0x12c | bnez $v0, 0x140\n  o | lui $a0, %hi(D_80092484) | \n  i | addiu $a2, $s0, 0x368 | addiu $a2, $s0, 0xda0\n  i | addiu $a1, $s0, 0x338 | addiu $a1, $s0, 0xce0\n  o |  | addiu $v0, $zero, 1\n  r | lui $v0, %hi(D_80092524) | lui $at, %hi(D_80092524)\n  | | addiu $a0, $zero, 1 | sw $v0, %lo(D_80092524)($at)\n  > |  | lui $at, %hi(D_800925F0)\n  i | sw $a0, %lo(D_80092524)($v0) | sw $v0, %lo(D_800925F0)($at)\n  r | lhu $v1, %lo(D_80082D52)($v0) | lhu $v0, %lo(D_80082D52)($v0)\n  i | lui $v0, %hi(D_800925F0) | lui $at, %hi(D_8008B7A0)\n  < | sw $a0, %lo(D_800925F0)($v0) | \n  i | sh $v1, 0x330($s0) | sh $v0, %lo(D_8008B7A0)($at)\n  | | lw $t0, ($a1) | addiu $v1, $s0, 0xdac\n  | | lw $t1, 4($a1) | addiu $a0, $s0, 0xcec\n  < | lw $t2, 8($a1) | \n  i | lw $t3, 0xc($a1) | lw $v0, ($a1)\n  r | sw $t0, ($a2) | sw $v0, ($a2)\n  > |  | lw $v0, -8($a0)\n  i | sw $t1, 4($a2) | sw $v0, -8($v1)\n  > |  | lw $v0, -4($a0)\n  i | sw $t2, 8($a2) | sw $v0, -4($v1)\n  > |  | lw $v0, ($a0)\n  i | sw $t3, 0xc($a2) | sw $v0, ($v1)\n  > |  | addiu $a0, $a0, 0x10\n  > |  | addiu $a1, $a1, 0x10\n  r | addiu $a1, $a1, 0x10 | addiu $v1, $v1, 0x10\n  i | bne $a1, $a3, 0xa4 | bne $a1, $a3, 0xb0\n  ... 136 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v1 (5 rows):\n  why not $v1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  why not $v1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-argument copy: insn 252 puts a value computed from pseudo 108 into $a0 for the call to func_800149E4 (insn 254), argument 1, C line 124. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v1: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-argument copy: insn 169 puts a copy of pseudo 73 into $a0 for the call to func_80037744 (insn 171), argument 1, C lines 109, 114. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $v0 (5 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v1 where the target has $a0 (4 rows):\n  why not $a0: pseudo 205 conflicts with it and was allocated first (priority 2.20 > 2.06) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $a0: a lower-priority conflicting pseudo (77, 0.67) prefers $a0, so find_reg's first pass skipped it (regs_someone_prefers): end that overlap, or drop that copy preference (the move into/out of $a0).\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a regis",
+  "by": "manual-874469ae6ae64eaa",
+  "created_at": 1797063094.319144,
+  "score_before": 11075,
+  "score_after": 11075
+ },
+ {
+  "function": "func_8001AFD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 13970: see the note (1 approaches tried)",
+  "by": "manual-874469ae6ae64eaa",
+  "created_at": 1797063094.331996,
+  "score_before": 11075,
+  "score_after": 11075
+ },
+ {
+  "function": "func_8001AFD8",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 7731 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11075 under its own settings, so func_8001AFD8 now builds with it (this function only; score 7731). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269032.920732,
+  "score_before": 11075,
+  "score_after": 7731
+ },
+ {
+  "function": "func_8001AFD8",
+  "text": "Release request with reason: this function cannot be brought closer in this session with the approach tried. Evidence: saved best 1796 (other-profile variant); the clean FLD-macro rewrite scored 8544 in its own profile (1 compile, 0 improvements). The draft's structure (repair artifacts, many hoisted pointers) differs from the target's register plan ($s0 = &D_8008B470 held across the function, $s1 = arg0, 0x38 frame), and fixing that needs a full rewrite I did not finish. Next step for the next agent: restructure with a function-level `char *base = D_8008B470;` and arg0 as a long-lived local (see the earlier handoff in this note), then recheck the prologue frame first.",
+  "by": "claude-haiku-69",
+  "created_at": 1797276970.286658,
+  "score_before": 1796,
+  "score_after": 1796,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8d1bbb3f9334c2d7ae6cd34fe2c710a3d37990d870d1d3f51441b15734458419"
  }
 ]

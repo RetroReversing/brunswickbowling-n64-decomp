@@ -147596,6 +147596,108 @@
    "vram": 2147547012,
    "unit": "code_8000EBB0_00F784",
    "mode": "rom"
+  },
+  "func_8001AFD8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "382c7fe1e14368989aac6ea99b724edffb0fadb14403d58a787f08cb73dbfc9a",
+   "recorded_at": 1798150281.1020648,
+   "attempt_id": 184683633494,
+   "source_sha256": "2ab42a2ad8b261f5617c72271a033711616ebb1ccd213597caadcee0838f0590",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 500,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683593926",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "9bce4fed39cf20a22e4b77206b5c5e0a601ac9ed7414c2492ce26340ffed9d48",
+   "relocations_sha256": "4bc0f5c9c2107f5e9a2fdccdcce3ddea5b606cd0bcf8b60999c3d9dfd176139a",
+   "vram": 2147594200,
+   "unit": "local_source_184683593926",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -149488,7 +149590,8 @@
   "241c687c97f83fa88fba71f8c3915eb1cdfcc4e7a8250bbc984eef629fcdb7ef": "typedef struct {\n    u8 pad0[0x5AE];\n    s16 standing;\n    s16 previous;\n} LaneState;\ntypedef struct {\n    u8 pad0[0x14];\n    s16 frameA;\n    s16 frameB;\n    s16 result;\n} SplitState;\nextern LaneState blinkListHead;\nextern u8 voiceSlotBase[];\nextern s32 D_8007C404[];\nextern s16 D_80082D52;\nextern s16 D_80082D54;\nextern s32 rollTallyPending;\nextern void scoreSplitLeave();\nextern s32 isSplitLeave(s16);\nextern void playVoiceCues(void *);\nextern void startVoiceCues(void *);\nextern void playAltVoiceCues(void *);\nextern void playAnnouncementVoices(void *);\n\nvoid func_8001A12C(SplitState *obj) {\n    s32 i;\n    s16 count;\n    s16 standingCount;\n    s32 allHit;\n\n    obj->result = 0;\n    scoreSplitLeave(obj, blinkListHead.standing);\n    if (blinkListHead.previous == 0) {\n        obj->result = 1;\n        playAnnouncementVoices(voiceSlotBase);\n        if (*(s32 *)&obj->frameA != 0) {\n            if (obj->frameA + obj->frameB >= 3) {\n                startVoiceCues(voiceSlotBase);\n            } else {\n                playVoiceCues(voiceSlotBase);\n            }\n        }\n    } else if (blinkListHead.previous == blinkListHead.standing) {\n        obj->result = -1;\n    } else {\n        allHit = 1;\n        count = 0;\n        standingCount = 0;\n        for (i = 0; i < 10; i++) {\n            if ((blinkListHead.previous >> (14 - i)) & 1) {\n                if (D_8007C404[i] == 0) {\n                    allHit = 0;\n                }\n                count++;\n            }\n            if ((blinkListHead.standing >> (14 - i)) & 1) {\n                standingCount++;\n            }\n        }\n        if (allHit) {\n            scoreSplitLeave(obj, blinkListHead.previous);\n            obj->result = -2;\n            playAltVoiceCues(voiceSlotBase);\n        } else if (rollTallyPending) {\n            scoreSplitLeave(obj, blinkListHead.previous);\n            if (obj->frameB < 2) {\n                playVoiceCues(voiceSlotBase);\n            } else {\n                obj->result = -1;\n                playAltVoiceCues(voiceSlotBase);\n            }\n        } else if (!isSplitLeave(blinkListHead.standing) && count == 1 && (u16)(standingCount - 2) < 3) {\n            obj->result = -1;\n            playAltVoiceCues(voiceSlotBase);\n        } else {\n            playVoiceCues(voiceSlotBase);\n        }\n    }\n}\n",
   "3602bbbfb02f4169c0afc8d04ac36ab2706f27970d5e763f93d150d3ddbb0162": "typedef struct {\n    u8 name0;\n    u8 name1;\n    u8 name[2];\n} SlotRecord;\n\ntypedef struct {\n    char *text;\n    void *extra;\n    void (*handler)();\n    s32 height;\n} MenuItem;\n\ntypedef struct {\n    s32 value;\n    s32 enabled;\n    void *label;\n    char *text;\n} SelectEntry;\n\nSlotRecord *getPakEntry();\nvoid initMenuRecord();\nvoid buildBowlerStats();\nvoid func_80023634();\nvoid func_8001ED08();\nvoid func_8001318C();\nvoid startDeleteBowler();\nextern char D_80075668[];\nextern char D_8007568C[];\nextern char D_80083060[];\nextern char D_80083280[];\nextern char sentinelNode[];\nextern char D_800837A0[];\nextern char saveStream[];\nextern char D_8008CEB0[];\nextern char blankEntry[];\nextern char assignControllerText[];\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\nextern MenuItem D_800992E0[];\n\nstatic __inline__ s32 slotEmpty(SlotRecord *record) {\n    return record->name0 == 0 && record->name1 == 0;\n}\n\nvoid func_8001F10C(void *menu) {\n    s32 i;\n    s32 count;\n    char *title;\n    void (*handler)();\n    void *back;\n    SlotRecord *record;\n\n    initMenuRecord();\n    *(s32 *)((char *)menu + 0x50) = 0;\n    *(s32 *)((char *)menu + 0x54) = -1;\n    for (i = 0; i < 9; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].value = 5;\n        selectMenuEntries[i].enabled = 1;\n        selectMenuEntries[i].label = D_8008CEB0;\n    }\n    selectMenuEntries[0].label = blankEntry;\n    selectMenuEntries[1].label = assignControllerText;\n    selectMenuEntries[0].value = 0;\n    selectMenuEntries[1].value = 0;\n    buildBowlerStats(menu);\n    if (menu == D_800837A0) {\n        handler = func_8001318C;\n        title = D_80075668;\n        back = D_80083060;\n    } else {\n        title = D_8007568C;\n        handler = startDeleteBowler;\n        back = sentinelNode;\n    }\n    count = 0;\n    i = count;\n    while (1) {\n        if (i >= 0xF) {\n            break;\n        }\n        record = getPakEntry(saveStream, i);\n        if (!slotEmpty(record)) {\n            D_800992E0[count].text = (char *)record + 2;\n            if (menu == D_800837A0) {\n                D_800992E0[count].extra = D_80083060;\n            } else {\n                D_800992E0[count].extra = D_80083280;\n            }\n            D_800992E0[count].handler = handler;\n            D_800992E0[count].height = 0x14;\n            count++;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_800992E0, count, back, 0);\n    func_8001ED08(menu);\n}\n",
   "165fbccb1ad01d8ee21995c3b0a26001218c0f946a17772525993a1a52ad4282": "typedef struct {\n    char *text;\n    void *a;\n    void *b;\n    s32 count;\n} MenuRow;\n\ntypedef struct {\n    u8 pad0[0x14];\n    char name[0x1A5];\n    u8 flag;\n    u8 pad1BA[0xA];\n} PlayerRec;\n\ntypedef struct {\n    u8 pad0[0x40];\n    s32 visible;\n    u8 pad44[8];\n} TempoEntry;\n\nvoid initMenuRecord(void);\nvoid setTempoEventLayout();\nvoid func_80023634();\nchar *strcpy();\nvoid func_8001DF60();\nvoid func_8001DF70();\n\nextern char D_800753E4[];\nextern char D_800753FC[];\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern TempoEntry tempoEventTable[];\nextern char D_80083060[];\nextern char D_800835F0[];\nextern char D_80083640[];\nextern MenuRow D_80083690[];\nextern char D_80089CA8[];\nextern char D_8008B044[];\nextern char selectMenuText[][0x20];\n\nvoid func_8001E198(void *arg0) {\n    char *title;\n    char *list;\n    s32 i;\n    s32 j;\n    PlayerRec *p;\n    void *x;\n    TempoEntry *t;\n\n    initMenuRecord();\n    list = D_80083060;\n    if (arg0 == D_800835F0) {\n        title = D_800753E4;\n    } else {\n        title = D_800753FC;\n    }\n    i = 0;\n    while (1) {\n        if (i >= D_8007DA40) {\n            break;\n        }\n        strcpy(selectMenuText[i], (p = &playerRecs[i])->name);\n        D_80083690[i].text = selectMenuText[i];\n        if (arg0 == D_80083640) {\n            D_80083690[i].a = D_80083060;\n            D_80083690[i].b = func_8001DF70;\n        } else {\n            D_80083690[i].a = D_80089CA8;\n            D_80083690[i].b = func_8001DF60;\n            t = &tempoEventTable[i];\n            t->visible = 1;\n        }\n        switch (playerRecs[i].flag) {\n        case 0:\n            D_80083690[i].count = 0x10;\n            break;\n        default:\n            D_80083690[i].count = 9;\n            break;\n        }\n        i++;\n    }\n    func_80023634(arg0, title, D_80083690, D_8007DA40, list, 0);\n    if (arg0 == D_800835F0) {\n        j = 0;\n        while (1) {\n            if (j >= D_8007DA40) {\n                break;\n            }\n            x = NULL;\n            if (playerRecs[j].flag != 0) {\n                x = D_8008B044;\n            }\n            setTempoEventLayout(&tempoEventTable[j], x, -1, -1, 2);\n            j++;\n        }\n    }\n}\n",
-  "38781e0118d356b8b1395b19eeffd4eefe870efc32825bbeb1c1b9b2fc68cfc7": "typedef struct { f64 v[9]; } Frame;\ntypedef struct { f64 m0; f64 m8; f64 m10; f64 m18; f64 m20; f64 m28; f64 m30; f64 m38; f64 m40; } FrameRec;\ntypedef struct { FrameRec f; s32 flag; char pad4C[0x7C]; } Src;\ntypedef struct { f64 m0; f64 m8; f64 m10; char pad18[0x48]; f64 m60; f64 m68; f64 m70; f64 m78; f64 m80; f64 m88; char pad90[4]; s32 m94; } Cam;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\nextern FrameRec *workBuffer;\nextern Src frameRecs[];\nextern s32 D_8007CCD8;\nextern s32 idleTimedOut;\nextern u16 D_80099140;\nextern Cam cameraFrame;\n\nvoid func_8000F784(void) {\n    s32 remaining = 0xB;\n    s32 flags;\n    Src *p;\n    s32 i;\n    FrameRec *dst;\n\n    flags = D_8007CCD8;\n    D_8007B214[blinkFrameCount] = flags >> 16;\n    D_8007BB04[blinkFrameCount] = D_80099140;\n    for (i = 0; i < 10; i++) {\n        if ((flags <<= 1) < 0) {\n            dst = (FrameRec *)(D_80099140 * 0x48 + (s32)workBuffer);\n            dst->m0 = frameRecs[i].f.m0;\n            dst->m8 = frameRecs[i].f.m8;\n            dst->m10 = frameRecs[i].f.m10;\n            dst->m18 = frameRecs[i].f.m18;\n            dst->m20 = frameRecs[i].f.m20;\n            dst->m28 = frameRecs[i].f.m28;\n            dst->m30 = frameRecs[i].f.m30;\n            dst->m38 = frameRecs[i].f.m38;\n            D_80099140++;\n            dst->m40 = frameRecs[i].f.m40;\n        } else if (frameRecs[i].flag == 0) {\n            remaining--;\n        }\n    }\n    if (cameraFrame.m94 != 0) {\n        D_8007B214[blinkFrameCount] |= 0x10;\n        { s32 base = (s32)workBuffer; dst = (FrameRec *)(D_80099140 * 0x48 + base); }\n        dst->m0 = cameraFrame.m0;\n        dst->m8 = cameraFrame.m8;\n        dst->m10 = cameraFrame.m10;\n        dst->m18 = cameraFrame.m60;\n        dst->m20 = cameraFrame.m68;\n        dst->m28 = cameraFrame.m70;\n        dst->m30 = cameraFrame.m78;\n        dst->m38 = cameraFrame.m80;\n        D_80099140++;\n        dst->m40 = cameraFrame.m88;\n    } else {\n        remaining--;\n    }\n    if (++blinkFrameCount >= 0x478 || D_80099140 + remaining >= 0x8F0) {\n        idleTimedOut = 1;\n    }\n}\n"
+  "38781e0118d356b8b1395b19eeffd4eefe870efc32825bbeb1c1b9b2fc68cfc7": "typedef struct { f64 v[9]; } Frame;\ntypedef struct { f64 m0; f64 m8; f64 m10; f64 m18; f64 m20; f64 m28; f64 m30; f64 m38; f64 m40; } FrameRec;\ntypedef struct { FrameRec f; s32 flag; char pad4C[0x7C]; } Src;\ntypedef struct { f64 m0; f64 m8; f64 m10; char pad18[0x48]; f64 m60; f64 m68; f64 m70; f64 m78; f64 m80; f64 m88; char pad90[4]; s32 m94; } Cam;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\nextern FrameRec *workBuffer;\nextern Src frameRecs[];\nextern s32 D_8007CCD8;\nextern s32 idleTimedOut;\nextern u16 D_80099140;\nextern Cam cameraFrame;\n\nvoid func_8000F784(void) {\n    s32 remaining = 0xB;\n    s32 flags;\n    Src *p;\n    s32 i;\n    FrameRec *dst;\n\n    flags = D_8007CCD8;\n    D_8007B214[blinkFrameCount] = flags >> 16;\n    D_8007BB04[blinkFrameCount] = D_80099140;\n    for (i = 0; i < 10; i++) {\n        if ((flags <<= 1) < 0) {\n            dst = (FrameRec *)(D_80099140 * 0x48 + (s32)workBuffer);\n            dst->m0 = frameRecs[i].f.m0;\n            dst->m8 = frameRecs[i].f.m8;\n            dst->m10 = frameRecs[i].f.m10;\n            dst->m18 = frameRecs[i].f.m18;\n            dst->m20 = frameRecs[i].f.m20;\n            dst->m28 = frameRecs[i].f.m28;\n            dst->m30 = frameRecs[i].f.m30;\n            dst->m38 = frameRecs[i].f.m38;\n            D_80099140++;\n            dst->m40 = frameRecs[i].f.m40;\n        } else if (frameRecs[i].flag == 0) {\n            remaining--;\n        }\n    }\n    if (cameraFrame.m94 != 0) {\n        D_8007B214[blinkFrameCount] |= 0x10;\n        { s32 base = (s32)workBuffer; dst = (FrameRec *)(D_80099140 * 0x48 + base); }\n        dst->m0 = cameraFrame.m0;\n        dst->m8 = cameraFrame.m8;\n        dst->m10 = cameraFrame.m10;\n        dst->m18 = cameraFrame.m60;\n        dst->m20 = cameraFrame.m68;\n        dst->m28 = cameraFrame.m70;\n        dst->m30 = cameraFrame.m78;\n        dst->m38 = cameraFrame.m80;\n        D_80099140++;\n        dst->m40 = cameraFrame.m88;\n    } else {\n        remaining--;\n    }\n    if (++blinkFrameCount >= 0x478 || D_80099140 + remaining >= 0x8F0) {\n        idleTimedOut = 1;\n    }\n}\n",
+  "2ab42a2ad8b261f5617c72271a033711616ebb1ccd213597caadcee0838f0590": "typedef struct {\n    s32 w[12];\n} Block30;\n\ntypedef struct {\n    u8 pad0[0x2FA];\n    s16 frame;\n    s16 prevFrame;\n    u8 pad2FE[0x32];\n    u16 unk330;\n    u8 pad332[6];\n    Block30 current;\n    Block30 saved;\n} Anim;\n\ntypedef struct {\n    u8 pad0[0x1C];\n    s32 voiceA;\n    s32 voiceB;\n    s32 frameA;\n    s32 frameB;\n    s32 frameC;\n    s32 total;\n    s32 count;\n    s32 rank;\n    s32 step;\n    s32 request;\n    s32 pending;\n    s32 active;\n} Cue;\n\ntypedef struct {\n    f64 x, y, z;\n} Vec3d;\n\nvoid setLaneTiming(void *, s32, s32);\nvoid setLaneFrame(void *, s32);\nvoid func_80032DA0(void *, s32);\ns32 updateBlinkFrame(void *);\nvoid replaceVoiceRequest(void *, void *);\nvoid freeVoiceRecord(s32);\nvoid func_80016868(void *);\nvoid copyVec3ToDoubleNegZ(void *, Vec3d *);\ns32 randRange(s32);\nvoid func_800149E4(void *);\ns32 updateMainFrame(void);\ns16 getFrameRecActiveMask(void);\nvoid updateScoreStats(void *);\nvoid playAltVoiceCues(void *);\nvoid queueVoiceObject(void *);\nvoid func_8001A12C(void *);\nvoid startVoiceRequest(s32, s32);\nvoid playCueVoices(void *);\n\nextern s32 D_8007C3F8;\nextern s32 D_8007C3FC;\nextern s32 lastBounceFrame;\nextern void *D_80082198[];\nextern u8 blinkListHead[];\nextern u16 D_80082D52;\nextern s16 D_80082D54;\nextern u8 D_80082ED0[];\nextern s32 D_8008996C;\nextern Anim D_8008B470;\nextern u8 D_8008C5E0[];\nextern u8 D_8008C670[];\nextern u8 voiceSlotBase[];\nextern s32 blinkTimer;\nextern s32 D_8008F0A0;\nextern u8 emptyRootObject7[];\nextern u8 D_80092484[];\nextern s32 D_80092524;\nextern s32 D_800925F0;\n\nstatic inline s32 crossed(Anim *anim, s32 frame) {\n    return anim->frame >= frame && anim->prevFrame < frame;\n}\n\ns32 func_8001AFD8(Cue *cue) {\n    Vec3d pos;\n    Anim *anim;\n\n    if (cue->pending != 0) {\n        setLaneTiming(&D_8008B470, 1, 1);\n        setLaneFrame(&D_8008B470, 0);\n        cue->pending = 0;\n        cue->request = 0;\n    }\n    if (cue->request != 0) {\n        func_80032DA0(&D_8008B470, cue->request);\n        cue->request = 0;\n    }\n    anim = &D_8008B470;\n    if (updateBlinkFrame(anim) == 0) {\n        D_80092524 = 1;\n        D_800925F0 = 1;\n        anim->unk330 = D_80082D52;\n        anim->saved = anim->current;\n        D_8008996C = 1;\n        replaceVoiceRequest(cue, NULL);\n        if (cue->voiceB != 0) {\n            freeVoiceRecord(cue->voiceB);\n            cue->voiceB = 0;\n        }\n        if (cue->voiceA != 0) {\n            freeVoiceRecord(cue->voiceA);\n            cue->voiceA = 0;\n        }\n        func_80016868(blinkListHead);\n        return 2;\n    }\n    copyVec3ToDoubleNegZ(D_80092484, &pos);\n    if (pos.z > 500.0) {\n        if (cue->step == 0) {\n            func_800149E4(D_80082198[randRange(3) >= 2]);\n        } else if (cue->step == 3) {\n            if (D_8008F0A0 != 0) {\n                while (updateMainFrame() != 0) {\n                }\n                D_8008F0A0 = 0;\n                cue->request = blinkTimer;\n            }\n            D_80082D54 = getFrameRecActiveMask();\n            updateScoreStats(cue);\n        }\n        cue->step++;\n    }\n    if (D_8007C3F8 != 0 && crossed(&D_8008B470, D_8007C3F8)) {\n        replaceVoiceRequest(cue, D_8008C5E0);\n        playAltVoiceCues(voiceSlotBase);\n    }\n    if (lastBounceFrame != 0 && crossed(&D_8008B470, lastBounceFrame)) {\n        queueVoiceObject(emptyRootObject7);\n        replaceVoiceRequest(cue, D_8008C670);\n    }\n    if (D_8007C3FC != 0 && crossed(&D_8008B470, D_8007C3FC)) {\n        replaceVoiceRequest(cue, NULL);\n        if (cue->active == 0 || cue->frameC == 0) {\n            func_8001A12C(D_80082ED0);\n        }\n    }\n    if (cue->active != 0) {\n        if (crossed(&D_8008B470, cue->frameA)) {\n            startVoiceRequest(cue->voiceB, 0);\n            queueVoiceObject(emptyRootObject7);\n            if (cue->rank >= 2 && (cue->total >> 1) < cue->count) {\n                playCueVoices(D_80082ED0);\n            }\n        }\n        if (cue->active != 0) {\n            if (crossed(&D_8008B470, cue->frameB)) {\n                startVoiceRequest(cue->voiceA, 0);\n            }\n            if (cue->active != 0 && cue->frameC != 0 && crossed(&D_8008B470, cue->frameC)) {\n                func_8001A12C(D_80082ED0);\n            }\n        }\n    }\n    return 1;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
