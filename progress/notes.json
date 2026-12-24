@@ -3188,14 +3188,6 @@
   "score_after": 26389
  },
  {
-  "function": "func_80013E40",
-  "text": "Profile probe: this saved C scores 26985 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 30225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345971.152711,
-  "score_before": 30225,
-  "score_after": 26985
- },
- {
   "function": "shellSortRecords",
   "text": "Profile probe: this saved C scores 1975 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3274,14 +3266,6 @@
   "created_at": 1796346070.811819,
   "score_before": 36789,
   "score_after": 31128
- },
- {
-  "function": "func_80013E40",
-  "text": "Profile probe: this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 29235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346077.250627,
-  "score_before": 29235,
-  "score_after": 25995
  },
  {
   "function": "func_800263F0",
@@ -5778,15 +5762,6 @@
   "score_before": 15890,
   "score_after": 9525,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bc85cef6969489c098f65282997e285750e5786c8dfdc404bb7d1e93e236e4e4"
- },
- {
-  "function": "func_80013E40",
-  "text": "Profile probe: this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 29235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002914.570148,
-  "score_before": 29235,
-  "score_after": 25995,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2d56d27d454207c404df752587d0e7f0d1c09b86a82e0cd9d96caaf446f7a86b"
  },
  {
   "function": "func_80053D90",
@@ -10033,14 +10008,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b539925fae4d97ceec9143ee4370501e7b214a0469d259abcbef6de220249319"
  },
  {
-  "function": "func_80013E40",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Handoff notes on the claim: saved C scores 25995 under sn-n64-281 -mfp64 and 25590 under sn-n64-281 -mfp32 (own profile 29235). Next step: try_compiler with the saved C under sn-n64-281 -mfp64 before editing source spellings.",
-  "by": "claude-haiku-68",
-  "created_at": 1797195796.914079,
-  "score_before": 24060,
-  "score_after": 24060
- },
- {
   "function": "func_800333B8",
   "text": "Best saved: 12328 (63.2%), revision 6b5ecd72e7747eb71f46 (compiles). Switch on arg2 (0x209-0x216) over 4 groups; each case calls func_80037264 with a table entry from D_8008BA48-D_8008BA88 and writes fields at arg0+0x2E8..0x31C.\nBlocking issues:\n1. Frame: target 0x58 saves s0-s7, fp and ra; candidate 0x50 saves only s0-s5 and ra. The target keeps more values live across the calls (likely arg0 and the 0x18-byte buffer are both live through the switch groups). The buffer is now sp18[6] (matches the 0x18 bytes that func_800473DC writes), which helped slightly.\n2. Mismatched outer jump table D_80077880: ROM entries are 0x6C bytes later than ours, a consequence of the shorter body (299 vs 335 insns), not a separate table bug.\n3. Two warnings: passing &sp18 (array) to func_800473DC as an incompatible pointer. Use the callee's real type (likely a struct of 3 x 8 bytes).\nNext step: give func_800473DC a 3-member struct prototype, then rewrite the switch-0x212/0x211 branches so that arg0 is kept in s0 (the target moves arg0 to s0 at the top, not s1) and fp is used for the 0x20D-0x214 group.",
   "by": "claude-haiku-69",
@@ -11129,14 +11096,6 @@
   "score_after": 6715
  },
  {
-  "function": "func_80013E40",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 29235 under its own settings, so func_80013E40 now builds with it (this function only; score 25995). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269198.986867,
-  "score_before": 29235,
-  "score_after": 25995
- },
- {
   "function": "func_80044990",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 31128 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 36789 under its own settings, so func_80044990 now builds with it (this function only; score 31128). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -11555,15 +11514,6 @@
   "score_before": 18819,
   "score_after": 12498,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f25096812fc53ae9d463617ef9b6c5015265f1c98ebf6084784d6920d51d1992"
- },
- {
-  "function": "func_80013E40",
-  "text": "Unmatched, not worked. One compile_patch (a no-op trailing newline) on revision fc46b5d18813472b6682 gave 19527 (48.4%) under the function's own profile. Target 379 insns vs 343. First diff: stack frame -0x10 target vs -0x18 candidate, and the RDP command pointer register ($t7 in target, $a2 in candidate). Next step: try_local_repairs(stack_padding, spill_normalization) on revision b6acc686e5ae5854d92b, then test try_compiler sn-n64-281 -mfp64 with the candidate source.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278266.192839,
-  "score_before": 25995,
-  "score_after": 19527,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2d56d27d454207c404df752587d0e7f0d1c09b86a82e0cd9d96caaf446f7a86b"
  },
  {
   "function": "func_80044990",
@@ -20769,5 +20719,55 @@
   "score_before": 1885,
   "score_after": 1885,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56984c646465dd7db8a93a74cb8548380b08c015b31b5ce85157ddf0f9350221"
+ },
+ {
+  "function": "func_80013E40",
+  "text": "Profile probe: this saved C scores 26985 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 30225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345971.152711,
+  "score_before": 30225,
+  "score_after": 26985
+ },
+ {
+  "function": "func_80013E40",
+  "text": "Profile probe: this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 29235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346077.250627,
+  "score_before": 29235,
+  "score_after": 25995
+ },
+ {
+  "function": "func_80013E40",
+  "text": "Profile probe: this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 29235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002914.570148,
+  "score_before": 29235,
+  "score_after": 25995,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2d56d27d454207c404df752587d0e7f0d1c09b86a82e0cd9d96caaf446f7a86b"
+ },
+ {
+  "function": "func_80013E40",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Handoff notes on the claim: saved C scores 25995 under sn-n64-281 -mfp64 and 25590 under sn-n64-281 -mfp32 (own profile 29235). Next step: try_compiler with the saved C under sn-n64-281 -mfp64 before editing source spellings.",
+  "by": "claude-haiku-68",
+  "created_at": 1797195796.914079,
+  "score_before": 24060,
+  "score_after": 24060
+ },
+ {
+  "function": "func_80013E40",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 25995 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 29235 under its own settings, so func_80013E40 now builds with it (this function only; score 25995). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269198.986867,
+  "score_before": 29235,
+  "score_after": 25995
+ },
+ {
+  "function": "func_80013E40",
+  "text": "Unmatched, not worked. One compile_patch (a no-op trailing newline) on revision fc46b5d18813472b6682 gave 19527 (48.4%) under the function's own profile. Target 379 insns vs 343. First diff: stack frame -0x10 target vs -0x18 candidate, and the RDP command pointer register ($t7 in target, $a2 in candidate). Next step: try_local_repairs(stack_padding, spill_normalization) on revision b6acc686e5ae5854d92b, then test try_compiler sn-n64-281 -mfp64 with the candidate source.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278266.192839,
+  "score_before": 25995,
+  "score_after": 19527,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2d56d27d454207c404df752587d0e7f0d1c09b86a82e0cd9d96caaf446f7a86b"
  }
 ]
