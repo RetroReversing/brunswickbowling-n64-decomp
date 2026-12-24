@@ -2917,14 +2917,6 @@
   "score_after": 780
  },
  {
-  "function": "func_80021FE8",
-  "text": "Profile probe: this saved C scores 1940 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4025 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345689.9328818,
-  "score_before": 4025,
-  "score_after": 1940
- },
- {
   "function": "func_80040650",
   "text": "Profile probe: this saved C scores 1340 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7161,15 +7153,6 @@
   "score_before": 1170,
   "score_after": 530,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fc7d0d50cb4c6964dfbc5b68321f0d1a2ca72e22a7f98f1761c2133f25a57f98"
- },
- {
-  "function": "func_80021FE8",
-  "text": "Profile probe: this saved C scores 1940 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002620.878782,
-  "score_before": 3510,
-  "score_after": 1940,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:382c649204d9d33e2ead131aeeead8d03309a65fa103ca9a0fe33f183b6d193c"
  },
  {
   "function": "func_8002DD30",
@@ -13627,14 +13610,6 @@
   "score_after": 9564
  },
  {
-  "function": "func_80021FE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: claimed at session end without compiling. Saved C is the unverified draft-style source (3510 own profile, 1940 under sn-n64-281 -O2). Next step: try_compiler on the saved C under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 before editing.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193833.341892,
-  "score_before": 3510,
-  "score_after": 3510
- },
- {
   "function": "func_80032870",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C has repair wrappers (__repair_field_A0, do{}while(0)) and a sp5E / sp5E_web split that the target does not have. Profile probe: 3723 under sn-n64-281 -mfp64, 5209 under its own settings. Next step: rewrite the 10-slot loop from the target: shift the u16 mask at D_8007B214, copy 0x48-byte records from D_8007C3F4 + index*0x48, set the 0x2FA/0x2FC flags, and write 0x310 with the slot index.",
   "by": "claude-haiku-68",
@@ -15489,14 +15464,6 @@
   "score_after": 1430
  },
  {
-  "function": "func_80021FE8",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3510 under its own settings, so func_80021FE8 now builds with it (this function only; score 3385). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268705.4579468,
-  "score_before": 3510,
-  "score_after": 3385
- },
- {
   "function": "func_80003390",
   "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (388 functions of this project were built with it), 1690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -16898,15 +16865,6 @@
   "created_at": 1797281002.975913,
   "score_before": 4080,
   "score_after": 4080
- },
- {
-  "function": "func_80021FE8",
-  "text": "Not matched. Best kept is 1495 (rechecked, revision 944b6b5fc2a262dfd7a7): a clean rewrite of the m2c draft with o[] word indexing, using the t=o[18] temp before func_80029704, i=0 after func_80051120, and the 0xF0 loop/second-half calls. Tried and worse: i=0 moved before the call (2005 from scratch version; 2115 with i=0 after the call); computing h=(0xF0-t)>>1 before the jal (1555). Remaining differences: the target computes 0xF0-a1 into v0 before the jal, and loads a1 (0x48) before a0 (0x44); the candidate keeps 0x48 in s0 and reloads it. Next step: from revision 944b6b5fc2a262dfd7a7, try declaring t as a s16 or moving the 0xF0 subtraction into a separate local (before the jal) with the y offset applied after the call, and compare register allocation for s0/s1.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281096.646729,
-  "score_before": 3385,
-  "score_after": 1495,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:382c649204d9d33e2ead131aeeead8d03309a65fa103ca9a0fe33f183b6d193c"
  },
  {
   "function": "func_800190B4",
@@ -20769,5 +20727,47 @@
   "created_at": 1797268112.6656692,
   "score_before": 2435,
   "score_after": 1715
+ },
+ {
+  "function": "func_80021FE8",
+  "text": "Profile probe: this saved C scores 1940 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4025 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345689.9328818,
+  "score_before": 4025,
+  "score_after": 1940
+ },
+ {
+  "function": "func_80021FE8",
+  "text": "Profile probe: this saved C scores 1940 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002620.878782,
+  "score_before": 3510,
+  "score_after": 1940,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:382c649204d9d33e2ead131aeeead8d03309a65fa103ca9a0fe33f183b6d193c"
+ },
+ {
+  "function": "func_80021FE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: claimed at session end without compiling. Saved C is the unverified draft-style source (3510 own profile, 1940 under sn-n64-281 -O2). Next step: try_compiler on the saved C under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 before editing.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193833.341892,
+  "score_before": 3510,
+  "score_after": 3510
+ },
+ {
+  "function": "func_80021FE8",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3510 under its own settings, so func_80021FE8 now builds with it (this function only; score 3385). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268705.4579468,
+  "score_before": 3510,
+  "score_after": 3385
+ },
+ {
+  "function": "func_80021FE8",
+  "text": "Not matched. Best kept is 1495 (rechecked, revision 944b6b5fc2a262dfd7a7): a clean rewrite of the m2c draft with o[] word indexing, using the t=o[18] temp before func_80029704, i=0 after func_80051120, and the 0xF0 loop/second-half calls. Tried and worse: i=0 moved before the call (2005 from scratch version; 2115 with i=0 after the call); computing h=(0xF0-t)>>1 before the jal (1555). Remaining differences: the target computes 0xF0-a1 into v0 before the jal, and loads a1 (0x48) before a0 (0x44); the candidate keeps 0x48 in s0 and reloads it. Next step: from revision 944b6b5fc2a262dfd7a7, try declaring t as a s16 or moving the 0xF0 subtraction into a separate local (before the jal) with the y offset applied after the call, and compare register allocation for s0/s1.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281096.646729,
+  "score_before": 3385,
+  "score_after": 1495,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:382c649204d9d33e2ead131aeeead8d03309a65fa103ca9a0fe33f183b6d193c"
  }
 ]
