@@ -1,0 +1,77 @@
+#include "decompdecomp_sync_22427d1269f5267dd1d8.h"
+#line 1 "func.c"
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 drawTextLine();
+s32 measureTextWidth();
+s32 drawHudRec();
+extern char assignControllerText[];
+extern char hudRec[];
+
+void func_80026C78(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 sp30[4] = { arg0, arg1, arg2, arg3 };
+    s32 var_a1;
+    char *var_s0;
+    char *var_s1;
+    s32 temp_a1;
+    s32 temp_s1;
+    s16 temp_v0;
+    s32 temp_v1;
+    s32 var_fp;
+    s32 var_s0_2;
+    s32 var_s2;
+    s32 var_s7;
+    s32 var_v0;
+
+var_s7 = 0x198;
+var_fp = 0;
+    for (;;) {
+        if (var_fp < 4) {
+            temp_a1 = sp30[var_fp];
+            if (temp_a1 != 0) {
+                temp_v1 = measureTextWidth(assignControllerText, temp_a1) + 0x14;
+                if (var_s7 < temp_v1) {
+                    var_s7 = temp_v1;
+                }
+                                var_fp += 1;
+                continue;
+            }
+        }
+        break;
+    }
+    temp_s1 = 0x140 - (var_s7 >> 1);
+    drawHudRec(hudRec, temp_s1, 0x57, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
+    drawHudRec(hudRec, temp_s1, 0x5B, 0, var_s7, 1, 8, 8, 8, 0, 0);
+    drawHudRec(hudRec, temp_s1, 0x5C, 0, var_s7, 0x38, 0, 0x10, 0x58, 1, 0);
+    drawHudRec(hudRec, temp_s1, 0x94, 0, var_s7, 1, 8, 8, 8, 0, 0);
+    drawHudRec(hudRec, temp_s1, 0x95, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
+    var_s2 = 0x78 - ((s32) (var_fp * 0xC) >> 1);
+    var_s0_2 = 0;
+    for (;;) {
+        if (var_s0_2 < var_fp) {
+            var_a1 = 0;
+            if (var_s0_2 != 0) {
+                var_a1 = 5;
+            }
+            temp_v0 = var_s2;
+            drawTextLine(assignControllerText, var_a1, 1, 0x140, temp_v0, sp30[var_s0_2]);
+            var_s2 += 0xC;
+            var_s0_2 += 1;
+            continue;
+        }
+        break;
+    }
+}
+
