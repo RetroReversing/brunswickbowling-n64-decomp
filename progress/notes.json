@@ -6266,15 +6266,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f59212cf8d829db8ba8ebb20f6dba4997b911408de5195ca3d8ee1658735fe5"
  },
  {
-  "function": "func_80020D74",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 18385 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21472 under its own settings (the saved C: 18487); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002783.259479,
-  "score_before": 18487,
-  "score_after": 18385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb5d2849c724ac6cf8062a804991cf0281fb61187e827bba322b8ff47aa87671"
- },
- {
   "function": "convertNumberToDigits",
   "text": "Profile probe: this saved C scores 4285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (60 functions of this project were built with it), 7780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11481,15 +11472,6 @@
   "score_before": 13989,
   "score_after": 12716,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:631bf8f5d5dc1a853ef6b76379a63200119e25418f10ed8311c80cc81968f6ad"
- },
- {
-  "function": "func_80020D74",
-  "text": "Why it can't get closer in this session: the current candidate (f220cbff, 21472) doesn't link because M2C_UNALIGNED32 is an unknown symbol, and the target's 4-byte copies are lwl/lwr pairs (unaligned-load idiom) that no current source form reproduces. The saved best (18487) is a different source and was not restored or recompiled here. Nothing exact.\nNext step for the next agent: restore the saved best (get_candidate base=saved_best), compile once to confirm 18487, then write the unaligned copy as explicit u8-byte or lwl/lwr-shaped reads, and check the prologue save order ($s3 at 0x1c, $s5 at 0x24) against the target.",
-  "by": "claude-haiku-69",
-  "created_at": 1797195052.4423501,
-  "score_before": 19727,
-  "score_after": 19727,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb5d2849c724ac6cf8062a804991cf0281fb61187e827bba322b8ff47aa87671"
  },
  {
   "function": "func_8003F358",
@@ -20769,5 +20751,23 @@
   "score_before": 8151,
   "score_after": 8151,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a2102b1a52ceea123f5eeea19bde3d30f7afe2f7e84d1f2eb905c1f9b011ba7f"
+ },
+ {
+  "function": "func_80020D74",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 18385 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21472 under its own settings (the saved C: 18487); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002783.259479,
+  "score_before": 18487,
+  "score_after": 18385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb5d2849c724ac6cf8062a804991cf0281fb61187e827bba322b8ff47aa87671"
+ },
+ {
+  "function": "func_80020D74",
+  "text": "Why it can't get closer in this session: the current candidate (f220cbff, 21472) doesn't link because M2C_UNALIGNED32 is an unknown symbol, and the target's 4-byte copies are lwl/lwr pairs (unaligned-load idiom) that no current source form reproduces. The saved best (18487) is a different source and was not restored or recompiled here. Nothing exact.\nNext step for the next agent: restore the saved best (get_candidate base=saved_best), compile once to confirm 18487, then write the unaligned copy as explicit u8-byte or lwl/lwr-shaped reads, and check the prologue save order ($s3 at 0x1c, $s5 at 0x24) against the target.",
+  "by": "claude-haiku-69",
+  "created_at": 1797195052.4423501,
+  "score_before": 19727,
+  "score_after": 19727,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb5d2849c724ac6cf8062a804991cf0281fb61187e827bba322b8ff47aa87671"
  }
 ]
