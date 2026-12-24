@@ -3132,14 +3132,6 @@
   "score_after": 3044
  },
  {
-  "function": "func_80043A2C",
-  "text": "Profile probe: this saved C scores 7603 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 18411 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345824.2852259,
-  "score_before": 18411,
-  "score_after": 7603
- },
- {
   "function": "func_8001AFD8",
   "text": "Profile probe: this saved C scores 7731 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 11075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6522,15 +6514,6 @@
   "score_before": 31254,
   "score_after": 17903,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e0a05df804932c33d93b33bbacf436b9f3d1d1dee7f865a3db49d3ef2080d831"
- },
- {
-  "function": "func_80043A2C",
-  "text": "Profile probe: this saved C scores 7603 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 18411 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002967.0767229,
-  "score_before": 18411,
-  "score_after": 7603,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
  },
  {
   "function": "func_80035F18",
@@ -11873,15 +11856,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8621df87a66ca353e0822eeea54ffda1e4d1a5b7b4b0d3c05230a65026ae540e"
  },
  {
-  "function": "func_80043A2C",
-  "text": "Not matched. Under -mfp32 (try_compiler on saved C) the score was 7173 (91.9%). Under the function's own -mfp64 profile, the compile_patch that split `var_s2 = D_80091C8C + 0x72C` into two statements gave 18396 (79.2%), worse than the saved 18411 only by 15, so the split is neutral but not exact. Remaining mismatch: the target's frame is 0x58 with 9 saved-register slots; the candidate's is 0xB0 under mfp64, so the profile is probably wrong. Next step: rerun the split-address candidate (revision 5e0a30bad9703ec48d4b) with try_compiler under -mfp32 and read the frame and address rows; if the frame matches, fix the remaining register order. Raw address notes: target uses D_80091C8C at row 85 and D_8008F2C4 at row 88, but the candidate's second base points to D_800923B8, so the global pointer arithmetic (D_8008F2C4 + 0x24, D_80091494) still needs checking.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196435.076737,
-  "score_before": 19016,
-  "score_after": 18396,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
- },
- {
   "function": "func_8000359C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched, not worked to a verdict this pass. Best saved C is the m2c draft at score 51892 (rechecked). It has goto/block spaghetti from m2c and no real local structure, so it is a poor base for compile_patch. Frame mismatch: target is addiu $sp,-0x140 (saves $s2 at 0x108); candidate is -0x148 (saves $s1 at 0x10c), so the local area is about 8 bytes too large. Locals in the draft are sp28[3], sp40[3], sp58[9], spA0[12] (24+24+72+96 = 216 bytes) plus temporaries, so the array sizes or their ordering need changing to match 0x140. Structure: a 0xC8-stride table at D_8007C4F0 indexed by arg0 with branch chains on f64 comparisons calling func_80057DC0 (probably fabs/len) and func_8000436C / func_8001092C. Next step: rewrite the function cleanly from the assembly with the if/else chains as written in the assembly (not the m2c goto graph) and fix sp arrays until the frame is 0x140, then judge with compile_and_diff. Untested.",
   "by": "claude-haiku-68",
@@ -13404,14 +13378,6 @@
   "score_after": 25746
  },
  {
-  "function": "func_80043A2C",
-  "text": "Profile probe: this saved C scores 7338 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (458 functions of this project were built with it), 18396 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797269387.4505,
-  "score_before": 18396,
-  "score_after": 7338
- },
- {
   "function": "updateVoicePhase",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 860 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1115 under its own settings (the saved C: 335); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -14492,14 +14458,6 @@
   "score_after": 31075
  },
  {
-  "function": "func_80043A2C",
-  "text": "Profile probe: this saved C scores 7211 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 16201 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284809.3500001,
-  "score_before": 16201,
-  "score_after": 7211
- },
- {
   "function": "func_8003A1C0",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 50088 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 58913 under its own settings, so func_8003A1C0 now builds with it (this function only; score 50088). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
@@ -14742,15 +14700,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
  },
  {
-  "function": "func_80043A2C",
-  "text": "Profile probe: this saved C scores 7151 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 16121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743871.091954,
-  "score_before": 16121,
-  "score_after": 7151,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
- },
- {
   "function": "func_8007178C",
   "text": "Profile probe: this saved C scores 745 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 1500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14830,15 +14779,6 @@
   "score_before": 1802,
   "score_after": 1582,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c1a423d460a7bf010064be25ac4895ccce8f6cf094b5d54703c83d29aab4f3cc"
- },
- {
-  "function": "func_80043A2C",
-  "text": "Profile probe: this saved C scores 7151 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 16121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796757.965002,
-  "score_before": 16121,
-  "score_after": 7151,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
  },
  {
   "function": "initSceneObjects",
@@ -20769,5 +20709,65 @@
   "created_at": 1797196380.036194,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "func_80043A2C",
+  "text": "Profile probe: this saved C scores 7603 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 18411 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345824.2852259,
+  "score_before": 18411,
+  "score_after": 7603
+ },
+ {
+  "function": "func_80043A2C",
+  "text": "Profile probe: this saved C scores 7603 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 18411 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002967.0767229,
+  "score_before": 18411,
+  "score_after": 7603,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
+ },
+ {
+  "function": "func_80043A2C",
+  "text": "Not matched. Under -mfp32 (try_compiler on saved C) the score was 7173 (91.9%). Under the function's own -mfp64 profile, the compile_patch that split `var_s2 = D_80091C8C + 0x72C` into two statements gave 18396 (79.2%), worse than the saved 18411 only by 15, so the split is neutral but not exact. Remaining mismatch: the target's frame is 0x58 with 9 saved-register slots; the candidate's is 0xB0 under mfp64, so the profile is probably wrong. Next step: rerun the split-address candidate (revision 5e0a30bad9703ec48d4b) with try_compiler under -mfp32 and read the frame and address rows; if the frame matches, fix the remaining register order. Raw address notes: target uses D_80091C8C at row 85 and D_8008F2C4 at row 88, but the candidate's second base points to D_800923B8, so the global pointer arithmetic (D_8008F2C4 + 0x24, D_80091494) still needs checking.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196435.076737,
+  "score_before": 19016,
+  "score_after": 18396,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
+ },
+ {
+  "function": "func_80043A2C",
+  "text": "Profile probe: this saved C scores 7338 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (458 functions of this project were built with it), 18396 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797269387.4505,
+  "score_before": 18396,
+  "score_after": 7338
+ },
+ {
+  "function": "func_80043A2C",
+  "text": "Profile probe: this saved C scores 7211 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 16201 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284809.3500001,
+  "score_before": 16201,
+  "score_after": 7211
+ },
+ {
+  "function": "func_80043A2C",
+  "text": "Profile probe: this saved C scores 7151 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 16121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743871.091954,
+  "score_before": 16121,
+  "score_after": 7151,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
+ },
+ {
+  "function": "func_80043A2C",
+  "text": "Profile probe: this saved C scores 7151 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 16121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796757.965002,
+  "score_before": 16121,
+  "score_after": 7151,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f95eac20b06624e680f66ca3e8da45864cbfd1959af7ff112b76f5ef0fe06e06"
  }
 ]
