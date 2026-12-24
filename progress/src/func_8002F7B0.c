@@ -33,6 +33,7 @@ extern s32 assignControllerText;
 extern s32 D_800994E0;
 extern s32 D_800994E4;
 
+typedef struct { u8 pad[0x44]; s32 mode; } State;
 void func_8002F7B0(void *arg0) {
     s32 *s0;
     s32 *s1;
@@ -41,6 +42,7 @@ void func_8002F7B0(void *arg0) {
     s32 var_s0;
     s32 var_a1;
     s32 temp_a0;
+
 
     
     switch (*(s32 *)((char *)arg0 + 0x14)) {
@@ -73,8 +75,8 @@ void func_8002F7B0(void *arg0) {
     var_s0 = 0;
     if (D_80085224 == 0) {
         var_a1 = 0;
-        if (*(s32 *)((char *)matchModeState + 0x44) == 9) {
-            var_a1 = isPlayerIdFree(&matchModeState, 0) != 0;
+        if (((State *)&matchModeState)->mode == 9) {
+            var_a1 = isPlayerIdFree(&matchModeState) != 0;
         }
         if (var_a1 == 0) {
             var_s0 = 1;

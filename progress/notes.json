@@ -3381,14 +3381,6 @@
   "score_after": 2146
  },
  {
-  "function": "func_8002F7B0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4938 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 7913 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345774.740253,
-  "score_before": 7913,
-  "score_after": 4938
- },
- {
   "function": "func_8001C6C0",
   "text": "Profile probe: this saved C scores 4895 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3907,14 +3899,6 @@
   "created_at": 1796346000.6614752,
   "score_before": 1910,
   "score_after": 875
- },
- {
-  "function": "func_8002F7B0",
-  "text": "Profile probe: this saved C scores 3823 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 7578 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346006.146474,
-  "score_before": 7578,
-  "score_after": 3823
  },
  {
   "function": "func_800284A8",
@@ -7829,15 +7813,6 @@
   "score_before": 3000,
   "score_after": 1400,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422997448c2317228378ba6731fe6c8f97756a01fa4b596afa77ae925c30cd7c"
- },
- {
-  "function": "func_8002F7B0",
-  "text": "Profile probe: this saved C scores 3823 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 7578 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002739.2463691,
-  "score_before": 7578,
-  "score_after": 3823,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18bb3c1c6c078ae8d24225abc252fd37a4b7b138d5119b8ef6ac1d685900209b"
  },
  {
   "function": "func_8001C39C",
@@ -14755,15 +14730,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422997448c2317228378ba6731fe6c8f97756a01fa4b596afa77ae925c30cd7c"
  },
  {
-  "function": "func_8002F7B0",
-  "text": "Moving on: best 7453 (52.5%) at revision 51a08747a33e1fd14db8. Gap is register allocation for the case-3 block: target keeps s0-s5 + ra live (frame 0x38) while mine saves only s2. Local repairs and the if-chain form did not improve. Next step (untested): hoist the D_80082760 read into a local before the case-3 block and keep both D_8008B3D8 pointer locals live across func_800284A8.\nswitch and if-chain dispatch; local repair families pointer_local_reassign, flag_predicate_inline, default_into_then\nbest 7453 kept; if-chain 7578, inline flag 8043, default_into_then 7768",
-  "by": "claude-haiku-68",
-  "created_at": 1797194324.1226501,
-  "score_before": 7578,
-  "score_after": 7453,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18bb3c1c6c078ae8d24225abc252fd37a4b7b138d5119b8ef6ac1d685900209b"
- },
- {
   "function": "func_8001D538",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (try_compiler): 1965 (87.7%). Key fixes that got it there: D_8008EBC0 is the word at D_8008EB34+0x8C, so test `*(s32 *)(p + 0x8C) >= 0` with `u8 *p = D_8008EB34` (keep p in one register for all calls, passing p where D_8008EB34 is passed); keep `D_8008D8E8 = 1` inside the if-branch. Using a local buf=D_8008D9EC for the first branch only gave 2180; hoisting buf/buf2 at the top of the function gave 4539 (worse). The saved 2615 C scores 2566 under sn with the extern D_8008EBC0 form. Remaining diff: register choice in the prologue ($s2 holds arg0 in target, $s0 in ours), the `lw $v1,0x8c($s1)` temp, and the store of D_8008D8E8 in the bltz delay slot.\nNext step: try arg0 kept in $s2 via a copy used only in the final func_80023B50(arg0) call, and try moving `D_8008D8E8 = 1` after the temp_v0 call to see if the delay-slot placement follows.",
   "by": "claude-haiku-69",
@@ -16943,14 +16909,6 @@
   "created_at": 1797268843.20886,
   "score_before": 3132,
   "score_after": 2430
- },
- {
-  "function": "func_8002F7B0",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1905 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 6699 under its own settings, so func_8002F7B0 now builds with it (this function only; score 1905). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268843.3226938,
-  "score_before": 6699,
-  "score_after": 1905
  },
  {
   "function": "func_80040188",
@@ -20769,5 +20727,47 @@
   "created_at": 1797268019.660446,
   "score_before": 1360,
   "score_after": 905
+ },
+ {
+  "function": "func_8002F7B0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4938 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 7913 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345774.740253,
+  "score_before": 7913,
+  "score_after": 4938
+ },
+ {
+  "function": "func_8002F7B0",
+  "text": "Profile probe: this saved C scores 3823 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 7578 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346006.146474,
+  "score_before": 7578,
+  "score_after": 3823
+ },
+ {
+  "function": "func_8002F7B0",
+  "text": "Profile probe: this saved C scores 3823 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 7578 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002739.2463691,
+  "score_before": 7578,
+  "score_after": 3823,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18bb3c1c6c078ae8d24225abc252fd37a4b7b138d5119b8ef6ac1d685900209b"
+ },
+ {
+  "function": "func_8002F7B0",
+  "text": "Moving on: best 7453 (52.5%) at revision 51a08747a33e1fd14db8. Gap is register allocation for the case-3 block: target keeps s0-s5 + ra live (frame 0x38) while mine saves only s2. Local repairs and the if-chain form did not improve. Next step (untested): hoist the D_80082760 read into a local before the case-3 block and keep both D_8008B3D8 pointer locals live across func_800284A8.\nswitch and if-chain dispatch; local repair families pointer_local_reassign, flag_predicate_inline, default_into_then\nbest 7453 kept; if-chain 7578, inline flag 8043, default_into_then 7768",
+  "by": "claude-haiku-68",
+  "created_at": 1797194324.1226501,
+  "score_before": 7578,
+  "score_after": 7453,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18bb3c1c6c078ae8d24225abc252fd37a4b7b138d5119b8ef6ac1d685900209b"
+ },
+ {
+  "function": "func_8002F7B0",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1905 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 6699 under its own settings, so func_8002F7B0 now builds with it (this function only; score 1905). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268843.3226938,
+  "score_before": 6699,
+  "score_after": 1905
  }
 ]
