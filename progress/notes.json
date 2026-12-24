@@ -3540,14 +3540,6 @@
   "score_after": 1975
  },
  {
-  "function": "func_80015540",
-  "text": "Profile probe: this saved C scores 2886 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (431 functions of this project were built with it), 3411 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345994.88221,
-  "score_before": 3411,
-  "score_after": 2886
- },
- {
   "function": "func_80016868",
   "text": "Profile probe: this saved C scores 6102 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6179,15 +6171,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a9511d397246dbe900a174dbf5695f54ff783a3860dbedc05a2efa8282b04f9"
  },
  {
-  "function": "func_80015540",
-  "text": "Profile probe: this saved C scores 2831 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 3366 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002073.557188,
-  "score_before": 3366,
-  "score_after": 2831,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
- },
- {
   "function": "tickBlinkValue",
   "text": "Profile probe: this saved C scores 372 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7917,15 +7900,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
-  "function": "func_80015540",
-  "text": "IMPORTANT: Historical saved best 3366 at revision bdd7f6e9c8bfa1805e19 has incorrect return flow: it sets var_v0=1, then resets var_v0=0 unconditionally before the loop guard, so it returns 0 for every path. Target proves the result is 1 when all 5 records are exhausted (slti/beqz delay-slot sets v0=1) and 0 only when c.lt.s is true (bc1t delay-slot sets v0=0). Corrected semantics are in current candidate revision 6726a0d295c94944f781 and source /tmp/br-15540-correct-return.c; it scored 3726 under official SN profile, so it is not saved as best. Continue from the corrected candidate if pursuing faithful matching; do not restore or submit historical best as a verified semantic source. Baseline first mismatch is frame/stack: target 0x48, candidate 0x40.",
-  "by": "manual-d93fc3d8c09d4717",
-  "created_at": 1797024241.38267,
-  "score_before": 3411,
-  "score_after": 3366,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
- },
- {
   "function": "heapAllocAligned",
   "text": "Hand-off of func_8004C9A8: best 415 (21 differing rows) in /tmp/dd-terra3m/generation.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v0, %hi(D_8009C898) | lui $a0, %hi(D_8009C898)\n  r | lw $a0, %lo(D_8009C898)($v0) | lw $a0, %lo(D_8009C898)($a0)\n  i | sw $s1, 0x14($sp) | sw $ra, 0x24($sp)\n  i | sw $ra, 0x24($sp) | sw $s2, 0x18($sp)\n  i | sw $s2, 0x18($sp) | sw $s1, 0x14($sp)\n  r | addiu $a1, $zero, -0x100 | addiu $v0, $zero, -0x100\n  r | bne $s1, $a1, 0x84 | bne $s1, $v0, 0x88\n  o |  | nop\n  r | and $v0, $a0, $s1 | and $a2, $a0, $s1\n  r | subu $a2, $v0, $s3 | subu $a2, $a2, $s3\n  | | bnez $v0, 0x50 [bytes 1440ffe6] | bnez $v0, 0x50 [bytes 1440ffe5]\n  o | nop | addiu $v0, $zero, -0x100\n  r | lui $s0, %hi(D_8009C898) | lui $v0, %hi(D_8009C898)\n  r | lw $v0, %lo(D_8009C898)($s0) | lw $v0, %lo(D_8009C898)($v0)\n  i | bne $s4, $v0, 0xd8 | bne $s4, $v0, 0xdc\n  o |  | addiu $v0, $zero, -1\n  r | lui $v1, %hi(D_8009DB00) | lui $at, %hi(D_8009DB00)\n  o | addiu $v0, $zero, -1 | \n  r | sw $v0, %lo(D_8009DB00)($v1) | sw $v0, %lo(D_8009DB00)($at)\n  > |  | lui $a0, %hi(D_8009C898)\n  r | lw $a0, %lo(D_8009C898)($s0) | lw $a0, %lo(D_8009C898)($a0)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $a1 (2 rows):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  cause: call-argument copy: insn 233 puts a copy of pseudo 78 into $a2 for the call to func_800716BC (insn 235), argument 3, C line 82. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v0 where the target has $s0 (2 rows):\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 75 (0.88)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 75 (0.88)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 75 (0.88)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $at where the target has $v1 (2 rows):\n  $a0 where the target has $s0 (1 row):\n  why not $s0: $s0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - stage target-order D_8009C790 generation read before record stores: 605 to 415\n  - pointer global declaration and unsigned mask, page subtraction and block-end addition: 415 identical diff, attempts 184683624114/115\n  - page-mask local 615; failure global-address local 690; early masked-end local 685; in-place masked-end 510; di",
   "by": "manual-c129b4a9147f435f",
@@ -8073,15 +8047,6 @@
   "score_before": 685,
   "score_after": 685,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
-  "function": "func_80015540",
-  "text": "Hand-off of func_80015540: best 795 (30 differing rows) in /tmp/br-15540-safe-chain-best.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s0, 0x38($sp) | sw $s1, 0x3c($sp)\n  r | addiu $s0, $sp, 0x28 | addiu $s1, $sp, 0x28\n  i | sw $s1, 0x3c($sp) | sw $s0, 0x38($sp)\n  r | addiu $s1, $sp, 0x30 | addiu $s0, $sp, 0x30\n  r | move $a2, $s0 | move $a2, $s1\n  r | move $a3, $s1 | move $a3, $s0\n  r | lw $v1, 0x10($a0) | lw $v0, 0x10($a0)\n  o | lw $v0, 0x14($a0) | \n  r | lwc1 $f4, ($a0) | lwc1 $f2, ($a0)\n  r | lwc1 $f6, 4($a0) | lwc1 $f1, 4($a0)\n  r | lwc1 $f2, 8($a0) | lwc1 $f3, 8($a0)\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  r | addu $v1, $a2, $v1 | addu $v0, $v0, $a2\n  r | lwc1 $f0, ($v1) | lwc1 $f0, ($v0)\n  o | sltiu $v0, $v0, 1 | lw $v0, 0x14($a0)\n  r | mul.s $f4, $f4, $f0 | mul.s $f2, $f2, $f0\n  | | sll $v0, $v0, 2 | bnez $v0, 0x8c\n  | | addu $v0, $s0, $v0 | move $v1, $s1\n  > |  | addiu $v1, $v1, 4\n  r | lwc1 $f0, ($v0) | lwc1 $f0, ($v1)\n  r | lw $v1, 0x18($a0) | lw $v0, 0x18($a0)\n  r | mul.s $f6, $f6, $f0 | mul.s $f0, $f1, $f0\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  r | addu $v1, $s1, $v1 | addu $v0, $v0, $s0\n  r | lwc1 $f0, ($v1) | lwc1 $f1, ($v0)\n  r | mul.s $f2, $f2, $f0 | mul.s $f1, $f3, $f1\n  r | add.s $f4, $f4, $f6 | add.s $f0, $f2, $f0\n  r | add.s $f4, $f4, $f2 | add.s $f0, $f0, $f1\n  r | lwc1 $f0, 0xc($a0) | lwc1 $f1, 0xc($a0)\n  r | c.lt.s $f0, $f4 | c.lt.s $f1, $f0\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (8 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 104 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 104 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 104 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f0 (4 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 92 (0.33), pseudo 103 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 92 (0.33), pseudo 103 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 92 (0.33), pseudo 103 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f4 (3 rows):\n  why not $f4: $f4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f0 where the target has $f4 (3 rows):\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it globa",
-  "by": "manual-d93fc3d8c09d4717",
-  "created_at": 1797029685.511402,
-  "score_before": 3366,
-  "score_after": 795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
  },
  {
   "function": "weightedTripleScore",
@@ -11963,15 +11928,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:51bc746d0591c4de6ae60a16d4551c57cbec69dd48b8f4a26b41211428bf4ba1"
  },
  {
-  "function": "func_80015540",
-  "text": "No match. Under the function's own profile this revision (1516510b055c0210a2d3) scores 795 (86.2%), the same as the saved best, and it has been reached 6 times already. The better lead is the profile: under sn-n64-281 with flags \"-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32\" the same C scores 785 (86.5%). Remaining diffs there: (1) saved-register and call-argument pointer swap (target: sp28 in s0 passed in a2, sp30 in s1 passed in a3; ours swapped); (2) target loads x from 0(a0) first and the index1 value before the 'index1 == 0' test, computing it with sltiu/sll/addu; ours uses bnez plus addiu 4, a branch. Tried under -mfp32 and worse: hoisting all index reads into one block (1145), a separate int sel temporary (1105), a for-loop rewrite (3420). Next step: try the swap of sp28 and sp30 in the call argument list (change the func_800478C0 call's 6th and 7th argument order, or the local order of sp28/sp30), then re-test the sltiu form with the index1 temporary declared before the loop.",
-  "by": "claude-haiku-68",
-  "created_at": 1797188115.316541,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
- },
- {
   "function": "isFrameOver",
   "text": "Not matched. Saved best 2540 (earlier attempt); my rewrite (revision 46d90266c0d5624fe824) scored 4170 and is worse. Facts from the asm: the first instruction copies a0 to a1, which holds the struct pointer p for the whole function (lbu 0xD(a1), lbu 0x12(a1), lw 0xC(a1)). a0 is then loaded as &D_8008AB10 (addiu a0, v0, %lo) before the D_8008AB10 test, and the case-1 test reads 8(a0), i.e. D_8008AB10+8. Branch structure: D_8008AB10 != 0 path: switch on p[0xD] with 0 -> return 0, 1 -> test (D_8008AB10+8 != 0) then p[6] == 2 (return 0 only if equal), default -> return 1 via a shared exit that uses v0 = 1. Else path: p[0x12] == 9 test, then p[0xD]==3 -> 1, p[0xD]==2 and (p[0xF]+p[0x10]) < 10 -> 1, else 0; if p[0x12] != 9: (p[0xD] >= 2) or ((*(s32*)(p+0xC) & 0xFF00FF) == 0x1000A) -> 1 else 0. Next step: keep the struct in a1 (use the copy of arg0 as the named pointer, not a0), keep the 'D_8008AB10' load in v0 with the lo half folded into a0, and check that the return-value shared exit (move v0,zero / jr ra) matches; use try_local_repairs(compare=true) on the saved best 2540 to see which branch layout it already has.",
   "by": "claude-haiku-69",
@@ -13748,14 +13704,6 @@
   "created_at": 1797267871.221743,
   "score_before": 1310,
   "score_after": 1243
- },
- {
-  "function": "func_80015540",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3031 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (309 functions of this project were built with it), 3556 under its own settings (the saved C: 795); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267894.899102,
-  "score_before": 795,
-  "score_after": 3031
  },
  {
   "function": "isSplitLeave",
@@ -15785,14 +15733,6 @@
   "score_after": 475
  },
  {
-  "function": "func_80015540",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3031 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 3556 under its own settings (the saved C: 790); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284489.117484,
-  "score_before": 790,
-  "score_after": 3031
- },
- {
   "function": "func_80021378",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8955 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 13180 under its own settings (the saved C: 2020); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -16193,15 +16133,6 @@
   "score_before": 2530,
   "score_after": 4075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
- },
- {
-  "function": "func_80015540",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3031 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 3556 under its own settings (the saved C: 790); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743781.9216828,
-  "score_before": 790,
-  "score_after": 3031,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
  },
  {
   "function": "func_80042E00",
@@ -20769,5 +20700,74 @@
   "score_before": 1235,
   "score_after": 470,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c343b1f7c6b5a412ca46006a9591527598f62b14557140be4939f957ed17c0bf"
+ },
+ {
+  "function": "func_80015540",
+  "text": "Profile probe: this saved C scores 2886 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (431 functions of this project were built with it), 3411 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345994.88221,
+  "score_before": 3411,
+  "score_after": 2886
+ },
+ {
+  "function": "func_80015540",
+  "text": "Profile probe: this saved C scores 2831 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 3366 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002073.557188,
+  "score_before": 3366,
+  "score_after": 2831,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
+ },
+ {
+  "function": "func_80015540",
+  "text": "IMPORTANT: Historical saved best 3366 at revision bdd7f6e9c8bfa1805e19 has incorrect return flow: it sets var_v0=1, then resets var_v0=0 unconditionally before the loop guard, so it returns 0 for every path. Target proves the result is 1 when all 5 records are exhausted (slti/beqz delay-slot sets v0=1) and 0 only when c.lt.s is true (bc1t delay-slot sets v0=0). Corrected semantics are in current candidate revision 6726a0d295c94944f781 and source /tmp/br-15540-correct-return.c; it scored 3726 under official SN profile, so it is not saved as best. Continue from the corrected candidate if pursuing faithful matching; do not restore or submit historical best as a verified semantic source. Baseline first mismatch is frame/stack: target 0x48, candidate 0x40.",
+  "by": "manual-d93fc3d8c09d4717",
+  "created_at": 1797024241.38267,
+  "score_before": 3411,
+  "score_after": 3366,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
+ },
+ {
+  "function": "func_80015540",
+  "text": "Hand-off of func_80015540: best 795 (30 differing rows) in /tmp/br-15540-safe-chain-best.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s0, 0x38($sp) | sw $s1, 0x3c($sp)\n  r | addiu $s0, $sp, 0x28 | addiu $s1, $sp, 0x28\n  i | sw $s1, 0x3c($sp) | sw $s0, 0x38($sp)\n  r | addiu $s1, $sp, 0x30 | addiu $s0, $sp, 0x30\n  r | move $a2, $s0 | move $a2, $s1\n  r | move $a3, $s1 | move $a3, $s0\n  r | lw $v1, 0x10($a0) | lw $v0, 0x10($a0)\n  o | lw $v0, 0x14($a0) | \n  r | lwc1 $f4, ($a0) | lwc1 $f2, ($a0)\n  r | lwc1 $f6, 4($a0) | lwc1 $f1, 4($a0)\n  r | lwc1 $f2, 8($a0) | lwc1 $f3, 8($a0)\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  r | addu $v1, $a2, $v1 | addu $v0, $v0, $a2\n  r | lwc1 $f0, ($v1) | lwc1 $f0, ($v0)\n  o | sltiu $v0, $v0, 1 | lw $v0, 0x14($a0)\n  r | mul.s $f4, $f4, $f0 | mul.s $f2, $f2, $f0\n  | | sll $v0, $v0, 2 | bnez $v0, 0x8c\n  | | addu $v0, $s0, $v0 | move $v1, $s1\n  > |  | addiu $v1, $v1, 4\n  r | lwc1 $f0, ($v0) | lwc1 $f0, ($v1)\n  r | lw $v1, 0x18($a0) | lw $v0, 0x18($a0)\n  r | mul.s $f6, $f6, $f0 | mul.s $f0, $f1, $f0\n  r | sll $v1, $v1, 2 | sll $v0, $v0, 2\n  r | addu $v1, $s1, $v1 | addu $v0, $v0, $s0\n  r | lwc1 $f0, ($v1) | lwc1 $f1, ($v0)\n  r | mul.s $f2, $f2, $f0 | mul.s $f1, $f3, $f1\n  r | add.s $f4, $f4, $f6 | add.s $f0, $f2, $f0\n  r | add.s $f4, $f4, $f2 | add.s $f0, $f0, $f1\n  r | lwc1 $f0, 0xc($a0) | lwc1 $f1, 0xc($a0)\n  r | c.lt.s $f0, $f4 | c.lt.s $f1, $f0\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (8 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 104 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 104 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 104 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f1 where the target has $f0 (4 rows):\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 92 (0.33), pseudo 103 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 92 (0.33), pseudo 103 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f0: block-local: local-alloc gives quantities registers in priority order and $f0 was taken or tied up in that block (also in $f0: pseudo 92 (0.33), pseudo 103 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f4 (3 rows):\n  why not $f4: $f4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f0 where the target has $f4 (3 rows):\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f4: block-local: local-alloc gives quantities registers in priority order and $f4 was taken or tied up in that block. Move it: change its refs/length against those, or make it globa",
+  "by": "manual-d93fc3d8c09d4717",
+  "created_at": 1797029685.511402,
+  "score_before": 3366,
+  "score_after": 795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
+ },
+ {
+  "function": "func_80015540",
+  "text": "No match. Under the function's own profile this revision (1516510b055c0210a2d3) scores 795 (86.2%), the same as the saved best, and it has been reached 6 times already. The better lead is the profile: under sn-n64-281 with flags \"-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32\" the same C scores 785 (86.5%). Remaining diffs there: (1) saved-register and call-argument pointer swap (target: sp28 in s0 passed in a2, sp30 in s1 passed in a3; ours swapped); (2) target loads x from 0(a0) first and the index1 value before the 'index1 == 0' test, computing it with sltiu/sll/addu; ours uses bnez plus addiu 4, a branch. Tried under -mfp32 and worse: hoisting all index reads into one block (1145), a separate int sel temporary (1105), a for-loop rewrite (3420). Next step: try the swap of sp28 and sp30 in the call argument list (change the func_800478C0 call's 6th and 7th argument order, or the local order of sp28/sp30), then re-test the sltiu form with the index1 temporary declared before the loop.",
+  "by": "claude-haiku-68",
+  "created_at": 1797188115.316541,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
+ },
+ {
+  "function": "func_80015540",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3031 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (309 functions of this project were built with it), 3556 under its own settings (the saved C: 795); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267894.899102,
+  "score_before": 795,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80015540",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3031 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 3556 under its own settings (the saved C: 790); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284489.117484,
+  "score_before": 790,
+  "score_after": 3031
+ },
+ {
+  "function": "func_80015540",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3031 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 3556 under its own settings (the saved C: 790); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743781.9216828,
+  "score_before": 790,
+  "score_after": 3031,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:96389814bb3c504fa73d63396e5847fc9c1b904c7a24a1bb7b6126e18b4f2723"
  }
 ]
