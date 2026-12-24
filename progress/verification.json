@@ -136094,6 +136094,108 @@
    "vram": 2147500908,
    "unit": "local_source_184683593732",
    "mode": "rom"
+  },
+  "func_80041AC4": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "a1890f4443018a25883cf09fe531b964207d11adfbf34bf46a0d00ba45a11775",
+   "recorded_at": 1798118354.427037,
+   "attempt_id": 184683633101,
+   "source_sha256": "c9a51b86283927b55a24f90414a1a567c83e6a7f33e37f0026bc6eb560670908",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "648cbc77d024f6d08bc8ff4e3bdf1cebf2a933937ee1cebef4690d015808bd9c",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147752640,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -137873,7 +137975,8 @@
   "2ea76304dc847639de5f8586bca37d56b9414c33bfbbba3dd6df02ed0540f09b": "typedef struct { s32 type; s32 enabled; char *values; char *text; } MenuEntry;\ntypedef struct { char *name; s32 pad[6]; } PointsConfig;\ntypedef struct { u8 pad0[2]; u8 used; u8 config; } SlotRecord;\ntypedef struct { u8 pad[0x50]; s32 slot; } SlotMenu;\nextern MenuEntry selectMenuEntries[];\nextern char selectMenuText[][32];\nextern PointsConfig pointsConfigTable[];\nextern u8 saveStream[];\nextern char D_8008CEB0[];\nextern char D_80075758[];\nextern char D_80075764[];\nextern char D_80075768[];\nextern char D_80075774[];\nextern char assignControllerText[];\nextern s32 D_80083A70;\nSlotRecord *getSlotRecord(u8 *, s32);\nchar *getSlotAddress(u8 *, s32, s32);\nvoid layoutSelectMenu(s32, MenuEntry *, s32);\nchar *strcpy(char *, char *);\n\nvoid func_8001F59C(SlotMenu *menu) {\n    s32 n;\n    s32 i;\n    SlotRecord *record;\n\n    n = 0;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].type = 0;\n        selectMenuEntries[i].enabled = 1;\n        selectMenuEntries[i].values = D_8008CEB0;\n    }\n    record = getSlotRecord(saveStream, menu->slot);\n    if (record->used != 0) {\n        strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, 0) + 2);\n        selectMenuEntries[n++].text = selectMenuText[n];\n        selectMenuEntries[n++].text = D_80075758;\n        selectMenuEntries[n].values = assignControllerText;\n        selectMenuEntries[n++].text = D_80075764;\n        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);\n        selectMenuEntries[n++].text = selectMenuText[n];\n    } else {\n        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);\n        selectMenuEntries[n++].text = selectMenuText[n];\n        selectMenuEntries[n++].text = D_80075768;\n        selectMenuEntries[n].values = assignControllerText;\n        selectMenuEntries[n++].text = D_80075764;\n        selectMenuEntries[n++].text = D_80075774;\n        for (i = 0; i < 6; i++, n++) {\n            selectMenuEntries[n].type = 6;\n            selectMenuEntries[n].enabled = 1;\n            selectMenuEntries[n].values = D_8008CEB0;\n            strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, i) + 2);\n            selectMenuEntries[n].text = selectMenuText[n];\n        }\n    }\n    layoutSelectMenu(D_80083A70, selectMenuEntries, n);\n}\n",
   "791a5673d5593594f5af407c347d8fd4a28525cbf6d3601410f405011f9fd9ac": "typedef s32 M2C_UNK;\n\nvoid setPlayerName(void *, void *);\nvoid removeNameChar(void *, s32);\nvoid unlinkListNodeAlt(void *);\ns32 insertNameChar(void *, u8, u32);\nM2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);\nu32 stringLength(s32);\nextern M2C_UNK D_8008C864;\nextern M2C_UNK D_8008C87C;\nextern M2C_UNK D_8008C894;\nextern M2C_UNK D_8008C8AC;\nextern M2C_UNK sharedVoiceRequest;\nextern s8 D_8008E9A0;\nextern u8 D_8008ECEC[];\n\ntypedef struct {\n    char pad0[0x14];\n    void *m14;\n    char pad18[0x100];\n    s32 m118;\n} Rec_func_80041858_arg0;\n\ns32 func_80041858(void *arg0, s32 arg1, s32 arg2) {\n    s32 sp10;\n    void *temp_v1;\n    s32 temp_v1_2_0x20E;\n    s32 temp_v1_2_0x20F;\n    s32 temp_v0_2;\n    s32 temp_a1;\n\n    temp_v1 = ((Rec_func_80041858_arg0 *) arg0)->m14;\n    (*(void (**)(void *, s32 *))(*(u8 **)temp_v1 + 0x14))((u8 *) temp_v1 + *(s16 *)(*(u8 **)temp_v1 + 0x10), &sp10);\n    switch (arg2) {\n    case 0x20B:\n        D_8008E9A0 = 0;\n        setPlayerName(((Rec_func_80041858_arg0 *) arg0)->m14, (u8 *) arg0 + 0x18);\n        unlinkListNodeAlt(arg0);\n        startVoiceRequest(&sharedVoiceRequest, 1);\n        return 0;\n    case 0x20E:\n        temp_v1_2_0x20E = ((Rec_func_80041858_arg0 *) arg0)->m118;\n        if (temp_v1_2_0x20E % 10 == 0) {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v1_2_0x20E + 9;\n        } else {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v1_2_0x20E - 1;\n        }\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x20D:\n        temp_a1 = ((Rec_func_80041858_arg0 *) arg0)->m118;\n        if (temp_a1 + 1 == ((temp_a1 + 1) / 10) * 10) {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_a1 - 9;\n        } else {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_a1 + 1;\n        }\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x20F:\n        temp_v1_2_0x20F = ((Rec_func_80041858_arg0 *) arg0)->m118;\n        temp_v0_2 = temp_v1_2_0x20F - 10;\n        ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v0_2;\n        if (temp_v0_2 < 0) {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v1_2_0x20F + 30;\n        }\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x210:\n        ((Rec_func_80041858_arg0 *) arg0)->m118 = (((Rec_func_80041858_arg0 *) arg0)->m118 + 10) % 40;\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x216:\n        if (stringLength(sp10) != 0) {\n            removeNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, stringLength(sp10) - 1);\n            startVoiceRequest(&D_8008C864, 1);\n        } else {\n            startVoiceRequest(&D_8008C8AC, 1);\n        }\n        return 0;\n    case 0x20A:\n        if (stringLength(sp10) < 7) {\n            if (insertNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, D_8008ECEC[((Rec_func_80041858_arg0 *) arg0)->m118], stringLength(sp10)) != 0) {\n                startVoiceRequest(&D_8008C864, 1);\n                return 0;\n            }\n        }\n        startVoiceRequest(&D_8008C8AC, 1);\n        return 0;\n    case 0x215:\n        D_8008E9A0 = 0;\n        unlinkListNodeAlt(arg0);\n        startVoiceRequest(&D_8008C894, 1);\n        return 0;\n    default:\n        return 1;\n    }\n}\n",
   "a4c56b1c7b0cb956a0fd1221d31e73df6fa553df90832d65249cef77cd8bb366": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { s16 delta; s16 index; s32 (*pfn)(void *); } VtEntry;\ntypedef struct {\n    char pad0[8];\n    Node head;\n    char *vtbl;\n    char pad14[0xC];\n    s16 unk20;\n    char pad22[0x28];\n    s16 count;\n    s16 top;\n} Menu;\nvoid setActiveObject(void **, void *, s32);\ns32 func_800233FC(void *, s16);\nextern Iter tempoEventObj;\nextern s32 D_80089820;\nextern s32 D_80089824;\nextern s32 blinkTimer;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter list_end(Node *l) { return (Iter){ l }; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\nstatic __inline__ s32 numVisible(Menu *m) {\n    VtEntry *e = (VtEntry *)(m->vtbl + 0x70);\n    return e->pfn((char *)m + e->delta);\n}\nvoid func_80023780(Menu *m) {\n    Iter cur;\n    D_80089820 = 1;\n    cur = tempoEventObj;\n    D_80089824 = blinkTimer;\n    if (m->count > numVisible(m)) {\n        cur.node = cur.node->next.node;\n        if (cur.node == list_end(&m->head).node) {\n            { s32 top = m->top; if (top + numVisible(m) < m->count) {\n                setActiveObject((void **)&tempoEventObj, 0, 1);\n                m->top++;\n                func_800233FC(m, m->unk20);\n            }\n            }\n            iter_dec(&cur);\n        }\n    } else {\n        cur.node = cur.node->next.node;\n        if (cur.node == list_end(&m->head).node) {\n            cur.node = list_begin(&m->head).node;\n        }\n    }\n    setActiveObject((void **)&tempoEventObj, cur.node, 1);\n}\n",
-  "23bad7e981b41321cadf4130d2956f2981a72657c34456f7b60eab4452a1a7de": "typedef struct {\n    f64 x;\n    f64 y;\n    f64 z;\n} Vec3d;\n\ntypedef struct {\n    Vec3d pos;\n    Vec3d up;\n    Vec3d side;\n    s32 state;\n    Vec3d vel;\n    Vec3d angVel;\n    Vec3d pt0;\n    Vec3d pt1;\n    Vec3d pt2;\n} FrameRec;\n\ntypedef struct {\n    Vec3d pos;\n    Vec3d vel;\n    u8 pad30[0x60];\n    s32 flag;\n} Camera;\n\nextern FrameRec frameRecs[];\nextern Camera cameraFrame;\nextern s32 blinkFrameCount;\nextern s32 D_8007C404[];\nextern s32 D_8007CCD8;\n\nvoid normalizeVec3dIfNonZero(Vec3d *v);\nvoid accumulateFrameStep(s32 index, Vec3d *axis, Vec3d *delta);\n\n#define VEC_CROSS(out, a, b) \\\n    ((out).x = (a).y * (b).z - (a).z * (b).y, \\\n     (out).y = (a).z * (b).x - (a).x * (b).z, \\\n     (out).z = (a).x * (b).y - (a).y * (b).x)\n#define VEC_SCALE(out, a, s) \\\n    ((out).x = (s) * (a).x, (out).y = (s) * (a).y, (out).z = (s) * (a).z)\n#define VEC_DOT(a, b) ((a).x * (b).x + (a).y * (b).y + (a).z * (b).z)\n\nvoid func_8000436C(s32 index, f64 start, f64 limit, Vec3d *v, Vec3d *n, f64 *table) {\n    FrameRec *rec;\n    Vec3d rel;\n    Vec3d step;\n    Vec3d cross;\n    Vec3d arm;\n    s32 i;\n    s32 t;\n    f64 d;\n    f64 *p;\n    f64 speed;\n    f64 span;\n    f64 f;\n    f64 k;\n\n    d = VEC_DOT(*n, frameRecs[index].up);\n    t = (s32) (((d + 0.5625 + 1.5) - 0.5625) * 16.0);\n    if (t >= 0) {\n        i = t;\n        if (i >= 0x40) {\n            i = 0x3F;\n        }\n    } else {\n        i = 0;\n    }\n    p = (f64 *) (i * 8 + (s32) table);\n    rec = &frameRecs[index];\n    v->x += *p * rec->up.x;\n    v->y += *p * rec->up.y;\n    v->z += *p * rec->up.z;\n    normalizeVec3dIfNonZero(v);\n\n    VEC_CROSS(rel, *n, rec->angVel);\n    rel.x += cameraFrame.vel.x;\n    rel.y += cameraFrame.vel.y;\n    rel.z += cameraFrame.vel.z;\n    rel.x -= rec->vel.x;\n    rel.y -= rec->vel.y;\n    rel.z -= rec->vel.z;\n    speed = VEC_DOT(rel, *v);\n\n    if (speed > 2.3841857910156250e-07) {\n        span = limit - start;\n        f = 2.0;\n        if (!(2.0 * speed <= span)) {\n            f = span / speed;\n        }\n\n        cameraFrame.pos.x -= f * cameraFrame.vel.x;\n        cameraFrame.pos.y -= f * cameraFrame.vel.y;\n        cameraFrame.pos.z -= f * cameraFrame.vel.z;\n        rec->pos.x -= f * rec->vel.x;\n        rec->pos.y -= f * rec->vel.y;\n        rec->pos.z -= f * rec->vel.z;\n        VEC_CROSS(cross, rec->angVel, rec->up);\n        rec->up.x -= f * cross.x;\n        rec->up.y -= f * cross.y;\n        rec->up.z -= f * cross.z;\n        VEC_CROSS(cross, rec->angVel, rec->side);\n        rec->side.x -= f * cross.x;\n        rec->side.y -= f * cross.y;\n        rec->side.z -= f * cross.z;\n\n        VEC_CROSS(arm, *n, *v);\n        d = VEC_DOT(arm, arm);\n        k = d * 18.42982365898376;\n        k = speed * 1.73 / (k + 19.5);\n        d = -3.5 * k;\n        VEC_SCALE(step, *v, d);\n        cameraFrame.vel.x += step.x;\n        cameraFrame.vel.z += step.z;\n        d = 16.0 * k;\n        VEC_SCALE(step, *v, d);\n        accumulateFrameStep(index, n, &step);\n\n        cameraFrame.pos.x += f * cameraFrame.vel.x;\n        cameraFrame.pos.y += f * cameraFrame.vel.y;\n        cameraFrame.pos.z += f * cameraFrame.vel.z;\n        rec->pos.x += f * rec->vel.x;\n        rec->pos.y += f * rec->vel.y;\n        rec->pos.z += f * rec->vel.z;\n        VEC_CROSS(cross, rec->angVel, rec->up);\n        rec->up.x += f * cross.x;\n        rec->up.y += f * cross.y;\n        rec->up.z += f * cross.z;\n        VEC_CROSS(cross, rec->angVel, rec->side);\n        rec->side.x += f * cross.x;\n        rec->side.y += f * cross.y;\n        rec->side.z += f * cross.z;\n\n        rec->pt0.x = rec->pos.x + rec->up.x * -0.9375;\n        rec->pt0.y = rec->pos.y + rec->up.y * -0.9375;\n        rec->pt0.z = rec->pos.z + rec->up.z * -0.9375;\n        rec->pt2.x = rec->pos.x + rec->up.x;\n        rec->pt2.y = rec->pos.y + rec->up.y;\n        rec->pt2.z = rec->pos.z + rec->up.z;\n        rec->pt1.x = rec->pos.x + rec->up.x * 1.8125;\n        rec->pt1.y = rec->pos.y + rec->up.y * 1.8125;\n        rec->pt1.z = rec->pos.z + rec->up.z * 1.8125;\n\n        cameraFrame.flag = 1;\n        if (rec->state == 1) {\n            D_8007CCD8 |= 1 << (0x1E - index);\n            D_8007C404[index] = blinkFrameCount;\n            rec->state = 2;\n        }\n    }\n}\n"
+  "23bad7e981b41321cadf4130d2956f2981a72657c34456f7b60eab4452a1a7de": "typedef struct {\n    f64 x;\n    f64 y;\n    f64 z;\n} Vec3d;\n\ntypedef struct {\n    Vec3d pos;\n    Vec3d up;\n    Vec3d side;\n    s32 state;\n    Vec3d vel;\n    Vec3d angVel;\n    Vec3d pt0;\n    Vec3d pt1;\n    Vec3d pt2;\n} FrameRec;\n\ntypedef struct {\n    Vec3d pos;\n    Vec3d vel;\n    u8 pad30[0x60];\n    s32 flag;\n} Camera;\n\nextern FrameRec frameRecs[];\nextern Camera cameraFrame;\nextern s32 blinkFrameCount;\nextern s32 D_8007C404[];\nextern s32 D_8007CCD8;\n\nvoid normalizeVec3dIfNonZero(Vec3d *v);\nvoid accumulateFrameStep(s32 index, Vec3d *axis, Vec3d *delta);\n\n#define VEC_CROSS(out, a, b) \\\n    ((out).x = (a).y * (b).z - (a).z * (b).y, \\\n     (out).y = (a).z * (b).x - (a).x * (b).z, \\\n     (out).z = (a).x * (b).y - (a).y * (b).x)\n#define VEC_SCALE(out, a, s) \\\n    ((out).x = (s) * (a).x, (out).y = (s) * (a).y, (out).z = (s) * (a).z)\n#define VEC_DOT(a, b) ((a).x * (b).x + (a).y * (b).y + (a).z * (b).z)\n\nvoid func_8000436C(s32 index, f64 start, f64 limit, Vec3d *v, Vec3d *n, f64 *table) {\n    FrameRec *rec;\n    Vec3d rel;\n    Vec3d step;\n    Vec3d cross;\n    Vec3d arm;\n    s32 i;\n    s32 t;\n    f64 d;\n    f64 *p;\n    f64 speed;\n    f64 span;\n    f64 f;\n    f64 k;\n\n    d = VEC_DOT(*n, frameRecs[index].up);\n    t = (s32) (((d + 0.5625 + 1.5) - 0.5625) * 16.0);\n    if (t >= 0) {\n        i = t;\n        if (i >= 0x40) {\n            i = 0x3F;\n        }\n    } else {\n        i = 0;\n    }\n    p = (f64 *) (i * 8 + (s32) table);\n    rec = &frameRecs[index];\n    v->x += *p * rec->up.x;\n    v->y += *p * rec->up.y;\n    v->z += *p * rec->up.z;\n    normalizeVec3dIfNonZero(v);\n\n    VEC_CROSS(rel, *n, rec->angVel);\n    rel.x += cameraFrame.vel.x;\n    rel.y += cameraFrame.vel.y;\n    rel.z += cameraFrame.vel.z;\n    rel.x -= rec->vel.x;\n    rel.y -= rec->vel.y;\n    rel.z -= rec->vel.z;\n    speed = VEC_DOT(rel, *v);\n\n    if (speed > 2.3841857910156250e-07) {\n        span = limit - start;\n        f = 2.0;\n        if (!(2.0 * speed <= span)) {\n            f = span / speed;\n        }\n\n        cameraFrame.pos.x -= f * cameraFrame.vel.x;\n        cameraFrame.pos.y -= f * cameraFrame.vel.y;\n        cameraFrame.pos.z -= f * cameraFrame.vel.z;\n        rec->pos.x -= f * rec->vel.x;\n        rec->pos.y -= f * rec->vel.y;\n        rec->pos.z -= f * rec->vel.z;\n        VEC_CROSS(cross, rec->angVel, rec->up);\n        rec->up.x -= f * cross.x;\n        rec->up.y -= f * cross.y;\n        rec->up.z -= f * cross.z;\n        VEC_CROSS(cross, rec->angVel, rec->side);\n        rec->side.x -= f * cross.x;\n        rec->side.y -= f * cross.y;\n        rec->side.z -= f * cross.z;\n\n        VEC_CROSS(arm, *n, *v);\n        d = VEC_DOT(arm, arm);\n        k = d * 18.42982365898376;\n        k = speed * 1.73 / (k + 19.5);\n        d = -3.5 * k;\n        VEC_SCALE(step, *v, d);\n        cameraFrame.vel.x += step.x;\n        cameraFrame.vel.z += step.z;\n        d = 16.0 * k;\n        VEC_SCALE(step, *v, d);\n        accumulateFrameStep(index, n, &step);\n\n        cameraFrame.pos.x += f * cameraFrame.vel.x;\n        cameraFrame.pos.y += f * cameraFrame.vel.y;\n        cameraFrame.pos.z += f * cameraFrame.vel.z;\n        rec->pos.x += f * rec->vel.x;\n        rec->pos.y += f * rec->vel.y;\n        rec->pos.z += f * rec->vel.z;\n        VEC_CROSS(cross, rec->angVel, rec->up);\n        rec->up.x += f * cross.x;\n        rec->up.y += f * cross.y;\n        rec->up.z += f * cross.z;\n        VEC_CROSS(cross, rec->angVel, rec->side);\n        rec->side.x += f * cross.x;\n        rec->side.y += f * cross.y;\n        rec->side.z += f * cross.z;\n\n        rec->pt0.x = rec->pos.x + rec->up.x * -0.9375;\n        rec->pt0.y = rec->pos.y + rec->up.y * -0.9375;\n        rec->pt0.z = rec->pos.z + rec->up.z * -0.9375;\n        rec->pt2.x = rec->pos.x + rec->up.x;\n        rec->pt2.y = rec->pos.y + rec->up.y;\n        rec->pt2.z = rec->pos.z + rec->up.z;\n        rec->pt1.x = rec->pos.x + rec->up.x * 1.8125;\n        rec->pt1.y = rec->pos.y + rec->up.y * 1.8125;\n        rec->pt1.z = rec->pos.z + rec->up.z * 1.8125;\n\n        cameraFrame.flag = 1;\n        if (rec->state == 1) {\n            D_8007CCD8 |= 1 << (0x1E - index);\n            D_8007C404[index] = blinkFrameCount;\n            rec->state = 2;\n        }\n    }\n}\n",
+  "c9a51b86283927b55a24f90414a1a567c83e6a7f33e37f0026bc6eb560670908": "int func_80041AC4(void) {\n    return 0;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
