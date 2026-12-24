@@ -2820,14 +2820,6 @@
   "score_after": 4135
  },
  {
-  "function": "func_8005087C",
-  "text": "Profile probe: this saved C scores 2529 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345759.811842,
-  "score_before": 3015,
-  "score_after": 2529
- },
- {
   "function": "func_8003875C",
   "text": "Profile probe: this saved C scores 3126 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 4158 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3586,14 +3578,6 @@
   "created_at": 1796393160.91171,
   "score_before": 4195,
   "score_after": 1890
- },
- {
-  "function": "func_8005087C",
-  "text": "Profile probe: this saved C scores 2129 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796395849.803545,
-  "score_before": 3015,
-  "score_after": 2129
  },
  {
   "function": "streamBitsValue",
@@ -9394,15 +9378,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:695888a33a28335621a31fe346772f3b72eb418df33c12ab020c951f2abf726b"
  },
  {
-  "function": "func_8005087C",
-  "text": "Not matched; releasing because the search has stalled. Saved best 1905 (rev beabc5a6a09c1b3938dc, m2c-shaped permuter output) is the one to keep. Rewrites this session: pointer-form name-copy loop + index match loop (rev 97ae46095716b3d69294 and ba9a141b9de84bb30845) score 4072; a variant with array-index copy scores 4502. Both lose the frame shape: target saves s0,s1,s2,ra in a 0x28 frame and keeps &D_8009DA68 in s2 across func_800504D8; my rewrites save only s0,s1,ra. Target: copy loop lbu from s0+i to sp+0x10+i, stop on NUL or i==8; then rec=D_8009DA70 (s1), cur=rec+0x18 (s0), compare words buf[0] vs rec[0] and buf[4] vs cur[-0x14] (4 byte), on match store D_8009DA74=rec and conditional func_800504D8 then cur[0]=D_8009DA68. Next step: keep 1905 and try to force the s2 address with a local pointer declared before the first loop: s32 *dst = &D_8009DA68; used for both the call argument and the store.",
-  "by": "claude-haiku-68",
-  "created_at": 1797189593.349283,
-  "score_before": 4231,
-  "score_after": 4072,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cc0e965aa334099c9493420d0c434849af6cb09c8324b6aac23ffbc4057e2432"
- },
- {
   "function": "heapAllocAligned",
   "text": "No match. Best remains saved 415 (rev 77964c5a75efca1b8ec1); current pinned revision 6550a45 scores 1790 across 4 compiles, no improvement. Target keeps arg0 in $s4 (move $s4,$a0; sw $s4,0x20($sp)) and loads lui $v0,%hi(D_8009C898) before the loop; candidate reorders these and branch offset differs. Next step (untested): restore saved_best and try a local repair that makes arg0 live in s4 across the loop, e.g. a named s32 *head = arg0 used for the arg0 == D_8009C898 test and cur init.",
   "by": "claude-haiku-68",
@@ -10595,14 +10570,6 @@
   "score_before": 2324,
   "score_after": 2324,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4dea1f33e579f5275e31dfaf45e6aa5219654b3117a7f7a7c1047df73b3c90c"
- },
- {
-  "function": "func_8005087C",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2529 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3015 under its own settings, so func_8005087C now builds with it (this function only; score 2529). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268016.194598,
-  "score_before": 3015,
-  "score_after": 2529
  },
  {
   "function": "func_8001C920",
@@ -20769,5 +20736,38 @@
   "created_at": 1797284513.223777,
   "score_before": 1929,
   "score_after": 1719
+ },
+ {
+  "function": "func_8005087C",
+  "text": "Profile probe: this saved C scores 2529 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345759.811842,
+  "score_before": 3015,
+  "score_after": 2529
+ },
+ {
+  "function": "func_8005087C",
+  "text": "Profile probe: this saved C scores 2129 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796395849.803545,
+  "score_before": 3015,
+  "score_after": 2129
+ },
+ {
+  "function": "func_8005087C",
+  "text": "Not matched; releasing because the search has stalled. Saved best 1905 (rev beabc5a6a09c1b3938dc, m2c-shaped permuter output) is the one to keep. Rewrites this session: pointer-form name-copy loop + index match loop (rev 97ae46095716b3d69294 and ba9a141b9de84bb30845) score 4072; a variant with array-index copy scores 4502. Both lose the frame shape: target saves s0,s1,s2,ra in a 0x28 frame and keeps &D_8009DA68 in s2 across func_800504D8; my rewrites save only s0,s1,ra. Target: copy loop lbu from s0+i to sp+0x10+i, stop on NUL or i==8; then rec=D_8009DA70 (s1), cur=rec+0x18 (s0), compare words buf[0] vs rec[0] and buf[4] vs cur[-0x14] (4 byte), on match store D_8009DA74=rec and conditional func_800504D8 then cur[0]=D_8009DA68. Next step: keep 1905 and try to force the s2 address with a local pointer declared before the first loop: s32 *dst = &D_8009DA68; used for both the call argument and the store.",
+  "by": "claude-haiku-68",
+  "created_at": 1797189593.349283,
+  "score_before": 4231,
+  "score_after": 4072,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cc0e965aa334099c9493420d0c434849af6cb09c8324b6aac23ffbc4057e2432"
+ },
+ {
+  "function": "func_8005087C",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2529 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3015 under its own settings, so func_8005087C now builds with it (this function only; score 2529). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268016.194598,
+  "score_before": 3015,
+  "score_after": 2529
  }
 ]
