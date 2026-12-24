@@ -142907,6 +142907,108 @@
    "vram": 2147568648,
    "unit": "local_source_184683593838",
    "mode": "rom"
+  },
+  "func_8004DE88": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "f9f8ab1f87eebaacfe61b4c2e19f371334605ca397e08ef48ad2dc6b7cd1a86d",
+   "recorded_at": 1798139477.3013492,
+   "attempt_id": 184683633256,
+   "source_sha256": "4fca4ce382fed3127d927eb301aec4a005876ed75a06d4b3ef87e42fe1fb15ea",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "3aed3917abbf0f80f28b9d02885aa003b473ca3daeddaa42981ca55eb7440bfe",
+   "relocations_sha256": "18d96b828a0966d0beb3eca6c33e7c0623972d4e90b648fc33b73fe0d9551c7d",
+   "vram": 2147802760,
+   "unit": "code_80044808_04DE88",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -144753,7 +144855,8 @@
   "ffd19633b4b3d53ab8a6d1ccc5216555f781e31ae373cd7add74332a5506a2f6": "f64 sinF64(f64);\nf64 cosF64(f64);\n\nvoid func_80050090(f32 mf[4][4], f32 r, f32 p, f32 h) {\n    f32 sinr, sinp, sinh;\n    f32 cosr, cosp, cosh;\n\n    cosr = cosF64(r);\n    sinr = sinF64(r);\n    cosp = cosF64(p);\n    sinp = sinF64(p);\n    cosh = cosF64(h);\n    sinh = sinF64(h);\n\n    mf[0][0] = cosp * cosh;\n    mf[0][1] = cosp * sinh;\n    mf[0][2] = -sinp;\n\n    mf[1][0] = sinr * sinp * cosh - cosr * sinh;\n    mf[1][1] = sinr * sinp * sinh + cosr * cosh;\n    mf[1][2] = sinr * cosp;\n\n    mf[2][0] = cosr * sinp * cosh + sinr * sinh;\n    mf[2][1] = cosr * sinp * sinh - sinr * cosh;\n    mf[2][2] = cosr * cosp;\n\n    mf[0][3] = mf[1][3] = mf[2][3] = 0.0f;\n    mf[3][0] = mf[3][1] = mf[3][2] = 0.0f;\n    mf[3][3] = 1.0f;\n}\n",
   "30836ff9a347fb94f7f66cb2a09019a8017fda9f28223bfdfc1a1007bf1e5380": "extern s32 blinkTimer;\nextern char D_800765C0[];\nvoid sprintfToBuffer(void *, char *, s32);\nvoid listInsertAfter(void *, s32 *);\n\ntypedef struct { void *p; s32 pad; } H;\ntypedef struct { s32 a, b; s32 head; } List;\ntypedef struct {\n    u8 pad0[0x14];\n    char text[4][0x40];\n    s32 unk114;\n    s32 unk118;\n    s32 unk11C;\n    s32 unk120;\n    List *list;\n} Obj;\n\nstatic __inline__ void push_back(List *list, void *node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.p = node;\n    y.p = node;\n    z.p = node;\n    head = list->head;\n    listInsertAfter(node, &head);\n    w.p = z.p;\n    v.p = x.p;\n}\n\nvoid func_8002A890(Obj *obj, List *list, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {\n    obj->list = list;\n    obj->unk11C = arg2;\n    obj->unk120 = blinkTimer;\n    sprintfToBuffer(obj->text[0], D_800765C0, arg3);\n    sprintfToBuffer(obj->text[1], D_800765C0, arg4);\n    sprintfToBuffer(obj->text[2], D_800765C0, arg5);\n    sprintfToBuffer(obj->text[3], D_800765C0, arg6);\n    obj->unk114 = 1;\n    push_back(obj->list, obj);\n    obj->unk118 = arg7;\n}\n",
   "c92ab047fe89644d70427aad319b51c3f2614d80f6965192f99aa3ce007efd73": "extern f64 sinF64(f64);\nextern f64 cosF64(f64);\n\nvoid func_80050204(f32 m[4][4], f32 arg1, f32 arg2, f32 arg3) {\n    f32 cx = cosF64(arg1);\n    f32 sx = sinF64(arg1);\n    f32 cy = cosF64(arg2);\n    f32 sy = sinF64(arg2);\n    f32 cz = cosF64(arg3);\n    f32 sz = sinF64(arg3);\n\n    m[0][0] = cy * cz;\n    m[0][1] = -(cy * sz);\n    m[0][2] = -sy;\n    m[1][0] = sx * sy * cz;\n    m[1][1] = -(sx * sy * sz) + cx * cz;\n    m[1][2] = -(sx * cy);\n    m[2][0] = -(cx * sy * cz) + sx * sz;\n    m[2][1] = cx * sy * sz + sx * cz;\n    m[2][2] = cx * cy;\n    m[3][0] = m[3][1] = m[3][2] = m[0][3] = m[1][3] = m[2][3] = 0.0f;\n    m[3][3] = 1.0f;\n}\n",
-  "01d07727a16327bc7dd1055dd58a0ed65a50a928e6d6a21d0d6ed32771ed21ba": "\ntypedef struct {\n    f64 x;\n    f64 y;\n    f64 z;\n} Vec3d;\n\ntypedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 d;\n    s32 ix;\n    s32 iy;\n    s32 iz;\n} PlaneCorner;\n\nvoid func_80014C08(PlaneCorner *plane, Vec3d a, Vec3d b, Vec3d c) {\n    Vec3d u;\n    Vec3d v;\n    Vec3d n;\n    f32 best;\n    f32 dist;\n    s32 i;\n    s32 j;\n    s32 k;\n\n    u.x = b.x - a.x;\n    u.y = b.y - a.y;\n    u.z = b.z - a.z;\n    v.x = c.x - a.x;\n    v.y = c.y - a.y;\n    v.z = c.z - a.z;\n    n.x = u.y * v.z - u.z * v.y;\n    n.y = u.z * v.x - u.x * v.z;\n    n.z = u.x * v.y - u.y * v.x;\n    plane->x = n.x;\n    plane->y = n.y;\n    plane->z = n.z;\n    plane->d = n.x * a.x + n.y * a.y + n.z * a.z;\n    best = 1.0e14f;\n    i = 0;\n    while (1) {\n        if (i >= 2) {\n            break;\n        }\n        j = 0;\n        while (1) {\n            if (j >= 2) {\n                break;\n            }\n            k = 0;\n            while (1) {\n                if (k >= 2) {\n                    break;\n                }\n                dist = i * plane->x + j * plane->y + k * plane->z;\n                if (dist < best) {\n                    best = dist;\n                    plane->ix = i;\n                    plane->iy = j;\n                    plane->iz = k;\n                }\n                k++;\n            }\n            j++;\n        }\n        i++;\n    }\n}\n"
+  "01d07727a16327bc7dd1055dd58a0ed65a50a928e6d6a21d0d6ed32771ed21ba": "\ntypedef struct {\n    f64 x;\n    f64 y;\n    f64 z;\n} Vec3d;\n\ntypedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 d;\n    s32 ix;\n    s32 iy;\n    s32 iz;\n} PlaneCorner;\n\nvoid func_80014C08(PlaneCorner *plane, Vec3d a, Vec3d b, Vec3d c) {\n    Vec3d u;\n    Vec3d v;\n    Vec3d n;\n    f32 best;\n    f32 dist;\n    s32 i;\n    s32 j;\n    s32 k;\n\n    u.x = b.x - a.x;\n    u.y = b.y - a.y;\n    u.z = b.z - a.z;\n    v.x = c.x - a.x;\n    v.y = c.y - a.y;\n    v.z = c.z - a.z;\n    n.x = u.y * v.z - u.z * v.y;\n    n.y = u.z * v.x - u.x * v.z;\n    n.z = u.x * v.y - u.y * v.x;\n    plane->x = n.x;\n    plane->y = n.y;\n    plane->z = n.z;\n    plane->d = n.x * a.x + n.y * a.y + n.z * a.z;\n    best = 1.0e14f;\n    i = 0;\n    while (1) {\n        if (i >= 2) {\n            break;\n        }\n        j = 0;\n        while (1) {\n            if (j >= 2) {\n                break;\n            }\n            k = 0;\n            while (1) {\n                if (k >= 2) {\n                    break;\n                }\n                dist = i * plane->x + j * plane->y + k * plane->z;\n                if (dist < best) {\n                    best = dist;\n                    plane->ix = i;\n                    plane->iy = j;\n                    plane->iz = k;\n                }\n                k++;\n            }\n            j++;\n        }\n        i++;\n    }\n}\n",
+  "4fca4ce382fed3127d927eb301aec4a005876ed75a06d4b3ef87e42fe1fb15ea": "typedef struct { u32 w0, w1; } Gfx;\ntypedef struct {\n    u32 type;\n    u32 flags;\n    u64 *ucode_boot;\n    u32 ucode_boot_size;\n    u64 *ucode;\n    u32 ucode_size;\n    u64 *ucode_data;\n    u32 ucode_data_size;\n    u64 *dram_stack;\n    u32 dram_stack_size;\n    u64 *output_buff;\n    u64 *output_buff_size;\n    u64 *data_ptr;\n    u32 data_size;\n    u64 *yield_data_ptr;\n    u32 yield_data_size;\n} Task;\ntypedef struct {\n    void *next;\n    u32 state;\n    u32 flags;\n    void *framebuffer;\n    Task list;\n    void *msgQ;\n    void *msg;\n    char pad58[0x68 - 0x58];\n    char done[0x88 - 0x68];\n} ScTask;\ntypedef struct {\n    char pad[0x20];\n    u64 *dramStack;\n    char pad24[4];\n    u64 *outputBuff;\n    u64 *outputSize;\n} Buffers;\nextern ScTask D_8009CC70[];\nextern Buffers D_80095D90;\nextern void *D_8009CBC0[];\nextern u64 *const D_8009CBCC;\nextern u32 gfxBufferIndex;\nextern s32 D_8009CC44;\nextern Gfx *gfxBufferStart[];\nextern Gfx *gfxDlCursor;\nextern u64 D_8007A750[];\nextern char D_8009DB88[];\nextern char D_800A1FD0[];\nextern u64 D_80001070[];\nextern u64 D_80001140[];\nextern void func_80001068();\ns32 getTaskMesgQueue();\ns32 func_800680F0();\nvoid func_80065110();\nvoid func_8006D970();\n\nvoid func_8004DE88(void) {\n    Gfx *start = gfxBufferStart[gfxBufferIndex];\n    ScTask *task = &D_8009CC70[gfxBufferIndex];\n\n    task->list.data_ptr = (u64 *) start;\n    task->list.data_size = (gfxDlCursor - start) * sizeof(Gfx);\n    task->list.type = 1;\n    task->list.flags = 0;\n    task->list.ucode_boot = D_80001070;\n    task->list.ucode_boot_size = ((u8 *) func_80001068 + 0xD8) - (u8 *) D_80001070;\n    task->list.ucode = D_80001140;\n    task->list.ucode_data = D_8007A750;\n    task->list.ucode_size = 0x1000;\n    task->list.ucode_data_size = 0x800;\n    task->list.output_buff = D_80095D90.outputBuff;\n    task->list.output_buff_size = D_80095D90.outputSize;\n    task->list.dram_stack = D_80095D90.dramStack;\n    task->list.dram_stack_size = 0x400;\n    task->list.yield_data_ptr = D_8009CBCC;\n    task->list.yield_data_size = 0xC00;\n    task->flags = 0x63;\n    task->msgQ = D_800A1FD0;\n    task->next = 0;\n    task->msg = D_8009CC70[gfxBufferIndex].done;\n    task->framebuffer = D_8009CBC0[gfxBufferIndex];\n    func_80065110();\n    func_800680F0(getTaskMesgQueue(D_8009DB88), task, 1);\n    if (D_8009CC44 != 0) {\n        if (--D_8009CC44 == 0) {\n            func_8006D970(0);\n        }\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

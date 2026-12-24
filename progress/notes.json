@@ -9361,14 +9361,6 @@
   "score_after": 1563
  },
  {
-  "function": "func_8004DE88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopped for context budget after the previous claim. No compile was run on this claim. Next step: compile the machine draft once with sn-n64-281 flags via try_compiler to get the first measured mismatch.",
-  "by": "claude-haiku-68",
-  "created_at": 1797190289.974725,
-  "score_before": 3320,
-  "score_after": 3320
- },
- {
   "function": "func_800528C0",
   "text": "Cannot get closer from here with the current approach; releasing. Saved best stays 5230 (revision ffdb3bdbd52c423ddec2). Fresh rewrites this session scored worse: 9255, 9020, 7490 (revision 0b169fc878b1c81afdfa, best of the rewrites), and 8010 after a junk probe edit (revision 2dd6d75983e345c62c1f, ignore it). Verified facts for the next agent: (1) s1 = &D_800A1FD0 - 0x21B0 (state word at s1+0x220C); s5 = &D_800A1FD0 is the osRecvMesg queue arg. A local `s32 *mq = &D_800A1FD0` helps; inline address-of produces extra lui/addiu pairs. (2) Case 2 stores the low word of osGetTime into D_8009DB6C after the func_800570C0 call; the 64-bit delta is (hi - D_800A2100 - borrow, lo - D_800A2104), borrow = lo < D_800A2104, passed as ((dhi<<6)|(dlo>>26), dlo<<6, 0, 0xBB8); the return value is discarded. (3) D_800A2108 is volatile. The saved 5230 source already has the call/store structure right; the remaining gap is prologue register allocation (target hoists hi-halves of D_8009DE10, D_800A2108, D_8009CBC0 and the queue pointer into s2/s4/s7/s5), which the rewrites did not reproduce. Next step: permuter-style local repairs on the saved 5230 revision only, not new rewrites.",
   "by": "claude-haiku-68",
@@ -10333,15 +10325,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd896931614235105d8bceecd2fdee55dc8eab05881c263f2742b6f34948d8b3"
  },
  {
-  "function": "func_8004DE88",
-  "text": "Not matched. Best 2355 at revision 5f839c33a06350607372 (up from the 3320 draft). The C uses F(p,off) field macro on char* bases, D_80095D90 through a `tab` pointer for the 0x20/0x28/0x2C loads, and tbl = D_8009CC58 for the a3 table load.\n\nRemaining diff: the target starts with lui v1,%hi(D_8009CC58) then lui v0,%hi(D_8009CBE0), i.e. table base first, then the index; my build starts with the CC70 address (a1) and the index in v0. The target also loads D_8009CC70+0x68 (a1) late and keeps the 0x0 store next to 0x54. Local repairs on the best (sum_shape, pointer_cast_inline, entry_scheduling_scope): 3020, 2355 (no change), 4025. None helped.\n\nNext step: write the table-base load and index as the first two statements (tbl = D_8009CC58; idx = D_8009CBE0), and move the D_8009CC70 base to after the a3 load. Keep the F() field stores as they are.",
-  "by": "claude-haiku-69",
-  "created_at": 1797215399.649363,
-  "score_before": 4235,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5f195e688000bc60fb80ffc1afc399e90f7c3e5a81a8e15ed8381dc2dc91e8a4"
- },
- {
   "function": "loadPlayerRecord",
   "text": "Not matched. Under the function's own profile (gcc-2.7.2-kmc) the best saved remains 3108; my latest rewrite there scored 3643 (rev b592140e3bcffcb52789). Under sn-n64-281 (try_compiler, flags -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; reports SN64 GCC 2.8.1) the best is score 355 (94.5%) with source: `base = D_8008B130;` first, `*arg2 = 0; if (D_80081A08 != arg1) { do { *arg2 = *arg2 + 1; } while (((u8 *)&D_80081A08)[(s16)*arg2] != arg1); }`, temp_s0 = (u8*)D_8007F618 + arg1*0x5C, stores of arg3/arg4/arg9/arg5/arg6/arg7/arg8 from temp_s0 offsets 0x3E,0x3C,0x38,0x3F,0x40,0x41, then `*arg10 = func_8002FDB0((s16)*arg2, *(s32 *)(base + *(s32 *)((u8 *)arg0 + 0x28) * 0x1C + 0x10)); *arg11 = *(s32 *)(temp_s0 + 0x28);`. Frame and sp offsets match the target under this profile (addiu sp -0x18), so the sn-n64-281 profile looks right, not gcc-2.7.2-kmc. Tried under sn-n64-281 and worse: 450 (inline D_8008B130 + ... + 0x10, which folds the offset into the symbol as B140), 490 (row local computed late), 515 (table pointer local). Remaining diff under sn-n64-281: register choice for the D_80081A08 table pointer (target reuses v1 for lbu and addiu) and the late lui of D_8008B130 before the lw of arg0+0x28. Next step: reproduce the table pointer as one u8* local used for both the first compare and the loop index, then re-run under sn-n64-281; the score 355 source is the start.",
   "by": "claude-haiku-69",
@@ -10506,14 +10489,6 @@
   "created_at": 1797268287.744537,
   "score_before": 1425,
   "score_after": 1425
- },
- {
-  "function": "func_8004DE88",
-  "text": "Profile probe: this saved C scores 2115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fforce-addr (the target reads offsets off a register holding a symbol's address), 2355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268287.8421838,
-  "score_before": 2355,
-  "score_after": 2115
  },
  {
   "function": "func_8000FB40",
@@ -20769,5 +20744,30 @@
   "score_before": 6317,
   "score_after": 6317,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:019aa6332006e09228b80c0268f43f751da0ec223e5aaab22655c01460532a1b"
+ },
+ {
+  "function": "func_8004DE88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopped for context budget after the previous claim. No compile was run on this claim. Next step: compile the machine draft once with sn-n64-281 flags via try_compiler to get the first measured mismatch.",
+  "by": "claude-haiku-68",
+  "created_at": 1797190289.974725,
+  "score_before": 3320,
+  "score_after": 3320
+ },
+ {
+  "function": "func_8004DE88",
+  "text": "Not matched. Best 2355 at revision 5f839c33a06350607372 (up from the 3320 draft). The C uses F(p,off) field macro on char* bases, D_80095D90 through a `tab` pointer for the 0x20/0x28/0x2C loads, and tbl = D_8009CC58 for the a3 table load.\n\nRemaining diff: the target starts with lui v1,%hi(D_8009CC58) then lui v0,%hi(D_8009CBE0), i.e. table base first, then the index; my build starts with the CC70 address (a1) and the index in v0. The target also loads D_8009CC70+0x68 (a1) late and keeps the 0x0 store next to 0x54. Local repairs on the best (sum_shape, pointer_cast_inline, entry_scheduling_scope): 3020, 2355 (no change), 4025. None helped.\n\nNext step: write the table-base load and index as the first two statements (tbl = D_8009CC58; idx = D_8009CBE0), and move the D_8009CC70 base to after the a3 load. Keep the F() field stores as they are.",
+  "by": "claude-haiku-69",
+  "created_at": 1797215399.649363,
+  "score_before": 4235,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5f195e688000bc60fb80ffc1afc399e90f7c3e5a81a8e15ed8381dc2dc91e8a4"
+ },
+ {
+  "function": "func_8004DE88",
+  "text": "Profile probe: this saved C scores 2115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fforce-addr (the target reads offsets off a register holding a symbol's address), 2355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268287.8421838,
+  "score_before": 2355,
+  "score_after": 2115
  }
 ]
