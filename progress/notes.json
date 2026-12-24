@@ -11992,15 +11992,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:54e6150ec1d7e53639b84e42fbec9488662c8834ce2c104fa379fb183b6f3cff"
  },
  {
-  "function": "func_80016C70",
-  "text": "Semantics: i=0; p=D_80081AD0 (array of void*, p is s0); loop while i < D_8007DA44: x = *(void***)((char*)*p + 0x44); vt = *x; r = ((s32(*)(void*))vt->0x24)((char*)x + *(s16*)((char*)vt+0x20)); p++ (on both paths); if r==0 return 0; i++; end: return 1. Best: for(;;) with if(!(i<N)) return 1 inside, 866 (saved best 850). The while(i<N) form pre-tests the loop and gives 2658 (loop inverted, wrong). Remaining diff: target keeps p in s0 with sw $s2 / lui $s2 (D_8007DA44 base hoisted into s2 and reused) and the function return sequence; the first two stores are sw $s1 0x14, sw $s2 0x18, sw $ra 0x1c (frame 0x20). Next step: keep p and i as the callee-saved locals and hoist the &D_8007DA44 load (e.g. a local s32 *cnt = &D_8007DA44 read each iteration) so the lui goes to s2; try_local_repairs on the 866 candidate for the saved register order.",
-  "by": "claude-haiku-69",
-  "created_at": 1797184715.2042549,
-  "score_before": 966,
-  "score_after": 866,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e77b34ca0cb4109e2fb801658a86f7886c9d27270f222ec206a894852b9c2f1c"
- },
- {
   "function": "setTempoEventLayout",
   "text": "Target (func_800137B0): stores a1 at +0x20, a2 halfword at +0x24, a3 halfword at +0x26, stack arg at +0x28; if (p == D_80082780): if a1 != NULL and *a1 != 0 then call func_80025484(a1, h(+0x24), h(+0x26), t0), else call with a0=0, a3=0. Args h(+0x24)/h(+0x26) are reloaded from the struct after the stores. Trials: 635 (struct fields, a0/a3 temps, best this claim); 640 (pointer local, explicit null branches); 1420 (a0/a3 defaults with merged call). Saved best 300 predates this claim. Remaining diff is control-flow shape around the null check: target keeps p in v1 and tests a1 with beql, while the compiler puts the test on a1 before the stores' reuse. Untested: move the stores after the p==D_80082780 comparison.\nstruct field stores then compare then null-check branches\nbest 635 for this claim; saved best 300 predates it",
   "by": "claude-haiku-68",
@@ -14050,14 +14041,6 @@
   "created_at": 1797267741.387152,
   "score_before": 900,
   "score_after": 714
- },
- {
-  "function": "func_80016C70",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 775 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 850 under its own settings, so func_80016C70 now builds with it (this function only; score 775). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267752.9541519,
-  "score_before": 850,
-  "score_after": 775
  },
  {
   "function": "stringLength",
@@ -20769,5 +20752,22 @@
   "score_before": 1430,
   "score_after": 1430,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04e7285b435041873805b8d131001985738bf6b76a59adf75560e5b13016ea8b"
+ },
+ {
+  "function": "func_80016C70",
+  "text": "Semantics: i=0; p=D_80081AD0 (array of void*, p is s0); loop while i < D_8007DA44: x = *(void***)((char*)*p + 0x44); vt = *x; r = ((s32(*)(void*))vt->0x24)((char*)x + *(s16*)((char*)vt+0x20)); p++ (on both paths); if r==0 return 0; i++; end: return 1. Best: for(;;) with if(!(i<N)) return 1 inside, 866 (saved best 850). The while(i<N) form pre-tests the loop and gives 2658 (loop inverted, wrong). Remaining diff: target keeps p in s0 with sw $s2 / lui $s2 (D_8007DA44 base hoisted into s2 and reused) and the function return sequence; the first two stores are sw $s1 0x14, sw $s2 0x18, sw $ra 0x1c (frame 0x20). Next step: keep p and i as the callee-saved locals and hoist the &D_8007DA44 load (e.g. a local s32 *cnt = &D_8007DA44 read each iteration) so the lui goes to s2; try_local_repairs on the 866 candidate for the saved register order.",
+  "by": "claude-haiku-69",
+  "created_at": 1797184715.2042549,
+  "score_before": 966,
+  "score_after": 866,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e77b34ca0cb4109e2fb801658a86f7886c9d27270f222ec206a894852b9c2f1c"
+ },
+ {
+  "function": "func_80016C70",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 775 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 850 under its own settings, so func_80016C70 now builds with it (this function only; score 775). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267752.9541519,
+  "score_before": 850,
+  "score_after": 775
  }
 ]
