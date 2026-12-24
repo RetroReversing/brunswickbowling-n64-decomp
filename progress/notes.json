@@ -2618,14 +2618,6 @@
   "score_after": 1010
  },
  {
-  "function": "func_80016610",
-  "text": "Profile probe: this saved C scores 5222 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6604 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345724.676543,
-  "score_before": 6604,
-  "score_after": 5222
- },
- {
   "function": "formatOrdinal",
   "text": "Profile probe: this saved C scores 2826 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5051,15 +5043,6 @@
   "score_before": 2655,
   "score_after": 1830,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f681c6e90b727830520f5fe1d1301f09d86f6263eea6e890d0c1668bee713f2a"
- },
- {
-  "function": "func_80016610",
-  "text": "Profile probe: this saved C scores 4187 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5144 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002707.32096,
-  "score_before": 5144,
-  "score_after": 4187,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cefa1b9e4da04acb850bc837625f4f1110fc4e1636d83d1ef09abc0ad600cec"
  },
  {
   "function": "buildBowlerStats",
@@ -8253,14 +8236,6 @@
   "score_after": 3734
  },
  {
-  "function": "func_80016610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved draft has a broken nested while/do structure and undefined var_s4/var_s5 use before set. Next step: try_compiler with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the 4187 C, then rewrite the sort loop from get_assembly.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193949.9534311,
-  "score_before": 5144,
-  "score_after": 5144
- },
- {
   "function": "func_80029FE4",
   "text": "Stopped at 3 no-improvement compiles. Rewrite at revision 5fddcb5885c944d0d0af scores 11890 (30%), worse than the saved 6589. The structure is right: list unlink of arg1 (arg1->f0->f4 = arg1->f4; arg1->f4->f0 = arg1->f0), func_8001C210(arg0, &sp40) with sp40 = &D_8008BA90 + 8, arg0+0x20 = arg1, the 0x1A/0x1C/0x28/0x2C/0x30 field copies, a 10-iteration loop with 0xCC and 0xC strides calling func_80047948 with int-to-float args, and the trailing calls with D_80089B14/1C/2C byte at +5. Gap: the target frame is 0x68 and keeps arg0 in s3, arg1 in s0, arg2 in s1, plus stack copies of arg0 at 0x20/0x30/0x38 (sp20/sp30/sp38). Mine spills into s5-s7 (frame 0x48). Next step (untested): write sp20 = sp30 = sp38 = arg0 as separate locals and take the local addresses so they get stack slots, and make arg1, arg2 locals copied from the arguments at entry so s0/s1 hold them.\ndirect struct-field rewrite with a 10-iteration for loop and unlink of arg1\n11890 (30%); worse than saved 6589; frame 0x48 vs target 0x68",
   "by": "claude-haiku-68",
@@ -9004,14 +8979,6 @@
   "score_after": 3545
  },
  {
-  "function": "func_80016610",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 4237 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5189 under its own settings, so func_80016610 now builds with it (this function only; score 4237). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268842.7814028,
-  "score_before": 5189,
-  "score_after": 4237
- },
- {
   "function": "func_80038BF4",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5660 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 7237 under its own settings, so func_80038BF4 now builds with it (this function only; score 5660). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -9494,24 +9461,6 @@
   "score_before": 5316,
   "score_after": 5316,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0f4ffc78757c224c30d51770c4c60303425e85b72aef01f051d49b2afc8aa8dc"
- },
- {
-  "function": "func_80016610",
-  "text": "Not matched. Best saved stays at 3347 from the earlier draft. My clean rewrite (revision 26fad1b9 scored 6275, 996334db scored 6170) reads the global D_8007DA44 into a local once for the first max/min loop, which is right. The loop-shape mismatch is the main problem: the target keeps the count in $t1 and the index in $a3 through that loop, and the later loops reload D_8007DA44 each time. Frame layout: the u16 buffer at sp+0x10 must fit in 8 halfwords, because sp+0x20 to sp+0x40 hold saved s0..s7. Next step: rewrite the first loop with the count in a local and the index compared before the value load, then recompile against the 3347 draft's control flow.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281391.888196,
-  "score_before": 4187,
-  "score_after": 4187,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cefa1b9e4da04acb850bc837625f4f1110fc4e1636d83d1ef09abc0ad600cec"
- },
- {
-  "function": "func_80016610",
-  "text": "Not matched. Best saved stays 3347 (earlier draft). Current candidate 26fad1b9 scores 6275. Tried this session: a recompile of the same source (no change); try_local_repairs compare on 26fad1b9: variant 2 (value_arm_tail_copies, moving the else-arm d declaration into its own block) scored 5600, variants 1/3 scored 6380/6550. Neither beats the saved best, and the first differing row is still the loop-1 setup. Target for loop 1: n in $t1, i in $a3, pointer into D_80081AD0 in $v1 (copied from $s0), minv in $a1 (init 10), maxv in $t0 (init 0), val in $a2, s4 = 0 copied from $t0. Candidate loads D_8007DA44 into $t0 and differs in the initial-value copies. Next step: rewrite only loop 1 as a pointer walk (void **pp = D_80081AD0; for i<n with pp++), keeping the rest unchanged, and compare the first mismatch row before touching the sort loop.",
-  "by": "claude-haiku-69",
-  "created_at": 1797281451.637957,
-  "score_before": 4187,
-  "score_after": 4187,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cefa1b9e4da04acb850bc837625f4f1110fc4e1636d83d1ef09abc0ad600cec"
  },
  {
   "function": "convertNumberToDigits",
@@ -20769,5 +20718,56 @@
   "created_at": 1797268958.2738,
   "score_before": 5170,
   "score_after": 3416
+ },
+ {
+  "function": "func_80016610",
+  "text": "Profile probe: this saved C scores 5222 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6604 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345724.676543,
+  "score_before": 6604,
+  "score_after": 5222
+ },
+ {
+  "function": "func_80016610",
+  "text": "Profile probe: this saved C scores 4187 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 5144 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002707.32096,
+  "score_before": 5144,
+  "score_after": 4187,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cefa1b9e4da04acb850bc837625f4f1110fc4e1636d83d1ef09abc0ad600cec"
+ },
+ {
+  "function": "func_80016610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked on. Saved draft has a broken nested while/do structure and undefined var_s4/var_s5 use before set. Next step: try_compiler with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the 4187 C, then rewrite the sort loop from get_assembly.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193949.9534311,
+  "score_before": 5144,
+  "score_after": 5144
+ },
+ {
+  "function": "func_80016610",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 4237 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5189 under its own settings, so func_80016610 now builds with it (this function only; score 4237). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268842.7814028,
+  "score_before": 5189,
+  "score_after": 4237
+ },
+ {
+  "function": "func_80016610",
+  "text": "Not matched. Best saved stays at 3347 from the earlier draft. My clean rewrite (revision 26fad1b9 scored 6275, 996334db scored 6170) reads the global D_8007DA44 into a local once for the first max/min loop, which is right. The loop-shape mismatch is the main problem: the target keeps the count in $t1 and the index in $a3 through that loop, and the later loops reload D_8007DA44 each time. Frame layout: the u16 buffer at sp+0x10 must fit in 8 halfwords, because sp+0x20 to sp+0x40 hold saved s0..s7. Next step: rewrite the first loop with the count in a local and the index compared before the value load, then recompile against the 3347 draft's control flow.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281391.888196,
+  "score_before": 4187,
+  "score_after": 4187,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cefa1b9e4da04acb850bc837625f4f1110fc4e1636d83d1ef09abc0ad600cec"
+ },
+ {
+  "function": "func_80016610",
+  "text": "Not matched. Best saved stays 3347 (earlier draft). Current candidate 26fad1b9 scores 6275. Tried this session: a recompile of the same source (no change); try_local_repairs compare on 26fad1b9: variant 2 (value_arm_tail_copies, moving the else-arm d declaration into its own block) scored 5600, variants 1/3 scored 6380/6550. Neither beats the saved best, and the first differing row is still the loop-1 setup. Target for loop 1: n in $t1, i in $a3, pointer into D_80081AD0 in $v1 (copied from $s0), minv in $a1 (init 10), maxv in $t0 (init 0), val in $a2, s4 = 0 copied from $t0. Candidate loads D_8007DA44 into $t0 and differs in the initial-value copies. Next step: rewrite only loop 1 as a pointer walk (void **pp = D_80081AD0; for i<n with pp++), keeping the rest unchanged, and compare the first mismatch row before touching the sort loop.",
+  "by": "claude-haiku-69",
+  "created_at": 1797281451.637957,
+  "score_before": 4187,
+  "score_after": 4187,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cefa1b9e4da04acb850bc837625f4f1110fc4e1636d83d1ef09abc0ad600cec"
  }
 ]
