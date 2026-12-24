@@ -144233,6 +144233,108 @@
    "vram": 2147619704,
    "unit": "code_8000EBB0_021378",
    "mode": "rom"
+  },
+  "sortPlayerOrder": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "86294e4246bfeed98fc6f33de1381c8caf4f19192eba5dfa86cc0489b54b4105",
+   "recorded_at": 1798142403.0566342,
+   "attempt_id": 184683633330,
+   "source_sha256": "a473a3aeee90e2a1c53b074678553db252a419e7cc825274ebe27b06dbc732c0",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c++",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "717b630a52c1ac966b201d87c51f223f8249c08b44a344c5525264a1bfb27901",
+   "relocations_sha256": "b9e99927f28bd6c805bd95707eff1b29272de76eaa9d225e24989013468a800c",
+   "vram": 2147686628,
+   "unit": "code_8000EBB0_0318E4",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -146092,7 +146194,8 @@
   "0d89b0e5b4824716b3e314ff6f4e10a151ea6d9d12f907840aff2bba261a02fe": "typedef struct {\n    s16 delta;\n    s16 index;\n    s32 (*fn)();\n} VSlot;\ntypedef struct {\n    VSlot slot[9];\n} VTable;\ntypedef struct {\n    VTable *vt;\n    u8 pad4[0xD2];\n    u8 name[0x36];\n    s32 pins;\n    s32 money;\n} Scores;\ntypedef struct {\n    char name[0x44];\n    Scores *scores;\n} Player;\ntypedef struct {\n    s32 m0;\n    s32 m4;\n} HudRec;\ntypedef struct {\n    s32 active;\n    s32 unk4[10];\n    s32 frame;\n} PinRecords;\ntypedef struct {\n    s16 v[0xC];\n} RackStats;\n\nvoid sprintfToBuffer();\nvoid drawTextLine();\nvoid drawHudRec();\nvoid formatDollarAmount();\nvoid func_8002C64C();\nvoid buildRackStatsText();\ns32 measureTextWidth();\n\nextern HudRec hudRec;\nextern s32 hudSuppressFlag;\nextern PinRecords playerPinRecords;\nextern Player *playerNameTable[];\nextern s32 playerCount;\nextern s32 tallyDisabled;\nextern RackStats D_8008A328[];\nextern char D_8008CEB0[];\nextern char assignControllerText[];\nextern char strFmtInt[];\nextern char D_80076098[], D_800760A4[], D_800760AC[], D_800760B0[];\n\nvoid drawScoreSheet(s32 x, s32 y, s32 width, s32 nameX, s32 count, s32 first, s32 player, char *text, s32 header) {\n    char buf[0x10];\n    char *strikeText;\n    char *spareText;\n    s32 savedSuppress;\n    s32 savedMode;\n    s32 i;\n    s32 frame;\n    s32 shownPins;\n    s32 suffix;\n    s32 cx;\n    PinRecords *rec;\n    s32 pinCount;\n    s32 barRight;\n    s32 textRight;\n    s32 show;\n    s32 n;\n    s32 color;\n    s32 tx;\n    Scores *scores;\n    char *name;\n    Player *who;\n\n    savedSuppress = hudSuppressFlag;\n    savedMode = hudRec.m4;\n    hudSuppressFlag = 3;\n    hudRec.m4 = 3;\n    if (header != 0) {\n        y += 0xA;\n    }\n    if (playerPinRecords.active != 0) {\n        width -= 0x64;\n    }\n    drawHudRec(&hudRec, x, y + 2, 0, width, 9, 0x58, 0, 0x80, 2, 0);\n    drawHudRec(&hudRec, x, y + 0xB, 0, width, 9, 0x68, 0, 0, 2, 0);\n    cx = x + width;\n    i = first;\n    while (1) {\n        if (i >= first + count) {\n            break;\n        }\n        drawHudRec(&hudRec, cx, y + 2, 0, 2, 0x12, 8, 8, 8, 0, 0);\n        if ((first + i) & 1) {\n            drawHudRec(&hudRec, cx + 2, y + 2, 0, 0x1E, 8, 0x58, 0, 0x80, 2, 0);\n            drawHudRec(&hudRec, cx + 2, y + 0xB, 0, 0x1E, 9, 0xB0, 0x38, 0x38, 2, 0);\n        } else {\n            drawHudRec(&hudRec, cx + 2, y + 2, 0, 0x1E, 8, 0x98, 0x50, 0xC0, 2, 0);\n            drawHudRec(&hudRec, cx + 2, y + 0xB, 0, 0x1E, 9, 0x68, 0, 0, 2, 0);\n        }\n        {\n        Scores *obj = playerNameTable[player]->scores;\n        func_8002C64C(obj->vt->slot[8].fn((u8 *) obj + obj->vt->slot[8].delta, i - 1), cx + 0x12, y + 1, y + 0xB);\n        }\n        cx += 0x20;\n        i++;\n    }\n    if (count != 0) {\n        s32 left;\n        barRight = cx - 2;\n        left = x + width;\n        drawHudRec(&hudRec, left + 2, y + 0xA, 0, barRight - left, 1, 8, 8, 8, 0, 0);\n    }\n    if (playerPinRecords.active != 0) {\n        drawHudRec(&hudRec, cx, y + 2, 0, 0x64, 9, 0x58, 0, 0x80, 2, 0);\n        drawHudRec(&hudRec, cx, y + 0xB, 0, 0x64, 9, 0x68, 0, 0, 2, 0);\n        drawHudRec(&hudRec, cx, y + 2, 0, 2, 0x12, 8, 8, 8, 0, 0);\n        cx += 0x64;\n    }\n    drawHudRec(&hudRec, x, y, 0, cx - x, 2, 8, 8, 8, 0, 0);\n    drawHudRec(&hudRec, x, y + 0x14, 0, cx - x, 2, 8, 8, 8, 0, 0);\n    drawHudRec(&hudRec, cx, y, 0, 4, 0x16, 8, 8, 8, 0, 0);\n    who = playerNameTable[player];\n    drawTextLine(assignControllerText, 0, 0, (s16) (x + nameX), (s16) (y + 1), who);\n    textRight = cx;\n    show = tallyDisabled == 0 && playerPinRecords.active == 0;\n    if (show) {\n        Scores *card = playerNameTable[player]->scores;\n        if (card->vt->slot[7].fn((u8 *) card + card->vt->slot[7].delta) >= 3 && playerCount >= 2) {\n            name = (char *) playerNameTable[player]->scores->name;\n            if (text != NULL || *name == 0x20) {\n                drawTextLine(assignControllerText, 5, 2, (s16) (x + width - 0xA), (s16) (y + 1), name);\n            }\n        }\n    }\n    if (tallyDisabled != 0) {\n        buildRackStatsText(&D_8008A328[player], &text, &strikeText, &spareText);\n        drawTextLine(assignControllerText, 5, 0, 0x172, (s16) (y + 1), strikeText);\n        drawTextLine(assignControllerText, 5, 0, 0x172, (s16) (y + 0xA), spareText);\n    }\n    if (text != NULL) {\n        if (width >= measureTextWidth(assignControllerText, text) + nameX) {\n            drawTextLine(assignControllerText, 5, 0, (s16) (x + nameX), (s16) (y + 0xA), text);\n        }\n    }\n    if (playerPinRecords.active != 0) {\n        scores = playerNameTable[player]->scores;\n        tx = scores->money;\n        formatDollarAmount(tx, buf);\n        drawTextLine(assignControllerText, 6, 2, (s16) (textRight - 5), (s16) (y + 1), buf);\n        pinCount = scores->pins;\n        shownPins = pinCount;\n        suffix = 0;\n        if (pinCount != 1) {\n            suffix = 's';\n        }\n        sprintfToBuffer(buf, D_80076098, shownPins, suffix);\n        drawTextLine(assignControllerText, 6, 2, (s16) (textRight - 5), (s16) (y + 0xB), buf);\n    }\n    if (header != 0) {\n        y -= 0xA;\n        cx += 2;\n        drawHudRec(&hudRec, x, y, 0, cx - x + 2, 1, 0x80, 0x90, 0x92, 0, 0);\n        drawHudRec(&hudRec, x, y + 1, 0, cx - x, 8, 0x58, 0x60, 0x60, 0, 0);\n        drawHudRec(&hudRec, x, y + 9, 0, cx - x + 2, 1, 0x30, 0x38, 0x30, 0, 0);\n        drawHudRec(&hudRec, cx, y + 1, 0, 2, 8, 0x30, 0x38, 0x30, 0, 0);\n        if (tallyDisabled != 0) {\n            drawTextLine(assignControllerText, 0, 0, 0x172, (s16) y, D_800760A4);\n        } else {\n            tx = x + width + 0x10;\n            frame = 0;\n            while (1) {\n                if (frame >= count) {\n                    break;\n                }\n                n = first + frame;\n                sprintfToBuffer(buf, strFmtInt, n);\n                color = 0;\n                rec = &playerPinRecords;\n                if (rec->active != 0) {\n                    color = 7;\n                    if (rec->frame + 1 == n) {\n                        color = 5;\n                    }\n                    if (n >= 0xD) {\n                        color = 5;\n                        sprintfToBuffer(buf, D_800760AC);\n                    }\n                }\n                drawTextLine(D_8008CEB0, color, 1, (s16) tx, (s16) (y - 2), buf);\n                tx += 0x20;\n                frame++;\n            }\n            if (playerPinRecords.active != 0) {\n                tx += 0x22;\n                drawTextLine(assignControllerText, 0, 1, (s16) tx, (s16) y, D_800760B0);\n            }\n        }\n    }\n    hudRec.m4 = savedMode;\n    hudSuppressFlag = savedSuppress;\n}\n",
   "51ecd4eec888642448e3c42c8519e14080adf7c270fbb13c41e11b1dda439a8e": "void **heapAllocAligned(s32, s32, s32);\ns32 freeFromScoreHeap();\ns32 sendDriveRequest();\ns32 sendCartRequest();\ns32 writeFileChunked();\ns32 memsetBytes();\ns32 sprintfToBuffer();\ns32 shellSortRecords();\ns32 stringLength();\ns32 compareScoreRecords();\ntypedef struct {\n    char name[0x18];\n    s32 f18;\n    s32 *p1C;\n    char pad20[8];\n} ScoreRec;\nextern char D_80079C60[];\nextern char D_80079C84[];\nextern char D_80079C90[];\nextern char D_80079C98[];\nextern char D_80079CA4[];\nextern s32 D_80096FB0;\nextern s32 scoreHeap;\nextern u32 scoreRecordCount[];\nextern ScoreRec *scoreRecords;\nextern char D_8009DA80[];\nextern s32 D_8009DB00;\n\nvoid func_80050EA4(void)\n{\n    ScoreRec *rec;\n    ScoreRec **mem;\n    ScoreRec **list;\n    u32 i;\n    s32 count;\n    s32 k;\n    s32 fd;\n    s32 diff;\n\n    count = 0;\n    k = 0;\n    if (D_8009DB00 != 0) {\n        rec = scoreRecords;\n        for (i = 0; i < scoreRecordCount[0]; i++) {\n            if (rec->p1C != 0) {\n                count++;\n            }\n            rec++;\n        }\n        mem = (ScoreRec **) heapAllocAligned(scoreHeap, count * 4, 4);\n        if (mem != 0) {\n            list = (ScoreRec **) *mem;\n            sprintfToBuffer(D_8009DA80, D_80079C60, D_80096FB0);\n            fd = sendDriveRequest(D_8009DA80, 0);\n            for (i = 0, rec = scoreRecords; i < scoreRecordCount[0]; i++, rec++) {\n                if (rec->p1C != 0) {\n                    list[k++] = rec;\n                }\n            }\n            shellSortRecords(list, count, 4, &compareScoreRecords);\n            for (i = 0; i < count; i++) {\n                if (i != count - 1) {\n                    diff = *list[i + 1]->p1C - (*list[i]->p1C + list[i]->f18);\n                } else {\n                    diff = 0;\n                }\n                memsetBytes(D_8009DA80, 0x20, 0x80);\n                D_8009DA80[sprintfToBuffer(D_8009DA80, D_80079C84, *list[i]->p1C, list[i])] = ' ';\n                D_8009DA80[0x1A + sprintfToBuffer(D_8009DA80 + 0x1A, D_80079C90, list[i]->f18)] = ' ';\n                D_8009DA80[0x28 + sprintfToBuffer(D_8009DA80 + 0x28, D_80079C98, *list[i]->p1C + list[i]->f18)] = ' ';\n                sprintfToBuffer(D_8009DA80 + 0x38, D_80079CA4, diff);\n                writeFileChunked(fd, D_8009DA80, stringLength(D_8009DA80));\n            }\n            sendCartRequest(fd);\n            D_80096FB0++;\n            freeFromScoreHeap(scoreHeap, mem);\n        }\n    }\n}\n",
   "b5dbad693672a2a23d1bc5c4e4b73bb991e935291e46f322f3482d9ef8e34336": "typedef struct PinRecords {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n    s32 unk18;\n    s32 unk1C;\n    s32 unk20;\n    s32 unk24;\n    s32 unk28;\n    s32 unk2C;\n    s32 unk30;\n} PinRecords;\nextern void formatDollarAmount(s32, char *);\nextern void func_8002A890(void *, void *, s32, char *, char *, char *, char *, s32);\nextern s32 allOtherPlayersDone(PinRecords *, s32);\nextern void sprintfToBuffer();\nextern char D_80074024[], D_80074028[], D_8007430C[], D_80074330[], D_80074348[], D_80074364[];\nextern char D_8007437C[], D_8007438C[], D_800743A4[], D_800743B4[], D_800743D0[], D_800743E8[];\nextern char D_800743FC[], D_80074410[], D_80074420[], D_80074430[], D_80074440[];\nextern s32 currentPlayer;\nextern s32 playerNameTable[];\nextern s32 blinkListHead;\nextern s32 blinkContainer;\nextern PinRecords playerPinRecords;\n\nvoid func_800177C0(void) {\n    char sp20[0x20];\n    char sp40[0x40];\n    char sp80[0x40];\n    char spC0[0x40];\n    char sp100[0x40];\n    char *suffix;\n    s32 var_s1;\n    s32 plural;\n    s32 count;\n    PinRecords *p;\n\n    var_s1 = 0;\n    if (playerPinRecords.unk0 != 0) {\n        formatDollarAmount(playerPinRecords.unk1C, sp20);\n        if (playerPinRecords.unk8 != 0) {\n            if (playerPinRecords.unkC == currentPlayer) {\n                sprintfToBuffer(sp40, D_8007430C, playerPinRecords.unk2C - 0xB);\n                sprintfToBuffer(sp80, D_80074028);\n                sprintfToBuffer(spC0, D_80074330, playerNameTable[currentPlayer]);\n                count = playerPinRecords.unk18;\n                suffix = count >= 2 ? D_80074024 : D_80074028;\n                sprintfToBuffer(sp100, D_80074348, count, suffix, sp20);\n                var_s1 = 1;\n            } else if (playerPinRecords.unk30 == 1) {\n                sprintfToBuffer(sp40, D_80074364, playerPinRecords.unk2C - 0xB);\n                sprintfToBuffer(sp80, D_80074028);\n                sprintfToBuffer(spC0, D_8007437C, playerNameTable[currentPlayer]);\n                sprintfToBuffer(sp100, D_8007438C);\n                var_s1 = 1;\n            } else if (allOtherPlayersDone(&playerPinRecords, currentPlayer) != 0) {\n                sprintfToBuffer(sp40, D_80074364, playerPinRecords.unk2C - 0xB);\n                sprintfToBuffer(sp80, D_80074028);\n                sprintfToBuffer(spC0, D_800743A4, playerNameTable[currentPlayer]);\n                count = playerPinRecords.unk18;\n                suffix = count >= 2 ? D_80074024 : D_80074028;\n                sprintfToBuffer(sp100, D_800743B4, count, suffix, sp20);\n                var_s1 = 1;\n            }\n        } else if (playerPinRecords.unk4 != 0) {\n            do { } while (0);\n            p = &playerPinRecords;\n            if (1 == p->unk30) {\n                if (allOtherPlayersDone(p, currentPlayer) != 0) {\n                    sprintfToBuffer(sp40, D_800743D0, sp20);\n                    sprintfToBuffer(sp80, D_80074028);\n                    sprintfToBuffer(spC0, D_8007437C, playerNameTable[currentPlayer]);\n                    plural = 0;\n                    if (p->unk18 >= 2) {\n                        plural = 's';\n                    }\n                    sprintfToBuffer(sp100, D_800743E8, p->unk18, plural);\n                } else {\n                    sprintfToBuffer(sp40, D_800743FC, sp20);\n                    sprintfToBuffer(sp80, D_80074028);\n                    sprintfToBuffer(spC0, D_800743A4, playerNameTable[currentPlayer]);\n                    plural = 0;\n                    if (p->unk18 >= 2) {\n                        plural = 's';\n                    }\n                    sprintfToBuffer(sp100, D_80074410, p->unk18, plural);\n                }\n                var_s1 = 1;\n            } else {\n                if (allOtherPlayersDone(&playerPinRecords, currentPlayer) != 0) {\n                    sprintfToBuffer(sp40, D_80074420, sp20);\n                    sprintfToBuffer(sp80, D_80074028);\n                    sprintfToBuffer(spC0, D_80074430, playerNameTable[currentPlayer]);\n                    count = playerPinRecords.unk18;\n                    suffix = count >= 2 ? D_80074024 : D_80074028;\n                    sprintfToBuffer(sp100, D_80074440, count, suffix);\n                    var_s1 = 1;\n                }\n            }\n        }\n    }\n    if (var_s1 != 0) {\n        func_8002A890(&blinkContainer, &blinkListHead, 0x1388, sp40, sp80, spC0, sp100, 1);\n    }\n}\n\n",
-  "4c23cf6e6076dc5d344db2b97bfb1ea0a36d30ee118e466730b71eb58a6796fa": "typedef struct { u8 b[0x94C]; } BlockA;\ntypedef struct { s32 w[0x78]; } BlockB;\n\nvoid func_80021378(u8 *arg0) {\n    *(BlockA *)(arg0 + 0x96C) = *(BlockA *)(arg0 + 0x20);\n    *(BlockB *)(arg0 + 0x149C) = *(BlockB *)(arg0 + 0x12BC);\n}\n"
+  "4c23cf6e6076dc5d344db2b97bfb1ea0a36d30ee118e466730b71eb58a6796fa": "typedef struct { u8 b[0x94C]; } BlockA;\ntypedef struct { s32 w[0x78]; } BlockB;\n\nvoid func_80021378(u8 *arg0) {\n    *(BlockA *)(arg0 + 0x96C) = *(BlockA *)(arg0 + 0x20);\n    *(BlockB *)(arg0 + 0x149C) = *(BlockB *)(arg0 + 0x12BC);\n}\n",
+  "a473a3aeee90e2a1c53b074678553db252a419e7cc825274ebe27b06dbc732c0": "typedef struct {\n    u8 pad0[0x18];\n    u8 type;\n    u8 pad19[0x1F];\n    u16 score;\n    u16 frameScore;\n    u8 pad3C[0x20];\n} PlayerName;\n\ntypedef struct {\n    u16 first;\n    u16 second;\n} ScorePair;\n\ntypedef struct {\n    u8 first;\n    u8 second;\n} PlayerPair;\n\ntypedef struct {\n    u8 pad0[0x44];\n    s32 round;\n    u8 count;\n    u8 pad49[3];\n    ScorePair scores[4];\n    PlayerPair players[4];\n} Match;\n\nextern PlayerName playerNames[];\n\nstatic __inline__ s32 IS_CPU(s32 index) {\n    return playerNames[index].type == 2;\n}\n\nvoid sortPlayerOrder(Match *match, s32 count, u8 *order) {\n    s32 i;\n    s32 swapped;\n    u8 tmp;\n\n    if (match->round < 6) {\n        do {\n            swapped = 0;\n            i = 1;\n            while (1) {\n                if (i >= count) {\n                    break;\n                }\n                u32 a = order[i - 1];\n                u32 b = order[i];\n\n                if (playerNames[b].score < playerNames[a].score) {\n                    goto next;\n                }\n                if (playerNames[b].score == playerNames[a].score) {\n                    if (IS_CPU(b) && !IS_CPU(a)) {\n                        goto next;\n                    }\n                    if (IS_CPU(b) == IS_CPU(a) && a < b) {\n                        goto next;\n                    }\n                }\n                tmp = order[i];\n                order[i] = order[i - 1];\n                order[i - 1] = tmp;\n                swapped = 1;\n            next:\n                i++;\n            }\n        } while (swapped);\n    } else {\n        u8 *end = (u8 *)(match->count + (s32)order);\n        s32 last = end[-1];\n        s32 prev = end[-2];\n\n        if (playerNames[last].frameScore > playerNames[prev].frameScore) {\n            end[-1] = prev;\n            order[match->count - 2] = last;\n        }\n        {\n            u16 score = playerNames[order[match->count - 2]].frameScore;\n            match->scores[match->round - 6].first = score;\n            score = playerNames[order[match->count - 1]].frameScore;\n            match->scores[match->round - 6].second = score;\n        }\n        match->players[match->round - 6].first = order[match->count - 2];\n        match->players[match->round - 6].second = order[match->count - 1];\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
