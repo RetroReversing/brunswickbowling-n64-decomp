@@ -10003,15 +10003,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:79ab6308c92d032f61238db1decefd808b64e54d052060dc0ec845e94c8e76b1"
  },
  {
-  "function": "layoutNameMenu",
-  "text": "Not matched. Saved best 1130 (earlier attempt, not kept in this revision). Facts from the asm: globals stored in this order at entry: D_800898FC=arg0, D_80089928=arg1, D_80089924=arg2, D_80089920=0x10, D_8008991C=8 (the first store of 8 is before the null test); D_80089918=arg3 is inside the *arg0 != 0 block (after lw of *arg0, in the beqz delay slot). Loop: D_8008991C += 0xC; v = func_80039BC4(D_8008CEB0, *p) + 0x10 is called, compared to D_80089920 and, when larger, the call is repeated (target calls twice); then p += 4; loop while *p != 0; D_80089920 is written from the register holding v. Tried: swapping arg1/arg2 store order (1540 -> worse 1770 when D_80089918 moved). Next step: keep the 0x10/8 stores before the null test, move D_80089918 inside the if, and keep D_80089928 before D_80089924; then compare with saved best 1130 via try_local_repairs(compare=true) to pick the register layout for the loop variables.",
-  "by": "claude-haiku-69",
-  "created_at": 1797188102.121384,
-  "score_before": 1695,
-  "score_after": 1540,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:51bc746d0591c4de6ae60a16d4551c57cbec69dd48b8f4a26b41211428bf4ba1"
- },
- {
   "function": "isFrameOver",
   "text": "Not matched. Saved best 2540 (earlier attempt); my rewrite (revision 46d90266c0d5624fe824) scored 4170 and is worse. Facts from the asm: the first instruction copies a0 to a1, which holds the struct pointer p for the whole function (lbu 0xD(a1), lbu 0x12(a1), lw 0xC(a1)). a0 is then loaded as &D_8008AB10 (addiu a0, v0, %lo) before the D_8008AB10 test, and the case-1 test reads 8(a0), i.e. D_8008AB10+8. Branch structure: D_8008AB10 != 0 path: switch on p[0xD] with 0 -> return 0, 1 -> test (D_8008AB10+8 != 0) then p[6] == 2 (return 0 only if equal), default -> return 1 via a shared exit that uses v0 = 1. Else path: p[0x12] == 9 test, then p[0xD]==3 -> 1, p[0xD]==2 and (p[0xF]+p[0x10]) < 10 -> 1, else 0; if p[0x12] != 9: (p[0xD] >= 2) or ((*(s32*)(p+0xC) & 0xFF00FF) == 0x1000A) -> 1 else 0. Next step: keep the struct in a1 (use the copy of arg0 as the named pointer, not a0), keep the 'D_8008AB10' load in v0 with the lo half folded into a0, and check that the return-value shared exit (move v0,zero / jr ra) matches; use try_local_repairs(compare=true) on the saved best 2540 to see which branch layout it already has.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 1220,
   "score_after": 1220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "layoutNameMenu",
+  "text": "Not matched. Saved best 1130 (earlier attempt, not kept in this revision). Facts from the asm: globals stored in this order at entry: D_800898FC=arg0, D_80089928=arg1, D_80089924=arg2, D_80089920=0x10, D_8008991C=8 (the first store of 8 is before the null test); D_80089918=arg3 is inside the *arg0 != 0 block (after lw of *arg0, in the beqz delay slot). Loop: D_8008991C += 0xC; v = func_80039BC4(D_8008CEB0, *p) + 0x10 is called, compared to D_80089920 and, when larger, the call is repeated (target calls twice); then p += 4; loop while *p != 0; D_80089920 is written from the register holding v. Tried: swapping arg1/arg2 store order (1540 -> worse 1770 when D_80089918 moved). Next step: keep the 0x10/8 stores before the null test, move D_80089918 inside the if, and keep D_80089928 before D_80089924; then compare with saved best 1130 via try_local_repairs(compare=true) to pick the register layout for the loop variables.",
+  "by": "claude-haiku-69",
+  "created_at": 1797188102.121384,
+  "score_before": 1695,
+  "score_after": 1540,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:51bc746d0591c4de6ae60a16d4551c57cbec69dd48b8f4a26b41211428bf4ba1"
  }
 ]
