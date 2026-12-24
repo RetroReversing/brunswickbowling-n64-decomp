@@ -6876,33 +6876,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd3864c1d4f3a9203d5907ebc9b23e679f5df503613657075d6ee81ce524e37b"
  },
  {
-  "function": "func_80055CB0",
-  "text": "IMPORTANT: retained historical saved best (score 4902) omits the third argument to func_80054CF0. Target at 0x80055DE0 calls func_800549E4(0xB1FFFFDC); its return is copied to $a2 at 0x80055DEC and remains live at the 0x80055E10 call. Matched callee func_80054CF0 copies exactly $a2 bytes (moves $a2 to $s1, decrements count per byte/word). The source already stores this return in temp_v0 and should pass it as the third argument. Isolated diagnostic candidate prototype/call correction is /tmp/dd-br-dec12-p3-08/start/candidate-third-arg.c; app score 4932 vs historical saved 4902, so not improved and not applied. Evidence: target asm func_80055CB0.s offsets 55DE0-55E14 and callee func_80054CF0.s offsets 54D0C-54D10, byte/word count loops.",
-  "by": "manual-1f209fd4d00849d6",
-  "created_at": 1797061492.13391,
-  "score_before": 5057,
-  "score_after": 4932,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
- },
- {
-  "function": "func_80055CB0",
-  "text": "Additional tested diagnostic: the combined direct-symbol and copy-length source is /tmp/dd-br-dec12-p3-08/start/candidate-globals-plus-arg.c, score 4938. The retained saved source rechecked at 4902 unchanged. Address evidence remains definitive: target uses D_800A4B50 at 0x800A4B50 for first queue and D_800A38A0 at 0x800A38A0 for later queues; status stores target D_800971C0 at 0x800971C0. The retained source uses different symbols/addresses and omits the third copy-length argument. Keep these as proven semantic defects even though the straightforward C correction did not improve this compiler score.",
-  "by": "manual-1f209fd4d00849d6",
-  "created_at": 1797061606.284097,
-  "score_before": 4932,
-  "score_after": 4902,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
- },
- {
-  "function": "func_80055CB0",
-  "text": "Exact-prototype diagnostic also scored 4938 with the target-backed direct globals and copy-length call. The candidate declared func_80054CF0 as void(u32,u8*,u32), matching the verified implementation; osRecvMesg/osSendMesg used OSMesgQueue/OSMesg signatures from matched source; temp_v0 and func_800549E4 used u32. This did not improve the retained 4902 source and was not applied. Candidate: /tmp/dd-br-dec12-p3-08/start/candidate-exact-prototypes.c.",
-  "by": "manual-1f209fd4d00849d6",
-  "created_at": 1797061796.004809,
-  "score_before": 4902,
-  "score_after": 4902,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
- },
- {
   "function": "func_80030EF8",
   "text": "Source ancestry clarified for recent diagnostics: A08-only byte-address attempt 184683624678 was based on saved best 1a796bd02e3ffa5144b2 and scored 21705 (not promoted). The following isolated D_8007DA44 address-lifetime attempt 184683624680 was also generated from saved best 1a796bd02e3ffa5144b2, verified by an exact source diff showing only a local s32 *var_count=&D_8007DA44 plus replacement of existing same-address reads/stores and helper argument; it was NOT based on the rejected A08 source despite UI wording comparing 21705\u219217980. Score 17980, still above saved historical 17810; not promoted. Restored saved best revision 1a796bd02e3ffa5144b2 afterward. Target's $a1/$s4 global-base reuse is interesting, but do not rewrite adjacent D_8007DA40/D_8007DA44 via a shared base: that invokes excluded global_read_via_base/cross-object assumptions.",
   "by": "manual-26e10f24f697449f",
@@ -6910,24 +6883,6 @@
   "score_before": 17810,
   "score_after": 17810,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
- },
- {
-  "function": "func_80055CB0",
-  "text": "NEW BEST 4447: `/tmp/dd-br-dec12-p3-08/start/candidate-state-queue-locals.c` scored 4938 -> 4447 and is saved by the app. Relative to the 4938 exact-prototype diagnostic, only added two same-object locals and used them at existing access points: `s32 *state = &D_800971C0`, `OSMesgQueue *queue = &D_800A38A0`; state stores and queue receives stay at the same target points. This is not base arithmetic: each alias points to one independently named global. Target uses the state address in s0 and queue address in s3. Next compare isolated state-only and queue-only effects and check existing Rust repair families before proposing anything.",
-  "by": "manual-1f209fd4d00849d6",
-  "created_at": 1797061961.502721,
-  "score_before": 4902,
-  "score_after": 4447,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
- },
- {
-  "function": "func_80055CB0",
-  "text": "NEW BEST 4247: isolated state-pointer local is the useful change. From the 4938 exact-prototype source, adding only `s32 *state = &D_800971C0` and replacing each same-address store with `*state = 0/1` scored 4247 (save recorded). Queue-only alias `OSMesgQueue *queue = &D_800A38A0` scored 5423, so do not keep it. Combined state+queue scored 4447, 200 worse than state-only. Candidate state-only source: /tmp/dd-br-dec12-p3-08/start/candidate-state-only.c. Target-backed: all stores remain at the exact points; `state` is one named global object, no pointer arithmetic/base traversal. The required copy-length argument and corrected symbols remain in this candidate.",
-  "by": "manual-1f209fd4d00849d6",
-  "created_at": 1797062014.605476,
-  "score_before": 4447,
-  "score_after": 4247,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
  },
  {
   "function": "func_80030EF8",
@@ -6982,15 +6937,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5e56783f4482d3ba0c366eba4f6bae517e692cde807c8fdbfc22b5a8ac9f9ef2"
- },
- {
-  "function": "func_80055CB0",
-  "text": "WARNING: the retained saved-best source at score 4247 still contains incorrect helper declarations. It declares storeWord as s32(s32,s32), copyToRamDma as s32(s32,s32,s32), and func_800549E4 as u32(u32). Verified matched contracts are respectively void(s32*,s32), void(u32,u8*,u32), and s32(s32*). The fully corrected equivalent source is /tmp/dd-br-dec12-p3-08/start/candidate-exact-callee-contracts.c; its KMC score is also 4247, tied and not promoted. Thus use it as the semantically correct evidence source; do not assume the retained C declarations are faithful. The target argument conversions are documented in earlier note.",
-  "by": "manual-1f209fd4d00849d6",
-  "created_at": 1797062477.381278,
-  "score_before": 4247,
-  "score_after": 4247,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
  },
  {
   "function": "func_80030EF8",
@@ -8290,15 +8236,6 @@
   "created_at": 1797193601.5070379,
   "score_before": 2898,
   "score_after": 2898
- },
- {
-  "function": "func_80055CB0",
-  "text": "Best remains 4247 (state-pointer local, corrected callee prototypes: storeWord(s32*,s32), copyToRamDma(u32,u8*,u32), func_800549E4(s32*)). Tried: direct D_800971C0 stores instead of state pointer -> 4938 (worse, frame 0x28 vs target 0x30). Target keeps s3=&D_800A38A0 for all queue calls, s1=0x80000000 hoisted, s2=1, frame 0x30 with s0..s3+ra saved; candidate lacks the extra 8 bytes of frame. try_local_repairs(spill_normalization, stack_padding) found no applicable repairs on 1abc.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193703.034467,
-  "score_before": 4247,
-  "score_after": 4247,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
  },
  {
   "function": "serviceCartMailbox",
@@ -9722,14 +9659,6 @@
   "created_at": 1797284593.2793128,
   "score_before": 6444,
   "score_after": 5540
- },
- {
-  "function": "func_80055CB0",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3967 under its own settings, so func_80055CB0 now builds with it (this function only; score 3755). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "permuter",
-  "created_at": 1797284606.0113769,
-  "score_before": 3967,
-  "score_after": 3755
  },
  {
   "function": "convertNumberToDigits",
@@ -20769,5 +20698,76 @@
   "score_before": 2530,
   "score_after": 4075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "IMPORTANT: retained historical saved best (score 4902) omits the third argument to func_80054CF0. Target at 0x80055DE0 calls func_800549E4(0xB1FFFFDC); its return is copied to $a2 at 0x80055DEC and remains live at the 0x80055E10 call. Matched callee func_80054CF0 copies exactly $a2 bytes (moves $a2 to $s1, decrements count per byte/word). The source already stores this return in temp_v0 and should pass it as the third argument. Isolated diagnostic candidate prototype/call correction is /tmp/dd-br-dec12-p3-08/start/candidate-third-arg.c; app score 4932 vs historical saved 4902, so not improved and not applied. Evidence: target asm func_80055CB0.s offsets 55DE0-55E14 and callee func_80054CF0.s offsets 54D0C-54D10, byte/word count loops.",
+  "by": "manual-1f209fd4d00849d6",
+  "created_at": 1797061492.13391,
+  "score_before": 5057,
+  "score_after": 4932,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "Additional tested diagnostic: the combined direct-symbol and copy-length source is /tmp/dd-br-dec12-p3-08/start/candidate-globals-plus-arg.c, score 4938. The retained saved source rechecked at 4902 unchanged. Address evidence remains definitive: target uses D_800A4B50 at 0x800A4B50 for first queue and D_800A38A0 at 0x800A38A0 for later queues; status stores target D_800971C0 at 0x800971C0. The retained source uses different symbols/addresses and omits the third copy-length argument. Keep these as proven semantic defects even though the straightforward C correction did not improve this compiler score.",
+  "by": "manual-1f209fd4d00849d6",
+  "created_at": 1797061606.284097,
+  "score_before": 4932,
+  "score_after": 4902,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "Exact-prototype diagnostic also scored 4938 with the target-backed direct globals and copy-length call. The candidate declared func_80054CF0 as void(u32,u8*,u32), matching the verified implementation; osRecvMesg/osSendMesg used OSMesgQueue/OSMesg signatures from matched source; temp_v0 and func_800549E4 used u32. This did not improve the retained 4902 source and was not applied. Candidate: /tmp/dd-br-dec12-p3-08/start/candidate-exact-prototypes.c.",
+  "by": "manual-1f209fd4d00849d6",
+  "created_at": 1797061796.004809,
+  "score_before": 4902,
+  "score_after": 4902,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "NEW BEST 4447: `/tmp/dd-br-dec12-p3-08/start/candidate-state-queue-locals.c` scored 4938 -> 4447 and is saved by the app. Relative to the 4938 exact-prototype diagnostic, only added two same-object locals and used them at existing access points: `s32 *state = &D_800971C0`, `OSMesgQueue *queue = &D_800A38A0`; state stores and queue receives stay at the same target points. This is not base arithmetic: each alias points to one independently named global. Target uses the state address in s0 and queue address in s3. Next compare isolated state-only and queue-only effects and check existing Rust repair families before proposing anything.",
+  "by": "manual-1f209fd4d00849d6",
+  "created_at": 1797061961.502721,
+  "score_before": 4902,
+  "score_after": 4447,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "NEW BEST 4247: isolated state-pointer local is the useful change. From the 4938 exact-prototype source, adding only `s32 *state = &D_800971C0` and replacing each same-address store with `*state = 0/1` scored 4247 (save recorded). Queue-only alias `OSMesgQueue *queue = &D_800A38A0` scored 5423, so do not keep it. Combined state+queue scored 4447, 200 worse than state-only. Candidate state-only source: /tmp/dd-br-dec12-p3-08/start/candidate-state-only.c. Target-backed: all stores remain at the exact points; `state` is one named global object, no pointer arithmetic/base traversal. The required copy-length argument and corrected symbols remain in this candidate.",
+  "by": "manual-1f209fd4d00849d6",
+  "created_at": 1797062014.605476,
+  "score_before": 4447,
+  "score_after": 4247,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "WARNING: the retained saved-best source at score 4247 still contains incorrect helper declarations. It declares storeWord as s32(s32,s32), copyToRamDma as s32(s32,s32,s32), and func_800549E4 as u32(u32). Verified matched contracts are respectively void(s32*,s32), void(u32,u8*,u32), and s32(s32*). The fully corrected equivalent source is /tmp/dd-br-dec12-p3-08/start/candidate-exact-callee-contracts.c; its KMC score is also 4247, tied and not promoted. Thus use it as the semantically correct evidence source; do not assume the retained C declarations are faithful. The target argument conversions are documented in earlier note.",
+  "by": "manual-1f209fd4d00849d6",
+  "created_at": 1797062477.381278,
+  "score_before": 4247,
+  "score_after": 4247,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "Best remains 4247 (state-pointer local, corrected callee prototypes: storeWord(s32*,s32), copyToRamDma(u32,u8*,u32), func_800549E4(s32*)). Tried: direct D_800971C0 stores instead of state pointer -> 4938 (worse, frame 0x28 vs target 0x30). Target keeps s3=&D_800A38A0 for all queue calls, s1=0x80000000 hoisted, s2=1, frame 0x30 with s0..s3+ra saved; candidate lacks the extra 8 bytes of frame. try_local_repairs(spill_normalization, stack_padding) found no applicable repairs on 1abc.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193703.034467,
+  "score_before": 4247,
+  "score_after": 4247,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a17ab279ceb2597dfed1f741bc3f4c1636860ff44b6d7d5035698867a225aac"
+ },
+ {
+  "function": "func_80055CB0",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3755 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3967 under its own settings, so func_80055CB0 now builds with it (this function only; score 3755). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "permuter",
+  "created_at": 1797284606.0113769,
+  "score_before": 3967,
+  "score_after": 3755
  }
 ]
