@@ -3092,14 +3092,6 @@
   "score_after": 2684
  },
  {
-  "function": "func_8001DF70",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 9420 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12375 under its own settings (the saved C: 9770); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345807.6401138,
-  "score_before": 9770,
-  "score_after": 9420
- },
- {
   "function": "initSlotMenu",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 5150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11467,15 +11459,6 @@
   "score_after": 5144
  },
  {
-  "function": "func_8001DF70",
-  "text": "Stopping: best 2230 (83.8%) at revision aaf570e12fe8f1d17086. Struct-array copy arr[i]=arr[i+1] for four arrays (0x5C, 0x1C4, 0x2C, 0x2C), pointer pairs declared AE7C, AD48, DA48, F618 order. Remaining diff is register/CSE shape: target computes i*0x2C once (sll/subu chain) and keeps the D_8007DA40 hi part in t6 for loop-end reload; target frame is 8 (only s0 saved), mine saves s1-s3. Tried since: char-offset variant with shared off2 (2230, same asm), arg0-based loop variable (2230, same), index forms (2955-6545), pointer-increment without pairs (6995). Next step (untested): look at get_assembly(focus=mismatch) rows 40-55 and try writing the second loop as a single pointer per array derived from one shared index base like `base = (char*)D_8008AE7C + i*0x2C` with `d3 = base, s3 = base+0x2C`, and reorder the block bodies so the F618 copy comes last.\npointer-pair do-while with shared i*0x2C offset, plus declaration-order and arg0-as-counter variants\n2230 at best; the shared-offset char variant and arg0-counter variant produced identical asm (no change)",
-  "by": "claude-haiku-68",
-  "created_at": 1797194077.4425862,
-  "score_before": 11080,
-  "score_after": 2230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:354aabb812238603b0aa3e4e413c0778007776120dafa8557c8661cd14cbb767"
- },
- {
   "function": "func_800301F8",
   "text": "Not matched after 4 sn-n64-281 variants: best 8295 (direct D_* symbols, shared post-switch store, goto skip for default, hoisted base pointers after the switch). Also tried a local alias of arg0 (8320) and declaration reordering (no change). Remaining diff is register allocation: target keeps arg0 in $s1, index in $s0 (set to 0 before the func_800318E4 branch), n in $s5, and hoists base/table pointers into $s3/$s4/$s6/$s7 with a 0x38 frame; ours gives arg0 $s2 and zero $s1, and the beqz for the jump-table range lands one instruction off. Hoisting pointers before the switch spilled more (9550). The kmc own-profile scores were worse (10568-11635). Next step: try a source shape that makes arg0 the most-used callee-saved value (e.g. reading the 0x44 state through arg0 only) or compile the saved 3000-score C under other gcc-2.8.1 flag variants with search_flags.",
   "by": "claude-haiku-69",
@@ -12863,14 +12846,6 @@
   "created_at": 1797268734.712659,
   "score_before": 5265,
   "score_after": 3205
- },
- {
-  "function": "func_8001DF70",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 9420 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12375 under its own settings (the saved C: 2230); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268745.038698,
-  "score_before": 2230,
-  "score_after": 9420
  },
  {
   "function": "handleSlotMessage",
@@ -14367,14 +14342,6 @@
   "created_at": 1797284593.2793128,
   "score_before": 6444,
   "score_after": 5540
- },
- {
-  "function": "func_8001DF70",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 9420 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12375 under its own settings (the saved C: 1010); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284601.442976,
-  "score_before": 1010,
-  "score_after": 9420
  },
  {
   "function": "func_80055CB0",
@@ -20769,5 +20736,38 @@
   "score_before": 5645,
   "score_after": 5245,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f85db2bb6b33e769e476b98eff3d8d0d51826d44768afc33b309fad684a5a1aa"
+ },
+ {
+  "function": "func_8001DF70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 9420 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12375 under its own settings (the saved C: 9770); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345807.6401138,
+  "score_before": 9770,
+  "score_after": 9420
+ },
+ {
+  "function": "func_8001DF70",
+  "text": "Stopping: best 2230 (83.8%) at revision aaf570e12fe8f1d17086. Struct-array copy arr[i]=arr[i+1] for four arrays (0x5C, 0x1C4, 0x2C, 0x2C), pointer pairs declared AE7C, AD48, DA48, F618 order. Remaining diff is register/CSE shape: target computes i*0x2C once (sll/subu chain) and keeps the D_8007DA40 hi part in t6 for loop-end reload; target frame is 8 (only s0 saved), mine saves s1-s3. Tried since: char-offset variant with shared off2 (2230, same asm), arg0-based loop variable (2230, same), index forms (2955-6545), pointer-increment without pairs (6995). Next step (untested): look at get_assembly(focus=mismatch) rows 40-55 and try writing the second loop as a single pointer per array derived from one shared index base like `base = (char*)D_8008AE7C + i*0x2C` with `d3 = base, s3 = base+0x2C`, and reorder the block bodies so the F618 copy comes last.\npointer-pair do-while with shared i*0x2C offset, plus declaration-order and arg0-as-counter variants\n2230 at best; the shared-offset char variant and arg0-counter variant produced identical asm (no change)",
+  "by": "claude-haiku-68",
+  "created_at": 1797194077.4425862,
+  "score_before": 11080,
+  "score_after": 2230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:354aabb812238603b0aa3e4e413c0778007776120dafa8557c8661cd14cbb767"
+ },
+ {
+  "function": "func_8001DF70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 9420 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12375 under its own settings (the saved C: 2230); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268745.038698,
+  "score_before": 2230,
+  "score_after": 9420
+ },
+ {
+  "function": "func_8001DF70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 9420 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12375 under its own settings (the saved C: 1010); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284601.442976,
+  "score_before": 1010,
+  "score_after": 9420
  }
 ]
