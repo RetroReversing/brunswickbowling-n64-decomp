@@ -2716,14 +2716,6 @@
   "score_after": 1750
  },
  {
-  "function": "func_800149E4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7025 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 8195 under its own settings (the saved C: 3990); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345719.8510542,
-  "score_before": 3990,
-  "score_after": 7025
- },
- {
   "function": "handleSlotMessage",
   "text": "Profile probe: this saved C scores 1010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8668,93 +8660,12 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:72e61e8692e4d70115f77b3a7cd3d61cb2ca601b5bcd5be7ae1dc7c2d85def10"
  },
  {
-  "function": "func_800149E4",
-  "text": "WARNING saved 3990 source misinterprets first vector f64: target loads a full double at D_800826B8, conditionally adds D_80073E58 and stores a full double, then reads that double into D_8008ED88. Saved C converts a single s32 numerically and writes only one s32, then converts it again. It also accesses 24 bytes through individually recorded 8-byte global units, so object-bound/effective-type proof is missing. The target downstream func_80042FC4 consumes a0 and overwrites other incoming argument registers; matched one-arg callers do not justify assuming no indirect callers.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797125284.770294,
-  "score_before": 8195,
-  "score_after": 3990,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "Saved best 3340 attempt 184683625228 supersedes the historical first-double bug: D_800826B8 is declared f64, adjusted and read as a full f64 as target does. Source /tmp/brunswick-terra3ai-evidence/saved-best-3340.c. Six-word copy still accesses individually recorded f64 globals through s32 lvalues beyond single declared objects; effective type, global object bounds, input record extent and FP exception/NaN behavior need independent proof.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797125325.491491,
-  "score_before": 3990,
-  "score_after": 3340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
   "function": "packPlayerRecord",
   "text": "Historical saved score 480 source does not compile: it calls strcpy with only source arg and an artificial address-taking fence. Target calls matched strcpy(arg0, arg1+0x14). It also snapshots arg1+0x1ac before arg0+0x28 store and arg1+0x1bd before halfword stores; order matters if pointers overlap. Historical fallback signed arithmetic may overflow. Non-submitted /tmp/dd-80011ca4-evidence/provisional.c uses correct prototype/call, modular fallback and both target-order snapshots; KMC748, but record effective types, strcpy overlap semantics, and source/destination object extents remain unverified. No candidate submitted.",
   "by": "manual-59f1a66f18534c8b",
   "created_at": 1797125348.150156,
   "score_before": 480,
   "score_after": 480
- },
- {
-  "function": "func_800149E4",
-  "text": "Saved best 2700 attempt 184683625229 stages each first group of three input words before the three stores, as target does; previous source alternated them and could differ on aliasing. Full-double first-vector correction remains. Source /tmp/brunswick-terra3ai-evidence/saved-best-2700.c. Cross-global object bounds and effective type, input record extent and FP behavior remain unproven.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797125362.44963,
-  "score_before": 3340,
-  "score_after": 2700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "Separately bounded byte-representation copy attempt 184683625230 scores 12688 because compiler uses unaligned paths and spills, but avoids saved 2700 source treating each 8-byte f64 symbol as a 24-byte s32 array. Each target three-word load group is staged before its three stores; source /tmp/brunswick-terra3ai-evidence/bytecopy-provisional.c. Original declarations/effective types and arg0 record extent remain unproven; do not adopt score alone.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797125424.931347,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "Attempt 184683625234 (6790) uses one-argument function and downstream call, consistent with target entry and observed func_80042FC4 which consumes only a0 before setting its own call arguments; matched callers also supply one. Saved 2700 declares extra incoming arguments and passes them onward even on paths where the target treats them as scratch. Source /tmp/brunswick-terra3ai-evidence/onearg-provisional.c. Copy/global bounds and alias caveats remain.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797125548.373624,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "Target stores D_8008EDB0 before negating/storing D_8008EDA8; saved 2700 reverses those source operations and could differ if a signaling-NaN negation traps. Provisional target-order source /tmp/brunswick-terra3ai-evidence/fp-order-provisional.c (attempt 184683625235, score 7620) stages both output groups in target order; compiler scheduling and FP trap behavior remain to verify. Cross-global copy and input extent caveats remain.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797125619.062093,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "Combined provisional semantic-corrections attempt 184683625236 scores 15609; source /tmp/brunswick-terra3ai-evidence/combined-provisional.c. It uses separately bounded byte copies for all six chunks in each vector, an observed one-argument interface and target-order f64 output operations. KMC emits unaligned code and spills; input record extent, external/global declarations, and compiler FP scheduling/exception behavior still require proof. Saved 2700 remains closer but has previously noted cross-object and FP-order concerns.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797125676.359115,
-  "score_before": 2700,
-  "score_after": 2700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "Additional extent caveat: D_8008ED80 is recorded as a 4-byte data unit, but downstream func_80042FC4 reads through base+0x40 and writes base+0x324. Those accesses suggest a larger runtime structure, but adjacent accesses alone do not establish its declared C object extent; do not infer a larger object without independent evidence.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797126084.32887,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "Combined provisional byte-copy source permits unaligned input chunk reads; target uses lw and requires word-aligned addresses. A faithful C contract must establish the input record alignment as well as its extent. Byte-copy on unaligned inputs is not equivalent to the target fault behavior.",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797126674.766948,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
  },
  {
   "function": "packPlayerRecord",
@@ -8779,24 +8690,6 @@
   "created_at": 1797128084.742827,
   "score_before": 540,
   "score_after": 540
- },
- {
-  "function": "func_800149E4",
-  "text": "Hand-off of func_800149E4: best 2700 (56 differing rows) in /tmp/brunswick-terra3ai-evidence/saved-best-2700.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v1, %hi(D_800826B8) | lui $v0, %hi(D_800826B8)\n  i | beqz $v0, 0x144 | beqz $v0, 0x148\n  | | lui $v1, %hi(D_800826A0) | nop\n  r | ldc1 $f2, %lo(D_80082698)($at) | ldc1 $f1, %lo(D_80082698)($at)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  < | addiu $t0, $v1, %lo(D_800826B8) | \n  r | lw $a1, 8($a0) | lw $v1, 8($a0)\n  r | lw $a2, 0xc($a0) | lw $a1, 0xc($a0)\n  r | lw $a3, 0x10($a0) | lw $a2, 0x10($a0)\n  i | sw $a1, ($t0) | sw $v1, %lo(D_800826B8)($v0)\n  > |  | addiu $v0, $v0, %lo(D_800826B8)\n  r | sw $a2, 4($t0) | sw $a1, 4($v0)\n  r | sw $a3, 8($t0) | sw $a2, 8($v0)\n  r | sw $a1, 0xc($t0) | sw $a1, 0xc($v0)\n  r | sw $a2, 0x10($t0) | sw $a2, 0x10($v0)\n  r | sw $a3, 0x14($t0) | sw $a3, 0x14($v0)\n  < | addiu $v1, $v1, %lo(D_800826B8) | \n  > |  | lui $at, %hi(D_800826B8)\n  i | ldc1 $f0, ($v1) | ldc1 $f0, %lo(D_800826B8)($at)\n  r | ldc1 $f2, %lo(D_80073E58)($at) | ldc1 $f1, %lo(D_80073E58)($at)\n  r | add.d $f0, $f0, $f2 | add.d $f0, $f0, $f1\n  > |  | lui $at, %hi(D_800826B8)\n  i | sdc1 $f0, ($v1) | sdc1 $f0, %lo(D_800826B8)($at)\n  i | lui $at, %hi(D_800826C8) | lui $at, %hi(D_800826C0)\n  i | ldc1 $f2, %lo(D_800826C8)($at) | ldc1 $f1, %lo(D_800826C0)($at)\n  i | lui $at, %hi(D_8008ED88) | lui $at, %hi(D_800826C8)\n  > |  | ldc1 $f2, %lo(D_800826C8)($at)\n  > |  | neg.d $f1, $f1\n  > |  | lui $at, %hi(D_8008ED88)\n  i | lui $at, %hi(D_800826C0) | lui $at, %hi(D_8008ED98)\n  < | ldc1 $f0, %lo(D_800826C0)($at) | \n  < | lui $at, %hi(D_8008ED98) | \n  < | neg.d $f0, $f0 | \n  r | sdc1 $f0, %lo(D_8008ED90)($at) | sdc1 $f1, %lo(D_8008ED90)($at)\n  | | lui $v1, %hi(D_800826A0) | nop\n  < | addiu $t0, $v1, %lo(D_800826A0) | \n  r | lw $a1, 0x20($a0) | lw $v1, 0x20($a0)\n  r | lw $a2, 0x24($a0) | lw $a1, 0x24($a0)\n  r | lw $a3, 0x28($a0) | lw $a2, 0x28($a0)\n  > |  | lui $v0, %hi(D_800826A0)\n  ... 16 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (12 rows):\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 132 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 132 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $t0 (5 rows):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $t0 (5 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class i",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797128119.125816,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
- },
- {
-  "function": "func_800149E4",
-  "text": "handed off at 2700: see the note (1 approaches tried)",
-  "by": "manual-31c954b34708408d",
-  "created_at": 1797128119.156576,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
  },
  {
   "function": "initControlSetScreen",
@@ -11073,14 +10966,6 @@
   "score_before": 9080,
   "score_after": 9080,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:74f0ba1c5855621c788000761d60348d56404aa71774258e3bc3aa3c34319bfe"
- },
- {
-  "function": "func_800149E4",
-  "text": "Best under sn-n64-281 -G0 -mips3 -O2 (try_compiler, not the function's -mfp64 profile): score 2385 (82.6%). Source shape: single 'void *arg0' param; no 'a' copy; if (((s32*)arg0)[0] != 0) first (the else branch with a[0]==0 copies a[2..7] into D_800826B8 and the other copies a[8..13] into D_800826A0); struct copies done in 3-word chunks: load p0..p2 from a[8..10], store t[0..2], then load a[11..13], store t[3..5], with t=(s32*)&D_800826A0 or &D_800826B8; the first +=  uses *(f64*)t += D_80073E58 in the a[0]==0 branch but D_8008ED88 = D_800826B8 (global read); wait loop is do{}while(D_80097030 != 0). Tried and worse: local 's32 *a' copy (adds 'move $a?,$a0'), 4 params, all six loads first then six stores (4525 / worse), *(f64*)t += in the a[0]!=0 path (2655). Remaining diffs: register choice for the hoisted 'lui $v1,%hi(D_800826B8)' that the target computes in the delay slot of the first beqz and reuses as the t base (ours recomputes into $v0), and a[1] check placement (target reads lw v0,4(a0) before the flag test). Next step: try compiling the 2385 source with a single hoisted 'f64 *pB = (f64*)&D_800826B8' pointer used for both the stores and the += to mimic the target's $v1 reuse, then judge with compiler_experiments.",
-  "by": "claude-haiku-69",
-  "created_at": 1797274303.586671,
-  "score_before": 1365,
-  "score_after": 1365
  },
  {
   "function": "sortPlayerOrder",
@@ -20769,5 +20654,120 @@
   "created_at": 1797268287.8421838,
   "score_before": 2355,
   "score_after": 2115
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7025 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 8195 under its own settings (the saved C: 3990); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345719.8510542,
+  "score_before": 3990,
+  "score_after": 7025
+ },
+ {
+  "function": "func_800149E4",
+  "text": "WARNING saved 3990 source misinterprets first vector f64: target loads a full double at D_800826B8, conditionally adds D_80073E58 and stores a full double, then reads that double into D_8008ED88. Saved C converts a single s32 numerically and writes only one s32, then converts it again. It also accesses 24 bytes through individually recorded 8-byte global units, so object-bound/effective-type proof is missing. The target downstream func_80042FC4 consumes a0 and overwrites other incoming argument registers; matched one-arg callers do not justify assuming no indirect callers.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797125284.770294,
+  "score_before": 8195,
+  "score_after": 3990,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Saved best 3340 attempt 184683625228 supersedes the historical first-double bug: D_800826B8 is declared f64, adjusted and read as a full f64 as target does. Source /tmp/brunswick-terra3ai-evidence/saved-best-3340.c. Six-word copy still accesses individually recorded f64 globals through s32 lvalues beyond single declared objects; effective type, global object bounds, input record extent and FP exception/NaN behavior need independent proof.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797125325.491491,
+  "score_before": 3990,
+  "score_after": 3340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Saved best 2700 attempt 184683625229 stages each first group of three input words before the three stores, as target does; previous source alternated them and could differ on aliasing. Full-double first-vector correction remains. Source /tmp/brunswick-terra3ai-evidence/saved-best-2700.c. Cross-global object bounds and effective type, input record extent and FP behavior remain unproven.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797125362.44963,
+  "score_before": 3340,
+  "score_after": 2700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Separately bounded byte-representation copy attempt 184683625230 scores 12688 because compiler uses unaligned paths and spills, but avoids saved 2700 source treating each 8-byte f64 symbol as a 24-byte s32 array. Each target three-word load group is staged before its three stores; source /tmp/brunswick-terra3ai-evidence/bytecopy-provisional.c. Original declarations/effective types and arg0 record extent remain unproven; do not adopt score alone.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797125424.931347,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Attempt 184683625234 (6790) uses one-argument function and downstream call, consistent with target entry and observed func_80042FC4 which consumes only a0 before setting its own call arguments; matched callers also supply one. Saved 2700 declares extra incoming arguments and passes them onward even on paths where the target treats them as scratch. Source /tmp/brunswick-terra3ai-evidence/onearg-provisional.c. Copy/global bounds and alias caveats remain.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797125548.373624,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Target stores D_8008EDB0 before negating/storing D_8008EDA8; saved 2700 reverses those source operations and could differ if a signaling-NaN negation traps. Provisional target-order source /tmp/brunswick-terra3ai-evidence/fp-order-provisional.c (attempt 184683625235, score 7620) stages both output groups in target order; compiler scheduling and FP trap behavior remain to verify. Cross-global copy and input extent caveats remain.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797125619.062093,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Combined provisional semantic-corrections attempt 184683625236 scores 15609; source /tmp/brunswick-terra3ai-evidence/combined-provisional.c. It uses separately bounded byte copies for all six chunks in each vector, an observed one-argument interface and target-order f64 output operations. KMC emits unaligned code and spills; input record extent, external/global declarations, and compiler FP scheduling/exception behavior still require proof. Saved 2700 remains closer but has previously noted cross-object and FP-order concerns.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797125676.359115,
+  "score_before": 2700,
+  "score_after": 2700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Additional extent caveat: D_8008ED80 is recorded as a 4-byte data unit, but downstream func_80042FC4 reads through base+0x40 and writes base+0x324. Those accesses suggest a larger runtime structure, but adjacent accesses alone do not establish its declared C object extent; do not infer a larger object without independent evidence.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797126084.32887,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Combined provisional byte-copy source permits unaligned input chunk reads; target uses lw and requires word-aligned addresses. A faithful C contract must establish the input record alignment as well as its extent. Byte-copy on unaligned inputs is not equivalent to the target fault behavior.",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797126674.766948,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Hand-off of func_800149E4: best 2700 (56 differing rows) in /tmp/brunswick-terra3ai-evidence/saved-best-2700.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v1, %hi(D_800826B8) | lui $v0, %hi(D_800826B8)\n  i | beqz $v0, 0x144 | beqz $v0, 0x148\n  | | lui $v1, %hi(D_800826A0) | nop\n  r | ldc1 $f2, %lo(D_80082698)($at) | ldc1 $f1, %lo(D_80082698)($at)\n  r | c.eq.d $f2, $f0 | c.eq.d $f1, $f0\n  < | addiu $t0, $v1, %lo(D_800826B8) | \n  r | lw $a1, 8($a0) | lw $v1, 8($a0)\n  r | lw $a2, 0xc($a0) | lw $a1, 0xc($a0)\n  r | lw $a3, 0x10($a0) | lw $a2, 0x10($a0)\n  i | sw $a1, ($t0) | sw $v1, %lo(D_800826B8)($v0)\n  > |  | addiu $v0, $v0, %lo(D_800826B8)\n  r | sw $a2, 4($t0) | sw $a1, 4($v0)\n  r | sw $a3, 8($t0) | sw $a2, 8($v0)\n  r | sw $a1, 0xc($t0) | sw $a1, 0xc($v0)\n  r | sw $a2, 0x10($t0) | sw $a2, 0x10($v0)\n  r | sw $a3, 0x14($t0) | sw $a3, 0x14($v0)\n  < | addiu $v1, $v1, %lo(D_800826B8) | \n  > |  | lui $at, %hi(D_800826B8)\n  i | ldc1 $f0, ($v1) | ldc1 $f0, %lo(D_800826B8)($at)\n  r | ldc1 $f2, %lo(D_80073E58)($at) | ldc1 $f1, %lo(D_80073E58)($at)\n  r | add.d $f0, $f0, $f2 | add.d $f0, $f0, $f1\n  > |  | lui $at, %hi(D_800826B8)\n  i | sdc1 $f0, ($v1) | sdc1 $f0, %lo(D_800826B8)($at)\n  i | lui $at, %hi(D_800826C8) | lui $at, %hi(D_800826C0)\n  i | ldc1 $f2, %lo(D_800826C8)($at) | ldc1 $f1, %lo(D_800826C0)($at)\n  i | lui $at, %hi(D_8008ED88) | lui $at, %hi(D_800826C8)\n  > |  | ldc1 $f2, %lo(D_800826C8)($at)\n  > |  | neg.d $f1, $f1\n  > |  | lui $at, %hi(D_8008ED88)\n  i | lui $at, %hi(D_800826C0) | lui $at, %hi(D_8008ED98)\n  < | ldc1 $f0, %lo(D_800826C0)($at) | \n  < | lui $at, %hi(D_8008ED98) | \n  < | neg.d $f0, $f0 | \n  r | sdc1 $f0, %lo(D_8008ED90)($at) | sdc1 $f1, %lo(D_8008ED90)($at)\n  | | lui $v1, %hi(D_800826A0) | nop\n  < | addiu $t0, $v1, %lo(D_800826A0) | \n  r | lw $a1, 0x20($a0) | lw $v1, 0x20($a0)\n  r | lw $a2, 0x24($a0) | lw $a1, 0x24($a0)\n  r | lw $a3, 0x28($a0) | lw $a2, 0x28($a0)\n  > |  | lui $v0, %hi(D_800826A0)\n  ... 16 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f2 (12 rows):\n  why not $f2: $f2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 132 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f2: block-local: local-alloc gives quantities registers in priority order and $f2 was taken or tied up in that block (also in $f2: pseudo 132 (0.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $t0 (5 rows):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $t0 (5 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class i",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797128119.125816,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "handed off at 2700: see the note (1 approaches tried)",
+  "by": "manual-31c954b34708408d",
+  "created_at": 1797128119.156576,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f10a549505e16054061fb26b2a1da4badea3af5e00bcb2316c9e862b552a06df"
+ },
+ {
+  "function": "func_800149E4",
+  "text": "Best under sn-n64-281 -G0 -mips3 -O2 (try_compiler, not the function's -mfp64 profile): score 2385 (82.6%). Source shape: single 'void *arg0' param; no 'a' copy; if (((s32*)arg0)[0] != 0) first (the else branch with a[0]==0 copies a[2..7] into D_800826B8 and the other copies a[8..13] into D_800826A0); struct copies done in 3-word chunks: load p0..p2 from a[8..10], store t[0..2], then load a[11..13], store t[3..5], with t=(s32*)&D_800826A0 or &D_800826B8; the first +=  uses *(f64*)t += D_80073E58 in the a[0]==0 branch but D_8008ED88 = D_800826B8 (global read); wait loop is do{}while(D_80097030 != 0). Tried and worse: local 's32 *a' copy (adds 'move $a?,$a0'), 4 params, all six loads first then six stores (4525 / worse), *(f64*)t += in the a[0]!=0 path (2655). Remaining diffs: register choice for the hoisted 'lui $v1,%hi(D_800826B8)' that the target computes in the delay slot of the first beqz and reuses as the t base (ours recomputes into $v0), and a[1] check placement (target reads lw v0,4(a0) before the flag test). Next step: try compiling the 2385 source with a single hoisted 'f64 *pB = (f64*)&D_800826B8' pointer used for both the stores and the += to mimic the target's $v1 reuse, then judge with compiler_experiments.",
+  "by": "claude-haiku-69",
+  "created_at": 1797274303.586671,
+  "score_before": 1365,
+  "score_after": 1365
  }
 ]
