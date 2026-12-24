@@ -10279,15 +10279,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc86a2a14112f3b0a3a5304124209afcc9687ed852a0bd951adba4ed48f6caa"
  },
  {
-  "function": "func_8001FBDC",
-  "text": "Historical 650 source retains one-shot fences; removing them scores 845 with same halfword wrap/helper order (/tmp/terra1y-clean.c). Target helper uses a0 as object pointer and a1/a2 as signed-halfword values; observed caller reads arg1 from a signed field at +0x20, but object extent/index bounds are not proven. Proposed typed-slot /tmp/terra1y-typed.c was not compiled or submitted for that reason.",
-  "by": "manual-f52d4357ff564185",
-  "created_at": 1797055485.03453,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
- },
- {
   "function": "func_80019ACC",
   "text": "Inherited 15880 draft performs void** arithmetic for four virtual-call receiver adjustments. Target loads signed 16-bit offset and adds it directly in bytes to $s4, not multiplied by pointer size. It also loads the vtable after the second func_8002BFC8 call, whereas draft loads before. First func_8002BFC8 extra third argument is unused by callee assembly (no a2 usage). Corrected candidate /tmp/brunswick-terra3y-evidence/receiver-byte.c; not yet judged.",
   "by": "manual-143ba59a66d842e0",
@@ -10295,15 +10286,6 @@
   "score_before": 12940,
   "score_after": 12940,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bc85cef6969489c098f65282997e285750e5786c8dfdc404bb7d1e93e236e4e4"
- },
- {
-  "function": "func_8001FBDC",
-  "text": "No-fence source uses integer address arithmetic inherited from draft; converting to typed object pointer was held because caller index comes from signed +0x20 field and object bounds are unproven. Removing inherited __p_tail copy from fence-free source scores 900 versus 845. Target helper reads object through a0 and a1/a2 as signed halfwords. Preserve post-call slot reread and 16-bit wrap, especially when value is 32767.",
-  "by": "manual-f52d4357ff564185",
-  "created_at": 1797055532.297729,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
  },
  {
   "function": "func_80019ACC",
@@ -10401,24 +10383,6 @@
   "score_before": 24031,
   "score_after": 24031,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85891b2131229e457b60dd32f8ad44fade889b714413b2dc9063584be06f16f6"
- },
- {
-  "function": "func_8001FBDC",
-  "text": "Hand-off of func_8001FBDC: best 845 (20 differing rows) in /tmp/terra1y-clean.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s3, 0x1c($sp) | sw $s1, 0x14($sp)\n  r | move $s3, $a0 | move $s1, $a0\n  > |  | sw $s0, 0x10($sp)\n  r | addu $v1, $s3, $v0 | addu $s0, $s1, $v0\n  o | sll $a2, $a2, 0x10 | \n  < | sw $ra, 0x20($sp) | \n  i | sw $s2, 0x18($sp) | sw $ra, 0x20($sp)\n  i | sw $s1, 0x14($sp) | sw $s3, 0x1c($sp)\n  i | sw $s0, 0x10($sp) | sw $s2, 0x18($sp)\n  r | lh $v0, 0x14($v1) | lh $v0, 0x14($s0)\n  o |  | sll $a2, $a2, 0x10\n  | | move $s2, $a1 | sll $s3, $a1, 0x10\n  < | move $s0, $v1 | \n  < | move $s1, $a2 | \n  r | move $a0, $s3 | move $s2, $a2\n  r | move $a1, $s2 | move $a0, $s1\n  > |  | sra $a1, $s3, 0x10\n  r | slt $v0, $s1, $v0 | slt $v0, $s2, $v0\n  i | beqz $v0, 0x50 | beqz $v0, 0x4c\n  r | move $a0, $s3 | move $a0, $s1\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $s3 (3 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $s3 (1 row):\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 94 (0.21)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 36 takes parameter 3 ($a2).\n  why not $s3: its own copy preference for $a2 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $s2 where the target has $a0 (1 row):\n  why not $a0: $a0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a0.\n  cause: conflict: insn 56 sets $a0 as argument 1 of the call to func_8001FCF0 (insn 64), C line 29 while pseudo 100 is live: move that argument's computation or the value's last use.\n  $s1 where the target has $s2 (1 row):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $a1 (1 row):\n  cause: incoming-argument copy: insn 17 takes parameter 2 ($a1).\n\nTried (approach: score):\n  - Removed inherited one-shot fences: KMC 845 versus fenced 650; SN281 760 and SN272 920\n  - Removed redundant parameter copy from no-fence source: KMC 900\n\nFindings:\nTarget rereads signed halfword after helper call, increments with 16-bit wrap and compares sign-extended result. At 32767 wrap matters. Historical best retains one-shot fences and parameter copy. Object pointer extent and signed index bounds remain unproven; typed-slot source was not compiled. Evidence /tmp/terra1y-evidence.",
-  "by": "manual-f52d4357ff564185",
-  "created_at": 1797058112.092551,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
- },
- {
-  "function": "func_8001FBDC",
-  "text": "handed off at 845: see the note (2 approaches tried)",
-  "by": "manual-f52d4357ff564185",
-  "created_at": 1797058112.101206,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
  },
  {
   "function": "func_800514B0",
@@ -20769,5 +20733,41 @@
   "created_at": 1797268013.461513,
   "score_before": 1910,
   "score_after": 885
+ },
+ {
+  "function": "func_8001FBDC",
+  "text": "Historical 650 source retains one-shot fences; removing them scores 845 with same halfword wrap/helper order (/tmp/terra1y-clean.c). Target helper uses a0 as object pointer and a1/a2 as signed-halfword values; observed caller reads arg1 from a signed field at +0x20, but object extent/index bounds are not proven. Proposed typed-slot /tmp/terra1y-typed.c was not compiled or submitted for that reason.",
+  "by": "manual-f52d4357ff564185",
+  "created_at": 1797055485.03453,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
+ },
+ {
+  "function": "func_8001FBDC",
+  "text": "No-fence source uses integer address arithmetic inherited from draft; converting to typed object pointer was held because caller index comes from signed +0x20 field and object bounds are unproven. Removing inherited __p_tail copy from fence-free source scores 900 versus 845. Target helper reads object through a0 and a1/a2 as signed halfwords. Preserve post-call slot reread and 16-bit wrap, especially when value is 32767.",
+  "by": "manual-f52d4357ff564185",
+  "created_at": 1797055532.297729,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
+ },
+ {
+  "function": "func_8001FBDC",
+  "text": "Hand-off of func_8001FBDC: best 845 (20 differing rows) in /tmp/terra1y-clean.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s3, 0x1c($sp) | sw $s1, 0x14($sp)\n  r | move $s3, $a0 | move $s1, $a0\n  > |  | sw $s0, 0x10($sp)\n  r | addu $v1, $s3, $v0 | addu $s0, $s1, $v0\n  o | sll $a2, $a2, 0x10 | \n  < | sw $ra, 0x20($sp) | \n  i | sw $s2, 0x18($sp) | sw $ra, 0x20($sp)\n  i | sw $s1, 0x14($sp) | sw $s3, 0x1c($sp)\n  i | sw $s0, 0x10($sp) | sw $s2, 0x18($sp)\n  r | lh $v0, 0x14($v1) | lh $v0, 0x14($s0)\n  o |  | sll $a2, $a2, 0x10\n  | | move $s2, $a1 | sll $s3, $a1, 0x10\n  < | move $s0, $v1 | \n  < | move $s1, $a2 | \n  r | move $a0, $s3 | move $s2, $a2\n  r | move $a1, $s2 | move $a0, $s1\n  > |  | sra $a1, $s3, 0x10\n  r | slt $v0, $s1, $v0 | slt $v0, $s2, $v0\n  i | beqz $v0, 0x50 | beqz $v0, 0x4c\n  r | move $a0, $s3 | move $a0, $s1\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $s3 (3 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $s3 (1 row):\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 94 (0.21)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 36 takes parameter 3 ($a2).\n  why not $s3: its own copy preference for $a2 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $s2 where the target has $a0 (1 row):\n  why not $a0: $a0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a0.\n  cause: conflict: insn 56 sets $a0 as argument 1 of the call to func_8001FCF0 (insn 64), C line 29 while pseudo 100 is live: move that argument's computation or the value's last use.\n  $s1 where the target has $s2 (1 row):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $a1 (1 row):\n  cause: incoming-argument copy: insn 17 takes parameter 2 ($a1).\n\nTried (approach: score):\n  - Removed inherited one-shot fences: KMC 845 versus fenced 650; SN281 760 and SN272 920\n  - Removed redundant parameter copy from no-fence source: KMC 900\n\nFindings:\nTarget rereads signed halfword after helper call, increments with 16-bit wrap and compares sign-extended result. At 32767 wrap matters. Historical best retains one-shot fences and parameter copy. Object pointer extent and signed index bounds remain unproven; typed-slot source was not compiled. Evidence /tmp/terra1y-evidence.",
+  "by": "manual-f52d4357ff564185",
+  "created_at": 1797058112.092551,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
+ },
+ {
+  "function": "func_8001FBDC",
+  "text": "handed off at 845: see the note (2 approaches tried)",
+  "by": "manual-f52d4357ff564185",
+  "created_at": 1797058112.101206,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86ed52631aa4e28c0f517b3f520a9ec278b64b30cf7bfa2ac6d070b3888f85f2"
  }
 ]
