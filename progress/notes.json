@@ -2852,14 +2852,6 @@
   "score_after": 5625
  },
  {
-  "function": "func_80051398",
-  "text": "Profile probe: this saved C scores 1850 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345755.988889,
-  "score_before": 2405,
-  "score_after": 1850
- },
- {
   "function": "loadPlayerRecord",
   "text": "Profile probe: this saved C scores 640 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3168 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -10173,15 +10165,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:5cde0021d893c8d75a18e9fa1a9d6be05b798eee286a2949eb9963fce64a941a"
  },
  {
-  "function": "func_80051398",
-  "text": "Not matched after 6 structure variants; the branch_orientation / guard_forward_jump / structured_backedge repairs offer nothing for rev 87cca9c4344cbd10f2b3. Best kept at the saved 2405 (profile probe 1850 under sn-n64-281 -mfp32 per the handoff, 1675 for the -mfp32 variant). Target layout: CC4C!=0 branches to a block starting with lui a1,%hi(D_8009CC60) (E8); the record-build block follows, then the s0=10 loop. Our emit block gets its lui a1 hoisted past the first bnez, leaving a nop in the slot. Next step: write the record-build as a separate static helper-free block whose first statement reads D_8009CC60 into a local before any of the BD0/BE4 loads, and test branch order with the -mfp32 profile.",
-  "by": "claude-haiku-68",
-  "created_at": 1797189532.246381,
-  "score_before": 2655,
-  "score_after": 2655,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:662c906a73e434bd9c9b56b63bb47687bec97c8d5d125f67b1f429de8dff4241"
- },
- {
   "function": "func_80050774",
   "text": "Releasing as move-on: no path to a match from here. Saved best 2161 (kmc draft) remains best. My clean versions score 3319\u20133806 under both gcc-2.7.2-kmc and sn-n64-281; the pointer-local variant (addresses of D_8009DA60/68, D_B0287D00 and D_8009DA74 taken into locals) scored 3480, worse. Target keeps a 0x38 frame with s0\u2013s7/fp/ra saved and hoisted lui hi-parts of the globals in s-registers; I could not reproduce that frame or the register assignment. try_local_repairs (spill_normalization, stack_padding) had no applicable repairs. Next step (untested): compile with the sn-n64-281 profile using the saved-best draft's do/while shape (var_s0 = s1+0x18 updated inside the loop) and force the 'count' load into the loop body via a volatile-free reread of D_8009DA60.",
   "by": "claude-haiku-69",
@@ -11537,14 +11520,6 @@
   "score_before": 2324,
   "score_after": 2324,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4dea1f33e579f5275e31dfaf45e6aa5219654b3117a7f7a7c1047df73b3c90c"
- },
- {
-  "function": "func_80051398",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1850 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2405 under its own settings, so func_80051398 now builds with it (this function only; score 1850). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268014.89385,
-  "score_before": 2405,
-  "score_after": 1850
  },
  {
   "function": "func_8005087C",
@@ -20769,5 +20744,30 @@
   "score_before": 4504,
   "score_after": 4504,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86c56300119b92e9cdea9accab3c2377e4c4fa970aec38475781e84daa6e1fbd"
+ },
+ {
+  "function": "func_80051398",
+  "text": "Profile probe: this saved C scores 1850 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345755.988889,
+  "score_before": 2405,
+  "score_after": 1850
+ },
+ {
+  "function": "func_80051398",
+  "text": "Not matched after 6 structure variants; the branch_orientation / guard_forward_jump / structured_backedge repairs offer nothing for rev 87cca9c4344cbd10f2b3. Best kept at the saved 2405 (profile probe 1850 under sn-n64-281 -mfp32 per the handoff, 1675 for the -mfp32 variant). Target layout: CC4C!=0 branches to a block starting with lui a1,%hi(D_8009CC60) (E8); the record-build block follows, then the s0=10 loop. Our emit block gets its lui a1 hoisted past the first bnez, leaving a nop in the slot. Next step: write the record-build as a separate static helper-free block whose first statement reads D_8009CC60 into a local before any of the BD0/BE4 loads, and test branch order with the -mfp32 profile.",
+  "by": "claude-haiku-68",
+  "created_at": 1797189532.246381,
+  "score_before": 2655,
+  "score_after": 2655,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:662c906a73e434bd9c9b56b63bb47687bec97c8d5d125f67b1f429de8dff4241"
+ },
+ {
+  "function": "func_80051398",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1850 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2405 under its own settings, so func_80051398 now builds with it (this function only; score 1850). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268014.89385,
+  "score_before": 2405,
+  "score_after": 1850
  }
 ]
