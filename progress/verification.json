@@ -148616,6 +148616,108 @@
    "vram": 2147685380,
    "unit": "local_source_184683594402",
    "mode": "rom"
+  },
+  "func_800233FC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "7c8ef9738bb2bbfe64b298e0c8c38ee3453051f7cf93305558e9fc3cad72aa24",
+   "recorded_at": 1798154471.901993,
+   "attempt_id": 184683633514,
+   "source_sha256": "e707e21fd3c2a24be1d4feed767e03acd27d6f64d0dca4d4f8ec6c1fc7af9463",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e3c5192aaf14c92a451136524d53242ea4e4da7fb4a2bf039828dd05684ab7cd",
+   "relocations_sha256": "d8fa1fbb1ed115b65dadbfa155906ff35abc7faefbbb743d78de173e5c792fc0",
+   "vram": 2147628028,
+   "unit": "code_8000EBB0_0233FC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -150518,7 +150620,8 @@
   "523774c22d8f43f9708a259592c8587f807cb0857f75c6253b1479d23d4aa031": "typedef struct {\n    /* 0x00 */ u8 pad0[0xD0];\n    /* 0xD0 */ s32 frameCount;\n    /* 0xD4 */ u8 padD4[2];\n    /* 0xD6 */ char diffText[0x10];\n} Scorecard;\n\ntypedef struct {\n    s16 delta;\n    s16 index;\n    s32 (*fn)(void *);\n} VtEntry;\n\ntypedef struct {\n    /* 0x00 */ VtEntry *vtable;\n} ScorecardObj;\n\ntypedef struct {\n    /* 0x00 */ u8 pad0[0x44];\n    /* 0x44 */ Scorecard *card;\n} Player;\n\nextern char D_80073F54[];\nextern char D_80073F5C[];\nextern s32 playerCount;\nextern s32 currentPlayer;\nextern Player *playerNameTable[];\n\ns16 getRunningScore(void *scorecard, s32 frameIdx);\ns32 sprintfToBuffer(char *buf, const char *fmt, ...);\n\nstatic inline void showDiff(Scorecard *card, s16 diff) {\n    if (diff == 0) {\n        sprintfToBuffer(card->diffText, D_80073F54);\n    } else {\n        sprintfToBuffer(card->diffText, D_80073F5C, diff > 0 ? '+' : ' ', diff);\n    }\n}\n\nvoid func_80016610(void *arg0) {\n    s16 scores[8];\n    ScorecardObj *obj;\n    VtEntry *entry;\n    s32 min;\n    s32 max;\n    s32 first;\n    s32 second;\n    s32 frame;\n    s32 score;\n    s32 i;\n    s32 j;\n\n    obj = (ScorecardObj *)playerNameTable[currentPlayer]->card;\n    entry = &obj->vtable[7];\n    if (entry->fn((char *)obj + entry->delta) < 4) {\n        return;\n    }\n    if (playerCount < 2) {\n        return;\n    }\n    max = 0;\n    min = 10;\n    first = 0;\n    j = 0;\n    while (1) {\n        if (j >= playerCount) {\n            break;\n        }\n        score = playerNameTable[j]->card->frameCount;\n        {\n            s32 other = score;\n            if (score < min) {\n                min = score;\n            }\n            if (max < other) {\n                max = other;\n            }\n        }\n        j++;\n    }\n    frame = min;\n    if (frame < max) {\n        frame++;\n    }\n    if (frame < 0) {\n        return;\n    }\n    i = 0;\n    while (1) {\n        if (i >= playerCount) {\n            break;\n        }\n        scores[i] = getRunningScore(playerNameTable[i]->card, frame);\n        if (scores[i] >= scores[first]) {\n            second = first;\n            first = i;\n        } else if (second == first) {\n            second = i;\n        }\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i >= playerCount) {\n            break;\n        }\n        if (i == first) {\n            showDiff(playerNameTable[i]->card, scores[i] - scores[second]);\n        } else {\n            showDiff(playerNameTable[i]->card, scores[i] - scores[first]);\n        }\n        i++;\n    }\n}\n",
   "99b98c373e1156e27e607789066b4c7e8c009b422b19081598031d9b8c0689e6": "typedef struct {\n    u8 pad0[0x14];\n    s16 *colors;\n    u8 pad18[4];\n    u16 ncolors;\n    u8 pad1E[2];\n} Texture;\n\ntypedef struct {\n    u8 pad0[0x10];\n    u32 count;\n    u8 pad14[0x1C];\n    Texture *textures;\n} Model;\n\ntypedef struct {\n    u8 pad0[0xC8];\n    Model *model;\n} Object;\n\ntypedef struct {\n    u8 pad0[0x19];\n    u8 ball;\n} Player;\n\nextern Object D_800926E8;\nextern Player *playerNameTable[];\nextern s32 currentPlayer;\nextern s32 oilPatternIndex;\nextern char D_80077FF8[];\nvoid releaseAndFlushSlot(s32);\nvoid getSlotLabel(s32, char *, s32 *, s32 *);\nchar *strcpy(char *, const char *);\nvoid appendString(char *, char *);\nvoid loadObject(Object *, char *, s32, s32, s32);\nvoid setObjectPos(Object *, f32, f32, f32);\nvoid setObjectTilt(Object *, f32);\nvoid func_80050EA4(void);\n\nvoid func_8003875C(s32 arg0, s32 arg1)\n{\n    char name[0x10];\n    char label[8];\n    s32 width;\n    s32 height;\n    u32 i;\n    s32 j;\n    Player **table;\n\n    table = playerNameTable;\n    releaseAndFlushSlot(arg0);\n    getSlotLabel(table[currentPlayer]->ball, label, &width, &height);\n    strcpy(name, label);\n    if (arg1 != 0) {\n        appendString(name, D_80077FF8);\n    }\n    loadObject(&D_800926E8, name, 1, 1, 1);\n    if (arg1 != 0) {\n        setObjectPos(&D_800926E8, -365.0f, 380.0f, 800.0f);\n        setObjectTilt(&D_800926E8, 1.5707964f);\n    } else if (oilPatternIndex == 0xE) {\n        i = 0;\n        while (1) {\n            s16 *colors;\n\n            if (i >= D_800926E8.model->count) {\n                break;\n            }\n            colors = D_800926E8.model->textures[i].colors;\n\n            for (j = 0; j < D_800926E8.model->textures[i].ncolors; j++) {\n                u16 c = colors[j];\n                s16 r = ((colors[j] & 0xF800) >> 11) - 4;\n                s16 g = (c & 0x7C0) >> 6;\n                s32 b = (c & 0x3E) >> 1;\n\n                if (r < 0) {\n                    r = 0;\n                }\n                g -= 4;\n                if (g < 0) {\n                    g = 0;\n                }\n                r <<= 11;\n                g <<= 6;\n                colors[j] = (c & 1) | (g | (r | b));\n            }\n            i++;\n        }\n    }\n    func_80050EA4();\n}\n",
   "83abddbadd8abada0386a7000e8c3c1fe2c003be3bfcf617ebd72ae7ee29c5ec": "typedef struct { s16 delta; s16 pad; s32 (*fn)(void *, void *, s32); } VEntry;\ntypedef struct { s32 value; VEntry *vtable; u8 pos[8][0x10]; } PosList;\ntypedef struct { u8 pad0[0x18]; s16 x; s16 y; u8 pad1C[0x1E]; s16 w; u8 pad3C[4]; } MenuItem;\ntypedef struct { u8 pad0[0x14]; s16 x; s16 y; } Panel;\ntypedef struct { void *p; s32 pad; } Slot;\nextern MenuItem D_80081CE8[];\nextern PosList spareSlotTable;\nextern void *D_8008BA98;\nextern s32 D_80089D20, D_80089D2C, D_80089D30, D_80089DC4;\nextern char updateVoiceSlotFlag[], applyMusicVolume[], restartVoiceRecord[];\nextern s32 tempoEventObj;\nvoid initMenuItem(void *, s32, void *, s32, void *);\nvoid listInsertAfter(void *, void *);\nvoid setActiveObject(void *, void *, s32);\n\nstatic __inline__ void push_back(void *item, void *head) {\n    Slot slots[6];\n\n    slots[3].p = slots[4].p = slots[1].p = item;\n    slots[5].p = head;\n    listInsertAfter(item, &slots[5].p);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n}\n\nstatic __inline__ void setPos(MenuItem *m, s32 x, s32 y) {\n    m->x = x;\n    m->y = y;\n}\n\nvoid func_80022D08(Panel *arg0) {\n    s32 n;\n    s32 i;\n    PosList *list;\n\n    push_back(arg0, D_8008BA98);\n    n = 4;\n    list = &spareSlotTable;\n    list->value = list->vtable[1].fn((char *)list + list->vtable[1].delta, list, 0);\n    initMenuItem(&D_80081CE8[0], D_80089D20, list->pos[0], -1, updateVoiceSlotFlag);\n    initMenuItem(&D_80081CE8[1], D_80089D2C, list->pos[2], -1, applyMusicVolume);\n    initMenuItem(&D_80081CE8[2], D_80089D30, list->pos[4], -1, restartVoiceRecord);\n    initMenuItem(&D_80081CE8[3], D_80089DC4, list->pos[7], -1, NULL);\n    arg0->x = 0x5E;\n    arg0->y = 0x49;\n    i = 0;\n    while (1) {\n        if (i >= n) {\n            break;\n        }\n        push_back(&D_80081CE8[i], (char *)arg0 + 8);\n        setPos(&D_80081CE8[i], 0xA4, arg0->y + i * 10 + 0x18);\n        D_80081CE8[i].w = 0x138;\n        i++;\n    }\n    setActiveObject(&tempoEventObj, D_80081CE8, 0);\n}\n",
-  "6d892972983238a9e3249415fe9b0a9994477215e91e804e7a042a1b27888436": "typedef struct { u8 pad0[4]; s32 hidden; } Prompt;\ntypedef struct { u8 pad0[0x18]; u8 type; u8 id; u8 pad1[0x5C - 0x1A]; } Name;\ntypedef struct { u8 data[0x1C4]; } PlayerRec;\ntypedef struct { u8 pad0[4]; u8 id; u8 pad1[0x18 - 5]; } Cfg;\n\nvoid packPlayerRecord(void *record, void *player, s32 extra);\nvoid func_80011D9C(void *record);\nvoid buildPlayerRecord(s32 record, s32 config);\n\nextern Prompt promptRec;\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern Cfg playerConfigs[];\nextern Cfg playerConfigTable[];\nextern Name playerNames[];\n\nvoid func_80031404(void *arg0) {\n    s32 i;\n    s32 j;\n    s32 found;\n    s32 show;\n    u8 next;\n    s32 k;\n\n    i = 0;\n    while (1) {\n        if (i >= D_8007DA40) {\n            break;\n        }\n        packPlayerRecord(&playerNames[i], &playerRecs[i], 1);\n        show = promptRec.hidden == 0 && playerNames[i].type == 2;\n        if (show) {\n            func_80011D9C(&playerNames[i]);\n        }\n        i++;\n    }\n    k = 0;\n    while (1) {\n        if (k >= 7) {\n            break;\n        }\n        found = 0;\n        j = 0;\n        while (1) {\n            if (j >= D_8007DA40) {\n                break;\n            }\n            if (playerNames[j].id == playerConfigs[k].id - 1) {\n                found = 1;\n                break;\n            }\n            j++;\n        }\n        if (!found) {\n            buildPlayerRecord((s32)&playerNames[i], (s32)&playerConfigs[k]);\n            i++;\n        }\n        k++;\n    }\n    next = ((u8 *)arg0)[0x4B];\n    while (i < 100) {\n        buildPlayerRecord((s32)&playerNames[i], (s32)&playerConfigTable[next]);\n        next = (next + 1) % 128;\n        i++;\n    }\n}\n"
+  "6d892972983238a9e3249415fe9b0a9994477215e91e804e7a042a1b27888436": "typedef struct { u8 pad0[4]; s32 hidden; } Prompt;\ntypedef struct { u8 pad0[0x18]; u8 type; u8 id; u8 pad1[0x5C - 0x1A]; } Name;\ntypedef struct { u8 data[0x1C4]; } PlayerRec;\ntypedef struct { u8 pad0[4]; u8 id; u8 pad1[0x18 - 5]; } Cfg;\n\nvoid packPlayerRecord(void *record, void *player, s32 extra);\nvoid func_80011D9C(void *record);\nvoid buildPlayerRecord(s32 record, s32 config);\n\nextern Prompt promptRec;\nextern s32 D_8007DA40;\nextern PlayerRec playerRecs[];\nextern Cfg playerConfigs[];\nextern Cfg playerConfigTable[];\nextern Name playerNames[];\n\nvoid func_80031404(void *arg0) {\n    s32 i;\n    s32 j;\n    s32 found;\n    s32 show;\n    u8 next;\n    s32 k;\n\n    i = 0;\n    while (1) {\n        if (i >= D_8007DA40) {\n            break;\n        }\n        packPlayerRecord(&playerNames[i], &playerRecs[i], 1);\n        show = promptRec.hidden == 0 && playerNames[i].type == 2;\n        if (show) {\n            func_80011D9C(&playerNames[i]);\n        }\n        i++;\n    }\n    k = 0;\n    while (1) {\n        if (k >= 7) {\n            break;\n        }\n        found = 0;\n        j = 0;\n        while (1) {\n            if (j >= D_8007DA40) {\n                break;\n            }\n            if (playerNames[j].id == playerConfigs[k].id - 1) {\n                found = 1;\n                break;\n            }\n            j++;\n        }\n        if (!found) {\n            buildPlayerRecord((s32)&playerNames[i], (s32)&playerConfigs[k]);\n            i++;\n        }\n        k++;\n    }\n    next = ((u8 *)arg0)[0x4B];\n    while (i < 100) {\n        buildPlayerRecord((s32)&playerNames[i], (s32)&playerConfigTable[next]);\n        next = (next + 1) % 128;\n        i++;\n    }\n}\n",
+  "e707e21fd3c2a24be1d4feed767e03acd27d6f64d0dca4d4f8ec6c1fc7af9463": "typedef struct Node { struct Node *prev; struct Node *next; } Node;\ntypedef struct TempoEntry { Node link; u8 pad8[0x44]; } TempoEntry;\ntypedef struct VEntry { s16 delta; s16 index; s32 (*fn)(void *); } VEntry;\ntypedef struct Obj { u8 pad0[8]; Node head; VEntry *vt; u8 pad14[0x30]; u8 *sources; s16 count; s16 total; s16 start; } Obj;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct TempoSource { s32 a; s32 b; s32 c; s32 d; } TempoSource;\n\nextern TempoEntry tempoEventTable[];\nextern TempoSource D_80075CC4;\nvoid listInsertAfter(Node *node, Node **after);\nvoid initTempoEvent(void *event, void *source, s32 eventIndex, s32 channel, s32 value);\n\nstatic __inline__ void push_back(Node *head, Node *node) {\n    Slot slots[5];\n    Node *after;\n\n    slots[1].p = node;\n    slots[4].p = node;\n    slots[3].p = node;\n    after = head;\n    listInsertAfter(node, &after);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n}\n\nvoid func_800233FC(Obj *obj, s32 channel) {\n    s32 value;\n    s32 max;\n    s16 n;\n    s32 i;\n    s32 j;\n\n    value = 0x53;\n    if (obj->vt[14].fn((char *)obj + obj->vt[14].delta) == 6) {\n        value = 0x4B;\n    }\n    max = obj->total;\n    n = obj->vt[14].fn((char *)obj + obj->vt[14].delta) >= max\n        ? (u16)obj->total\n        : obj->vt[14].fn((char *)obj + obj->vt[14].delta);\n    obj->count = n;\n    if (obj->total < obj->start + n) {\n        obj->start = obj->total - n;\n    }\n    j = 0;\n    while (1) {\n        if (j >= 12) {\n            break;\n        }\n        if (obj->head.prev == &obj->head) {\n            break;\n        }\n        tempoEventTable[j].link.prev->next = tempoEventTable[j].link.next;\n        tempoEventTable[j].link.next->prev = tempoEventTable[j].link.prev;\n        j++;\n    }\n    if (obj->count > 0) {\n        i = 0;\n        while (1) {\n            if (i >= obj->count) {\n                break;\n            }\n            push_back(&obj->head, &tempoEventTable[i].link);\n            initTempoEvent(&tempoEventTable[i], obj->sources + (obj->start + i) * 16, obj->start + i, channel, value);\n            value += 0x13;\n            i++;\n        }\n    } else {\n        TempoSource src = D_80075CC4;\n        initTempoEvent(tempoEventTable, &src, 0, channel, value);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

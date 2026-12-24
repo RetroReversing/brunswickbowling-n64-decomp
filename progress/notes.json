@@ -2586,14 +2586,6 @@
   "score_after": 3730
  },
  {
-  "function": "func_800233FC",
-  "text": "Profile probe: this saved C scores 3716 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4522 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345694.23194,
-  "score_before": 4522,
-  "score_after": 3716
- },
- {
   "function": "tickPinCountdown",
   "text": "Profile probe: this saved C scores 600 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3176,14 +3168,6 @@
   "created_at": 1796371656.902729,
   "score_before": 3095,
   "score_after": 1868
- },
- {
-  "function": "func_800233FC",
-  "text": "Profile probe: this saved C scores 2818 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796373368.482749,
-  "score_before": 4339,
-  "score_after": 2818
  },
  {
   "function": "updateScoreStats",
@@ -8033,14 +8017,6 @@
   "score_after": 5316
  },
  {
-  "function": "func_800233FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 flags, a cleaned rewrite of the handoff C (M2C_FIELD kept, dead do-while wrappers removed) scores 3166 (74.7%); handoff saved 2748 is better. Target frame is 0x68 with saves s2@0x50, s5@0x5c, ra@0x60, s4@0x58, s3@0x54, s1@0x4c, s0@0x48; ours is 0x40. The frame needs the sp18..sp40 locals as one block of about 0x30 bytes (a struct with 4-byte fields at 0x18..0x40 plus 0x50 pointer). Next step: model those locals as one struct to reach frame 0x68, then fix s2 = arg0 and s3 = 0x53 allocation.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193601.5070379,
-  "score_before": 2898,
-  "score_after": 2898
- },
- {
   "function": "serviceCartMailbox",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no C attempt this turn. The target is a state machine that polls MMIO at 0xB1FFFFF0 and writes 0xB1FFFFFC, with a 10-case switch (index r0-16, cases 16..25) dispatched through a jump table at D_80079CC0. read_data cannot read D_80079CC0 (\"not in a loaded part of the ROM\"), so the case-to-target mapping is unverified. The saved C's switch cases are guesses, and its repair artifacts (__fence_, __repair_rows) don't reflect the target. Next step: get the jump table bytes (split the ROM segment or report_data_region for D_80079CC0) before tuning the switch; then rewrite the outer loop as: wait while get()==0 (spinDelay 0x3E8); r0==2 branch; else store 0x101, spin while get()==r0, then dispatch on r0-16.",
   "by": "claude-haiku-68",
@@ -8758,14 +8734,6 @@
   "created_at": 1797268598.245694,
   "score_before": 5614,
   "score_after": 4654
- },
- {
-  "function": "func_800233FC",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 4084 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4489 under its own settings, so func_800233FC now builds with it (this function only; score 4084). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268654.585942,
-  "score_before": 4489,
-  "score_after": 4084
  },
  {
   "function": "handleSlotMessage",
@@ -20769,5 +20737,37 @@
   "score_before": 3090,
   "score_after": 3090,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:52a8f7e10ef2fd3791b1f1e84cd054e0e391fa8db6cab8690161f3a68035b690"
+ },
+ {
+  "function": "func_800233FC",
+  "text": "Profile probe: this saved C scores 3716 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4522 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345694.23194,
+  "score_before": 4522,
+  "score_after": 3716
+ },
+ {
+  "function": "func_800233FC",
+  "text": "Profile probe: this saved C scores 2818 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 4339 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796373368.482749,
+  "score_before": 4339,
+  "score_after": 2818
+ },
+ {
+  "function": "func_800233FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 flags, a cleaned rewrite of the handoff C (M2C_FIELD kept, dead do-while wrappers removed) scores 3166 (74.7%); handoff saved 2748 is better. Target frame is 0x68 with saves s2@0x50, s5@0x5c, ra@0x60, s4@0x58, s3@0x54, s1@0x4c, s0@0x48; ours is 0x40. The frame needs the sp18..sp40 locals as one block of about 0x30 bytes (a struct with 4-byte fields at 0x18..0x40 plus 0x50 pointer). Next step: model those locals as one struct to reach frame 0x68, then fix s2 = arg0 and s3 = 0x53 allocation.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193601.5070379,
+  "score_before": 2898,
+  "score_after": 2898
+ },
+ {
+  "function": "func_800233FC",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 4084 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 4489 under its own settings, so func_800233FC now builds with it (this function only; score 4084). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268654.585942,
+  "score_before": 4489,
+  "score_after": 4084
  }
 ]
