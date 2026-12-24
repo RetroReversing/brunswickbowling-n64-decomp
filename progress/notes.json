@@ -4128,15 +4128,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9213ffa4e98ce5c08531ea853cefe7c8aadb0a4483842a01fb8ad809594a48f8"
  },
  {
-  "function": "func_800464F0",
-  "text": "Range check #366: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_800464F0 matches with it. Match func_800464F0 as usual; then try_compiler(\"func_800464F0\", \"sn-n64-281\", \"-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
-  "by": "autopilot",
-  "created_at": 1796581987.577257,
-  "score_before": 1226,
-  "score_after": 1226,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
- },
- {
   "function": "streamBits",
   "text": "Focused slot experiment (one compile): changed only the prototype of func_800114EC from u8 to s32, score stayed 5 and produced the same known row-12 allocation mismatch (target move $a1,$a2; candidate move $a0,$a2). Prior history reports explicit func_800114EC(arg0,arg2) regressed to 325. Both current instructions otherwise match (18 total); investigate value lifetime/register allocation around the call, especially preserving $a0 and moving arg2 to $a1. No new repair family demonstrated.",
   "by": "manual-ed90a316dffd4562",
@@ -4144,22 +4135,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c6f4d2330adf26d685e6e11235211c3dde70b7bc3cee347a681ffbc9648775af"
- },
- {
-  "function": "func_800464F0",
-  "text": "Report-only pass: saved best still 1170, confirmed by fast_judge under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. prove_chain --families all --children 40 and --fp-flip each judged 220 variants without improvement (fp64 trial uses -G0 -mips3 -mgp32 -mfp64 -O2). Leading structural mismatch: target uses slti $v0,$s1,0x20b; bnel $v0,$zero,0x70 with lui $a0,0x8009 in delay slot; then addiu $v0,$zero,0x20b and bne $s1,$v0,0x84. Saved candidate instead emits bnez $v0,0x48 then bnel $s1,$v0,0x78. Target forms global base in $v1 then addiu into $s0, while candidate directly forms $s0; source argument allocation also swaps arg1/arg2 registers. Next investigate if-else layout and global expression/type before broader families.",
-  "by": "manual-a76aef94848e4b10",
-  "created_at": 1796587348.503333,
-  "score_before": 1170,
-  "score_after": 1170
- },
- {
-  "function": "func_800464F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Previous matcher measured 1170 and recorded the leading control-flow/global-base mismatch. Two bounded prove_chain runs each judged 220 variants with no improvement. Releasing this claim to satisfy coordinator request for another random eligible function.",
-  "by": "manual-59c1f1522b324382",
-  "created_at": 1796587708.181745,
-  "score_before": 1170,
-  "score_after": 1170
  },
  {
   "function": "serializeField",
@@ -5540,15 +5515,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f681c6e90b727830520f5fe1d1301f09d86f6263eea6e890d0c1668bee713f2a"
  },
  {
-  "function": "func_800464F0",
-  "text": "Important correction: the previous best 930 C shape is not semantically faithful. It expressed the indirect-call object as `*(s32 *)(void **)((*(s32 *)&D_800891B0) + 4)`, loading from `(contents of D)+4`. Target assembly proves it reads from storage at `&D+4`: `s0=&D_800891B0; lw v0,4(s0)`, while `lw a1,%lo(D_800891B0)(v1)` separately reads the contents of D. Correct source expression for the object pointer is `*(s32 *)(void **)((u8 *)&D_800891B0 + 4)` in both occurrences. Local fast_judge of this corrected expression against the prior 930 branch-shape: 1320; compiler canonicalizes to symbol D_800891B4 (`lui/addiu s0`), loads `lw v0,0(s0)`, then `lw a1,-4(s0)` and subtracts 4 for the `&D` argument. Do not reuse the 930 attempt as faithful; continue from the corrected expression in `/tmp/dd-br-dec11-7f/correct-global-offset.c`, resolving base scheduling without changing semantics. Branch evidence: arg2<0x209 skips; 0x209-0x20A call func_80022B18 only; ==0x20B handler then helper; >0x20B skips. Prove-chain all and fp-flip each tested 212 variants/206 scores from 930 with no improvement. SN64-281 profile trial (`-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64`) scored 1255. Best corrected live claim is not saved yet.",
-  "by": "manual-098eaea080094ddb",
-  "created_at": 1796978356.143245,
-  "score_before": 1226,
-  "score_after": 930,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
- },
- {
   "function": "func_80051D94",
   "text": "Hand-off of func_80051D94: best 45580 (699 differing rows) in /tmp/dd-br-dec11-4i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x40 | addiu $sp, $sp, -0x60\n  > |  | sw $s0, 0x38($sp)\n  r | move $t4, $a0 | move $s0, $a0\n  r | move $t1, $a1 | move $a3, $a1\n  r | move $t5, $zero | move $t9, $zero\n  > |  | sw $s4, 0x48($sp)\n  r | move $t6, $t5 | move $s4, $t9\n  i | sw $s6, 0x30($sp) | sw $fp, 0x58($sp)\n  r | addiu $s6, $zero, 1 | addiu $fp, $zero, 1\n  i | sw $fp, 0x38($sp) | sw $s7, 0x54($sp)\n  r | move $fp, $s6 | move $s7, $fp\n  o | move $v1, $t1 | lui $v0, 0x600\n  < | sw $s7, 0x34($sp) | \n  i | sw $s5, 0x2c($sp) | sw $s6, 0x50($sp)\n  i | sw $s4, 0x28($sp) | sw $s5, 0x4c($sp)\n  s | sw $s3, 0x24($sp) | sw $s3, 0x44($sp)\n  s | sw $s2, 0x20($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x1c($sp) | sw $s1, 0x3c($sp)\n  i | sw $s0, 0x18($sp) | sw $a2, 0x68($sp)\n  i | sw $a2, 0x48($sp) | sw $s7, 0x14($sp)\n  r | lhu $s4, 0xa($t4) | lhu $t8, 0xa($s0)\n  r | sw $s4, 0x10($sp) | sw $t8, 0x10($sp)\n  r | lhu $s7, 0xc($t4) | lhu $s7, 0xc($s0)\n  o | lui $v0, 0x600 | addiu $t8, $sp, 0x68\n  i | sw $s7, ($sp) | sw $s7, 4($sp)\n  r | sw $v0, ($v1) | sw $v0, ($a3)\n  > |  | sw $v0, 4($a3)\n  i | sw $v0, 4($v1) | sw $t8, ($sp)\n  r | lw $v0, ($t4) | lw $v0, ($s0)\n  i | beqz $v0, 0x8c | beqz $v0, 0x94\n  r | addiu $t1, $t1, 8 | addiu $a2, $a3, 8\n  r | lw $t5, 0x10($sp) | lw $t9, 0x10($sp)\n  r | addiu $s6, $zero, -1 | addiu $fp, $zero, -1\n  < | move $a2, $t1 | \n  < | addiu $t1, $t1, 8 | \n  < | move $a3, $t1 | \n  < | addiu $t1, $t1, 8 | \n  r | lui $t0, 0xba00 | lui $v1, 0xba00\n  r | ori $t0, $t0, 0x1402 | ori $v1, $v1, 0x1402\n  < | move $v1, $t1 | \n  ... 659 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (20 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f6 where the target has $f14 (14 rows):\n  $s0 where the target has $t4 (13 rows):\n  why not $t4: $t4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a1 (11 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t9 where the target has $t5 (10 rows):\n  why not $t5: $t5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t8 where the target has $s4 (10 rows):\n\nTried (approach: score):\n  - shared non-overlapping s16 temp_v0_3/4/5/6: 45580 (no codegen change)\n  - selector switch over arg2 values ",
   "by": "manual-0d7f3f906dca4088",
@@ -5565,24 +5531,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:20209571eeb7a84efe10bc1e5390ad44798983281034f3aa3bfd64a8809b87ad"
- },
- {
-  "function": "func_800464F0",
-  "text": "Hand-off of func_800464F0: best 1320 (20 differing rows) in /tmp/dd-br-dec11-7f/correct-global-offset.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s1, 0x14($sp) | sw $s2, 0x18($sp)\n  r | move $s1, $a2 | move $s2, $a1\n  i | sw $s2, 0x18($sp) | sw $s1, 0x14($sp)\n  r | move $s2, $a1 | move $s1, $a2\n  > |  | bnez $v0, 0x70\n  o |  | addiu $v0, $zero, 0x20b\n  i | bnel $v0, $zero, 0x70 | bnel $s1, $v0, 0x80\n  < | lui $a0, 0x8009 | \n  o | addiu $v0, $zero, 0x20b | \n  < | bne $s1, $v0, 0x84 | \n  i | lui $v1, %hi(D_800891B0) | lui $s0, %hi(D_800891B4)\n  i | addiu $s0, $v1, %lo(D_800891B0) | addiu $s0, $s0, %lo(D_800891B4)\n  o | move $a2, $s0 | \n  i | lw $v0, 4($s0) | lw $v0, ($s0)\n  i | lw $a1, %lo(D_800891B0)($v1) | lw $a1, -4($s0)\n  > |  | addiu $s0, $s0, -4\n  o |  | move $a2, $s0\n  o |  | jal func_80022B18\n  o | jal func_80022B18 | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s1 (1 row):\n  why not $s1: pseudo 76 conflicts with it and was allocated first (priority 0.50 > 0.42) into $s1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a1 where the target has $a2 (1 row):\n  $a2 where the target has $a1 (1 row):\n  $s1 where the target has $s2 (1 row):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - saved m2c source baseline: 1170 (later found semantically wrong global dereference)\n  - single inclusive range condition: 2205\n  - handler only for arg2==0x20B with one helper: 1811\n  - nested branch-shape, helper under <0x20B and handler/helper under ==0x20B: 930 (near-best but wrong global dereference)\n  - array-typed D global: 1530\n  - flattened else-if: 930 (identical output)\n  - swapped formal parameter names preserving ABI/values: 930 (identical output)\n  - corrected &D+4 global storage offset: 1320 (semantically faithful)\n  - typed global struct plus pointer-base temp: 1430 (semantically faithful)\n  - prove_chain all families: 930, 212 generated / 206 judged, no improvement on incorrect source\n  - prove_chain fp-flip: 930, 212 generated / 206 judged, no improvement on incorrect source\n  - SN64-281 profile diagnostic -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: 1255\n  - try_local_repairs indirect_call_argument_fit: 970; param_copy_swap_guard: 1130; discarded_indirect_result_void: 930\n\nFindings:\nTarget branch behavior: arg2<0x209 skips; 0x209-0x20A calls func_80022B18 only; ==0x20B calls the indirect handler then func_80022B18; >0x20B skips. Crucial inherited semantic issue: saved candidates scored 1170/930 use (*(s32 *)&D_800891B0)+4 as the pointer base; target assembly proves the pointer is loaded from storage at &D_800891B0+4 (lw v0,4(s0) with s0=&D), while lw a1,%lo(D)(v1) separately loads D contents. Correct source uses *(s32 **)((u8 *)&D_800891B0+4). This fix scores 1320, and typed struct version 1430. Do not trust 930 as a faithful near-match. Corrected source checkpoint: /tmp/dd-br-dec11-7f/correct-global-offset.c. Target 50 instructions; residual corrected-shape mismatch centers on branch-likely/compare scheduling and preserving base pointer in $s0, with argument save order also reversed. Prior score 930 saved attempt 184683623576 (revision 1f1a0943c646647dfd74); latest faithful local candidates were not submitted. Requires new matcher to resume with correct global storage layout.",
-  "by": "manual-098eaea080094ddb",
-  "created_at": 1796978710.748162,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
- },
- {
-  "function": "func_800464F0",
-  "text": "handed off at 1320: see the note (13 approaches tried)",
-  "by": "manual-098eaea080094ddb",
-  "created_at": 1796978710.757285,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
  },
  {
   "function": "initControlSetScreen",
@@ -13384,15 +13332,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3f11e3de77577b754ed394092f864c35bec05adb7d83473ee52e88be33fd0828"
  },
  {
-  "function": "func_800464F0",
-  "text": "Saved best stays 930 (revision 1f1a0943c646647dfd74). Two rewrites tried this claim, both worse: (1) a clean if/else-if form with a vtable call through (s8*)&D_800891B0 scored 1365; the s0 base came out as &D+4 (raw address diff at row 23). (2) the same with an explicit obj pointer scored 2025 (different register and stack-slot allocation). Target structure, from the asm: s0 = &D_800891B0; if arg2>=0x209 { if arg2<0x20B -> func_80022B18(&D); else if arg2==0x20B -> call vtable at D+4, fn at +0xC, with a0 = (&D + s16 at vt+8), a1 = *(s32*)&D, a2 = &D; then func_80022B18(&D) }; then func_80023FBC(arg0, arg1&0xFF, arg2, arg3). Next step: keep the 930 source and fix the saved-register order (s3=arg0, s1=arg2, s2=arg1, s4=arg3) via declaration order of the args, not via pointer arithmetic. Untested.\nclean if/else-if with vtable call (1365), explicit obj pointer (2025)\nboth worse than saved 930",
-  "by": "claude-haiku-68",
-  "created_at": 1797198199.5900311,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
- },
- {
   "function": "func_80071504",
   "text": "[Released without compiling it once; notes not checked by a compile.] Start-boundary problem, not C. The first instruction at 0x80071504 is `bgez $zero` with its delay slot storing $ra at 0x1C($a0). That branch lands at 0x800714AC, which is inside the preceding func_80071430 (marked asm). The current 3-instruction stub is not a body. get_boundary_evidence shows the mapped body continues past the 0xBC extent (sw $zero/ori 0x7FFF table setup at 0x800715xx) and includes a self-call. Left for boundary review; no C was tuned.",
   "by": "claude-haiku-68",
@@ -20769,5 +20708,66 @@
   "score_before": 1805,
   "score_after": 255,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a0dceec6644279f58302718f5cf4a1089eae7b2f98692e75608c6d1d614d9a7d"
+ },
+ {
+  "function": "func_800464F0",
+  "text": "Range check #366: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_800464F0 matches with it. Match func_800464F0 as usual; then try_compiler(\"func_800464F0\", \"sn-n64-281\", \"-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
+  "by": "autopilot",
+  "created_at": 1796581987.577257,
+  "score_before": 1226,
+  "score_after": 1226,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
+ },
+ {
+  "function": "func_800464F0",
+  "text": "Report-only pass: saved best still 1170, confirmed by fast_judge under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. prove_chain --families all --children 40 and --fp-flip each judged 220 variants without improvement (fp64 trial uses -G0 -mips3 -mgp32 -mfp64 -O2). Leading structural mismatch: target uses slti $v0,$s1,0x20b; bnel $v0,$zero,0x70 with lui $a0,0x8009 in delay slot; then addiu $v0,$zero,0x20b and bne $s1,$v0,0x84. Saved candidate instead emits bnez $v0,0x48 then bnel $s1,$v0,0x78. Target forms global base in $v1 then addiu into $s0, while candidate directly forms $s0; source argument allocation also swaps arg1/arg2 registers. Next investigate if-else layout and global expression/type before broader families.",
+  "by": "manual-a76aef94848e4b10",
+  "created_at": 1796587348.503333,
+  "score_before": 1170,
+  "score_after": 1170
+ },
+ {
+  "function": "func_800464F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Previous matcher measured 1170 and recorded the leading control-flow/global-base mismatch. Two bounded prove_chain runs each judged 220 variants with no improvement. Releasing this claim to satisfy coordinator request for another random eligible function.",
+  "by": "manual-59c1f1522b324382",
+  "created_at": 1796587708.181745,
+  "score_before": 1170,
+  "score_after": 1170
+ },
+ {
+  "function": "func_800464F0",
+  "text": "Important correction: the previous best 930 C shape is not semantically faithful. It expressed the indirect-call object as `*(s32 *)(void **)((*(s32 *)&D_800891B0) + 4)`, loading from `(contents of D)+4`. Target assembly proves it reads from storage at `&D+4`: `s0=&D_800891B0; lw v0,4(s0)`, while `lw a1,%lo(D_800891B0)(v1)` separately reads the contents of D. Correct source expression for the object pointer is `*(s32 *)(void **)((u8 *)&D_800891B0 + 4)` in both occurrences. Local fast_judge of this corrected expression against the prior 930 branch-shape: 1320; compiler canonicalizes to symbol D_800891B4 (`lui/addiu s0`), loads `lw v0,0(s0)`, then `lw a1,-4(s0)` and subtracts 4 for the `&D` argument. Do not reuse the 930 attempt as faithful; continue from the corrected expression in `/tmp/dd-br-dec11-7f/correct-global-offset.c`, resolving base scheduling without changing semantics. Branch evidence: arg2<0x209 skips; 0x209-0x20A call func_80022B18 only; ==0x20B handler then helper; >0x20B skips. Prove-chain all and fp-flip each tested 212 variants/206 scores from 930 with no improvement. SN64-281 profile trial (`-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64`) scored 1255. Best corrected live claim is not saved yet.",
+  "by": "manual-098eaea080094ddb",
+  "created_at": 1796978356.143245,
+  "score_before": 1226,
+  "score_after": 930,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
+ },
+ {
+  "function": "func_800464F0",
+  "text": "Hand-off of func_800464F0: best 1320 (20 differing rows) in /tmp/dd-br-dec11-7f/correct-global-offset.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s1, 0x14($sp) | sw $s2, 0x18($sp)\n  r | move $s1, $a2 | move $s2, $a1\n  i | sw $s2, 0x18($sp) | sw $s1, 0x14($sp)\n  r | move $s2, $a1 | move $s1, $a2\n  > |  | bnez $v0, 0x70\n  o |  | addiu $v0, $zero, 0x20b\n  i | bnel $v0, $zero, 0x70 | bnel $s1, $v0, 0x80\n  < | lui $a0, 0x8009 | \n  o | addiu $v0, $zero, 0x20b | \n  < | bne $s1, $v0, 0x84 | \n  i | lui $v1, %hi(D_800891B0) | lui $s0, %hi(D_800891B4)\n  i | addiu $s0, $v1, %lo(D_800891B0) | addiu $s0, $s0, %lo(D_800891B4)\n  o | move $a2, $s0 | \n  i | lw $v0, 4($s0) | lw $v0, ($s0)\n  i | lw $a1, %lo(D_800891B0)($v1) | lw $a1, -4($s0)\n  > |  | addiu $s0, $s0, -4\n  o |  | move $a2, $s0\n  o |  | jal func_80022B18\n  o | jal func_80022B18 | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s1 (1 row):\n  why not $s1: pseudo 76 conflicts with it and was allocated first (priority 0.50 > 0.42) into $s1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $a1 where the target has $a2 (1 row):\n  $a2 where the target has $a1 (1 row):\n  $s1 where the target has $s2 (1 row):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - saved m2c source baseline: 1170 (later found semantically wrong global dereference)\n  - single inclusive range condition: 2205\n  - handler only for arg2==0x20B with one helper: 1811\n  - nested branch-shape, helper under <0x20B and handler/helper under ==0x20B: 930 (near-best but wrong global dereference)\n  - array-typed D global: 1530\n  - flattened else-if: 930 (identical output)\n  - swapped formal parameter names preserving ABI/values: 930 (identical output)\n  - corrected &D+4 global storage offset: 1320 (semantically faithful)\n  - typed global struct plus pointer-base temp: 1430 (semantically faithful)\n  - prove_chain all families: 930, 212 generated / 206 judged, no improvement on incorrect source\n  - prove_chain fp-flip: 930, 212 generated / 206 judged, no improvement on incorrect source\n  - SN64-281 profile diagnostic -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: 1255\n  - try_local_repairs indirect_call_argument_fit: 970; param_copy_swap_guard: 1130; discarded_indirect_result_void: 930\n\nFindings:\nTarget branch behavior: arg2<0x209 skips; 0x209-0x20A calls func_80022B18 only; ==0x20B calls the indirect handler then func_80022B18; >0x20B skips. Crucial inherited semantic issue: saved candidates scored 1170/930 use (*(s32 *)&D_800891B0)+4 as the pointer base; target assembly proves the pointer is loaded from storage at &D_800891B0+4 (lw v0,4(s0) with s0=&D), while lw a1,%lo(D)(v1) separately loads D contents. Correct source uses *(s32 **)((u8 *)&D_800891B0+4). This fix scores 1320, and typed struct version 1430. Do not trust 930 as a faithful near-match. Corrected source checkpoint: /tmp/dd-br-dec11-7f/correct-global-offset.c. Target 50 instructions; residual corrected-shape mismatch centers on branch-likely/compare scheduling and preserving base pointer in $s0, with argument save order also reversed. Prior score 930 saved attempt 184683623576 (revision 1f1a0943c646647dfd74); latest faithful local candidates were not submitted. Requires new matcher to resume with correct global storage layout.",
+  "by": "manual-098eaea080094ddb",
+  "created_at": 1796978710.748162,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
+ },
+ {
+  "function": "func_800464F0",
+  "text": "handed off at 1320: see the note (13 approaches tried)",
+  "by": "manual-098eaea080094ddb",
+  "created_at": 1796978710.757285,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
+ },
+ {
+  "function": "func_800464F0",
+  "text": "Saved best stays 930 (revision 1f1a0943c646647dfd74). Two rewrites tried this claim, both worse: (1) a clean if/else-if form with a vtable call through (s8*)&D_800891B0 scored 1365; the s0 base came out as &D+4 (raw address diff at row 23). (2) the same with an explicit obj pointer scored 2025 (different register and stack-slot allocation). Target structure, from the asm: s0 = &D_800891B0; if arg2>=0x209 { if arg2<0x20B -> func_80022B18(&D); else if arg2==0x20B -> call vtable at D+4, fn at +0xC, with a0 = (&D + s16 at vt+8), a1 = *(s32*)&D, a2 = &D; then func_80022B18(&D) }; then func_80023FBC(arg0, arg1&0xFF, arg2, arg3). Next step: keep the 930 source and fix the saved-register order (s3=arg0, s1=arg2, s2=arg1, s4=arg3) via declaration order of the args, not via pointer arithmetic. Untested.\nclean if/else-if with vtable call (1365), explicit obj pointer (2025)\nboth worse than saved 930",
+  "by": "claude-haiku-68",
+  "created_at": 1797198199.5900311,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c9a5a229fe16f3bc55cfb1315e0990e7efbd812acd4fa1e521468d1e542c05c8"
  }
 ]
