@@ -5982,15 +5982,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ffc2b91aaf723669dc53c7bce95af0d30cdf8d31537768c8f6fbc215cf35c72a"
  },
  {
-  "function": "func_80021480",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8479 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 10528 under its own settings (the saved C: 7979); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002180.113121,
-  "score_before": 7979,
-  "score_after": 8479,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21765ea32889aeab929c82e44afc290b37e68fb2f225b041a13cdeb0dd2f789f"
- },
- {
   "function": "func_8001C920",
   "text": "Profile probe: this saved C scores 1315 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1718 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -12559,15 +12550,6 @@
   "score_after": 390
  },
  {
-  "function": "func_80021480",
-  "text": "Not matched. Best 6220 (17%) under sn-n64-281 (start_from above). Another source also scores 6220 (same shape, store of 0x12B8 after misal computed).\n\nKey finding: the unaligned lwl/lwr copies come from a packed struct: `typedef struct { s32 v; } __attribute__((packed)) U32;` with `((U32 *)p)[i].v` loads/stores compile to lwl/lwr pairs under sn-n64-281. The aligned path uses plain lw/sw. Load all 4 words into temps, then store (matches target's load-then-store order).\n\nTried and worse: explicit char* offsets with an end pointer (6480); while loops with the tail using arg0+0x12AC (7840); U32 for all loads (8030, 8100); the plain-C draft (10528 rechecked).\n\nRemaining diff: the compiler emits a pointer scheme with -8/-4 offsets from v0 plus extra addiu a0+0x2c and a0+0x978. Target keeps src in v1, dst in a1, end in v0 = a0+0x12AC.\n\nNext step: declare a local `char *end = arg0 + 0x12AC;` and compare src against it, so src stays in v1 and dst in a1. Untested.\n(The best attempt is now C that does what the game does, score 6220: the lower-scoring C before it doesn't.)\npacked U32 lwl/lwr unaligned copies with temps, if/else do-while loops, shared 3-word tail\nscore 6220 (17%); remaining diff is loop induction (-8/-4 offsets off v0, extra addiu a0+0x2c and a0+0x978)",
-  "by": "claude-haiku-69",
-  "created_at": 1797221316.5864131,
-  "score_before": 9733,
-  "score_after": 6220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21765ea32889aeab929c82e44afc290b37e68fb2f225b041a13cdeb0dd2f789f"
- },
- {
   "function": "func_80023780",
   "text": "Not matched after 3 compiles. Best stays the saved 3969. My rewrites score 3984 (ee0ad1a2e30c) and 3989 (82c37ec2fc92). Both compile now; the callback cast `typedef s32 (*CbFn)(void *)` fixes the m2c 'too few arguments' error.\n\nWhy it stalls: the target frame is -0x40 with s0,s1,s2,ra saved at 0x30..0x3c (no s3). Candidates save s0..s3 and ra, so the frame and register roles are off. The target keeps &D_80082780 in s2 (passed as a0 to func_800162E0 via addu $a0,$s2,$zero). The candidates put &D_80082780 in s3. Padding the locals only grows the frame by saving more s-registers.\n\nNext step: pin &D_80082780 to a single local `void **gp = &D_80082780;` used for both calls, and drop the extra pointer temps so only s0..s2 are needed. Then re-tune locals for the 0x40 frame. Untested.",
   "by": "claude-haiku-69",
@@ -12803,14 +12785,6 @@
   "created_at": 1797268039.708334,
   "score_before": 8280,
   "score_after": 3455
- },
- {
-  "function": "func_80021480",
-  "text": "Profile probe: this saved C scores 1180 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268051.786612,
-  "score_before": 6220,
-  "score_after": 1180
  },
  {
   "function": "stepTween",
@@ -14527,14 +14501,6 @@
   "score_after": 536
  },
  {
-  "function": "func_80021480",
-  "text": "Profile probe: this saved C scores 1180 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284492.206775,
-  "score_before": 1455,
-  "score_after": 1180
- },
- {
   "function": "pushSlotRecord",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3335 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4290 under its own settings (the saved C: 730); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -14980,15 +14946,6 @@
   "score_before": 2530,
   "score_after": 4075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
- },
- {
-  "function": "func_80021480",
-  "text": "Profile probe: this saved C scores 835 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796695.37198,
-  "score_before": 1455,
-  "score_after": 835,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21765ea32889aeab929c82e44afc290b37e68fb2f225b041a13cdeb0dd2f789f"
  },
  {
   "function": "func_80050090",
@@ -20769,5 +20726,48 @@
   "score_before": 8379,
   "score_after": 6004,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4dd9cbcff724d52d98a1cd98bc94a4952cc083a56191832294d277e0d2f95b7c"
+ },
+ {
+  "function": "func_80021480",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8479 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 10528 under its own settings (the saved C: 7979); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002180.113121,
+  "score_before": 7979,
+  "score_after": 8479,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21765ea32889aeab929c82e44afc290b37e68fb2f225b041a13cdeb0dd2f789f"
+ },
+ {
+  "function": "func_80021480",
+  "text": "Not matched. Best 6220 (17%) under sn-n64-281 (start_from above). Another source also scores 6220 (same shape, store of 0x12B8 after misal computed).\n\nKey finding: the unaligned lwl/lwr copies come from a packed struct: `typedef struct { s32 v; } __attribute__((packed)) U32;` with `((U32 *)p)[i].v` loads/stores compile to lwl/lwr pairs under sn-n64-281. The aligned path uses plain lw/sw. Load all 4 words into temps, then store (matches target's load-then-store order).\n\nTried and worse: explicit char* offsets with an end pointer (6480); while loops with the tail using arg0+0x12AC (7840); U32 for all loads (8030, 8100); the plain-C draft (10528 rechecked).\n\nRemaining diff: the compiler emits a pointer scheme with -8/-4 offsets from v0 plus extra addiu a0+0x2c and a0+0x978. Target keeps src in v1, dst in a1, end in v0 = a0+0x12AC.\n\nNext step: declare a local `char *end = arg0 + 0x12AC;` and compare src against it, so src stays in v1 and dst in a1. Untested.\n(The best attempt is now C that does what the game does, score 6220: the lower-scoring C before it doesn't.)\npacked U32 lwl/lwr unaligned copies with temps, if/else do-while loops, shared 3-word tail\nscore 6220 (17%); remaining diff is loop induction (-8/-4 offsets off v0, extra addiu a0+0x2c and a0+0x978)",
+  "by": "claude-haiku-69",
+  "created_at": 1797221316.5864131,
+  "score_before": 9733,
+  "score_after": 6220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21765ea32889aeab929c82e44afc290b37e68fb2f225b041a13cdeb0dd2f789f"
+ },
+ {
+  "function": "func_80021480",
+  "text": "Profile probe: this saved C scores 1180 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268051.786612,
+  "score_before": 6220,
+  "score_after": 1180
+ },
+ {
+  "function": "func_80021480",
+  "text": "Profile probe: this saved C scores 1180 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284492.206775,
+  "score_before": 1455,
+  "score_after": 1180
+ },
+ {
+  "function": "func_80021480",
+  "text": "Profile probe: this saved C scores 835 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796695.37198,
+  "score_before": 1455,
+  "score_after": 835,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:21765ea32889aeab929c82e44afc290b37e68fb2f225b041a13cdeb0dd2f789f"
  }
 ]
