@@ -8109,15 +8109,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a129af23dab10c7eb3ee7d940efa0315775acee00e27bab5f6b5651b3f768885"
  },
  {
-  "function": "func_8000F968",
-  "text": "No match. Target is a 4-iteration outer loop (i=1..3) with one 72-byte (0x48) entry copy per pass: entry[old] = entry[old-1], then D_80099140++. Per pass: BB04[B210]=old; B214[B210]=0x10 (both u16). Inner copy is 4x16-byte blocks from a1-0x48 to a1 while a2!=a1-8, then an 8-byte tail. Uses $s0 (saved in a frame of 8). Tried: struct copy (2820), word-pointer loop with end pointer (4410), word-pointer with a3 precomputed (4215), byte-pointer loop (4230). All lose the register/order details against the saved 2605 m2c-shaped C. Remaining diffs: the target computes a2/a3 before the BB04/B214 stores, reads D_80099140 twice (lhu for index and lhu for store value), and the dead D_8007B210 increment at the bottom (lw+addiu, no store) cannot be reproduced yet. Next step: start from the saved best (rev b86c0174c62d71c173b1) and try compile_variants that reorder the two u16 stores relative to the a2/a3 computation, leaving the inner loop unchanged.\nhand-written pointer loops (struct copy, word/byte pointers, end pointers)\nall scored 2820-4410, worse than saved 2605",
-  "by": "claude-haiku-68",
-  "created_at": 1797187711.941639,
-  "score_before": 4275,
-  "score_after": 2820,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
- },
- {
   "function": "dispatchChildMessage",
   "text": "Not matched. Best: score 800 (85.1%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, revision 248384bde3e37297bd8c. Source: m2c-style loop (temp_s0 = arg0+8 head, sp10 = node, sp18 = temp_s0) with (void)&sp10; (void)&sp18; to force node/head into stack slots as the target does (lw 0x10(sp) at loop top, sw 0x18(sp)). Remaining diff: frame is 0x38 vs target 0x40 (target saves s0..s5 + ra at 0x20..0x38, and head is in $s0, so the s0 save is missing in ours); argument registers are assigned differently (target: arg0->s2, arg2->s3, arg3->s4, arg1->s1). Next step: rewrite so head (arg0+8) stays in a register live across the call (e.g. use it directly as the loop bound, not a copy) to get the s0 save and the 0x40 frame; then fix arg-register order by moving the arg1 &0xFF masking. Tried: plain version (2789), volatile node/head (2789), address-taken copies in a different order (3049), all worse.",
   "by": "claude-haiku-69",
@@ -8999,14 +8990,6 @@
   "score_after": 710
  },
  {
-  "function": "func_8000F968",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (324 functions of this project were built with it), 4555 under its own settings (the saved C: 2605); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267838.6232169,
-  "score_before": 2605,
-  "score_after": 4075
- },
- {
   "function": "appendFillRect",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 325 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1265 under its own settings, so func_8004F2A0 now builds with it (this function only; score 325). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -9725,14 +9708,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aba4e93958dee8638354476e7136da53a1ab28a601fdb2465eb873f172b72c39"
  },
  {
-  "function": "func_8000F968",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (459 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284486.6674109,
-  "score_before": 2530,
-  "score_after": 4075
- },
- {
   "function": "dispatchChildMessage",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 536 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 730 under its own settings, so func_80022250 now builds with it (this function only; score 536). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
@@ -9840,15 +9815,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
  },
  {
-  "function": "func_8000F968",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743780.179533,
-  "score_before": 2530,
-  "score_after": 4075,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
- },
- {
   "function": "func_80053338",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 26776 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 31766 under its own settings (the saved C: 19180); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9874,15 +9840,6 @@
   "score_before": 1500,
   "score_after": 745,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
- },
- {
-  "function": "func_8000F968",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797796685.714557,
-  "score_before": 2530,
-  "score_after": 4075,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
  },
  {
   "function": "func_80032870",
@@ -20769,5 +20726,48 @@
   "score_before": 1796,
   "score_after": 1796,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8d1bbb3f9334c2d7ae6cd34fe2c710a3d37990d870d1d3f51441b15734458419"
+ },
+ {
+  "function": "func_8000F968",
+  "text": "No match. Target is a 4-iteration outer loop (i=1..3) with one 72-byte (0x48) entry copy per pass: entry[old] = entry[old-1], then D_80099140++. Per pass: BB04[B210]=old; B214[B210]=0x10 (both u16). Inner copy is 4x16-byte blocks from a1-0x48 to a1 while a2!=a1-8, then an 8-byte tail. Uses $s0 (saved in a frame of 8). Tried: struct copy (2820), word-pointer loop with end pointer (4410), word-pointer with a3 precomputed (4215), byte-pointer loop (4230). All lose the register/order details against the saved 2605 m2c-shaped C. Remaining diffs: the target computes a2/a3 before the BB04/B214 stores, reads D_80099140 twice (lhu for index and lhu for store value), and the dead D_8007B210 increment at the bottom (lw+addiu, no store) cannot be reproduced yet. Next step: start from the saved best (rev b86c0174c62d71c173b1) and try compile_variants that reorder the two u16 stores relative to the a2/a3 computation, leaving the inner loop unchanged.\nhand-written pointer loops (struct copy, word/byte pointers, end pointers)\nall scored 2820-4410, worse than saved 2605",
+  "by": "claude-haiku-68",
+  "created_at": 1797187711.941639,
+  "score_before": 4275,
+  "score_after": 2820,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
+ },
+ {
+  "function": "func_8000F968",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (324 functions of this project were built with it), 4555 under its own settings (the saved C: 2605); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267838.6232169,
+  "score_before": 2605,
+  "score_after": 4075
+ },
+ {
+  "function": "func_8000F968",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (459 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284486.6674109,
+  "score_before": 2530,
+  "score_after": 4075
+ },
+ {
+  "function": "func_8000F968",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743780.179533,
+  "score_before": 2530,
+  "score_after": 4075,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
+ },
+ {
+  "function": "func_8000F968",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797796685.714557,
+  "score_before": 2530,
+  "score_after": 4075,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
  }
 ]
