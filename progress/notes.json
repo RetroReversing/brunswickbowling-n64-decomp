@@ -2516,14 +2516,6 @@
   "score_after": 928
  },
  {
-  "function": "func_80010274",
-  "text": "Profile probe: this saved C scores 1123 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 2200 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345601.978982,
-  "score_before": 2200,
-  "score_after": 1123
- },
- {
   "function": "main",
   "text": "Profile probe: this saved C scores 2300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2561 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -6182,15 +6174,6 @@
   "score_before": 1155,
   "score_after": 1021,
   "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:422e5ba6b89dca8f0318cd0ce7d76fd02082aeb74c5046e61446e83923cddfee"
- },
- {
-  "function": "func_80010274",
-  "text": "Profile probe: this saved C scores 1123 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 2190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002037.006901,
-  "score_before": 2190,
-  "score_after": 1123,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b9fd29c540e9012e744dc63cbc50e25bde9c52573e75a50d5341ddf4383af81"
  },
  {
   "function": "func_8005A4B8",
@@ -11977,15 +11960,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:56516c6f1319a178467148802f0d0823f838e1afae6f699dcd2dafb700e479ab"
  },
  {
-  "function": "func_80010274",
-  "text": "Not matched. Best under the function's own profile (-mfp64): 1391 (volatile f64 sp[3] version, revision 0b0944cb02861de2ac02). Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 the same C scores 340 (93.6%), best seen. Findings: (1) target keeps the store of t_fa0 to 8(sp) before the t_fv1 store, so sp must be volatile; (2) statement order matching target mul order: A*C, A*D, B*E, B*C, A*F, A*G, B*H, B*F (A=0x58, B=0x48, C=0x68, D=0x60, E=0x70, F=0x80, G=0x78, H=0x88); store order 0x60,0x70,0x78,0x88,0x68,0x80. Tried moving the fv1 sub after the sp[] stores: worse (570). Remaining diff is register allocation only. Next step: under -mfp32, try an explicit local per-group helper or a different sp spill layout; also check whether the target really uses mfp32 (its frame is 0x38 with fs0-fs3 saves, which the -mfp64 build does not reproduce).",
-  "by": "claude-haiku-69",
-  "created_at": 1797187748.4718158,
-  "score_before": 1626,
-  "score_after": 1391,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b9fd29c540e9012e744dc63cbc50e25bde9c52573e75a50d5341ddf4383af81"
- },
- {
   "function": "dispatchChildMessage",
   "text": "Not matched. Best: score 800 (85.1%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, revision 248384bde3e37297bd8c. Source: m2c-style loop (temp_s0 = arg0+8 head, sp10 = node, sp18 = temp_s0) with (void)&sp10; (void)&sp18; to force node/head into stack slots as the target does (lw 0x10(sp) at loop top, sw 0x18(sp)). Remaining diff: frame is 0x38 vs target 0x40 (target saves s0..s5 + ra at 0x20..0x38, and head is in $s0, so the s0 save is missing in ours); argument registers are assigned differently (target: arg0->s2, arg2->s3, arg3->s4, arg1->s1). Next step: rewrite so head (arg0+8) stays in a register live across the call (e.g. use it directly as the loop bound, not a copy) to get the s0 save and the 0x40 frame; then fix arg-register order by moving the arg1 &0xFF masking. Tried: plain version (2789), volatile node/head (2789), address-taken copies in a different order (3049), all worse.",
   "by": "claude-haiku-69",
@@ -13801,14 +13775,6 @@
   "created_at": 1797267810.204032,
   "score_before": 1245,
   "score_after": 890
- },
- {
-  "function": "func_80010274",
-  "text": "Profile probe: this saved C scores 340 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1391 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267819.752654,
-  "score_before": 1391,
-  "score_after": 340
  },
  {
   "function": "updateBlinkFrame",
@@ -15924,14 +15890,6 @@
   "created_at": 1797284489.117484,
   "score_before": 790,
   "score_after": 3031
- },
- {
-  "function": "func_80010274",
-  "text": "Profile probe: this saved C scores 310 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1177 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284489.874389,
-  "score_before": 1177,
-  "score_after": 310
  },
  {
   "function": "func_80021378",
@@ -20769,5 +20727,47 @@
   "created_at": 1797284495.2356632,
   "score_before": 1410,
   "score_after": 360
+ },
+ {
+  "function": "func_80010274",
+  "text": "Profile probe: this saved C scores 1123 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 2200 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345601.978982,
+  "score_before": 2200,
+  "score_after": 1123
+ },
+ {
+  "function": "func_80010274",
+  "text": "Profile probe: this saved C scores 1123 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 2190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002037.006901,
+  "score_before": 2190,
+  "score_after": 1123,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b9fd29c540e9012e744dc63cbc50e25bde9c52573e75a50d5341ddf4383af81"
+ },
+ {
+  "function": "func_80010274",
+  "text": "Not matched. Best under the function's own profile (-mfp64): 1391 (volatile f64 sp[3] version, revision 0b0944cb02861de2ac02). Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 the same C scores 340 (93.6%), best seen. Findings: (1) target keeps the store of t_fa0 to 8(sp) before the t_fv1 store, so sp must be volatile; (2) statement order matching target mul order: A*C, A*D, B*E, B*C, A*F, A*G, B*H, B*F (A=0x58, B=0x48, C=0x68, D=0x60, E=0x70, F=0x80, G=0x78, H=0x88); store order 0x60,0x70,0x78,0x88,0x68,0x80. Tried moving the fv1 sub after the sp[] stores: worse (570). Remaining diff is register allocation only. Next step: under -mfp32, try an explicit local per-group helper or a different sp spill layout; also check whether the target really uses mfp32 (its frame is 0x38 with fs0-fs3 saves, which the -mfp64 build does not reproduce).",
+  "by": "claude-haiku-69",
+  "created_at": 1797187748.4718158,
+  "score_before": 1626,
+  "score_after": 1391,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8b9fd29c540e9012e744dc63cbc50e25bde9c52573e75a50d5341ddf4383af81"
+ },
+ {
+  "function": "func_80010274",
+  "text": "Profile probe: this saved C scores 340 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1391 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267819.752654,
+  "score_before": 1391,
+  "score_after": 340
+ },
+ {
+  "function": "func_80010274",
+  "text": "Profile probe: this saved C scores 310 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1177 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284489.874389,
+  "score_before": 1177,
+  "score_after": 310
  }
 ]
