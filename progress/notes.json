@@ -5138,24 +5138,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3170edbf1148c5137bab34aab7c2e25651ffa79f5e9e58d0f350b901812ca7a9"
  },
  {
-  "function": "func_80041858",
-  "text": "Hand-off of func_80041858: best 44105 (468 differing rows) in /tmp/dd-br-dec11-1g/candidate_temp_reuse_only.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | lw $v0, ($v1)\n  o |  | lh $a0, 0x10($v0)\n  o |  | addiu $a1, $sp, 0x10\n  i | lw $v0, ($v1) | lw $v0, 0x14($v0)\n  o | addiu $a1, $sp, 0x10 | sll $a0, $a0, 2\n  o | lh $a0, 0x10($v0) | \n  < | lw $v0, 0x14($v0) | \n  r | addiu $v1, $s0, -0x20a | addiu $s0, $s0, -0x20a\n  r | sltiu $v0, $v1, 0xd | sltiu $v0, $s0, 0xd\n  > |  | sll $v0, $s0, 2\n  i | lui $v0, %hi(D_80079648) | lui $at, %hi(?local)\n  < | addiu $v0, $v0, %lo(D_80079648) | \n  o | sll $v1, $v1, 2 | \n  r | addu $v1, $v1, $v0 | addu $at, $at, $v0\n  i | lw $v0, ($v1) | lw $v0, %lo(?local)($at)\n  o | addiu $a1, $s1, 0x18 | \n  r | lui $v0, %hi(D_8008E9A0) | lui $at, %hi(D_8008E9A0)\n  > |  | sb $zero, %lo(D_8008E9A0)($at)\n  o | sb $zero, %lo(D_8008E9A0)($v0) | addiu $a1, $s1, 0x18\n  i | j func_80041858+0x23c | j func_80041858+0x238\n  o |  | lw $a0, 0x118($s1)\n  o | lw $a0, 0x118($s1) | \n  r | addiu $v0, $a0, -1 | addiu $a0, $a0, -1\n  r | addiu $v0, $a0, 9 | addiu $a0, $a0, 9\n  r | sw $v0, 0x118($s1) | sw $a0, 0x118($s1)\n  i | j func_80041858+0x23c | j func_80041858+0x238\n  o |  | lw $a1, 0x118($s1)\n  o | lw $a1, 0x118($s1) | \n  | | bnel $a0, $v0, 0x10c | beq $a0, $v0, 0x10c\n  o |  | addiu $v0, $a1, -9\n  > |  | j func_80041858+0x110\n  o | addiu $v0, $a1, -9 | \n  i | j func_80041858+0x23c | j func_80041858+0x238\n  i | j func_80041858+0x23c | j func_80041858+0x238\n  o |  | lw $a0, 0x118($s1)\n  < | lw $a2, 0x118($s1) | \n  r | addiu $a2, $a2, 0xa | addiu $a0, $a0, 0xa\n  r | mult $a2, $v0 | mult $a0, $v0\n  < | lui $a0, %hi(D_8008C87C) | \n  < | addiu $a0, $a0, %lo(D_8008C87C) | \n  ... 428 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $a2 (5 rows):\n  why not $a2: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 281 sets $a0 as argument 1 of the call to func_8005AAD0 (insn 283), C lines 115, 118, 127 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 289 sets $a0 as argument 1 of the call to func_800160A4 (insn 293), C line 118 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 302 puts a copy of pseudo 76 into $a0 for the call to func_800375C0 (insn 306), argument 1, C lines 70, 82, 95. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $at where the target has $v0 (3 rows):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 281 sets $a0 as argument 1 of the call to func_8005AAD0 (insn 283), C lines 115, 118, 127 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 289 sets $a0 as argument 1 of the call to func_800160A4 (insn 293), C line 118 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 302 puts a copy of pseudo 76 into $a0 for the call to func_800375C0 (insn 306), argument 1, C lines 70, 82, 95. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can nev",
-  "by": "manual-2615e8d8697e44f4",
-  "created_at": 1796977160.379435,
-  "score_before": 46530,
-  "score_after": 44105,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
- },
- {
-  "function": "func_80041858",
-  "text": "handed off at 44105: see the note (12 approaches tried)",
-  "by": "manual-2615e8d8697e44f4",
-  "created_at": 1796977160.892429,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
- },
- {
   "function": "func_800271F8",
   "text": "Hand-off of func_800271F8: best 2655 (40 differing rows) in /tmp/dd-br-dec11-5i/hybrid_base.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | lui $v0, %hi(D_8007DA44)\n  o |  | lw $v0, %lo(D_8007DA44)($v0)\n  o |  | sw $s6, 0x48($sp)\n  r | lui $v0, %hi(D_80089930) | lui $s6, %hi(D_80089930)\n  o | sw $s6, 0x48($sp) | \n  r | addiu $s6, $v0, %lo(D_80089930) | addiu $s6, $s6, %lo(D_80089930)\n  > |  | addiu $s5, $s5, %lo(D_8008AB10)\n  o | lui $v0, %hi(D_8007DA44) | \n  o | lw $v0, %lo(D_8007DA44)($v0) | \n  | | beql $v0, $zero, 0x130 [bytes 50400032] | beql $v0, $zero, 0x130 [bytes 50400031]\n  i | beqz $v0, 0x90 | beqz $v0, 0x94\n  > |  | sltiu $v1, $s0, 1\n  < | sltiu $v0, $s0, 1 | \n  > |  | lui $v0, %hi(D_8008AB10)\n  r | lw $v0, %lo(D_8008AB10)($s5) | lw $v0, %lo(D_8008AB10)($v0)\n  | | addiu $a0, $s5, %lo(D_8008AB10) | move $a0, $zero\n  > |  | lui $v1, %hi(D_8008AB3C)\n  i | lw $v1, 0x2c($a0) | lw $v1, %lo(D_8008AB3C)($v1)\n  i | beql $v0, $zero, 0xac | beql $v0, $zero, 0xb8\n  o | sw $s4, 0x10($sp) | \n  | | bnez $v0, 0xc8 [bytes 14400004] | bnez $v0, 0xc8 [bytes 14400002]\n  | | addu $t0, $s2, $a0 | move $t0, $s3\n  r | addiu $v0, $v1, -8 | addiu $t0, $v1, -8\n  | | j func_800271F8+0xcc | sltiu $v1, $s0, 1\n  < | sw $v0, 0x14($sp) | \n  < | sw $s3, 0x14($sp) | \n  | | sltiu $v0, $s0, 1 | addu $v0, $s5, $s2\n  o |  | sw $s4, 0x10($sp)\n  > |  | sw $t0, 0x14($sp)\n  r | sw $t0, 0x1c($sp) | sw $v0, 0x1c($sp)\n  r | move $a0, $zero | move $a1, $s1\n  < | move $a1, $s1 | \n  < | sltiu $v0, $s0, 1 | \n  r | sw $v0, 0x20($sp) | sw $v1, 0x20($sp)\n  r | lui $v0, %hi(D_800827A4) | lui $s1, %hi(D_800827A4)\n  r | addiu $s1, $v0, %lo(D_800827A4) | addiu $s1, $s1, %lo(D_800827A4)\n  > |  | nop\n  > |  | lui $v1, %hi(D_8008CEF4)\n  > |  | lw $v1, %lo(D_8008CEF4)($v1)\n  < | lw $v1, 8($s1) | \n\nRegister pairs (explain_regs.py):\n  $s6 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $s1 where the target has $v0 (2 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 84 (0.25), pseudo 85 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $s5 (1 row):\n  why not $s5: block-local: local-alloc gives quantities registers in priority order and $s5 was taken or tied up in that block (also in $s5: pseudo 83 (0.02)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s5: block-local: local-alloc gives quantities registers in priority order and $s5 was taken or tied up in that block (also in $s5: pseudo 83 (0.02)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s5: block-local: local-alloc gives quantities registers in priority order and $s5 was taken or tied up in that block (also in $s5: pseudo 83 (0.02)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $t0 (1 row):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block (also in $t0: pseudo 72 (0.27)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t",
   "by": "manual-b0cde957d98c4042",
@@ -12843,14 +12825,6 @@
   "score_after": 19458
  },
  {
-  "function": "func_80041858",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 42808 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 44105 under its own settings, so func_80041858 now builds with it (this function only; score 42808). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269322.164392,
-  "score_before": 44105,
-  "score_after": 42808
- },
- {
   "function": "func_800263F0",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 20638 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 32047 under its own settings, so func_800263F0 now builds with it (this function only; score 20638). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -13334,14 +13308,6 @@
   "score_after": 2649
  },
  {
-  "function": "func_80041858",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and released unworked; nothing compiled. Best saved is 39495 per the handoff, and the sn-n64-281 -mfp64 profile probe scored 42808. Next step: try_compiler with the saved C under that profile before editing the switch.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278612.1718342,
-  "score_before": 39495,
-  "score_after": 39495
- },
- {
   "function": "func_80016F8C",
   "text": "Best 10515 (79.9%) at revision f29b90a8b499bc19cce6: hand-cleaned C that compiles (the m2c draft is not C89-valid; M2C_FIELD is not defined in this context, use plain casts). Changes that helped: sp18[0x20] (frame 0x58 -> 0x60 closer to target). Tried: ternary on pointer constants D_800740AC/D_800740A8 in case 3 -> 10520, worse. Remaining differences: target keeps the string-base address in a hoisted register (lui once, then addiu $a3,$s3,0x40a8 and addiu $a3,$s2,0x40ac), ours re-materialises with lui/ori per use. Also the jump tables at D_800742B0 and D_800742E8 differ only because code layout differs. Next step: try writing the string arguments as offsets from one shared base pointer so the compiler hoists the lui, and check the register order of s1/s3 in the first branch.",
   "by": "claude-haiku-69",
@@ -13691,14 +13657,6 @@
   "score_after": 2649
  },
  {
-  "function": "func_80041858",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: claimed at the end of the session and released without a compile, so this handoff adds no new measurement. Saved best is 39495 (handoff), and the saved C scores 42808 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the profile this function now uses). Next step: compile_and_diff on the saved C under this profile and read the switch-case diff first (the jump-table dispatch on arg2 and the first call through the vtable at temp_v1 + m10) before editing the case bodies.",
-  "by": "claude-haiku-69",
-  "created_at": 1797283876.596579,
-  "score_before": 39495,
-  "score_after": 39495
- },
- {
   "function": "func_800263F0",
   "text": "Stalled at saved best 4467d55dd8da1bcbaf0d (6055, 88.9%). Full clean C from the assembly: arms A/B/C, 6-case switch on D_8007DA40 and shared tail are present. Tried without gain: p+0x24 ordering in arm A (6210 to 6055, kept); sprintf-from-p variant (6430); rec from p+4 after the call (6131); local repairs (none under 6055; the u8 sp18 variant is 9802). Still open: target keeps p=B3A4+0x24 in s0 across arm A; the compiler folds it into offsets. About 41 target-only instructions in the arm C/switch region, not yet located with last_diff. Jump-table data at D_800761F8 is off by a constant, expected to follow once code length matches. Next step: run last_diff from instruction 300 to find the 41 missing instructions before changing the switch shape again.",
   "by": "claude-haiku-69",
@@ -13899,15 +13857,6 @@
   "score_before": 2649,
   "score_after": 2649,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b43d031195f5ddabbc99b05e0331ebf1bd5828194c04502f171928538907b03d"
- },
- {
-  "function": "func_80041858",
-  "text": "Boundary: the real function is 155 instructions (0x26C bytes, 0x80041858-0x80041AC4). The 2160-byte extent runs into the next function (`jr $ra; move $v0,$zero` stub, then `addiu $sp,-0x70` prologue at 0x80041ACC). A boundary report is filed (end 0x80041AC4). Until it is approved, the target is 540 insns, so scores cannot reach 0. Current best C (saved as 39025) reproduces the jump table at D_80079648 except for the default entry. Remaining diff: mine emits the 0x20E block (lw 0x118 at insn 33) before the 0x20B block's body; the target keeps its first call and the 0x20B-0x20F block order. Next step (untested): after the boundary is applied, compile against the 155-insn extent, then fix the register choice (v1 vs a0 for m118) and the 0x210 (m118+10)%40 expansion (target uses mult/shift, not %).",
-  "by": "claude-haiku-69",
-  "created_at": 1797285256.831671,
-  "score_before": 42808,
-  "score_after": 39025,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
  },
  {
   "function": "func_80051D94",
@@ -20769,5 +20718,56 @@
   "created_at": 1797274526.295509,
   "score_before": 9040,
   "score_after": 9040
+ },
+ {
+  "function": "func_80041858",
+  "text": "Hand-off of func_80041858: best 44105 (468 differing rows) in /tmp/dd-br-dec11-1g/candidate_temp_reuse_only.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | lw $v0, ($v1)\n  o |  | lh $a0, 0x10($v0)\n  o |  | addiu $a1, $sp, 0x10\n  i | lw $v0, ($v1) | lw $v0, 0x14($v0)\n  o | addiu $a1, $sp, 0x10 | sll $a0, $a0, 2\n  o | lh $a0, 0x10($v0) | \n  < | lw $v0, 0x14($v0) | \n  r | addiu $v1, $s0, -0x20a | addiu $s0, $s0, -0x20a\n  r | sltiu $v0, $v1, 0xd | sltiu $v0, $s0, 0xd\n  > |  | sll $v0, $s0, 2\n  i | lui $v0, %hi(D_80079648) | lui $at, %hi(?local)\n  < | addiu $v0, $v0, %lo(D_80079648) | \n  o | sll $v1, $v1, 2 | \n  r | addu $v1, $v1, $v0 | addu $at, $at, $v0\n  i | lw $v0, ($v1) | lw $v0, %lo(?local)($at)\n  o | addiu $a1, $s1, 0x18 | \n  r | lui $v0, %hi(D_8008E9A0) | lui $at, %hi(D_8008E9A0)\n  > |  | sb $zero, %lo(D_8008E9A0)($at)\n  o | sb $zero, %lo(D_8008E9A0)($v0) | addiu $a1, $s1, 0x18\n  i | j func_80041858+0x23c | j func_80041858+0x238\n  o |  | lw $a0, 0x118($s1)\n  o | lw $a0, 0x118($s1) | \n  r | addiu $v0, $a0, -1 | addiu $a0, $a0, -1\n  r | addiu $v0, $a0, 9 | addiu $a0, $a0, 9\n  r | sw $v0, 0x118($s1) | sw $a0, 0x118($s1)\n  i | j func_80041858+0x23c | j func_80041858+0x238\n  o |  | lw $a1, 0x118($s1)\n  o | lw $a1, 0x118($s1) | \n  | | bnel $a0, $v0, 0x10c | beq $a0, $v0, 0x10c\n  o |  | addiu $v0, $a1, -9\n  > |  | j func_80041858+0x110\n  o | addiu $v0, $a1, -9 | \n  i | j func_80041858+0x23c | j func_80041858+0x238\n  i | j func_80041858+0x23c | j func_80041858+0x238\n  o |  | lw $a0, 0x118($s1)\n  < | lw $a2, 0x118($s1) | \n  r | addiu $a2, $a2, 0xa | addiu $a0, $a0, 0xa\n  r | mult $a2, $v0 | mult $a0, $v0\n  < | lui $a0, %hi(D_8008C87C) | \n  < | addiu $a0, $a0, %lo(D_8008C87C) | \n  ... 428 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $a2 (5 rows):\n  why not $a2: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 281 sets $a0 as argument 1 of the call to func_8005AAD0 (insn 283), C lines 115, 118, 127 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 289 sets $a0 as argument 1 of the call to func_800160A4 (insn 293), C line 118 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 302 puts a copy of pseudo 76 into $a0 for the call to func_800375C0 (insn 306), argument 1, C lines 70, 82, 95. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $at where the target has $v0 (3 rows):\n  $a0 where the target has $v0 (3 rows):\n  why not $v0: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 281 sets $a0 as argument 1 of the call to func_8005AAD0 (insn 283), C lines 115, 118, 127 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 289 sets $a0 as argument 1 of the call to func_800160A4 (insn 293), C line 118 while pseudo 76 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 302 puts a copy of pseudo 76 into $a0 for the call to func_800375C0 (insn 306), argument 1, C lines 70, 82, 95. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can nev",
+  "by": "manual-2615e8d8697e44f4",
+  "created_at": 1796977160.379435,
+  "score_before": 46530,
+  "score_after": 44105,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
+ },
+ {
+  "function": "func_80041858",
+  "text": "handed off at 44105: see the note (12 approaches tried)",
+  "by": "manual-2615e8d8697e44f4",
+  "created_at": 1796977160.892429,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
+ },
+ {
+  "function": "func_80041858",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 42808 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 44105 under its own settings, so func_80041858 now builds with it (this function only; score 42808). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269322.164392,
+  "score_before": 44105,
+  "score_after": 42808
+ },
+ {
+  "function": "func_80041858",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of this session and released unworked; nothing compiled. Best saved is 39495 per the handoff, and the sn-n64-281 -mfp64 profile probe scored 42808. Next step: try_compiler with the saved C under that profile before editing the switch.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278612.1718342,
+  "score_before": 39495,
+  "score_after": 39495
+ },
+ {
+  "function": "func_80041858",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: claimed at the end of the session and released without a compile, so this handoff adds no new measurement. Saved best is 39495 (handoff), and the saved C scores 42808 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the profile this function now uses). Next step: compile_and_diff on the saved C under this profile and read the switch-case diff first (the jump-table dispatch on arg2 and the first call through the vtable at temp_v1 + m10) before editing the case bodies.",
+  "by": "claude-haiku-69",
+  "created_at": 1797283876.596579,
+  "score_before": 39495,
+  "score_after": 39495
+ },
+ {
+  "function": "func_80041858",
+  "text": "Boundary: the real function is 155 instructions (0x26C bytes, 0x80041858-0x80041AC4). The 2160-byte extent runs into the next function (`jr $ra; move $v0,$zero` stub, then `addiu $sp,-0x70` prologue at 0x80041ACC). A boundary report is filed (end 0x80041AC4). Until it is approved, the target is 540 insns, so scores cannot reach 0. Current best C (saved as 39025) reproduces the jump table at D_80079648 except for the default entry. Remaining diff: mine emits the 0x20E block (lw 0x118 at insn 33) before the 0x20B block's body; the target keeps its first call and the 0x20B-0x20F block order. Next step (untested): after the boundary is applied, compile against the 155-insn extent, then fix the register choice (v1 vs a0 for m118) and the 0x210 (m118+10)%40 expansion (target uses mult/shift, not %).",
+  "by": "claude-haiku-69",
+  "created_at": 1797285256.831671,
+  "score_before": 42808,
+  "score_after": 39025,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c51ef96bffe530a33091badfefc7037f23d29e675d90a09998e09f695adb08ce"
  }
 ]

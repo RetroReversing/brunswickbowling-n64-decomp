@@ -135788,6 +135788,108 @@
    "vram": 2147612060,
    "unit": "local_source_184683594021",
    "mode": "rom"
+  },
+  "func_80041858": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "a1890f4443018a25883cf09fe531b964207d11adfbf34bf46a0d00ba45a11775",
+   "recorded_at": 1798117187.283777,
+   "attempt_id": 184683633098,
+   "source_sha256": "791a5673d5593594f5af407c347d8fd4a28525cbf6d3601410f405011f9fd9ac",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "207feb93e53ebe2cf328cd7bc5300b020dd10d6266b00aac35dcb088c300c710",
+   "relocations_sha256": "0af0e71704eceab9fc0545c1cfc65f68ce256683fe47024f619b5affda998ceb",
+   "vram": 2147752024,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -137564,7 +137666,8 @@
   "a1fbda63f6dd28b366fc61f33e0ffea7be592f398519622f57aefdfad24a041b": "\nvoid dmaReadUnaligned(s32, s32, u32);\nvoid relocateChunk(s32, s32, s32);\nvoid startStreamDecode(s32, s32, s32, s32);\nextern s32 D_80095CF0;\nextern s32 D_8009DA78;\nextern u8 *D_8009DA7C;\nextern char scoreRecordsRom[];\n\nvoid func_80050AE8(s32 romOffset, s32 packedSize, s32 dest, s32 size, s32 flags, s32 extra) {\n    s32 saved;\n\n    switch ((u32) (flags & 7)) {\n    case 1:\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), dest, size);\n        break;\n    case 0:\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), dest, size);\n        break;\n    case 2:\n        saved = D_80095CF0;\n        D_80095CF0 = 0;\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), (s32) D_8009DA7C, (packedSize + 0xF) & ~0xF);\n        startStreamDecode((s32) (D_8009DA7C + 4), dest, (s32) (D_8009DA7C + (D_8009DA78 - 0x10000)), 0x10000);\n        D_80095CF0 = saved;\n        break;\n    }\n    relocateChunk(dest, romOffset, extra);\n}\n",
   "f91e1191c1523b748af79b26bb14f99b252b48188e8c2ec94e53ed803ad7b052": "typedef struct Node Node;\nstruct Node { Node *next; Node *prev; };\ntypedef struct { u8 pad[8]; Node head; } List;\ntypedef struct { Node *node; char dummy[0]; } Iter;\nstatic __inline__ Iter list_begin(List *l) { return (Iter){ l->head.next }; }\nstatic __inline__ Iter list_end(List *l) { return (Iter){ &l->head }; }\nstatic __inline__ void unlink(Node *n) { n->next->prev = n->prev; n->prev->next = n->next; }\nvoid func_800233B0(List *list) {\n    Iter it;\n    for (it.node = list->head.next; it.node != list_end(list).node; it.node = it.node->next) {\n        unlink(it.node);\n    }\n}\n",
   "fb86774a219daafe1e2e390ce8565c06fb16f66432d0b76cd286bc2fdbf844db": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { s16 delta; s16 index; s32 (*pfn)(void *); } VtEntry;\ntypedef struct {\n    char pad0[8];\n    Node head;\n    char *vtbl;\n    char pad14[0xC];\n    s16 unk20;\n    char pad22[0x28];\n    s16 count;\n    s16 top;\n} Menu;\ns32 setActiveObject(void *, Node *, s32);\ns32 func_800233FC(void *, s16);\nextern Iter tempoEventObj;\nextern s32 D_80089820;\nextern s32 D_80089824;\nextern s32 blinkTimer;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\nstatic __inline__ s32 numVisible(Menu *m) {\n    VtEntry *e = (VtEntry *)(m->vtbl + 0x70);\n    return e->pfn((char *)m + e->delta);\n}\nvoid func_800238B4(Menu *m) {\n    Iter cur;\n    D_80089820 = 1;\n    cur = tempoEventObj;\n    D_80089824 = blinkTimer;\n    if (m->count > numVisible(m)) {\n        if (cur.node == list_begin(&m->head).node) {\n            if (m->top > 0) {\n                setActiveObject(&tempoEventObj, 0, 1);\n                m->top--;\n                func_800233FC(m, m->unk20);\n            }\n        } else {\n            iter_dec(&cur);\n        }\n    } else {\n        if (iter_dec(&cur).node == list_begin(&m->head).node) {\n            iter_dec(&cur);\n        }\n    }\n    setActiveObject(&tempoEventObj, cur.node, 1);\n}\n",
-  "2ea76304dc847639de5f8586bca37d56b9414c33bfbbba3dd6df02ed0540f09b": "typedef struct { s32 type; s32 enabled; char *values; char *text; } MenuEntry;\ntypedef struct { char *name; s32 pad[6]; } PointsConfig;\ntypedef struct { u8 pad0[2]; u8 used; u8 config; } SlotRecord;\ntypedef struct { u8 pad[0x50]; s32 slot; } SlotMenu;\nextern MenuEntry selectMenuEntries[];\nextern char selectMenuText[][32];\nextern PointsConfig pointsConfigTable[];\nextern u8 saveStream[];\nextern char D_8008CEB0[];\nextern char D_80075758[];\nextern char D_80075764[];\nextern char D_80075768[];\nextern char D_80075774[];\nextern char assignControllerText[];\nextern s32 D_80083A70;\nSlotRecord *getSlotRecord(u8 *, s32);\nchar *getSlotAddress(u8 *, s32, s32);\nvoid layoutSelectMenu(s32, MenuEntry *, s32);\nchar *strcpy(char *, char *);\n\nvoid func_8001F59C(SlotMenu *menu) {\n    s32 n;\n    s32 i;\n    SlotRecord *record;\n\n    n = 0;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].type = 0;\n        selectMenuEntries[i].enabled = 1;\n        selectMenuEntries[i].values = D_8008CEB0;\n    }\n    record = getSlotRecord(saveStream, menu->slot);\n    if (record->used != 0) {\n        strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, 0) + 2);\n        selectMenuEntries[n++].text = selectMenuText[n];\n        selectMenuEntries[n++].text = D_80075758;\n        selectMenuEntries[n].values = assignControllerText;\n        selectMenuEntries[n++].text = D_80075764;\n        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);\n        selectMenuEntries[n++].text = selectMenuText[n];\n    } else {\n        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);\n        selectMenuEntries[n++].text = selectMenuText[n];\n        selectMenuEntries[n++].text = D_80075768;\n        selectMenuEntries[n].values = assignControllerText;\n        selectMenuEntries[n++].text = D_80075764;\n        selectMenuEntries[n++].text = D_80075774;\n        for (i = 0; i < 6; i++, n++) {\n            selectMenuEntries[n].type = 6;\n            selectMenuEntries[n].enabled = 1;\n            selectMenuEntries[n].values = D_8008CEB0;\n            strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, i) + 2);\n            selectMenuEntries[n].text = selectMenuText[n];\n        }\n    }\n    layoutSelectMenu(D_80083A70, selectMenuEntries, n);\n}\n"
+  "2ea76304dc847639de5f8586bca37d56b9414c33bfbbba3dd6df02ed0540f09b": "typedef struct { s32 type; s32 enabled; char *values; char *text; } MenuEntry;\ntypedef struct { char *name; s32 pad[6]; } PointsConfig;\ntypedef struct { u8 pad0[2]; u8 used; u8 config; } SlotRecord;\ntypedef struct { u8 pad[0x50]; s32 slot; } SlotMenu;\nextern MenuEntry selectMenuEntries[];\nextern char selectMenuText[][32];\nextern PointsConfig pointsConfigTable[];\nextern u8 saveStream[];\nextern char D_8008CEB0[];\nextern char D_80075758[];\nextern char D_80075764[];\nextern char D_80075768[];\nextern char D_80075774[];\nextern char assignControllerText[];\nextern s32 D_80083A70;\nSlotRecord *getSlotRecord(u8 *, s32);\nchar *getSlotAddress(u8 *, s32, s32);\nvoid layoutSelectMenu(s32, MenuEntry *, s32);\nchar *strcpy(char *, char *);\n\nvoid func_8001F59C(SlotMenu *menu) {\n    s32 n;\n    s32 i;\n    SlotRecord *record;\n\n    n = 0;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].type = 0;\n        selectMenuEntries[i].enabled = 1;\n        selectMenuEntries[i].values = D_8008CEB0;\n    }\n    record = getSlotRecord(saveStream, menu->slot);\n    if (record->used != 0) {\n        strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, 0) + 2);\n        selectMenuEntries[n++].text = selectMenuText[n];\n        selectMenuEntries[n++].text = D_80075758;\n        selectMenuEntries[n].values = assignControllerText;\n        selectMenuEntries[n++].text = D_80075764;\n        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);\n        selectMenuEntries[n++].text = selectMenuText[n];\n    } else {\n        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);\n        selectMenuEntries[n++].text = selectMenuText[n];\n        selectMenuEntries[n++].text = D_80075768;\n        selectMenuEntries[n].values = assignControllerText;\n        selectMenuEntries[n++].text = D_80075764;\n        selectMenuEntries[n++].text = D_80075774;\n        for (i = 0; i < 6; i++, n++) {\n            selectMenuEntries[n].type = 6;\n            selectMenuEntries[n].enabled = 1;\n            selectMenuEntries[n].values = D_8008CEB0;\n            strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, i) + 2);\n            selectMenuEntries[n].text = selectMenuText[n];\n        }\n    }\n    layoutSelectMenu(D_80083A70, selectMenuEntries, n);\n}\n",
+  "791a5673d5593594f5af407c347d8fd4a28525cbf6d3601410f405011f9fd9ac": "typedef s32 M2C_UNK;\n\nvoid setPlayerName(void *, void *);\nvoid removeNameChar(void *, s32);\nvoid unlinkListNodeAlt(void *);\ns32 insertNameChar(void *, u8, u32);\nM2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);\nu32 stringLength(s32);\nextern M2C_UNK D_8008C864;\nextern M2C_UNK D_8008C87C;\nextern M2C_UNK D_8008C894;\nextern M2C_UNK D_8008C8AC;\nextern M2C_UNK sharedVoiceRequest;\nextern s8 D_8008E9A0;\nextern u8 D_8008ECEC[];\n\ntypedef struct {\n    char pad0[0x14];\n    void *m14;\n    char pad18[0x100];\n    s32 m118;\n} Rec_func_80041858_arg0;\n\ns32 func_80041858(void *arg0, s32 arg1, s32 arg2) {\n    s32 sp10;\n    void *temp_v1;\n    s32 temp_v1_2_0x20E;\n    s32 temp_v1_2_0x20F;\n    s32 temp_v0_2;\n    s32 temp_a1;\n\n    temp_v1 = ((Rec_func_80041858_arg0 *) arg0)->m14;\n    (*(void (**)(void *, s32 *))(*(u8 **)temp_v1 + 0x14))((u8 *) temp_v1 + *(s16 *)(*(u8 **)temp_v1 + 0x10), &sp10);\n    switch (arg2) {\n    case 0x20B:\n        D_8008E9A0 = 0;\n        setPlayerName(((Rec_func_80041858_arg0 *) arg0)->m14, (u8 *) arg0 + 0x18);\n        unlinkListNodeAlt(arg0);\n        startVoiceRequest(&sharedVoiceRequest, 1);\n        return 0;\n    case 0x20E:\n        temp_v1_2_0x20E = ((Rec_func_80041858_arg0 *) arg0)->m118;\n        if (temp_v1_2_0x20E % 10 == 0) {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v1_2_0x20E + 9;\n        } else {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v1_2_0x20E - 1;\n        }\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x20D:\n        temp_a1 = ((Rec_func_80041858_arg0 *) arg0)->m118;\n        if (temp_a1 + 1 == ((temp_a1 + 1) / 10) * 10) {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_a1 - 9;\n        } else {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_a1 + 1;\n        }\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x20F:\n        temp_v1_2_0x20F = ((Rec_func_80041858_arg0 *) arg0)->m118;\n        temp_v0_2 = temp_v1_2_0x20F - 10;\n        ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v0_2;\n        if (temp_v0_2 < 0) {\n            ((Rec_func_80041858_arg0 *) arg0)->m118 = temp_v1_2_0x20F + 30;\n        }\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x210:\n        ((Rec_func_80041858_arg0 *) arg0)->m118 = (((Rec_func_80041858_arg0 *) arg0)->m118 + 10) % 40;\n        startVoiceRequest(&D_8008C87C, 1);\n        return 0;\n    case 0x216:\n        if (stringLength(sp10) != 0) {\n            removeNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, stringLength(sp10) - 1);\n            startVoiceRequest(&D_8008C864, 1);\n        } else {\n            startVoiceRequest(&D_8008C8AC, 1);\n        }\n        return 0;\n    case 0x20A:\n        if (stringLength(sp10) < 7) {\n            if (insertNameChar(((Rec_func_80041858_arg0 *) arg0)->m14, D_8008ECEC[((Rec_func_80041858_arg0 *) arg0)->m118], stringLength(sp10)) != 0) {\n                startVoiceRequest(&D_8008C864, 1);\n                return 0;\n            }\n        }\n        startVoiceRequest(&D_8008C8AC, 1);\n        return 0;\n    case 0x215:\n        D_8008E9A0 = 0;\n        unlinkListNodeAlt(arg0);\n        startVoiceRequest(&D_8008C894, 1);\n        return 0;\n    default:\n        return 1;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
