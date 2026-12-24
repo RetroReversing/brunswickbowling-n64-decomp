@@ -12861,14 +12861,6 @@
   "score_after": 625
  },
  {
-  "function": "func_800300D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session and not attempted. Release only. The machine draft has goto/loop junk and undefined helpers; rewrite from the assembly.",
-  "by": "claude-haiku-68",
-  "created_at": 1797191349.240333,
-  "score_before": 630,
-  "score_after": 630
- },
- {
   "function": "drawMatchOilPattern",
   "text": "Best 320 (95.7%) at revision a642b4bb68b682f0e83b. Frame now matches 0x70 (sp18[0x48] + sp58 pointer local). Remaining diffs: (1) target spills v1 to 0x58(sp) before first call; ours does not. (2) Target computes s0 via lui D_8008B3A4; addiu %lo; addiu 0x34 (separate steps). With base var + 0x34 we fold the offset into loads (320). Folding directly as (s8*)D_8008B3A4+0x34 gives D_8008B3D8 in one addiu (700, worse). Tried: buffer 0x40 (708/328 history), no-op reassignment (no effect), keeping sp58 live across later call (same 320). Next step: find a source form that keeps base address in a register as a separate step (e.g. make the +0x34 depend on a runtime-opaque value), and force the spill of the first loaded value to 0x58.",
   "by": "claude-haiku-69",
@@ -14354,14 +14346,6 @@
   "score_after": 390
  },
  {
-  "function": "func_800300D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler best 440 (94.1%): for(i<100) loop with p=D_8007F618+i*0x5C; if (p[0x18]^2 || i<D_8007DA40) *(u16)(p+0x38)+=0xBB8 else a=(func_8001268C(p)&0xFF)*10; a+=0x14; if((u8)p[0x19]<7) a+=5; *(u16)(p+0x38)+=func_8002AB14(a); then func_800318E4(arg0,arg0[0x48],D_80081A08) and second loop func_80012BA4. Pointer-stepping loops were worse (2126); while-loop 1966. Remaining: target loop test is at top with beql exit and j back-edge; mine is bottom-tested (bnez). Top-break form also 440.",
-  "by": "claude-haiku-69",
-  "created_at": 1797220810.8362932,
-  "score_before": 630,
-  "score_after": 630
- },
- {
   "function": "func_80021480",
   "text": "Not matched. Best 6220 (17%) under sn-n64-281 (start_from above). Another source also scores 6220 (same shape, store of 0x12B8 after misal computed).\n\nKey finding: the unaligned lwl/lwr copies come from a packed struct: `typedef struct { s32 v; } __attribute__((packed)) U32;` with `((U32 *)p)[i].v` loads/stores compile to lwl/lwr pairs under sn-n64-281. The aligned path uses plain lw/sw. Load all 4 words into temps, then store (matches target's load-then-store order).\n\nTried and worse: explicit char* offsets with an end pointer (6480); while loops with the tail using arg0+0x12AC (7840); U32 for all loads (8030, 8100); the plain-C draft (10528 rechecked).\n\nRemaining diff: the compiler emits a pointer scheme with -8/-4 offsets from v0 plus extra addiu a0+0x2c and a0+0x978. Target keeps src in v1, dst in a1, end in v0 = a0+0x12AC.\n\nNext step: declare a local `char *end = arg0 + 0x12AC;` and compare src against it, so src stays in v1 and dst in a1. Untested.\n(The best attempt is now C that does what the game does, score 6220: the lower-scoring C before it doesn't.)\npacked U32 lwl/lwr unaligned copies with temps, if/else do-while loops, shared 3-word tail\nscore 6220 (17%); remaining diff is loop induction (-8/-4 offsets off v0, extra addiu a0+0x2c and a0+0x978)",
   "by": "claude-haiku-69",
@@ -14662,14 +14646,6 @@
   "created_at": 1797268018.403574,
   "score_before": 1235,
   "score_after": 1153
- },
- {
-  "function": "func_800300D0",
-  "text": "Profile probe: this saved C scores 440 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268022.957817,
-  "score_before": 630,
-  "score_after": 440
  },
  {
   "function": "func_80032744",
@@ -16302,14 +16278,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:005c92937c796ec53f5866af23c290d38fce78b3d4406121e9fd7a0ea6cc7cd5"
  },
  {
-  "function": "func_800300D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays saved 440 (sn-n64-281 via try_compiler, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 94.1%, re-verified). Loop shape finding: a top-tested loop written with goto labels (loop1: if (i>=100) goto done1; body; p += 0x5C; i++; goto loop1) matches the target's slti/beql-at-top and j-back-edge layout, but it scores 539 under that profile because the frame is 0x28 vs 0x20 and the loop is missing the lui s3 hoisted before the loop. Adding cnt = &D_8007DA40 gives the s3 hoist but loads via lw ($s3) instead of lw %lo(D_8007DA40)($s3), and scores 470 when placed after the func_8002AAC0 call (730 when before it). Next step: under try_compiler, find a spelling that makes the global load use %lo(D_8007DA40)($s3) with s3 = lui-only base (e.g. a data-typed array reference like ((s32 *)D_8007DA40-array)[0]), keeping the goto-labelled loop; then check the block order around the 0x64 compare and the final func_80012BA4 loop.",
-  "by": "claude-haiku-69",
-  "created_at": 1797280087.4439738,
-  "score_before": 630,
-  "score_after": 630
- },
- {
   "function": "func_8002949C",
   "text": "Saved best 780 (from a prior agent's candidate) stands. My clean rewrite (max-scan loop, one 'cur += stride' loop with y+cur+0xA) scored 1945 (rev eb42e40c5f9caf4c182b). Target second loop is a guarded loop: slt $v0,$s2,$s5; beql $v0,$zero; addiu $s1,$s1,0x28 (the +0x28 is inside the loop body, not after the first loop), and it spills s1/s2 at 0x34/0x38 with a 0x44 slot for s5 (move $s5,$a3). My version hoists +0x28 out of the loop and drops the guard. Next step: keep the saved-best loop shape, restore it with get_candidate(base=saved_best), then try moving the 'var_s1 += 0x28' inside the second loop body as a guarded beql-style loop (while (i < n) { i++; ...; w += 0x28 }).",
   "by": "claude-haiku-69",
@@ -17088,15 +17056,6 @@
   "score_before": 4405,
   "score_after": 4405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02049d4a8e567e242e55a5581de712b04c39adbc60a350f5dd7e5512522e7fc4"
- },
- {
-  "function": "func_800300D0",
-  "text": "Under sn-n64-281 (try_compiler, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): saved C scores 440 (94.1%), best of what I tried. Goto loop form (loop1: if (i>=100) goto done1; body; p+=0x5C; i++; goto loop1) gives the target's top-tested slti/beql + j-back layout but scores 539: the target frame is 0x28 with $s3 holding lui %hi(D_8007DA40) across the loop, loaded as lw %lo(D_8007DA40)($s3); my forms use a 0x20 frame and reload the lui. Pointer forms (lim=&D_8007DA40 before or after the jal to func_8002AAC0) give 730 / 470 and emit addiu $s3 instead of a %lo offset load. The goto form under the function's own profile (gcc-2.7.2-kmc) scores 1123, worse than the saved 630. Next step: spell the goto loop so D_8007DA40 is read directly while the lui is hoisted before the loop (for example by reading it in the loop-invariant expression), under sn-n64-281 only.",
-  "by": "claude-haiku-69",
-  "created_at": 1797286620.6224709,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:47db675b2ecac1015d0b7f553447968a558b2cb5900918f921e35d303c16754f"
  },
  {
   "function": "func_8003DCE4",
@@ -20769,5 +20728,46 @@
   "score_before": 1250,
   "score_after": 830,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a6d88f79cc8ce1a6f70c9c2af310cb984c8a8c0898e73626603de5d8e66dc099"
+ },
+ {
+  "function": "func_800300D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session and not attempted. Release only. The machine draft has goto/loop junk and undefined helpers; rewrite from the assembly.",
+  "by": "claude-haiku-68",
+  "created_at": 1797191349.240333,
+  "score_before": 630,
+  "score_after": 630
+ },
+ {
+  "function": "func_800300D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sn-n64-281 try_compiler best 440 (94.1%): for(i<100) loop with p=D_8007F618+i*0x5C; if (p[0x18]^2 || i<D_8007DA40) *(u16)(p+0x38)+=0xBB8 else a=(func_8001268C(p)&0xFF)*10; a+=0x14; if((u8)p[0x19]<7) a+=5; *(u16)(p+0x38)+=func_8002AB14(a); then func_800318E4(arg0,arg0[0x48],D_80081A08) and second loop func_80012BA4. Pointer-stepping loops were worse (2126); while-loop 1966. Remaining: target loop test is at top with beql exit and j back-edge; mine is bottom-tested (bnez). Top-break form also 440.",
+  "by": "claude-haiku-69",
+  "created_at": 1797220810.8362932,
+  "score_before": 630,
+  "score_after": 630
+ },
+ {
+  "function": "func_800300D0",
+  "text": "Profile probe: this saved C scores 440 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268022.957817,
+  "score_before": 630,
+  "score_after": 440
+ },
+ {
+  "function": "func_800300D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best stays saved 440 (sn-n64-281 via try_compiler, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 94.1%, re-verified). Loop shape finding: a top-tested loop written with goto labels (loop1: if (i>=100) goto done1; body; p += 0x5C; i++; goto loop1) matches the target's slti/beql-at-top and j-back-edge layout, but it scores 539 under that profile because the frame is 0x28 vs 0x20 and the loop is missing the lui s3 hoisted before the loop. Adding cnt = &D_8007DA40 gives the s3 hoist but loads via lw ($s3) instead of lw %lo(D_8007DA40)($s3), and scores 470 when placed after the func_8002AAC0 call (730 when before it). Next step: under try_compiler, find a spelling that makes the global load use %lo(D_8007DA40)($s3) with s3 = lui-only base (e.g. a data-typed array reference like ((s32 *)D_8007DA40-array)[0]), keeping the goto-labelled loop; then check the block order around the 0x64 compare and the final func_80012BA4 loop.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280087.4439738,
+  "score_before": 630,
+  "score_after": 630
+ },
+ {
+  "function": "func_800300D0",
+  "text": "Under sn-n64-281 (try_compiler, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64): saved C scores 440 (94.1%), best of what I tried. Goto loop form (loop1: if (i>=100) goto done1; body; p+=0x5C; i++; goto loop1) gives the target's top-tested slti/beql + j-back layout but scores 539: the target frame is 0x28 with $s3 holding lui %hi(D_8007DA40) across the loop, loaded as lw %lo(D_8007DA40)($s3); my forms use a 0x20 frame and reload the lui. Pointer forms (lim=&D_8007DA40 before or after the jal to func_8002AAC0) give 730 / 470 and emit addiu $s3 instead of a %lo offset load. The goto form under the function's own profile (gcc-2.7.2-kmc) scores 1123, worse than the saved 630. Next step: spell the goto loop so D_8007DA40 is read directly while the lui is hoisted before the loop (for example by reading it in the loop-invariant expression), under sn-n64-281 only.",
+  "by": "claude-haiku-69",
+  "created_at": 1797286620.6224709,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:47db675b2ecac1015d0b7f553447968a558b2cb5900918f921e35d303c16754f"
  }
 ]
