@@ -77,27 +77,23 @@ void func_800215AC(void *arg0)
     ((Rec_func_800215AC_D_8007F618 *) playerNames)->m4C = D_8008AD1C;
     currentPlayer = 0;
     ((Rec_func_800215AC_D_8007F618 *) playerNames)->m48 = D_8008AE7C;
-    var_v0_2 = 0 < 3;
     var_s0 = 0;
-    while (1)
+    for (;;)
     {
-      if (var_v0_2 != 0)
+      if (var_s0 < 3)
       {
         temp_v0 = arg0;
         temp_v0_1 = (void *) ((var_s0 * 80) + ((s32) temp_v0));
         temp_v0_1 += 0x20;
-        var_s0 += 1;
         ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0_1;
         ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
         __index_D_8007DA48 = currentPlayer * 0x1C4;
         __repair_phase___base_D_8007DA48 = playerRecs;
         streamBowler(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, playerNames, var_s0);
-        var_v0_2 = var_s0 < 3;
+        var_s0 += 1;
+        continue;
       }
-      else
-      {
-        break;
-      }
+      break;
     }
 
     packPlayerRecord(playerNames, playerRecs, 1);

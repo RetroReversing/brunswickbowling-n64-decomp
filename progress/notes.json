@@ -3365,14 +3365,6 @@
   "score_after": 2475
  },
  {
-  "function": "func_800215AC",
-  "text": "Profile probe: this saved C scores 10663 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 11922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345794.579158,
-  "score_before": 11922,
-  "score_after": 10663
- },
- {
   "function": "func_8002EDE0",
   "text": "Profile probe: this saved C scores 8359 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 10330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7548,15 +7540,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d02b10cab11e850f02f4a7bcecc9616aa9046acc57efd10796ba3ebf950f9c97"
  },
  {
-  "function": "func_800215AC",
-  "text": "Profile probe: this saved C scores 9017 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 10232 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002796.901518,
-  "score_before": 10232,
-  "score_after": 9017,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
- },
- {
   "function": "func_800244FC",
   "text": "Profile probe: this saved C scores 3856 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 4991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9687,24 +9670,6 @@
   "score_before": 3860,
   "score_after": 1790,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
- },
- {
-  "function": "func_800215AC",
-  "text": "Hand-off of func_800215AC: best 10232 (188 differing rows) in /tmp/dd-br-dec12-5n/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x38 | addiu $sp, $sp, -0x30\n  o | lui $v0, %hi(D_8007E4E0) | \n  < | sw $ra, 0x34($sp) | \n  < | sw $fp, 0x30($sp) | \n  r | sw $s7, 0x2c($sp) | sw $ra, 0x2c($sp)\n  r | lw $v1, 8($s2) | lw $v0, 8($s2)\n  > |  | lui $s6, %hi(D_8007E4E0)\n  > |  | beqz $v0, 0x44\n  r | lw $fp, %lo(D_8007E4E0)($v0) | lw $s6, %lo(D_8007E4E0)($s6)\n  < | beqz $v1, 0x50 | \n  r | lui $v0, %hi(D_80082760) | lui $s0, %hi(D_80082760)\n  > |  | j func_800215AC+0x48\n  r | lw $v0, %lo(D_80082760)($v0) | lw $s0, %lo(D_80082760)($s0)\n  < | j func_800215AC+0x54 | \n  o | nop | \n  r | lbu $v0, 0x202($s2) | lbu $s0, 0x202($s2)\n  r | beqz $v0, 0x118 | beqz $s0, 0x110\n  < | move $s0, $zero | \n  < | addiu $s6, $zero, 8 | \n  o | lui $v0, %hi(D_8007E4E0) | \n  < | move $s4, $v0 | \n  o | lui $v0, %hi(D_8007DA48) | \n  < | addiu $s5, $v0, %lo(D_8007DA48) | \n  < | lui $v0, %hi(D_8007F618) | \n  r | move $s3, $v0 | move $s1, $zero\n  r | move $s1, $s0 | move $s0, $zero\n  i | addiu $v1, $s3, %lo(D_8007F618) | addiu $v1, $zero, 1\n  > |  | lui $at, %hi(D_8007F668)\n  i | sw $v0, 0x50($v1) | sw $v0, %lo(D_8007F668)($at)\n  > |  | lui $at, %hi(D_8007F664)\n  i | sw $v0, 0x4c($v1) | sw $v0, %lo(D_8007F664)($at)\n  > |  | lui $at, %hi(D_8007E4E0)\n  r | sw $zero, %lo(D_8007E4E0)($s4) | sw $zero, %lo(D_8007E4E0)($at)\n  > |  | lui $at, %hi(D_8007F660)\n  i | sw $v0, 0x48($v1) | sw $v0, %lo(D_8007F660)($at)\n  < | slti $v0, $s0, 3 | \n  r | beqz $v0, 0xf8 | beqz $v1, 0xf0\n  r | addu $v0, $s1, $s2 | addu $v0, $s2, $s0\n  r | addiu $v0, $v0, 0x20 | addiu $a3, $v0, 0x20\n  i | addiu $a1, $s3, %lo(D_8007F618) | addiu $s0, $s0, 0x50\n  ... 148 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $v0 (6 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $t0 (6 rows):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $v1 (5 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 87 (0.27), pseudo 112 (4.27)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 87 (0.27), pseudo 112 (4.27)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 87 (0.27), pseudo 112 (4.27)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s0 where the target has $v0 (4 rows):\n  why not $v0: $v0 i",
-  "by": "manual-f44c7706b78e4b5c",
-  "created_at": 1797041334.093694,
-  "score_before": 11922,
-  "score_after": 10232,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
- },
- {
-  "function": "func_800215AC",
-  "text": "handed off at 10232: see the note (11 approaches tried)",
-  "by": "manual-f44c7706b78e4b5c",
-  "created_at": 1797041334.110634,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
  },
  {
   "function": "func_8000436C",
@@ -16189,14 +16154,6 @@
   "score_after": 4545
  },
  {
-  "function": "func_800215AC",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 10663 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11922 under its own settings, so func_800215AC now builds with it (this function only; score 10663). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268946.262327,
-  "score_before": 11922,
-  "score_after": 10663
- },
- {
   "function": "func_8001E8CC",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 5433 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5560 under its own settings, so func_8001E8CC now builds with it (this function only; score 5433). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -16921,15 +16878,6 @@
   "score_before": 5018,
   "score_after": 5018,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e94539bb37929bb43a9751c88816b5af7dc11dcfbe79c0f5e71a0cc1e31619b1"
- },
- {
-  "function": "func_800215AC",
-  "text": "Stalled at saved 945. Clean rewrite from target asm scored 14360 (frame 0x40 vs target 0x38, arg0 in s3 vs target s2, byte-offset loop reconstruction differs). Not usable. try_local_repairs on c5eac26f9b05: branch_orientation / merge_integer_lifetimes / sum_shape / signedness variants worse (955-2320); explicit-backedge and signedness-only variants are no-ops (945). Structure from asm: prologue saves s0-s7,fp,ra (frame 0x38); fp = saved D_8007E4E0, restored at end; if (arg0->m8 ? D_80082760 : arg0->u8[0x202]) != 0 runs a fixed 3-iteration loop (m0=arg0+0x20+80*i, m4=8, func_80011A4C(DA48+E4E0*452, F618, i)) then func_80011CA4(F618,DA48,1); else loops while D_8007E4E0 < D_8007DA40 with F618+92*t, DA48+452*t, AD48+44*t, AE7C+44*t, two func_80011A4C calls (m0 = arg0+0x20+80t, then arg0+0x12BC+80t), func_80011CA4. Tail: m0=arg0+0x200, m4=8, func_80031FD4(D_8008B3A4), 100x func_80012E10 stride 0x5C, 7x func_8002E8F0 stride 0x2C.",
-  "by": "claude-haiku-69",
-  "created_at": 1797276027.524317,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
  },
  {
   "function": "func_8001E8CC",
@@ -20769,5 +20717,57 @@
   "created_at": 1797269831.2339892,
   "score_before": 340,
   "score_after": 290
+ },
+ {
+  "function": "func_800215AC",
+  "text": "Profile probe: this saved C scores 10663 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 11922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345794.579158,
+  "score_before": 11922,
+  "score_after": 10663
+ },
+ {
+  "function": "func_800215AC",
+  "text": "Profile probe: this saved C scores 9017 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 10232 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002796.901518,
+  "score_before": 10232,
+  "score_after": 9017,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
+ },
+ {
+  "function": "func_800215AC",
+  "text": "Hand-off of func_800215AC: best 10232 (188 differing rows) in /tmp/dd-br-dec12-5n/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x38 | addiu $sp, $sp, -0x30\n  o | lui $v0, %hi(D_8007E4E0) | \n  < | sw $ra, 0x34($sp) | \n  < | sw $fp, 0x30($sp) | \n  r | sw $s7, 0x2c($sp) | sw $ra, 0x2c($sp)\n  r | lw $v1, 8($s2) | lw $v0, 8($s2)\n  > |  | lui $s6, %hi(D_8007E4E0)\n  > |  | beqz $v0, 0x44\n  r | lw $fp, %lo(D_8007E4E0)($v0) | lw $s6, %lo(D_8007E4E0)($s6)\n  < | beqz $v1, 0x50 | \n  r | lui $v0, %hi(D_80082760) | lui $s0, %hi(D_80082760)\n  > |  | j func_800215AC+0x48\n  r | lw $v0, %lo(D_80082760)($v0) | lw $s0, %lo(D_80082760)($s0)\n  < | j func_800215AC+0x54 | \n  o | nop | \n  r | lbu $v0, 0x202($s2) | lbu $s0, 0x202($s2)\n  r | beqz $v0, 0x118 | beqz $s0, 0x110\n  < | move $s0, $zero | \n  < | addiu $s6, $zero, 8 | \n  o | lui $v0, %hi(D_8007E4E0) | \n  < | move $s4, $v0 | \n  o | lui $v0, %hi(D_8007DA48) | \n  < | addiu $s5, $v0, %lo(D_8007DA48) | \n  < | lui $v0, %hi(D_8007F618) | \n  r | move $s3, $v0 | move $s1, $zero\n  r | move $s1, $s0 | move $s0, $zero\n  i | addiu $v1, $s3, %lo(D_8007F618) | addiu $v1, $zero, 1\n  > |  | lui $at, %hi(D_8007F668)\n  i | sw $v0, 0x50($v1) | sw $v0, %lo(D_8007F668)($at)\n  > |  | lui $at, %hi(D_8007F664)\n  i | sw $v0, 0x4c($v1) | sw $v0, %lo(D_8007F664)($at)\n  > |  | lui $at, %hi(D_8007E4E0)\n  r | sw $zero, %lo(D_8007E4E0)($s4) | sw $zero, %lo(D_8007E4E0)($at)\n  > |  | lui $at, %hi(D_8007F660)\n  i | sw $v0, 0x48($v1) | sw $v0, %lo(D_8007F660)($at)\n  < | slti $v0, $s0, 3 | \n  r | beqz $v0, 0xf8 | beqz $v1, 0xf0\n  r | addu $v0, $s1, $s2 | addu $v0, $s2, $s0\n  r | addiu $v0, $v0, 0x20 | addiu $a3, $v0, 0x20\n  i | addiu $a1, $s3, %lo(D_8007F618) | addiu $s0, $s0, 0x50\n  ... 148 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $v0 (6 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $t0 (6 rows):\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $v1 (5 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 87 (0.27), pseudo 112 (4.27)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 87 (0.27), pseudo 112 (4.27)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 87 (0.27), pseudo 112 (4.27)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s0 where the target has $v0 (4 rows):\n  why not $v0: $v0 i",
+  "by": "manual-f44c7706b78e4b5c",
+  "created_at": 1797041334.093694,
+  "score_before": 11922,
+  "score_after": 10232,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
+ },
+ {
+  "function": "func_800215AC",
+  "text": "handed off at 10232: see the note (11 approaches tried)",
+  "by": "manual-f44c7706b78e4b5c",
+  "created_at": 1797041334.110634,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
+ },
+ {
+  "function": "func_800215AC",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 10663 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11922 under its own settings, so func_800215AC now builds with it (this function only; score 10663). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268946.262327,
+  "score_before": 11922,
+  "score_after": 10663
+ },
+ {
+  "function": "func_800215AC",
+  "text": "Stalled at saved 945. Clean rewrite from target asm scored 14360 (frame 0x40 vs target 0x38, arg0 in s3 vs target s2, byte-offset loop reconstruction differs). Not usable. try_local_repairs on c5eac26f9b05: branch_orientation / merge_integer_lifetimes / sum_shape / signedness variants worse (955-2320); explicit-backedge and signedness-only variants are no-ops (945). Structure from asm: prologue saves s0-s7,fp,ra (frame 0x38); fp = saved D_8007E4E0, restored at end; if (arg0->m8 ? D_80082760 : arg0->u8[0x202]) != 0 runs a fixed 3-iteration loop (m0=arg0+0x20+80*i, m4=8, func_80011A4C(DA48+E4E0*452, F618, i)) then func_80011CA4(F618,DA48,1); else loops while D_8007E4E0 < D_8007DA40 with F618+92*t, DA48+452*t, AD48+44*t, AE7C+44*t, two func_80011A4C calls (m0 = arg0+0x20+80t, then arg0+0x12BC+80t), func_80011CA4. Tail: m0=arg0+0x200, m4=8, func_80031FD4(D_8008B3A4), 100x func_80012E10 stride 0x5C, 7x func_8002E8F0 stride 0x2C.",
+  "by": "claude-haiku-69",
+  "created_at": 1797276027.524317,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:34efe2fe115285ca94704d7e2e45cdc7749681e044fff6cc7a754d8a9d30c3b6"
  }
 ]

@@ -126365,6 +126365,108 @@
    "vram": 2147808748,
    "unit": "local_source_184683594817",
    "mode": "rom"
+  },
+  "func_800215AC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
+   "recorded_at": 1798073332.138837,
+   "attempt_id": 184683632876,
+   "source_sha256": "c3bea4575c967227a97635ccd5e4180755057ef6c1b7b34de92f48a459acdce0",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "8c9e88e86230d5af72a62b7f14d1eb2c45feddf28ccadb7e774803a055c40cc3",
+   "relocations_sha256": "64ac8e45066f30650ba2d61aedb0217511d49346094569fa6663da195ec280ca",
+   "vram": 2147620268,
+   "unit": "code_8000EBB0_0215AC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -128047,7 +128149,8 @@
   "3b795bf49a4f6b433042c16b70b3a90d4ae9b4c5a6496ed406421a0842eecbbb": "typedef struct { s32 a; s32 b; char *c; char *d; } Entry;\ntypedef struct { char pad[0x5C]; } Name;\nextern Entry selectMenuEntries[];\ns32 setTempoEventLayout();\nvoid initMenuRecord(void *arg0);\ns32 func_80023634();\nvoid layoutSelectMenu(s32 arg0, s32 arg1, s32 arg2);\nextern char D_80074BF0[];\nextern char D_80074C00[];\nextern char D_80074C0C[];\nextern char D_80074C18[];\nextern char D_80074C1C[];\nextern s32 D_8007DA40;\nextern char D_8007F504[];\nextern char tempoEventTable[];\nextern char D_80081B6C[];\nextern char D_800830B0[];\nextern char D_80083300[];\nextern s32 D_80083A70;\nextern char D_8008AFB0[];\nextern char D_8008CEB0[];\nextern char assignControllerText[];\n\nvoid func_8001C6C0(void *arg0) {\n    s32 i;\n\n    initMenuRecord(arg0);\n    func_80023634(arg0, D_80074BF0, D_800830B0, 6, D_80083300, 0);\n    i = 0;\n    selectMenuEntries[i].a = 0;\n    selectMenuEntries[i].b = 1;\n    selectMenuEntries[i].c = D_8008CEB0;\n    selectMenuEntries[i].d = D_80074C00;\n    i++;\n    selectMenuEntries[i].a = 0;\n    selectMenuEntries[i].b = 1;\n    selectMenuEntries[i].c = D_8008CEB0;\n    selectMenuEntries[i].d = D_80074C0C;\n    i++;\n    selectMenuEntries[i].a = 0;\n    selectMenuEntries[i].b = 1;\n    selectMenuEntries[i].c = assignControllerText;\n    selectMenuEntries[i].d = D_80074C18;\n    i++;\n    for (;;) {\n        if (i < 9) {\n        selectMenuEntries[i].a = 6;\n        selectMenuEntries[i].b = 1;\n        selectMenuEntries[i].c = D_8008CEB0;\n        if (i - 3 < D_8007DA40) {\n            selectMenuEntries[i].d = D_8007F504 + i * 0x5C;\n        } else {\n            selectMenuEntries[i].d = D_80074C1C;\n        }\n            i++;\n            continue;\n        }\n        break;\n    }\n    layoutSelectMenu(D_80083A70, (s32)selectMenuEntries, i);\n    if (D_8007DA40 == 6) {\n        setTempoEventLayout(tempoEventTable, D_8008AFB0, -1, -1, 2);\n    }\n    if (D_8007DA40 == 0) {\n        setTempoEventLayout(D_80081B6C, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0x4C, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0x98, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0xE4, D_8008AFB0, -1, -1, 2);\n    }\n}\n",
   "5951bc2d3c3e138a2105bd07afe6a3c527f3351a1401bcb0da2421991461f605": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid formatOrdinal(char *, s32); /* matched callee */\nM2C_UNK func_80024124();                            /* extern */\nM2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */\nM2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s8 *, s8 *); /* extern */\nextern M2C_UNK D_80076918;\nextern s32 currentPlayer;\nextern s32 playerNameTable[];\nextern s32 D_80082760;\nextern M2C_UNK assignControllerText;\n\ntypedef struct {\n    char pad0[0x18];\n    s32 m18;\n} Rec_func_8002BA18_arg0;\ntypedef struct {\n    char pad0[0x4];\n    s32 m4;\n    char pad8[0x4];\n    s32 mC;\n} Rec_func_8002BA18_D_8008B3C8;\nextern Rec_func_8002BA18_D_8008B3C8 D_8008B3C8;\n\nvoid func_8002BA18(void *arg0) {\n    u8 sp18[0x40];\n    u8 sp58[0x10];\n    u8 sp68[0x18];\n    M2C_UNK *temp_v1;\n    s32 temp_s0;\n    s32 var_v1;\n\n    func_80024124();\n    var_v1 = 0;\n    if (D_80082760 != 0) {\n        var_v1 = (((Rec_func_8002BA18_arg0 *) arg0)->m18) == 0;\n    }\n    if (var_v1 != 0) {\n        temp_s0 = D_8008B3C8.m4;\n        temp_v1 = *(s32 *)((temp_s0 * 4) + D_8008B3C8.mC);\n        *(M2C_UNK **)(sp68 + 0x10) = temp_v1;\n        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x83, *(M2C_UNK **)(sp68 + 0x10));\n        formatOrdinal(sp58, temp_s0 + 1);\n        formatOrdinal(sp68, (M2C_FIELD(playerNameTable[currentPlayer], s8 *, 0x2F) + 1) % 100000);\n        sprintfToBuffer(sp18, &D_80076918, sp58, sp68);\n        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x8E, sp18);\n    }\n}\n",
   "fb0aef0580fb07a5857c0f092cbee856346d06f2f543b09b8336a338609e2c1b": "s32 refillStreamBuffer();\ns32 copyMemory(s8 *, s8 *, s32);\nextern u8 *streamReadPtr;\nextern s8 *D_800A3854;\nextern s32 streamBufLimit;\nextern s32 streamDirectRead;\nextern s8 *D_800A3868;\nextern s32 D_800A386C;\nextern u32 D_800A3880;\nextern u32 D_800A3884;\n\ns32 func_800538D0(void) {\n    s32 temp_s2;\n    s32 var_s2;\n    s32 var_s3;\n    s8 *temp_v0;\n    u32 var_s0;\n    u32 var_s0_2;\n    u32 var_s0_3;\n    u32 var_s1;\n    u32 temp_v1;\n    u32 temp_v1_2;\n    u32 temp_v1_3;\n    s32 old_count;\n\n    var_s1 = D_800A3880;\n    var_s0 = D_800A3884;\n    var_s3 = D_800A386C;\n    temp_s2 = var_s0 & 7;\n    var_s0 -= temp_s2;\n    var_s1 >>= temp_s2;\n    if (var_s0 < 0x10U) {\n        do {\n            if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {\n                temp_v1 = *streamReadPtr;\n                do { streamReadPtr += 1; } while (0);\n                var_s1 |= temp_v1 << var_s0;\n            } else {\n                var_s1 |= (refillStreamBuffer() & 0xFF) << var_s0;\n            }\n            var_s0 += 8;\n        } while (var_s0 < 0x10U);\n    }\n    temp_s2 = var_s1 & 0xFFFF;\n    var_s0_2 = var_s0 - 0x10;\n    var_s1 = var_s1 >> 0x10;\n    if (var_s0_2 < 0x10U) {\n        do {\n            if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {\n                temp_v1_2 = *streamReadPtr;\n                do { streamReadPtr += 1; } while (0);\n                var_s1 |= temp_v1_2 << var_s0_2;\n            } else {\n                var_s1 |= (refillStreamBuffer() & 0xFF) << var_s0_2;\n            }\n            var_s0_2 += 8;\n        } while (var_s0_2 < 0x10U);\n    }\n    if (temp_s2 == (~var_s1 & 0xFFFF)) {\n        var_s1 = var_s1 >> 0x10;\n        temp_s2 = temp_s2 - 1;\n        var_s0_3 = var_s0_2 - 0x10;\n        if (temp_s2 != -1) {\n            do {\n                do { while (var_s0_3 < 8U) {\n                    if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {\n                        temp_v1_3 = *streamReadPtr;\n                        do { streamReadPtr += 1; } while (0);\n                        var_s1 |= temp_v1_3 << var_s0_3;\n                    } else {\n                        var_s1 |= (refillStreamBuffer() & 0xFF) << var_s0_3;\n                    }\n                    var_s0_3 += 8;\n                } } while (0);\n                temp_v0 = D_800A3868 + var_s3;\n                var_s3 += 1;\n                *temp_v0 = (s8) var_s1;\n                if (var_s3 == 0x8000) {\n                    do { do { copyMemory(D_800A3854, D_800A3868, var_s3); } while (0);\n                    D_800A3854 += var_s3; } while (0);\n                    var_s3 = 0;\n                }\n                var_s1 = var_s1 >> 8;\n                temp_s2 -= 1;\n                var_s0_3 -= 8;\n            } while (temp_s2 != -1);\n        }\n        D_800A386C = var_s3;\n        D_800A3880 = var_s1;\n        D_800A3884 = var_s0_3;\n        return 0;\n    }\n    return 3;\n}\n",
-  "9b92c510a2f093e5f92d4b5ee58bd4b21222906ecb283f4be89d446c552cf016": "void releaseFadeTask(void *);\nvoid func_8004F380(s16 *, u32);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern void *fadeTask;\nextern s32 fadeColor;\nextern f32 fadeElapsed;\nextern f32 fadeDuration;\nextern u32 D_8009DB84;\n\ntypedef struct { s16 a; s16 b; s16 c; s16 d; } Quad;\n\nvoid updateScreenFade(void) {\n    Quad dst;\n    Quad src;\n    f32 ft;\n\n    src.a = 0;\n    src.b = 0;\n    src.c = defaultViewWidth - 1;\n    src.d = defaultViewHeight - 1;\n    dst = src;\n\n    fadeElapsed += D_8009DB84 * 0.01666666;\n    if (fadeDuration < fadeElapsed) {\n        fadeElapsed = fadeDuration;\n    }\n    ft = (fadeElapsed / fadeDuration) * 255.0;\n    if (255.0 < ft) {\n        ft = 255.0f;\n    }\n    func_8004F380((s16 *) &dst, fadeColor | ((s32) ft << 0x18));\n    if (fadeElapsed == fadeDuration) {\n        releaseFadeTask(fadeTask);\n        fadeTask = NULL;\n    }\n}\n"
+  "9b92c510a2f093e5f92d4b5ee58bd4b21222906ecb283f4be89d446c552cf016": "void releaseFadeTask(void *);\nvoid func_8004F380(s16 *, u32);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern void *fadeTask;\nextern s32 fadeColor;\nextern f32 fadeElapsed;\nextern f32 fadeDuration;\nextern u32 D_8009DB84;\n\ntypedef struct { s16 a; s16 b; s16 c; s16 d; } Quad;\n\nvoid updateScreenFade(void) {\n    Quad dst;\n    Quad src;\n    f32 ft;\n\n    src.a = 0;\n    src.b = 0;\n    src.c = defaultViewWidth - 1;\n    src.d = defaultViewHeight - 1;\n    dst = src;\n\n    fadeElapsed += D_8009DB84 * 0.01666666;\n    if (fadeDuration < fadeElapsed) {\n        fadeElapsed = fadeDuration;\n    }\n    ft = (fadeElapsed / fadeDuration) * 255.0;\n    if (255.0 < ft) {\n        ft = 255.0f;\n    }\n    func_8004F380((s16 *) &dst, fadeColor | ((s32) ft << 0x18));\n    if (fadeElapsed == fadeDuration) {\n        releaseFadeTask(fadeTask);\n        fadeTask = NULL;\n    }\n}\n",
+  "c3bea4575c967227a97635ccd5e4180755057ef6c1b7b34de92f48a459acdce0": "s32 streamBowler();\nvoid packPlayerRecord(void *, void *, s32);\ns32 streamBowlerRecord();\ns32 streamBowlerStats();\ns32 func_80031FD4();\nextern s32 D_8007DA40;\nextern char playerRecs[];\nextern s32 currentPlayer;\nextern char playerNames[];\nextern s32 D_80082760;\nextern char D_8008AD1C[];\nextern char D_8008AD48[];\nextern char D_8008AE7C[];\nextern char matchModeState[];\ntypedef struct \n{\n  void *m0;\n  s32 m4;\n  s32 m8;\n  char padC[0x1F6];\n  u8 m202;\n} Rec_func_800215AC_arg0;\ntypedef struct \n{\n  char pad0[0x48];\n  void *m48;\n  void *m4C;\n  void *m50;\n} Rec_func_800215AC_D_8007F618;\ntypedef struct \n{\n  char pad0[0x48];\n  void *m48;\n  s32 m4C;\n  void *m50;\n} Rec_func_800215AC_temp_a1;\ninline static void *inline_fn(int arg0)\n{\n  return (void *) arg0;\n}\n\nvoid func_800215AC(void *arg0)\n{\n  u8 *__base_D_8007DA48;\n  u8 *__repair_phase___base_D_8007DA48;\n  s32 __index_D_8007DA48;\n  s32 *temp_a1;\n  char *var_s1_2;\n  char *var_s1_3;\n  s32 temp_a2;\n  s32 temp_fp;\n  s32 temp_v1;\n  s32 var_s0;\n  s32 var_s0_2;\n  s32 var_s0_2_entry;\n  s32 var_s1;\n  s32 var_v0;\n  s32 var_v0_2;\n  void *temp_v0;\n  void *temp_v0_1;\n  void *temp;\n  void *temp2;\n  __base_D_8007DA48 = 0;\n  temp_fp = currentPlayer;\n  if (((Rec_func_800215AC_arg0 *) arg0)->m8 != 0)\n  {\n    var_s0_2_entry = D_80082760;\n  }\n  else\n  {\n    var_s0_2_entry = (s32) ((Rec_func_800215AC_arg0 *) arg0)->m202;\n  }\n  if (var_s0_2_entry != 0)\n  {\n    s32 __block_temp_v1;\n    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m50 = D_8008AD48;\n    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m4C = D_8008AD1C;\n    currentPlayer = 0;\n    ((Rec_func_800215AC_D_8007F618 *) playerNames)->m48 = D_8008AE7C;\n    var_s0 = 0;\n    for (;;)\n    {\n      if (var_s0 < 3)\n      {\n        temp_v0 = arg0;\n        temp_v0_1 = (void *) ((var_s0 * 80) + ((s32) temp_v0));\n        temp_v0_1 += 0x20;\n        ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0_1;\n        ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n        __index_D_8007DA48 = currentPlayer * 0x1C4;\n        __repair_phase___base_D_8007DA48 = playerRecs;\n        streamBowler(__repair_phase___base_D_8007DA48 + __index_D_8007DA48, playerNames, var_s0);\n        var_s0 += 1;\n        continue;\n      }\n      break;\n    }\n\n    packPlayerRecord(playerNames, playerRecs, 1);\n  }\n  else\n  {\n    currentPlayer = 0;\n    while (1)\n    {\n      if (currentPlayer < D_8007DA40)\n      {\n        temp2 = (void *) ((currentPlayer * 0x50) + ((s32) arg0));\n        temp_v0 = (void *) temp2; temp_v0 = (void *) (((char *) temp_v0) + ((s32) 0x20));\n        temp_a1 = (currentPlayer * 0x5C) + playerNames;\n        temp_v1 = currentPlayer * 0x2C;\n        ((Rec_func_800215AC_temp_a1 *) temp_a1)->m50 = (void *) (temp_v1 + D_8008AD48);\n        ((Rec_func_800215AC_temp_a1 *) temp_a1)->m4C = 0;\n        ((Rec_func_800215AC_temp_a1 *) temp_a1)->m48 = (void *) (temp_v1 + D_8008AE7C);\n        ((Rec_func_800215AC_arg0 *) arg0)->m0 = temp_v0;\n        ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n        streamBowler((currentPlayer * 0x1C4) + playerRecs, temp_a1, 2, temp_v0);\n        ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n        ((Rec_func_800215AC_arg0 *) arg0)->m0 = inline_fn(((currentPlayer * 0x50) + ((s32) arg0)) + 0x12BC);\n        streamBowler((currentPlayer * 0x1C4) + playerRecs, (currentPlayer * 0x5C) + playerNames, 2);\n        packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);\n        currentPlayer += 1;\n      }\n      else\n      {\n        break;\n      }\n    }\n\n  }\n  ((Rec_func_800215AC_arg0 *) arg0)->m0 = (void *) (arg0 + 0x200);\n  ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;\n  func_80031FD4(matchModeState);\n  do\n  {\n    var_s0_2 = 0;\n  }\n  while (0);\n  var_s1_2 = playerNames;\n  do\n  {\n    streamBowlerRecord(var_s1_2);\n    var_s0_2 += 1;\n    var_s1_2 += 0x5C;\n  }\n  while (var_s0_2 < 0x64);\n  do\n  {\n    var_s0_2 = 0;\n  }\n  while (0);\n  var_s1_3 = D_8008AE7C;\n  do\n  {\n    streamBowlerStats(var_s1_3);\n    var_s0_2 += 1;\n    var_s1_3 += 0x2C;\n  }\n  while (var_s0_2 < 7);\n  currentPlayer = temp_fp;\n}\n\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
