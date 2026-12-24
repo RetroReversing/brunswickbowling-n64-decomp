@@ -4053,14 +4053,6 @@
   "score_after": 1575
  },
  {
-  "function": "func_8002B6C4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796371499.1146638,
-  "score_before": 1030,
-  "score_after": 880
- },
- {
   "function": "initPlayerSlot",
   "text": "Profile probe: this saved C scores 1868 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (402 functions of this project were built with it), 3095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -12144,15 +12136,6 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:60f300ccf2402e3ef2f9c830b3f88877cbd45c95aba62e7788745406578534f6"
- },
- {
-  "function": "func_8002B6C4",
-  "text": "Best candidate score 1345 (saved best 770 from older source, not this one). Structure is right: nested if on arg2 (>=0x209, >=0x20B, ==0x20B) with vtable call via p=&D_800891B0 (struct {s32 val; void *vt;}, p->vt at +4, s16 at vt+8, fn at vt+0xC), then func_80022B18/func_80022AF4 and store of D_80083430 to arg0+0x34, then func_80047948(D_8008FD78, 0,0,0) and tail func_80023FBC(arg0, arg1&0xFF, arg2, arg3). Remaining diffs: register allocation (target saves arg0 in s3 and arg1 in s2; candidate swaps them), and the target loads 0.0 via mtc1 $zero,$f0 / mfc1 $a1 for the 3 trailing args of func_80047948 (passing 0.0f made the frame grow to 0x38, worse). Next step: try compile_patch to swap which of arg0/arg1 is held in s2/s3, e.g. by reading arg1 into a local before the first call, and try the float-zero args via a local `f32 z = 0.0f` with a double-like cast.",
-  "by": "claude-haiku-69",
-  "created_at": 1797179420.227911,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:180b587d191d79b4037a40643cf9bbd26a58020cdb9662f3c9bb3a374188fca2"
  },
  {
   "function": "func_80057DC0",
@@ -20769,5 +20752,22 @@
   "score_before": 560,
   "score_after": 2980,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86af5ec6e0dfe9b22cc876b76cb915f31d1dc59b01eda7cfd6ea77d74f3be194"
+ },
+ {
+  "function": "func_8002B6C4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796371499.1146638,
+  "score_before": 1030,
+  "score_after": 880
+ },
+ {
+  "function": "func_8002B6C4",
+  "text": "Best candidate score 1345 (saved best 770 from older source, not this one). Structure is right: nested if on arg2 (>=0x209, >=0x20B, ==0x20B) with vtable call via p=&D_800891B0 (struct {s32 val; void *vt;}, p->vt at +4, s16 at vt+8, fn at vt+0xC), then func_80022B18/func_80022AF4 and store of D_80083430 to arg0+0x34, then func_80047948(D_8008FD78, 0,0,0) and tail func_80023FBC(arg0, arg1&0xFF, arg2, arg3). Remaining diffs: register allocation (target saves arg0 in s3 and arg1 in s2; candidate swaps them), and the target loads 0.0 via mtc1 $zero,$f0 / mfc1 $a1 for the 3 trailing args of func_80047948 (passing 0.0f made the frame grow to 0x38, worse). Next step: try compile_patch to swap which of arg0/arg1 is held in s2/s3, e.g. by reading arg1 into a local before the first call, and try the float-zero args via a local `f32 z = 0.0f` with a double-like cast.",
+  "by": "claude-haiku-69",
+  "created_at": 1797179420.227911,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:180b587d191d79b4037a40643cf9bbd26a58020cdb9662f3c9bb3a374188fca2"
  }
 ]
