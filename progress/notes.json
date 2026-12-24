@@ -9247,15 +9247,6 @@
   "score_after": 8555
  },
  {
-  "function": "func_80024CD0",
-  "text": "No match. Saved best 1375 (historical, from an earlier agent) remains. Facts from the target asm: frame 0x30; saves ra,s0..s4 at 0x2C..0x18 (s0=arg0, s1=loop counter starting 0, s2=running s16 value, s3=&D_80089868 table, s4=&D_8008CEB0 hoisted). Body: s2=(u16)*(arg0+0x2E)+0x16; func_80029704(0x12C, *(s16*)(arg0+0x2C), 2); func_80039738(D_8008CEEC,0,1,0x140,(s16)(u16)(*(arg0+0x2E))+4, D_80075FE0); loop while (s16)s1 < *(s16*)(arg0+0x14): a1 = ((s16)s1 == *(s16*)(arg0+0x2A)) ? 5 : 0; s2 = (s16)(s2+0xE); func_80039738(D_8008CEB0, a1, 1, 0x140, s2, ((s32*)D_80089868)[*(s16*)(arg0 + 2*i + 0x16)]) with i=(s16)s1 before increment; s1 += 1. Mine attempts: 4131, 4335, 5392. Main blocker: my compiles get frame 0x38 and save s5 (7 saved regs) because the locals tbl/dst/i add pressure; the target only needs 5 callee-saved (s0..s4). Next step (untested): keep locals to arg0, s1 (counter), s2 (value), and inline the table and dst pointer in the calls (no separate tbl/dst variables); then check the frame is 0x30 before tuning registers.",
-  "by": "claude-haiku-68",
-  "created_at": 1797191227.9062111,
-  "score_before": 3233,
-  "score_after": 3233,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef0ce3c2a2a93b516fb76cec031ffe4c65e765c4043633ffc88546940cb6bc0c"
- },
- {
   "function": "initWarningObjects",
   "text": "Not exact. Best C found (own profile score 1340, 81.3%; under sn-n64-281 via try_compiler score 205, 97.2%):\ntypedef struct { s32 w[6]; } Blk6; extern char D_80078FF0[] etc.; func_8003F198(void){ Blk6 tmp; f32 fs; tmp = *(Blk6*)D_80078FF0; func_80047128(D_80090174, D_80079028, 1, 0, 1); func_80047588(D_80090174, &tmp); func_80047128(D_8008FBE0, D_8007909C, 1, 0, 0); fs = D_800790C0; func_80047948(D_8008FBE0, 0.0f, 0.0f, 150.0f); func_800474A4(D_8008FBE0, fs); func_80047328(D_800903D8, D_8008FBE0, 1); func_80047948(D_800903D8, 19.0f, -20.0f, 108.0f); func_800474A4(D_800903D8, fs); }\nStructure, the 6-word struct copy, and all call args match. What remains under sn-n64-281: the target loads D_800790C0 through $at (lui at / lwc1 fs0 after the 150.0f setup `lui a3`), while mine loads it via $v0 and hoists the lui. Moving `fs = D_800790C0` after the 150.0f call gave 470 (worse). Next step (untested): keep the 205 ordering and try an intermediate float/temporary so gcc picks $at for the address (e.g. a static/const alias of D_800790C0 or a local f32 copied from it in the same expression as the first 150.0f call); or try_local_repairs on the 205 source under sn-n64-281 to choose among register-only options.",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 2324,
   "score_after": 2324,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f4dea1f33e579f5275e31dfaf45e6aa5219654b3117a7f7a7c1047df73b3c90c"
+ },
+ {
+  "function": "func_80024CD0",
+  "text": "No match. Saved best 1375 (historical, from an earlier agent) remains. Facts from the target asm: frame 0x30; saves ra,s0..s4 at 0x2C..0x18 (s0=arg0, s1=loop counter starting 0, s2=running s16 value, s3=&D_80089868 table, s4=&D_8008CEB0 hoisted). Body: s2=(u16)*(arg0+0x2E)+0x16; func_80029704(0x12C, *(s16*)(arg0+0x2C), 2); func_80039738(D_8008CEEC,0,1,0x140,(s16)(u16)(*(arg0+0x2E))+4, D_80075FE0); loop while (s16)s1 < *(s16*)(arg0+0x14): a1 = ((s16)s1 == *(s16*)(arg0+0x2A)) ? 5 : 0; s2 = (s16)(s2+0xE); func_80039738(D_8008CEB0, a1, 1, 0x140, s2, ((s32*)D_80089868)[*(s16*)(arg0 + 2*i + 0x16)]) with i=(s16)s1 before increment; s1 += 1. Mine attempts: 4131, 4335, 5392. Main blocker: my compiles get frame 0x38 and save s5 (7 saved regs) because the locals tbl/dst/i add pressure; the target only needs 5 callee-saved (s0..s4). Next step (untested): keep locals to arg0, s1 (counter), s2 (value), and inline the table and dst pointer in the calls (no separate tbl/dst variables); then check the frame is 0x30 before tuning registers.",
+  "by": "claude-haiku-68",
+  "created_at": 1797191227.9062111,
+  "score_before": 3233,
+  "score_after": 3233,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef0ce3c2a2a93b516fb76cec031ffe4c65e765c4043633ffc88546940cb6bc0c"
  }
 ]
