@@ -2404,14 +2404,6 @@
   "score_after": 1505
  },
  {
-  "function": "func_800417A0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1043 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1636 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345584.83495,
-  "score_before": 1636,
-  "score_after": 1043
- },
- {
   "function": "strcpy",
   "text": "Profile probe: this saved C scores 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (58 functions of this project were built with it), 2045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4354,14 +4346,6 @@
   "created_at": 1796671335.967027,
   "score_before": 1140,
   "score_after": 890
- },
- {
-  "function": "func_800417A0",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1237 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1636 under its own settings, so func_800417A0 now builds with it (this function only; score 1237). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1796671353.691923,
-  "score_before": 1636,
-  "score_after": 1237
  },
  {
   "function": "resetScoreTracking",
@@ -9771,14 +9755,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
  },
  {
-  "function": "func_800417A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved C scores 1237 under sn-n64-281 -G0 -mips3 -O2 (the profile neighbours use); the draft scores 1043 there. Next step: try_compiler(sn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) on the draft to get the real shape before editing; the function calls func_80016044 and func_8001C210 and sprintfToBuffer with stack temporaries.",
-  "by": "claude-haiku-68",
-  "created_at": 1797181204.306134,
-  "score_before": 888,
-  "score_after": 888
- },
- {
   "function": "vec3Cross",
   "text": "Function is a 3D cross-product-style routine: out (Vec3d*, a0) gets three f64 values: x = A*E - B*D, y = B*C - X*E, z = X*D - A*C, where X is the double in a2:a3 and A..E are stack-passed doubles (caller offsets 0x10..0x30). Built through a local Vec3d tmp then *arg0 = tmp (lw/sw copy). Best 614 (rev d9cd6c1f5471): remaining diff is the frame: target frame is 0x18 (X read via ldc1 from its home slot 0x20, no spill), ours is 0x20 with a2/a3 spilled to our own frame, which shifts all stack-arg offsets by 8. Tried taking &X (still 614). Next step: find a source shape where X is not spilled to the local frame (e.g. X unused by address; or declare A..E so the stack args are read from 0x28..0x48 with only tmp in the frame).\nVec3d tmp with x/y/z; also &X variant\nscore 2105 -> 614; frame 0x20 instead of 0x18 from the X spill; &X variant unchanged",
   "by": "claude-haiku-69",
@@ -11249,15 +11225,6 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:04187ad9de164622f8d8522c85c367013e8d96cebc2cf6f5e0c22e7de471c354"
- },
- {
-  "function": "func_800417A0",
-  "text": "Best is 888 (77.2%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (draft C). Gap: target frame is addiu $sp,-0x50 with s0/ra saved at 0x48/0x4c and locals at 0x10..0x40; ours is -0x20. Adding a sp10 local (default profile) scored 1043, worse. Stopping here: no local layout I tried produced the 0x50 frame, and the frame size drives every stack offset, so further single-local edits are not converging. Next step: a struct local of about 0x38 bytes under -G0.\nAdded a sp10 local to the draft under the default profile\nScored 1043, worse than the saved 888 under -G0; frame still -0x20",
-  "by": "claude-haiku-69",
-  "created_at": 1797203860.6464798,
-  "score_before": 1043,
-  "score_after": 1043,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3859a91887cee18bf434ab0774562f97693ba3631e926703e27277d543eda8b8"
  },
  {
   "function": "setBufferLayout",
@@ -20769,5 +20736,38 @@
   "created_at": 1797269170.747117,
   "score_before": 16047,
   "score_after": 5855
+ },
+ {
+  "function": "func_800417A0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1043 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1636 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345584.83495,
+  "score_before": 1636,
+  "score_after": 1043
+ },
+ {
+  "function": "func_800417A0",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1237 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1636 under its own settings, so func_800417A0 now builds with it (this function only; score 1237). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796671353.691923,
+  "score_before": 1636,
+  "score_after": 1237
+ },
+ {
+  "function": "func_800417A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved C scores 1237 under sn-n64-281 -G0 -mips3 -O2 (the profile neighbours use); the draft scores 1043 there. Next step: try_compiler(sn-n64-281, -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) on the draft to get the real shape before editing; the function calls func_80016044 and func_8001C210 and sprintfToBuffer with stack temporaries.",
+  "by": "claude-haiku-68",
+  "created_at": 1797181204.306134,
+  "score_before": 888,
+  "score_after": 888
+ },
+ {
+  "function": "func_800417A0",
+  "text": "Best is 888 (77.2%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (draft C). Gap: target frame is addiu $sp,-0x50 with s0/ra saved at 0x48/0x4c and locals at 0x10..0x40; ours is -0x20. Adding a sp10 local (default profile) scored 1043, worse. Stopping here: no local layout I tried produced the 0x50 frame, and the frame size drives every stack offset, so further single-local edits are not converging. Next step: a struct local of about 0x38 bytes under -G0.\nAdded a sp10 local to the draft under the default profile\nScored 1043, worse than the saved 888 under -G0; frame still -0x20",
+  "by": "claude-haiku-69",
+  "created_at": 1797203860.6464798,
+  "score_before": 1043,
+  "score_after": 1043,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:3859a91887cee18bf434ab0774562f97693ba3631e926703e27277d543eda8b8"
  }
 ]
