@@ -2885,14 +2885,6 @@
   "score_after": 730
  },
  {
-  "function": "func_800139FC",
-  "text": "Profile probe: this saved C scores 1315 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345676.787114,
-  "score_before": 2120,
-  "score_after": 1315
- },
- {
   "function": "func_80034918",
   "text": "Profile probe: this saved C scores 2940 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4441 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4347,14 +4339,6 @@
   "created_at": 1796368921.97414,
   "score_before": 2092,
   "score_after": 1575
- },
- {
-  "function": "func_800139FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796370661.2859032,
-  "score_before": 2120,
-  "score_after": 1255
  },
  {
   "function": "func_8002B6C4",
@@ -14513,15 +14497,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8a43a977875d9ffbafd14756c2fbd912c3b802fd866af5ea665fa6b8e2118372"
  },
  {
-  "function": "func_800139FC",
-  "text": "Not matched. Clean rewrite (eq = D_80082780 == arg0; mode = eq*2 or 9 if arg0->0x20; old/new D_8008D8E8 swap with arg0->0x44; three func_8003732C calls; eq-branch writes D_8008BD10 then calls func_80037310; dst = D_8008BE90 or D_8008BD50; func_80039738 with (s16) casts) scores 3410, worse than saved 2120. Target keeps v=arg0->0x40 in v1 and loads D_8008D8E8 into v0 before the first call; the candidate reloads 0x40 and hoists lui differently. Differences are mostly register/schedule plus a missing move a1,v1 before the first call. Next step: keep v in a named local used for the first func_8003732C arg, and load old=D_8008D8E8 before the D_8008D8E8 store so the lui for D_8008D8E8 is hoisted into a2; then test D_8008BD10/D_8008BE90 address order.",
-  "by": "claude-haiku-69",
-  "created_at": 1797192408.92627,
-  "score_before": 3250,
-  "score_after": 3250,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd129d08e76b0675b798edbbe31c4946b7baab301e27e1941f019dd806f8115b"
- },
- {
   "function": "initTournamentMenu",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claim released unworked when the session was stopped. The machine draft is the only candidate; no compile was run on it.",
   "by": "claude-haiku-69",
@@ -16674,14 +16649,6 @@
   "created_at": 1797268198.029751,
   "score_before": 2993,
   "score_after": 2418
- },
- {
-  "function": "func_800139FC",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1505 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2105 under its own settings, so func_800139FC now builds with it (this function only; score 1505). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268199.791681,
-  "score_before": 2105,
-  "score_after": 1505
  },
  {
   "function": "func_8001FE40",
@@ -20769,5 +20736,38 @@
   "created_at": 1797267741.829273,
   "score_before": 1002,
   "score_after": 752
+ },
+ {
+  "function": "func_800139FC",
+  "text": "Profile probe: this saved C scores 1315 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345676.787114,
+  "score_before": 2120,
+  "score_after": 1315
+ },
+ {
+  "function": "func_800139FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1255 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796370661.2859032,
+  "score_before": 2120,
+  "score_after": 1255
+ },
+ {
+  "function": "func_800139FC",
+  "text": "Not matched. Clean rewrite (eq = D_80082780 == arg0; mode = eq*2 or 9 if arg0->0x20; old/new D_8008D8E8 swap with arg0->0x44; three func_8003732C calls; eq-branch writes D_8008BD10 then calls func_80037310; dst = D_8008BE90 or D_8008BD50; func_80039738 with (s16) casts) scores 3410, worse than saved 2120. Target keeps v=arg0->0x40 in v1 and loads D_8008D8E8 into v0 before the first call; the candidate reloads 0x40 and hoists lui differently. Differences are mostly register/schedule plus a missing move a1,v1 before the first call. Next step: keep v in a named local used for the first func_8003732C arg, and load old=D_8008D8E8 before the D_8008D8E8 store so the lui for D_8008D8E8 is hoisted into a2; then test D_8008BD10/D_8008BE90 address order.",
+  "by": "claude-haiku-69",
+  "created_at": 1797192408.92627,
+  "score_before": 3250,
+  "score_after": 3250,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cd129d08e76b0675b798edbbe31c4946b7baab301e27e1941f019dd806f8115b"
+ },
+ {
+  "function": "func_800139FC",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1505 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2105 under its own settings, so func_800139FC now builds with it (this function only; score 1505). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268199.791681,
+  "score_before": 2105,
+  "score_after": 1505
  }
 ]

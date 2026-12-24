@@ -123628,6 +123628,108 @@
    "vram": 2147805524,
    "unit": "code_80044808_04E83C",
    "mode": "rom"
+  },
+  "func_800139FC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "119081116a12457bbfec65d85bef1f1189f65e6cf72a072fb6bdef52e5139541",
+   "recorded_at": 1798067574.6541572,
+   "attempt_id": 184683632818,
+   "source_sha256": "30796bbe72a05ee53c147152b9e81398e1d3655ff65e72124844fc0e634eb8ca",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "4e6f6dfb0c515796ad79f518575171184eed4aca338a7852104d30ab576c657f",
+   "relocations_sha256": "4b6575129b91faddc838f2ab53597525e4fdf666e6bd39f7a81806765a3799d8",
+   "vram": 2147564028,
+   "unit": "code_8000EBB0_013824",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -125283,7 +125385,8 @@
   "34aaa0b8b853a3dfa6e049154975685c7641a2223f4e91701789e8846510cc7c": "typedef struct {\n    u8 pad[0x50];\n    s32 len;\n    u8 *text;\n    s32 pos;\n    s32 timer;\n    s32 done;\n    s32 spacing[3];\n} Credits;\nextern Credits D_80083190;\nextern u8 D_8008CF28[], D_8008CEB0[], D_8008CEEC[];\nvoid drawTextLine(void *, u32, s32, s32, s16, u8 *);\ns32 stringLength(void *);\nvoid emptySpriteHook(void);\n\nvoid func_8001CB70(void) {\n    s32 y;\n    s32 p;\n    u32 n;\n    u32 color;\n    void *font;\n    u8 ch;\n\n    if (D_80083190.done == 0) {\n        D_80083190.timer--;\n        if (D_80083190.timer < 0x23 || D_80083190.text[D_80083190.pos] == 'W' || D_80083190.text[D_80083190.pos] == '#') {\n            ch = D_80083190.text[D_80083190.pos];\n            if (ch != '#') {\n                if (ch == 'P' || ch == 'W') {\n                    D_80083190.pos++;\n                }\n                n = D_80083190.text[D_80083190.pos] - '0';\n                if (n >= 3) {\n                    n = 0;\n                }\n                D_80083190.timer += D_80083190.spacing[n];\n            }\n            for (;;) {\n                u8 *str;\n                p = D_80083190.pos;\n                str = D_80083190.text + p;\n                p += 2;\n                p += stringLength(str);\n                D_80083190.pos = p;\n                if (p >= D_80083190.len) goto finished;\n                if (D_80083190.text[p] != 'W' && D_80083190.text[p] != '#') break;\n            }\n            if (D_80083190.pos >= D_80083190.len) {\n            finished:\n                D_80083190.done = 1;\n            }\n        }\n        y = D_80083190.timer;\n        p = D_80083190.pos;\n        while (y < 0xD5) {\n            if (p >= D_80083190.len) {\n                break;\n            }\n            ch = D_80083190.text[p];\n            if (ch == 0) {\n                n = 0;\n            } else {\n                if (ch == 'P') {\n                    p++;\n                } else if (ch == 'W') {\n                    p++;\n                }\n                n = D_80083190.text[p] - '0';\n                if (n >= 3) {\n                    n = 0;\n                }\n                color = D_80083190.text[p + 1] - 'A';\n                if (color >= 0xB) {\n                    color = 0;\n                }\n                if (n == 0) {\n                    drawTextLine(D_8008CF28, color, 1, 0x140, y, D_80083190.text + p + 2);\n                } else if (n == 1) {\n                    drawTextLine(D_8008CEB0, color, 1, 0x140, y, D_80083190.text + p + 2);\n                } else {\n                    drawTextLine(D_8008CEEC, color, 1, 0x140, y, D_80083190.text + p + 2);\n                }\n            }\n            y += D_80083190.spacing[n];\n            do {\n                {\n                    s32 next = p + 2;\n                    p = next + stringLength(D_80083190.text + p);\n                }\n            } while (D_80083190.pos < D_80083190.len && (D_80083190.text[p] == 'W' || D_80083190.text[p] == '#'));\n        }\n    }\n    emptySpriteHook();\n}\n",
   "1084e96563b786ce502cd78d9e32dc95d6925967d92fbc4239acc238a94a8742": "/* identical to alFxParamHdl in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80091D48 in NUCLEARSTRIKE64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in NBA Live 99 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in NBA LIVE 2000 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80029AB8 in WORMS ARMAGEDDON (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80058828 in PAPERBOY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in PGA European Tour (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008ED58 in MICROMACHINES64TURBO (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8001A948 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80097C68 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800A3A18 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8008DC38 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80011904 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80006C38 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8004C084 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8027E83C in SCARS (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in Starshot (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800195F8 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in V-RALLY (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007FE34 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800B811C in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */\n/* identical to alFxParamHdl in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80017624 in Forsaken (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in alFxParamHdl in V-RALLY-PAL (matched), with its names changed by decompdecomp */\n/* Per-voice effect parameter slot. Written by alFxParamHdl; field meanings are partly open. */\ntypedef struct AlFxParam {\n    s32 start;      /* 0x00: masked address, low 3 bits cleared */\n    s32 end;        /* 0x04: masked address, low 3 bits cleared */\n    s16 v8, vA, vC, vE;\n    f32 rate;       /* 0x10 */\n    s32 p14, p18;\n    f32 decay;      /* 0x1C: per-sample decay step */\n    void *buf;      /* 0x20: s16 buffer, filled by initLowPassFilter */\n    s32 p24;\n} AlFxParam;\n\n/* Effect bank: parameter table lives at +0x20. */\ntypedef struct AlFxBank {\n    u8 pad00[0x20];\n    AlFxParam *params;\n} AlFxBank;\n\nextern u8 *audioSynthBlock;\nextern f64 D_8007A440;\nextern f64 D_8007A448;\n\nvoid initLowPassFilter(void *);\n\n/* Writes one field of effect parameter slot (id - 2): id picks the slot\n * (8 fields per slot), and the field index picks what is stored. */\ns32 alFxParamHdl(AlFxBank *bank, s32 id, s32 *src) {\n    s32 n = id - 2;\n    s32 field = n % 8;\n    s32 val;\n\n    id = n / 8;\n    val = *src;\n    switch (field) {\n    case 0:\n        bank->params[id].start = val & ~7;\n        break;\n    case 1:\n        bank->params[id].end = val & ~7;\n        break;\n    case 3:\n        bank->params[id].v8 = val;\n        break;\n    case 2:\n        bank->params[id].vA = val;\n        break;\n    case 4:\n        bank->params[id].vC = val;\n        break;\n    case 5:\n        bank->params[id].rate = (f32)((f64)((f32)val / 1000.0f) * 2.0 / (f64)*(s32 *)(audioSynthBlock + 0x44));\n        break;\n    case 6: {\n        f64 t = (f64)(f32)val / D_8007A440;\n        s32 diff = bank->params[id].end - bank->params[id].start;\n        f64 d = (f64)diff;\n        if (diff < 0) {\n            d += D_8007A448;\n        }\n        bank->params[id].decay = (f32)(t * d);\n        break;\n    }\n    case 7:\n        if (bank->params[id].buf != NULL) {\n            *(s16 *)bank->params[id].buf = val;\n            initLowPassFilter(bank->params[id].buf);\n        }\n        break;\n    }\n    return 0;\n}\n",
   "d8775a0e2e076cd20aba6a135f44e00ba56fd7769ccc007e02b0f6f35c9e0986": "s32 normalizeVec3d();\nextern f64 D_800734A0;\nextern f64 D_800734A8;\nextern char D_8007C508[];\n\ntypedef struct Rec_func_80010A28_a1 {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n} Rec_func_80010A28_a1;\ntypedef struct Rec_func_80010A28_a2 {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n} Rec_func_80010A28_a2;\ntypedef struct Rec_func_80010A28_rec {\n    u8 pad0[0x18];\n    f64 m18;\n    f64 m20;\n    f64 m28;\n    u8 pad30[0x20];\n    f64 m50;\n    f64 m58;\n    f64 m60;\n    f64 m68;\n    f64 m70;\n    f64 m78;\n} Rec_func_80010A28_rec;\nvoid func_80010A28(s32 arg0, void *arg1, void *arg2)\n{\n    s32 off;\n    f64 cc[3];\n    f64 t;\n    f64 k;\n    f64 r68;\n    Rec_func_80010A28_rec *rec;\n    Rec_func_80010A28_a1 *a1;\n    Rec_func_80010A28_a2 *a2;\n\n    a1 = (char *)arg1;\n    a2 = (char *)arg2;\n    off = arg0 * 0xC8;\n    normalizeVec3d(off + (s32)D_8007C508);\n    cc[0] = (a1->m8 * a2->m10) - (a1->m10 * a2->m8);\n    cc[1] = (a1->m10 * a2->m0) - (a1->m0 * a2->m10);\n    cc[2] = (a1->m0 * a2->m8) - (a1->m8 * a2->m0);\n    rec = (char *)D_8007C508 - 0x18 + off;\n    t = ((rec->m18 * cc[0]) + (rec->m20 * cc[1]) + (rec->m28 * cc[2])) * D_800734A0;\n    k = D_800734A8;\n    rec->m68 += t * rec->m18;\n    rec->m70 += t * rec->m20;\n    rec->m78 += t * rec->m28;\n    rec->m68 += cc[0] * k;\n    rec->m70 += cc[1] * k;\n    rec->m78 += cc[2] * k;\n    rec->m50 += a2->m0;\n    rec->m58 += a2->m8;\n    rec->m60 += a2->m10;\n}\n",
-  "4c62fc4dde948c8be96abdb72fc772e6b1b3710d08009b9a91fa5be57ca15917": "typedef struct { u32 a; u32 b; } __attribute__((packed)) PkPair;\ns32 spawnSprite(void *, s32);\nvoid func_8004E954(u8 *arg0) {\n PkPair sp10;\n *(u16 *)(arg0 + 0x78) = (u16)((s16)*(u16 *)(arg0 + 0x78) >> 1);\n *(u16 *)(arg0 + 0x94) = (u16)((s16)*(u16 *)(arg0 + 0x94) >> 1);\n sp10 = *(PkPair *)(arg0 + 0x74);\n *(u16 *)((u8 *)&sp10) = *(u16 *)((u8 *)&sp10) + *(u16 *)(arg0 + 0x78);\n spawnSprite(&sp10, 0x3FFF);\n}"
+  "4c62fc4dde948c8be96abdb72fc772e6b1b3710d08009b9a91fa5be57ca15917": "typedef struct { u32 a; u32 b; } __attribute__((packed)) PkPair;\ns32 spawnSprite(void *, s32);\nvoid func_8004E954(u8 *arg0) {\n PkPair sp10;\n *(u16 *)(arg0 + 0x78) = (u16)((s16)*(u16 *)(arg0 + 0x78) >> 1);\n *(u16 *)(arg0 + 0x94) = (u16)((s16)*(u16 *)(arg0 + 0x94) >> 1);\n sp10 = *(PkPair *)(arg0 + 0x74);\n *(u16 *)((u8 *)&sp10) = *(u16 *)((u8 *)&sp10) + *(u16 *)(arg0 + 0x78);\n spawnSprite(&sp10, 0x3FFF);\n}",
+  "30796bbe72a05ee53c147152b9e81398e1d3655ff65e72124844fc0e634eb8ca": "void queueRecordDraw(void *);\nvoid setSpriteMode(void *, s32);\ns32 drawTextLine(void *, s32, s32, s16, s16, s32);\nextern s32 tempoEventObj;\nextern s32 D_8008CEB0;\nextern s32 hudSuppressFlag;\ntypedef struct {\n    char pad0[0x14];\n    s32 m14;\n    u16 m18;\n    u16 m1A;\n    char pad1C[0x4];\n    s32 m20;\n    char pad24[0x1C];\n    s32 m40;\n    s32 m44;\n} Rec;\ntypedef struct {\n    char pad0[0x10];\n    u16 m10;\n    u16 m12;\n} Spr;\nextern Spr D_8008BD10, D_8008BD50, D_8008BE90;\n\nvoid func_800139FC(Rec *arg0) {\n    s32 sel;\n    s32 style;\n    s32 x, y;\n\n    sel = tempoEventObj == (s32) arg0;\n    style = sel * 2;\n    if (arg0->m20 != 0) {\n        style = 9;\n    }\n    if (arg0->m40 != -1) {\n        arg0->m44 = hudSuppressFlag;\n        hudSuppressFlag = arg0->m40;\n        setSpriteMode(&D_8008BD10, arg0->m40);\n        setSpriteMode(&D_8008BE90, arg0->m40);\n        setSpriteMode(&D_8008BD50, arg0->m40);\n    }\n    if (sel != 0) {\n        x = arg0->m18; y = arg0->m1A;\n        D_8008BD10.m10 = x; D_8008BD10.m12 = y;\n        queueRecordDraw(&D_8008BD10);\n        x = arg0->m18 + 0xA; y = arg0->m1A + 4;\n        D_8008BE90.m10 = x; D_8008BE90.m12 = y;\n        queueRecordDraw(&D_8008BE90);\n    } else {\n        x = arg0->m18; y = arg0->m1A;\n        D_8008BD50.m10 = x; D_8008BD50.m12 = y;\n        queueRecordDraw(&D_8008BD50);\n    }\n    drawTextLine(&D_8008CEB0, style, 0, arg0->m18 + 0x1E, arg0->m1A + 1, arg0->m14);\n    if (arg0->m40 != -1) {\n        hudSuppressFlag = arg0->m44;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
