@@ -8259,15 +8259,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a661b11c10c1753143a0b212347946c28d03d7eb53793d896137366af61ebd19"
  },
  {
-  "function": "func_8004E24C",
-  "text": "Target calls guOrtho (jal guOrtho), not func_800663F0 as the m2c draft assumes. Arg layout from the asm: a0=arg0+((D_8009CD84<<6)+0xA0), a1/a2/a3 are the -/+ products (stack 0x10=fa0, 0x14=D_80079BF8). Draft with a guOrtho prototype scored 2286 (saved best 1681 from the m2c draft). Splitting the scale into D_80079BEC/BF0/BF4 products scored 4610, worse: it adds mul.s ops the target does not have, and the target loads only D_80079BEC once into $f4. Tried, no gain: separate-local scale variant (2286), multi-constant product (4610). Next step: keep the m2c draft's single-product structure, swap only the function name to guOrtho, and fix the argument count (guOrtho takes 8 args; the target passes 4 in a1-a3 plus stack), before touching the constant expressions.",
-  "by": "claude-haiku-68",
-  "created_at": 1797181781.332225,
-  "score_before": 2315,
-  "score_after": 2286,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:abcc67a75987aba284700c57469d10a73bfe1fa5d849218ecc961d7a25b70d1f"
- },
- {
   "function": "freeMatchingScoreNode",
   "text": "Not matched. Best saved score 240 (revision 68693bda6c16b9024c0c, m2c-style var_s1/var_s2 loop). Clean do-while rewrite with u32 i scores 1768 (revision 3e8b4a1fb59c4c1c642d), same as s32 i. Target keeps arg0 in $s5 (frame 0x30, saves s0-s5, ra) and CSEs the hi halves of &D_8009C8A0 and &D_8009C898 into $s3/$s4 across calls; candidates use a 0x28 frame and reload lui per use. Tried: loop as do-while vs. for/break, u32 vs s32 counter, pointer walk p++. Next step: untested \u2014 make the global addresses live across calls (e.g. local pointer to D_8009C8A0 or D_8009C898 used on both paths) to force the extra saved registers.\ndo-while/for-break loop variants with u32 or s32 counter and pointer walk\nscore 1768 for clean rewrites; saved best 240 unchanged",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "created_at": 1797274468.68555,
   "score_before": 1685,
   "score_after": 1685
+ },
+ {
+  "function": "func_8004E24C",
+  "text": "Target calls guOrtho (jal guOrtho), not func_800663F0 as the m2c draft assumes. Arg layout from the asm: a0=arg0+((D_8009CD84<<6)+0xA0), a1/a2/a3 are the -/+ products (stack 0x10=fa0, 0x14=D_80079BF8). Draft with a guOrtho prototype scored 2286 (saved best 1681 from the m2c draft). Splitting the scale into D_80079BEC/BF0/BF4 products scored 4610, worse: it adds mul.s ops the target does not have, and the target loads only D_80079BEC once into $f4. Tried, no gain: separate-local scale variant (2286), multi-constant product (4610). Next step: keep the m2c draft's single-product structure, swap only the function name to guOrtho, and fix the argument count (guOrtho takes 8 args; the target passes 4 in a1-a3 plus stack), before touching the constant expressions.",
+  "by": "claude-haiku-68",
+  "created_at": 1797181781.332225,
+  "score_before": 2315,
+  "score_after": 2286,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:abcc67a75987aba284700c57469d10a73bfe1fa5d849218ecc961d7a25b70d1f"
  }
 ]
