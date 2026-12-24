@@ -1,0 +1,123 @@
+typedef struct { u32 w0; u32 w1; } Words;
+typedef union { Words words; long long force; } Gfx;
+typedef struct { f32 m[4][4]; } MtxF;
+typedef struct { s32 m[4][4]; } Mtx;
+
+typedef struct Camera {
+    s32 pad0;
+    struct Camera *next;
+    s32 pad8[2];
+    f32 pos[3];
+    f32 rotZ;
+    f32 rotX;
+    f32 rotY;
+    u32 external;
+    u8 pad2C[0x70 - 0x2C];
+    u16 flags;
+    u16 id;
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+    u8 pad7C[0x80 - 0x7C];
+    u8 viewport[0x10];
+    u8 pad90[0x9C - 0x90];
+    u32 fillColor;
+    Mtx projection[2];
+    Mtx view[2];
+    u16 perspNorm[4];
+} Camera;
+
+extern Camera *spritePool;
+extern Camera *D_8009CDDC;
+extern s32 D_8009CE08;
+extern s32 D_8009CC48;
+extern s32 D_8009CD84;
+extern s32 systemInitFlag;
+extern Gfx *gfxDlCursor;
+extern MtxF D_80096F70;
+extern Mtx D_80095E60;
+extern u8 D_8009CDE0[];
+extern u16 defaultViewWidth;
+extern u16 defaultViewHeight;
+
+extern void func_8004DBC4(void);
+extern void endGfxDisplayList(void);
+extern void rotateVectorPairAngle(MtxF *, f32);
+extern void rotateVectorPair(MtxF *, f32);
+extern void rotateFramePlane(MtxF *, f32);
+extern void mtxMulVec3(MtxF *, f32 *, f32 *);
+extern void guMtxF2L(MtxF *, Mtx *);
+extern void func_80071430(void *, s32);
+extern void osWritebackDCache(void *, s32);
+
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define gDma1p(pkt, c, s, l, p) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL((c), 24, 8) | _SHIFTL((p), 16, 8) | _SHIFTL((l), 0, 16)); _g->words.w1 = (u32)(s); }
+#define gSPViewport(pkt, v) gDma1p(pkt, 3, v, 0x10, 0x80)
+#define gSPMatrix(pkt, m, p) gDma1p(pkt, 1, m, 0x40, p)
+#define gImmp1(pkt, c, p0) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL((c), 24, 8); _g->words.w1 = (u32)(p0); }
+#define gSPClearGeometryMode(pkt, word) gImmp1(pkt, 0xB6, word)
+#define gSPTexture(pkt, s, t, level, tile, on) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xBB, 24, 8) | _SHIFTL((level), 11, 3) | _SHIFTL((tile), 8, 3) | _SHIFTL((on), 0, 8)); _g->words.w1 = (_SHIFTL((s), 16, 16) | _SHIFTL((t), 0, 16)); }
+#define gMoveWd(pkt, index, offset, data) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xBC, 24, 8) | _SHIFTL((offset), 8, 16) | _SHIFTL((index), 0, 8)); _g->words.w1 = (u32)(data); }
+#define gSPPerspNormalize(pkt, s) gMoveWd(pkt, 0x0E, 0, (s))
+#define gSPSetOtherMode(pkt, cmd, sft, len, data) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(cmd, 24, 8) | _SHIFTL(sft, 8, 8) | _SHIFTL(len, 0, 8)); _g->words.w1 = (u32)(data); }
+#define gDPSetRenderMode(pkt, c0, c1) gSPSetOtherMode(pkt, 0xB9, 3, 29, (c0) | (c1))
+#define gDPSetCycleType(pkt, type) gSPSetOtherMode(pkt, 0xBA, 20, 2, type)
+#define gDPSetColor(pkt, c, d) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(c, 24, 8); _g->words.w1 = (u32)(d); }
+#define gDPSetFillColor(pkt, d) gDPSetColor(pkt, 0xF7, d)
+#define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) { Gfx *_g = (Gfx *)(pkt); \
+  _g->words.w0 = _SHIFTL(0xED, 24, 8) | _SHIFTL((int)((float)(ulx) * 4.0F), 12, 12) | _SHIFTL((int)((float)(uly) * 4.0F), 0, 12); \
+  _g->words.w1 = _SHIFTL(mode, 24, 2) | _SHIFTL((int)((float)(lrx) * 4.0F), 12, 12) | _SHIFTL((int)((float)(lry) * 4.0F), 0, 12); }
+#define gDPFillRectangle(pkt, ulx, uly, lrx, lry) { Gfx *_g = (Gfx *)(pkt); \
+  _g->words.w0 = (_SHIFTL(0xF6, 24, 8) | _SHIFTL((lrx), 14, 10) | _SHIFTL((lry), 2, 10)); \
+  _g->words.w1 = (_SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10)); }
+#define gDPPipeSync(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xE7, 24, 8); _g->words.w1 = 0; }
+
+void func_8004E440(void) {
+    Camera *cam = spritePool;
+    Gfx *gfx;
+    MtxF mtx;
+    f32 pos[3];
+
+    func_8004DBC4();
+    for (cam = cam->next; cam != NULL; cam = cam->next) {
+        systemInitFlag++;
+        if (!(cam->flags & 0x8000)) {
+            gfx = gfxDlCursor;
+            D_8009CDDC = cam;
+            D_8009CE08 = cam->id;
+            if (cam->external == 0) {
+                mtx = D_80096F70;
+                rotateVectorPairAngle(&mtx, cam->rotX);
+                rotateVectorPair(&mtx, cam->rotY);
+                rotateFramePlane(&mtx, cam->rotZ);
+                pos[0] = cam->pos[0];
+                pos[1] = cam->pos[1];
+                pos[2] = cam->pos[2];
+                mtxMulVec3(&mtx, mtx.m[3], pos);
+                guMtxF2L(&mtx, &cam->view[D_8009CC48]);
+            }
+            gSPViewport(gfx++, cam->viewport);
+            gSPClearGeometryMode(gfx++, 0x1F3205);
+            gSPTexture(gfx++, 0, 0, 0, 0, 0);
+            if (!(cam->flags & 0x1000)) {
+                gSPPerspNormalize(gfx++, cam->perspNorm[D_8009CD84]);
+            }
+            if (cam->flags & 0x4000) {
+                gDPSetRenderMode(gfx++, 0x0F0A4000, 0);
+                gDPSetCycleType(gfx++, 3 << 20);
+                gDPSetFillColor(gfx++, cam->fillColor);
+                gDPSetScissor(gfx++, 0, 0, 0, defaultViewWidth, defaultViewHeight);
+                gDPFillRectangle(gfx++, cam->x, cam->y, cam->x + cam->w - 1, cam->y + cam->h - 1);
+                gDPPipeSync(gfx++);
+            }
+            gSPMatrix(gfx++, &cam->projection[D_8009CD84], 3);
+            gSPMatrix(gfx++, &cam->view[D_8009CC48], 1);
+            gSPMatrix(gfx++, &D_80095E60, 2);
+            gfxDlCursor = gfx;
+            func_80071430(D_8009CDE0, 0);
+            osWritebackDCache(&cam, sizeof(Camera));
+        }
+    }
+    endGfxDisplayList();
+}

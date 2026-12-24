@@ -7359,87 +7359,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9f607ff6750674928e460696bc7c4f2620aafb538c1522cfb0b0eb03d545e44e"
  },
  {
-  "function": "func_8004E440",
-  "text": "WARNING: historical saved C declares scalar sp10 but copies 64 bytes into it, increments s32 pointers by 16 elements where target increments 16 bytes, and passes &sp50 as if three separate scalars were an array. Fresh score 16895; historical 13555 is not proof of correctness. Corrected provisional attempt 184683624756 scored 15156: 16-word matrix with output alias at word 12, three-f32 vector, 4-word copy stride, target-order staged loads, matched rotation prototypes, target cursor reload, unsigned arithmetic. Matrix effective type remains uncertain: word copies followed by f32 accesses; verify representation before treating as final. Target really calls osWritebackDCache(&sp60, 0x1A8). SN281 trial 9f329ab18be8612fecd9 scores 12970 diagnostic only; no profile applied. Source /tmp/terra3ae-wrap.c.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111353.063284,
-  "score_before": 12620,
-  "score_after": 12620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Further correction: target reads D_8009CD84, the cursor, then D_8009CC48 before writing D_8009CC60, after the first final-command word store. Historical C writes D_8009CC60 before those reads and reverses the global reads, unsafe if the command stream aliases globals. Corrected provisional attempt 184683624757 (15151) stages target order; source /tmp/terra3ae-order.c. Matrix effective type and node/command object bounds still require proof.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111387.683655,
-  "score_before": 12620,
-  "score_after": 12620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Update: saved best 13501, attempt 184683624758, supersedes prior defective scalar matrix/vector and wrong stride. It additionally stages target flag/counter and node/global ordering and final command global ordering. Remaining caveats: s32 matrix words passed to f32-accessing matched transform callees have uncertain effective type; node and command object extents are unproven; unsigned-to-signed wrap conversion relies on target behavior. Source /tmp/terra3ae-node-order.c. Earlier warning on historical saved candidate remains applicable only to superseded 13555/16895 sources.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111415.306535,
-  "score_before": 12620,
-  "score_after": 12620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "IMPORTANT retained 13021 source still reloads sp60 for the optional 0x1000 flag/index path and reads D_8009CD84 after writing command word 0; target retains pre-command node pointer and reads index before the write. If output aliases cursor slot or index global this changes behavior. Corrected attempt 184683624761 scores 13136, source /tmp/terra3ae-first-node.c; continue from it when preserving alias semantics. Matrix effective type and node/command bounds remain unproven.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111485.816446,
-  "score_before": 12620,
-  "score_after": 12620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Also target reloads sp60 once at 0x4000 test then holds that node pointer through guarded command writes. Best 13021 reloads sp60 repeatedly; potentially wrong if writes alias cursor slot. Provisional 13176 attempt 184683624762 preserves both first and second node lifetimes, source /tmp/terra3ae-second-node.c. Guarded block field/global read order still needs review; matrix effective type and object bounds remain uncertain.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111508.1084118,
-  "score_before": 12620,
-  "score_after": 12620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Further guarded-block target order: reads CBD0, node+0x9c and CBE4 before storing the color command. 13021 saves color first. Provisional attempt 184683624763 (13146) stages these and both node pointer lifetimes; evidence /tmp/brunswick-terra3ae-evidence/corrected-provisional.c. Global float D_80079BFC may be runtime mutable; f32-to-s32 conversion range is not established. Matrix effective type, node/command object bounds and alias paths remain unresolved.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111553.065242,
-  "score_before": 12620,
-  "score_after": 12620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Latest provisional attempt 184683624764 (13146) has matched matrix/transform callee signatures, both node pointer lifetimes, guarded global read ordering, matrix and vector bounds, staged copy and unsigned arithmetic. SN281 diagnostic 5b580baf5f376e5144c1 scores 10780; profile not applied. Exact source and profile preserved /tmp/brunswick-terra3ae-evidence/; effective types, command/node bounds, mutable scale and float-to-int range remain unresolved. Saved 13021 has alias-order defects as noted.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111800.837623,
-  "score_before": 12620,
-  "score_after": 12620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Update: saved best is 11871, attempt 184683624768. It supersedes the 13021 alias-order defects and word/f32 local effective-type problem: aligned 64-byte source copied by byte representation into f32[16] stack matrix, with observed shared output at element 12, matched callee prototypes and guarded/node access order. Evidence /tmp/brunswick-terra3ae-evidence/saved-best-11871.c. The source alignment 4 is verified by the BSS address. Arbitrary float representations, node/command extents, runtime scale and float-to-int range remain unresolved; target rounded conversion behavior needs care.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797111949.563394,
-  "score_before": 12620,
-  "score_after": 11871,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Tied attempt 184683624770 (11871) uses u8* for graphics command cursors, avoiding GNU void* byte arithmetic; exact assembly diff unchanged. Source /tmp/brunswick-terra3ae-evidence/byte-cursor-tied.c. Command output extent and all previously noted float/node caveats remain.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797112332.454827,
-  "score_before": 11871,
-  "score_after": 11871,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
   "function": "resetMatchSession",
   "text": "Hand-off of func_80024DE8: best 200 (1 differing rows) in /tmp/dd-80024de8-evidence/matched-prototype.c.\n\nRemaining rows (marker | target | candidate):\n  | | move $a0, $zero | nop\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - assignment expression on historical prototype: 200\n  - matched func_800132BC(void) prototype: 400\n  - matched prototype and meaningful shared -160 local: 200, only dead argument-register delay slot differs\n\nFindings:\nAttempt 184683624730 ties 200 with the verified no-argument callee contract; historical best retained by app instead uses an incompatible one-argument declaration. Target zeroes a0 in no-argument call delay slot, candidate nop. Do not invent an argument or scheduling fence. Both sources preserved /tmp/dd-80024de8-evidence.",
   "by": "manual-34a5fbf3b88f4a30",
@@ -7492,42 +7411,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8004E440",
-  "text": "Newest saved best 10416, attempt 184683624778, retains command byte cursor across transform calls without moving the global read or changing command stores. It includes the aligned f32 matrix copy and earlier node/global order fixes; source /tmp/brunswick-terra3ae-evidence/saved-best-10416.c. Object extents, arbitrary float representations and runtime float-to-int range remain provisional.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797113473.026683,
-  "score_before": 11871,
-  "score_after": 10416,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Node extent evidence: func_8004E83C obtains a node, calls func_8004E304; E304 calls func_8004CF14(node, 0, 0x1A8), initializes offsets through 0x9c, and inserts it in the D_8009CDD8 list. This supports >=0x1A8 for that construction path, not every possible node or unrestricted matrix index. Full object extent, command output extent and dynamic index bounds still require proof.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797114238.537538,
-  "score_before": 10416,
-  "score_after": 10416,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Additional narrow range evidence: D_8009CC48 is BSS; func_8004D638 writes zero and func_80042FC4 XOR-toggles bit 0. Other listed direct users read it. Under those direct writes it is 0 or 1, making the +0x120 and +0x160 64-byte matrices fit the 0x1A8 initialized node; indirect writes or other node creation not excluded. func_8004CF14 stores 0xD4 halfwords, confirming the initialization extent.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797114278.461002,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "D_8009CD84 is BSS; direct writes in func_8004D638 reset to 0 and func_8004E194 XOR-toggle bit 0. Other listed direct users read it. Under those direct writes 0/1 select node+0xA0 or +0xE0 64-byte matrices and node+0x1A0 or +0x1A2 halfwords, all inside the constructor initialized 0x1A8 bytes. Indirect writes and alternate node construction remain possible.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797114304.407386,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
   "function": "updateFrameScore",
   "text": "Hand-off of func_8002BEE0: best 75 (5 differing rows) in /tmp/dd-br-dec12-p5f/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $v0, $v0, $a2 | addu $a2, $a2, $v0\n  r | sh $v0, 4($a0) | sh $a2, 4($a0)\n  o | lui $a1, %hi(D_80076A20) | \n  r | sll $a2, $v0, 0x10 | sll $a2, $a2, 0x10\n  o |  | lui $a1, %hi(D_80076A20)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (3 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 74 (0.75), pseudo 78 (0.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 94 puts a value computed from pseudo 102 into $a2 for the call to sprintfToBuffer (insn 96), argument 3, C line 40. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 79 (0.59), pseudo 102 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 79 (0.59), pseudo 102 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 79 (0.59), pseudo 102 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 94 puts a value computed from pseudo 102 into $a2 for the call to sprintfToBuffer (insn 96), argument 3, C line 40. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - KMC baseline saved best: 75 (rechecked at setup)\n  - SN281 faithful branch-sum source: 10 under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; only two byte-load destinations swapped, not exact\n  - KMC explicit s16 final-result local: 105\n  - KMC shared sum expression for store and variadic arg: 105, same instruction diff as s16-result candidate\n  - KMC common byte sum before nullable parent guard: 610; changed target beql and load order\n  - try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source: no applicable child; no compile\n  - try_local_repairs arm_result_into_addend on branch: no applicable child; no compile\n  - try_local_repairs accumulate_separate_dest on final sum line: no applicable child; no compile\n\nFindings:\nExact own KMC profile is -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns -fno-schedule-insns2. Saved best 75 is faithful on source semantics and differs in final accumulation/result register path; see rows/explain_regs below. SN score10 is a recorded alternate-profile diagnostic only; do not apply SN profile because it is not exact. Pass dump at /tmp/dd-br-dec12-p5f-evidence/passdump-kmc75 shows target byte loads 0xF->v1 and 0x10->a1 already correct under KMC; global allocator prefers the final extra/result carrier in a2, so extra = var_v0 + extra makes sum/store/sign-extension stay in a2 instead of target v0. The KMC target profile has both schedulers disabled; earlier scheduler toggles (sched1, sched2, both) scored 180/135/180 on 75 source. sprintfToBuffer is matched as void(char *dst,const char *fmt,...) and writes an unbounded formatted string from arg0+9, so fields at 0xD..0x11 must be snapshotted before call; keep all reads/stores/call order. guess_struc",
   "by": "manual-f56339f20eb44b21",
@@ -7570,15 +7453,6 @@
   "score_after": 195
  },
  {
-  "function": "func_8004E440",
-  "text": "SN281 -O2 trial 4a8737001fe9590636b1 of 10416 saved source scores 8425 diagnostic only; -O1 scores 11481 and -O3 8425. No compiler change applied. Exact diagnostic source/flags preserved in /tmp/brunswick-terra3ae-evidence/sn281-8425.json.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797115294.332525,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
   "function": "initFont",
   "text": "Historical SN180 source calls func_80036F08 with wrong first two arguments: target passes (&D_8008CCB0, arg1, &D_80078100, NULL), whereas saved C passes (arg0, &D_8008CCB0, ...). Target and matched func_80036F08 confirm global-first contract. Historical strcasecmp declarations mismatch verified u8* parameters, and scan address adds signed integers where target wraps. Non-submitting partial correction /tmp/dd-8003933c-evidence/partial.c scores SN175; global object representation and alias behavior remain unverified, so do not treat this as faithful. Historical best remains retained.",
   "by": "manual-49ef0cc9fc444334",
@@ -7609,33 +7483,6 @@
   "created_at": 1797115544.279634,
   "score_before": 180,
   "score_after": 180
- },
- {
-  "function": "func_8004E440",
-  "text": "Type nuance: byte access can inspect an object representation, but the saved extern u8 D_80096F70[64] declaration is itself provisional because the original global declared type is unknown. Its 64-byte extent and 4-byte alignment are supported independently.",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797115689.705838,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "Hand-off of func_8004E440: best 10416 (197 differing rows) in /tmp/brunswick-terra3ae-evidence/saved-best-10416.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $ra, 0x74($sp) | \n  r | sw $s2, 0x70($sp) | sw $ra, 0x70($sp)\n  i | lui $s1, %hi(D_8009CC60) | lui $at, %hi(D_80079BFC)\n  o |  | lwc1 $f20, %lo(D_80079BFC)($at)\n  r | lui $v0, %hi(D_80096FB0) | lui $s1, %hi(D_80096FB0)\n  r | addiu $s2, $v0, %lo(D_80096FB0) | addiu $s1, $s1, %lo(D_80096FB0)\n  > |  | lw $a0, 0x60($sp)\n  i | lui $at, %hi(D_80079BFC) | lui $v0, %hi(D_8009CFB8)\n  o | lwc1 $f20, %lo(D_80079BFC)($at) | \n  < | lui $v0, %hi(D_8009CFB8) | \n  < | lw $a1, 0x60($sp) | \n  r | lw $v1, %lo(D_8009CFB8)($v0) | lw $v0, %lo(D_8009CFB8)($v0)\n  r | lhu $a0, 0x70($a1) | lhu $v1, 0x70($a0)\n  r | addiu $v1, $v1, 1 | addiu $v0, $v0, 1\n  > |  | lui $at, %hi(D_8009CFB8)\n  > |  | sw $v0, %lo(D_8009CFB8)($at)\n  r | andi $a0, $a0, 0x8000 | andi $v1, $v1, 0x8000\n  r | bnez $a0, 0x3a0 | bnez $v1, 0x37c\n  | | sw $v1, %lo(D_8009CFB8)($v0) | nop\n  > |  | lui $s0, %hi(D_8009CC60)\n  r | lw $s0, %lo(D_8009CC60)($s1) | lw $s0, %lo(D_8009CC60)($s0)\n  r | lhu $v1, 0x72($a1) | lhu $v0, 0x72($a0)\n  r | lw $a0, 0x28($a1) | lw $v1, 0x28($a0)\n  r | lui $v0, %hi(D_8009CDDC) | lui $at, %hi(D_8009CDDC)\n  r | sw $a1, %lo(D_8009CDDC)($v0) | sw $a0, %lo(D_8009CDDC)($at)\n  r | lui $v0, %hi(D_8009CE08) | lui $at, %hi(D_8009CE08)\n  > |  | sw $v0, %lo(D_8009CE08)($at)\n  i | bnez $a0, 0x140 | bnez $v1, 0x14c\n  | | sw $v1, %lo(D_8009CE08)($v0) | lui $v0, 0x380\n  r | addiu $v1, $sp, 0x10 | addiu $a3, $sp, 0x10\n  r | lui $v0, %hi(D_80096F70) | lui $a2, %hi(D_80096F70)\n  r | addiu $v0, $v0, %lo(D_80096F70) | addiu $a2, $a2, %lo(D_80096F70)\n  r | lw $t4, ($v0) | lw $v0, ($a2)\n  r | lw $t5, 4($v0) | lw $v1, 4($a2)\n  r | lw $t6, 8($v0) | lw $a0, 8($a2)\n  r | lw $t7, 0xc($v0) | lw $a1, 0xc($a2)\n  r | sw $t4, ($v1) | sw $v0, ($a3)\n  r | sw $t5, 4($v1) | sw $v1, 4($a3)\n  r | sw $t6, 8($v1) | sw $a0, 8($a3)\n  r | sw $t7, 0xc($v1) | sw $a1, 0xc($a3)\n  ... 157 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (10 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 87 (0.50), pseudo 88 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 456 puts a copy of pseudo 76 into $a2 for the call to func_80071430 (insn 460), argument 3, C line 156. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 87 (0.50), pseudo 88 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a3 where the target has $t0 (9 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block (also in $t0: pseudo 202 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $v1 (8 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 96 (2.00), pseudo 99 (4.00)). Move it: change it",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797116216.303574,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
- },
- {
-  "function": "func_8004E440",
-  "text": "handed off at 10416: see the note (1 approaches tried)",
-  "by": "manual-893ef6a541ac4ba6",
-  "created_at": 1797116216.319481,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
  },
  {
   "function": "initScoreDisplay",
@@ -9596,14 +9443,6 @@
   "score_after": 15193
  },
  {
-  "function": "func_8004E440",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 8460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10416 under its own settings, so func_8004E440 now builds with it (this function only; score 8460). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269020.163748,
-  "score_before": 10416,
-  "score_after": 8460
- },
- {
   "function": "func_8002DF30",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5040 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12849 under its own settings, so func_8002DF30 now builds with it (this function only; score 5040). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -9851,15 +9690,6 @@
   "score_before": 7075,
   "score_after": 7075,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:87d76e85b6323bf1c08e8abff26e3616cd0b1ca7f60d359824862e28eeab87a9"
- },
- {
-  "function": "func_8004E440",
-  "text": "Cleaned the m2c draft (removed __repair_literal/__repair_phase_index artifacts, typed the node fields as byte offsets). Scored 10025, worse than saved best 7005. Diff starts at the prologue: target loads D_8009CC60 into s1 and D_80096FB0 into s2 before the D_80079BFC float load; mine orders lwc1 and the lui pair differently. Also the target keeps the D_80096F70 address in v0 and reuses it, mine recomputes it into v1. Next step: restore the saved best (7005 / the 6970 profile variant) and fix the global-address hoisting order at the top of the function before touching the loop body.\ncleaned m2c draft with repair artifacts removed\n10025, worse than saved best 7005",
-  "by": "claude-haiku-69",
-  "created_at": 1797275237.558662,
-  "score_before": 8460,
-  "score_after": 8460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
  },
  {
   "function": "func_800260E8",
@@ -20769,5 +20599,175 @@
   "score_before": 2469,
   "score_after": 2469,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a10beebc6e31a50b10c7c9366a91de6b336b743bd08a97d5e31875649b4dab6b"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "WARNING: historical saved C declares scalar sp10 but copies 64 bytes into it, increments s32 pointers by 16 elements where target increments 16 bytes, and passes &sp50 as if three separate scalars were an array. Fresh score 16895; historical 13555 is not proof of correctness. Corrected provisional attempt 184683624756 scored 15156: 16-word matrix with output alias at word 12, three-f32 vector, 4-word copy stride, target-order staged loads, matched rotation prototypes, target cursor reload, unsigned arithmetic. Matrix effective type remains uncertain: word copies followed by f32 accesses; verify representation before treating as final. Target really calls osWritebackDCache(&sp60, 0x1A8). SN281 trial 9f329ab18be8612fecd9 scores 12970 diagnostic only; no profile applied. Source /tmp/terra3ae-wrap.c.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111353.063284,
+  "score_before": 12620,
+  "score_after": 12620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Further correction: target reads D_8009CD84, the cursor, then D_8009CC48 before writing D_8009CC60, after the first final-command word store. Historical C writes D_8009CC60 before those reads and reverses the global reads, unsafe if the command stream aliases globals. Corrected provisional attempt 184683624757 (15151) stages target order; source /tmp/terra3ae-order.c. Matrix effective type and node/command object bounds still require proof.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111387.683655,
+  "score_before": 12620,
+  "score_after": 12620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Update: saved best 13501, attempt 184683624758, supersedes prior defective scalar matrix/vector and wrong stride. It additionally stages target flag/counter and node/global ordering and final command global ordering. Remaining caveats: s32 matrix words passed to f32-accessing matched transform callees have uncertain effective type; node and command object extents are unproven; unsigned-to-signed wrap conversion relies on target behavior. Source /tmp/terra3ae-node-order.c. Earlier warning on historical saved candidate remains applicable only to superseded 13555/16895 sources.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111415.306535,
+  "score_before": 12620,
+  "score_after": 12620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "IMPORTANT retained 13021 source still reloads sp60 for the optional 0x1000 flag/index path and reads D_8009CD84 after writing command word 0; target retains pre-command node pointer and reads index before the write. If output aliases cursor slot or index global this changes behavior. Corrected attempt 184683624761 scores 13136, source /tmp/terra3ae-first-node.c; continue from it when preserving alias semantics. Matrix effective type and node/command bounds remain unproven.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111485.816446,
+  "score_before": 12620,
+  "score_after": 12620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Also target reloads sp60 once at 0x4000 test then holds that node pointer through guarded command writes. Best 13021 reloads sp60 repeatedly; potentially wrong if writes alias cursor slot. Provisional 13176 attempt 184683624762 preserves both first and second node lifetimes, source /tmp/terra3ae-second-node.c. Guarded block field/global read order still needs review; matrix effective type and object bounds remain uncertain.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111508.1084118,
+  "score_before": 12620,
+  "score_after": 12620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Further guarded-block target order: reads CBD0, node+0x9c and CBE4 before storing the color command. 13021 saves color first. Provisional attempt 184683624763 (13146) stages these and both node pointer lifetimes; evidence /tmp/brunswick-terra3ae-evidence/corrected-provisional.c. Global float D_80079BFC may be runtime mutable; f32-to-s32 conversion range is not established. Matrix effective type, node/command object bounds and alias paths remain unresolved.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111553.065242,
+  "score_before": 12620,
+  "score_after": 12620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Latest provisional attempt 184683624764 (13146) has matched matrix/transform callee signatures, both node pointer lifetimes, guarded global read ordering, matrix and vector bounds, staged copy and unsigned arithmetic. SN281 diagnostic 5b580baf5f376e5144c1 scores 10780; profile not applied. Exact source and profile preserved /tmp/brunswick-terra3ae-evidence/; effective types, command/node bounds, mutable scale and float-to-int range remain unresolved. Saved 13021 has alias-order defects as noted.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111800.837623,
+  "score_before": 12620,
+  "score_after": 12620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Update: saved best is 11871, attempt 184683624768. It supersedes the 13021 alias-order defects and word/f32 local effective-type problem: aligned 64-byte source copied by byte representation into f32[16] stack matrix, with observed shared output at element 12, matched callee prototypes and guarded/node access order. Evidence /tmp/brunswick-terra3ae-evidence/saved-best-11871.c. The source alignment 4 is verified by the BSS address. Arbitrary float representations, node/command extents, runtime scale and float-to-int range remain unresolved; target rounded conversion behavior needs care.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797111949.563394,
+  "score_before": 12620,
+  "score_after": 11871,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Tied attempt 184683624770 (11871) uses u8* for graphics command cursors, avoiding GNU void* byte arithmetic; exact assembly diff unchanged. Source /tmp/brunswick-terra3ae-evidence/byte-cursor-tied.c. Command output extent and all previously noted float/node caveats remain.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797112332.454827,
+  "score_before": 11871,
+  "score_after": 11871,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Newest saved best 10416, attempt 184683624778, retains command byte cursor across transform calls without moving the global read or changing command stores. It includes the aligned f32 matrix copy and earlier node/global order fixes; source /tmp/brunswick-terra3ae-evidence/saved-best-10416.c. Object extents, arbitrary float representations and runtime float-to-int range remain provisional.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797113473.026683,
+  "score_before": 11871,
+  "score_after": 10416,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Node extent evidence: func_8004E83C obtains a node, calls func_8004E304; E304 calls func_8004CF14(node, 0, 0x1A8), initializes offsets through 0x9c, and inserts it in the D_8009CDD8 list. This supports >=0x1A8 for that construction path, not every possible node or unrestricted matrix index. Full object extent, command output extent and dynamic index bounds still require proof.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797114238.537538,
+  "score_before": 10416,
+  "score_after": 10416,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Additional narrow range evidence: D_8009CC48 is BSS; func_8004D638 writes zero and func_80042FC4 XOR-toggles bit 0. Other listed direct users read it. Under those direct writes it is 0 or 1, making the +0x120 and +0x160 64-byte matrices fit the 0x1A8 initialized node; indirect writes or other node creation not excluded. func_8004CF14 stores 0xD4 halfwords, confirming the initialization extent.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797114278.461002,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "D_8009CD84 is BSS; direct writes in func_8004D638 reset to 0 and func_8004E194 XOR-toggle bit 0. Other listed direct users read it. Under those direct writes 0/1 select node+0xA0 or +0xE0 64-byte matrices and node+0x1A0 or +0x1A2 halfwords, all inside the constructor initialized 0x1A8 bytes. Indirect writes and alternate node construction remain possible.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797114304.407386,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "SN281 -O2 trial 4a8737001fe9590636b1 of 10416 saved source scores 8425 diagnostic only; -O1 scores 11481 and -O3 8425. No compiler change applied. Exact diagnostic source/flags preserved in /tmp/brunswick-terra3ae-evidence/sn281-8425.json.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797115294.332525,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Type nuance: byte access can inspect an object representation, but the saved extern u8 D_80096F70[64] declaration is itself provisional because the original global declared type is unknown. Its 64-byte extent and 4-byte alignment are supported independently.",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797115689.705838,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Hand-off of func_8004E440: best 10416 (197 differing rows) in /tmp/brunswick-terra3ae-evidence/saved-best-10416.c.\n\nRemaining rows (marker | target | candidate):\n  < | sw $ra, 0x74($sp) | \n  r | sw $s2, 0x70($sp) | sw $ra, 0x70($sp)\n  i | lui $s1, %hi(D_8009CC60) | lui $at, %hi(D_80079BFC)\n  o |  | lwc1 $f20, %lo(D_80079BFC)($at)\n  r | lui $v0, %hi(D_80096FB0) | lui $s1, %hi(D_80096FB0)\n  r | addiu $s2, $v0, %lo(D_80096FB0) | addiu $s1, $s1, %lo(D_80096FB0)\n  > |  | lw $a0, 0x60($sp)\n  i | lui $at, %hi(D_80079BFC) | lui $v0, %hi(D_8009CFB8)\n  o | lwc1 $f20, %lo(D_80079BFC)($at) | \n  < | lui $v0, %hi(D_8009CFB8) | \n  < | lw $a1, 0x60($sp) | \n  r | lw $v1, %lo(D_8009CFB8)($v0) | lw $v0, %lo(D_8009CFB8)($v0)\n  r | lhu $a0, 0x70($a1) | lhu $v1, 0x70($a0)\n  r | addiu $v1, $v1, 1 | addiu $v0, $v0, 1\n  > |  | lui $at, %hi(D_8009CFB8)\n  > |  | sw $v0, %lo(D_8009CFB8)($at)\n  r | andi $a0, $a0, 0x8000 | andi $v1, $v1, 0x8000\n  r | bnez $a0, 0x3a0 | bnez $v1, 0x37c\n  | | sw $v1, %lo(D_8009CFB8)($v0) | nop\n  > |  | lui $s0, %hi(D_8009CC60)\n  r | lw $s0, %lo(D_8009CC60)($s1) | lw $s0, %lo(D_8009CC60)($s0)\n  r | lhu $v1, 0x72($a1) | lhu $v0, 0x72($a0)\n  r | lw $a0, 0x28($a1) | lw $v1, 0x28($a0)\n  r | lui $v0, %hi(D_8009CDDC) | lui $at, %hi(D_8009CDDC)\n  r | sw $a1, %lo(D_8009CDDC)($v0) | sw $a0, %lo(D_8009CDDC)($at)\n  r | lui $v0, %hi(D_8009CE08) | lui $at, %hi(D_8009CE08)\n  > |  | sw $v0, %lo(D_8009CE08)($at)\n  i | bnez $a0, 0x140 | bnez $v1, 0x14c\n  | | sw $v1, %lo(D_8009CE08)($v0) | lui $v0, 0x380\n  r | addiu $v1, $sp, 0x10 | addiu $a3, $sp, 0x10\n  r | lui $v0, %hi(D_80096F70) | lui $a2, %hi(D_80096F70)\n  r | addiu $v0, $v0, %lo(D_80096F70) | addiu $a2, $a2, %lo(D_80096F70)\n  r | lw $t4, ($v0) | lw $v0, ($a2)\n  r | lw $t5, 4($v0) | lw $v1, 4($a2)\n  r | lw $t6, 8($v0) | lw $a0, 8($a2)\n  r | lw $t7, 0xc($v0) | lw $a1, 0xc($a2)\n  r | sw $t4, ($v1) | sw $v0, ($a3)\n  r | sw $t5, 4($v1) | sw $v1, 4($a3)\n  r | sw $t6, 8($v1) | sw $a0, 8($a3)\n  r | sw $t7, 0xc($v1) | sw $a1, 0xc($a3)\n  ... 157 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (10 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 87 (0.50), pseudo 88 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 456 puts a copy of pseudo 76 into $a2 for the call to func_80071430 (insn 460), argument 3, C line 156. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 87 (0.50), pseudo 88 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a3 where the target has $t0 (9 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t0: block-local: local-alloc gives quantities registers in priority order and $t0 was taken or tied up in that block (also in $t0: pseudo 202 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $v1 (8 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 96 (2.00), pseudo 99 (4.00)). Move it: change it",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797116216.303574,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "handed off at 10416: see the note (1 approaches tried)",
+  "by": "manual-893ef6a541ac4ba6",
+  "created_at": 1797116216.319481,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 8460 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 10416 under its own settings, so func_8004E440 now builds with it (this function only; score 8460). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269020.163748,
+  "score_before": 10416,
+  "score_after": 8460
+ },
+ {
+  "function": "func_8004E440",
+  "text": "Cleaned the m2c draft (removed __repair_literal/__repair_phase_index artifacts, typed the node fields as byte offsets). Scored 10025, worse than saved best 7005. Diff starts at the prologue: target loads D_8009CC60 into s1 and D_80096FB0 into s2 before the D_80079BFC float load; mine orders lwc1 and the lui pair differently. Also the target keeps the D_80096F70 address in v0 and reuses it, mine recomputes it into v1. Next step: restore the saved best (7005 / the 6970 profile variant) and fix the global-address hoisting order at the top of the function before touching the loop body.\ncleaned m2c draft with repair artifacts removed\n10025, worse than saved best 7005",
+  "by": "claude-haiku-69",
+  "created_at": 1797275237.558662,
+  "score_before": 8460,
+  "score_after": 8460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:652614d754c2eb5c880df26c5e9765ce7ce56d0db7e658e26030c40f0f355260"
  }
 ]
