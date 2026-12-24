@@ -139460,6 +139460,108 @@
    "vram": 2147843520,
    "unit": "local_source_184683594951",
    "mode": "rom"
+  },
+  "func_800514B0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "8e7d2abf18896e2917b488b680ff8335e75449252094889a6863bcc32b6c6550",
+   "recorded_at": 1798133110.940435,
+   "attempt_id": 184683633160,
+   "source_sha256": "9de8e2c779610b69b39933c840bb04e52bc58bfa682dffbd2aacc37801452948",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "85c07bfda65787ad79024a4eab2015b522f7f2279d3b8cc5bdb10934305f58d9",
+   "relocations_sha256": "f4b0901df97208b493775eef05d651defeebc61e07009eef1ba05407cf6e7cdb",
+   "vram": 2147816624,
+   "unit": "code_80044808_0514B0",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -141272,7 +141374,8 @@
   "437291d2275041de0060198ab11eacb7f536fe6d547f6ba2172377f4566a5ae9": "extern s32 D_8007DA40;\nextern char playerRecs[];\ns32 getPakEntry();\n\ntypedef struct {\n    u8 a;\n    u8 b;\n} PakId;\n\ntypedef struct {\n    u8 pad0[8];\n    PakId id;\n    u8 padA[0x1C4 - 0xA];\n} PlayerRec;\n\nstatic inline s32 isFreeEntry(PakId *id) {\n    return id->a == 0 && id->b == 0;\n}\n\nstatic inline s32 sameId(PakId *x, PlayerRec *r) {\n    PakId *y = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\ns32 func_80020704(s32 arg0) {\n    s32 i;\n    s32 j;\n    s32 found;\n    PakId *entry;\n\n    i = 0;\n    while (1) {\n        if (i >= 15) {\n            break;\n        }\n        entry = (PakId *) getPakEntry(arg0, i);\n        if (isFreeEntry(entry)) {\n            break;\n        }\n        found = 0;\n        j = 0;\n        while (1) {\n            if (j >= D_8007DA40) {\n                break;\n            }\n            if (sameId(entry, &((PlayerRec *) playerRecs)[j])) {\n                found = 1;\n                break;\n            }\n            j++;\n        }\n        i++;\n        if (!found) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
   "10cac87c4a84b60e7c7384051afe6ef0ae92b42e543d185dd7a8491bae2d1535": "typedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\ntypedef struct {\n    u8 type;\n    u8 pad1[0x17];\n    void *pal;\n} Texture;\nextern Gfx *gfxDlCursor;\nextern s32 D_8009DB10;\nextern s32 D_8009DB14;\nextern s32 D_8009DB18;\n\n#define gDma(pkt, c0, c1) { Gfx *_g = (pkt); _g->w0 = (c0); _g->w1 = (c1); }\n#define gDPSetTextureLUT(pkt, type) gDma(pkt, 0xBA000E02, type)\n#define gDPSetTextureImage(pkt, img) gDma(pkt, 0xFD100000, (u32) (img))\n#define gDPTileSync(pkt) gDma(pkt, 0xE8000000, 0)\n#define gDPSetTile(pkt, w0, w1) gDma(pkt, w0, w1)\n#define gDPLoadSync(pkt) gDma(pkt, 0xE6000000, 0)\n#define gDPLoadTLUTCmd(pkt, w1) gDma(pkt, 0xF0000000, w1)\n#define gDPPipeSync(pkt) gDma(pkt, 0xE7000000, 0)\n#define gDPLoadTLUT(pkt, img, w1) \\\n{ \\\n    gDPSetTextureImage(pkt++, img); \\\n    gDPTileSync(pkt++); \\\n    gDPSetTile(pkt++, 0xF5000100, 0x07000000); \\\n    gDPLoadSync(pkt++); \\\n    gDPLoadTLUTCmd(pkt++, w1); \\\n    gDPPipeSync(pkt++); \\\n}\n\nGfx *func_80051B5C(Texture *tex, Gfx *gfx)\n{\n    switch (tex->type & 7) {\n    case 0:\n        gDPSetTextureLUT(gfx++, 0x8000);\n        gDPLoadTLUT(gfx, tex->pal, 0x0703C000);\n        D_8009DB10 = 0x1000;\n        D_8009DB14 = 0x40;\n        D_8009DB18 = 0x40;\n        break;\n    case 1:\n        gDPSetTextureLUT(gfx++, 0x8000);\n        gDPLoadTLUT(gfx, tex->pal, 0x073FC000);\n        D_8009DB10 = 0x800;\n        D_8009DB14 = 0x40;\n        D_8009DB18 = 0x20;\n        break;\n    case 2:\n        gDPSetTextureLUT(gfx++, 0);\n        D_8009DB10 = 0x800;\n        D_8009DB14 = 0x40;\n        D_8009DB18 = 0x20;\n        break;\n    case 5:\n        gDPSetTextureLUT(gfx++, 0);\n        D_8009DB10 = 0x400;\n        D_8009DB14 = 0x20;\n        D_8009DB18 = 0x20;\n        break;\n    }\n    gDPPipeSync(gfx++);\n    gfxDlCursor = gfx;\n    return gfx;\n}\n",
   "73c19f1a455ad462ca281c2f31d50d8f8c1bf6822ba8853018a00abc130d4516": "s32 measureTextWidth();\nextern s32 *D_800898FC;\nextern s32 D_80089918;\nextern s32 D_8008991C;\nextern s32 D_80089920;\nextern s32 D_80089924;\nextern s32 D_80089928;\nextern char D_8008CEB0[];\n\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\nvoid layoutNameMenu(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {\n    D_800898FC = arg0;\n    D_80089928 = arg1;\n    D_80089924 = arg2;\n    D_80089920 = 0x10;\n    D_8008991C = 8;\n    if (arg0 != 0) {\n        s32 i;\n        D_80089918 = arg3;\n        for (i = 0; arg0[i] != 0; i++) {\n            D_8008991C += 0xC;\n            D_80089920 = MAX(measureTextWidth(D_8008CEB0, arg0[i]) + 0x10, D_80089920);\n        }\n    }\n}\n",
-  "0695e18a44edb4eeddaf45aca322fa91cbce86a855a36eb21ae312df97c3d697": "typedef union { double d; struct { unsigned int hi, lo; } w; } DoubleWords;\n\ndouble func_80057DC0(double x) {\n    DoubleWords u;\n    unsigned int exponentBits;\n\n    u.d = x;\n    do { exponentBits = u.w.hi & 0x7f000000; } while (0);\n    u.w.hi &= 0x00ffffff;\n    u.w.hi |= exponentBits;\n    return u.d;\n}\n"
+  "0695e18a44edb4eeddaf45aca322fa91cbce86a855a36eb21ae312df97c3d697": "typedef union { double d; struct { unsigned int hi, lo; } w; } DoubleWords;\n\ndouble func_80057DC0(double x) {\n    DoubleWords u;\n    unsigned int exponentBits;\n\n    u.d = x;\n    do { exponentBits = u.w.hi & 0x7f000000; } while (0);\n    u.w.hi &= 0x00ffffff;\n    u.w.hi |= exponentBits;\n    return u.d;\n}\n",
+  "9de8e2c779610b69b39933c840bb04e52bc58bfa682dffbd2aacc37801452948": "typedef struct { u32 w0, w1; } Gfx;\n\ntypedef struct {\n    u32 flags;\n    s16 x;\n    s16 y;\n    u16 z;\n    u16 w;\n    u16 h;\n    u8 pad[14];\n    u8 r;\n    u8 g;\n    u8 b;\n} Rect;\n\nextern Gfx *gfxDlCursor;\n\n#define SWAPC(c) ((((c) & 0xFF) << 0x18) | ((((c) >> 8) & 0xFF) << 0x10) | ((((c) >> 0x10) & 0xFF) << 8) | ((c) >> 0x18))\n#define GFXW(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define SHL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))\n#define SCIS(pkt, ulx, uly, lrx, lry) { Gfx *_g = (Gfx *)(pkt); \\\n    _g->w0 = 0xF6000000 | SHL(MAX((lrx), 0), 14, 10) | SHL(MAX((lry), 0), 2, 10); \\\n    _g->w1 = SHL(MAX((ulx), 0), 14, 10) | SHL(MAX((uly), 0), 2, 10); }\n#define FILL(pkt, ulx, uly, lrx, lry) { Gfx *_g = (Gfx *)(pkt); \\\n    _g->w0 = 0xF6000000 | (((lrx) & 0x3FF) << 14) | (((lry) & 0x3FF) << 2); \\\n    _g->w1 = (((ulx) & 0x3FF) << 14) | (((uly) & 0x3FF) << 2); }\n\nGfx *func_800514B0(Rect *rect, Gfx *gfx) {\n    u32 flags = rect->flags;\n    s32 x = rect->x;\n    s32 y = rect->y;\n    u32 color;\n    s32 type = (flags >> 28) & 3;\n\n    if (flags & 0x40000000) {\n        if (type == 0) {\n            { u32 r = rect->r; u32 g = (rect->g << 8) | 0x80000000; color = r | g | (rect->b << 16); }\n            GFXW(gfx++, 0xBA001402, 0);\n            if (rect->flags & 4) {\n                GFXW(gfx++, 0xB900031D, 0x504A50);\n                GFXW(gfx++, 0xB9000201, 4);\n                GFXW(gfx++, 0xEE000000, rect->z << 16);\n            } else {\n                GFXW(gfx++, 0xB900031D, 0x504240);\n            }\n            GFXW(gfx++, 0xFCFFFFFF, 0xFFFDF6FB);\n            GFXW(gfx++, 0xFA000000, SWAPC(color));\n            if (x < 0 || y < 0) {\n                SCIS(gfx++, rect->x, rect->y, rect->x + rect->w, rect->y + rect->h);\n            } else {\n                FILL(gfx++, rect->x, rect->y, rect->x + rect->w, rect->y + rect->h);\n            }\n            GFXW(gfx++, 0xE7000000, 0);\n            gfxDlCursor = gfx;\n        }\n    } else {\n        u16 color16 = ((rect->r << 8) & 0xF800) | ((rect->g << 3) & 0x7C0) | ((rect->b >> 2) & 0x3E) | 1;\n        if (flags & 4) {\n            GFXW(gfx++, 0xB900031D, 0x552230);\n            GFXW(gfx++, 0xB9000201, 4);\n            GFXW(gfx++, 0xEE000000, rect->z << 16);\n        } else {\n            GFXW(gfx++, 0xB900031D, 0x0F0A4000);\n        }\n        GFXW(gfx++, 0xF7000000, (color16 << 16) | color16);\n        if (x < 0 || y < 0 || (rect->flags & 4)) {\n            { u32 r = rect->r; u32 g = (rect->g << 8) | 0xFF000000; color = r | g | (rect->b << 16); }\n            GFXW(gfx++, 0xBA001402, 0);\n            GFXW(gfx++, 0xFA000000, SWAPC(color));\n            GFXW(gfx++, 0xFCFFFFFF, 0xFFFDF6FB);\n            SCIS(gfx++, rect->x, rect->y, rect->x + rect->w, rect->y + rect->h);\n        } else {\n            GFXW(gfx++, 0xF7000000, (color16 << 16) | color16);\n            GFXW(gfx++, 0xBA001402, 0x300000);\n            FILL(gfx++, rect->x, rect->y, rect->x + rect->w, rect->y + rect->h);\n        }\n        GFXW(gfx++, 0xE7000000, 0);\n        gfxDlCursor = gfx;\n    }\n    return gfxDlCursor;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
