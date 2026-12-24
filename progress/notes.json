@@ -1584,14 +1584,6 @@
   "score_after": 2166
  },
  {
-  "function": "stringLength",
-  "text": "Profile probe: this saved C scores 1520 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1880 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795631719.1232672,
-  "score_before": 1880,
-  "score_after": 1520
- },
- {
   "function": "func_80025568",
   "text": "Range check #364: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_80025568 matches with it. Match func_80025568 as usual; then try_compiler(\"func_80025568\", \"sn-n64-281\", \"-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
@@ -1746,14 +1738,6 @@
   "created_at": 1795642293.434124,
   "score_before": 950,
   "score_after": 400
- },
- {
-  "function": "stringLength",
-  "text": "Profile probe: this saved C scores 680 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795642520.1041331,
-  "score_before": 1130,
-  "score_after": 680
  },
  {
   "function": "setObjectPosVec",
@@ -5722,15 +5706,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
  },
  {
-  "function": "stringLength",
-  "text": "Profile probe: this saved C scores 680 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797001984.6187048,
-  "score_before": 990,
-  "score_after": 680,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
   "function": "resetScoreTracking",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1590 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2565 under its own settings (the saved C: 320); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6663,15 +6638,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:399b85357b6d9d06b19c7ee923b6abffb39a07f9ecfc12629dff604063a0c1fb"
  },
  {
-  "function": "stringLength",
-  "text": "Moved on by the app after four consecutive no-better compiles. Faithful best score 685 is /tmp/dd-br-dec11-6i/pointer-offset-return.c (revision 470f28863c3436456828), SN281 default profile -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. It fixes the inherited semantic bug: the byte prefix checks *(s8*)cursor, not a whole-word equality, and returns byte length. Evidence: baseline score 990; byte probe/return correction 930; target-backed start-pointer offsets (temp_a1 -= 1/2/3) 685. Failed faithful variants: integer base scalarization 685, same diff; explicit single shared exit 1150; separate per-case pointer result/return 1440; two exits with pointer result 1330. Best assembly mismatch starts at target move a1,a0 vs candidate move v1,a0, then branch/control-flow layout. Allocation diagnostic saved at /tmp/dd-br-dec11-6i/passes-685: pseudo 81 cursor in a0; pseudo 82 base in v1; pseudo 83 loaded word in a1. Target uses a1 for base and v1 for word; source allocation priorities were 1.034 vs 1.000, only cursor had a preference. No fixed-register speculation. Next target-backed idea: with two exits, express positive nested tests (if (word & 0x00ff0000) goto next; result=start-1; goto adjusted; etc.) to obtain target bnez polarity, jump-to-adjusted epilogue, and backedge; current two-exit candidate's negated tests still generated beqls. Source and all failed attempts remain under /tmp/dd-br-dec11-6i.",
-  "by": "manual-07f307f64cd64f6f",
-  "created_at": 1797005649.30953,
-  "score_before": 1130,
-  "score_after": 685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
   "function": "setBlinkValue",
   "text": "Inherited best 70 passes untruncated arg1 as callee argument 2, but target sign-extends low 16 bits; matched func_8002E428 takes two s32 parameters, so the third argument is unsupported. Faithful cast/short-local/global-readback two-argument forms score 180; reading the stored arg0 field scores 490 (extra load). Narrowing assigned back to s32 arg1 scores 400: store reaches call delay slot, but the sign-extension is moved too early. Combined assignment arg1 = (field = arg1) also scores 400. passes.py shows first SN scheduler already places the shifts before global address; second scheduler moves the first shift ahead of the initial store. SN compiler source unavailable. -g and -fno-schedule-insns2 retain 400; -fno-schedule-insns gives 460; O1 gives 190 for reassignment and 390 for cast; O3 gives 400 and 180. Three callers pass -160; one adds a full-width value to a signed halfword, so narrowing must be preserved for all inputs.",
   "by": "manual-4dc31bd3bc6749a0",
@@ -7600,24 +7566,6 @@
   "score_after": 2300
  },
  {
-  "function": "stringLength",
-  "text": "Semantic caveat for historical saved 685: it subtracts 1/2/3 from the initial string pointer, forming a pointer before the start of the string object; that pointer arithmetic is undefined in C even when subsequent subtraction yields the expected length. Target computes numerical address differences, but a faithful C form should compute a valid pointer difference then add the byte offset or use well-defined unsigned integer arithmetic. The aligned word loads are inherited implementation strategy and need same string extent assumptions as target.",
-  "by": "manual-66bb4090c76b4261",
-  "created_at": 1797029187.159607,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
-  "function": "stringLength",
-  "text": "Follow-up: u32 start-address scalarization avoids forming pointers before the object on this fixed 32-bit target; recorded as attempt 184683624204 revision 84b58d825bd8ad443009 at 685, same diff as historical pointer-decrement best. It retains inherited aligned 32-bit reads, whose C object-bounds and aliasing assumptions require care. SN281 -O1 on this source is 650, preserved compiler_experiments trial e64b90ad4e3a2e2ba838; no profile applied. Target shared epilogue differs from compiler output. Positive goto form scores 1000 at O1/O2; integer length-plus-byte-offset 1325 O1; single shared exit 1150 O1; disabling either O1 scheduler retains 650. SN272 0001/0004/0006 and KMC profiles on current source each score 1680. Evidence /tmp/brunswick-terra3p-evidence/.",
-  "by": "manual-66bb4090c76b4261",
-  "created_at": 1797029630.155437,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
   "function": "weightedTripleScore",
   "text": "Reproduced current-source SN281 mfp32 score 30 and recorded diagnostic trial 959b90efbdd829f91b70; SN272 variants score 250. Ordered comparison reversals with original accumulator tie 30; using first-value alias plus alternate accumulator gives 80. Reusing dead third-result or selected-largest local as sum gives 230/545; distinct-sum prior source scores 35 (sum in f0 instead of target f22). Sum-result transfers between existing locals give 80/30. All preserve operation and global-read order; no candidate submitted. Remaining issue is f20 vs target f22 sum and restore ordering.",
   "by": "manual-36db82de19df4d75",
@@ -7686,24 +7634,6 @@
   "created_at": 1797031833.406081,
   "score_before": 310,
   "score_after": 310
- },
- {
-  "function": "stringLength",
-  "text": "Hand-off of string_length_8003aea0: best 685 (18 differing rows) in /tmp/dd-terra3p/integer_base.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a1, $a0 | move $v1, $a0\n  i | beqz $v0, 0x7c | beqz $v0, 0x3c\n  o | subu $v0, $a0, $a1 | nop\n  r | lw $v1, ($a0) | lw $a1, ($a0)\n  r | and $v0, $v1, $v0 | and $v0, $a1, $v0\n  o | j string_length_8003aea0+0x7c | jr $ra\n  r | subu $v0, $a0, $a1 | subu $v0, $a0, $v1\n  r | and $v0, $v1, $v0 | and $v0, $a1, $v0\n  r | andi $v0, $v1, 0xff00 | andi $v0, $a1, 0xff00\n  r | addiu $v0, $a1, -1 | addiu $v1, $v1, -1\n  r | andi $v0, $v1, 0xff | andi $v0, $a1, 0xff\n  r | addiu $v0, $a1, -2 | addiu $v1, $v1, -2\n  | | beqz $v0, 0x78 | beql $v0, $zero, 0x78\n  r | addiu $v0, $a1, -3 | addiu $v1, $v1, -3\n  o |  | jr $ra\n  r | subu $v0, $a0, $v0 | subu $v0, $a0, $v1\n  o | jr $ra | \n  o | nop | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a1 (5 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a1 where the target has $v1 (5 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $v0 (4 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 80 puts a value computed from pseudo 82 into $v0 (the function's result).\n  cause: return-value copy: insn 36 puts a value computed from pseudo 82 into $v0 (the function's result).\n  cause: return-value copy: insn 137 puts a value computed from pseudo 82 into $v0 (the function's result).\n\nTried (approach: score):\n  - u32 start address instead of pre-object pointer arithmetic: 685, recorded attempt 184683624204\n  - SN281 O1 integer-address trial e64b90ad4e3a2e2ba838 scores 650, nonexact and not applied\n  - positive goto 1000 O1/O2; natural nested positive 1940 O1; offset local 1325 O1; shared return 1150 O1\n  - O1 scheduler off either way 650; SN272 0001/0004/0006 and KMC profiles 1680; u32 word type 685 O2, 650 O1\n  - structured_backedge, guard_forward_jump, branch_orientation: one child, no improvement\n\nFindings:\nSaved historical 685 decrements string start pointer before the object; integer-address tied candidate avoids that on 32-bit target. Both retain inherited aligned 32-bit word reads that may cross C object bounds or alias, even though target does word loads. Main O1 trial differences are shared epilogue/control flow, target adjusts a1 into v0 without modifying base. Integer candidate /tmp/brunswick-terra3p-evidence/integer_base.c; trial e64b90ad4e3a2e2ba838 contains exact profile.",
-  "by": "manual-66bb4090c76b4261",
-  "created_at": 1797031889.111461,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
-  "function": "stringLength",
-  "text": "handed off at 685: see the note (5 approaches tried)",
-  "by": "manual-66bb4090c76b4261",
-  "created_at": 1797031889.122993,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
  },
  {
   "function": "func_80040D50",
@@ -12061,15 +11991,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:faa82d3cd31d65aab9e4d4a00cfc45875498e3612011ca3da6279500d9c1887c"
  },
  {
-  "function": "stringLength",
-  "text": "Stopping at saved 685 (revision 470f28863c3436456828). Tried: the do-while/word-loop rewrite (1950) and the goto-based original shape (685, same as saved). Remaining diff: target keeps the pointer in a0 and the original pointer in a1 (move a1,a0 before the loop), with the byte loop using lb and the word-loop tails as `j` to a shared subu; the compiler here keeps the original in v1 and emits separate jr ra exits. Next step (untested): hold the original pointer in a separate variable declared before the alignment test, and return via one shared `subu` tail.",
-  "by": "claude-haiku-68",
-  "created_at": 1797197812.518209,
-  "score_before": 685,
-  "score_after": 685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
- },
- {
   "function": "updateFrameTiming",
   "text": "Stopped at the saved 340 (revision ea07838a387228ea53e1, 90.5%). This exact source has been reached 5 times already, so I did not spend more compiles. Remaining diff: register allocation for the 64-bit subtract/shift/or sequence. The target computes the high-word subu into a1 (from v1 - a1) and keeps v0/a0 for the low word, then sll a0,a0,6 and srl v0,a1,0x1a, while ours reuses v1 and a2. Next step (untested): write the 64-bit delta as explicit hi/lo u32 temporaries (hi = now_hi - base_hi, lo = now_lo - base_lo with borrow, then (hi<<6)|(lo>>26)) so the compiler allocates a1 for the high difference.",
   "by": "claude-haiku-68",
@@ -12582,14 +12503,6 @@
   "created_at": 1797267741.387152,
   "score_before": 900,
   "score_after": 714
- },
- {
-  "function": "stringLength",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (313 functions of this project were built with it), 1880 under its own settings (the saved C: 685); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267755.3594398,
-  "score_before": 685,
-  "score_after": 1520
  },
  {
   "function": "func_8004005C",
@@ -14427,14 +14340,6 @@
   "score_after": 2140
  },
  {
-  "function": "stringLength",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1880 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284486.428603,
-  "score_before": 650,
-  "score_after": 1520
- },
- {
   "function": "func_8000F968",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (459 functions of this project were built with it), 4555 under its own settings (the saved C: 2530); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -14670,14 +14575,6 @@
   "score_after": 2217
  },
  {
-  "function": "stringLength",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (177 functions of this project were built with it), 1880 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797286235.8422441,
-  "score_before": 650,
-  "score_after": 1520
- },
- {
   "function": "objBuildPoseMatrix",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 350 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 590 under its own settings, so func_800475E8 now builds with it (this function only; score 350). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "permuter",
@@ -14761,15 +14658,6 @@
   "score_before": 1500,
   "score_after": 745,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eade1f09c450bb1a0d216366e999f292e9338ec7918df2846a5563f39a0f78ff"
- },
- {
-  "function": "stringLength",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1880 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743777.96671,
-  "score_before": 650,
-  "score_after": 1520,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
  },
  {
   "function": "func_8000F968",
@@ -20769,5 +20657,117 @@
   "score_before": 8675,
   "score_after": 10660,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:4ed6b5580ee1be1f1be3a6399f9a8bdf399e6df4646ce5e4680aa45440755f7e"
+ },
+ {
+  "function": "stringLength",
+  "text": "Profile probe: this saved C scores 1520 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1880 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795631719.1232672,
+  "score_before": 1880,
+  "score_after": 1520
+ },
+ {
+  "function": "stringLength",
+  "text": "Profile probe: this saved C scores 680 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 1130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795642520.1041331,
+  "score_before": 1130,
+  "score_after": 680
+ },
+ {
+  "function": "stringLength",
+  "text": "Profile probe: this saved C scores 680 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001984.6187048,
+  "score_before": 990,
+  "score_after": 680,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "stringLength",
+  "text": "Moved on by the app after four consecutive no-better compiles. Faithful best score 685 is /tmp/dd-br-dec11-6i/pointer-offset-return.c (revision 470f28863c3436456828), SN281 default profile -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. It fixes the inherited semantic bug: the byte prefix checks *(s8*)cursor, not a whole-word equality, and returns byte length. Evidence: baseline score 990; byte probe/return correction 930; target-backed start-pointer offsets (temp_a1 -= 1/2/3) 685. Failed faithful variants: integer base scalarization 685, same diff; explicit single shared exit 1150; separate per-case pointer result/return 1440; two exits with pointer result 1330. Best assembly mismatch starts at target move a1,a0 vs candidate move v1,a0, then branch/control-flow layout. Allocation diagnostic saved at /tmp/dd-br-dec11-6i/passes-685: pseudo 81 cursor in a0; pseudo 82 base in v1; pseudo 83 loaded word in a1. Target uses a1 for base and v1 for word; source allocation priorities were 1.034 vs 1.000, only cursor had a preference. No fixed-register speculation. Next target-backed idea: with two exits, express positive nested tests (if (word & 0x00ff0000) goto next; result=start-1; goto adjusted; etc.) to obtain target bnez polarity, jump-to-adjusted epilogue, and backedge; current two-exit candidate's negated tests still generated beqls. Source and all failed attempts remain under /tmp/dd-br-dec11-6i.",
+  "by": "manual-07f307f64cd64f6f",
+  "created_at": 1797005649.30953,
+  "score_before": 1130,
+  "score_after": 685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "stringLength",
+  "text": "Semantic caveat for historical saved 685: it subtracts 1/2/3 from the initial string pointer, forming a pointer before the start of the string object; that pointer arithmetic is undefined in C even when subsequent subtraction yields the expected length. Target computes numerical address differences, but a faithful C form should compute a valid pointer difference then add the byte offset or use well-defined unsigned integer arithmetic. The aligned word loads are inherited implementation strategy and need same string extent assumptions as target.",
+  "by": "manual-66bb4090c76b4261",
+  "created_at": 1797029187.159607,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "stringLength",
+  "text": "Follow-up: u32 start-address scalarization avoids forming pointers before the object on this fixed 32-bit target; recorded as attempt 184683624204 revision 84b58d825bd8ad443009 at 685, same diff as historical pointer-decrement best. It retains inherited aligned 32-bit reads, whose C object-bounds and aliasing assumptions require care. SN281 -O1 on this source is 650, preserved compiler_experiments trial e64b90ad4e3a2e2ba838; no profile applied. Target shared epilogue differs from compiler output. Positive goto form scores 1000 at O1/O2; integer length-plus-byte-offset 1325 O1; single shared exit 1150 O1; disabling either O1 scheduler retains 650. SN272 0001/0004/0006 and KMC profiles on current source each score 1680. Evidence /tmp/brunswick-terra3p-evidence/.",
+  "by": "manual-66bb4090c76b4261",
+  "created_at": 1797029630.155437,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "stringLength",
+  "text": "Hand-off of string_length_8003aea0: best 685 (18 differing rows) in /tmp/dd-terra3p/integer_base.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $a1, $a0 | move $v1, $a0\n  i | beqz $v0, 0x7c | beqz $v0, 0x3c\n  o | subu $v0, $a0, $a1 | nop\n  r | lw $v1, ($a0) | lw $a1, ($a0)\n  r | and $v0, $v1, $v0 | and $v0, $a1, $v0\n  o | j string_length_8003aea0+0x7c | jr $ra\n  r | subu $v0, $a0, $a1 | subu $v0, $a0, $v1\n  r | and $v0, $v1, $v0 | and $v0, $a1, $v0\n  r | andi $v0, $v1, 0xff00 | andi $v0, $a1, 0xff00\n  r | addiu $v0, $a1, -1 | addiu $v1, $v1, -1\n  r | andi $v0, $v1, 0xff | andi $v0, $a1, 0xff\n  r | addiu $v0, $a1, -2 | addiu $v1, $v1, -2\n  | | beqz $v0, 0x78 | beql $v0, $zero, 0x78\n  r | addiu $v0, $a1, -3 | addiu $v1, $v1, -3\n  o |  | jr $ra\n  r | subu $v0, $a0, $v0 | subu $v0, $a0, $v1\n  o | jr $ra | \n  o | nop | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a1 (5 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a1 where the target has $v1 (5 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $v0 (4 rows):\n  why not $v0: $v0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: return-value copy: insn 80 puts a value computed from pseudo 82 into $v0 (the function's result).\n  cause: return-value copy: insn 36 puts a value computed from pseudo 82 into $v0 (the function's result).\n  cause: return-value copy: insn 137 puts a value computed from pseudo 82 into $v0 (the function's result).\n\nTried (approach: score):\n  - u32 start address instead of pre-object pointer arithmetic: 685, recorded attempt 184683624204\n  - SN281 O1 integer-address trial e64b90ad4e3a2e2ba838 scores 650, nonexact and not applied\n  - positive goto 1000 O1/O2; natural nested positive 1940 O1; offset local 1325 O1; shared return 1150 O1\n  - O1 scheduler off either way 650; SN272 0001/0004/0006 and KMC profiles 1680; u32 word type 685 O2, 650 O1\n  - structured_backedge, guard_forward_jump, branch_orientation: one child, no improvement\n\nFindings:\nSaved historical 685 decrements string start pointer before the object; integer-address tied candidate avoids that on 32-bit target. Both retain inherited aligned 32-bit word reads that may cross C object bounds or alias, even though target does word loads. Main O1 trial differences are shared epilogue/control flow, target adjusts a1 into v0 without modifying base. Integer candidate /tmp/brunswick-terra3p-evidence/integer_base.c; trial e64b90ad4e3a2e2ba838 contains exact profile.",
+  "by": "manual-66bb4090c76b4261",
+  "created_at": 1797031889.111461,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "stringLength",
+  "text": "handed off at 685: see the note (5 approaches tried)",
+  "by": "manual-66bb4090c76b4261",
+  "created_at": 1797031889.122993,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "stringLength",
+  "text": "Stopping at saved 685 (revision 470f28863c3436456828). Tried: the do-while/word-loop rewrite (1950) and the goto-based original shape (685, same as saved). Remaining diff: target keeps the pointer in a0 and the original pointer in a1 (move a1,a0 before the loop), with the byte loop using lb and the word-loop tails as `j` to a shared subu; the compiler here keeps the original in v1 and emits separate jr ra exits. Next step (untested): hold the original pointer in a separate variable declared before the alignment test, and return via one shared `subu` tail.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197812.518209,
+  "score_before": 685,
+  "score_after": 685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "stringLength",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (313 functions of this project were built with it), 1880 under its own settings (the saved C: 685); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267755.3594398,
+  "score_before": 685,
+  "score_after": 1520
+ },
+ {
+  "function": "stringLength",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (185 functions of this project were built with it), 1880 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284486.428603,
+  "score_before": 650,
+  "score_after": 1520
+ },
+ {
+  "function": "stringLength",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (177 functions of this project were built with it), 1880 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797286235.8422441,
+  "score_before": 650,
+  "score_after": 1520
+ },
+ {
+  "function": "stringLength",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1880 under its own settings (the saved C: 650); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743777.96671,
+  "score_before": 650,
+  "score_after": 1520,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
  }
 ]
