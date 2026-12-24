@@ -143519,6 +143519,108 @@
    "vram": 2147681564,
    "unit": "local_source_184683594393",
    "mode": "rom"
+  },
+  "func_8001B978": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "f9f8ab1f87eebaacfe61b4c2e19f371334605ca397e08ef48ad2dc6b7cd1a86d",
+   "recorded_at": 1798140647.306796,
+   "attempt_id": 184683633285,
+   "source_sha256": "d750520d3f5358959297b7ebe41c3b420c55bd910ed308dd3fb752f20becfd9a",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "7f39db2668e9f7f8df890490d9be346802a803ad64a0d58c13702c7c9b89e8c5",
+   "relocations_sha256": "c4805e92413e5f49d2f6547d38a09d0155802adf99b7f1d23f5103f0693cfd3a",
+   "vram": 2147596664,
+   "unit": "code_8000EBB0_01B858",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -145371,7 +145473,8 @@
   "8739d2b55dc93b26d95115066923acd8f107aaa62f9a6167966d4eab23cbf26c": "typedef struct { u8 pad0[0x14]; s16 x; s16 y; u8 pad18[0xA]; s16 titleX; s16 titleY; s16 w; s16 h; } Panel;\ntypedef struct { s32 a; s32 mode; } HudState;\nextern HudState hudRec;\nvoid drawHudRec();\nvoid drawHudRecColored();\n\nvoid func_80024124(Panel *p) {\n    s32 width;\n\n    hudRec.mode = 9;\n    drawHudRecColored(&hudRec, p->x, p->y, 0x15E, 0x8A, 0x20, 0x20, 0x40, 0);\n    hudRec.mode = 2;\n    width = p->w;\n    drawHudRec(&hudRec, p->x + p->titleX, p->y + p->titleY, 0, width, p->h, 0x70, 0x80, 0xA0, 0, 0);\n    width = 8;\n    drawHudRec(&hudRec, p->x + 0x15E, p->y + 3, 0, width, 0x87, 8, 8, 8, 1, 0);\n    width = 0x15E;\n    drawHudRec(&hudRec, p->x + 8, p->y + 0x8A, 0, width, 3, 8, 8, 8, 1, 0);\n    hudRec.mode = 0;\n}\n",
   "0e3da787be9a562523c1d0f108b4fb7cb3668bafe138873ab38bd5f078e5589e": "typedef struct {\n    u8 pad0[0x14];\n    s16 count;\n    s16 items[10];\n    s16 selected;\n    s16 boxY;\n    u16 textY;\n} ListMenu;\n\nvoid drawCenteredBox(s32 width, s32 y, s32 arg2, s32 arg3);\nvoid drawTextLine();\nextern char D_80075FE0[];\nextern char *D_80089868[];\nextern char D_8008CEB0[];\nextern char blankEntry[];\n\nvoid func_80024CD0(ListMenu *menu) {\n    s16 i;\n    s16 y;\n    s32 color;\n\n    y = menu->textY + 0x16;\n    drawCenteredBox(0x12C, menu->boxY, 2, 0);\n    drawTextLine(blankEntry, 0, 1, 0x140, (s16) (menu->textY + 4), D_80075FE0);\n    i = 0;\n    while (1) {\n        if (i >= menu->count) {\n            break;\n        }\n        color = (i == menu->selected) ? 5 : 0;\n        y += 0xE;\n        drawTextLine(D_8008CEB0, color, 1, 0x140, y, D_80089868[menu->items[i]]);\n        i++;\n    }\n}\n",
   "2fa7bf1bbbaa139c4d5131d9a845c7c46b4dc1dba04130b0cdbaaa7f4d183627": "typedef struct {\n    u8 name0;\n    u8 name1;\n    u8 busy;\n    u8 type;\n} SlotRecord;\n\ntypedef struct {\n    char *name;\n    u8 pad[0x18];\n} PointsConfig;\n\ntypedef struct {\n    char *text;\n    void *extra;\n    void (*handler)();\n    s32 height;\n} MenuItem;\n\nSlotRecord *getSlotRecord();\nchar *getSlotAddress();\nvoid initMenuRecord();\nvoid func_8001F59C();\nvoid func_80023634();\nvoid func_8001F340();\nvoid confirmDeleteSlot();\nvoid openDeleteGameConfirm();\nextern char D_80075780[];\nextern char D_80075794[];\nextern char D_800757AC[];\nextern char D_80083280[];\nextern char D_800833B0[];\nextern char sentinelNode[];\nextern char messageObjA[];\nextern char messageObjB[];\nextern char messageObjC[];\nextern char saveStream[];\nextern PointsConfig pointsConfigTable[];\nextern MenuItem D_800993E0[];\n\nstatic __inline__ s32 slotEmpty(SlotRecord *record) {\n    return record->name0 == 0 && record->name1 == 0;\n}\n\nvoid func_8001F890(void *menu) {\n    s32 i;\n    s32 count;\n    char *title;\n    void (*handler)();\n    void *back;\n    SlotRecord *record;\n\n    initMenuRecord();\n    *(s32 *)((char *)menu + 0x50) = 0;\n    func_8001F59C(menu);\n    if (menu == messageObjA) {\n        handler = func_8001F340;\n        title = D_80075780;\n        back = D_800833B0;\n    } else if (menu == messageObjB) {\n        title = D_80075794;\n        handler = confirmDeleteSlot;\n        back = sentinelNode;\n    } else if (menu == messageObjC) {\n        title = D_800757AC;\n        handler = openDeleteGameConfirm;\n        back = 0;\n    }\n    count = 0;\n    i = count;\n    while (1) {\n        if (i >= 6) {\n            break;\n        }\n        record = getSlotRecord(saveStream, i);\n        if (!slotEmpty(record)) {\n        D_800993E0[count].text = record->busy ? getSlotAddress(saveStream, i, 0) + 2 : pointsConfigTable[record->type].name;\n        D_800993E0[count].extra = menu != messageObjA ? D_80083280 : 0;\n        D_800993E0[count].handler = handler;\n        D_800993E0[count].height = 0x14;\n        count++;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_800993E0, count, back, 0);\n}\n",
-  "8d58a015437d71ea6fd5a9e50a6d45a0de7186f4ba4f36f97cec33c28ee08f0c": "typedef struct PlayerRec PlayerRec;\ntypedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)(void *);\n} PtrEntry;\nstruct PlayerRec {\n    u8 pad0[0x18];\n    u8 mode;\n    u8 pad19[0x2B];\n    void *lane;\n    s32 f48;\n    s32 f4C;\n    s32 f50;\n    u8 pad54[8];\n};\ntypedef struct { u8 b[0x18]; } FrameRec;\ntypedef struct { u8 b[0x11C]; } SfxRec;\ntypedef struct { PtrEntry *vt; u8 b[0xD8]; } PinRec;\nextern PlayerRec playerNames[];\nextern PlayerRec *playerNameTable[];\nextern s32 tallyDisabled;\nextern s32 playerPinRecords;\nextern s32 D_8007D704;\nextern FrameRec D_8008A328[];\nextern SfxRec D_8008A3B8[];\nextern PinRec D_80089E00[];\nvoid resetFrameRecord(void *);\nvoid initSfxChannels(void *);\nvoid func_80011D9C(PlayerRec *);\nvoid func_80012414(PlayerRec *);\n\nvoid func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {\n    PlayerRec **table = playerNameTable;\n    PlayerRec **slot = &table[arg2];\n    PlayerRec *p = &playerNames[arg1];\n    PinRec *pin;\n\n    *slot = p;\n    if (tallyDisabled != 0) {\n        p->lane = &D_8008A328[arg2];\n        resetFrameRecord(p->lane);\n        return;\n    }\n    if (playerPinRecords != 0) {\n        p->lane = &D_8008A3B8[arg2];\n        initSfxChannels(p->lane);\n        return;\n    }\n    pin = &D_80089E00[arg2];\n    p->lane = pin;\n    pin->vt[1].fn((u8 *)pin + pin->vt[1].delta);\n    if (D_8007D704 != 0) {\n        playerNames[0].f50 = 0;\n        playerNames[0].f4C = 0;\n        playerNames[0].f48 = 0;\n        return;\n    }\n    if (arg3 != 0 && (p->mode ^ 2) == 0) {\n        if (p->f50 != 0) {\n            func_80011D9C(p);\n        }\n        if (p->f48 != 0) {\n            func_80012414(p);\n        }\n    }\n}\n"
+  "8d58a015437d71ea6fd5a9e50a6d45a0de7186f4ba4f36f97cec33c28ee08f0c": "typedef struct PlayerRec PlayerRec;\ntypedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)(void *);\n} PtrEntry;\nstruct PlayerRec {\n    u8 pad0[0x18];\n    u8 mode;\n    u8 pad19[0x2B];\n    void *lane;\n    s32 f48;\n    s32 f4C;\n    s32 f50;\n    u8 pad54[8];\n};\ntypedef struct { u8 b[0x18]; } FrameRec;\ntypedef struct { u8 b[0x11C]; } SfxRec;\ntypedef struct { PtrEntry *vt; u8 b[0xD8]; } PinRec;\nextern PlayerRec playerNames[];\nextern PlayerRec *playerNameTable[];\nextern s32 tallyDisabled;\nextern s32 playerPinRecords;\nextern s32 D_8007D704;\nextern FrameRec D_8008A328[];\nextern SfxRec D_8008A3B8[];\nextern PinRec D_80089E00[];\nvoid resetFrameRecord(void *);\nvoid initSfxChannels(void *);\nvoid func_80011D9C(PlayerRec *);\nvoid func_80012414(PlayerRec *);\n\nvoid func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {\n    PlayerRec **table = playerNameTable;\n    PlayerRec **slot = &table[arg2];\n    PlayerRec *p = &playerNames[arg1];\n    PinRec *pin;\n\n    *slot = p;\n    if (tallyDisabled != 0) {\n        p->lane = &D_8008A328[arg2];\n        resetFrameRecord(p->lane);\n        return;\n    }\n    if (playerPinRecords != 0) {\n        p->lane = &D_8008A3B8[arg2];\n        initSfxChannels(p->lane);\n        return;\n    }\n    pin = &D_80089E00[arg2];\n    p->lane = pin;\n    pin->vt[1].fn((u8 *)pin + pin->vt[1].delta);\n    if (D_8007D704 != 0) {\n        playerNames[0].f50 = 0;\n        playerNames[0].f4C = 0;\n        playerNames[0].f48 = 0;\n        return;\n    }\n    if (arg3 != 0 && (p->mode ^ 2) == 0) {\n        if (p->f50 != 0) {\n            func_80011D9C(p);\n        }\n        if (p->f48 != 0) {\n            func_80012414(p);\n        }\n    }\n}\n",
+  "d750520d3f5358959297b7ebe41c3b420c55bd910ed308dd3fb752f20becfd9a": "void drawTextLine(void *, s32, s32, s32, s16, u8 *);\ns32 measureTextWidth(void *, u8 *);\nvoid pushObjectSlot(void *, s32);\nvoid drawDialogScreen(void *, s32);\nvoid sprintfToBuffer();\nextern u8 D_80074878[], D_800748B0[], D_800748BC[], D_800748C8[], D_800748D4[], D_800748E0[], D_800748EC[], D_800748F4[], D_80074908[];\ntypedef struct { s16 delta; s16 index; s32 (*fn)(void *); } VEnt;\ntypedef struct { char pad0[0x8]; VEnt ent; } VTable;\ntypedef struct { VTable *vt; } Obj;\ntypedef struct { char pad0[0x14]; s32 m14; char pad18[0x1C]; Obj *m34; } Tempo;\ntypedef struct { char pad0[0x30]; u8 *m30; } Entry;\ntypedef struct { char pad0[0x14]; s32 m14; u32 m18; u32 m1C; char pad20[0x14]; Entry *m34; } Holder;\ntypedef struct { char pad0[0x14]; Holder *m14; char pad18[0x4]; Holder *m1C; char pad20[0x10]; s32 m30; char pad34[0x8]; s32 m3C; } Menu;\ntypedef struct { char pad0[0x30]; u8 *m30; } Named;\nextern Tempo *tempoEventObj;\nextern s32 D_80083200;\nextern u8 D_800833B0[];\nextern u8 blankEntry[];\nextern u8 assignControllerText[];\nextern s32 hudSuppressFlag;\nextern u8 D_8008E6D0;\nextern u8 hudRec[];\n\nvoid func_8001B978(Menu *arg0) {\n    u8 text[0x40];\n    u8 name[0x40];\n    void *obj;\n    u8 *str;\n    u8 *end;\n    u8 *p;\n    s32 count;\n    s32 flag;\n    s32 len;\n    s16 y;\n    u8 saved;\n    Named *named;\n    Tempo *tempo;\n    s32 busy;\n\n    pushObjectSlot(hudRec, 5);\n    drawDialogScreen(hudRec, 1);\n    str = NULL;\n    obj = arg0->m1C;\n    if (obj != NULL || (obj = arg0->m14) != NULL) {\n        str = ((Entry *) obj)->m30;\n    }\n    count = 0;\n    if (str != NULL) {\n        flag = 1;\n        for (p = str; *p != 0; p++) {\n            if (flag != 0) {\n                if (*p >= 0xE) {\n                    count++;\n                    flag = 0;\n                }\n            } else if (*p < 0xE) {\n                flag = 1;\n            }\n        }\n        y = ((count - 1) >> 1) * 0xD + 0x1B;\n        if (!(count & 1)) {\n            y = ((count - 1) >> 1) * 0xD + 0x14;\n        }\n        for (;;) {\n            if (count != 0) {\n                end = NULL;\n                if (count >= 2) {\n                    end = str;\n                    while (*end >= 0xE) {\n                        end++;\n                    }\n                    saved = *end;\n                    *end = 0;\n                }\n                drawTextLine(blankEntry, 0, 1, 0x140, y, str);\n                if (end != NULL) {\n                    *end = saved;\n                    while (*end < 0xE) {\n                        end++;\n                    }\n                    str = end;\n                }\n                y += 0xD;\n                count--;\n                continue;\n            }\n            break;\n        }\n    }\n    named = NULL;\n    if (arg0->m1C != NULL) {\n        sprintfToBuffer(text, D_800748B0);\n        drawTextLine(assignControllerText, 0, 0, 0x2D, 0xD4, text);\n        arg0->m3C = measureTextWidth(assignControllerText, text);\n        busy = 0;\n        if (arg0->m1C != NULL) {\n            flag = 0;\n            if (arg0->m1C->m18 != 0) {\n                flag = arg0->m1C->m1C > 0;\n            }\n            if (flag != 0) {\n                busy = 1;\n            }\n        }\n        if (busy == 0) {\n            Tempo *tempo = tempoEventObj;\n            if (tempo->m34->vt->ent.fn((char *) tempo->m34 + tempo->m34->vt->ent.delta) != 0) {\n                sprintfToBuffer(text, D_800748BC, tempo->m14);\n                drawTextLine(assignControllerText, 0, 1, 0x140, 0xD4, text);\n            } else {\n                sprintfToBuffer(text, D_800748C8, tempo->m14);\n                drawTextLine(assignControllerText, 0, 1, 0x140, 0xD4, text);\n            }\n        }\n        sprintfToBuffer(text, D_800748D4);\n        drawTextLine(assignControllerText, 0, 2, 0x253, 0xD4, text);\n        return;\n    }\n    tempo = tempoEventObj;\n    if (arg0->m14 != NULL) {\n        named = (Named *) arg0->m14->m34;\n    }\n    if (named != NULL || arg0->m30 != 0) {\n        if (named != NULL) {\n            u8 *title = named->m30;\n            len = 0;\n            if (title != NULL) {\n                for (; title[len] != 0; len++) {\n                    if (title[len] == 0xA) {\n                        name[len] = 0x20;\n                    } else {\n                        name[len] = title[len];\n                    }\n                }\n                name[len] = 0;\n            } else {\n                sprintfToBuffer(name, D_80074878);\n            }\n            if ((u8 *) named == D_800833B0) {\n                sprintfToBuffer(name, D_800748E0);\n            }\n            sprintfToBuffer(text, D_800748EC, name);\n        } else {\n            sprintfToBuffer(text, D_800748F4);\n        }\n        if (D_80083200 != 0) {\n            hudSuppressFlag = 1;\n        }\n        drawTextLine(assignControllerText, 0, 0, 0x2D, 0xD4, text);\n        arg0->m3C = measureTextWidth(assignControllerText, text);\n    }\n    if (tempo != NULL) {\n        if (D_8008E6D0 == 0) {\n            sprintfToBuffer(text, D_80074908, tempo->m14);\n            drawTextLine(assignControllerText, 0, 2, 0x253, 0xD4, text);\n        }\n        D_8008E6D0 = 0;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

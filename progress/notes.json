@@ -2924,14 +2924,6 @@
   "score_after": 24
  },
  {
-  "function": "func_8001B978",
-  "text": "Profile probe: this saved C scores 3044 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 5281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345819.746977,
-  "score_before": 5281,
-  "score_after": 3044
- },
- {
   "function": "func_8001AFD8",
   "text": "Profile probe: this saved C scores 7731 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 11075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9630,14 +9622,6 @@
   "score_after": 12488
  },
  {
-  "function": "func_8001B978",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the candidate C scores 3044 (89.2%), the same as the saved closer attempt. Under the function's own profile it is 5281. Not tried: any source change.\nDiff summary from the sn compile: frame is 0xF0 in ours vs 0xB8 in the target (sp[184] plus 56 bytes of spills we don't need). Our saved-register set and spill slots are wrong, and we keep &sp+0x18 in s1 across the loop while the target recomputes addiu a0,sp,0x18 at each call. The for(;;) loop around func_80039738 (s1 count, s3 stride +0xD) is structurally close; the main fix is to reduce live pointers across calls (use sp18/sp58 inline, not via a pointer local) and drop the redundant var_a1_2/__repair locals.\nNext step: untested. Rewrite the three sprintfToBuffer sites to pass &sp18 / &sp58 inline with no var_a1_2 temporary, then recheck frame size with try_compiler under sn-n64-281 -mfp64; keep 3044 as the baseline.",
-  "by": "claude-haiku-68",
-  "created_at": 1797195600.2693381,
-  "score_before": 5281,
-  "score_after": 5281
- },
- {
   "function": "func_80053338",
   "text": "Best saved: 26206 (26.7%), revision e12121d0c0a069857229 (compiles; M2C_FIELD macro added to the machine draft). Function is an inflate/LZ-style bit-stream decoder (globals D_800A3850 input ptr, D_800A3860 counter, D_800A3864 mode flag, D_800A3880 bit buffer, D_800A3884 bit count, D_800A386C output pos, 0x8000 window flush via func_80057FA0).\nBlocking issues:\n1. Frame size: target 0x40 with s0-s7 saved; candidate 0x60. Too many live locals across the calls to func_80054644, so regalloc spills differ.\n2. Global typing: D_800A3868 is a u8 buffer pointer in the draft but was declared s32 in the candidate header; keep it as u8 * (also D_800A3850).\n3. A lean rewrite with fewer named locals (revision 16620f31e85c16b13c68) was a stub at 33974 and was discarded.\nNext step: rebuild the decode as one pass using the target's own load order (D_800A3860 first, then D_800A3850, then D_800A3880/D_800A3884), keeping the NEEDBITS loop for the arg2 and arg3 tables, and check the frame size before register tuning.",
   "by": "claude-haiku-69",
@@ -10612,14 +10596,6 @@
   "score_after": 15690
  },
  {
-  "function": "func_8001B978",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3044 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5281 under its own settings, so func_8001B978 now builds with it (this function only; score 3044). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269097.690685,
-  "score_before": 5281,
-  "score_after": 3044
- },
- {
   "function": "func_80019ACC",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 6715 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 11950 under its own settings, so func_80019ACC now builds with it (this function only; score 6715). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -11014,14 +10990,6 @@
   "score_after": 12476
  },
  {
-  "function": "func_8001B978",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the end of this session. Current saved best 1070 (restored), profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 applies (3044 under that profile per the handoff). The draft uses a 128-byte local buffer sp[] with #define sp18/sp58 aliases and several __repair_ fence artifacts; the first step should be to strip those and verify the sprintfToBuffer/func_80039738 call sequence against the assembly.",
-  "by": "claude-haiku-69",
-  "created_at": 1797277682.992318,
-  "score_before": 1070,
-  "score_after": 1070
- },
- {
   "function": "func_80019ACC",
   "text": "Not matched. Saved best stays 3060 (candidate 8b9b9f16fc4d963bc4fb). I compiled the second m2c draft rewritten with raw-offset accesses (revision 97ea25677cd6186c48a7): score 5319, worse than the saved best. Its frame is 0x38 vs the target's 0x40, with all spills offset by 8 and s3/s1 swapped, so the first mismatch is the prologue and the local count. Next step: add one more 4-byte or 8-byte local (or pad) so the frame becomes 0x40, and restore s3 as the saved arg register (move $s3,$a0), then check the spill order ($s3 at 0x24, $s2 at 0x20, $s1 at 0x1c). Also, the target has the loop_19 pointer walk and block_50/block_52 tail; those need the register allocation checked after the frame matches.",
   "by": "claude-haiku-69",
@@ -11316,14 +11284,6 @@
   "score_before": 9585,
   "score_after": 9585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:49a052415f0eb223af3796405abe5d7819e8c2af4d946e921cfcc7e8d936b69d"
- },
- {
-  "function": "func_8001B978",
-  "text": "Not matched. Saved best 6cc25ff1a1c0 (score 1070, rechecked) is an m2c draft with repair artifacts (__repair_ fences, sp18/sp58 #defines). try_local_repairs on it (6 trials: branch_orientation, index_zero, stack_array_to_scalar, block merge, operand reuse, global pointer run) found no improvement; best variant stayed 1070. Current e5f98b265ee6 (score 24663) is a 44-instruction stub and should not be used. Target frame is 0xb8 (saved best uses 128-byte sp[] with 0xa8-ish layout, mismatched). Next step: rebuild the control flow from get_assembly (the 0x1C/0x14 pointer-chain branches, the two-pass string loop over 0xE/0xA byte separators, the func_80039738 call sequence) in a fresh draft with a 0xb8 frame, not by tuning the saved draft's repair fences.",
-  "by": "claude-haiku-69",
-  "created_at": 1797283559.104486,
-  "score_before": 1070,
-  "score_after": 1070
  },
  {
   "function": "func_80053D90",
@@ -20769,5 +20729,45 @@
   "created_at": 1797284512.8799412,
   "score_before": 1350,
   "score_after": 1190
+ },
+ {
+  "function": "func_8001B978",
+  "text": "Profile probe: this saved C scores 3044 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 5281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345819.746977,
+  "score_before": 5281,
+  "score_after": 3044
+ },
+ {
+  "function": "func_8001B978",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the candidate C scores 3044 (89.2%), the same as the saved closer attempt. Under the function's own profile it is 5281. Not tried: any source change.\nDiff summary from the sn compile: frame is 0xF0 in ours vs 0xB8 in the target (sp[184] plus 56 bytes of spills we don't need). Our saved-register set and spill slots are wrong, and we keep &sp+0x18 in s1 across the loop while the target recomputes addiu a0,sp,0x18 at each call. The for(;;) loop around func_80039738 (s1 count, s3 stride +0xD) is structurally close; the main fix is to reduce live pointers across calls (use sp18/sp58 inline, not via a pointer local) and drop the redundant var_a1_2/__repair locals.\nNext step: untested. Rewrite the three sprintfToBuffer sites to pass &sp18 / &sp58 inline with no var_a1_2 temporary, then recheck frame size with try_compiler under sn-n64-281 -mfp64; keep 3044 as the baseline.",
+  "by": "claude-haiku-68",
+  "created_at": 1797195600.2693381,
+  "score_before": 5281,
+  "score_after": 5281
+ },
+ {
+  "function": "func_8001B978",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3044 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5281 under its own settings, so func_8001B978 now builds with it (this function only; score 3044). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269097.690685,
+  "score_before": 5281,
+  "score_after": 3044
+ },
+ {
+  "function": "func_8001B978",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked at the end of this session. Current saved best 1070 (restored), profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 applies (3044 under that profile per the handoff). The draft uses a 128-byte local buffer sp[] with #define sp18/sp58 aliases and several __repair_ fence artifacts; the first step should be to strip those and verify the sprintfToBuffer/func_80039738 call sequence against the assembly.",
+  "by": "claude-haiku-69",
+  "created_at": 1797277682.992318,
+  "score_before": 1070,
+  "score_after": 1070
+ },
+ {
+  "function": "func_8001B978",
+  "text": "Not matched. Saved best 6cc25ff1a1c0 (score 1070, rechecked) is an m2c draft with repair artifacts (__repair_ fences, sp18/sp58 #defines). try_local_repairs on it (6 trials: branch_orientation, index_zero, stack_array_to_scalar, block merge, operand reuse, global pointer run) found no improvement; best variant stayed 1070. Current e5f98b265ee6 (score 24663) is a 44-instruction stub and should not be used. Target frame is 0xb8 (saved best uses 128-byte sp[] with 0xa8-ish layout, mismatched). Next step: rebuild the control flow from get_assembly (the 0x1C/0x14 pointer-chain branches, the two-pass string loop over 0xE/0xA byte separators, the func_80039738 call sequence) in a fresh draft with a 0xb8 frame, not by tuning the saved draft's repair fences.",
+  "by": "claude-haiku-69",
+  "created_at": 1797283559.104486,
+  "score_before": 1070,
+  "score_after": 1070
  }
 ]
