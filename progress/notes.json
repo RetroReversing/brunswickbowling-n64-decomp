@@ -3148,14 +3148,6 @@
   "score_after": 11555
  },
  {
-  "function": "func_80017E7C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 9615 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 19075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345858.778464,
-  "score_before": 19075,
-  "score_after": 9615
- },
- {
   "function": "func_80028BB8",
   "text": "Profile probe: this saved C scores 17903 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 31254 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3330,14 +3322,6 @@
   "created_at": 1796346036.484915,
   "score_before": 23930,
   "score_after": 9520
- },
- {
-  "function": "func_80017E7C",
-  "text": "Profile probe: this saved C scores 7697 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 18932 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346040.559677,
-  "score_before": 18932,
-  "score_after": 7697
  },
  {
   "function": "func_8003F358",
@@ -10925,15 +10909,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b539925fae4d97ceec9143ee4370501e7b214a0469d259abcbef6de220249319"
  },
  {
-  "function": "func_80017E7C",
-  "text": "Not matched. Best: 16582 under default profile (revision c74dc440b5e8beb30f49 = loop_address_hoist variant 1 applied to 25a3a064cf4b1e248192: hoists &D_800827A4 into a local). Under sn-n64-281 -mfp32 the 25a3a064 draft scores 7577 (76.1%); target frame is 0x80 vs candidate 0x58, so the locals layout is the main gap. Target stores sp18/sp30/sp28 pointer locals to the stack (sw $a0 at 0x18/0x30/0x28, then sp20 copy to 0x20) and passes &sp38 (a1 = sp+0x38) to func_8001C210; the candidate drops those dead locals. Target saves s0-s7 and f20 (sdc1 at 0x78), ra at 0x70. Tried: loop_address_hoist (16582, kept), call_initialization (worse, 20071), signedness on temp_s0 (19585). Next step: keep sp18/sp20/sp28/sp30 live across the func_8001C210 call so the frame grows to 0x80, then retune s-register order.",
-  "by": "claude-haiku-68",
-  "created_at": 1797195785.995792,
-  "score_before": 15610,
-  "score_after": 15610,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36ea7da1d03e8347463c827d0fa4c7832f91d80ff2ce601a190f8f87908534be"
- },
- {
   "function": "func_80013E40",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Handoff notes on the claim: saved C scores 25995 under sn-n64-281 -mfp64 and 25590 under sn-n64-281 -mfp32 (own profile 29235). Next step: try_compiler with the saved C under sn-n64-281 -mfp64 before editing source spellings.",
   "by": "claude-haiku-68",
@@ -12220,14 +12195,6 @@
   "created_at": 1797269117.983403,
   "score_before": 4098,
   "score_after": 2066
- },
- {
-  "function": "func_80017E7C",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 5855 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 16047 under its own settings, so func_80017E7C now builds with it (this function only; score 5855). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269170.747117,
-  "score_before": 16047,
-  "score_after": 5855
  },
  {
   "function": "func_80019ACC",
@@ -20769,5 +20736,38 @@
   "created_at": 1797268852.036918,
   "score_before": 680,
   "score_after": 4355
+ },
+ {
+  "function": "func_80017E7C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 9615 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 19075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345858.778464,
+  "score_before": 19075,
+  "score_after": 9615
+ },
+ {
+  "function": "func_80017E7C",
+  "text": "Profile probe: this saved C scores 7697 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 18932 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346040.559677,
+  "score_before": 18932,
+  "score_after": 7697
+ },
+ {
+  "function": "func_80017E7C",
+  "text": "Not matched. Best: 16582 under default profile (revision c74dc440b5e8beb30f49 = loop_address_hoist variant 1 applied to 25a3a064cf4b1e248192: hoists &D_800827A4 into a local). Under sn-n64-281 -mfp32 the 25a3a064 draft scores 7577 (76.1%); target frame is 0x80 vs candidate 0x58, so the locals layout is the main gap. Target stores sp18/sp30/sp28 pointer locals to the stack (sw $a0 at 0x18/0x30/0x28, then sp20 copy to 0x20) and passes &sp38 (a1 = sp+0x38) to func_8001C210; the candidate drops those dead locals. Target saves s0-s7 and f20 (sdc1 at 0x78), ra at 0x70. Tried: loop_address_hoist (16582, kept), call_initialization (worse, 20071), signedness on temp_s0 (19585). Next step: keep sp18/sp20/sp28/sp30 live across the func_8001C210 call so the frame grows to 0x80, then retune s-register order.",
+  "by": "claude-haiku-68",
+  "created_at": 1797195785.995792,
+  "score_before": 15610,
+  "score_after": 15610,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:36ea7da1d03e8347463c827d0fa4c7832f91d80ff2ce601a190f8f87908534be"
+ },
+ {
+  "function": "func_80017E7C",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 5855 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 16047 under its own settings, so func_80017E7C now builds with it (this function only; score 5855). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269170.747117,
+  "score_before": 16047,
+  "score_after": 5855
  }
 ]
