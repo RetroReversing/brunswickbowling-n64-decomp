@@ -134479,6 +134479,108 @@
    "vram": 2147737880,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "func_8003E1F0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "44fb48b55a7216cb23ddb04c36ab6d987653438d99f42825768680265f5cecbe",
+   "recorded_at": 1798114104.513958,
+   "attempt_id": 184683633084,
+   "source_sha256": "ad3644b3e5f0479b81c336b7225ba89ab2615db5a51f7c7b6a98f445834689ab",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "4c0c5126f28e403f6e96281cb7b52c2dc161d9962fcb91eedbf1acff92946c0d",
+   "relocations_sha256": "232d9833f52e0ce2d9d228f7e8ab493ea6ef8e6ac83ae665aed064639914e224",
+   "vram": 2147738096,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -136242,7 +136344,8 @@
   "0912ec626ce93c16129e31b55e9ec9599514bce0b026f51c209dcedf8e5ff776": "typedef struct {\n    char pad0[0x7C];\n    f32 y;\n    char pad80[0x1C];\n    s32 visible;\n    char padA0[0x2C];\n} Widget;\n\ntypedef struct {\n    char pad0[0x31C];\n    u32 flag;\n} Screen;\n\nextern s32 D_80095B04;\nextern s32 D_80095B08;\nextern s32 D_80095B0C;\nextern Widget D_800942CC[];\nextern Widget D_80095784[];\nextern Widget D_80093078[];\nextern Widget D_80093540[];\nextern Widget D_80094068[];\nextern Widget D_8009591C[];\nextern Widget D_80093870[];\nextern Widget D_800955EC[];\nextern Widget D_80093C6C[];\nextern Widget D_80094AC4[];\nextern Widget D_80094860[];\nextern Widget D_80094D28[];\nextern Widget D_800951F0;\nextern Widget D_80095124;\nextern Widget D_80095454;\nextern Widget D_80094398;\nextern Widget D_800946C8;\nextern Widget D_80094134;\nextern Widget D_80095058;\nextern Widget D_800952BC;\nextern Widget D_80095388;\nextern Widget D_80094530[];\n\nstatic __inline__ void show(Widget *w, f64 dy) {\n    w->visible = 1;\n    w->y += dy;\n}\n\nvoid func_800452EC(Screen *s) {\n    f64 dy;\n    s32 i;\n\n    dy = 72.74f;\n    if (s->flag != 0) {\n        dy = -72.74f;\n    }\n    s->flag = !s->flag;\n    show(&D_800951F0, dy);\n    show(&D_80095124, dy);\n    show(&D_80095454, dy);\n    i = 0;\n    while (1) {\n        if (i >= D_80095B04 - 1) {\n            break;\n        }\n        show(&D_800942CC[i], dy);\n        i++;\n    }\n    show(&D_80094398, dy);\n    i = 0;\n    while (1) {\n        if (i >= D_80095B0C) {\n            break;\n        }\n        show(&D_80095784[i], dy);\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i >= D_80095B04) {\n            break;\n        }\n        show(&D_80093078[i], dy);\n        i++;\n    }\n    show(&D_800946C8, dy);\n    i = 0;\n    while (1) {\n        if (i >= D_80095B04) {\n            break;\n        }\n        show(&D_80093540[i], dy);\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i >= D_80095B04 - 1) {\n            break;\n        }\n        show(&D_80094068[i], dy);\n        i++;\n    }\n    show(&D_80094134, dy);\n    i = 0;\n    while (1) {\n        if (i >= D_80095B0C) {\n            break;\n        }\n        show(&D_8009591C[i], dy);\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i > D_80095B04) {\n            break;\n        }\n        show(&D_80093870[i], dy);\n        i++;\n    }\n    show(&D_80094530[0], dy);\n    show(&D_80094530[1], dy);\n    show(&D_800952BC, dy);\n    show(&D_80095388, dy);\n    i = 0;\n    while (1) {\n        if (i >= D_80095B08) {\n            break;\n        }\n        show(&D_800955EC[i], dy);\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i > D_80095B04) {\n            break;\n        }\n        show(&D_80093C6C[i], dy);\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i >= 3) {\n            break;\n        }\n        show(&D_80094AC4[i], dy);\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i >= 3) {\n            break;\n        }\n        show(&D_80094860[i], dy);\n        i++;\n    }\n    i = 0;\n    while (1) {\n        if (i >= D_80095B04) {\n            break;\n        }\n        show(&D_80094D28[i], dy);\n        i++;\n    }\n    show(&D_80095058, dy);\n}\n",
   "42aa33ec5b56a25391447908f723e71f7ab63c516a0e40389a579e7ccf9ba5ea": "typedef struct {\n    char *text;\n    void *message;\n    void *callback;\n    s32 type;\n} MenuEntry;\n\ntypedef struct {\n    u8 pad0[0x50];\n    s32 state;\n    void *message;\n    s32 unk58;\n    s32 unk5C;\n} PakMenu;\n\nu8 isPakPluggedIn(void);\ns32 readControllerPakHeader(s32 *, s32);\ns32 func_80040780(s32 *, s32);\ns32 func_80035F18(s32, s32, s32);\ns32 sprintfToBuffer(char *, char *, s32);\nvoid func_8003DC30();\nvoid func_8003DC38();\nvoid func_8003DCDC();\nextern char D_80078C84[];\nextern char D_80078C98[];\nextern char D_80078CA8[];\nextern char D_80078CB4[];\nextern s32 D_800837A0;\nextern s32 D_800837F8;\nextern s32 messageObjA;\nextern s32 messageObjB;\nextern s32 D_80083BA0;\nextern s32 D_80083BA4;\nextern s32 D_80089070;\nextern s32 D_8008BB30;\nextern u8 D_8008E850;\nextern s32 D_8008E854;\nextern s32 bitEntryTable;\nextern s32 pfsOpState;\nextern MenuEntry D_8009C170[];\nextern char D_8009C1A0[];\nextern s32 D_8009C200;\n\ns32 func_8003DCE4(PakMenu *this) {\n    s32 n = 0;\n    u8 plugged;\n    s32 failed;\n    s32 result;\n\n    plugged = isPakPluggedIn();\n    D_8008E854 = -1;\n    if (plugged & 1) {\n        D_80083BA4 = readControllerPakHeader(&pfsOpState, n);\n        failed = 0;\n        if (D_80083BA4 != 0 || func_80040780(&pfsOpState, n) == 0) {\n            failed = 1;\n        }\n        if (failed) {\n            if (plugged == D_8008E850 || D_80083BA4 == 2) {\n                D_80083BA0 = 1;\n            }\n            result = func_80035F18(0, 0, this->state == 2);\n            if (plugged != D_8008E850) {\n                D_8009C200 = D_80089070;\n            }\n            if (result == 1) {\n                D_8008E854 = 0;\n                if (D_8008BB30 == 1) {\n                    sprintfToBuffer(D_8009C1A0, D_80078C84, bitEntryTable);\n                    switch (this->state) {\n                    case 6:\n                        D_8009C170[n].message = &D_800837F8;\n                        break;\n                    case 5:\n                        D_8009C170[n].message = &messageObjB;\n                        break;\n                    case 3:\n                        D_8009C170[n].message = &D_800837A0;\n                        break;\n                    case 4:\n                        D_8009C170[n].message = &messageObjA;\n                        break;\n                    case 2:\n                        D_8009C170[n].message = this->message;\n                        break;\n                    }\n                    D_8009C170[n].callback = func_8003DC38;\n                    D_8009C170[n].type = 0xB;\n                    D_8009C170[n].text = D_8009C1A0;\n                    n++;\n                    goto done;\n                }\n            }\n            sprintfToBuffer(D_8009C1A0, D_80078C84, bitEntryTable);\n            D_8009C170[n].message = &messageObjA;\n            D_8009C170[n].callback = func_8003DC30;\n            D_8009C170[n].type = 0xC;\n            D_8009C170[n].text = D_8009C1A0;\n            n++;\n        } else {\n            D_8008E854 = 0;\n            sprintfToBuffer(D_8009C1A0, D_80078C84, bitEntryTable);\n            switch (this->state) {\n            case 6:\n                D_8009C170[n].message = &D_800837F8;\n                break;\n            case 5:\n                D_8009C170[n].message = &messageObjB;\n                break;\n            case 3:\n                D_8009C170[n].message = &D_800837A0;\n                break;\n            case 4:\n                D_8009C170[n].message = &messageObjA;\n                break;\n            case 2:\n                D_8009C170[n].message = this->message;\n                break;\n            }\n            D_8009C170[n].callback = func_8003DC38;\n            D_8009C170[n].type = 0xB;\n            D_8009C170[n].text = D_8009C1A0;\n            n++;\n        }\n    } else {\n        sprintfToBuffer(D_8009C1A0, D_80078C84, bitEntryTable);\n        D_8009C170[n].message = &messageObjA;\n        D_8009C170[n].callback = func_8003DC30;\n        D_8009C170[n].type = 0xC;\n        D_8009C170[n].text = D_8009C1A0;\n        n++;\n    }\ndone:\n    D_8009C170[n].message = this->message;\n    D_8009C170[n].callback = func_8003DCDC;\n    D_8009C170[n].type = 0xC;\n    switch (this->state) {\n    case 6:\n        D_8009C170[n].text = D_80078C98;\n        n++;\n        break;\n    case 5:\n        D_8009C170[n].text = D_80078C98;\n        n++;\n        break;\n    case 3:\n        D_8009C170[n].text = D_80078CA8;\n        n++;\n        break;\n    case 4:\n        D_8009C170[n].text = D_80078CA8;\n        n++;\n        break;\n    case 2:\n        D_8009C170[n].text = D_80078CB4;\n        n++;\n        break;\n    }\n    this->unk5C = 0;\n    D_8008E850 = plugged;\n    return n;\n}\n",
   "e824e8930ababe34e0454a9f5362cfdeaea28abdf56e581b090ac011c685eef0": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8003E4E4(void *arg0, s32 arg1) {\n    M2C_FIELD(arg0, s32 *, 0x54) = arg1;\n}\n",
-  "40bfc6afb7b3eec6cce0e55717176f5a0d34227687adc0a5e99871f2bf01a5db": "typedef struct {\n    char pad0[0x50];\n    s32 mode;\n    char pad54[4];\n    s32 unk58;\n} BowlerMenu;\n\nextern u8 D_8008E850;\nextern s32 pakAddBowlerMode;\nextern u8 D_80078D04[];\nextern u8 D_80078D40[];\nextern u8 D_80078D78[];\nextern u8 D_80078DB0[];\nextern u8 D_80078DE8[];\nextern u8 D_8009C170[];\n\nvoid initMenuRecord(BowlerMenu *menu);\ns32 func_8003DCE4(BowlerMenu *menu);\nvoid func_80023634(BowlerMenu *menu, u8 *title, u8 *state, s32 arg3, s32 arg4, s32 arg5);\n\nvoid func_8003E118(BowlerMenu *menu) {\n    u8 *title = 0;\n\n    D_8008E850 = 0;\n    switch (menu->mode) {\n    case 6:\n        title = D_80078D04;\n        break;\n    case 5:\n        title = D_80078D40;\n        break;\n    case 3:\n        title = D_80078D78;\n        break;\n    case 4:\n        title = D_80078DB0;\n        break;\n    case 2:\n        title = D_80078DE8;\n        break;\n    }\n    pakAddBowlerMode = menu->mode;\n    initMenuRecord(menu);\n    func_80023634(menu, title, D_8009C170, func_8003DCE4(menu), menu->unk58, 0);\n}\n"
+  "40bfc6afb7b3eec6cce0e55717176f5a0d34227687adc0a5e99871f2bf01a5db": "typedef struct {\n    char pad0[0x50];\n    s32 mode;\n    char pad54[4];\n    s32 unk58;\n} BowlerMenu;\n\nextern u8 D_8008E850;\nextern s32 pakAddBowlerMode;\nextern u8 D_80078D04[];\nextern u8 D_80078D40[];\nextern u8 D_80078D78[];\nextern u8 D_80078DB0[];\nextern u8 D_80078DE8[];\nextern u8 D_8009C170[];\n\nvoid initMenuRecord(BowlerMenu *menu);\ns32 func_8003DCE4(BowlerMenu *menu);\nvoid func_80023634(BowlerMenu *menu, u8 *title, u8 *state, s32 arg3, s32 arg4, s32 arg5);\n\nvoid func_8003E118(BowlerMenu *menu) {\n    u8 *title = 0;\n\n    D_8008E850 = 0;\n    switch (menu->mode) {\n    case 6:\n        title = D_80078D04;\n        break;\n    case 5:\n        title = D_80078D40;\n        break;\n    case 3:\n        title = D_80078D78;\n        break;\n    case 4:\n        title = D_80078DB0;\n        break;\n    case 2:\n        title = D_80078DE8;\n        break;\n    }\n    pakAddBowlerMode = menu->mode;\n    initMenuRecord(menu);\n    func_80023634(menu, title, D_8009C170, func_8003DCE4(menu), menu->unk58, 0);\n}\n",
+  "ad3644b3e5f0479b81c336b7225ba89ab2615db5a51f7c7b6a98f445834689ab": "typedef struct {\n    u8 pad0[0x40];\n    s16 delta;\n    s16 pad42;\n    void (*fn)(void *, s32);\n} VTbl;\n\ntypedef struct {\n    u8 pad0[0x10];\n    VTbl *vtbl;\n} EvtObj;\n\ntypedef struct {\n    u8 pad0[0x18];\n    s32 unk18;\n    u8 pad1C[4];\n    s16 unk20;\n    u8 pad22[0x28];\n    s16 unk4A;\n    u8 pad4C[4];\n    s32 unk50;\n} Menu;\n\ns32 func_8003DCE4(Menu *this);\nvoid func_800233FC(Menu *this, s16 arg);\nvoid stepTween(Menu *this);\ns32 getPakEntry(void *base, s32 index);\ns32 getSlotRecord(void *base, s32 index);\nvoid setTempoEventLayout(void *evt, void *entries, s16 x, s16 y, s32 fallback);\nvoid func_8003DC30(void);\nextern char D_8008AFB0[];\nextern char D_8008AFB4[];\nextern char D_8008AFC0[];\nextern char D_8008AFCC[];\nextern char D_8008AFDC[];\nextern char D_8008AFEC[];\nextern u8 D_8008E850;\nextern s32 D_8008E854;\nextern void (*D_8009C178)(void);\nextern s32 D_8009C200;\nextern char saveStream[];\nextern EvtObj *tempoEventObj;\nextern char tempoEventTable[];\n\nstatic __inline__ s32 isEmpty(u8 *p) {\n    return p[0] == 0 && p[1] == 0;\n}\n\nvoid func_8003E1F0(Menu *this) {\n    if (this->unk18 == 0) {\n        this->unk4A = func_8003DCE4(this);\n        func_800233FC(this, this->unk20);\n        tempoEventObj->vtbl->fn((char *) tempoEventObj + tempoEventObj->vtbl->delta, 1);\n    }\n    if (D_8009C178 == func_8003DC30) {\n        switch (D_8009C200) {\n        case 1:\n            setTempoEventLayout(tempoEventTable, D_8008AFEC, 0x1C4, 0x82, 2);\n            break;\n        case 2:\n            setTempoEventLayout(tempoEventTable, D_8008AFDC, 0x1C4, 0x82, 2);\n            break;\n        default:\n            setTempoEventLayout(tempoEventTable, D_8008AFB0, 0x1C4, 0x82, 2);\n            break;\n        }\n    }\n    if (D_8008E854 != -1 || !(D_8008E850 & 1)) {\n        switch (this->unk50) {\n        case 3:\n        case 6:\n            if (!(D_8008E850 & 1)) {\n                setTempoEventLayout(tempoEventTable, D_8008AFCC, 0x1C4, 0x82, 2);\n            } else {\n                setTempoEventLayout(tempoEventTable, isEmpty((u8 *) getPakEntry(saveStream, 0)) ? D_8008AFB4 : 0, 0x1C4, 0x82, 2);\n            }\n            break;\n        case 4:\n        case 5:\n            if (!(D_8008E850 & 1)) {\n                setTempoEventLayout(tempoEventTable, D_8008AFCC, 0x1C4, 0x82, 2);\n            } else {\n                setTempoEventLayout(tempoEventTable, isEmpty((u8 *) getSlotRecord(saveStream, 0)) ? D_8008AFC0 : 0, 0x1C4, 0x82, 2);\n            }\n            break;\n        case 2:\n            if (!(D_8008E850 & 1)) {\n                setTempoEventLayout(tempoEventTable, D_8008AFCC, 0x1C4, 0x82, 2);\n            } else if (D_8009C200 == 1) {\n                setTempoEventLayout(tempoEventTable, D_8008AFEC, 0x1C4, 0x82, 2);\n            } else if (D_8009C200 == 3) {\n                setTempoEventLayout(tempoEventTable, D_8008AFB0, 0x1C4, 0x82, 2);\n            }\n            break;\n        }\n    }\n    stepTween(this);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
