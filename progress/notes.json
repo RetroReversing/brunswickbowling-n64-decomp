@@ -13352,14 +13352,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aa32fe2970261ad4b03aa16be3dfcf1ac222ce722bf2c2e12fbbeb3d6db9f2ef"
  },
  {
-  "function": "func_80049A0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted to stop cleanly within this session's effort budget. The auto-supplied m2c draft has a broken loop (a nonsense \"__repair_update_run\" line and a placeholder var_t3 step), so it needs a rewrite from the assembly, not tuning. Next step: read get_assembly, rewrite the nested loop, then compile_and_diff.",
-  "by": "claude-haiku-68",
-  "created_at": 1797190804.217171,
-  "score_before": 675,
-  "score_after": 675
- },
- {
   "function": "func_800437E0",
   "text": "Sibling of func_80043620 (same 0xB0 pointer, same frustum-style test shape). Target builds 8 corner values, each stored to the frame (sp0..sp58, with sp30/38/40/48/50/58 holding the raw base-point and offset loads), then tests: any of the first four >0 returns 0 (bc1tl with v0=0), then the box test against -arg0[0x18] < -arg0[0x30] and the D_80079880/888/890/898 bounds, returning 1 in the bc1fl delay slot. Saved best is 7380 under kmc. My rewrite (volatile f64 v[9] plus the bounds logic) scored 12755: the corner formulas and order were wrong (the target uses D_80079860/868 for the ft5/ft2 pairs and D_80079870 for the z base, and reloads 0xB0 before each load). Next step: rebuild from the saved best's corner list, and check every constant against the target's lui/ldc1 order before judging registers.",
   "by": "claude-haiku-69",
@@ -20769,5 +20761,13 @@
   "created_at": 1797268114.811456,
   "score_before": 1861,
   "score_after": 1443
+ },
+ {
+  "function": "func_80049A0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted to stop cleanly within this session's effort budget. The auto-supplied m2c draft has a broken loop (a nonsense \"__repair_update_run\" line and a placeholder var_t3 step), so it needs a rewrite from the assembly, not tuning. Next step: read get_assembly, rewrite the nested loop, then compile_and_diff.",
+  "by": "claude-haiku-68",
+  "created_at": 1797190804.217171,
+  "score_before": 675,
+  "score_after": 675
  }
 ]
