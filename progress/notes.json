@@ -2564,14 +2564,6 @@
   "score_after": 738
  },
  {
-  "function": "func_80024280",
-  "text": "Profile probe: this saved C scores 1445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1792 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345670.310533,
-  "score_before": 1792,
-  "score_after": 1445
- },
- {
   "function": "func_8003051C",
   "text": "Profile probe: this saved C scores 1822 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2092 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9788,15 +9780,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fd0c4369f787ac05a7f0005408d1298bafe0dac4e8d720f0102e9fe4ef86bd24"
  },
  {
-  "function": "func_80024280",
-  "text": "Best: 1037 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (86.4%, not exact); under the function's own profile the same C scores 1152. Structure is close: loop over arg0+8 list, D_8008E9E0 clamp, two func_80057660 calls, indirect call via *(temp_v0+0x54), func_8001BFE4(&D_80082F78). Remaining diff is the frame: target 0x38 with s0..s3 and ra saved, sp10 spilled at 0x10 in the loop; mine 0x28. Adding two extra locals kept across the func_80057660 calls (split temp_s0/temp_s3, sp20/sp28) did not change the score (still 1152, same frame 0x28), so the extra spill slots come from something else. Next step: find which value the target spills at 0x28/0x2c/0x30 (s2=arg0 saved, s3 holds the negated value) and make that live across the loop.\nsplit func_80057660 results into temp_s0/temp_s3 and extra sp20/sp28 locals\n1152 under own profile, unchanged output (frame still 0x28)",
-  "by": "claude-haiku-68",
-  "created_at": 1797191891.738184,
-  "score_before": 2050,
-  "score_after": 1152,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:15e7261d481be55ac8fa98a1c393a2433a34d656666f7864dfadf3b59f454469"
- },
- {
   "function": "func_8001ED08",
   "text": "Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-schedule-insns: 1900 (75.9%), not exact (saved best 1895 under own profile). Own-profile compiles: 2020 with the pointer scan; 2274 with a separate scan pointer and tbase local (worse, extra 0x38 frame). Structure is right: outer loop over entries with (s16)arg0[0x4C], func_800205E0(D_80083BA8,var_s1), inner scan over D_8007DA48 entries of 0x1C4 comparing bytes +8 and +9 against the result, then func_800137B0((var_s1-arg0[0x4C])*0x4C + D_80081B20, D_8008B038 or NULL, -1, -1, 1). Remaining diff: target keeps D_8007DA48 as the inner-scan base in s3 (addiu s3,v0,%lo(D_8007DA48)), compares lbu 8(a2) and 1(a0) with a0=a2+8, and moves the inner counter into t1/t2 differently; mine folds the D_80081B20 base into the same %lo. The extra local made the frame 0x38 vs target 0x30. Next step: measure under sn-n64-281 via try_compiler (not own profile), keeping the scan base as D_8007DA48 directly and dropping the tbase local, then fix registers.\ntbase/scan local pointer version: 2274 own profile (worse)\nworse by 254 under own profile; frame grew to 0x38",
   "by": "claude-haiku-68",
@@ -10943,14 +10926,6 @@
   "score_before": 2696,
   "score_after": 2696,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2ea045d4b06ed53ad8a0281ab8650fa96a7861b8baa8e86035d206e6973e4560"
- },
- {
-  "function": "func_80024280",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1037 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1152 under its own settings, so func_80024280 now builds with it (this function only; score 1037). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268110.7291892,
-  "score_before": 1152,
-  "score_after": 1037
  },
  {
   "function": "drawHudRec",
@@ -20769,5 +20744,30 @@
   "score_before": 1280,
   "score_after": 1280,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ea0625cfe52a52949c773229866adf33e26a2ef8c1db4130e010653f8ea6d26b"
+ },
+ {
+  "function": "func_80024280",
+  "text": "Profile probe: this saved C scores 1445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), 1792 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345670.310533,
+  "score_before": 1792,
+  "score_after": 1445
+ },
+ {
+  "function": "func_80024280",
+  "text": "Best: 1037 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (86.4%, not exact); under the function's own profile the same C scores 1152. Structure is close: loop over arg0+8 list, D_8008E9E0 clamp, two func_80057660 calls, indirect call via *(temp_v0+0x54), func_8001BFE4(&D_80082F78). Remaining diff is the frame: target 0x38 with s0..s3 and ra saved, sp10 spilled at 0x10 in the loop; mine 0x28. Adding two extra locals kept across the func_80057660 calls (split temp_s0/temp_s3, sp20/sp28) did not change the score (still 1152, same frame 0x28), so the extra spill slots come from something else. Next step: find which value the target spills at 0x28/0x2c/0x30 (s2=arg0 saved, s3 holds the negated value) and make that live across the loop.\nsplit func_80057660 results into temp_s0/temp_s3 and extra sp20/sp28 locals\n1152 under own profile, unchanged output (frame still 0x28)",
+  "by": "claude-haiku-68",
+  "created_at": 1797191891.738184,
+  "score_before": 2050,
+  "score_after": 1152,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:15e7261d481be55ac8fa98a1c393a2433a34d656666f7864dfadf3b59f454469"
+ },
+ {
+  "function": "func_80024280",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1037 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1152 under its own settings, so func_80024280 now builds with it (this function only; score 1037). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268110.7291892,
+  "score_before": 1152,
+  "score_after": 1037
  }
 ]
