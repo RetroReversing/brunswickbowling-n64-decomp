@@ -24,6 +24,7 @@ extern M2C_UNK bitEntryTable;
 typedef struct { unsigned char pad[108]; int value; } __repair_field_6C;
 s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
     s32 temp;
+    s32 sel;
     s32 var_s1;
     s32 var_s3;
     s32 var_v1;
@@ -53,11 +54,11 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
         }
         break;
     case 10:
-        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791A4, (&bitEntryTable)[arg1]);
-    default:
+        do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791A4, (&bitEntryTable)[arg1]); } while (0);
+        sel = M2C_FIELD(arg0, s32 *, 0x8C);
         var_s1 = -2;
         var_v1 = 1;
-        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
+        if (arg1 == sel) {
             M2C_FIELD(arg0, s32 *, 0x8C) = -1;
         }
         break;
@@ -71,9 +72,10 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
         break;
     case 5:
         do { do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&bitEntryTable)[arg1]); } while (0); } while (0);
+        sel = M2C_FIELD(arg0, s32 *, 0x8C);
         var_s1 = 3;
         var_v1 = 1;
-        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {
+        if (arg1 == sel) {
             M2C_FIELD(arg0, s32 *, 0x8C) = -1;
         }
         break;
@@ -90,6 +92,15 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
             M2C_FIELD(arg0, s32 *, 0x8C) = -1;
         } } while (0);
         break;
+    default:
+    other:
+        sel = M2C_FIELD(arg0, s32 *, 0x8C);
+        var_s1 = -2;
+        var_v1 = 1;
+        if (arg1 == sel) {
+            M2C_FIELD(arg0, s32 *, 0x8C) = -1;
+        }
+        break;
     }
     if (var_s3 != 0) {
         temp_a0 = arg0 + (arg1 * 4);
@@ -100,3 +111,4 @@ s32 func_80040188(void *arg0, s32 arg1, u32 arg2) {
     }
     return var_v1;
 }
+

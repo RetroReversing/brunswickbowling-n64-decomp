@@ -138134,6 +138134,108 @@
    "vram": 2147698968,
    "unit": "code_8000EBB0_034918",
    "mode": "rom"
+  },
+  "func_80040188": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "3a78e6139b419a4e590a9f8b36bceda9f98623cc05709dc3b766fe3a558eb680",
+   "recorded_at": 1798126080.6290612,
+   "attempt_id": 184683633126,
+   "source_sha256": "0283bd4588566b62063c5dfbbbf13a214e425ca960d3faa7dc968915a80364ab",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e4822f7b8c2d76aeb0df58404203a33e35b25a957cd8c6a0ce2279b14043b6d8",
+   "relocations_sha256": "5446024a7c25f0077185f3a117aecb43df65b4d6e2d49629b307fbc50ae3553d",
+   "vram": 2147746184,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -139933,7 +140035,8 @@
   "5ac3e8e6dccad7de9290721ad50617a97224406c93a1cbee6d8fe8a767b9805c": "typedef struct Link { struct Link *prev; struct Link *next; } Link;\ntypedef struct { Link link; char pad8[0x14 - 8]; Link *item; s16 value; } Obj;\ntypedef struct { void *p; s32 pad; } Slot;\nvoid listInsertAfter(Link *, Slot *);\nvoid finishPendingVoice(void *, s32);\nvoid placeCountTile(void *, s32);\nvoid blinkListProcess(void *);\nextern s32 blinkListHead;\nextern s32 pendingVoice;\nextern s32 D_8008ABE0;\nextern char gameState[];\nextern s16 blinkValue;\n\nvoid func_8002D708(Obj *obj) {\n    Slot slots[6];\n    Link *item;\n    s32 value;\n    char *head;\n\n    obj->link.prev->next = obj->link.next;\n    obj->link.next->prev = obj->link.prev;\n    item = obj->item;\n    head = gameState;\n    slots[5].p = head + 8;\n    slots[3].p = slots[4].p = slots[1].p = item;\n    listInsertAfter(item, &slots[5]);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n    finishPendingVoice(&pendingVoice, 1);\n    value = obj->value;\n    blinkValue = value;\n    placeCountTile(&D_8008ABE0, value);\n    blinkListProcess(&blinkListHead);\n}\n",
   "9eaa4ca1b2fe1394dec8d985f30e6e37fa5257ac8fd4af3569b5dd213ffcc16a": "typedef struct { u8 b[0x18]; } Entry18;\ntypedef struct {\n    s32 active;\n    s32 unk4[10];\n    s32 frame;\n    s32 unk30;\n    Entry18 names[1];\n} PinRecords;\ntypedef struct { s32 unk0[5]; s32 done; } MatchState;\ntypedef struct { s32 unk0; s32 unk4; s32 height; } TextEntry;\n\nextern s32 func_80016C70(void *);\nextern s32 playerValuesMatch(void *);\nextern void showRoundTitle();\nextern void drawScoreSheet();\nextern void drawTextLine(TextEntry *, s32, s32, s32, s32, void *);\nextern s32 measureTextWidth(TextEntry *, void *);\nextern void drawHudRec();\nextern s32 D_800762EC;\nextern s32 playerCount;\nextern s32 blinkListHead;\nextern MatchState matchState;\nextern PinRecords playerPinRecords;\nextern TextEntry blankEntry;\nextern s32 hudRec;\n\nvoid drawScoreboard(void) {\n    s32 i;\n    s32 y;\n    Entry18 *name;\n    PinRecords *rec;\n    s32 frame;\n\n    i = 0;\n    y = 0x6E - ((playerCount - 1) * 8);\n    while (1) {\n        if (i >= playerCount) {\n            break;\n        }\n        if (matchState.done != 0) {\n            drawScoreSheet(0, y, 0x25C, 0x28, 0, 1, i, 0, i == 0);\n        } else if ((rec = &playerPinRecords)->active != 0) {\n            frame = rec->frame;\n            if (frame >= 0xD) {\n                frame = 0xC;\n            }\n            name = rec->names + i;\n            drawScoreSheet(0, y, 0x108, 0x28, 0xA, frame < 0xA ? 1 : frame - 8, i, name, i == 0);\n        } else {\n            drawScoreSheet(0, y, 0x108, 0x28, 0xA, 1, i, 0, i == 0);\n        }\n        if (i == 0) {\n            y += 0x1E;\n        } else {\n            y += 0x14;\n        }\n        i++;\n    }\n    i = 0;\n    if (func_80016C70(&blinkListHead) != 0) {\n        i = playerValuesMatch(&blinkListHead) != 0;\n    }\n    if (i != 0) {\n        drawHudRec(&hudRec, 0x122 - (measureTextWidth(&blankEntry, &D_800762EC) >> 1), 0xA3, 0,\n                   measureTextWidth(&blankEntry, &D_800762EC) + 0x3C, blankEntry.height + 0x14, 0x20, 0x20, 0x40, 2, 0);\n        drawTextLine(&blankEntry, 0, 1, 0x140, 0xAD, &D_800762EC);\n    }\n    showRoundTitle();\n}\n",
   "962d97e23e45aa13d45be7d1b21201f7a966e7ed4282f96dc88b516f4860f9cc": "typedef struct { u8 pad0[0xE]; s16 slot; } Voice;\ntypedef struct {\n    s32 unk0;\n    Voice *voices[16];\n    u8 pad44[0x70];\n    s32 stamps[16];\n    u8 padF4[0x4C];\n    s32 sounds[16];\n} Bank;\n\nextern s16 D_8008C9C8;\nextern s32 blinkTimer;\ns32 countVoiceChannelsForSound(s32);\ns16 claimVoiceSlot(Bank *, s32, s16);\n\ns16 findFreeVoiceSlot(Bank *bank, s32 arg1) {\n    s16 i;\n    s16 slot;\n    for (i = 1;; i++) {\n        if (i >= 0x11) {\n            return -1;\n        }\n        slot = (D_8008C9C8 + i) % 16;\n        if (bank->voices[slot] != NULL) {\n            if (countVoiceChannelsForSound(bank->sounds[slot]) != 0) {\n                continue;\n            }\n            if (bank->stamps[slot] == blinkTimer) {\n                continue;\n            }\n            if (bank->voices[slot]->slot == slot) {\n                bank->voices[slot]->slot = -1;\n            }\n        }\n        break;\n    }\n    if (i < 0x11) {\n        D_8008C9C8 = slot;\n        return claimVoiceSlot(bank, arg1, slot);\n    }\n    return -1;\n}\n",
-  "aa16234ae0e46280f2e55d9e34b316358134fa84f91e9b9b6fcfbc5464f71cd6": "s32 drawTextLine();\ns32 finishHudFrame();\ns32 flashRecordFlag();\ns32 waitFrames();\ns32 setFillColor();\ns32 initControllerPak();\ns32 osPfsRepairId();\nextern char D_80077968[];\nextern char D_8007797C[];\nextern char D_80077994[];\nextern char D_800779A4[];\nextern char D_800779BC[];\nextern s32 D_80083BA0;\nextern s32 D_80083BA4;\nextern char D_8008CEB0[];\nextern char blankEntry[];\nextern char hudRec[];\nextern char D_8009CE10[];\nextern u16 pressedButtons;\nextern char controllerPaks[];\n\ns32 func_80034918(s32 arg0) {\n    s32 s0;\n    s32 s1;\n    s32 s3;\n    s32 s4;\n    s32 fp;\n    s32 r;\n\n    fp = 0;\n    s4 = 1;\n    do {\n        s3 = 0;\n        r = osPfsRepairId(arg0 * 0x68 + controllerPaks);\n        s1 = 0;\n        if (r == 0) {\n            s3 = 1;\n        } else {\n            if (fp == 0) {\n                r = initControllerPak(arg0);\n                if (r != 2) {\n                    fp = 1;\n                    continue;\n                }\n                D_80083BA4 = r;\n                D_80083BA0 = 1;\n                return 1;\n            }\n            fp = 0;\n            s1 = 1;\n        }\n        setFillColor(D_8009CE10, 0, 0, 0, 1);\n        flashRecordFlag(hudRec, 0);\n        s0 = 0;\n        do {\n            switch (s1) {\n            case 0:\n                drawTextLine(blankEntry, 7, 1, 0x140, 0x73, D_80077968);\n                drawTextLine(blankEntry, 5, 0, 0x64, 0x87, D_8007797C);\n                break;\n            case 1:\n                drawTextLine(blankEntry, 7, 1, 0x140, 0x73, D_80077994);\n                drawTextLine(blankEntry, 5, 0, 0x64, 0x87, D_800779A4);\n                drawTextLine(blankEntry, 5, 0, 0x64, 0x9B, D_8007797C);\n                drawTextLine(D_8008CEB0, 7, 0, 0xA0, 0xAF, D_800779BC);\n                break;\n            }\n            finishHudFrame(hudRec);\n            s0++;\n        } while (s0 < 2);\n        s0 = 0;\n        do {\n            switch (s1) {\n            case 0:\n                if (pressedButtons & 0x4000) {\n                    s0 = 1;\n                    s4 = 0;\n                }\n                break;\n            case 1:\n                if (pressedButtons & 0x8000) {\n                    s0 = 1;\n                    s4 = 1;\n                    s3 = 0;\n                }\n                if (pressedButtons & 0x4000) {\n                    s0 = 1;\n                    s4 = 0;\n                    s3 = 0;\n                }\n                break;\n            }\n            waitFrames(1);\n        } while (s0 == 0);\n    } while (s4 == 1);\n    return s3;\n}\n"
+  "aa16234ae0e46280f2e55d9e34b316358134fa84f91e9b9b6fcfbc5464f71cd6": "s32 drawTextLine();\ns32 finishHudFrame();\ns32 flashRecordFlag();\ns32 waitFrames();\ns32 setFillColor();\ns32 initControllerPak();\ns32 osPfsRepairId();\nextern char D_80077968[];\nextern char D_8007797C[];\nextern char D_80077994[];\nextern char D_800779A4[];\nextern char D_800779BC[];\nextern s32 D_80083BA0;\nextern s32 D_80083BA4;\nextern char D_8008CEB0[];\nextern char blankEntry[];\nextern char hudRec[];\nextern char D_8009CE10[];\nextern u16 pressedButtons;\nextern char controllerPaks[];\n\ns32 func_80034918(s32 arg0) {\n    s32 s0;\n    s32 s1;\n    s32 s3;\n    s32 s4;\n    s32 fp;\n    s32 r;\n\n    fp = 0;\n    s4 = 1;\n    do {\n        s3 = 0;\n        r = osPfsRepairId(arg0 * 0x68 + controllerPaks);\n        s1 = 0;\n        if (r == 0) {\n            s3 = 1;\n        } else {\n            if (fp == 0) {\n                r = initControllerPak(arg0);\n                if (r != 2) {\n                    fp = 1;\n                    continue;\n                }\n                D_80083BA4 = r;\n                D_80083BA0 = 1;\n                return 1;\n            }\n            fp = 0;\n            s1 = 1;\n        }\n        setFillColor(D_8009CE10, 0, 0, 0, 1);\n        flashRecordFlag(hudRec, 0);\n        s0 = 0;\n        do {\n            switch (s1) {\n            case 0:\n                drawTextLine(blankEntry, 7, 1, 0x140, 0x73, D_80077968);\n                drawTextLine(blankEntry, 5, 0, 0x64, 0x87, D_8007797C);\n                break;\n            case 1:\n                drawTextLine(blankEntry, 7, 1, 0x140, 0x73, D_80077994);\n                drawTextLine(blankEntry, 5, 0, 0x64, 0x87, D_800779A4);\n                drawTextLine(blankEntry, 5, 0, 0x64, 0x9B, D_8007797C);\n                drawTextLine(D_8008CEB0, 7, 0, 0xA0, 0xAF, D_800779BC);\n                break;\n            }\n            finishHudFrame(hudRec);\n            s0++;\n        } while (s0 < 2);\n        s0 = 0;\n        do {\n            switch (s1) {\n            case 0:\n                if (pressedButtons & 0x4000) {\n                    s0 = 1;\n                    s4 = 0;\n                }\n                break;\n            case 1:\n                if (pressedButtons & 0x8000) {\n                    s0 = 1;\n                    s4 = 1;\n                    s3 = 0;\n                }\n                if (pressedButtons & 0x4000) {\n                    s0 = 1;\n                    s4 = 0;\n                    s3 = 0;\n                }\n                break;\n            }\n            waitFrames(1);\n        } while (s0 == 0);\n    } while (s4 == 1);\n    return s3;\n}\n",
+  "0283bd4588566b62063c5dfbbbf13a214e425ca960d3faa7dc968915a80364ab": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK sprintfToBuffer();      /* extern */\nextern M2C_UNK D_80079180;\nextern M2C_UNK D_8007918C;\nextern M2C_UNK D_800791A4;\nextern M2C_UNK D_800791B4;\nextern M2C_UNK D_800791C8;\nextern s32 blinkTimer;\nextern M2C_UNK bitEntryTable;\n\ntypedef struct { unsigned char pad[108]; int value; } __repair_field_6C;\ns32 func_80040188(void *arg0, s32 arg1, u32 arg2) {\n    s32 temp;\n    s32 sel;\n    s32 var_s1;\n    s32 var_s3;\n    s32 var_v1;\n    void *temp_a0;\n\n    var_s3 = 1;\n    switch (arg2) {\n  s32 temp2;\n    case 0:\n        if (M2C_FIELD((arg0 + ((arg1 << 2))), s32 *, 0x6C) == -2) {\n            var_s1 = -1;\n            sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_80079180);\n        } else {\n            var_s3 = 0;\n        }\n        temp = (arg0 + ((arg1 << 2)));\n        temp = ~M2C_FIELD(temp, s32 *, 0x6C) != 0;\n        var_v1 = temp;\n        break;\n    case 1:\n        do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_8007918C, (&bitEntryTable)[arg1]); } while (0);\n        temp2 = M2C_FIELD(arg0, s32 *, 0x8C);\n        var_s1 = 0;\n        var_v1 = 1;\n        if (arg1 == temp2) {\n            M2C_FIELD(arg0, s32 *, 0x8C) = -1;\n        }\n        break;\n    case 10:\n        do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791A4, (&bitEntryTable)[arg1]); } while (0);\n        sel = M2C_FIELD(arg0, s32 *, 0x8C);\n        var_s1 = -2;\n        var_v1 = 1;\n        if (arg1 == sel) {\n            M2C_FIELD(arg0, s32 *, 0x8C) = -1;\n        }\n        break;\n    case 2:\n        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_80079180);\n        var_s1 = -1;\n        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {\n            M2C_FIELD(arg0, s32 *, 0x8C) = -1;\n        }\n        var_v1 = 0;\n        break;\n    case 5:\n        do { do { sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&bitEntryTable)[arg1]); } while (0); } while (0);\n        sel = M2C_FIELD(arg0, s32 *, 0x8C);\n        var_s1 = 3;\n        var_v1 = 1;\n        if (arg1 == sel) {\n            M2C_FIELD(arg0, s32 *, 0x8C) = -1;\n        }\n        break;\n    case 9:\n        var_s1 = 4;\n        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791B4, (&bitEntryTable)[arg1]);\n        var_v1 = 1;\n        break;\n    case 7:\n        sprintfToBuffer(arg0 + ((arg1 * 0x18) + 0xC), &D_800791C8, (&bitEntryTable)[arg1]);\n        do { var_s1 = 1;\n        var_v1 = 1;\n        if (arg1 == M2C_FIELD(arg0, s32 *, 0x8C)) {\n            M2C_FIELD(arg0, s32 *, 0x8C) = -1;\n        } } while (0);\n        break;\n    default:\n    other:\n        sel = M2C_FIELD(arg0, s32 *, 0x8C);\n        var_s1 = -2;\n        var_v1 = 1;\n        if (arg1 == sel) {\n            M2C_FIELD(arg0, s32 *, 0x8C) = -1;\n        }\n        break;\n    }\n    if (var_s3 != 0) {\n        temp_a0 = arg0 + (arg1 * 4);\n        if (var_s1 != ((__repair_field_6C *)temp_a0)->value) {\n            ((__repair_field_6C *)temp_a0)->value = var_s1;\n            M2C_FIELD(temp_a0, s32 *, 0x7C) = (s32) blinkTimer;\n        }\n    }\n    return var_v1;\n}\n\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

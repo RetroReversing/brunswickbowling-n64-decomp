@@ -3580,14 +3580,6 @@
   "score_after": 476
  },
  {
-  "function": "func_80040188",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4355 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6100 under its own settings (the saved C: 2230); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796365409.938986,
-  "score_before": 2230,
-  "score_after": 4355
- },
- {
   "function": "func_80032744",
   "text": "Profile probe: this saved C scores 1719 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2023 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -5927,15 +5919,6 @@
   "score_before": 2655,
   "score_after": 1830,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f681c6e90b727830520f5fe1d1301f09d86f6263eea6e890d0c1668bee713f2a"
- },
- {
-  "function": "func_80040188",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4355 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6100 under its own settings (the saved C: 1500); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002699.9739652,
-  "score_before": 1500,
-  "score_after": 4355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:11d6462fd389a533f86ea1101e1d004a3fb624ab192a7c815de48c25a4bc8d70"
  },
  {
   "function": "func_80050EA4",
@@ -10706,15 +10689,6 @@
   "score_after": 3915
  },
  {
-  "function": "func_80040188",
-  "text": "Clean rewrite (switch on arg2 with fall-through case 10 into default; table words via arg0[27+arg1] / arg0[31+arg1] / arg0[35]; string globals as extern char arrays) scored 4555, against saved best 680 from the permuter draft. Remaining diffs: the switch jump table is emitted as a local .rdata table (target uses D_800791E0 from the ROM), so the link reports ?.rdata and the case layout differs; the arg1*0x18+0xC text address is also reordered. Next step: keep the saved-best 680 source as the base, and test the jump-table case ordering (cases 0,1,2,5,7,9,10 ascending, default at index 3..) with compile_patch rather than full rewrites.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193808.329993,
-  "score_before": 940,
-  "score_after": 940,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:11d6462fd389a533f86ea1101e1d004a3fb624ab192a7c815de48c25a4bc8d70"
- },
- {
   "function": "func_80032870",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked; released to end the session. The saved C has repair wrappers (__repair_field_A0, do{}while(0)) and a sp5E / sp5E_web split that the target does not have. Profile probe: 3723 under sn-n64-281 -mfp64, 5209 under its own settings. Next step: rewrite the 10-slot loop from the target: shift the u16 mask at D_8007B214, copy 0x48-byte records from D_8007C3F4 + index*0x48, set the 0x2FA/0x2FC flags, and write 0x310 with the slot index.",
   "by": "claude-haiku-68",
@@ -12006,14 +11980,6 @@
   "created_at": 1797268843.20886,
   "score_before": 3132,
   "score_after": 2430
- },
- {
-  "function": "func_80040188",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4355 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5800 under its own settings (the saved C: 680); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268852.036918,
-  "score_before": 680,
-  "score_after": 4355
  },
  {
   "function": "func_80050EA4",
@@ -20769,5 +20735,39 @@
   "score_before": 2555,
   "score_after": 1180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:23cb6769b8e5ebf7b76d3fd7dcc19fa301e4df787aff5b4330cc6ed967a2d895"
+ },
+ {
+  "function": "func_80040188",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4355 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6100 under its own settings (the saved C: 2230); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796365409.938986,
+  "score_before": 2230,
+  "score_after": 4355
+ },
+ {
+  "function": "func_80040188",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4355 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 6100 under its own settings (the saved C: 1500); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002699.9739652,
+  "score_before": 1500,
+  "score_after": 4355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:11d6462fd389a533f86ea1101e1d004a3fb624ab192a7c815de48c25a4bc8d70"
+ },
+ {
+  "function": "func_80040188",
+  "text": "Clean rewrite (switch on arg2 with fall-through case 10 into default; table words via arg0[27+arg1] / arg0[31+arg1] / arg0[35]; string globals as extern char arrays) scored 4555, against saved best 680 from the permuter draft. Remaining diffs: the switch jump table is emitted as a local .rdata table (target uses D_800791E0 from the ROM), so the link reports ?.rdata and the case layout differs; the arg1*0x18+0xC text address is also reordered. Next step: keep the saved-best 680 source as the base, and test the jump-table case ordering (cases 0,1,2,5,7,9,10 ascending, default at index 3..) with compile_patch rather than full rewrites.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193808.329993,
+  "score_before": 940,
+  "score_after": 940,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:11d6462fd389a533f86ea1101e1d004a3fb624ab192a7c815de48c25a4bc8d70"
+ },
+ {
+  "function": "func_80040188",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4355 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 5800 under its own settings (the saved C: 680); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268852.036918,
+  "score_before": 680,
+  "score_after": 4355
  }
 ]
