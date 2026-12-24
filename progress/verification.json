@@ -139154,6 +139154,108 @@
    "vram": 2147616516,
    "unit": "code_8000EBB0_020704",
    "mode": "rom"
+  },
+  "func_80051B5C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "8e7d2abf18896e2917b488b680ff8335e75449252094889a6863bcc32b6c6550",
+   "recorded_at": 1798132100.509002,
+   "attempt_id": 184683633157,
+   "source_sha256": "10cac87c4a84b60e7c7384051afe6ef0ae92b42e543d185dd7a8491bae2d1535",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "be0fa7c2a57ff092c3aa0ef217ea7e856738a98298e86ca26814e05ee13d264e",
+   "relocations_sha256": "1b05b11be63e294835a58fc3d6b20f96519781b44286439227eec63f141c488d",
+   "vram": 2147818332,
+   "unit": "code_80044808_051B5C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -140963,7 +141065,8 @@
   "3c961d96c168c8ad851a6e963c717e66a62ff9fa16987375f6fd7021d6c907ac": "typedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct MenuItem { char pad0[0x18]; s16 x; s16 y; char pad1[0x1C]; s16 width; s16 unk3A; char pad2[4]; } MenuItem;\ntypedef struct Menu { char pad0[0x14]; s16 x; s16 y; s32 unk18; s32 unk1C; s16 unk20; s16 unk22; s16 unk24; u16 unk26; s16 unk28; char pad1[2]; s32 unk2C; } Menu;\n\nvoid listInsertAfter(void *item, void **head);\nvoid setActiveObject(void *obj, void *item, s32 arg);\nextern MenuItem D_80081CE8[];\nextern char tempoEventObj[];\n\nstatic __inline__ void place(MenuItem *item, s32 px, s32 py, s16 top) {\n    item->unk3A = top;\n    item->x = px;\n    item->y = py;\n}\n\nvoid func_80023E08(Menu *menu, s32 x, s32 y, s32 z, s32 count) {\n    Slot slots[5];\n    void *head;\n    MenuItem *item;\n    s16 width;\n    s32 i;\n    MenuItem *scan;\n    s32 w;\n    s32 startY;\n\n    width = 0;\n    menu->unk22 = x;\n    x += 10;\n    startY = y;\n    menu->unk24 = y;\n    y += 5;\n    menu->unk18 = 1;\n    menu->unk20 = 0xF0;\n    menu->x = 0x280;\n    menu->unk1C = 0;\n    menu->unk2C = 0;\n    menu->y = 0x3D;\n    i = 0;\n    scan = D_80081CE8;\n    while (1) {\n    if (i < count) {\n        w = scan->width;\n        if (width < w) {\n            width = w;\n        }\n        scan++;\n        i++;\n    } else {\n        break;\n    }\n    }\n    i = 0;\n    while (1) {\n    if (i < count) {\n        item = &D_80081CE8[i];\n        slots[1].p = item;\n        slots[4].p = item;\n        slots[3].p = item;\n        head = (char *)menu + 8;\n        listInsertAfter(item, &head);\n        slots[2].p = slots[3].p;\n        slots[0].p = slots[1].p;\n        place(item, menu->x + x, menu->y + y, z - 0x14);\n        y += 10;\n        i++;\n    } else {\n        break;\n    }\n    }\n    y += 5;\n    menu->unk28 = y - startY;\n    menu->unk26 = z;\n    setActiveObject(tempoEventObj, D_80081CE8, 0);\n}\n",
   "a4fed75ef3129f53e5d262ef2bcebb63ed35e1f02e86e0c9d74bda7d5600ebd3": "extern void func_80051938(s32);\nextern void func_80051AA4(s32, s32);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern u16 D_8009CC3C;\nextern u16 D_8009CC4C;\nextern u16 D_8009CC4E;\ntypedef struct { u32 w0; u32 w1; } GfxW;\nextern GfxW *gfxDlCursor;\nextern s32 drawQueueCount;\n\nvoid func_80051398(void) {\n    s32 i;\n\n    if (D_8009CC4C != 0 || D_8009CC4E != 0 || D_8009CC3C != defaultViewWidth || defaultViewHeight != 0) {\n        GfxW *p = gfxDlCursor;\n        GfxW *g = p++;\n        g->w0 = 0xED000000;\n        g->w1 = (((s32) ((f32) defaultViewWidth * 4.0f) & 0xFFF) << 12) | (((s32) ((f32) defaultViewHeight * 4.0f) & 0xFFF));\n        gfxDlCursor = p;\n    }\n    for (i = 10; i >= 0; i--) {\n        func_80051AA4(i, 0);\n        func_80051938(i);\n        func_80051AA4(i, 1);\n    }\n    drawQueueCount = 0;\n}\n",
   "87591fa12e6b9eb9feb4774a7e2856cb897e29a990be71217f8a6f7af90c55f5": "typedef struct Node {\n    struct Node *next;\n    struct Node *prev;\n} Node;\ntypedef struct { Node *node; struct {} tag; } It;\ntypedef struct {\n    u8 pad0[8];\n    Node head;\n} List;\ntypedef struct {\n    u8 pad0[0x14];\n    s32 frame;\n    u8 pad18[0xC];\n    s16 x;\n} Spr;\n\nextern Node D_80083950;\nextern Spr blinkSprite;\ntypedef struct { s32 v; } Flag; extern Flag D_80092788;\n\nstatic inline s32 contains(List *l, Node *n) {\n    It it;\n    It tmp;\n    Node *next;\n    it.node = l->head.next;\n    while (1) {\n        tmp.node = &l->head;\n        if (it.node == tmp.node) break;\n        if (it.node == n) return 1;\n        next = it.node->next;\n        tmp.node = it.node;\n        it.node = next;\n    }\n    return 0;\n}\nstatic inline void unlink(Node *n) {\n    n->next->prev = n->prev;\n    n->prev->next = n->next;\n}\nvoid func_800192F4(List *arg0) {\n    D_80092788.v = 1;\n    blinkSprite.x = 0xF0;\n    blinkSprite.frame = 0;\n    if (contains(arg0, &D_80083950)) {\n        unlink(&D_80083950);\n    }\n}\n",
-  "437291d2275041de0060198ab11eacb7f536fe6d547f6ba2172377f4566a5ae9": "extern s32 D_8007DA40;\nextern char playerRecs[];\ns32 getPakEntry();\n\ntypedef struct {\n    u8 a;\n    u8 b;\n} PakId;\n\ntypedef struct {\n    u8 pad0[8];\n    PakId id;\n    u8 padA[0x1C4 - 0xA];\n} PlayerRec;\n\nstatic inline s32 isFreeEntry(PakId *id) {\n    return id->a == 0 && id->b == 0;\n}\n\nstatic inline s32 sameId(PakId *x, PlayerRec *r) {\n    PakId *y = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\ns32 func_80020704(s32 arg0) {\n    s32 i;\n    s32 j;\n    s32 found;\n    PakId *entry;\n\n    i = 0;\n    while (1) {\n        if (i >= 15) {\n            break;\n        }\n        entry = (PakId *) getPakEntry(arg0, i);\n        if (isFreeEntry(entry)) {\n            break;\n        }\n        found = 0;\n        j = 0;\n        while (1) {\n            if (j >= D_8007DA40) {\n                break;\n            }\n            if (sameId(entry, &((PlayerRec *) playerRecs)[j])) {\n                found = 1;\n                break;\n            }\n            j++;\n        }\n        i++;\n        if (!found) {\n            return 0;\n        }\n    }\n    return 1;\n}\n"
+  "437291d2275041de0060198ab11eacb7f536fe6d547f6ba2172377f4566a5ae9": "extern s32 D_8007DA40;\nextern char playerRecs[];\ns32 getPakEntry();\n\ntypedef struct {\n    u8 a;\n    u8 b;\n} PakId;\n\ntypedef struct {\n    u8 pad0[8];\n    PakId id;\n    u8 padA[0x1C4 - 0xA];\n} PlayerRec;\n\nstatic inline s32 isFreeEntry(PakId *id) {\n    return id->a == 0 && id->b == 0;\n}\n\nstatic inline s32 sameId(PakId *x, PlayerRec *r) {\n    PakId *y = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\ns32 func_80020704(s32 arg0) {\n    s32 i;\n    s32 j;\n    s32 found;\n    PakId *entry;\n\n    i = 0;\n    while (1) {\n        if (i >= 15) {\n            break;\n        }\n        entry = (PakId *) getPakEntry(arg0, i);\n        if (isFreeEntry(entry)) {\n            break;\n        }\n        found = 0;\n        j = 0;\n        while (1) {\n            if (j >= D_8007DA40) {\n                break;\n            }\n            if (sameId(entry, &((PlayerRec *) playerRecs)[j])) {\n                found = 1;\n                break;\n            }\n            j++;\n        }\n        i++;\n        if (!found) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
+  "10cac87c4a84b60e7c7384051afe6ef0ae92b42e543d185dd7a8491bae2d1535": "typedef struct {\n    u32 w0;\n    u32 w1;\n} Gfx;\ntypedef struct {\n    u8 type;\n    u8 pad1[0x17];\n    void *pal;\n} Texture;\nextern Gfx *gfxDlCursor;\nextern s32 D_8009DB10;\nextern s32 D_8009DB14;\nextern s32 D_8009DB18;\n\n#define gDma(pkt, c0, c1) { Gfx *_g = (pkt); _g->w0 = (c0); _g->w1 = (c1); }\n#define gDPSetTextureLUT(pkt, type) gDma(pkt, 0xBA000E02, type)\n#define gDPSetTextureImage(pkt, img) gDma(pkt, 0xFD100000, (u32) (img))\n#define gDPTileSync(pkt) gDma(pkt, 0xE8000000, 0)\n#define gDPSetTile(pkt, w0, w1) gDma(pkt, w0, w1)\n#define gDPLoadSync(pkt) gDma(pkt, 0xE6000000, 0)\n#define gDPLoadTLUTCmd(pkt, w1) gDma(pkt, 0xF0000000, w1)\n#define gDPPipeSync(pkt) gDma(pkt, 0xE7000000, 0)\n#define gDPLoadTLUT(pkt, img, w1) \\\n{ \\\n    gDPSetTextureImage(pkt++, img); \\\n    gDPTileSync(pkt++); \\\n    gDPSetTile(pkt++, 0xF5000100, 0x07000000); \\\n    gDPLoadSync(pkt++); \\\n    gDPLoadTLUTCmd(pkt++, w1); \\\n    gDPPipeSync(pkt++); \\\n}\n\nGfx *func_80051B5C(Texture *tex, Gfx *gfx)\n{\n    switch (tex->type & 7) {\n    case 0:\n        gDPSetTextureLUT(gfx++, 0x8000);\n        gDPLoadTLUT(gfx, tex->pal, 0x0703C000);\n        D_8009DB10 = 0x1000;\n        D_8009DB14 = 0x40;\n        D_8009DB18 = 0x40;\n        break;\n    case 1:\n        gDPSetTextureLUT(gfx++, 0x8000);\n        gDPLoadTLUT(gfx, tex->pal, 0x073FC000);\n        D_8009DB10 = 0x800;\n        D_8009DB14 = 0x40;\n        D_8009DB18 = 0x20;\n        break;\n    case 2:\n        gDPSetTextureLUT(gfx++, 0);\n        D_8009DB10 = 0x800;\n        D_8009DB14 = 0x40;\n        D_8009DB18 = 0x20;\n        break;\n    case 5:\n        gDPSetTextureLUT(gfx++, 0);\n        D_8009DB10 = 0x400;\n        D_8009DB14 = 0x20;\n        D_8009DB18 = 0x20;\n        break;\n    }\n    gDPPipeSync(gfx++);\n    gfxDlCursor = gfx;\n    return gfx;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

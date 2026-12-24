@@ -7623,24 +7623,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:fffa8930c50f8a91a25928b10c1dc211b050a0a3a394856ee3941bf49966eec4"
  },
  {
-  "function": "func_80051B5C",
-  "text": "Inherited 9130 source is semantically wrong: mode 1 increments uninitialized temp_t5_8 twice and aliases distinct target command slots; both modes 0/1 store FD100000 at var_t5+8 instead of the target second slot at arg1+8. Target writes DB10, then reads arg0+0x18, then writes DB14 and DB18; those memory operations may alias. Target-backed corrected draft is preserved /tmp/brunswick-terra3t-evidence/faithful.c; not yet judged.",
-  "by": "manual-f7d34e05fec74037",
-  "created_at": 1797040675.327703,
-  "score_before": 11640,
-  "score_after": 9130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
- },
- {
-  "function": "func_80051B5C",
-  "text": "Correction to my earlier candidate: attempt 184683624413 (12050) still inherited two block-scoped var_a2 declarations, so mode 0 jumps into a block using the other uninitialized pointer. Do not use that attempt as faithful. Fixed source at /tmp/brunswick-terra3t-evidence/faithful.c shares one var_a2, preserving all target slots; switch variant also prepared.",
-  "by": "manual-f7d34e05fec74037",
-  "created_at": 1797040721.292833,
-  "score_before": 9130,
-  "score_after": 9130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
- },
- {
   "function": "getNodeCoord",
   "text": "Clock-authorized handoff after baseline recheck at 105. The exact saved source was already judged twice; remaining target-only move $a0,$v0 before sll $v0,$a0,16 is semantically redundant. Prior handoff evidence /tmp/dd-8002bfc8-evidence and fresh recheck /tmp/br-func_8002BFC8-p3-handoff. Existing notes exhaust natural return/type/declaration/profile forms; do not add dead copies/fences/register scaffolding. No new candidate tested.",
   "by": "manual-5ba6c143f035407f",
@@ -7648,33 +7630,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0789ed2cab5dafc2feab3bf4e9f841fa5efe7682296c783e2106ffb2343a01fd"
- },
- {
-  "function": "func_80051B5C",
-  "text": "Correction to my earlier modes-0/1 store-order claim: mode 0 loads arg0+0x18 between DB10 and DB14 writes, but mode 1 loads it between DB14 and DB18 writes. My saved 3860 attempt 184683624423 reads before DB14 for both modes; it can differ when arg0 aliases DB14. Do not treat that attempt as fully faithful. Corrected source /tmp/brunswick-terra3t-evidence/cursor-corrected.c places the load correctly for each mode.",
-  "by": "manual-f7d34e05fec74037",
-  "created_at": 1797040892.736855,
-  "score_before": 9130,
-  "score_after": 3860,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
- },
- {
-  "function": "func_80051B5C",
-  "text": "Current best 1790, attempt 184683624429, fixes mode-0/1 slot sequence and mode-specific DB10/DB14/load/DB18 timing; mode 5 writes DB10, DB14, DB18 in target order. Earlier attempts 184683624413 and 184683624423 are unfaithful (respectively shadowed var_a2 and wrong mode-1 load timing); do not reuse. Current source retains two inherited do-while(0) one-store scheduling fences: removing DB fence scores 3920 on pre-tile source, final fence 3860, both 3980 versus then-best 3800. Fence-free corrected version in /tmp/brunswick-terra3t-evidence/no-fences.c. On 1790 source -fno-schedule-insns ties, -fno-schedule-insns2 scores 2575.",
-  "by": "manual-f7d34e05fec74037",
-  "created_at": 1797041083.145705,
-  "score_before": 3860,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
- },
- {
-  "function": "func_80051B5C",
-  "text": "Current saved best is 1220 attempt 184683624432, after moving the command cursor into arg1. Corrected target ordering remains; two inherited scheduling fences remain. Removing the DB10 fence ties 1220 with identical diff (attempt 184683624433, source /tmp/brunswick-terra3t-evidence/param-no-db.c); removing the final fence alone scores 1280. SN281 O1 2115, O3 1220, -fno-schedule-insns 1220, -fno-schedule-insns2 2115; SN272-0006 1220 and 0001 failed with inherited flags. Do not use the earlier unfaithful attempts cited in preceding notes.",
-  "by": "manual-f7d34e05fec74037",
-  "created_at": 1797041385.987899,
-  "score_before": 1790,
-  "score_after": 1220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
  },
  {
   "function": "func_80020178",
@@ -7747,24 +7702,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:62e73c85838ce696c05dab0f099d0263442ccd8b9602f2e2eecd589ab83b7b4b"
- },
- {
-  "function": "func_80051B5C",
-  "text": "Hand-off of func_80051B5C: best 1220 (68 differing rows) in /tmp/brunswick-terra3t-evidence/param-no-db.c.\n\nRemaining rows (marker | target | candidate):\n  | | beq $v1, $v0, 0xd4 | beql $v1, $v0, 0xd4\n  r | move $t5, $a1 | move $v1, $a1\n  r | move $v1, $t5 | move $v1, $a1\n  | | move $v0, $t5 | addiu $a1, $a1, 8\n  r | move $v1, $t5 | move $v1, $a1\n  r | move $v1, $t5 | move $v1, $a1\n  < | move $v0, $t5 | \n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  o | lui $v0, 0xba00 | addiu $a1, $a1, 8\n  o | ori $v0, $v0, 0xe02 | \n  r | move $a1, $t5 | move $a2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $a2, $t5 | move $t3, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t1, $t5 | move $t2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | lui $t3, 0xf500 | lui $t5, 0xf500\n  r | ori $t3, $t3, 0x100 | ori $t5, $t5, 0x100\n  r | move $a3, $t5 | move $t1, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t2, $t5 | move $t0, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t0, $t5 | move $a3, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  o |  | lui $v0, 0xba00\n  o |  | ori $v0, $v0, 0xe02\n  r | sw $v0, ($a1) | sw $v0, ($a2)\n  < | move $v1, $t5 | \n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  o | lui $v0, 0xba00 | \n  o | ori $v0, $v0, 0xe02 | \n  r | move $a1, $t5 | move $a2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $a2, $t5 | move $t3, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t1, $t5 | move $t2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | lui $t3, 0xf500 | lui $t5, 0xf500\n  r | ori $t3, $t3, 0x100 | ori $t5, $t5, 0x100\n  r | move $a3, $t5 | move $t1, $a1\n  ... 28 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $t5 (35 rows):\n  why not $t5: $t5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $a2 where the target has $a1 (5 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $t5 where the target has $t3 (5 rows):\n  why not $t3: $t3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t3 where the target has $a2 (4 rows):\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t2 where the target has $t1 (4 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t1 where the target has $a3 (4 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - target slot and mode-specific load correction then switch/cursor/tile local 9130 to 1220\n  - DB10 fence removal tied 1220; final fence removal 1280; SN281 -O1 2115 O3 1220, SN272-0006 1220\n\nFindings:\nUnsafe superseded attempts 184683624413 shadowed var_a2 and 184683624423 read arg0+0x18 too early for mode 1; do not reuse. Corrected mode 0 loads between DB10 and DB14, mode 1 between DB14 and DB18; target command slots advance by eight. DB10 fence removed in tied source; inherited final-store do-while fence remains and removing it scored 1280. Evidence /tmp/brunswick-terra3t-evidence/.",
-  "by": "manual-f7d34e05fec74037",
-  "created_at": 1797043880.209799,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
- },
- {
-  "function": "func_80051B5C",
-  "text": "handed off at 1220: see the note (2 approaches tried)",
-  "by": "manual-f7d34e05fec74037",
-  "created_at": 1797043880.225827,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
  },
  {
   "function": "queueVoiceObject",
@@ -12179,15 +12116,6 @@
   "score_before": 3400,
   "score_after": 2757,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b7d8a613bc2cd872d70155b832fc63216bc1d63412d7ea1b217932cdb49e38eb"
- },
- {
-  "function": "func_80051B5C",
-  "text": "Three clean rewrites tried this session, all worse than the saved goto draft (revision a380fb2ac08f136fd272, saved 1185 historical): (1) switch on arg0[0]&7 with shared tail: 6275; (2) if-chain dispatch (mode==1, 0, 2, 5, else) with the same bodies: 9495. The target's compiled layout is a sparse switch: beq on 1 first, then slti/beql for mode 0 (beqz), then mode 2/5 chain, with the case-1 block laid out after the mode-0 block. Semantics are decoded in the earlier note: modes 0 and 1 write 7 Gfx slots from arg1 (mode 0 t4=0x0703C000, D10=0x1000, D14=0x40, D18=0x40; mode 1 t4=0x073FC000, D10=0x800, D14=0x40, D18=0x20); mode 2 and 5 write 1 slot; default writes none; the trailing E7000000 goes into the returned cursor and D_8009CC60 = cursor after. Next step: start from the saved goto draft, not from these rewrites, and change only the dispatch branch order (beq 1 first, then beqz 0, then the 2/5 chain) before touching the bodies.",
-  "by": "claude-haiku-69",
-  "created_at": 1797273412.723706,
-  "score_before": 1220,
-  "score_after": 1220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
  },
  {
   "function": "func_80050EA4",
@@ -20769,5 +20697,77 @@
   "created_at": 1797267871.221743,
   "score_before": 1310,
   "score_after": 1243
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "Inherited 9130 source is semantically wrong: mode 1 increments uninitialized temp_t5_8 twice and aliases distinct target command slots; both modes 0/1 store FD100000 at var_t5+8 instead of the target second slot at arg1+8. Target writes DB10, then reads arg0+0x18, then writes DB14 and DB18; those memory operations may alias. Target-backed corrected draft is preserved /tmp/brunswick-terra3t-evidence/faithful.c; not yet judged.",
+  "by": "manual-f7d34e05fec74037",
+  "created_at": 1797040675.327703,
+  "score_before": 11640,
+  "score_after": 9130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "Correction to my earlier candidate: attempt 184683624413 (12050) still inherited two block-scoped var_a2 declarations, so mode 0 jumps into a block using the other uninitialized pointer. Do not use that attempt as faithful. Fixed source at /tmp/brunswick-terra3t-evidence/faithful.c shares one var_a2, preserving all target slots; switch variant also prepared.",
+  "by": "manual-f7d34e05fec74037",
+  "created_at": 1797040721.292833,
+  "score_before": 9130,
+  "score_after": 9130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "Correction to my earlier modes-0/1 store-order claim: mode 0 loads arg0+0x18 between DB10 and DB14 writes, but mode 1 loads it between DB14 and DB18 writes. My saved 3860 attempt 184683624423 reads before DB14 for both modes; it can differ when arg0 aliases DB14. Do not treat that attempt as fully faithful. Corrected source /tmp/brunswick-terra3t-evidence/cursor-corrected.c places the load correctly for each mode.",
+  "by": "manual-f7d34e05fec74037",
+  "created_at": 1797040892.736855,
+  "score_before": 9130,
+  "score_after": 3860,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "Current best 1790, attempt 184683624429, fixes mode-0/1 slot sequence and mode-specific DB10/DB14/load/DB18 timing; mode 5 writes DB10, DB14, DB18 in target order. Earlier attempts 184683624413 and 184683624423 are unfaithful (respectively shadowed var_a2 and wrong mode-1 load timing); do not reuse. Current source retains two inherited do-while(0) one-store scheduling fences: removing DB fence scores 3920 on pre-tile source, final fence 3860, both 3980 versus then-best 3800. Fence-free corrected version in /tmp/brunswick-terra3t-evidence/no-fences.c. On 1790 source -fno-schedule-insns ties, -fno-schedule-insns2 scores 2575.",
+  "by": "manual-f7d34e05fec74037",
+  "created_at": 1797041083.145705,
+  "score_before": 3860,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "Current saved best is 1220 attempt 184683624432, after moving the command cursor into arg1. Corrected target ordering remains; two inherited scheduling fences remain. Removing the DB10 fence ties 1220 with identical diff (attempt 184683624433, source /tmp/brunswick-terra3t-evidence/param-no-db.c); removing the final fence alone scores 1280. SN281 O1 2115, O3 1220, -fno-schedule-insns 1220, -fno-schedule-insns2 2115; SN272-0006 1220 and 0001 failed with inherited flags. Do not use the earlier unfaithful attempts cited in preceding notes.",
+  "by": "manual-f7d34e05fec74037",
+  "created_at": 1797041385.987899,
+  "score_before": 1790,
+  "score_after": 1220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "Hand-off of func_80051B5C: best 1220 (68 differing rows) in /tmp/brunswick-terra3t-evidence/param-no-db.c.\n\nRemaining rows (marker | target | candidate):\n  | | beq $v1, $v0, 0xd4 | beql $v1, $v0, 0xd4\n  r | move $t5, $a1 | move $v1, $a1\n  r | move $v1, $t5 | move $v1, $a1\n  | | move $v0, $t5 | addiu $a1, $a1, 8\n  r | move $v1, $t5 | move $v1, $a1\n  r | move $v1, $t5 | move $v1, $a1\n  < | move $v0, $t5 | \n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  o | lui $v0, 0xba00 | addiu $a1, $a1, 8\n  o | ori $v0, $v0, 0xe02 | \n  r | move $a1, $t5 | move $a2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $a2, $t5 | move $t3, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t1, $t5 | move $t2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | lui $t3, 0xf500 | lui $t5, 0xf500\n  r | ori $t3, $t3, 0x100 | ori $t5, $t5, 0x100\n  r | move $a3, $t5 | move $t1, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t2, $t5 | move $t0, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t0, $t5 | move $a3, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  o |  | lui $v0, 0xba00\n  o |  | ori $v0, $v0, 0xe02\n  r | sw $v0, ($a1) | sw $v0, ($a2)\n  < | move $v1, $t5 | \n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  o | lui $v0, 0xba00 | \n  o | ori $v0, $v0, 0xe02 | \n  r | move $a1, $t5 | move $a2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $a2, $t5 | move $t3, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | move $t1, $t5 | move $t2, $a1\n  r | addiu $t5, $t5, 8 | addiu $a1, $a1, 8\n  r | lui $t3, 0xf500 | lui $t5, 0xf500\n  r | ori $t3, $t3, 0x100 | ori $t5, $t5, 0x100\n  r | move $a3, $t5 | move $t1, $a1\n  ... 28 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $t5 (35 rows):\n  why not $t5: $t5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $a2 where the target has $a1 (5 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: incoming-argument copy: insn 6 takes parameter 2 ($a1).\n  $t5 where the target has $t3 (5 rows):\n  why not $t3: $t3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t3 where the target has $a2 (4 rows):\n  why not $a2: $a2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t2 where the target has $t1 (4 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t1 where the target has $a3 (4 rows):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - target slot and mode-specific load correction then switch/cursor/tile local 9130 to 1220\n  - DB10 fence removal tied 1220; final fence removal 1280; SN281 -O1 2115 O3 1220, SN272-0006 1220\n\nFindings:\nUnsafe superseded attempts 184683624413 shadowed var_a2 and 184683624423 read arg0+0x18 too early for mode 1; do not reuse. Corrected mode 0 loads between DB10 and DB14, mode 1 between DB14 and DB18; target command slots advance by eight. DB10 fence removed in tied source; inherited final-store do-while fence remains and removing it scored 1280. Evidence /tmp/brunswick-terra3t-evidence/.",
+  "by": "manual-f7d34e05fec74037",
+  "created_at": 1797043880.209799,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "handed off at 1220: see the note (2 approaches tried)",
+  "by": "manual-f7d34e05fec74037",
+  "created_at": 1797043880.225827,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
+ },
+ {
+  "function": "func_80051B5C",
+  "text": "Three clean rewrites tried this session, all worse than the saved goto draft (revision a380fb2ac08f136fd272, saved 1185 historical): (1) switch on arg0[0]&7 with shared tail: 6275; (2) if-chain dispatch (mode==1, 0, 2, 5, else) with the same bodies: 9495. The target's compiled layout is a sparse switch: beq on 1 first, then slti/beql for mode 0 (beqz), then mode 2/5 chain, with the case-1 block laid out after the mode-0 block. Semantics are decoded in the earlier note: modes 0 and 1 write 7 Gfx slots from arg1 (mode 0 t4=0x0703C000, D10=0x1000, D14=0x40, D18=0x40; mode 1 t4=0x073FC000, D10=0x800, D14=0x40, D18=0x20); mode 2 and 5 write 1 slot; default writes none; the trailing E7000000 goes into the returned cursor and D_8009CC60 = cursor after. Next step: start from the saved goto draft, not from these rewrites, and change only the dispatch branch order (beq 1 first, then beqz 0, then the 2/5 chain) before touching the bodies.",
+  "by": "claude-haiku-69",
+  "created_at": 1797273412.723706,
+  "score_before": 1220,
+  "score_after": 1220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:99cf95c76e4e17fefc410590be5ae8a1ad9098a3956fe097151c472b2f00df4e"
  }
 ]
