@@ -40,6 +40,9 @@ extern M2C_UNK D_8008E9B0;
 extern s32 blinkTimer;
 extern M2C_UNK D_80092484;
 
+static __inline__ void changeSound(s32 snd) {
+    if (snd != D_80082040) func_800149E4(snd);
+}
 s32 func_800338F4(void *arg0) {
     f64 result[3];
     M2C_UNK *var_v1;
@@ -77,14 +80,9 @@ s32 func_800338F4(void *arg0) {
 block_10:
     copyVec3ToDoubleNegZ(&D_80092484, result);
     if (result[2] > D_800778C8) {
-        var_v0 = M2C_FIELD(arg0, s16 *, 0x300);
-        temp_a0 = (&D_80082198)[var_v0];
+        changeSound((&D_80082198)[M2C_FIELD(arg0, s16 *, 0x300)]);
     } else {
-        var_v0 = M2C_FIELD(arg0, s16 *, 0x302);
-        temp_a0 = (&D_80082368)[var_v0];
-    }
-    if (temp_a0 != D_80082040) {
-        func_800149E4(temp_a0);
+        changeSound((&D_80082368)[M2C_FIELD(arg0, s16 *, 0x302)]);
     }
     temp_a2 = M2C_FIELD(arg0, s32 *, 0x308);
     if (temp_a2 != 0) {
