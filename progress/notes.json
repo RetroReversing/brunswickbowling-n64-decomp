@@ -2700,14 +2700,6 @@
   "score_after": 4110
  },
  {
-  "function": "func_8001F890",
-  "text": "Profile probe: this saved C scores 1750 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345714.86559,
-  "score_before": 2095,
-  "score_after": 1750
- },
- {
   "function": "handleSlotMessage",
   "text": "Profile probe: this saved C scores 1010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -3490,14 +3482,6 @@
   "created_at": 1796379763.738503,
   "score_before": 1960,
   "score_after": 825
- },
- {
-  "function": "func_8001F890",
-  "text": "Profile probe: this saved C scores 1750 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796380866.0715141,
-  "score_before": 2095,
-  "score_after": 1750
  },
  {
   "function": "handleSlotMessage",
@@ -5447,15 +5431,6 @@
   "score_before": 3517,
   "score_after": 2820,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2e53373ccaa197eb2ca59bfd846688d7af3ed5a88ab1aeb287b99fc4fa57b527"
- },
- {
-  "function": "func_8001F890",
-  "text": "Profile probe: this saved C scores 1620 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002575.716,
-  "score_before": 1830,
-  "score_after": 1620,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:46a4f93bb14e985ee42247d1a153a597b06397f868800a0221cf1d4d424a3634"
  },
  {
   "function": "func_80032EC8",
@@ -9385,14 +9360,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e2bad14e4db0c88b58f56399f17aa11cbfc30c92268f6082e6427b6adc743079"
  },
  {
-  "function": "func_8001F890",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 flags (try_compiler): handoff C scores 1620 (86.2%). Diff is almost all regalloc: target puts var_s5 in s5, var_fp in fp, var_s6 in s6, the D_80083BA8 base in s7 (hoisted, lui/addiu before the loop), var_s0 in s0. Ours puts var_s5 in s6, var_fp in s7, var_s6 in s2. Tried: hoisting D_80083BA8 into a local and reordering the var_s5/var_fp/var_s6 declarations: 1910 (worse). Next step: keep the original declaration order and make only the D_80083BA8 base a hoisted local, then check whether the s5/fp/s6 assignment follows from the first if-block assignments.",
-  "by": "claude-haiku-69",
-  "created_at": 1797193382.652967,
-  "score_before": 1830,
-  "score_after": 1830
- },
- {
   "function": "func_80030940",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved C is a repair-artifact mess (duplicated do-while wrappers, goto labels, phantom_wide). Recover a clean draft with redraft(function) before tuning. Saved-profile probe scores 2307 under sn-n64-281 -mfp64.",
   "by": "claude-haiku-68",
@@ -10398,14 +10365,6 @@
   "score_after": 2820
  },
  {
-  "function": "func_8001F890",
-  "text": "Profile probe: this saved C scores 1620 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797268597.570354,
-  "score_before": 2095,
-  "score_after": 1620
- },
- {
   "function": "func_80032EC8",
   "text": "Profile probe: this saved C scores 4654 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 5614 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -11247,15 +11206,6 @@
   "score_before": 2925,
   "score_after": 2925,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:2e53373ccaa197eb2ca59bfd846688d7af3ed5a88ab1aeb287b99fc4fa57b527"
- },
- {
-  "function": "func_8001F890",
-  "text": "Compiled saved C (revision 44e93d49580e458ab6e5): 1035 (91.1%) under sn-n64-281, not exact. Differences: (1) entry saves: target saves ra@0x3c and fp@0x38 with the arg0 copy in s4 and no fp move at entry; mine saves fp@0x38 and moves s4->fp early. (2) Loop-base roles swapped: target loads D_80083BA8 into $s7 and D_800993E0 into $s0, mine has them the other way round, so the func_800205F8 call and the D_800993E0 store base differ. (3) Target keeps the loop counter in $s1 and the output counter in $s3; mine uses $s2 for the output counter. (4) Inner-branch byte offsets are one word off (bnel at 0xcc vs 0xc8), which follows from the extra entry instruction. Next step: swap D_80083BA8 and D_800993E0 roles in the loop, and drop the early var_fp move so the fp save is the ra slot.",
-  "by": "claude-haiku-69",
-  "created_at": 1797280450.7356448,
-  "score_before": 1035,
-  "score_after": 1035,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:46a4f93bb14e985ee42247d1a153a597b06397f868800a0221cf1d4d424a3634"
  },
  {
   "function": "func_80032B14",
@@ -20769,5 +20719,55 @@
   "score_before": 3233,
   "score_after": 3233,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef0ce3c2a2a93b516fb76cec031ffe4c65e765c4043633ffc88546940cb6bc0c"
+ },
+ {
+  "function": "func_8001F890",
+  "text": "Profile probe: this saved C scores 1750 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345714.86559,
+  "score_before": 2095,
+  "score_after": 1750
+ },
+ {
+  "function": "func_8001F890",
+  "text": "Profile probe: this saved C scores 1750 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796380866.0715141,
+  "score_before": 2095,
+  "score_after": 1750
+ },
+ {
+  "function": "func_8001F890",
+  "text": "Profile probe: this saved C scores 1620 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002575.716,
+  "score_before": 1830,
+  "score_after": 1620,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:46a4f93bb14e985ee42247d1a153a597b06397f868800a0221cf1d4d424a3634"
+ },
+ {
+  "function": "func_8001F890",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 flags (try_compiler): handoff C scores 1620 (86.2%). Diff is almost all regalloc: target puts var_s5 in s5, var_fp in fp, var_s6 in s6, the D_80083BA8 base in s7 (hoisted, lui/addiu before the loop), var_s0 in s0. Ours puts var_s5 in s6, var_fp in s7, var_s6 in s2. Tried: hoisting D_80083BA8 into a local and reordering the var_s5/var_fp/var_s6 declarations: 1910 (worse). Next step: keep the original declaration order and make only the D_80083BA8 base a hoisted local, then check whether the s5/fp/s6 assignment follows from the first if-block assignments.",
+  "by": "claude-haiku-69",
+  "created_at": 1797193382.652967,
+  "score_before": 1830,
+  "score_after": 1830
+ },
+ {
+  "function": "func_8001F890",
+  "text": "Profile probe: this saved C scores 1620 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 2095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797268597.570354,
+  "score_before": 2095,
+  "score_after": 1620
+ },
+ {
+  "function": "func_8001F890",
+  "text": "Compiled saved C (revision 44e93d49580e458ab6e5): 1035 (91.1%) under sn-n64-281, not exact. Differences: (1) entry saves: target saves ra@0x3c and fp@0x38 with the arg0 copy in s4 and no fp move at entry; mine saves fp@0x38 and moves s4->fp early. (2) Loop-base roles swapped: target loads D_80083BA8 into $s7 and D_800993E0 into $s0, mine has them the other way round, so the func_800205F8 call and the D_800993E0 store base differ. (3) Target keeps the loop counter in $s1 and the output counter in $s3; mine uses $s2 for the output counter. (4) Inner-branch byte offsets are one word off (bnel at 0xcc vs 0xc8), which follows from the extra entry instruction. Next step: swap D_80083BA8 and D_800993E0 roles in the loop, and drop the early var_fp move so the fp save is the ra slot.",
+  "by": "claude-haiku-69",
+  "created_at": 1797280450.7356448,
+  "score_before": 1035,
+  "score_after": 1035,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:46a4f93bb14e985ee42247d1a153a597b06397f868800a0221cf1d4d424a3634"
  }
 ]
