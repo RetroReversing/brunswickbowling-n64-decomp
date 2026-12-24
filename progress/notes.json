@@ -7116,15 +7116,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
  },
  {
-  "function": "updateScreenFade",
-  "text": "Profile probe: this saved C scores 4388 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002387.390708,
-  "score_before": 6121,
-  "score_after": 4388,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:491a6515bae519dcb92aaea6eaf944d43055e41fb786f13b8eb060a916f3c034"
- },
- {
   "function": "shellSortRecords",
   "text": "Profile probe: this saved C scores 1860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns -fno-schedule-insns2 (8 of its 12 nearest matched neighbours were built with it), 2955 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13389,15 +13380,6 @@
   "score_after": 1563
  },
  {
-  "function": "updateScreenFade",
-  "text": "Releasing with a near-match under the sn profile, not saved. The claim's own judge (gcc-2.7.2-kmc) scores this source 3186 and cannot match: the target uses lwl/lwr + swl/swr for the 8-byte Quad copy and sn64 f-register allocation, which kmc does not produce. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the best is 1070 (87%) with the source: Quad dst,src (s16 a,b,c,d); cur = D_8009CFD8 read first; iv = D_8009DB84 as an s32 local, dv = (f64)iv; src.a=src.b=0; src.c=D_8009CBD0-1; src.d=D_8009CBE4-1; dst = src; if (iv<0) dv += D_80079C28; D_8009CFD8 = (f32)((f64)cur + dv*D_80079C30); clamp to D_8009CFDC; ft = (f32)((f64)(D_8009CFD8/D_8009CFDC)*D_80079C38), clamp to D_80079C40 if D_80079C38 < ft; func_8004F380(&dst, D_8009CFD4 | ((s32)ft<<24), ((UW*)&dst)->word, ((UW*)&dst.c)->word), UW = packed s32; if (D_8009CFD8 == D_8009CFDC) { func_8004D53C(D_8009CFD0); D_8009CFD0 = NULL; }. Remaining sn rows: struct copy uses t0/t1 (target uses a2/a3), f-register numbering (target keeps cur in f0, dv in f2), and sh 0x1c before sh 0x1e. Explicit temp_a2/temp_a3 copies scored 2460 (worse). Next step (untested): use sn-n64-281 with try_compiler, and try making the copy go through the call-argument registers (name them temp_a2/temp_a3 and store to dst after the iv<0 block).",
-  "by": "claude-haiku-69",
-  "created_at": 1797190195.537538,
-  "score_before": 6121,
-  "score_after": 3186,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:491a6515bae519dcb92aaea6eaf944d43055e41fb786f13b8eb060a916f3c034"
- },
- {
   "function": "func_8004F498",
   "text": "Asking again with reason: this claim's judge profile (gcc-2.7.2-kmc) cannot produce this target. The target needs the sn64 lwl/lwr struct copy and sn64 FP allocation; kmc scores the same source 3186 and cannot close the gap. Best under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 is 1080 (87.3%) with the func_8004F5EC-shaped source (see previous note); remaining rows are the same as func_8004F5EC (copy regs t0/t1 vs a2/a3, f0/f2 numbering, sh 0x1c/0x1e order). Next step (untested): under sn, test the copy-through-a2/a3 form and an f0-first cur load; if an exact sn result appears, suggest(compiler=sn-n64-281) saves it for this function only.",
   "by": "claude-haiku-69",
@@ -15652,14 +15634,6 @@
   "score_after": 8143
  },
  {
-  "function": "updateScreenFade",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1070 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3186 under its own settings, so func_8004F5EC now builds with it (this function only; score 1070). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268193.361546,
-  "score_before": 3186,
-  "score_after": 1070
- },
- {
   "function": "func_80023FBC",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2418 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2993 under its own settings, so func_80023FBC now builds with it (this function only; score 2418). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -16589,14 +16563,6 @@
   "created_at": 1797269488.6822,
   "score_before": 335,
   "score_after": 860
- },
- {
-  "function": "updateScreenFade",
-  "text": "Profile probe: this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797269831.2339892,
-  "score_before": 340,
-  "score_after": 290
  },
  {
   "function": "func_8004F498",
@@ -20769,5 +20735,39 @@
   "score_before": 930,
   "score_after": 910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:634b27ec8c83e33033db519690f313c9145e67236e9939a928f7815427d8fff4"
+ },
+ {
+  "function": "updateScreenFade",
+  "text": "Profile probe: this saved C scores 4388 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002387.390708,
+  "score_before": 6121,
+  "score_after": 4388,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:491a6515bae519dcb92aaea6eaf944d43055e41fb786f13b8eb060a916f3c034"
+ },
+ {
+  "function": "updateScreenFade",
+  "text": "Releasing with a near-match under the sn profile, not saved. The claim's own judge (gcc-2.7.2-kmc) scores this source 3186 and cannot match: the target uses lwl/lwr + swl/swr for the 8-byte Quad copy and sn64 f-register allocation, which kmc does not produce. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the best is 1070 (87%) with the source: Quad dst,src (s16 a,b,c,d); cur = D_8009CFD8 read first; iv = D_8009DB84 as an s32 local, dv = (f64)iv; src.a=src.b=0; src.c=D_8009CBD0-1; src.d=D_8009CBE4-1; dst = src; if (iv<0) dv += D_80079C28; D_8009CFD8 = (f32)((f64)cur + dv*D_80079C30); clamp to D_8009CFDC; ft = (f32)((f64)(D_8009CFD8/D_8009CFDC)*D_80079C38), clamp to D_80079C40 if D_80079C38 < ft; func_8004F380(&dst, D_8009CFD4 | ((s32)ft<<24), ((UW*)&dst)->word, ((UW*)&dst.c)->word), UW = packed s32; if (D_8009CFD8 == D_8009CFDC) { func_8004D53C(D_8009CFD0); D_8009CFD0 = NULL; }. Remaining sn rows: struct copy uses t0/t1 (target uses a2/a3), f-register numbering (target keeps cur in f0, dv in f2), and sh 0x1c before sh 0x1e. Explicit temp_a2/temp_a3 copies scored 2460 (worse). Next step (untested): use sn-n64-281 with try_compiler, and try making the copy go through the call-argument registers (name them temp_a2/temp_a3 and store to dst after the iv<0 block).",
+  "by": "claude-haiku-69",
+  "created_at": 1797190195.537538,
+  "score_before": 6121,
+  "score_after": 3186,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:491a6515bae519dcb92aaea6eaf944d43055e41fb786f13b8eb060a916f3c034"
+ },
+ {
+  "function": "updateScreenFade",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1070 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 3186 under its own settings, so func_8004F5EC now builds with it (this function only; score 1070). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268193.361546,
+  "score_before": 3186,
+  "score_after": 1070
+ },
+ {
+  "function": "updateScreenFade",
+  "text": "Profile probe: this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797269831.2339892,
+  "score_before": 340,
+  "score_after": 290
  }
 ]
