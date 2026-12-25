@@ -158112,6 +158112,80 @@
    "vram": 2147610892,
    "unit": "code_8000EBB0_01EE44",
    "mode": "rom"
+  },
+  "applyBallDeflection": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "eb4c3eede185fdb14f5fb632fe19e4d1b470c015d5106e895243d81850bcd714",
+   "recorded_at": 1798170384.551153,
+   "attempt_id": 184683633687,
+   "source_sha256": "c168cf7450081e5eceecb0608aea6aa57f8357839f15d44c01719ca55b2856cf",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 422,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594418",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "287fb0a13d8fe0ab07721b2e5bbe46ef6de6dd2f50019c03464ca36983cc3baa",
+   "relocations_sha256": "2e7d3c1e08293630289ef3a63e6888fe52ab21b6842f67e7486d76cfe6887a75",
+   "vram": 2147689332,
+   "unit": "local_source_184683594418",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -160145,7 +160219,8 @@
   "bc59526535928629f5c7f6dd83de5ae99e4741a5a828f6e7de8cb404c85581ed": "typedef struct { f64 x, y, z; } Vec3d;\ntypedef struct { Vec3d pos; Vec3d dir; } Motion;\ntypedef struct { char pad0[0xB0]; Motion *motion; } Obj;\ntypedef struct { char pad0[0x18]; f64 m18; char pad20[0x10]; f64 m30; } Ball;\n\n/* Checks whether the ball's path is still inside the lane: samples two points along its direction and rejects it if either is above the deck or outside the lane's width, or if the ball fails the speed check. */\ns32 isBallInLane(Ball *ball, Obj *obj) {\n    Vec3d probeFwd;\n    Vec3d probeBack;\n    Vec3d base;\n    Vec3d dir;\n\n    dir.x = obj->motion->dir.x;\n    dir.y = obj->motion->dir.y;\n    dir.z = obj->motion->dir.z;\n    base.x = obj->motion->pos.x;\n    base.y = obj->motion->pos.y;\n    base.z = obj->motion->pos.z - 189.046875;\n    probeFwd.x = base.x;\n    probeFwd.y = base.y;\n    probeFwd.z = base.z;\n    probeFwd.x += dir.x * 2.25;\n    probeFwd.y += dir.y * 2.25;\n    probeFwd.z += dir.z * 2.25;\n    probeBack.x = base.x;\n    probeBack.y = base.y;\n    probeBack.z = base.z;\n    probeBack.x += dir.x * -1.5;\n    probeBack.y += dir.y * -1.5;\n    probeBack.z += dir.z * -1.5;\n    probeFwd.y -= 0.25;\n    probeBack.y -= 0.25;\n    if (probeFwd.y > 0.0) {\n        return 0;\n    }\n    if (probeBack.y > 0.0) {\n        return 0;\n    }\n    if (probeFwd.z > 0.0 && probeBack.z > 0.0) {\n        return 0;\n    }\n    if (-ball->m18 < -ball->m30) {\n        return 0;\n    }\n    if (probeFwd.y > -0.875) {\n        if (probeFwd.x < 0.0) {\n            return 0;\n        }\n        if (probeFwd.x > 10.375) {\n            return 0;\n        }\n    }\n    if (probeBack.y > -0.875) {\n        if (probeBack.x < 0.0) {\n            return 0;\n        }\n        if (probeBack.x > 10.375) {\n            return 0;\n        }\n    }\n    return 1;\n}",
   "0f2428d1535f5b0b59d938035de05be83b0a7391968b5a5968b3291b1414cd12": "typedef struct { s16 delta; s16 pad; s32 (*fn)(void *, void *, s32); } VEntry;\ntypedef struct { s32 value; VEntry *vtable; u8 pos[8][0x10]; } PosList;\ntypedef struct { u8 pad0[0x18]; s16 x; s16 y; u8 pad1C[0x1E]; s16 w; u8 pad3C[4]; } MenuItem;\ntypedef struct { u8 pad0[0x14]; s16 x; s16 y; } Panel;\ntypedef struct { void *p; s32 pad; } Slot;\nextern MenuItem playerDetailItems[];\nextern PosList spareSlotTable;\nextern void *D_8008BA98;\nextern s32 D_80089D20, D_80089D2C, D_80089D30, D_80089DC4;\nextern char updateVoiceSlotFlag[], applyMusicVolume[], restartVoiceRecord[];\nextern s32 tempoEventObj;\nvoid initMenuItem(void *, s32, void *, s32, void *);\nvoid listInsertAfter(void *, void *);\nvoid setActiveObject(void *, void *, s32);\n\nstatic __inline__ void push_back(void *item, void *head) {\n    Slot slots[6];\n\n    slots[3].p = slots[4].p = slots[1].p = item;\n    slots[5].p = head;\n    listInsertAfter(item, &slots[5].p);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n}\n\nstatic __inline__ void setPos(MenuItem *m, s32 x, s32 y) {\n    m->x = x;\n    m->y = y;\n}\n\n/* Opens the player detail menu on a panel: adds the panel to the active list, places four menu items at the spare slot positions, then stacks the items down the panel and activates the menu. */ void openPlayerDetailMenu(Panel *panel) {\n    s32 itemCount;\n    s32 row;\n    PosList *posList;\n\n    push_back(panel, D_8008BA98);\n    itemCount = 4;\n    posList = &spareSlotTable;\n    posList->value = posList->vtable[1].fn((char *)posList + posList->vtable[1].delta, posList, 0);\n    initMenuItem(&playerDetailItems[0], D_80089D20, posList->pos[0], -1, updateVoiceSlotFlag);\n    initMenuItem(&playerDetailItems[1], D_80089D2C, posList->pos[2], -1, applyMusicVolume);\n    initMenuItem(&playerDetailItems[2], D_80089D30, posList->pos[4], -1, restartVoiceRecord);\n    initMenuItem(&playerDetailItems[3], D_80089DC4, posList->pos[7], -1, NULL);\n    panel->x = 0x5E;\n    panel->y = 0x49;\n    row = 0;\n    while (1) {\n        if (row >= itemCount) {\n            break;\n        }\n        push_back(&playerDetailItems[row], (char *)panel + 8);\n        setPos(&playerDetailItems[row], 0xA4, panel->y + row * 10 + 0x18);\n        playerDetailItems[row].w = 0x138;\n        row++;\n    }\n    setActiveObject(&tempoEventObj, playerDetailItems, 0);\n}\n",
   "5b419790acdbc85607f3a9072bb12687d8a59f384f3a921da04fa4851b5b4bf3": "typedef struct { f64 v[9]; } Frame;\ntypedef struct { f64 m0; f64 m8; f64 m10; f64 m18; f64 m20; f64 m28; f64 m30; f64 m38; f64 m40; } FrameRec;\ntypedef struct { FrameRec f; s32 flag; char pad4C[0x7C]; } Src;\ntypedef struct { f64 m0; f64 m8; f64 m10; char pad18[0x48]; f64 m60; f64 m68; f64 m70; f64 m78; f64 m80; f64 m88; char pad90[4]; s32 m94; } Cam;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\nextern FrameRec *workBuffer;\nextern Src frameRecs[];\nextern s32 D_8007CCD8;\nextern s32 idleTimedOut;\nextern u16 D_80099140;\nextern Cam cameraFrame;\n\n/* Appends the current frame to the recording buffer: copies each active frame record and the camera frame, sets the frame's flags, and flags a timeout when the buffer is full. */ void recordBallFrame(void) {\n    s32 reserved = 0xB;\n    s32 activeMask;\n    Src *p;\n    s32 slot;\n    FrameRec *dst;\n\n    activeMask = D_8007CCD8;\n    D_8007B214[blinkFrameCount] = activeMask >> 16;\n    D_8007BB04[blinkFrameCount] = D_80099140;\n    for (slot = 0; slot < 10; slot++) {\n        if ((activeMask <<= 1) < 0) {\n            dst = (FrameRec *)(D_80099140 * 0x48 + (s32)workBuffer);\n            dst->m0 = frameRecs[slot].f.m0;\n            dst->m8 = frameRecs[slot].f.m8;\n            dst->m10 = frameRecs[slot].f.m10;\n            dst->m18 = frameRecs[slot].f.m18;\n            dst->m20 = frameRecs[slot].f.m20;\n            dst->m28 = frameRecs[slot].f.m28;\n            dst->m30 = frameRecs[slot].f.m30;\n            dst->m38 = frameRecs[slot].f.m38;\n            D_80099140++;\n            dst->m40 = frameRecs[slot].f.m40;\n        } else if (frameRecs[slot].flag == 0) {\n            reserved--;\n        }\n    }\n    if (cameraFrame.m94 != 0) {\n        D_8007B214[blinkFrameCount] |= 0x10;\n        { s32 base = (s32)workBuffer; dst = (FrameRec *)(D_80099140 * 0x48 + base); }\n        dst->m0 = cameraFrame.m0;\n        dst->m8 = cameraFrame.m8;\n        dst->m10 = cameraFrame.m10;\n        dst->m18 = cameraFrame.m60;\n        dst->m20 = cameraFrame.m68;\n        dst->m28 = cameraFrame.m70;\n        dst->m30 = cameraFrame.m78;\n        dst->m38 = cameraFrame.m80;\n        D_80099140++;\n        dst->m40 = cameraFrame.m88;\n    } else {\n        reserved--;\n    }\n    if (++blinkFrameCount >= 0x478 || D_80099140 + reserved >= 0x8F0) {\n        idleTimedOut = 1;\n    }\n}\n",
-  "549d6cc7438efd3cad6d7650cdf021250177f5c6b0dd45ac504ef2e98083e5fc": "typedef struct {\n    u8 name0;\n    u8 name1;\n    u8 name[2];\n} SlotRecord;\n\ntypedef struct {\n    char *text;\n    void *extra;\n    void (*handler)();\n    s32 height;\n} MenuItem;\n\ntypedef struct {\n    s32 value;\n    s32 enabled;\n    void *label;\n    char *text;\n} SelectEntry;\n\nSlotRecord *getPakEntry();\nvoid initMenuRecord();\nvoid buildBowlerStats();\nvoid func_80023634();\nvoid func_8001ED08();\nvoid func_8001318C();\nvoid startDeleteBowler();\nextern char D_80075668[];\nextern char D_8007568C[];\nextern char D_80083060[];\nextern char D_80083280[];\nextern char sentinelNode[];\nextern char D_800837A0[];\nextern char saveStream[];\nextern char D_8008CEB0[];\nextern char blankEntry[];\nextern char assignControllerText[];\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\nextern MenuItem D_800992E0[];\n\nstatic __inline__ s32 slotEmpty(SlotRecord *record) {\n    return record->name0 == 0 && record->name1 == 0;\n}\n\n/* Opens the bowler select menu for registering or deleting a bowler: resets the select entries, then lists each non-empty saved bowler slot with the title and row handler for the chosen mode. */\nvoid openBowlerSelectMenu(void *menu) {\n    s32 i;\n    s32 count;\n    char *title;\n    void (*handler)();\n    void *back;\n    SlotRecord *record;\n\n    initMenuRecord();\n    *(s32 *)((char *)menu + 0x50) = 0;\n    *(s32 *)((char *)menu + 0x54) = -1;\n    for (i = 0; i < 9; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].value = 5;\n        selectMenuEntries[i].enabled = 1;\n        selectMenuEntries[i].label = D_8008CEB0;\n    }\n    selectMenuEntries[0].label = blankEntry;\n    selectMenuEntries[1].label = assignControllerText;\n    selectMenuEntries[0].value = 0;\n    selectMenuEntries[1].value = 0;\n    buildBowlerStats(menu);\n    if (menu == D_800837A0) {\n        handler = func_8001318C;\n        title = D_80075668;\n        back = D_80083060;\n    } else {\n        title = D_8007568C;\n        handler = startDeleteBowler;\n        back = sentinelNode;\n    }\n    count = 0;\n    i = count;\n    while (1) {\n        if (i >= 0xF) {\n            break;\n        }\n        record = getPakEntry(saveStream, i);\n        if (!slotEmpty(record)) {\n            D_800992E0[count].text = (char *)record + 2;\n            if (menu == D_800837A0) {\n                D_800992E0[count].extra = D_80083060;\n            } else {\n                D_800992E0[count].extra = D_80083280;\n            }\n            D_800992E0[count].handler = handler;\n            D_800992E0[count].height = 0x14;\n            count++;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_800992E0, count, back, 0);\n    func_8001ED08(menu);\n}"
+  "549d6cc7438efd3cad6d7650cdf021250177f5c6b0dd45ac504ef2e98083e5fc": "typedef struct {\n    u8 name0;\n    u8 name1;\n    u8 name[2];\n} SlotRecord;\n\ntypedef struct {\n    char *text;\n    void *extra;\n    void (*handler)();\n    s32 height;\n} MenuItem;\n\ntypedef struct {\n    s32 value;\n    s32 enabled;\n    void *label;\n    char *text;\n} SelectEntry;\n\nSlotRecord *getPakEntry();\nvoid initMenuRecord();\nvoid buildBowlerStats();\nvoid func_80023634();\nvoid func_8001ED08();\nvoid func_8001318C();\nvoid startDeleteBowler();\nextern char D_80075668[];\nextern char D_8007568C[];\nextern char D_80083060[];\nextern char D_80083280[];\nextern char sentinelNode[];\nextern char D_800837A0[];\nextern char saveStream[];\nextern char D_8008CEB0[];\nextern char blankEntry[];\nextern char assignControllerText[];\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\nextern MenuItem D_800992E0[];\n\nstatic __inline__ s32 slotEmpty(SlotRecord *record) {\n    return record->name0 == 0 && record->name1 == 0;\n}\n\n/* Opens the bowler select menu for registering or deleting a bowler: resets the select entries, then lists each non-empty saved bowler slot with the title and row handler for the chosen mode. */\nvoid openBowlerSelectMenu(void *menu) {\n    s32 i;\n    s32 count;\n    char *title;\n    void (*handler)();\n    void *back;\n    SlotRecord *record;\n\n    initMenuRecord();\n    *(s32 *)((char *)menu + 0x50) = 0;\n    *(s32 *)((char *)menu + 0x54) = -1;\n    for (i = 0; i < 9; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].value = 5;\n        selectMenuEntries[i].enabled = 1;\n        selectMenuEntries[i].label = D_8008CEB0;\n    }\n    selectMenuEntries[0].label = blankEntry;\n    selectMenuEntries[1].label = assignControllerText;\n    selectMenuEntries[0].value = 0;\n    selectMenuEntries[1].value = 0;\n    buildBowlerStats(menu);\n    if (menu == D_800837A0) {\n        handler = func_8001318C;\n        title = D_80075668;\n        back = D_80083060;\n    } else {\n        title = D_8007568C;\n        handler = startDeleteBowler;\n        back = sentinelNode;\n    }\n    count = 0;\n    i = count;\n    while (1) {\n        if (i >= 0xF) {\n            break;\n        }\n        record = getPakEntry(saveStream, i);\n        if (!slotEmpty(record)) {\n            D_800992E0[count].text = (char *)record + 2;\n            if (menu == D_800837A0) {\n                D_800992E0[count].extra = D_80083060;\n            } else {\n                D_800992E0[count].extra = D_80083280;\n            }\n            D_800992E0[count].handler = handler;\n            D_800992E0[count].height = 0x14;\n            count++;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_800992E0, count, back, 0);\n    func_8001ED08(menu);\n}",
+  "c168cf7450081e5eceecb0608aea6aa57f8357839f15d44c01719ca55b2856cf": "s32 randRange(s32);\nextern s32 D_8008F09C;\n\n/* Applies a side deflection to the ball from its contact offset: scales the ball's lateral and forward velocity by a random jitter, then adds a deflection that grows with how far off-centre the contact was. */ void applyBallDeflection(void *ball, void *contact) {\n    s32 offset = *(s16 *)((u8 *)contact + 2) - 0x80;\n    s32 negOffset = -offset;\n    s32 absOffset;\n    s32 side;\n    f32 jitter;\n    f32 offsetScale;\n    f32 deflect;\n\n    if (negOffset < 0) {\n        absOffset = offset;\n        side = -1;\n    } else {\n        absOffset = negOffset;\n        side = 1;\n    }\n    jitter = (f32)randRange(10000) * 0.00005 / 10000.0;\n    *(f64 *)((u8 *)ball + 0x348) -= *(f64 *)((u8 *)ball + 0x348) * jitter;\n    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x340) * jitter;\n    if (absOffset < 5) {\n        offsetScale = negOffset * 0.25f;\n        deflect = (f32)randRange(10000) * offsetScale * 0.00125 / 10000.0;\n    } else if (absOffset < 0x11) {\n        offsetScale = negOffset * 0.0625f;\n        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.008 / 10000.0) + (f32)(side * 0.00125);\n    } else {\n        offsetScale = negOffset * 0.0625f;\n        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.035 / 10000.0) + (f32)(side * 0.00925);\n    }\n    *(s32 *)((u8 *)ball + 0x360) = 0;\n    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x348) * deflect;\n    *(s32 *)((u8 *)ball + 0x364) = D_8008F09C;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
