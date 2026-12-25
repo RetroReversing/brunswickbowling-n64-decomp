@@ -165934,6 +165934,80 @@
    "vram": 2147771812,
    "unit": "local_source_184683594683",
    "mode": "rom"
+  },
+  "queueBlinkItem": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "371e9b3f9ea10d31c0d264068c31c37f1193c637e706e6fce292eecefd42ed4c",
+   "recorded_at": 1798173184.5989718,
+   "attempt_id": 184683633827,
+   "source_sha256": "f8c75d298456629d72f78ba3dbb4c23b7e9c960d308af2f0e7a8c19c2a260622",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 475,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594316",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "659bb33ad415ac999f73e5042dfe68e5977f63284e5e53f4163aa39a8b19beae",
+   "relocations_sha256": "183056e705ba21ff666d23a3a4731c8e09d56550e32ae88308b4db0dbd4d8e85",
+   "vram": 2147669604,
+   "unit": "local_source_184683594316",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -168102,7 +168176,8 @@
   "3cf4dcdcf6e0fcb350bddd91a9fb83032168cef8c2b6ab4db6fda7205264f865": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\ns32 applyAudioSettings();\ns32 handleListMenuMessage();\n\n/* Menu message hook for the audio options. Message 0x20B resets the spare slot table through its vtable, then applies the audio settings; 0x209 and 0x20A only apply them. Every message is then passed on to the list menu handler. */\nvoid audioMenuMessage(s32 arg0, u8 arg1, s32 message, s32 arg3) {\n    switch (message) {\n    case 0x20B: {\n        Block *p = &spareSlotTable;\n        p->vtbl->reset.fn((u8 *)p + p->vtbl->reset.delta, p->data, p);\n        applyAudioSettings(p);\n        break;\n    }\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        break;\n    }\n    handleListMenuMessage(arg0, arg1, message, arg3);\n}\n",
   "3e45ba12917b1b7cba77911bb107415270b2b3ef59bfcf836e88d066ec73e708": "extern u16 pressedButtons[];\nextern u16 lastButtons[];\nextern u16 prevButtons[];\nextern u16 repeatTimer[];\nextern u16 repeatInterval;\nextern u16 repeatDelay;\n\n/* Auto-repeat for one controller: while the buttons stay held, re-arms pressedButtons every repeatInterval frames after repeatDelay; any change restarts the delay. */ void updateButtonRepeat(s32 port) {\n    if (lastButtons[port] == prevButtons[port]) {\n        if (--repeatTimer[port] == 0xFFFF) {\n            pressedButtons[port] = prevButtons[port];\n            repeatTimer[port] = repeatInterval;\n        }\n    } else {\n        repeatTimer[port] = repeatDelay;\n    }\n    lastButtons[port] = prevButtons[port];\n}\n",
   "ddab40d74df3a5d64911612f47b3ac90553010c7ad5ca761b845a967d29456f0": "/* Candidate source: group aliases by their observed base object. */\nextern char hudPanelSprite[];\nextern char panelFont[];\ns32 drawHudPanelFrame();\ns32 queueRecordDraw();\ns32 drawTextLine();\n\nstruct __screen_state {\n    u8 pad0[0x10];\n    s16 x;\n    s16 y;\n    u8 pad14[2];\n    u16 width;\n    u16 height;\n};\nstruct __menu_state {\n    u8 pad0[4];\n    s32 index;\n    u8 pad8[4];\n    s32 *items;\n};\nextern struct __menu_state hudMenu;\n\n/* Draws the HUD panel centred on anchor (x at +0x14, y at +0x16), then the selected menu item's label in it. */ void drawSelectedItemPanel(void *anchor) {\n    s32 selectedItem;\n    s32 lines[2];\n    int panelX;\n    u16 anchorY;\n    struct __screen_state *panel;\n\n    drawHudPanelFrame();\n    panel = (struct __screen_state *)hudPanelSprite;\n    anchorY = *(u16 *)((s8 *)anchor + 0x16);\n    panelX = (*(u16 *)((s8 *)anchor + 0x14)) + ((s32)(0x15E - panel->width) >> 1);\n    panel->x = (s16)panelX;\n    panel->y = anchorY + ((s32)(0x8A - panel->height) >> 1);\n    queueRecordDraw((s32)panel);\n    selectedItem = hudMenu.items[hudMenu.index];\n    lines[0] = selectedItem;\n    drawTextLine(panelFont, 7, 1, 0x140, 0x23, selectedItem);\n}\n",
-  "2f7a1ea6d81eacf3a03aeb54f62fc259c870ea4e971a60ec4b280978e6dd722e": "typedef struct Node { struct Node *next; struct Node *prev; } Node;\ntypedef struct { Node *node; s32 unused; } Iter;\ns32 freeVoiceRecord();\nextern char gameState[];\nextern char soundVoiceRequest[];\nextern u8 soundVariantPlaying;\ntypedef struct { u8 pad0[8]; Node voices; } State;\ntypedef struct { Node link; u8 pad8[0xC]; u8 f14; u8 f15; } Voice;\n/* Stops the active sound voice: frees its request record, clears the playing flag, and unlinks voice from the voice list if it is still there. */ void stopActiveSoundVoice(Voice *voice) {\n    State *sound;\n    Iter it, tmp;\n    int inList;\n    Node *voiceList;\n    Node *cur;\n    if (soundVariantPlaying != 0) {\n        freeVoiceRecord(soundVoiceRequest);\n        sound = (State *) gameState;\n        voiceList = &sound->voices;\n        voice->f14 = 0;\n        voice->f15 = 0;\n        it.node = voiceList->next;\n        inList = 1;\n        soundVariantPlaying = 0;\n        while (1) {\n            cur = it.node;\n            tmp.node = voiceList;\n            if (cur == voiceList) {\n                inList = 0;\n                break;\n            }\n            if (cur == &voice->link) {\n                break;\n            }\n            it.node = cur->next;\n            tmp.node = cur;\n        }\n        if (inList) {\n            voice->link.next->prev = voice->link.prev;\n            voice->link.prev->next = voice->link.next;\n        }\n    }\n}\n"
+  "2f7a1ea6d81eacf3a03aeb54f62fc259c870ea4e971a60ec4b280978e6dd722e": "typedef struct Node { struct Node *next; struct Node *prev; } Node;\ntypedef struct { Node *node; s32 unused; } Iter;\ns32 freeVoiceRecord();\nextern char gameState[];\nextern char soundVoiceRequest[];\nextern u8 soundVariantPlaying;\ntypedef struct { u8 pad0[8]; Node voices; } State;\ntypedef struct { Node link; u8 pad8[0xC]; u8 f14; u8 f15; } Voice;\n/* Stops the active sound voice: frees its request record, clears the playing flag, and unlinks voice from the voice list if it is still there. */ void stopActiveSoundVoice(Voice *voice) {\n    State *sound;\n    Iter it, tmp;\n    int inList;\n    Node *voiceList;\n    Node *cur;\n    if (soundVariantPlaying != 0) {\n        freeVoiceRecord(soundVoiceRequest);\n        sound = (State *) gameState;\n        voiceList = &sound->voices;\n        voice->f14 = 0;\n        voice->f15 = 0;\n        it.node = voiceList->next;\n        inList = 1;\n        soundVariantPlaying = 0;\n        while (1) {\n            cur = it.node;\n            tmp.node = voiceList;\n            if (cur == voiceList) {\n                inList = 0;\n                break;\n            }\n            if (cur == &voice->link) {\n                break;\n            }\n            it.node = cur->next;\n            tmp.node = cur;\n        }\n        if (inList) {\n            voice->link.next->prev = voice->link.prev;\n            voice->link.prev->next = voice->link.next;\n        }\n    }\n}\n",
+  "f8c75d298456629d72f78ba3dbb4c23b7e9c960d308af2f0e7a8c19c2a260622": "typedef struct Link { struct Link *prev; struct Link *next; } Link;\ntypedef struct { Link link; char pad8[0x14 - 8]; Link *item; s16 value; } Obj;\ntypedef struct { void *p; s32 pad; } Slot;\ntypedef struct { char pad[0x318]; s16 blinkValue; } HudRec;\nvoid listInsertAfter(Link *, Slot *);\nvoid placeCountTile(void *, s32);\nextern s32 D_8008ABE0;\nextern char gameState[];\nextern HudRec hudRec;\n\n/* Moves a popup entry from its current list onto the blink list, saves the current blink value into it, and resets the blink value to -160 before placing the count tile. */\nvoid queueBlinkItem(Obj *entry, Link *node) {\n    Slot slots[6];\n    s32 blinkValue;\n    s32 savedValue;\n    char *listHead;\n\n    node->prev->next = node->next;\n    node->next->prev = node->prev;\n    listHead = gameState;\n    slots[3].p = slots[4].p = slots[1].p = entry;\n    slots[5].p = listHead + 8;\n    listInsertAfter(&entry->link, &slots[5]);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n    entry->item = node;\n    savedValue = hudRec.blinkValue;\n    entry->value = savedValue;\n    blinkValue = -0xA0;\n    hudRec.blinkValue = blinkValue;\n    placeCountTile(&D_8008ABE0, blinkValue);\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
