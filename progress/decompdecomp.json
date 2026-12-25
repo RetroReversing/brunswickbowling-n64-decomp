@@ -10335,15 +10335,19 @@
   },
   "208584:2147692232": {
    "vram": 2147692232,
-   "function": "func_80032EC8",
-   "toolchain": "gcc-2.7.2-kmc",
+   "function": "runGameSession",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ]
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20
   },
   "91240:2147574888": {
    "vram": 2147574888,
@@ -19528,7 +19532,8 @@
   "local_source_184683593735": "common_local_source_184683593735.h",
   "local_source_184683594429": "common_local_source_184683594429.h",
   "code_8000EBB0_030EF8": "common_code_8000EBB0_030EF8.h",
-  "code_8000EBB0_012700": "common_code_8000EBB0_012700.h"
+  "code_8000EBB0_012700": "common_code_8000EBB0_012700.h",
+  "local_source_184683594427": "common_local_source_184683594427.h"
  },
  "functions": {
   "func_80003390": {
@@ -30128,6 +30133,11 @@
   "buildPlayerRoster": {
    "vram": 2147685380,
    "matched_by": "manual-2297f54a362f4e84",
+   "readable": true
+  },
+  "runGameSession": {
+   "vram": 2147692232,
+   "matched_by": "manual-5a2c0975d0c84e9e",
    "readable": true
   }
  },
