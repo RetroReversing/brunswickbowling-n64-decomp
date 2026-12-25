@@ -9261,7 +9261,7 @@
   },
   "75520:2147559168": {
    "vram": 2147559168,
-   "function": "func_80012700",
+   "function": "simulateSeededGame",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -9272,7 +9272,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "339024:2147822672": {
    "vram": 2147822672,
@@ -19526,7 +19527,8 @@
   "code_80044808_053338": "common_code_80044808_053338.h",
   "local_source_184683593735": "common_local_source_184683593735.h",
   "local_source_184683594429": "common_local_source_184683594429.h",
-  "code_8000EBB0_030EF8": "common_code_8000EBB0_030EF8.h"
+  "code_8000EBB0_030EF8": "common_code_8000EBB0_030EF8.h",
+  "code_8000EBB0_012700": "common_code_8000EBB0_012700.h"
  },
  "functions": {
   "func_80003390": {
@@ -29756,6 +29758,11 @@
   "popupMenuHandleEvent": {
    "vram": 2147633320,
    "matched_by": "manual-3f902b1268284724",
+   "readable": true
+  },
+  "simulateSeededGame": {
+   "vram": 2147559168,
+   "matched_by": "manual-3fbe3234e8e243e1",
    "readable": true
   }
  },
