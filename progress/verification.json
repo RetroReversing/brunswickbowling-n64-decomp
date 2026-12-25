@@ -163801,6 +163801,80 @@
    "vram": 2147654700,
    "unit": "code_8000EBB0_029C2C",
    "mode": "rom"
+  },
+  "saveScoreBackdrop": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "6d7fe5f6d227d228b389970e49cf8338c2db82e180169f5cc1f309ec0a2083c9",
+   "recorded_at": 1798172498.15049,
+   "attempt_id": 184683633781,
+   "source_sha256": "7f5843f580ee36617244bd2f19d98e319642b7e0f57249e7ff4d760d2447c5d3",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "02ffd8bc361ee25702357812b99944ca208ea2ab9105b454f465681bb6d1d032",
+   "relocations_sha256": "07648a896d1445cf8e1483a41a46498cf20a8c353a9c0257d89cf93d70ae1661",
+   "vram": 2147707264,
+   "unit": "code_8000EBB0_036980",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -165925,7 +165999,8 @@
   "3547fa8e19b9d0d38dcdc5b6058fdb53c108783685d3eec0c31a7b7abc2f8c09": "typedef struct {\n    u32 w0;\n    u32 w1;\n} GfxPair;\n\nextern void *gfxDlCursor;\n\n/* Appends RDP commands to the display list that fill a rectangle (x, y, width, height) with a colour and then sync the pipe. */\nvoid emitFillRectDl(s16 *rect, u32 color) {\n    GfxPair *dl;\n    GfxPair *cmd0;\n    GfxPair *cmd1;\n    GfxPair *cmd2;\n    GfxPair *cmd3;\n    GfxPair *fillRect;\n    GfxPair *syncCmd;\n    u32 otherModeHiWord;\n    u32 combineWord;\n    u32 otherModeCycle;\n    u32 otherModeLoWord;\n    u32 cycleWord;\n    u16 lowX;\n    u16 lowY;\n\n    otherModeHiWord = 0xBA001402;\n    combineWord = 0xB900031D;\n    otherModeCycle = 0x00504240;\n    cycleWord = 0xFCFFFFFF;\n    otherModeLoWord = 0xFFFDF6FB;\n    dl = (GfxPair *)gfxDlCursor;\n    cmd0 = dl++;\n    cmd1 = dl++;\n    cmd2 = dl++;\n    cmd3 = dl++;\n    cmd0->w0 = otherModeHiWord;\n    cmd0->w1 = 0;\n    cmd1->w0 = combineWord;\n    cmd1->w1 = otherModeCycle;\n    cmd2->w0 = cycleWord;\n    cmd2->w1 = otherModeLoWord;\n    cmd3->w0 = 0xFA000000;\n    cmd3->w1 = ((color << 24) | (((color >> 8) & 0xFF) << 16)) | ((color & 0xFF0000) >> 8) | (color >> 24);\n    fillRect = dl++;\n    fillRect->w0 = 0xF6000000\n        | ((((s32)rect[0] + (s32)rect[2]) & 0x3FF) << 14)\n        | (((((s32)rect[1] + (s32)rect[3])) & 0x3FF) << 2);\n    lowX = (u16)rect[0];\n    lowY = (u16)rect[1];\n    syncCmd = dl++;\n    gfxDlCursor = dl;\n    fillRect->w1 = (((u32)lowX & 0x3FF) << 14) | (((u32)lowY & 0x3FF) << 2);\n    syncCmd->w0 = 0xE7000000;\n    syncCmd->w1 = 0;\n}",
   "a3416d8f68fa5ce04a1ab59a96ad37bb6e460dc62094eb7b038bda4240b5f76d": "typedef struct { u32 w[8]; } Rec;\n#define W(p, off) (*(u32 *)((u8 *)(p) + (off)))\nstatic inline void relocPtr(void *p, u32 off, u32 oldBase, u32 newBase) { W(p, off) = W(p, off) - oldBase + newBase; }\n/* Rebases the pointer fields of a loaded chunk header from oldBase to the chunk's current address. */\nvoid rebaseChunkPointers(void *chunk, u32 oldBase) {\n    u8 *hdr = chunk;\n    u32 newBase = (u32)chunk;\n    u32 i;\n    relocPtr(hdr, 0x18, oldBase, newBase);\n    relocPtr(hdr, 0x1c, oldBase, newBase);\n    relocPtr(hdr, 0x20, oldBase, newBase);\n    relocPtr(hdr, 0x24, oldBase, newBase);\n    relocPtr(hdr, 0x28, oldBase, newBase);\n    relocPtr(hdr, 0x2c, oldBase, newBase);\n    relocPtr(hdr, 0x30, oldBase, newBase);\n    relocPtr(hdr, 0x3c, oldBase, newBase);\n    relocPtr(hdr, 0x58, oldBase, newBase);\n    relocPtr(hdr, 0x5c, oldBase, newBase);\n    relocPtr(hdr, 0x60, oldBase, newBase);\n    if (W(hdr, 0x10) != 0) {\n        do { for (i = 0; i < W(hdr, 0x10); i++) {\n            relocPtr(&((Rec *)W(hdr, 0x30))[i], 0x10, oldBase, newBase);\n            relocPtr(&((Rec *)W(hdr, 0x30))[i], 0x14, oldBase, newBase);\n        }\n } while (0);\n    }\n}",
   "c4731cb570be69cad5938891205242590d1c21b802ccdcd452c557f2954a6572": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { s16 delta; s16 index; s32 (*pfn)(void *); } VtEntry;\ntypedef struct {\n    char pad0[8];\n    Node head;\n    char *vtbl;\n    char pad14[0xC];\n    s16 unk20;\n    char pad22[0x28];\n    s16 count;\n    s16 top;\n} Menu;\ns32 setActiveObject(void *, Node *, s32);\ns32 refreshScrollWindow(void *, s16);\nextern Iter tempoCurrentEvent;\nextern s32 D_80089820;\nextern s32 D_80089824;\nextern s32 blinkTimer;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\nstatic __inline__ s32 numVisible(Menu *m) {\n    VtEntry *e = (VtEntry *)(m->vtbl + 0x70);\n    return e->pfn((char *)m + e->delta);\n}\n/* Moves the tempo selection up one row. At the top row it scrolls the window instead, or keeps the cursor on the first visible row. */\nvoid moveTempoSelectionUp(Menu *menu) {\n    Iter cursor;\n    D_80089820 = 1;\n    cursor = tempoCurrentEvent;\n    D_80089824 = blinkTimer;\n    if (menu->count > numVisible(menu)) {\n        if (cursor.node == list_begin(&menu->head).node) {\n            if (menu->top > 0) {\n                setActiveObject(&tempoCurrentEvent, 0, 1);\n                menu->top--;\n                refreshScrollWindow(menu, menu->unk20);\n            }\n        } else {\n            iter_dec(&cursor);\n        }\n    } else {\n        if (iter_dec(&cursor).node == list_begin(&menu->head).node) {\n            iter_dec(&cursor);\n        }\n    }\n    setActiveObject(&tempoCurrentEvent, cursor.node, 1);\n}",
-  "5c50e0a89f24aeed178996485a5786323942610ee0f9bb9daf27bd2cf0af18bd": "extern u8 slotNextTable[];\nextern u8 slotCycleIndex[];\n\n/* Recomputes the slot cycle table around the menu's selected slot. Slot 0 resets the table to its default order; otherwise the entries after the selection move forward and the entries before it move back. */\nvoid rebuildSlotCycle(void *menu)\n{\n  s32 idx;\n  s32 old;\n  s32 candidate;\n\n  if (*(s32 *)((u8 *)menu + 0x40) == 0) {\n    slotNextTable[0] = 0;\n    slotNextTable[1] = 1;\n    slotNextTable[2] = 3;\n    slotNextTable[3] = 6;\n    return;\n  }\n  for (idx = slotCycleIndex[*(s32 *)((u8 *)menu + 0x40)] + 1; idx < 4; idx++) {\n    old = slotNextTable[idx];\n    candidate = slotNextTable[idx - 1] + idx;\n    if (candidate >= old) {\n      slotNextTable[idx] = candidate;\n    } else {\n      slotNextTable[idx] = candidate + 1;\n    }\n  }\n  for (idx = slotCycleIndex[*(s32 *)((u8 *)menu + 0x40)] - 1; idx > 0; idx--) {\n    if (slotNextTable[idx] < slotNextTable[idx + 1] - idx - 1) {\n      slotNextTable[idx] = slotNextTable[idx + 1] - idx - 2;\n    }\n    if (slotNextTable[idx + 1] - idx - 1 < slotNextTable[idx]) {\n      slotNextTable[idx] = slotNextTable[idx + 1] - idx - 1;\n    }\n  }\n}"
+  "5c50e0a89f24aeed178996485a5786323942610ee0f9bb9daf27bd2cf0af18bd": "extern u8 slotNextTable[];\nextern u8 slotCycleIndex[];\n\n/* Recomputes the slot cycle table around the menu's selected slot. Slot 0 resets the table to its default order; otherwise the entries after the selection move forward and the entries before it move back. */\nvoid rebuildSlotCycle(void *menu)\n{\n  s32 idx;\n  s32 old;\n  s32 candidate;\n\n  if (*(s32 *)((u8 *)menu + 0x40) == 0) {\n    slotNextTable[0] = 0;\n    slotNextTable[1] = 1;\n    slotNextTable[2] = 3;\n    slotNextTable[3] = 6;\n    return;\n  }\n  for (idx = slotCycleIndex[*(s32 *)((u8 *)menu + 0x40)] + 1; idx < 4; idx++) {\n    old = slotNextTable[idx];\n    candidate = slotNextTable[idx - 1] + idx;\n    if (candidate >= old) {\n      slotNextTable[idx] = candidate;\n    } else {\n      slotNextTable[idx] = candidate + 1;\n    }\n  }\n  for (idx = slotCycleIndex[*(s32 *)((u8 *)menu + 0x40)] - 1; idx > 0; idx--) {\n    if (slotNextTable[idx] < slotNextTable[idx + 1] - idx - 1) {\n      slotNextTable[idx] = slotNextTable[idx + 1] - idx - 2;\n    }\n    if (slotNextTable[idx + 1] - idx - 1 < slotNextTable[idx]) {\n      slotNextTable[idx] = slotNextTable[idx + 1] - idx - 1;\n    }\n  }\n}",
+  "7f5843f580ee36617244bd2f19d98e319642b7e0f57249e7ff4d760d2447c5d3": "extern s32 D_8008BB78;\nextern s32 D_8009DA7C;\nextern u32 colorBufferAddrs[];\nextern s32 gfxBufferIndex;\ntypedef struct { char pad[0x220C]; volatile s32 m220C; } SpState;\nextern SpState spTaskState;\n\n/* Saves a 0xC800-byte strip of the back colour buffer into the score backdrop buffer, once the RSP task has finished. */\nvoid saveScoreBackdrop(void) {\n    u32 backBuffer;\n\n    backBuffer = colorBufferAddrs[gfxBufferIndex ^ 1];\n    D_8008BB78 = D_8009DA7C;\n    while (spTaskState.m220C != 0) {\n    }\n    if (D_8008BB78 != 0) {\n        __builtin_memcpy((void *)D_8008BB78, (void *)(backBuffer + 0x3E800), 0xC800);\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
