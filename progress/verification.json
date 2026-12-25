@@ -168750,6 +168750,80 @@
    "vram": 2147661984,
    "unit": "code_8000EBB0_02B894_02B8A0",
    "mode": "rom"
+  },
+  "generatePlayerStats": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "bd8cb9e56e49359f59c88e31794559d01fbcdf824a3d70b6282d37e25ab992ed",
+   "recorded_at": 1798173854.8759942,
+   "attempt_id": 184683633870,
+   "source_sha256": "b18c1874b295c5ed0634006b775207cedd979881bc17e21066fd93b901ebf287",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "1d06c0ad44b343e4a36376825f022667008e38771e1292e3ccaae40b4d9dc4f8",
+   "relocations_sha256": "61f8d4f7e8db16b49f8329e8c4378d5a457cab5fa4d4696ec4dafaf9342e6209",
+   "vram": 2147556764,
+   "unit": "code_8000EBB0_011D9C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -170961,7 +171035,8 @@
   "c5ad016f24525595fac74e30568914a363f2c75513592fc5e0b59d714da1fbe6": "extern s8 sentinelNode[];\nextern s8 sentinelRootObject[];\n\n/* Resets the sentinel root's list at +0x54 to empty (both links point at sentinelNode), sets its state word at +0x50 to 5, and returns 1. Called through a table. */ s32 resetSentinelRootList(void) {\n    s8 *sentinelRoot = sentinelRootObject;\n\n    *(s8 **)(sentinelRoot + 0x54) = sentinelNode;\n    *(s8 **)(sentinelRoot + 0x58) = sentinelNode;\n    *(s32 *)(sentinelRoot + 0x50) = 5;\n    return 1;\n}\n",
   "2b1f4e34497e5b0514285ecdd814a4bba2416545a140a898f7d56b0e2ece5ae4": "extern u8 isPakPluggedIn(void);\n\n/* Returns 1 if a controller pak is plugged in (wraps isPakPluggedIn), else 0. Called through a table. */ s32 isPakPresent(void) {\n    return isPakPluggedIn() != 0;\n}\n",
   "482fe3a2b035d9d79a8245c831012d95b49d40f6a64892fff00445d8c6e3f7ac": "s32 isPakPluggedIn();\nextern s8 pakPluggedFlag;\n\n/* Thread loop: polls the controller pak plugged state forever and stores it in pakPluggedFlag. */ void pollPakPlugged(void) {\n    while (1) {\n        pakPluggedFlag = isPakPluggedIn();\n    }\n}\n",
-  "c4fe05f0bbb4cd10a32ea3bae324411d1995b04acbe9a1efc61c55401fc787c5": "extern char D_8008B3A4[];\nvoid initScoreScreenGroup(void *);\n/* Initializes the tournament menu's score screen group, which sits 0x84 bytes before the menu item block at D_8008B428. */ void initTournamentScoreGroup(void) {\n    initScoreScreenGroup(D_8008B3A4);\n}\n"
+  "c4fe05f0bbb4cd10a32ea3bae324411d1995b04acbe9a1efc61c55401fc787c5": "extern char D_8008B3A4[];\nvoid initScoreScreenGroup(void *);\n/* Initializes the tournament menu's score screen group, which sits 0x84 bytes before the menu item block at D_8008B428. */ void initTournamentScoreGroup(void) {\n    initScoreScreenGroup(D_8008B3A4);\n}\n",
+  "b18c1874b295c5ed0634006b775207cedd979881bc17e21066fd93b901ebf287": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Fills a player record with random stats, seeding the RNG from the sum of the name bytes so the same name always gives the same stats; resets the RNG when done. */ void generatePlayerStats(void *player) {\n    int named_sum;\n    s32 random_value;\n    s16 temp_v0_5;\n    s16 temp_v0_6;\n    s32 frame_count;\n    s32 base_score;\n    s32 temp_a0;\n    s32 temp_hi;\n    s32 temp_lo;\n    s32 temp_s0_6;\n    s32 temp_s1_2;\n    s32 temp_s2_3;\n    s32 temp_v0_3;\n    s32 temp_v1;\n    s32 temp_v1_2;\n    u32 nameHash;\n    s32 var_s0_3;\n    s32 var_s0_4;\n    s32 var_s1;\n    s32 var_s2_2;\n    s32 i;\n    s32 var_s5;\n    s8 temp_v0_2;\n    u16 temp_a0_3;\n    u16 temp_a0_4;\n    u32 temp_s0;\n    u32 temp_s0_2;\n    u32 temp_s0_3;\n    u32 temp_s0_4;\n    u32 temp_s0_5;\n    u32 temp_s0_7;\n    u32 temp_s1;\n    u32 temp_s1_3;\n    u32 temp_s1_4;\n    u32 temp_s2;\n    u32 temp_s2_2;\n    u32 temp_v0_4;\n    u32 var_a0;\n    u32 var_s0_2;\n    u32 var_s2;\n    u8 temp_a0_2;\n    u8 temp_v0;\n    void *stats;\n\n    \n    stats = M2C_FIELD(player, s32 **, 0x50);\n    clearRecordHeader((nameHash = 0, stats));\n    i = 0;\n    while (1) {\n        if (i < stringLength(player)) {\n            temp_v0 = *(u8 *)(player + i);\n            i += 1;\n            nameHash += temp_v0;\n        } else {\n            break;\n        }\n    }\n    setRandomSeed(nameHash);\n    temp_v0_2 = randRange(0xCU);\n    M2C_FIELD(player, s8 *, 0x2F) = temp_v0_2;\n    switch (temp_v0_2) {\n    case 8:\n        M2C_FIELD(player, s8 *, 0x2F) += randRange(5);\n        break;\n    case 9:\n        M2C_FIELD(player, s8 *, 0x2F) += randRange(10);\n        break;\n    case 10:\n        M2C_FIELD(player, s8 *, 0x2F) += randRange(15);\n        break;\n    case 11:\n        M2C_FIELD(player, s8 *, 0x2F) += randRange(20);\n        break;\n    }\n    M2C_FIELD(stats, u16 *, 0xA) = 0U;\n    i = 0;\n    if (M2C_FIELD(player, s8 *, 0x2F) > 0) {\n        do {\n            temp_s0 = randRange(0xAU);\n            random_value = randRange(0xAU);\n            M2C_FIELD(stats, u16 *, 0xA) += (temp_s0 + random_value);\n            i += 1;\n        } while (i < M2C_FIELD(player, s8 *, 0x2F));\n    }\n    i = 0;\n    M2C_FIELD(stats, u16 *, 0xE) = 0U;\n    M2C_FIELD(stats, u16 *, 0xC) = 0U;\n    M2C_FIELD(stats, s32 *, 0) = 0;\n    M2C_FIELD(stats, u16 *, 0x10) = 0U;\n    M2C_FIELD(stats, u16 *, 0x14) = 0U;\n    M2C_FIELD(stats, u16 *, 0x12) = 0U;\n    M2C_FIELD(stats, u16 *, 8) = 0U;\n    M2C_FIELD(stats, u8 *, 0x28) = 0x65U;\n    M2C_FIELD(stats, u16 *, 0x26) = 0U;\n    while (1) {\n        if (i < (s32) M2C_FIELD(stats, u16 *, 0xA)) {\n            var_s2 = 0;\n            random_value = randRange(0x64U);\n            if (random_value < (M2C_FIELD(player, u8 *, 0x2E) * 2)) {\n                var_s2 = randRange(6U);\n                M2C_FIELD(stats, u16 *, 0xE) += 1;\n                random_value = randRange(0x64U);\n                if (random_value < (M2C_FIELD(player, u8 *, 0x2E) * 0xA)) {\n                    var_s0_2 = var_s2;\n                    M2C_FIELD(stats, u16 *, 0xC) += 1;\n                    random_value = randRange(3U);\n                    var_s1 = 1;\n                    M2C_FIELD(stats, s32 *, 0) = (s32) ((u32) M2C_FIELD(stats, s32 *, 0) + (((u32) random_value + 1) * 0x4650U));\n                } else {\n                    temp_s0_2 = randRange(7U); temp_lo = (temp_s0_2 + 3) * 0x3E8 * (randRange(3U) + 1);\n                    M2C_FIELD(stats, s32 *, 0) = (s32) ((u32) M2C_FIELD(stats, s32 *, 0) + (u32) temp_lo);\n                    var_s0_2 = randRange(var_s2);\n                    var_s1 = randRange(4U) + 2;\n                }\n                var_s0_3 = var_s0_2 + (((randRange(0x1EU) + 0x3C) * 0x18) / 100);\n            } else {\n                random_value = randRange(0x258U);\n                M2C_FIELD(stats, s32 *, 0) = (s32) ((u32) M2C_FIELD(stats, s32 *, 0) + ((u32) random_value * 0xAU));\n                temp_v0_3 = randRange(0x28U) + 0xA;\n                var_s0_3 = (temp_v0_3 * 0x18) / 100;\n                var_s1 = randRange(0x60U) + 5;\n            }\n            temp_v0_4 = randRange(3U);\n            M2C_FIELD(stats, u16 *, 0x10) += var_s0_3;\n            temp_a0 = (var_s2 - (named_sum = var_s0_3 - 0x18)) - temp_v0_4;\n            M2C_FIELD(stats, u16 *, 0x14) += temp_v0_4;\n            M2C_FIELD(stats, u16 *, 0x12) += temp_a0;\n            \n            M2C_FIELD(stats, u16 *, 8) += (var_s0_3 + temp_v0_4 + temp_a0);\n            if (var_s1 < (s32) (M2C_FIELD(stats, u8 *, 0x28))) {\n                M2C_FIELD(stats, u8 *, 0x28) = (u8) var_s1;\n                M2C_FIELD(stats, u16 *, 0x26) = 0U;\n            } else if (var_s1 == (M2C_FIELD(stats, u8 *, 0x28))) {\n                M2C_FIELD(stats, u16 *, 0x26) += 1;\n            }\n            i += 1;\n        } else {\n            break;\n        }\n    }\n    var_s5 = 0x7D0;\n    M2C_FIELD(stats, u16 *, 8) += (M2C_FIELD(stats, u16 *, 0xA) * 0x18);\n    i = 0;\n    if (M2C_FIELD(player, u8 *, 0x2E) != 0) {\n        do {\n            temp_s0_3 = randRange(0x14U);\n            temp_s2 = randRange(0x14U);\n            temp_s1 = randRange(0x14U);\n            var_s5 += temp_s0_3 + temp_s2 + temp_s1 + randRange(0x14U);\n            i += 1;\n        } while (i < (s32) M2C_FIELD(player, u8 *, 0x2E));\n    }\n    M2C_FIELD(stats, s32 *, 4) = (s32) ((u32) M2C_FIELD(stats, u16 *, 8) * (u32) var_s5) / 10;\n    temp_s1_2 = M2C_FIELD(stats, u16 *, 8) * 0xB;\n    temp_s0_4 = randRange(M2C_FIELD(player, u8 *, 0x2E) * 0x14);\n    temp_s2_2 = randRange(M2C_FIELD(player, u8 *, 0x2E) * 0x14);\n    temp_v0_5 = (s32) ((u32) temp_s1_2 * (temp_s0_4 + temp_s2_2 + randRange(M2C_FIELD(player, u8 *, 0x2E) * 0x14) + 0x1A9)) / 1000;\n    M2C_FIELD(stats, s16 *, 0x1E) = temp_v0_5;\n    M2C_FIELD(stats, s16 *, 0x20) = (s16) (temp_s1_2 - temp_v0_5);\n    temp_s2_3 = M2C_FIELD(stats, u16 *, 8) * 5;\n    temp_s0_5 = randRange(M2C_FIELD(player, u8 *, 0x2E) * 0x14);\n    temp_s1_3 = randRange(M2C_FIELD(player, u8 *, 0x2E) * 0x14);\n    temp_s0_6 = (s32) ((u32) temp_s2_3 * (temp_s0_5 + temp_s1_3 + randRange(M2C_FIELD(player, u8 *, 0x2E) * 0x14) + 0x307));\n    \n    M2C_FIELD(stats, u16 *, 0x16) = 0U;\n    M2C_FIELD(stats, u16 *, 0x18) = 0U;\n    i = 0;\n    temp_v0_6 = temp_s0_6 / 1000;\n    M2C_FIELD(stats, s16 *, 0x22) = temp_v0_6;\n    M2C_FIELD(stats, s16 *, 0x24) = (s16) (temp_s2_3 - temp_v0_6);\n    while (1) {\n        var_s0_4 = 0;\n        if (i < M2C_FIELD(player, s8 *, 0x2F)) {\n                    while (1) {\n                        if (var_s0_4 < (s32) M2C_FIELD(player, u8 *, 0x2E)) {\n                            random_value = randRange(0x28U);\n                            \n                            temp_v1 = random_value + 0x104;\n                            if ((s32) (M2C_FIELD(stats, u16 *, 0x16)) < temp_v1) {\n                                M2C_FIELD(stats, u16 *, 0x16) = (u16) temp_v1;\n                                M2C_FIELD(stats, u16 *, 0x18) = 0U;\n                            } else if (temp_v1 == (M2C_FIELD(stats, u16 *, 0x16))) {\n                                M2C_FIELD(stats, u16 *, 0x18) += 1;\n                            }\n                            var_s0_4 += 1;\n                        } else {\n                            break;\n                        }\n                    }\n                    i += 1;\n        } else {\n            break;\n        }\n    }\n    i = 0;\n    frame_count = 6;\n    base_score = 180;\n    M2C_FIELD(stats, u16 *, 0x1A) = 0x12CU;\n    M2C_FIELD(stats, u16 *, 0x1C) = 0U;\n    while (1) {\n        var_s2_2 = 0;\n        if (i < M2C_FIELD(player, s8 *, 0x2F)) {\n                    while (1) {\n                        if (var_s2_2 < (frame_count - M2C_FIELD(player, u8 *, 0x2E))) {\n                            temp_s0_7 = randRange(0x14U);\n                            temp_s1_4 = randRange(0x14U);\n                            random_value = randRange(0x14U);\n                            \n                            temp_v1_2 = base_score - (temp_s0_7 + temp_s1_4 + random_value);\n                            if (temp_v1_2 < (s32) (M2C_FIELD(stats, u16 *, 0x1A))) {\n                                M2C_FIELD(stats, u16 *, 0x1A) = (u16) temp_v1_2;\n                                M2C_FIELD(stats, u16 *, 0x1C) = 0U;\n                            } else if (temp_v1_2 == (M2C_FIELD(stats, u16 *, 0x1A))) {\n                                M2C_FIELD(stats, u16 *, 0x1C) += 1;\n                            }\n                            var_s2_2 += 1;\n                        } else {\n                            break;\n                        }\n                    }\n                    i += 1;\n        } else {\n            break;\n        }\n    }\n    setRandomSeed(-1);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
