@@ -162395,6 +162395,80 @@
    "vram": 2147628928,
    "unit": "code_8000EBB0_023780",
    "mode": "rom"
+  },
+  "resetRoundState": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "380047ebaa2dabc0c4c6630161056089fa1765bf6da08293f838ed0356967a84",
+   "recorded_at": 1798172252.0632708,
+   "attempt_id": 184683633762,
+   "source_sha256": "8a294b970f01a13ce4929b20593230f6b428ecdf1aff072a656d979af3fd74b5",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "a8d29a484a6ed225f5da4f07151ada4384927c0210e79d05076da28bdb8fc578",
+   "relocations_sha256": "2b2b1cb3e8c82eef691ccd204d6d69a36296747efdea23c069ef3e184a8d9323",
+   "vram": 2147585536,
+   "unit": "code_8000EBB0_017D3C_018E00",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -164500,7 +164574,8 @@
   "929bfd08c758a57630156c851d3c1e9663e0e1b12e2f18756734cec8f30198c8": "extern s32 pakSlotIndex;\nextern char playerRecs[];\nextern u8 tempoEventTable[];\nextern char D_800837A0[];\nextern char D_8008B038[];\nextern char saveStream[];\nvoid *getPakEntry();\ntypedef struct { s16 delta; s16 index; s32 (*fn)(void *); } VEnt;\ntypedef struct { u8 pad0[0x10]; VEnt *vt; u8 pad14[0x38]; s16 first; } Menu;\ntypedef struct { u8 a; u8 b; } PakId;\ntypedef struct { u8 pad0[8]; PakId id; u8 padA[0x1C4 - 0xA]; } PlayerRec;\ntypedef struct { u8 pad[0x4C]; } Layout;\nvoid setTempoEventLayout();\n\nstatic inline s32 lastIndex(Menu *self, s32 first) {\n    return first + self->vt[14].fn((s8 *) self + self->vt[14].delta);\n}\nstatic inline s32 sameId(PlayerRec *r, PakId *y) {\n    PakId *x = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\n/* For the pak list menu, marks each row whose save entry is already in use by a player record with the assigned label; other rows get none. */ void markAssignedPakRows(Menu *self) {\n    s32 index;\n    s32 isAssigned;\n    s32 i;\n    PakId *pakId;\n\n    if (self == (Menu *) D_800837A0) {\n        for (index = self->first; index < lastIndex(self, self->first); index++) {\n            pakId = (PakId *) getPakEntry(saveStream, index);\n            isAssigned = 0;\n            i = 0;\n            while (1) {\n                if (i >= pakSlotIndex) break;\n                if (sameId(&((PlayerRec *) playerRecs)[i], pakId)) {\n                    isAssigned = 1;\n                    break;\n                }\n                i++;\n            }\n            setTempoEventLayout(&((Layout *) tempoEventTable)[index - self->first], isAssigned ? D_8008B038 : 0, -1, -1, 1);\n        }\n    }\n}\n",
   "bc1a52bee362bb1e8262e2cd811e64e76ecc441d22245fba494b22b623dff916": "typedef struct { u8 pad0[0xE]; s16 slot; } Voice;\ntypedef struct {\n    s32 unk0;\n    Voice *voices[16];\n    u8 pad44[0x70];\n    s32 stamps[16];\n    u8 padF4[0x4C];\n    s32 sounds[16];\n} Bank;\n\nextern s16 nextVoiceSlot;\nextern s32 blinkTimer;\ns32 countVoiceChannelsForSound(s32);\ns16 claimVoiceSlot(Bank *, s32, s16);\n\n/* Finds a voice slot for a request, starting after the last slot used; skips slots still playing or stamped this blink, steals the rest, and claims the one found. */ s16 findFreeVoiceSlot(Bank *bank, s32 request) {\n    s16 probe;\n    s16 slot;\n    for (probe = 1;; probe++) {\n        if (probe >= 0x11) {\n            return -1;\n        }\n        slot = (nextVoiceSlot + probe) % 16;\n        if (bank->voices[slot] != NULL) {\n            if (countVoiceChannelsForSound(bank->sounds[slot]) != 0) {\n                continue;\n            }\n            if (bank->stamps[slot] == blinkTimer) {\n                continue;\n            }\n            if (bank->voices[slot]->slot == slot) {\n                bank->voices[slot]->slot = -1;\n            }\n        }\n        break;\n    }\n    if (probe < 0x11) {\n        nextVoiceSlot = slot;\n        return claimVoiceSlot(bank, request, slot);\n    }\n    return -1;\n}\n",
   "1b5b7dfa7c1b07ba2ec522fc1f3f2eb0217b7e181053d7b373a3b72bbe9d2e0e": "typedef struct { u8 b[8]; } ByteRecord8;\n\ns32 func_8004CF14();\ns32 func_8004E194(s32, f32);\ns32 func_800661D0();\ns32 func_8007175C();\nextern s32 D_8009CC48;\nextern u16 spriteFlagBits;\nextern s32 spritePool;\n\n/* Initialises a sprite record from its definition: clears it, copies the 8-byte header and size/position, claims the lowest free sprite flag bit, and links it into the sprite pool. */ void initSpriteRecord(void *sprite, void *def, s32 type) {\n    s32 slotBit;\n    u32 probe;\n\n    func_8004CF14(sprite, 0, 0x1A8);\n    slotBit = 1;\n    *(s32 *) sprite = type;\n    *(s16 *) ((u8 *) sprite + 0x70) = 0x6000;\n    *(ByteRecord8 *) ((u8 *) sprite + 0x74) = *(ByteRecord8 *) def;\n    *(s16 *) ((u8 *) sprite + 0x94) = (s16) *(u16 *) ((u8 *) def + 4) >> 1;\n    *(s16 *) ((u8 *) sprite + 0x96) = (s16) *(u16 *) ((u8 *) def + 6) >> 1;\n    *(s64 *) ((u8 *) sprite + 0x98) = 0x10001;\n    *(s16 *) ((u8 *) sprite + 0x80) = *(s16 *) ((u8 *) sprite + 0x88) = *(u16 *) ((u8 *) def + 4) * 2;\n    *(s16 *) ((u8 *) sprite + 0x82) = *(s16 *) ((u8 *) sprite + 0x8A) = *(u16 *) ((u8 *) def + 6) * 2;\n    *(s16 *) ((u8 *) sprite + 0x8C) = 0x1FF;\n    *(s16 *) ((u8 *) sprite + 0x84) = 0x1FF;\n    for (probe = 0; probe < 16; probe++, slotBit *= 2) {\n        if (!(spriteFlagBits & slotBit)) {\n            *(s16 *) ((u8 *) sprite + 0x72) = slotBit;\n            spriteFlagBits |= slotBit;\n            break;\n        }\n    }\n    func_800661D0((u8 *) sprite + ((D_8009CC48 << 6) + 0x120), slotBit);\n    func_8004E194(sprite, 25.0f);\n    func_8007175C(spritePool, sprite);\n}\n",
-  "0e42ad6b5144921cc2747a5edcc09ae8b0ee5a4bbc6595903f2d756fbd290825": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { s16 delta; s16 index; s32 (*pfn)(void *); } VtEntry;\ntypedef struct {\n    char pad0[8];\n    Node head;\n    char *vtbl;\n    char pad14[0xC];\n    s16 unk20;\n    char pad22[0x28];\n    s16 count;\n    s16 top;\n} Menu;\nvoid setActiveObject(void **, void *, s32);\ns32 refreshScrollWindow(void *, s16);\nextern Iter tempoCurrentEvent;\nextern s32 D_80089820;\nextern s32 D_80089824;\nextern s32 blinkTimer;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter list_end(Node *l) { return (Iter){ l }; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\nstatic __inline__ s32 numVisible(Menu *m) {\n    VtEntry *e = (VtEntry *)(m->vtbl + 0x70);\n    return e->pfn((char *)m + e->delta);\n}\n/* Moves the tempo list selection one row down. At the bottom it scrolls the window by one row when rows are hidden, otherwise it wraps to the first row. */\nvoid moveTempoSelectionDown(Menu *menu) {\n    Iter cur;\n    D_80089820 = 1;\n    cur = tempoCurrentEvent;\n    D_80089824 = blinkTimer;\n    if (menu->count > numVisible(menu)) {\n        cur.node = cur.node->next.node;\n        if (cur.node == list_end(&menu->head).node) {\n            s32 windowTop = menu->top;\n            if (windowTop + numVisible(menu) < menu->count) {\n                setActiveObject((void **)&tempoCurrentEvent, 0, 1);\n                menu->top++;\n                refreshScrollWindow(menu, menu->unk20);\n            }\n            iter_dec(&cur);\n        }\n    } else {\n        cur.node = cur.node->next.node;\n        if (cur.node == list_end(&menu->head).node) {\n            cur.node = list_begin(&menu->head).node;\n        }\n    }\n    setActiveObject((void **)&tempoCurrentEvent, cur.node, 1);\n}"
+  "0e42ad6b5144921cc2747a5edcc09ae8b0ee5a4bbc6595903f2d756fbd290825": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { s16 delta; s16 index; s32 (*pfn)(void *); } VtEntry;\ntypedef struct {\n    char pad0[8];\n    Node head;\n    char *vtbl;\n    char pad14[0xC];\n    s16 unk20;\n    char pad22[0x28];\n    s16 count;\n    s16 top;\n} Menu;\nvoid setActiveObject(void **, void *, s32);\ns32 refreshScrollWindow(void *, s16);\nextern Iter tempoCurrentEvent;\nextern s32 D_80089820;\nextern s32 D_80089824;\nextern s32 blinkTimer;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter list_end(Node *l) { return (Iter){ l }; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\nstatic __inline__ s32 numVisible(Menu *m) {\n    VtEntry *e = (VtEntry *)(m->vtbl + 0x70);\n    return e->pfn((char *)m + e->delta);\n}\n/* Moves the tempo list selection one row down. At the bottom it scrolls the window by one row when rows are hidden, otherwise it wraps to the first row. */\nvoid moveTempoSelectionDown(Menu *menu) {\n    Iter cur;\n    D_80089820 = 1;\n    cur = tempoCurrentEvent;\n    D_80089824 = blinkTimer;\n    if (menu->count > numVisible(menu)) {\n        cur.node = cur.node->next.node;\n        if (cur.node == list_end(&menu->head).node) {\n            s32 windowTop = menu->top;\n            if (windowTop + numVisible(menu) < menu->count) {\n                setActiveObject((void **)&tempoCurrentEvent, 0, 1);\n                menu->top++;\n                refreshScrollWindow(menu, menu->unk20);\n            }\n            iter_dec(&cur);\n        }\n    } else {\n        cur.node = cur.node->next.node;\n        if (cur.node == list_end(&menu->head).node) {\n            cur.node = list_begin(&menu->head).node;\n        }\n    }\n    setActiveObject((void **)&tempoCurrentEvent, cur.node, 1);\n}",
+  "8a294b970f01a13ce4929b20593230f6b428ecdf1aff072a656d979af3fd74b5": "typedef struct { u8 pad[0xA0]; s32 unkA0; u8 pad2[0xCC - 0xA4]; } Rec904A4;\ntypedef struct { u8 b[0x2C0]; } Block2C0;\ntypedef struct { u8 pad[0x2E]; Block2C0 current; Block2C0 saved; } State827A4;\nextern s8 D_80082D58[];\nextern s32 D_8008E9E0;\nextern s32 D_80092788[], D_800926BC[], D_80092524[], D_800925F0[];\nextern Rec904A4 D_800904A4[];\nextern u8 D_80082568[];\nextern State827A4 D_800827A4;\nextern u8 D_80082D70[];\nvoid setCurrentCamera(void *);\nvoid prepareRoll(void *);\n\n/* Resets the per-round state: clears the round flags and the ten frame records, sets the camera, restores the saved state and prepares the first roll. */ void resetRoundState(s32 *obj) {\n    s32 frame = 0;\n\n    D_80082D58[0] = 0;\n    obj[5] = 3;\n    obj[6] = D_8008E9E0;\n    D_80092788[0] = 1;\n    D_800926BC[0] = 1;\n    D_80092524[0] = 1;\n    D_800925F0[0] = 1;\n    while (1) {\n        if (frame < 10) {\n            D_800904A4[frame].unkA0 = 1;\n            frame++;\n        } else {\n            break;\n        }\n    }\n    setCurrentCamera(D_80082568);\n    {\n        State827A4 *state = &D_800827A4;\n        state->current = state->saved;\n    }\n    prepareRoll(D_80082D70);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
