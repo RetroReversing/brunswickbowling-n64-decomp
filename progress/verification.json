@@ -160297,6 +160297,80 @@
    "vram": 2147769988,
    "unit": "code_80044808_045E84",
    "mode": "rom"
+  },
+  "initSpritePoolAndView": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "62c91a49fc2acaee202745363dc8a4df936552ab54dfc0a667074ae5169ac5a1",
+   "recorded_at": 1798171196.333262,
+   "attempt_id": 184683633720,
+   "source_sha256": "a67cb9daf8f7fd742e2f835a7737fbbe2d4e8416f0b7b5236831cd2c2305c58d",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 417,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594788",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e7ee54f727f2853468976131123b5fcc0b75d1d4684b941b77789a3b0f70ebca",
+   "relocations_sha256": "f007dc40324ecc3ab249d80f4a3e65674c7667d986a214fbfa49fe3c9d5cb4eb",
+   "vram": 2147803148,
+   "unit": "local_source_184683594788",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -162362,7 +162436,8 @@
   "e7db3a3b8e23dbae6121243492f78e62c7ffb02c84498ad01d565b361a8c8280": "typedef struct {\n    s32 x0;\n    s32 color;\n} HudRec;\n\nvoid drawTextLine(void *, s32, s32, s16, s16, char *);\nvoid drawHudRec(HudRec *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);\nextern char **panelLines;\nextern s32 panelTint;\nextern s32 panelHeight;\nextern s32 panelWidth;\nextern s32 panelY;\nextern s32 panelX;\nextern u8 panelFont[];\nextern s32 hudSuppressFlag;\nextern HudRec hudRec;\n\n/* Draws a rectangle of size w x h centred on (x, y) with the HUD background. */\n#define DRAW_PANEL(x, y, w, h) \\\n    do { drawHudRec(&hudRec, (x) - ((w) >> 1), (y) - ((h) >> 1), 0, w, h, 8, 8, 8, 2, 0); } while (0)\n\n/* Draws the message panel: a background at panelX/panelY (defaults if negative) and the NULL-terminated panelLines, one per 12 pixels, centred vertically on the panel. */\nvoid drawMessagePanel(void) {\n    s32 savedColor;\n    s32 savedSuppress;\n    s32 lineX;\n    s32 lineY;\n    s32 lineCount;\n    s32 lineIndex;\n\n    savedColor = hudRec.color;\n    savedSuppress = hudSuppressFlag;\n    hudSuppressFlag = panelTint;\n    hudRec.color = panelTint;\n    if (panelLines != NULL && panelLines[0] != NULL) {\n        lineX = panelX;\n        if (lineX < 0) {\n            lineX = 0x1C4;\n        }\n        lineY = panelY;\n        if (lineY < 0) {\n            lineY = 0x82;\n        }\n        DRAW_PANEL(lineX, lineY, panelWidth, panelHeight);\n        for (lineCount = 0; panelLines[lineCount] != NULL; lineCount++) {\n            lineY -= 6;\n        }\n        for (lineIndex = 0; lineIndex < lineCount; lineIndex++) {\n            drawTextLine(panelFont, 0, 1, lineX, lineY, panelLines[lineIndex]);\n            lineY += 12;\n        }\n    }\n    hudSuppressFlag = savedSuppress;\n    hudRec.color = savedColor;\n}",
   "bfdac157c6acfa3f4bc9d45e524c4eb2b27df489060bfffda58b900edcb8379c": "s32 pushObjectSlot(s32, s32);\ns32 stepSpriteMotion(s32 *);\ns32 setDrawPass(s32);\nextern s32 D_800904A4;\nextern s32 D_80090C9C;\nextern s32 D_800927B4;\nextern s32 D_80092880;\nextern s32 D_80093078;\nextern s32 D_80093870;\nextern s32 D_80093C6C;\nextern s32 D_800951F0;\nextern s32 D_80095454;\nextern s32 D_80095B04;\nextern s32 D_80095B20;\n\n/* Steps the practice setup screen's sprite layers, one draw pass at a time: each pass moves its sprite records (204 bytes each) in a fixed order. */\nvoid drawSetupSpriteLayers(s32 objSlot) {\n    s32 layerIndex;\n    s32 rowIndex;\n    s32 spriteIndex;\n\n    D_80095B20 = 1;\n    pushObjectSlot(objSlot, 0);\n    setDrawPass(0x20);\n    stepSpriteMotion(&D_800951F0);\n    for (rowIndex = 0; rowIndex < D_80095B04; rowIndex++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80093078 + rowIndex * 204));\n    }\n    setDrawPass(0x40);\n    for (layerIndex = 9; layerIndex >= 0; layerIndex--) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80090C9C + layerIndex * 204));\n    }\n    stepSpriteMotion(&D_80095454);\n    setDrawPass(0x20);\n    for (layerIndex = 0; layerIndex <= D_80095B04; layerIndex++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80093870 + layerIndex * 204));\n    }\n    for (layerIndex = 0; layerIndex <= D_80095B04; layerIndex++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80093C6C + layerIndex * 204));\n    }\n    setDrawPass(0x10);\n    stepSpriteMotion(&D_800927B4);\n    for (spriteIndex = 0; spriteIndex < 0xA; spriteIndex++) {\n        stepSpriteMotion((s32 *)((u8 *)&D_80092880 + spriteIndex * 204));\n        stepSpriteMotion((s32 *)((u8 *)&D_800904A4 + spriteIndex * 204));\n    }\n}",
   "333ae138bb1e6ea13c7156f19e1f8cf321510cf83f8f267c0cbe1602b45c9ae8": "extern s32 bagMin;\ns32 randRange();\nextern s32 lastSoundVariant;\nextern s32 soundVariantMin;\nextern s32 soundVariantMax;\nextern s32 bagMax;\nextern s32 bagCount;\nextern u8 bagValues[];\n\n/* Picks a sound variant in [soundVariantMin, soundVariantMax) that differs from the last one. Variants come from a shuffled bag that is refilled when the range changes; a range of one or two values is picked directly. */\ns32 pickSoundVariant(void) {\n    s32 variant;\n    s32 bagIndex;\n    s32 bagSlot;\n\n    if ((soundVariantMax == -1) || (soundVariantMin >= (soundVariantMax - 1))) {\n        variant = soundVariantMin;\n        bagMax = soundVariantMax;\n        bagMin = variant;\n        bagCount = 0;\n    } else {\n        if ((bagCount == 0) || (bagMin != soundVariantMin) || (bagMax != soundVariantMax)) {\n            bagMin = soundVariantMin;\n            bagMax = soundVariantMax;\n            bagCount = soundVariantMax - soundVariantMin;\n            for (bagIndex = 0; bagIndex < bagCount; bagIndex++) {\n                bagValues[bagIndex] = bagMin + bagIndex;\n            }\n        }\n        do {\n            bagSlot = randRange(bagCount);\n            variant = bagValues[bagSlot];\n        } while (variant == lastSoundVariant);\n        bagIndex = bagSlot;\n        for (; bagIndex < 11; bagIndex++) {\n            bagValues[bagIndex] = bagValues[bagIndex + 1];\n        }\n        bagCount--;\n    }\n    lastSoundVariant = variant;\n    return variant;\n}",
-  "55249e4b21c3e94682ec0423f082680588b892ed22695c690c6851ea5bee93c2": "extern s32 bagMin;\ns32 randRange();\nextern s32 lastSoundVariant;\nextern s32 soundVariantMin;\nextern s32 soundVariantMax;\nextern s32 bagMax;\nextern s32 bagCount;\nextern u8 bagValues[];\n\n/* Picks a sound variant in [soundVariantMin, soundVariantMax) that differs from the last one. Variants come from a shuffled bag that is refilled when the range changes. With no upper bound (-1) or a range of at most one value, the minimum is returned directly. */\ns32 pickSoundVariant(void) {\n    s32 variant;\n    s32 bagIndex;\n    s32 bagSlot;\n\n    if ((soundVariantMax == -1) || (soundVariantMin >= (soundVariantMax - 1))) {\n        variant = soundVariantMin;\n        bagMax = soundVariantMax;\n        bagMin = variant;\n        bagCount = 0;\n    } else {\n        if ((bagCount == 0) || (bagMin != soundVariantMin) || (bagMax != soundVariantMax)) {\n            bagMin = soundVariantMin;\n            bagMax = soundVariantMax;\n            bagCount = soundVariantMax - soundVariantMin;\n            for (bagIndex = 0; bagIndex < bagCount; bagIndex++) {\n                bagValues[bagIndex] = bagMin + bagIndex;\n            }\n        }\n        do {\n            bagSlot = randRange(bagCount);\n            variant = bagValues[bagSlot];\n        } while (variant == lastSoundVariant);\n        bagIndex = bagSlot;\n        for (; bagIndex < 11; bagIndex++) {\n            bagValues[bagIndex] = bagValues[bagIndex + 1];\n        }\n        bagCount--;\n    }\n    lastSoundVariant = variant;\n    return variant;\n}"
+  "55249e4b21c3e94682ec0423f082680588b892ed22695c690c6851ea5bee93c2": "extern s32 bagMin;\ns32 randRange();\nextern s32 lastSoundVariant;\nextern s32 soundVariantMin;\nextern s32 soundVariantMax;\nextern s32 bagMax;\nextern s32 bagCount;\nextern u8 bagValues[];\n\n/* Picks a sound variant in [soundVariantMin, soundVariantMax) that differs from the last one. Variants come from a shuffled bag that is refilled when the range changes. With no upper bound (-1) or a range of at most one value, the minimum is returned directly. */\ns32 pickSoundVariant(void) {\n    s32 variant;\n    s32 bagIndex;\n    s32 bagSlot;\n\n    if ((soundVariantMax == -1) || (soundVariantMin >= (soundVariantMax - 1))) {\n        variant = soundVariantMin;\n        bagMax = soundVariantMax;\n        bagMin = variant;\n        bagCount = 0;\n    } else {\n        if ((bagCount == 0) || (bagMin != soundVariantMin) || (bagMax != soundVariantMax)) {\n            bagMin = soundVariantMin;\n            bagMax = soundVariantMax;\n            bagCount = soundVariantMax - soundVariantMin;\n            for (bagIndex = 0; bagIndex < bagCount; bagIndex++) {\n                bagValues[bagIndex] = bagMin + bagIndex;\n            }\n        }\n        do {\n            bagSlot = randRange(bagCount);\n            variant = bagValues[bagSlot];\n        } while (variant == lastSoundVariant);\n        bagIndex = bagSlot;\n        for (; bagIndex < 11; bagIndex++) {\n            bagValues[bagIndex] = bagValues[bagIndex + 1];\n        }\n        bagCount--;\n    }\n    lastSoundVariant = variant;\n    return variant;\n}",
+  "a67cb9daf8f7fd742e2f835a7737fbbe2d4e8416f0b7b5236831cd2c2305c58d": "typedef struct { s16 a; s16 b; u16 c; u16 d; } Quad;\ns32 *heapAllocAligned(s32, s32, s32);\nvoid *addListEntry(void *, s32, s32);\ns32 func_8004E304(void *, void *, s32);\nvoid resetBoundsRecord(void *);\ns32 initNodeFreeList(s32, s32, s32);\nvoid guOrtho(void *, f32, f32, f32, f32, f32, f32, f32);\nextern f32 D_80079BD0;\nextern f32 D_80079BD4;\nextern f32 D_80079BD8;\nextern f32 D_80079BDC;\nextern s32 sceneHeap;\nextern s32 entryPool;\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern s16 spriteFlagBits;\nextern char projectionMtx[];\nextern s32 spritePool;\nextern char boundsRecord[];\nextern char blackFillObj[];\nextern char drawCameraList[];\n\n/* Sets up the sprite pool for spriteCount sprites (0x1A8 bytes each, plus a per-sprite pointer table), resets the bounds record and the fill rectangle, and sets an orthographic projection over the default view size. */\nvoid initSpritePoolAndView(s32 spriteCount) {\n    Quad fillRect;\n    Quad viewRect;\n    s32 poolBase;\n    f32 viewWidthF;\n    f32 viewHeightF;\n    s32 poolBytes;\n\n    do {\n        viewRect.a = 0;\n        viewRect.b = 0;\n        spriteFlagBits = 0;\n        viewRect.c = defaultViewWidth;\n        viewRect.d = defaultViewHeight;\n        fillRect = viewRect;\n        poolBase = *heapAllocAligned(sceneHeap, ((spriteCount - 1) * 4) + (poolBytes = (spriteCount * 0x1A8) + 0x14), 0x10);\n        spritePool = poolBase;\n        initNodeFreeList(poolBase, spriteCount, 0x1A8);\n        *(s32 *) ((char *) addListEntry(drawCameraList, entryPool, 0) + 0x10) = 2;\n        func_8004E304(blackFillObj, &fillRect, 0x3FFF);\n        resetBoundsRecord(boundsRecord);\n    } while (0);\n    viewWidthF = (f32) defaultViewWidth;\n    viewHeightF = (f32) defaultViewHeight;\n    guOrtho(projectionMtx, -viewWidthF * 0.5f, viewWidthF * 0.5f, -viewHeightF * 0.5f, viewHeightF * 0.5f, 10.0f, 5000.0f, 1.0f);\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
