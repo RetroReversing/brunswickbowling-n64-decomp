@@ -157408,6 +157408,80 @@
    "vram": 2147622888,
    "unit": "code_8000EBB0_021EFC",
    "mode": "rom"
+  },
+  "setupLanePins": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "3815b8e1a74e38b3b711d9387da063f8c9b8aed9db7c0001868a908392889621",
+   "recorded_at": 1798169843.8831518,
+   "attempt_id": 184683633676,
+   "source_sha256": "61959503de1a14bea15738ae169ddc678e0eb6086ba29bcbb1ec8f4db88ac46a",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 506,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594421",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "74c5532201c7197e6f447c75bb75bc73b73e8cce1c4397a734033d831de4a0ee",
+   "relocations_sha256": "e88aa1dba6600650cb67cc293951ef8f3256ea887fcd1b668c8343c0ead96f5b",
+   "vram": 2147690608,
+   "unit": "local_source_184683594421",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -159430,7 +159504,8 @@
   "e5c7af191ef627be8cec4e13b2e522d2272af0b5a18fc8c6444247cf2c6e41a0": "typedef struct { u8 pad0[4]; s32 unk4; u16 unk8; u8 padA[6]; s16 unk10; s16 unk12; s16 unk14; u8 pad16[8]; s16 unk1E; s16 unk20; s16 unk22; s16 unk24; } Rec80012414;\ntypedef struct { u8 name[0x2E]; u8 unk2E; u8 pad2F[9]; u16 unk38; u8 pad3A[2]; u16 unk3C; u8 unk3E; u8 unk3F; u8 unk40; u8 unk41; u8 pad42[6]; Rec80012414 *unk48; } Obj80012414;\ntypedef struct { u8 pad[0x14]; u8 unk14; u8 unk15; } State80012414;\nextern char matchModeState[];\nvoid setRandomSeed(s32);\ns32 randRange(s32);\nvoid clearRecordHeader(void *);\ns32 stringLength(void *);\n\n/* Clears a record and fills its stats: seeds the RNG from the object name and match state, then splits two pools into random shares. */ void initPlayerRecordStats(Obj80012414 *obj) {\n    Rec80012414 *record = obj->unk48;\n    s32 i;\n    s32 seed;\n    s32 pool1;\n    s32 pool2;\n\n    clearRecordHeader(record);\n    record->unk8 = obj->unk3E;\n    record->unk10 = obj->unk3F;\n    record->unk12 = obj->unk40;\n    record->unk14 = obj->unk41;\n    seed = 0;\n    record->unk4 = obj->unk38 - obj->unk3C;\n    for (i = 0; i < stringLength(obj); i++) {\n        seed += obj->name[i];\n    }\n    seed += ((State80012414 *)matchModeState)->unk14 * 0x11;\n    setRandomSeed(seed + ((State80012414 *)matchModeState)->unk15 * 0x9D);\n    pool1 = record->unk8 * 0xB;\n    record->unk1E = pool1 * (randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + 0x1A9) / 1000;\n    record->unk20 = pool1 - record->unk1E;\n    pool2 = record->unk8 * 5;\n    record->unk22 = pool2 * (randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + 0x307) / 1000;\n    record->unk24 = pool2 - record->unk22;\n    setRandomSeed(-1);\n}\n",
   "4fb253058296db465d580ef04d4139434a422657317f6c20c2176e2514e1b97a": "void rollBall(u16, s32, s32, s32);\nextern s32 blinkFrameCount;\nextern s32 D_8007C3F8;\nextern s32 D_8007C3FC;\nextern s32 lastBounceFrame;\nextern f64 D_8007CCC0;\nextern f64 D_8007CCC8;\nextern s32 D_8007CCD0;\nextern s32 D_8007CCD4;\nextern s32 idleTimedOut;\nextern f64 D_8007CCE0;\nextern s16 D_80099132;\nextern s16 D_80099134;\nextern s32 D_80099138;\nextern s32 updateDivider;\nextern u16 D_80099140[];\nextern u16 D_80099142;\n\ntypedef struct {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n    f64 m18;\n    f64 m20;\n    f64 m28;\n    f64 m30;\n    f64 m38;\n    f64 m40;\n    f64 m48;\n    f64 m50;\n    f64 m58;\n    f64 m60;\n    f64 m68;\n    f64 m70;\n    f64 m78;\n    f64 m80;\n    f64 m88;\n    s32 m90;\n    s32 m94;\n} Rec_func_8000EF88_D_8007C458;\nextern Rec_func_8000EF88_D_8007C458 cameraFrame;\n\n/* Resets the roll and camera state for a new ball, stores the launch parameters, then calls rollBall; scales the camera values down if the roll was not idle-timed out. */ s32 startBallRoll(f64 arg0, f64 arg1, f64 arg4, f64 arg6, f64 arg8, f64 arg10, f64 arg12, f64 arg14, s32 arg16, u16 arg17, s32 arg18, s32 arg19, s32 arg20) {\n    f64 speedRatio;\n\n    blinkFrameCount = 1;\n    cameraFrame.m0 = arg0;\n    cameraFrame.m10 = arg1;\n    cameraFrame.m20 = 0;\n    cameraFrame.m60 = 0;\n    cameraFrame.m70 = 0;\n    cameraFrame.m80 = 0;\n    cameraFrame.m88 = 0;\n    cameraFrame.m94 = 1;\n    cameraFrame.m90 = 1;\n    cameraFrame.m38 = 0;\n    cameraFrame.m50 = 0;\n    D_80099140[0] = D_80099142;\n    cameraFrame.m8 = -1.06875;\n    cameraFrame.m18 = (arg4 / 30.0);\n    cameraFrame.m28 = (arg6 / 30.0);\n    cameraFrame.m68 = -1.0;\n    cameraFrame.m78 = 1.0;\n    cameraFrame.m40 = arg10;\n    cameraFrame.m48 = (arg10 / 1.06875);\n    cameraFrame.m30 = arg8;\n    cameraFrame.m58 = -(arg8 / 1.06875);\n    D_8007CCD0 = arg19;\n    D_8007CCD4 = arg20;\n    D_8007C3F8 = 0;\n    D_8007C3FC = 0;\n    lastBounceFrame = 0;\n    D_80099132 = arg16;\n    D_8007CCC8 = arg12;\n    D_8007CCC0 = arg14;\n    D_80099138 = arg18;\n    D_80099134 = arg17 / 30;\n    speedRatio = 1.06875 / arg14;\n    D_8007CCE0 = speedRatio * speedRatio;\n    rollBall(arg17, arg19, arg20, arg16);\n    if (idleTimedOut != 0) {\n        return 0;\n    }\n    updateDivider = 1;\n    cameraFrame.m18 = (cameraFrame.m18 * 0.25);\n    cameraFrame.m28 = (cameraFrame.m28 * 0.25);\n    cameraFrame.m30 = (cameraFrame.m30 * 0.25);\n    cameraFrame.m40 = (cameraFrame.m40 * 0.25);\n    cameraFrame.m48 = (cameraFrame.m48 * 0.25);\n    cameraFrame.m58 = (cameraFrame.m58 * 0.25);\n    return 1;\n}\n",
   "c9eee599b9b8088d78ac4ed4f5cc62b3a5502f412a74fe65df625b1b04e65438": "typedef struct {\n    char pad0[0x48];\n    s32 state;\n    char pad4C[0x7C];\n} FrameRec;\n\nextern s32 D_8007C4EC;\nextern FrameRec frameRecs[];\nvoid func_8000359C(s32);\nvoid endBallRoll(s32);\nvoid stepBallPhysics(s32);\nvoid func_80008408(s32, s32);\n\n/* Steps every active frame record once per update: runs pair checks between records, then advances the ball roll for each record in state 2 or 3, ending the roll for state 3. */ void stepFrameRecords(void) {\n    s32 i;\n    s32 j;\n\n    for (i = 0; i < 9; i++) {\n        if (frameRecs[i].state == 2 || frameRecs[i].state == 3) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state != 0) {\n                    func_80008408(i, j);\n                }\n            }\n        } else if (frameRecs[i].state != 0) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state == 3 || frameRecs[i].state == 2) {\n                    func_80008408(i, j);\n                }\n            }\n        }\n    }\n    if (D_8007C4EC != 0) {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state != 0) {\n                func_8000359C(i);\n                if (frameRecs[i].state == 3) {\n                    endBallRoll(i);\n                } else if (frameRecs[i].state == 2) {\n                    stepBallPhysics(i);\n                }\n            }\n        }\n    } else {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state == 3) {\n                endBallRoll(i);\n            } else if (frameRecs[i].state == 2) {\n                stepBallPhysics(i);\n            }\n        }\n    }\n}\n",
-  "cd1936cd94a2525cca0f5a177a2a8e78a855aaeabd89a8da9292df06d7049a6d": "void drawCenteredBox(s32 arg0, s32 arg1, s32 arg2, s32 arg3);\nvoid drawTextLine(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);\nvoid emptySpriteHook(void);\nextern char D_8008CEB0[];\nextern char assignControllerText[];\nextern s32 hudRec[];\nextern void *hudSuppressFlag;\nextern void *D_8008ED84;\n\n/* Draws the controller-assign popup: a centred box with its text lines,\n * then the two labels under it. The HUD suppress state is saved before the\n * draw and restored after it. */\nvoid drawControllerAssignMenu(void *menuObj, void *arg1, void **arg2)\n{\n    s32 *menu = menuObj;\n    s32 lineIdx;\n    s32 lineY;\n    s32 labelY;\n\n    if (menu[19] != -1) {\n        menu[21] = hudRec[1];\n        menu[20] = (s32)hudSuppressFlag;\n        hudRec[1] = menu[19];\n        hudSuppressFlag = (void *)menu[19];\n    } else {\n        D_8008ED84 = 0;\n        hudSuppressFlag = 0;\n    }\n    if (menu[5] != 0) {\n        emptySpriteHook();\n        lineY = (0xF0 - menu[18]) >> 1;\n        drawCenteredBox(menu[17], menu[18], 0, 0);\n        lineIdx = 0;\n        lineY += 0xA;\n        if (menu[16] > 0) {\n            do {\n                drawTextLine(D_8008CEB0, 0, 1, 0x140, (s16)lineY, ((s32 *)menu[5])[lineIdx]);\n                lineY += 0xF;\n                lineIdx++;\n            } while (lineIdx < menu[16]);\n        }\n    }\n    { s32 u = ((0xF0 - menu[18]) >> 1); labelY = (menu[16] - 1) * 0xF + u; }\n    drawTextLine(assignControllerText, 0, 1, (s16)(0x140 - (menu[17] >> 2)),\n                  (s16)(labelY + 0x1E), menu[6]);\n    { s32 u = ((0xF0 - menu[18]) >> 1); labelY = (menu[16] - 1) * 0xF + u; }\n    drawTextLine(assignControllerText, 0, 1, (s16)((menu[17] >> 2) + 0x140),\n                  (s16)(labelY + 0x1E), menu[7]);\n    if (menu[19] != -1) {\n        D_8008ED84 = (void *)menu[21];\n        hudSuppressFlag = (void *)menu[20];\n    }\n}\n"
+  "cd1936cd94a2525cca0f5a177a2a8e78a855aaeabd89a8da9292df06d7049a6d": "void drawCenteredBox(s32 arg0, s32 arg1, s32 arg2, s32 arg3);\nvoid drawTextLine(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);\nvoid emptySpriteHook(void);\nextern char D_8008CEB0[];\nextern char assignControllerText[];\nextern s32 hudRec[];\nextern void *hudSuppressFlag;\nextern void *D_8008ED84;\n\n/* Draws the controller-assign popup: a centred box with its text lines,\n * then the two labels under it. The HUD suppress state is saved before the\n * draw and restored after it. */\nvoid drawControllerAssignMenu(void *menuObj, void *arg1, void **arg2)\n{\n    s32 *menu = menuObj;\n    s32 lineIdx;\n    s32 lineY;\n    s32 labelY;\n\n    if (menu[19] != -1) {\n        menu[21] = hudRec[1];\n        menu[20] = (s32)hudSuppressFlag;\n        hudRec[1] = menu[19];\n        hudSuppressFlag = (void *)menu[19];\n    } else {\n        D_8008ED84 = 0;\n        hudSuppressFlag = 0;\n    }\n    if (menu[5] != 0) {\n        emptySpriteHook();\n        lineY = (0xF0 - menu[18]) >> 1;\n        drawCenteredBox(menu[17], menu[18], 0, 0);\n        lineIdx = 0;\n        lineY += 0xA;\n        if (menu[16] > 0) {\n            do {\n                drawTextLine(D_8008CEB0, 0, 1, 0x140, (s16)lineY, ((s32 *)menu[5])[lineIdx]);\n                lineY += 0xF;\n                lineIdx++;\n            } while (lineIdx < menu[16]);\n        }\n    }\n    { s32 u = ((0xF0 - menu[18]) >> 1); labelY = (menu[16] - 1) * 0xF + u; }\n    drawTextLine(assignControllerText, 0, 1, (s16)(0x140 - (menu[17] >> 2)),\n                  (s16)(labelY + 0x1E), menu[6]);\n    { s32 u = ((0xF0 - menu[18]) >> 1); labelY = (menu[16] - 1) * 0xF + u; }\n    drawTextLine(assignControllerText, 0, 1, (s16)((menu[17] >> 2) + 0x140),\n                  (s16)(labelY + 0x1E), menu[7]);\n    if (menu[19] != -1) {\n        D_8008ED84 = (void *)menu[21];\n        hudSuppressFlag = (void *)menu[20];\n    }\n}\n",
+  "61959503de1a14bea15738ae169ddc678e0eb6086ba29bcbb1ec8f4db88ac46a": "typedef struct { f64 v[9]; } Pose;\ntypedef struct { u8 pad[0xA0]; s32 hidden; u8 pad2[0x28]; } Obj;\ntypedef struct { u8 pad[0x2FA]; s16 busy; s16 frame; u8 pad2[0x12]; u8 slot[10]; } Lane;\nvoid objBuildPoseMatrix(void *, void *, s32);\nextern u16 D_8007B214;\nextern u16 D_8007BB04[];\nextern u16 D_8007BB06;\nextern Pose *workBuffer;\nextern Obj D_800904A4[];\nextern Obj D_80090C9C[];\nextern Obj D_80091494[];\nextern Obj D_80091C8C[];\nextern Obj D_80092484;\n\n/* Resets the lane and sets up the ten pins: a standing pin gets its pose\n * matrices built from the next work slot, a fallen pin is hidden. The\n * standing mask is read from the top bit down. */\nvoid setupLanePins(Lane *lane)\n{\n    Pose pose;\n    s16 standingMask;\n    s32 poseSlot;\n    s32 pinIdx;\n\n    lane->busy = 1;\n    lane->frame = 0;\n    poseSlot = D_8007BB04[0];\n    standingMask = D_8007B214;\n    pinIdx = 0;\n    while (1) {\n        if (pinIdx >= 10) {\n            break;\n        }\n        standingMask <<= 1;\n        if (standingMask < 0) {\n            objBuildPoseMatrix(&D_800904A4[pinIdx], &workBuffer[poseSlot], 0);\n            D_800904A4[pinIdx].hidden = 0;\n            objBuildPoseMatrix(&D_80090C9C[pinIdx], &workBuffer[poseSlot], 1);\n            D_80090C9C[pinIdx].hidden = 0;\n            pose = workBuffer[poseSlot];\n            pose.v[6] = 1.0;\n            pose.v[8] = 0.0;\n            objBuildPoseMatrix(&D_80091494[pinIdx], &pose, 0);\n            D_80091494[pinIdx].hidden = 0;\n            objBuildPoseMatrix(&D_80091C8C[pinIdx], &pose, 1);\n            D_80091C8C[pinIdx].hidden = 0;\n            lane->slot[pinIdx] = poseSlot;\n            poseSlot++;\n        } else {\n            D_800904A4[pinIdx].hidden = 1;\n            D_80090C9C[pinIdx].hidden = 1;\n            lane->slot[pinIdx] = 0;\n            D_80091494[pinIdx].hidden = 1;\n            D_80091C8C[pinIdx].hidden = 1;\n        }\n        pinIdx++;\n    }\n    objBuildPoseMatrix(&D_80092484, &workBuffer[D_8007BB06], 1);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
