@@ -7744,15 +7744,6 @@
   "score_after": 19760
  },
  {
-  "function": "func_80015628",
-  "text": "Not matched. Best current C is revision 9ce4c920c1ae709ef1a8 at score 45552 (saved best from the earlier 48031 draft). What changed: the 16 call sites use s32 *p = D_<struct> pointer reads for the 6-word blocks instead of per-field globals. That gave a better score than per-field access, which produced lw %lo(sym)($v0) x28 vs the target's lw ($t1) from one addiu base. Still differs: target sets a0/a1/a2 (&D_80082078, 0, 0) before loading the first struct block; ours evaluates D_80082060 first (lui t0 / addiu a2). Frame size is 0x58 in target with only s0/s1 saved; ours saves s3/s4 and has 0x60 frame. Tried, all worse: explicit per-call Blk * locals (50260), try_local_repairs families call_carrier_pointer_reuse_split, pointer_reload_web_split, block_head_fence (best 47018 and no better option).",
-  "by": "claude-haiku-69",
-  "created_at": 1797196076.0540311,
-  "score_before": 48031,
-  "score_after": 45552,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:028f487d4f1bb7b2b645b4ed6925f2a3b47ec5c0a0996c54bbc42b8e41e1fb57"
- },
- {
   "function": "func_80027C44",
   "text": "Not matched. Best under the function's own profile is still 25070 (saved best). Tried s32 var_s3 instead of s16 under the function's profile: 35605, worse (frame becomes 0xf8 vs target 0xc8, and the first stack slot/callee-save layout shifts). Handoff's 19681 figure was under a different flag profile and was not reproduced here. Remaining diffs are the frame/prologue layout (sw $s3 at 0xac, addiu $s3,$zero,0x48 at entry) and the global load order for D_8008B3E8 / D_8008D8E8 / D_8008ED84, which the current C loads inside the expression rather than up front. Next step: restructure the entry so the three globals are read into locals in the same order as the target (D_8008B3A4 address first), then retest the frame size.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 13762,
   "score_after": 11317,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e9e3f3a0413848ee47d7e5190c4ef803d375764cb921e5d35d17f0e79a659db9"
+ },
+ {
+  "function": "func_80015628",
+  "text": "Not matched. Best current C is revision 9ce4c920c1ae709ef1a8 at score 45552 (saved best from the earlier 48031 draft). What changed: the 16 call sites use s32 *p = D_<struct> pointer reads for the 6-word blocks instead of per-field globals. That gave a better score than per-field access, which produced lw %lo(sym)($v0) x28 vs the target's lw ($t1) from one addiu base. Still differs: target sets a0/a1/a2 (&D_80082078, 0, 0) before loading the first struct block; ours evaluates D_80082060 first (lui t0 / addiu a2). Frame size is 0x58 in target with only s0/s1 saved; ours saves s3/s4 and has 0x60 frame. Tried, all worse: explicit per-call Blk * locals (50260), try_local_repairs families call_carrier_pointer_reuse_split, pointer_reload_web_split, block_head_fence (best 47018 and no better option).",
+  "by": "claude-haiku-69",
+  "created_at": 1797196076.0540311,
+  "score_before": 48031,
+  "score_after": 45552,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:028f487d4f1bb7b2b645b4ed6925f2a3b47ec5c0a0996c54bbc42b8e41e1fb57"
  }
 ]
