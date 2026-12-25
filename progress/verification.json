@@ -164023,6 +164023,80 @@
    "vram": 2147619704,
    "unit": "code_8000EBB0_021378",
    "mode": "rom"
+  },
+  "findScoreRecordById": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "e13b2a2713f7ad104c9d2c69f1d3aaa63ca9b8321495dddf73eedbf787395dd7",
+   "recorded_at": 1798172523.845303,
+   "attempt_id": 184683633784,
+   "source_sha256": "0c0e11ffe8ff112271ce9402611d977a73cb06a890aad512cccd02bda65e9415",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 496,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594843",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "2f7e78fdb747885d6408a5f803093b0241cb7a76ee20e081e31558233c1b8d4f",
+   "relocations_sha256": "e4884799a30ab3bbfc9b2f62162df6dc68819423c01d1510c28880ea2e5259b4",
+   "vram": 2147813236,
+   "unit": "local_source_184683594843",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -166150,7 +166224,8 @@
   "5c50e0a89f24aeed178996485a5786323942610ee0f9bb9daf27bd2cf0af18bd": "extern u8 slotNextTable[];\nextern u8 slotCycleIndex[];\n\n/* Recomputes the slot cycle table around the menu's selected slot. Slot 0 resets the table to its default order; otherwise the entries after the selection move forward and the entries before it move back. */\nvoid rebuildSlotCycle(void *menu)\n{\n  s32 idx;\n  s32 old;\n  s32 candidate;\n\n  if (*(s32 *)((u8 *)menu + 0x40) == 0) {\n    slotNextTable[0] = 0;\n    slotNextTable[1] = 1;\n    slotNextTable[2] = 3;\n    slotNextTable[3] = 6;\n    return;\n  }\n  for (idx = slotCycleIndex[*(s32 *)((u8 *)menu + 0x40)] + 1; idx < 4; idx++) {\n    old = slotNextTable[idx];\n    candidate = slotNextTable[idx - 1] + idx;\n    if (candidate >= old) {\n      slotNextTable[idx] = candidate;\n    } else {\n      slotNextTable[idx] = candidate + 1;\n    }\n  }\n  for (idx = slotCycleIndex[*(s32 *)((u8 *)menu + 0x40)] - 1; idx > 0; idx--) {\n    if (slotNextTable[idx] < slotNextTable[idx + 1] - idx - 1) {\n      slotNextTable[idx] = slotNextTable[idx + 1] - idx - 2;\n    }\n    if (slotNextTable[idx + 1] - idx - 1 < slotNextTable[idx]) {\n      slotNextTable[idx] = slotNextTable[idx + 1] - idx - 1;\n    }\n  }\n}",
   "7f5843f580ee36617244bd2f19d98e319642b7e0f57249e7ff4d760d2447c5d3": "extern s32 D_8008BB78;\nextern s32 D_8009DA7C;\nextern u32 colorBufferAddrs[];\nextern s32 gfxBufferIndex;\ntypedef struct { char pad[0x220C]; volatile s32 m220C; } SpState;\nextern SpState spTaskState;\n\n/* Saves a 0xC800-byte strip of the back colour buffer into the score backdrop buffer, once the RSP task has finished. */\nvoid saveScoreBackdrop(void) {\n    u32 backBuffer;\n\n    backBuffer = colorBufferAddrs[gfxBufferIndex ^ 1];\n    D_8008BB78 = D_8009DA7C;\n    while (spTaskState.m220C != 0) {\n    }\n    if (D_8008BB78 != 0) {\n        __builtin_memcpy((void *)D_8008BB78, (void *)(backBuffer + 0x3E800), 0xC800);\n    }\n}",
   "acf2339d66521249b8c227c1e1daefa2db2a2d5552d776d2acb28b3ba5abed8b": "void memsetBytes();\nvoid dmaReadUnaligned();\nextern u32 scoreRecordCount;\nextern s32 D_8009DA68;\nextern char scoreRecordsRom[];\n\ntypedef struct {\n    s32 name[2];\n    char pad8[0xC];\n    s32 romOffset;\n    s32 value;\n    char pad1C[4];\n    s32 flags;\n    char pad24[4];\n} ScoreRec;\n\nextern ScoreRec *scoreRecords;\nextern ScoreRec *D_8009DA74;\n\n/* Looks up the score record for a player name (up to 8 bytes). Returns the matching record and makes it the current one, refreshing its value from ROM when its flags ask for it; returns 0 if no record matches. */\nScoreRec *findScoreRecord(u8 *playerName) {\n    char name[8];\n    u32 i;\n    ScoreRec *rec;\n    s32 *key;\n\n    memsetBytes(name, 0, 8);\n    for (i = 0; i < 8; i++) {\n        if (playerName[i] == 0) {\n            break;\n        }\n        name[i] = playerName[i];\n    }\n    i = 0;\n    rec = scoreRecords;\n    key = (s32 *)name;\n    for (; i < scoreRecordCount; i++, rec++) {\n        if (key[0] == rec->name[0] && key[1] == rec->name[1]) {\n            D_8009DA74 = rec;\n            if (rec->flags & 7) {\n                dmaReadUnaligned(rec->romOffset + scoreRecordsRom, &D_8009DA68, 4);\n                rec->value = D_8009DA68;\n            }\n            return rec;\n        }\n    }\n    return 0;\n}",
-  "0bfe3a601b1ed8c9b645d1fb51f3282344a93116bcd33031c2ba79ae5bf31cee": "typedef struct { u8 b[0x94C]; } BlockA;\ntypedef struct { s32 w[0x78]; } BlockB;\n\n/* Copies the two per-player state blocks into their backup slots: the 0x94C-byte block at 0x20 goes to 0x96C, and the 0x1E0-byte block at 0x12BC goes to 0x149C. */\nvoid backupPlayerBlocks(u8 *player) {\n    *(BlockA *)(player + 0x96C) = *(BlockA *)(player + 0x20);\n    *(BlockB *)(player + 0x149C) = *(BlockB *)(player + 0x12BC);\n}"
+  "0bfe3a601b1ed8c9b645d1fb51f3282344a93116bcd33031c2ba79ae5bf31cee": "typedef struct { u8 b[0x94C]; } BlockA;\ntypedef struct { s32 w[0x78]; } BlockB;\n\n/* Copies the two per-player state blocks into their backup slots: the 0x94C-byte block at 0x20 goes to 0x96C, and the 0x1E0-byte block at 0x12BC goes to 0x149C. */\nvoid backupPlayerBlocks(u8 *player) {\n    *(BlockA *)(player + 0x96C) = *(BlockA *)(player + 0x20);\n    *(BlockB *)(player + 0x149C) = *(BlockB *)(player + 0x12BC);\n}",
+  "0c0e11ffe8ff112271ce9402611d977a73cb06a890aad512cccd02bda65e9415": "s32 strncmp();\nvoid dmaReadUnaligned();\nextern u32 scoreRecordCount;\nextern s32 D_8009DA68;\nextern char scoreRecordsRom[];\n\ntypedef struct {\n    char name[0x10];\n    s32 id;\n    s32 romOffset;\n    s32 value;\n    char pad1C[4];\n    s32 flags;\n    char pad24[4];\n} ScoreRec;\n\nextern ScoreRec *scoreRecords;\nextern ScoreRec *D_8009DA74;\n\n/* Finds the score record whose id and 16-byte name match, makes it the current one, and refreshes its value from ROM when its flags ask for it. Returns the record, or 0 if none matches. */\nScoreRec *findScoreRecordById(char *recName, s32 *recId) {\n    u32 i;\n    ScoreRec *rec = scoreRecords;\n\n    for (i = 0; i < scoreRecordCount; i++, rec++) {\n        if (rec->id == *recId && strncmp(recName, rec->name, 0x10) == 0) {\n            D_8009DA74 = rec;\n            if (rec->flags & 7) {\n                dmaReadUnaligned(rec->romOffset + scoreRecordsRom, &D_8009DA68, 4);\n                rec->value = D_8009DA68;\n            }\n            return rec;\n        }\n    }\n    return 0;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
