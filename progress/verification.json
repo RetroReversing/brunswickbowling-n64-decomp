@@ -164876,6 +164876,80 @@
    "vram": 2147547496,
    "unit": "local_source_184683593744",
    "mode": "rom"
+  },
+  "runPakSaveStep": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "fe2f5e8389a73c7c3b933f455f3d24c7c3dcf3dbb4c37a9b88fdb97c73c9251d",
+   "recorded_at": 1798172818.058908,
+   "attempt_id": 184683633808,
+   "source_sha256": "4c54abbf6a7eef10a251649cd6e1829ef253127606f01dc41c882191bb47692f",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 492,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594005",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "10afb13c3a0d8a2695ca26e04a89a2e452534d546953482dc5f42ab268fb25d7",
+   "relocations_sha256": "628de7f0d1fbb2778aedf22d41b2ecb8068f6e611bde1879b29e8527f84ff491",
+   "vram": 2147607520,
+   "unit": "local_source_184683594005",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -167025,7 +167099,8 @@
   "56dedb1e7a7a7ab6adf09edf7e0142b94600f70ef2233bd6407ea3cac31f53a9": "typedef struct { s32 pos; s16 value; u16 flags; u8 pad[8]; } Entry;\ntypedef struct { s32 unk0; u32 count; u8 pad8[0x10]; s32 unk18; s32 unk1C; Entry *entries; } Table;\ntypedef struct { u8 pad[0xC8]; Table *table; } Owner;\nextern Entry *spareEntryTable;\ns32 advanceModelAnimFrame(void *, s32, s32, s32 *, s32 *);\n\n/* Advances the owner's animated entry table: copies flagged entries into the spare table, steps the animation, and swaps the two tables if the step asks for it. */ s32 stepAnimEntryTable(Owner *owner) {\n    s32 swapBuffers;\n    s32 unusedOut;\n    u32 i;\n    s32 result;\n    Entry *oldEntries;\n\n    for (i = 0; i < owner->table->count; i++) {\n        if (owner->table->entries[i].flags & 2) {\n            owner->table->entries[i].flags &= 0xFFFD;\n            memcpy(&spareEntryTable[i], &owner->table->entries[i], 6);\n        }\n    }\n    result = advanceModelAnimFrame(owner->table, (s32)spareEntryTable, owner->table->unk18, &swapBuffers, &unusedOut) == 0;\n    if (swapBuffers != 0) {\n        oldEntries = owner->table->entries;\n        owner->table->entries = spareEntryTable;\n        spareEntryTable = oldEntries;\n    }\n    return result;\n}\n",
   "90d49babb9a7b143ad6d1bd01b2afbd5c503c843c298ac57306ed5e2eaceab6e": "void cordicSinCos(f64, f64 *, f64 *);\n\n/* Returns sin(x) for a double: reduces x to the range [-pi/2, pi/2] by whole half turns, then evaluates it with cordicSinCos. */ f64 sinF64(f64 x) {\n    f64 sinPart;\n    f64 cosPart;\n    f64 angle;\n    f64 quotient;\n    f64 result;\n    s32 halfTurns;\n\n    quotient = x / 3.14159265358979323846;\n    halfTurns = (s32) (quotient + (x >= 0.0 ? 0.5 : -0.5));\n    angle = x - (f64) halfTurns * 3.14159265358979323846;\n    if (angle < 1e-8 && angle > -1e-8) {\n        return angle;\n    }\n    cordicSinCos(angle, &sinPart, &cosPart);\n    result = sinPart;\n    if (halfTurns & 1) {\n        result = -result;\n    }\n    return result;\n}\n",
   "cde8601d824fcfca39e12916d73ab10916fec338e4d2a44fb3642ee052eb4175": "extern s32 playerRecCount;\nextern char playerRecs[];\ns32 getPakEntry();\n\ntypedef struct {\n    u8 a;\n    u8 b;\n} PakId;\n\ntypedef struct {\n    u8 pad0[8];\n    PakId id;\n    u8 padA[0x1C4 - 0xA];\n} PlayerRec;\n\nstatic inline s32 isFreeEntry(PakId *id) {\n    return id->a == 0 && id->b == 0;\n}\n\nstatic inline s32 sameId(PakId *x, PlayerRec *r) {\n    PakId *y = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\n/* Returns 1 if every used entry of the given controller pak (up to 15) matches one of the known player records, else 0. */ s32 pakEntriesMatchPlayers(s32 pak) {\n    s32 entryIndex;\n    s32 recIndex;\n    s32 matched;\n    PakId *pakId;\n\n    entryIndex = 0;\n    while (1) {\n        if (entryIndex >= 15) {\n            break;\n        }\n        pakId = (PakId *) getPakEntry(pak, entryIndex);\n        if (isFreeEntry(pakId)) {\n            break;\n        }\n        matched = 0;\n        recIndex = 0;\n        while (1) {\n            if (recIndex >= playerRecCount) {\n                break;\n            }\n            if (sameId(pakId, &((PlayerRec *) playerRecs)[recIndex])) {\n                matched = 1;\n                break;\n            }\n            recIndex++;\n        }\n        entryIndex++;\n        if (!matched) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
-  "082c9f1cf62c457b35d896fe25901c9d0bc6a174f37f1ff7573f2513d6b99b29": "typedef struct { s32 w[18]; } Rec48;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 blinkFrameIndices[];\nextern Rec48 *workBuffer;\nextern u16 workBufferNext;\n\n/* Holds the ball's last pose for three extra frames, each copied from the previous work entry with a duration of 0x10. */ void holdBallFrames(void) {\n    s32 frame;\n\n    for (frame = 1; frame < 4; frame++) {\n        blinkFrameIndices[blinkFrameCount] = workBufferNext;\n        D_8007B214[blinkFrameCount] = 0x10;\n        workBuffer[workBufferNext] = workBuffer[workBufferNext - 1];\n        workBufferNext++;\n        blinkFrameCount++;\n    }\n}\n"
+  "082c9f1cf62c457b35d896fe25901c9d0bc6a174f37f1ff7573f2513d6b99b29": "typedef struct { s32 w[18]; } Rec48;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 blinkFrameIndices[];\nextern Rec48 *workBuffer;\nextern u16 workBufferNext;\n\n/* Holds the ball's last pose for three extra frames, each copied from the previous work entry with a duration of 0x10. */ void holdBallFrames(void) {\n    s32 frame;\n\n    for (frame = 1; frame < 4; frame++) {\n        blinkFrameIndices[blinkFrameCount] = workBufferNext;\n        D_8007B214[blinkFrameCount] = 0x10;\n        workBuffer[workBufferNext] = workBuffer[workBufferNext - 1];\n        workBufferNext++;\n        blinkFrameCount++;\n    }\n}\n",
+  "4c54abbf6a7eef10a251649cd6e1829ef253127606f01dc41c882191bb47692f": "typedef struct { u8 pad[0x1C4]; } PlayerRec;\ntypedef struct { u8 pad[0x20]; s16 unk20; } Rec83744;\nextern char pfsOpState[];\nextern char *activeMenu;\nextern char pakSaveMenu[];\nextern Rec83744 D_80083744;\nextern char saveStream[];\nextern PlayerRec playerRecs[];\nextern s32 currentPlayer;\nextern void *playerEntries[];\nvoid buildPakSelectMenu();\nvoid clearPfsOpBusy();\nvoid saveBowlerToPak();\nvoid refreshScrollWindow();\nvoid initSaveBuffer();\nvoid runPakOpOnSaveStream();\nvoid startPfsOpIfIdle();\n\n/* Runs one step of the controller pak menu: saves the current player's bowler when the save menu is active, otherwise runs the save stream operation, then starts the pending pak operation. */ s32 runPakSaveStep(void) {\n    char *menu;\n    buildPakSelectMenu(pfsOpState, 0, -1);\n    clearPfsOpBusy(pfsOpState);\n    if (activeMenu == (menu = pakSaveMenu)) {\n        saveBowlerToPak(saveStream, &playerRecs[currentPlayer], playerEntries[currentPlayer]);\n    } else {\n        refreshScrollWindow(&D_80083744, D_80083744.unk20);\n        initSaveBuffer(saveStream);\n        runPakOpOnSaveStream(saveStream);\n    }\n    startPfsOpIfIdle(pfsOpState);\n    return 1;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
