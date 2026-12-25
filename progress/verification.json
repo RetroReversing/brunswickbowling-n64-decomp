@@ -129487,10 +129487,10 @@
     "platform": "n64",
     "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
    },
-   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
-   "recorded_at": 1798088683.2993128,
-   "attempt_id": 184683632968,
-   "source_sha256": "aa9bdf47baa8d3b1e23b5d295ea95dbaec3ef52a77695d70386dd637ce2021bb",
+   "symbols_sha256": "ee8e16d81c9ac0843c9219266bd09d2b59376cf8e919fd5217af7e7ed33de21f",
+   "recorded_at": 1798172790.852989,
+   "attempt_id": 184683633805,
+   "source_sha256": "90d49babb9a7b143ad6d1bd01b2afbd5c503c843c298ac57306ed5e2eaceab6e",
    "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
    "context_version": 431,
    "compiler": {
@@ -129506,7 +129506,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "4c9219e2e39691732f9af9f01279bf7cf8412b2726422c5d5a88e6586165979c",
+    "registry_sha256": "4d89f02673b13757f717ea65656c13415341665323d69d418fb60edc0f90a5af",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -129528,7 +129528,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -129537,21 +129537,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O1",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_184683594979",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
@@ -166889,7 +166874,8 @@
   "b51becd5fe56f45e3668b05ecc4edf9e342407857f7bd56db7d4406cca03a2dd": "/* Partial candidate from function #1073741824431 in project #250; rechecked locally. */\n/* identical to initDriveThread in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct { s32 pad[6]; } Mq;\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osCreateThread();\nvoid osSetEventMesg();\nvoid osStartThread();\nextern volatile s32 driveInterruptsOff;\nextern u8 D_800A3894[];\nextern u8 driveThreadStack[];\nextern u8 driveMailboxQueue[];\nextern u8 D_80083AF0[];\nextern u8 D_800A48C0[];\nextern u8 D_800A48C4[];\nextern u8 D_800A48D0[];\nextern u8 ioRequestQueue[];\nextern u8 D_800A4B68[];\nextern u8 driveThread[];\nextern u8 ioReplyQueue[];\nvoid driveThreadMain(void *);\n\n/* Creates the drive message queues and starts the drive thread at the given priority, once only. */ /* Creates the drive message queues and starts the drive thread with the given priority, once only. */ void initDriveThread(s32 priority) {\n    if (driveInterruptsOff == 0) {\n        driveInterruptsOff = 1;\n        osCreateMesgQueue(D_800A48D0, D_800A48C4, 1);\n        osCreateMesgQueue(ioRequestQueue, D_800A48C0, 1);\n        osCreateMesgQueue(ioReplyQueue, D_800A4B68, 1);\n        osCreateMesgQueue(driveMailboxQueue, D_800A3894, 1);\n        osSetEventMesg(0, driveMailboxQueue, 1);\n        osCreateThread(driveThread, 0x4653, driveThreadMain, 0, driveThreadStack + 0x1000, priority);\n        osStartThread(driveThread);\n    }\n}\n",
   "098f875a2b7606b08718fab636bdb402c46de9172f107d65806b1208a6eac57e": "s32 measureTextWidth();\nextern s32 *panelLines;\nextern s32 panelTint;\nextern s32 panelHeight;\nextern s32 panelWidth;\nextern s32 panelY;\nextern s32 panelX;\nextern char panelFont[];\n\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n\n/* Sets up the name menu panel position and size from its list of text lines, sizing it to the widest line. */ void layoutNameMenu(s32 *lines, s32 x, s32 y, s32 tint) {\n    panelLines = lines;\n    panelX = x;\n    panelY = y;\n    panelWidth = 0x10;\n    panelHeight = 8;\n    if (lines != 0) {\n        s32 i;\n        panelTint = tint;\n        for (i = 0; lines[i] != 0; i++) {\n            panelHeight += 0xC;\n            panelWidth = MAX(measureTextWidth(panelFont, lines[i]) + 0x10, panelWidth);\n        }\n    }\n}\n",
   "9b239bb975347a4e4957216f8b4abe7630ae4c7cfafa46ac53c4cb3a79a2270e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern int D_8008BAA4;\ns32 waitVoiceSlots();\nvoid listInsertAfter(s32 *, s32 **);\ns32 loadVoiceTables();\ns32 findLowestSetBit();\ns32 updateSoundVoice();\nextern char D_80082F00[];\nextern char gameState[];\nextern s32 *D_8008BA98;\nextern char voiceSlotBase[];\nextern char voiceSlotFlags[];\nextern s32 blinkTimer;\nextern char emptyRootObject7[];\n\nstruct GS { char pad[0x14]; s32 f14; };\n/* Initialises a sound voice object, starting the voice tables if requested, and links it into the voice list. */ void initSoundVoice(void *voice, s8 priority, s32 start) {\n    char *__base_D_8008E9B0;\n    s32 *stack_slots[12];\n\n    M2C_FIELD(voice, s32 *, 0x18) = start;\n    if (start != 0) {\n        if (((struct GS *) gameState)->f14 == 0) {\n            ((struct GS *) gameState)->f14 = blinkTimer;\n        }\n        waitVoiceSlots(D_80082F00);\n        loadVoiceTables(voiceSlotBase);\n        updateSoundVoice(emptyRootObject7);\n    }\n    stack_slots[2] = voice;\n    stack_slots[8] = voice;\n    stack_slots[6] = voice;\n    stack_slots[10] = D_8008BA98;\n    listInsertAfter(voice, &stack_slots[10]);\n    __base_D_8008E9B0 = voiceSlotFlags;\n    stack_slots[4] = stack_slots[6];\n    stack_slots[0] = stack_slots[2];\n    M2C_FIELD(voice, s8 *, 0x14) = priority;\n    M2C_FIELD(voice, s32 *, 0x1C) = 1;\n    M2C_FIELD(voice, s32 *, 0x20) = (s32) M2C_FIELD(((findLowestSetBit(__base_D_8008E9B0, M2C_FIELD(voice, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);\n}\n",
-  "56dedb1e7a7a7ab6adf09edf7e0142b94600f70ef2233bd6407ea3cac31f53a9": "typedef struct { s32 pos; s16 value; u16 flags; u8 pad[8]; } Entry;\ntypedef struct { s32 unk0; u32 count; u8 pad8[0x10]; s32 unk18; s32 unk1C; Entry *entries; } Table;\ntypedef struct { u8 pad[0xC8]; Table *table; } Owner;\nextern Entry *spareEntryTable;\ns32 advanceModelAnimFrame(void *, s32, s32, s32 *, s32 *);\n\n/* Advances the owner's animated entry table: copies flagged entries into the spare table, steps the animation, and swaps the two tables if the step asks for it. */ s32 stepAnimEntryTable(Owner *owner) {\n    s32 swapBuffers;\n    s32 unusedOut;\n    u32 i;\n    s32 result;\n    Entry *oldEntries;\n\n    for (i = 0; i < owner->table->count; i++) {\n        if (owner->table->entries[i].flags & 2) {\n            owner->table->entries[i].flags &= 0xFFFD;\n            memcpy(&spareEntryTable[i], &owner->table->entries[i], 6);\n        }\n    }\n    result = advanceModelAnimFrame(owner->table, (s32)spareEntryTable, owner->table->unk18, &swapBuffers, &unusedOut) == 0;\n    if (swapBuffers != 0) {\n        oldEntries = owner->table->entries;\n        owner->table->entries = spareEntryTable;\n        spareEntryTable = oldEntries;\n    }\n    return result;\n}\n"
+  "56dedb1e7a7a7ab6adf09edf7e0142b94600f70ef2233bd6407ea3cac31f53a9": "typedef struct { s32 pos; s16 value; u16 flags; u8 pad[8]; } Entry;\ntypedef struct { s32 unk0; u32 count; u8 pad8[0x10]; s32 unk18; s32 unk1C; Entry *entries; } Table;\ntypedef struct { u8 pad[0xC8]; Table *table; } Owner;\nextern Entry *spareEntryTable;\ns32 advanceModelAnimFrame(void *, s32, s32, s32 *, s32 *);\n\n/* Advances the owner's animated entry table: copies flagged entries into the spare table, steps the animation, and swaps the two tables if the step asks for it. */ s32 stepAnimEntryTable(Owner *owner) {\n    s32 swapBuffers;\n    s32 unusedOut;\n    u32 i;\n    s32 result;\n    Entry *oldEntries;\n\n    for (i = 0; i < owner->table->count; i++) {\n        if (owner->table->entries[i].flags & 2) {\n            owner->table->entries[i].flags &= 0xFFFD;\n            memcpy(&spareEntryTable[i], &owner->table->entries[i], 6);\n        }\n    }\n    result = advanceModelAnimFrame(owner->table, (s32)spareEntryTable, owner->table->unk18, &swapBuffers, &unusedOut) == 0;\n    if (swapBuffers != 0) {\n        oldEntries = owner->table->entries;\n        owner->table->entries = spareEntryTable;\n        spareEntryTable = oldEntries;\n    }\n    return result;\n}\n",
+  "90d49babb9a7b143ad6d1bd01b2afbd5c503c843c298ac57306ed5e2eaceab6e": "void cordicSinCos(f64, f64 *, f64 *);\n\n/* Returns sin(x) for a double: reduces x to the range [-pi/2, pi/2] by whole half turns, then evaluates it with cordicSinCos. */ f64 sinF64(f64 x) {\n    f64 sinPart;\n    f64 cosPart;\n    f64 angle;\n    f64 quotient;\n    f64 result;\n    s32 halfTurns;\n\n    quotient = x / 3.14159265358979323846;\n    halfTurns = (s32) (quotient + (x >= 0.0 ? 0.5 : -0.5));\n    angle = x - (f64) halfTurns * 3.14159265358979323846;\n    if (angle < 1e-8 && angle > -1e-8) {\n        return angle;\n    }\n    cordicSinCos(angle, &sinPart, &cosPart);\n    result = sinPart;\n    if (halfTurns & 1) {\n        result = -result;\n    }\n    return result;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
