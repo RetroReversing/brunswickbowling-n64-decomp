@@ -12668,75 +12668,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a90d9ddb54a665c24f972eeed0b5b07190ef2c6f67381ef832753e66bc38b006"
  },
  {
-  "function": "initAudio",
-  "text": "Profile probe: this saved C scores 3059 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3428 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345719.825381,
-  "score_before": 3428,
-  "score_after": 3059
- },
- {
-  "function": "initAudio",
-  "text": "Profile probe: this saved C scores 3055 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3424 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796383560.3520231,
-  "score_before": 3424,
-  "score_after": 3055
- },
- {
-  "function": "initAudio",
-  "text": "Profile probe: this saved C scores 1218 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1956 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002380.775954,
-  "score_before": 1956,
-  "score_after": 1218,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
- },
- {
-  "function": "initAudio",
-  "text": "WARNING saved 1956 source declares pointer-valued D_80097040 as an array. Thus its null check compares a fixed symbol address, first allocation result is written to an uninitialized local instead of the target global, and config slot 4 is not loaded on the non-allocation path. Target ends by writing separate global D_80097044. Its func_8005B0BC callee overwrites a1 before using it; target a1 is a staging value, not evidence of a second formal. Original source /tmp/brunswick-terra3aj-evidence/inherited.c.",
-  "by": "manual-8c00bf2413224593",
-  "created_at": 1797128206.587329,
-  "score_before": 4069,
-  "score_after": 1956,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
- },
- {
-  "function": "initAudio",
-  "text": "Corrected pointer-global attempt 184683625255 scores 2513 vs invalid saved 1956; source /tmp/brunswick-terra3aj-evidence/corrected.c. It stores first allocation into D_80097040, reads that global on both paths for config slot 4, and writes separate D_80097044 at exit. Remaining allocator/config/ROM symbol contracts and pointer representations need proof. Historical source warning still applies.",
-  "by": "manual-8c00bf2413224593",
-  "created_at": 1797128242.720334,
-  "score_before": 1956,
-  "score_after": 1956,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
- },
- {
-  "function": "initAudio",
-  "text": "Important stack-value caveat: target passes sp+0x10 to func_8005B0BC; that callee unconditionally loads config+0x40 (caller sp+0x50) near entry, but caller target has no store to sp+0x50 before the call. C sp10[16] is uninitialized, and an s32 read of indeterminate automatic storage is undefined even though machine code consumes the preexisting stack word. Do not invent an initialization; establish stack/ABI evidence or model explicitly. Both saved and corrected sources retain this caveat.",
-  "by": "manual-8c00bf2413224593",
-  "created_at": 1797128299.13806,
-  "score_before": 1956,
-  "score_after": 1956,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
- },
- {
-  "function": "initAudio",
-  "text": "func_8004CDEC target returns an aligned arena address or zero; target stores first result to D_80097040 and second to D_800A2110. func_8005B0BC overwrites incoming a1 before reading it, though caller target stages a1 for the config word. The wrapper target does not use incoming a0; one matched caller passes 1, but original declaration and indirect caller coverage remain uncertain. Target-order source /tmp/terra3aj-order.c scores 806 SN281 diagnostic, versus 721 for corrected source, and retains unresolved config[16] stack input.",
-  "by": "manual-8c00bf2413224593",
-  "created_at": 1797128375.632619,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
- },
- {
-  "function": "initAudio",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1218 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1956 under its own settings, so func_80052AF4 now builds with it (this function only; score 1218). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268279.087744,
-  "score_before": 1956,
-  "score_after": 1218
- },
- {
   "function": "func_80033E48",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), the saved C scores 9755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20700,74 @@
   "created_at": 1797268280.599145,
   "score_before": 2341,
   "score_after": 1656
+ },
+ {
+  "function": "initAudio",
+  "text": "Profile probe: this saved C scores 3059 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3428 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345719.825381,
+  "score_before": 3428,
+  "score_after": 3059
+ },
+ {
+  "function": "initAudio",
+  "text": "Profile probe: this saved C scores 3055 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 3424 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796383560.3520231,
+  "score_before": 3424,
+  "score_after": 3055
+ },
+ {
+  "function": "initAudio",
+  "text": "Profile probe: this saved C scores 1218 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1956 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002380.775954,
+  "score_before": 1956,
+  "score_after": 1218,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
+ },
+ {
+  "function": "initAudio",
+  "text": "WARNING saved 1956 source declares pointer-valued D_80097040 as an array. Thus its null check compares a fixed symbol address, first allocation result is written to an uninitialized local instead of the target global, and config slot 4 is not loaded on the non-allocation path. Target ends by writing separate global D_80097044. Its func_8005B0BC callee overwrites a1 before using it; target a1 is a staging value, not evidence of a second formal. Original source /tmp/brunswick-terra3aj-evidence/inherited.c.",
+  "by": "manual-8c00bf2413224593",
+  "created_at": 1797128206.587329,
+  "score_before": 4069,
+  "score_after": 1956,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
+ },
+ {
+  "function": "initAudio",
+  "text": "Corrected pointer-global attempt 184683625255 scores 2513 vs invalid saved 1956; source /tmp/brunswick-terra3aj-evidence/corrected.c. It stores first allocation into D_80097040, reads that global on both paths for config slot 4, and writes separate D_80097044 at exit. Remaining allocator/config/ROM symbol contracts and pointer representations need proof. Historical source warning still applies.",
+  "by": "manual-8c00bf2413224593",
+  "created_at": 1797128242.720334,
+  "score_before": 1956,
+  "score_after": 1956,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
+ },
+ {
+  "function": "initAudio",
+  "text": "Important stack-value caveat: target passes sp+0x10 to func_8005B0BC; that callee unconditionally loads config+0x40 (caller sp+0x50) near entry, but caller target has no store to sp+0x50 before the call. C sp10[16] is uninitialized, and an s32 read of indeterminate automatic storage is undefined even though machine code consumes the preexisting stack word. Do not invent an initialization; establish stack/ABI evidence or model explicitly. Both saved and corrected sources retain this caveat.",
+  "by": "manual-8c00bf2413224593",
+  "created_at": 1797128299.13806,
+  "score_before": 1956,
+  "score_after": 1956,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
+ },
+ {
+  "function": "initAudio",
+  "text": "func_8004CDEC target returns an aligned arena address or zero; target stores first result to D_80097040 and second to D_800A2110. func_8005B0BC overwrites incoming a1 before reading it, though caller target stages a1 for the config word. The wrapper target does not use incoming a0; one matched caller passes 1, but original declaration and indirect caller coverage remain uncertain. Target-order source /tmp/terra3aj-order.c scores 806 SN281 diagnostic, versus 721 for corrected source, and retains unresolved config[16] stack input.",
+  "by": "manual-8c00bf2413224593",
+  "created_at": 1797128375.632619,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9d1ba11e87dcf88e1995824b5e47c3e89726551f107d70284b0933ff790ba4e6"
+ },
+ {
+  "function": "initAudio",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1218 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1956 under its own settings, so func_80052AF4 now builds with it (this function only; score 1218). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268279.087744,
+  "score_before": 1956,
+  "score_after": 1218
  }
 ]

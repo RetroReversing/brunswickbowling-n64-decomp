@@ -130950,10 +130950,10 @@
     "platform": "n64",
     "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
    },
-   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
-   "recorded_at": 1798096552.8739378,
-   "attempt_id": 184683633002,
-   "source_sha256": "ca48227402886d53bc76e4b8fd4d08714ca91acf7faeb7322b65deae000fa01d",
+   "symbols_sha256": "1b2b357dec42a9eabeea54c55fbbf22ed80354a68c3d0f131a381a3079121556",
+   "recorded_at": 1798171857.2724311,
+   "attempt_id": 184683633742,
+   "source_sha256": "30e57d9767ffa8ce3f29b7579c492fb92fcc56261719b3e043f00248f35d0f54",
    "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
    "context_version": 1,
    "compiler": {
@@ -130972,7 +130972,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -130995,7 +130995,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -131004,34 +131004,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
@@ -163632,7 +163604,8 @@
   "fee144b96b66be971c3a819e00877d48da9c1b61f04daf1cfc2091b8db1bbef0": "typedef struct { u32 w0; u32 w1; } Gfx;\nextern Gfx *gfxDlCursor;\nextern s32 D_80095B20;\ntypedef struct { u8 pad[0x74]; s16 x; s16 y; s16 w; s16 h; } View;\nextern View blackFillObj;\n\n#define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n\n/* Appends the render-state setup and a fill rectangle covering blackFillObj to the\n   display list at gfxDlCursor, then advances the cursor. */\nvoid emitBlackFillRectDl(void) {\n    Gfx *dl;\n    View *rect;\n\n    D_80095B20 = 0;\n    dl = gfxDlCursor;\n    CMD(dl++, 0xE7000000, 0);\n    CMD(dl++, 0xBA001402, 0);\n    CMD(dl++, 0xB900031D, 0x0F0A4020);\n    CMD(dl++, 0xB9000201, 4);\n    CMD(dl++, 0xEE000000, 0xFFFC0000);\n    CMD(dl++, 0xFA000000, 0);\n    CMD(dl++, 0xFCFFFFFF, 0xFFFDF6FB);\n    rect = &blackFillObj;\n    CMD(dl++, 0xF6000000 | (((rect->x + rect->w - 1) & 0x3FF) << 14) | (((rect->y + rect->h - 1) & 0x3FF) << 2),\n        ((rect->x & 0x3FF) << 14) | ((rect->y & 0x3FF) << 2));\n    CMD(dl++, 0xE7000000, 0);\n    gfxDlCursor = dl;\n}\n",
   "786ff998d4c6b5026a5a53fc0837ffd8d8e0fb51711a0ae1bf1378c16360b801": "typedef struct { u8 pad0[0x14]; s16 x; s16 y; u8 pad18[0xA]; s16 titleX; s16 titleY; s16 w; s16 h; } Panel;\ntypedef struct { s32 a; s32 mode; } HudState;\nextern HudState hudRec;\nvoid drawHudRec();\nvoid drawHudRecColored();\n\n/* Draws a HUD panel at the panel's position: a coloured background, the title bar at its\n   offset, then the right and bottom edges as shaded strips. */\nvoid drawHudPanelFrame(Panel *panel) {\n    s32 width;\n\n    hudRec.mode = 9;\n    drawHudRecColored(&hudRec, panel->x, panel->y, 0x15E, 0x8A, 0x20, 0x20, 0x40, 0);\n    hudRec.mode = 2;\n    width = panel->w;\n    drawHudRec(&hudRec, panel->x + panel->titleX, panel->y + panel->titleY, 0, width, panel->h, 0x70, 0x80, 0xA0, 0, 0);\n    width = 8;\n    drawHudRec(&hudRec, panel->x + 0x15E, panel->y + 3, 0, width, 0x87, 8, 8, 8, 1, 0);\n    width = 0x15E;\n    drawHudRec(&hudRec, panel->x + 8, panel->y + 0x8A, 0, width, 3, 8, 8, 8, 1, 0);\n    hudRec.mode = 0;\n}\n",
   "5f74f81d655b3ed286e992ce4801a4bb4c4e0d35c4840ff48ddd363014c4580b": "s32 setTempoEventLayout();\ns32 refreshScrollWindow();\nvoid *findFirstSetBitEntry();\ns32 sprintfToBuffer();\ntypedef struct { char pad0[0x18]; u8 type; char pad19[0x2C - 0x19]; u8 mask; char pad2D[0x5C - 0x2D]; } PlayerName;\ntypedef struct { char pad0[0x14]; char name[0x1C4 - 0x14]; } PlayerRec;\ntypedef struct { char pad0[0x4C]; } Tempo;\ntypedef struct { char *text; char pad4[0xC]; } Entry;\ntypedef struct { char pad0[0x20]; s16 x20; char pad22[0x2E]; char text[1][0x20]; } Menu;\nextern char D_80078694[];\nextern char D_8007869C[];\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\nextern PlayerName playerNames[];\nextern Tempo tempoEventTable[];\nextern char D_8008AFB0[];\nextern Entry D_8008E670[];\nextern char voiceSlotFlags[];\n\n/* Fills the menu's text lines with one entry per player (the name, prefixed by the\n   controller it is assigned to when it is not the human player), points the entry table\n   at them, then lays out the tempo rows of the human players. */\nvoid buildPlayerMenuEntries(Menu *menu)\n{\n  s32 i;\n  s32 j;\n\n  i = 0;\n  for (;;) {\n    if (i < pakSlotIndex) {\n      PlayerName *name = &playerNames[i];\n      PlayerRec *rec = &playerRecs[i];\n    if ((name->type ^ 2) == 0)\n    {\n      sprintfToBuffer(menu->text[i], D_80078694, rec->name);\n    }\n    else\n    {\n      sprintfToBuffer(menu->text[i], D_8007869C, findFirstSetBitEntry(voiceSlotFlags, name->mask), rec->name);\n    }\n    D_8008E670[i].text = menu->text[i];\n    i++;\n    continue;\n    }\n    break;\n  }\n  refreshScrollWindow(menu, menu->x20);\n  j = 0;\n  for (;;) {\n    if (j < pakSlotIndex) {\n      if ((playerNames[j].type ^ 2) == 0)\n      {\n        setTempoEventLayout(&tempoEventTable[j], D_8008AFB0, -1, -1, 2);\n      }\n      j++;\n      continue;\n    }\n    break;\n  }\n}\n",
-  "5670f0fe202c40f7ff33992dabbf7368f3c160d00c2a29612350d71d3f144ae2": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid formatOrdinal(char *, s32); /* matched callee */\nM2C_UNK drawHudPanelFrame();                            /* extern */\nM2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */\nM2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s8 *, s8 *); /* extern */\nextern M2C_UNK D_80076918;\nextern s32 currentPlayer;\nextern s32 playerEntries[];\nextern s32 D_80082760;\nextern M2C_UNK assignControllerText;\n\ntypedef struct {\n    char pad0[0x18];\n    s32 m18;\n} Rec_func_8002BA18_arg0;\ntypedef struct {\n    char pad0[0x4];\n    s32 m4;\n    char pad8[0x4];\n    s32 mC;\n} Rec_func_8002BA18_D_8008B3C8;\nextern Rec_func_8002BA18_D_8008B3C8 D_8008B3C8;\n\n/* Draws the tourney and season line for the current player when the panel is active. */ void drawTourneySeasonLabel(void *panel) {\n    u8 tourneyText[0x40];\n    u8 tourneyOrdinal[0x10];\n    u8 seasonOrdinal[0x18];\n    M2C_UNK *title;\n    s32 tourneyIndex;\n    s32 showLabel;\n\n    drawHudPanelFrame();\n    showLabel = 0;\n    if (D_80082760 != 0) {\n        showLabel = (((Rec_func_8002BA18_arg0 *) panel)->m18) == 0;\n    }\n    if (showLabel != 0) {\n        tourneyIndex = D_8008B3C8.m4;\n        title = *(s32 *)((tourneyIndex * 4) + D_8008B3C8.mC);\n        *(M2C_UNK **)(seasonOrdinal + 0x10) = title;\n        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x83, *(M2C_UNK **)(seasonOrdinal + 0x10));\n        formatOrdinal(tourneyOrdinal, tourneyIndex + 1);\n        formatOrdinal(seasonOrdinal, (M2C_FIELD(playerEntries[currentPlayer], s8 *, 0x2F) + 1) % 100000);\n        sprintfToBuffer(tourneyText, &D_80076918, tourneyOrdinal, seasonOrdinal);\n        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x8E, tourneyText);\n    }\n}\n"
+  "5670f0fe202c40f7ff33992dabbf7368f3c160d00c2a29612350d71d3f144ae2": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid formatOrdinal(char *, s32); /* matched callee */\nM2C_UNK drawHudPanelFrame();                            /* extern */\nM2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */\nM2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s8 *, s8 *); /* extern */\nextern M2C_UNK D_80076918;\nextern s32 currentPlayer;\nextern s32 playerEntries[];\nextern s32 D_80082760;\nextern M2C_UNK assignControllerText;\n\ntypedef struct {\n    char pad0[0x18];\n    s32 m18;\n} Rec_func_8002BA18_arg0;\ntypedef struct {\n    char pad0[0x4];\n    s32 m4;\n    char pad8[0x4];\n    s32 mC;\n} Rec_func_8002BA18_D_8008B3C8;\nextern Rec_func_8002BA18_D_8008B3C8 D_8008B3C8;\n\n/* Draws the tourney and season line for the current player when the panel is active. */ void drawTourneySeasonLabel(void *panel) {\n    u8 tourneyText[0x40];\n    u8 tourneyOrdinal[0x10];\n    u8 seasonOrdinal[0x18];\n    M2C_UNK *title;\n    s32 tourneyIndex;\n    s32 showLabel;\n\n    drawHudPanelFrame();\n    showLabel = 0;\n    if (D_80082760 != 0) {\n        showLabel = (((Rec_func_8002BA18_arg0 *) panel)->m18) == 0;\n    }\n    if (showLabel != 0) {\n        tourneyIndex = D_8008B3C8.m4;\n        title = *(s32 *)((tourneyIndex * 4) + D_8008B3C8.mC);\n        *(M2C_UNK **)(seasonOrdinal + 0x10) = title;\n        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x83, *(M2C_UNK **)(seasonOrdinal + 0x10));\n        formatOrdinal(tourneyOrdinal, tourneyIndex + 1);\n        formatOrdinal(seasonOrdinal, (M2C_FIELD(playerEntries[currentPlayer], s8 *, 0x2F) + 1) % 100000);\n        sprintfToBuffer(tourneyText, &D_80076918, tourneyOrdinal, seasonOrdinal);\n        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x8E, tourneyText);\n    }\n}\n",
+  "30e57d9767ffa8ce3f29b7579c492fb92fcc56261719b3e043f00248f35d0f54": "u32 allocFromHeapTop(s32 size, s32 align);\nvoid dmaReadUnaligned(s32 romAddr, s32 dstAddr, u32 size);\nvoid initAudioDriver(void *audioConfig);\nvoid setAudioMixLevels(s32 levelMask, s16 level);\nvoid pushValueEvent(s32 value);\nextern u32 audioHeap;\nextern s32 audioReady;\nextern u8 D_8009DB88[];\nextern u32 audioBuf;\nextern u8 audioBank[];\nextern u8 D_B0099200[];\nextern u8 D_B009A704[];\nextern u8 D_B009A800[];\nextern u8 D_B0287900[];\nextern u8 D_B0287C3E[];\n\ntypedef struct {\n    s32 f0;\n    s32 f4;\n    u8 *f8;\n    s32 fC;\n    u32 heap;\n    s32 heapSize;\n    u32 buf;\n    u8 *sfx;\n    u8 *bank;\n    s32 f24;\n    s32 f28;\n    s32 f2C;\n    s32 f30;\n    s32 f34;\n    s32 f38;\n    s32 f3C;\n    s32 f40;\n    s32 f44;\n} AudioConfig;\n\n/* Brings up the sound system once: reserves the heap and work buffer, copies the sound\n   bank and sfx tables from ROM, initializes the audio driver with its configuration, sets\n   the mix levels and marks audio as ready. */\nvoid initAudio(void) {\n    AudioConfig config;\n\n    if (audioHeap == 0) {\n        audioHeap = allocFromHeapTop(0x29810, 0x40);\n        audioBuf = allocFromHeapTop(0x2000, 0x10);\n    }\n    dmaReadUnaligned((s32)D_B0099200, audioBuf, D_B009A704 - D_B0099200);\n    dmaReadUnaligned((s32)D_B0287900, (s32)audioBank, D_B0287C3E - D_B0287900);\n    config.f0 = 0;\n    config.f4 = 0x10;\n    config.f8 = D_8009DB88;\n    config.fC = 0x28;\n    config.f24 = 0x40;\n    config.heap = audioHeap;\n    config.heapSize = 0x29810;\n    config.buf = audioBuf;\n    config.sfx = D_B009A800;\n    config.bank = audioBank;\n    config.f2C = 0x2B11;\n    config.f28 = 0x100;\n    config.f30 = 0x1000;\n    config.f34 = 1;\n    config.f38 = 0x24;\n    config.f3C = 0x800;\n    initAudioDriver(&config);\n    setAudioMixLevels(1, 0x3FFF);\n    setAudioMixLevels(2, 0x3FFF);\n    pushValueEvent(0);\n    audioReady = 1;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
