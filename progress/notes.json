@@ -10496,66 +10496,6 @@
   "score_after": 1705
  },
  {
-  "function": "buildCurrentSelectMenu",
-  "text": "Profile probe: this saved C scores 1693 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2111 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345697.076307,
-  "score_before": 2111,
-  "score_after": 1693
- },
- {
-  "function": "buildCurrentSelectMenu",
-  "text": "Profile probe: this saved C scores 1693 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2111 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796373807.096162,
-  "score_before": 2111,
-  "score_after": 1693
- },
- {
-  "function": "buildCurrentSelectMenu",
-  "text": "Profile probe: this saved C scores 1443 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1861 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002323.607031,
-  "score_before": 1861,
-  "score_after": 1443,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
- },
- {
-  "function": "buildCurrentSelectMenu",
-  "text": "Hand-off of func_8003C1EC: best 1861 (42 differing rows) in /tmp/dd-br-dec11-6o/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | sw $ra, 0x3c($sp)\n  r | sw $ra, 0x38($sp) | sw $s2, 0x38($sp)\n  r | lui $v1, %hi(D_8008D9EC) | lui $s1, %hi(D_8008D9EC)\n  r | addiu $s1, $v1, %lo(D_8008D9EC) | addiu $s1, $s1, %lo(D_8008D9EC)\n  i | bnez $v0, 0xb8 | bnez $v0, 0xbc\n  > |  | nop\n  i | lui $a0, %hi(D_8008E9B0) | lui $a1, %hi(D_800786A8)\n  i | addiu $a0, $s1, 0x20 | addiu $a1, $a1, %lo(D_800786A8)\n  < | lui $a1, %hi(D_800786A8) | \n  i | addiu $a1, $a1, %lo(D_800786A8) | addiu $a0, $s1, 0x20\n  o |  | lui $a1, %hi(D_800786B8)\n  i | addiu $a0, $s1, 0x60 | addiu $a1, $a1, %lo(D_800786B8)\n  o | lui $a1, %hi(D_800786B8) | \n  i | addiu $a1, $a1, %lo(D_800786B8) | addiu $a0, $s1, 0x60\n  i | addiu $a0, $s1, 0x80 | addiu $s0, $zero, 7\n  > |  | addiu $a1, $a1, %lo(D_800786CC)\n  i | addiu $a1, $a1, %lo(D_800786CC) | addiu $a0, $s1, 0x80\n  > |  | lui $a1, %hi(D_800786DC)\n  > |  | addiu $a1, $a1, %lo(D_800786DC)\n  o |  | jal sprintfToBuffer\n  i | lui $a1, %hi(D_800786DC) | lui $a1, %hi(D_800786EC)\n  o | jal sprintfToBuffer | \n  i | addiu $a1, $a1, %lo(D_800786DC) | addiu $a1, $a1, %lo(D_800786EC)\n  < | addiu $s0, $zero, 7 | \n  < | addiu $a0, $s1, 0xc0 | \n  < | lui $a1, %hi(D_800786EC) | \n  i | addiu $a1, $a1, %lo(D_800786EC) | addiu $a0, $s1, 0xc0\n  o |  | lbu $a1, 0x2c($s0)\n  > |  | lui $a0, %hi(D_8008E9B0)\n  o | lbu $a1, 0x2c($s0) | \n  i | sb $zero, 0x40($s1) | sb $zero, ($s2)\n  o |  | lui $a1, %hi(D_80078720)\n  i | addiu $a0, $s1, 0x80 | addiu $a1, $a1, %lo(D_80078720)\n  o | lui $a1, %hi(D_80078720) | \n  i | addiu $a1, $a1, %lo(D_80078720) | addiu $a0, $s1, 0x80\n  r | lui $v0, %hi(D_80083A70) | lui $a0, %hi(D_80083A70)\n  > |  | lw $a0, %lo(D_80083A70)($a0)\n  < | lw $a0, %lo(D_80083A70)($v0) | \n  s | lw $ra, 0x38($sp) | lw $ra, 0x3c($sp)\n  i | lw $s1, 0x34($sp) | lw $s2, 0x38($sp)\n  ... 2 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $v1 (2 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $s2 where the target has $ra (1 row):\n  why not $ra: $ra was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $v0 (1 row):\n  why not $v0: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 120 sets $a0 as argument 1 of the call to func_8003FE3C (insn 124), C line 59 while pseudo 73 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 132 sets $a0 as argument 1 of the call to sprintfToBuffer (insn 138), C lines 46, 48, 51 while pseudo 73 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 148 sets $a0 as argument 1 of the call to sprintfToBuffer (insn 152), C lines 46, 48, 51 while pseudo 73 is live: move that argument's computation or the value's last use.\n  cause: call-result copy: insn 11 takes a copy of the result ($v0) of the call to func_80023DC0 (insn 9), C line 45.\n\nTried (approach: score):\n  - saved KMC best recheck: 1861 (80 target insns, candidate 83)\n  - incoming s32 argument, matching func_80023DC0 prototype, D_8008DA2C direct-store and buffer cursor rewrite: 2445 KMC; SN diagnostic 1591\n  - matched prototypes for func_8003FE3C, sprintfToBuffer, func_80029B08 plus caller-supported argument and separate D_8008DA2C: 2445 KMC; identical assembly to prior variant\n  - only var_a0/var_a1 changed from s32* to char*: 1861 KMC, same score as best but different rows\n  - unmodified saved best under SN GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: compiler_experiments trial d34142afb171342e253d score 1443\n  - interfa",
-  "by": "manual-103db4d9b2354f66",
-  "created_at": 1797020153.194738,
-  "score_before": 2493,
-  "score_after": 1861,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
- },
- {
-  "function": "buildCurrentSelectMenu",
-  "text": "handed off at 1861: see the note (6 approaches tried)",
-  "by": "manual-103db4d9b2354f66",
-  "created_at": 1797020154.9522078,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
- },
- {
-  "function": "buildCurrentSelectMenu",
-  "text": "Not matched. Best stays 1861 under the function's own profile (saved). Recorded 1443 under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is the closest; use it.\n\nTried this claim: a plain-C rewrite (char* temp, D_8008D9EC[0x40]=0 instead of the struct view). It scores 2733 (65.8%) under the function's profile, worse than 1861.\n\nDiff: the target frame is -0x40 with ra/s1/s0 at 0x38/0x34/0x30. Candidates use -0x20. The target loads lui $v1 then addiu $s1,$v1,%lo(D_8008D9EC); candidates use lui $s1. The target's D_800786A8 load comes after the lui $a0,%hi(D_8008E9B0) row. Candidate's sprintf arg order is off. Also raw address mismatch at row 72: target 0x80078710 vs candidate 0x80078720, so D_80078710 and D_80078720 are swapped or mis-ordered in the calls.\n\nNext step: under sn-n64-281, pad the locals so the frame reaches 0x40. Check the D_80078710/D_80078720 call order against the target at row 72. Untested.",
-  "by": "claude-haiku-69",
-  "created_at": 1797221554.402467,
-  "score_before": 1861,
-  "score_after": 1861,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
- },
- {
-  "function": "buildCurrentSelectMenu",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1443 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1861 under its own settings, so func_8003C1EC now builds with it (this function only; score 1443). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268114.811456,
-  "score_before": 1861,
-  "score_after": 1443
- },
- {
   "function": "func_80049A0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted to stop cleanly within this session's effort budget. The auto-supplied m2c draft has a broken loop (a nonsense \"__repair_update_run\" line and a placeholder var_t3 step), so it needs a rewrite from the assembly, not tuning. Next step: read get_assembly, rewrite the nested loop, then compile_and_diff.",
   "by": "claude-haiku-68",
@@ -20769,5 +20709,65 @@
   "created_at": 1797284498.6664698,
   "score_before": 5510,
   "score_after": 8143
+ },
+ {
+  "function": "buildCurrentSelectMenu",
+  "text": "Profile probe: this saved C scores 1693 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2111 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345697.076307,
+  "score_before": 2111,
+  "score_after": 1693
+ },
+ {
+  "function": "buildCurrentSelectMenu",
+  "text": "Profile probe: this saved C scores 1693 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2111 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796373807.096162,
+  "score_before": 2111,
+  "score_after": 1693
+ },
+ {
+  "function": "buildCurrentSelectMenu",
+  "text": "Profile probe: this saved C scores 1443 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1861 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002323.607031,
+  "score_before": 1861,
+  "score_after": 1443,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
+ },
+ {
+  "function": "buildCurrentSelectMenu",
+  "text": "Hand-off of func_8003C1EC: best 1861 (42 differing rows) in /tmp/dd-br-dec11-6o/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | sw $ra, 0x3c($sp)\n  r | sw $ra, 0x38($sp) | sw $s2, 0x38($sp)\n  r | lui $v1, %hi(D_8008D9EC) | lui $s1, %hi(D_8008D9EC)\n  r | addiu $s1, $v1, %lo(D_8008D9EC) | addiu $s1, $s1, %lo(D_8008D9EC)\n  i | bnez $v0, 0xb8 | bnez $v0, 0xbc\n  > |  | nop\n  i | lui $a0, %hi(D_8008E9B0) | lui $a1, %hi(D_800786A8)\n  i | addiu $a0, $s1, 0x20 | addiu $a1, $a1, %lo(D_800786A8)\n  < | lui $a1, %hi(D_800786A8) | \n  i | addiu $a1, $a1, %lo(D_800786A8) | addiu $a0, $s1, 0x20\n  o |  | lui $a1, %hi(D_800786B8)\n  i | addiu $a0, $s1, 0x60 | addiu $a1, $a1, %lo(D_800786B8)\n  o | lui $a1, %hi(D_800786B8) | \n  i | addiu $a1, $a1, %lo(D_800786B8) | addiu $a0, $s1, 0x60\n  i | addiu $a0, $s1, 0x80 | addiu $s0, $zero, 7\n  > |  | addiu $a1, $a1, %lo(D_800786CC)\n  i | addiu $a1, $a1, %lo(D_800786CC) | addiu $a0, $s1, 0x80\n  > |  | lui $a1, %hi(D_800786DC)\n  > |  | addiu $a1, $a1, %lo(D_800786DC)\n  o |  | jal sprintfToBuffer\n  i | lui $a1, %hi(D_800786DC) | lui $a1, %hi(D_800786EC)\n  o | jal sprintfToBuffer | \n  i | addiu $a1, $a1, %lo(D_800786DC) | addiu $a1, $a1, %lo(D_800786EC)\n  < | addiu $s0, $zero, 7 | \n  < | addiu $a0, $s1, 0xc0 | \n  < | lui $a1, %hi(D_800786EC) | \n  i | addiu $a1, $a1, %lo(D_800786EC) | addiu $a0, $s1, 0xc0\n  o |  | lbu $a1, 0x2c($s0)\n  > |  | lui $a0, %hi(D_8008E9B0)\n  o | lbu $a1, 0x2c($s0) | \n  i | sb $zero, 0x40($s1) | sb $zero, ($s2)\n  o |  | lui $a1, %hi(D_80078720)\n  i | addiu $a0, $s1, 0x80 | addiu $a1, $a1, %lo(D_80078720)\n  o | lui $a1, %hi(D_80078720) | \n  i | addiu $a1, $a1, %lo(D_80078720) | addiu $a0, $s1, 0x80\n  r | lui $v0, %hi(D_80083A70) | lui $a0, %hi(D_80083A70)\n  > |  | lw $a0, %lo(D_80083A70)($a0)\n  < | lw $a0, %lo(D_80083A70)($v0) | \n  s | lw $ra, 0x38($sp) | lw $ra, 0x3c($sp)\n  i | lw $s1, 0x34($sp) | lw $s2, 0x38($sp)\n  ... 2 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s1 where the target has $v1 (2 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $s2 where the target has $ra (1 row):\n  why not $ra: $ra was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $v0 (1 row):\n  why not $v0: its own copy preference for $a0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: conflict: insn 120 sets $a0 as argument 1 of the call to func_8003FE3C (insn 124), C line 59 while pseudo 73 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 132 sets $a0 as argument 1 of the call to sprintfToBuffer (insn 138), C lines 46, 48, 51 while pseudo 73 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 148 sets $a0 as argument 1 of the call to sprintfToBuffer (insn 152), C lines 46, 48, 51 while pseudo 73 is live: move that argument's computation or the value's last use.\n  cause: call-result copy: insn 11 takes a copy of the result ($v0) of the call to func_80023DC0 (insn 9), C line 45.\n\nTried (approach: score):\n  - saved KMC best recheck: 1861 (80 target insns, candidate 83)\n  - incoming s32 argument, matching func_80023DC0 prototype, D_8008DA2C direct-store and buffer cursor rewrite: 2445 KMC; SN diagnostic 1591\n  - matched prototypes for func_8003FE3C, sprintfToBuffer, func_80029B08 plus caller-supported argument and separate D_8008DA2C: 2445 KMC; identical assembly to prior variant\n  - only var_a0/var_a1 changed from s32* to char*: 1861 KMC, same score as best but different rows\n  - unmodified saved best under SN GCC 2.8.1 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: compiler_experiments trial d34142afb171342e253d score 1443\n  - interfa",
+  "by": "manual-103db4d9b2354f66",
+  "created_at": 1797020153.194738,
+  "score_before": 2493,
+  "score_after": 1861,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
+ },
+ {
+  "function": "buildCurrentSelectMenu",
+  "text": "handed off at 1861: see the note (6 approaches tried)",
+  "by": "manual-103db4d9b2354f66",
+  "created_at": 1797020154.9522078,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
+ },
+ {
+  "function": "buildCurrentSelectMenu",
+  "text": "Not matched. Best stays 1861 under the function's own profile (saved). Recorded 1443 under sn-n64-281 (-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64) is the closest; use it.\n\nTried this claim: a plain-C rewrite (char* temp, D_8008D9EC[0x40]=0 instead of the struct view). It scores 2733 (65.8%) under the function's profile, worse than 1861.\n\nDiff: the target frame is -0x40 with ra/s1/s0 at 0x38/0x34/0x30. Candidates use -0x20. The target loads lui $v1 then addiu $s1,$v1,%lo(D_8008D9EC); candidates use lui $s1. The target's D_800786A8 load comes after the lui $a0,%hi(D_8008E9B0) row. Candidate's sprintf arg order is off. Also raw address mismatch at row 72: target 0x80078710 vs candidate 0x80078720, so D_80078710 and D_80078720 are swapped or mis-ordered in the calls.\n\nNext step: under sn-n64-281, pad the locals so the frame reaches 0x40. Check the D_80078710/D_80078720 call order against the target at row 72. Untested.",
+  "by": "claude-haiku-69",
+  "created_at": 1797221554.402467,
+  "score_before": 1861,
+  "score_after": 1861,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0e6b9d07f6b15a23cb390f87fa16245efca983d47fb62efd36e42afd3281767a"
+ },
+ {
+  "function": "buildCurrentSelectMenu",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1443 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1861 under its own settings, so func_8003C1EC now builds with it (this function only; score 1443). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268114.811456,
+  "score_before": 1861,
+  "score_after": 1443
  }
 ]
