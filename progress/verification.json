@@ -164802,6 +164802,80 @@
    "vram": 2147616516,
    "unit": "code_8000EBB0_020704",
    "mode": "rom"
+  },
+  "holdBallFrames": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "3f3af0bed2c7f92cb1497be2ebfa120ed733c3c6d4b95631ccb81fcc3a8e3183",
+   "recorded_at": 1798172810.6314318,
+   "attempt_id": 184683633807,
+   "source_sha256": "082c9f1cf62c457b35d896fe25901c9d0bc6a174f37f1ff7573f2513d6b99b29",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 501,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683593744",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "4fd7815cf5d22f97f50de45a127639e340d2113ae76d3a3c5d25bceb5489fa34",
+   "relocations_sha256": "3addd55c3bb2c92a298dbbd7aab2cf3665939c97c277d353a8682e388b361453",
+   "vram": 2147547496,
+   "unit": "local_source_184683593744",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -166950,7 +167024,8 @@
   "9b239bb975347a4e4957216f8b4abe7630ae4c7cfafa46ac53c4cb3a79a2270e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern int D_8008BAA4;\ns32 waitVoiceSlots();\nvoid listInsertAfter(s32 *, s32 **);\ns32 loadVoiceTables();\ns32 findLowestSetBit();\ns32 updateSoundVoice();\nextern char D_80082F00[];\nextern char gameState[];\nextern s32 *D_8008BA98;\nextern char voiceSlotBase[];\nextern char voiceSlotFlags[];\nextern s32 blinkTimer;\nextern char emptyRootObject7[];\n\nstruct GS { char pad[0x14]; s32 f14; };\n/* Initialises a sound voice object, starting the voice tables if requested, and links it into the voice list. */ void initSoundVoice(void *voice, s8 priority, s32 start) {\n    char *__base_D_8008E9B0;\n    s32 *stack_slots[12];\n\n    M2C_FIELD(voice, s32 *, 0x18) = start;\n    if (start != 0) {\n        if (((struct GS *) gameState)->f14 == 0) {\n            ((struct GS *) gameState)->f14 = blinkTimer;\n        }\n        waitVoiceSlots(D_80082F00);\n        loadVoiceTables(voiceSlotBase);\n        updateSoundVoice(emptyRootObject7);\n    }\n    stack_slots[2] = voice;\n    stack_slots[8] = voice;\n    stack_slots[6] = voice;\n    stack_slots[10] = D_8008BA98;\n    listInsertAfter(voice, &stack_slots[10]);\n    __base_D_8008E9B0 = voiceSlotFlags;\n    stack_slots[4] = stack_slots[6];\n    stack_slots[0] = stack_slots[2];\n    M2C_FIELD(voice, s8 *, 0x14) = priority;\n    M2C_FIELD(voice, s32 *, 0x1C) = 1;\n    M2C_FIELD(voice, s32 *, 0x20) = (s32) M2C_FIELD(((findLowestSetBit(__base_D_8008E9B0, M2C_FIELD(voice, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);\n}\n",
   "56dedb1e7a7a7ab6adf09edf7e0142b94600f70ef2233bd6407ea3cac31f53a9": "typedef struct { s32 pos; s16 value; u16 flags; u8 pad[8]; } Entry;\ntypedef struct { s32 unk0; u32 count; u8 pad8[0x10]; s32 unk18; s32 unk1C; Entry *entries; } Table;\ntypedef struct { u8 pad[0xC8]; Table *table; } Owner;\nextern Entry *spareEntryTable;\ns32 advanceModelAnimFrame(void *, s32, s32, s32 *, s32 *);\n\n/* Advances the owner's animated entry table: copies flagged entries into the spare table, steps the animation, and swaps the two tables if the step asks for it. */ s32 stepAnimEntryTable(Owner *owner) {\n    s32 swapBuffers;\n    s32 unusedOut;\n    u32 i;\n    s32 result;\n    Entry *oldEntries;\n\n    for (i = 0; i < owner->table->count; i++) {\n        if (owner->table->entries[i].flags & 2) {\n            owner->table->entries[i].flags &= 0xFFFD;\n            memcpy(&spareEntryTable[i], &owner->table->entries[i], 6);\n        }\n    }\n    result = advanceModelAnimFrame(owner->table, (s32)spareEntryTable, owner->table->unk18, &swapBuffers, &unusedOut) == 0;\n    if (swapBuffers != 0) {\n        oldEntries = owner->table->entries;\n        owner->table->entries = spareEntryTable;\n        spareEntryTable = oldEntries;\n    }\n    return result;\n}\n",
   "90d49babb9a7b143ad6d1bd01b2afbd5c503c843c298ac57306ed5e2eaceab6e": "void cordicSinCos(f64, f64 *, f64 *);\n\n/* Returns sin(x) for a double: reduces x to the range [-pi/2, pi/2] by whole half turns, then evaluates it with cordicSinCos. */ f64 sinF64(f64 x) {\n    f64 sinPart;\n    f64 cosPart;\n    f64 angle;\n    f64 quotient;\n    f64 result;\n    s32 halfTurns;\n\n    quotient = x / 3.14159265358979323846;\n    halfTurns = (s32) (quotient + (x >= 0.0 ? 0.5 : -0.5));\n    angle = x - (f64) halfTurns * 3.14159265358979323846;\n    if (angle < 1e-8 && angle > -1e-8) {\n        return angle;\n    }\n    cordicSinCos(angle, &sinPart, &cosPart);\n    result = sinPart;\n    if (halfTurns & 1) {\n        result = -result;\n    }\n    return result;\n}\n",
-  "cde8601d824fcfca39e12916d73ab10916fec338e4d2a44fb3642ee052eb4175": "extern s32 playerRecCount;\nextern char playerRecs[];\ns32 getPakEntry();\n\ntypedef struct {\n    u8 a;\n    u8 b;\n} PakId;\n\ntypedef struct {\n    u8 pad0[8];\n    PakId id;\n    u8 padA[0x1C4 - 0xA];\n} PlayerRec;\n\nstatic inline s32 isFreeEntry(PakId *id) {\n    return id->a == 0 && id->b == 0;\n}\n\nstatic inline s32 sameId(PakId *x, PlayerRec *r) {\n    PakId *y = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\n/* Returns 1 if every used entry of the given controller pak (up to 15) matches one of the known player records, else 0. */ s32 pakEntriesMatchPlayers(s32 pak) {\n    s32 entryIndex;\n    s32 recIndex;\n    s32 matched;\n    PakId *pakId;\n\n    entryIndex = 0;\n    while (1) {\n        if (entryIndex >= 15) {\n            break;\n        }\n        pakId = (PakId *) getPakEntry(pak, entryIndex);\n        if (isFreeEntry(pakId)) {\n            break;\n        }\n        matched = 0;\n        recIndex = 0;\n        while (1) {\n            if (recIndex >= playerRecCount) {\n                break;\n            }\n            if (sameId(pakId, &((PlayerRec *) playerRecs)[recIndex])) {\n                matched = 1;\n                break;\n            }\n            recIndex++;\n        }\n        entryIndex++;\n        if (!matched) {\n            return 0;\n        }\n    }\n    return 1;\n}\n"
+  "cde8601d824fcfca39e12916d73ab10916fec338e4d2a44fb3642ee052eb4175": "extern s32 playerRecCount;\nextern char playerRecs[];\ns32 getPakEntry();\n\ntypedef struct {\n    u8 a;\n    u8 b;\n} PakId;\n\ntypedef struct {\n    u8 pad0[8];\n    PakId id;\n    u8 padA[0x1C4 - 0xA];\n} PlayerRec;\n\nstatic inline s32 isFreeEntry(PakId *id) {\n    return id->a == 0 && id->b == 0;\n}\n\nstatic inline s32 sameId(PakId *x, PlayerRec *r) {\n    PakId *y = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\n/* Returns 1 if every used entry of the given controller pak (up to 15) matches one of the known player records, else 0. */ s32 pakEntriesMatchPlayers(s32 pak) {\n    s32 entryIndex;\n    s32 recIndex;\n    s32 matched;\n    PakId *pakId;\n\n    entryIndex = 0;\n    while (1) {\n        if (entryIndex >= 15) {\n            break;\n        }\n        pakId = (PakId *) getPakEntry(pak, entryIndex);\n        if (isFreeEntry(pakId)) {\n            break;\n        }\n        matched = 0;\n        recIndex = 0;\n        while (1) {\n            if (recIndex >= playerRecCount) {\n                break;\n            }\n            if (sameId(pakId, &((PlayerRec *) playerRecs)[recIndex])) {\n                matched = 1;\n                break;\n            }\n            recIndex++;\n        }\n        entryIndex++;\n        if (!matched) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
+  "082c9f1cf62c457b35d896fe25901c9d0bc6a174f37f1ff7573f2513d6b99b29": "typedef struct { s32 w[18]; } Rec48;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 blinkFrameIndices[];\nextern Rec48 *workBuffer;\nextern u16 workBufferNext;\n\n/* Holds the ball's last pose for three extra frames, each copied from the previous work entry with a duration of 0x10. */ void holdBallFrames(void) {\n    s32 frame;\n\n    for (frame = 1; frame < 4; frame++) {\n        blinkFrameIndices[blinkFrameCount] = workBufferNext;\n        D_8007B214[blinkFrameCount] = 0x10;\n        workBuffer[workBufferNext] = workBuffer[workBufferNext - 1];\n        workBufferNext++;\n        blinkFrameCount++;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
