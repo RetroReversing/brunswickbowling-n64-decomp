@@ -159705,6 +159705,80 @@
    "vram": 2147821760,
    "unit": "code_80044808_0527D0",
    "mode": "rom"
+  },
+  "buildTrianglePlane": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "2c79a4bdfdb9a246c182fbc6cbd76f62af9e12a1309c0380cc2a2cd37d2d02ed",
+   "recorded_at": 1798171047.4103591,
+   "attempt_id": 184683633710,
+   "source_sha256": "16d175aecc8944f9e381137b9ce3ef962317629b6774de1d04758c76e69db36f",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 482,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683593838",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "342b57f0f0aca05e317d6413043a0c46233cbc4f41ccab2cd34f2564e38e1b3b",
+   "relocations_sha256": "c13b7584760cfc010a91bae3327c739c9efbb9e257c27cd3628d7da57319bf10",
+   "vram": 2147568648,
+   "unit": "local_source_184683593838",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -161761,7 +161835,8 @@
   "cebc1fdb886f87086295599df3524740de9d895895ca50a66bb5e76ac9d32879": "s32 normalizeVec3d();\nextern f64 D_800734A0;\nextern f64 D_800734A8;\nextern char D_8007C508[];\n\ntypedef struct Rec_func_80010A28_a1 {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n} Rec_func_80010A28_a1;\ntypedef struct Rec_func_80010A28_a2 {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n} Rec_func_80010A28_a2;\ntypedef struct Rec_func_80010A28_rec {\n    u8 pad0[0x18];\n    f64 m18;\n    f64 m20;\n    f64 m28;\n    u8 pad30[0x20];\n    f64 m50;\n    f64 m58;\n    f64 m60;\n    f64 m68;\n    f64 m70;\n    f64 m78;\n} Rec_func_80010A28_rec;\n\n/* Applies a contact between two vectors to the body at index: the cross product of the two vectors becomes a torque on the body's spin, and the second vector moves its position. */\nvoid applyContactTorque(s32 index, void *vecA, void *vecB)\n{\n    s32 recOffset;\n    f64 cross[3];\n    f64 spinTerm;\n    f64 spinGain;\n    Rec_func_80010A28_rec *body;\n    Rec_func_80010A28_a1 *a1;\n    Rec_func_80010A28_a2 *a2;\n\n    a1 = (char *)vecA;\n    a2 = (char *)vecB;\n    recOffset = index * 0xC8;\n    normalizeVec3d(recOffset + (s32)D_8007C508);\n    cross[0] = (a1->m8 * a2->m10) - (a1->m10 * a2->m8);\n    cross[1] = (a1->m10 * a2->m0) - (a1->m0 * a2->m10);\n    cross[2] = (a1->m0 * a2->m8) - (a1->m8 * a2->m0);\n    body = (char *)D_8007C508 - 0x18 + recOffset;\n    spinTerm = ((body->m18 * cross[0]) + (body->m20 * cross[1]) + (body->m28 * cross[2])) * D_800734A0;\n    spinGain = D_800734A8;\n    body->m68 += spinTerm * body->m18;\n    body->m70 += spinTerm * body->m20;\n    body->m78 += spinTerm * body->m28;\n    body->m68 += cross[0] * spinGain;\n    body->m70 += cross[1] * spinGain;\n    body->m78 += cross[2] * spinGain;\n    body->m50 += a2->m0;\n    body->m58 += a2->m8;\n    body->m60 += a2->m10;\n}",
   "5888eb070a5e7cd9bf717a511e36193eb5b7b18f9ec62d351c419aabf6e0bed8": "typedef struct Link { struct Link *next; struct Link *prev; } Link;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct Obj {\n    Link link;\n    char pad8[0x10];\n    u16 cur;\n    s16 prev;\n    s16 alt;\n    s16 pad1E;\n    void *item;\n    s32 voice;\n    s32 clear28;\n    s32 clear2C;\n    s32 clear30;\n    s32 value;\n    s32 arg38;\n} Obj;\ntypedef struct Menu {\n    char head[0x20];\n    char rec[0x58E];\n    u16 sel;\n} Menu;\n\nextern Menu blinkListHead;\nextern char gameState[];\nextern char D_8008A328[];\nextern char D_8008ABE0[];\nextern char D_8008B470[];\nextern char pendingVoice[];\nextern s32 D_80082DAC;\nextern s32 D_80092524;\nextern s32 D_800925F0;\nextern s32 D_80092788;\nextern s32 D_80092854;\nextern s32 blinkActive;\nextern s16 blinkValue;\n\nvoid listInsertAfter(void *item, void **head);\nvoid blinkListProcess(void *);\nvoid setupPins(s32, s32);\nvoid resetFrameCounters(void *);\nvoid setupObjectFromRecord(void *, void *, s32);\nvoid setCurrentCamera(s32);\nvoid placeCountTile(void *, s32);\nvoid finishPendingVoice(void *, s32);\n\nstatic __inline__ char *nodeLinkOf(char *node)\n{\n    return node + 8;\n}\n\n/* Finishes a slot timeout: unlinks the slot from its list, moves its item into the game state list, selects the slot's current entry and resets the blink and camera state. */\nvoid finishSlotTimeout(Obj *slot)\n{\n    Slot slots[5];\n    void *headLink;\n    s32 i;\n    s32 value;\n    void *item;\n\n    slot->link.next->prev = slot->link.prev;\n    slot->link.prev->next = slot->link.next;\n    item = slot->item;\n    slots[1].p = item;\n    slots[4].p = item;\n    slots[3].p = item;\n    headLink = nodeLinkOf(gameState);\n    listInsertAfter(item, &headLink);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n\n    blinkListHead.sel = slot->cur;\n    if ((s16)slot->cur != slot->prev) {\n        blinkListProcess(&blinkListHead);\n        setupPins((s16)slot->cur, 0);\n        for (i = 0; i < 6; i++) {\n            resetFrameCounters(&D_8008A328[i * 0x18]);\n        }\n    } else {\n        setupPins(slot->alt, 0);\n    }\n    setupObjectFromRecord(D_8008B470, blinkListHead.rec, 0);\n    do {\n        D_80082DAC = 1;\n    } while (0);\n    if (slot->clear28 == 0) {\n        D_80092524 = 0;\n        D_800925F0 = 0;\n    }\n    if (slot->clear2C == 0) {\n        D_80092788 = 0;\n    }\n    if (slot->clear30 == 0) {\n        blinkActive = 0;\n    }\n    do {\n        D_80092854 = 1;\n    } while (0);\n    setCurrentCamera(slot->arg38);\n    value = slot->value;\n    blinkValue = value;\n    placeCountTile(D_8008ABE0, (s16)value);\n    if (slot->voice != 0) {\n        finishPendingVoice(pendingVoice, 1);\n    }\n    blinkListProcess(&blinkListHead);\n}",
   "7ee9f59fde8dc55e06adeebd489d52f644fbcc1f3d32c0718a94b65fa40ebf41": "typedef struct { u8 b[0x50]; } Entry;\ntypedef struct { u8 pad0[8]; u8 key[2]; u8 pad[0x1C4 - 10]; } PlayerRec;\ntypedef struct { u8 pad0[0x12BC]; Entry mine[6]; u8 pad1[0x168A - 0x12BC - 6 * 0x50]; Entry table[15]; } Save;\n\ns32 getPakEntry(s32, s32);\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\n\nstatic __inline__ s32 isEmpty(u8 *e)\n{\n    return e[0] == 0 && e[1] == 0;\n}\n\nstatic __inline__ s32 sameKey(u8 *e, PlayerRec *q, u8 *k)\n{\n    return e[0] == q->key[0] && e[1] == k[1];\n}\n\n/* For each player record, finds the save table entry with the same key and copies that player's own entry into it. Stops searching a player at the first empty entry. */\nvoid copyPlayerEntriesToSave(Save *save)\n{\n    s32 i;\n    s32 j;\n    s32 n;\n    u8 *ent;\n    PlayerRec *p;\n    u8 *key;\n\n    n = pakSlotIndex;\n    i = 0;\n    while (1) {\n        if (i >= n) {\n            break;\n        }\n        j = 0;\n        p = &playerRecs[i];\n        key = p->key;\n        while (1) {\n            if (j >= 15) {\n                break;\n            }\n            ent = (u8 *) getPakEntry((s32) save, j);\n            if (isEmpty(ent)) {\n                break;\n            }\n            if (sameKey(ent, p, key)) {\n                save->table[j] = save->mine[i];\n                break;\n            }\n            j++;\n        }\n        i++;\n    }\n}",
-  "a881bc4d43e8e8e37ed95f3e0a73b83e3ee22690e85ab3c933c18a9387810d3c": "typedef struct { s16 type; } Msg;\ntypedef struct {\n    u8 stack[0x21B0];\n    s32 mq[6];\n    s32 msgs[16];\n    s32 unk2208;\n    volatile s32 state;\n    s32 unk2210[4];\n} SpTaskState;\nvoid applyViModeScale(void);\nvoid fadeAllVoiceChannels(void);\ns32 osRecvMesg(void *, void *, s32);\nvoid osViBlack(s32);\ns32 readPendingCounter(void);\nu64 func_800570C0(u64, u64);\nu64 osGetTime(void);\nextern SpTaskState spTaskState;\nextern s32 colorBufferAddrs[];\nextern u32 D_8009DB6C;\nextern volatile u32 D_800A2108;\nextern u32 displaySlot;\nextern s32 gfxBufferIndex;\nextern volatile s32 gfxFrameCount;\nextern u64 lastFrameTick;\nextern volatile u32 spTaskFlag;\n\n/* Message loop for the graphics thread. Type 1 counts a finished RSP task and clears the busy state once the display has caught up; type 2 starts a task and records its frame time; type 4 fades the audio and blanks the screen for a mode change. */\nvoid gfxMessageThreadMain(void) {\n    Msg *msg;\n\n    for (;;) {\n        osRecvMesg(&spTaskState.mq, &msg, 1);\n        switch (msg->type) {\n        case 1:\n            spTaskFlag++;\n            D_800A2108++;\n            if (spTaskState.state == 3 && readPendingCounter() == colorBufferAddrs[gfxBufferIndex ^ 1] && spTaskFlag >= displaySlot) {\n                spTaskState.state = 0;\n            }\n            break;\n        case 2:\n            D_8009DB6C = (osGetTime() - lastFrameTick) * 64 / 3000;\n            spTaskState.state = 3;\n            gfxFrameCount--;\n            break;\n        case 4:\n            fadeAllVoiceChannels();\n            applyViModeScale();\n            gfxFrameCount += 2;\n            osViBlack(1);\n            break;\n        }\n    }\n}"
+  "a881bc4d43e8e8e37ed95f3e0a73b83e3ee22690e85ab3c933c18a9387810d3c": "typedef struct { s16 type; } Msg;\ntypedef struct {\n    u8 stack[0x21B0];\n    s32 mq[6];\n    s32 msgs[16];\n    s32 unk2208;\n    volatile s32 state;\n    s32 unk2210[4];\n} SpTaskState;\nvoid applyViModeScale(void);\nvoid fadeAllVoiceChannels(void);\ns32 osRecvMesg(void *, void *, s32);\nvoid osViBlack(s32);\ns32 readPendingCounter(void);\nu64 func_800570C0(u64, u64);\nu64 osGetTime(void);\nextern SpTaskState spTaskState;\nextern s32 colorBufferAddrs[];\nextern u32 D_8009DB6C;\nextern volatile u32 D_800A2108;\nextern u32 displaySlot;\nextern s32 gfxBufferIndex;\nextern volatile s32 gfxFrameCount;\nextern u64 lastFrameTick;\nextern volatile u32 spTaskFlag;\n\n/* Message loop for the graphics thread. Type 1 counts a finished RSP task and clears the busy state once the display has caught up; type 2 starts a task and records its frame time; type 4 fades the audio and blanks the screen for a mode change. */\nvoid gfxMessageThreadMain(void) {\n    Msg *msg;\n\n    for (;;) {\n        osRecvMesg(&spTaskState.mq, &msg, 1);\n        switch (msg->type) {\n        case 1:\n            spTaskFlag++;\n            D_800A2108++;\n            if (spTaskState.state == 3 && readPendingCounter() == colorBufferAddrs[gfxBufferIndex ^ 1] && spTaskFlag >= displaySlot) {\n                spTaskState.state = 0;\n            }\n            break;\n        case 2:\n            D_8009DB6C = (osGetTime() - lastFrameTick) * 64 / 3000;\n            spTaskState.state = 3;\n            gfxFrameCount--;\n            break;\n        case 4:\n            fadeAllVoiceChannels();\n            applyViModeScale();\n            gfxFrameCount += 2;\n            osViBlack(1);\n            break;\n        }\n    }\n}",
+  "16d175aecc8944f9e381137b9ce3ef962317629b6774de1d04758c76e69db36f": "typedef struct {\n    f64 x;\n    f64 y;\n    f64 z;\n} Vec3d;\n\ntypedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 d;\n    s32 ix;\n    s32 iy;\n    s32 iz;\n} PlaneCorner;\n\n/* Builds the plane through triangle a, b, c: stores its normal (edge cross product) and offset d, then records the corner of the 0/1 cube that lies furthest against the normal, in ix, iy, iz. */\nvoid buildTrianglePlane(PlaneCorner *plane, Vec3d a, Vec3d b, Vec3d c) {\n    Vec3d edgeAB;\n    Vec3d edgeAC;\n    Vec3d normal;\n    f32 minDist;\n    f32 dist;\n    s32 i;\n    s32 j;\n    s32 k;\n\n    edgeAB.x = b.x - a.x;\n    edgeAB.y = b.y - a.y;\n    edgeAB.z = b.z - a.z;\n    edgeAC.x = c.x - a.x;\n    edgeAC.y = c.y - a.y;\n    edgeAC.z = c.z - a.z;\n    normal.x = edgeAB.y * edgeAC.z - edgeAB.z * edgeAC.y;\n    normal.y = edgeAB.z * edgeAC.x - edgeAB.x * edgeAC.z;\n    normal.z = edgeAB.x * edgeAC.y - edgeAB.y * edgeAC.x;\n    plane->x = normal.x;\n    plane->y = normal.y;\n    plane->z = normal.z;\n    plane->d = normal.x * a.x + normal.y * a.y + normal.z * a.z;\n    minDist = 1.0e14f;\n    i = 0;\n    while (1) {\n        if (i >= 2) {\n            break;\n        }\n        j = 0;\n        while (1) {\n            if (j >= 2) {\n                break;\n            }\n            k = 0;\n            while (1) {\n                if (k >= 2) {\n                    break;\n                }\n                dist = i * plane->x + j * plane->y + k * plane->z;\n                if (dist < minDist) {\n                    minDist = dist;\n                    plane->ix = i;\n                    plane->iy = j;\n                    plane->iz = k;\n                }\n                k++;\n            }\n            j++;\n        }\n        i++;\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
