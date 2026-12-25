@@ -2802,14 +2802,6 @@
   "score_after": 16330
  },
  {
-  "function": "func_8000359C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 44057 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), the saved C scores 57965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345899.093437,
-  "score_before": 57965,
-  "score_after": 44057
- },
- {
   "function": "func_80044990",
   "text": "Profile probe: this saved C scores 26389 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 39045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2840,14 +2832,6 @@
   "created_at": 1796346058.671073,
   "score_before": 19605,
   "score_after": 16095
- },
- {
-  "function": "func_8000359C",
-  "text": "Profile probe: this saved C scores 28894 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (228 functions of this project were built with it), 54185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346063.9463549,
-  "score_before": 54185,
-  "score_after": 28894
  },
  {
   "function": "func_80044990",
@@ -4867,15 +4851,6 @@
   "score_before": 36789,
   "score_after": 31128,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e01adcab9bfccbd5688feb34f7b5b809fb780ebef2f28f24690dedfa266733a7"
- },
- {
-  "function": "func_8000359C",
-  "text": "Profile probe: this saved C scores 28894 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), 51892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002950.475063,
-  "score_before": 51892,
-  "score_after": 28894,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
  },
  {
   "function": "func_80028BB8",
@@ -7648,14 +7623,6 @@
   "score_after": 31254
  },
  {
-  "function": "func_8000359C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched, not worked to a verdict this pass. Best saved C is the m2c draft at score 51892 (rechecked). It has goto/block spaghetti from m2c and no real local structure, so it is a poor base for compile_patch. Frame mismatch: target is addiu $sp,-0x140 (saves $s2 at 0x108); candidate is -0x148 (saves $s1 at 0x10c), so the local area is about 8 bytes too large. Locals in the draft are sp28[3], sp40[3], sp58[9], spA0[12] (24+24+72+96 = 216 bytes) plus temporaries, so the array sizes or their ordering need changing to match 0x140. Structure: a 0xC8-stride table at D_8007C4F0 indexed by arg0 with branch chains on f64 comparisons calling func_80057DC0 (probably fabs/len) and func_8000436C / func_8001092C. Next step: rewrite the function cleanly from the assembly with the if/else chains as written in the assembly (not the m2c goto graph) and fix sp arrays until the frame is 0x140, then judge with compile_and_diff. Untested.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196509.6242151,
-  "score_before": 48889,
-  "score_after": 48889
- },
- {
   "function": "func_80049F14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session without a compile. The draft is a 5204-byte function with a 320-byte stack array and many switch/goto blocks. Its first mismatch has not been measured, so there is no evidence yet about which part is wrong. Next step: measure the candidate once, then check the first stack-offset or switch-block mismatch before editing.",
   "by": "claude-haiku-68",
@@ -8190,14 +8157,6 @@
   "score_after": 16851
  },
  {
-  "function": "func_8000359C",
-  "text": "Profile probe: this saved C scores 29390 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (458 functions of this project were built with it), 51892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797269376.0248032,
-  "score_before": 51892,
-  "score_after": 29390
- },
- {
   "function": "updateVoicePhase",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 860 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1115 under its own settings (the saved C: 335); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8288,15 +8247,6 @@
   "created_at": 1797278596.060629,
   "score_before": 3865,
   "score_after": 3865
- },
- {
-  "function": "func_8000359C",
-  "text": "Releasing now: it can't get closer with local edits. Saved best 89175ee45233341d0e90 scores 37281 (695 of 884 rows differ). Removing the phantom_wide line gives 132b264a9678df4022b6 at 37345 (worse; discard). try_local_repairs families 1-6 found no gain. Frame is 0x148 vs target 0x140, and the draft's float temporaries and gotos are far from the target's layout. Next step: write a fresh C version from get_assembly, starting with the stack layout (the f64 arrays and saved-register order: target saves $s2 at 0x108 with $ra at 0x10c), then compile_and_diff. Do not patch the draft.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278932.960439,
-  "score_before": 37281,
-  "score_after": 37281,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
  },
  {
   "function": "func_80049F14",
@@ -8392,14 +8342,6 @@
   "score_after": 20859
  },
  {
-  "function": "func_8000359C",
-  "text": "Profile probe: this saved C scores 31075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 37281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284805.825175,
-  "score_before": 37281,
-  "score_after": 31075
- },
- {
   "function": "func_80049F14",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 89532 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 91017 under its own settings, so func_80049F14 now builds with it (this function only; score 89532). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -8458,15 +8400,6 @@
   "score_before": 19180,
   "score_after": 26776,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b539925fae4d97ceec9143ee4370501e7b214a0469d259abcbef6de220249319"
- },
- {
-  "function": "func_8000359C",
-  "text": "Profile probe: this saved C scores 31075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 37281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743870.426091,
-  "score_before": 37281,
-  "score_after": 31075,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
  },
  {
   "function": "func_8007178C",
@@ -20769,5 +20702,72 @@
   "score_before": 38482,
   "score_after": 38482,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1ebb987d17b84e45f6f7979f2749525486991a9f89fdc396e5c016c569cc8f3e"
+ },
+ {
+  "function": "func_8000359C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 44057 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), the saved C scores 57965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345899.093437,
+  "score_before": 57965,
+  "score_after": 44057
+ },
+ {
+  "function": "func_8000359C",
+  "text": "Profile probe: this saved C scores 28894 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (228 functions of this project were built with it), 54185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346063.9463549,
+  "score_before": 54185,
+  "score_after": 28894
+ },
+ {
+  "function": "func_8000359C",
+  "text": "Profile probe: this saved C scores 28894 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (311 functions of this project were built with it), 51892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002950.475063,
+  "score_before": 51892,
+  "score_after": 28894,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
+ },
+ {
+  "function": "func_8000359C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched, not worked to a verdict this pass. Best saved C is the m2c draft at score 51892 (rechecked). It has goto/block spaghetti from m2c and no real local structure, so it is a poor base for compile_patch. Frame mismatch: target is addiu $sp,-0x140 (saves $s2 at 0x108); candidate is -0x148 (saves $s1 at 0x10c), so the local area is about 8 bytes too large. Locals in the draft are sp28[3], sp40[3], sp58[9], spA0[12] (24+24+72+96 = 216 bytes) plus temporaries, so the array sizes or their ordering need changing to match 0x140. Structure: a 0xC8-stride table at D_8007C4F0 indexed by arg0 with branch chains on f64 comparisons calling func_80057DC0 (probably fabs/len) and func_8000436C / func_8001092C. Next step: rewrite the function cleanly from the assembly with the if/else chains as written in the assembly (not the m2c goto graph) and fix sp arrays until the frame is 0x140, then judge with compile_and_diff. Untested.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196509.6242151,
+  "score_before": 48889,
+  "score_after": 48889
+ },
+ {
+  "function": "func_8000359C",
+  "text": "Profile probe: this saved C scores 29390 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (458 functions of this project were built with it), 51892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797269376.0248032,
+  "score_before": 51892,
+  "score_after": 29390
+ },
+ {
+  "function": "func_8000359C",
+  "text": "Releasing now: it can't get closer with local edits. Saved best 89175ee45233341d0e90 scores 37281 (695 of 884 rows differ). Removing the phantom_wide line gives 132b264a9678df4022b6 at 37345 (worse; discard). try_local_repairs families 1-6 found no gain. Frame is 0x148 vs target 0x140, and the draft's float temporaries and gotos are far from the target's layout. Next step: write a fresh C version from get_assembly, starting with the stack layout (the f64 arrays and saved-register order: target saves $s2 at 0x108 with $ra at 0x10c), then compile_and_diff. Do not patch the draft.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278932.960439,
+  "score_before": 37281,
+  "score_after": 37281,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
+ },
+ {
+  "function": "func_8000359C",
+  "text": "Profile probe: this saved C scores 31075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (468 functions of this project were built with it), 37281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284805.825175,
+  "score_before": 37281,
+  "score_after": 31075
+ },
+ {
+  "function": "func_8000359C",
+  "text": "Profile probe: this saved C scores 31075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (470 functions of this project were built with it), 37281 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743870.426091,
+  "score_before": 37281,
+  "score_after": 31075,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
  }
 ]
