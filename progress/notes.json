@@ -11134,48 +11134,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:02fa7b45b476be8ae2e4928b245a3b1c6e5591689b7d4e75dbeee2bcc269b616"
  },
  {
-  "function": "buildPlayerMenuEntries",
-  "text": "Profile probe: this saved C scores 2131 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2826 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345720.592221,
-  "score_before": 2826,
-  "score_after": 2131
- },
- {
-  "function": "buildPlayerMenuEntries",
-  "text": "Profile probe: this saved C scores 2131 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2826 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796383888.017141,
-  "score_before": 2826,
-  "score_after": 2131
- },
- {
-  "function": "buildPlayerMenuEntries",
-  "text": "Profile probe: this saved C scores 1656 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2341 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002399.307585,
-  "score_before": 2341,
-  "score_after": 1656,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bab628eb651ca88c8575bb53e6396529e27e39285cf59dcae9280c7d54f285be"
- },
- {
-  "function": "buildPlayerMenuEntries",
-  "text": "Not matched. Best under own profile remains saved 2341 (candidate 1735b080ffd6c17affc7). Clean rewrite from assembly (two loops over D_8007F618 stride 0x5C with off stepping 0x20 from 0x50, out ptr D_8008E670 stride 0x10, func_800233FC(arg0, *(s16*)(arg0+0x20)), then loop over D_80081B20 stride 0x4C calling func_800137B0(r1, D_8008AFB0, -1, -1, 2) when (r3[0x18]^2)==0) scores 6199 under kmc: needs unsigned char r1 and xor-form branch test to get lbu/xori/bnez; still frame 0x48 with 8 saved regs vs target 0x38 with s0-s5+ra. Under sn-n64-281 it scores 7666 with 0x40 frame and extra fp/s6/s7 hoisting, so the sn profile looks wrong for this one. Tried: single shared counter, separate i2 counter, s32* out pointer; none changed frame size.\nclean two-loop rewrite with unsigned char pointers and (x^2)==0 branch form\nscores 6199 (kmc), frame 0x48 instead of 0x38; sn-n64-281 gives 7666",
-  "by": "claude-haiku-69",
-  "created_at": 1797192623.538452,
-  "score_before": 3251,
-  "score_after": 3251,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bab628eb651ca88c8575bb53e6396529e27e39285cf59dcae9280c7d54f285be"
- },
- {
-  "function": "buildPlayerMenuEntries",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1656 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2341 under its own settings, so func_8003C090 now builds with it (this function only; score 1656). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268280.599145,
-  "score_before": 2341,
-  "score_after": 1656
- },
- {
   "function": "func_8002BC5C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20727,47 @@
   "created_at": 1797268281.641037,
   "score_before": 2486,
   "score_after": 1791
+ },
+ {
+  "function": "buildPlayerMenuEntries",
+  "text": "Profile probe: this saved C scores 2131 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2826 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345720.592221,
+  "score_before": 2826,
+  "score_after": 2131
+ },
+ {
+  "function": "buildPlayerMenuEntries",
+  "text": "Profile probe: this saved C scores 2131 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2826 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796383888.017141,
+  "score_before": 2826,
+  "score_after": 2131
+ },
+ {
+  "function": "buildPlayerMenuEntries",
+  "text": "Profile probe: this saved C scores 1656 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2341 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002399.307585,
+  "score_before": 2341,
+  "score_after": 1656,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bab628eb651ca88c8575bb53e6396529e27e39285cf59dcae9280c7d54f285be"
+ },
+ {
+  "function": "buildPlayerMenuEntries",
+  "text": "Not matched. Best under own profile remains saved 2341 (candidate 1735b080ffd6c17affc7). Clean rewrite from assembly (two loops over D_8007F618 stride 0x5C with off stepping 0x20 from 0x50, out ptr D_8008E670 stride 0x10, func_800233FC(arg0, *(s16*)(arg0+0x20)), then loop over D_80081B20 stride 0x4C calling func_800137B0(r1, D_8008AFB0, -1, -1, 2) when (r3[0x18]^2)==0) scores 6199 under kmc: needs unsigned char r1 and xor-form branch test to get lbu/xori/bnez; still frame 0x48 with 8 saved regs vs target 0x38 with s0-s5+ra. Under sn-n64-281 it scores 7666 with 0x40 frame and extra fp/s6/s7 hoisting, so the sn profile looks wrong for this one. Tried: single shared counter, separate i2 counter, s32* out pointer; none changed frame size.\nclean two-loop rewrite with unsigned char pointers and (x^2)==0 branch form\nscores 6199 (kmc), frame 0x48 instead of 0x38; sn-n64-281 gives 7666",
+  "by": "claude-haiku-69",
+  "created_at": 1797192623.538452,
+  "score_before": 3251,
+  "score_after": 3251,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:bab628eb651ca88c8575bb53e6396529e27e39285cf59dcae9280c7d54f285be"
+ },
+ {
+  "function": "buildPlayerMenuEntries",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1656 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2341 under its own settings, so func_8003C090 now builds with it (this function only; score 1656). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268280.599145,
+  "score_before": 2341,
+  "score_after": 1656
  }
 ]
