@@ -158704,6 +158704,80 @@
    "vram": 2147682624,
    "unit": "code_8000EBB0_030940",
    "mode": "rom"
+  },
+  "updatePinPoses": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "e682c614498bbdba1074283669358f508375d9b2c31250a049cafd2ac269bd38",
+   "recorded_at": 1798170629.967583,
+   "attempt_id": 184683633695,
+   "source_sha256": "3eee867db6308f9a22d9b9a819ec2438448f86dab0a54049671600427c89af08",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e60673f19af84d00962985fd876b23f165b7710d2022b863e16590e8bfd96c4c",
+   "relocations_sha256": "4fd8ca952752f3fc67b470b2ccb897bd9b7787af60444d8b3e1c0c9ff8a01791",
+   "vram": 2147691284,
+   "unit": "code_8000EBB0_032B14",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -160745,7 +160819,8 @@
   "be23e3cc705f86ef50eaefe2848af4d37ca95323f457385f2e450683d4473101": "typedef struct { s16 pad0[3]; u16 flag; s16 s; s16 t; u8 pad[4]; } V;\ntypedef struct { u16 pad0; u16 count; u16 first; u16 pad6; u16 tex; u16 padA; } M;\ntypedef struct { u8 pad0[0x18]; u16 w; u16 h; u16 fmt; u16 pad1E; } T;\ntypedef struct { u8 pad0[8]; u32 numM; u32 padC; u32 numT; u8 pad14[0xC]; V *verts; u32 pad24; M *meshes; u16 *indices; T *texs; u8 pad34[0x24]; u16 *bases; } O;\n\n/* Scales the texture coordinates of each mesh's vertices to its texture size, once per vertex (flag bit 1 marks it done). */ void scaleMeshUvs(O *object)\n{\n  u32 meshIdx;\n  s32 triIdx;\n  s32 corner;\n  for (meshIdx = 0; meshIdx < object->numM; meshIdx++)\n  {\n    M *m = (M *)(meshIdx * sizeof(M) + (u32)object->meshes);\n    V *v;\n    s32 num;\n    u16 *idx;\n    u16 tex;\n    v = object->verts;\n    v += object->bases[meshIdx];\n    num = (u16)(m->count / 3);\n    idx = &object->indices[m->first];\n    tex = m->tex;\n    for (triIdx = 0; triIdx < num; triIdx++)\n    {\n      for (corner = 0; corner < 3; corner++)\n      {\n        V *p = (V *)(idx[triIdx * 3 + corner] * sizeof(V) + (u32)v);\n        if (p->flag == 0)\n        {\n          p->flag |= 1;\n          if (tex < object->numT)\n          {\n            u16 w;\n            switch (object->texs[tex].fmt)\n            {\n              case 0x10:\n                w = object->texs[tex].w * 4;\n                break;\n              case 0x100:\n                w = object->texs[tex].w * 2;\n                break;\n              default:\n                w = object->texs[tex].w;\n                break;\n            }\n            v[idx[triIdx * 3 + corner]].s = v[idx[triIdx * 3 + corner]].s * (s16)w / 8;\n            v[idx[triIdx * 3 + corner]].t = v[idx[triIdx * 3 + corner]].t * (object->texs[tex].h - 1) / 8;\n          }\n        }\n      }\n    }\n  }\n}\n",
   "924415011321d1d2810a1fc116c93acbb5af492042142722961ad37a4aefad74": "typedef struct { u8 pad[0x18]; s32 x18; } MM2;\ntypedef struct { u8 b[0x94C]; } Blk;\n\nextern s32 matchModeState;\nextern s32 pfsOpState;\nvoid *getSlotRecord(void *, s32);\ns32 func_80020BA8(void *);\ns32 func_80021378();\ns32 runPfsSlotOpWithWait(s32 *, void *, s32, s32);\n\n/* Saves the current match record into a controller pak slot: reuses the slot with the same key, otherwise the first empty one, and returns -2 if none is free. */ s32 savePakSlot(u8 *saveData) {\n    s32 slotIdx = 0;\n    s32 sameKey;\n    s32 emptySlot;\n    u8 *ent;\n    u8 *g;\n    u8 *h;\n\n    func_80021378();\n    *(s32 *)(saveData + 0x167C) = 1;\n    if (((MM2 *)&matchModeState)->x18 != 0) {\n        g = (u8 *)&matchModeState;\n        h = g + 0x14;\n        loop_goto_1:\n        if (1)\n        {\n            if (slotIdx >= 6) {\n                goto loop_goto_end_1;\n            }\n            ent = getSlotRecord(saveData, slotIdx);\n            sameKey = 0;\n            if (g[0x14] == ent[0]) {\n                sameKey = (h[1] == ent[1]);\n            }\n            if (sameKey != 0) {\n                goto loop_goto_end_1;\n            }\n            emptySlot = 0;\n            if (ent[0] == 0) {\n                emptySlot = (ent[1] == 0);\n            }\n            if (emptySlot != 0) {\n                goto loop_goto_end_1;\n            }\n            slotIdx++;\n            goto loop_goto_1;\n        }\n        loop_goto_end_1:;\n        if (slotIdx == 6) {\n            return -2;\n        }\n        *(Blk *)(saveData + ((slotIdx * 595) << 2) + 0x1B3A) = *(Blk *)(saveData + 0x20);\n    }\n    func_80020BA8(saveData);\n    return runPfsSlotOpWithWait(&pfsOpState, saveData + 0x1680, 0, -1);\n}",
   "7c3186b6d7d441fa3a60ed95a9d54c63452cc71f4a0e6b396915b1f7f11598d8": "typedef struct {\n    u8 name0;\n    u8 name1;\n    u8 busy;\n    u8 type;\n} SlotRecord;\n\ntypedef struct {\n    char *name;\n    u8 pad[0x18];\n} PointsConfig;\n\ntypedef struct {\n    char *text;\n    void *extra;\n    void (*handler)();\n    s32 height;\n} MenuItem;\n\nSlotRecord *getSlotRecord();\nchar *getSlotAddress();\nvoid initMenuRecord();\nvoid buildSlotDetailMenu();\nvoid func_80023634();\nvoid func_8001F340();\nvoid confirmDeleteSlot();\nvoid openDeleteGameConfirm();\nextern char D_80075780[];\nextern char D_80075794[];\nextern char D_800757AC[];\nextern char D_80083280[];\nextern char D_800833B0[];\nextern char sentinelNode[];\nextern char messageObjA[];\nextern char messageObjB[];\nextern char messageObjC[];\nextern char saveStream[];\nextern PointsConfig pointsConfigTable[];\nextern MenuItem D_800993E0[];\n\nstatic __inline__ s32 slotEmpty(SlotRecord *record) {\n    return record->name0 == 0 && record->name1 == 0;\n}\n\n/* Builds the save-slot select menu (load, delete or delete-all, chosen by which message object is passed): lists each used slot, using its name or points config, and sets the menu title. */ void buildSaveSlotMenu(void *menu) {\n    s32 slotIdx;\n    s32 entryCount;\n    char *title;\n    void (*handler)();\n    void *back;\n    SlotRecord *record;\n\n    initMenuRecord();\n    *(s32 *)((char *)menu + 0x50) = 0;\n    buildSlotDetailMenu(menu);\n    if (menu == messageObjA) {\n        handler = func_8001F340;\n        title = D_80075780;\n        back = D_800833B0;\n    } else if (menu == messageObjB) {\n        title = D_80075794;\n        handler = confirmDeleteSlot;\n        back = sentinelNode;\n    } else if (menu == messageObjC) {\n        title = D_800757AC;\n        handler = openDeleteGameConfirm;\n        back = 0;\n    }\n    entryCount = 0;\n    slotIdx = entryCount;\n    while (1) {\n        if (slotIdx >= 6) {\n            break;\n        }\n        record = getSlotRecord(saveStream, slotIdx);\n        if (!slotEmpty(record)) {\n        D_800993E0[entryCount].text = record->busy ? getSlotAddress(saveStream, slotIdx, 0) + 2 : pointsConfigTable[record->type].name;\n        D_800993E0[entryCount].extra = menu != messageObjA ? D_80083280 : 0;\n        D_800993E0[entryCount].handler = handler;\n        D_800993E0[entryCount].height = 0x14;\n        entryCount++;\n        }\n        slotIdx++;\n    }\n    func_80023634(menu, title, D_800993E0, entryCount, back, 0);\n}\n",
-  "7c92852ec4a5442141048831bb8bdd28b79a36bd1f3fe12a33a76e1740fef41a": "typedef struct {\n    u8 pad0[0x44];\n    s32 state;\n    u8 pad48[0x30];\n    s32 frame;\n} Obj;\n\ntypedef struct {\n    u8 pad0[0x28];\n    s32 unk28;\n    u8 pad2C[0x30];\n} PlayerRec;\n\ns32 isPlayerIdFree(Obj *obj);\nextern PlayerRec playerNames[];\nextern u8 playerOrder[];\n\nstatic __inline__ s32 isBlocked(Obj *obj)\n{\n    return obj->state == 9 && isPlayerIdFree(obj) != 0;\n}\n\n/* Fills out[] with the player ids that take part in the current turn, based on the game state and frame, and trims count to the number of slots filled. */ void fillPlayerOrderList(Obj *obj, s32 *count, u8 *out)\n{\n    u8 list[100];\n    s32 startIdx;\n    s32 rangeLen;\n    s32 scanIdx;\n    s32 listLen;\n    s32 outIdx;\n    s32 end;\n\n    startIdx = 0;\n    rangeLen = 100;\n    if (!isBlocked(obj)) {\n        switch (obj->state) {\n        case 4:\n        case 5:\n            startIdx = obj->frame * 2 + 6;\n            rangeLen = 100 - startIdx;\n            break;\n        case 6:\n            rangeLen = obj->frame * 2 + 1;\n            startIdx = 5;\n            if (rangeLen < *count) {\n                *count = rangeLen;\n            }\n            break;\n        case 7:\n        case 8:\n        case 9:\n            rangeLen = 1;\n            startIdx = 0xB - obj->state;\n            *count = 1;\n            break;\n        }\n    }\n    listLen = 0;\n    scanIdx = startIdx;\n    end = scanIdx + rangeLen;\n    while (1) {\n        s32 playerId;\n\n        if (scanIdx >= end) {\n            break;\n        }\n        playerId = playerOrder[scanIdx];\n        if (playerNames[playerId].unk28 != 0 || scanIdx < startIdx + *count) {\n            list[listLen++] = playerId;\n        }\n        scanIdx++;\n    }\n    listLen--;\n    outIdx = *count - 1;\n    while (1) {\n        if (listLen < 0) {\n            break;\n        }\n        if (outIdx == listLen || playerNames[list[listLen]].unk28 != 0) {\n            out[outIdx--] = list[listLen];\n        }\n        listLen--;\n    }\n}\n"
+  "7c92852ec4a5442141048831bb8bdd28b79a36bd1f3fe12a33a76e1740fef41a": "typedef struct {\n    u8 pad0[0x44];\n    s32 state;\n    u8 pad48[0x30];\n    s32 frame;\n} Obj;\n\ntypedef struct {\n    u8 pad0[0x28];\n    s32 unk28;\n    u8 pad2C[0x30];\n} PlayerRec;\n\ns32 isPlayerIdFree(Obj *obj);\nextern PlayerRec playerNames[];\nextern u8 playerOrder[];\n\nstatic __inline__ s32 isBlocked(Obj *obj)\n{\n    return obj->state == 9 && isPlayerIdFree(obj) != 0;\n}\n\n/* Fills out[] with the player ids that take part in the current turn, based on the game state and frame, and trims count to the number of slots filled. */ void fillPlayerOrderList(Obj *obj, s32 *count, u8 *out)\n{\n    u8 list[100];\n    s32 startIdx;\n    s32 rangeLen;\n    s32 scanIdx;\n    s32 listLen;\n    s32 outIdx;\n    s32 end;\n\n    startIdx = 0;\n    rangeLen = 100;\n    if (!isBlocked(obj)) {\n        switch (obj->state) {\n        case 4:\n        case 5:\n            startIdx = obj->frame * 2 + 6;\n            rangeLen = 100 - startIdx;\n            break;\n        case 6:\n            rangeLen = obj->frame * 2 + 1;\n            startIdx = 5;\n            if (rangeLen < *count) {\n                *count = rangeLen;\n            }\n            break;\n        case 7:\n        case 8:\n        case 9:\n            rangeLen = 1;\n            startIdx = 0xB - obj->state;\n            *count = 1;\n            break;\n        }\n    }\n    listLen = 0;\n    scanIdx = startIdx;\n    end = scanIdx + rangeLen;\n    while (1) {\n        s32 playerId;\n\n        if (scanIdx >= end) {\n            break;\n        }\n        playerId = playerOrder[scanIdx];\n        if (playerNames[playerId].unk28 != 0 || scanIdx < startIdx + *count) {\n            list[listLen++] = playerId;\n        }\n        scanIdx++;\n    }\n    listLen--;\n    outIdx = *count - 1;\n    while (1) {\n        if (listLen < 0) {\n            break;\n        }\n        if (outIdx == listLen || playerNames[list[listLen]].unk28 != 0) {\n            out[outIdx--] = list[listLen];\n        }\n        listLen--;\n    }\n}\n",
+  "3eee867db6308f9a22d9b9a819ec2438448f86dab0a54049671600427c89af08": "s32 objBuildPoseMatrix();\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\ntypedef struct { u8 b[0x48]; } PoseRec;\ntypedef struct { u8 b[0xCC]; } PinRec;\nextern PoseRec *workBuffer;\nextern s32 D_8007C42C[];\nextern PinRec D_800904A4[];\nextern PinRec D_80090C9C[];\nextern PinRec D_80092484;\nextern PinRec D_80092550;\n\ntypedef struct {\n    u8 pad0[0x2FA];\n    u16 frame;\n    u16 prevFrame;\n    u8 pad1[0x310 - 0x2FE];\n    u8 slot[11];\n} PinState;\n\n/* Updates each pin's body and shadow pose for a recorded frame: pins that moved take the next pose from workBuffer, and pins that stayed use their stored slot pose. Then records newFrame as the current frame. */ void updatePinPoses(PinState *pinState, u16 newFrame) {\n    s32 pinIdx;\n    s32 frame;\n    s32 pinBit;\n    u16 *mask;\n    s16 poseIdx;\n    PinRec *body;\n    PinRec *shadow;\n\n    if (newFrame != 0 && newFrame < blinkFrameCount) {\n        pinIdx = 0;\n        frame = newFrame;\n        mask = &D_8007B214[frame];\n        poseIdx = D_8007BB04[frame];\n        pinState->prevFrame = pinState->frame;\n        while (1) {\n            if (pinIdx >= 11) {\n                break;\n            }\n            pinBit = 1 << (0xE - pinIdx);\n            if (pinIdx < 10) {\n                body = &D_800904A4[pinIdx];\n                shadow = &D_80090C9C[pinIdx];\n            } else {\n                body = &D_80092484;\n                shadow = &D_80092550;\n            }\n            if (pinBit & *mask) {\n                objBuildPoseMatrix(body, &workBuffer[poseIdx], 0);\n                objBuildPoseMatrix(shadow, &workBuffer[poseIdx], 1);\n                poseIdx++;\n            } else if (pinIdx != 10) {\n                if (frame < D_8007C42C[pinIdx]) {\n                    objBuildPoseMatrix(body, &workBuffer[pinState->slot[pinIdx]], 0);\n                    objBuildPoseMatrix(shadow, &workBuffer[pinState->slot[pinIdx]], 1);\n                }\n            }\n            pinIdx++;\n        }\n        pinState->frame = newFrame;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
