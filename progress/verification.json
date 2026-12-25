@@ -160667,6 +160667,80 @@
    "vram": 2147677756,
    "unit": "code_8000EBB0_02F63C",
    "mode": "rom"
+  },
+  "buildRollPitchHeadingMatrix": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "21cbb9c9ffdbdb83887d597440903962e71e4b8e5ade48fcd93631b5df3343d0",
+   "recorded_at": 1798171320.3582149,
+   "attempt_id": 184683633725,
+   "source_sha256": "9e0936d11e5d44728b328942f115e2e1d0cd4fe846e53c9bfa1576e403d81793",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 479,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594835",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "dc1aca663431d29f16fb672050a8cc391f400e0d390894c87b3f1edd6688c951",
+   "relocations_sha256": "53da8bdb557b214f08b6dc2a9aff72edaa64b9470cc45ec5b491225c03c4d62e",
+   "vram": 2147811472,
+   "unit": "local_source_184683594835",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -162737,7 +162811,8 @@
   "3b506ac304f318d2ab66a09697eb32068d470888ae63e073e24ffadc10c02181": "extern f64 sinF64(f64);\nextern f64 cosF64(f64);\n\n/* Builds a 4x4 rotation matrix from Euler angles about x, y and z, with zero translation. */ void buildEulerRotationMatrix(f32 mtx[4][4], f32 angleX, f32 angleY, f32 angleZ) {\n    f32 cosX = cosF64(angleX);\n    f32 sinX = sinF64(angleX);\n    f32 cosY = cosF64(angleY);\n    f32 sinY = sinF64(angleY);\n    f32 cosZ = cosF64(angleZ);\n    f32 sinZ = sinF64(angleZ);\n\n    mtx[0][0] = cosY * cosZ;\n    mtx[0][1] = -(cosY * sinZ);\n    mtx[0][2] = -sinY;\n    mtx[1][0] = sinX * sinY * cosZ;\n    mtx[1][1] = -(sinX * sinY * sinZ) + cosX * cosZ;\n    mtx[1][2] = -(sinX * cosY);\n    mtx[2][0] = -(cosX * sinY * cosZ) + sinX * sinZ;\n    mtx[2][1] = cosX * sinY * sinZ + sinX * cosZ;\n    mtx[2][2] = cosX * cosY;\n    mtx[3][0] = mtx[3][1] = mtx[3][2] = mtx[0][3] = mtx[1][3] = mtx[2][3] = 0.0f;\n    mtx[3][3] = 1.0f;\n}\n",
   "e8342a74319dd2bc6128df9dd7fb4b64c5e0b361e24a5444f295772d6a851440": "typedef struct { u8 a; u8 b; } PairId;\nu32 randRange(s32 range);\nPairId *getPakEntry(u8 *bank, s32 index);\nPairId *getSlotRecord(u8 *bank, s32 index);\nPairId *getSlotAddress(u8 *bank, s32 entry, s32 slot);\n\nstatic inline s32 isSamePairId(PairId *x, PairId *y) {\n    return x->a == y->a && x->b == y->b;\n}\n\n/* Fills newId with a random pair that is not already in use: not the fixed record at bank + 0x1680, not a pak entry, not a slot record or slot address, and not a pair with a == 0 and b < 2. Retries until it finds one. */\nvoid pickUniquePairId(u8 *bank, PairId *newId) {\n    s32 entryIndex;\n    s32 index;\n\nretry:\n    newId->a = randRange(0x100);\n    newId->b = randRange(0x100);\n    if (newId->a == 0 && newId->b < 2) {\n        goto retry;\n    }\n    if (isSamePairId(newId, (PairId *) (bank + 0x1680))) {\n        goto retry;\n    }\n    index = 0;\npakLoop:\n    if (index < 0xF) {\n        if (isSamePairId(newId, getPakEntry(bank, index))) {\n            goto retry;\n        }\n        index++;\n        goto pakLoop;\n    }\n    entryIndex = 0;\nentryLoop:\n    if (entryIndex < 6) {\n        if (isSamePairId(newId, getSlotRecord(bank, entryIndex))) {\n            goto retry;\n        }\n        index = 0;\nslotLoop:\n        if (index < 6) {\n            if (isSamePairId(newId, getSlotAddress(bank, entryIndex, index))) {\n                goto retry;\n            }\n            index++;\n            goto slotLoop;\n        }\n        entryIndex++;\n        goto entryLoop;\n    }\n}",
   "840bdf3f8540df8ed0bf33e6b89c6adee01ae078aa1ef43ffb9d4e0c172b134e": "s32 getSlotLabel(int a, s8 *buf, s32 *p1, s32 *p2);\nvoid copyString(s32 a, s32 b, s32 c);\nvoid reloadAnimTable(char *a, s32 b);\nextern s32 currentPlayer;\nextern volatile u32 playerEntries[];\nextern s32 labelNamesPrimary[];\nextern s32 labelNamesSecondary[];\nextern s32 bowlerNameCodes[];\nextern s32 slotNameTable[];\nextern char animFileBuf[];\n\n/* Loads the animation file for the current player's shot: picks the name from the bowler code (index < 7) or from the voice slot label, then reloads the anim table from animFileBuf. */ void loadPlayerAnimSet(s32 unusedArg, s32 animKind)\n{\n    s32 *nameTab;\n    s32 slot;\n    s16 bowler;\n    s32 bowlerRaw;\n    s8 labelBuf[8];\n    s32 labelA;\n    s32 labelFlag;\n    s32 *slotNamePtr;\n    s32 labelNamePtr;\n\n    slot = 0;\n    if (animKind == 0) {\n        return;\n    }\n    switch (animKind) {\n    case 1:  slot = 0; break;\n    case 2:  slot = 1; break;\n    case 3:  slot = 2; break;\n    case 10: slot = 3; break;\n    case 8:  slot = 4; break;\n    case 12: slot = 5; break;\n    case 9:  slot = 6; break;\n    case 4:  slot = 7; break;\n    case 11: slot = 8; break;\n    case 5:  slot = 9; break;\n    case 6:  slot = 10; break;\n    case 7:  slot = 11; break;\n    }\n    bowlerRaw = *((u8 *)((char *)playerEntries[currentPlayer]) + 0x19);\n    bowler = bowlerRaw;\n    if (bowler < 7) {\n        nameTab = slotNameTable;\n        slotNamePtr = nameTab + slot;\n        copyString(*slotNamePtr, bowlerNameCodes[bowler], 2);\n        reloadAnimTable(animFileBuf, *slotNamePtr);\n    } else {\n        getSlotLabel(bowlerRaw, labelBuf, &labelA, &labelFlag);\n        if (labelFlag != 0) {\n            labelNamePtr = labelNamesSecondary[slot];\n        } else {\n            labelNamePtr = labelNamesPrimary[slot];\n        }\n        labelBuf[0] = 0x76;\n        copyString(labelNamePtr, (s32)labelBuf, 2);\n        reloadAnimTable(animFileBuf, labelNamePtr);\n    }\n}\n\n",
-  "a595012b4bd645deb1b5f2bbeee076b594d78fc52f0235e9a8396b11755899e0": "typedef struct {\n    char pad0[0x14];\n    s32 m14;\n    s32 m18;\n    s32 m1C;\n} Rec8002F63C;\ntypedef struct {\n    char pad0[0x30];\n    s8 m30;\n} Pend8002F63C;\ntypedef struct {\n    char pad0[0x44];\n    s32 m44;\n} Match8002F63C;\ntypedef struct {\n    char pad0[0x8];\n    s32 m8;\n    char padC[0x5488];\n    s32 m5494;\n} Save8002F63C;\nextern Pend8002F63C pendingVoice;\nextern Match8002F63C matchModeState;\nextern Save8002F63C saveStream;\nextern s32 saveBlocked;\nextern s16 voiceMenuEnabled;\nextern char ballVoiceRequest;\nextern void func_80020178(void *);\nextern void buildGameMenu(void *, s32);\nextern void tickRoundPhase(void *);\nextern s32 isPlayerIdFree(void *);\nextern void startVoiceRequest(void *, s32);\n\nstatic __inline__ s32 playerFree(void) {\n    return matchModeState.m44 == 9 && isPlayerIdFree(&matchModeState) != 0;\n}\n\nstatic __inline__ s32 canSave(void) {\n    return saveBlocked == 0 && !playerFree();\n}\n\n/* Handles one message for the round menu: 0x216 opens the game menu with menuValue, 0x215 starts the save stream, 0x20B toggles the flag at +0x1C, and 0x20A advances the round phase. */ s32 handleRoundMenuEvent(Rec8002F63C *self, s32 menuValue, s32 msgId) {\n    if (self->m18 < 0) {\n        if (msgId == 0x216) {\n            if (voiceMenuEnabled != 0) {\n                pendingVoice.m30 = menuValue;\n                buildGameMenu(&pendingVoice, 1);\n            }\n            return 0;\n        }\n        if (msgId == 0x215) {\n            if (canSave()) {\n                startVoiceRequest(&ballVoiceRequest, 0);\n                saveStream.m5494 = 0;\n                saveStream.m8 = 1;\n                func_80020178(&saveStream);\n                return 0;\n            }\n        }\n        if (msgId == 0x20B) {\n            if (self->m1C) {\n                self->m1C = 0;\n            } else {\n                self->m1C = 1;\n            }\n        }\n        if (msgId == 0x20A) {\n            switch (self->m14) {\n            case 0:\n                if (isPlayerIdFree(&matchModeState)) {\n                    tickRoundPhase(self);\n                }\n                break;\n            case 1:\n                tickRoundPhase(self);\n                break;\n            case 2:\n                tickRoundPhase(self);\n                break;\n            }\n        }\n    }\n    return 0;\n}\n"
+  "a595012b4bd645deb1b5f2bbeee076b594d78fc52f0235e9a8396b11755899e0": "typedef struct {\n    char pad0[0x14];\n    s32 m14;\n    s32 m18;\n    s32 m1C;\n} Rec8002F63C;\ntypedef struct {\n    char pad0[0x30];\n    s8 m30;\n} Pend8002F63C;\ntypedef struct {\n    char pad0[0x44];\n    s32 m44;\n} Match8002F63C;\ntypedef struct {\n    char pad0[0x8];\n    s32 m8;\n    char padC[0x5488];\n    s32 m5494;\n} Save8002F63C;\nextern Pend8002F63C pendingVoice;\nextern Match8002F63C matchModeState;\nextern Save8002F63C saveStream;\nextern s32 saveBlocked;\nextern s16 voiceMenuEnabled;\nextern char ballVoiceRequest;\nextern void func_80020178(void *);\nextern void buildGameMenu(void *, s32);\nextern void tickRoundPhase(void *);\nextern s32 isPlayerIdFree(void *);\nextern void startVoiceRequest(void *, s32);\n\nstatic __inline__ s32 playerFree(void) {\n    return matchModeState.m44 == 9 && isPlayerIdFree(&matchModeState) != 0;\n}\n\nstatic __inline__ s32 canSave(void) {\n    return saveBlocked == 0 && !playerFree();\n}\n\n/* Handles one message for the round menu: 0x216 opens the game menu with menuValue, 0x215 starts the save stream, 0x20B toggles the flag at +0x1C, and 0x20A advances the round phase. */ s32 handleRoundMenuEvent(Rec8002F63C *self, s32 menuValue, s32 msgId) {\n    if (self->m18 < 0) {\n        if (msgId == 0x216) {\n            if (voiceMenuEnabled != 0) {\n                pendingVoice.m30 = menuValue;\n                buildGameMenu(&pendingVoice, 1);\n            }\n            return 0;\n        }\n        if (msgId == 0x215) {\n            if (canSave()) {\n                startVoiceRequest(&ballVoiceRequest, 0);\n                saveStream.m5494 = 0;\n                saveStream.m8 = 1;\n                func_80020178(&saveStream);\n                return 0;\n            }\n        }\n        if (msgId == 0x20B) {\n            if (self->m1C) {\n                self->m1C = 0;\n            } else {\n                self->m1C = 1;\n            }\n        }\n        if (msgId == 0x20A) {\n            switch (self->m14) {\n            case 0:\n                if (isPlayerIdFree(&matchModeState)) {\n                    tickRoundPhase(self);\n                }\n                break;\n            case 1:\n                tickRoundPhase(self);\n                break;\n            case 2:\n                tickRoundPhase(self);\n                break;\n            }\n        }\n    }\n    return 0;\n}\n",
+  "9e0936d11e5d44728b328942f115e2e1d0cd4fe846e53c9bfa1576e403d81793": "f64 sinF64(f64);\nf64 cosF64(f64);\n\n/* Builds a 4x4 rotation matrix into out from roll, pitch and heading angles (radians), with a zero translation column and a unit corner. */\nvoid buildRollPitchHeadingMatrix(f32 out[4][4], f32 roll, f32 pitch, f32 heading) {\n    f32 sinRoll, sinPitch, sinHeading;\n    f32 cosRoll, cosPitch, cosHeading;\n\n    cosRoll = cosF64(roll);\n    sinRoll = sinF64(roll);\n    cosPitch = cosF64(pitch);\n    sinPitch = sinF64(pitch);\n    cosHeading = cosF64(heading);\n    sinHeading = sinF64(heading);\n\n    out[0][0] = cosPitch * cosHeading;\n    out[0][1] = cosPitch * sinHeading;\n    out[0][2] = -sinPitch;\n\n    out[1][0] = sinRoll * sinPitch * cosHeading - cosRoll * sinHeading;\n    out[1][1] = sinRoll * sinPitch * sinHeading + cosRoll * cosHeading;\n    out[1][2] = sinRoll * cosPitch;\n\n    out[2][0] = cosRoll * sinPitch * cosHeading + sinRoll * sinHeading;\n    out[2][1] = cosRoll * sinPitch * sinHeading - sinRoll * cosHeading;\n    out[2][2] = cosRoll * cosPitch;\n\n    out[0][3] = out[1][3] = out[2][3] = 0.0f;\n    out[3][0] = out[3][1] = out[3][2] = 0.0f;\n    out[3][3] = 1.0f;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
