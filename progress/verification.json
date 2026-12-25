@@ -125476,10 +125476,10 @@
     "platform": "n64",
     "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
    },
-   "symbols_sha256": "029df1f7e1685175f77120fb172380ee8c2fbcc686408ba53bdd295ecae98f8c",
-   "recorded_at": 1798071627.349557,
-   "attempt_id": 184683632856,
-   "source_sha256": "171bdb4c15e699c4dfb1c5552fa27ff14e5bfb0b19afc8f8665e6304c8f07534",
+   "symbols_sha256": "4d1f6a7517326557c6c25bdfedd84daa9b452eab779e7c33255be0b816e33608",
+   "recorded_at": 1798172772.3578858,
+   "attempt_id": 184683633801,
+   "source_sha256": "b51becd5fe56f45e3668b05ecc4edf9e342407857f7bd56db7d4406cca03a2dd",
    "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
    "context_version": 1,
    "compiler": {
@@ -125498,7 +125498,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -125521,7 +125521,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -125530,34 +125530,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
@@ -166793,7 +166765,8 @@
   "75ce9b88724e2e4725637f35a66ae0bfc38b3ee09754958b90a6035a2b4720b0": "void getActorBounds(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);\ntypedef struct {\n    f32 nx;\n    f32 ny;\n    f32 nz;\n    f32 d;\n    s32 xCorner;\n    s32 yCorner;\n    s32 zCorner;\n} PlaneRecord;\nextern PlaneRecord cullPlanes[];\n\n/* Returns 1 if the actor's bounding box is on the inside of all five cull planes, 0 if it is fully outside one of them. */\ns32 isActorInView(void *actor) {\n    f32 xs[2], ys[2], zs[2];\n    s32 i;\n\n    getActorBounds(actor, &xs[0], &ys[0], &zs[0], &xs[1], &ys[1], &zs[1]);\n    i = 0;\n    while (1) {\n        if (i >= 5) return 1;\n        if (cullPlanes[i].d < cullPlanes[i].nx * xs[cullPlanes[i].xCorner] + cullPlanes[i].ny * -ys[cullPlanes[i].yCorner == 0] + cullPlanes[i].nz * zs[cullPlanes[i].zCorner]) return 0;\n        i++;\n    }\n}",
   "b144ab3464cee60a5a105ddd6f270ad419fee3877c68208f41ec209e21cb81f4": "extern u8 pinBitTable[];\n\nstatic __inline__ s16 addPin(s32 m, s16 pins, s32 i) {\n    if ((pins >> (14 - i)) & 1) {\n        m |= pinBitTable[i];\n    }\n    return m;\n}\n\n/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) form a split leave: a standing front pin with a knocked-down gap behind it, checked over every row of the rack. Returns 0 when the first roll was a strike. */\ns32 isSplitLeave(s16 pins) {\n    s16 mask = 0;\n    s32 i;\n    s32 j;\n    s16 front;\n    s16 back;\n\n    if (!(pins & 0x4000)) {\n        for (i = 0; i < 10; i++) {\n            mask = addPin(mask, pins, i);\n        }\n        for (i = 0; i < 5; i++) {\n            front = (1 << (i + 2)) + 1;\n            back = front ^ (0xFF >> (5 - i));\n            for (j = 0; j < 5 - i; j++) {\n                if ((s16)(mask & front) == front && !(s16)(mask & back)) {\n                    return 1;\n                }\n                front <<= 1;\n                back <<= 1;\n            }\n        }\n    }\n    return 0;\n}",
   "a35980672e81fd12bed011dc7167a33fd23fc0f71c62220d7c19c7923e776db8": "extern u8 pinBitTable[];\n\nstatic __inline__ s16 addPin(s32 m, s16 pins, s32 i) {\n    if ((pins >> (14 - i)) & 1) {\n        m |= pinBitTable[i];\n    }\n    return m;\n}\n\n/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) match a split leave pattern: a standing front pin with the pins behind it knocked down, tested for each front pin in the rack. Returns 0 when pin 0 (bit 0x4000) is still standing. */\ns32 isSplitLeave(s16 pins) {\n    s16 mask = 0;\n    s32 i;\n    s32 j;\n    s16 front;\n    s16 back;\n\n    if (!(pins & 0x4000)) {\n        for (i = 0; i < 10; i++) {\n            mask = addPin(mask, pins, i);\n        }\n        for (i = 0; i < 5; i++) {\n            front = (1 << (i + 2)) + 1;\n            back = front ^ (0xFF >> (5 - i));\n            for (j = 0; j < 5 - i; j++) {\n                if ((s16)(mask & front) == front && !(s16)(mask & back)) {\n                    return 1;\n                }\n                front <<= 1;\n                back <<= 1;\n            }\n        }\n    }\n    return 0;\n}",
-  "9cd92dc3926a6efb654e0892794074a87e64c22272d3969206482a677367326e": "typedef struct { f64 x, y, z; } Vec3d_80042E00;\nf32 vec3Length(Vec3d_80042E00 v);\nVec3d_80042E00 divVec3dByScalar(Vec3d_80042E00 v, f32 divisor);\n\n/* Returns v scaled to unit length. */\nVec3d_80042E00 unitVec3d(Vec3d_80042E00 v) {\n    Vec3d_80042E00 result;\n    Vec3d_80042E00 temp;\n    temp = divVec3dByScalar(v, vec3Length(v));\n    result = temp;\n    return result;\n}"
+  "9cd92dc3926a6efb654e0892794074a87e64c22272d3969206482a677367326e": "typedef struct { f64 x, y, z; } Vec3d_80042E00;\nf32 vec3Length(Vec3d_80042E00 v);\nVec3d_80042E00 divVec3dByScalar(Vec3d_80042E00 v, f32 divisor);\n\n/* Returns v scaled to unit length. */\nVec3d_80042E00 unitVec3d(Vec3d_80042E00 v) {\n    Vec3d_80042E00 result;\n    Vec3d_80042E00 temp;\n    temp = divVec3dByScalar(v, vec3Length(v));\n    result = temp;\n    return result;\n}",
+  "b51becd5fe56f45e3668b05ecc4edf9e342407857f7bd56db7d4406cca03a2dd": "/* Partial candidate from function #1073741824431 in project #250; rechecked locally. */\n/* identical to initDriveThread in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct { s32 pad[6]; } Mq;\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osCreateThread();\nvoid osSetEventMesg();\nvoid osStartThread();\nextern volatile s32 driveInterruptsOff;\nextern u8 D_800A3894[];\nextern u8 driveThreadStack[];\nextern u8 driveMailboxQueue[];\nextern u8 D_80083AF0[];\nextern u8 D_800A48C0[];\nextern u8 D_800A48C4[];\nextern u8 D_800A48D0[];\nextern u8 ioRequestQueue[];\nextern u8 D_800A4B68[];\nextern u8 driveThread[];\nextern u8 ioReplyQueue[];\nvoid driveThreadMain(void *);\n\n/* Creates the drive message queues and starts the drive thread at the given priority, once only. */ /* Creates the drive message queues and starts the drive thread with the given priority, once only. */ void initDriveThread(s32 priority) {\n    if (driveInterruptsOff == 0) {\n        driveInterruptsOff = 1;\n        osCreateMesgQueue(D_800A48D0, D_800A48C4, 1);\n        osCreateMesgQueue(ioRequestQueue, D_800A48C0, 1);\n        osCreateMesgQueue(ioReplyQueue, D_800A4B68, 1);\n        osCreateMesgQueue(driveMailboxQueue, D_800A3894, 1);\n        osSetEventMesg(0, driveMailboxQueue, 1);\n        osCreateThread(driveThread, 0x4653, driveThreadMain, 0, driveThreadStack + 0x1000, priority);\n        osStartThread(driveThread);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

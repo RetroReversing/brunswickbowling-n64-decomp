@@ -9866,48 +9866,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c5ecdfd802052d8c0d95a952fc0006acbc143ab5b3951bce40b05cb5764ae160"
  },
  {
-  "function": "initDriveThread",
-  "text": "Hand-off of func_80055B14: best 640 (11 differing rows) in /tmp/dd-br-dec11-2b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v1, %hi(D_800971C0) | lui $v0, %hi(D_800971C0)\n  r | lw $v0, %lo(D_800971C0)($v1) | lw $v0, %lo(D_800971C0)($v0)\n  r | lui $a0, %hi(D_800A48D0) | lui $s0, %hi(D_800A48D0)\n  r | addiu $a0, $a0, %lo(D_800A48D0) | addiu $s0, $s0, %lo(D_800A48D0)\n  r | addiu $a2, $zero, 1 | addiu $v0, $zero, 1\n  | | move $v0, $a2 | lui $at, %hi(D_800971C0)\n  r | sw $v0, %lo(D_800971C0)($v1) | sw $v0, %lo(D_800971C0)($at)\n  o | lui $s0, %hi(D_800A38A0) | move $a0, $s0\n  < | lui $a1, %hi(D_800A48C0) | \n  i | addiu $a1, $a1, %lo(D_800A48C0) | addiu $a1, $s0, -0x10\n  o |  | lui $s0, %hi(D_800A38A0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $s0 where the target has $a0 (2 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 62 puts a copy of pseudo 81 into $a0 for the call to func_80066C50 (insn 68), argument 1, C lines 34, 35, 36. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: conflict: insn 73 sets $a0 as argument 1 of the call to osSetEventMesg (insn 79), C line 38 while pseudo 81 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 25 puts a copy of pseudo 75 into $a0 for the call to func_80066C50 (insn 29), argument 1, C lines 34, 35, 36. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: conflict: insn 36 sets $a0 as argument 1 of the call to func_80066C50 (insn 42), C lines 34, 35, 36 while pseudo 75 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 92 puts a copy of pseudo 84 into $a0 for the call to osCreateThread (insn 100), argument 1, C line 39. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: call-argument copy: insn 105 puts a copy of pseudo 84 into $a0 for the call to osStartThread (insn 107), argument 1, C line 40. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v0 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block. Move it: change its refs/length against those, or ma",
-  "by": "manual-03a4e015430f47f0",
-  "created_at": 1796984113.240792,
-  "score_before": 640,
-  "score_after": 640
- },
- {
-  "function": "initDriveThread",
-  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 640: see the note (5 approaches tried)",
-  "by": "manual-03a4e015430f47f0",
-  "created_at": 1796984113.6049862,
-  "score_before": 640,
-  "score_after": 640
- },
- {
-  "function": "initDriveThread",
-  "text": "Profile probe: this saved C scores 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002103.498677,
-  "score_before": 640,
-  "score_after": 480,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef9ecc2629e16085bc94fe7dffc02bc4bdfe82d82bb43079247909158a40d34b"
- },
- {
-  "function": "initDriveThread",
-  "text": "Own-profile best 946 (saved best 640); under sn-n64-281 this source scores 686 (existing best there 480). The five libultra calls match in order. Remaining difference is frame/register: the target keeps only s0,s1,ra (frame 0x28) and recomputes D_800A48C0 per use, while mine caches it in s1 and spills s2. Two source variants (alias for the sp arg; direct symbol) gave no change. Released as stuck on register/frame allocation.\nown profile and sn-n64-281; alias for the osCreateThread sp arg\nno effect (946 own profile, 686 sn-n64-281)",
-  "by": "claude-haiku-68",
-  "created_at": 1797198726.56917,
-  "score_before": 640,
-  "score_after": 640,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef9ecc2629e16085bc94fe7dffc02bc4bdfe82d82bb43079247909158a40d34b"
- },
- {
-  "function": "initDriveThread",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 640 under its own settings, so initDriveThread now builds with it (this function only; score 585). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267915.5628412,
-  "score_before": 640,
-  "score_after": 585
- },
- {
   "function": "func_80036980",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8915 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 10060 under its own settings (the saved C: 8145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20769,5 +20727,47 @@
   "created_at": 1797267911.093219,
   "score_before": 1420,
   "score_after": 1175
+ },
+ {
+  "function": "initDriveThread",
+  "text": "Hand-off of func_80055B14: best 640 (11 differing rows) in /tmp/dd-br-dec11-2b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v1, %hi(D_800971C0) | lui $v0, %hi(D_800971C0)\n  r | lw $v0, %lo(D_800971C0)($v1) | lw $v0, %lo(D_800971C0)($v0)\n  r | lui $a0, %hi(D_800A48D0) | lui $s0, %hi(D_800A48D0)\n  r | addiu $a0, $a0, %lo(D_800A48D0) | addiu $s0, $s0, %lo(D_800A48D0)\n  r | addiu $a2, $zero, 1 | addiu $v0, $zero, 1\n  | | move $v0, $a2 | lui $at, %hi(D_800971C0)\n  r | sw $v0, %lo(D_800971C0)($v1) | sw $v0, %lo(D_800971C0)($at)\n  o | lui $s0, %hi(D_800A38A0) | move $a0, $s0\n  < | lui $a1, %hi(D_800A48C0) | \n  i | addiu $a1, $a1, %lo(D_800A48C0) | addiu $a1, $s0, -0x10\n  o |  | lui $s0, %hi(D_800A38A0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $s0 where the target has $a0 (2 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 62 puts a copy of pseudo 81 into $a0 for the call to func_80066C50 (insn 68), argument 1, C lines 34, 35, 36. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: conflict: insn 73 sets $a0 as argument 1 of the call to osSetEventMesg (insn 79), C line 38 while pseudo 81 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 25 puts a copy of pseudo 75 into $a0 for the call to func_80066C50 (insn 29), argument 1, C lines 34, 35, 36. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: conflict: insn 36 sets $a0 as argument 1 of the call to func_80066C50 (insn 42), C lines 34, 35, 36 while pseudo 75 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 92 puts a copy of pseudo 84 into $a0 for the call to osCreateThread (insn 100), argument 1, C line 39. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: call-argument copy: insn 105 puts a copy of pseudo 84 into $a0 for the call to osStartThread (insn 107), argument 1, C line 40. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v0 where the target has $a2 (1 row):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block. Move it: change its refs/length against those, or ma",
+  "by": "manual-03a4e015430f47f0",
+  "created_at": 1796984113.240792,
+  "score_before": 640,
+  "score_after": 640
+ },
+ {
+  "function": "initDriveThread",
+  "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 640: see the note (5 approaches tried)",
+  "by": "manual-03a4e015430f47f0",
+  "created_at": 1796984113.6049862,
+  "score_before": 640,
+  "score_after": 640
+ },
+ {
+  "function": "initDriveThread",
+  "text": "Profile probe: this saved C scores 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002103.498677,
+  "score_before": 640,
+  "score_after": 480,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef9ecc2629e16085bc94fe7dffc02bc4bdfe82d82bb43079247909158a40d34b"
+ },
+ {
+  "function": "initDriveThread",
+  "text": "Own-profile best 946 (saved best 640); under sn-n64-281 this source scores 686 (existing best there 480). The five libultra calls match in order. Remaining difference is frame/register: the target keeps only s0,s1,ra (frame 0x28) and recomputes D_800A48C0 per use, while mine caches it in s1 and spills s2. Two source variants (alias for the sp arg; direct symbol) gave no change. Released as stuck on register/frame allocation.\nown profile and sn-n64-281; alias for the osCreateThread sp arg\nno effect (946 own profile, 686 sn-n64-281)",
+  "by": "claude-haiku-68",
+  "created_at": 1797198726.56917,
+  "score_before": 640,
+  "score_after": 640,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ef9ecc2629e16085bc94fe7dffc02bc4bdfe82d82bb43079247909158a40d34b"
+ },
+ {
+  "function": "initDriveThread",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 640 under its own settings, so initDriveThread now builds with it (this function only; score 585). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267915.5628412,
+  "score_before": 640,
+  "score_after": 585
  }
 ]
