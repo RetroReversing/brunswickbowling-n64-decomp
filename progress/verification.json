@@ -157676,6 +157676,80 @@
    "vram": 2147826508,
    "unit": "local_source_184683594888",
    "mode": "rom"
+  },
+  "refreshScrollWindow": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "474cd5ac763e058c2473735ebc4698b831febb6e6b30ba85c95544e7b3fd3595",
+   "recorded_at": 1798170077.519611,
+   "attempt_id": 184683633681,
+   "source_sha256": "5d9356cb047240f9a71543c8266270d904d664f6483c7fcfcb1743ea8db6f1a0",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e3c5192aaf14c92a451136524d53242ea4e4da7fb4a2bf039828dd05684ab7cd",
+   "relocations_sha256": "d8fa1fbb1ed115b65dadbfa155906ff35abc7faefbbb743d78de173e5c792fc0",
+   "vram": 2147628028,
+   "unit": "code_8000EBB0_0233FC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -159703,7 +159777,8 @@
   "80e5653de85fa8f927f53f47fb7224f6e31275a5afb22dffda569cdaa2989983": "typedef struct { s32 a; s32 b; char *c; char *d; } Entry;\ntypedef struct { char pad[0x5C]; } Name;\nextern Entry selectMenuEntries[];\ns32 setTempoEventLayout();\nvoid initMenuRecord(void *arg0);\ns32 func_80023634();\nvoid layoutSelectMenu(s32 arg0, s32 arg1, s32 arg2);\nextern char D_80074BF0[];\nextern char D_80074C00[];\nextern char D_80074C0C[];\nextern char D_80074C18[];\nextern char D_80074C1C[];\nextern s32 pakSlotIndex;\nextern char D_8007F504[];\nextern char tempoEventTable[];\nextern char D_80081B6C[];\nextern char D_800830B0[];\nextern char D_80083300[];\nextern s32 D_80083A70;\nextern char D_8008AFB0[];\nextern char D_8008CEB0[];\nextern char assignControllerText[];\n\n/* Builds the bowler registry select menu: a title and two header rows, then\n * one row per pak slot (or \"(empty)\"). Plays the tempo layout for the slots\n * that are in use. */\nvoid setupBowlerRegistryMenu(void *arg0) {\n    s32 entryIdx;\n\n    initMenuRecord(arg0);\n    func_80023634(arg0, D_80074BF0, D_800830B0, 6, D_80083300, 0);\n    entryIdx = 0;\n    selectMenuEntries[entryIdx].a = 0;\n    selectMenuEntries[entryIdx].b = 1;\n    selectMenuEntries[entryIdx].c = D_8008CEB0;\n    selectMenuEntries[entryIdx].d = D_80074C00;\n    entryIdx++;\n    selectMenuEntries[entryIdx].a = 0;\n    selectMenuEntries[entryIdx].b = 1;\n    selectMenuEntries[entryIdx].c = D_8008CEB0;\n    selectMenuEntries[entryIdx].d = D_80074C0C;\n    entryIdx++;\n    selectMenuEntries[entryIdx].a = 0;\n    selectMenuEntries[entryIdx].b = 1;\n    selectMenuEntries[entryIdx].c = assignControllerText;\n    selectMenuEntries[entryIdx].d = D_80074C18;\n    entryIdx++;\n    for (;;) {\n        if (entryIdx < 9) {\n        selectMenuEntries[entryIdx].a = 6;\n        selectMenuEntries[entryIdx].b = 1;\n        selectMenuEntries[entryIdx].c = D_8008CEB0;\n        if (entryIdx - 3 < pakSlotIndex) {\n            selectMenuEntries[entryIdx].d = D_8007F504 + entryIdx * 0x5C;\n        } else {\n            selectMenuEntries[entryIdx].d = D_80074C1C;\n        }\n            entryIdx++;\n            continue;\n        }\n        break;\n    }\n    layoutSelectMenu(D_80083A70, (s32)selectMenuEntries, entryIdx);\n    if (pakSlotIndex == 6) {\n        setTempoEventLayout(tempoEventTable, D_8008AFB0, -1, -1, 2);\n    }\n    if (pakSlotIndex == 0) {\n        setTempoEventLayout(D_80081B6C, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0x4C, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0x98, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0xE4, D_8008AFB0, -1, -1, 2);\n    }\n}\n",
   "cceaa21cd64b950226d273fedd46e81ee2e991074125063cac0c94b686ab2e69": "typedef struct {\n    char pad0[0xF4];\n    char channel[0x14];\n    s32 turns;\n    char pad10C[8];\n    s32 out;\n    s32 done;\n} Player;\n\ntypedef struct {\n    char pad0[0x44];\n    Player *player;\n} Name;\n\ntypedef struct {\n    s32 pad0;\n    s32 rolled;\n    s32 over;\n    s32 current;\n    s32 winner;\n    s32 pad14;\n    s32 rounds;\n    s32 score;\n    char pad20[0xC];\n    s32 strikes;\n    s32 mode;\n} Game;\n\nvoid resetSoundChannel(void *);\ns32 calcStrikeBonus(void *, s32);\nextern s32 playerCount;\nextern Name *playerEntries[];\n\nstatic __inline__ s32 isSkipped(Game *game, Player *player) {\n    return (game->rolled && !player->done && !game->over) || player->out;\n}\n\n/* Moves the turn to the next player who is still in the game. On a roll it counts strikes, ends the game after 12, resets the sound channels, and returns the next player index when a turn change is due. */ s32 advanceToNextPlayer(Game *game, s32 playerIdx) {\n    Player *player;\n    s32 loopIdx;\n    s32 nextIdx;\n\n    player = playerEntries[playerIdx]->player;\n    do {\n        if (game->rolled) {\n            player->turns++;\n        }\n        playerIdx++;\n        if (playerIdx >= playerCount) {\n            playerIdx = 0;\n        }\n        player = playerEntries[playerIdx]->player;\n        if (playerIdx == game->current) {\n            if (game->rolled) {\n                game->strikes++;\n                if (game->strikes == 0xC) {\n                    playerIdx = 0;\n                    game->over = 1;\n                    game->current = 0;\n                    game->winner = -1;\n                }\n                game->mode = 0;\n                {\n                    Name **cursor;\n                    loopIdx = 0;\n                    cursor = playerEntries;\n                loop:\n                    if (loopIdx < playerCount) {\n                        Name *name = *cursor++;\n                        loopIdx++;\n                        resetSoundChannel(name->player->channel);\n                        goto loop;\n                    }\n                }\n                if (!game->over) {\n                    s32 bonus = calcStrikeBonus(game, game->strikes);\n\n                    nextIdx = (game->current + 1) % playerCount;\n                    game->rolled = 0;\n                    game->score += bonus;\n                    game->rounds++;\n                    do { game->current = nextIdx; } while (0);\n                    return nextIdx;\n                }\n            } else {\n                game->rolled = 1;\n            }\n        }\n    } while (isSkipped(game, player) || (!game->over && game->mode == 2));\n    return playerIdx;\n}\n",
   "08d26a903454bf73daf834aa2321a8f2f389817169fadb4fa13d93bae157676a": "s32 func_80052C50();\ns32 releaseHeapBlock();\ns32 inflateCodes();\nextern s32 D_80097050;\nextern s32 D_80097054;\nextern s32 D_800970A4[];\nextern s32 D_800970E4[];\nextern s32 D_80097124[];\nextern s32 D_80097160[];\nextern s32 D_800A2ED0[];\nextern s32 D_800A3878;\nextern s32 D_800A387C;\n\n/* Inflates a fixed-Huffman DEFLATE block. Builds the fixed literal/length and distance tables on first use (144\u00d78, 112\u00d79, 24\u00d77, 8\u00d78 code lengths; 30\u00d75 distances), then decodes the block. */ s32 inflateFixedBlock(void)\n{\n    s32 symIdx;\n\n    if (D_80097050 == 0) {\n        for (symIdx = 0; symIdx < 144; symIdx++) D_800A2ED0[symIdx] = 8;\n        for (; symIdx < 256; symIdx++) D_800A2ED0[symIdx] = 9;\n        for (; symIdx < 280; symIdx++) D_800A2ED0[symIdx] = 7;\n        for (; symIdx < 288; symIdx++) D_800A2ED0[symIdx] = 8;\n        D_800A3878 = 7;\n        if ((symIdx = func_80052C50(D_800A2ED0, 288, 257, D_800970A4, D_800970E4, &D_80097050, &D_800A3878)) != 0) {\n            D_80097050 = 0;\n            return symIdx;\n        }\n        for (symIdx = 0; symIdx < 30; symIdx++) D_800A2ED0[symIdx] = 5;\n        D_800A387C = 5;\n        symIdx = func_80052C50(D_800A2ED0, 30, 0, D_80097124, D_80097160, &D_80097054, &D_800A387C);\n        if (symIdx != 0 && symIdx != 2) {\n            releaseHeapBlock(D_80097050);\n            D_80097050 = 0;\n            D_80097054 = 0;\n            return symIdx;\n        }\n    }\n    return inflateCodes(D_80097050, D_80097054, D_800A3878, D_800A387C);\n}\n",
-  "f8f60b0a39e58bac90af4b191b0f862657f93993fe2702c0cb994c989e30dd76": "typedef struct {\n    char pad0[0x8];\n    u16 **m8;\n    char padC[0x18];\n    u8 *m24;\n    char pad28[0x14];\n    u16 *m3C;\n} FontState;\n\nextern FontState currentFont;\n\n/* Builds the font's palette data in currentFont.m3C: copies the base palette, mirrors it into a second 16-entry half, fills two 16-colour palettes with white and colour entries, and points the palette table at each. */ void buildFontSprite(void) {\n    s32 row;\n    s32 col;\n    s32 idx;\n    s32 redBits;\n    s32 blueBits;\n\n    memcpy(currentFont.m3C, currentFont.m24, 32);\n    currentFont.m8[0] = currentFont.m3C;\n    for (idx = 0; idx < 16; idx++) {\n        currentFont.m3C[idx + 16] = currentFont.m3C[idx];\n    }\n    currentFont.m3C[0x11] = currentFont.m3C[0];\n    currentFont.m3C[0x18] = currentFont.m3C[0];\n    currentFont.m8[1] = currentFont.m3C + 0x10;\n    row = 0;\n    while (1) {\n        if (row >= 2) {\n            break;\n        }\n        for (col = 0, blueBits = 0x1F; col < 8; col++) {\n            currentFont.m3C[0x20 + row * 16 + col] = 0xFFFF;\n        }\n        redBits = 0x1F << 11;\n        for (col = 8; col < 16; col++) {\n            currentFont.m3C[0x20 + row * 16 + col] = (redBits & 0xF800) | 0x7C0 | (blueBits << 1) | 1;\n        }\n        row++;\n    }\n    currentFont.m3C[0x20] = currentFont.m3C[0x30] = currentFont.m3C[0];\n    currentFont.m3C[0x21] = currentFont.m3C[1];\n    currentFont.m3C[0x31] = currentFont.m3C[0];\n    currentFont.m3C[0x28] = currentFont.m3C[1] | 1;\n    currentFont.m3C[0x38] = currentFont.m3C[0];\n    currentFont.m8[2] = currentFont.m3C + 0x20;\n    currentFont.m8[3] = currentFont.m3C + 0x30;\n}\n"
+  "f8f60b0a39e58bac90af4b191b0f862657f93993fe2702c0cb994c989e30dd76": "typedef struct {\n    char pad0[0x8];\n    u16 **m8;\n    char padC[0x18];\n    u8 *m24;\n    char pad28[0x14];\n    u16 *m3C;\n} FontState;\n\nextern FontState currentFont;\n\n/* Builds the font's palette data in currentFont.m3C: copies the base palette, mirrors it into a second 16-entry half, fills two 16-colour palettes with white and colour entries, and points the palette table at each. */ void buildFontSprite(void) {\n    s32 row;\n    s32 col;\n    s32 idx;\n    s32 redBits;\n    s32 blueBits;\n\n    memcpy(currentFont.m3C, currentFont.m24, 32);\n    currentFont.m8[0] = currentFont.m3C;\n    for (idx = 0; idx < 16; idx++) {\n        currentFont.m3C[idx + 16] = currentFont.m3C[idx];\n    }\n    currentFont.m3C[0x11] = currentFont.m3C[0];\n    currentFont.m3C[0x18] = currentFont.m3C[0];\n    currentFont.m8[1] = currentFont.m3C + 0x10;\n    row = 0;\n    while (1) {\n        if (row >= 2) {\n            break;\n        }\n        for (col = 0, blueBits = 0x1F; col < 8; col++) {\n            currentFont.m3C[0x20 + row * 16 + col] = 0xFFFF;\n        }\n        redBits = 0x1F << 11;\n        for (col = 8; col < 16; col++) {\n            currentFont.m3C[0x20 + row * 16 + col] = (redBits & 0xF800) | 0x7C0 | (blueBits << 1) | 1;\n        }\n        row++;\n    }\n    currentFont.m3C[0x20] = currentFont.m3C[0x30] = currentFont.m3C[0];\n    currentFont.m3C[0x21] = currentFont.m3C[1];\n    currentFont.m3C[0x31] = currentFont.m3C[0];\n    currentFont.m3C[0x28] = currentFont.m3C[1] | 1;\n    currentFont.m3C[0x38] = currentFont.m3C[0];\n    currentFont.m8[2] = currentFont.m3C + 0x20;\n    currentFont.m8[3] = currentFont.m3C + 0x30;\n}\n",
+  "5d9356cb047240f9a71543c8266270d904d664f6483c7fcfcb1743ea8db6f1a0": "typedef struct Node { struct Node *prev; struct Node *next; } Node;\ntypedef struct TempoEntry { Node link; u8 pad8[0x44]; } TempoEntry;\ntypedef struct VEntry { s16 delta; s16 index; s32 (*fn)(void *); } VEntry;\ntypedef struct Obj { u8 pad0[8]; Node head; VEntry *vt; u8 pad14[0x30]; u8 *sources; s16 count; s16 total; s16 start; } Obj;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct TempoSource { s32 a; s32 b; s32 c; s32 d; } TempoSource;\n\nextern TempoEntry tempoEventTable[];\nextern TempoSource D_80075CC4;\nvoid listInsertAfter(Node *node, Node **after);\nvoid initTempoEvent(void *event, void *source, s32 eventIndex, s32 channel, s32 value);\n\nstatic __inline__ void push_back(Node *head, Node *node) {\n    Slot slots[5];\n    Node *after;\n\n    slots[1].p = node;\n    slots[4].p = node;\n    slots[3].p = node;\n    after = head;\n    listInsertAfter(node, &after);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n}\n\n/* Refreshes the visible window of a scrolling list: clamps the window to the item count, unlinks the old rows, then links and initialises up to 12 rows 19 pixels apart, or one placeholder row when the window is empty. */\nvoid refreshScrollWindow(Obj *list, s32 channel) {\n    s32 y;\n    s32 totalCount;\n    s16 visibleCount;\n    s32 row;\n    s32 slot;\n\n    y = 0x53;\n    if (list->vt[14].fn((char *)list + list->vt[14].delta) == 6) {\n        y = 0x4B;\n    }\n    totalCount = list->total;\n    visibleCount = list->vt[14].fn((char *)list + list->vt[14].delta) >= totalCount\n        ? (u16)list->total\n        : list->vt[14].fn((char *)list + list->vt[14].delta);\n    list->count = visibleCount;\n    if (list->total < list->start + visibleCount) {\n        list->start = list->total - visibleCount;\n    }\n    slot = 0;\n    while (1) {\n        if (slot >= 12) {\n            break;\n        }\n        if (list->head.prev == &list->head) {\n            break;\n        }\n        tempoEventTable[slot].link.prev->next = tempoEventTable[slot].link.next;\n        tempoEventTable[slot].link.next->prev = tempoEventTable[slot].link.prev;\n        slot++;\n    }\n    if (list->count > 0) {\n        row = 0;\n        while (1) {\n            if (row >= list->count) {\n                break;\n            }\n            push_back(&list->head, &tempoEventTable[row].link);\n            initTempoEvent(&tempoEventTable[row], list->sources + (list->start + row) * 16, list->start + row, channel, y);\n            y += 0x13;\n            row++;\n        }\n    } else {\n        TempoSource src = D_80075CC4;\n        initTempoEvent(tempoEventTable, &src, 0, channel, y);\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
