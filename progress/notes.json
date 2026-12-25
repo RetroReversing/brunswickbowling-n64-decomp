@@ -15995,48 +15995,6 @@
   "score_after": 1175
  },
  {
-  "function": "pushSlotRecord",
-  "text": "Profile probe: this saved C scores 3055 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345658.1171389,
-  "score_before": 4145,
-  "score_after": 3055
- },
- {
-  "function": "pushSlotRecord",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3335 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4290 under its own settings (the saved C: 740); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002144.010263,
-  "score_before": 740,
-  "score_after": 3335,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e1aeebd44e8677110382280612b28c6385aa642256a7c71e6d4c45ef063c149e"
- },
- {
-  "function": "pushSlotRecord",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. The saved draft is a repair-generated tangle (do{}while(0) wrappers, __repair_rows goto loop copying 16-byte rows from arg0+0x30 to a table at D_8009C780). Brief profile note: the draft scores 3335 under sn-n64-281 -O1 mfp64 (own settings 4290). Next step: rewrite the 0x10-byte row copy loop as a plain for loop over the table (copy 4 words per row, step 0x10), and check the t1 bound (arg0+0x30) as the loop end, then fix the D_8009C776/D_8009C788 counter updates.",
-  "by": "claude-haiku-68",
-  "created_at": 1797182764.613348,
-  "score_before": 740,
-  "score_after": 740
- },
- {
-  "function": "pushSlotRecord",
-  "text": "Clean rewrite (plain C, no repair tangle) reads: t0 = D_8009C776 (signed, slti); if (t0 < 0x20) { a1 = D_8009C788; a3 = 3, then 2 if (arg0->0x28 & ~0xFF)==0, then 1 if (arg0->0x18 & ~0xFF)==0; store s16 a3 at D_8009C778 + a1*0x6C + 0x50 and s32 t0 at +0x54; dst = (char*)D_8009C780[D_80095B28] + t0*0x38; copy 0x30 bytes from arg0 in 16-byte rows (do/while, src != arg0+0x30), then 8 bytes; D_8009C788++, D_8009C776++ }. Best C this claim: revision dac98520b844d333857a at score 1510 (local repair goto_loop_weight_fence variant 3 applied). The saved draft (740) scores better than this and is the starting point to prefer. Remaining mismatch: register naming (target holds -0x100 in a2 and D_8009C788 in a1; ours swaps them) and the loop's temporaries. Next step: starting from the saved 740 draft, apply the signed t0 and the a1/a2 swap by changing the order in which the mask and D_8009C788 load are written.",
-  "by": "claude-haiku-69",
-  "created_at": 1797205015.9150689,
-  "score_before": 3535,
-  "score_after": 1510,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e1aeebd44e8677110382280612b28c6385aa642256a7c71e6d4c45ef063c149e"
- },
- {
-  "function": "pushSlotRecord",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3335 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4290 under its own settings (the saved C: 730); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797284492.3452458,
-  "score_before": 730,
-  "score_after": 3335
- },
- {
   "function": "func_8004005C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2945 under its own settings (the saved C: 1380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20727,47 @@
   "score_before": 2295,
   "score_after": 2138,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a27109759ded57ea0115bc65720a1ad45231380aaaacc30b5c9fff54a7fb42d0"
+ },
+ {
+  "function": "pushSlotRecord",
+  "text": "Profile probe: this saved C scores 3055 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345658.1171389,
+  "score_before": 4145,
+  "score_after": 3055
+ },
+ {
+  "function": "pushSlotRecord",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3335 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4290 under its own settings (the saved C: 740); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002144.010263,
+  "score_before": 740,
+  "score_after": 3335,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e1aeebd44e8677110382280612b28c6385aa642256a7c71e6d4c45ef063c149e"
+ },
+ {
+  "function": "pushSlotRecord",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. The saved draft is a repair-generated tangle (do{}while(0) wrappers, __repair_rows goto loop copying 16-byte rows from arg0+0x30 to a table at D_8009C780). Brief profile note: the draft scores 3335 under sn-n64-281 -O1 mfp64 (own settings 4290). Next step: rewrite the 0x10-byte row copy loop as a plain for loop over the table (copy 4 words per row, step 0x10), and check the t1 bound (arg0+0x30) as the loop end, then fix the D_8009C776/D_8009C788 counter updates.",
+  "by": "claude-haiku-68",
+  "created_at": 1797182764.613348,
+  "score_before": 740,
+  "score_after": 740
+ },
+ {
+  "function": "pushSlotRecord",
+  "text": "Clean rewrite (plain C, no repair tangle) reads: t0 = D_8009C776 (signed, slti); if (t0 < 0x20) { a1 = D_8009C788; a3 = 3, then 2 if (arg0->0x28 & ~0xFF)==0, then 1 if (arg0->0x18 & ~0xFF)==0; store s16 a3 at D_8009C778 + a1*0x6C + 0x50 and s32 t0 at +0x54; dst = (char*)D_8009C780[D_80095B28] + t0*0x38; copy 0x30 bytes from arg0 in 16-byte rows (do/while, src != arg0+0x30), then 8 bytes; D_8009C788++, D_8009C776++ }. Best C this claim: revision dac98520b844d333857a at score 1510 (local repair goto_loop_weight_fence variant 3 applied). The saved draft (740) scores better than this and is the starting point to prefer. Remaining mismatch: register naming (target holds -0x100 in a2 and D_8009C788 in a1; ours swaps them) and the loop's temporaries. Next step: starting from the saved 740 draft, apply the signed t0 and the a1/a2 swap by changing the order in which the mask and D_8009C788 load are written.",
+  "by": "claude-haiku-69",
+  "created_at": 1797205015.9150689,
+  "score_before": 3535,
+  "score_after": 1510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e1aeebd44e8677110382280612b28c6385aa642256a7c71e6d4c45ef063c149e"
+ },
+ {
+  "function": "pushSlotRecord",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3335 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 4290 under its own settings (the saved C: 730); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797284492.3452458,
+  "score_before": 730,
+  "score_after": 3335
  }
 ]
