@@ -165024,6 +165024,80 @@
    "vram": 2147707532,
    "unit": "code_8000EBB0_036A8C",
    "mode": "rom"
+  },
+  "openControllerPakMenu": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "43041cc44e577b165ec405477a5c8604ae5ea0de60160667392cb9b320253b38",
+   "recorded_at": 1798172857.360824,
+   "attempt_id": 184683633810,
+   "source_sha256": "28b766c07c0907a39163c7dc27faa50478ed978a97cf3d7fb5c1d9fd0ddcc2a5",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "adf3009cd6dbd1afe373f56fa15106204125bc2be2d59d4f28cd26f2380f8984",
+   "relocations_sha256": "c412f06a5fb2cb348f1a9692849927ee59088b69ec7acdf671347144c571ed8e",
+   "vram": 2147737880,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -167175,7 +167249,8 @@
   "cde8601d824fcfca39e12916d73ab10916fec338e4d2a44fb3642ee052eb4175": "extern s32 playerRecCount;\nextern char playerRecs[];\ns32 getPakEntry();\n\ntypedef struct {\n    u8 a;\n    u8 b;\n} PakId;\n\ntypedef struct {\n    u8 pad0[8];\n    PakId id;\n    u8 padA[0x1C4 - 0xA];\n} PlayerRec;\n\nstatic inline s32 isFreeEntry(PakId *id) {\n    return id->a == 0 && id->b == 0;\n}\n\nstatic inline s32 sameId(PakId *x, PlayerRec *r) {\n    PakId *y = &r->id;\n    return x->a == y->a && x->b == y->b;\n}\n\n/* Returns 1 if every used entry of the given controller pak (up to 15) matches one of the known player records, else 0. */ s32 pakEntriesMatchPlayers(s32 pak) {\n    s32 entryIndex;\n    s32 recIndex;\n    s32 matched;\n    PakId *pakId;\n\n    entryIndex = 0;\n    while (1) {\n        if (entryIndex >= 15) {\n            break;\n        }\n        pakId = (PakId *) getPakEntry(pak, entryIndex);\n        if (isFreeEntry(pakId)) {\n            break;\n        }\n        matched = 0;\n        recIndex = 0;\n        while (1) {\n            if (recIndex >= playerRecCount) {\n                break;\n            }\n            if (sameId(pakId, &((PlayerRec *) playerRecs)[recIndex])) {\n                matched = 1;\n                break;\n            }\n            recIndex++;\n        }\n        entryIndex++;\n        if (!matched) {\n            return 0;\n        }\n    }\n    return 1;\n}\n",
   "082c9f1cf62c457b35d896fe25901c9d0bc6a174f37f1ff7573f2513d6b99b29": "typedef struct { s32 w[18]; } Rec48;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 blinkFrameIndices[];\nextern Rec48 *workBuffer;\nextern u16 workBufferNext;\n\n/* Holds the ball's last pose for three extra frames, each copied from the previous work entry with a duration of 0x10. */ void holdBallFrames(void) {\n    s32 frame;\n\n    for (frame = 1; frame < 4; frame++) {\n        blinkFrameIndices[blinkFrameCount] = workBufferNext;\n        D_8007B214[blinkFrameCount] = 0x10;\n        workBuffer[workBufferNext] = workBuffer[workBufferNext - 1];\n        workBufferNext++;\n        blinkFrameCount++;\n    }\n}\n",
   "4c54abbf6a7eef10a251649cd6e1829ef253127606f01dc41c882191bb47692f": "typedef struct { u8 pad[0x1C4]; } PlayerRec;\ntypedef struct { u8 pad[0x20]; s16 unk20; } Rec83744;\nextern char pfsOpState[];\nextern char *activeMenu;\nextern char pakSaveMenu[];\nextern Rec83744 D_80083744;\nextern char saveStream[];\nextern PlayerRec playerRecs[];\nextern s32 currentPlayer;\nextern void *playerEntries[];\nvoid buildPakSelectMenu();\nvoid clearPfsOpBusy();\nvoid saveBowlerToPak();\nvoid refreshScrollWindow();\nvoid initSaveBuffer();\nvoid runPakOpOnSaveStream();\nvoid startPfsOpIfIdle();\n\n/* Runs one step of the controller pak menu: saves the current player's bowler when the save menu is active, otherwise runs the save stream operation, then starts the pending pak operation. */ s32 runPakSaveStep(void) {\n    char *menu;\n    buildPakSelectMenu(pfsOpState, 0, -1);\n    clearPfsOpBusy(pfsOpState);\n    if (activeMenu == (menu = pakSaveMenu)) {\n        saveBowlerToPak(saveStream, &playerRecs[currentPlayer], playerEntries[currentPlayer]);\n    } else {\n        refreshScrollWindow(&D_80083744, D_80083744.unk20);\n        initSaveBuffer(saveStream);\n        runPakOpOnSaveStream(saveStream);\n    }\n    startPfsOpIfIdle(pfsOpState);\n    return 1;\n}\n",
-  "ac5fb81af5fffb8cf41ea31778e8c99832c0295902577174bfc5ad67b977ba60": "extern u8 *overlayBuffer;\nextern u8 *colorBufferAddrs[];\nextern u32 gfxBufferIndex;\n\n/* Copies the saved overlay block (0xC800 bytes) into the back colour buffer at offset 0x3E800, if an overlay is saved. */ void copyOverlayToBackBuffer(void) {\n    u8 *backBuffer;\n    u8 *overlay;\n\n    backBuffer = colorBufferAddrs[gfxBufferIndex ^ 1];\n    overlay = overlayBuffer;\n    if (overlay != 0) {\n        __builtin_memcpy(backBuffer + 0x3E800, overlay, 0xC800);\n    }\n}\n"
+  "ac5fb81af5fffb8cf41ea31778e8c99832c0295902577174bfc5ad67b977ba60": "extern u8 *overlayBuffer;\nextern u8 *colorBufferAddrs[];\nextern u32 gfxBufferIndex;\n\n/* Copies the saved overlay block (0xC800 bytes) into the back colour buffer at offset 0x3E800, if an overlay is saved. */ void copyOverlayToBackBuffer(void) {\n    u8 *backBuffer;\n    u8 *overlay;\n\n    backBuffer = colorBufferAddrs[gfxBufferIndex ^ 1];\n    overlay = overlayBuffer;\n    if (overlay != 0) {\n        __builtin_memcpy(backBuffer + 0x3E800, overlay, 0xC800);\n    }\n}\n",
+  "28b766c07c0907a39163c7dc27faa50478ed978a97cf3d7fb5c1d9fd0ddcc2a5": "typedef struct {\n    char pad0[0x50];\n    s32 mode;\n    char pad54[4];\n    s32 unk58;\n} BowlerMenu;\n\nextern u8 D_8008E850;\nextern s32 pakAddBowlerMode;\nextern u8 D_80078D04[];\nextern u8 D_80078D40[];\nextern u8 D_80078D78[];\nextern u8 D_80078DB0[];\nextern u8 D_80078DE8[];\nextern u8 pakMenuEntries[];\n\nvoid initMenuRecord(BowlerMenu *menu);\ns32 buildControllerPakMenu(BowlerMenu *menu);\nvoid initListMenu(BowlerMenu *menu, u8 *title, u8 *state, s32 arg3, s32 arg4, s32 arg5);\n\n/* Opens the controller pak bowler list for the menu's mode: picks the matching \"Select/Insert Controller\" title, records the mode, and builds the list. */ void openControllerPakMenu(BowlerMenu *menu) {\n    u8 *title = 0;\n\n    D_8008E850 = 0;\n    switch (menu->mode) {\n    case 6:\n        title = D_80078D04;\n        break;\n    case 5:\n        title = D_80078D40;\n        break;\n    case 3:\n        title = D_80078D78;\n        break;\n    case 4:\n        title = D_80078DB0;\n        break;\n    case 2:\n        title = D_80078DE8;\n        break;\n    }\n    pakAddBowlerMode = menu->mode;\n    initMenuRecord(menu);\n    initListMenu(menu, title, pakMenuEntries, buildControllerPakMenu(menu), menu->unk58, 0);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
