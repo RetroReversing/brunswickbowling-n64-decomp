@@ -161859,6 +161859,80 @@
    "vram": 2147777572,
    "unit": "local_source_184683594714",
    "mode": "rom"
+  },
+  "initListMenu": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "2524725c74e1e4323ab7c6d0b064ff84b99f8a767f0d1d480e5edc19dd8b4987",
+   "recorded_at": 1798172078.223904,
+   "attempt_id": 184683633751,
+   "source_sha256": "c748260e13cbc4f1f4a376d6ab0f94af067263e8fb4ad5ff547562aaa29dfd03",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e427921ced9ed8c8eaaeb5ec94d3f0a9c7986d6a818434c82546393fee2cef62",
+   "relocations_sha256": "4f1cbd9d1eb54b35206e0f144ce111f7be1fb9aa936a71525e87221eb6929036",
+   "vram": 2147628596,
+   "unit": "code_8000EBB0_023634",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -163954,7 +164028,8 @@
   "d7b0f7b4dab119e22dc7dba1a9a7c37a25c53b23b27abe7c2702733adeaff199": "void queueRecordDraw(void *);\nvoid setSpriteMode(void *, s32);\ns32 drawTextLine(void *, s32, s32, s16, s16, s32);\nextern s32 tempoCurrentEvent;\nextern s32 panelFont;\nextern s32 hudSuppressFlag;\ntypedef struct {\n    char pad0[0x14];\n    s32 m14;\n    u16 m18;\n    u16 m1A;\n    char pad1C[0x4];\n    s32 m20;\n    char pad24[0x1C];\n    s32 m40;\n    s32 m44;\n} Rec;\ntypedef struct {\n    char pad0[0x10];\n    u16 m10;\n    u16 m12;\n} Spr;\nextern Spr D_8008BD10, D_8008BD50, tempoSprite;\n\n/* Draws one tempo event row: applies the row's HUD flag override, draws the selection sprite on the current row, then its label; a nonzero row flag dims the text. */ void drawDimmableTempoRow(Rec *row) {\n    s32 isCurrent;\n    s32 textStyle;\n    s32 x, y;\n\n    isCurrent = tempoCurrentEvent == (s32) row;\n    textStyle = isCurrent * 2;\n    if (row->m20 != 0) {\n        textStyle = 9;\n    }\n    if (row->m40 != -1) {\n        row->m44 = hudSuppressFlag;\n        hudSuppressFlag = row->m40;\n        setSpriteMode(&D_8008BD10, row->m40);\n        setSpriteMode(&tempoSprite, row->m40);\n        setSpriteMode(&D_8008BD50, row->m40);\n    }\n    if (isCurrent != 0) {\n        x = row->m18; y = row->m1A;\n        D_8008BD10.m10 = x; D_8008BD10.m12 = y;\n        queueRecordDraw(&D_8008BD10);\n        x = row->m18 + 0xA; y = row->m1A + 4;\n        tempoSprite.m10 = x; tempoSprite.m12 = y;\n        queueRecordDraw(&tempoSprite);\n    } else {\n        x = row->m18; y = row->m1A;\n        D_8008BD50.m10 = x; D_8008BD50.m12 = y;\n        queueRecordDraw(&D_8008BD50);\n    }\n    drawTextLine(&panelFont, textStyle, 0, row->m18 + 0x1E, row->m1A + 1, row->m14);\n    if (row->m40 != -1) {\n        hudSuppressFlag = row->m44;\n    }\n}\n",
   "c5984375c8482a1dedc551737540eff7dfbc167cd5d5f2c6fc8eebe19cb8841b": "void setRowIndex();\nvoid placeAndQueueDrawRecord();\ntypedef struct { void *row; s32 idx; } SlotA;\ntypedef struct { char pad[0x24]; s16 x[2]; } ScoreboardObj;\nextern SlotA D_80083980[2][10];\nextern char D_8008C050[];\nextern char D_8008C090[];\n\n/* Lays out the scoreboard: ten frame cells per side (side 0 runs left to right, side 1 right to left), then the two row labels. Each cell is queued for drawing. */\nvoid placeScoreboardCells(ScoreboardObj *board)\n{\n  s32 side, frame;\n  s32 cellX, cellStep;\n  s16 cellY;\n  side = 0;\n  while (1) {\n    if (side >= 2) break;\n    cellY = 0xD9;\n    if (side == 0) {\n      cellY = 0xCA;\n      cellX = board->x[0];\n      cellStep = 0x20;\n    } else {\n      cellStep = -0x20;\n      cellX = board->x[side] + 0x120;\n    }\n    for (frame = 0; frame < 10; frame++) {\n      setRowIndex(D_80083980[side][frame].row, D_80083980[side][frame].idx);\n      placeAndQueueDrawRecord(D_80083980[side][frame].row, (s16) cellX, cellY, 1);\n      cellX += cellStep;\n    }\n    side++;\n  }\n  placeAndQueueDrawRecord(D_8008C050, (s16) (board->x[0] + 0x1E), 0xCC, 0);\n  placeAndQueueDrawRecord(D_8008C090, (s16) (board->x[1] + 0xA0), 0xDB, 0);\n}\n",
   "831dff92be8d1d5078f368bdb640926fe933901f0cb7586104818c01270bab9c": "typedef struct {\n    u8 pad00[0x30];\n    f32 x;\n    f32 y;\n    f32 z;\n    u8 pad3C[0xC];\n    f32 dist;\n    u8 pad4C[4];\n} CamKey;\n\ntypedef struct {\n    u8 pad00[0xE];\n    u8 frame[1];\n} CamFrameMap;\n\ntypedef struct {\n    u8 pad00[0x18];\n    CamKey *keys;\n    u8 pad1C[0x20];\n    CamFrameMap *frameMap;\n} CamTrack;\n\ntypedef struct {\n    u8 pad00[0xC8];\n    CamTrack *track;\n} CamTrackOwner;\n\nextern f32 D_80095B00;\n\n/* Samples the camera track at frameIdx: writes the eye and target points (scaled by 0.25) and the\n   distance, which falls back to the last distance when the key has none. */\nvoid sampleCameraTrack(CamTrackOwner *owner, u8 frameIdx, f64 *eyePos, f64 *targetPos, f64 *distOut) {\n    CamFrameMap *table;\n    u8 i;\n    f64 v;\n\n    table = owner->track->frameMap;\n    if (table != 0) {\n        i = (table->frame[frameIdx] & 0x7F) * 2;\n        eyePos[0] = owner->track->keys[i].x * 0.25f;\n        eyePos[1] = owner->track->keys[i].y * 0.25f;\n        eyePos[2] = owner->track->keys[i].z * 0.25f;\n        if (owner->track->keys[i].dist > 10.0f) {\n            *distOut = owner->track->keys[i].dist;\n        } else {\n            *distOut = D_80095B00;\n        }\n        i += 2;\n        v = *distOut;\n        targetPos[0] = owner->track->keys[i].x * 0.25f;\n        targetPos[1] = owner->track->keys[i].y * 0.25f;\n        targetPos[2] = owner->track->keys[i].z * 0.25f;\n        D_80095B00 = v;\n    }\n}\n",
-  "f34848803af089756662e9516679ed5b8ab92c402d3e3cf01c4266570d743aaa": "extern void runPfsSlotOpWithWait(void *, void *, s32, s32);\nextern void memsetBytes(void *, s32, s32);\nextern char pfsOpState[];\n\ntypedef struct { u8 data[0x94C]; } SaveSlot;\ntypedef struct {\n    u8 pad0[0x1B3A];\n    SaveSlot slots[6];\n} SaveFile;\n\n/* Deletes a save slot: shifts the slots after it down by one, clears the last slot, and queues the controller-pak operation that writes the save header. */ void deleteSaveSlot(SaveFile *saveFile, s32 slotIdx) {\n    s32 idx;\n\n    for (idx = slotIdx; idx < 5; idx++) {\n        saveFile->slots[idx] = *(saveFile->slots + idx + 1);\n    }\n    memsetBytes(&saveFile->slots[5], 0, sizeof(SaveSlot));\n    runPfsSlotOpWithWait(pfsOpState, (u8 *)saveFile + 0x1680, 0, -1);\n}\n"
+  "f34848803af089756662e9516679ed5b8ab92c402d3e3cf01c4266570d743aaa": "extern void runPfsSlotOpWithWait(void *, void *, s32, s32);\nextern void memsetBytes(void *, s32, s32);\nextern char pfsOpState[];\n\ntypedef struct { u8 data[0x94C]; } SaveSlot;\ntypedef struct {\n    u8 pad0[0x1B3A];\n    SaveSlot slots[6];\n} SaveFile;\n\n/* Deletes a save slot: shifts the slots after it down by one, clears the last slot, and queues the controller-pak operation that writes the save header. */ void deleteSaveSlot(SaveFile *saveFile, s32 slotIdx) {\n    s32 idx;\n\n    for (idx = slotIdx; idx < 5; idx++) {\n        saveFile->slots[idx] = *(saveFile->slots + idx + 1);\n    }\n    memsetBytes(&saveFile->slots[5], 0, sizeof(SaveSlot));\n    runPfsSlotOpWithWait(pfsOpState, (u8 *)saveFile + 0x1680, 0, -1);\n}\n",
+  "c748260e13cbc4f1f4a376d6ab0f94af067263e8fb4ad5ff547562aaa29dfd03": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid setActiveObject(void **, void *, s32); /* matched callee */\nvoid listInsertAfter(void *, void **); /* matched callee */\ns32 refreshScrollWindow(void *, s32);             /* extern */\nextern u8 tempoEventTable[];\nextern void *tempoCurrentEvent;\n\ntypedef struct { unsigned char pad_0[48]; int field_30; int field_34; int field_38; unsigned char pad_3C[8]; int field_44; unsigned short field_48; short field_4A; short field_4C; } __repair_record_arg0;\ntypedef struct { s32 *sp10; u32 pad10; s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;\n/* Sets up a list menu: stores its title, geometry and item count (clamped to maxItems), links one tempo entry per item into the menu, and selects the entry at selectedIdx. */ void initListMenu(void *menu, s32 arg1, s32 arg2, s16 maxItems, s32 arg4, s32 arg5) {\n    u8 *entry;\n    s32 idx;\n    void *temp_a1;\n    void *listHead;\n    stack_locals frame;\n\n    ((__repair_record_arg0*)menu)->field_30 = arg1;\n    ((__repair_record_arg0*)menu)->field_44 = arg2;\n    ((__repair_record_arg0*)menu)->field_4A = maxItems;\n    temp_a1 = (*(s32 **)((s8 *)menu + 0x10));\n    ((__repair_record_arg0*)menu)->field_34 = arg4;\n    ((__repair_record_arg0*)menu)->field_38 = arg5;\n    if (maxItems <= (*(s32 (**)(void *))((s8 *)temp_a1 + 0x74))(menu + (*(s16 *)((s8 *)temp_a1 + 0x70)))) {\n        ((__repair_record_arg0*)menu)->field_48 = (u16) ((__repair_record_arg0*)menu)->field_4A;\n    } else {\n        void *temp_a1_a1;\n        temp_a1_a1 = (*(s32 **)((s8 *)menu + 0x10));\n        ((__repair_record_arg0*)menu)->field_48 = (*(s32 (**)(void *))((s8 *)temp_a1_a1 + 0x74))(menu + (*(s16 *)((s8 *)temp_a1_a1 + 0x70)));\n    }\n    { /*__repair_loop_weight*/do {do {do { idx = 0; } while (0);} while (0);} while (0); }\n    listHead = (u8 *)menu + 8;\n    entry = tempoEventTable;\nloop_4:\n    if (!(idx < (s16) ((__repair_record_arg0*)menu)->field_48)) {\n    refreshScrollWindow(menu, -0x140);\n    setActiveObject(&tempoCurrentEvent, NULL, 0);\n    setActiveObject(&tempoCurrentEvent, tempoEventTable + (((__repair_record_arg0*)menu)->field_4C * 0x4C), 0);\n}\n    else {\n        frame.sp18 = entry;\n        frame.sp30 = entry;\n        frame.sp28 = entry;\n        frame.sp38 = listHead;\n        listInsertAfter(entry, &frame.sp38);\n        do { entry += 0x4C; } while (0);\n        do { idx += 1; } while (0);\n        frame.sp20 = frame.sp28;\n        frame.sp10 = frame.sp18;\n        goto loop_4;\n    }}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
