@@ -1,18 +1,18 @@
 u8 refillStreamBuffer(void);
-s32 func_800538D0(void);
+s32 inflateStoredBlock(void);
 s32 func_80053B4C(void);
 s32 func_80053D90(void);
 void releaseStreamPair(void);
 s32 setBufferLayout(s32, s32, s32);
 void copyMemory(s32, s32, s32);
 extern u8 *streamReadPtr;
-extern s32 D_800A3854;
+extern s32 outputPtr;
 extern s32 streamBufLimit;
 extern s32 streamDirectRead;
-extern s32 D_800A3868;
-extern s32 D_800A386C;
-extern u32 D_800A3880;
-extern u32 D_800A3884;
+extern s32 slideWindow;
+extern s32 windowPos;
+extern u32 inflateBitBuf;
+extern u32 inflateBitCount;
 
 #define NEXTBYTE() ((streamDirectRead != 0 || streamBufLimit-- > 0) ? *streamReadPtr++ : refillStreamBuffer())
 #define NEEDBITS(n) while (k < (n)) { \
@@ -27,36 +27,36 @@ extern u32 D_800A3884;
 }
 #define DUMPBITS(n) b >>= (n); k -= (n);
 
-s32 decompressStream(s32 dest, s32 size, s32 maxSize) {
-    s32 r;
-    s32 e;
-    u32 t;
+/* Inflates a DEFLATE stream block by block (stored, fixed or dynamic Huffman) into dest, then flushes the sliding window and releases the stream. */ s32 decompressStream(s32 dest, s32 srcSize, s32 maxSize) {
+    s32 status;
+    s32 lastBlock;
+    u32 blockType;
     u32 b;
     u32 k;
 
-    D_800A3854 = dest;
-    r = setBufferLayout(size, maxSize, streamDirectRead);
-    if (r != 0) return r;
-    D_800A386C = 0;
-    D_800A3884 = 0;
-    D_800A3880 = 0;
+    outputPtr = dest;
+    status = setBufferLayout(srcSize, maxSize, streamDirectRead);
+    if (status != 0) return status;
+    windowPos = 0;
+    inflateBitCount = 0;
+    inflateBitBuf = 0;
     do {
-        b = D_800A3880;
-        k = D_800A3884;
+        b = inflateBitBuf;
+        k = inflateBitCount;
         NEEDBITS(1)
-        e = b & 1;
+        lastBlock = b & 1;
         DUMPBITS(1)
         NEEDBITS(2)
-        t = b & 3;
+        blockType = b & 3;
         DUMPBITS(2)
-        do { D_800A3880 = b; D_800A3884 = k; } while (0);
-        if (t == 2) r = func_80053D90();
-        else if (t == 0) r = func_800538D0();
-        else if (t == 1) r = func_80053B4C();
-        else r = 5;
-    } while (r == 0 && e == 0);
-    do { copyMemory(D_800A3854, D_800A3868, D_800A386C); } while (0);
-    D_800A3854 += D_800A386C;
+        do { inflateBitBuf = b; inflateBitCount = k; } while (0);
+        if (blockType == 2) status = func_80053D90();
+        else if (blockType == 0) status = inflateStoredBlock();
+        else if (blockType == 1) status = func_80053B4C();
+        else status = 5;
+    } while (status == 0 && lastBlock == 0);
+    do { copyMemory(outputPtr, slideWindow, windowPos); } while (0);
+    outputPtr += windowPos;
     releaseStreamPair();
-    return r;
+    return status;
 }
