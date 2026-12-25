@@ -15443,30 +15443,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:95127d25ad1aa4b4b619dec09dfbed818cf83fd47d4ac5168e9bcf471955f9fa"
  },
  {
-  "function": "main",
-  "text": "Profile probe: this saved C scores 2300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2561 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345602.040707,
-  "score_before": 2561,
-  "score_after": 2300
- },
- {
-  "function": "main",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2561 under its own settings, so main now builds with it (this function only; score 2300). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1796671640.508908,
-  "score_before": 2561,
-  "score_after": 2300
- },
- {
-  "function": "main",
-  "text": "Boundary report: main starts 0x80034868 and reaches an infinite self-loop at 0x800348B4 with delay slot 0x800348B8. A separate thread entry begins at 0x800348BC (main+0x54), is explicitly passed to osCreateThread, and continues to 0x80034918. These 92 bytes are real executable callback code, not padding or assembly. Split into a separate function in boundary review; do not discard or classify the tail as padding.",
-  "by": "manual-8828124ce38044ea",
-  "created_at": 1797028793.832367,
-  "score_before": 2300,
-  "score_after": 2300
- },
- {
   "function": "func_8004005C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2945 under its own settings (the saved C: 1380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20745,29 @@
   "score_before": 650,
   "score_after": 1520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1a9ad6f79e7f29ba4b60719a5e905ca63b8d9b3987c80c61e2777266a1c65f86"
+ },
+ {
+  "function": "main",
+  "text": "Profile probe: this saved C scores 2300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 2561 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345602.040707,
+  "score_before": 2561,
+  "score_after": 2300
+ },
+ {
+  "function": "main",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2561 under its own settings, so main now builds with it (this function only; score 2300). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796671640.508908,
+  "score_before": 2561,
+  "score_after": 2300
+ },
+ {
+  "function": "main",
+  "text": "Boundary report: main starts 0x80034868 and reaches an infinite self-loop at 0x800348B4 with delay slot 0x800348B8. A separate thread entry begins at 0x800348BC (main+0x54), is explicitly passed to osCreateThread, and continues to 0x80034918. These 92 bytes are real executable callback code, not padding or assembly. Split into a separate function in boundary review; do not discard or classify the tail as padding.",
+  "by": "manual-8828124ce38044ea",
+  "created_at": 1797028793.832367,
+  "score_before": 2300,
+  "score_after": 2300
  }
 ]
