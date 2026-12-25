@@ -166860,6 +166860,80 @@
    "vram": 2147567980,
    "unit": "code_8000EBB0_01496C",
    "mode": "rom"
+  },
+  "vec3Subtract": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "b96fb89cff58aad24cf52c9751996251dcf97bcafb3b3cc181f25a45e09b0bca",
+   "recorded_at": 1798173388.630357,
+   "attempt_id": 184683633843,
+   "source_sha256": "df5baa8582d7580414c4796729d32df7091f23540183f45445c0bb08b286b0f9",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 420,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594638",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "735b063cb224073dd1c20e785e70ce2908a5c942c6643e1db47b848c7bd501c7",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147757352,
+   "unit": "local_source_184683594638",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -169044,7 +169118,8 @@
   "442232a72bfa2946d528e611e6859abe5bfc6d4b151697b56c274994d941f3ae": "typedef struct Node {\n    struct Node *next;\n    struct Node *prev;\n} Node;\ntypedef struct { Node *node; struct {} tag; } It;\ntypedef struct {\n    u8 pad0[8];\n    Node head;\n} List;\ntypedef struct {\n    u8 pad0[0x14];\n    s32 frame;\n    u8 pad18[0xC];\n    s16 x;\n} Spr;\n\nextern Node D_80083950;\nextern Spr blinkSprite;\ntypedef struct { s32 v; } Flag; extern Flag D_80092788;\n\nstatic inline s32 contains(List *l, Node *n) {\n    It it;\n    It tmp;\n    Node *next;\n    it.node = l->head.next;\n    while (1) {\n        tmp.node = &l->head;\n        if (it.node == tmp.node) break;\n        if (it.node == n) return 1;\n        next = it.node->next;\n        tmp.node = it.node;\n        it.node = next;\n    }\n    return 0;\n}\nstatic inline void unlink(Node *n) {\n    n->next->prev = n->prev;\n    n->prev->next = n->next;\n}\n/* Hides the blink sprite: sets the flag, moves the sprite off screen at x=240 and resets its frame, then unlinks the blink node from the list if it is still on it. */ void hideBlinkSprite(List *blinkList) {\n    D_80092788.v = 1;\n    blinkSprite.x = 0xF0;\n    blinkSprite.frame = 0;\n    if (contains(blinkList, &D_80083950)) {\n        unlink(&D_80083950);\n    }\n}\n",
   "7407d9fb2e02ec74e384e218904ea7b6f2c27f54508f31d56c6c8989c3c80fde": "/* Returns the length of a NUL-terminated string: checks bytes until the pointer is word aligned, then tests four bytes at a time for a zero byte. */ s32 stringLength(s8 *str) {\n    s8 *begin;\n    s32 word;\n    s8 *origin;\n    begin = str;\n    if ((s32) str & 3) {\n        do {\n            if (*str == 0) return str - begin;\n            str++;\n        } while ((s32) str & 3);\n    }\nloop:\n    word = *(s32 *) str;\n    if (!(word & 0xFF000000)) return str - begin;\n    if (!(word & 0xFF0000)) { origin = begin - 1; goto sub; }\n    if (!(word & 0xFF00)) { origin = begin - 2; goto sub; }\n    if (!(word & 0xFF)) { origin = begin - 3; goto sub; }\n    str += 4;\n    goto loop;\nsub:\n    return str - origin;\n}\n",
   "eb4e119eaeea0051197abe0a04e96c088e918a08cebb117f2d87427adbc8bb24": "typedef struct { s16 delta; s16 index; s32 (*pfn)(void *); } VtEntry;\ntypedef struct { u8 pad0[0x20]; VtEntry isReady; } VTable;\ntypedef struct { VTable *vt; } Obj;\ntypedef struct { u8 pad0[0x44]; Obj *obj; } Player;\n\nextern s32 playerCount;\nextern Player *playerEntries[];\n\n/* Returns 1 when every player object reports ready through its vtable isReady hook, or 0 as soon as one does not. */\ns32 allPlayersReady(void) {\n    s32 playerIdx;\n    Obj *playerObj;\n    playerIdx = 0;\n    while (1) {\n        if (playerIdx < playerCount) {\n        playerObj = playerEntries[playerIdx]->obj;\n        if (playerObj->vt->isReady.pfn((u8 *)playerObj + playerObj->vt->isReady.delta) == 0) { return 0; }\n        playerIdx++;\n        } else { return 1; }\n    }\n}",
-  "5176442232839fd1e961b06de1dfc24f589ecd8e90618dd5e51de3fe149b482b": "typedef struct {\n    f64 x, y, z;\n} Vec3d;\n\ntypedef struct {\n    s32 active;\n    s32 mode;\n    Vec3d eye;\n    Vec3d target;\n    u8 flags;\n} Camera;\n\n/* Sets a camera's active flag, view mode, eye and target positions, and flags, then returns the camera. */\nCamera *setCameraView(Camera *camera, s32 isActive, s32 viewMode, Vec3d eyePos, Vec3d targetPos, u8 viewFlags) {\n    camera->active = isActive;\n    camera->mode = viewMode;\n    camera->eye = eyePos;\n    camera->target = targetPos;\n    camera->flags = viewFlags;\n    return camera;\n}"
+  "5176442232839fd1e961b06de1dfc24f589ecd8e90618dd5e51de3fe149b482b": "typedef struct {\n    f64 x, y, z;\n} Vec3d;\n\ntypedef struct {\n    s32 active;\n    s32 mode;\n    Vec3d eye;\n    Vec3d target;\n    u8 flags;\n} Camera;\n\n/* Sets a camera's active flag, view mode, eye and target positions, and flags, then returns the camera. */\nCamera *setCameraView(Camera *camera, s32 isActive, s32 viewMode, Vec3d eyePos, Vec3d targetPos, u8 viewFlags) {\n    camera->active = isActive;\n    camera->mode = viewMode;\n    camera->eye = eyePos;\n    camera->target = targetPos;\n    camera->flags = viewFlags;\n    return camera;\n}",
+  "df5baa8582d7580414c4796729d32df7091f23540183f45445c0bb08b286b0f9": "typedef struct { f64 x; f64 y; f64 z; } Vec3d;\n\n/* Stores lhs - rhs, component by component, in result and returns result. */\nVec3d *vec3Subtract(Vec3d *result, Vec3d lhs, Vec3d rhs)\n{\n    Vec3d difference;\n\n    difference.x = lhs.x - rhs.x;\n    difference.y = lhs.y - rhs.y;\n    difference.z = lhs.z - rhs.z;\n    *result = difference;\n    return result;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
