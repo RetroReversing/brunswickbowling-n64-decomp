@@ -2810,14 +2810,6 @@
   "score_after": 44057
  },
  {
-  "function": "func_8004B5DC",
-  "text": "Profile probe: this saved C scores 109641 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 129190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345908.132608,
-  "score_before": 129190,
-  "score_after": 109641
- },
- {
   "function": "func_80044990",
   "text": "Profile probe: this saved C scores 26389 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 39045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7681,22 +7673,6 @@
   "score_after": null
  },
  {
-  "function": "func_8004B5DC",
-  "text": "Tried gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 via try_compiler: score 140108, worse than the saved -mfp64 best (94878). Mismatch is dominated by a different stack layout (target frame -0x3C0, saved s-regs at 0x37C..0x384, FP spills at 0x3B8..0x390) and register allocation; 623 extra / 500 missing rows. Next step: keep the sn64 -mfp64 draft and rewrite the 0x190-based sp190[] scratch array (119 floats) and the sp50/spD0 arrays so the frame size matches first; then tune registers.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196599.545805,
-  "score_before": 94878,
-  "score_after": 94878
- },
- {
-  "function": "func_8004B5DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Prior notes stand: gcc-2.7.2-kmc -mgp32 -mfp32 scored 140108 (worse than the -mfp64 best 94878). Frame layout and register allocation both differ; this is a 1069-instruction function with many FP temporaries and a 119-float scratch array sp190. No new compile was run this session, so the 94878 baseline is historical.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196642.770859,
-  "score_before": 94878,
-  "score_after": 94878
- },
- {
   "function": "func_80049F14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session without a compile. The draft is a 5204-byte function with a 320-byte stack array and many switch/goto blocks. Its first mismatch has not been measured, so there is no evidence yet about which part is wrong. Next step: measure the candidate once, then check the first stack-offset or switch-block mismatch before editing.",
   "by": "claude-haiku-68",
@@ -8347,14 +8323,6 @@
   "score_before": 37813,
   "score_after": 35079,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a44f3ae058f83e9bb654c744b7da8355faba5bde13114379fc8f12595409772"
- },
- {
-  "function": "func_8004B5DC",
-  "text": "Released with a reason, not a new compile. The frame gap is explained by layout: the 119 scalars named sp190..sp368 step by 4 bytes, so they are one array f32 sp190[119] (476 bytes) in the original. The candidate declares them as separate scalars, which the compiler places differently, so the frame (0x270 vs 0x3c0) and every stack offset differ. Fixing that means rewriting about 150 uses of those scalars as sp190[i] and reordering the locals, which is a full rewrite of a 1069-instruction function. The current candidate has no near-match path. Next step for the next agent: rewrite sp190..sp368 as one array with fixed indices from the sp-offset map ((off-0x190)/4), keep sp50, spD0, sp110/120/140/150 as they are, then compile and check the frame size first.",
-  "by": "claude-haiku-69",
-  "created_at": 1797279078.127392,
-  "score_before": 74573,
-  "score_after": 74573
  },
  {
   "function": "func_80049F14",
@@ -20769,5 +20737,37 @@
   "created_at": 1797284814.385099,
   "score_before": 58913,
   "score_after": 50088
+ },
+ {
+  "function": "func_8004B5DC",
+  "text": "Profile probe: this saved C scores 109641 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 129190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345908.132608,
+  "score_before": 129190,
+  "score_after": 109641
+ },
+ {
+  "function": "func_8004B5DC",
+  "text": "Tried gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 via try_compiler: score 140108, worse than the saved -mfp64 best (94878). Mismatch is dominated by a different stack layout (target frame -0x3C0, saved s-regs at 0x37C..0x384, FP spills at 0x3B8..0x390) and register allocation; 623 extra / 500 missing rows. Next step: keep the sn64 -mfp64 draft and rewrite the 0x190-based sp190[] scratch array (119 floats) and the sp50/spD0 arrays so the frame size matches first; then tune registers.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196599.545805,
+  "score_before": 94878,
+  "score_after": 94878
+ },
+ {
+  "function": "func_8004B5DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session. Prior notes stand: gcc-2.7.2-kmc -mgp32 -mfp32 scored 140108 (worse than the -mfp64 best 94878). Frame layout and register allocation both differ; this is a 1069-instruction function with many FP temporaries and a 119-float scratch array sp190. No new compile was run this session, so the 94878 baseline is historical.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196642.770859,
+  "score_before": 94878,
+  "score_after": 94878
+ },
+ {
+  "function": "func_8004B5DC",
+  "text": "Released with a reason, not a new compile. The frame gap is explained by layout: the 119 scalars named sp190..sp368 step by 4 bytes, so they are one array f32 sp190[119] (476 bytes) in the original. The candidate declares them as separate scalars, which the compiler places differently, so the frame (0x270 vs 0x3c0) and every stack offset differ. Fixing that means rewriting about 150 uses of those scalars as sp190[i] and reordering the locals, which is a full rewrite of a 1069-instruction function. The current candidate has no near-match path. Next step for the next agent: rewrite sp190..sp368 as one array with fixed indices from the sp-offset map ((off-0x190)/4), keep sp50, spD0, sp110/120/140/150 as they are, then compile and check the frame size first.",
+  "by": "claude-haiku-69",
+  "created_at": 1797279078.127392,
+  "score_before": 74573,
+  "score_after": 74573
  }
 ]
