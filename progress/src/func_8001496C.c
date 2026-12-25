@@ -1,22 +1,20 @@
-typedef struct { s32 a, b, c, d; } Quad;
-typedef struct { s32 a, b; } Pair;
 typedef struct {
-    s32 x;
-    s32 y;
-    Quad q0;
-    Pair p0;
-    Quad q1;
-    Pair p1;
-    u8 flag;
-} Entry;
+    f64 x, y, z;
+} Vec3d;
 
-Entry *func_8001496C(Entry *self, s32 x, s32 y, s32 unused, Quad q0, Pair p0, Quad q1, Pair p1, u8 flag) {
-    self->x = x;
-    self->y = y;
-    self->q0 = q0;
-    self->p0 = p0;
-    self->q1 = q1;
-    self->p1 = p1;
-    self->flag = flag;
+typedef struct {
+    s32 active;
+    s32 mode;
+    Vec3d eye;
+    Vec3d target;
+    u8 flags;
+} Camera;
+
+Camera *func_8001496C(Camera *self, s32 active, s32 mode, Vec3d eye, Vec3d target, u8 flags) {
+    self->active = active;
+    self->mode = mode;
+    self->eye = eye;
+    self->target = target;
+    self->flags = flags;
     return self;
 }

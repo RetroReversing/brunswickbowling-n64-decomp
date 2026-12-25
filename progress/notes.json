@@ -15521,15 +15521,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:52f3ac2918eee6974a55d0d25432ece0d025eed5f6349b722cdc19995b7c48d2"
  },
  {
-  "function": "func_8001496C",
-  "text": "Struct-init of 16 args (arg3 unused, arg4 -> off 8, arg16 byte -> off 0x38, returns arg0). Target loads arg16 (0x40(sp)) into v1 first, then stores a1/a2 with v0=a0, then interleaves stack loads in pairs. Plain s32 *p stores (no volatile) gives 3541 and s0/s1 spills; volatile unsigned arg12/13 + volatile int arg16 with explicit stores gives 1831; the earlier saved best 1543 (same volatile prototype, 'do{}while(0)' style) is closer. Tried: 3 compiles, no progress past 1543 in ordering.\nvolatile prototype with explicit stores\nscore 1831; load/store order differs",
-  "by": "claude-haiku-68",
-  "created_at": 1797199241.167346,
-  "score_before": 1561,
-  "score_after": 1561,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d17b2d30078138a73550500ad477e8f8c9b5ed6c3be36aa21132581069fd95ab"
- },
- {
   "function": "func_80022624",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2738 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 3628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20760,14 @@
   "score_before": 27477,
   "score_after": 13428,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ecc3b451be14b81a5d137eab4a185348b7b132bd5c8e4207ac05bf80f4a77b39"
+ },
+ {
+  "function": "func_8001496C",
+  "text": "Struct-init of 16 args (arg3 unused, arg4 -> off 8, arg16 byte -> off 0x38, returns arg0). Target loads arg16 (0x40(sp)) into v1 first, then stores a1/a2 with v0=a0, then interleaves stack loads in pairs. Plain s32 *p stores (no volatile) gives 3541 and s0/s1 spills; volatile unsigned arg12/13 + volatile int arg16 with explicit stores gives 1831; the earlier saved best 1543 (same volatile prototype, 'do{}while(0)' style) is closer. Tried: 3 compiles, no progress past 1543 in ordering.\nvolatile prototype with explicit stores\nscore 1831; load/store order differs",
+  "by": "claude-haiku-68",
+  "created_at": 1797199241.167346,
+  "score_before": 1561,
+  "score_after": 1561,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:d17b2d30078138a73550500ad477e8f8c9b5ed6c3be36aa21132581069fd95ab"
  }
 ]
