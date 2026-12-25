@@ -164577,6 +164577,80 @@
    "vram": 2147571008,
    "unit": "local_source_184683593840",
    "mode": "rom"
+  },
+  "unitVec3d": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "3f78693ad81acb977eaaabf00eba882b5e60781a6cf358312548676ed6121fbf",
+   "recorded_at": 1798172748.7361972,
+   "attempt_id": 184683633800,
+   "source_sha256": "9cd92dc3926a6efb654e0892794074a87e64c22272d3969206482a677367326e",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 493,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594640",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "c3023eefc5b5af296b5f7d48f392d8e5a60610fa439fe957c8acf5b0b2c3ed27",
+   "relocations_sha256": "d22792bbaffa904dcf3114fdb1cd192c32bd43da0648b078630c15c23ac78164",
+   "vram": 2147757568,
+   "unit": "local_source_184683594640",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -166718,7 +166792,8 @@
   "d8f877d4465f90a3eb2e6cb3519b5c27a65cb13868d2b1555ac2ebce07e8831f": "extern s32 playerPinRecords;\n\ntypedef struct {\n    u8 unk0[6];\n    u8 marks[7];\n    u8 ball;\n    u8 unkE;\n    u8 pins[3];\n    u8 frame;\n} FrameState;\n\nstatic __inline__ s32 isLastFrame(FrameState *f) {\n    return f->frame == 9;\n}\n\n/* Returns 1 when the bowler's frame has no rolls left, using the pending pin records and the rolls taken so far (ball). */\ns32 isFrameOver(FrameState *frame) {\n    s32 *pinRecs = &playerPinRecords;\n\n    if (pinRecs[0] != 0) {\n        switch (frame->ball) {\n        case 0:\n            return 0;\n        case 1:\n            return pinRecs[2] != 0 || frame->marks[0] != 2;\n        default:\n            return 1;\n        }\n    } else {\n        if (isLastFrame(frame)) {\n            return frame->ball == 3 || (frame->ball == 2 && frame->pins[0] + frame->pins[1] < 10);\n        }\n        return frame->ball >= 2 || (*(s32 *) ((u8 *) frame + 0xC) & 0xFF00FF) == 0x1000A;\n    }\n}",
   "75ce9b88724e2e4725637f35a66ae0bfc38b3ee09754958b90a6035a2b4720b0": "void getActorBounds(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);\ntypedef struct {\n    f32 nx;\n    f32 ny;\n    f32 nz;\n    f32 d;\n    s32 xCorner;\n    s32 yCorner;\n    s32 zCorner;\n} PlaneRecord;\nextern PlaneRecord cullPlanes[];\n\n/* Returns 1 if the actor's bounding box is on the inside of all five cull planes, 0 if it is fully outside one of them. */\ns32 isActorInView(void *actor) {\n    f32 xs[2], ys[2], zs[2];\n    s32 i;\n\n    getActorBounds(actor, &xs[0], &ys[0], &zs[0], &xs[1], &ys[1], &zs[1]);\n    i = 0;\n    while (1) {\n        if (i >= 5) return 1;\n        if (cullPlanes[i].d < cullPlanes[i].nx * xs[cullPlanes[i].xCorner] + cullPlanes[i].ny * -ys[cullPlanes[i].yCorner == 0] + cullPlanes[i].nz * zs[cullPlanes[i].zCorner]) return 0;\n        i++;\n    }\n}",
   "b144ab3464cee60a5a105ddd6f270ad419fee3877c68208f41ec209e21cb81f4": "extern u8 pinBitTable[];\n\nstatic __inline__ s16 addPin(s32 m, s16 pins, s32 i) {\n    if ((pins >> (14 - i)) & 1) {\n        m |= pinBitTable[i];\n    }\n    return m;\n}\n\n/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) form a split leave: a standing front pin with a knocked-down gap behind it, checked over every row of the rack. Returns 0 when the first roll was a strike. */\ns32 isSplitLeave(s16 pins) {\n    s16 mask = 0;\n    s32 i;\n    s32 j;\n    s16 front;\n    s16 back;\n\n    if (!(pins & 0x4000)) {\n        for (i = 0; i < 10; i++) {\n            mask = addPin(mask, pins, i);\n        }\n        for (i = 0; i < 5; i++) {\n            front = (1 << (i + 2)) + 1;\n            back = front ^ (0xFF >> (5 - i));\n            for (j = 0; j < 5 - i; j++) {\n                if ((s16)(mask & front) == front && !(s16)(mask & back)) {\n                    return 1;\n                }\n                front <<= 1;\n                back <<= 1;\n            }\n        }\n    }\n    return 0;\n}",
-  "a35980672e81fd12bed011dc7167a33fd23fc0f71c62220d7c19c7923e776db8": "extern u8 pinBitTable[];\n\nstatic __inline__ s16 addPin(s32 m, s16 pins, s32 i) {\n    if ((pins >> (14 - i)) & 1) {\n        m |= pinBitTable[i];\n    }\n    return m;\n}\n\n/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) match a split leave pattern: a standing front pin with the pins behind it knocked down, tested for each front pin in the rack. Returns 0 when pin 0 (bit 0x4000) is still standing. */\ns32 isSplitLeave(s16 pins) {\n    s16 mask = 0;\n    s32 i;\n    s32 j;\n    s16 front;\n    s16 back;\n\n    if (!(pins & 0x4000)) {\n        for (i = 0; i < 10; i++) {\n            mask = addPin(mask, pins, i);\n        }\n        for (i = 0; i < 5; i++) {\n            front = (1 << (i + 2)) + 1;\n            back = front ^ (0xFF >> (5 - i));\n            for (j = 0; j < 5 - i; j++) {\n                if ((s16)(mask & front) == front && !(s16)(mask & back)) {\n                    return 1;\n                }\n                front <<= 1;\n                back <<= 1;\n            }\n        }\n    }\n    return 0;\n}"
+  "a35980672e81fd12bed011dc7167a33fd23fc0f71c62220d7c19c7923e776db8": "extern u8 pinBitTable[];\n\nstatic __inline__ s16 addPin(s32 m, s16 pins, s32 i) {\n    if ((pins >> (14 - i)) & 1) {\n        m |= pinBitTable[i];\n    }\n    return m;\n}\n\n/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) match a split leave pattern: a standing front pin with the pins behind it knocked down, tested for each front pin in the rack. Returns 0 when pin 0 (bit 0x4000) is still standing. */\ns32 isSplitLeave(s16 pins) {\n    s16 mask = 0;\n    s32 i;\n    s32 j;\n    s16 front;\n    s16 back;\n\n    if (!(pins & 0x4000)) {\n        for (i = 0; i < 10; i++) {\n            mask = addPin(mask, pins, i);\n        }\n        for (i = 0; i < 5; i++) {\n            front = (1 << (i + 2)) + 1;\n            back = front ^ (0xFF >> (5 - i));\n            for (j = 0; j < 5 - i; j++) {\n                if ((s16)(mask & front) == front && !(s16)(mask & back)) {\n                    return 1;\n                }\n                front <<= 1;\n                back <<= 1;\n            }\n        }\n    }\n    return 0;\n}",
+  "9cd92dc3926a6efb654e0892794074a87e64c22272d3969206482a677367326e": "typedef struct { f64 x, y, z; } Vec3d_80042E00;\nf32 vec3Length(Vec3d_80042E00 v);\nVec3d_80042E00 divVec3dByScalar(Vec3d_80042E00 v, f32 divisor);\n\n/* Returns v scaled to unit length. */\nVec3d_80042E00 unitVec3d(Vec3d_80042E00 v) {\n    Vec3d_80042E00 result;\n    Vec3d_80042E00 temp;\n    temp = divVec3dByScalar(v, vec3Length(v));\n    result = temp;\n    return result;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
