@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initListObject(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80082F78;
+extern M2C_UNK entryQueue;
 
-/* Initialises the static list object at D_80082F78 through initListObject. Called through a pointer. */ void func_8001C0BC(void) {
-    initListObject(&D_80082F78);
+/* Initialises the static list object at entryQueue through initListObject. Called through a pointer. */ void func_8001C0BC(void) {
+    initListObject(&entryQueue);
 }
 

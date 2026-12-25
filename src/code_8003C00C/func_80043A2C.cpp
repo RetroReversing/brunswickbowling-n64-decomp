@@ -26,13 +26,13 @@ typedef struct {
 
 void pushObjectSlot(Obj *obj, s32 slot);
 void mirrorSpritePose(Obj *obj, s32 index);
-s32 func_80043620(Obj *obj, Sprite *sprite);
-s32 func_800437E0(Obj *obj, Sprite *sprite);
+s32 isBallPathOnLane(Obj *obj, Sprite *sprite);
+s32 isBallInLane(Obj *obj, Sprite *sprite);
 void stepSpriteMotion(Sprite *sprite);
 void setDrawPass(s32 pass);
 void setDrawFlag(s32 flag);
 
-extern Options *D_80082040;
+extern Options *activeCameraPtr;
 extern s32 D_80082688;
 extern s32 D_80082D60;
 extern s32 oilPatternIndex;
@@ -66,7 +66,7 @@ extern Sprite D_80091C8C[];
 extern Sprite D_80092484[];
 extern Sprite D_80092550[];
 extern Sprite D_8009261C[];
-extern Sprite D_800926E8[];
+extern Sprite animFileBuf[];
 extern Sprite D_80093078[];
 extern Sprite D_80093144[];
 extern Sprite D_80093540[];
@@ -93,11 +93,11 @@ static __inline__ void isHidden(Obj *obj, Sprite *sprite, s32 *out) {
     if (sprite->pos->y >= 6.0) {
         *out = 1;
     } else {
-        *out = func_80043620(obj, sprite);
+        *out = isBallPathOnLane(obj, sprite);
     }
 }
 
-void func_80043A2C(Obj *obj) {
+/* Steps the lane, pin and ball sprite motion for the current camera view. The ball path shows the ball and shadow sprites, and the other views step the lane and pin sprites in draw-pass order. */ void func_80043A2C(Obj *obj) {
     s32 hidden[10];
     s32 i;
     s32 j;
@@ -115,7 +115,7 @@ void func_80043A2C(Obj *obj) {
             side = oilPatternIndex >= 5;
         }
         all = oilPatternIndex == 14;
-        if (!((D_80082040->b38 >> 6) & 1)) {
+        if (!((activeCameraPtr->b38 >> 6) & 1)) {
             if (side != 0) {
             setDrawPass(0x20);
             if (D_8008ED5C != 0) {
@@ -228,7 +228,7 @@ void func_80043A2C(Obj *obj) {
             }
             setDrawFlag(0);
             if (D_8008ED34 != 0) {
-                stepSpriteMotion(&D_800926E8[0]);
+                stepSpriteMotion(&animFileBuf[0]);
             }
             setDrawFlag(0xFF);
             if (D_8008ED48 != 0) {
@@ -341,7 +341,7 @@ void func_80043A2C(Obj *obj) {
             }
             setDrawFlag(0);
             if (D_8008ED34 != 0) {
-                stepSpriteMotion(&D_800926E8[0]);
+                stepSpriteMotion(&animFileBuf[0]);
             }
             setDrawFlag(0xFF);
             if (D_8008ED48 != 0) {
@@ -364,7 +364,7 @@ void func_80043A2C(Obj *obj) {
                 Sprite *shadow = &D_80090C9C[j];
 
                 isHidden(obj, ball, &hidden[j]);
-                if (hidden[j] == 0 && func_800437E0(obj, shadow) != 0) {
+                if (hidden[j] == 0 && isBallInLane(obj, shadow) != 0) {
                     if (all != 0) {
                         mirrorSpritePose(obj, randomDelayTable[j]);
                     } else {

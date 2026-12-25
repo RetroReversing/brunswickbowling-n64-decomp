@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 
 extern char D_800745B8[];
 extern char containerObjectType[];
-extern char D_80082E90[];
+extern char humanOwner[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80082E90;
-/* Sets up the global list head D_80082E90: records its type, makes its embedded link point to itself, and stores the D_800745B8 pointer in the same slot. */ void func_80019700(void) {
+/* Sets up the global list head humanOwner: records its type, makes its embedded link point to itself, and stores the D_800745B8 pointer in the same slot. */ void func_80019700(void) {
     void *link;
 
     do {
-    ((PtrRec_D_80082E90 *) D_80082E90)->f10 = containerObjectType;
-    link = D_80082E90 + 8;
+    ((PtrRec_D_80082E90 *) humanOwner)->f10 = containerObjectType;
+    link = humanOwner + 8;
     M2C_FIELD(link, void **, 4) = link;
-    ((PtrRec_D_80082E90 *) D_80082E90)->f8 = link;
-    ((PtrRec_D_80082E90 *) D_80082E90)->f10 = D_800745B8;
+    ((PtrRec_D_80082E90 *) humanOwner)->f8 = link;
+    ((PtrRec_D_80082E90 *) humanOwner)->f10 = D_800745B8;
     } while (0);
 }
 

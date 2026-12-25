@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; u8 key[2]; u8 pad[0x1C4 - 10]; } PlayerRec;
 typedef struct { u8 pad0[0x12BC]; Entry mine[6]; u8 pad1[0x168A - 0x12BC - 6 * 0x50]; Entry table[15]; } Save;
 
 s32 getPakEntry(s32, s32);
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern PlayerRec playerRecs[];
 
 static __inline__ s32 isEmpty(u8 *e)
@@ -18,6 +18,7 @@ static __inline__ s32 sameKey(u8 *e, PlayerRec *q, u8 *k)
     return e[0] == q->key[0] && e[1] == k[1];
 }
 
+/* For each player record, finds the save table entry with the same key and copies that player's own entry into it. Stops searching a player at the first empty entry. */
 void func_80020BA8(Save *save)
 {
     s32 i;
@@ -27,7 +28,7 @@ void func_80020BA8(Save *save)
     PlayerRec *p;
     u8 *key;
 
-    n = D_8007DA40;
+    n = playerRecCount;
     i = 0;
     while (1) {
         if (i >= n) {
@@ -53,4 +54,3 @@ void func_80020BA8(Save *save)
         i++;
     }
 }
-

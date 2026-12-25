@@ -88,7 +88,7 @@ static __inline__ void mtxScale(f32 w[4][4], f32 scale, f32 *center) {
     w[3][2] = -center[2] + (w[3][2] + center[2]) * scale;
 }
 
-void func_80048C3C(Skeleton *skel, u16 index, f32 parent[4][4], s32 arg3, s32 arg4, s32 scaled, f32 scale, f32 *center) {
+/* Recomputes one skeleton node's world matrix: rebuilds its local matrix from the rotations when dirty, multiplies by the parent's world matrix (recursing into dirty parents first), and optionally scales it about a center. */ void func_80048C3C(Skeleton *skel, u16 index, f32 parent[4][4], s32 arg3, s32 arg4, s32 scaled, f32 scale, f32 *center) {
     u16 next = skel->parents[index];
 
     f32 unk20[4][4];

@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setSpriteFlags(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80037110(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK allocObjBuffers(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK currentFont;
 
 /* Resets the current font sprite: sets its flags to 0x18 with a cleared value, then sets up its data for four entries. */ void func_80039500(void) {
     setSpriteFlags(&currentFont, 0x18, 0);
-    func_80037110(&currentFont, 4);
+    allocObjBuffers(&currentFont, 4);
 }
 

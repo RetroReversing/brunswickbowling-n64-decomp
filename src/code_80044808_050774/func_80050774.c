@@ -19,12 +19,13 @@ typedef struct {
 extern ScoreRec *scoreRecords;
 extern ScoreRec *D_8009DA74;
 
-ScoreRec *func_80050774(char *name, s32 *id) {
+/* Finds the score record whose id and 16-byte name match, makes it the current one, and refreshes its value from ROM when its flags ask for it. Returns the record, or 0 if none matches. */
+ScoreRec *func_80050774(char *recName, s32 *recId) {
     u32 i;
     ScoreRec *rec = scoreRecords;
 
     for (i = 0; i < scoreRecordCount; i++, rec++) {
-        if (rec->id == *id && strncmp(name, rec->name, 0x10) == 0) {
+        if (rec->id == *recId && strncmp(recName, rec->name, 0x10) == 0) {
             D_8009DA74 = rec;
             if (rec->flags & 7) {
                 dmaReadUnaligned(rec->romOffset + scoreRecordsRom, &D_8009DA68, 4);
@@ -35,4 +36,3 @@ ScoreRec *func_80050774(char *name, s32 *id) {
     }
     return 0;
 }
-

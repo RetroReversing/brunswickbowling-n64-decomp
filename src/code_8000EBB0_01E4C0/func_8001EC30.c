@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK removeScoreEntry(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_80040A5C(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK buildPakSelectMenu(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK saveStream;
 extern M2C_UNK pfsOpState;
 extern s32 pendingDeleteIndex;
 
 /* Confirms a pending bowler delete: rebuilds the select menu (mode 2, no selection), removes pendingDeleteIndex from saveStream, and returns 1. */ /* Confirms a pending bowler delete: closes the pfs menu state with -1, removes pendingDeleteIndex from saveStream, and returns 1. */ s32 func_8001EC30(void) {
-    func_80040A5C(&pfsOpState, 2, -1);
+    buildPakSelectMenu(&pfsOpState, 2, -1);
     removeScoreEntry(&saveStream, pendingDeleteIndex);
     return 1;
 }

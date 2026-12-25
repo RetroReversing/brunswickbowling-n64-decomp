@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80021A94(M2C_UNK *, s32);              /* extern */
+M2C_UNK pickUniquePairId(M2C_UNK *, s32);              /* extern */
 extern M2C_UNK saveStream;
 
-/* Registers the match's +0x14 data block with saveStream through func_80021A94. */ void func_80032214(s32 match) {
-    func_80021A94(&saveStream, match + 0x14);
+/* Registers the match's +0x14 data block with saveStream through pickUniquePairId. */ void func_80032214(s32 match) {
+    pickUniquePairId(&saveStream, match + 0x14);
 }
 

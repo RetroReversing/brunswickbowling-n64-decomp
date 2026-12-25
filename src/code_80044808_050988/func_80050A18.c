@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocDataBlock(M2C_UNK);                         /* extern */
-M2C_UNK func_80050AE8(s32, s32, s32, M2C_UNK, s32, s32); /* extern */
+M2C_UNK loadRomChunk(s32, s32, s32, M2C_UNK, s32, s32); /* extern */
 extern void *D_8009DA74;
 
-/* Allocates a block of size bytes from scoreHeap and loads the score record data at romOffset into it. Returns the block, or NULL if the allocation fails. */ s32 func_80050A18(s32 romOffset, M2C_UNK size, s32 extra) {
+/* Allocates a block of size bytes from sceneHeap and loads the score record data at romOffset into it. Returns the block, or NULL if the allocation fails. */ s32 func_80050A18(s32 romOffset, M2C_UNK size, s32 extra) {
     s32 temp_v0;
 
     temp_v0 = allocDataBlock(size);
     if (temp_v0 != 0) {
-        func_80050AE8(romOffset, M2C_FIELD(D_8009DA74, s32 *, 0x24), temp_v0, size, M2C_FIELD(D_8009DA74, s32 *, 0x20), extra);
+        loadRomChunk(romOffset, M2C_FIELD(D_8009DA74, s32 *, 0x24), temp_v0, size, M2C_FIELD(D_8009DA74, s32 *, 0x20), extra);
     }
     return temp_v0;
 }

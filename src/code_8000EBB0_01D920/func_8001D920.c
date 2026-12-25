@@ -17,17 +17,17 @@ typedef s32 M2C_UNK32;
 s32 loadPlayerConfig();
 s32 packPlayerRecord();
 s32 resetPlayerTables();
-extern struct { s32 value; } D_8007DA40;
+extern struct { s32 value; } playerRecCount;
 extern char playerRecs[];
 extern s32 currentPlayer;
 extern char playerConfigs[];
 extern char playerNames[];
-extern s32 playerNameTable[];
+extern s32 playerEntries[];
 extern s32 D_80082760;
 extern u8 D_8008E9D0;
 
 struct __rows_D_8007DA48_1c4 { struct { char p0[0x1b8]; u8 m1b8; char p1b9[0xb]; } e[1]; };
-/* Adds the next player: takes the next free player slot, fills its record from playerConfigs[configIndex] with the given flags, and points playerNameTable at its name entry. */ void func_8001D920(s32 configIndex, s32 flags) {
+/* Adds the next player: takes the next free player slot, fills its record from playerConfigs[configIndex] with the given flags, and points playerEntries at its name entry. */ void func_8001D920(s32 configIndex, s32 flags) {
     u8 __repair_narrow_0;
     void *rec;
 
@@ -35,13 +35,13 @@ struct __rows_D_8007DA48_1c4 { struct { char p0[0x1b8]; u8 m1b8; char p1b9[0xb];
     if (D_80082760 != 0) {
         resetPlayerTables(0);
     }
-    currentPlayer = D_8007DA40.value;
-    rec = (D_8007DA40.value * 0x1C4) + playerRecs;
-    D_8007DA40.value += 1;
+    currentPlayer = playerRecCount.value;
+    rec = (playerRecCount.value * 0x1C4) + playerRecs;
+    playerRecCount.value += 1;
     loadPlayerConfig(rec, (configIndex * 0x18) + playerConfigs, flags & 0xFF);
     __repair_narrow_0 = (u8) D_8008E9D0;
     (((struct __rows_D_8007DA48_1c4 *)playerRecs)->e[currentPlayer].m1b8) = __repair_narrow_0;
     packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
-    playerNameTable[currentPlayer] = (currentPlayer * 0x5C) + playerNames;
+    playerEntries[currentPlayer] = (currentPlayer * 0x5C) + playerNames;
 }
 

@@ -3,7 +3,7 @@
 s32 objBuildPoseMatrix();
 extern s32 blinkFrameCount;
 extern u16 D_8007B214[];
-extern u16 D_8007BB04[];
+extern u16 blinkFrameIndices[];
 typedef struct { u8 b[0x48]; } PoseRec;
 typedef struct { u8 b[0xCC]; } PinRec;
 extern PoseRec *workBuffer;
@@ -21,46 +21,46 @@ typedef struct {
     u8 slot[11];
 } PinState;
 
-void func_80032B14(PinState *arg0, u16 arg1) {
-    s32 i;
+/* Updates each pin's body and shadow pose for a recorded frame: pins that moved take the next pose from workBuffer, and pins that stayed use their stored slot pose. Then records newFrame as the current frame. */ void func_80032B14(PinState *pinState, u16 newFrame) {
+    s32 pinIdx;
     s32 frame;
-    s32 bit;
+    s32 pinBit;
     u16 *mask;
-    s16 obj;
+    s16 poseIdx;
     PinRec *body;
     PinRec *shadow;
 
-    if (arg1 != 0 && arg1 < blinkFrameCount) {
-        i = 0;
-        frame = arg1;
+    if (newFrame != 0 && newFrame < blinkFrameCount) {
+        pinIdx = 0;
+        frame = newFrame;
         mask = &D_8007B214[frame];
-        obj = D_8007BB04[frame];
-        arg0->prevFrame = arg0->frame;
+        poseIdx = blinkFrameIndices[frame];
+        pinState->prevFrame = pinState->frame;
         while (1) {
-            if (i >= 11) {
+            if (pinIdx >= 11) {
                 break;
             }
-            bit = 1 << (0xE - i);
-            if (i < 10) {
-                body = &D_800904A4[i];
-                shadow = &D_80090C9C[i];
+            pinBit = 1 << (0xE - pinIdx);
+            if (pinIdx < 10) {
+                body = &D_800904A4[pinIdx];
+                shadow = &D_80090C9C[pinIdx];
             } else {
                 body = &D_80092484;
                 shadow = &D_80092550;
             }
-            if (bit & *mask) {
-                objBuildPoseMatrix(body, &workBuffer[obj], 0);
-                objBuildPoseMatrix(shadow, &workBuffer[obj], 1);
-                obj++;
-            } else if (i != 10) {
-                if (frame < D_8007C42C[i]) {
-                    objBuildPoseMatrix(body, &workBuffer[arg0->slot[i]], 0);
-                    objBuildPoseMatrix(shadow, &workBuffer[arg0->slot[i]], 1);
+            if (pinBit & *mask) {
+                objBuildPoseMatrix(body, &workBuffer[poseIdx], 0);
+                objBuildPoseMatrix(shadow, &workBuffer[poseIdx], 1);
+                poseIdx++;
+            } else if (pinIdx != 10) {
+                if (frame < D_8007C42C[pinIdx]) {
+                    objBuildPoseMatrix(body, &workBuffer[pinState->slot[pinIdx]], 0);
+                    objBuildPoseMatrix(shadow, &workBuffer[pinState->slot[pinIdx]], 1);
                 }
             }
-            i++;
+            pinIdx++;
         }
-        arg0->frame = arg1;
+        pinState->frame = newFrame;
     }
 }
 

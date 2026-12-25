@@ -21,14 +21,14 @@ s32 setActiveItem();
 s32 func_80029FE4();
 s32 initScoreState();
 s32 emptyPinCountdownHook();
-s32 func_8003875C();
+s32 loadLaneObject();
 s32 testScoreBitmapFlag();
 extern char blinkListHead[];
-extern char D_80082D70[];
+extern char rollObject[];
 extern char matchState[];
 extern s32 playerPinRecords;
 extern char D_8008CB50[];
-extern char D_8008E9B0[];
+extern char voiceSlotFlags[];
 extern s32 blinkTimer;
 
 typedef struct { unsigned char head[0x14]; int field; } __repair_view14_s32;
@@ -37,14 +37,14 @@ s32 func_80018F44(void *timerState) {
     s32 var_s1;
 
     var_s1 = 0;
-    if (testScoreBitmapFlag(D_8008E9B0, 0xFF, 0x20A) != 0) {
+    if (testScoreBitmapFlag(voiceSlotFlags, 0xFF, 0x20A) != 0) {
         var_s1 = M2C_FIELD(timerState, s32 *, 0x14) < 1;
     }
     temp_v0 = M2C_FIELD(timerState, s32 *, 0x14) - 1;
     M2C_FIELD(timerState, s32 *, 0x14) = temp_v0;
     if (temp_v0 == 0) {
         emptyPinCountdownHook(D_8008CB50);
-        func_8003875C(D_8008CB50, 0);
+        loadLaneObject(D_8008CB50, 0);
         return 1;
     }
     if (temp_v0 < 0) {
@@ -57,7 +57,7 @@ block_8:
             if (playerPinRecords != 0) {
                 initScoreState(&playerPinRecords);
             }
-            setActiveItem(blinkListHead, D_80082D70);
+            setActiveItem(blinkListHead, rollObject);
             if ((((__repair_view14_s32 *)&matchState)->field) != 0) {
                 func_80029FE4(matchState, blinkListHead, 0);
             }

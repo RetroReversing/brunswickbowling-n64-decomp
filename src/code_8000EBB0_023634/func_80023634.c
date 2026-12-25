@@ -20,49 +20,49 @@ extern f32 m2c_fbits;
 
 void setActiveObject(void **, void *, s32); /* matched callee */
 void listInsertAfter(void *, void **); /* matched callee */
-s32 func_800233FC(void *, s32);             /* extern */
+s32 refreshScrollWindow(void *, s32);             /* extern */
 extern u8 tempoEventTable[];
-extern void *tempoEventObj;
+extern void *tempoCurrentEvent;
 
 typedef struct { unsigned char pad_0[48]; int field_30; int field_34; int field_38; unsigned char pad_3C[8]; int field_44; unsigned short field_48; short field_4A; short field_4C; } __repair_record_arg0;
 typedef struct { s32 *sp10; u32 pad10; s32 *sp18; u32 pad18; s32 *sp20; u32 pad20; s32 *sp28; u32 pad28; s32 *sp30; u32 pad30; void *sp38; u32 pad38; } stack_locals;
-void func_80023634(void *arg0, s32 arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5) {
-    u8 *var_s0;
-    s32 var_s1;
+/* Sets up a list menu: stores its title, geometry and item count (clamped to maxItems), links one tempo entry per item into the menu, and selects the entry at selectedIdx. */ void func_80023634(void *menu, s32 arg1, s32 arg2, s16 maxItems, s32 arg4, s32 arg5) {
+    u8 *entry;
+    s32 idx;
     void *temp_a1;
-    void *list_head;
+    void *listHead;
     stack_locals frame;
 
-    ((__repair_record_arg0*)arg0)->field_30 = arg1;
-    ((__repair_record_arg0*)arg0)->field_44 = arg2;
-    ((__repair_record_arg0*)arg0)->field_4A = arg3;
-    temp_a1 = (*(s32 **)((s8 *)arg0 + 0x10));
-    ((__repair_record_arg0*)arg0)->field_34 = arg4;
-    ((__repair_record_arg0*)arg0)->field_38 = arg5;
-    if (arg3 <= (*(s32 (**)(void *))((s8 *)temp_a1 + 0x74))(arg0 + (*(s16 *)((s8 *)temp_a1 + 0x70)))) {
-        ((__repair_record_arg0*)arg0)->field_48 = (u16) ((__repair_record_arg0*)arg0)->field_4A;
+    ((__repair_record_arg0*)menu)->field_30 = arg1;
+    ((__repair_record_arg0*)menu)->field_44 = arg2;
+    ((__repair_record_arg0*)menu)->field_4A = maxItems;
+    temp_a1 = (*(s32 **)((s8 *)menu + 0x10));
+    ((__repair_record_arg0*)menu)->field_34 = arg4;
+    ((__repair_record_arg0*)menu)->field_38 = arg5;
+    if (maxItems <= (*(s32 (**)(void *))((s8 *)temp_a1 + 0x74))(menu + (*(s16 *)((s8 *)temp_a1 + 0x70)))) {
+        ((__repair_record_arg0*)menu)->field_48 = (u16) ((__repair_record_arg0*)menu)->field_4A;
     } else {
         void *temp_a1_a1;
-        temp_a1_a1 = (*(s32 **)((s8 *)arg0 + 0x10));
-        ((__repair_record_arg0*)arg0)->field_48 = (*(s32 (**)(void *))((s8 *)temp_a1_a1 + 0x74))(arg0 + (*(s16 *)((s8 *)temp_a1_a1 + 0x70)));
+        temp_a1_a1 = (*(s32 **)((s8 *)menu + 0x10));
+        ((__repair_record_arg0*)menu)->field_48 = (*(s32 (**)(void *))((s8 *)temp_a1_a1 + 0x74))(menu + (*(s16 *)((s8 *)temp_a1_a1 + 0x70)));
     }
-    { /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0);} while (0); }
-    list_head = (u8 *)arg0 + 8;
-    var_s0 = tempoEventTable;
+    { /*__repair_loop_weight*/do {do {do { idx = 0; } while (0);} while (0);} while (0); }
+    listHead = (u8 *)menu + 8;
+    entry = tempoEventTable;
 loop_4:
-    if (!(var_s1 < (s16) ((__repair_record_arg0*)arg0)->field_48)) {
-    func_800233FC(arg0, -0x140);
-    setActiveObject(&tempoEventObj, NULL, 0);
-    setActiveObject(&tempoEventObj, tempoEventTable + (((__repair_record_arg0*)arg0)->field_4C * 0x4C), 0);
+    if (!(idx < (s16) ((__repair_record_arg0*)menu)->field_48)) {
+    refreshScrollWindow(menu, -0x140);
+    setActiveObject(&tempoCurrentEvent, NULL, 0);
+    setActiveObject(&tempoCurrentEvent, tempoEventTable + (((__repair_record_arg0*)menu)->field_4C * 0x4C), 0);
 }
     else {
-        frame.sp18 = var_s0;
-        frame.sp30 = var_s0;
-        frame.sp28 = var_s0;
-        frame.sp38 = list_head;
-        listInsertAfter(var_s0, &frame.sp38);
-        do { var_s0 += 0x4C; } while (0);
-        do { var_s1 += 1; } while (0);
+        frame.sp18 = entry;
+        frame.sp30 = entry;
+        frame.sp28 = entry;
+        frame.sp38 = listHead;
+        listInsertAfter(entry, &frame.sp38);
+        do { entry += 0x4C; } while (0);
+        do { idx += 1; } while (0);
         frame.sp20 = frame.sp28;
         frame.sp10 = frame.sp18;
         goto loop_4;

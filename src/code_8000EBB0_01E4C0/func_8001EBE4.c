@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern char D_80075528[];
 extern char containerObjectType[];
-extern char D_800836F0[];
+extern char pakSaveMenu[];
 extern char D_80083744[];
 
 /* Initializes two empty container lists by making each head point to itself and setting its type. */ void func_8001EBE4(void) {
@@ -26,7 +26,7 @@ extern char D_80083744[];
     void *secondHeadNode;
     s32 **typeField;
 
-    __base_D_800836F0 = D_800836F0;
+    __base_D_800836F0 = pakSaveMenu;
     firstHeadNode = __base_D_800836F0 + 8;
     (*(s32 **)((s8 *)__base_D_800836F0 + 0x10)) = containerObjectType;
     (*(void **)((s8 *)firstHeadNode + 4)) = firstHeadNode;

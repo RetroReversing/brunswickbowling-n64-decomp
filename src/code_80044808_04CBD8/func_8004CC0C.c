@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 s32 findScoreNodeByKey();                                /* extern */
 M2C_UNK poolPush(s32, s32);                    /* extern */
 M2C_UNK listRemoveNode(s32);                         /* extern */
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 
-/* Looks up a score node; if one is found, releases it and returns it to scoreHeap. */ void func_8004CC0C(void) {
+/* Looks up a score node; if one is found, releases it and returns it to sceneHeap. */ void func_8004CC0C(void) {
     s32 node;
 
     node = findScoreNodeByKey();
     if (node != 0) {
         listRemoveNode(node);
-        poolPush(scoreHeap, node);
+        poolPush(sceneHeap, node);
     }
 }
 

@@ -20,55 +20,54 @@ s32 drawHudRec();
 extern char assignControllerText[];
 extern char hudRec[];
 
-void func_80026C78(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 sp30[4] = { arg0, arg1, arg2, arg3 };
-    s32 var_a1;
-    char *var_s0;
-    char *var_s1;
-    s32 temp_a1;
-    s32 temp_s1;
-    s16 temp_v0;
-    s32 temp_v1;
-    s32 var_fp;
-    s32 var_s0_2;
-    s32 var_s2;
-    s32 var_s7;
-    s32 var_v0;
+/* Draws a centred panel box sized to the widest of up to four stacked text lines, then the lines
+   inside it, 12 pixels apart: the first line in colour 0, the rest in colour 5. */
+void func_80026C78(char *line0, char *line1, char *line2, char *line3) {
+    char *lines[4] = { line0, line1, line2, line3 };
+    s32 maxWidth;
+    s32 lineCount;
+    char *lineText;
+    s32 lineWidth;
+    s32 boxX;
+    s32 lineY;
+    s32 lineIdx;
+    s32 lineColor;
+    s16 drawY;
 
-var_s7 = 0x198;
-var_fp = 0;
+    maxWidth = 0x198;
+    lineCount = 0;
     for (;;) {
-        if (var_fp < 4) {
-            temp_a1 = sp30[var_fp];
-            if (temp_a1 != 0) {
-                temp_v1 = measureTextWidth(assignControllerText, temp_a1) + 0x14;
-                if (var_s7 < temp_v1) {
-                    var_s7 = temp_v1;
+        if (lineCount < 4) {
+            lineText = lines[lineCount];
+            if (lineText != 0) {
+                lineWidth = measureTextWidth(assignControllerText, lineText) + 0x14;
+                if (maxWidth < lineWidth) {
+                    maxWidth = lineWidth;
                 }
-                                var_fp += 1;
+                lineCount += 1;
                 continue;
             }
         }
         break;
     }
-    temp_s1 = 0x140 - (var_s7 >> 1);
-    drawHudRec(hudRec, temp_s1, 0x57, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
-    drawHudRec(hudRec, temp_s1, 0x5B, 0, var_s7, 1, 8, 8, 8, 0, 0);
-    drawHudRec(hudRec, temp_s1, 0x5C, 0, var_s7, 0x38, 0, 0x10, 0x58, 1, 0);
-    drawHudRec(hudRec, temp_s1, 0x94, 0, var_s7, 1, 8, 8, 8, 0, 0);
-    drawHudRec(hudRec, temp_s1, 0x95, 0, var_s7, 4, 0, 0x28, 0xB8, 0, 0);
-    var_s2 = 0x78 - ((s32) (var_fp * 0xC) >> 1);
-    var_s0_2 = 0;
+    boxX = 0x140 - (maxWidth >> 1);
+    drawHudRec(hudRec, boxX, 0x57, 0, maxWidth, 4, 0, 0x28, 0xB8, 0, 0);
+    drawHudRec(hudRec, boxX, 0x5B, 0, maxWidth, 1, 8, 8, 8, 0, 0);
+    drawHudRec(hudRec, boxX, 0x5C, 0, maxWidth, 0x38, 0, 0x10, 0x58, 1, 0);
+    drawHudRec(hudRec, boxX, 0x94, 0, maxWidth, 1, 8, 8, 8, 0, 0);
+    drawHudRec(hudRec, boxX, 0x95, 0, maxWidth, 4, 0, 0x28, 0xB8, 0, 0);
+    lineY = 0x78 - ((s32) (lineCount * 0xC) >> 1);
+    lineIdx = 0;
     for (;;) {
-        if (var_s0_2 < var_fp) {
-            var_a1 = 0;
-            if (var_s0_2 != 0) {
-                var_a1 = 5;
+        if (lineIdx < lineCount) {
+            lineColor = 0;
+            if (lineIdx != 0) {
+                lineColor = 5;
             }
-            temp_v0 = var_s2;
-            drawTextLine(assignControllerText, var_a1, 1, 0x140, temp_v0, sp30[var_s0_2]);
-            var_s2 += 0xC;
-            var_s0_2 += 1;
+            drawY = lineY;
+            drawTextLine(assignControllerText, lineColor, 1, 0x140, drawY, lines[lineIdx]);
+            lineY += 0xC;
+            lineIdx += 1;
             continue;
         }
         break;

@@ -3,16 +3,16 @@
 typedef struct { u8 data[0x48]; } Frame;
 s32 averageFrames();
 extern s32 blinkFrameCount;
-extern u16 D_8007BB04[];
+extern u16 blinkFrameIndices[];
 extern Frame *workBuffer;
 
-void func_8000FB40(void) {
-    s32 i;
+/* Smooths the blink animation: for each group of five indexed frames, averages the outer pair into the middle frames. */ void func_8000FB40(void) {
+    s32 index;
 
-    for (i = 1; i < blinkFrameCount - 1; i += 4) {
-        averageFrames(&workBuffer[D_8007BB04[i]], &workBuffer[D_8007BB04[i + 4]], &workBuffer[D_8007BB04[i + 2]]);
-        averageFrames(&workBuffer[D_8007BB04[i]], &workBuffer[D_8007BB04[i + 2]], &workBuffer[D_8007BB04[i + 1]]);
-        averageFrames(&workBuffer[D_8007BB04[i + 2]], &workBuffer[D_8007BB04[i + 4]], &workBuffer[D_8007BB04[i + 3]]);
+    for (index = 1; index < blinkFrameCount - 1; index += 4) {
+        averageFrames(&workBuffer[blinkFrameIndices[index]], &workBuffer[blinkFrameIndices[index + 4]], &workBuffer[blinkFrameIndices[index + 2]]);
+        averageFrames(&workBuffer[blinkFrameIndices[index]], &workBuffer[blinkFrameIndices[index + 2]], &workBuffer[blinkFrameIndices[index + 1]]);
+        averageFrames(&workBuffer[blinkFrameIndices[index + 2]], &workBuffer[blinkFrameIndices[index + 4]], &workBuffer[blinkFrameIndices[index + 3]]);
     }
 }
 

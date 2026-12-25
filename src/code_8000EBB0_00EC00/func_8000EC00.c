@@ -17,7 +17,7 @@ typedef struct {
 void normalizeVec3d(Vec3d *);
 u32 randRange(s32);
 void rollRandomDelayTable(void *);
-void func_8000F784(void);
+void recordBallFrame(void);
 void orthonormalizeFrames(void);
 extern s32 D_8007C404[];
 extern s32 D_8007C42C[];
@@ -26,7 +26,7 @@ extern FrameRec frameRecs[];
 extern s32 D_8007CCD8;
 extern s32 blinkFrameCount;
 extern s32 idleTimedOut;
-extern u16 D_80099140;
+extern u16 workBufferNext;
 extern u16 D_80099142;
 extern u8 hudRec[];
 
@@ -45,69 +45,69 @@ static __inline__ void placeFrame(FrameRec *rec, f64 x, f64 z) {
     rec->p3.z = rec->pos.z;
 }
 
-void func_8000EC00(s16 mask, s32 init) {
-    s32 i;
-    s32 col;
-    s32 row;
-    s16 bits;
+/* Resets the pin records for a new frame: pins in standingMask stand in the triangle rack, and randomize also jitters their start orientation. */ void func_8000EC00(s16 standingMask, s32 randomize) {
+    s32 pinIndex;
+    s32 pinCol;
+    s32 pinRow;
+    s16 standingBits;
 
-    bits = mask;
+    standingBits = standingMask;
     blinkFrameCount = 0;
-    D_80099140 = 0;
+    workBufferNext = 0;
     idleTimedOut = 0;
-    if (init) {
+    if (randomize) {
         rollRandomDelayTable(hudRec);
     }
-    D_8007CCD8 = mask << 16;
-    i = 0;
+    D_8007CCD8 = standingMask << 16;
+    pinIndex = 0;
     while (1) {
-        if (i >= 10) break;
-        bits <<= 1;
-        if (bits < 0) {
-            frameRecs[i].state = 1;
-            frameRecs[i].a.x = 0.0;
-            frameRecs[i].a.y = -1.0;
-            frameRecs[i].a.z = 0.0;
-            if (init) {
-                frameRecs[i].b.y = 0.0;
+        if (pinIndex >= 10) break;
+        standingBits <<= 1;
+        if (standingBits < 0) {
+            frameRecs[pinIndex].state = 1;
+            frameRecs[pinIndex].a.x = 0.0;
+            frameRecs[pinIndex].a.y = -1.0;
+            frameRecs[pinIndex].a.z = 0.0;
+            if (randomize) {
+                frameRecs[pinIndex].b.y = 0.0;
                 if (randRange(2)) {
-                    frameRecs[i].b.x = 1.0 - (s32) randRange(0x10) * 0.125;
-                    frameRecs[i].b.z = randRange(2) ? 1.0 : -1.0;
+                    frameRecs[pinIndex].b.x = 1.0 - (s32) randRange(0x10) * 0.125;
+                    frameRecs[pinIndex].b.z = randRange(2) ? 1.0 : -1.0;
                 } else {
-                    frameRecs[i].b.x = randRange(2) ? 1.0 : -1.0;
-                    frameRecs[i].b.z = 1.0 - (s32) randRange(0x10) * 0.125;
+                    frameRecs[pinIndex].b.x = randRange(2) ? 1.0 : -1.0;
+                    frameRecs[pinIndex].b.z = 1.0 - (s32) randRange(0x10) * 0.125;
                 }
-                normalizeVec3d(&frameRecs[i].a + 1);
+                normalizeVec3d(&frameRecs[pinIndex].a + 1);
             }
-            frameRecs[i].vel.x = 0.0;
-            frameRecs[i].vel.y = 0.0;
-            frameRecs[i].vel.z = 0.0;
-            frameRecs[i].acc.x = 0.0;
-            frameRecs[i].acc.y = 0.0;
-            frameRecs[i].acc.z = 0.0;
-            switch (i) {
-            case 0: row = 0; col = row; break;
-            case 1: row = 1; col = -1; break;
-            case 2: row = 1; col = row; break;
-            case 3: row = 2; col = -2; break;
-            case 4: row = 2; col = 0; break;
-            case 5: row = 2; col = row; break;
-            case 6: row = 3; col = -3; break;
-            case 7: row = 3; col = -1; break;
-            case 8: row = 3; col = 1; break;
-            case 9: row = 3; col = row; break;
+            frameRecs[pinIndex].vel.x = 0.0;
+            frameRecs[pinIndex].vel.y = 0.0;
+            frameRecs[pinIndex].vel.z = 0.0;
+            frameRecs[pinIndex].acc.x = 0.0;
+            frameRecs[pinIndex].acc.y = 0.0;
+            frameRecs[pinIndex].acc.z = 0.0;
+            switch (pinIndex) {
+            case 0: pinRow = 0; pinCol = pinRow; break;
+            case 1: pinRow = 1; pinCol = -1; break;
+            case 2: pinRow = 1; pinCol = pinRow; break;
+            case 3: pinRow = 2; pinCol = -2; break;
+            case 4: pinRow = 2; pinCol = 0; break;
+            case 5: pinRow = 2; pinCol = pinRow; break;
+            case 6: pinRow = 3; pinCol = -3; break;
+            case 7: pinRow = 3; pinCol = -1; break;
+            case 8: pinRow = 3; pinCol = 1; break;
+            case 9: pinRow = 3; pinCol = pinRow; break;
             }
-            placeFrame(&frameRecs[i], col * 1.5, row * 2.598075);
+            placeFrame(&frameRecs[pinIndex], pinCol * 1.5, pinRow * 2.598075);
         } else {
-            frameRecs[i].state = 0;
+            frameRecs[pinIndex].state = 0;
         }
-        D_8007C404[i] = 0;
-        D_8007C42C[i] = 0;
-        i++;
+        D_8007C404[pinIndex] = 0;
+        D_8007C42C[pinIndex] = 0;
+        pinIndex++;
     }
     D_8007C4EC = 0;
-    func_8000F784();
-    D_80099142 = D_80099140;
+    recordBallFrame();
+    D_80099142 = workBufferNext;
     orthonormalizeFrames();
 }
 

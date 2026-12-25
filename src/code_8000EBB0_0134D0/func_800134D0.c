@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 setVoiceVolume(s32 *, s32);              /* extern */
 extern f32 D_80073D64;
 extern s32 volumeSettings;
-extern s32 D_8008C864;
+extern s32 ballVoiceRequest;
 extern s32 D_8008C87C;
 extern s32 D_8008C894;
 extern s32 D_8008C8AC;
@@ -30,7 +30,7 @@ extern s32 D_8008C8DC;
 
     settings = &volumeSettings;
     
-    scale = 11.545455f; setVoiceVolume(&D_8008C864, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
+    scale = 11.545455f; setVoiceVolume(&ballVoiceRequest, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
     setVoiceVolume(&D_8008C87C, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
     setVoiceVolume(&D_8008C894, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));
     setVoiceVolume(&sharedVoiceRequest, (s32) ((f32) (*(s32 *)((s8 *)settings + 4)) * scale));

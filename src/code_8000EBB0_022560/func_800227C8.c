@@ -4,7 +4,7 @@
 typedef struct { s32 f0; s32 f4; } Type_D_8008ED80;
 typedef struct { void *f0; s8 f4; s8 f5; s16 pad6; s32 f8; } Type_D_8008CEEC;
 extern Type_D_8008ED80 hudRec;
-extern Type_D_8008CEEC blankEntry;
+extern Type_D_8008CEEC blankTextImg;
 s32 drawTextLine();
 s32 measureTextWidth();
 s32 drawHudRec();
@@ -19,7 +19,7 @@ extern u32 blinkTimer;
     Type_D_8008ED80 *rec;
 
     if (pressStartHidden == 0) {
-        textObj = &blankEntry;
+        textObj = &blankTextImg;
         textWidth = (measureTextWidth((s32 *) textObj, pressStartText) + 8) & ~1;
         textX = 0x140 - (textWidth >> 1);
         rec = &hudRec;

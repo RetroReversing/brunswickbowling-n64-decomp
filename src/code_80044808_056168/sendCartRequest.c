@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern s32 ioMode;
+extern s32 ddIoMode;
 extern u8 ioRequestQueue[];
 extern u8 ioReplyQueue[];
 s32 nameLengthWithNul(void);
@@ -28,7 +28,7 @@ s32 sendCartRequest(s32 requestId) {
     s32 result;
     s32 savedInterrupts;
 
-    if (ioMode == 2) {
+    if (ddIoMode == 2) {
         request.handle = 0;
         request.command = 0x80000404;
         request.handle2 = requestId;

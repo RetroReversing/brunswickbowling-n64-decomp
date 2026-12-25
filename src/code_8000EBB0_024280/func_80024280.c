@@ -8,42 +8,42 @@ typedef struct { u8 pad0[8]; List list; VEntry *vtbl; s16 cur; u8 pad16[2]; s32 
 static __inline__ Iter list_end(List *l) { return (Iter){ (Node *)l }; }
 s32 absValue(s32);
 void promotePendingItem(void *);
-extern s32 D_80082F78;
+extern s32 entryQueue;
 extern s32 blinkTimer;
 
-s32 func_80024280(Panel *p) {
+/* Slides the tempo panel's rows toward the target. The step is proportional to the time since the last call, capped at 0xFA frames. When a close finishes it calls the close handler and promotes the pending queue item. */
+s32 func_80024280(Panel *panel) {
     Iter it;
     s32 elapsed;
     s32 step;
     s32 remain;
     s32 move;
 
-    if (p->active != 0) {
-        if (p->last != 0) {
-            elapsed = blinkTimer - p->last;
+    if (panel->active != 0) {
+        if (panel->last != 0) {
+            elapsed = blinkTimer - panel->last;
             if (elapsed > 0xFA) {
                 elapsed = 0xFA;
             }
             step = (elapsed * 5) >> 3;
-            if (p->closing == 0) {
+            if (panel->closing == 0) {
                 step = -step;
             }
-            remain = p->cur - p->target;
+            remain = panel->cur - panel->target;
             move = (absValue(step) < absValue(remain)) ? step : -remain;
-            for (it.node = p->list.next; it.node != list_end(&p->list).node; it.node = it.node->next) {
+            for (it.node = panel->list.next; it.node != list_end(&panel->list).node; it.node = it.node->next) {
                 it.node->y += move;
             }
-            p->cur += move;
+            panel->cur += move;
             if (move == 0) {
-                if (p->closing != 0) {
-                    p->vtbl[10].pfn((u8 *)p + p->vtbl[10].delta);
-                    promotePendingItem(&D_80082F78);
+                if (panel->closing != 0) {
+                    panel->vtbl[10].pfn((u8 *)panel + panel->vtbl[10].delta);
+                    promotePendingItem(&entryQueue);
                 }
-                p->active = 0;
+                panel->active = 0;
             }
         }
-        p->last = blinkTimer;
+        panel->last = blinkTimer;
     }
     return 1;
 }
-

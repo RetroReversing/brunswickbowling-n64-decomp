@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initMenuItem();
-s32 func_80023E08();
+s32 layoutMenuItems();
 s32 initScoreScreenGroup();
 extern char D_8002B8A0[];
 extern char D_800768B4[];
@@ -24,9 +24,9 @@ extern char D_800768D0[];
 extern char D_800768E8[];
 extern char D_800768F0[];
 extern char D_80076904[];
-extern char D_80081CE8[];
+extern char playerDetailItems[];
 extern s32 D_80082760;
-extern char D_80083060[];
+extern char bowlerTypeList[];
 extern char selectMenuListHead[];
 extern char D_8008B3C8[];
 extern char D_8008B428[];
@@ -43,17 +43,17 @@ extern char D_8008B428[];
     if (D_80082760 == 0) {
         var_s2 = 1;
         M2C_FIELD(arg0, s32 **, 0x30) = D_800768B4;
-        initMenuItem(D_80081CE8, D_800768C8, D_8008B3C8, 5, D_8002B8A0);
-        M2C_FIELD(arg0, s32 **, 0x34) = D_80083060;
+        initMenuItem(playerDetailItems, D_800768C8, D_8008B3C8, 5, D_8002B8A0);
+        M2C_FIELD(arg0, s32 **, 0x34) = bowlerTypeList;
     } else {
         var_s4 = 0x5E;
         M2C_FIELD(arg0, s32 **, 0x34) = selectMenuListHead;
         M2C_FIELD(arg0, s32 **, 0x30) = D_800768D0;
     }
-    initMenuItem((var_s2++ << 6) + D_80081CE8, D_800768E8, D_8008B428, 5, NULL);
-    initMenuItem((var_s2++ << 6) + D_80081CE8, D_800768F0, D_8008B428 - 0x20, -1, NULL);
-    initMenuItem((var_s2++ << 6) + D_80081CE8, D_80076904, D_8008B428 - 0x10, -1, NULL);
-    func_80023E08(arg0, 0xA, var_s4, 0x14A, var_s2);
+    initMenuItem((var_s2++ << 6) + playerDetailItems, D_800768E8, D_8008B428, 5, NULL);
+    initMenuItem((var_s2++ << 6) + playerDetailItems, D_800768F0, D_8008B428 - 0x20, -1, NULL);
+    initMenuItem((var_s2++ << 6) + playerDetailItems, D_80076904, D_8008B428 - 0x10, -1, NULL);
+    layoutMenuItems(arg0, 0xA, var_s4, 0x14A, var_s2);
     initScoreScreenGroup(D_8008B428 - 0x84);
 }
 

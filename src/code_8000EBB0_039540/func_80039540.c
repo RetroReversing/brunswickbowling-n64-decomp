@@ -11,34 +11,34 @@ typedef struct {
 
 extern FontState currentFont;
 
-void func_80039540(void) {
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 red;
-    s32 blue;
+/* Builds the font's palette data in currentFont.m3C: copies the base palette, mirrors it into a second 16-entry half, fills two 16-colour palettes with white and colour entries, and points the palette table at each. */ void func_80039540(void) {
+    s32 row;
+    s32 col;
+    s32 idx;
+    s32 redBits;
+    s32 blueBits;
 
     memcpy(currentFont.m3C, currentFont.m24, 32);
     currentFont.m8[0] = currentFont.m3C;
-    for (k = 0; k < 16; k++) {
-        currentFont.m3C[k + 16] = currentFont.m3C[k];
+    for (idx = 0; idx < 16; idx++) {
+        currentFont.m3C[idx + 16] = currentFont.m3C[idx];
     }
     currentFont.m3C[0x11] = currentFont.m3C[0];
     currentFont.m3C[0x18] = currentFont.m3C[0];
     currentFont.m8[1] = currentFont.m3C + 0x10;
-    i = 0;
+    row = 0;
     while (1) {
-        if (i >= 2) {
+        if (row >= 2) {
             break;
         }
-        for (j = 0, blue = 0x1F; j < 8; j++) {
-            currentFont.m3C[0x20 + i * 16 + j] = 0xFFFF;
+        for (col = 0, blueBits = 0x1F; col < 8; col++) {
+            currentFont.m3C[0x20 + row * 16 + col] = 0xFFFF;
         }
-        red = 0x1F << 11;
-        for (j = 8; j < 16; j++) {
-            currentFont.m3C[0x20 + i * 16 + j] = (red & 0xF800) | 0x7C0 | (blue << 1) | 1;
+        redBits = 0x1F << 11;
+        for (col = 8; col < 16; col++) {
+            currentFont.m3C[0x20 + row * 16 + col] = (redBits & 0xF800) | 0x7C0 | (blueBits << 1) | 1;
         }
-        i++;
+        row++;
     }
     currentFont.m3C[0x20] = currentFont.m3C[0x30] = currentFont.m3C[0];
     currentFont.m3C[0x21] = currentFont.m3C[1];

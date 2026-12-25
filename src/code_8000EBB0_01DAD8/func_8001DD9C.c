@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800233B0();                            /* extern */
+M2C_UNK unlinkAllListNodes();                            /* extern */
 M2C_UNK freeSpriteGroup(M2C_UNK *);                   /* extern */
 M2C_UNK showFaceSprite(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK initSceneObjects(M2C_UNK *);                   /* extern */
@@ -22,7 +22,7 @@ extern M2C_UNK selectMenuList;
 extern M2C_UNK scoreScreenObj;
 
 /* Called when the menu changes: clears the score screen's face sprite, and if the new menu is selectMenuList, rebuilds the score screen's scene objects. */ void func_8001DD9C(s32 nextMenu) {
-    func_800233B0();
+    unlinkAllListNodes();
     showFaceSprite(&scoreScreenObj, 0);
     if (nextMenu == &selectMenuList) {
         freeSpriteGroup(&scoreScreenObj);

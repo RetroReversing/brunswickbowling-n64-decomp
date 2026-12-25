@@ -37,73 +37,73 @@ extern s32 D_8007C42C[];
 extern f64 D_8007D508[];
 extern f64 D_8007D5E0[];
 
-void func_80004B64(s32);
-void func_80010A28(s32, Vec3d *, Vec3d *);
-f64 func_80057DC0(f64);
+void endBallRoll(s32);
+void applyContactTorque(s32, Vec3d *, Vec3d *);
+f64 absDouble(f64);
 
-void func_80007408(s32 arg0) {
+/* Advances one ball by a frame: applies gravity and drag, ends the roll when it leaves the lane, and applies lane friction on contact. */ void func_80007408(s32 ballIndex) {
     Vec3d force;
     Vec3d vel;
     Vec3d pos;
-    f64 t;
-    f64 sx;
-    f64 sz;
-    f64 mx;
-    f64 mz;
-    f64 mag;
-    f64 k;
-    s32 i;
+    f64 impactTime;
+    f64 slideX;
+    f64 slideZ;
+    f64 slideMagX;
+    f64 slideMagZ;
+    f64 frictionMag;
+    f64 frictionScale;
+    s32 speedIndex;
 
-    if (frameRecs[arg0].vel.y >= D_80072618) {
-        frameRecs[arg0].state = 3;
-        D_8007C42C[arg0] = blinkFrameCount;
-        func_80004B64(arg0);
+    if (frameRecs[ballIndex].vel.y >= D_80072618) {
+        frameRecs[ballIndex].state = 3;
+        D_8007C42C[ballIndex] = blinkFrameCount;
+        endBallRoll(ballIndex);
         return;
     }
-    if (frameRecs[arg0].vel.y <= D_80072620) {
-        i = 0;
+    if (frameRecs[ballIndex].vel.y <= D_80072620) {
+        speedIndex = 0;
     } else {
-        i = (frameRecs[arg0].vel.y + D_80072628) * D_80072630;
+        speedIndex = (frameRecs[ballIndex].vel.y + D_80072628) * D_80072630;
     }
-    vel.x = D_8007D508[i] * frameRecs[arg0].vel.x;
-    vel.y = D_8007D508[i] * frameRecs[arg0].vel.y;
-    vel.z = D_8007D508[i] * frameRecs[arg0].vel.z;
-    vel.y += D_8007D5E0[i];
-    pos.x = frameRecs[arg0].pos.x + vel.x;
-    pos.y = frameRecs[arg0].pos.y + vel.y;
-    pos.z = frameRecs[arg0].pos.z + vel.z;
+    vel.x = D_8007D508[speedIndex] * frameRecs[ballIndex].vel.x;
+    vel.y = D_8007D508[speedIndex] * frameRecs[ballIndex].vel.y;
+    vel.z = D_8007D508[speedIndex] * frameRecs[ballIndex].vel.z;
+    vel.y += D_8007D5E0[speedIndex];
+    pos.x = frameRecs[ballIndex].pos.x + vel.x;
+    pos.y = frameRecs[ballIndex].pos.y + vel.y;
+    pos.z = frameRecs[ballIndex].pos.z + vel.z;
     if (pos.y < D_80072638 || pos.x < 0.0 || D_80072640 < pos.x || D_80072648 < pos.z) {
-        frameRecs[arg0].state = 3;
-        D_8007C42C[arg0] = blinkFrameCount;
-        func_80004B64(arg0);
+        frameRecs[ballIndex].state = 3;
+        D_8007C42C[ballIndex] = blinkFrameCount;
+        endBallRoll(ballIndex);
         return;
     }
     if (pos.y > 0.0) {
-        t = pos.y / ((vel.x * vel.x + vel.z * vel.z) * D_80072650 + D_80072658);
-        force.y = -t;
-        sx = frameRecs[arg0].slipX;
-        sx += frameRecs[arg0].spinY * vel.z - frameRecs[arg0].spinZ * vel.y;
-        sz = frameRecs[arg0].slipZ;
-        sz += frameRecs[arg0].spinX * vel.y - frameRecs[arg0].spinY * vel.x;
-        mx = func_80057DC0(sx);
-        mz = func_80057DC0(sz);
-        if (mz < mx) {
-            mag = mx * D_80072660 + mz * D_80072668;
+        impactTime = pos.y / ((vel.x * vel.x + vel.z * vel.z) * D_80072650 + D_80072658);
+        force.y = -impactTime;
+        slideX = frameRecs[ballIndex].slipX;
+        slideX += frameRecs[ballIndex].spinY * vel.z - frameRecs[ballIndex].spinZ * vel.y;
+        slideZ = frameRecs[ballIndex].slipZ;
+        slideZ += frameRecs[ballIndex].spinX * vel.y - frameRecs[ballIndex].spinY * vel.x;
+        slideMagX = absDouble(slideX);
+        slideMagZ = absDouble(slideZ);
+        if (slideMagZ < slideMagX) {
+            frictionMag = slideMagX * D_80072660 + slideMagZ * D_80072668;
         } else {
-            mag = mz * D_80072670 + mx * D_80072678;
+            frictionMag = slideMagZ * D_80072670 + slideMagX * D_80072678;
         }
-        if (mag != 0.0) {
-            if (mag < t * D_80072680) {
-                force.x = -sx;
-                force.z = -sz;
+        if (frictionMag != 0.0) {
+            if (frictionMag < impactTime * D_80072680) {
+                force.x = -slideX;
+                force.z = -slideZ;
             } else {
-                k = -(t * D_80072688 / mag);
-                force.x = k * sx;
-                force.z = k * sz;
+                frictionScale = -(impactTime * D_80072688 / frictionMag);
+                force.x = frictionScale * slideX;
+                force.z = frictionScale * slideZ;
             }
-            func_80010A28(arg0, &vel, &force);
+            applyContactTorque(ballIndex, &vel, &force);
         }
-        frameRecs[arg0].pos.y -= pos.y;
+        frameRecs[ballIndex].pos.y -= pos.y;
     }
 }
 

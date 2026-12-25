@@ -4,20 +4,20 @@ void menuAddItem(void *, s32, s32, s32);
 void unlinkMatchListNode(void *);
 void finishPendingVoice(void *, s32);
 void startVoiceRequest(void *, s32);
-s32 func_8001B71C(void *, void *);
+s32 activateEntryQueue(void *, void *);
 s32 func_80020178(void *);
 s32 initOptionMenu(void *, void *);
-s32 func_80022D08(void *);
+s32 openPlayerDetailMenu(void *);
 s32 func_80029FE4(void *, void *, s32);
-s32 func_8002D664(void *, void *);
-s32 func_8002E674(void *);
-s32 func_80032EC8(void *, void *);
+s32 queueBlinkItem(void *, void *);
+s32 addToEmptyRootList(void *);
+s32 runGameSession(void *, void *);
 extern s32 D_800244A0;
 extern s32 D_80075F84;
 extern s32 D_80075F8C;
 extern s32 D_80082760;
 extern s32 blinkListHead;
-extern s32 D_80082F78;
+extern s32 entryQueue;
 extern s32 confirmMenu;
 extern s32 emptyRootObject;
 extern s32 D_80089890;
@@ -25,14 +25,14 @@ extern s32 D_8008989C;
 extern s32 D_800898A8;
 extern s32 D_800898B0;
 extern s32 D_800898BC;
-extern s32 D_800898C8;
+extern s32 lastMenuFrame;
 extern s32 matchState;
 extern s32 tallyDisabled;
 extern s32 blinkEventContainer;
 extern s32 playerPinRecords;
 extern s32 emptyRootObject5;
 extern s32 statsEnabled;
-extern s32 D_8008C864;
+extern s32 ballVoiceRequest;
 extern s32 D_8008C87C;
 extern s32 D_8008E560;
 extern s32 frameCounter;
@@ -67,65 +67,65 @@ typedef struct {
     Block saved;
 } ListRec;
 
-s32 func_800248A8(Popup *arg0, s32 arg1, s32 arg2) {
-    ListRec *list;
+/* Handles one input event for a popup menu: moves the cursor with wrap-around, and on select runs the chosen menu action. */ s32 func_800248A8(Popup *popup, s32 senderId, s32 eventCode) {
+    ListRec *listNode;
 
-    if (D_800898C8 != frameCounter && (arg1 & 0xFF) == arg0->owner) {
-    switch (arg2) {
+    if (lastMenuFrame != frameCounter && (senderId & 0xFF) == popup->owner) {
+    switch (eventCode) {
     case 0x20F:
-        arg0->cursor--;
-        arg0->cursor = (arg0->cursor + arg0->count) % arg0->count;
+        popup->cursor--;
+        popup->cursor = (popup->cursor + popup->count) % popup->count;
         startVoiceRequest(&D_8008C87C, 1);
         break;
     case 0x210:
-        arg0->cursor = (arg0->cursor + 1) % arg0->count;
+        popup->cursor = (popup->cursor + 1) % popup->count;
         startVoiceRequest(&D_8008C87C, 1);
         break;
     case 0x209:
     case 0x20B:
-        unlinkMatchListNode(arg0);
-        finishPendingVoice(arg0, 1);
+        unlinkMatchListNode(popup);
+        finishPendingVoice(popup, 1);
         break;
     case 0x20A:
-        startVoiceRequest(&D_8008C864, 1);
-        switch (arg0->items[arg0->cursor]) {
+        startVoiceRequest(&ballVoiceRequest, 1);
+        switch (popup->items[popup->cursor]) {
         case 0:
-            unlinkMatchListNode(arg0);
-            finishPendingVoice(arg0, 0);
+            unlinkMatchListNode(popup);
+            finishPendingVoice(popup, 0);
             break;
         case 1:
-            unlinkMatchListNode(arg0);
-            func_80032EC8(&D_8008B470, &blinkListHead);
-            D_8008B470.m31A = arg1;
+            unlinkMatchListNode(popup);
+            runGameSession(&D_8008B470, &blinkListHead);
+            D_8008B470.m31A = senderId;
             break;
         case 2:
-            unlinkMatchListNode(arg0);
-            func_8002D664(&blinkEventContainer, &blinkListHead);
+            unlinkMatchListNode(popup);
+            queueBlinkItem(&blinkEventContainer, &blinkListHead);
             break;
         case 3:
-            unlinkMatchListNode(arg0);
-            func_8002E674(&emptyRootObject5);
+            unlinkMatchListNode(popup);
+            addToEmptyRootList(&emptyRootObject5);
             break;
         case 4:
-            unlinkMatchListNode(arg0);
+            unlinkMatchListNode(popup);
             func_80029FE4(&matchState, &blinkListHead, 1);
             break;
         case 5:
-            unlinkMatchListNode(arg0);
-            finishPendingVoice(arg0, 0);
-            list = (ListRec *) &blinkListHead;
-            list->shown = list->saved;
+            unlinkMatchListNode(popup);
+            finishPendingVoice(popup, 0);
+            listNode = (ListRec *) &blinkListHead;
+            listNode->shown = listNode->saved;
             break;
         case 6:
-            unlinkMatchListNode(arg0);
-            func_80022D08(&emptyRootObject);
+            unlinkMatchListNode(popup);
+            openPlayerDetailMenu(&emptyRootObject);
             break;
         case 7:
-            unlinkMatchListNode(arg0);
-            func_8001B71C(&D_80082F78, &D_8008E560);
+            unlinkMatchListNode(popup);
+            activateEntryQueue(&entryQueue, &D_8008E560);
             break;
         case 8:
-            unlinkMatchListNode(arg0);
+            unlinkMatchListNode(popup);
             saveStream.m5494 = 1;
             saveStream.m8 = 1;
             func_80020178(&saveStream);

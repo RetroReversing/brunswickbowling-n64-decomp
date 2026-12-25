@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800149E4();
+s32 setCurrentCamera();
 s32 resetVoiceSlot();
 s32 resetScoreState();
-s32 func_8004005C();
-s32 func_800424D4();
+s32 initPakSlotStatus();
+s32 initScreenLayout();
 s32 flashRecordFlag();
 s32 resetSoundState();
 extern s32 D_800825D8;
 extern s32 voiceSlotBase;
-extern s32 D_8008E9B0;
+extern s32 voiceSlotFlags;
 extern s32 pfsOpState;
 extern s32 hudRec;
 extern s32 emptyRootObject7;
 extern s32 D_80095CF0;
-extern u16 D_8009CE10[];
+extern u16 blackFillObj[];
 
 /* Resets the HUD, voice, score, save and menu subsystems to their idle state, and clears the state's +0x14 field. */ void func_800341B0(void *state) {
     (*(s32 *)((s8 *)state + 0x14)) = 0;
-    func_800424D4(&hudRec);
+    initScreenLayout(&hudRec);
     flashRecordFlag(&hudRec, 2);
     resetVoiceSlot(&voiceSlotBase);
-    resetScoreState(&D_8008E9B0);
+    resetScoreState(&voiceSlotFlags);
     resetSoundState(&emptyRootObject7);
-    func_8004005C(&pfsOpState);
-    func_800149E4(&D_800825D8);
-    D_8009CE10[0x38] = (u16)(D_8009CE10[0x38] & 0xBFFF);
+    initPakSlotStatus(&pfsOpState);
+    setCurrentCamera(&D_800825D8);
+    blackFillObj[0x38] = (u16)(blackFillObj[0x38] & 0xBFFF);
     D_80095CF0 = 0;
 }
 

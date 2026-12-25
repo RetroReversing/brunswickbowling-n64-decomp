@@ -18,7 +18,7 @@ extern char D_8008C798[];
 extern char D_8008C7DC[];
 extern char D_8008C820[];
 extern char D_8008C84C[];
-extern char D_8008C864[];
+extern char ballVoiceRequest[];
 extern char D_8008C87C[];
 extern char D_8008C894[];
 extern char D_8008C8AC[];
@@ -65,7 +65,7 @@ void func_800383E4(void) {
         (s8 *)record += 0x16;
     } while (remaining != -1);
     initRecord(D_8008C84C, 0x15);
-    initRecord(D_8008C864, 0x16);
+    initRecord(ballVoiceRequest, 0x16);
     initRecord(D_8008C87C, 0x17);
     initRecord(D_8008C894, 0x19);
     initRecord(D_8008C8AC, 0x18);

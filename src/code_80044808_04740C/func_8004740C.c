@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004B5DC(void *, M2C_UNK, s32, s32);   /* extern */
+M2C_UNK updatePlacementMatrix(void *, M2C_UNK, s32, s32);   /* extern */
 
 /* Stores the tilt value at 0x8C, sets the flags at 0x98 and 0x9C, and rebuilds the object's transform. */ void func_8004740C(void *obj, s32 tilt) {
     M2C_FIELD(obj, s32 *, 0x8C) = tilt;
     M2C_FIELD(obj, s32 *, 0x98) = 1;
-    func_8004B5DC(obj + 0x4C, 1, M2C_FIELD(obj, s32 *, 0x48), M2C_FIELD(obj, s32 *, 0x44));
+    updatePlacementMatrix(obj + 0x4C, 1, M2C_FIELD(obj, s32 *, 0x48), M2C_FIELD(obj, s32 *, 0x44));
     M2C_FIELD(obj, s32 *, 0x9C) = 1;
 }
 

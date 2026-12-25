@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK poolPush(s32, s32);                    /* extern */
 M2C_UNK listRemoveNode();                            /* extern */
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 
-/* Unlinks a score entry from its list and returns it to the scoreHeap pool. */ void func_8004CBD8(s32 entry) {
+/* Unlinks a score entry from its list and returns it to the sceneHeap pool. */ void func_8004CBD8(s32 entry) {
     listRemoveNode();
-    poolPush(scoreHeap, entry);
+    poolPush(sceneHeap, entry);
 }
 

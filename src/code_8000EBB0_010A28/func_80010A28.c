@@ -28,35 +28,35 @@ typedef struct Rec_func_80010A28_rec {
     f64 m70;
     f64 m78;
 } Rec_func_80010A28_rec;
-void func_80010A28(s32 arg0, void *arg1, void *arg2)
+
+/* Applies a contact between two vectors to the body at index: the cross product of the two vectors becomes a torque on the body's spin, and the second vector moves its position. */
+void func_80010A28(s32 index, void *vecA, void *vecB)
 {
-    s32 off;
-    f64 cc[3];
-    f64 t;
-    f64 k;
-    f64 r68;
-    Rec_func_80010A28_rec *rec;
+    s32 recOffset;
+    f64 cross[3];
+    f64 spinTerm;
+    f64 spinGain;
+    Rec_func_80010A28_rec *body;
     Rec_func_80010A28_a1 *a1;
     Rec_func_80010A28_a2 *a2;
 
-    a1 = (char *)arg1;
-    a2 = (char *)arg2;
-    off = arg0 * 0xC8;
-    normalizeVec3d(off + (s32)D_8007C508);
-    cc[0] = (a1->m8 * a2->m10) - (a1->m10 * a2->m8);
-    cc[1] = (a1->m10 * a2->m0) - (a1->m0 * a2->m10);
-    cc[2] = (a1->m0 * a2->m8) - (a1->m8 * a2->m0);
-    rec = (char *)D_8007C508 - 0x18 + off;
-    t = ((rec->m18 * cc[0]) + (rec->m20 * cc[1]) + (rec->m28 * cc[2])) * D_800734A0;
-    k = D_800734A8;
-    rec->m68 += t * rec->m18;
-    rec->m70 += t * rec->m20;
-    rec->m78 += t * rec->m28;
-    rec->m68 += cc[0] * k;
-    rec->m70 += cc[1] * k;
-    rec->m78 += cc[2] * k;
-    rec->m50 += a2->m0;
-    rec->m58 += a2->m8;
-    rec->m60 += a2->m10;
+    a1 = (char *)vecA;
+    a2 = (char *)vecB;
+    recOffset = index * 0xC8;
+    normalizeVec3d(recOffset + (s32)D_8007C508);
+    cross[0] = (a1->m8 * a2->m10) - (a1->m10 * a2->m8);
+    cross[1] = (a1->m10 * a2->m0) - (a1->m0 * a2->m10);
+    cross[2] = (a1->m0 * a2->m8) - (a1->m8 * a2->m0);
+    body = (char *)D_8007C508 - 0x18 + recOffset;
+    spinTerm = ((body->m18 * cross[0]) + (body->m20 * cross[1]) + (body->m28 * cross[2])) * D_800734A0;
+    spinGain = D_800734A8;
+    body->m68 += spinTerm * body->m18;
+    body->m70 += spinTerm * body->m20;
+    body->m78 += spinTerm * body->m28;
+    body->m68 += cross[0] * spinGain;
+    body->m70 += cross[1] * spinGain;
+    body->m78 += cross[2] * spinGain;
+    body->m50 += a2->m0;
+    body->m58 += a2->m8;
+    body->m60 += a2->m10;
 }
-

@@ -31,32 +31,32 @@ typedef struct {
 void resetSoundChannel(void *);
 s32 calcStrikeBonus(void *, s32);
 extern s32 playerCount;
-extern Name *playerNameTable[];
+extern Name *playerEntries[];
 
 static __inline__ s32 isSkipped(Game *game, Player *player) {
     return (game->rolled && !player->done && !game->over) || player->out;
 }
 
-s32 func_8002DD30(Game *game, s32 index) {
+/* Moves the turn to the next player who is still in the game. On a roll it counts strikes, ends the game after 12, resets the sound channels, and returns the next player index when a turn change is due. */ s32 func_8002DD30(Game *game, s32 playerIdx) {
     Player *player;
-    s32 i;
-    s32 next;
+    s32 loopIdx;
+    s32 nextIdx;
 
-    player = playerNameTable[index]->player;
+    player = playerEntries[playerIdx]->player;
     do {
         if (game->rolled) {
             player->turns++;
         }
-        index++;
-        if (index >= playerCount) {
-            index = 0;
+        playerIdx++;
+        if (playerIdx >= playerCount) {
+            playerIdx = 0;
         }
-        player = playerNameTable[index]->player;
-        if (index == game->current) {
+        player = playerEntries[playerIdx]->player;
+        if (playerIdx == game->current) {
             if (game->rolled) {
                 game->strikes++;
                 if (game->strikes == 0xC) {
-                    index = 0;
+                    playerIdx = 0;
                     game->over = 1;
                     game->current = 0;
                     game->winner = -1;
@@ -64,12 +64,12 @@ s32 func_8002DD30(Game *game, s32 index) {
                 game->mode = 0;
                 {
                     Name **cursor;
-                    i = 0;
-                    cursor = playerNameTable;
+                    loopIdx = 0;
+                    cursor = playerEntries;
                 loop:
-                    if (i < playerCount) {
+                    if (loopIdx < playerCount) {
                         Name *name = *cursor++;
-                        i++;
+                        loopIdx++;
                         resetSoundChannel(name->player->channel);
                         goto loop;
                     }
@@ -77,18 +77,18 @@ s32 func_8002DD30(Game *game, s32 index) {
                 if (!game->over) {
                     s32 bonus = calcStrikeBonus(game, game->strikes);
 
-                    next = (game->current + 1) % playerCount;
+                    nextIdx = (game->current + 1) % playerCount;
                     game->rolled = 0;
                     game->score += bonus;
                     game->rounds++;
-                    do { game->current = next; } while (0);
-                    return next;
+                    do { game->current = nextIdx; } while (0);
+                    return nextIdx;
                 }
             } else {
                 game->rolled = 1;
             }
         }
     } while (isSkipped(game, player) || (!game->over && game->mode == 2));
-    return index;
+    return playerIdx;
 }
 

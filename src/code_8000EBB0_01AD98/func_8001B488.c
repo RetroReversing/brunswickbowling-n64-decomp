@@ -15,21 +15,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setActiveItem(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_80016610(M2C_UNK *);                   /* extern */
-s32 func_80016C70(M2C_UNK *);                       /* extern */
+M2C_UNK updateScoreDiffText(M2C_UNK *);                   /* extern */
+s32 allPlayersReady(M2C_UNK *);                       /* extern */
 s32 playerValuesMatch(M2C_UNK *);                       /* extern */
 M2C_UNK resetTimedWaitState(M2C_UNK *);                   /* extern */
-M2C_UNK func_8003875C(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80038924(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK loadLaneObject(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK loadPlayerAnimSet(M2C_UNK *, M2C_UNK);          /* extern */
 s32 testScoreBitmapFlag(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_8003FF5C(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK playerNameTable;
+M2C_UNK armTimedWait(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK playerEntries;
 extern M2C_UNK blinkListHead;
-extern M2C_UNK D_80082D70;
+extern M2C_UNK rollObject;
 extern s32 D_80082DD8;
 extern M2C_UNK voiceSlotBase;
 extern M2C_UNK D_8008CB50;
-extern M2C_UNK D_8008E9B0;
+extern M2C_UNK voiceSlotFlags;
 extern s32 blinkTimer;
 
 /* Counts down a timed wait; returns 1 while waiting, or 2 once the wait ends and the next state should start. */ s32 func_8001B488(void *state) {
@@ -41,14 +41,14 @@ extern s32 blinkTimer;
     void *vt;
 
     skipPressed = 0;
-    if (testScoreBitmapFlag(&D_8008E9B0, 0xFF, 0x20A) != 0) {
+    if (testScoreBitmapFlag(&voiceSlotFlags, 0xFF, 0x20A) != 0) {
         skipPressed = M2C_FIELD(state, s32 *, 0x14) < 1;
     }
     remaining = M2C_FIELD(state, s32 *, 0x14) - 1;
     M2C_FIELD(state, s32 *, 0x14) = remaining;
     if (remaining == 0) {
-        func_8003875C(&D_8008CB50, 0);
-        func_80038924(&D_8008CB50, 2);
+        loadLaneObject(&D_8008CB50, 0);
+        loadPlayerAnimSet(&D_8008CB50, 2);
         resetTimedWaitState(&voiceSlotBase);
         return 1;
     }
@@ -58,20 +58,20 @@ extern s32 blinkTimer;
         }
     } else {
 block_7:
-        if (func_80016C70(&blinkListHead) != 0) {
+        if (allPlayersReady(&blinkListHead) != 0) {
             if (playerValuesMatch(&blinkListHead) != 0) {
-                obj = M2C_FIELD(M2C_FIELD(&playerNameTable, void **, 0), void ***, 0x44);
+                obj = M2C_FIELD(M2C_FIELD(&playerEntries, void **, 0), void ***, 0x44);
                 vt = *obj;
                 M2C_FIELD(vt, M2C_UNK (**)(void *), 0x34)((s8 *)obj + M2C_FIELD(vt, s16 *, 0x30));
-                obj2 = M2C_FIELD(M2C_FIELD(&playerNameTable, void **, 4), void ***, 0x44);
+                obj2 = M2C_FIELD(M2C_FIELD(&playerEntries, void **, 4), void ***, 0x44);
                 vt2 = *obj2;
                 M2C_FIELD(vt2, M2C_UNK (**)(void *), 0x34)((s8 *)obj2 + M2C_FIELD(vt2, s16 *, 0x30));
-                func_80016610(&blinkListHead);
+                updateScoreDiffText(&blinkListHead);
                 D_80082DD8 = 0;
             }
         }
-        func_8003FF5C(&D_8008E9B0, 0x5DC);
-        setActiveItem(&blinkListHead, &D_80082D70);
+        armTimedWait(&voiceSlotFlags, 0x5DC);
+        setActiveItem(&blinkListHead, &rollObject);
         return 2;
     }
     return 1;

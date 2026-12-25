@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK checkTiebreak(void *);                      /* extern */
-M2C_UNK func_800301F8();                            /* extern */
+M2C_UNK advanceGamePhase();                            /* extern */
 
 /**
  * Tick a player's countdown timer.
@@ -27,7 +27,7 @@ M2C_UNK func_800301F8();                            /* extern */
     timeLeft = M2C_FIELD(player, u8 *, 0x49) - 1;
     M2C_FIELD(player, u8 *, 0x49) = timeLeft;
     if (!(timeLeft & 0xFF)) {
-        func_800301F8();
+        advanceGamePhase();
     }
     if (M2C_FIELD(player, s32 *, 0x20) == 0) {
         checkTiebreak(player);

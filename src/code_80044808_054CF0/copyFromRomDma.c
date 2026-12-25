@@ -6,7 +6,7 @@ u8 readRomByteForDma(u32);
 u32 readRomWord(u32);
 s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);
 s32 osRecvMesg(void *, void *, s32);
-extern s32 D_800971C0;
+extern s32 driveInterruptsOff;
 extern u8 D_800A48D0[], D_800A48F0[];
 
 /**
@@ -16,7 +16,7 @@ void copyFromRomDma(u32 src, u8 *dst, u32 len) {
     s32 dmaStatus = 0;
     u32 word;
 
-    if (D_800971C0 == 0) {
+    if (driveInterruptsOff == 0) {
         dmaStatus = -1;
     }
     while (len != 0 && (src & 3) != 0) {

@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setActiveObject(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK initMenuRecord(void *);                      /* extern */
-M2C_UNK func_80023634(void *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+M2C_UNK initListMenu(void *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK setSpriteMode(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK loadIndexedPair(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8001CB70;
 extern M2C_UNK D_80074D70;
-extern M2C_UNK tempoEventObj;
+extern M2C_UNK tempoCurrentEvent;
 extern s32 D_80083200;
 extern M2C_UNK sentinelNode;
 extern M2C_UNK scoreScreenObj;
@@ -44,10 +44,10 @@ extern M2C_UNK D_8008F0FC;
     setSpriteMode(&D_8008F0BC, 1);
     setSpriteMode(&D_8008F0FC, 1);
     initMenuRecord(arg0);
-    func_80023634(arg0, &D_80074D70, 0, 0, &sentinelNode, 0);
+    initListMenu(arg0, &D_80074D70, 0, 0, &sentinelNode, 0);
     D_80083200 = 1;
     hudRec = (__base_D_8001CB70 = &D_8001CB70);
-    setActiveObject(&tempoEventObj, 0, 0);
+    setActiveObject(&tempoCurrentEvent, 0, 0);
     loadIndexedPair(&scoreScreenObj, -1);
     __repair_rows: { M2C_FIELD(arg0, s32 *, 0x54) = (s32) M2C_FIELD(&scoreScreenObj, s32 *, 0x74); }
 if (0) goto __repair_rows;

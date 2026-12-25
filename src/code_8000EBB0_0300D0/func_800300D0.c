@@ -13,37 +13,37 @@ typedef struct {
     u16 score;
     u8 pad3A[0x22];
 } Rec;
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern Rec playerNames[];
 extern u8 playerOrder[];
 
-void func_800300D0(u8 *arg0)
+/* Seeds the RNG from the game state, gives each roster entry a fixed bonus (human or first-slot players) or a random score, sorts the order, then clears the roster. */ void func_800300D0(u8 *gameState)
 {
-    s32 i;
-    s32 range;
+    s32 index;
+    s32 scoreRange;
 
-    setRandomSeed((((arg0[0x14] << 8) + arg0[0x15]) * 0xC) & 0x7FFC);
-    i = 0;
+    setRandomSeed((((gameState[0x14] << 8) + gameState[0x15]) * 0xC) & 0x7FFC);
+    index = 0;
     for (;;) {
-        if (i < 100) {
-        if ((playerNames[i].kind ^ 2) != 0 || i < D_8007DA40) {
-            playerNames[i].score += 0xBB8;
+        if (index < 100) {
+        if ((playerNames[index].kind ^ 2) != 0 || index < playerRecCount) {
+            playerNames[index].score += 0xBB8;
         } else {
-            range = (getModeAdjustedPoints(&playerNames[i]) & 0xFF) * 10;
-            range += 20;
-            if (playerNames[i].level < 7) {
-                range += 5;
+            scoreRange = (getModeAdjustedPoints(&playerNames[index]) & 0xFF) * 10;
+            scoreRange += 20;
+            if (playerNames[index].level < 7) {
+                scoreRange += 5;
             }
-            playerNames[i].score += randRange(range);
+            playerNames[index].score += randRange(scoreRange);
         }
-        i++;
+        index++;
             continue;
         }
         break;
     }
-    sortPlayerOrder(arg0, arg0[0x48], playerOrder);
-    for (i = 0; i < 100; i++) {
-        clearRosterEntry(&playerNames[i]);
+    sortPlayerOrder(gameState, gameState[0x48], playerOrder);
+    for (index = 0; index < 100; index++) {
+        clearRosterEntry(&playerNames[index]);
     }
 }
 

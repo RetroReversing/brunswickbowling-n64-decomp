@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FA24();                            /* extern */
+M2C_UNK tickRoundPhase();                            /* extern */
 M2C_UNK resolveTiebreakRolls(M2C_UNK *);                   /* extern */
 M2C_UNK setupGameRound(M2C_UNK *, s32);              /* extern */
 M2C_UNK resetVoiceSlotState(M2C_UNK *);                   /* extern */
@@ -29,7 +29,7 @@ extern M2C_UNK hudRec;
     phase = M2C_FIELD(state, s32 *, 0x14);
     if (phase != 0) {
         if (phase == 3) {
-            func_8002FA24();
+            tickRoundPhase();
         }
     } else {
         resolveTiebreakRolls(&matchModeState);

@@ -20,7 +20,7 @@ M2C_UNK stopVoiceBanks(M2C_UNK *);                   /* extern */
 M2C_UNK triggerPendingVoice(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082F00;
 extern M2C_UNK gameState;
-extern M2C_UNK D_8008C864;
+extern M2C_UNK ballVoiceRequest;
 extern M2C_UNK voiceSlotBase;
 extern s32 blinkTimer;
 extern M2C_UNK emptyRootObject7;
@@ -34,7 +34,7 @@ extern M2C_UNK emptyRootObject7;
         M2C_FIELD(voiceObj, s32 *, 0x34) = 0;
         do { playFlag = playNow; } while (0);
         if (playFlag != 0) {
-            startVoiceRequest(&D_8008C864, 0);
+            startVoiceRequest(&ballVoiceRequest, 0);
         }
         triggerPendingVoice(&emptyRootObject7);
         finishVoiceSlots(&D_80082F00);

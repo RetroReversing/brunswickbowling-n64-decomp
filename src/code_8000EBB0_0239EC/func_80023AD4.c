@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setActiveObject(s32 *, s32, s32);     /* extern */
-extern s32 tempoEventObj;
+extern s32 tempoCurrentEvent;
 
 /* Copies the pending value to +0x2C; if one was set, activates the tempo event and resets its state, otherwise stores newValue as pending and forwards the update through the handler table. */ /* Stores newValue on the tempo event; if a previous value was pending it activates the tempo event, otherwise forwards the update through the event's handler table. */ void func_80023AD4(void *evt, s32 newValue) {
     s32 temp_v0;
@@ -26,7 +26,7 @@ extern s32 tempoEventObj;
     (*(s32 *)((s8 *)evt + 0x2C)) = ((*(s32 *)((s8 *)evt + 0x28)));
     prevValue = ((*(s32 *)((s8 *)evt + 0x28)));
     do { if (prevValue != 0) {
-        setActiveObject(&tempoEventObj, prevValue, 1);
+        setActiveObject(&tempoCurrentEvent, prevValue, 1);
         (*(s32 *)((s8 *)evt + 0x18)) = 1;
         (*(s32 *)((s8 *)evt + 0x28)) = 0;
         (*(s32 *)((s8 *)evt + 0x1C)) = 0;

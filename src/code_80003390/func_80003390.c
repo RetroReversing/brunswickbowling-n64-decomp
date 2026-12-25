@@ -8,12 +8,12 @@ typedef struct {
 
 extern s32 D_8007C4EC;
 extern FrameRec frameRecs[];
-void func_8000359C(s32);
-void func_80004B64(s32);
-void func_80007408(s32);
+void checkBallPinFrameContact(s32);
+void endBallRoll(s32);
+void stepBallPhysics(s32);
 void func_80008408(s32, s32);
 
-void func_80003390(void) {
+/* Steps every active frame record once per update: runs pair checks between records, then advances the ball roll for each record in state 2 or 3, ending the roll for state 3. */ void func_80003390(void) {
     s32 i;
     s32 j;
 
@@ -35,20 +35,20 @@ void func_80003390(void) {
     if (D_8007C4EC != 0) {
         for (i = 0; i < 10; i++) {
             if (frameRecs[i].state != 0) {
-                func_8000359C(i);
+                checkBallPinFrameContact(i);
                 if (frameRecs[i].state == 3) {
-                    func_80004B64(i);
+                    endBallRoll(i);
                 } else if (frameRecs[i].state == 2) {
-                    func_80007408(i);
+                    stepBallPhysics(i);
                 }
             }
         }
     } else {
         for (i = 0; i < 10; i++) {
             if (frameRecs[i].state == 3) {
-                func_80004B64(i);
+                endBallRoll(i);
             } else if (frameRecs[i].state == 2) {
-                func_80007408(i);
+                stepBallPhysics(i);
             }
         }
     }

@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800260E8();                            /* extern */
-M2C_UNK func_800263F0();                            /* extern */
+M2C_UNK drawPairingsScreen();                            /* extern */
+M2C_UNK drawWelcomeScreen();                            /* extern */
 M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK getReadyText;
 extern s32 D_8008B074;
-extern M2C_UNK D_8008CEB0;
+extern M2C_UNK panelFont;
 
 /* Draws the score or tally screen for the current mode, then the "Get ready to roll!" line. */ void func_8002F470(void) {
     if (D_8008B074 != 0) {
-        func_800260E8();
+        drawPairingsScreen();
     } else {
-        func_800263F0();
+        drawWelcomeScreen();
     }
-    drawTextLine(&D_8008CEB0, 7, 2, 0x253, 0xCF, &getReadyText);
+    drawTextLine(&panelFont, 7, 2, 0x253, 0xCF, &getReadyText);
 }
 

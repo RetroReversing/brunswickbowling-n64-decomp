@@ -15,58 +15,59 @@ typedef struct {
     Vec3d pB0;
 } FrameRec;
 
-extern Camera cameraFrame;
+extern Camera ballState;
 extern FrameRec frameRecs[];
 extern s32 D_8007C3FC;
-void func_80010274(void);
+void updateBallSpin(void);
 
+/* Advances the camera and the ten tracked frame records: moves records in states 2 and 3 and updates their spin and marker points. */
 void func_80010524(void) {
     s32 i;
-    FrameRec *r;
-    Vec3d v;
+    FrameRec *rec;
+    Vec3d delta;
 
-    if (cameraFrame.bouncing != 0) {
+    if (ballState.bouncing != 0) {
         if (D_8007C3FC != 0) {
-            cameraFrame.pos.y += cameraFrame.vel.y;
-            if (cameraFrame.pos.y > 6.0) {
-                cameraFrame.bouncing = 0;
+            ballState.pos.y += ballState.vel.y;
+            if (ballState.pos.y > 6.0) {
+                ballState.bouncing = 0;
             }
         }
-        cameraFrame.pos.x += cameraFrame.vel.x;
-        cameraFrame.pos.z += cameraFrame.vel.z;
-        func_80010274();
+        ballState.pos.x += ballState.vel.x;
+        ballState.pos.z += ballState.vel.z;
+        updateBallSpin();
     }
     i = 0;
     while (1) {
         if (i >= 10) {
             break;
         }
-        r = &frameRecs[i];
-        if ((u32)(r->state - 2) < 2U) {
-            r->pos.x += r->vel.x;
-            r->pos.y += r->vel.y;
-            r->pos.z += r->vel.z;
-            v.x = r->w.y * r->a.z - r->w.z * r->a.y;
-            v.y = r->w.z * r->a.x - r->w.x * r->a.z;
-            v.z = r->w.x * r->a.y - r->w.y * r->a.x;
-            r->a.x += v.x;
-            r->a.y += v.y;
-            r->a.z += v.z;
-            v.x = r->w.y * r->b.z - r->w.z * r->b.y;
-            v.y = r->w.z * r->b.x - r->w.x * r->b.z;
-            v.z = r->w.x * r->b.y - r->w.y * r->b.x;
-            r->b.x += v.x;
-            r->b.y += v.y;
-            r->b.z += v.z;
-            r->p80.x = r->pos.x + r->a.x * -0.9375;
-            r->p80.y = r->pos.y + r->a.y * -0.9375;
-            r->p80.z = r->pos.z + r->a.z * -0.9375;
-            r->pB0.x = r->pos.x + r->a.x;
-            r->pB0.y = r->pos.y + r->a.y;
-            r->pB0.z = r->pos.z + r->a.z;
-            r->p98.x = r->pos.x + r->a.x * 1.8125;
-            r->p98.y = r->pos.y + r->a.y * 1.8125;
-            r->p98.z = r->pos.z + r->a.z * 1.8125;
+        rec = &frameRecs[i];
+        if ((u32)(rec->state - 2) < 2U) {
+            rec->pos.x += rec->vel.x;
+            rec->pos.y += rec->vel.y;
+            rec->pos.z += rec->vel.z;
+            delta.x = rec->w.y * rec->a.z - rec->w.z * rec->a.y;
+            delta.y = rec->w.z * rec->a.x - rec->w.x * rec->a.z;
+            delta.z = rec->w.x * rec->a.y - rec->w.y * rec->a.x;
+            rec->a.x += delta.x;
+            rec->a.y += delta.y;
+            rec->a.z += delta.z;
+            delta.x = rec->w.y * rec->b.z - rec->w.z * rec->b.y;
+            delta.y = rec->w.z * rec->b.x - rec->w.x * rec->b.z;
+            delta.z = rec->w.x * rec->b.y - rec->w.y * rec->b.x;
+            rec->b.x += delta.x;
+            rec->b.y += delta.y;
+            rec->b.z += delta.z;
+            rec->p80.x = rec->pos.x + rec->a.x * -0.9375;
+            rec->p80.y = rec->pos.y + rec->a.y * -0.9375;
+            rec->p80.z = rec->pos.z + rec->a.z * -0.9375;
+            rec->pB0.x = rec->pos.x + rec->a.x;
+            rec->pB0.y = rec->pos.y + rec->a.y;
+            rec->pB0.z = rec->pos.z + rec->a.z;
+            rec->p98.x = rec->pos.x + rec->a.x * 1.8125;
+            rec->p98.y = rec->pos.y + rec->a.y * 1.8125;
+            rec->p98.z = rec->pos.z + rec->a.z * 1.8125;
         }
         i++;
     }

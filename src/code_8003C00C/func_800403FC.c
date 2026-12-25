@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 s32 initPakSlot(void);
-s32 func_80040188(s32 arg0, s32 arg1, s32 arg2);
+s32 formatPakSlotEntry(s32 arg0, s32 arg1, s32 arg2);
 
 /* Polls one slot's state machine: returns its state when busy, otherwise issues the next command and checks the expected tag. */ s32 func_800403FC(char *slots, s32 slot, s32 *cmdOut, u8 *expectTag) {
     u8 scratch[128];
@@ -13,14 +13,14 @@ s32 func_80040188(s32 arg0, s32 arg1, s32 arg2);
             return *(s32 *)(slots + (slot << 2) + 0x6C);
         }
     }
-    if (func_80040188((s32)slots, slot, *cmdOut) == 0) {
+    if (formatPakSlotEntry((s32)slots, slot, *cmdOut) == 0) {
         if (*cmdOut == 0) {
             *cmdOut = 9;
         }
-        func_80040188((s32)slots, slot, *cmdOut);
+        formatPakSlotEntry((s32)slots, slot, *cmdOut);
         if (expectTag != NULL) {
             if (*cmdOut != 0) {
-                func_80040188((s32)slots, slot, *cmdOut);
+                formatPakSlotEntry((s32)slots, slot, *cmdOut);
                 return 0;
             }
             tagMatches = 0;

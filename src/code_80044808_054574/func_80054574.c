@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 extern s32 streamBuf;
 extern s32 streamBufLimit;
-extern s32 D_800A3868;
+extern s32 slideWindow;
 extern s32 D_800A3870;
 extern s32 heapCursor;
 
 /* Checks that a buffer of size fits under maxSize, then lays out the 8-byte aligned buffer offsets (secondary selects the second layout). Returns 1 if it does not fit. */ s32 func_80054574(s32 size, u32 maxSize, s32 secondary) {
     if (size == 0 || (secondary == 0 ? maxSize <= 0x15DBF : maxSize <= 0xDDBF)) return 1;
-    D_800A3868 = ((size + 7) & ~7);
+    slideWindow = ((size + 7) & ~7);
     if (secondary != 0) {
         D_800A3870 = ((((size + 7) & ~7) + 0x8007) & ~7);
         heapCursor = ((((size + 7) & ~7) + 0x8007) & ~7);

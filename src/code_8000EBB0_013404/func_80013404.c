@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 packPlayerRecord();
-s32 func_8003875C();
-s32 func_80038924();
+s32 loadLaneObject();
+s32 loadPlayerAnimSet();
 extern char playerRecs[];
 extern s32 currentPlayer;
 extern char playerNames[];
@@ -24,7 +24,7 @@ extern char D_8008CB50[];
 
 /* Packs the current player's name and record, then calls the two follow-up routines on the shared buffer at D_8008CB50. */ void func_80013404(void) {
     packPlayerRecord((currentPlayer * 0x5C) + playerNames, (currentPlayer * 0x1C4) + playerRecs, 1);
-    func_8003875C(D_8008CB50, 1);
-    func_80038924(D_8008CB50, 0);
+    loadLaneObject(D_8008CB50, 1);
+    loadPlayerAnimSet(D_8008CB50, 0);
 }
 

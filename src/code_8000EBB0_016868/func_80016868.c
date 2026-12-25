@@ -18,15 +18,15 @@ typedef struct Menu { char pad[0x14]; void *cur; } Menu;
 extern Records playerPinRecords;
 extern s32 playerCount;
 extern s32 currentPlayer;
-extern Player *playerNameTable[];
+extern Player *playerEntries[];
 extern Screen blinkListHead;
 extern s32 D_80082D5C;
-extern char D_80082D70[];
+extern char rollObject[];
 extern char D_80082ED0[];
 extern char D_80082F00[];
 extern char D_80082F50[];
 extern s32 tallyDisabled;
-extern Rec D_8008A328[];
+extern Rec playerFrameRecords[];
 extern Link gameEventContainer;
 extern Link matchModeState;
 extern s32 statsEnabled;
@@ -37,55 +37,55 @@ extern char hudRec[];
 extern s32 D_8007D704;
 
 void listInsertAfter();
-void func_8000EC00(s16, s32);
+void setupPins(s16, s32);
 void callSubobjectVirtualAt(void *, s32, s32);
 void setActiveItem();
-void func_80016610();
+void updateScoreDiffText();
 s32 playerValuesMatch();
 s32 isFrameOver();
 s32 nextTurnWraps();
-s32 func_8002DD30();
-void func_8002DF30();
+s32 advanceToNextPlayer();
+void resolveSkinsTurn();
 void setActiveListItem();
-void func_80032870();
-void func_800452EC();
+void setupLanePins();
+void toggleScreenSlide();
 
-void func_80016868(Menu *arg0) {
+/* Advances the turn to the next player, or resolves the roll; moves the menu to the match-over list when the turn is done. */ void func_80016868(Menu *turnMenu) {
     Slot slots[5];
     void *headLink;
     Sub *sub;
-    s32 value;
-    s32 done = 0;
-    s32 wraps;
+    s32 frameValue;
+    s32 turnDone = 0;
+    s32 screenWraps;
 
-    if (arg0->cur == D_80082F00) {
-        sub = playerNameTable[currentPlayer]->sub;
-        value = sub->vt->f3c((char *) sub + sub->vt->o38);
-        callSubobjectVirtualAt(playerNameTable[currentPlayer], blinkListHead.x, blinkListHead.y);
-        func_8000EC00(blinkListHead.y, 0);
-        func_80032870(D_8008B470);
+    if (turnMenu->cur == D_80082F00) {
+        sub = playerEntries[currentPlayer]->sub;
+        frameValue = sub->vt->f3c((char *) sub + sub->vt->o38);
+        callSubobjectVirtualAt(playerEntries[currentPlayer], blinkListHead.x, blinkListHead.y);
+        setupPins(blinkListHead.y, 0);
+        setupLanePins(D_8008B470);
         if (playerPinRecords.count != 0) {
-            func_8002DF30(&playerPinRecords);
-            sub = playerNameTable[currentPlayer]->sub;
+            resolveSkinsTurn(&playerPinRecords);
+            sub = playerEntries[currentPlayer]->sub;
             D_80082D5C = sub->vt->f2c((char *) sub + sub->vt->o28);
         } else if (tallyDisabled != 0) {
-            Rec *base = D_8008A328;
+            Rec *base = playerFrameRecords;
             Sub *rec = (Sub *) &base[currentPlayer];
             D_80082D5C = rec->vt->f2c((char *) rec + rec->vt->o28);
         } else {
-            sub = playerNameTable[currentPlayer]->sub;
-            D_80082D5C = isFrameOver(sub->vt->f44((char *) sub + sub->vt->o40, value - 1));
+            sub = playerEntries[currentPlayer]->sub;
+            D_80082D5C = isFrameOver(sub->vt->f44((char *) sub + sub->vt->o40, frameValue - 1));
         }
         setActiveItem(&blinkListHead, D_80082ED0);
         return;
     }
-    wraps = 0;
+    screenWraps = 0;
     if (D_80082D5C != 0) {
         if (playerPinRecords.count != 0) {
-            done = playerPinRecords.last == 1;
-            if (!done) {
-                wraps = nextTurnWraps(&playerPinRecords, currentPlayer);
-                currentPlayer = func_8002DD30(&playerPinRecords, currentPlayer);
+            turnDone = playerPinRecords.last == 1;
+            if (!turnDone) {
+                screenWraps = nextTurnWraps(&playerPinRecords, currentPlayer);
+                currentPlayer = advanceToNextPlayer(&playerPinRecords, currentPlayer);
             }
         } else {
             currentPlayer++;
@@ -97,35 +97,35 @@ void func_80016868(Menu *arg0) {
                     last = statsEnabled == 0;
                 }
                 if (last) {
-                    wraps = 1;
+                    screenWraps = 1;
                 }
             } else if (statsEnabled != 0) {
-                wraps = 1;
+                screenWraps = 1;
             }
             if (tallyDisabled == 0) {
-                func_80016610(arg0);
+                updateScoreDiffText(turnMenu);
             }
-            sub = playerNameTable[currentPlayer]->sub;
+            sub = playerEntries[currentPlayer]->sub;
             if (sub->vt->f24((char *) sub + sub->vt->o20) != 0) {
-                done = playerValuesMatch(&blinkListHead) == 0;
+                turnDone = playerValuesMatch(&blinkListHead) == 0;
             }
             {
                 s32 late = 0;
                 if (D_8007D704 != 0) {
-                    sub = playerNameTable[currentPlayer]->sub;
+                    sub = playerEntries[currentPlayer]->sub;
                     late = sub->vt->f3c((char *) sub + sub->vt->o38) >= 4;
                 }
                 if (late) {
-                    done = 1;
+                    turnDone = 1;
                 }
             }
         }
-        if (wraps != 0) {
-            func_800452EC(hudRec);
+        if (screenWraps != 0) {
+            toggleScreenSlide(hudRec);
         }
     }
     D_8008E9CC = 0;
-    if (done) {
+    if (turnDone) {
         setActiveListItem(&matchModeState, &gameEventContainer);
         slots[1].p = &matchModeState;
         slots[4].p = &matchModeState;
@@ -139,7 +139,7 @@ void func_80016868(Menu *arg0) {
         return;
     }
     if (playerCount == 1 || D_80082D5C == 0) {
-        setActiveItem(&blinkListHead, D_80082D70);
+        setActiveItem(&blinkListHead, rollObject);
     } else {
         setActiveItem(&blinkListHead, D_80082F50);
     }

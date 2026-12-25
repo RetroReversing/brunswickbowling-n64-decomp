@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_8009C0D0;
-extern s32 D_8009C0D4;
+extern s16 animFrameIndex;
+extern s32 animStreamPos;
 
 /* Resets the animation cursor global to 0 and sets the second global to the entry's +0x3C value plus 0x1C. */ void func_80038BD8(void *entry) {
-    D_8009C0D0 = 0;
-    D_8009C0D4 = M2C_FIELD(entry, s32 *, 0x3C) + 0x1C;
+    animFrameIndex = 0;
+    animStreamPos = M2C_FIELD(entry, s32 *, 0x3C) + 0x1C;
 }
 

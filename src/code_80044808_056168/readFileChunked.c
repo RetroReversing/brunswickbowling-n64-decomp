@@ -2,7 +2,7 @@
 #line 1 "func.c"
 /* identical to func_8003E038 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to readFileChunked in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 ioMode;
+extern s32 ddIoMode;
 extern u8 ioRequestQueue[];
 extern u8 ioReplyQueue[];
 void osSendMesg(void *, void *, s32);
@@ -32,7 +32,7 @@ typedef struct {
     u32 chunk;
     s32 total = 0;
 
-    if (ioMode == 2) {
+    if (ddIoMode == 2) {
         while (size != 0) {
             chunk = size;
             if (size > 0x8000) {

@@ -10,7 +10,7 @@ typedef struct {
 
 void normalizeVec3d(f64 *);
 typedef struct { u8 pad[0x60]; f64 a[3]; f64 b[3]; } Cam;
-extern Cam cameraFrame;
+extern Cam ballState;
 extern Rec frameRecs[];
 
 /* Orthonormalizes the camera frame and every active frame record (state 2 or 3): normalizes a, makes b perpendicular to it, then normalizes b. */ void func_800107E0(void) {
@@ -18,12 +18,12 @@ extern Rec frameRecs[];
     f64 dot;
     f64 *vecA;
 
-    normalizeVec3d(cameraFrame.a);
-    dot = cameraFrame.a[0] * cameraFrame.b[0] + cameraFrame.a[1] * cameraFrame.b[1] + cameraFrame.a[2] * cameraFrame.b[2];
-    cameraFrame.b[0] -= dot * cameraFrame.a[0];
-    cameraFrame.b[1] -= dot * cameraFrame.a[1];
-    cameraFrame.b[2] -= dot * cameraFrame.a[2];
-    normalizeVec3d(cameraFrame.b);
+    normalizeVec3d(ballState.a);
+    dot = ballState.a[0] * ballState.b[0] + ballState.a[1] * ballState.b[1] + ballState.a[2] * ballState.b[2];
+    ballState.b[0] -= dot * ballState.a[0];
+    ballState.b[1] -= dot * ballState.a[1];
+    ballState.b[2] -= dot * ballState.a[2];
+    normalizeVec3d(ballState.b);
     for (i = 0; i < 10; i++) {
         if ((u32)(frameRecs[i].state - 2) < 2U) {
             vecA = frameRecs[i].a;

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 typedef struct { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; s32 m14; } Rec81AD0;
-extern Rec81AD0 playerNameTable;
+extern Rec81AD0 playerEntries;
 typedef struct { char pad0[0x18]; s32 m18; char pad1C[0x28]; s32 m44; } RecB3A4;
 extern RecB3A4 matchModeState;
 typedef struct { s32 m0; char pad4[0xC0]; s32 *mC4; } RecAB10;
@@ -36,26 +36,26 @@ void func_80026EC4(void) {
     if ((u32) (playerCount - 1) < 6U) {
         switch (playerCount) {
         case 1:
-            sprintfToBuffer(lineOne, D_80076178, playerNameTable.m0);
+            sprintfToBuffer(lineOne, D_80076178, playerEntries.m0);
             break;
         case 2:
-            sprintfToBuffer(lineOne, D_80076190, playerNameTable.m0, playerNameTable.m4);
+            sprintfToBuffer(lineOne, D_80076190, playerEntries.m0, playerEntries.m4);
             break;
         case 3:
-            sprintfToBuffer(lineOne, D_80076180, playerNameTable.m0, playerNameTable.m4);
-            sprintfToBuffer(lineTwo, D_8007619C, playerNameTable.m8);
+            sprintfToBuffer(lineOne, D_80076180, playerEntries.m0, playerEntries.m4);
+            sprintfToBuffer(lineTwo, D_8007619C, playerEntries.m8);
             break;
         case 4:
-            sprintfToBuffer(lineOne, D_80076188, playerNameTable.m0, playerNameTable.m4);
-            sprintfToBuffer(lineTwo, D_80076190, playerNameTable.m8, playerNameTable.mC);
+            sprintfToBuffer(lineOne, D_80076188, playerEntries.m0, playerEntries.m4);
+            sprintfToBuffer(lineTwo, D_80076190, playerEntries.m8, playerEntries.mC);
             break;
         case 5:
-            { s32 name1 = playerNameTable.m0, name2 = playerNameTable.m4, name3 = playerNameTable.m8; sprintfToBuffer(lineOne, D_80076210, name1, name2, name3); }
-            sprintfToBuffer(lineTwo, D_80076190, playerNameTable.mC, playerNameTable.m10);
+            { s32 name1 = playerEntries.m0, name2 = playerEntries.m4, name3 = playerEntries.m8; sprintfToBuffer(lineOne, D_80076210, name1, name2, name3); }
+            sprintfToBuffer(lineTwo, D_80076190, playerEntries.mC, playerEntries.m10);
             break;
         case 6:
-            { s32 name1 = playerNameTable.m0, name2 = playerNameTable.m4, name3 = playerNameTable.m8; sprintfToBuffer(lineOne, D_80076210, name1, name2, name3); }
-            sprintfToBuffer(lineTwo, D_8007621C, playerNameTable.mC, playerNameTable.m10, playerNameTable.m14);
+            { s32 name1 = playerEntries.m0, name2 = playerEntries.m4, name3 = playerEntries.m8; sprintfToBuffer(lineOne, D_80076210, name1, name2, name3); }
+            sprintfToBuffer(lineTwo, D_8007621C, playerEntries.mC, playerEntries.m10, playerEntries.m14);
             break;
         }
     }

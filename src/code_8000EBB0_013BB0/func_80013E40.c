@@ -181,13 +181,13 @@ extern Gfx D_80081FE8[];
 extern u16 defaultViewWidth;
 extern u16 defaultViewHeight;
 
-void func_80013E40(Sprite *sprite) {
+/* Emits RDP commands that draw a color-indexed sprite at its screen position, scaled by * scaleX/scaleY. The flags select the primitive color and combine mode. Sprites that * reach outside the view use a clipped scissor rectangle. */ void func_80013E40(Sprite *sprite) {
     Gfx *gfx = gfxDlCursor;
-    s32 x0;
-    s32 y0;
-    s32 x1;
-    s32 y1;
-    s32 clip;
+    s32 left;
+    s32 top;
+    s32 right;
+    s32 bottom;
+    s32 clipped;
     u32 alpha;
 
     gSPDisplayList(gfx++, D_80081FE8);
@@ -208,25 +208,25 @@ void func_80013E40(Sprite *sprite) {
         gDPSetCombineWords(gfx++, 0xFC119623, 0xFF2FFFFF);
         break;
     }
-    x0 = sprite->x;
-    y0 = sprite->y;
-    x1 = x0 + (s32)(sprite->width * sprite->scaleX - 1.0f);
-    y1 = y0 + (s32)(sprite->height * sprite->scaleY - 1.0f);
+    left = sprite->x;
+    top = sprite->y;
+    right = left + (s32)(sprite->width * sprite->scaleX - 1.0f);
+    bottom = top + (s32)(sprite->height * sprite->scaleY - 1.0f);
     gDPLoadTLUT_pal256(gfx++, sprite->palette);
     gDPLoadTextureTile8(gfx++, sprite->image, G_IM_FMT_CI, sprite->width, sprite->height,
                         0, 0, sprite->width - 1, sprite->height - 1, 0,
                         G_TX_WRAP, G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    if (x0 < 0 || y0 < 0 || x1 < 0 || y1 < 0) {
-        clip = 1;
+    if (left < 0 || top < 0 || right < 0 || bottom < 0) {
+        clipped = 1;
     }
-    if (defaultViewWidth < x0 || defaultViewHeight < y0 || defaultViewWidth < x1 || defaultViewHeight < y1) {
-        clip = 1;
+    if (defaultViewWidth < left || defaultViewHeight < top || defaultViewWidth < right || defaultViewHeight < bottom) {
+        clipped = 1;
     }
-    if (clip) {
-        gSPScisTextureRectangle(gfx++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, G_TX_RENDERTILE, 0, 0,
+    if (clipped) {
+        gSPScisTextureRectangle(gfx++, left << 2, top << 2, right << 2, bottom << 2, G_TX_RENDERTILE, 0, 0,
                                 (s32)(1.0 / sprite->scaleX * 1024.0), (s32)(1.0 / sprite->scaleY * 1024.0));
     } else {
-        gSPTextureRectangle(gfx++, x0 << 2, y0 << 2, x1 << 2, y1 << 2, G_TX_RENDERTILE, 0, 0,
+        gSPTextureRectangle(gfx++, left << 2, top << 2, right << 2, bottom << 2, G_TX_RENDERTILE, 0, 0,
                             (s32)(1.0 / sprite->scaleX * 1024.0), (s32)(1.0 / sprite->scaleY * 1024.0));
     }
     gDPPipeSync(gfx++);

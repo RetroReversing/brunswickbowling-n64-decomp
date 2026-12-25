@@ -2,20 +2,21 @@
 #line 1 "func.c"
 void cordicSinCos(f64, f64 *, f64 *);
 
-f64 func_8005A4B8(f64 x) {
-    f64 s;
-    f64 c;
-    f64 r;
-    f64 q;
-    s32 n;
+/* Returns tan(x) for a radian angle: reduces x to [-pi/2, pi/2] and divides the CORDIC sine by the cosine. Tiny reduced angles return the angle itself. */
+f64 func_8005A4B8(f64 angle) {
+    f64 sinVal;
+    f64 cosVal;
+    f64 reduced;
+    f64 turns;
+    s32 halfTurns;
 
-    q = x / 3.14159265358979323846;
-    n = (s32) (q + (x >= 0.0 ? 0.5 : -0.5));
-    r = x - (f64) n * 3.14159265358979323846;
-    if (r < 1e-8 && r > -1e-8) {
-        return r;
+    turns = angle / 3.14159265358979323846;
+    halfTurns = (s32) (turns + (angle >= 0.0 ? 0.5 : -0.5));
+    reduced = angle - (f64) halfTurns * 3.14159265358979323846;
+    if (reduced < 1e-8 && reduced > -1e-8) {
+        return reduced;
     }
-    cordicSinCos(r, &s, &c);
-    return s / c;
+    cordicSinCos(reduced, &sinVal, &cosVal);
+    return sinVal / cosVal;
 }
 

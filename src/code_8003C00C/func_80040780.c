@@ -18,16 +18,16 @@ static inline s32 sameVersion(Version *a, Version *b) {
     return a->major == b->major && a->minor == b->minor;
 }
 
-s32 func_80040780(s32 *state, s32 slot) {
-    Version v;
-    SaveStream *stream;
+/* Reads the controller pak header in the given slot and returns 1 if its version matches the current save data version, else 0. */ s32 func_80040780(s32 *unusedArg, s32 slot) {
+    Version pakVersion;
+    SaveStream *saveData;
 
-    if (readControllerPakHeader(state, slot) != 0) {
+    if (readControllerPakHeader(unusedArg, slot) != 0) {
         return 0;
     }
-    v.major = pakHeaderBuffer.major;
-    v.minor = pakHeaderBuffer.minor;
-    stream = &saveStream;
-    return sameVersion(&v, &stream->version);
+    pakVersion.major = pakHeaderBuffer.major;
+    pakVersion.minor = pakHeaderBuffer.minor;
+    saveData = &saveStream;
+    return sameVersion(&pakVersion, &saveData->version);
 }
 

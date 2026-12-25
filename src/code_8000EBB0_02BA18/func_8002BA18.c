@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 void formatOrdinal(char *, s32); /* matched callee */
-M2C_UNK func_80024124();                            /* extern */
+M2C_UNK drawHudPanelFrame();                            /* extern */
 M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *, s8 *, s8 *); /* extern */
 extern M2C_UNK D_80076918;
 extern s32 currentPlayer;
-extern s32 playerNameTable[];
+extern s32 playerEntries[];
 extern s32 D_80082760;
 extern M2C_UNK assignControllerText;
 
@@ -40,28 +40,28 @@ typedef struct {
 } Rec_func_8002BA18_D_8008B3C8;
 extern Rec_func_8002BA18_D_8008B3C8 D_8008B3C8;
 
-void func_8002BA18(void *arg0) {
-    u8 sp18[0x40];
-    u8 sp58[0x10];
-    u8 sp68[0x18];
-    M2C_UNK *temp_v1;
-    s32 temp_s0;
-    s32 var_v1;
+/* Draws the tourney and season line for the current player when the panel is active. */ void func_8002BA18(void *panel) {
+    u8 tourneyText[0x40];
+    u8 tourneyOrdinal[0x10];
+    u8 seasonOrdinal[0x18];
+    M2C_UNK *title;
+    s32 tourneyIndex;
+    s32 showLabel;
 
-    func_80024124();
-    var_v1 = 0;
+    drawHudPanelFrame();
+    showLabel = 0;
     if (D_80082760 != 0) {
-        var_v1 = (((Rec_func_8002BA18_arg0 *) arg0)->m18) == 0;
+        showLabel = (((Rec_func_8002BA18_arg0 *) panel)->m18) == 0;
     }
-    if (var_v1 != 0) {
-        temp_s0 = D_8008B3C8.m4;
-        temp_v1 = *(s32 *)((temp_s0 * 4) + D_8008B3C8.mC);
-        *(M2C_UNK **)(sp68 + 0x10) = temp_v1;
-        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x83, *(M2C_UNK **)(sp68 + 0x10));
-        formatOrdinal(sp58, temp_s0 + 1);
-        formatOrdinal(sp68, (M2C_FIELD(playerNameTable[currentPlayer], s8 *, 0x2F) + 1) % 100000);
-        sprintfToBuffer(sp18, &D_80076918, sp58, sp68);
-        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x8E, sp18);
+    if (showLabel != 0) {
+        tourneyIndex = D_8008B3C8.m4;
+        title = *(s32 *)((tourneyIndex * 4) + D_8008B3C8.mC);
+        *(M2C_UNK **)(seasonOrdinal + 0x10) = title;
+        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x83, *(M2C_UNK **)(seasonOrdinal + 0x10));
+        formatOrdinal(tourneyOrdinal, tourneyIndex + 1);
+        formatOrdinal(seasonOrdinal, (M2C_FIELD(playerEntries[currentPlayer], s8 *, 0x2F) + 1) % 100000);
+        sprintfToBuffer(tourneyText, &D_80076918, tourneyOrdinal, seasonOrdinal);
+        drawTextLine(&assignControllerText, 7, 1, 0x19F, 0x8E, tourneyText);
     }
 }
 

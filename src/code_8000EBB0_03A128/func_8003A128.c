@@ -17,28 +17,28 @@ typedef s32 M2C_UNK32;
 M2C_UNK initTextObject(M2C_UNK *);                   /* extern */
 M2C_UNK initTextHandle(M2C_UNK *);                   /* extern */
 extern M2C_UNK currentFont;
-extern M2C_UNK D_8008CCF0;
-extern M2C_UNK D_8008CD30;
-extern M2C_UNK D_8008CD70;
-extern M2C_UNK D_8008CDB0;
-extern M2C_UNK D_8008CDF0;
-extern M2C_UNK D_8008CE30;
-extern M2C_UNK D_8008CE70;
-extern M2C_UNK D_8008CEB0;
-extern M2C_UNK blankEntry;
+extern M2C_UNK textSlot5;
+extern M2C_UNK textSlot6;
+extern M2C_UNK textSlot1;
+extern M2C_UNK textSlot4;
+extern M2C_UNK textSlot2;
+extern M2C_UNK textSlot3;
+extern M2C_UNK textSlot7;
+extern M2C_UNK panelFont;
+extern M2C_UNK blankTextImg;
 extern M2C_UNK assignControllerText;
 
 /* Sets up the menu's eight text objects and the three text entries that follow them. */ void func_8003A128(void) {
     initTextObject(&currentFont);
-    initTextObject(&D_8008CCF0);
-    initTextObject(&D_8008CD30);
-    initTextObject(&D_8008CD70);
-    initTextObject(&D_8008CDB0);
-    initTextObject(&D_8008CDF0);
-    initTextObject(&D_8008CE30);
-    initTextObject(&D_8008CE70);
-    initTextHandle(&D_8008CEB0);
-    initTextHandle(&blankEntry);
+    initTextObject(&textSlot5);
+    initTextObject(&textSlot6);
+    initTextObject(&textSlot1);
+    initTextObject(&textSlot4);
+    initTextObject(&textSlot2);
+    initTextObject(&textSlot3);
+    initTextObject(&textSlot7);
+    initTextHandle(&panelFont);
+    initTextHandle(&blankTextImg);
     initTextHandle(&assignControllerText);
 }
 

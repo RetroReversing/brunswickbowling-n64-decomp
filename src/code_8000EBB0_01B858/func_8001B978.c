@@ -14,98 +14,100 @@ typedef struct { char pad0[0x30]; u8 *m30; } Entry;
 typedef struct { char pad0[0x14]; s32 m14; u32 m18; u32 m1C; char pad20[0x14]; Entry *m34; } Holder;
 typedef struct { char pad0[0x14]; Holder *m14; char pad18[0x4]; Holder *m1C; char pad20[0x10]; s32 m30; char pad34[0x8]; s32 m3C; } Menu;
 typedef struct { char pad0[0x30]; u8 *m30; } Named;
-extern Tempo *tempoEventObj;
+extern Tempo *tempoCurrentEvent;
 extern s32 D_80083200;
 extern u8 D_800833B0[];
-extern u8 blankEntry[];
+extern u8 blankTextImg[];
 extern u8 assignControllerText[];
 extern s32 hudSuppressFlag;
 extern u8 D_8008E6D0;
 extern u8 hudRec[];
 
-void func_8001B978(Menu *arg0) {
+/* Draws the help panel for the selected menu entry: its help lines (split on control bytes >= 0xE)
+   at the top, then the bottom hint row (edit/toggle/cancel, or return-to-game/main-menu). */
+void func_8001B978(Menu *menu) {
     u8 text[0x40];
     u8 name[0x40];
-    void *obj;
-    u8 *str;
-    u8 *end;
-    u8 *p;
-    s32 count;
+    void *entry;
+    u8 *entryText;
+    u8 *lineEnd;
+    u8 *scan;
+    s32 lineCount;
     s32 flag;
-    s32 len;
-    s16 y;
-    u8 saved;
+    s32 nameLen;
+    s16 lineY;
+    u8 savedByte;
     Named *named;
     Tempo *tempo;
     s32 busy;
 
     pushObjectSlot(hudRec, 5);
     drawDialogScreen(hudRec, 1);
-    str = NULL;
-    obj = arg0->m1C;
-    if (obj != NULL || (obj = arg0->m14) != NULL) {
-        str = ((Entry *) obj)->m30;
+    entryText = NULL;
+    entry = menu->m1C;
+    if (entry != NULL || (entry = menu->m14) != NULL) {
+        entryText = ((Entry *) entry)->m30;
     }
-    count = 0;
-    if (str != NULL) {
+    lineCount = 0;
+    if (entryText != NULL) {
         flag = 1;
-        for (p = str; *p != 0; p++) {
+        for (scan = entryText; *scan != 0; scan++) {
             if (flag != 0) {
-                if (*p >= 0xE) {
-                    count++;
+                if (*scan >= 0xE) {
+                    lineCount++;
                     flag = 0;
                 }
-            } else if (*p < 0xE) {
+            } else if (*scan < 0xE) {
                 flag = 1;
             }
         }
-        y = ((count - 1) >> 1) * 0xD + 0x1B;
-        if (!(count & 1)) {
-            y = ((count - 1) >> 1) * 0xD + 0x14;
+        lineY = ((lineCount - 1) >> 1) * 0xD + 0x1B;
+        if (!(lineCount & 1)) {
+            lineY = ((lineCount - 1) >> 1) * 0xD + 0x14;
         }
         for (;;) {
-            if (count != 0) {
-                end = NULL;
-                if (count >= 2) {
-                    end = str;
-                    while (*end >= 0xE) {
-                        end++;
+            if (lineCount != 0) {
+                lineEnd = NULL;
+                if (lineCount >= 2) {
+                    lineEnd = entryText;
+                    while (*lineEnd >= 0xE) {
+                        lineEnd++;
                     }
-                    saved = *end;
-                    *end = 0;
+                    savedByte = *lineEnd;
+                    *lineEnd = 0;
                 }
-                drawTextLine(blankEntry, 0, 1, 0x140, y, str);
-                if (end != NULL) {
-                    *end = saved;
-                    while (*end < 0xE) {
-                        end++;
+                drawTextLine(blankTextImg, 0, 1, 0x140, lineY, entryText);
+                if (lineEnd != NULL) {
+                    *lineEnd = savedByte;
+                    while (*lineEnd < 0xE) {
+                        lineEnd++;
                     }
-                    str = end;
+                    entryText = lineEnd;
                 }
-                y += 0xD;
-                count--;
+                lineY += 0xD;
+                lineCount--;
                 continue;
             }
             break;
         }
     }
     named = NULL;
-    if (arg0->m1C != NULL) {
+    if (menu->m1C != NULL) {
         sprintfToBuffer(text, D_800748B0);
         drawTextLine(assignControllerText, 0, 0, 0x2D, 0xD4, text);
-        arg0->m3C = measureTextWidth(assignControllerText, text);
+        menu->m3C = measureTextWidth(assignControllerText, text);
         busy = 0;
-        if (arg0->m1C != NULL) {
+        if (menu->m1C != NULL) {
             flag = 0;
-            if (arg0->m1C->m18 != 0) {
-                flag = arg0->m1C->m1C > 0;
+            if (menu->m1C->m18 != 0) {
+                flag = menu->m1C->m1C > 0;
             }
             if (flag != 0) {
                 busy = 1;
             }
         }
         if (busy == 0) {
-            Tempo *tempo = tempoEventObj;
+            Tempo *tempo = tempoCurrentEvent;
             if (tempo->m34->vt->ent.fn((char *) tempo->m34 + tempo->m34->vt->ent.delta) != 0) {
                 sprintfToBuffer(text, D_800748BC, tempo->m14);
                 drawTextLine(assignControllerText, 0, 1, 0x140, 0xD4, text);
@@ -118,23 +120,23 @@ void func_8001B978(Menu *arg0) {
         drawTextLine(assignControllerText, 0, 2, 0x253, 0xD4, text);
         return;
     }
-    tempo = tempoEventObj;
-    if (arg0->m14 != NULL) {
-        named = (Named *) arg0->m14->m34;
+    tempo = tempoCurrentEvent;
+    if (menu->m14 != NULL) {
+        named = (Named *) menu->m14->m34;
     }
-    if (named != NULL || arg0->m30 != 0) {
+    if (named != NULL || menu->m30 != 0) {
         if (named != NULL) {
             u8 *title = named->m30;
-            len = 0;
+            nameLen = 0;
             if (title != NULL) {
-                for (; title[len] != 0; len++) {
-                    if (title[len] == 0xA) {
-                        name[len] = 0x20;
+                for (; title[nameLen] != 0; nameLen++) {
+                    if (title[nameLen] == 0xA) {
+                        name[nameLen] = 0x20;
                     } else {
-                        name[len] = title[len];
+                        name[nameLen] = title[nameLen];
                     }
                 }
-                name[len] = 0;
+                name[nameLen] = 0;
             } else {
                 sprintfToBuffer(name, D_80074878);
             }
@@ -149,7 +151,7 @@ void func_8001B978(Menu *arg0) {
             hudSuppressFlag = 1;
         }
         drawTextLine(assignControllerText, 0, 0, 0x2D, 0xD4, text);
-        arg0->m3C = measureTextWidth(assignControllerText, text);
+        menu->m3C = measureTextWidth(assignControllerText, text);
     }
     if (tempo != NULL) {
         if (D_8008E6D0 == 0) {

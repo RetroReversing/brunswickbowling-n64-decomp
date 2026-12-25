@@ -16,10 +16,11 @@ typedef struct {
 
 extern Block spareSlotTable;
 s32 applyAudioSettings();
-s32 func_80023FBC();
+s32 handleListMenuMessage();
 
-void func_800464F0(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
-    switch (arg2) {
+/* Menu message hook for the audio options. Message 0x20B resets the spare slot table through its vtable, then applies the audio settings; 0x209 and 0x20A only apply them. Every message is then passed on to the list menu handler. */
+void func_800464F0(s32 arg0, u8 arg1, s32 message, s32 arg3) {
+    switch (message) {
     case 0x20B: {
         Block *p = &spareSlotTable;
         p->vtbl->reset.fn((u8 *)p + p->vtbl->reset.delta, p->data, p);
@@ -31,6 +32,6 @@ void func_800464F0(s32 arg0, u8 arg1, s32 arg2, s32 arg3) {
         applyAudioSettings(&spareSlotTable);
         break;
     }
-    func_80023FBC(arg0, arg1, arg2, arg3);
+    handleListMenuMessage(arg0, arg1, message, arg3);
 }
 

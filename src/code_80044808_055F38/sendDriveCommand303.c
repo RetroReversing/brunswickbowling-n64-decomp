@@ -2,7 +2,7 @@
 #line 1 "func.c"
 /* identical to func_8003DE40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sendDriveCommand303 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-extern s32 ioMode;
+extern s32 ddIoMode;
 extern u8 ioRequestQueue[];
 extern u8 ioReplyQueue[];
 s32 nameLengthWithNul(void);
@@ -33,7 +33,7 @@ typedef struct {
     s32 savedMask;
 
     handle = nameLengthWithNul();
-    if (ioMode == 2) {
+    if (ddIoMode == 2) {
         msg.src = src;
         msg.handle = handle;
         msg.type = 1;

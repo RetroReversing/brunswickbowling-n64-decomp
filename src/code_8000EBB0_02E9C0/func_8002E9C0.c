@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setCurrentItem();
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern char rosterList[];
 
-/* Fills the roster menu with up to six slots (four when D_8007DA40 is small), storing each slot's index in its grid cell. */ void func_8002E9C0(void *menu) {
+/* Fills the roster menu with up to six slots (four when playerRecCount is small), storing each slot's index in its grid cell. */ void func_8002E9C0(void *menu) {
 int __repair_literal;
 
     s32 i;
@@ -28,7 +28,7 @@ int __repair_literal;
 
     setCurrentItem(menu, rosterList);
     visibleSlots = 6;
-    if (D_8007DA40 < 4) {
+    if (playerRecCount < 4) {
         visibleSlots = 4;
     }
     M2C_FIELD(menu, s32 *, 0x20) = visibleSlots;

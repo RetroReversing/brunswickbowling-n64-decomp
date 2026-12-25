@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80050774();
-s32 func_80050AE8();
+void *findScoreRecordById();
+s32 loadRomChunk();
 
 /* Takes a free sprite slot if one is available, clears its flag word, and initialises it with the given flags. */ void func_80050A94(s32 unused0, s32 unused1, s32 flags) {
     void *slot;
 
-    slot = func_80050774();
+    slot = findScoreRecordById();
     if (slot != NULL) {
         M2C_FIELD(slot, s32 *, 0x1C) = 0;
-        func_80050AE8(M2C_FIELD(slot, s32 *, 0x14), M2C_FIELD(slot, s32 *, 0x24), flags, M2C_FIELD(slot, s32 *, 0x18), M2C_FIELD(slot, s32 *, 0x20), slot + 0x10);
+        loadRomChunk(M2C_FIELD(slot, s32 *, 0x14), M2C_FIELD(slot, s32 *, 0x24), flags, M2C_FIELD(slot, s32 *, 0x18), M2C_FIELD(slot, s32 *, 0x20), slot + 0x10);
     }
 }
 

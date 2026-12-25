@@ -2,25 +2,25 @@
 #line 1 "func.c"
 void cordicSinCos(f64, f64 *, f64 *);
 
-f64 func_8005A340(f64 x) {
-    f64 s;
-    f64 c;
-    f64 r;
-    f64 q;
-    f64 y;
-    s32 n;
+/* Returns sin(x) for a double: reduces x to the range [-pi/2, pi/2] by whole half turns, then evaluates it with cordicSinCos. */ f64 func_8005A340(f64 x) {
+    f64 sinPart;
+    f64 cosPart;
+    f64 angle;
+    f64 quotient;
+    f64 result;
+    s32 halfTurns;
 
-    q = x / 3.14159265358979323846;
-    n = (s32) (q + (x >= 0.0 ? 0.5 : -0.5));
-    r = x - (f64) n * 3.14159265358979323846;
-    if (r < 1e-8 && r > -1e-8) {
-        return r;
+    quotient = x / 3.14159265358979323846;
+    halfTurns = (s32) (quotient + (x >= 0.0 ? 0.5 : -0.5));
+    angle = x - (f64) halfTurns * 3.14159265358979323846;
+    if (angle < 1e-8 && angle > -1e-8) {
+        return angle;
     }
-    cordicSinCos(r, &s, &c);
-    y = s;
-    if (n & 1) {
-        y = -y;
+    cordicSinCos(angle, &sinPart, &cosPart);
+    result = sinPart;
+    if (halfTurns & 1) {
+        result = -result;
     }
-    return y;
+    return result;
 }
 

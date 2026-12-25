@@ -1,44 +1,44 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern s32 D_8008F354;
+extern s32 bagMin;
 s32 randRange();
 extern s32 lastSoundVariant;
 extern s32 soundVariantMin;
 extern s32 soundVariantMax;
-extern s32 D_8008F358;
-extern s32 D_8008F35C;
-extern u8 D_8008F360[];
+extern s32 bagMax;
+extern s32 bagCount;
+extern u8 bagValues[];
 
+/* Picks a sound variant in [soundVariantMin, soundVariantMax) that differs from the last one. Variants come from a shuffled bag that is refilled when the range changes. With no upper bound (-1) or a range of at most one value, the minimum is returned directly. */
 s32 func_80045E84(void) {
-    s32 pick;
-    s32 i;
-    s32 r;
+    s32 variant;
+    s32 bagIndex;
+    s32 bagSlot;
 
     if ((soundVariantMax == -1) || (soundVariantMin >= (soundVariantMax - 1))) {
-        pick = soundVariantMin;
-        D_8008F358 = soundVariantMax;
-        D_8008F354 = pick;
-        D_8008F35C = 0;
+        variant = soundVariantMin;
+        bagMax = soundVariantMax;
+        bagMin = variant;
+        bagCount = 0;
     } else {
-        if ((D_8008F35C == 0) || (D_8008F354 != soundVariantMin) || (D_8008F358 != soundVariantMax)) {
-            D_8008F354 = soundVariantMin;
-            D_8008F358 = soundVariantMax;
-            D_8008F35C = soundVariantMax - soundVariantMin;
-            for (i = 0; i < D_8008F35C; i++) {
-                D_8008F360[i] = D_8008F354 + i;
+        if ((bagCount == 0) || (bagMin != soundVariantMin) || (bagMax != soundVariantMax)) {
+            bagMin = soundVariantMin;
+            bagMax = soundVariantMax;
+            bagCount = soundVariantMax - soundVariantMin;
+            for (bagIndex = 0; bagIndex < bagCount; bagIndex++) {
+                bagValues[bagIndex] = bagMin + bagIndex;
             }
         }
         do {
-            r = randRange(D_8008F35C);
-            pick = D_8008F360[r];
-        } while (pick == lastSoundVariant);
-        i = r;
-        for (; i < 11; i++) {
-            D_8008F360[i] = D_8008F360[i + 1];
+            bagSlot = randRange(bagCount);
+            variant = bagValues[bagSlot];
+        } while (variant == lastSoundVariant);
+        bagIndex = bagSlot;
+        for (; bagIndex < 11; bagIndex++) {
+            bagValues[bagIndex] = bagValues[bagIndex + 1];
         }
-        D_8008F35C--;
+        bagCount--;
     }
-    lastSoundVariant = pick;
-    return pick;
+    lastSoundVariant = variant;
+    return variant;
 }
-

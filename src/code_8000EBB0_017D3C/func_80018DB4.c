@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 
 extern char D_800744E0[];
 extern char containerObjectType[];
-extern char D_80082D70[];
+extern char rollObject[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80082D70;
-/* Sets up the global list head D_80082D70: records its type, makes its embedded link point to itself, and stores the D_800744E0 pointer in the same slot. */ void func_80018DB4(void) {
+/* Sets up the global list head rollObject: records its type, makes its embedded link point to itself, and stores the D_800744E0 pointer in the same slot. */ void func_80018DB4(void) {
     void *link;
 
     do {
-    ((PtrRec_D_80082D70 *) D_80082D70)->f10 = containerObjectType;
-    link = D_80082D70 + 8;
+    ((PtrRec_D_80082D70 *) rollObject)->f10 = containerObjectType;
+    link = rollObject + 8;
     M2C_FIELD(link, void **, 4) = link;
-    ((PtrRec_D_80082D70 *) D_80082D70)->f8 = link;
-    ((PtrRec_D_80082D70 *) D_80082D70)->f10 = D_800744E0;
+    ((PtrRec_D_80082D70 *) rollObject)->f8 = link;
+    ((PtrRec_D_80082D70 *) rollObject)->f10 = D_800744E0;
     } while (0);
 }
 

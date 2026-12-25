@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-s32 func_80034BD8();
+s32 runControllerPakCheck();
 s32 osPfsReadWriteFile();
 extern s32 pakXferResult;
 extern s32 pakFileHandles;
@@ -11,7 +11,7 @@ extern u8 controllerPaks[];
     s32 result;
 
     result = -1;
-    if (func_80034BD8(slot, 1) != 0) {
+    if (runControllerPakCheck(slot, 1) != 0) {
         status = osPfsReadWriteFile((slot * 0x68) + controllerPaks, (&pakFileHandles)[slot], 0, 0, 0x3E00, &pakXferResult);
         switch (status) {
         case 0:

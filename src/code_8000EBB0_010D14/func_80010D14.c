@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_80057DC0(f64);                             /* extern */
+f64 absDouble(f64);                             /* extern */
 extern f64 triplePeakWeight;
 extern f64 tripleRestWeight;
 
@@ -25,11 +25,11 @@ extern f64 tripleRestWeight;
     f64 first;
     f64 peak;
 
-    first = func_80057DC0(M2C_FIELD(values, f64 *, 0));
+    first = absDouble(M2C_FIELD(values, f64 *, 0));
     do {
-    second = func_80057DC0(M2C_FIELD(values, f64 *, 8));
+    second = absDouble(M2C_FIELD(values, f64 *, 8));
     } while (0);
-    third = func_80057DC0(M2C_FIELD(values, f64 *, 0x10));
+    third = absDouble(M2C_FIELD(values, f64 *, 0x10));
     if (first <= third) {
         if (second <= third) {
             peak = third;

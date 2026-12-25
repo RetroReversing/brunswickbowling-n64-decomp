@@ -20,7 +20,7 @@ s32 randRange();
 s32 copyTileRun();
 s32 startVoiceRequest();
 extern s32 D_80089B38;
-extern char D_8008C864[];
+extern char ballVoiceRequest[];
 extern s32 blinkTimer;
 extern char D_800904A4[];
 extern char D_80090C9C[];
@@ -71,7 +71,7 @@ extern char D_80092880[];
         func_80029D3C(slotState, nextSlot, 1);
     }
     if (flush != 0) {
-        startVoiceRequest(D_8008C864, 0);
+        startVoiceRequest(ballVoiceRequest, 0);
         copyTileRun(setupPanelB, 0, 5, 0, (s32) M2C_FIELD(&setupPanelB, u8 *, 5), 4);
         D_80089B38 = blinkTimer;
     }

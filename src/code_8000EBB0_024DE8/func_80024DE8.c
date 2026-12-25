@@ -5,7 +5,7 @@ void unlinkMatchListNode(void *);
 s32 setActiveItem(s32 *, s32);
 s32 placeCountTile(s32 *, s32);
 s32 setActiveListItem(s32 *, s32);
-s32 func_800343AC(s32 *, s32);
+s32 enterNextScreen(s32 *, s32);
 extern s32 D_80082760;
 extern s32 blinkListHead;
 extern s32 D_8008ABE0;
@@ -39,7 +39,7 @@ inline static int inline_fn()
   {
     resetPlayerTables(0);
   }
-  func_800343AC(&gameState, 0);
+  enterNextScreen(&gameState, 0);
   setActiveItem(&blinkListHead, 0);
   setActiveListItem(&matchModeState, 0);
   blinkValue = inline_fn();

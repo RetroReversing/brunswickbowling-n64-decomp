@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003F358(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK drawControllerPakPanel(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK finishHudFrame(M2C_UNK *);                   /* extern */
-M2C_UNK func_80042B04(M2C_UNK *);                   /* extern */
+M2C_UNK syncColorBuffers(M2C_UNK *);                   /* extern */
 M2C_UNK waitForGfxTasksIdle(M2C_UNK);                     /* extern */
 extern M2C_UNK scoreScreenObj;
 extern M2C_UNK hudRec;
@@ -24,14 +24,14 @@ extern M2C_UNK hudRec;
 /* Runs the HUD frame once, then extraFrames more times, each drawing through scoreScreenObj and finishing hudRec. */ void func_80036B64(s32 extraFrames) {
     s32 i;
 
-    func_80042B04(&hudRec);
-    func_8003F358(&scoreScreenObj, 3);
+    syncColorBuffers(&hudRec);
+    drawControllerPakPanel(&scoreScreenObj, 3);
     finishHudFrame(&hudRec);
     waitForGfxTasksIdle(0);
     i = 0;
     if (extraFrames > 0) {
         do {
-            func_8003F358(&scoreScreenObj, 3);
+            drawControllerPakPanel(&scoreScreenObj, 3);
             finishHudFrame(&hudRec);
             i += 1;
         } while (i < extraFrames);

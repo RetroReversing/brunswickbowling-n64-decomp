@@ -4,60 +4,60 @@ s32 getSlotLabel(int a, s8 *buf, s32 *p1, s32 *p2);
 void copyString(s32 a, s32 b, s32 c);
 void reloadAnimTable(char *a, s32 b);
 extern s32 currentPlayer;
-extern volatile u32 playerNameTable[];
-extern s32 D_8008CBC0[];
-extern s32 D_8008CBF0[];
-extern s32 D_8008CC20[];
-extern s32 D_8008CC3C[];
-extern char D_800926E8[];
+extern volatile u32 playerEntries[];
+extern s32 labelNamesPrimary[];
+extern s32 labelNamesSecondary[];
+extern s32 bowlerNameCodes[];
+extern s32 slotNameTable[];
+extern char animFileBuf[];
 
-void func_80038924(s32 arg0, s32 arg1)
+/* Loads the animation file for the current player's shot: picks the name from the bowler code (index < 7) or from the voice slot label, then reloads the anim table from animFileBuf. */ void func_80038924(s32 unusedArg, s32 animKind)
 {
-    s32 *tab1;
-    s32 var_s0;
-    s16 temp;
-    s32 temp_a0;
-    s8 sp10[8];
-    s32 sp18;
-    s32 sp1C;
-    s32 *temp_s0;
-    s32 temp_s0_2;
+    s32 *nameTab;
+    s32 slot;
+    s16 bowler;
+    s32 bowlerRaw;
+    s8 labelBuf[8];
+    s32 labelA;
+    s32 labelFlag;
+    s32 *slotNamePtr;
+    s32 labelNamePtr;
 
-    var_s0 = 0;
-    if (arg1 == 0) {
+    slot = 0;
+    if (animKind == 0) {
         return;
     }
-    switch (arg1) {
-    case 1:  var_s0 = 0; break;
-    case 2:  var_s0 = 1; break;
-    case 3:  var_s0 = 2; break;
-    case 10: var_s0 = 3; break;
-    case 8:  var_s0 = 4; break;
-    case 12: var_s0 = 5; break;
-    case 9:  var_s0 = 6; break;
-    case 4:  var_s0 = 7; break;
-    case 11: var_s0 = 8; break;
-    case 5:  var_s0 = 9; break;
-    case 6:  var_s0 = 10; break;
-    case 7:  var_s0 = 11; break;
+    switch (animKind) {
+    case 1:  slot = 0; break;
+    case 2:  slot = 1; break;
+    case 3:  slot = 2; break;
+    case 10: slot = 3; break;
+    case 8:  slot = 4; break;
+    case 12: slot = 5; break;
+    case 9:  slot = 6; break;
+    case 4:  slot = 7; break;
+    case 11: slot = 8; break;
+    case 5:  slot = 9; break;
+    case 6:  slot = 10; break;
+    case 7:  slot = 11; break;
     }
-    temp_a0 = *((u8 *)((char *)playerNameTable[currentPlayer]) + 0x19);
-    temp = temp_a0;
-    if (temp < 7) {
-        tab1 = D_8008CC3C;
-        temp_s0 = tab1 + var_s0;
-        copyString(*temp_s0, D_8008CC20[temp], 2);
-        reloadAnimTable(D_800926E8, *temp_s0);
+    bowlerRaw = *((u8 *)((char *)playerEntries[currentPlayer]) + 0x19);
+    bowler = bowlerRaw;
+    if (bowler < 7) {
+        nameTab = slotNameTable;
+        slotNamePtr = nameTab + slot;
+        copyString(*slotNamePtr, bowlerNameCodes[bowler], 2);
+        reloadAnimTable(animFileBuf, *slotNamePtr);
     } else {
-        getSlotLabel(temp_a0, sp10, &sp18, &sp1C);
-        if (sp1C != 0) {
-            temp_s0_2 = D_8008CBF0[var_s0];
+        getSlotLabel(bowlerRaw, labelBuf, &labelA, &labelFlag);
+        if (labelFlag != 0) {
+            labelNamePtr = labelNamesSecondary[slot];
         } else {
-            temp_s0_2 = D_8008CBC0[var_s0];
+            labelNamePtr = labelNamesPrimary[slot];
         }
-        sp10[0] = 0x76;
-        copyString(temp_s0_2, (s32)sp10, 2);
-        reloadAnimTable(D_800926E8, temp_s0_2);
+        labelBuf[0] = 0x76;
+        copyString(labelNamePtr, (s32)labelBuf, 2);
+        reloadAnimTable(animFileBuf, labelNamePtr);
     }
 }
 

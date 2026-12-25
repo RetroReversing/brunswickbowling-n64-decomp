@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK tempoEventTable;
-extern s32 tempoEventObj;
+extern s32 tempoCurrentEvent;
 
 /* Returns the index of the current tempo event within tempoEventTable (0x4C-byte entries), offset by the record's field at +0x4C. */ s32 func_80023DC0(void *record) {
-    return M2C_FIELD(record, s16 *, 0x4C) + ((s32) -(((s32)tempoEventObj - (s32)&tempoEventTable) * 0xD79435E5) >> 2);
+    return M2C_FIELD(record, s16 *, 0x4C) + ((s32) -(((s32)tempoCurrentEvent - (s32)&tempoEventTable) * 0xD79435E5) >> 2);
 }
 

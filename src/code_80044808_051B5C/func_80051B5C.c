@@ -32,6 +32,8 @@ extern s32 D_8009DB18;
     gDPPipeSync(pkt++); \
 }
 
+/* Adds the palette (TLUT) commands for a texture to the display list at gfx, chosen by the low
+   three bits of its type, and sets the tile size globals for that format. Returns the new cursor. */
 Gfx *func_80051B5C(Texture *tex, Gfx *gfx)
 {
     switch (tex->type & 7) {

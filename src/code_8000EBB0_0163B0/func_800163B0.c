@@ -2,7 +2,7 @@
 #line 1 "func.c"
 void listInsertAfter(s32 *, s32 **);
 extern s32 playerNames;
-extern s32 playerNameTable;
+extern s32 playerEntries;
 extern s32 blinkSprite;
 inline static int nodeLinkOf(s32 arg0)
 {
@@ -20,7 +20,7 @@ void func_800163B0(s32 obj)
     s32 *stack_slots[12];
 
     slotIdx = 5;
-    __base_D_80081AD0 = &playerNameTable;
+    __base_D_80081AD0 = &playerEntries;
     slot = ((s8 *)__base_D_80081AD0) + 0x14;
     __base_D_8007F618 = &playerNames;
     record = ((s8 *)__base_D_8007F618) + 0x1CC;

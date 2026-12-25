@@ -91,7 +91,7 @@ extern u16 defaultViewHeight;
 extern s32 D_8009DB14;
 extern s32 D_8009DB18;
 
-Gfx_ *func_80051D94(Sprite *spr, Gfx_ *gfx, s32 fmt) {
+/* Emits RDP commands that draw a sprite as a grid of texture tiles, flipping the tile order when the flags ask for it and using scissored rectangles for edges outside the view. */ Gfx_ *func_80051D94(Sprite *spr, Gfx_ *gfx, s32 fmt) {
     s32 width = spr->width;
     s32 height = spr->height;
     s32 u = 0;

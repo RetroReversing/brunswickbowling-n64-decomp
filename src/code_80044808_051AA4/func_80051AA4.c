@@ -10,19 +10,20 @@ extern RecordEntry recordTable[];
 extern u32 recordCount;
 extern s8 *gfxDlCursor;
 
-void func_80051AA4(s32 arg0, s32 arg1) {
-    s8 *gfx;
+/* Calls the callback of every record table entry whose id and type match, passing the entry's index. The display list cursor is saved around each call, since a callback may write display list commands. */
+void func_80051AA4(s32 id, s32 type) {
+    s8 *cursor;
     u32 i;
 
-    gfx = gfxDlCursor;
+    cursor = gfxDlCursor;
     for (i = 0; i < recordCount; i++) {
         RecordEntry *entry = &recordTable[i];
-        if (entry->id == arg0 && entry->type == arg1) {
-            gfxDlCursor = gfx;
+        if (entry->id == id && entry->type == type) {
+            gfxDlCursor = cursor;
             entry->func(i);
-            gfx = gfxDlCursor;
+            cursor = gfxDlCursor;
         }
     }
-    gfxDlCursor = gfx;
+    gfxDlCursor = cursor;
 }
 

@@ -23,12 +23,12 @@ typedef struct {
 extern Pend8002F63C pendingVoice;
 extern Match8002F63C matchModeState;
 extern Save8002F63C saveStream;
-extern s32 D_80085224;
-extern s16 D_8008B7A0;
-extern char D_8008C864;
+extern s32 saveBlocked;
+extern s16 voiceMenuEnabled;
+extern char ballVoiceRequest;
 extern void func_80020178(void *);
-extern void func_800244FC(void *, s32);
-extern void func_8002FA24(void *);
+extern void buildGameMenu(void *, s32);
+extern void tickRoundPhase(void *);
 extern s32 isPlayerIdFree(void *);
 extern void startVoiceRequest(void *, s32);
 
@@ -37,46 +37,46 @@ static __inline__ s32 playerFree(void) {
 }
 
 static __inline__ s32 canSave(void) {
-    return D_80085224 == 0 && !playerFree();
+    return saveBlocked == 0 && !playerFree();
 }
 
-s32 func_8002F63C(Rec8002F63C *arg0, s32 arg1, s32 arg2) {
-    if (arg0->m18 < 0) {
-        if (arg2 == 0x216) {
-            if (D_8008B7A0 != 0) {
-                pendingVoice.m30 = arg1;
-                func_800244FC(&pendingVoice, 1);
+/* Handles one message for the round menu: 0x216 opens the game menu with menuValue, 0x215 starts the save stream, 0x20B toggles the flag at +0x1C, and 0x20A advances the round phase. */ s32 func_8002F63C(Rec8002F63C *self, s32 menuValue, s32 msgId) {
+    if (self->m18 < 0) {
+        if (msgId == 0x216) {
+            if (voiceMenuEnabled != 0) {
+                pendingVoice.m30 = menuValue;
+                buildGameMenu(&pendingVoice, 1);
             }
             return 0;
         }
-        if (arg2 == 0x215) {
+        if (msgId == 0x215) {
             if (canSave()) {
-                startVoiceRequest(&D_8008C864, 0);
+                startVoiceRequest(&ballVoiceRequest, 0);
                 saveStream.m5494 = 0;
                 saveStream.m8 = 1;
                 func_80020178(&saveStream);
                 return 0;
             }
         }
-        if (arg2 == 0x20B) {
-            if (arg0->m1C) {
-                arg0->m1C = 0;
+        if (msgId == 0x20B) {
+            if (self->m1C) {
+                self->m1C = 0;
             } else {
-                arg0->m1C = 1;
+                self->m1C = 1;
             }
         }
-        if (arg2 == 0x20A) {
-            switch (arg0->m14) {
+        if (msgId == 0x20A) {
+            switch (self->m14) {
             case 0:
                 if (isPlayerIdFree(&matchModeState)) {
-                    func_8002FA24(arg0);
+                    tickRoundPhase(self);
                 }
                 break;
             case 1:
-                func_8002FA24(arg0);
+                tickRoundPhase(self);
                 break;
             case 2:
-                func_8002FA24(arg0);
+                tickRoundPhase(self);
                 break;
             }
         }

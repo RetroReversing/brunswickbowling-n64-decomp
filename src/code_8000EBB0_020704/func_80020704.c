@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern char playerRecs[];
 s32 getPakEntry();
 
@@ -24,35 +24,35 @@ static inline s32 sameId(PakId *x, PlayerRec *r) {
     return x->a == y->a && x->b == y->b;
 }
 
-s32 func_80020704(s32 arg0) {
-    s32 i;
-    s32 j;
-    s32 found;
-    PakId *entry;
+/* Returns 1 if every used entry of the given controller pak (up to 15) matches one of the known player records, else 0. */ s32 func_80020704(s32 pak) {
+    s32 entryIndex;
+    s32 recIndex;
+    s32 matched;
+    PakId *pakId;
 
-    i = 0;
+    entryIndex = 0;
     while (1) {
-        if (i >= 15) {
+        if (entryIndex >= 15) {
             break;
         }
-        entry = (PakId *) getPakEntry(arg0, i);
-        if (isFreeEntry(entry)) {
+        pakId = (PakId *) getPakEntry(pak, entryIndex);
+        if (isFreeEntry(pakId)) {
             break;
         }
-        found = 0;
-        j = 0;
+        matched = 0;
+        recIndex = 0;
         while (1) {
-            if (j >= D_8007DA40) {
+            if (recIndex >= playerRecCount) {
                 break;
             }
-            if (sameId(entry, &((PlayerRec *) playerRecs)[j])) {
-                found = 1;
+            if (sameId(pakId, &((PlayerRec *) playerRecs)[recIndex])) {
+                matched = 1;
                 break;
             }
-            j++;
+            recIndex++;
         }
-        i++;
-        if (!found) {
+        entryIndex++;
+        if (!matched) {
             return 0;
         }
     }

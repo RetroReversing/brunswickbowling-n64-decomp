@@ -3,29 +3,29 @@
 typedef struct { u8 pad[0x1C4]; } PlayerRec;
 typedef struct { u8 pad[0x20]; s16 unk20; } Rec83744;
 extern char pfsOpState[];
-extern char *D_80082F8C;
-extern char D_800836F0[];
+extern char *activeMenu;
+extern char pakSaveMenu[];
 extern Rec83744 D_80083744;
 extern char saveStream[];
 extern PlayerRec playerRecs[];
 extern s32 currentPlayer;
-extern void *playerNameTable[];
-void func_80040A5C();
+extern void *playerEntries[];
+void buildPakSelectMenu();
 void clearPfsOpBusy();
 void saveBowlerToPak();
-void func_800233FC();
+void refreshScrollWindow();
 void initSaveBuffer();
 void runPakOpOnSaveStream();
 void startPfsOpIfIdle();
 
-s32 func_8001E3E0(void) {
-    char *screen;
-    func_80040A5C(pfsOpState, 0, -1);
+/* Runs one step of the controller pak menu: saves the current player's bowler when the save menu is active, otherwise runs the save stream operation, then starts the pending pak operation. */ s32 func_8001E3E0(void) {
+    char *menu;
+    buildPakSelectMenu(pfsOpState, 0, -1);
     clearPfsOpBusy(pfsOpState);
-    if (D_80082F8C == (screen = D_800836F0)) {
-        saveBowlerToPak(saveStream, &playerRecs[currentPlayer], playerNameTable[currentPlayer]);
+    if (activeMenu == (menu = pakSaveMenu)) {
+        saveBowlerToPak(saveStream, &playerRecs[currentPlayer], playerEntries[currentPlayer]);
     } else {
-        func_800233FC(&D_80083744, D_80083744.unk20);
+        refreshScrollWindow(&D_80083744, D_80083744.unk20);
         initSaveBuffer(saveStream);
         runPakOpOnSaveStream(saveStream);
     }

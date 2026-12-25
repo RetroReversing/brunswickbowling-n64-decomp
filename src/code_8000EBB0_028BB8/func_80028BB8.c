@@ -49,10 +49,10 @@ s32 stringLength();
 extern HudRec hudRec;
 extern s32 hudSuppressFlag;
 extern s32 currentPlayer;
-extern Player *playerNameTable[];
+extern Player *playerEntries[];
 extern s32 D_80082760;
 extern s32 tvRoundCounter;
-extern char D_8008CEB0[];
+extern char panelFont[];
 extern char assignControllerText[];
 extern char strFmtInt[];
 extern char averageNotAvailable[];
@@ -69,36 +69,36 @@ static __inline__ Stats *orNull(Stats **stats) {
     return result;
 }
 
-void func_80028BB8(void) {
+/* Draws the current player's stats sheet: handedness and seasonal labels, then the earnings, pins, average and win/loss columns for the lifetime and season records. */ void func_80028BB8(void) {
     char buf[0x100];
     char ord[8];
     s32 columnX[2];
     char *titles[2];
     Pair records;
     Pair sources;
-    s32 savedMode;
-    s32 savedSuppress;
+    s32 savedHudMode;
+    s32 savedSuppressFlag;
     s32 i;
     s32 number;
     s16 labelX;
     s32 line;
     Player *player;
-    char *group;
+    char *handedText;
 
-    savedSuppress = hudSuppressFlag;
-    savedMode = hudRec.m4;
+    savedSuppressFlag = hudSuppressFlag;
+    savedHudMode = hudRec.m4;
     hudSuppressFlag = 1;
     hudRec.m4 = 1;
     drawHudRec(&hudRec, 0x64, 0x23, 0, 0x1B8, 0xAA, 0, 0, 0, 2, 0);
-    player = playerNameTable[currentPlayer];
+    player = playerEntries[currentPlayer];
     number = player->m2F + 1;
-    drawTextLine(D_8008CEB0, 1, 1, 0x140, 0x29, player);
-    if (playerNameTable[currentPlayer]->m24 != 0) {
-        group = D_80076404;
+    drawTextLine(panelFont, 1, 1, 0x140, 0x29, player);
+    if (playerEntries[currentPlayer]->m24 != 0) {
+        handedText = D_80076404;
     } else {
-        group = D_8007640C;
+        handedText = D_8007640C;
     }
-    sprintfToBuffer(buf, D_80076414, group);
+    sprintfToBuffer(buf, D_80076414, handedText);
     if (D_80082760 != 0) {
         formatOrdinal(ord, number % 100000);
         sprintfToBuffer(buf + stringLength(buf), D_80076420, ord);
@@ -114,8 +114,8 @@ void func_80028BB8(void) {
     titles[0] = D_80076430;
     titles[1] = D_8007643C;
     do { } while (0);
-    sources.r[0] = orNull(&playerNameTable[currentPlayer]->m50);
-    sources.r[1] = orNull(&playerNameTable[currentPlayer]->m4C);
+    sources.r[0] = orNull(&playerEntries[currentPlayer]->m50);
+    sources.r[1] = orNull(&playerEntries[currentPlayer]->m4C);
     records = sources;
     i = 0;
     while (1) {
@@ -224,7 +224,7 @@ void func_80028BB8(void) {
         drawTextLine(assignControllerText, 6, 1, (s16) columnX[i], (s16) line, buf);
         i++;
     }
-    hudRec.m4 = savedMode;
-    hudSuppressFlag = savedSuppress;
+    hudRec.m4 = savedHudMode;
+    hudSuppressFlag = savedSuppressFlag;
 }
 

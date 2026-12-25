@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initPlayerBlock(M2C_UNK *);                   /* extern */
-M2C_UNK func_800218BC(M2C_UNK *);                   /* extern */
+M2C_UNK savePakSlot(M2C_UNK *);                   /* extern */
 M2C_UNK initScoreScreenObj(M2C_UNK *);                   /* extern */
 M2C_UNK initScoreScreenPanel(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK savedBowlersMsg;
@@ -25,7 +25,7 @@ extern M2C_UNK saveStream;
 /* Shows the "Updating saved bowlers..." message on the score screen while the save stream is processed. */ void func_80020090(void) {
     initScoreScreenPanel(&scoreScreenObj, &savedBowlersMsg);
     initPlayerBlock(&saveStream);
-    func_800218BC(&saveStream);
+    savePakSlot(&saveStream);
     initScoreScreenObj(&scoreScreenObj);
 }
 

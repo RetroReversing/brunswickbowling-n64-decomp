@@ -25,7 +25,7 @@ extern s32 D_80078F5C, D_80078F64, D_80078F6C, D_80078F74, D_80078F7C, D_80078F8
 extern Sprite D_8008BCD0;
 extern Sprite D_8008C250;
 
-void func_8003E99C(SpriteGroup *group) {
+/* Once per group, fills in the nine tl_* sprite names, then sets up the tile sprite and centres it on screen. */ void func_8003E99C(SpriteGroup *group) {
     if (group->initialized != 2) {
         freeSpriteGroup(group);
         group->initialized = 2;

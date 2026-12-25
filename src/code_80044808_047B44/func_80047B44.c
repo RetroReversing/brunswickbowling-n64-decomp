@@ -3,27 +3,27 @@
 typedef struct { s32 pos; s16 value; u16 flags; u8 pad[8]; } Entry;
 typedef struct { s32 unk0; u32 count; u8 pad8[0x10]; s32 unk18; s32 unk1C; Entry *entries; } Table;
 typedef struct { u8 pad[0xC8]; Table *table; } Owner;
-extern Entry *D_80095B14;
-s32 func_80038BF4(void *, s32, s32, s32 *, s32 *);
+extern Entry *spareEntryTable;
+s32 advanceModelAnimFrame(void *, s32, s32, s32 *, s32 *);
 
-s32 func_80047B44(Owner *arg0) {
-    s32 sp18;
-    s32 sp1C;
+/* Advances the owner's animated entry table: copies flagged entries into the spare table, steps the animation, and swaps the two tables if the step asks for it. */ s32 func_80047B44(Owner *owner) {
+    s32 swapBuffers;
+    s32 unusedOut;
     u32 i;
     s32 result;
-    Entry *tmp;
+    Entry *oldEntries;
 
-    for (i = 0; i < arg0->table->count; i++) {
-        if (arg0->table->entries[i].flags & 2) {
-            arg0->table->entries[i].flags &= 0xFFFD;
-            memcpy(&D_80095B14[i], &arg0->table->entries[i], 6);
+    for (i = 0; i < owner->table->count; i++) {
+        if (owner->table->entries[i].flags & 2) {
+            owner->table->entries[i].flags &= 0xFFFD;
+            memcpy(&spareEntryTable[i], &owner->table->entries[i], 6);
         }
     }
-    result = func_80038BF4(arg0->table, (s32)D_80095B14, arg0->table->unk18, &sp18, &sp1C) == 0;
-    if (sp18 != 0) {
-        tmp = arg0->table->entries;
-        arg0->table->entries = D_80095B14;
-        D_80095B14 = tmp;
+    result = advanceModelAnimFrame(owner->table, (s32)spareEntryTable, owner->table->unk18, &swapBuffers, &unusedOut) == 0;
+    if (swapBuffers != 0) {
+        oldEntries = owner->table->entries;
+        owner->table->entries = spareEntryTable;
+        spareEntryTable = oldEntries;
     }
     return result;
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initMenuRecord();                            /* extern */
-s32 func_80023634(s32, s32 *, s32 *, s32, s32 *, s32); /* extern */
+s32 initListMenu(s32, s32 *, s32 *, s32, s32 *, s32); /* extern */
 extern s32 D_80074E14;
 extern s32 D_80081B60;
 extern s32 selectMenuListHead;
@@ -28,7 +28,7 @@ extern s32 selectMenuOwner;
     s32 *__base_D_80083110;
     D_80081B60 = 2 ;
     initMenuRecord(menu);
-    func_80023634(menu, &D_80074E14, &D_80083260, 2, &D_80083300, 0);
+    initListMenu(menu, &D_80074E14, &D_80083260, 2, &D_80083300, 0);
     selectMenuOwner = menu;
     { }
     __base_D_80083110 = &selectMenuListHead;

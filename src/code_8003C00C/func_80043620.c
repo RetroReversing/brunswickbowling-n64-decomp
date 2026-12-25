@@ -9,41 +9,41 @@ typedef struct {
     Vec3d vel;
 } Body;
 
-s32 func_80043620(char *arg0, char *arg1) {
-    Vec3d a;
-    Vec3d b;
-    Vec3d c;
+/* Projects the ball's position forward and back along its velocity and returns 1 when the projected points are on the lane side, past the gutter line; otherwise 0. */ s32 func_80043620(char *state, char *obj) {
+    Vec3d ahead;
+    Vec3d behind;
+    Vec3d origin;
 
-    if (*(f64 *) (arg0 + 0x18) > *(f64 *) (arg0 + 0x30)) {
+    if (*(f64 *) (state + 0x18) > *(f64 *) (state + 0x30)) {
         return 0;
     }
-    c.x = (*(Body **) (arg1 + 0xB0))->pos.x;
-    c.y = (*(Body **) (arg1 + 0xB0))->pos.y;
-    c.z = (*(Body **) (arg1 + 0xB0))->pos.z - 189.046875;
-    a.x = c.x;
-    a.y = c.y;
-    do { a.z = c.z; } while (0);
-    a.x += (*(Body **) (arg1 + 0xB0))->vel.x * 2.25;
-    a.y += (*(Body **) (arg1 + 0xB0))->vel.y * 2.25;
-    a.z += (*(Body **) (arg1 + 0xB0))->vel.z * 2.25;
-    b.x = c.x;
-    b.y = c.y;
-    b.z = c.z;
-    b.x += (*(Body **) (arg1 + 0xB0))->vel.x * -1.5;
-    b.y += (*(Body **) (arg1 + 0xB0))->vel.y * -1.5;
-    b.z += (*(Body **) (arg1 + 0xB0))->vel.z * -1.5;
-    if (a.x < 0.0 || 10.375 < a.x) {
-        a.y += 0.875;
-        if (0.875 < a.y && 0.875 < b.y) {
+    origin.x = (*(Body **) (obj + 0xB0))->pos.x;
+    origin.y = (*(Body **) (obj + 0xB0))->pos.y;
+    origin.z = (*(Body **) (obj + 0xB0))->pos.z - 189.046875;
+    ahead.x = origin.x;
+    ahead.y = origin.y;
+    do { ahead.z = origin.z; } while (0);
+    ahead.x += (*(Body **) (obj + 0xB0))->vel.x * 2.25;
+    ahead.y += (*(Body **) (obj + 0xB0))->vel.y * 2.25;
+    ahead.z += (*(Body **) (obj + 0xB0))->vel.z * 2.25;
+    behind.x = origin.x;
+    behind.y = origin.y;
+    behind.z = origin.z;
+    behind.x += (*(Body **) (obj + 0xB0))->vel.x * -1.5;
+    behind.y += (*(Body **) (obj + 0xB0))->vel.y * -1.5;
+    behind.z += (*(Body **) (obj + 0xB0))->vel.z * -1.5;
+    if (ahead.x < 0.0 || 10.375 < ahead.x) {
+        ahead.y += 0.875;
+        if (0.875 < ahead.y && 0.875 < behind.y) {
             return 1;
         }
     } else {
-        if (0.5 < a.y && 0.5 < b.y) {
+        if (0.5 < ahead.y && 0.5 < behind.y) {
             return 1;
         }
     }
-    if (b.x < 0.0 || 10.375 < b.x) {
-        b.y += 0.875;
+    if (behind.x < 0.0 || 10.375 < behind.x) {
+        behind.y += 0.875;
     }
     return 0;
 }

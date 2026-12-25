@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK freeFromScoreHeap(s32, s32);                    /* extern */
-void *func_80050774();                              /* extern */
-extern s32 scoreHeap;
+void *findScoreRecordById();                              /* extern */
+extern s32 sceneHeap;
 
-/* Frees the score record's cached buffer back to scoreHeap, if it has one, and clears the record's buffer pointer at +0.1C. */ void func_80050DE8(void) {
+/* Frees the score record's cached buffer back to sceneHeap, if it has one, and clears the record's buffer pointer at +0.1C. */ void func_80050DE8(void) {
     s32 buffer;
     void *record;
 
-    record = func_80050774();
+    record = findScoreRecordById();
     if (record != NULL) {
         buffer = M2C_FIELD(record, s32 *, 0x1C);
         if (buffer != 0) {
-            freeFromScoreHeap(scoreHeap, buffer);
+            freeFromScoreHeap(sceneHeap, buffer);
         }
         M2C_FIELD(record, s32 *, 0x1C) = 0;
     }

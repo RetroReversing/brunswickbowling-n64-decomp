@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK **heapAllocAligned(s32, s32, M2C_UNK);         /* extern */
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 
-/* Allocates size bytes plus a 16-byte header from scoreHeap, links the block pointer in the header, and returns the data after the header (NULL if the heap is full). */ M2C_UNK **func_8004CAD8(s32 size) {
+/* Allocates size bytes plus a 16-byte header from sceneHeap, links the block pointer in the header, and returns the data after the header (NULL if the heap is full). */ M2C_UNK **func_8004CAD8(s32 size) {
     M2C_UNK **block;
     M2C_UNK **header;
     M2C_UNK **data;
 
-    block = heapAllocAligned(scoreHeap, size + 0x10, 0x10);
+    block = heapAllocAligned(sceneHeap, size + 0x10, 0x10);
     data = NULL;
     if (block == NULL) {
         return data;

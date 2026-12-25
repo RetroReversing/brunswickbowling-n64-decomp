@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawScoreSheet(s16, s16, M2C_UNK, s32, s32, s32, s32, M2C_UNK *, s32); /* extern */
 extern s32 currentPlayer;
-extern char playerNameTable[];
+extern char playerEntries[];
 extern s32 tallyDisabled;
 extern M2C_UNK D_8008AAC8;
 extern s32 playerPinRecords;
@@ -72,7 +72,7 @@ extern s32 playerPinRecords;
                 }
             }
         }
-        table_base = playerNameTable;
+        table_base = playerEntries;
         playerIndex = currentPlayer;
         playerObj = M2C_FIELD(*(s32 *)((playerIndex * 4) + table_base), void ***, 0x44);
         playerVtbl = *playerObj;

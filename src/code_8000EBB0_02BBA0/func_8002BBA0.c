@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initMenuItem();
-s32 func_80023E08();
+s32 layoutMenuItems();
 s32 setObjectPos();
 extern char videoSetupTitle[];
-extern char D_80081CE8[];
+extern char playerDetailItems[];
 extern char D_80083744[];
 extern char D_80089228[];
 extern s32 D_80089DC4;
@@ -29,10 +29,10 @@ extern char D_8008FE44[];
     void *menuVtbl;
 
     setObjectPos(D_8008FE44, 0xC2960000, 0xC1F00000, 0);
-    initMenuItem(D_80081CE8, D_80089DC4, D_80089228, 0xF, 0);
+    initMenuItem(playerDetailItems, D_80089DC4, D_80089228, 0xF, 0);
     M2C_FIELD(screen, s32 **, 0x30) = videoSetupTitle;
     M2C_FIELD(screen, s32 **, 0x34) = D_80083744;
-    func_80023E08(screen, 0xA, 0x68, 0x14A, 1);
+    layoutMenuItems(screen, 0xA, 0x68, 0x14A, 1);
     menuObj = D_80089228 - 0x78;
     menuVtbl = M2C_FIELD(menuObj, void **, 4);
     M2C_FIELD(D_80089228, s32 *, -0x78) = M2C_FIELD(menuVtbl, s32 (**)(void *, void *, s32), 0xC)(M2C_FIELD(menuVtbl, s16 *, 8) + menuObj, menuObj, 0);

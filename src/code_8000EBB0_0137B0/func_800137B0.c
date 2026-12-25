@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK layoutNameMenu(s32 *, s16, s16, s32 *);      /* extern */
-extern s32 tempoEventObj;
+extern s32 tempoCurrentEvent;
 /* Stores the layout arguments on evt and, if evt is the current tempo event, refreshes its menu with them. Falls back to the stored fallback list when entries is empty. */ void func_800137B0(void *evt, s32 *entries, s16 x, s16 y, s32 *fallback) {
     s32 *current;
     s32 *var_a3;
@@ -24,7 +24,7 @@ extern s32 tempoEventObj;
     M2C_FIELD(evt, s16 *, 0x24) = x;
     M2C_FIELD(evt, s16 *, 0x26) = y;
     M2C_FIELD(evt, s32 **, 0x28) = fallback;
-    if (tempoEventObj == evt) {
+    if (tempoCurrentEvent == evt) {
         current = M2C_FIELD(evt, s32 **, 0x20);
         if ((current == NULL) || (*current == 0)) {
             current = NULL;

@@ -3,7 +3,7 @@
 s32 **heapAllocAligned(s32, s32, s32);
 s32 dmaReadUnaligned();
 s32 onScoreRecordsLoaded();
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 extern s32 scoreRecordCount;
 extern s32 *scoreRecords;
 extern s32 D_8009DA74;
@@ -22,7 +22,7 @@ void func_800506C0(s32 tableId, s32 tableSize) {
     dmaReadUnaligned(scoreRecordsRom, &scoreRecordCount, 4);
     if (scoreRecordCount != 0) {
         temp_s0 = scoreRecordCount * 0x28;
-        temp_v0 = heapAllocAligned(scoreHeap, temp_s0, 0x10);
+        temp_v0 = heapAllocAligned(sceneHeap, temp_s0, 0x10);
         if (temp_v0 != NULL) {
             temp_a1 = *temp_v0;
             scoreRecords = temp_a1;

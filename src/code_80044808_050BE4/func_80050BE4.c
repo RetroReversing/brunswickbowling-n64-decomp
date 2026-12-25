@@ -3,7 +3,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 rebasePointerTable();
 s32 relocateChunkHeader();
-s32 func_80050CD0();
+s32 rebaseChunkPointers();
 
 /* Fixes up the pointers in a loaded resource chunk by its 4-byte tag: MESH and LEVL rebase the header, SPRT rebases its pointer table, TXTR runs its own fixup, and ANIM needs none. */ void func_80050BE4(s32 base, s32 arg1, u32 *chunk) {
     u32 tag;
@@ -12,7 +12,7 @@ s32 func_80050CD0();
     switch (tag) {                              /* irregular */
     case 0x4D455348:
     case 0x4C45564C:
-        func_80050CD0(base, 0, tag);
+        rebaseChunkPointers(base, 0, tag);
         return;
     case 0x53505254:
         rebasePointerTable();

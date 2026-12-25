@@ -34,29 +34,29 @@ typedef struct {
     CameraView views[2];
 } Screen;
 
-s32 func_8000EF88(f64, f64, f64, f64, f64, f64, f64, f64, s32, u16, s32, void *, s32);
+s32 startBallRoll(f64, f64, f64, f64, f64, f64, f64, f64, s32, u16, s32, void *, s32);
 void copyMemory(void *, void *, s32);
 
 static __inline__ u8 *Blink_list(Blink *b) { return b->list; }
-void func_80032744(Screen *arg0, s32 arg1, s32 arg2) {
-    CameraView *view;
-    s32 mode;
+/* Starts a camera move on the chosen view (second view when useSecondView is set), copying the blink list into the screen first in that case. */ void func_80032744(Screen *screen, s32 useSecondView, s32 animate) {
+    CameraView *cameraView;
+    s32 rollMode;
 
-    view = arg1 ? &arg0->views[1] : &arg0->views[0];
-    mode = 0;
-    if (arg2 != 0) {
-        mode = 2;
-        if (view->animated != 0) {
-            mode = 1;
+    cameraView = useSecondView ? &screen->views[1] : &screen->views[0];
+    rollMode = 0;
+    if (animate != 0) {
+        rollMode = 2;
+        if (cameraView->animated != 0) {
+            rollMode = 1;
         }
     }
-    if (arg1 != 0) {
-        copyMemory(Blink_list(&blinkListHead), arg0->list, 0x2C0);
+    if (useSecondView != 0) {
+        copyMemory(Blink_list(&blinkListHead), screen->list, 0x2C0);
     }
-    func_8000EF88(view->a, 0.0, view->b, view->c, view->d, 0.0,
-                  D_8007D940[view->preset].x, D_8007D940[view->preset].y,
-                  D_8007D940[view->preset].width, D_8007D940[view->preset].height,
-                  D_8007D940[view->preset].value, Blink_list(&blinkListHead), mode);
-    arg0->frame = blinkFrameCount;
+    startBallRoll(cameraView->a, 0.0, cameraView->b, cameraView->c, cameraView->d, 0.0,
+                  D_8007D940[cameraView->preset].x, D_8007D940[cameraView->preset].y,
+                  D_8007D940[cameraView->preset].width, D_8007D940[cameraView->preset].height,
+                  D_8007D940[cameraView->preset].value, Blink_list(&blinkListHead), rollMode);
+    screen->frame = blinkFrameCount;
 }
 

@@ -17,12 +17,13 @@ extern char D_8008C410[];
 extern char D_8008DC50[];
 extern char D_8008DC80[];
 extern char D_80092484[];
-extern struct S800926E8 { char pad[0xC8]; struct Inner *p; } D_800926E8;
+extern struct S800926E8 { char pad[0xC8]; struct Inner *p; } animFileBuf;
 
 struct Inner { char pad[0x10]; u32 count; char pad2[0x1C]; s32 recs; };
-void func_8003AEBC(s32 arg0) {
+
+/* Points the two lane sprites at the table entry for index, then tags each matching score record with the letter for index and copies its name. */
+void func_8003AEBC(s32 index) {
     char *base1;
-    char *__base_D_800926E8;
     s32 *temp_s1_2;
     s32 temp_s0;
     s32 var_s0;
@@ -31,11 +32,11 @@ void func_8003AEBC(s32 arg0) {
     void *temp_s1_3;
 
     if (oilPatternIndex == 0xE) {
-        { u8 *bp = D_8008DC50; temp_s1 = bp + arg0 * 8; }
+        { u8 *bp = D_8008DC50; temp_s1 = bp + index * 8; }
         initSprite(D_8008C410, (*(s32 *)((s8 *)temp_s1 + 4)), D_8007819C, D_8008DC80);
         initSprite(D_8008C3D0, ((*(s32 *)((s8 *)temp_s1 + 4))), D_8007819C, D_8008DC80);
     } else {
-        { u8 *bp = D_8008DC50; temp_s1_2 = bp + arg0 * 8; }
+        { u8 *bp = D_8008DC50; temp_s1_2 = bp + index * 8; }
         initSprite(D_8008C410, *temp_s1_2, D_8007819C, D_8008DC80);
         initSprite(D_8008C3D0, (*temp_s1_2), D_8007819C, D_8008DC80);
     }
@@ -48,21 +49,20 @@ void func_8003AEBC(s32 arg0) {
         temp_s0 = var_s2 << 5;
         temp_s1_3 = (*(s32 *)((s8 *)(*(void **)(base1 + 0xC8)) + 0x30)) + temp_s0;
         freeScoreRecordBuffer(temp_s1_3, D_80078428);
-        (*(s8 *)((s8 *)temp_s1_3 + 4)) = (s8) (arg0 + 0x61);
+        (*(s8 *)((s8 *)temp_s1_3 + 4)) = (s8) (index + 0x61);
         copyMemory((*(s32 *)((s8 *)(*(void **)(base1 + 0xC8)) + 0x30)) + temp_s0 + 0x10, *getScoreRecordBuffer(temp_s1_3, D_80078428), 0x10);
         var_s2 += 1;
     } while (var_s2 < 2);
-    for (var_s2 = 0; var_s2 < D_800926E8.p->count; var_s2++) {
-        temp_s1_3 = D_800926E8.p->recs + (var_s2 << 5);
+    for (var_s2 = 0; var_s2 < animFileBuf.p->count; var_s2++) {
+        temp_s1_3 = animFileBuf.p->recs + (var_s2 << 5);
         var_s0 = 0;
         if (strncmp(D_80078430, temp_s1_3, 4) == 0 || strncmp(D_80078438, temp_s1_3, 4) == 0) {
             var_s0 = 1;
         }
         if (var_s0 != 0) {
             freeScoreRecordBuffer(temp_s1_3, D_80078428);
-            *(s8 *)((s8 *)temp_s1_3 + 4) = arg0 + 0x61;
-            copyMemory(D_800926E8.p->recs + (var_s2 << 5) + 0x10, *getScoreRecordBuffer(temp_s1_3, D_80078428), 0x10);
+            *(s8 *)((s8 *)temp_s1_3 + 4) = index + 0x61;
+            copyMemory(animFileBuf.p->recs + (var_s2 << 5) + 0x10, *getScoreRecordBuffer(temp_s1_3, D_80078428), 0x10);
         }
     }
 }
-

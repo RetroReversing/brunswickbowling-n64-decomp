@@ -11,13 +11,15 @@ extern Menu D_8008B470;
 extern Obj D_8008B808, D_8008B848, D_8008B888, D_8008B8C8, D_8008B908, D_8008B948, D_8008B988, D_8008B9C8, D_8008BA08;
 extern Button D_8008BA48, D_8008BA50, D_8008BA58, D_8008BA60, D_8008BA68, D_8008BA70, D_8008BA78, D_8008BA80, D_8008BA88;
 
+/* Initialises the bottom menu's list head, places nine objects in a row at y=0xBF, and points
+   nine button records at them. The last two buttons use style a=2. */
 void func_80033E48(void) {
-    Node *n;
+    Node *listHead;
 
     D_8008B470.type = containerObjectType;
-    n = &D_8008B470.list;
-    n->prev = n;
-    D_8008B470.list.next = n;
+    listHead = &D_8008B470.list;
+    listHead->prev = listHead;
+    D_8008B470.list.next = listHead;
     D_8008B470.type = D_800778D0;
     initObjectAtPos(&D_8008B808, 0x54, 0xBF);
     initObjectAtPos(&D_8008B848, 0x84, 0xBF);

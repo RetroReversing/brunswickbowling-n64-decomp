@@ -4,8 +4,8 @@ s32 streamBowler();
 void packPlayerRecord(void *, void *, s32);
 s32 streamBowlerRecord();
 s32 streamBowlerStats();
-s32 func_80031FD4();
-extern s32 D_8007DA40;
+s32 serializeSaveRecord();
+extern s32 playerRecCount;
 extern char playerRecs[];
 extern s32 currentPlayer;
 extern char playerNames[];
@@ -41,7 +41,7 @@ inline static void *inline_fn(int arg0)
   return (void *) arg0;
 }
 
-void func_800215AC(void *arg0)
+/* Streams the saved player records and stats out of the save buffer: three player slots when the save flag is set, otherwise one record per pak slot, then all bowler records and stats. */ void func_800215AC(void *arg0)
 {
   u8 *__base_D_8007DA48;
   u8 *__repair_phase___base_D_8007DA48;
@@ -105,7 +105,7 @@ void func_800215AC(void *arg0)
     currentPlayer = 0;
     while (1)
     {
-      if (currentPlayer < D_8007DA40)
+      if (currentPlayer < playerRecCount)
       {
         temp2 = (void *) ((currentPlayer * 0x50) + ((s32) arg0));
         temp_v0 = (void *) temp2; temp_v0 = (void *) (((char *) temp_v0) + ((s32) 0x20));
@@ -132,7 +132,7 @@ void func_800215AC(void *arg0)
   }
   ((Rec_func_800215AC_arg0 *) arg0)->m0 = (void *) (arg0 + 0x200);
   ((Rec_func_800215AC_arg0 *) arg0)->m4 = 8;
-  func_80031FD4(matchModeState);
+  serializeSaveRecord(matchModeState);
   do
   {
     var_s0_2 = 0;

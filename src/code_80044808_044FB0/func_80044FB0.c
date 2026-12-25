@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK queueRecordDraw(M2C_UNK *);                   /* extern */
-M2C_UNK func_80045200(M2C_UNK (**)(), M2C_UNK);     /* extern */
+M2C_UNK initBackdrop(M2C_UNK (**)(), M2C_UNK);     /* extern */
 M2C_UNK setDrawPass(M2C_UNK);                     /* extern */
 M2C_UNK queueDrawRec(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8008F0BC;
@@ -29,7 +29,7 @@ void func_80044FB0(M2C_UNK (**callbackSlot)(), M2C_UNK value) {
     M2C_UNK drawMode;
 
     setDrawPass(0x10);
-    func_80045200(callbackSlot, value);
+    initBackdrop(callbackSlot, value);
     callback = *callbackSlot;
     drawMode = 2;
     if (callback != NULL) {

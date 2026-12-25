@@ -5,11 +5,11 @@ void dmaReadUnaligned(s32 romAddr, s32 dstAddr, u32 size);
 void initAudioDriver(void *audioConfig);
 void setAudioMixLevels(s32 levelMask, s16 level);
 void pushValueEvent(s32 value);
-extern u32 D_80097040;
-extern s32 D_80097044;
-extern u8 D_8009DB88[];
-extern u32 D_800A2110;
-extern u8 D_800A2118[];
+extern u32 audioHeap;
+extern s32 audioReady;
+extern u8 gfxScheduler[];
+extern u32 audioBuf;
+extern u8 audioBank[];
 extern u8 D_B0099200[];
 extern u8 D_B009A704[];
 extern u8 D_B009A800[];
@@ -37,35 +37,38 @@ typedef struct {
     s32 f44;
 } AudioConfig;
 
+/* Brings up the sound system once: reserves the heap and work buffer, copies the sound
+   bank and sfx tables from ROM, initializes the audio driver with its configuration, sets
+   the mix levels and marks audio as ready. */
 void func_80052AF4(void) {
-    AudioConfig cfg;
+    AudioConfig config;
 
-    if (D_80097040 == 0) {
-        D_80097040 = allocFromHeapTop(0x29810, 0x40);
-        D_800A2110 = allocFromHeapTop(0x2000, 0x10);
+    if (audioHeap == 0) {
+        audioHeap = allocFromHeapTop(0x29810, 0x40);
+        audioBuf = allocFromHeapTop(0x2000, 0x10);
     }
-    dmaReadUnaligned((s32)D_B0099200, D_800A2110, D_B009A704 - D_B0099200);
-    dmaReadUnaligned((s32)D_B0287900, (s32)D_800A2118, D_B0287C3E - D_B0287900);
-    cfg.f0 = 0;
-    cfg.f4 = 0x10;
-    cfg.f8 = D_8009DB88;
-    cfg.fC = 0x28;
-    cfg.f24 = 0x40;
-    cfg.heap = D_80097040;
-    cfg.heapSize = 0x29810;
-    cfg.buf = D_800A2110;
-    cfg.sfx = D_B009A800;
-    cfg.bank = D_800A2118;
-    cfg.f2C = 0x2B11;
-    cfg.f28 = 0x100;
-    cfg.f30 = 0x1000;
-    cfg.f34 = 1;
-    cfg.f38 = 0x24;
-    cfg.f3C = 0x800;
-    initAudioDriver(&cfg);
+    dmaReadUnaligned((s32)D_B0099200, audioBuf, D_B009A704 - D_B0099200);
+    dmaReadUnaligned((s32)D_B0287900, (s32)audioBank, D_B0287C3E - D_B0287900);
+    config.f0 = 0;
+    config.f4 = 0x10;
+    config.f8 = gfxScheduler;
+    config.fC = 0x28;
+    config.f24 = 0x40;
+    config.heap = audioHeap;
+    config.heapSize = 0x29810;
+    config.buf = audioBuf;
+    config.sfx = D_B009A800;
+    config.bank = audioBank;
+    config.f2C = 0x2B11;
+    config.f28 = 0x100;
+    config.f30 = 0x1000;
+    config.f34 = 1;
+    config.f38 = 0x24;
+    config.f3C = 0x800;
+    initAudioDriver(&config);
     setAudioMixLevels(1, 0x3FFF);
     setAudioMixLevels(2, 0x3FFF);
     pushValueEvent(0);
-    D_80097044 = 1;
+    audioReady = 1;
 }
 

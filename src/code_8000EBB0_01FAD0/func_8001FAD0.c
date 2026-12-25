@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-void func_8001FCF0(void *, s16, s16, s32);
+void copyGridStrip(void *, s16, s16, s32);
 
 typedef struct {
     u8 pad0[0x14];
@@ -8,7 +8,7 @@ typedef struct {
     s32 unk2C;
 } Obj8001FAD0;
 
-/* Sets up a grid object's bounds around the given offsets, then fills rows 0-1 by 160 columns through func_8001FCF0. */ void func_8001FAD0(Obj8001FAD0 *grid, s32 offX, s32 offY, s32 offZ) {
+/* Sets up a grid object's bounds around the given offsets, then fills rows 0-1 by 160 columns through copyGridStrip. */ void func_8001FAD0(Obj8001FAD0 *grid, s32 offX, s32 offY, s32 offZ) {
     s16 row;
     s16 col;
 
@@ -29,7 +29,7 @@ typedef struct {
     col = 0;
     if (row < 2) {
         do {
-            func_8001FCF0(grid, row, col, 0);
+            copyGridStrip(grid, row, col, 0);
             col++;
         } while (col < 0xA0);
     } else break;

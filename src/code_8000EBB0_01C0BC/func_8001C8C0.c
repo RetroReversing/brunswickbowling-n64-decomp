@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 
 extern char D_80074C28[];
 extern char containerObjectType[];
-extern char D_80083060[];
+extern char bowlerTypeList[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_80083060;
-/* Sets up the extra root object at D_80083060: empty self-linked child list at +8, then its type pointer to D_80074C28. */ void func_8001C8C0(void) {
+/* Sets up the extra root object at bowlerTypeList: empty self-linked child list at +8, then its type pointer to D_80074C28. */ void func_8001C8C0(void) {
     void *childList;
 
     do {
-    ((PtrRec_D_80083060 *) D_80083060)->f10 = containerObjectType;
-    childList = D_80083060 + 8;
+    ((PtrRec_D_80083060 *) bowlerTypeList)->f10 = containerObjectType;
+    childList = bowlerTypeList + 8;
     M2C_FIELD(childList, void **, 4) = childList;
-    ((PtrRec_D_80083060 *) D_80083060)->f8 = childList;
-    ((PtrRec_D_80083060 *) D_80083060)->f10 = D_80074C28;
+    ((PtrRec_D_80083060 *) bowlerTypeList)->f8 = childList;
+    ((PtrRec_D_80083060 *) bowlerTypeList)->f10 = D_80074C28;
     } while (0);
 }
 

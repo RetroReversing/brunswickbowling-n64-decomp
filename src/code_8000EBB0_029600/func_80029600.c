@@ -34,7 +34,7 @@ typedef struct {
     char pad0[0x8];
     s32 m8;
 } Rec_func_80029600_D_8008CEEC;
-extern Rec_func_80029600_D_8008CEEC blankEntry;
+extern Rec_func_80029600_D_8008CEEC blankTextImg;
 typedef struct {
     char pad0[0x10];
     s16 m10;
@@ -50,7 +50,7 @@ void func_80029600(void) {
     drawHudHeaderBars(0, 0x38);
     drawHudRec(&hudRec, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
     hudSuppressFlag = 0;
-    drawTextLine(&blankEntry, 0, 1, 0x140, (s32) (s16) (0x24 - ((s32) blankEntry.m8 >> 1)), &practiceSetupTitle);
+    drawTextLine(&blankTextImg, 0, 1, 0x140, (s32) (s16) (0x24 - ((s32) blankTextImg.m8 >> 1)), &practiceSetupTitle);
     hudSuppressFlag = savedFlag;
     if (statsEnabled != 0) {
         statsRec = &D_8008C250;

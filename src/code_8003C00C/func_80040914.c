@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 s32 tickObjectChildren();
-s32 func_80034BD8();
+s32 runControllerPakCheck();
 s32 updateSpriteSlots();
-s32 func_8003F358();
+s32 drawControllerPakPanel();
 s32 finishHudFrame();
 s32 func_8006E4A0();
 extern char scoreScreenObj[];
@@ -32,7 +32,7 @@ extern char controllerPaks[];
     if (slot == -1) {
         slot = *(s32 *)((s8 *)state + 0x8C);
     }
-    if (func_80034BD8(slot, 1) != 0) {
+    if (runControllerPakCheck(slot, 1) != 0) {
         slotData = (void *) ((u32) controllerPaks + (u32) slot * 0x68U);
         __base_D_8009C540 = pakFileHandles;
         slotOffset = (u32) slot * 4U;
@@ -42,7 +42,7 @@ extern char controllerPaks[];
         do {
             tickObjectChildren(gameState);
             updateSpriteSlots(scoreScreenObj);
-            func_8003F358(scoreScreenObj, 1);
+            drawControllerPakPanel(scoreScreenObj, 1);
             finishHudFrame(hudRec);
             slot -= 1;
         } while (slot != 0);

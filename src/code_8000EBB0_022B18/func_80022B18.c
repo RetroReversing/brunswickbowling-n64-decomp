@@ -20,10 +20,10 @@ M2C_UNK applyMasterVolume();                            /* extern */
 M2C_UNK applyMusicVolume();                            /* extern */
 M2C_UNK updateVoiceSlotFlag();                            /* extern */
 M2C_UNK getAudioSettingEntry(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_8008E9B0;
+extern M2C_UNK voiceSlotFlags;
 
 /* Pushes the saved audio state to the sound hardware: the bank selected by field 0x8C, then the sfx, music and master volumes, then copies the two saved volume fields. */ void func_80022B18(void *audioState) {
-    getAudioSettingEntry(&D_8008E9B0, M2C_FIELD(audioState, s32 *, 0x8C));
+    getAudioSettingEntry(&voiceSlotFlags, M2C_FIELD(audioState, s32 *, 0x8C));
     updateVoiceSlotFlag();
     applyVoiceVolume();
     applySfxVolume();

@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 s32 *heapAllocAligned(s32, s32, s32);              /* extern */
 s32 initNodeFreeList(s32, s32, s32);           /* extern */
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 
-/* Allocates a score node pool for nodeCount nodes from scoreHeap, initialises its free list, and returns the pool address. */ s32 func_8004D280(s32 nodeCount) {
+/* Allocates a score node pool for nodeCount nodes from sceneHeap, initialises its free list, and returns the pool address. */ s32 func_8004D280(s32 nodeCount) {
     s32 pool;
     s32 poolSize;
     { { { pool = nodeCount; } } }
 
-    pool = *heapAllocAligned(scoreHeap, ((nodeCount - 1) * 4) + (poolSize = (pool * 0x28) + 0x14), 4);
+    pool = *heapAllocAligned(sceneHeap, ((nodeCount - 1) * 4) + (poolSize = (pool * 0x28) + 0x14), 4);
     { { { initNodeFreeList(pool, nodeCount, 0x28); } } }
     return pool;
 }

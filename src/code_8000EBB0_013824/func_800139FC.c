@@ -3,8 +3,8 @@
 void queueRecordDraw(void *);
 void setSpriteMode(void *, s32);
 s32 drawTextLine(void *, s32, s32, s16, s16, s32);
-extern s32 tempoEventObj;
-extern s32 D_8008CEB0;
+extern s32 tempoCurrentEvent;
+extern s32 panelFont;
 extern s32 hudSuppressFlag;
 typedef struct {
     char pad0[0x14];
@@ -22,40 +22,40 @@ typedef struct {
     u16 m10;
     u16 m12;
 } Spr;
-extern Spr D_8008BD10, D_8008BD50, D_8008BE90;
+extern Spr D_8008BD10, D_8008BD50, tempoSprite;
 
-void func_800139FC(Rec *arg0) {
-    s32 sel;
-    s32 style;
+/* Draws one tempo event row: applies the row's HUD flag override, draws the selection sprite on the current row, then its label; a nonzero row flag dims the text. */ void func_800139FC(Rec *row) {
+    s32 isCurrent;
+    s32 textStyle;
     s32 x, y;
 
-    sel = tempoEventObj == (s32) arg0;
-    style = sel * 2;
-    if (arg0->m20 != 0) {
-        style = 9;
+    isCurrent = tempoCurrentEvent == (s32) row;
+    textStyle = isCurrent * 2;
+    if (row->m20 != 0) {
+        textStyle = 9;
     }
-    if (arg0->m40 != -1) {
-        arg0->m44 = hudSuppressFlag;
-        hudSuppressFlag = arg0->m40;
-        setSpriteMode(&D_8008BD10, arg0->m40);
-        setSpriteMode(&D_8008BE90, arg0->m40);
-        setSpriteMode(&D_8008BD50, arg0->m40);
+    if (row->m40 != -1) {
+        row->m44 = hudSuppressFlag;
+        hudSuppressFlag = row->m40;
+        setSpriteMode(&D_8008BD10, row->m40);
+        setSpriteMode(&tempoSprite, row->m40);
+        setSpriteMode(&D_8008BD50, row->m40);
     }
-    if (sel != 0) {
-        x = arg0->m18; y = arg0->m1A;
+    if (isCurrent != 0) {
+        x = row->m18; y = row->m1A;
         D_8008BD10.m10 = x; D_8008BD10.m12 = y;
         queueRecordDraw(&D_8008BD10);
-        x = arg0->m18 + 0xA; y = arg0->m1A + 4;
-        D_8008BE90.m10 = x; D_8008BE90.m12 = y;
-        queueRecordDraw(&D_8008BE90);
+        x = row->m18 + 0xA; y = row->m1A + 4;
+        tempoSprite.m10 = x; tempoSprite.m12 = y;
+        queueRecordDraw(&tempoSprite);
     } else {
-        x = arg0->m18; y = arg0->m1A;
+        x = row->m18; y = row->m1A;
         D_8008BD50.m10 = x; D_8008BD50.m12 = y;
         queueRecordDraw(&D_8008BD50);
     }
-    drawTextLine(&D_8008CEB0, style, 0, arg0->m18 + 0x1E, arg0->m1A + 1, arg0->m14);
-    if (arg0->m40 != -1) {
-        hudSuppressFlag = arg0->m44;
+    drawTextLine(&panelFont, textStyle, 0, row->m18 + 0x1E, row->m1A + 1, row->m14);
+    if (row->m40 != -1) {
+        hudSuppressFlag = row->m44;
     }
 }
 

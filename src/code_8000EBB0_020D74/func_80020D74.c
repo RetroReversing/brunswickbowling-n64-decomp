@@ -21,9 +21,9 @@ typedef struct {
 
 u8 *getPakEntry(void *, s32);
 u8 *getSlotAddress(void *, s32, s32);
-void func_800215AC(void *);
+void streamPlayerSaveData(void *);
 void memsetBytes(void *, s32, s32);
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 
 static __inline__ s32 isEmptyName(u8 *p) {
     return p[0] == 0 && p[1] == 0;
@@ -33,48 +33,48 @@ static __inline__ s32 sameName(u8 *a, u8 *b) {
     return a[0] == b[0] && a[1] == b[1];
 }
 
-s32 func_80020D74(SaveState *s, s32 player) {
-    u8 *rec;
-    u8 *entry;
-    s32 i;
+/* Makes a player's save current and rebuilds the name table from the controller pak slots, reusing names already listed. */ s32 func_80020D74(SaveState *save, s32 playerIndex) {
+    u8 *slotRec;
+    u8 *nameEntry;
+    s32 nameIndex;
 
-    s->unk5484 = player;
-    s->unk5480 = 1;
-    s->current = s->saves[player];
-    s->unk167C = 1;
-    memsetBytes(s->names, 0, sizeof(s->names));
-    if (((u8 *)s)[0x202] != 0) {
-        D_8007DA40 = 1;
+    save->unk5484 = playerIndex;
+    save->unk5480 = 1;
+    save->current = save->saves[playerIndex];
+    save->unk167C = 1;
+    memsetBytes(save->names, 0, sizeof(save->names));
+    if (((u8 *)save)[0x202] != 0) {
+        playerRecCount = 1;
     } else {
-        D_8007DA40 = 0;
+        playerRecCount = 0;
         while (1) {
-            if (D_8007DA40 >= 6) {
+            if (playerRecCount >= 6) {
                 break;
             }
-            rec = getSlotAddress(s, player, D_8007DA40);
-            if (isEmptyName(rec)) {
+            slotRec = getSlotAddress(save, playerIndex, playerRecCount);
+            if (isEmptyName(slotRec)) {
                 break;
             }
-            i = 0;
+            nameIndex = 0;
             while (1) {
-                if (i >= 0xF) {
+                if (nameIndex >= 0xF) {
                     break;
                 }
-                entry = getPakEntry(s, i);
-                if (isEmptyName(entry)) {
-                    D_8007DA40[s->names] = *(PakEntry *)rec;
+                nameEntry = getPakEntry(save, nameIndex);
+                if (isEmptyName(nameEntry)) {
+                    playerRecCount[save->names] = *(PakEntry *)slotRec;
                     break;
-                } else if (sameName(entry, rec)) {
-                    D_8007DA40[s->names] = *(PakEntry *)entry;
+                } else if (sameName(nameEntry, slotRec)) {
+                    playerRecCount[save->names] = *(PakEntry *)nameEntry;
                     break;
                 }
-                i++;
+                nameIndex++;
             }
-            D_8007DA40++;
+            playerRecCount++;
         }
     }
-    s->unk8 = 0;
-    func_800215AC(s);
+    save->unk8 = 0;
+    streamPlayerSaveData(save);
     return 0;
 }
 

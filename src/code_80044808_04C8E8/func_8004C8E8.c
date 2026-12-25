@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(void *, void *);              /* extern */
 extern u16 D_8009C790;
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 
-/* Clears the pair's two links, allocates two nodes from scoreHeap, links both
+/* Clears the pair's two links, allocates two nodes from sceneHeap, links both
  * into the pair and sets each node's value (valueA, valueB) and its 0x100 field. */
 void func_8004C8E8(void *pair, s32 valueA, s32 valueB) {
     void *nodeA;
@@ -26,9 +26,9 @@ void func_8004C8E8(void *pair, s32 valueA, s32 valueB) {
 
     M2C_FIELD(pair, s32 *, 4) = 0;
     M2C_FIELD(pair, s32 *, 8) = 0;
-    nodeA = poolPop(scoreHeap);
+    nodeA = poolPop(sceneHeap);
     func_800716D8(pair, nodeA);
-    nodeB = poolPop(scoreHeap);
+    nodeB = poolPop(sceneHeap);
     func_800716D8(pair, nodeB);
     M2C_FIELD(nodeA, s32 *, 0) = valueA;
     M2C_FIELD(nodeA, s32 *, 0xC) = 0;

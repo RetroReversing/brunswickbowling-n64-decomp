@@ -37,54 +37,54 @@ typedef struct {
     u64 *outputBuff;
     u64 *outputSize;
 } Buffers;
-extern ScTask D_8009CC70[];
-extern Buffers D_80095D90;
-extern void *D_8009CBC0[];
-extern u64 *const D_8009CBCC;
+extern ScTask gfxTasks[];
+extern Buffers gfxTaskBuffers;
+extern void *colorBufferAddrs[];
+extern u64 *const gfxYieldData;
 extern u32 gfxBufferIndex;
-extern s32 D_8009CC44;
+extern s32 gfxFrameCountdown;
 extern Gfx *gfxBufferStart[];
 extern Gfx *gfxDlCursor;
-extern u64 D_8007A750[];
-extern char D_8009DB88[];
-extern char D_800A1FD0[];
-extern u64 D_80001070[];
-extern u64 D_80001140[];
+extern u64 rspUcodeData[];
+extern char gfxScheduler[];
+extern char gfxTaskMsgQ[];
+extern u64 rspBootUcode[];
+extern u64 rspUcode[];
 extern void func_80001068();
 s32 getTaskMesgQueue();
 s32 func_800680F0();
 void func_80065110();
 void func_8006D970();
 
-void func_8004DE88(void) {
-    Gfx *start = gfxBufferStart[gfxBufferIndex];
-    ScTask *task = &D_8009CC70[gfxBufferIndex];
+/* Submits the current frame's display list as an RSP task: fills the task header and ucode pointers, sends it to the task message queue, and counts down gfxFrameCountdown. */ void func_8004DE88(void) {
+    Gfx *dlStart = gfxBufferStart[gfxBufferIndex];
+    ScTask *task = &gfxTasks[gfxBufferIndex];
 
-    task->list.data_ptr = (u64 *) start;
-    task->list.data_size = (gfxDlCursor - start) * sizeof(Gfx);
+    task->list.data_ptr = (u64 *) dlStart;
+    task->list.data_size = (gfxDlCursor - dlStart) * sizeof(Gfx);
     task->list.type = 1;
     task->list.flags = 0;
-    task->list.ucode_boot = D_80001070;
-    task->list.ucode_boot_size = ((u8 *) func_80001068 + 0xD8) - (u8 *) D_80001070;
-    task->list.ucode = D_80001140;
-    task->list.ucode_data = D_8007A750;
+    task->list.ucode_boot = rspBootUcode;
+    task->list.ucode_boot_size = ((u8 *) func_80001068 + 0xD8) - (u8 *) rspBootUcode;
+    task->list.ucode = rspUcode;
+    task->list.ucode_data = rspUcodeData;
     task->list.ucode_size = 0x1000;
     task->list.ucode_data_size = 0x800;
-    task->list.output_buff = D_80095D90.outputBuff;
-    task->list.output_buff_size = D_80095D90.outputSize;
-    task->list.dram_stack = D_80095D90.dramStack;
+    task->list.output_buff = gfxTaskBuffers.outputBuff;
+    task->list.output_buff_size = gfxTaskBuffers.outputSize;
+    task->list.dram_stack = gfxTaskBuffers.dramStack;
     task->list.dram_stack_size = 0x400;
-    task->list.yield_data_ptr = D_8009CBCC;
+    task->list.yield_data_ptr = gfxYieldData;
     task->list.yield_data_size = 0xC00;
     task->flags = 0x63;
-    task->msgQ = D_800A1FD0;
+    task->msgQ = gfxTaskMsgQ;
     task->next = 0;
-    task->msg = D_8009CC70[gfxBufferIndex].done;
-    task->framebuffer = D_8009CBC0[gfxBufferIndex];
+    task->msg = gfxTasks[gfxBufferIndex].done;
+    task->framebuffer = colorBufferAddrs[gfxBufferIndex];
     func_80065110();
-    func_800680F0(getTaskMesgQueue(D_8009DB88), task, 1);
-    if (D_8009CC44 != 0) {
-        if (--D_8009CC44 == 0) {
+    func_800680F0(getTaskMesgQueue(gfxScheduler), task, 1);
+    if (gfxFrameCountdown != 0) {
+        if (--gfxFrameCountdown == 0) {
             func_8006D970(0);
         }
     }

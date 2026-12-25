@@ -22,66 +22,66 @@ static __inline__ s32 isBlocked(Obj *obj)
     return obj->state == 9 && isPlayerIdFree(obj) != 0;
 }
 
-void func_80030940(Obj *obj, s32 *count, u8 *out)
+/* Fills out[] with the player ids that take part in the current turn, based on the game state and frame, and trims count to the number of slots filled. */ void func_80030940(Obj *obj, s32 *count, u8 *out)
 {
     u8 list[100];
-    s32 start;
-    s32 num;
-    s32 i;
-    s32 n;
-    s32 j;
+    s32 startIdx;
+    s32 rangeLen;
+    s32 scanIdx;
+    s32 listLen;
+    s32 outIdx;
     s32 end;
 
-    start = 0;
-    num = 100;
+    startIdx = 0;
+    rangeLen = 100;
     if (!isBlocked(obj)) {
         switch (obj->state) {
         case 4:
         case 5:
-            start = obj->frame * 2 + 6;
-            num = 100 - start;
+            startIdx = obj->frame * 2 + 6;
+            rangeLen = 100 - startIdx;
             break;
         case 6:
-            num = obj->frame * 2 + 1;
-            start = 5;
-            if (num < *count) {
-                *count = num;
+            rangeLen = obj->frame * 2 + 1;
+            startIdx = 5;
+            if (rangeLen < *count) {
+                *count = rangeLen;
             }
             break;
         case 7:
         case 8:
         case 9:
-            num = 1;
-            start = 0xB - obj->state;
+            rangeLen = 1;
+            startIdx = 0xB - obj->state;
             *count = 1;
             break;
         }
     }
-    n = 0;
-    i = start;
-    end = i + num;
+    listLen = 0;
+    scanIdx = startIdx;
+    end = scanIdx + rangeLen;
     while (1) {
-        s32 id;
+        s32 playerId;
 
-        if (i >= end) {
+        if (scanIdx >= end) {
             break;
         }
-        id = playerOrder[i];
-        if (playerNames[id].unk28 != 0 || i < start + *count) {
-            list[n++] = id;
+        playerId = playerOrder[scanIdx];
+        if (playerNames[playerId].unk28 != 0 || scanIdx < startIdx + *count) {
+            list[listLen++] = playerId;
         }
-        i++;
+        scanIdx++;
     }
-    n--;
-    j = *count - 1;
+    listLen--;
+    outIdx = *count - 1;
     while (1) {
-        if (n < 0) {
+        if (listLen < 0) {
             break;
         }
-        if (j == n || playerNames[list[n]].unk28 != 0) {
-            out[j--] = list[n];
+        if (outIdx == listLen || playerNames[list[listLen]].unk28 != 0) {
+            out[outIdx--] = list[listLen];
         }
-        n--;
+        listLen--;
     }
 }
 

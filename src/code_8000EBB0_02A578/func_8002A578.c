@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002A28C(s32);                         /* extern */
+M2C_UNK finishSlotTimeout(s32);                         /* extern */
 M2C_UNK copyTileRun(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK setupPanelA;
 extern M2C_UNK setupPanelB;
@@ -40,7 +40,7 @@ extern s32 blinkTimer;
     if ((D_80089B3C != 0) && ((u32) (blinkTimer - D_80089B3C) >= 0xFBU)) {
         copyTileRun(M2C_FIELD(&setupPanelD, s32 *, 0), 0, 1, 0, (s32) M2C_FIELD(&setupPanelD, u8 *, 5), 4);
         D_80089B3C = 0;
-        func_8002A28C(arg0);
+        finishSlotTimeout(arg0);
     }
     return 1;
 }

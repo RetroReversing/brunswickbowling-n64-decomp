@@ -8,7 +8,7 @@ extern MenuEntry selectMenuEntries[];
 extern char selectMenuText[][32];
 extern PointsConfig pointsConfigTable[];
 extern u8 saveStream[];
-extern char D_8008CEB0[];
+extern char panelFont[];
 extern char D_80075758[];
 extern char D_80075764[];
 extern char D_80075768[];
@@ -20,41 +20,42 @@ char *getSlotAddress(u8 *, s32, s32);
 void layoutSelectMenu(s32, MenuEntry *, s32);
 char *strcpy(char *, char *);
 
+/* Fills the select menu with the details of one save slot: the saved name and game type if it is used, or the empty slot's six entry rows. */
 void func_8001F59C(SlotMenu *menu) {
-    s32 n;
+    s32 entryCount;
     s32 i;
-    SlotRecord *record;
+    SlotRecord *slotRecord;
 
-    n = 0;
+    entryCount = 0;
     for (i = 0; i < 16; i++) {
         selectMenuEntries[i].type = 0;
         selectMenuEntries[i].enabled = 1;
-        selectMenuEntries[i].values = D_8008CEB0;
+        selectMenuEntries[i].values = panelFont;
     }
-    record = getSlotRecord(saveStream, menu->slot);
-    if (record->used != 0) {
-        strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, 0) + 2);
-        selectMenuEntries[n++].text = selectMenuText[n];
-        selectMenuEntries[n++].text = D_80075758;
-        selectMenuEntries[n].values = assignControllerText;
-        selectMenuEntries[n++].text = D_80075764;
-        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);
-        selectMenuEntries[n++].text = selectMenuText[n];
+    slotRecord = getSlotRecord(saveStream, menu->slot);
+    if (slotRecord->used != 0) {
+        strcpy(selectMenuText[entryCount], getSlotAddress(saveStream, menu->slot, 0) + 2);
+        selectMenuEntries[entryCount++].text = selectMenuText[entryCount];
+        selectMenuEntries[entryCount++].text = D_80075758;
+        selectMenuEntries[entryCount].values = assignControllerText;
+        selectMenuEntries[entryCount++].text = D_80075764;
+        strcpy(selectMenuText[entryCount], pointsConfigTable[slotRecord->config].name);
+        selectMenuEntries[entryCount++].text = selectMenuText[entryCount];
     } else {
-        strcpy(selectMenuText[n], pointsConfigTable[record->config].name);
-        selectMenuEntries[n++].text = selectMenuText[n];
-        selectMenuEntries[n++].text = D_80075768;
-        selectMenuEntries[n].values = assignControllerText;
-        selectMenuEntries[n++].text = D_80075764;
-        selectMenuEntries[n++].text = D_80075774;
-        for (i = 0; i < 6; i++, n++) {
-            selectMenuEntries[n].type = 6;
-            selectMenuEntries[n].enabled = 1;
-            selectMenuEntries[n].values = D_8008CEB0;
-            strcpy(selectMenuText[n], getSlotAddress(saveStream, menu->slot, i) + 2);
-            selectMenuEntries[n].text = selectMenuText[n];
+        strcpy(selectMenuText[entryCount], pointsConfigTable[slotRecord->config].name);
+        selectMenuEntries[entryCount++].text = selectMenuText[entryCount];
+        selectMenuEntries[entryCount++].text = D_80075768;
+        selectMenuEntries[entryCount].values = assignControllerText;
+        selectMenuEntries[entryCount++].text = D_80075764;
+        selectMenuEntries[entryCount++].text = D_80075774;
+        for (i = 0; i < 6; i++, entryCount++) {
+            selectMenuEntries[entryCount].type = 6;
+            selectMenuEntries[entryCount].enabled = 1;
+            selectMenuEntries[entryCount].values = panelFont;
+            strcpy(selectMenuText[entryCount], getSlotAddress(saveStream, menu->slot, i) + 2);
+            selectMenuEntries[entryCount].text = selectMenuText[entryCount];
         }
     }
-    layoutSelectMenu(D_80083A70, selectMenuEntries, n);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, entryCount);
 }
 

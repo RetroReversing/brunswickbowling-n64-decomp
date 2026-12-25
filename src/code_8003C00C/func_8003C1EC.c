@@ -33,14 +33,14 @@ extern char playerNames[];
 extern s32 D_80083A70;
 extern char selectMenuEntries[];
 extern char selectMenuText[];
-extern char D_8008E9B0[];
+extern char voiceSlotFlags[];
 
-void func_8003C1EC(void *record) {
-    s32 count;
+/* Fills the select-bowler text lines for the current player (computer opponent or controller socket) and lays out the menu. */ void func_8003C1EC(void *menuRecord) {
+    s32 entryCount;
     void *player;
     s32 pad[8];
 
-    player = (getCurrentEventIndex(record) * 0x5C) + playerNames;
+    player = (getCurrentEventIndex(menuRecord) * 0x5C) + playerNames;
     sprintfToBuffer(selectMenuText, D_800786A4, player);
     if ((M2C_FIELD(player, u8 *, 0x18) ^ 2) == 0) {
         sprintfToBuffer(selectMenuText + 0x20, D_800786A8);
@@ -48,16 +48,16 @@ void func_8003C1EC(void *record) {
         sprintfToBuffer(selectMenuText + 0x60, D_800786B8);
         sprintfToBuffer(selectMenuText + 0x80, D_800786CC);
         sprintfToBuffer(selectMenuText + 0xA0, D_800786DC);
-        count = 7;
+        entryCount = 7;
         sprintfToBuffer(selectMenuText + 0xC0, D_800786EC);
     } else {
-        sprintfToBuffer(selectMenuText + 0x20, D_800786F8, findFirstSetBitEntry(D_8008E9B0, M2C_FIELD(player, u8 *, 0x2C)));
+        sprintfToBuffer(selectMenuText + 0x20, D_800786F8, findFirstSetBitEntry(voiceSlotFlags, M2C_FIELD(player, u8 *, 0x2C)));
         selectMenuText[0x40] = 0;
         sprintfToBuffer(selectMenuText + 0x60, D_80078710);
         sprintfToBuffer(selectMenuText + 0x80, D_80078720);
-        count = 6;
+        entryCount = 6;
         sprintfToBuffer(selectMenuText + 0xA0, D_80078730);
     }
-    layoutSelectMenu(D_80083A70, selectMenuEntries, count);
+    layoutSelectMenu(D_80083A70, selectMenuEntries, entryCount);
 }
 

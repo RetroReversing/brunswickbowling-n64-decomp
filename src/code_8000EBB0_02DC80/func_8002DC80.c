@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 playerCount;
-extern char playerNameTable[];
+extern char playerEntries[];
 
 /* Walks the players after fromPlayer. Returns 1 if the walk comes back round to the
  * turn's first player, which ends the frame, or 0 as soon as a player who can still act is reached. */
@@ -27,7 +27,7 @@ s32 func_8002DC80(void *turn, s32 fromPlayer) {
 
     sawFirst = 0;
     count = playerCount;
-    __base_D_80081AD0 = playerNameTable;
+    __base_D_80081AD0 = playerEntries;
     fromPlayer += 1;
     for (;;) {
         if (fromPlayer >= count) {

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80024280();
+s32 stepTempoPanelSlide();
 s32 startVoiceRequest();
 s32 freeVoiceRecord();
 s32 playRandomSoundVariant();
 s32 stopActiveSoundVoice();
-extern char D_80081CE8[];
-extern s32 tempoEventObj;
+extern char playerDetailItems[];
+extern s32 tempoCurrentEvent;
 extern char D_8008C8F4[];
 extern char emptyRootObject7[];
 
@@ -29,10 +29,10 @@ extern char emptyRootObject7[];
     s32 tempoEvent;
     void *cueThreshold;
 
-    tempoEvent = tempoEventObj;
+    tempoEvent = tempoCurrentEvent;
     lastEvent = M2C_FIELD(cue, s32 *, 0x38);
     if (tempoEvent != lastEvent) {
-        cueThreshold = (M2C_FIELD(cue, s16 *, 0x3C) << 6) + D_80081CE8;
+        cueThreshold = (M2C_FIELD(cue, s16 *, 0x3C) << 6) + playerDetailItems;
         if (tempoEvent == cueThreshold) {
             freeVoiceRecord(D_8008C8F4);
             playRandomSoundVariant(emptyRootObject7, 3, 0xB);
@@ -45,6 +45,6 @@ extern char emptyRootObject7[];
             M2C_FIELD(cue, s32 *, 0x38) = tempoEvent;
         }
     }
-    func_80024280(cue);
+    stepTempoPanelSlide(cue);
 }
 

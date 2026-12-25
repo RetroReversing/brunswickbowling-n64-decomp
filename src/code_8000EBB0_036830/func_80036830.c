@@ -18,7 +18,7 @@ M2C_UNK setRandomSeed(M2C_UNK);                     /* extern */
 M2C_UNK resetGameState(M2C_UNK *);                   /* extern */
 M2C_UNK runMainLoop(M2C_UNK *);                   /* extern */
 s32 runControllerPakMenu(M2C_UNK);                         /* extern */
-M2C_UNK func_80035F18(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK ensureControllerPakReady(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK runInitFunctions();                            /* extern */
 M2C_UNK haltBootForTvType();                            /* extern */
 M2C_UNK setObjectParams(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
@@ -29,7 +29,7 @@ extern s32 osTvType;
 extern M2C_UNK scoreScreenObj;
 extern M2C_UNK gameState;
 extern M2C_UNK hudRec;
-extern s32 D_8009C090;
+extern s32 mainThreadStack;
 extern u16 prevButtons;
 
 /* Boot sequence called from main: initializes hardware, controllers and menu state, shows the title screen, optionally runs the pak check, then enters the main loop and never returns. */ void func_80036830(void) {
@@ -59,9 +59,9 @@ extern u16 prevButtons;
         pakOk = 1;
     }
     if (pakOk != 0) {
-        D_8009C090 = 1;
-        func_80035F18(0, 1, 1);
-        D_8009C090 = 0;
+        mainThreadStack = 1;
+        ensureControllerPakReady(0, 1, 1);
+        mainThreadStack = 0;
     }
     runMainLoop(&gameState);
 loop_8:

@@ -7,69 +7,71 @@ extern char assignControllerText[];
 
 typedef struct {
     u8 pad0[6];
-    u8 flags[3];
-    char label[4];
-    u8 count;
+    u8 rollFlags[3];
+    char frameLabel[4];
+    u8 rollCount;
     u8 padE;
-    u8 pins[3];
-    u8 frame;
+    u8 rollPins[3];
+    u8 frameIndex;
 } FrameRec;
 
 static inline s32 notFinal(FrameRec *rec) {
-    return rec->frame != 9;
+    return rec->frameIndex != 9;
 }
 
 static inline s32 canStop(FrameRec *rec) {
     return notFinal(rec) && playerPinRecords == 0;
 }
 
+/* Draws one frame's column: its label at labelY, then up to three roll marks at x, stepping right.
+   A strike is X, a spare is /, a miss is -, otherwise the pin count digit. */
 void func_8002C64C(FrameRec *rec, s32 x, s32 y, s32 labelY) {
-    char marks[8];
-    s32 colors[4];
-    char str[2];
-    s32 i;
-    s32 n;
+    char markChars[8];
+    s32 markColors[4];
+    char markStr[2];
+    s32 ball;
+    s32 markCount;
     s32 step;
 
-    drawTextLine(assignControllerText, 6, 1, x, labelY, rec->label);
-    n = 0;
-    i = 0;
+    drawTextLine(assignControllerText, 6, 1, x, labelY, rec->frameLabel);
+    markCount = 0;
+    ball = 0;
     for (;;) {
-        if (i >= 3 || i >= rec->count || (i == 2 && notFinal(rec))) {
+        if (ball >= 3 || ball >= rec->rollCount || (ball == 2 && notFinal(rec))) {
             break;
         }
-        if (rec->flags[i] & 2) {
-            marks[n] = 'X';
-            colors[n] = 6;
-            n++;
+        if (rec->rollFlags[ball] & 2) {
+            markChars[markCount] = 'X';
+            markColors[markCount] = 6;
+            markCount++;
             if (canStop(rec)) {
                 break;
             }
-        } else if (rec->flags[i] & 4) {
-            marks[n] = '/';
-            colors[n] = 6;
-            n++;
+        } else if (rec->rollFlags[ball] & 4) {
+            markChars[markCount] = '/';
+            markColors[markCount] = 6;
+            markCount++;
             if (notFinal(rec)) {
                 break;
             }
         } else {
-            marks[n] = rec->pins[i] ? rec->pins[i] + '0' : '-';
-            colors[n] = (rec->flags[i] & 1) ? 8 : 6;
-            n++;
+            markChars[markCount] = rec->rollPins[ball] ? rec->rollPins[ball] + '0' : '-';
+            markColors[markCount] = (rec->rollFlags[ball] & 1) ? 8 : 6;
+            markCount++;
         }
-        i++;
+        ball++;
     }
     step = 0xE;
-    if (n == 2) {
+    if (markCount == 2) {
         x -= 7;
-    } else if (n == 3) {
+    } else if (markCount == 3) {
         step = 0xA;
         x -= 0xA;
     }
-    memsetBytes(str, 0, 2);
-    for (i = 0; i < n; i++) {
-        str[0] = marks[i];
-        drawTextLine(assignControllerText, colors[i], 1, x, y, str);
+    memsetBytes(markStr, 0, 2);
+    for (ball = 0; ball < markCount; ball++) {
+        markStr[0] = markChars[ball];
+        drawTextLine(assignControllerText, markColors[ball], 1, x, y, markStr);
         x += step;
     }
 }

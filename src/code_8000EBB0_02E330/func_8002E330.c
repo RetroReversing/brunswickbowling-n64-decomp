@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 playerCount;
-extern void *playerNameTable[];
+extern void *playerEntries[];
 
 /* Clears the pin-scoring-disabled flag (+0x34) in each player's record for players whose state at +0x114 is zero. */ void func_8002E330(void *playerPinRecords) {
     s32 playerIndex;
@@ -26,7 +26,7 @@ extern void *playerNameTable[];
 for (;;)
 {
     if (playerIndex < playerCount) {
-        if (M2C_FIELD(M2C_FIELD(playerNameTable[playerIndex], void **, 0x44), s32 *, 0x114) == 0) {
+        if (M2C_FIELD(M2C_FIELD(playerEntries[playerIndex], void **, 0x44), s32 *, 0x114) == 0) {
             M2C_FIELD(record, s8 *, 0x34) = 0;
         }
         record += 0x18;

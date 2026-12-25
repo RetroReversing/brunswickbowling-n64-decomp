@@ -35,46 +35,49 @@ typedef struct {
 } Rec_func_80031FD4_arg0;
 
 typedef struct { u8 pad[0x4C]; u16 h[4][2]; u8 b[4][2]; } Rec2;
-void func_80031FD4(void *arg0) {
-    u8 sp10;
-    s32 i;
-    s32 j;
-    u32 k;
+/* Writes one player save record to saveStream: the header fields, the 100-entry player order and
+   the 100-entry table, then 4x2 bit-packed pairs. The first write sets the record's m18 to 1 when
+   the stream is new. */
+void func_80031FD4(void *rec) {
+    u8 bits;
+    s32 row;
+    s32 col;
+    u32 idx;
 
     if (saveStream.m8 == 0) {
-        (((Rec_func_80031FD4_arg0 *) arg0)->m18) = 1;
+        (((Rec_func_80031FD4_arg0 *) rec)->m18) = 1;
     }
-    streamBytes(&saveStream, arg0 + 0x14, 2);
+    streamBytes(&saveStream, rec + 0x14, 2);
     serializeValue(&saveStream, &D_80082760, 8);
-    serializeField(&saveStream, arg0 + 0x28, 8);
-    serializeValue(&saveStream, arg0 + 0x44, 8);
-    sp10 = M2C_FIELD(&D_80082760, u8 *, 7);
-    streamBits(&saveStream, &sp10, 8);
-    M2C_FIELD(&D_80082760, s32 *, 4) = (s32) (s8) sp10;
-    serializeField(&saveStream, arg0 + 0x38, 4);
-    serializeValue(&saveStream, arg0 + 0x20, 1);
-    streamBits(&saveStream, arg0 + 0x48, 7);
-    streamBits(&saveStream, arg0 + 0x49, 5);
-    streamBits(&saveStream, arg0 + 0x4A, 5);
-    streamBits(&saveStream, arg0 + 0x4B, 8);
-    serializeField(&saveStream, arg0 + 0x68, 3);
-    serializeField(&saveStream, arg0 + 0x78, 4);
-    serializeField(&saveStream, arg0 + 0x88, 2);
+    serializeField(&saveStream, rec + 0x28, 8);
+    serializeValue(&saveStream, rec + 0x44, 8);
+    bits = M2C_FIELD(&D_80082760, u8 *, 7);
+    streamBits(&saveStream, &bits, 8);
+    M2C_FIELD(&D_80082760, s32 *, 4) = (s32) (s8) bits;
+    serializeField(&saveStream, rec + 0x38, 4);
+    serializeValue(&saveStream, rec + 0x20, 1);
+    streamBits(&saveStream, rec + 0x48, 7);
+    streamBits(&saveStream, rec + 0x49, 5);
+    streamBits(&saveStream, rec + 0x4A, 5);
+    streamBits(&saveStream, rec + 0x4B, 8);
+    serializeField(&saveStream, rec + 0x68, 3);
+    serializeField(&saveStream, rec + 0x78, 4);
+    serializeField(&saveStream, rec + 0x88, 2);
     serializeValue(&saveStream, &playerCount, 3);
-    for (k = 0; k < 0x64U; k++) {
-        streamBits(&saveStream, &playerOrder[k], 7);
+    for (idx = 0; idx < 0x64U; idx++) {
+        streamBits(&saveStream, &playerOrder[idx], 7);
     }
-    for (k = 0; k < 0x64U; k++) {
-        streamBits(&saveStream, &D_80081A6C[k], 7);
+    for (idx = 0; idx < 0x64U; idx++) {
+        streamBits(&saveStream, &D_80081A6C[idx], 7);
     }
-    i = 0;
+    row = 0;
     while (1) {
-        if (i >= 4) break;
-        for (j = 0; j < 2; j++) {
-            streamBits(&saveStream, &((Rec2 *) arg0)->b[i][j], 7);
-            streamBitsValue(&saveStream, &((Rec2 *) arg0)->h[i][j], 9);
+        if (row >= 4) break;
+        for (col = 0; col < 2; col++) {
+            streamBits(&saveStream, &((Rec2 *) rec)->b[row][col], 7);
+            streamBitsValue(&saveStream, &((Rec2 *) rec)->h[row][col], 9);
         }
-        i++;
+        row++;
     }
 }
 

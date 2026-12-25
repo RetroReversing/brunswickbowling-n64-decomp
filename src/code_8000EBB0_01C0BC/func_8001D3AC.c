@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initMenuRecord();                            /* extern */
-M2C_UNK func_80023634(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
+M2C_UNK initListMenu(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 extern M2C_UNK selectGameTypeTitle;
 extern M2C_UNK selectGameTypeItems;
 extern M2C_UNK D_800833B0;
 
 /* Sets up the Select Game Type menu: resets the menu record, then builds its six items from selectGameTypeItems under selectGameTypeTitle. */ void func_8001D3AC(s32 menu) {
     initMenuRecord(menu);
-    func_80023634(menu, &selectGameTypeTitle, &selectGameTypeItems, 6, &D_800833B0, 0);
+    initListMenu(menu, &selectGameTypeTitle, &selectGameTypeItems, 6, &D_800833B0, 0);
 }
 

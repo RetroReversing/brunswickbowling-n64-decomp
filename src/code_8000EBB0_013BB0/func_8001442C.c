@@ -18,7 +18,7 @@ extern M2C_UNK D_80073DA8;
 extern M2C_UNK D_80073DF0;
 extern M2C_UNK containerObjectType;
 extern M2C_UNK tempoEventTable;
-extern M2C_UNK D_80081CE8;
+extern M2C_UNK playerDetailItems;
 
 /* Initialises two object pools at boot: five 0x4C-byte entries in the first pool and eleven 0x10-byte slots in the second, each pointing at a class descriptor and its own self-link. */ void func_8001442C(void) {
     M2C_UNK *var_a0;
@@ -46,12 +46,12 @@ extern M2C_UNK D_80081CE8;
         var_a1 -= 1;
         var_a0 += 19;
     } while (var_a1 != -1);
-    var_a0_2 = &D_80081CE8;
+    var_a0_2 = &playerDetailItems;
     var_a1_2 = 0xB;
     var_t0_2 = &containerObjectType;
     var_a3_2 = &D_80073DA8;
     var_a2_2 = -1;
-    var_v1_2 = (M2C_UNK *)((s8 *)&D_80081CE8 + 0x10);
+    var_v1_2 = (M2C_UNK *)((s8 *)&playerDetailItems + 0x10);
     for (; var_a1_2 != var_a2_2; --var_a1_2) {
         temp_v0_2 = (s8 *) var_a0_2 + 8;
         M2C_FIELD(var_v1_2, M2C_UNK **, 0) = var_t0_2;

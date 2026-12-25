@@ -15,8 +15,8 @@ typedef struct {
     s16 top;
 } Menu;
 s32 setActiveObject(void *, Node *, s32);
-s32 func_800233FC(void *, s16);
-extern Iter tempoEventObj;
+s32 refreshScrollWindow(void *, s16);
+extern Iter tempoCurrentEvent;
 extern s32 D_80089820;
 extern s32 D_80089824;
 extern s32 blinkTimer;
@@ -26,26 +26,26 @@ static __inline__ s32 numVisible(Menu *m) {
     VtEntry *e = (VtEntry *)(m->vtbl + 0x70);
     return e->pfn((char *)m + e->delta);
 }
-void func_800238B4(Menu *m) {
-    Iter cur;
+/* Moves the tempo selection up one row. At the top row it scrolls the window instead, or keeps the cursor on the first visible row. */
+void func_800238B4(Menu *menu) {
+    Iter cursor;
     D_80089820 = 1;
-    cur = tempoEventObj;
+    cursor = tempoCurrentEvent;
     D_80089824 = blinkTimer;
-    if (m->count > numVisible(m)) {
-        if (cur.node == list_begin(&m->head).node) {
-            if (m->top > 0) {
-                setActiveObject(&tempoEventObj, 0, 1);
-                m->top--;
-                func_800233FC(m, m->unk20);
+    if (menu->count > numVisible(menu)) {
+        if (cursor.node == list_begin(&menu->head).node) {
+            if (menu->top > 0) {
+                setActiveObject(&tempoCurrentEvent, 0, 1);
+                menu->top--;
+                refreshScrollWindow(menu, menu->unk20);
             }
         } else {
-            iter_dec(&cur);
+            iter_dec(&cursor);
         }
     } else {
-        if (iter_dec(&cur).node == list_begin(&m->head).node) {
-            iter_dec(&cur);
+        if (iter_dec(&cursor).node == list_begin(&menu->head).node) {
+            iter_dec(&cursor);
         }
     }
-    setActiveObject(&tempoEventObj, cur.node, 1);
+    setActiveObject(&tempoCurrentEvent, cursor.node, 1);
 }
-

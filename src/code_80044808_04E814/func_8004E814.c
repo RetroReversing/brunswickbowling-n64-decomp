@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *addListEntry();
-extern char D_8009CDE0[];
+extern char boundsRecord[];
 
-/* Adds an entry for the payload to list D_8009CDE0 and marks its type as 2. */ void func_8004E814(s32 payload) {
-    M2C_FIELD(addListEntry(payload, D_8009CDE0), s32 *, 0x10) = 2;
+/* Adds an entry for the payload to list boundsRecord and marks its type as 2. */ void func_8004E814(s32 payload) {
+    M2C_FIELD(addListEntry(payload, boundsRecord), s32 *, 0x10) = 2;
 }
 

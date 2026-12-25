@@ -23,19 +23,19 @@ typedef struct {
 SlotRecord *getPakEntry();
 void initMenuRecord();
 void buildBowlerStats();
-void func_80023634();
-void func_8001ED08();
-void func_8001318C();
+void initListMenu();
+void markAssignedPakRows();
+void addPlayerFromPakSlot();
 void startDeleteBowler();
 extern char D_80075668[];
 extern char D_8007568C[];
-extern char D_80083060[];
+extern char bowlerTypeList[];
 extern char D_80083280[];
 extern char sentinelNode[];
 extern char D_800837A0[];
 extern char saveStream[];
-extern char D_8008CEB0[];
-extern char blankEntry[];
+extern char panelFont[];
+extern char blankTextImg[];
 extern char assignControllerText[];
 extern SelectEntry selectMenuEntries[];
 extern char selectMenuText[][0x20];
@@ -45,6 +45,7 @@ static __inline__ s32 slotEmpty(SlotRecord *record) {
     return record->name0 == 0 && record->name1 == 0;
 }
 
+/* Opens the bowler select menu for registering or deleting a bowler: resets the select entries, then lists each non-empty saved bowler slot with the title and row handler for the chosen mode. */
 void func_8001F10C(void *menu) {
     s32 i;
     s32 count;
@@ -60,17 +61,17 @@ void func_8001F10C(void *menu) {
         selectMenuEntries[i].text = selectMenuText[i];
         selectMenuEntries[i].value = 5;
         selectMenuEntries[i].enabled = 1;
-        selectMenuEntries[i].label = D_8008CEB0;
+        selectMenuEntries[i].label = panelFont;
     }
-    selectMenuEntries[0].label = blankEntry;
+    selectMenuEntries[0].label = blankTextImg;
     selectMenuEntries[1].label = assignControllerText;
     selectMenuEntries[0].value = 0;
     selectMenuEntries[1].value = 0;
     buildBowlerStats(menu);
     if (menu == D_800837A0) {
-        handler = func_8001318C;
+        handler = addPlayerFromPakSlot;
         title = D_80075668;
-        back = D_80083060;
+        back = bowlerTypeList;
     } else {
         title = D_8007568C;
         handler = startDeleteBowler;
@@ -86,7 +87,7 @@ void func_8001F10C(void *menu) {
         if (!slotEmpty(record)) {
             D_800992E0[count].text = (char *)record + 2;
             if (menu == D_800837A0) {
-                D_800992E0[count].extra = D_80083060;
+                D_800992E0[count].extra = bowlerTypeList;
             } else {
                 D_800992E0[count].extra = D_80083280;
             }
@@ -96,7 +97,6 @@ void func_8001F10C(void *menu) {
         }
         i++;
     }
-    func_80023634(menu, title, D_800992E0, count, back, 0);
-    func_8001ED08(menu);
+    initListMenu(menu, title, D_800992E0, count, back, 0);
+    markAssignedPakRows(menu);
 }
-

@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseFadeTask(s32);                         /* extern */
 s32 addTypeTwoListEntry(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
-extern M2C_UNK D_8009CE10;
+extern M2C_UNK blackFillObj;
 extern s32 fadeTask;
 extern s32 fadeColor;
 extern s32 fadeElapsed;
 extern f32 fadeDuration;
-extern M2C_UNK updateScreenFade;
+extern M2C_UNK stepScreenFadeOut;
 
 /* Starts a screen fade toward the 24-bit colour over duration frames, replacing any fade already running. */ void func_8004F734(f32 duration, s32 color) {
     if (fadeTask != 0) {
@@ -31,6 +31,6 @@ extern M2C_UNK updateScreenFade;
     fadeColor = color & 0xFFFFFF;
     fadeDuration = duration;
     fadeElapsed = 0;
-    fadeTask = addTypeTwoListEntry(&updateScreenFade, &D_8009CE10, 0);
+    fadeTask = addTypeTwoListEntry(&stepScreenFadeOut, &blackFillObj, 0);
 }
 

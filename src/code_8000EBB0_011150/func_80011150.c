@@ -28,8 +28,8 @@ typedef struct {
 s32 resetMatchState();
 s32 initScoreScreen();
 s32 randRange(s32);
-s32 func_80034244();
-extern s32 D_8007DA40;
+s32 enterIdleMatchState();
+extern s32 playerRecCount;
 extern Rec1C4 playerRecs;
 extern Rec5C playerNames;
 extern char gameState[];
@@ -37,11 +37,11 @@ typedef struct { s32 unk0; s32 unk4; } Pair;
 extern Pair D_8008B3D8;
 
 /* Resets a pooled player slot: snapshots the player records and names if a save is pending, rolls a new random seed, then resets match state. */ void func_80011150(Obj *slot, s32 arg1) {
-    if (D_8007DA40 > 0) {
-        slot->unk10 = D_8007DA40;
+    if (playerRecCount > 0) {
+        slot->unk10 = playerRecCount;
         slot->a = playerRecs;
         slot->b = playerNames;
-        D_8007DA40 = 0;
+        playerRecCount = 0;
     } else {
         slot->unk10 = -1;
     }
@@ -52,6 +52,6 @@ extern Pair D_8008B3D8;
     slot->unk8 = 0;
     resetMatchState();
     initScoreScreen(0);
-    func_80034244(gameState);
+    enterIdleMatchState(gameState);
 }
 

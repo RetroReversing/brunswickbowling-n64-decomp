@@ -18,7 +18,7 @@ static __inline__ s32 contains(List *list, Node *node) {
     return 0;
 }
 
-s32 func_80022450(List *list, Node *node)
+/* Returns 1 if node is linked into list (walks from the head to the sentinel), else 0. */ s32 func_80022450(List *list, Node *node)
 {
     return contains(list, node);
 }

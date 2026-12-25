@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 *heapAllocAligned(s32, s32, M2C_UNK);              /* extern */
-void *func_80050774();                              /* extern */
-M2C_UNK func_80050AE8(s32, s32, s32, s32, s32, void *); /* extern */
-extern s32 scoreHeap;
+void *findScoreRecordById();                              /* extern */
+M2C_UNK loadRomChunk(s32, s32, s32, s32, s32, void *); /* extern */
+extern s32 sceneHeap;
 
-/* Returns the record's cached buffer. On first use it allocates one from scoreHeap, caches it in the record, and loads the chunk into it. */ s32 *func_80050988(void) {
+/* Returns the record's cached buffer. On first use it allocates one from sceneHeap, caches it in the record, and loads the chunk into it. */ s32 *func_80050988(void) {
     s32 *buffer;
     void *record;
 
     buffer = NULL;
-    record = func_80050774();
+    record = findScoreRecordById();
     if (record != NULL)
     {
       s32 *cached;
@@ -35,11 +35,11 @@ extern s32 scoreHeap;
         }
         else
         {
-            buffer = heapAllocAligned(scoreHeap, M2C_FIELD(record, s32 *, 0x18), 0x10);
+            buffer = heapAllocAligned(sceneHeap, M2C_FIELD(record, s32 *, 0x18), 0x10);
             M2C_FIELD(record, s32 **, 0x1C) = buffer;
             if (buffer != NULL)
             {
-                func_80050AE8(M2C_FIELD(record, s32 *, 0x14), M2C_FIELD(record, s32 *, 0x24), *buffer, M2C_FIELD(record, s32 *, 0x18), M2C_FIELD(record, s32 *, 0x20), record + 0x10);
+                loadRomChunk(M2C_FIELD(record, s32 *, 0x14), M2C_FIELD(record, s32 *, 0x24), *buffer, M2C_FIELD(record, s32 *, 0x18), M2C_FIELD(record, s32 *, 0x20), record + 0x10);
             }
         }
     }

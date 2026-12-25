@@ -22,7 +22,7 @@ s32 defaultMessageHandler();
 extern char strYes[];
 extern char strNo[];
 extern s32 currentPlayer;
-extern char playerNameTable[];
+extern char playerEntries[];
 extern char confirmMenu[];
 extern char D_80089890[];
 extern s32 currentFrame;
@@ -35,7 +35,7 @@ typedef struct { unsigned char head[0x4C]; int field; } __repair_view4C_s32;
 
     if (msg == 0x20B) {
         needsConfirm = 0;
-        __base_D_80081AD0 = playerNameTable;
+        __base_D_80081AD0 = playerEntries;
         if ((M2C_FIELD(*(s32 *)((currentPlayer * 4) + __base_D_80081AD0), s8 *, 0x2F) != 0) || (currentFrame != 0)) {
             needsConfirm = 1;
         }

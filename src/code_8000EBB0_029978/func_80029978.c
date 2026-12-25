@@ -23,51 +23,51 @@ typedef struct {
 
 void drawTextLine(u8 *, s32, s32, s16, s16, s32);
 void drawHudRecColored(void *, s16, s16, s16, s32, s32, s32, s32, s32);
-extern u8 blankEntry[];
+extern u8 blankTextImg[];
 extern u8 hudRec[];
 
-/* The row at byte offset `off`; an index of its own is rotated into a different loop. */
-#define ROW ((TextRow *)(off + (s32)box->rows))
+/* The row at byte offset `rowOffset` within the box's row table. */
+#define ROW ((TextRow *)(rowOffset + (s32)box->rows))
 
+/* Draws a text box's background, then its rows top to bottom. Each row is aligned left, centred or right of the box. Rows without an image only add vertical space. */
 void func_80029978(TextBox *box) {
-    s32 i;
-    s32 off;
-    s16 x;
-    s16 y;
-    u8 *blank;
-    s32 h;
+    s32 rowIndex;
+    s32 rowOffset;
+    s16 rowX;
+    s16 rowY;
+    u8 *blankImg;
+    s32 rowHeight;
 
     drawHudRecColored(hudRec, box->x, box->y, box->w, box->h, box->r, box->g, box->b, 1);
-    y = box->top;
-    i = 0;
-    off = 0;
-    blank = blankEntry;
+    rowY = box->top;
+    rowIndex = 0;
+    rowOffset = 0;
+    blankImg = blankTextImg;
 loop:
-    if (i < box->count) {
+    if (rowIndex < box->count) {
         if (ROW->img != NULL) {
             switch (ROW->kind) {
             case 0:
-                x = box->x + 10;
+                rowX = box->x + 10;
                 break;
             case 1:
-                x = box->x + (box->w >> 1);
+                rowX = box->x + (box->w >> 1);
                 break;
             case 2:
-                x = box->x - 10;
+                rowX = box->x - 10;
                 break;
             }
-            drawTextLine(ROW->img, ROW->field0, ROW->kind, x, y, ROW->attr);
-            h = *(s32 *)(ROW->img + 8);
-            y += h;
-            if (ROW->img == blank) {
-                y -= 3;
+            drawTextLine(ROW->img, ROW->field0, ROW->kind, rowX, rowY, ROW->attr);
+            rowHeight = *(s32 *)(ROW->img + 8);
+            rowY += rowHeight;
+            if (ROW->img == blankImg) {
+                rowY -= 3;
             }
         } else {
-            do { y += 4; } while (0);
+            do { rowY += 4; } while (0);
         }
-        off += 16;
-        i++;
+        rowOffset += 16;
+        rowIndex++;
         goto loop;
     }
 }
-

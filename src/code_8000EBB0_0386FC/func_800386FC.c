@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK releaseActiveEntry(M2C_UNK *);                   /* extern */
-M2C_UNK func_80050EA4();                            /* extern */
-extern M2C_UNK D_800926E8;
+M2C_UNK dumpHeapRecords();                            /* extern */
+extern M2C_UNK animFileBuf;
 
-/* Releases the active entry in the fixed slot at D_800926E8, runs the score-record flush (func_80050EA4), then clears the byte at obj+0x68. */ void func_800386FC(void *obj) {
-    releaseActiveEntry(&D_800926E8);
-    func_80050EA4();
+/* Releases the active entry in the fixed slot at animFileBuf, runs the score-record flush (dumpHeapRecords), then clears the byte at obj+0x68. */ void func_800386FC(void *obj) {
+    releaseActiveEntry(&animFileBuf);
+    dumpHeapRecords();
     M2C_FIELD(obj, s8 *, 0x68) = 0;
 }
 

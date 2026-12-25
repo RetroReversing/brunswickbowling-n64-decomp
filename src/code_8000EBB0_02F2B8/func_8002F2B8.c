@@ -4,10 +4,10 @@ extern volatile int rosterInitialized;
 extern int statsEnabled;
 void clearActiveEntry(void *);
 void initPlayerBlock(void *);
-void func_80021378(void *);
+void backupPlayerBlocks(void *);
 void applyAudioSettings(void *);
 void tickPlayerTimer(void *);
-void func_80030EF8(void *);
+void setupMatchPairings(void *);
 void setActiveListItem(void *, void *);
 s32 isPlayerIdFree(void *);
 s32 testScoreBitmapFlag(void *, s32, s32);
@@ -18,7 +18,7 @@ extern char spareSlotTable[];
 extern char gameEventContainer[];
 extern char matchModeState[];
 extern s32 oilPatternIndex;
-extern char D_8008E9B0[];
+extern char voiceSlotFlags[];
 extern s32 blinkTimer;
 extern char hudRec[];
 
@@ -38,10 +38,10 @@ static __inline__ s32 canContinue(void *state) {
 static __inline__ void reloadStream(void *stream) {
     if (*(s32 *)((char *)stream + 0x5480) != 0) {
         clearActiveEntry(stream);
-        func_80021378(stream);
+        backupPlayerBlocks(stream);
     } else if (statsEnabled != 0) {
         initPlayerBlock(stream);
-        func_80021378(stream);
+        backupPlayerBlocks(stream);
     }
 }
 
@@ -51,33 +51,33 @@ static __inline__ void tickIfReady(void *state) {
     }
 }
 
-s32 func_8002F2B8(void *arg0) {
-    s32 expired = 0;
+/* Steps the countdown between rounds. At zero it starts the next round and returns 1. Once it goes negative and times out, it either waits on the event list or reloads the save stream and sets up pairings, then returns 2. Otherwise returns 1 to keep waiting. */ s32 func_8002F2B8(void *transition) {
+    s32 timedOut = 0;
 
-    if (testScoreBitmapFlag(D_8008E9B0, 0xFF, 0x20A) != 0) {
-        expired = *(s16 *)((char *)arg0 + 0x18) < 1;
+    if (testScoreBitmapFlag(voiceSlotFlags, 0xFF, 0x20A) != 0) {
+        timedOut = *(s16 *)((char *)transition + 0x18) < 1;
     }
-    *(s16 *)((char *)arg0 + 0x18) -= 1;
-    if (*(s16 *)((char *)arg0 + 0x18) == 0) {
+    *(s16 *)((char *)transition + 0x18) -= 1;
+    if (*(s16 *)((char *)transition + 0x18) == 0) {
         clearRoundStartState(hudRec);
         setupGameRound(hudRec, oilPatternIndex);
         applyAudioSettings(spareSlotTable);
         return 1;
     }
-    if (*(s16 *)((char *)arg0 + 0x18) < 0) {
-        if (expired != 0 || (u32)(blinkTimer - *(s32 *)((char *)arg0 + 0x14)) >= 0x2329) {
-            s32 waiting = 0;
+    if (*(s16 *)((char *)transition + 0x18) < 0) {
+        if (timedOut != 0 || (u32)(blinkTimer - *(s32 *)((char *)transition + 0x14)) >= 0x2329) {
+            s32 mustWait = 0;
 
             if (rosterInitialized != 0 && !canContinue(matchModeState)) {
-                waiting = 1;
+                mustWait = 1;
             }
-            if (waiting) {
+            if (mustWait) {
                 setActiveListItem(matchModeState, gameEventContainer);
                 return 2;
             }
             reloadStream(saveStream);
             tickIfReady(matchModeState);
-            func_80030EF8(matchModeState);
+            setupMatchPairings(matchModeState);
             return 2;
         }
     }

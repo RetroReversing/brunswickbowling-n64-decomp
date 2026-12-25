@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 extern u8 blinkListHead[];
-extern u8 D_80082E90[];
+extern u8 humanOwner[];
 
-/* Copies the two 16-bit blink position values from D_80082E90 into blinkListHead. */ void func_80019090(void) {
-    u8 *base_D_80082E90 = D_80082E90;
+/* Copies the two 16-bit blink position values from humanOwner into blinkListHead. */ void func_80019090(void) {
+    u8 *base_D_80082E90 = humanOwner;
     u8 *base_D_800827A4 = blinkListHead;
     s32 __repair_narrow_0;
     s32 __repair_narrow_1;

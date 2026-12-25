@@ -6,10 +6,10 @@ typedef unsigned short u16;
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { unsigned char pad0[10]; u16 width; u16 height; u16 padE; void *image; u32 pad14; void *tlut; } Backdrop;
 
-extern s32 D_8008F2B0;
-extern s32 D_8008F2B4;
-extern s32 D_8008F2B8;
-extern s32 D_8008F2C0;
+extern s32 backdropPhase;
+extern s32 backdropScrollX;
+extern s32 backdropScrollY;
+extern s32 backdropScrollEnabled;
 extern u32 D_8008F258[];
 extern u16 defaultViewWidth;
 extern u16 defaultViewHeight;
@@ -55,30 +55,30 @@ extern Gfx *gfxDlCursor;
     PKT2(pkt, 0xB4000000, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); \
     PKT2(pkt, 0xB3000000, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 
+/* Scrolls the backdrop texture one step (when scrolling is enabled) and appends the display list that draws it across the full view. */
 void func_800457AC(Backdrop *bg) {
-    Gfx *gfx;
+    Gfx *dl;
 
-    if (D_8008F2C0 != 0) {
-        if (--D_8008F2B4 == 0) {
-            D_8008F2B4 = bg->width;
+    if (backdropScrollEnabled != 0) {
+        if (--backdropScrollX == 0) {
+            backdropScrollX = bg->width;
         }
-        if (D_8008F2B0 != 0) {
-            if (--D_8008F2B8 == 0) {
-                D_8008F2B8 = bg->height;
+        if (backdropPhase != 0) {
+            if (--backdropScrollY == 0) {
+                backdropScrollY = bg->height;
             }
         }
-        D_8008F2B0 = D_8008F2B0 == 0;
+        backdropPhase = backdropPhase == 0;
     }
 
-    gfx = gfxDlCursor;
-    gDPPipeSync(gfx++);
-    gSPDisplayList(gfx++, D_8008F258);
-    gDPSetScissor(gfx++, 0, 0, 0, defaultViewWidth, defaultViewHeight);
-    gDPLoadTLUT_pal16(gfx++, 0, bg->tlut);
-    gDPLoadTextureTile_4b(gfx++, bg->image, 2, bg->width, bg->height, 0, 0, bg->width - 1, bg->height - 1, 0, 0, 0, 6, 5, 0, 0);
-    gDPSetCombine(gfx++, 0xFCFFFFFF, 0xFFFCF279);
-    gSPTextureRectangle(gfx++, 0, 0, 639 << 2, 239 << 2, 0, D_8008F2B4 << 5, D_8008F2B8 << 5, 1 << 10, 1 << 10);
-    gDPPipeSync(gfx++);
-    gfxDlCursor = gfx;
+    dl = gfxDlCursor;
+    gDPPipeSync(dl++);
+    gSPDisplayList(dl++, D_8008F258);
+    gDPSetScissor(dl++, 0, 0, 0, defaultViewWidth, defaultViewHeight);
+    gDPLoadTLUT_pal16(dl++, 0, bg->tlut);
+    gDPLoadTextureTile_4b(dl++, bg->image, 2, bg->width, bg->height, 0, 0, bg->width - 1, bg->height - 1, 0, 0, 0, 6, 5, 0, 0);
+    gDPSetCombine(dl++, 0xFCFFFFFF, 0xFFFCF279);
+    gSPTextureRectangle(dl++, 0, 0, 639 << 2, 239 << 2, 0, backdropScrollX << 5, backdropScrollY << 5, 1 << 10, 1 << 10);
+    gDPPipeSync(dl++);
+    gfxDlCursor = dl;
 }
-

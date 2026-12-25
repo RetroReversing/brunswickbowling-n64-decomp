@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004EC84(void *);                      /* extern */
+M2C_UNK drawTextGlyphs(void *);                      /* extern */
 M2C_UNK clearScoreEntryDirty(void *);                      /* extern */
 M2C_UNK appendFillRect(void *, u16);                 /* extern */
-extern s32 D_8009CE08;
+extern s32 currentCameraId;
 extern void *scoreTable;
 
 /* Each frame, walks the score entry list: fills visible entries for the current view, rebuilds dirty ones, and resets entries flagged bit 0. */
@@ -31,18 +31,18 @@ void func_8004EBD0(void) {
         do {
             flags = M2C_FIELD(entry, s32 *, 0);
             if (!(flags & 4)) {
-                if (D_8009CE08 == M2C_FIELD(entry, s32 *, 0x3C)) {
+                if (currentCameraId == M2C_FIELD(entry, s32 *, 0x3C)) {
                     if (flags & 2) {
                         appendFillRect(entry + 0xC, M2C_FIELD(entry, u16 *, 0x38));
                     }
                     if (M2C_FIELD(entry, s16 *, 0x16) != 0) {
-                        func_8004EC84(entry);
+                        drawTextGlyphs(entry);
                     }
                     goto block_7;
                 }
             } else {
 block_7:
-                if ((D_8009CE08 == M2C_FIELD(entry, s32 *, 0x3C)) && (M2C_FIELD(entry, s32 *, 0) & 1)) {
+                if ((currentCameraId == M2C_FIELD(entry, s32 *, 0x3C)) && (M2C_FIELD(entry, s32 *, 0) & 1)) {
                     clearScoreEntryDirty(entry);
                 }
             }

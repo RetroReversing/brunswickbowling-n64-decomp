@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK drawPracticeSetupHeader();                            /* extern */
 M2C_UNK queueRecordDraw(s32);                         /* extern */
-M2C_UNK func_80044808(M2C_UNK *);                   /* extern */
+M2C_UNK drawSetupSpriteLayers(M2C_UNK *);                   /* extern */
 extern s32 setupPanelA;
 extern s32 setupPanelB;
 extern s32 setupPanelC;
@@ -24,7 +24,7 @@ extern s32 setupPanelD;
 extern M2C_UNK hudRec;
 
 /* Draws the practice setup screen: resets the HUD record, queues the four setup panels, then draws the header. */ void func_8002A6A4(void) {
-    func_80044808(&hudRec);
+    drawSetupSpriteLayers(&hudRec);
     queueRecordDraw(setupPanelC);
     queueRecordDraw(setupPanelA);
     queueRecordDraw(setupPanelB);

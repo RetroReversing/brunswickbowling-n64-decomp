@@ -3,18 +3,18 @@
 typedef struct { s32 w[18]; } Rec48;
 extern s32 blinkFrameCount;
 extern u16 D_8007B214[];
-extern u16 D_8007BB04[];
+extern u16 blinkFrameIndices[];
 extern Rec48 *workBuffer;
-extern u16 D_80099140;
+extern u16 workBufferNext;
 
-void func_8000F968(void) {
-    s32 i;
+/* Holds the ball's last pose for three extra frames, each copied from the previous work entry with a duration of 0x10. */ void func_8000F968(void) {
+    s32 frame;
 
-    for (i = 1; i < 4; i++) {
-        D_8007BB04[blinkFrameCount] = D_80099140;
+    for (frame = 1; frame < 4; frame++) {
+        blinkFrameIndices[blinkFrameCount] = workBufferNext;
         D_8007B214[blinkFrameCount] = 0x10;
-        workBuffer[D_80099140] = workBuffer[D_80099140 - 1];
-        D_80099140++;
+        workBuffer[workBufferNext] = workBuffer[workBufferNext - 1];
+        workBufferNext++;
         blinkFrameCount++;
     }
 }

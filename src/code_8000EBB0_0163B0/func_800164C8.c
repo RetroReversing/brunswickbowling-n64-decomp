@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawBlinkingPrompt(M2C_UNK *);                   /* extern */
-M2C_UNK func_80043A2C(M2C_UNK *);                   /* extern */
-M2C_UNK func_80044990(M2C_UNK *);                   /* extern */
+M2C_UNK stepLaneSprites(M2C_UNK *);                   /* extern */
+M2C_UNK drawBowlingHud(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80082E70;
 extern M2C_UNK D_80082F50;
 extern M2C_UNK hudRec;
@@ -39,7 +39,7 @@ typedef struct {
 /* Per-frame HUD update: redraws the HUD, draws the blinking prompt while one is active and the screen is not an excluded one, and counts down the screen's timer. */ void func_800164C8(void *screen) {
     s32 state;
 
-    func_80043A2C(&hudRec);
+    stepLaneSprites(&hudRec);
     if (promptRec.m4 != 0) {
         state = (((Rec_func_800164C8_arg0 *) screen)->m14);
         if ((state != &D_80082E70) && (state != &D_80082F50)) {
@@ -47,7 +47,7 @@ typedef struct {
         }
     }
     if ((((Rec_func_800164C8_arg0 *) screen)->m18) != 0) {
-        func_80044990(&hudRec);
+        drawBowlingHud(&hudRec);
         (((Rec_func_800164C8_arg0 *) screen)->m18) = (s32) ((((Rec_func_800164C8_arg0 *) screen)->m18) - 1);
     }
 }

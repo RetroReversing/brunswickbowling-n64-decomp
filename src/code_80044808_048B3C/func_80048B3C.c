@@ -1,34 +1,36 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern s32 D_80095B28;
-extern u16 D_8009C776;
-extern u8 *D_8009C778;
-extern char D_8009C780[];
-extern u16 roundStartFlag;
+extern s32 lightBufferIndex;
+extern u16 slotRecordCount;
+extern u8 *roundEntries;
+extern char slotLightSets[];
+extern u16 roundEntryCount;
 typedef struct { s32 w[14]; } SlotRecord;
 typedef struct { u8 pad[0x50]; s16 frames; s16 pad2; s32 slot; u8 pad3[0x14]; } RoundEntry;
+
+/* Stores a slot record in the current light set at the next free slot (up to 0x20), and logs it as the next round entry with a frame count of 1 to 3, based on which record fields are set. */
 void func_80048B3C(SlotRecord *record) {
-    s32 count;
+    s32 frameCount;
     s32 slot;
-    s32 round;
+    s32 entry;
     SlotRecord **table;
-    slot = D_8009C776;
+
+    slot = slotRecordCount;
     if (slot < 0x20) {
-        round = roundStartFlag;
-        count = 3;
+        entry = roundEntryCount;
+        frameCount = 3;
         if (!(record->w[10] & ~0xFF)) {
-            count = 2;
+            frameCount = 2;
         }
         if (!(record->w[6] & ~0xFF)) {
-            count = 1;
+            frameCount = 1;
         }
-        table = (SlotRecord **) D_8009C780;
-        ((RoundEntry *) D_8009C778)[round].frames = count;
-        table = (SlotRecord **) D_8009C780;
-        ((RoundEntry *) D_8009C778)[round].slot = slot;
-        table[D_80095B28][slot] = *record;
-        roundStartFlag++;
-        D_8009C776++;
+        table = (SlotRecord **) slotLightSets;
+        ((RoundEntry *) roundEntries)[entry].frames = frameCount;
+        table = (SlotRecord **) slotLightSets;
+        ((RoundEntry *) roundEntries)[entry].slot = slot;
+        table[lightBufferIndex][slot] = *record;
+        roundEntryCount++;
+        slotRecordCount++;
     }
 }
-

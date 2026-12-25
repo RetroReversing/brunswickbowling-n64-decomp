@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 extern int blinkFrameCount;
 extern unsigned short D_8007B212;
-s32 func_80032B14();
+s32 updatePinPoses();
 extern s32 blinkTimer;
 
 typedef struct { unsigned char head[0x2]; unsigned short field; } __repair_view2_u16;
-/* Works out the blink frame from blinkTimer, clamps it to the frame count, and calls func_80032B14 when the frame changes. Returns 1 when the frame did not wrap or clamp. */ /* Works out the blink frame from blinkTimer, clamps it to the frame count, and calls func_80032B14 when the frame changes; returns 1 when the frame did not change. */ s32 func_80032CE8(void *obj) {
+/* Works out the blink frame from blinkTimer, clamps it to the frame count, and calls updatePinPoses when the frame changes. Returns 1 when the frame did not wrap or clamp. */ /* Works out the blink frame from blinkTimer, clamps it to the frame count, and calls updatePinPoses when the frame changes; returns 1 when the frame did not change. */ s32 func_80032CE8(void *obj) {
     s16 rawFrame;
     s16 frame;
     s32 var_v0;
@@ -42,8 +42,8 @@ typedef struct { unsigned char head[0x2]; unsigned short field; } __repair_view2
         frame = (((__repair_view2_u16 *)&blinkFrameCount)->field) - 1;
     }
     if (frame != M2C_FIELD(obj, s16 *, 0x2FA)) {/*__repair_call_balance*/if(var_s0){
-        func_80032B14(obj, (u16)frame);}else{
-        func_80032B14(obj, (u16)frame);}
+        updatePinPoses(obj, (u16)frame);}else{
+        updatePinPoses(obj, (u16)frame);}
     }
     __repair_var_v0_1 = var_s0 ^ 1; 
     return __repair_var_v0_1;

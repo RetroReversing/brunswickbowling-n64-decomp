@@ -11,7 +11,8 @@ typedef struct {
 } Data;
 typedef struct { u8 pad[200]; Data *data; } Obj;
 
-void func_80046F80(Obj *arg0, u8 *arg1, u16 arg2, u16 arg3, u16 arg4) {
+/* Moves every tile in the rows named `name` by (dx, dy, dz). Pass 0 moves each tile once and marks it with flag 8 so shared tiles don't move twice; pass 1 clears the marks. */
+void func_80046F80(Obj *obj, u8 *name, u16 dx, u16 dy, u16 dz) {
     s32 pass;
     s32 i;
     s32 j;
@@ -19,21 +20,21 @@ void func_80046F80(Obj *arg0, u8 *arg1, u16 arg2, u16 arg3, u16 arg4) {
     for (pass = 0;; pass++) {
         if (pass < 2) {
             for (i = 0;; i++) {
-                if (i < arg0->data->rowCount) {
-                    if (arg0->data->rows[i].name < arg0->data->nameCount
-                        && stringCompare((u8 *) arg0->data->names[arg0->data->rows[i].name].name, arg1) == 0) {
-                        u16 *list = &arg0->data->list[arg0->data->rows[i].first];
-                        Tile *tiles = &arg0->data->tiles[arg0->data->bases[i]];
+                if (i < obj->data->rowCount) {
+                    if (obj->data->rows[i].name < obj->data->nameCount
+                        && stringCompare((u8 *) obj->data->names[obj->data->rows[i].name].name, name) == 0) {
+                        u16 *list = &obj->data->list[obj->data->rows[i].first];
+                        Tile *tiles = &obj->data->tiles[obj->data->bases[i]];
 
-                        for (j = 0; j < arg0->data->rows[i].count; j++) {
+                        for (j = 0; j < obj->data->rows[i].count; j++) {
                             s32 k = *list++;
                             if (pass == 0) {
                                 Tile *t = (Tile *) ((k << 4) + (s32) tiles);
                                 if (!(t->flags & 8)) {
                                     t->flags |= 8;
-                                    t->x += arg2;
-                                    t->y += arg3;
-                                    t->z += arg4;
+                                    t->x += dx;
+                                    t->y += dy;
+                                    t->z += dz;
                                 }
                             } else {
                                 tiles[k].flags &= ~8;
@@ -49,4 +50,3 @@ void func_80046F80(Obj *arg0, u8 *arg1, u16 arg2, u16 arg3, u16 arg4) {
         break;
     }
 }
-

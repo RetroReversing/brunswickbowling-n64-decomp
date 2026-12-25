@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800474F0();                            /* extern */
+M2C_UNK resetObjectTransform();                            /* extern */
 
 /* Initializes dst from src's fields at +0x44 and +0xC8, sets its type at +0xA4, and zeroes its values at +0x7C, +0x80 and +0x84. */ void func_80047328(void *dst, void *src, s32 objType) {
   f32 lit_0p0;
     M2C_FIELD(dst, s32 *, 0xA4) = objType;
     do { M2C_FIELD(dst, s32 *, 0xC8) = (s32) M2C_FIELD(src, s32 *, 0xC8); } while (0);
     M2C_FIELD(dst, s32 *, 0x44) = (s32) M2C_FIELD(src, s32 *, 0x44);
-    func_800474F0();
+    resetObjectTransform();
     lit_0p0 = 0.0f;
     M2C_FIELD(dst, f32 *, 0x84) = lit_0p0;
     M2C_FIELD(dst, f32 *, 0x80) = lit_0p0;

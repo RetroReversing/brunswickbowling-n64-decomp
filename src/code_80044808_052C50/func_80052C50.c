@@ -17,7 +17,7 @@ extern u32 D_800A2E80[];
 s32 allocHeapBytes();
 s32 releaseHeapBlock();
 
-s32 func_80052C50(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, u32 *m)
+/* Builds a DEFLATE (inflate) Huffman lookup table from code lengths, writing the root table to t and the root bit count to m; returns 0 on success, 1 if out of memory, 2 for an incomplete set, 6 for an over-subscribed one. */ s32 func_80052C50(u32 *b, u32 n, u32 s, u16 *d, u16 *e, struct huft **t, u32 *m)
 {
     u32 a;
     u32 el;

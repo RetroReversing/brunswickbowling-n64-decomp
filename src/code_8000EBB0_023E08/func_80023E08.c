@@ -6,8 +6,8 @@ typedef struct Menu { char pad0[0x14]; s16 x; s16 y; s32 unk18; s32 unk1C; s16 u
 
 void listInsertAfter(void *item, void **head);
 void setActiveObject(void *obj, void *item, s32 arg);
-extern MenuItem D_80081CE8[];
-extern char tempoEventObj[];
+extern MenuItem playerDetailItems[];
+extern char tempoCurrentEvent[];
 
 static __inline__ void place(MenuItem *item, s32 px, s32 py, s16 top) {
     item->unk3A = top;
@@ -15,22 +15,23 @@ static __inline__ void place(MenuItem *item, s32 px, s32 py, s16 top) {
     item->y = py;
 }
 
-void func_80023E08(Menu *menu, s32 x, s32 y, s32 z, s32 count) {
+/* Lays out a menu at the given origin: sizes it to its widest item, links the first itemCount items into its list and stacks them 10 pixels apart, then makes the menu active. */
+void func_80023E08(Menu *menu, s32 originX, s32 originY, s32 top, s32 itemCount) {
     Slot slots[5];
     void *head;
     MenuItem *item;
-    s16 width;
+    s16 maxWidth;
     s32 i;
     MenuItem *scan;
-    s32 w;
+    s32 width;
     s32 startY;
 
-    width = 0;
-    menu->unk22 = x;
-    x += 10;
-    startY = y;
-    menu->unk24 = y;
-    y += 5;
+    maxWidth = 0;
+    menu->unk22 = originX;
+    originX += 10;
+    startY = originY;
+    menu->unk24 = originY;
+    originY += 5;
     menu->unk18 = 1;
     menu->unk20 = 0xF0;
     menu->x = 0x280;
@@ -38,12 +39,12 @@ void func_80023E08(Menu *menu, s32 x, s32 y, s32 z, s32 count) {
     menu->unk2C = 0;
     menu->y = 0x3D;
     i = 0;
-    scan = D_80081CE8;
+    scan = playerDetailItems;
     while (1) {
-    if (i < count) {
-        w = scan->width;
-        if (width < w) {
-            width = w;
+    if (i < itemCount) {
+        width = scan->width;
+        if (maxWidth < width) {
+            maxWidth = width;
         }
         scan++;
         i++;
@@ -53,8 +54,8 @@ void func_80023E08(Menu *menu, s32 x, s32 y, s32 z, s32 count) {
     }
     i = 0;
     while (1) {
-    if (i < count) {
-        item = &D_80081CE8[i];
+    if (i < itemCount) {
+        item = &playerDetailItems[i];
         slots[1].p = item;
         slots[4].p = item;
         slots[3].p = item;
@@ -62,16 +63,15 @@ void func_80023E08(Menu *menu, s32 x, s32 y, s32 z, s32 count) {
         listInsertAfter(item, &head);
         slots[2].p = slots[3].p;
         slots[0].p = slots[1].p;
-        place(item, menu->x + x, menu->y + y, z - 0x14);
-        y += 10;
+        place(item, menu->x + originX, menu->y + originY, top - 0x14);
+        originY += 10;
         i++;
     } else {
         break;
     }
     }
-    y += 5;
-    menu->unk28 = y - startY;
-    menu->unk26 = z;
-    setActiveObject(tempoEventObj, D_80081CE8, 0);
+    originY += 5;
+    menu->unk28 = originY - startY;
+    menu->unk26 = top;
+    setActiveObject(tempoCurrentEvent, playerDetailItems, 0);
 }
-

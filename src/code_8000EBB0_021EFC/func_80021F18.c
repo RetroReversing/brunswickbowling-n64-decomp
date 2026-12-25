@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void unlinkListNode(void *); /* matched callee */
 void startVoiceRequest(void *, s32); /* matched callee */
-extern M2C_UNK D_8008C864;
+extern M2C_UNK ballVoiceRequest;
 
 /* Runs the handler for eventId in the object's handler table, if one is registered, and signals the voice request. */ s32 func_80021F18(void *obj, s32 arg1, s32 eventId) {
     M2C_UNK (*temp_v0)();
@@ -32,7 +32,7 @@ extern M2C_UNK D_8008C864;
         base = obj;
         do {
             if (eventId == M2C_FIELD(base, s32 *, i * 4 + 0x24)) {
-                startVoiceRequest(&D_8008C864, 1);
+                startVoiceRequest(&ballVoiceRequest, 1);
                 unlinkListNode(obj);
                 temp_v0 = M2C_FIELD(base, M2C_UNK (**)(), i * 4 + 0x30);
                 if (temp_v0 != NULL) {

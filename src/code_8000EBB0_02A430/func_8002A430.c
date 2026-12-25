@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setSlotSelection();
-s32 func_80029C2C();
+s32 rebuildSlotCycle();
 s32 toggleSlotBit();
 s32 resetSlotMenu();
 s32 runSlotSetupEffects();
@@ -32,14 +32,14 @@ extern u8 slotCycleIndex[];
         selected = *(s32 *)((s8 *)menu + 0x40);
         if (selected != 0) {
             setSlotSelection(menu, D_800899F8[selected], 1);
-            func_80029C2C(menu);
+            rebuildSlotCycle(menu);
         }
         break;
     case 0x20E:
         selected = *(s32 *)((s8 *)menu + 0x40);
         if (selected != 0) {
             setSlotSelection(menu, D_800899EC[selected], 1);
-            func_80029C2C(menu);
+            rebuildSlotCycle(menu);
         }
         break;
     case 0x20F:

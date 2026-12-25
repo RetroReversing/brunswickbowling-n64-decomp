@@ -22,19 +22,19 @@ s32 findLowestSetBit();
 s32 updateSoundVoice();
 extern char D_80082F00[];
 extern char gameState[];
-extern s32 *D_8008BA98;
+extern s32 *emptyRootList;
 extern char voiceSlotBase[];
-extern char D_8008E9B0[];
+extern char voiceSlotFlags[];
 extern s32 blinkTimer;
 extern char emptyRootObject7[];
 
 struct GS { char pad[0x14]; s32 f14; };
-void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
+/* Initialises a sound voice object, starting the voice tables if requested, and links it into the voice list. */ void func_80038EF0(void *voice, s8 priority, s32 start) {
     char *__base_D_8008E9B0;
     s32 *stack_slots[12];
 
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    if (arg2 != 0) {
+    M2C_FIELD(voice, s32 *, 0x18) = start;
+    if (start != 0) {
         if (((struct GS *) gameState)->f14 == 0) {
             ((struct GS *) gameState)->f14 = blinkTimer;
         }
@@ -42,16 +42,16 @@ void func_80038EF0(void *arg0, s8 arg1, s32 arg2) {
         loadVoiceTables(voiceSlotBase);
         updateSoundVoice(emptyRootObject7);
     }
-    stack_slots[2] = arg0;
-    stack_slots[8] = arg0;
-    stack_slots[6] = arg0;
-    stack_slots[10] = D_8008BA98;
-    listInsertAfter(arg0, &stack_slots[10]);
-    __base_D_8008E9B0 = D_8008E9B0;
+    stack_slots[2] = voice;
+    stack_slots[8] = voice;
+    stack_slots[6] = voice;
+    stack_slots[10] = emptyRootList;
+    listInsertAfter(voice, &stack_slots[10]);
+    __base_D_8008E9B0 = voiceSlotFlags;
     stack_slots[4] = stack_slots[6];
     stack_slots[0] = stack_slots[2];
-    M2C_FIELD(arg0, s8 *, 0x14) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(((findLowestSetBit(__base_D_8008E9B0, M2C_FIELD(arg0, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);
+    M2C_FIELD(voice, s8 *, 0x14) = priority;
+    M2C_FIELD(voice, s32 *, 0x1C) = 1;
+    M2C_FIELD(voice, s32 *, 0x20) = (s32) M2C_FIELD(((findLowestSetBit(__base_D_8008E9B0, M2C_FIELD(voice, s8 *, 0x14) & 0xFF) * 4) + __base_D_8008E9B0), s32 *, 0xC);
 }
 

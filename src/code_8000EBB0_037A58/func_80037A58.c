@@ -10,19 +10,19 @@ typedef struct {
     s32 sounds[16];
 } Bank;
 
-extern s16 D_8008C9C8;
+extern s16 nextVoiceSlot;
 extern s32 blinkTimer;
 s32 countVoiceChannelsForSound(s32);
 s16 claimVoiceSlot(Bank *, s32, s16);
 
-s16 func_80037A58(Bank *bank, s32 arg1) {
-    s16 i;
+/* Finds a voice slot for a request, starting after the last slot used; skips slots still playing or stamped this blink, steals the rest, and claims the one found. */ s16 func_80037A58(Bank *bank, s32 request) {
+    s16 probe;
     s16 slot;
-    for (i = 1;; i++) {
-        if (i >= 0x11) {
+    for (probe = 1;; probe++) {
+        if (probe >= 0x11) {
             return -1;
         }
-        slot = (D_8008C9C8 + i) % 16;
+        slot = (nextVoiceSlot + probe) % 16;
         if (bank->voices[slot] != NULL) {
             if (countVoiceChannelsForSound(bank->sounds[slot]) != 0) {
                 continue;
@@ -36,9 +36,9 @@ s16 func_80037A58(Bank *bank, s32 arg1) {
         }
         break;
     }
-    if (i < 0x11) {
-        D_8008C9C8 = slot;
-        return claimVoiceSlot(bank, arg1, slot);
+    if (probe < 0x11) {
+        nextVoiceSlot = slot;
+        return claimVoiceSlot(bank, request, slot);
     }
     return -1;
 }

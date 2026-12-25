@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 /* Candidate source: group aliases by their observed base object. */
-extern char controlSetSprite[];
-extern char D_8008CEB0[];
-s32 func_80024124();
+extern char hudPanelSprite[];
+extern char panelFont[];
+s32 drawHudPanelFrame();
 s32 queueRecordDraw();
 s32 drawTextLine();
 
@@ -21,24 +21,24 @@ struct __menu_state {
     u8 pad8[4];
     s32 *items;
 };
-extern struct __menu_state D_80089238;
+extern struct __menu_state hudMenu;
 
-void func_800465A4(void *arg0) {
-    s32 item;
+/* Draws the HUD panel centred on anchor (x at +0x14, y at +0x16), then the selected menu item's label in it. */ void func_800465A4(void *anchor) {
+    s32 selectedItem;
     s32 lines[2];
-    int temp;
-    u16 y_input;
-    struct __screen_state *screen;
+    int panelX;
+    u16 anchorY;
+    struct __screen_state *panel;
 
-    func_80024124();
-    screen = (struct __screen_state *)controlSetSprite;
-    y_input = *(u16 *)((s8 *)arg0 + 0x16);
-    temp = (*(u16 *)((s8 *)arg0 + 0x14)) + ((s32)(0x15E - screen->width) >> 1);
-    screen->x = (s16)temp;
-    screen->y = y_input + ((s32)(0x8A - screen->height) >> 1);
-    queueRecordDraw((s32)screen);
-    item = D_80089238.items[D_80089238.index];
-    lines[0] = item;
-    drawTextLine(D_8008CEB0, 7, 1, 0x140, 0x23, item);
+    drawHudPanelFrame();
+    panel = (struct __screen_state *)hudPanelSprite;
+    anchorY = *(u16 *)((s8 *)anchor + 0x16);
+    panelX = (*(u16 *)((s8 *)anchor + 0x14)) + ((s32)(0x15E - panel->width) >> 1);
+    panel->x = (s16)panelX;
+    panel->y = anchorY + ((s32)(0x8A - panel->height) >> 1);
+    queueRecordDraw((s32)panel);
+    selectedItem = hudMenu.items[hudMenu.index];
+    lines[0] = selectedItem;
+    drawTextLine(panelFont, 7, 1, 0x140, 0x23, selectedItem);
 }
 

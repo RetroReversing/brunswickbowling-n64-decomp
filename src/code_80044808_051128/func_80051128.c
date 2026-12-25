@@ -16,22 +16,22 @@ typedef s32 M2C_UNK32;
 
 s32 *heapAllocAligned(s32, M2C_UNK, M2C_UNK);          /* extern */
 M2C_UNK addTypeTwoListEntry(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern s32 scoreHeap;
-extern M2C_UNK D_8009CE10;
+extern s32 sceneHeap;
+extern M2C_UNK blackFillObj;
 extern s32 drawQueueBase;
 extern s32 drawQueueCount;
 extern s32 recordCount;
-extern M2C_UNK func_80051398;
+extern M2C_UNK flushDrawQueue;
 
 /* Resets the draw queue, allocates its storage from the score heap, and registers the queue's callback. */ void func_80051128(void) {
     s32 *queueBlock;
 
     drawQueueCount = 0;
     recordCount = 0;
-    queueBlock = heapAllocAligned(scoreHeap, 0x5460, 8);
+    queueBlock = heapAllocAligned(sceneHeap, 0x5460, 8);
     if (queueBlock != NULL) {
         drawQueueBase = *queueBlock;
     }
-    addTypeTwoListEntry(&func_80051398, &D_8009CE10, 0x3FD2);
+    addTypeTwoListEntry(&flushDrawQueue, &blackFillObj, 0x3FD2);
 }
 

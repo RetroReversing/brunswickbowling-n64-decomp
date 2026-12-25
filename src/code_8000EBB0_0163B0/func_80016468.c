@@ -2,13 +2,13 @@
 #line 1 "func.c"
 extern u8 pinScoringResetFlag;
 extern char pendingVoice[];
-s32 func_800244FC();
+s32 buildGameMenu();
 typedef struct { u8 pad[0x1E]; u8 m1E; } O;
 
-s32 func_80016468(O *o, char ch, s32 a2, s32 key) {
-    if (pinScoringResetFlag == 1 && key == 0x209 && (o->m1E == 0 || ch == o->m1E)) {
-        pendingVoice[0x30] = ch;
-        func_800244FC(pendingVoice, 0);
+/* When the pin scoring reset flag is set and the key is 0x209 with a matching entry character, stores the character in pendingVoice and opens the game menu. Returns 0 if handled, else 1. */ s32 func_80016468(O *entry, char keyChar, s32 unusedArg, s32 keyCode) {
+    if (pinScoringResetFlag == 1 && keyCode == 0x209 && (entry->m1E == 0 || keyChar == entry->m1E)) {
+        pendingVoice[0x30] = keyChar;
+        buildGameMenu(pendingVoice, 0);
         return 0;
     }
     return 1;

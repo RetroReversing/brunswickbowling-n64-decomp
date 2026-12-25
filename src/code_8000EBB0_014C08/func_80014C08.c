@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-
 typedef struct {
     f64 x;
     f64 y;
@@ -17,30 +16,31 @@ typedef struct {
     s32 iz;
 } PlaneCorner;
 
+/* Builds the plane through triangle a, b, c: stores its normal (edge cross product) and offset d, then records the corner of the 0/1 cube that lies furthest against the normal, in ix, iy, iz. */
 void func_80014C08(PlaneCorner *plane, Vec3d a, Vec3d b, Vec3d c) {
-    Vec3d u;
-    Vec3d v;
-    Vec3d n;
-    f32 best;
+    Vec3d edgeAB;
+    Vec3d edgeAC;
+    Vec3d normal;
+    f32 minDist;
     f32 dist;
     s32 i;
     s32 j;
     s32 k;
 
-    u.x = b.x - a.x;
-    u.y = b.y - a.y;
-    u.z = b.z - a.z;
-    v.x = c.x - a.x;
-    v.y = c.y - a.y;
-    v.z = c.z - a.z;
-    n.x = u.y * v.z - u.z * v.y;
-    n.y = u.z * v.x - u.x * v.z;
-    n.z = u.x * v.y - u.y * v.x;
-    plane->x = n.x;
-    plane->y = n.y;
-    plane->z = n.z;
-    plane->d = n.x * a.x + n.y * a.y + n.z * a.z;
-    best = 1.0e14f;
+    edgeAB.x = b.x - a.x;
+    edgeAB.y = b.y - a.y;
+    edgeAB.z = b.z - a.z;
+    edgeAC.x = c.x - a.x;
+    edgeAC.y = c.y - a.y;
+    edgeAC.z = c.z - a.z;
+    normal.x = edgeAB.y * edgeAC.z - edgeAB.z * edgeAC.y;
+    normal.y = edgeAB.z * edgeAC.x - edgeAB.x * edgeAC.z;
+    normal.z = edgeAB.x * edgeAC.y - edgeAB.y * edgeAC.x;
+    plane->x = normal.x;
+    plane->y = normal.y;
+    plane->z = normal.z;
+    plane->d = normal.x * a.x + normal.y * a.y + normal.z * a.z;
+    minDist = 1.0e14f;
     i = 0;
     while (1) {
         if (i >= 2) {
@@ -57,8 +57,8 @@ void func_80014C08(PlaneCorner *plane, Vec3d a, Vec3d b, Vec3d c) {
                     break;
                 }
                 dist = i * plane->x + j * plane->y + k * plane->z;
-                if (dist < best) {
-                    best = dist;
+                if (dist < minDist) {
+                    minDist = dist;
                     plane->ix = i;
                     plane->iy = j;
                     plane->iz = k;
@@ -70,4 +70,3 @@ void func_80014C08(PlaneCorner *plane, Vec3d a, Vec3d b, Vec3d c) {
         i++;
     }
 }
-

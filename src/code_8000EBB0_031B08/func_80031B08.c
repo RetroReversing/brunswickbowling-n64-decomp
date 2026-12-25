@@ -18,9 +18,9 @@ typedef struct {
     u8 unk49;
 } Match;
 
-s32 func_80012700(PlayerRec *player, void *rules, s32 mode, u8 frame, s32 index, s32 roll);
+s32 simulateSeededGame(PlayerRec *player, void *rules, s32 mode, u8 frame, s32 index, s32 roll);
 void recordScoreEvent(PlayerRec *player, s32 kind, s32 value, s32 target);
-void func_8003051C(Match *match, s32 player, s32 slot, s32 unused);
+void assignPlayerSlot(Match *match, s32 player, s32 slot, s32 unused);
 s32 findTiebreakPartner(Match *match, s32 player);
 void sortPlayerOrder(Match *match, u8 count, u8 *order);
 extern s32 playerCount;
@@ -40,6 +40,9 @@ static __inline__ s32 pairNeedsRoll(Match *match, s32 a, s32 b) {
     return match->unk49 == playerNames[a].unk42 && isTied(&playerNames[a]) && isTied(&playerNames[b]);
 }
 
+/* Rolls the tiebreakers for the current match mode: a single roll for each player who
+   needs one (modes 1-3), or a roll for each tied pair (modes 4-5 and the final rounds 6-9),
+   recording each score event, then re-sorts the player order. */
 void func_80031B08(Match *match) {
     switch (match->mode) {
     case 1:
@@ -53,9 +56,9 @@ void func_80031B08(Match *match) {
             }
             if (needsRoll(match, &playerNames[playerOrder[i]])) {
                 playerCount = 1;
-                func_8003051C(match, playerOrder[i], 0, 0);
+                assignPlayerSlot(match, playerOrder[i], 0, 0);
                 recordScoreEvent(&playerNames[playerOrder[i]], match->mode,
-                                 func_80012700(&playerNames[playerOrder[i]], match->unk14, match->mode, match->unk49, playerOrder[i], 0), -1);
+                                 simulateSeededGame(&playerNames[playerOrder[i]], match->unk14, match->mode, match->unk49, playerOrder[i], 0), -1);
             }
             i++;
         }
@@ -82,10 +85,10 @@ void func_80031B08(Match *match) {
                 b = playerOrder[i ^ 1];
             }
             if (pairNeedsRoll(match, a, b)) {
-                func_8003051C(match, a, 0, 0);
-                func_8003051C(match, b, 1, 0);
-                scoreA = func_80012700(&playerNames[a], match->unk14, match->mode, match->unk49, a, 0);
-                scoreB = func_80012700(&playerNames[b], match->unk14, match->mode, match->unk49, b, 0);
+                assignPlayerSlot(match, a, 0, 0);
+                assignPlayerSlot(match, b, 1, 0);
+                scoreA = simulateSeededGame(&playerNames[a], match->unk14, match->mode, match->unk49, a, 0);
+                scoreB = simulateSeededGame(&playerNames[b], match->unk14, match->mode, match->unk49, b, 0);
                 recordScoreEvent(&playerNames[a], match->mode, scoreA, scoreB);
                 recordScoreEvent(&playerNames[b], match->mode, scoreB, scoreA);
             }
@@ -105,12 +108,12 @@ void func_80031B08(Match *match) {
         a = playerOrder[match->playerTotal - 1];
         b = playerOrder[match->playerTotal - 2];
         playerCount = 2;
-        func_8003051C(match, a, 0, 0);
-        func_8003051C(match, b, 1, 0);
+        assignPlayerSlot(match, a, 0, 0);
+        assignPlayerSlot(match, b, 1, 0);
         i = 0;
         do {
-            scoreA = func_80012700(&playerNames[a], match->unk14, match->mode, 1, a, i);
-            scoreB = func_80012700(&playerNames[b], match->unk14, match->mode, 1, b, i);
+            scoreA = simulateSeededGame(&playerNames[a], match->unk14, match->mode, 1, a, i);
+            scoreB = simulateSeededGame(&playerNames[b], match->unk14, match->mode, 1, b, i);
             i++;
         } while (scoreA == scoreB);
         recordScoreEvent(&playerNames[a], match->mode, scoreA, scoreB);

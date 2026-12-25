@@ -19,7 +19,8 @@ typedef struct {
 extern ScoreRec *scoreRecords;
 extern ScoreRec *D_8009DA74;
 
-ScoreRec *func_8005087C(u8 *arg0) {
+/* Looks up the score record for a player name (up to 8 bytes). Returns the matching record and makes it the current one, refreshing its value from ROM when its flags ask for it; returns 0 if no record matches. */
+ScoreRec *func_8005087C(u8 *playerName) {
     char name[8];
     u32 i;
     ScoreRec *rec;
@@ -27,10 +28,10 @@ ScoreRec *func_8005087C(u8 *arg0) {
 
     memsetBytes(name, 0, 8);
     for (i = 0; i < 8; i++) {
-        if (arg0[i] == 0) {
+        if (playerName[i] == 0) {
             break;
         }
-        name[i] = arg0[i];
+        name[i] = playerName[i];
     }
     i = 0;
     rec = scoreRecords;
@@ -47,4 +48,3 @@ ScoreRec *func_8005087C(u8 *arg0) {
     }
     return 0;
 }
-

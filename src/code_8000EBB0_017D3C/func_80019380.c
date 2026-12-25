@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
 extern s32 currentPlayer;
-extern char playerNameTable[];
+extern char playerEntries[];
 extern s32 D_8008397C;
 extern s32 blinkTimer;
 
@@ -24,7 +24,7 @@ extern s32 blinkTimer;
     void *entry;
     void *player;
 
-    __base_D_80081AD0 = playerNameTable;
+    __base_D_80081AD0 = playerEntries;
     player = (__base_D_80081AD0)[currentPlayer];
     if (((M2C_FIELD(player, u8 *, 0x18) ^ 1) == 0) && (D_8008397C == 0) && (msgType == 0x208) && ((button & 0xFF) == M2C_FIELD(player, u8 *, 0x2C))) {
         entry = entries + (M2C_FIELD(entries, s16 *, 0x20) * 4);

@@ -21,7 +21,7 @@ M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32
 extern s32 statsEnabled;
 extern M2C_UNK D_8008C250;
 extern M2C_UNK D_8008C2D0;
-extern M2C_UNK blankEntry;
+extern M2C_UNK blankTextImg;
 extern M2C_UNK assignControllerText;
 extern s32 hudSuppressFlag;
 extern M2C_UNK hudRec;
@@ -34,7 +34,7 @@ extern M2C_UNK hudRec;
     drawHudHeaderBars(0, 0x38);
     drawHudRec(&hudRec, 0, 0x11, 0, 0x280, 0x27, 0x20, 0x20, 0x40, 0, 0);
     if (rowOneValue != 0) {
-        drawTextLine(&blankEntry, 0, 1, 0x140, 0x12, rowOneValue);
+        drawTextLine(&blankTextImg, 0, 1, 0x140, 0x12, rowOneValue);
     }
     if (rowTwoValue != 0) {
         drawTextLine(&assignControllerText, 0, 1, 0x140, 0x22, rowTwoValue);

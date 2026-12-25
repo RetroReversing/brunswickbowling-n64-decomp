@@ -44,15 +44,17 @@ static __inline__ void show(Widget *w, f64 dy) {
     w->y += dy;
 }
 
-void func_800452EC(Screen *s) {
+/* Slides the screen's widgets between their two positions, 72.74 units apart, and
+ * flips the screen's position flag. Each widget is made visible as it moves. */
+void func_800452EC(Screen *screen) {
     f64 dy;
     s32 i;
 
     dy = 72.74f;
-    if (s->flag != 0) {
+    if (screen->flag != 0) {
         dy = -72.74f;
     }
-    s->flag = !s->flag;
+    screen->flag = !screen->flag;
     show(&D_800951F0, dy);
     show(&D_80095124, dy);
     show(&D_80095454, dy);

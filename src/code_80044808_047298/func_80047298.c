@@ -17,9 +17,9 @@ M2C_UNK clearAnimEntry(void *);                      /* extern */
 M2C_UNK releaseAssetEntries();                            /* extern */
 M2C_UNK freeFromScoreHeap(s32, s32);                    /* extern */
 M2C_UNK freeScoreRecordBuffer(void *, M2C_UNK *);           /* extern */
-extern M2C_UNK D_80079AB8;
+extern M2C_UNK meshTypeTag;
 extern s32 slotHeapBlock;
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 
 typedef struct { u8 pad_0[0xC4]; s32 initialValue; void * activeEntry; } ActiveSlot;
 
@@ -33,12 +33,12 @@ void func_80047298(void *slot) {
         if (M2C_FIELD(entry, s32 *, 0x3C) != 0) {
             clearAnimEntry(entry);
             if (slotHeapBlock != 0) {
-                freeFromScoreHeap(scoreHeap, slotHeapBlock);
+                freeFromScoreHeap(sceneHeap, slotHeapBlock);
             }
             slotHeapBlock = 0;
             M2C_FIELD(((ActiveSlot *) slot)->activeEntry, s32 *, 0x20) = (s32) ((ActiveSlot *) slot)->initialValue;
         }
-        freeScoreRecordBuffer(slot + 4, &D_80079AB8);
+        freeScoreRecordBuffer(slot + 4, &meshTypeTag);
         ((ActiveSlot *) slot)->activeEntry = NULL;
     }
 }

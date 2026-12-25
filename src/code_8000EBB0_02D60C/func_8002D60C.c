@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK drawScoreboard();                            /* extern */
 M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK initBackdrop(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK continueLabel;
 extern M2C_UNK assignControllerText;
 extern M2C_UNK hudRec;
 
 /* Shows the HUD record, redraws the score sheets, then draws the "continue" label at its fixed position. */ void func_8002D60C(void) {
-    func_80045200(&hudRec, 1);
+    initBackdrop(&hudRec, 1);
     drawScoreboard();
     drawTextLine(&assignControllerText, 0, 2, 0x253, 0xD4, &continueLabel);
 }

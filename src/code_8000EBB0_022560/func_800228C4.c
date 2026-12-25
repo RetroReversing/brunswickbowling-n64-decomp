@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 
 extern char containerObjectType[];
 extern char D_80075A90[];
-extern char D_800890E8[];
+extern char legalScreenObj[];
 
 typedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_D_800890E8;
-/* Sets up the list head at D_800890E8: makes it its own empty list and sets its +0x10 slot (the second store overwrites the first). */ void func_800228C4(void) {
+/* Sets up the list head at legalScreenObj: makes it its own empty list and sets its +0x10 slot (the second store overwrites the first). */ void func_800228C4(void) {
     void *temp_v0;
 
     do {
-    ((PtrRec_D_800890E8 *) D_800890E8)->f10 = containerObjectType;
-    temp_v0 = D_800890E8 + 8;
+    ((PtrRec_D_800890E8 *) legalScreenObj)->f10 = containerObjectType;
+    temp_v0 = legalScreenObj + 8;
     M2C_FIELD(temp_v0, void **, 4) = temp_v0;
-    ((PtrRec_D_800890E8 *) D_800890E8)->f8 = temp_v0;
-    ((PtrRec_D_800890E8 *) D_800890E8)->f10 = D_80075A90;
+    ((PtrRec_D_800890E8 *) legalScreenObj)->f8 = temp_v0;
+    ((PtrRec_D_800890E8 *) legalScreenObj)->f10 = D_80075A90;
     } while (0);
 }
 

@@ -35,7 +35,7 @@ extern char D_800746F4[];
 s32 nextTurnWraps(PinRecords *, s32);
 void formatDollarAmount(s32, char *);
 void sprintfToBuffer(char *, char *, ...);
-void func_8002A890(s32 *, s32 *, s32, char *, char *, char *, char *, s32);
+void queueFourLineMessage(s32 *, s32 *, s32, char *, char *, char *, char *, s32);
 
 static inline s32 getState(PinRecords *p) {
     return p->unk30;
@@ -43,99 +43,99 @@ static inline s32 getState(PinRecords *p) {
 static inline s32 isTrue(s32 x) {
     return x != 0;
 }
+/* Builds the four-line skins result message for the end of a turn, picking the variant from the skins state, and shows it for 5000 ticks. */
 void func_80019750(void) {
-    char sp20[0x20];
-    char sp40[0x40];
-    char sp80[0x40];
-    char spC0[0x40];
-    char sp100[0x40];
-    s32 wraps;
-    PinRecords *p;
-    s32 flag;
-    char *s;
-    s32 n;
-    u8 *name;
+    char amountText[0x20];
+    char line1[0x40];
+    char line2[0x40];
+    char line3[0x40];
+    char line4[0x40];
+    s32 turnWraps;
+    PinRecords *skinsRec;
+    s32 hasCarry;
+    char *skinSuffix;
+    s32 skinCount;
+    u8 *playerName;
 
-    wraps = 0;
+    turnWraps = 0;
     if (nextTurnWraps(&playerPinRecords, currentPlayer) != 0 || playerPinRecords.unk30 == 2) {
-        wraps = 1;
+        turnWraps = 1;
     }
-    if (wraps != 0) {
-        p = &playerPinRecords;
-        switch (getState(p)) {
+    if (turnWraps != 0) {
+        skinsRec = &playerPinRecords;
+        switch (getState(skinsRec)) {
         case 1:
-            flag = 0;
-            if (p->unk8 != 0) {
-                flag = isTrue(p->unk28 != 1);
+            hasCarry = 0;
+            if (skinsRec->unk8 != 0) {
+                hasCarry = isTrue(skinsRec->unk28 != 1);
             }
-            if (flag) {
-                formatDollarAmount(p->unk1C, sp20);
-                sprintfToBuffer(sp40, D_80074624);
-                sprintfToBuffer(sp80, D_8007463C);
-                n = p->unk18;
-                if (n >= 2) {
-                    s = D_80074640;
+            if (hasCarry) {
+                formatDollarAmount(skinsRec->unk1C, amountText);
+                sprintfToBuffer(line1, D_80074624);
+                sprintfToBuffer(line2, D_8007463C);
+                skinCount = skinsRec->unk18;
+                if (skinCount >= 2) {
+                    skinSuffix = D_80074640;
                 } else {
-                    s = D_8007463C;
+                    skinSuffix = D_8007463C;
                 }
-                sprintfToBuffer(spC0, D_80074644, n, s, sp20);
-                sprintfToBuffer(sp100, D_80074658);
+                sprintfToBuffer(line3, D_80074644, skinCount, skinSuffix, amountText);
+                sprintfToBuffer(line4, D_80074658);
             } else {
-                formatDollarAmount(p->unk24, sp20);
-                sprintfToBuffer(sp40, D_80074678, playerNames[p->unk10].text);
-                sprintfToBuffer(sp80, D_8007463C);
-                sprintfToBuffer(spC0, D_8007468C, playerNames[p->unk10].text);
-                n = p->unk20;
-                if (n >= 2) {
-                    s = D_80074640;
+                formatDollarAmount(skinsRec->unk24, amountText);
+                sprintfToBuffer(line1, D_80074678, playerNames[skinsRec->unk10].text);
+                sprintfToBuffer(line2, D_8007463C);
+                sprintfToBuffer(line3, D_8007468C, playerNames[skinsRec->unk10].text);
+                skinCount = skinsRec->unk20;
+                if (skinCount >= 2) {
+                    skinSuffix = D_80074640;
                 } else {
-                    s = D_8007463C;
+                    skinSuffix = D_8007463C;
                 }
-                sprintfToBuffer(sp100, D_80074694, n, s, sp20);
+                sprintfToBuffer(line4, D_80074694, skinCount, skinSuffix, amountText);
             }
             break;
         case 2:
-            formatDollarAmount(p->unk1C, sp20);
-            name = playerNames[currentPlayer].text;
-            sprintfToBuffer(sp40, D_800746A8, name);
-            sprintfToBuffer(sp80, D_8007463C);
-            n = p->unk18;
-            if (n >= 2) {
-                s = D_80074640;
+            formatDollarAmount(skinsRec->unk1C, amountText);
+            playerName = playerNames[currentPlayer].text;
+            sprintfToBuffer(line1, D_800746A8, playerName);
+            sprintfToBuffer(line2, D_8007463C);
+            skinCount = skinsRec->unk18;
+            if (skinCount >= 2) {
+                skinSuffix = D_80074640;
             } else {
-                s = D_8007463C;
+                skinSuffix = D_8007463C;
             }
-            sprintfToBuffer(spC0, D_800746BC, n, s, sp20);
-            sprintfToBuffer(sp100, D_800746D4);
+            sprintfToBuffer(line3, D_800746BC, skinCount, skinSuffix, amountText);
+            sprintfToBuffer(line4, D_800746D4);
             break;
         case 0:
-            formatDollarAmount(p->unk1C, sp20);
-            if (p->unk8 != 0) {
-                sprintfToBuffer(sp40, D_80074624);
-                sprintfToBuffer(sp80, D_8007463C);
-                n = p->unk18;
-                if (n >= 2) {
-                    s = D_80074640;
+            formatDollarAmount(skinsRec->unk1C, amountText);
+            if (skinsRec->unk8 != 0) {
+                sprintfToBuffer(line1, D_80074624);
+                sprintfToBuffer(line2, D_8007463C);
+                skinCount = skinsRec->unk18;
+                if (skinCount >= 2) {
+                    skinSuffix = D_80074640;
                 } else {
-                    s = D_8007463C;
+                    skinSuffix = D_8007463C;
                 }
-                sprintfToBuffer(spC0, D_80074644, n, s, sp20);
-                sprintfToBuffer(sp100, D_80074658);
+                sprintfToBuffer(line3, D_80074644, skinCount, skinSuffix, amountText);
+                sprintfToBuffer(line4, D_80074658);
             } else {
-                sprintfToBuffer(sp40, D_800746F4, p->unk2C + 1);
-                sprintfToBuffer(sp80, D_8007463C);
-                n = p->unk18;
-                if (n >= 2) {
-                    s = D_80074640;
+                sprintfToBuffer(line1, D_800746F4, skinsRec->unk2C + 1);
+                sprintfToBuffer(line2, D_8007463C);
+                skinCount = skinsRec->unk18;
+                if (skinCount >= 2) {
+                    skinSuffix = D_80074640;
                 } else {
-                    s = D_8007463C;
+                    skinSuffix = D_8007463C;
                 }
-                sprintfToBuffer(spC0, D_800746BC, n, s, sp20);
-                sprintfToBuffer(sp100, D_800746D4);
+                sprintfToBuffer(line3, D_800746BC, skinCount, skinSuffix, amountText);
+                sprintfToBuffer(line4, D_800746D4);
             }
             break;
         }
-        func_8002A890(&blinkContainer, &blinkListHead, 0x1388, sp40, sp80, spC0, sp100, 0);
+        queueFourLineMessage(&blinkContainer, &blinkListHead, 0x1388, line1, line2, line3, line4, 0);
     }
 }
-

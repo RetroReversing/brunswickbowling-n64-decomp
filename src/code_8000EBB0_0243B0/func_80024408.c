@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800233FC();
+s32 refreshScrollWindow();
 
 /* Runs the tempo event update for this object, using the value stored at +0x20. */ void func_80024408(void *tempo) {
-    func_800233FC(tempo, M2C_FIELD(tempo, s16 *, 0x20));
+    refreshScrollWindow(tempo, M2C_FIELD(tempo, s16 *, 0x20));
 }
 

@@ -14,38 +14,38 @@ typedef struct {
     s16 unk18, unk1A, unk1C, unk1E, unk20, unk22;
 } Obj8001FCF0;
 
+/* Copies one 16-pixel strip of the background into grid cell (row, col). The source column depends on which bounds band col falls in; flag selects the second strip of the pair. */
 void func_8001FCF0(Obj8001FCF0 *grid, s16 row, s16 col, s32 flag) {
-    s32 src;
-    s32 sub;
-    u8 *base;
-    TileSlot *slot;
-    s32 x;
+    s32 srcOffset;
+    s32 subTileX;
+    u8 *tileBase;
+    TileSlot *tileSlot;
+    s32 tileX;
 
     if (row == 0) {
         if (col >= grid->unk18) {
-            src = 0x40;
+            srcOffset = 0x40;
             if (col < grid->unk1A) {
-                src = 0x60;
+                srcOffset = 0x60;
             }
         } else {
-            src = 0x20;
+            srcOffset = 0x20;
         }
     } else {
         if (col < grid->unk1C || grid->unk22 < col) {
-            src = 0;
+            srcOffset = 0;
         } else if (col < grid->unk1E || grid->unk20 < col) {
-            src = 0x80;
+            srcOffset = 0x80;
         } else {
-            src = 0xA0;
+            srcOffset = 0xA0;
         }
     }
-    x = col >> 4;
-    sub = col & 0xF;
-    base = (u8 *) D_80083980;
-    slot = (TileSlot *) (x * 8 + row * 0x50 + base);
+    tileX = col >> 4;
+    subTileX = col & 0xF;
+    tileBase = (u8 *) D_80083980;
+    tileSlot = (TileSlot *) (tileX * 8 + row * 0x50 + tileBase);
     if (flag != 0) {
-        src += 0x10;
+        srcOffset += 0x10;
     }
-    copyTileRun(slot->layer, 0, src, slot->row, sub * 0x10, 0x10);
+    copyTileRun(tileSlot->layer, 0, srcOffset, tileSlot->row, subTileX * 0x10, 0x10);
 }
-

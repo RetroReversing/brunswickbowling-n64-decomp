@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001F59C(void *);                      /* extern */
+M2C_UNK buildSlotDetailMenu(void *);                      /* extern */
 M2C_UNK stepTween(void *);                      /* extern */
 s32 getCurrentEventIndex();                                /* extern */
 
@@ -24,7 +24,7 @@ s32 getCurrentEventIndex();                                /* extern */
     eventIndex = getCurrentEventIndex();
     if ((eventIndex >= 0) && (eventIndex != M2C_FIELD(obj, s32 *, 0x50))) {
         M2C_FIELD(obj, s32 *, 0x50) = eventIndex;
-        func_8001F59C(obj);
+        buildSlotDetailMenu(obj);
     }
     stepTween(obj);
 }

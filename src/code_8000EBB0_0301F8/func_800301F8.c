@@ -24,16 +24,17 @@ extern u8 playerOrder[];
 extern u8 D_80081A6C[];
 extern PointsConfig pointsConfigTable[];
 void sortPlayerOrder();
-void func_800300D0();
+void awardRoundScores();
 void copyMemory();
 s32 calcPlacePoints();
 void recordStatForSlots();
 
+/* Advances the game's phase (state) and sets the per-player timers for the new phase. Phase 4 copies the player order, and the points for the places after the current count are recorded. */
 void func_800301F8(Game *game)
 {
     s32 i;
     s32 count;
-    s32 v;
+    s32 reload;
 
     count = game->count;
     i = 0;
@@ -43,7 +44,7 @@ void func_800301F8(Game *game)
     game->state++;
     if ((game->mode ^ 1) == 0) {
         if (game->state == 1) {
-            func_800300D0(game);
+            awardRoundScores(game);
             game->state = 4;
         }
     }
@@ -52,8 +53,8 @@ void func_800301F8(Game *game)
     case 2:
     case 3:
         game->count = 100;
-        v = game->rank + 1;
-        game->timerReload = v;
+        reload = game->rank + 1;
+        game->timerReload = reload;
         break;
     case 4:
         game->count = game->extra * 2 + 6;
@@ -102,4 +103,3 @@ void func_800301F8(Game *game)
         i++;
     }
 }
-

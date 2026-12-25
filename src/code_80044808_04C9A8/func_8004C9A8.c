@@ -4,18 +4,18 @@ typedef struct Node { u32 base; struct Node *next; s32 pad8; s32 size; } Node;
 typedef struct Blk { u32 addr; s32 pad4; s32 pad8; s32 size; u16 gen; s16 pad12; void *owner; } Blk;
 typedef struct Heap { s32 pad; Node *next; } Heap;
 
-s32 func_80050EA4();
+s32 dumpHeapRecords();
 void *poolPop(s32);
 s32 poolPush(s32, void *);
 s32 func_800716BC(Node *, void *, u32);
 extern u16 D_8009C790;
-extern s32 scoreHeap;
-extern s32 D_8009DB00;
+extern s32 sceneHeap;
+extern s32 heapDumpEnabled;
 
 /* Allocates size bytes from heap at the given alignment: finds a free gap in the node list, or returns NULL. */ void *func_8004C9A8(Heap *heap, s32 size, s32 align) {
     Node *node = heap->next;
     s32 alignMask = -align;
-    Blk *blk = poolPop(scoreHeap);
+    Blk *blk = poolPop(sceneHeap);
     u32 addr;
 
     if (blk != NULL) {
@@ -33,11 +33,11 @@ extern s32 D_8009DB00;
             }
             node = node->next;
         }
-        if ((s32)heap == scoreHeap) {
-            D_8009DB00 = -1;
-            func_80050EA4();
+        if ((s32)heap == sceneHeap) {
+            heapDumpEnabled = -1;
+            dumpHeapRecords();
         }
-        poolPush(scoreHeap, blk);
+        poolPush(sceneHeap, blk);
         return NULL;
 found:
         blk->addr = addr;

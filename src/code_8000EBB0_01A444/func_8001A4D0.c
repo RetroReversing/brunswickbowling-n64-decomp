@@ -48,149 +48,151 @@ typedef struct {
 } Arg;
 
 extern Rec8AB10 playerPinRecords;
-extern Entry *playerNameTable[];
+extern Entry *playerEntries[];
 extern s32 currentPlayer;
 extern s32 D_80092788[];
 extern s16 D_80082D52;
 extern s32 D_80082EF0;
 extern s32 tallyDisabled;
 extern s32 rollTallyPending;
-extern s32 D_80082044;
+extern s32 lastVoiceId;
 extern char D_800823A8[];
 extern char D_800824F8[];
 extern char blinkListHead[];
 extern char D_8008CB50[];
-extern char D_800926E8[];
+extern char animFileBuf[];
 
 s32 randRange(s32);
 void scoreSplitLeave(Arg *, s32);
-void func_80019750(void);
+void showSkinsMessage(void);
 s32 nextTurnWraps(Rec8AB10 *, s32);
-void func_80038924(void *, s32);
+void loadPlayerAnimSet(void *, s32);
 void syncEntryTable(void *);
 void getSubObjectBytes(void *, u8 *, u8 *);
-void func_800149E4(void *);
-void func_80016868(void *);
+void setCurrentCamera(void *);
+void advanceTurnState(void *);
 
-void func_8001A4D0(Arg *arg0) {
-    u8 sp10;
-    u8 sp11;
-    s32 temp_s2;
-    s32 flag;
-    s32 flag2;
-    s32 last;
-    s32 flag3;
-    Obj *entry;
-    s32 value;
+/* Picks the announcer cue for the current pinfall (cue->unk1A: 1 normal, 2/3 strike-style,
+   -1/-2 gutter-style, 0 none), queues the matching voice line, and plays it. */
+void func_8001A4D0(Arg *cue) {
+    u8 hasVoice;
+    u8 voiceId;
+    s32 coinFlip;
+    s32 highScore;
+    s32 lastTurn;
+    s32 hasCarry;
+    s32 hasCarryElse;
+    Obj *curObj;
+    s32 choice;
 
-    temp_s2 = randRange(2);
-    scoreSplitLeave(arg0, D_80082D52);
+    coinFlip = randRange(2);
+    scoreSplitLeave(cue, D_80082D52);
     if (playerPinRecords.count != 0) {
-        func_80019750();
+        showSkinsMessage();
     }
-    arg0->unk1A = D_80092788[0] = 0;
+    cue->unk1A = D_80092788[0] = 0;
     if (playerPinRecords.count != 0) {
-        last = 0;
-        entry = playerNameTable[currentPlayer]->obj;
+        lastTurn = 0;
+        curObj = playerEntries[currentPlayer]->obj;
         if (nextTurnWraps(&playerPinRecords, currentPlayer) != 0 || playerPinRecords.unk30 == 2) {
-            last = 1;
+            lastTurn = 1;
         }
-        if (last != 0) {
-            if (entry->unk118 != 0) {
-                flag = 0;
+        if (lastTurn != 0) {
+            if (curObj->unk118 != 0) {
+                highScore = 0;
                 if (playerPinRecords.unk24 > 0x124F8 || playerPinRecords.unk20 >= 7) {
-                    flag = 1;
+                    highScore = 1;
                 }
-                arg0->unk1A = flag ? randRange(2) + 2 : 1;
+                cue->unk1A = highScore ? randRange(2) + 2 : 1;
             } else {
-                arg0->unk1A = -1;
+                cue->unk1A = -1;
             }
-        } else if (entry->unk118 != 0) {
-            flag2 = 0;
+        } else if (curObj->unk118 != 0) {
+            hasCarry = 0;
             if (playerPinRecords.unk4 != 0 || playerPinRecords.unk8 != 0) {
-                flag2 = 1;
+                hasCarry = 1;
             }
-            arg0->unk1A = flag2 == 0 ? randRange(3) >= 2 : 1;
+            cue->unk1A = hasCarry == 0 ? randRange(3) >= 2 : 1;
         } else {
-            flag3 = 0;
+            hasCarryElse = 0;
             if (playerPinRecords.unk4 != 0 || playerPinRecords.unk8 != 0) {
-                flag3 = 1;
+                hasCarryElse = 1;
             }
-            if (flag3 == 0) {
-                arg0->unk1A = randRange(3) >= 2 ? -1 : 0;
+            if (hasCarryElse == 0) {
+                cue->unk1A = randRange(3) >= 2 ? -1 : 0;
             } else {
-                arg0->unk1A = -1;
+                cue->unk1A = -1;
             }
         }
     } else if (tallyDisabled == 0) {
-        if (arg0->unk18 > 0) {
-            if (arg0->unk14 < 0 && arg0->unk16 == 0) {
-                arg0->unk1A = 0;
-            } else if (arg0->unk14 < 2 && arg0->unk16 == 0) {
-                if (temp_s2 != 0 && rollTallyPending != 0) {
-                    arg0->unk1A = 1;
+        if (cue->unk18 > 0) {
+            if (cue->unk14 < 0 && cue->unk16 == 0) {
+                cue->unk1A = 0;
+            } else if (cue->unk14 < 2 && cue->unk16 == 0) {
+                if (coinFlip != 0 && rollTallyPending != 0) {
+                    cue->unk1A = 1;
                 }
-            } else if (arg0->unk14 < 3 && arg0->unk16 == 1) {
-                arg0->unk1A = 1;
-            } else if (arg0->unk16 == 2 || arg0->unk14 >= 3) {
-                arg0->unk1A = 2;
+            } else if (cue->unk14 < 3 && cue->unk16 == 1) {
+                cue->unk1A = 1;
+            } else if (cue->unk16 == 2 || cue->unk14 >= 3) {
+                cue->unk1A = 2;
             }
-            if (arg0->unk1A < 3) {
-                Obj *obj = playerNameTable[currentPlayer]->obj;
+            if (cue->unk1A < 3) {
+                Obj *obj = playerEntries[currentPlayer]->obj;
                 VtEntry *ve = &obj->vt->e[8];
                 if (ve->func((char *) obj + ve->delta, -1)->unk4 == 0x12C) {
-                    arg0->unk1A = 3;
+                    cue->unk1A = 3;
                 }
-                if (arg0->unk1A < 3 && arg0->unk16 == 3) {
-                    arg0->unk1A = 3;
+                if (cue->unk1A < 3 && cue->unk16 == 3) {
+                    cue->unk1A = 3;
                 }
             }
-        } else if (arg0->unk18 == -2) {
-            if (arg0->unk16 != 0) {
-                arg0->unk1A = -2;
+        } else if (cue->unk18 == -2) {
+            if (cue->unk16 != 0) {
+                cue->unk1A = -2;
             } else {
-                arg0->unk1A = -1;
+                cue->unk1A = -1;
             }
         } else {
-            arg0->unk1A = arg0->unk18;
+            cue->unk1A = cue->unk18;
         }
     }
-    if (arg0->unk1A != 0) {
-        switch (arg0->unk1A) {
+    if (cue->unk1A != 0) {
+        switch (cue->unk1A) {
         case 1:
-            value = randRange(5);
-            if (value == D_80082EF0) {
-                value = (value + 1) % 5;
+            choice = randRange(5);
+            if (choice == D_80082EF0) {
+                choice = (choice + 1) % 5;
             }
-            func_80038924(D_8008CB50, value + 3);
-            D_80082EF0 = value;
+            loadPlayerAnimSet(D_8008CB50, choice + 3);
+            D_80082EF0 = choice;
             break;
         case 2:
-            func_80038924(D_8008CB50, 8);
+            loadPlayerAnimSet(D_8008CB50, 8);
             break;
         case 3:
-            func_80038924(D_8008CB50, 9);
+            loadPlayerAnimSet(D_8008CB50, 9);
             break;
         case -1:
-            func_80038924(D_8008CB50, randRange(2) + 0xA);
+            loadPlayerAnimSet(D_8008CB50, randRange(2) + 0xA);
             break;
         case -2:
-            func_80038924(D_8008CB50, 0xC);
+            loadPlayerAnimSet(D_8008CB50, 0xC);
             break;
         }
-        syncEntryTable(D_800926E8);
-        arg0->unk1C = 1;
+        syncEntryTable(animFileBuf);
+        cue->unk1C = 1;
     }
-    if (arg0->unk1A != 0) {
-        getSubObjectBytes(D_800926E8, &sp10, &sp11);
-        if (sp10 != 0) {
-            D_80082044 = sp11;
-            func_800149E4(D_800823A8);
+    if (cue->unk1A != 0) {
+        getSubObjectBytes(animFileBuf, &hasVoice, &voiceId);
+        if (hasVoice != 0) {
+            lastVoiceId = voiceId;
+            setCurrentCamera(D_800823A8);
         } else {
-            func_800149E4(D_800824F8);
+            setCurrentCamera(D_800824F8);
         }
     } else {
-        func_80016868(blinkListHead);
+        advanceTurnState(blinkListHead);
     }
 }
 

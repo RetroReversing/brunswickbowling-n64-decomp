@@ -1,24 +1,25 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern u8 D_80076B40[];
+extern u8 pinBitTable[];
 
 static __inline__ s16 addPin(s32 m, s16 pins, s32 i) {
     if ((pins >> (14 - i)) & 1) {
-        m |= D_80076B40[i];
+        m |= pinBitTable[i];
     }
     return m;
 }
 
-s32 func_8002BD80(s16 arg0) {
+/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) match a split leave pattern: a standing front pin with the pins behind it knocked down, tested for each front pin in the rack. Returns 0 when pin 0 (bit 0x4000) is still standing. */
+s32 func_8002BD80(s16 pins) {
     s16 mask = 0;
     s32 i;
     s32 j;
     s16 front;
     s16 back;
 
-    if (!(arg0 & 0x4000)) {
+    if (!(pins & 0x4000)) {
         for (i = 0; i < 10; i++) {
-            mask = addPin(mask, arg0, i);
+            mask = addPin(mask, pins, i);
         }
         for (i = 0; i < 5; i++) {
             front = (1 << (i + 2)) + 1;
@@ -34,4 +35,3 @@ s32 func_8002BD80(s16 arg0) {
     }
     return 0;
 }
-

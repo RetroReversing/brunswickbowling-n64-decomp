@@ -39,11 +39,11 @@ static inline void unlink(Node *n) {
     n->next->prev = n->prev;
     n->prev->next = n->next;
 }
-void func_800192F4(List *arg0) {
+/* Hides the blink sprite: sets the flag, moves the sprite off screen at x=240 and resets its frame, then unlinks the blink node from the list if it is still on it. */ void func_800192F4(List *blinkList) {
     D_80092788.v = 1;
     blinkSprite.x = 0xF0;
     blinkSprite.frame = 0;
-    if (contains(arg0, &D_80083950)) {
+    if (contains(blinkList, &D_80083950)) {
         unlink(&D_80083950);
     }
 }

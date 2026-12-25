@@ -2,8 +2,8 @@
 #line 1 "func.c"
 typedef struct { f64 d[3]; } V3;
 void normalizeVec3d(f64 *);
-void func_80032374(void *, void *);
-void * func_80032744(void *, s32, s32);
+void applyBallDeflection(void *, void *);
+void * startCameraView(void *, s32, s32);
 void memsetBytes(f64 *, s32, s32);
 extern f64 D_80077858;
 extern f64 D_80077860;
@@ -48,8 +48,8 @@ extern f64 D_80077868;
     *(u16 *)((char *)obj + 0x358) = *(u16 *)((char *)rec + 0xA);
     *(u16 *)((char *)obj + 0x35A) = *(u16 *)((char *)rec + 0xC);
     if (applyExtra != 0) {
-        func_80032374(obj, rec);
+        applyBallDeflection(obj, rec);
     }
-    func_80032744(obj, 0, applyExtra);
+    startCameraView(obj, 0, applyExtra);
 }
 

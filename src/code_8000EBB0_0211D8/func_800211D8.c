@@ -10,13 +10,13 @@ typedef struct {
     SaveSlot slots[6];
 } SaveFile;
 
-void func_800211D8(SaveFile *arg0, s32 arg1) {
-    s32 i;
+/* Deletes a save slot: shifts the slots after it down by one, clears the last slot, and queues the controller-pak operation that writes the save header. */ void func_800211D8(SaveFile *saveFile, s32 slotIdx) {
+    s32 idx;
 
-    for (i = arg1; i < 5; i++) {
-        arg0->slots[i] = *(arg0->slots + i + 1);
+    for (idx = slotIdx; idx < 5; idx++) {
+        saveFile->slots[idx] = *(saveFile->slots + idx + 1);
     }
-    memsetBytes(&arg0->slots[5], 0, sizeof(SaveSlot));
-    runPfsSlotOpWithWait(pfsOpState, (u8 *)arg0 + 0x1680, 0, -1);
+    memsetBytes(&saveFile->slots[5], 0, sizeof(SaveSlot));
+    runPfsSlotOpWithWait(pfsOpState, (u8 *)saveFile + 0x1680, 0, -1);
 }
 

@@ -1,26 +1,28 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern f32 D_8009C690[];
-extern f32 D_8009C710;
-extern f32 D_8009C714;
-extern f32 D_8009C718;
-extern f32 D_8009C71C;
+extern f32 viewProjMatrix[];
+extern f32 screenScaleX;
+extern f32 screenScaleY;
+extern f32 screenOffsetX;
+extern f32 screenOffsetY;
 
-void func_80048324(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
-    f32 x, y, z, w;
+/* Transforms the point (x, y, z) by the view-projection matrix and writes its screen
+   position (screenX, screenY) and depth. Points with w == 0 get a fixed fallback value. */
+void func_80048324(f32 x, f32 y, f32 z, f32 *screenX, f32 *screenY, f32 *depth) {
+    f32 tx, ty, tz, tw;
 
-    x = D_8009C690[0] * arg0 + D_8009C690[4] * arg1 + D_8009C690[8] * arg2 + D_8009C690[12];
-    y = D_8009C690[1] * arg0 + D_8009C690[5] * arg1 + D_8009C690[9] * arg2 + D_8009C690[13];
-    z = D_8009C690[2] * arg0 + D_8009C690[6] * arg1 + D_8009C690[10] * arg2 + D_8009C690[14];
-    w = D_8009C690[3] * arg0 + D_8009C690[7] * arg1 + D_8009C690[11] * arg2 + D_8009C690[15];
-    if (w != 0.0f) {
-        *arg5 = z / w;
-        *arg3 = x / w * D_8009C710 + D_8009C718;
-        *arg4 = y / w * D_8009C714 + D_8009C71C;
+    tx = viewProjMatrix[0] * x + viewProjMatrix[4] * y + viewProjMatrix[8] * z + viewProjMatrix[12];
+    ty = viewProjMatrix[1] * x + viewProjMatrix[5] * y + viewProjMatrix[9] * z + viewProjMatrix[13];
+    tz = viewProjMatrix[2] * x + viewProjMatrix[6] * y + viewProjMatrix[10] * z + viewProjMatrix[14];
+    tw = viewProjMatrix[3] * x + viewProjMatrix[7] * y + viewProjMatrix[11] * z + viewProjMatrix[15];
+    if (tw != 0.0f) {
+        *depth = tz / tw;
+        *screenX = tx / tw * screenScaleX + screenOffsetX;
+        *screenY = ty / tw * screenScaleY + screenOffsetY;
     } else {
-        *arg3 = 10.0f;
-        *arg4 = 10.0f;
-        *arg5 = 10.0f;
+        *screenX = 10.0f;
+        *screenY = 10.0f;
+        *depth = 10.0f;
     }
 }
 

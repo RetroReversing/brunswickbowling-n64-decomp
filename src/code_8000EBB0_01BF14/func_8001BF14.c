@@ -3,7 +3,7 @@
 s32 drainActiveList(void *);
 s32 listInsertAfter(void *, void **);
 s32 layoutNameMenu(s32, s32, s32, s32);
-s32 func_80034244(s32 *);
+s32 enterIdleMatchState(s32 *);
 extern s32 gameState;
 
 /* Retires the finished queue entry and starts the next one; when none is left, drains the active list or resets the shared state. */ void func_8001BF14(void *queue) {
@@ -35,6 +35,6 @@ extern s32 gameState;
         drainActiveList(queue);
         return;
     }
-    func_80034244(&gameState);
+    enterIdleMatchState(&gameState);
 }
 

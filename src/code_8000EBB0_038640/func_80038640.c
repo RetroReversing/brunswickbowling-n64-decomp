@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 s32 strcpy();
 extern char slotCodeTable[];
 extern s32 currentPlayer;
-extern s32 playerNameTable[];
+extern s32 playerEntries[];
 
 /* Writes the label for a slot: slots 0-6 copy a two-letter code from slotCodeTable; later slots get a number-and-letter label. Also reports the current player's flag. */ void func_80038640(s32 slot, void *label, s32 *isCodeLabel, s32 *playerFlag) {
     s32 codeOffset;
 
-    *playerFlag = M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24);
+    *playerFlag = M2C_FIELD(playerEntries[currentPlayer], s32 *, 0x24);
     if (slot < 7) {
         *isCodeLabel = 1;
         codeOffset = slot * 3;

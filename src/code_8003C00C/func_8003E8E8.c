@@ -6,7 +6,7 @@ extern s32 spriteTag;
 extern s32 controlSetName1;
 extern s32 controlSetName2;
 extern s32 controlSetName3;
-extern s32 controlSetSprite;
+extern s32 hudPanelSprite;
 
 /* Sets up a control-set sprite group once: frees the old group, points the name list at the three control-set names, loads the first sprite and centers it horizontally. */
 void func_8003E8E8(void *group)
@@ -19,8 +19,8 @@ void func_8003E8E8(void *group)
         *((void **) (((s8 *) group) + 0x2C)) = &controlSetName2;
         *((s32 *) (((s8 *) group) + 0)) = 4;
         *((void **) (((s8 *) group) + 0x30)) = &controlSetName3;
-        initSprite(&controlSetSprite, *((s32 **) (((s8 *) group) + 0x28)), &spriteTag, 0);
-        *((s16 *) (((s8 *) &controlSetSprite) + 0x12)) = 0x3D;
-        *((s16 *) (((s8 *) &controlSetSprite) + 0x10)) = (s16) (((s32) (0x15E - *((u16 *) (((s8 *) &controlSetSprite) + 0x16))) >> 1) + 0xF0);
+        initSprite(&hudPanelSprite, *((s32 **) (((s8 *) group) + 0x28)), &spriteTag, 0);
+        *((s16 *) (((s8 *) &hudPanelSprite) + 0x12)) = 0x3D;
+        *((s16 *) (((s8 *) &hudPanelSprite) + 0x10)) = (s16) (((s32) (0x15E - *((u16 *) (((s8 *) &hudPanelSprite) + 0x16))) >> 1) + 0xF0);
     }
 }

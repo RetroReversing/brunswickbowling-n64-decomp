@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 queueItem();
-s32 func_80023780();
-s32 func_800238B4();
+s32 moveTempoSelectionDown();
+s32 moveTempoSelectionUp();
 s32 startVoiceRequest();
-extern char D_80082F78[];
+extern char entryQueue[];
 extern s32 D_80082FA8;
 extern char sharedVoiceRequest[];
 
@@ -30,15 +30,15 @@ extern char sharedVoiceRequest[];
             temp_v0 = M2C_FIELD(arg0, s32 (**)(void), 0x38);
             if ((temp_v0 == NULL) || (temp_v0() != 0)) {
                 startVoiceRequest(sharedVoiceRequest, 1);
-                queueItem(D_80082F78, M2C_FIELD(arg0, s32 *, 0x34));
+                queueItem(entryQueue, M2C_FIELD(arg0, s32 *, 0x34));
             }
         }
         return 0;
     case 0x20f:
-        func_800238B4(arg0);
+        moveTempoSelectionUp(arg0);
         return 0;
     case 0x210:
-        func_80023780(arg0);
+        moveTempoSelectionDown(arg0);
         return 0;
     }
     return 1;

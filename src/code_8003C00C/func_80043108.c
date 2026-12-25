@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 void randRange(s32);
-void func_8003A1C0(void);
+void initRoundSprites(void);
 void initAiIndexTable(void);
 void emptyRoundModeHook(s32);
 void func_8003B24C(s32);
@@ -36,7 +36,7 @@ extern s8 D_8008F307;
             D_8008F307 = 0;
         }
     }
-    func_8003A1C0();
+    initRoundSprites();
     initAiIndexTable();
     emptyRoundModeHook(mode);
     func_8003B24C(mode);

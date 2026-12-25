@@ -15,7 +15,7 @@
 /* identical to func_8008098C in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80027AE0 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E4D3C in WIN BACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800233B0 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to unlinkAllListNodes in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80029B8C in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D10C in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800919AC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */

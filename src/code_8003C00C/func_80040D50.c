@@ -63,7 +63,7 @@ extern char D_800795C4[];
 extern char D_800795D8[];
 extern s32 D_80083A70;
 extern char scoreScreenObj[];
-extern char D_8008CEB0[];
+extern char panelFont[];
 extern char assignControllerText[];
 extern char selectMenuEntries[];
 extern char selectMenuText[];
@@ -98,7 +98,7 @@ extern char bitEntryTable[];
 
     slot = slotIndex;
     i = 0;
-    source = D_8008CEB0;
+    source = panelFont;
     kind = 6;
     entry = selectMenuEntries;
     text = selectMenuText;

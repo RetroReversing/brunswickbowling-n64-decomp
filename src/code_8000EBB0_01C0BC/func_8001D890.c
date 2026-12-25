@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 queueItem();
 s32 defaultMessageHandler();
 s32 startVoiceRequest();
-extern char D_80082F78[];
+extern char entryQueue[];
 extern char D_800833B0[];
 extern char D_8008C894[];
 
@@ -27,7 +27,7 @@ extern char D_8008C894[];
         result = defaultMessageHandler(client, param & 0xFF);
     } else {
         startVoiceRequest(D_8008C894, 0);
-        queueItem(D_80082F78, D_800833B0);
+        queueItem(entryQueue, D_800833B0);
         result = 0;
     }
     return result;

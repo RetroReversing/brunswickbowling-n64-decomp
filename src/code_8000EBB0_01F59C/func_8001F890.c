@@ -22,9 +22,9 @@ typedef struct {
 SlotRecord *getSlotRecord();
 char *getSlotAddress();
 void initMenuRecord();
-void func_8001F59C();
-void func_80023634();
-void func_8001F340();
+void buildSlotDetailMenu();
+void initListMenu();
+void openPlayerSlot();
 void confirmDeleteSlot();
 void openDeleteGameConfirm();
 extern char D_80075780[];
@@ -44,9 +44,9 @@ static __inline__ s32 slotEmpty(SlotRecord *record) {
     return record->name0 == 0 && record->name1 == 0;
 }
 
-void func_8001F890(void *menu) {
-    s32 i;
-    s32 count;
+/* Builds the save-slot select menu (load, delete or delete-all, chosen by which message object is passed): lists each used slot, using its name or points config, and sets the menu title. */ void func_8001F890(void *menu) {
+    s32 slotIdx;
+    s32 entryCount;
     char *title;
     void (*handler)();
     void *back;
@@ -54,9 +54,9 @@ void func_8001F890(void *menu) {
 
     initMenuRecord();
     *(s32 *)((char *)menu + 0x50) = 0;
-    func_8001F59C(menu);
+    buildSlotDetailMenu(menu);
     if (menu == messageObjA) {
-        handler = func_8001F340;
+        handler = openPlayerSlot;
         title = D_80075780;
         back = D_800833B0;
     } else if (menu == messageObjB) {
@@ -68,22 +68,22 @@ void func_8001F890(void *menu) {
         handler = openDeleteGameConfirm;
         back = 0;
     }
-    count = 0;
-    i = count;
+    entryCount = 0;
+    slotIdx = entryCount;
     while (1) {
-        if (i >= 6) {
+        if (slotIdx >= 6) {
             break;
         }
-        record = getSlotRecord(saveStream, i);
+        record = getSlotRecord(saveStream, slotIdx);
         if (!slotEmpty(record)) {
-        D_800993E0[count].text = record->busy ? getSlotAddress(saveStream, i, 0) + 2 : pointsConfigTable[record->type].name;
-        D_800993E0[count].extra = menu != messageObjA ? D_80083280 : 0;
-        D_800993E0[count].handler = handler;
-        D_800993E0[count].height = 0x14;
-        count++;
+        D_800993E0[entryCount].text = record->busy ? getSlotAddress(saveStream, slotIdx, 0) + 2 : pointsConfigTable[record->type].name;
+        D_800993E0[entryCount].extra = menu != messageObjA ? D_80083280 : 0;
+        D_800993E0[entryCount].handler = handler;
+        D_800993E0[entryCount].height = 0x14;
+        entryCount++;
         }
-        i++;
+        slotIdx++;
     }
-    func_80023634(menu, title, D_800993E0, count, back, 0);
+    initListMenu(menu, title, D_800993E0, entryCount, back, 0);
 }
 

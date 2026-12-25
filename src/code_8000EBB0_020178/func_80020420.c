@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 /* Starts match mode once the game is ready and no player-id clash or pending flag blocks it; otherwise cancels via cancelMatchStart. */
 
 s32 blinkListProcess();
-s32 func_8001B71C();
+s32 activateEntryQueue();
 s32 cancelMatchStart();
 s32 isPlayerIdFree();
 extern s32 blinkListHead;
-extern s32 D_80082F78;
+extern s32 entryQueue;
 extern char matchModeState[];
 extern char sentinelRootObject[];
 
@@ -48,7 +48,7 @@ __shared_return_0:
         (*(s32 *)(startParams + 0x50)) = 2;
         (*(s32 *)(startParams + 0x54)) = 0;
         (*(s32 *)(startParams + 0x58)) = 0;
-        func_8001B71C(&D_80082F78, startParams);
+        activateEntryQueue(&entryQueue, startParams);
         {
 goto __shared_return_0;
 }

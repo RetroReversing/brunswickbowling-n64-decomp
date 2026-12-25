@@ -19,8 +19,8 @@ s32 queueSequenceNode();
 s32 forwardToTarget();
 s32 setRandomSeed();
 s32 startVoiceRequest();
-extern s32 tempoEventObj;
-extern char D_80082F78[];
+extern s32 tempoCurrentEvent;
+extern char entryQueue[];
 extern char D_8008C894[];
 extern char D_8008C8AC[];
 
@@ -31,7 +31,7 @@ extern char D_8008C8AC[];
     void *node;
 
     if (msgType == 0x20A) {
-        if (tempoEventObj == obj) {
+        if (tempoCurrentEvent == obj) {
             setRandomSeed(-1);
             handled = 1;
             if (M2C_FIELD(obj, s32 *, 0x20) != 0) {
@@ -47,11 +47,11 @@ extern char D_8008C8AC[];
                     startVoiceRequest(D_8008C894, 1);
                     node = M2C_FIELD(obj, void **, 0x34);
                     if ((node == NULL) || (temp_v0_2 = M2C_FIELD(node, void **, 0x10), (M2C_FIELD(temp_v0_2, s32 (**)(void *), 0x44)(node + M2C_FIELD(temp_v0_2, s16 *, 0x40)) == 0))) {
-                        queueItem(D_80082F78, M2C_FIELD(obj, void **, 0x34));
+                        queueItem(entryQueue, M2C_FIELD(obj, void **, 0x34));
                         goto __shared_return_0;
                     }
-                    queueSequenceNode(D_80082F78, M2C_FIELD(obj, void **, 0x34));
-                    forwardToTarget(D_80082F78, obj);
+                    queueSequenceNode(entryQueue, M2C_FIELD(obj, void **, 0x34));
+                    forwardToTarget(entryQueue, obj);
                     goto __shared_return_0;
                 }
                 goto block_13;

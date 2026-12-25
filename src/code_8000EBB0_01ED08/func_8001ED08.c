@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern char playerRecs[];
 extern u8 tempoEventTable[];
 extern char D_800837A0[];
@@ -22,26 +22,26 @@ static inline s32 sameId(PlayerRec *r, PakId *y) {
     return x->a == y->a && x->b == y->b;
 }
 
-void func_8001ED08(Menu *self) {
+/* For the pak list menu, marks each row whose save entry is already in use by a player record with the assigned label; other rows get none. */ void func_8001ED08(Menu *self) {
     s32 index;
-    s32 found;
+    s32 isAssigned;
     s32 i;
-    PakId *entry;
+    PakId *pakId;
 
     if (self == (Menu *) D_800837A0) {
         for (index = self->first; index < lastIndex(self, self->first); index++) {
-            entry = (PakId *) getPakEntry(saveStream, index);
-            found = 0;
+            pakId = (PakId *) getPakEntry(saveStream, index);
+            isAssigned = 0;
             i = 0;
             while (1) {
-                if (i >= D_8007DA40) break;
-                if (sameId(&((PlayerRec *) playerRecs)[i], entry)) {
-                    found = 1;
+                if (i >= playerRecCount) break;
+                if (sameId(&((PlayerRec *) playerRecs)[i], pakId)) {
+                    isAssigned = 1;
                     break;
                 }
                 i++;
             }
-            setTempoEventLayout(&((Layout *) tempoEventTable)[index - self->first], found ? D_8008B038 : 0, -1, -1, 1);
+            setTempoEventLayout(&((Layout *) tempoEventTable)[index - self->first], isAssigned ? D_8008B038 : 0, -1, -1, 1);
         }
     }
 }

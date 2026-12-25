@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 playerCount;
-extern M2C_UNK playerNameTable;
+extern M2C_UNK playerEntries;
 
 /* Walks the other players in turn order from playerIdx and returns 1 once each one has finished or is waiting on the turn; returns 0 as soon as one is still busy. */ s32 func_8002DC00(void *turn, s32 playerIdx) {
     s32 nextIdx;
@@ -25,7 +25,7 @@ extern M2C_UNK playerNameTable;
     M2C_UNK *players;
 
     count = playerCount;
-    players = &playerNameTable;
+    players = &playerEntries;
 
     nextIdx = playerIdx + 1;
 for (;;)

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800215AC(void *);                      /* extern */
+M2C_UNK streamPlayerSaveData(void *);                      /* extern */
 M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK);    /* extern */
 
 /* Clears the player block's state word and its two data areas, then loads the player records from it. */ void func_80021324(void *block) {
@@ -22,6 +22,6 @@ M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK);    /* extern */
     M2C_FIELD(block, s32 *, 8) = 1;
     memsetBytes(block + 0x20, 0, 0x94C);
     memsetBytes(block + 0x12BC, 0, 0x1E0);
-    func_800215AC(block);
+    streamPlayerSaveData(block);
 }
 

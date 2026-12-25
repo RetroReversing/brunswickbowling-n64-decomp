@@ -25,9 +25,9 @@ extern f64 D_80073440[];
 extern f64 D_80073448;
 extern s32 blinkFrameCount;
 extern s32 lastBounceFrame;
-extern u8 cameraFrame[];
-/* Advances the bouncing object in cameraFrame; on hitting the floor it reflects position and velocity with damping. */ void func_80010348(void) {
-    u8 *obj = cameraFrame;
+extern u8 ballState[];
+/* Advances the bouncing object in ballState; on hitting the floor it reflects position and velocity with damping. */ void func_80010348(void) {
+    u8 *obj = ballState;
     f64 pos;
     f64 dampedVel;
     f64 accum;

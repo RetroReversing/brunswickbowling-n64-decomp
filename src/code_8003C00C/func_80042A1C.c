@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 s32 updateMainFrame(void); /* matched callee */
-M2C_UNK func_80036A8C();                            /* extern */
+M2C_UNK copyOverlayToBackBuffer();                            /* extern */
 M2C_UNK waitFrames(M2C_UNK);                     /* extern */
 extern s32 D_80082D60;
-extern s32 D_8008C5D0;
+extern s32 altStyleGlyphCount;
 extern s32 hudSuppressFlag;
 extern s16 D_8009CC3C;
 extern s16 D_8009CC4C;
@@ -50,7 +50,7 @@ extern s16 D_8009CC50;
         D_8009CC3C = 0x280;
         D_8009CC4E = 0xC8;
         D_8009CC50 = 0xF0;
-        func_80036A8C();
+        copyOverlayToBackBuffer();
     } else {
         D_8009CC3C = 0x280;
         D_8009CC4E = 0;
@@ -58,7 +58,7 @@ extern s16 D_8009CC50;
         D_8009CC4C = M2C_FIELD(hud, u16 *, 0x318) + 0xA0;
     }
     waitFrames(1);
-    D_8008C5D0 = 0xFFFF;
+    altStyleGlyphCount = 0xFFFF;
     M2C_FIELD(hud, s32 *, 0x324) = 0;
     hudSuppressFlag = 2;
 }

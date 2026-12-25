@@ -3,11 +3,11 @@
 typedef s32 (*VFn)(void *);
 typedef s32 (*VFn0)(void);
 
-extern s32 tempoEventObj;
-extern char D_8008C864[];
+extern s32 tempoCurrentEvent;
+extern char ballVoiceRequest[];
 extern char D_8008EBD0[];
 s32 startVoiceRequest(void *, s32);
-s32 func_800417A0(void *, void *);
+s32 initPlayerNameRec(void *, void *);
 
 /* Message handler for the tempo event object: for messages 0x20D, 0x20E and 0x215 it calls the matching method on its child object and plays a voice request; then runs the object's done callback if one is set. Returns nonzero when the message is not consumed. */ s32 func_80013BE8(void *arg0, s32 arg1, s32 arg2) {
     s32 handled;
@@ -17,7 +17,7 @@ s32 func_800417A0(void *, void *);
     VFn0 cb;
 
     handled = 1;
-    if (tempoEventObj == (s32)arg0) {
+    if (tempoCurrentEvent == (s32)arg0) {
         if (arg2 == 0x20D) {
             child = *(void ***)((u8 *)arg0 + 0x34);
             fn = (VFn) * (s32 *)((u8 *)*child + 0x1C);
@@ -33,12 +33,12 @@ s32 func_800417A0(void *, void *);
             fn = (VFn) * (s32 *)((u8 *)*child + 0xC);
             result = fn((u8 *)child + *(s16 *)((u8 *)*child + 0x8));
             if (result != 0) {
-                func_800417A0(D_8008EBD0, *(void **)((u8 *)arg0 + 0x34));
+                initPlayerNameRec(D_8008EBD0, *(void **)((u8 *)arg0 + 0x34));
                 handled = 0;
             }
         }
         if (handled == 0) {
-            startVoiceRequest(D_8008C864, 1);
+            startVoiceRequest(ballVoiceRequest, 1);
             cb = (VFn0) * (s32 *)((u8 *)arg0 + 0x3C);
             if (cb != 0) {
                 cb();

@@ -1,25 +1,23 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-typedef struct { s32 a, b, c, d; } Quad;
-typedef struct { s32 a, b; } Pair;
 typedef struct {
-    s32 x;
-    s32 y;
-    Quad q0;
-    Pair p0;
-    Quad q1;
-    Pair p1;
-    u8 flag;
-} Entry;
+    f64 x, y, z;
+} Vec3d;
 
-Entry *func_8001496C(Entry *self, s32 x, s32 y, s32 unused, Quad q0, Pair p0, Quad q1, Pair p1, u8 flag) {
-    self->x = x;
-    self->y = y;
-    self->q0 = q0;
-    self->p0 = p0;
-    self->q1 = q1;
-    self->p1 = p1;
-    self->flag = flag;
-    return self;
+typedef struct {
+    s32 active;
+    s32 mode;
+    Vec3d eye;
+    Vec3d target;
+    u8 flags;
+} Camera;
+
+/* Sets a camera's active flag, view mode, eye and target positions, and flags, then returns the camera. */
+Camera *func_8001496C(Camera *camera, s32 isActive, s32 viewMode, Vec3d eyePos, Vec3d targetPos, u8 viewFlags) {
+    camera->active = isActive;
+    camera->mode = viewMode;
+    camera->eye = eyePos;
+    camera->target = targetPos;
+    camera->flags = viewFlags;
+    return camera;
 }
-

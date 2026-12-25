@@ -21,7 +21,7 @@ M2C_UNK setupDisplay(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK clearSystemInitFlag();                            /* extern */
 M2C_UNK initSiMesgQueue();                            /* extern */
 M2C_UNK initCartRomSystem();                            /* extern */
-M2C_UNK func_800526C0();                            /* extern */
+M2C_UNK initGfxThread();                            /* extern */
 M2C_UNK initAudio(M2C_UNK);                     /* extern */
 M2C_UNK func_800713F0();                            /* extern */
 
@@ -31,7 +31,7 @@ M2C_UNK func_800713F0();                            /* extern */
     func_800713F0();
     initScoreNodePool(0x100);
     modeArg = videoMode & 0xFFFF;
-    func_800526C0();
+    initGfxThread();
     initCartRomSystem();
     initAudio(1);
     initHeapBuffers(modeArg, 0x4B000);

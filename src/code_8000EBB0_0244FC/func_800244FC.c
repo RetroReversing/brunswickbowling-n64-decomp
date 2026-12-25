@@ -21,121 +21,122 @@ void waitVoiceSlots();
 void loadVoiceTables();
 void updateSoundVoice();
 void startVoiceRequest();
-void func_80032EC8();
+void runGameSession();
 void listInsertAfter(Menu *, void **);
 
-extern const s32 D_8007DA40;
+extern const s32 playerRecCount;
 extern s32 currentPlayer;
 extern Name playerNames[];
-extern PlayerRec *playerNameTable[];
+extern PlayerRec *playerEntries[];
 extern s32 D_80082F00;
-extern s32 D_800898C8;
+extern s32 lastMenuFrame;
 extern MatchState matchState;
 extern s32 matchModeState;
 extern s32 statsEnabled;
 extern u8 D_8008B470[];
-extern s16 D_8008B7A0[];
+extern s16 voiceMenuEnabled[];
 extern Gs gameState;
-extern s32 D_8008C864;
+extern s32 ballVoiceRequest;
 extern s32 voiceSlotBase;
 extern s32 blinkTimer;
 extern s32 emptyRootObject7;
 extern const s32 frameCounter;
 
+/* Fills the game menu's item list with the options that apply to the current player, match state and pak save, then sizes and centers the box. */
 void func_800244FC(Menu *menu, s32 arg1) {
     Slot slots[5];
-    void *headLink;
-    s16 n;
-    s32 flag;
-    PlayerRec *rec;
-    s32 i;
-    s32 found;
-    s32 count;
-    Name *p;
+    void *listHead;
+    s16 itemIndex;
+    s32 showItem;
+    PlayerRec *player;
+    s32 nameIndex;
+    s32 hasNamedSlot;
+    s32 pakSlotCount;
+    Name *nameEntry;
 
     menu->pending = 1;
-    D_800898C8 = frameCounter;
+    lastMenuFrame = frameCounter;
     if (gameState.savedTimer == 0) {
         gameState.savedTimer = blinkTimer;
     }
     waitVoiceSlots(&D_80082F00);
     loadVoiceTables(&voiceSlotBase);
     updateSoundVoice(&emptyRootObject7);
-    startVoiceRequest(&D_8008C864, 1);
+    startVoiceRequest(&ballVoiceRequest, 1);
     if (arg1 != 0) {
-        func_80032EC8(D_8008B470, &matchModeState);
+        runGameSession(D_8008B470, &matchModeState);
         D_8008B470[0x31A] = menu->kind;
         return;
     }
     slots[1].p = menu;
     slots[4].p = menu;
     slots[3].p = menu;
-    headLink = gameState.head;
-    listInsertAfter(menu, &headLink);
+    listHead = gameState.head;
+    listInsertAfter(menu, &listHead);
     slots[2].p = slots[3].p;
     slots[0].p = slots[1].p;
 
     menu->count = 10;
     menu->x2A = 0;
     menu->items[0] = 0;
-    n = 1;
-    if (D_8008B7A0[0] != 0) {
-        n = 2;
+    itemIndex = 1;
+    if (voiceMenuEnabled[0] != 0) {
+        itemIndex = 2;
         menu->items[1] = 1;
     } else {
         menu->count--;
     }
-    menu->items[n++] = 2;
-    rec = playerNameTable[currentPlayer];
-    flag = 0;
-    if (rec->active != 0) {
-        flag = rec->type == 1;
+    menu->items[itemIndex++] = 2;
+    player = playerEntries[currentPlayer];
+    showItem = 0;
+    if (player->active != 0) {
+        showItem = player->type == 1;
     }
-    if (flag) {
-        menu->items[n++] = 3;
+    if (showItem) {
+        menu->items[itemIndex++] = 3;
     } else {
         menu->count--;
     }
-    flag = 0;
+    showItem = 0;
     if (matchState.m14 != 0) {
-        flag = matchState.m3C > 0;
+        showItem = matchState.m3C > 0;
     }
-    if (flag) {
-        menu->items[n++] = 4;
-        menu->items[n++] = 5;
+    if (showItem) {
+        menu->items[itemIndex++] = 4;
+        menu->items[itemIndex++] = 5;
     } else {
         menu->count -= 2;
     }
-    count = D_8007DA40;
-    menu->items[n++] = 6;
-    found = 0;
-    i = 0;
-    p = playerNames;
+    pakSlotCount = playerRecCount;
+    menu->items[itemIndex++] = 6;
+    hasNamedSlot = 0;
+    nameIndex = 0;
+    nameEntry = playerNames;
     do {
     for (;;) {
-        if (i < count) {
-            if ((p->type ^ 2) == 0) {
-                p++;
-                i++;
+        if (nameIndex < pakSlotCount) {
+            if ((nameEntry->type ^ 2) == 0) {
+                nameEntry++;
+                nameIndex++;
                 continue;
             } else {
-                found = 1;
+                hasNamedSlot = 1;
             }
         }
         break;
     }
     } while (0);
-    if (found) {
-        menu->items[n++] = 7;
+    if (hasNamedSlot) {
+        menu->items[itemIndex++] = 7;
     } else {
         menu->count--;
     }
     if (statsEnabled != 0) {
-        menu->items[n++] = 8;
+        menu->items[itemIndex++] = 8;
     } else {
         menu->count--;
     }
-    menu->items[n] = 9;
+    menu->items[itemIndex] = 9;
     menu->h = (menu->count + 1) * 14 + 0x1A;
     menu->y = 0x78 - (menu->h >> 1);
 }

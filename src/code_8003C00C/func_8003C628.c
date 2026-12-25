@@ -16,7 +16,7 @@ extern MenuEntry selectMenuEntries[];
 extern char selectMenuText[][32];
 extern PfsState pfsOpState;
 extern char *bitEntryTable[];
-extern char D_8008CEB0[];
+extern char panelFont[];
 extern char assignControllerText[];
 extern char D_80078838[];
 extern char D_80078844[];
@@ -48,27 +48,28 @@ static inline s32 isBusy(FormatMenu *menu) {
     return busy;
 }
 
-void func_8003C628(FormatMenu *menu) {
-    s32 event;
-    s32 i;
-    s32 n;
-    s32 close;
+/* Fills the controller pak format menu for the current state (formatting, unformatted, or pending), lays it out, and closes it once the pak is ready or steps the formatting and pending timers. */
+void func_8003C628(FormatMenu *formatMenu) {
+    s32 menuEvent;
+    s32 entryIndex;
+    s32 entryCount;
+    s32 shouldClose;
 
-    event = getCurrentEventIndex(menu);
-    for (i = 0; i < 7; i++) {
-        selectMenuEntries[i].text = selectMenuText[i];
-        selectMenuEntries[i].type = 5;
-        selectMenuEntries[i].enabled = 1;
-        selectMenuEntries[i].values = D_8008CEB0;
+    menuEvent = getCurrentEventIndex(formatMenu);
+    for (entryIndex = 0; entryIndex < 7; entryIndex++) {
+        selectMenuEntries[entryIndex].text = selectMenuText[entryIndex];
+        selectMenuEntries[entryIndex].type = 5;
+        selectMenuEntries[entryIndex].enabled = 1;
+        selectMenuEntries[entryIndex].values = panelFont;
     }
-    if (event == 1) {
-        if (menu->formatting != 0 || menu->pending != 0) {
+    if (menuEvent == 1) {
+        if (formatMenu->formatting != 0 || formatMenu->pending != 0) {
             sprintfToBuffer(selectMenuText[0], D_80078838);
-            sprintfToBuffer(selectMenuText[1], D_80078844, getPfsEntry(&pfsOpState, menu->slot));
+            sprintfToBuffer(selectMenuText[1], D_80078844, getPfsEntry(&pfsOpState, formatMenu->slot));
             sprintfToBuffer(selectMenuText[2], D_80078848);
             sprintfToBuffer(selectMenuText[3], D_8007884C);
             sprintfToBuffer(selectMenuText[4], D_8007885C);
-            sprintfToBuffer(selectMenuText[5], D_80078870, bitEntryTable[menu->slot]);
+            sprintfToBuffer(selectMenuText[5], D_80078870, bitEntryTable[formatMenu->slot]);
             selectMenuEntries[2].values = assignControllerText;
             selectMenuEntries[3].values = assignControllerText;
             selectMenuEntries[4].values = assignControllerText;
@@ -76,9 +77,9 @@ void func_8003C628(FormatMenu *menu) {
             selectMenuEntries[3].type = 7;
             selectMenuEntries[4].type = 7;
             selectMenuEntries[5].type = 7;
-            n = 6;
+            entryCount = 6;
         } else {
-            sprintfToBuffer(selectMenuText[0], D_80078878, getPfsEntry(&pfsOpState, menu->slot));
+            sprintfToBuffer(selectMenuText[0], D_80078878, getPfsEntry(&pfsOpState, formatMenu->slot));
             sprintfToBuffer(selectMenuText[1], D_8007887C);
             sprintfToBuffer(selectMenuText[2], D_8007888C);
             sprintfToBuffer(selectMenuText[3], D_80078848);
@@ -92,32 +93,31 @@ void func_8003C628(FormatMenu *menu) {
             selectMenuEntries[4].type = 7;
             selectMenuEntries[5].type = 7;
             selectMenuEntries[6].type = 7;
-            n = 7;
+            entryCount = 7;
         }
     } else {
         sprintfToBuffer(selectMenuText[0], D_800788D8);
         sprintfToBuffer(selectMenuText[1], D_800788E4);
-        sprintfToBuffer(selectMenuText[2], D_80078878, getPfsEntry(&pfsOpState, menu->slot));
-        n = 3;
+        sprintfToBuffer(selectMenuText[2], D_80078878, getPfsEntry(&pfsOpState, formatMenu->slot));
+        entryCount = 3;
     }
-    layoutSelectMenu(D_80083A70, selectMenuEntries, n);
-    close = 0;
-    if (!isBusy(menu) && (pfsOpState.status[menu->slot] != 2 || (menu->started != 0 && menu->pending == 0))) {
-        close = 1;
+    layoutSelectMenu(D_80083A70, selectMenuEntries, entryCount);
+    shouldClose = 0;
+    if (!isBusy(formatMenu) && (pfsOpState.status[formatMenu->slot] != 2 || (formatMenu->started != 0 && formatMenu->pending == 0))) {
+        shouldClose = 1;
     }
-    if (close) {
-        dispatchChildMessage(menu, 1, 0x20B, 0);
-    } else if (menu->formatting == 0) {
-        if (menu->pending != 0) {
-            if (menu->started == 0) {
-                menu->started = 1;
+    if (shouldClose) {
+        dispatchChildMessage(formatMenu, 1, 0x20B, 0);
+    } else if (formatMenu->formatting == 0) {
+        if (formatMenu->pending != 0) {
+            if (formatMenu->started == 0) {
+                formatMenu->started = 1;
             } else {
-                menu->pending--;
+                formatMenu->pending--;
             }
         }
     } else {
-        menu->formatting--;
+        formatMenu->formatting--;
     }
-    stepTween(menu);
+    stepTween(formatMenu);
 }
-

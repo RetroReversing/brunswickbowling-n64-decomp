@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef struct { s32 w[4]; } Block16;
 void mtxMultiply(void *, void *, void *);
-extern char identityMtx[];
+extern char identityMatrix[];
 
 #define POSE_SRC(off) (*(f64 *)((char *)(*(void **)((char *)obj + 0xB0)) + (off)))
 
@@ -19,19 +19,19 @@ void func_800475E8(void *obj, void *pose, s32 mirrored)
     *(void **)((char *)obj + 0xB0) = pose;
 
     copyDst = (Block16 *)&flipMtx[0][0];
-    copySrc = (Block16 *)identityMtx;
+    copySrc = (Block16 *)identityMatrix;
     do {
         *copyDst++ = *copySrc++;
-    } while (copySrc != (Block16 *)(identityMtx + 0x40));
+    } while (copySrc != (Block16 *)(identityMatrix + 0x40));
 
     flipMtx[1][1] = (-1.0f);
     copyDst = (Block16 *)&rotMtx[0][0];
 
     flipMtx[2][2] = (-1.0f);
-    copySrc = (Block16 *)identityMtx;
+    copySrc = (Block16 *)identityMatrix;
     do {
         *copyDst++ = *copySrc++;
-    } while (copySrc != (Block16 *)(identityMtx + 0x40));
+    } while (copySrc != (Block16 *)(identityMatrix + 0x40));
 
     if (mirrored != 0) {
         rotMtx[0][0] = (f32) POSE_SRC(0x30);

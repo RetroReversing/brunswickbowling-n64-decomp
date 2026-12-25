@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK blinkListProcess(M2C_UNK *);                   /* extern */
 extern M2C_UNK blinkListHead;
 
-/* Menu item callback (registered by func_800248A8): runs blinkListProcess on blinkListHead. */ /* Menu item callback (added to a menu in menuHandler at func_800248A8): runs blinkListProcess on blinkListHead. */ void func_800244DC(void) {
+/* Menu item callback (registered by popupMenuHandleEvent): runs blinkListProcess on blinkListHead. */ /* Menu item callback (added to a menu in menuHandler at popupMenuHandleEvent): runs blinkListProcess on blinkListHead. */ void func_800244DC(void) {
     blinkListProcess(&blinkListHead);
 }
 

@@ -3,37 +3,37 @@
 s32 randRange(s32);
 extern s32 D_8008F09C;
 
-void func_80032374(void *arg0, void *arg1) {
-    s32 pin = *(s16 *)((u8 *)arg1 + 2) - 0x80;
-    s32 n = -pin;
-    s32 amount;
-    s32 sign;
-    f32 r;
-    f32 scale;
-    f32 v;
+/* Applies a side deflection to the ball from its contact offset: scales the ball's lateral and forward velocity by a random jitter, then adds a deflection that grows with how far off-centre the contact was. */ void func_80032374(void *ball, void *contact) {
+    s32 offset = *(s16 *)((u8 *)contact + 2) - 0x80;
+    s32 negOffset = -offset;
+    s32 absOffset;
+    s32 side;
+    f32 jitter;
+    f32 offsetScale;
+    f32 deflect;
 
-    if (n < 0) {
-        amount = pin;
-        sign = -1;
+    if (negOffset < 0) {
+        absOffset = offset;
+        side = -1;
     } else {
-        amount = n;
-        sign = 1;
+        absOffset = negOffset;
+        side = 1;
     }
-    r = (f32)randRange(10000) * 0.00005 / 10000.0;
-    *(f64 *)((u8 *)arg0 + 0x348) -= *(f64 *)((u8 *)arg0 + 0x348) * r;
-    *(f64 *)((u8 *)arg0 + 0x340) += *(f64 *)((u8 *)arg0 + 0x340) * r;
-    if (amount < 5) {
-        scale = n * 0.25f;
-        v = (f32)randRange(10000) * scale * 0.00125 / 10000.0;
-    } else if (amount < 0x11) {
-        scale = n * 0.0625f;
-        v = (f32)((f32)randRange(10000) * scale * 0.008 / 10000.0) + (f32)(sign * 0.00125);
+    jitter = (f32)randRange(10000) * 0.00005 / 10000.0;
+    *(f64 *)((u8 *)ball + 0x348) -= *(f64 *)((u8 *)ball + 0x348) * jitter;
+    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x340) * jitter;
+    if (absOffset < 5) {
+        offsetScale = negOffset * 0.25f;
+        deflect = (f32)randRange(10000) * offsetScale * 0.00125 / 10000.0;
+    } else if (absOffset < 0x11) {
+        offsetScale = negOffset * 0.0625f;
+        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.008 / 10000.0) + (f32)(side * 0.00125);
     } else {
-        scale = n * 0.0625f;
-        v = (f32)((f32)randRange(10000) * scale * 0.035 / 10000.0) + (f32)(sign * 0.00925);
+        offsetScale = negOffset * 0.0625f;
+        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.035 / 10000.0) + (f32)(side * 0.00925);
     }
-    *(s32 *)((u8 *)arg0 + 0x360) = 0;
-    *(f64 *)((u8 *)arg0 + 0x340) += *(f64 *)((u8 *)arg0 + 0x348) * v;
-    *(s32 *)((u8 *)arg0 + 0x364) = D_8008F09C;
+    *(s32 *)((u8 *)ball + 0x360) = 0;
+    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x348) * deflect;
+    *(s32 *)((u8 *)ball + 0x364) = D_8008F09C;
 }
 

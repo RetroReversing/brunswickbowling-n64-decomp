@@ -9,31 +9,31 @@ s32 randRange(s32);
 void clearRecordHeader(void *);
 s32 stringLength(void *);
 
-void func_80012414(Obj80012414 *arg0) {
-    Rec80012414 *rec = arg0->unk48;
+/* Clears a record and fills its stats: seeds the RNG from the object name and match state, then splits two pools into random shares. */ void func_80012414(Obj80012414 *obj) {
+    Rec80012414 *record = obj->unk48;
     s32 i;
-    s32 sum;
-    s32 total;
-    s32 total2;
+    s32 seed;
+    s32 pool1;
+    s32 pool2;
 
-    clearRecordHeader(rec);
-    rec->unk8 = arg0->unk3E;
-    rec->unk10 = arg0->unk3F;
-    rec->unk12 = arg0->unk40;
-    rec->unk14 = arg0->unk41;
-    sum = 0;
-    rec->unk4 = arg0->unk38 - arg0->unk3C;
-    for (i = 0; i < stringLength(arg0); i++) {
-        sum += arg0->name[i];
+    clearRecordHeader(record);
+    record->unk8 = obj->unk3E;
+    record->unk10 = obj->unk3F;
+    record->unk12 = obj->unk40;
+    record->unk14 = obj->unk41;
+    seed = 0;
+    record->unk4 = obj->unk38 - obj->unk3C;
+    for (i = 0; i < stringLength(obj); i++) {
+        seed += obj->name[i];
     }
-    sum += ((State80012414 *)matchModeState)->unk14 * 0x11;
-    setRandomSeed(sum + ((State80012414 *)matchModeState)->unk15 * 0x9D);
-    total = rec->unk8 * 0xB;
-    rec->unk1E = total * (randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + 0x1A9) / 1000;
-    rec->unk20 = total - rec->unk1E;
-    total2 = rec->unk8 * 5;
-    rec->unk22 = total2 * (randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + randRange(arg0->unk2E * 0x14) + 0x307) / 1000;
-    rec->unk24 = total2 - rec->unk22;
+    seed += ((State80012414 *)matchModeState)->unk14 * 0x11;
+    setRandomSeed(seed + ((State80012414 *)matchModeState)->unk15 * 0x9D);
+    pool1 = record->unk8 * 0xB;
+    record->unk1E = pool1 * (randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + 0x1A9) / 1000;
+    record->unk20 = pool1 - record->unk1E;
+    pool2 = record->unk8 * 5;
+    record->unk22 = pool2 * (randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + 0x307) / 1000;
+    record->unk24 = pool2 - record->unk22;
     setRandomSeed(-1);
 }
 

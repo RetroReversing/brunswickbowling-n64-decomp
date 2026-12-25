@@ -16,27 +16,27 @@ typedef s32 M2C_UNK32;
 
 void setLaneTiming(void *, s32, s32);    /* extern */
 void setLaneFrame(void *, s16);                 /* extern */
-void func_80032B14(void *, s32);                 /* extern */
+void updatePinPoses(void *, s32);                 /* extern */
 void copyVec3ToDoubleNegZ(s32 *, f64 *);        /* extern */
 extern f64 D_80077878;
 extern s32 blinkTimer;
 extern s32 D_80092484;
 
-void func_80032DA0(void *arg0, s32 arg1) {
-    f64 pos[3];
-    s16 end;
-    s16 frame;
-    s32 next;
-    f64 limit;
+/* Converts the target time and the blink timer into lane frames, steps the pins forward until the pin height drops below zLimit or the end frame, then sets the lane timing and frame. */ void func_80032DA0(void *lane, s32 targetTime) {
+    f64 pinPos[3];
+    s16 endFrame;
+    s16 frameIndex;
+    s32 unusedNext;
+    f64 zLimit;
 
-    frame = ((u32) ((arg1 - M2C_FIELD(arg0, s32 *, 0x2E4)) * M2C_FIELD(arg0, s32 *, 0x2DC)) / M2C_FIELD(arg0, u32 *, 0x2E0)) + 1;
-    end = ((u32) ((blinkTimer - M2C_FIELD(arg0, s32 *, 0x2E4)) * M2C_FIELD(arg0, s32 *, 0x2DC)) / M2C_FIELD(arg0, u32 *, 0x2E0)) + 1;
-    limit = D_80077878;
+    frameIndex = ((u32) ((targetTime - M2C_FIELD(lane, s32 *, 0x2E4)) * M2C_FIELD(lane, s32 *, 0x2DC)) / M2C_FIELD(lane, u32 *, 0x2E0)) + 1;
+    endFrame = ((u32) ((blinkTimer - M2C_FIELD(lane, s32 *, 0x2E4)) * M2C_FIELD(lane, s32 *, 0x2DC)) / M2C_FIELD(lane, u32 *, 0x2E0)) + 1;
+    zLimit = D_80077878;
     do {
-        func_80032B14(arg0, (u16) ++frame);
-        copyVec3ToDoubleNegZ(&D_80092484, pos);
-    } while (pos[2] < limit && frame < end);
-    setLaneTiming(arg0, 1, 1);
-    setLaneFrame(arg0, frame);
+        updatePinPoses(lane, (u16) ++frameIndex);
+        copyVec3ToDoubleNegZ(&D_80092484, pinPos);
+    } while (pinPos[2] < zLimit && frameIndex < endFrame);
+    setLaneTiming(lane, 1, 1);
+    setLaneFrame(lane, frameIndex);
 }
 

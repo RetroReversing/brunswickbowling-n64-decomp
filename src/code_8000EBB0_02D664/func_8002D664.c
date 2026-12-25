@@ -10,25 +10,25 @@ extern s32 D_8008ABE0;
 extern char gameState[];
 extern HudRec hudRec;
 
-void func_8002D664(Obj *item, Link *link) {
+/* Moves a popup entry from its current list onto the blink list, saves the current blink value into it, and resets the blink value to -160 before placing the count tile. */
+void func_8002D664(Obj *entry, Link *node) {
     Slot slots[6];
-    s32 value;
-    s32 old;
-    char *head;
+    s32 blinkValue;
+    s32 savedValue;
+    char *listHead;
 
-    link->prev->next = link->next;
-    link->next->prev = link->prev;
-    head = gameState;
-    slots[3].p = slots[4].p = slots[1].p = item;
-    slots[5].p = head + 8;
-    listInsertAfter(&item->link, &slots[5]);
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
+    listHead = gameState;
+    slots[3].p = slots[4].p = slots[1].p = entry;
+    slots[5].p = listHead + 8;
+    listInsertAfter(&entry->link, &slots[5]);
     slots[2].p = slots[3].p;
     slots[0].p = slots[1].p;
-    item->item = link;
-    old = hudRec.blinkValue;
-    item->value = old;
-    value = -0xA0;
-    hudRec.blinkValue = value;
-    placeCountTile(&D_8008ABE0, value);
+    entry->item = node;
+    savedValue = hudRec.blinkValue;
+    entry->value = savedValue;
+    blinkValue = -0xA0;
+    hudRec.blinkValue = blinkValue;
+    placeCountTile(&D_8008ABE0, blinkValue);
 }
-

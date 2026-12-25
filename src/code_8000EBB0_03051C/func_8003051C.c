@@ -20,50 +20,50 @@ typedef struct { u8 b[0x18]; } FrameRec;
 typedef struct { u8 b[0x11C]; } SfxRec;
 typedef struct { PtrEntry *vt; u8 b[0xD8]; } PinRec;
 extern PlayerRec playerNames[];
-extern PlayerRec *playerNameTable[];
+extern PlayerRec *playerEntries[];
 extern s32 tallyDisabled;
 extern s32 playerPinRecords;
 extern s32 D_8007D704;
-extern FrameRec D_8008A328[];
-extern SfxRec D_8008A3B8[];
-extern PinRec D_80089E00[];
+extern FrameRec playerFrameRecords[];
+extern SfxRec playerSfxRecords[];
+extern PinRec playerPinSlots[];
 void resetFrameRecord(void *);
 void initSfxChannels(void *);
-void func_80011D9C(PlayerRec *);
-void func_80012414(PlayerRec *);
+void generatePlayerStats(PlayerRec *);
+void initPlayerRecordStats(PlayerRec *);
 
-void func_8003051C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    PlayerRec **table = playerNameTable;
-    PlayerRec **slot = &table[arg2];
-    PlayerRec *p = &playerNames[arg1];
-    PinRec *pin;
+/* Assigns playerNames[nameIdx] to entry slot slotIdx and sets up its per-slot record (frame, sfx or pin); when checkStats is set it also clears or applies the stats flags. */ void func_8003051C(s32 unusedArg, s32 nameIdx, s32 slotIdx, s32 checkStats) {
+    PlayerRec **entries = playerEntries;
+    PlayerRec **entry = &entries[slotIdx];
+    PlayerRec *player = &playerNames[nameIdx];
+    PinRec *pinSlot;
 
-    *slot = p;
+    *entry = player;
     if (tallyDisabled != 0) {
-        p->lane = &D_8008A328[arg2];
-        resetFrameRecord(p->lane);
+        player->lane = &playerFrameRecords[slotIdx];
+        resetFrameRecord(player->lane);
         return;
     }
     if (playerPinRecords != 0) {
-        p->lane = &D_8008A3B8[arg2];
-        initSfxChannels(p->lane);
+        player->lane = &playerSfxRecords[slotIdx];
+        initSfxChannels(player->lane);
         return;
     }
-    pin = &D_80089E00[arg2];
-    p->lane = pin;
-    pin->vt[1].fn((u8 *)pin + pin->vt[1].delta);
+    pinSlot = &playerPinSlots[slotIdx];
+    player->lane = pinSlot;
+    pinSlot->vt[1].fn((u8 *)pinSlot + pinSlot->vt[1].delta);
     if (D_8007D704 != 0) {
         playerNames[0].f50 = 0;
         playerNames[0].f4C = 0;
         playerNames[0].f48 = 0;
         return;
     }
-    if (arg3 != 0 && (p->mode ^ 2) == 0) {
-        if (p->f50 != 0) {
-            func_80011D9C(p);
+    if (checkStats != 0 && (player->mode ^ 2) == 0) {
+        if (player->f50 != 0) {
+            generatePlayerStats(player);
         }
-        if (p->f48 != 0) {
-            func_80012414(p);
+        if (player->f48 != 0) {
+            initPlayerRecordStats(player);
         }
     }
 }

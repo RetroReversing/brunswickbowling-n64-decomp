@@ -11,13 +11,15 @@ void drawTextLine(Font *font, s32 arg1, s32 arg2, s32 arg3, s16 y, u8 *text);
 void drawHudRec();
 extern char hudRec[];
 
-void func_8002949C(Font *font, s32 arg1, u8 **lines, s32 count) {
+/* Draws a HUD box sized to the widest of the lines, centred on the screen, then draws
+   each line centred inside it in the given colour style. */
+void func_8002949C(Font *font, s32 colorStyle, u8 **lines, s32 count) {
     s32 i;
     s32 width;
     s32 step;
     s32 height;
     s32 top;
-    s32 w;
+    s32 lineWidth;
 
     width = 0;
     i = 0;
@@ -25,9 +27,9 @@ void func_8002949C(Font *font, s32 arg1, u8 **lines, s32 count) {
         if (i >= count) {
             break;
         }
-        w = measureTextWidth(font, lines[i]);
-        if (width < w) {
-            width = w;
+        lineWidth = measureTextWidth(font, lines[i]);
+        if (width < lineWidth) {
+            width = lineWidth;
         }
         i++;
     }
@@ -37,7 +39,7 @@ void func_8002949C(Font *font, s32 arg1, u8 **lines, s32 count) {
     top = 0x78 - (height >> 1);
     drawHudRec(hudRec, 0x140 - (width >> 1), top, 0, width, height, 8, 8, 8, 1, 0);
     for (i = 0; i < count; i++) {
-        drawTextLine(font, arg1, 1, 0x140, top + 0xA + i * step, lines[i]);
+        drawTextLine(font, colorStyle, 1, 0x140, top + 0xA + i * step, lines[i]);
     }
 }
 

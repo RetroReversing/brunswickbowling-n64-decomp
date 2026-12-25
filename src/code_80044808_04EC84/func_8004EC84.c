@@ -54,43 +54,43 @@ extern Gfx *gfxDlCursor;
   gImmp1(pkt, 0xB4, (_SHIFTL((s), 16, 16) | _SHIFTL((t), 0, 16))); \
   gImmp1(pkt, 0xB3, (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16))); }
 
+/* Appends the display list commands that draw a text object's glyphs: two passes over the glyph list, one for each half of the 64-glyph texture. */
 void func_8004EC84(Text *text) {
-    Gfx *gfx = gfxDlCursor;
+    Gfx *dl = gfxDlCursor;
     s32 count = text->count;
-    Glyph *g;
+    Glyph *glyph;
     s32 i;
     s32 x, y;
-    s32 xh, yh;
-    s32 c;
+    s32 xRight, yBottom;
+    s32 charCode;
 
-    gSPDisplayList(gfx++, D_80095EA0);
-    gDPLoadTextureTile_4b(gfx++, D_80095F40, 2, 64, 0, 0, 0, 63, 63, 0, 0, 0, 0, 0, 0, 0);
-    g = text->glyphs;
-    for (i = 0; i < count; i++, g++) {
-        c = g->ch;
-        if (c < 0x40) {
-            x = g->x + text->x;
-            y = g->y + text->y;
-            xh = x + text->tex->w - 1;
-            yh = y + text->tex->h - 1;
-            gSPTextureRectangle(gfx++, x << 2, y << 2, xh << 2, yh << 2, 0, (c & 7) << 8, (c >> 3) << 8, 0x1000, 0x400);
+    gSPDisplayList(dl++, D_80095EA0);
+    gDPLoadTextureTile_4b(dl++, D_80095F40, 2, 64, 0, 0, 0, 63, 63, 0, 0, 0, 0, 0, 0, 0);
+    glyph = text->glyphs;
+    for (i = 0; i < count; i++, glyph++) {
+        charCode = glyph->ch;
+        if (charCode < 0x40) {
+            x = glyph->x + text->x;
+            y = glyph->y + text->y;
+            xRight = x + text->tex->w - 1;
+            yBottom = y + text->tex->h - 1;
+            gSPTextureRectangle(dl++, x << 2, y << 2, xRight << 2, yBottom << 2, 0, (charCode & 7) << 8, (charCode >> 3) << 8, 0x1000, 0x400);
         }
     }
-    gDPPipeSync(gfx++);
-    gDPLoadTextureTile_4b(gfx++, D_80095F40, 2, 64, 0, 0, 64, 63, 127, 0, 0, 0, 0, 0, 0, 0);
-    g = text->glyphs;
-    for (i = 0; i < count; i++, g++) {
-        c = g->ch;
-        if (c >= 0x40) {
-            c -= 0x40;
-            x = g->x + text->x;
-            y = g->y + text->y;
-            xh = x + text->tex->w - 1;
-            yh = y + text->tex->h - 1;
-            gSPTextureRectangle(gfx++, x << 2, y << 2, xh << 2, yh << 2, 0, (c & 7) << 8, (c >> 3) << 8, 0x1000, 0x400);
+    gDPPipeSync(dl++);
+    gDPLoadTextureTile_4b(dl++, D_80095F40, 2, 64, 0, 0, 64, 63, 127, 0, 0, 0, 0, 0, 0, 0);
+    glyph = text->glyphs;
+    for (i = 0; i < count; i++, glyph++) {
+        charCode = glyph->ch;
+        if (charCode >= 0x40) {
+            charCode -= 0x40;
+            x = glyph->x + text->x;
+            y = glyph->y + text->y;
+            xRight = x + text->tex->w - 1;
+            yBottom = y + text->tex->h - 1;
+            gSPTextureRectangle(dl++, x << 2, y << 2, xRight << 2, yBottom << 2, 0, (charCode & 7) << 8, (charCode >> 3) << 8, 0x1000, 0x400);
         }
     }
-    gSPDisplayList(gfx++, D_80095F08);
-    gfxDlCursor = gfx;
+    gSPDisplayList(dl++, D_80095F08);
+    gfxDlCursor = dl;
 }
-

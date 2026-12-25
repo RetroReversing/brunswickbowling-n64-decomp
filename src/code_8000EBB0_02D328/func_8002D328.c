@@ -21,9 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK initBowlerEntries(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80076A68;
 extern M2C_UNK D_80076AB0;
-extern M2C_UNK D_80089E00;
-extern M2C_UNK *D_8008A328;
-extern M2C_UNK *D_8008A3B8;
+extern M2C_UNK playerPinSlots;
+extern M2C_UNK *playerFrameRecords;
+extern M2C_UNK *playerSfxRecords;
 
 /* Initializes the five bowler record slots and points each table entry at its roll and score handler. */ void func_8002D328(void) {
     M2C_UNK **scoreSlot;
@@ -33,21 +33,21 @@ extern M2C_UNK *D_8008A3B8;
     s32 scoreIndex;
     s32 rollIndex;
 
-    rec = &D_80089E00;
+    rec = &playerPinSlots;
     recIndex = 5;
     do {
         initBowlerEntries(rec);
         recIndex -= 1;
         rec += 55;
     } while (recIndex != -1);
-    scoreSlot = &D_8008A328;
+    scoreSlot = &playerFrameRecords;
     scoreIndex = 5;
     do {
         *scoreSlot = &D_80076AB0;
         scoreIndex -= 1;
         scoreSlot += 6;
     } while (scoreIndex != -1);
-    rollSlot = &D_8008A3B8;
+    rollSlot = &playerSfxRecords;
     rollIndex = 5;
     do {
         *rollSlot = &D_80076A68;

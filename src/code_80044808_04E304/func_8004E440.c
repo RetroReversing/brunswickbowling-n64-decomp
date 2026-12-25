@@ -31,19 +31,19 @@ typedef struct Camera {
 } Camera;
 
 extern Camera *spritePool;
-extern Camera *D_8009CDDC;
-extern s32 D_8009CE08;
+extern Camera *currentCamera;
+extern s32 currentCameraId;
 extern s32 D_8009CC48;
-extern s32 D_8009CD84;
+extern s32 perspBufferIndex;
 extern s32 systemInitFlag;
 extern Gfx *gfxDlCursor;
 extern MtxF D_80096F70;
 extern Mtx D_80095E60;
-extern u8 D_8009CDE0[];
+extern u8 boundsRecord[];
 extern u16 defaultViewWidth;
 extern u16 defaultViewHeight;
 
-extern void func_8004DBC4(void);
+extern void startFrameGfxList(void);
 extern void endGfxDisplayList(void);
 extern void rotateVectorPairAngle(MtxF *, f32);
 extern void rotateVectorPair(MtxF *, f32);
@@ -75,52 +75,52 @@ extern void osWritebackDCache(void *, s32);
   _g->words.w1 = (_SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10)); }
 #define gDPPipeSync(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xE7, 24, 8); _g->words.w1 = 0; }
 
+/* Appends draw commands for every active camera in the sprite pool's camera list: viewport, optional fill, projection and view matrices. */
 void func_8004E440(void) {
     Camera *cam = spritePool;
-    Gfx *gfx;
-    MtxF mtx;
+    Gfx *dl;
+    MtxF viewMtx;
     f32 pos[3];
 
-    func_8004DBC4();
+    startFrameGfxList();
     for (cam = cam->next; cam != NULL; cam = cam->next) {
         systemInitFlag++;
         if (!(cam->flags & 0x8000)) {
-            gfx = gfxDlCursor;
-            D_8009CDDC = cam;
-            D_8009CE08 = cam->id;
+            dl = gfxDlCursor;
+            currentCamera = cam;
+            currentCameraId = cam->id;
             if (cam->external == 0) {
-                mtx = D_80096F70;
-                rotateVectorPairAngle(&mtx, cam->rotX);
-                rotateVectorPair(&mtx, cam->rotY);
-                rotateFramePlane(&mtx, cam->rotZ);
+                viewMtx = D_80096F70;
+                rotateVectorPairAngle(&viewMtx, cam->rotX);
+                rotateVectorPair(&viewMtx, cam->rotY);
+                rotateFramePlane(&viewMtx, cam->rotZ);
                 pos[0] = cam->pos[0];
                 pos[1] = cam->pos[1];
                 pos[2] = cam->pos[2];
-                mtxMulVec3(&mtx, mtx.m[3], pos);
-                guMtxF2L(&mtx, &cam->view[D_8009CC48]);
+                mtxMulVec3(&viewMtx, viewMtx.m[3], pos);
+                guMtxF2L(&viewMtx, &cam->view[D_8009CC48]);
             }
-            gSPViewport(gfx++, cam->viewport);
-            gSPClearGeometryMode(gfx++, 0x1F3205);
-            gSPTexture(gfx++, 0, 0, 0, 0, 0);
+            gSPViewport(dl++, cam->viewport);
+            gSPClearGeometryMode(dl++, 0x1F3205);
+            gSPTexture(dl++, 0, 0, 0, 0, 0);
             if (!(cam->flags & 0x1000)) {
-                gSPPerspNormalize(gfx++, cam->perspNorm[D_8009CD84]);
+                gSPPerspNormalize(dl++, cam->perspNorm[perspBufferIndex]);
             }
             if (cam->flags & 0x4000) {
-                gDPSetRenderMode(gfx++, 0x0F0A4000, 0);
-                gDPSetCycleType(gfx++, 3 << 20);
-                gDPSetFillColor(gfx++, cam->fillColor);
-                gDPSetScissor(gfx++, 0, 0, 0, defaultViewWidth, defaultViewHeight);
-                gDPFillRectangle(gfx++, cam->x, cam->y, cam->x + cam->w - 1, cam->y + cam->h - 1);
-                gDPPipeSync(gfx++);
+                gDPSetRenderMode(dl++, 0x0F0A4000, 0);
+                gDPSetCycleType(dl++, 3 << 20);
+                gDPSetFillColor(dl++, cam->fillColor);
+                gDPSetScissor(dl++, 0, 0, 0, defaultViewWidth, defaultViewHeight);
+                gDPFillRectangle(dl++, cam->x, cam->y, cam->x + cam->w - 1, cam->y + cam->h - 1);
+                gDPPipeSync(dl++);
             }
-            gSPMatrix(gfx++, &cam->projection[D_8009CD84], 3);
-            gSPMatrix(gfx++, &cam->view[D_8009CC48], 1);
-            gSPMatrix(gfx++, &D_80095E60, 2);
-            gfxDlCursor = gfx;
-            func_80071430(D_8009CDE0, 0);
+            gSPMatrix(dl++, &cam->projection[perspBufferIndex], 3);
+            gSPMatrix(dl++, &cam->view[D_8009CC48], 1);
+            gSPMatrix(dl++, &D_80095E60, 2);
+            gfxDlCursor = dl;
+            func_80071430(boundsRecord, 0);
             osWritebackDCache(&cam, sizeof(Camera));
         }
     }
     endGfxDisplayList();
 }
-

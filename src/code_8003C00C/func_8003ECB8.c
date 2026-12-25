@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initSprite(M2C_UNK *, s32, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK initSpriteGroup();                            /* extern */
+M2C_UNK initTileSpriteGroup();                            /* extern */
 extern M2C_UNK spriteTag;
 extern M2C_UNK D_8008BCD0;
 extern M2C_UNK D_8008C250;
@@ -28,7 +28,7 @@ extern M2C_UNK D_8008C250;
     void *entry;
 
     if (*group != 2) {
-        initSpriteGroup();
+        initTileSpriteGroup();
     }
     entry = (void *) ((s32) group + ((index * 4)));
     initSprite(&D_8008C250, M2C_FIELD(entry, s32 *, 0x34), &spriteTag, 0);

@@ -19,17 +19,17 @@ extern int D_80083B90;
 extern int D_8008CC9C;
 extern int D_80089864;
 extern int D_8008EB3C;
-s32 func_80014530();
+s32 updateCamera();
 s32 initPlayerList();
 s32 startLegalScreen();
 s32 applyAudioSettings();
 s32 clearFlagRun();
-s32 func_80038EF0();
+s32 initSoundVoice();
 s32 updateSpriteSlots();
 s32 initSceneObjects();
 s32 initScoreScreenObj();
-s32 func_8003F358();
-s32 func_8003F8BC();
+s32 drawControllerPakPanel();
+s32 processScoreQueue();
 s32 recordContPadSlot();
 s32 getChangedEntryMask();
 s32 startPfsOpIfIdle();
@@ -41,15 +41,15 @@ s32 waitFrames();
 extern char D_80077944[];
 extern char D_80077950[];
 extern char D_8007795C[];
-extern s32 D_80082040;
+extern s32 activeCameraPtr;
 extern char blinkListHead[];
 extern char scoreScreenObj[];
-extern char D_800890E8[];
+extern char legalScreenObj[];
 extern char spareSlotTable[];
 extern char pendingVoice[];
 extern char voiceSlotBase[];
 extern char voiceContainer[];
-extern char D_8008E9B0[];
+extern char voiceSlotFlags[];
 extern char pfsOpState[];
 extern char hudRec[];
 
@@ -80,34 +80,34 @@ typedef struct { unsigned char head[0x8]; int field; } __repair_view8_s32;
     startPfsOpIfIdle(pfsOpState);
     initPlayerList(blinkListHead);
     initScoreScreenObj(scoreScreenObj);
-    startLegalScreen(D_800890E8);
+    startLegalScreen(legalScreenObj);
     (((__repair_view9C_s32 *)&scoreScreenObj)->field) = 0;
     (((__repair_viewA0_s32 *)&scoreScreenObj)->field) = 0;
 for (;;)
 {
-    buttons = getChangedEntryMask(D_8008E9B0) & 0xFF;
+    buttons = getChangedEntryMask(voiceSlotFlags) & 0xFF;
     loop_goto_1:
     {
  do { if ((buttons != 0) && ((*(int *)((char *)(__base_D_8008CC80 = voiceContainer) + 0x1c)) == 0)) {
-        func_80038EF0(__base_D_8008CC80, buttons, (((__repair_view34_s32 *)&pendingVoice)->field) == 0);
+        initSoundVoice(__base_D_8008CC80, buttons, (((__repair_view34_s32 *)&pendingVoice)->field) == 0);
     } } while (0);
     }
     if (0)
     {
         goto loop_goto_1;
     }
-    func_8003F8BC(D_8008E9B0, 1);
+    processScoreQueue(voiceSlotFlags, 1);
     clearFlagRun(voiceSlotBase);
     taskFuncs = M2C_FIELD(task, void **, 0x10);
     M2C_FIELD(taskFuncs, s32 (**)(void *), 0x14)(task + M2C_FIELD(taskFuncs, s16 *, 0x10));
-    if (D_80082040 != 0) {
-        func_80014530(D_80082040);
+    if (activeCameraPtr != 0) {
+        updateCamera(activeCameraPtr);
     }
     taskFuncsLate = M2C_FIELD(task, void **, 0x10);
     M2C_FIELD(taskFuncsLate, s32 (**)(void *), 0x3C)(task + M2C_FIELD(taskFuncsLate, s16 *, 0x38));
     updateSpriteSlots(scoreScreenObj);
     if ((((__repair_view8_s32 *)&pfsOpState)->field) != 0) {
-        func_8003F358(scoreScreenObj, 0);
+        drawControllerPakPanel(scoreScreenObj, 0);
     }
     finishHudFrame(hudRec);
     recordContPadSlot();

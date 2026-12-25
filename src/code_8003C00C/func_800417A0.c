@@ -9,23 +9,23 @@ void listInsertAfter(s32, s32 *);
 void sprintfToBuffer(void *, void *, s32);
 extern u8 D_80079640[];
 extern u8 D_80079644[];
-extern s32 D_8008BA98;
+extern s32 emptyRootList;
 
-void func_800417A0(Rec *arg0, Obj *arg1) {
+/* Attaches owner to rec, clears its counter, copies owner's name into rec's name buffer and applies it to the player, then links rec into the list. */ void func_800417A0(Rec *rec, Obj *owner) {
     H v, x, w, z, y;
     H head;
     H name;
-    arg0->src = arg1;
+    rec->src = owner;
     
-    arg0->unk118 = 0;
-    arg0->src->vt[2].fn((s8 *)arg0->src + arg0->src->vt[2].delta, &name);
-    sprintfToBuffer((s8 *)arg0 + 0x18, D_80079640, name.a);
-    setPlayerName(arg0->src, D_80079644);
-    x.a = (s32)arg0;
-    y.a = (s32)arg0;
-    z.a = (s32)arg0;
-    head.a = D_8008BA98;
-    listInsertAfter((s32)arg0, &head.a);
+    rec->unk118 = 0;
+    rec->src->vt[2].fn((s8 *)rec->src + rec->src->vt[2].delta, &name);
+    sprintfToBuffer((s8 *)rec + 0x18, D_80079640, name.a);
+    setPlayerName(rec->src, D_80079644);
+    x.a = (s32)rec;
+    y.a = (s32)rec;
+    z.a = (s32)rec;
+    head.a = emptyRootList;
+    listInsertAfter((s32)rec, &head.a);
     w.a = z.a;
     v.a = x.a;
 }

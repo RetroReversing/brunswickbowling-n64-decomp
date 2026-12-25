@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 void loadIndexedPair(void *, s32); /* matched callee */
 M2C_UNK setupPlayerOne();                            /* extern */
 M2C_UNK startVoiceRequest(M2C_UNK *, M2C_UNK);          /* extern */
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern M2C_UNK scoreScreenObj;
 extern M2C_UNK playerPinRecords;
 extern s32 oilPatternIndex;
@@ -30,7 +30,7 @@ extern M2C_UNK D_8008C84C;
 /* Resets the score screen: reloads its object, starts the voice request, sets up player one if needed, and copies the pin-scoring flag into oilPatternIndex. Returns 1. */ s32 func_80013394(void) {
     loadIndexedPair(&scoreScreenObj, -1);
     startVoiceRequest(&D_8008C84C, 0);
-    if (D_8007DA40 == 0) {
+    if (playerRecCount == 0) {
         setupPlayerOne();
     }
     if (M2C_FIELD(&playerPinRecords, s32 *, 0) != 0) {

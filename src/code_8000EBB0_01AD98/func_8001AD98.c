@@ -3,14 +3,14 @@
 void updateVoiceState();
 void replaceVoiceRequest();
 u32 randRange();
-s32 func_8000FB40();
-s32 func_800149E4();
+s32 smoothBlinkFrames();
+s32 setCurrentCamera();
 s32 setupObjectFromRecord();
-s32 func_80032744();
-s32 func_80032870();
+s32 startCameraView();
+s32 setupLanePins();
 extern s32 currentPlayer;
 typedef struct { u8 pad[0x18]; u8 unk18; } Player;
-extern Player *playerNameTable[];
+extern Player *playerEntries[];
 extern s32 D_80082368[];
 extern char blinkListHead[];
 extern char D_800827C4[];
@@ -37,36 +37,38 @@ typedef struct {
 typedef struct { u8 pad[0x2E]; Block2C0 unk2E; } Src;
 
 static __inline__ int isValue(s32 v, s32 k) { return v == k; }
-void func_8001AD98(s32 *arg0) {
+/* Resets the voice menu state words in state and the shared object, sets up the object for the
+   current player's record, then picks a camera at random from the set for the menu cursor mode. */
+void func_8001AD98(s32 *state) {
 
-    arg0[7] = 0;
-    arg0[6] = 0;
-    arg0[5] = 0;
-    arg0[17] = 1;
-    arg0[15] = 0;
-    arg0[18] = 0;
+    state[7] = 0;
+    state[6] = 0;
+    state[5] = 0;
+    state[17] = 1;
+    state[15] = 0;
+    state[18] = 0;
     ((Obj *)D_8008B470)->unk330 = 0;
     ((Obj *)D_8008B470)->unk368 = ((Obj *)D_8008B470)->unk338;
     ((Obj *)D_8008B470)->unk1C = ((Src *)blinkListHead)->unk2E;
     D_8008996C[0] = 0;
-    if (isValue(playerNameTable[currentPlayer]->unk18, 1)) {
+    if (isValue(playerEntries[currentPlayer]->unk18, 1)) {
         setupObjectFromRecord(D_8008B470, D_800827C4, 1);
     } else {
-        func_80032744(D_8008B470, 0, 1);
+        startCameraView(D_8008B470, 0, 1);
     }
-    func_8000FB40();
+    smoothBlinkFrames();
     D_8008F0A0 = 1;
     D_80092524 = 0;
     D_800925F0 = 0;
-    replaceVoiceRequest(arg0, (s32) &D_8008C5F8);
+    replaceVoiceRequest(state, (s32) &D_8008C5F8);
     updateVoiceState(D_80082ED0);
-    func_80032870(D_8008B470);
+    setupLanePins(D_8008B470);
     if (isValue(menuCursorMode, 1)) {
-        func_800149E4(D_80082368[randRange(2)]);
+        setCurrentCamera(D_80082368[randRange(2)]);
     } else if (isValue(menuCursorMode, 2)) {
-        func_800149E4(D_80082368[randRange(2) + 2]);
+        setCurrentCamera(D_80082368[randRange(2) + 2]);
     } else {
-        func_800149E4(D_80082368[randRange(4)]);
+        setCurrentCamera(D_80082368[randRange(4)]);
     }
 }
 

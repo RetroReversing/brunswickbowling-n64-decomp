@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s8 * appendString(s8 *, s8 *); /* matched callee */
-s8 *func_800468F4(void *, s32, M2C_UNK **, void **);   /* extern */
+s8 *buildPlayerAssetName(void *, s32, M2C_UNK **, void **);   /* extern */
 s32 *getScoreRecordBuffer(s8 *, M2C_UNK *);                /* extern */
 M2C_UNK copyMemory(s32, s32, M2C_UNK);           /* extern */
 M2C_UNK strcpy(s8 *, s8 *);                  /* extern */
@@ -47,7 +47,7 @@ typedef struct { char bytes[16]; } func_80046D2C_byte_record16;
         typeTable = &assetTypeTable;
         entryOffset = entryIndex;
         do {
-            altName = func_800468F4(owner, M2C_FIELD(assetTable, s32 *, 0x30) + entryOffset, &hiRec, &loRec);
+            altName = buildPlayerAssetName(owner, M2C_FIELD(assetTable, s32 *, 0x30) + entryOffset, &hiRec, &loRec);
             strcpy(candidate, &D_80095AB4);
             appendString(candidate, M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0xC8), s32 *, 0x30) + entryOffset);
             match = getScoreRecordBuffer(candidate, typeTable);

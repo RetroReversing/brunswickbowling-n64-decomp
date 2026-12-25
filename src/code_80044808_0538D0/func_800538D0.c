@@ -3,95 +3,95 @@
 s32 refillStreamBuffer();
 s32 copyMemory(s8 *, s8 *, s32);
 extern u8 *streamReadPtr;
-extern s8 *D_800A3854;
+extern s8 *outputPtr;
 extern s32 streamBufLimit;
 extern s32 streamDirectRead;
-extern s8 *D_800A3868;
-extern s32 D_800A386C;
-extern u32 D_800A3880;
-extern u32 D_800A3884;
+extern s8 *slideWindow;
+extern s32 windowPos;
+extern u32 inflateBitBuf;
+extern u32 inflateBitCount;
 
+/* Reads a DEFLATE stored block: checks LEN against its complement NLEN, then copies LEN bytes through the 32K sliding window, flushing to outputPtr whenever the window fills. Returns 0 on success, 3 if the length check fails. */
 s32 func_800538D0(void) {
-    s32 temp_s2;
-    s32 var_s2;
-    s32 var_s3;
+    s32 len;
+    s32 bitCount;
+    s32 window;
     s8 *temp_v0;
-    u32 var_s0;
-    u32 var_s0_2;
-    u32 var_s0_3;
-    u32 var_s1;
+    u32 bitCountA;
+    u32 bitCountB;
+    u32 bitCountC;
+    u32 bits;
     u32 temp_v1;
     u32 temp_v1_2;
     u32 temp_v1_3;
     s32 old_count;
 
-    var_s1 = D_800A3880;
-    var_s0 = D_800A3884;
-    var_s3 = D_800A386C;
-    temp_s2 = var_s0 & 7;
-    var_s0 -= temp_s2;
-    var_s1 >>= temp_s2;
-    if (var_s0 < 0x10U) {
+    bits = inflateBitBuf;
+    bitCount = inflateBitCount;
+    window = windowPos;
+    len = bitCount & 7;
+    bitCount -= len;
+    bits >>= len;
+    if (bitCount < 0x10U) {
         do {
             if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {
                 temp_v1 = *streamReadPtr;
                 do { streamReadPtr += 1; } while (0);
-                var_s1 |= temp_v1 << var_s0;
+                bits |= temp_v1 << bitCount;
             } else {
-                var_s1 |= (refillStreamBuffer() & 0xFF) << var_s0;
+                bits |= (refillStreamBuffer() & 0xFF) << bitCount;
             }
-            var_s0 += 8;
-        } while (var_s0 < 0x10U);
+            bitCount += 8;
+        } while (bitCount < 0x10U);
     }
-    temp_s2 = var_s1 & 0xFFFF;
-    var_s0_2 = var_s0 - 0x10;
-    var_s1 = var_s1 >> 0x10;
-    if (var_s0_2 < 0x10U) {
+    len = bits & 0xFFFF;
+    bitCountA = bitCount - 0x10;
+    bits = bits >> 0x10;
+    if (bitCountA < 0x10U) {
         do {
             if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {
                 temp_v1_2 = *streamReadPtr;
                 do { streamReadPtr += 1; } while (0);
-                var_s1 |= temp_v1_2 << var_s0_2;
+                bits |= temp_v1_2 << bitCountA;
             } else {
-                var_s1 |= (refillStreamBuffer() & 0xFF) << var_s0_2;
+                bits |= (refillStreamBuffer() & 0xFF) << bitCountA;
             }
-            var_s0_2 += 8;
-        } while (var_s0_2 < 0x10U);
+            bitCountA += 8;
+        } while (bitCountA < 0x10U);
     }
-    if (temp_s2 == (~var_s1 & 0xFFFF)) {
-        var_s1 = var_s1 >> 0x10;
-        temp_s2 = temp_s2 - 1;
-        var_s0_3 = var_s0_2 - 0x10;
-        if (temp_s2 != -1) {
+    if (len == (~bits & 0xFFFF)) {
+        bits = bits >> 0x10;
+        len = len - 1;
+        bitCountB = bitCountA - 0x10;
+        if (len != -1) {
             do {
-                do { while (var_s0_3 < 8U) {
+                do { while (bitCountB < 8U) {
                     if ((streamDirectRead != 0) || (streamBufLimit-- > 0)) {
                         temp_v1_3 = *streamReadPtr;
                         do { streamReadPtr += 1; } while (0);
-                        var_s1 |= temp_v1_3 << var_s0_3;
+                        bits |= temp_v1_3 << bitCountB;
                     } else {
-                        var_s1 |= (refillStreamBuffer() & 0xFF) << var_s0_3;
+                        bits |= (refillStreamBuffer() & 0xFF) << bitCountB;
                     }
-                    var_s0_3 += 8;
+                    bitCountB += 8;
                 } } while (0);
-                temp_v0 = D_800A3868 + var_s3;
-                var_s3 += 1;
-                *temp_v0 = (s8) var_s1;
-                if (var_s3 == 0x8000) {
-                    do { do { copyMemory(D_800A3854, D_800A3868, var_s3); } while (0);
-                    D_800A3854 += var_s3; } while (0);
-                    var_s3 = 0;
+                temp_v0 = slideWindow + window;
+                window += 1;
+                *temp_v0 = (s8) bits;
+                if (window == 0x8000) {
+                    do { do { copyMemory(outputPtr, slideWindow, window); } while (0);
+                    outputPtr += window; } while (0);
+                    window = 0;
                 }
-                var_s1 = var_s1 >> 8;
-                temp_s2 -= 1;
-                var_s0_3 -= 8;
-            } while (temp_s2 != -1);
+                bits = bits >> 8;
+                len -= 1;
+                bitCountB -= 8;
+            } while (len != -1);
         }
-        D_800A386C = var_s3;
-        D_800A3880 = var_s1;
-        D_800A3884 = var_s0_3;
+        windowPos = window;
+        inflateBitBuf = bits;
+        inflateBitCount = bitCountB;
         return 0;
     }
     return 3;
 }
-

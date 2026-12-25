@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK clearRecordHeader(M2C_UNK *);                   /* extern */
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern s32 currentPlayer;
 extern M2C_UNK D_8008AD1C;
 extern M2C_UNK D_8008AD48;
@@ -26,7 +26,7 @@ extern M2C_UNK D_8008AE7C;
     s32 j;
 
     i = 0;
-    D_8007DA40 = 0;
+    playerRecCount = 0;
     currentPlayer = 0;
     do {
         clearRecordHeader(((M2C_UNK *)((u8 *)&D_8008AE7C + i * 44)));

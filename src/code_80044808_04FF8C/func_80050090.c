@@ -3,31 +3,31 @@
 f64 sinF64(f64);
 f64 cosF64(f64);
 
-void func_80050090(f32 mf[4][4], f32 r, f32 p, f32 h) {
-    f32 sinr, sinp, sinh;
-    f32 cosr, cosp, cosh;
+/* Builds a 4x4 rotation matrix into out from roll, pitch and heading angles (radians), with a zero translation column and a unit corner. */
+void func_80050090(f32 out[4][4], f32 roll, f32 pitch, f32 heading) {
+    f32 sinRoll, sinPitch, sinHeading;
+    f32 cosRoll, cosPitch, cosHeading;
 
-    cosr = cosF64(r);
-    sinr = sinF64(r);
-    cosp = cosF64(p);
-    sinp = sinF64(p);
-    cosh = cosF64(h);
-    sinh = sinF64(h);
+    cosRoll = cosF64(roll);
+    sinRoll = sinF64(roll);
+    cosPitch = cosF64(pitch);
+    sinPitch = sinF64(pitch);
+    cosHeading = cosF64(heading);
+    sinHeading = sinF64(heading);
 
-    mf[0][0] = cosp * cosh;
-    mf[0][1] = cosp * sinh;
-    mf[0][2] = -sinp;
+    out[0][0] = cosPitch * cosHeading;
+    out[0][1] = cosPitch * sinHeading;
+    out[0][2] = -sinPitch;
 
-    mf[1][0] = sinr * sinp * cosh - cosr * sinh;
-    mf[1][1] = sinr * sinp * sinh + cosr * cosh;
-    mf[1][2] = sinr * cosp;
+    out[1][0] = sinRoll * sinPitch * cosHeading - cosRoll * sinHeading;
+    out[1][1] = sinRoll * sinPitch * sinHeading + cosRoll * cosHeading;
+    out[1][2] = sinRoll * cosPitch;
 
-    mf[2][0] = cosr * sinp * cosh + sinr * sinh;
-    mf[2][1] = cosr * sinp * sinh - sinr * cosh;
-    mf[2][2] = cosr * cosp;
+    out[2][0] = cosRoll * sinPitch * cosHeading + sinRoll * sinHeading;
+    out[2][1] = cosRoll * sinPitch * sinHeading - sinRoll * cosHeading;
+    out[2][2] = cosRoll * cosPitch;
 
-    mf[0][3] = mf[1][3] = mf[2][3] = 0.0f;
-    mf[3][0] = mf[3][1] = mf[3][2] = 0.0f;
-    mf[3][3] = 1.0f;
+    out[0][3] = out[1][3] = out[2][3] = 0.0f;
+    out[3][0] = out[3][1] = out[3][2] = 0.0f;
+    out[3][3] = 1.0f;
 }
-

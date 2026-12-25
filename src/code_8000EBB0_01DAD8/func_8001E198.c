@@ -22,17 +22,17 @@ typedef struct {
 
 void initMenuRecord(void);
 void setTempoEventLayout();
-void func_80023634();
+void initListMenu();
 char *strcpy();
-void func_8001DF60();
-void func_8001DF70();
+void setEditMenuValue();
+void removePlayerSlot();
 
 extern char D_800753E4[];
 extern char D_800753FC[];
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern PlayerRec playerRecs[];
 extern TempoEntry tempoEventTable[];
-extern char D_80083060[];
+extern char bowlerTypeList[];
 extern char D_800835F0[];
 extern char D_80083640[];
 extern MenuRow D_80083690[];
@@ -40,37 +40,37 @@ extern char D_80089CA8[];
 extern char D_8008B044[];
 extern char selectMenuText[][0x20];
 
-void func_8001E198(void *arg0) {
+/* Opens the bowler edit or delete menu: fills one row per saved player with its name, handler and row count, then opens the menu and lays out the tempo rows for the edit case. */ void func_8001E198(void *menu) {
     char *title;
-    char *list;
+    char *backEntry;
     s32 i;
-    s32 j;
-    PlayerRec *p;
-    void *x;
-    TempoEntry *t;
+    s32 row;
+    PlayerRec *rec;
+    void *layoutArg;
+    TempoEntry *tempoRow;
 
     initMenuRecord();
-    list = D_80083060;
-    if (arg0 == D_800835F0) {
+    backEntry = bowlerTypeList;
+    if (menu == D_800835F0) {
         title = D_800753E4;
     } else {
         title = D_800753FC;
     }
     i = 0;
     while (1) {
-        if (i >= D_8007DA40) {
+        if (i >= playerRecCount) {
             break;
         }
-        strcpy(selectMenuText[i], (p = &playerRecs[i])->name);
+        strcpy(selectMenuText[i], (rec = &playerRecs[i])->name);
         D_80083690[i].text = selectMenuText[i];
-        if (arg0 == D_80083640) {
-            D_80083690[i].a = D_80083060;
-            D_80083690[i].b = func_8001DF70;
+        if (menu == D_80083640) {
+            D_80083690[i].a = bowlerTypeList;
+            D_80083690[i].b = removePlayerSlot;
         } else {
             D_80083690[i].a = D_80089CA8;
-            D_80083690[i].b = func_8001DF60;
-            t = &tempoEventTable[i];
-            t->visible = 1;
+            D_80083690[i].b = setEditMenuValue;
+            tempoRow = &tempoEventTable[i];
+            tempoRow->visible = 1;
         }
         switch (playerRecs[i].flag) {
         case 0:
@@ -82,19 +82,19 @@ void func_8001E198(void *arg0) {
         }
         i++;
     }
-    func_80023634(arg0, title, D_80083690, D_8007DA40, list, 0);
-    if (arg0 == D_800835F0) {
-        j = 0;
+    initListMenu(menu, title, D_80083690, playerRecCount, backEntry, 0);
+    if (menu == D_800835F0) {
+        row = 0;
         while (1) {
-            if (j >= D_8007DA40) {
+            if (row >= playerRecCount) {
                 break;
             }
-            x = NULL;
-            if (playerRecs[j].flag != 0) {
-                x = D_8008B044;
+            layoutArg = NULL;
+            if (playerRecs[row].flag != 0) {
+                layoutArg = D_8008B044;
             }
-            setTempoEventLayout(&tempoEventTable[j], x, -1, -1, 2);
-            j++;
+            setTempoEventLayout(&tempoEventTable[row], layoutArg, -1, -1, 2);
+            row++;
         }
     }
 }

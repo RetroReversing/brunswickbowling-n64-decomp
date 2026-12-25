@@ -18,7 +18,7 @@ extern s32 playerCount;
 extern s32 tallyDisabled;
 extern s16 D_80082D52;
 extern MatchMode matchModeState;
-extern PlayerEnt *playerNameTable[];
+extern PlayerEnt *playerEntries[];
 s16 getNodeCoord(void *, s32);
 s16 countKnockedPins(s32, s32, s32);
 s32 getBallsLeftInFrame(void *);
@@ -44,12 +44,12 @@ static inline s32 isFinal(PinRecords *r) {
 
 #define SCORE (*(s16 *) ((u8 *) t + 0x14))
 
-/* The one t->score++ (a member access) lets the call's argument load move above the store. */
+/* Computes the current player's tally score for this shot. The one t->score++ (a member access) lets the call's argument load move above the store. */
 void func_80019ACC(Tally *t) {
     SCORE = 0;
     if (tallyDisabled == 0) {
         if (playerPinRecords.m0 != 0) {
-            Rec *rec = (Rec *) playerNameTable[currentPlayer]->m44;
+            Rec *rec = (Rec *) playerEntries[currentPlayer]->m44;
             if (!isMarked(&playerPinRecords)) {
                 SCORE += rec->m10C / 4;
                 SCORE += rec->m110 / (D_8008ABD4->m10 / 3);
@@ -69,7 +69,7 @@ void func_80019ACC(Tally *t) {
             s16 mine;
             s16 mineAll;
             s16 knocked;
-            Frames *frames = playerNameTable[currentPlayer]->m44;
+            Frames *frames = playerEntries[currentPlayer]->m44;
             s32 i;
             s16 diff;
 
@@ -84,11 +84,11 @@ void func_80019ACC(Tally *t) {
                     break;
                 }
                 if (i != currentPlayer) {
-                    s16 v = bestNodeCoord(playerNameTable[i]->m44, 1);
+                    s16 v = bestNodeCoord(playerEntries[i]->m44, 1);
                     if (best < v) {
                         best = v;
                     }
-                    v = bestNodeCoord(playerNameTable[i]->m44, 0);
+                    v = bestNodeCoord(playerEntries[i]->m44, 0);
                     if (v < worst) {
                         worst = v;
                     }

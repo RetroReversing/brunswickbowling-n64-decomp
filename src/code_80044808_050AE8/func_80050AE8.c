@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-
 void dmaReadUnaligned(s32, s32, u32);
 void relocateChunk(s32, s32, s32);
 void startStreamDecode(s32, s32, s32, s32);
@@ -9,7 +8,8 @@ extern s32 D_8009DA78;
 extern u8 *D_8009DA7C;
 extern char scoreRecordsRom[];
 
-void func_80050AE8(s32 romOffset, s32 packedSize, s32 dest, s32 size, s32 flags, s32 extra) {
+/* Loads a chunk from the score records ROM into dest. Flags 0 and 1 copy it straight in; flags 2 read the packed data into a staging buffer and stream-decode it, with the decode's interrupt-state flag held clear. Then the chunk's pointers are relocated for its new address. */
+void func_80050AE8(s32 romOffset, s32 packedSize, s32 dest, s32 size, s32 flags, s32 chunk) {
     s32 saved;
 
     switch ((u32) (flags & 7)) {
@@ -27,6 +27,5 @@ void func_80050AE8(s32 romOffset, s32 packedSize, s32 dest, s32 size, s32 flags,
         D_80095CF0 = saved;
         break;
     }
-    relocateChunk(dest, romOffset, extra);
+    relocateChunk(dest, romOffset, chunk);
 }
-

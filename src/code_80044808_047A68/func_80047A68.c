@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initAnimCursor(void *);                      /* extern */
-M2C_UNK func_80047B44(void *);                      /* extern */
+M2C_UNK stepAnimEntryTable(void *);                      /* extern */
 M2C_UNK copyMemory(s32, s32, s32);               /* extern */
 extern s32 *slotHeapBlock;
-extern s32 D_80095B14;
+extern s32 spareEntryTable;
 
 typedef struct { unsigned char pad[200]; void * value; } __repair_field_C8;
-/* Copies the entry table of owner to the shadow buffer at D_80095B14, clears the dirty bit on each entry, and syncs both copies. */
+/* Copies the entry table of owner to the shadow buffer at spareEntryTable, clears the dirty bit on each entry, and syncs both copies. */
 void func_80047A68(void *owner) {
     u32 i;
     void *temp_v0;
@@ -29,17 +29,17 @@ void func_80047A68(void *owner) {
 
     i = 0;
     M2C_FIELD(((__repair_field_C8 *)owner)->value, s32 *, 0x20) = (s32) M2C_FIELD(owner, s32 *, 0xC4);
-    D_80095B14 = *slotHeapBlock;
+    spareEntryTable = *slotHeapBlock;
     for (i = 0; i < (u32) M2C_FIELD(((__repair_field_C8 *)owner)->value, u32 *, 4); i += 1) {
 
             temp_v1 = (i * 0x10) + M2C_FIELD(((__repair_field_C8 *)owner)->value, s32 *, 0x20);
             M2C_FIELD(temp_v1, u16 *, 6) = (u16) (M2C_FIELD(temp_v1, u16 *, 6) & 0xFFFD);
 }
     temp_v0 = ((__repair_field_C8 *)owner)->value;
-    copyMemory(D_80095B14, M2C_FIELD(temp_v0, s32 *, 0x20), M2C_FIELD(temp_v0, u32 *, 4) * 0x10);
+    copyMemory(spareEntryTable, M2C_FIELD(temp_v0, s32 *, 0x20), M2C_FIELD(temp_v0, u32 *, 4) * 0x10);
     initAnimCursor(((__repair_field_C8 *)owner)->value);
-    func_80047B44(owner);
+    stepAnimEntryTable(owner);
     temp_v0_2 = ((__repair_field_C8 *)owner)->value;
-    copyMemory(D_80095B14, M2C_FIELD(temp_v0_2, s32 *, 0x20), M2C_FIELD(temp_v0_2, u32 *, 4) * 0x10);
+    copyMemory(spareEntryTable, M2C_FIELD(temp_v0_2, s32 *, 0x20), M2C_FIELD(temp_v0_2, u32 *, 4) * 0x10);
     initAnimCursor(((__repair_field_C8 *)owner)->value);
 }

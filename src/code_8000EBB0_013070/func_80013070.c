@@ -25,7 +25,7 @@ u32 randRange(s32); /* matched callee */
 void loadPlayerConfig(void *, void *, s8); /* matched callee */
 extern u8 defaultPlayerName;
 extern s32 D_8007D704;
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern char playerRecs[];
 extern s32 currentPlayer;
 extern char playerConfigs[];
@@ -36,7 +36,7 @@ extern u8 D_8008E9D0;
     s32 recAddr;
     u32 configIndex;
     s32 playerIndex;
-    D_8007DA40 = 1;
+    playerRecCount = 1;
     currentPlayer = 0;
     if (D_8007D704 != 0) {
         configIndex = randRange(7);

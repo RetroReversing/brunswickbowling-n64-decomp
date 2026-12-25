@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001D190(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, M2C_UNK *); /* extern */
+M2C_UNK setDeleteConfirmParams(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, M2C_UNK *); /* extern */
 void *getPakEntry(M2C_UNK *, M2C_UNK);            /* extern */
 extern M2C_UNK deleteConfirmText;
 extern M2C_UNK D_80083280;
@@ -39,7 +39,7 @@ extern M2C_UNK confirmDeleteBowler;
     } else {
         dialogRecord = &D_800837F8;
     }
-    func_8001D190(&D_80083280, &deleteConfirmText, &D_800837F8, dialogRecord, 0, &confirmDeleteBowler);
+    setDeleteConfirmParams(&D_80083280, &deleteConfirmText, &D_800837F8, dialogRecord, 0, &confirmDeleteBowler);
     pendingDeleteIndex = bowlerIndex;
     return 1;
 }

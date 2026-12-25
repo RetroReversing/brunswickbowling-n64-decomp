@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001DAD8(void *);                      /* extern */
+M2C_UNK refreshBowlerSelectLayouts(void *);                      /* extern */
 M2C_UNK stepTween(void *);                      /* extern */
 s32 getCurrentEventIndex();                                /* extern */
 M2C_UNK setObjectHalfAt10(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
@@ -49,7 +49,7 @@ void func_8001DDFC(void *hudRecord) {
     if (M2C_FIELD(hudRecord, s32 *, 0x50) != newValue) {
         M2C_FIELD(hudRecord, s32 *, 0x50) = (s32) newValue;
 block_6:
-        func_8001DAD8(hudRecord);
+        refreshBowlerSelectLayouts(hudRecord);
     }
     do { do { stepTween(hudRecord); } while (0); } while (0);
 }

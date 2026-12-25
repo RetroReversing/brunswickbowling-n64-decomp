@@ -6,18 +6,18 @@ typedef struct { VTable *vt; } Obj;
 typedef struct { u8 pad0[0x44]; Obj *obj; } Player;
 
 extern s32 playerCount;
-extern Player *playerNameTable[];
+extern Player *playerEntries[];
 
+/* Returns 1 when every player object reports ready through its vtable isReady hook, or 0 as soon as one does not. */
 s32 func_80016C70(void) {
-    s32 i;
-    Obj *obj;
-    i = 0;
+    s32 playerIdx;
+    Obj *playerObj;
+    playerIdx = 0;
     while (1) {
-        if (i < playerCount) {
-        obj = playerNameTable[i]->obj;
-        if (obj->vt->isReady.pfn((u8 *)obj + obj->vt->isReady.delta) == 0) { return 0; }
-        i++;
+        if (playerIdx < playerCount) {
+        playerObj = playerEntries[playerIdx]->obj;
+        if (playerObj->vt->isReady.pfn((u8 *)playerObj + playerObj->vt->isReady.delta) == 0) { return 0; }
+        playerIdx++;
         } else { return 1; }
     }
 }
-

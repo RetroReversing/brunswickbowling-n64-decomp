@@ -15,21 +15,25 @@ typedef struct {
     s32 f24;
 } PlayerRec;
 
-extern char D_80079A6C[];
-extern PlayerRec *playerNameTable[];
+extern char assetNameFormat[];
+extern PlayerRec *playerEntries[];
 extern s32 currentPlayer;
 extern s32 oilPatternIndex;
 extern u8 *D_8008F3DC[];
 extern s32 D_8008F494[];
-extern u8 D_8009C620[];
+extern u8 assetNameBuffer[];
 
 s32 sprintfToBuffer(char *dst, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
 s32 stringLength();
 s32 strncmp(u8 *str1, u8 *str2, u32 n);
 
+/* Builds the asset name for key into assetNameBuffer from the current player's profile codes
+   (a leading '_' is kept, then a 1-5 prefix, a suffix from the table and the player's letters).
+   Stores the two lookup values through arg2 and arg3. Returns the built name, or key if it does
+   not match. */
 u8 *func_800468F4(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
-    u8 *s1 = D_8009C620;
+    u8 *s1 = assetNameBuffer;
     u8 *s2 = arg1;
     s32 i;
     s32 n;
@@ -65,45 +69,45 @@ u8 *func_800468F4(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
         switch (i) {
         case 0:
         {
-            s32 v = playerNameTable[currentPlayer]->f19;
+            s32 v = playerEntries[currentPlayer]->f19;
             v = v - 7;
-            if (playerNameTable[currentPlayer]->f24 != 0) {
+            if (playerEntries[currentPlayer]->f24 != 0) {
                 v -= 15;
             }
             s1[-4] = v / 3 + '1';
         }
-            *s1++ = playerNameTable[currentPlayer]->f1A + 'a';
-            *arg2 = D_8008F494[playerNameTable[currentPlayer]->f1C + 4];
-            *arg3 = D_8008F494[playerNameTable[currentPlayer]->f1B];
+            *s1++ = playerEntries[currentPlayer]->f1A + 'a';
+            *arg2 = D_8008F494[playerEntries[currentPlayer]->f1C + 4];
+            *arg3 = D_8008F494[playerEntries[currentPlayer]->f1B];
             break;
         case 1:
         case 2:
-            *s1++ = playerNameTable[currentPlayer]->f1D + 'a';
+            *s1++ = playerEntries[currentPlayer]->f1D + 'a';
             break;
         case 3:
         case 4:
-            *s1++ = playerNameTable[currentPlayer]->f1E + 'a';
+            *s1++ = playerEntries[currentPlayer]->f1E + 'a';
             break;
         case 5:
         case 6:
             *s1++ = '_';
             *s1++ = 'f';
             *s1++ = 'a';
-            *s1++ = playerNameTable[currentPlayer]->f1C + 'a';
+            *s1++ = playerEntries[currentPlayer]->f1C + 'a';
             break;
         case 7:
         case 8:
             *s1++ = '_';
             *s1++ = 'f';
             *s1++ = 'a';
-            *s1++ = playerNameTable[currentPlayer]->f1C + 'a';
+            *s1++ = playerEntries[currentPlayer]->f1C + 'a';
             break;
         case 9:
             *s1++ = 'a';
             break;
         case 10:
         case 11:
-            *s1++ = playerNameTable[currentPlayer]->f21 + 'a';
+            *s1++ = playerEntries[currentPlayer]->f21 + 'a';
             break;
         case 12:
         case 13:
@@ -111,21 +115,21 @@ u8 *func_800468F4(u8 *arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
             s32 c;
             s32 d;
             if (arg0[6] == 'i') {
-                c = playerNameTable[currentPlayer] != 0 ? playerNameTable[currentPlayer]->f1F + 'a' : 'a';
-                sprintfToBuffer(D_8009C620, D_80079A6C, i == 12 ? 'f' : 'l', c, '1');
+                c = playerEntries[currentPlayer] != 0 ? playerEntries[currentPlayer]->f1F + 'a' : 'a';
+                sprintfToBuffer(assetNameBuffer, assetNameFormat, i == 12 ? 'f' : 'l', c, '1');
             } else {
-                c = playerNameTable[currentPlayer] != 0 ? playerNameTable[currentPlayer]->f1F + 'a' : 'a';
+                c = playerEntries[currentPlayer] != 0 ? playerEntries[currentPlayer]->f1F + 'a' : 'a';
                 d = oilPatternIndex == 14 ? '2' : '1';
-                sprintfToBuffer(D_8009C620, D_80079A6C, i == 12 ? 'f' : 'l', c, d);
+                sprintfToBuffer(assetNameBuffer, assetNameFormat, i == 12 ? 'f' : 'l', c, d);
             }
         }
-            s1 = D_8009C620 + stringLength(D_8009C620);
+            s1 = assetNameBuffer + stringLength(assetNameBuffer);
             break;
         default:
             return arg1;
         }
         *s1 = 0;
-        return D_8009C620;
+        return assetNameBuffer;
     }
     return arg1;
 }

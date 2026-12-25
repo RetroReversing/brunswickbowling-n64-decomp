@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 s32 registerPlayer();
 s32 packPlayerRecord();
-s32 func_80023FBC();
+s32 handleListMenuMessage();
 s32 clearRecordHeader();
 s32 releaseAndFlushSlot();
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern char playerRecs[];
 extern struct { s32 value; } currentPlayer;
 extern char playerNames[];
@@ -29,7 +29,7 @@ extern char D_8008CB50[];
 extern u8 D_8008E9D0;
 extern s32 D_80092788;
 
-/* Handles slot messages 0x209-0x20B: updates the active slot's state, then forwards the message to func_80023FBC. */ void func_8002B078(s32 owner, u8 flags, s32 msgId, s32 msgData) {
+/* Handles slot messages 0x209-0x20B: updates the active slot's state, then forwards the message to handleListMenuMessage. */ void func_8002B078(s32 owner, u8 flags, s32 msgId, s32 msgData) {
 char *__repair_addr;
 
     void *slot;
@@ -39,7 +39,7 @@ char *__repair_addr;
         if (msgId >= 0x20B) {
             if (msgId == 0x20B) {
                 if (owner == D_80089C70) {
-                    D_8007DA40 -= 1;
+                    playerRecCount -= 1;
                     currentPlayer.value -= 1;
                 } else {
                     slot = (currentPlayer.value * 0x1C4) + playerRecs;
@@ -65,6 +65,6 @@ block_9:
             releaseAndFlushSlot(D_8008CB50);
         }
     }
-    func_80023FBC(owner, flags & 0xFF, msgId, msgData);
+    handleListMenuMessage(owner, flags & 0xFF, msgId, msgData);
 }
 

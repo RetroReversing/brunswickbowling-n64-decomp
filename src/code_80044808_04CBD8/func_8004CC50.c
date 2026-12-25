@@ -4,7 +4,7 @@ s32 findScoreNodeByKey();
 s32 poolPush();
 s32 listRemoveNode();
 extern s32 scoreNodeList[];
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 extern u32 scoreNodeCount;
 
 /* Finds the first score node in scoreNodeList that matches key, detaches it and
@@ -18,7 +18,7 @@ s32 func_8004CC50(s32 key) {
             found = findScoreNodeByKey(scoreNodeList[i], key);
             if (found != 0) {
                 listRemoveNode(found);
-                poolPush(scoreHeap, found);
+                poolPush(sceneHeap, found);
                 return -1;
             }
         }

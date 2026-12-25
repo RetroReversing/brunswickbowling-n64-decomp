@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 extern int D_8007D704;
 extern int promptRec;
-s32 func_8002EDE0();
-s32 func_800343AC();
+s32 finishRoundScoring();
+s32 enterNextScreen();
 extern char gameState[];
 
 typedef struct { unsigned char head[0x4]; int field; } __repair_view4_s32;
@@ -26,11 +26,11 @@ typedef struct { unsigned char head[0x4]; int field; } __repair_view4_s32;
 
     doneFlag = (const s32 *)((s8 *)arg0 + 0x14);
     if ((*doneFlag) != 0) {
-        func_800343AC(gameState, 0);
+        enterNextScreen(gameState, 0);
     }
     if ((((__repair_view4_s32 *)&promptRec)->field) != 0) {
         promptRec = 1;
-        func_8002EDE0(arg0);
+        finishRoundScoring(arg0);
         return 0;
     } else {
         return 1;

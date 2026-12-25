@@ -19,7 +19,7 @@ M2C_UNK initScoreNodePool(M2C_UNK);                     /* extern */
 s32 allocDataBlock(M2C_UNK);                         /* extern */
 M2C_UNK initScoreEntryPool(M2C_UNK);                     /* extern */
 M2C_UNK setupDisplay(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
-M2C_UNK func_8004E00C(M2C_UNK);                     /* extern */
+M2C_UNK initSpritePoolAndView(M2C_UNK);                     /* extern */
 M2C_UNK initScoreDisplay(M2C_UNK);                     /* extern */
 M2C_UNK loadRomRecordTable(s32, M2C_UNK);                /* extern */
 M2C_UNK initDrawQueue();                            /* extern */
@@ -35,7 +35,7 @@ extern M2C_UNK drawMenuTextRecords;
     initScoreNodePool(0x100);
     initScoreEntryPool(0x40);
     setupDisplay(sceneId, sceneMode, sceneParam, sceneFlags);
-    func_8004E00C(1);
+    initSpritePoolAndView(1);
     initScoreDisplay(8);
     allocScoreBuffers();
     initDrawQueue();

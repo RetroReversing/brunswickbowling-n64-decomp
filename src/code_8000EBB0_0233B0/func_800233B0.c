@@ -7,10 +7,10 @@ typedef struct { Node *node; char dummy[0]; } Iter;
 static __inline__ Iter list_begin(List *l) { return (Iter){ l->head.next }; }
 static __inline__ Iter list_end(List *l) { return (Iter){ &l->head }; }
 static __inline__ void unlink(Node *n) { n->next->prev = n->prev; n->prev->next = n->next; }
-void func_800233B0(List *list) {
-    Iter it;
-    for (it.node = list->head.next; it.node != list_end(list).node; it.node = it.node->next) {
-        unlink(it.node);
+/* Unlinks every node from the list without freeing them, leaving the list's head as the only link. */ void func_800233B0(List *list) {
+    Iter iter;
+    for (iter.node = list->head.next; iter.node != list_end(list).node; iter.node = iter.node->next) {
+        unlink(iter.node);
     }
 }
 

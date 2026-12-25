@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004B5DC(void *, M2C_UNK, s32, s32);   /* extern */
+M2C_UNK updatePlacementMatrix(void *, M2C_UNK, s32, s32);   /* extern */
 
 /* Sets a sprite's time (+0x90), marks it active (+0x98), rebuilds its transform matrix from its angles, and sets +0x9C. */ void func_80047458(void *sprite, s32 time) {
     M2C_FIELD(sprite, s32 *, 0x90) = time;
     M2C_FIELD(sprite, s32 *, 0x98) = 1;
-    func_8004B5DC(sprite + 0x4C, 1, M2C_FIELD(sprite, s32 *, 0x48), M2C_FIELD(sprite, s32 *, 0x44));
+    updatePlacementMatrix(sprite + 0x4C, 1, M2C_FIELD(sprite, s32 *, 0x48), M2C_FIELD(sprite, s32 *, 0x44));
     M2C_FIELD(sprite, s32 *, 0x9C) = 1;
 }
 

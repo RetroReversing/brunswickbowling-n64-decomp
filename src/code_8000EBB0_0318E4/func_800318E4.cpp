@@ -34,7 +34,11 @@ static __inline__ s32 IS_CPU(s32 index) {
     return playerNames[index].type == 2;
 }
 
-void func_800318E4(Match *match, s32 count, u8 *order) {
+/* Orders the players in a match by score. Rounds before 6 sort the whole
+ * list with a bubble sort (higher score first, CPUs after humans on a tie,
+ * lower index first otherwise). From round 6 on, the tiebreak pair is
+ * picked from the last two players by frame score and recorded in the match. */
+void func_800318E4(Match *match, s32 playerCount, u8 *playerOrder) {
     s32 i;
     s32 swapped;
     u8 tmp;
@@ -44,48 +48,48 @@ void func_800318E4(Match *match, s32 count, u8 *order) {
             swapped = 0;
             i = 1;
             while (1) {
-                if (i >= count) {
+                if (i >= playerCount) {
                     break;
                 }
-                u32 a = order[i - 1];
-                u32 b = order[i];
+                u32 prevIdx = playerOrder[i - 1];
+                u32 curIdx = playerOrder[i];
 
-                if (playerNames[b].score < playerNames[a].score) {
+                if (playerNames[curIdx].score < playerNames[prevIdx].score) {
                     goto next;
                 }
-                if (playerNames[b].score == playerNames[a].score) {
-                    if (IS_CPU(b) && !IS_CPU(a)) {
+                if (playerNames[curIdx].score == playerNames[prevIdx].score) {
+                    if (IS_CPU(curIdx) && !IS_CPU(prevIdx)) {
                         goto next;
                     }
-                    if (IS_CPU(b) == IS_CPU(a) && a < b) {
+                    if (IS_CPU(curIdx) == IS_CPU(prevIdx) && prevIdx < curIdx) {
                         goto next;
                     }
                 }
-                tmp = order[i];
-                order[i] = order[i - 1];
-                order[i - 1] = tmp;
+                tmp = playerOrder[i];
+                playerOrder[i] = playerOrder[i - 1];
+                playerOrder[i - 1] = tmp;
                 swapped = 1;
             next:
                 i++;
             }
         } while (swapped);
     } else {
-        u8 *end = (u8 *)(match->count + (s32)order);
-        s32 last = end[-1];
-        s32 prev = end[-2];
+        u8 *end = (u8 *)(match->count + (s32)playerOrder);
+        s32 lastIdx = end[-1];
+        s32 prevIdx = end[-2];
 
-        if (playerNames[last].frameScore > playerNames[prev].frameScore) {
-            end[-1] = prev;
-            order[match->count - 2] = last;
+        if (playerNames[lastIdx].frameScore > playerNames[prevIdx].frameScore) {
+            end[-1] = prevIdx;
+            playerOrder[match->count - 2] = lastIdx;
         }
         {
-            u16 score = playerNames[order[match->count - 2]].frameScore;
+            u16 score = playerNames[playerOrder[match->count - 2]].frameScore;
             match->scores[match->round - 6].first = score;
-            score = playerNames[order[match->count - 1]].frameScore;
+            score = playerNames[playerOrder[match->count - 1]].frameScore;
             match->scores[match->round - 6].second = score;
         }
-        match->players[match->round - 6].first = order[match->count - 2];
-        match->players[match->round - 6].second = order[match->count - 1];
+        match->players[match->round - 6].first = playerOrder[match->count - 2];
+        match->players[match->round - 6].second = playerOrder[match->count - 1];
     }
 }
 

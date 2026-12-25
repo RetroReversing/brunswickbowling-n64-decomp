@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK initDriveThread(M2C_UNK);                     /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern s32 ioMode;
+extern s32 ddIoMode;
 extern M2C_UNK ioRequestQueue;
 extern M2C_UNK ioReplyQueue;
 
@@ -27,7 +27,7 @@ extern M2C_UNK ioReplyQueue;
     M2C_UNK *replyMesgQueue;
     s32 reply;
 
-    ioMode = 2;
+    ddIoMode = 2;
     initDriveThread(0xFF);
     replyMesgQueue = &ioReplyQueue;
     msg[1] = 0;

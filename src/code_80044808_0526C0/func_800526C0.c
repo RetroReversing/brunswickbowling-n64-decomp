@@ -7,21 +7,22 @@ void osCreateScheduler();
 void osScAddClient();
 void osCreateThread();
 void osStartThread();
-extern Cfg D_8009CC70;
-extern char D_8009DB78[];
-extern char D_8009DB88[];
-extern char D_8009FE18[];
+extern Cfg gfxTasks;
+extern char gfxScClient[];
+extern char gfxScheduler[];
+extern char gfxSchedStack[];
 extern char spTaskState[];
-void func_800528C0();
+void gfxMessageThreadMain();
 
+/* Sets up the graphics task thread: clears its state block, creates the message queue, creates the scheduler and adds its client, then starts the message loop thread. */
 void func_800526C0(void) {
-    D_8009CC70.a = 2;
-    D_8009CC70.b = 2;
+    gfxTasks.a = 2;
+    gfxTasks.b = 2;
     func_8004CF14(spTaskState, 0, 0x2220);
     osCreateMesgQueue(spTaskState + 0x21B0, spTaskState + 0x21C8, 0x10);
-    osCreateScheduler(D_8009DB88, D_8009FE18, 0x32, 2, 1);
-    osScAddClient(D_8009DB88, D_8009DB78, spTaskState + 0x21B0);
-    osCreateThread(spTaskState, 3, &func_800528C0, 0, spTaskState + 0x21B0, 0x1E);
+    osCreateScheduler(gfxScheduler, gfxSchedStack, 0x32, 2, 1);
+    osScAddClient(gfxScheduler, gfxScClient, spTaskState + 0x21B0);
+    osCreateThread(spTaskState, 3, &gfxMessageThreadMain, 0, spTaskState + 0x21B0, 0x1E);
     osStartThread(spTaskState);
 }
 

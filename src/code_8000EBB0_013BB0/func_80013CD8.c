@@ -2,62 +2,63 @@
 #line 1 "func.c"
 typedef struct {
     unsigned char pad_0[20];
-    s32 field_14;
-    s16 field_18;
-    u16 field_1A;
+    char *label;
+    s16 x;
+    u16 y;
     unsigned char pad_1C[12];
-    s32 field_28;
-    s32 field_2C;
+    s32 flagOverride;
+    s32 savedHudFlag;
     unsigned char pad_30[4];
-    char *field_34;
+    char *valueObj;
     unsigned char pad_38[2];
-    u16 field_3A;
-} Rec;
+    u16 valueOffset;
+} TempoRow;
 
 extern s32 hudSuppressFlag;
-extern s32 tempoEventObj;
-extern char D_8008BE90[];
+extern s32 tempoCurrentEvent;
+extern char tempoSprite[];
 extern char assignControllerText[];
-extern char D_80073D70[];
+extern char tempoLabelFormat[];
 
 s32 queueRecordDraw(void *);
 void setSpriteMode(void *, s32);
 s32 drawTextLine(void *, s32, s32, s32, s32, void *);
 void sprintfToBuffer(char *, const char *, ...);
 
-void func_80013CD8(Rec *arg0) {
-    char sp18[0x80];
-    s32 *sp98;
-    s32 s1;
-    s32 a1;
-    s32 old;
-    char *obj;
-    char *vt;
-    char *base;
+/* Draws one row of the tempo event list: applies the row's HUD flag override, moves the
+   selection sprite onto the current row, then draws the label and its value text. */
+void func_80013CD8(TempoRow *row) {
+    char label[0x80];
+    s32 *valueText;
+    s32 textX;
+    s32 style;
+    char *valueObj;
+    char *vtbl;
+    char *sprite;
 
-    s1 = arg0->field_18;
-    if (arg0->field_28 != -1) {
-        arg0->field_2C = hudSuppressFlag;
-        hudSuppressFlag = arg0->field_28;
-        setSpriteMode(D_8008BE90, arg0->field_28);
+    textX = row->x;
+    if (row->flagOverride != -1) {
+        row->savedHudFlag = hudSuppressFlag;
+        hudSuppressFlag = row->flagOverride;
+        setSpriteMode(tempoSprite, row->flagOverride);
     }
-    if (tempoEventObj == (s32)arg0) {
-        base = D_8008BE90;
-        *(u16 *)(base + 0x10) = arg0->field_18;
-        *(s16 *)(base + 0x12) = arg0->field_1A + 2;
-        queueRecordDraw(D_8008BE90);
+    if (tempoCurrentEvent == (s32)row) {
+        sprite = tempoSprite;
+        *(u16 *)(sprite + 0x10) = row->x;
+        *(s16 *)(sprite + 0x12) = row->y + 2;
+        queueRecordDraw(tempoSprite);
     }
-    s1 += 0x10;
-    sprintfToBuffer(sp18, D_80073D70, arg0->field_14);
-    a1 = (tempoEventObj == (s32)arg0) ? 2 : 7;
-    drawTextLine(assignControllerText, a1, 0, (s16)s1, (s16)arg0->field_1A, sp18);
-    obj = arg0->field_34;
-    vt = *(char **)obj;
-    ((void (*)(void *, s32 **))(*(void **)(vt + 0x14)))(obj + *(s16 *)(vt + 0x10), &sp98);
-    a1 = (tempoEventObj == (s32)arg0) ? 2 : 5;
-    drawTextLine(assignControllerText, a1, 2, (s16)(arg0->field_18 + arg0->field_3A), (s16)arg0->field_1A, sp98);
-    if (arg0->field_28 != -1) {
-        hudSuppressFlag = arg0->field_2C;
+    textX += 0x10;
+    sprintfToBuffer(label, tempoLabelFormat, row->label);
+    style = (tempoCurrentEvent == (s32)row) ? 2 : 7;
+    drawTextLine(assignControllerText, style, 0, (s16)textX, (s16)row->y, label);
+    valueObj = row->valueObj;
+    vtbl = *(char **)valueObj;
+    ((void (*)(void *, s32 **))(*(void **)(vtbl + 0x14)))(valueObj + *(s16 *)(vtbl + 0x10), &valueText);
+    style = (tempoCurrentEvent == (s32)row) ? 2 : 5;
+    drawTextLine(assignControllerText, style, 2, (s16)(row->x + row->valueOffset), (s16)row->y, valueText);
+    if (row->flagOverride != -1) {
+        hudSuppressFlag = row->savedHudFlag;
     }
 }
 

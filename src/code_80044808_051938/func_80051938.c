@@ -8,9 +8,9 @@ typedef struct Entry {
     void (*draw)(struct Entry *);
 } Entry;
 Cmd *getGfxDlCursor(Entry *, Cmd *);
-Cmd *func_800514B0(Entry *, Cmd *);
-s32 func_80051B5C(Entry *, Cmd *);
-Cmd *func_80051D94(Entry *, s32, s32);
+Cmd *appendRectDl(Entry *, Cmd *);
+s32 emitTextureLut(Entry *, Cmd *);
+Cmd *drawSpriteTiles(Entry *, s32, s32);
 extern Cmd D_80096FF8[];
 extern Cmd *gfxDlCursor;
 extern Entry *drawQueueBase;
@@ -19,34 +19,34 @@ extern u32 drawQueueCount;
 #define PIPESYNC(pkt) { Cmd *_g = (Cmd *)(pkt); _g->w0 = 0xE7000000; _g->w1 = 0; }
 #define DLIST(pkt, dl) { Cmd *_g = (Cmd *)(pkt); _g->w0 = 0x06000000; _g->w1 = (u32)(dl); }
 
-void func_80051938(s32 arg0) {
-    Cmd *gfx;
-    u32 i;
+/* Draws every queued entry on the given layer into the display list, using each entry's own draw hook or its rect, text-LUT or default path, then closes the list with the fixed end DL. */ void func_80051938(s32 drawLayer) {
+    Cmd *gfxCursor;
+    u32 queueIdx;
 
     if (drawQueueCount != 0) {
-        gfx = gfxDlCursor;
-        for (i = 0; i < drawQueueCount; i++) {
-            Entry *e = &drawQueueBase[i];
-            u32 mode = (e->flags >> 24) & 7;
+        gfxCursor = gfxDlCursor;
+        for (queueIdx = 0; queueIdx < drawQueueCount; queueIdx++) {
+            Entry *queueEntry = &drawQueueBase[queueIdx];
+            u32 mode = (queueEntry->flags >> 24) & 7;
 
-            if (e->layer == arg0) {
-                if (e->draw != NULL) {
-                    gfxDlCursor = gfx;
-                    e->draw(e);
-                    gfx = gfxDlCursor;
-                } else if (e->flags & 1) {
-                    PIPESYNC(gfx++);
-                    gfx = func_800514B0(e, gfx);
-                } else if (e->flags & 2) {
-                    PIPESYNC(gfx++);
-                    gfx = getGfxDlCursor(e, gfx);
+            if (queueEntry->layer == drawLayer) {
+                if (queueEntry->draw != NULL) {
+                    gfxDlCursor = gfxCursor;
+                    queueEntry->draw(queueEntry);
+                    gfxCursor = gfxDlCursor;
+                } else if (queueEntry->flags & 1) {
+                    PIPESYNC(gfxCursor++);
+                    gfxCursor = appendRectDl(queueEntry, gfxCursor);
+                } else if (queueEntry->flags & 2) {
+                    PIPESYNC(gfxCursor++);
+                    gfxCursor = getGfxDlCursor(queueEntry, gfxCursor);
                 } else {
-                    gfx = func_80051D94(e, func_80051B5C(e, gfx), mode);
+                    gfxCursor = drawSpriteTiles(queueEntry, emitTextureLut(queueEntry, gfxCursor), mode);
                 }
             }
         }
-        DLIST(gfx++, D_80096FF8);
-        gfxDlCursor = gfx;
+        DLIST(gfxCursor++, D_80096FF8);
+        gfxDlCursor = gfxCursor;
     }
 }
 

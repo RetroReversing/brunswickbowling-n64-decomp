@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001ED08(void *);                      /* extern */
+M2C_UNK markAssignedPakRows(void *);                      /* extern */
 M2C_UNK buildBowlerStats(void *);                      /* extern */
 M2C_UNK stepTween(void *);                      /* extern */
 s32 getCurrentEventIndex();                                /* extern */
@@ -33,7 +33,7 @@ s32 getCurrentEventIndex();                                /* extern */
     if (M2C_FIELD(bowler, s32 *, 0x54) != value) {
         M2C_FIELD(bowler, s32 *, 0x54) = (s32) value;
 block_5:
-        func_8001ED08(bowler);
+        markAssignedPakRows(bowler);
     }
     stepTween(bowler);
 }

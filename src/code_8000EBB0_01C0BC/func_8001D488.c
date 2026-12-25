@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 s32 resetMatchState();
 s32 initMenuRecord();
-s32 func_80023634();
+s32 initListMenu();
 extern s32 D_80075064;
 extern s32 D_80083400;
 extern s32 selectMenuList;
 extern s32 *selectMenuListPtr;
 extern s32 selectMenuOwner;
-extern s32 D_8008CEB0;
+extern s32 panelFont;
 extern s32 selectMenuEntries;
 extern s32 selectMenuText;
 
@@ -34,7 +34,7 @@ extern s32 selectMenuText;
 
     resetMatchState();
     initMenuRecord(owner);
-    func_80023634(owner, &D_80075064, &D_80083400, 3, 0, 0);
+    initListMenu(owner, &D_80075064, &D_80083400, 3, 0, 0);
     i = 0;
     entry = &selectMenuEntries;
     selectMenuOwner = owner;
@@ -44,7 +44,7 @@ extern s32 selectMenuText;
         (*(s32 **)((s8 *)entry + (i * 0x10 + 0xC))) = ((char *) (&selectMenuText) + i * 0x20);
         (*(s32 *)((s8 *)entry + (i * 0x10))) = 5;
         (*(s32 *)((s8 *)entry + (i * 0x10 + 4))) = 1;
-        (*(s32 **)((s8 *)entry + (i * 0x10 + 8))) = &D_8008CEB0;
+        (*(s32 **)((s8 *)entry + (i * 0x10 + 8))) = &panelFont;
         i += 1;
     } while (i < 0x10);
 }

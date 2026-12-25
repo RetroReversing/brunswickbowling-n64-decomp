@@ -22,12 +22,12 @@ void drawHudLabels(s32, s32, s32, s32); /* matched callee */
 void buildPrevRoundTitle(); /* matched callee */
 M2C_UNK formatDollarAmount(s32, M2C_UNK *);              /* extern */
 M2C_UNK formatAverage(M2C_UNK *, s16, s16);         /* extern */
-M2C_UNK func_80030940(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
+M2C_UNK fillPlayerOrderList(M2C_UNK *, s32 *, M2C_UNK *); /* extern */
 M2C_UNK loadPlayerRecord(M2C_UNK *, u8, s16 *, M2C_UNK **, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32 *, s32 *); /* extern */
 s32 isPlayerIdFree(M2C_UNK *);                       /* extern */
 M2C_UNK drawTextLine(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 M2C_UNK drawHudRec(M2C_UNK *, M2C_UNK, s32, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK initBackdrop(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK sprintfToBuffer(); /* extern */
 extern M2C_UNK strFmtInt;
 extern M2C_UNK D_8007636C;
@@ -55,7 +55,7 @@ typedef struct {
 } Rec_func_800284A8_D_8008B3A4;
 extern Rec_func_800284A8_D_8008B3A4 matchModeState;
 
-void func_800284A8(s32 arg0) {
+/* Draws the final standings screen: column headers (Player/Bonus/Total/Earnings/Pins/Avg/W-L-T or the tournament variant) and one row per player, then the summary labels, and restores the HUD state it changed. */ void func_800284A8(s32 arg0) {
     M2C_UNK *hoist_D_8008CF28;
 
     
@@ -89,8 +89,8 @@ void func_800284A8(s32 arg0) {
     spF0 = 0xE;
     sp114 = hudSuppressFlag;
     sp118 = hudRec.m4;
-    func_80030940(&matchModeState, &spF0, sp30);
-    func_80045200(&hudRec, 1);
+    fillPlayerOrderList(&matchModeState, &spF0, sp30);
+    initBackdrop(&hudRec, 1);
     hudRec.m4 = 2;
     drawHudRec(&hudRec, 0, 0x42, 0, 0x280, 1, 8, 8, 8, 0, 0);
     drawHudRec(&hudRec, 0, 0x4D, 0, 0x280, 1, 8, 8, 8, 0, 0);

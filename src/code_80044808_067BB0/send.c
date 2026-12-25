@@ -8,7 +8,7 @@ typedef struct {
     char buf[3];
 } rdbPacket;
 
-u32 func_800682D0(void);
+u32 getCop0Cause(void);
 extern s32 D_80097930;
 
 void send(u8 *buf, u32 len) {
@@ -19,10 +19,10 @@ void send(u8 *buf, u32 len) {
     u32 j;
 
     if (!D_80097930) {
-        while (!(func_800682D0() & 0x2000)) {
+        while (!(getCop0Cause() & 0x2000)) {
         }
         *(vu32 *)0xC000000C = 0;
-        while (func_800682D0() & 0x2000) {
+        while (getCop0Cause() & 0x2000) {
         }
         getLastIntr = 0;
     } else {
@@ -43,18 +43,18 @@ void send(u8 *buf, u32 len) {
         offset += chunkLen;
         *(vu32 *)0xC0000000 = *(u32 *)&packet;
         if (len != 0) {
-            while (!(func_800682D0() & 0x2000)) {
+            while (!(getCop0Cause() & 0x2000)) {
             }
             *(vu32 *)0xC000000C = 0;
-            while (func_800682D0() & 0x2000) {
+            while (getCop0Cause() & 0x2000) {
             }
         }
     }
     if (getLastIntr) {
-        while (!(func_800682D0() & 0x2000)) {
+        while (!(getCop0Cause() & 0x2000)) {
         }
         *(vu32 *)0xC000000C = 0;
-        while (func_800682D0() & 0x2000) {
+        while (getCop0Cause() & 0x2000) {
         }
     }
 }

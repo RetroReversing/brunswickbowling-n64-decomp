@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80020D74();
+s32 selectPlayerSave();
 
-/* Ends the active entry: calls func_80020D74 with its stored index (+0x5484), then clears its active flag (+0x5480). */ void func_8002110C(void *entry) {
-    func_80020D74(entry, M2C_FIELD(entry, s32 *, 0x5484));
+/* Ends the active entry: calls selectPlayerSave with its stored index (+0x5484), then clears its active flag (+0x5480). */ void func_8002110C(void *entry) {
+    selectPlayerSave(entry, M2C_FIELD(entry, s32 *, 0x5484));
     M2C_FIELD(entry, s32 *, 0x5480) = 0;
 }
 

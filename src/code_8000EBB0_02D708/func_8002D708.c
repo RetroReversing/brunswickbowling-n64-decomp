@@ -13,25 +13,25 @@ extern s32 D_8008ABE0;
 extern char gameState[];
 extern s16 blinkValue;
 
-void func_8002D708(Obj *obj) {
+/* Takes a popup entry off the blink list, returns its saved list node to the list, restores the blink value it saved, and refreshes the blink display. */
+void func_8002D708(Obj *entry) {
     Slot slots[6];
-    Link *item;
-    s32 value;
-    char *head;
+    Link *listNode;
+    s32 savedValue;
+    char *listHead;
 
-    obj->link.prev->next = obj->link.next;
-    obj->link.next->prev = obj->link.prev;
-    item = obj->item;
-    head = gameState;
-    slots[5].p = head + 8;
-    slots[3].p = slots[4].p = slots[1].p = item;
-    listInsertAfter(item, &slots[5]);
+    entry->link.prev->next = entry->link.next;
+    entry->link.next->prev = entry->link.prev;
+    listNode = entry->item;
+    listHead = gameState;
+    slots[5].p = listHead + 8;
+    slots[3].p = slots[4].p = slots[1].p = listNode;
+    listInsertAfter(listNode, &slots[5]);
     slots[2].p = slots[3].p;
     slots[0].p = slots[1].p;
     finishPendingVoice(&pendingVoice, 1);
-    value = obj->value;
-    blinkValue = value;
-    placeCountTile(&D_8008ABE0, value);
+    savedValue = entry->value;
+    blinkValue = savedValue;
+    placeCountTile(&D_8008ABE0, savedValue);
     blinkListProcess(&blinkListHead);
 }
-

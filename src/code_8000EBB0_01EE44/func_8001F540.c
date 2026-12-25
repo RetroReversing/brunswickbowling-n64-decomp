@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8001D190(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, M2C_UNK *); /* extern */
+void setDeleteConfirmParams(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, M2C_UNK *); /* extern */
 extern M2C_UNK deleteConfirmStrings;
 extern M2C_UNK D_80083280;
 extern M2C_UNK messageObjC;
@@ -26,7 +26,7 @@ extern s32 pendingDeleteSlot;
 extern M2C_UNK deletePendingSaveSlot;
 
 /* Remembers the save slot to delete and opens the confirm-delete dialog. */ s32 func_8001F540(s32 saveSlot) {
-    func_8001D190(&D_80083280, &deleteConfirmStrings, &messageObjC, 0, 0, &deletePendingSaveSlot);
+    setDeleteConfirmParams(&D_80083280, &deleteConfirmStrings, &messageObjC, 0, 0, &deletePendingSaveSlot);
     pendingDeleteSlot = saveSlot;
     return 1;
 }

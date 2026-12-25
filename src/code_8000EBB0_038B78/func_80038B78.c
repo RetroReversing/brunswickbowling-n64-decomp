@@ -18,14 +18,14 @@ M2C_UNK freeScoreRecordBuffer(s8 *, M2C_UNK *);             /* extern */
 extern M2C_UNK animTableDesc;
 extern s32 currentAnimEntry;
 extern s8 currentAnimName;
-extern s16 D_8009C0D0;
-extern s32 D_8009C0D4;
+extern s16 animFrameIndex;
+extern s32 animStreamPos;
 
 /* Clears the current animation entry: resets the animation globals and the state's entry field, then releases the previous entry if one was active. */ void func_80038B78(void *animState) {
     s32 prevEntry;
     prevEntry = currentAnimEntry;
-    D_8009C0D0 = 0;
-    D_8009C0D4 = 0;
+    animFrameIndex = 0;
+    animStreamPos = 0;
     (*(s32 *)((s8 *)(animState) + (0x3C))) = 0;
     if (prevEntry != 0) {
         freeScoreRecordBuffer(&currentAnimName, &animTableDesc);

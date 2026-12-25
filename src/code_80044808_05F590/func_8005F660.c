@@ -31,7 +31,7 @@ typedef struct { u64 *data; u32 size; u64 *ucode; u64 *ucode_data; } RspTaskArgs
 s32 *getTaskMesgQueue(s32);
 s32 osRecvMesg(s32 *, void *, s32);
 s32 osSendMesg(s32 *, void *, s32);
-extern u8 D_80001140[];
+extern u8 rspUcode[];
 extern s32 audioScheduler;
 extern u8 *audioManager;
 extern u8 D_80001064[];
@@ -50,7 +50,7 @@ void func_8005F660(RspTaskArgs *args) {
     task.t.data_size = args->size;
     task.t.type = 2;
     task.t.ucode_boot = (u64 *)(D_80001064 + 0xC);
-    task.t.ucode_boot_size = (s32)D_80001140 - (s32)(D_80001064 + 0xC);
+    task.t.ucode_boot_size = (s32)rspUcode - (s32)(D_80001064 + 0xC);
     task.t.flags = 0;
     task.t.ucode = args->ucode;
     task.t.ucode_data = args->ucode_data;

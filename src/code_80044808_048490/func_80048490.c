@@ -18,14 +18,14 @@ s32 *heapAllocAligned();
 s32 addTypeTwoListEntry();
 s32 memsetBytes();
 extern s32 scoreCellBuf;
-extern s32 D_8009C778;
-extern s32 D_8009C780[];
-extern s16 roundStartFlag;
-extern s32 scoreHeap;
-extern char D_8009CE10[];
-extern s32 func_80048724;
+extern s32 roundEntries;
+extern s32 slotLightSets[];
+extern s16 roundEntryCount;
+extern s32 sceneHeap;
+extern char blackFillObj[];
+extern s32 emitRoundDisplayLists;
 
-/* Allocates the score buffers from scoreHeap: a header block, two per-lane
+/* Allocates the score buffers from sceneHeap: a header block, two per-lane
  * blocks, and the cell table, which starts out cleared to 0xFF. */
 void func_80048490(void) {
     s32 *block;
@@ -34,25 +34,25 @@ void func_80048490(void) {
     s32 i;
     s32 tag;
 
-    roundStartFlag = 0;
-    block = heapAllocAligned(scoreHeap, 0x2E68, 8);
+    roundEntryCount = 0;
+    block = heapAllocAligned(sceneHeap, 0x2E68, 8);
     if (block != NULL) {
         tag = *block;
-        D_8009C778 = tag;
+        roundEntries = tag;
     }
     i = 0;
     do {
-        laneBlock = heapAllocAligned(scoreHeap, 0x700, 8);
+        laneBlock = heapAllocAligned(sceneHeap, 0x700, 8);
         if (laneBlock != NULL) {
-            D_8009C780[i] = *laneBlock;
+            slotLightSets[i] = *laneBlock;
         }
         i += 1;
     } while (i < 2);
-    cellBlock = heapAllocAligned(scoreHeap, 0xBB8, 8);
+    cellBlock = heapAllocAligned(sceneHeap, 0xBB8, 8);
     if (cellBlock != NULL) {
         scoreCellBuf = *cellBlock;
     }
     memsetBytes(scoreCellBuf, -1, 0xBB8);
-    addTypeTwoListEntry(&func_80048724, D_8009CE10, 0x3FD3);
+    addTypeTwoListEntry(&emitRoundDisplayLists, blackFillObj, 0x3FD3);
 }
 

@@ -1,15 +1,15 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
-extern s32 func_80016868(void *);
+extern s32 advanceTurnState(void *);
 extern s32 playVoiceCues(void *);
 extern s32 startVoiceCues(void *);
 extern s32 playAnnouncementVoices(void *);
 extern s32 syncEntryTable(void *);
-extern s32 func_80047B44(void *);
+extern s32 stepAnimEntryTable(void *);
 extern u8 blinkListHead[];
 extern s32 D_80089C54;
 extern u8 voiceSlotBase[];
-extern u8 D_800926E8[];
+extern u8 animFileBuf[];
 
 typedef struct { u8 pad_0[0x1A]; u16 phase; s32 restartPending; } VoiceState;
 
@@ -21,7 +21,7 @@ s32 func_8001A948(void *voice) {
 
     if (((VoiceState *)voice)->restartPending != 0) {
         ((VoiceState *)voice)->restartPending = 0;
-        syncEntryTable(D_800926E8);
+        syncEntryTable(animFileBuf);
         nextPhase = ((VoiceState *)voice)->phase + 2;
         switch (nextPhase) {
         case 3:
@@ -39,7 +39,7 @@ s32 func_8001A948(void *voice) {
             break;
         }
     }
-    do { busy = func_80047B44(D_800926E8); } while (0);
+    do { busy = stepAnimEntryTable(animFileBuf); } while (0);
     pendingFlag = D_80089C54;
     if ((s16)((VoiceState *)voice)->phase != 0) {
         if (busy == 0) {
@@ -49,6 +49,6 @@ s32 func_8001A948(void *voice) {
             return 1;
         }
     }
-    func_80016868(blinkListHead);
+    advanceTurnState(blinkListHead);
     return 2;
 }

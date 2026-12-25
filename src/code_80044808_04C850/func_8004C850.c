@@ -23,7 +23,7 @@ M2C_UNK initNodeFreeList(void *, s32, M2C_UNK);        /* extern */
 extern void *D_80071420;
 extern s32 D_80071424;
 extern void *scoreNodeList;
-extern void *scoreHeap;
+extern void *sceneHeap;
 extern s32 D_8009C89C;
 extern s32 scoreNodeCount;
 
@@ -32,13 +32,13 @@ extern s32 scoreNodeCount;
     void *pair;
 
     pair = D_80071420 + ((index * 4) + 0x10) + (index * 0x18);
-    scoreHeap = D_80071420;
+    sceneHeap = D_80071420;
     initNodeFreeList(D_80071420, index, 0x18);
-    heap = scoreHeap;
+    heap = sceneHeap;
     initScorePair(heap, (s32) pair, D_80071424);
     do { scoreNodeCount = 1; } while (0);
     do { D_8009C89C = 0; } while (0);
-    heap = scoreHeap;
+    heap = sceneHeap;
     scoreNodeList = heap;
     return scoreNodeList;
 }

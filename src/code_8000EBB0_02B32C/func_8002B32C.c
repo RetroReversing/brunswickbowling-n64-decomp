@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 initMenuItem();
-s32 func_80023E08();
+s32 layoutMenuItems();
 s32 showOilSprite();
 extern char D_80076710[];
 extern char practiceLocationPrompt[];
 extern char matchLocationPrompt[];
-extern char D_80081CE8[];
-extern char D_80083060[];
+extern char playerDetailItems[];
+extern char bowlerTypeList[];
 extern char scoreScreenObj[];
 extern s32 tallyDisabled;
 extern char oilPatternOrder[];
@@ -33,7 +33,7 @@ extern s32 func_8002B2EC;
     char *__base_D_8008B2A4;
     s32 *var_v0;
 
-    initMenuItem(D_80081CE8, D_80076710, D_8008B3D8, 0x15, (char *)&func_8002B2EC + 4);
+    initMenuItem(playerDetailItems, D_80076710, D_8008B3D8, 0x15, (char *)&func_8002B2EC + 4);
     if (tallyDisabled != 0) {
       s32 *var_v0_1;
         var_v0_1 = practiceLocationPrompt;
@@ -44,10 +44,10 @@ extern s32 func_8002B2EC;
       M2C_FIELD(screen, s32 **, 0x30) = var_v0_2;
     }
     
-    M2C_FIELD(screen, s32 **, 0x34) = D_80083060;
+    M2C_FIELD(screen, s32 **, 0x34) = bowlerTypeList;
     loop_goto_1:
     {
- func_80023E08(screen, 0xA, 0x69, 0x14A, 1);
+ layoutMenuItems(screen, 0xA, 0x69, 0x14A, 1);
     }
     if (0)
     {

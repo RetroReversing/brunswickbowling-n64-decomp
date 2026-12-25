@@ -18,7 +18,7 @@ extern s32 D_800734F4 ;
 extern s32 statsEnabled ;
 extern s32 D_8008C250 ;
 extern s32 D_8008C2D0 ;
-extern s32 blankEntry ;
+extern s32 blankTextImg ;
 extern s32 blinkTimer ;
 
 /* Sets the info box position, then draws the blank prompt at (46, 62) during the first half of each 1000-tick blink cycle. */
@@ -34,6 +34,6 @@ M2C_FIELD(box, s16 *, 0x10) = 0x1C ;
 M2C_FIELD(box, s16 *, 0x12) = 0xC ;
 queueRecordDraw ( box ) ;
 if ( ( u32 ) ( blinkTimer % 1000U ) < 0x1F4U ) {
-drawTextLine ( & blankEntry , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
+drawTextLine ( & blankTextImg , 7 , 0 , 0x2E , 0x3E , & D_800734F4 ) ;
 }
 }

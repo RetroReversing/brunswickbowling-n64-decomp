@@ -9,17 +9,20 @@ typedef struct {
 } PfsOpStateView;
 
 extern char pfsOpState[];
-extern s32 D_8009C5D0;
+extern s32 pfsCurSlot;
 extern u8 D_8009D5C4;
-s32 func_80040188();
+s32 formatPakSlotEntry();
 
+/* Advances the controller-pak file operation for the current slot after an event (action)
+   with its result value: retries or records the slot's result, moves to the next slot
+   (skipping slots when D_8009D5C4 flags them), and returns the operation to idle. */
 void func_8004152C(s32 action, s32 value) {
     u8 buf[0x80];
 
     switch (action) {
     case 1:
-        if (value == 2 || ((PfsOpStateView *) pfsOpState)->results[D_8009C5D0] == -1) {
-            func_80040188(pfsOpState, D_8009C5D0, value);
+        if (value == 2 || ((PfsOpStateView *) pfsOpState)->results[pfsCurSlot] == -1) {
+            formatPakSlotEntry(pfsOpState, pfsCurSlot, value);
             ((PfsOpStateView *) pfsOpState)->mode = action;
             return;
         }
@@ -36,13 +39,13 @@ void func_8004152C(s32 action, s32 value) {
         }
         break;
     }
-    func_80040188(pfsOpState, D_8009C5D0, value);
-    D_8009C5D0 = (D_8009C5D0 + 1) % 4;
-    if (D_8009C5D0 == 1 && (D_8009D5C4 & 8)) {
-        D_8009C5D0 = 4;
-        func_80040188(pfsOpState, 1, 10);
-        func_80040188(pfsOpState, 2, 10);
-        func_80040188(pfsOpState, 3, 10);
+    formatPakSlotEntry(pfsOpState, pfsCurSlot, value);
+    pfsCurSlot = (pfsCurSlot + 1) % 4;
+    if (pfsCurSlot == 1 && (D_8009D5C4 & 8)) {
+        pfsCurSlot = 4;
+        formatPakSlotEntry(pfsOpState, 1, 10);
+        formatPakSlotEntry(pfsOpState, 2, 10);
+        formatPakSlotEntry(pfsOpState, 3, 10);
     }
     ((PfsOpStateView *) pfsOpState)->mode = 0;
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004E304(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK initSpriteRecord(s32, s32, M2C_UNK);           /* extern */
 s32 poolPop(s32);                             /* extern */
 extern s32 spritePool;
 
@@ -23,7 +23,7 @@ extern s32 spritePool;
 
     sprite = poolPop(spritePool);
     if (sprite != 0) {
-        func_8004E304(sprite, record, value);
+        initSpriteRecord(sprite, record, value);
     }
     return sprite;
 }

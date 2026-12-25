@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 void initMenuRecord(void *); /* matched callee */
-M2C_UNK func_80023634(void *, s32, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
+M2C_UNK initListMenu(void *, s32, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_800832D4;
 
 /* Initialises a menu record, then sets up its entry list from the table at D_800832D4. */ void func_8001D1B8(void *record) {
     initMenuRecord(record);
-    func_80023634(record, M2C_FIELD(record, s32 *, 0x50), &D_800832D4, 2, M2C_FIELD(&D_800832D4, s32 *, 4), 0);
+    initListMenu(record, M2C_FIELD(record, s32 *, 0x50), &D_800832D4, 2, M2C_FIELD(&D_800832D4, s32 *, 4), 0);
 }

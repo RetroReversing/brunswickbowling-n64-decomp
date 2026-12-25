@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 setSpriteFlags();
 extern s32 currentPlayer;
-extern s32 playerNameTable[];
+extern s32 playerEntries[];
 
 typedef struct {
     char pad0[0x10];
@@ -33,7 +33,7 @@ extern Rec_func_8002E428_D_8008C0D0 countTileBuf;
     s32 once_0;
     s16 tileX;
 
-    if (M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24) != 0) {
+    if (M2C_FIELD(playerEntries[currentPlayer], s32 *, 0x24) != 0) {
         tileX = baseX + 0x2E;
     } else {
         tileX = baseX + 0x31;
@@ -41,7 +41,7 @@ extern Rec_func_8002E428_D_8008C0D0 countTileBuf;
 join_0:
     countTileBuf.m10 = tileX;
     do { countTileBuf.m12 = 0xBA;
-    setSpriteFlags(&countTileBuf, 0x17, M2C_FIELD(playerNameTable[currentPlayer], s32 *, 0x24) == 0);
+    setSpriteFlags(&countTileBuf, 0x17, M2C_FIELD(playerEntries[currentPlayer], s32 *, 0x24) == 0);
     do { once_0 = 0; } while (0); } while (0); if (once_0) goto join_0;
 }
 

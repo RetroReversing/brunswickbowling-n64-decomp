@@ -21,50 +21,50 @@ extern f32 m2c_fbits;
 extern M2C_UNK playerNames;
 extern u8 playerOrder;
 
-void func_800307D4(void *arg0, s32 arg1, u16 *arg2, void **arg3, u16 *arg4, u16 *arg5, u16 *arg6, u16 *arg7, u16 *arg8, u16 *arg9, s32 *arg10, s32 *arg11) {
-    s32 temp_v1;
-    s32 var_v0;
+/* Finds a player's position in playerOrder and returns that player's record and round values through the out pointers; outAtExpectedSlot is set when the player sits at the slot the match expects. */ /* Finds a player's position in playerOrder and returns that player's record and round values through the out pointers; outIsLead is set when the player is the match leader. */ void func_800307D4(void *match, s32 playerId, u16 *outOrder, void **outRec, u16 *outField30, u16 *outField32, u16 *outField34, u16 *outField36, u16 *outField3C, u16 *outField38, s32 *outAtExpectedSlot, s32 *outField28) {
+    s32 idByte;
+    s32 unusedV0;
     s32 minus_one;
-    u16 temp_v0;
-    void *temp_a0;
-    void *temp_v1_2;
+    u16 orderPos;
+    void *recAgain;
+    void *rec;
 
-    *arg2 = 0;
-    temp_v1 = arg1 & 0xFF;
-    if (playerOrder != temp_v1) {
+    *outOrder = 0;
+    idByte = playerId & 0xFF;
+    if (playerOrder != idByte) {
         do {
-            temp_v0 = *arg2 + 1;
-            *arg2 = temp_v0;
-        } while ((&playerOrder)[(s16) temp_v0] != temp_v1);
+            orderPos = *outOrder + 1;
+            *outOrder = orderPos;
+        } while ((&playerOrder)[(s16) orderPos] != idByte);
     }
-    temp_v1_2 = (void *)((u32) &playerNames + ((arg1 & 0xFF) * 0x5C));
-    *arg3 = temp_v1_2;
-    *arg9 = M2C_FIELD(temp_v1_2, u16 *, 0x38);
-    *arg11 = M2C_FIELD(temp_v1_2, s32 *, 0x28);
-    *arg10 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x44) < 4) {
-        if ((s16) *arg2 == (M2C_FIELD(arg0, s32 *, 0x78) * 2) + 5) {
-            *arg10 = 1;
+    rec = (void *)((u32) &playerNames + ((playerId & 0xFF) * 0x5C));
+    *outRec = rec;
+    *outField38 = M2C_FIELD(rec, u16 *, 0x38);
+    *outField28 = M2C_FIELD(rec, s32 *, 0x28);
+    *outAtExpectedSlot = 0;
+    if (M2C_FIELD(match, s32 *, 0x44) < 4) {
+        if ((s16) *outOrder == (M2C_FIELD(match, s32 *, 0x78) * 2) + 5) {
+            *outAtExpectedSlot = 1;
         }
     } else {
-        if ((s16) *arg2 == 4) {
-            *arg10 = 1;
+        if ((s16) *outOrder == 4) {
+            *outAtExpectedSlot = 1;
         }
     }
     minus_one = -1;
-    *arg8 = minus_one;
-    *arg7 = minus_one;
-    *arg6 = minus_one;
-    *arg5 = minus_one;
-    temp_a0 = (void *)((u32) &playerNames + ((arg1 & 0xFF) * 0x5C));
-    *arg4 = M2C_FIELD(temp_a0, u16 *, 0x30);
-    if (M2C_FIELD(arg0, s32 *, 0x44) != 1) {
-        *arg5 = M2C_FIELD(temp_a0, u16 *, 0x32);
-        if (M2C_FIELD(arg0, s32 *, 0x44) != 2) {
-            *arg6 = M2C_FIELD(temp_a0, u16 *, 0x34);
-            if (M2C_FIELD(arg0, s32 *, 0x44) != 3) {
-                *arg7 = M2C_FIELD(temp_a0, u16 *, 0x36);
-                *arg8 = M2C_FIELD(temp_a0, u16 *, 0x3C);
+    *outField3C = minus_one;
+    *outField36 = minus_one;
+    *outField34 = minus_one;
+    *outField32 = minus_one;
+    recAgain = (void *)((u32) &playerNames + ((playerId & 0xFF) * 0x5C));
+    *outField30 = M2C_FIELD(recAgain, u16 *, 0x30);
+    if (M2C_FIELD(match, s32 *, 0x44) != 1) {
+        *outField32 = M2C_FIELD(recAgain, u16 *, 0x32);
+        if (M2C_FIELD(match, s32 *, 0x44) != 2) {
+            *outField34 = M2C_FIELD(recAgain, u16 *, 0x34);
+            if (M2C_FIELD(match, s32 *, 0x44) != 3) {
+                *outField36 = M2C_FIELD(recAgain, u16 *, 0x36);
+                *outField3C = M2C_FIELD(recAgain, u16 *, 0x3C);
             }
         }
     }

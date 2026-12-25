@@ -6,50 +6,52 @@ typedef struct {
     f32 y;
     f32 z;
     u8 pad3C[0xC];
-    f32 unk48;
+    f32 dist;
     u8 pad4C[4];
-} Item;
+} CamKey;
 
 typedef struct {
     u8 pad00[0xE];
     u8 frame[1];
-} Table;
+} CamFrameMap;
 
 typedef struct {
     u8 pad00[0x18];
-    Item *items;
+    CamKey *keys;
     u8 pad1C[0x20];
-    Table *table;
-} Record;
+    CamFrameMap *frameMap;
+} CamTrack;
 
 typedef struct {
     u8 pad00[0xC8];
-    Record *rec;
-} Owner;
+    CamTrack *track;
+} CamTrackOwner;
 
 extern f32 D_80095B00;
 
-void func_80047C24(Owner *arg0, u8 arg1, f64 *arg2, f64 *arg3, f64 *arg4) {
-    Table *table;
+/* Samples the camera track at frameIdx: writes the eye and target points (scaled by 0.25) and the
+   distance, which falls back to the last distance when the key has none. */
+void func_80047C24(CamTrackOwner *owner, u8 frameIdx, f64 *eyePos, f64 *targetPos, f64 *distOut) {
+    CamFrameMap *table;
     u8 i;
     f64 v;
 
-    table = arg0->rec->table;
+    table = owner->track->frameMap;
     if (table != 0) {
-        i = (table->frame[arg1] & 0x7F) * 2;
-        arg2[0] = arg0->rec->items[i].x * 0.25f;
-        arg2[1] = arg0->rec->items[i].y * 0.25f;
-        arg2[2] = arg0->rec->items[i].z * 0.25f;
-        if (arg0->rec->items[i].unk48 > 10.0f) {
-            *arg4 = arg0->rec->items[i].unk48;
+        i = (table->frame[frameIdx] & 0x7F) * 2;
+        eyePos[0] = owner->track->keys[i].x * 0.25f;
+        eyePos[1] = owner->track->keys[i].y * 0.25f;
+        eyePos[2] = owner->track->keys[i].z * 0.25f;
+        if (owner->track->keys[i].dist > 10.0f) {
+            *distOut = owner->track->keys[i].dist;
         } else {
-            *arg4 = D_80095B00;
+            *distOut = D_80095B00;
         }
         i += 2;
-        v = *arg4;
-        arg3[0] = arg0->rec->items[i].x * 0.25f;
-        arg3[1] = arg0->rec->items[i].y * 0.25f;
-        arg3[2] = arg0->rec->items[i].z * 0.25f;
+        v = *distOut;
+        targetPos[0] = owner->track->keys[i].x * 0.25f;
+        targetPos[1] = owner->track->keys[i].y * 0.25f;
+        targetPos[2] = owner->track->keys[i].z * 0.25f;
         D_80095B00 = v;
     }
 }

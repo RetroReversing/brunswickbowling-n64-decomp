@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-extern s32 D_8007DA40;
+extern s32 playerRecCount;
 extern s32 playerRecs;
 extern char playerNames[];
 extern s32 oilPatternIndex;
@@ -37,9 +37,9 @@ typedef struct { s32 v[23]; } Block23_s32;
     if (M2C_FIELD(save, s32 *, 0x10) != -1) {
         *(Block113_s32 *) (&playerRecs) = *(Block113_s32 *) (save + 0x18);
         *(Block23_s32 *) (playerNames) = *(Block23_s32 *) (save + 0x1DC);
-        D_8007DA40 = M2C_FIELD(save, s32 *, 0x10);
+        playerRecCount = M2C_FIELD(save, s32 *, 0x10);
     } else {
-        D_8007DA40 = 0;
+        playerRecCount = 0;
     }
     M2C_FIELD(save, s32 *, 4) = 0;
     M2C_FIELD(save, s32 *, 0) = 0;

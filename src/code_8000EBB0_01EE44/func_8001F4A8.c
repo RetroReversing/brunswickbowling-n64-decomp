@@ -35,7 +35,7 @@ s32 func_8001F4A8(s32 slot) {
     } else {
         menu = &messageObjB;
     }
-    func_8001D190(&D_80083280, &deleteConfirmStrings, &messageObjB, menu, 0, &deletePendingSaveSlot);
+    setDeleteConfirmParams(&D_80083280, &deleteConfirmStrings, &messageObjB, menu, 0, &deletePendingSaveSlot);
     pendingDeleteSlot = slot;
     return 1;
 }

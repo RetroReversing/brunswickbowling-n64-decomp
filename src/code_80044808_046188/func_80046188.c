@@ -8,37 +8,37 @@ extern char soundVoiceRequest[];
 extern u8 soundVariantPlaying;
 typedef struct { u8 pad0[8]; Node voices; } State;
 typedef struct { Node link; u8 pad8[0xC]; u8 f14; u8 f15; } Voice;
-void func_80046188(Voice *arg0) {
-    State *state;
+/* Stops the active sound voice: frees its request record, clears the playing flag, and unlinks voice from the voice list if it is still there. */ void func_80046188(Voice *voice) {
+    State *sound;
     Iter it, tmp;
-    int found;
-    Node *list;
-    Node *n;
+    int inList;
+    Node *voiceList;
+    Node *cur;
     if (soundVariantPlaying != 0) {
         freeVoiceRecord(soundVoiceRequest);
-        state = (State *) gameState;
-        list = &state->voices;
-        arg0->f14 = 0;
-        arg0->f15 = 0;
-        it.node = list->next;
-        found = 1;
+        sound = (State *) gameState;
+        voiceList = &sound->voices;
+        voice->f14 = 0;
+        voice->f15 = 0;
+        it.node = voiceList->next;
+        inList = 1;
         soundVariantPlaying = 0;
         while (1) {
-            n = it.node;
-            tmp.node = list;
-            if (n == list) {
-                found = 0;
+            cur = it.node;
+            tmp.node = voiceList;
+            if (cur == voiceList) {
+                inList = 0;
                 break;
             }
-            if (n == &arg0->link) {
+            if (cur == &voice->link) {
                 break;
             }
-            it.node = n->next;
-            tmp.node = n;
+            it.node = cur->next;
+            tmp.node = cur;
         }
-        if (found) {
-            arg0->link.next->prev = arg0->link.prev;
-            arg0->link.prev->next = arg0->link.next;
+        if (inList) {
+            voice->link.next->prev = voice->link.prev;
+            voice->link.prev->next = voice->link.next;
         }
     }
 }

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_22427d1269f5267dd1d8.h"
 #line 1 "func.c"
 extern s32 currentPlayer;
-extern void *playerNameTable[];
+extern void *playerEntries[];
 extern s32 playerPinRecords;
 extern char voiceSlotBase[];
 
@@ -15,7 +15,7 @@ extern char voiceSlotBase[];
     if (playerPinRecords != 0) {
         skipAnnounce = 1;
     } else {
-        playerObj = *(void ***)((char *)playerNameTable[currentPlayer] + 0x44);
+        playerObj = *(void ***)((char *)playerEntries[currentPlayer] + 0x44);
         playerVtbl = *playerObj;
         if (((u8 *)(*(void *(**)(void *, s32))((char *)playerVtbl + 0x44))((char *)playerObj + *(s16 *)((char *)playerVtbl + 0x40), -1))[0xD] == 0) {
             skipAnnounce = 1;

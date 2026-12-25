@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
-s32 func_8004DE88();
+s32 submitGfxTask();
 s32 updateFrameTiming();
 s32 osViSetMode();
 extern volatile s32 gfxFrameCount;
@@ -31,7 +31,7 @@ extern volatile R spTaskState;
     updateFrameTiming();
     if (((s32) (gfxDlCursor - gfxBufferStart[gfxBufferIndex]) >> 3) != 0) {
         spTaskFlag = 0;
-        func_8004DE88();
+        submitGfxTask();
         gfxFrameCount += 1;
         gfxBufferIndex ^= 1;
         spTaskState.m220C = 1;

@@ -13,46 +13,46 @@ typedef struct {
     char pad50[0x8];
     f64 m58;
 } Rec_func_800100C8_D_8007C458;
-extern Rec_func_800100C8_D_8007C458 cameraFrame;
-f64 func_80057DC0(f64);
-extern s32 D_8007C4E8;
+extern Rec_func_800100C8_D_8007C458 ballState;
+f64 absDouble(f64);
+extern s32 ballMoving;
 extern f64 D_8007CCE0;
 
-void func_800100C8(f64 arg0, f64 arg1) {
-    Vec3d_800100C8 v;
+/* Applies rolling friction to the ball's horizontal velocity: friction is the coefficient and gravity the step, so the most it can slow the ball per frame is friction * gravity. Stops the ball when friction takes all its speed, and otherwise moves the ball and its spin by the new velocity. */
+void func_800100C8(f64 friction, f64 gravity) {
+    Vec3d_800100C8 vel;
     f64 absX;
     f64 absZ;
-    f64 len;
-    f64 limit;
+    f64 speed;
+    f64 maxDelta;
 
-    v.x = cameraFrame.m18 + cameraFrame.m30;
-    v.y = 0.0;
-    v.z = cameraFrame.m28 + cameraFrame.m40;
-    absX = func_80057DC0(v.x);
-    absZ = func_80057DC0(v.z);
+    vel.x = ballState.m18 + ballState.m30;
+    vel.y = 0.0;
+    vel.z = ballState.m28 + ballState.m40;
+    absX = absDouble(vel.x);
+    absZ = absDouble(vel.z);
     if (absZ < absX) {
-        len = absX * 0.9604 + absZ * 0.3978;
+        speed = absX * 0.9604 + absZ * 0.3978;
     } else {
-        len = absZ * 0.9604 + absX * 0.3978;
+        speed = absZ * 0.9604 + absX * 0.3978;
     }
-    limit = arg0 * arg1;
-    if (len <= limit) {
-        D_8007C4E8 = 0;
-        v.x = -v.x;
-        v.y = -v.y;
-        v.z = -v.z;
+    maxDelta = friction * gravity;
+    if (speed <= maxDelta) {
+        ballMoving = 0;
+        vel.x = -vel.x;
+        vel.y = -vel.y;
+        vel.z = -vel.z;
     } else {
-        len = -limit / len;
-        v.x *= len;
-        v.z *= len;
+        speed = -maxDelta / speed;
+        vel.x *= speed;
+        vel.z *= speed;
     }
-    cameraFrame.m18 += v.x;
-    cameraFrame.m28 += v.z;
-    v.x *= D_8007CCE0;
-    v.z *= D_8007CCE0;
-    cameraFrame.m30 += v.x;
-    cameraFrame.m40 += v.z;
-    cameraFrame.m48 += v.z * 0.935672514619883;
-    cameraFrame.m58 -= v.x * 0.935672514619883;
+    ballState.m18 += vel.x;
+    ballState.m28 += vel.z;
+    vel.x *= D_8007CCE0;
+    vel.z *= D_8007CCE0;
+    ballState.m30 += vel.x;
+    ballState.m40 += vel.z;
+    ballState.m48 += vel.z * 0.935672514619883;
+    ballState.m58 -= vel.x * 0.935672514619883;
 }
-

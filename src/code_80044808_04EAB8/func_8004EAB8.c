@@ -23,8 +23,8 @@ s32 *allocDefaultScoreWindow(s32, s32); /* matched callee */
 s32 *heapAllocAligned(s32, s32, M2C_UNK);       /* extern */
 M2C_UNK openScoreWindow(s16 *);                       /* extern */
 M2C_UNK initNodeFreeList(s32, s32, M2C_UNK);           /* extern */
-extern s32 scoreHeap;
-extern char D_8009CE10[];
+extern s32 sceneHeap;
+extern char blackFillObj[];
 extern u16 defaultViewWidth;
 extern u16 defaultViewHeight;
 extern s32 activeScoreWindow;
@@ -51,10 +51,10 @@ typedef struct { s16 x, y, w, h; } Rect;
     {
     Rect sp18;
     sp18 = (Rect){0, defaultViewHeight - 0x50, defaultViewWidth, 0x50};
-    table = *heapAllocAligned(scoreHeap, (s32)tableSize, 0x10);
+    table = *heapAllocAligned(sceneHeap, (s32)tableSize, 0x10);
     scoreTable = table;
     initNodeFreeList(table, playerCount, 0x40);
-    addTypeTwoListEntry((s32) &drawScoreEntries, (s32) D_8009CE10, 0x3FC3);
+    addTypeTwoListEntry((s32) &drawScoreEntries, (s32) blackFillObj, 0x3FC3);
     activeScoreWindow = 0;
     D_8009CFC4 = allocDefaultScoreWindow((s32) &sp10, 1);
     openScoreWindow((s16 *)&sp18);

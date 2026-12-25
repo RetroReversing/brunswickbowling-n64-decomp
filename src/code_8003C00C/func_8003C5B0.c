@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void initMenuRecord(void *); /* matched callee */
-M2C_UNK func_80023634(void *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
+M2C_UNK initListMenu(void *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK sprintfToBuffer(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK strConfirmPakFormat;
 extern M2C_UNK D_8008E740;
@@ -31,7 +31,7 @@ extern M2C_UNK pakFormatMessage;
 void func_8003C5B0(void *menu) {
     sprintfToBuffer(&pakFormatMessage, &strConfirmPakFormat);
     initMenuRecord(menu);
-    func_80023634(menu, &pakFormatMessage, &D_8008E740, 2, M2C_FIELD(&D_8008E740, s32 *, 4), 0);
+    initListMenu(menu, &pakFormatMessage, &D_8008E740, 2, M2C_FIELD(&D_8008E740, s32 *, 4), 0);
     M2C_FIELD(menu, s32 *, 0x54) = 0;
     M2C_FIELD(menu, s32 *, 0x58) = 0;
     M2C_FIELD(menu, s32 *, 0x5C) = 0;

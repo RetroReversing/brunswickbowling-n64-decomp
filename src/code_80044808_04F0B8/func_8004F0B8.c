@@ -19,7 +19,7 @@ M2C_UNK freeScoreEntry(s32 *);                       /* extern */
 M2C_UNK resetScoreWindowState(void *);                      /* extern */
 void *poolPop(s32);                           /* extern */
 M2C_UNK func_800716D8(s32, void *);                 /* extern */
-extern s32 scoreHeap;
+extern s32 sceneHeap;
 extern s32 scoreTable;
 
 /* Allocates a score window with an 8000-byte buffer from the score pool, copies its rect and kind into it, and sets it up; returns NULL if either allocation fails. */ void *func_8004F0B8(s32 owner, void *rect, s16 kind) {
@@ -30,7 +30,7 @@ extern s32 scoreTable;
 
     loop_goto_1:
     {
- buffer = heapAllocAligned(scoreHeap, 0x1F40, 0x10);
+ buffer = heapAllocAligned(sceneHeap, 0x1F40, 0x10);
     }
     if (0)
     {

@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80025568();                            /* extern */
-M2C_UNK func_80029978(void *);                      /* extern */
+M2C_UNK drawMessagePanel();                            /* extern */
+M2C_UNK drawTextBox(void *);                      /* extern */
 M2C_UNK queueRecordDraw(void *);                      /* extern */
 M2C_UNK stepSpriteMotion(void *);                      /* extern */
 M2C_UNK setSpriteTime(void *, f32);                 /* extern */
 M2C_UNK emptySpriteHook();                            /* extern */
 extern f64 D_80078EE8;
 extern f64 D_80078EF0;
-extern void *tempoEventObj;
+extern void *tempoCurrentEvent;
 extern void *D_80082F94;
 extern u8 D_8008E9A0;
 extern M2C_UNK D_800900A8;
 extern M2C_UNK donotObj;
-extern M2C_UNK D_800926E8;
+extern M2C_UNK animFileBuf;
 
 /* Updates the two sprite slots (+0x6C and +0x70) of an owner: runs each slot's update callback and frees or releases the slot according to its result, then checks the tempo event. */ void func_8003E544(void *owner) {
     s32 temp_v0_2;
@@ -53,7 +53,7 @@ extern M2C_UNK D_800926E8;
             case 0:                                 /* switch 1 */
                 if (D_8008E9A0 == 0) {
                     temp_a0 = M2C_FIELD(owner, void **, 0x6C);
-                    if (temp_a0 != &D_800926E8) {
+                    if (temp_a0 != &animFileBuf) {
                         setSpriteTime(temp_a0, (f32) ((f64) M2C_FIELD(temp_a0, f32 *, 0x90) + D_80078EE8));
                     }
                     stepSpriteMotion(M2C_FIELD(owner, void **, 0x6C));
@@ -64,7 +64,7 @@ extern M2C_UNK D_800926E8;
                 queueRecordDraw(M2C_FIELD(owner, void **, 0x6C));
                 break;
             case 2:                                 /* switch 1 */
-                func_80029978(M2C_FIELD(owner, void **, 0x6C) + 4);
+                drawTextBox(M2C_FIELD(owner, void **, 0x6C) + 4);
                 break;
             }
             slotB = M2C_FIELD(owner, void **, 0x70);
@@ -83,12 +83,12 @@ extern M2C_UNK D_800926E8;
                     queueRecordDraw(M2C_FIELD(owner, void **, 0x70));
                     break;
                 case 2:                             /* switch 2 */
-                    func_80029978(M2C_FIELD(owner, void **, 0x70) + 4);
+                    drawTextBox(M2C_FIELD(owner, void **, 0x70) + 4);
                     break;
                 }
             }
-            if (M2C_FIELD(tempoEventObj, s32 *, 0x20) != 0) {
-                func_80025568();
+            if (M2C_FIELD(tempoCurrentEvent, s32 *, 0x20) != 0) {
+                drawMessagePanel();
             }
         }
     }

@@ -21,10 +21,10 @@ extern f32 m2c_fbits;
 void blinkListProcess();
 void armBlinkSprite();
 s32 startVoiceRequest();
-s32 func_8003AEBC();
+s32 updateOilPatternSprites();
 extern s32 currentPlayer;
 extern char blinkSprite[];
-extern char D_8008C864[];
+extern char ballVoiceRequest[];
 
 typedef struct {
     char pad0[0x14];
@@ -55,7 +55,7 @@ extern Rec_func_800183C4_D_800827A4 blinkListHead;
 typedef struct {
     s32 m0;
 } IndexedRow;
-extern IndexedRow playerNameTable[];
+extern IndexedRow playerEntries[];
 
 /* Handles a name-entry message (0x200-0x208) for the player's entry: records button presses, cycles the selected letter on 0x206/0x207, and on 0x208 confirms the name. Returns 0 when the letter or name is committed, otherwise 1. */ /* Handles a name-entry message (0x200-0x208) for the player's entry: records button presses, cycles the selected letter on 0x206/0x207, and on 0x208 confirms the name. Returns 1 when the message is not consumed. */ s32 func_800183C4(void *entry, s32 playerMsgId, s32 arg2, s32 msgId) {
     s32 var_v1;
@@ -66,7 +66,7 @@ extern IndexedRow playerNameTable[];
     s32 playerSlot;
 
     playerSlot = playerMsgId & 0xFF;
-    if (playerSlot == M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x2C)) {
+    if (playerSlot == M2C_FIELD(playerEntries[currentPlayer].m0, u8 *, 0x2C)) {
         if ((((Rec_func_800183C4_arg0 *) entry)->m44) == 0) {
             switch (msgId) {
             case 0x202:
@@ -105,7 +105,7 @@ extern IndexedRow playerNameTable[];
                 return 1;
             case 0x206:
             case 0x207:
-                temp_a1 = playerNameTable[currentPlayer].m0;
+                temp_a1 = playerEntries[currentPlayer].m0;
                 { void *m = temp_a1;
                 temp_v1 = (((Rec_func_800183C4_temp_a1 *) m)->m20);
                 if (msgId == 0x206) {
@@ -121,13 +121,13 @@ extern IndexedRow playerNameTable[];
                 (((Rec_func_800183C4_temp_a1 *) m)->m1F) = temp_a0;
                 }
                 (((Rec_func_800183C4_temp_a1 *) temp_a1)->m20) = temp_a0;
-                temp_v0 = M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x20);
+                temp_v0 = M2C_FIELD(playerEntries[currentPlayer].m0, u8 *, 0x20);
                 blinkListHead.m2C = (s16) temp_v0;
                 blinkListHead.m2A = (s16) temp_v0;
                 (((Rec_func_800183C4_arg0 *) entry)->m3C) = 1;
                 blinkListProcess(&blinkListHead);
-                func_8003AEBC(M2C_FIELD(playerNameTable[currentPlayer].m0, u8 *, 0x1F));
-                startVoiceRequest(D_8008C864, 0);
+                updateOilPatternSprites(M2C_FIELD(playerEntries[currentPlayer].m0, u8 *, 0x1F));
+                startVoiceRequest(ballVoiceRequest, 0);
                 return 0;
             case 0x208:
                 armBlinkSprite(blinkSprite);

@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawScoreboard();                            /* extern */
-M2C_UNK func_80045200(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK initBackdrop(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK hudRec;
 
-/* Sets the hudRec flag through func_80045200, then runs the match HUD draw pass. */ void func_80027420(void) {
-    func_80045200(&hudRec, 1);
+/* Sets the hudRec flag through initBackdrop, then runs the match HUD draw pass. */ void func_80027420(void) {
+    initBackdrop(&hudRec, 1);
     drawScoreboard();
 }
 
