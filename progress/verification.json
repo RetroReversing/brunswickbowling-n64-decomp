@@ -167076,6 +167076,80 @@
    "vram": 2147747712,
    "unit": "local_source_184683594611",
    "mode": "rom"
+  },
+  "spawnSpriteAtObject": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "2a71df44a65ede526944114da83ecf64cb5f18014438b045e0154954d9ef3e0b",
+   "recorded_at": 1798173442.33849,
+   "attempt_id": 184683633846,
+   "source_sha256": "790f6ff17655da3729d881ba8fb77819fee686388e9fbbbfc94eba13f54b11f5",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "497ac0dff7a6448ddc66ae9f9ddc62faa99461d5c18884849313bc376b49b234",
+   "relocations_sha256": "17eba286529a04662c5dcfa6854c7053f59eb9572f6db97d5329f50cefa40101",
+   "vram": 2147805524,
+   "unit": "code_80044808_04E83C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -169263,7 +169337,8 @@
   "5176442232839fd1e961b06de1dfc24f589ecd8e90618dd5e51de3fe149b482b": "typedef struct {\n    f64 x, y, z;\n} Vec3d;\n\ntypedef struct {\n    s32 active;\n    s32 mode;\n    Vec3d eye;\n    Vec3d target;\n    u8 flags;\n} Camera;\n\n/* Sets a camera's active flag, view mode, eye and target positions, and flags, then returns the camera. */\nCamera *setCameraView(Camera *camera, s32 isActive, s32 viewMode, Vec3d eyePos, Vec3d targetPos, u8 viewFlags) {\n    camera->active = isActive;\n    camera->mode = viewMode;\n    camera->eye = eyePos;\n    camera->target = targetPos;\n    camera->flags = viewFlags;\n    return camera;\n}",
   "df5baa8582d7580414c4796729d32df7091f23540183f45445c0bb08b286b0f9": "typedef struct { f64 x; f64 y; f64 z; } Vec3d;\n\n/* Stores lhs - rhs, component by component, in result and returns result. */\nVec3d *vec3Subtract(Vec3d *result, Vec3d lhs, Vec3d rhs)\n{\n    Vec3d difference;\n\n    difference.x = lhs.x - rhs.x;\n    difference.y = lhs.y - rhs.y;\n    difference.z = lhs.z - rhs.z;\n    *result = difference;\n    return result;\n}",
   "26a4ebae20ac49513b964ab9b5589c9dc721cbb0cd673a975427a983e123f603": "extern s32 D_8008ED30;\nextern volatile s32 backdropScrollEnabled;\nextern s32 D_8009C77C;\ntypedef struct { u8 pad[0xC]; u8 r; u8 g; u8 b; } Rec;\nextern Rec D_8008F0A8;\nextern u8 D_8008F17C[];\ns32 queueRecordDraw();\ns32 setSpriteMode();\n\n/* Starts the backdrop when the lock flag D_8008ED30 is clear: sets the scroll flag, sets the backdrop colour to (65, 78, 104), and queues its sprite for drawing. */ void initBackdrop(s32 unusedArg, s32 scrollEnabled)\n{\n    if (D_8008ED30 == 0) {\n        backdropScrollEnabled = scrollEnabled;\n        D_8008F0A8.r = 0x41;\n        D_8008F0A8.g = 0x4E;\n        D_8008F0A8.b = 0x68;\n        setSpriteMode(D_8008F17C, 9);\n        queueRecordDraw(D_8008F17C);\n        D_8009C77C = 1;\n    }\n}\n",
-  "f3d62fbb4f01dea94573791c0ac8d3a2c289821541d9a61db1f24ae9dafed90a": "typedef struct {\n    u8 major;\n    u8 minor;\n} Version;\n\ntypedef struct {\n    u8 pad[0x1680];\n    Version version;\n} SaveStream;\n\ns32 readControllerPakHeader(s32 *, s32);\nextern Version pakHeaderBuffer;\nextern SaveStream saveStream;\n\nstatic inline s32 sameVersion(Version *a, Version *b) {\n    return a->major == b->major && a->minor == b->minor;\n}\n\n/* Reads the controller pak header in the given slot and returns 1 if its version matches the current save data version, else 0. */ s32 controllerPakVersionMatches(s32 *unusedArg, s32 slot) {\n    Version pakVersion;\n    SaveStream *saveData;\n\n    if (readControllerPakHeader(unusedArg, slot) != 0) {\n        return 0;\n    }\n    pakVersion.major = pakHeaderBuffer.major;\n    pakVersion.minor = pakHeaderBuffer.minor;\n    saveData = &saveStream;\n    return sameVersion(&pakVersion, &saveData->version);\n}\n"
+  "f3d62fbb4f01dea94573791c0ac8d3a2c289821541d9a61db1f24ae9dafed90a": "typedef struct {\n    u8 major;\n    u8 minor;\n} Version;\n\ntypedef struct {\n    u8 pad[0x1680];\n    Version version;\n} SaveStream;\n\ns32 readControllerPakHeader(s32 *, s32);\nextern Version pakHeaderBuffer;\nextern SaveStream saveStream;\n\nstatic inline s32 sameVersion(Version *a, Version *b) {\n    return a->major == b->major && a->minor == b->minor;\n}\n\n/* Reads the controller pak header in the given slot and returns 1 if its version matches the current save data version, else 0. */ s32 controllerPakVersionMatches(s32 *unusedArg, s32 slot) {\n    Version pakVersion;\n    SaveStream *saveData;\n\n    if (readControllerPakHeader(unusedArg, slot) != 0) {\n        return 0;\n    }\n    pakVersion.major = pakHeaderBuffer.major;\n    pakVersion.minor = pakHeaderBuffer.minor;\n    saveData = &saveStream;\n    return sameVersion(&pakVersion, &saveData->version);\n}\n",
+  "790f6ff17655da3729d881ba8fb77819fee686388e9fbbbfc94eba13f54b11f5": "typedef struct { u32 a; u32 b; } __attribute__((packed)) PkPair;\ns32 spawnSprite(void *, s32);\n/* Halves the offset values at 0x78 and 0x94, then spawns a sprite at the object's position at 0x74, shifted by the 0x78 offset. */ void spawnSpriteAtObject(u8 *obj) {\n PkPair spawnPos;\n *(u16 *)(obj + 0x78) = (u16)((s16)*(u16 *)(obj + 0x78) >> 1);\n *(u16 *)(obj + 0x94) = (u16)((s16)*(u16 *)(obj + 0x94) >> 1);\n spawnPos = *(PkPair *)(obj + 0x74);\n *(u16 *)((u8 *)&spawnPos) = *(u16 *)((u8 *)&spawnPos) + *(u16 *)(obj + 0x78);\n spawnSprite(&spawnPos, 0x3FFF);\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
