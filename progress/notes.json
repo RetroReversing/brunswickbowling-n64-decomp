@@ -7858,14 +7858,6 @@
   "score_after": 2315
  },
  {
-  "function": "func_8001E8CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The handed-over m2c draft is inconsistent: it uses temp_v1 before assignment, compares function addresses to data pointers (func_8001E3D8 vs temp_v1), and has an empty 'struct __rows_D_80099230_40' accessor. The saved C scores 5433 under sn-n64-281 and 5560 under its own profile. Next step: read get_assembly and build the loop over the 19-word (0x4C) entries from D_80081B20 and the 0x10-stride table D_80099230 from the target's branch structure, starting with the arg0 == D_800836F0 branch.",
-  "by": "claude-haiku-68",
-  "created_at": 1797194601.5175161,
-  "score_before": 5560,
-  "score_after": 5560
- },
- {
   "function": "func_8001E4C0",
   "text": "Not matched. Best is 7970 (61.6%), revision 57093026d95455efd699: a clean rewrite with no ent-pointer local. Each entry is written as ((Ent *)D_80099230)[i] with Ent {f0 name, f4 ptr, f8 func, fC int}. Paths: r&1 with cond (t!=0 || func80040780==0) and a0 != 1 writes [0] with f8=&func_8001E3D8, fC=0xC, s0=1; a0==1 && D_8008BB30==1 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; cond==0 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; r&1==0 writes [0] with f8=D_8001E3D0, fC=0xC, s0=1. The tail writes [s0] with f8=&func_8001E4B8, fC=0xC, f0=D_800754B8, and returns s0+1. Tried: an explicit cond variable (scored 9000, worse, since it moves the cond register to s1 and changes the branch shape); an ent local (14354, worse, because it adds a live callee-saved reg and grows the frame to 0x30 vs 0x28). Remaining diff: the target keeps the index in s0 and r in s3; the target's cond flag is nonzero-tested via s1 and the beqz/bnel ordering differs. Next step (untested): try_local_repairs on revision 57093026d95455efd699 for the register/branch-order families, or try the tail's f4 select inverted (arg0==D_80083744 ? D_80083430 : D_80083060) with the r&1 branch moved to a separate if.",
   "by": "claude-haiku-68",
@@ -8534,14 +8526,6 @@
   "score_after": 8378
  },
  {
-  "function": "func_8001E8CC",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 5433 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5560 under its own settings, so func_8001E8CC now builds with it (this function only; score 5433). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268948.1009338,
-  "score_before": 5560,
-  "score_after": 5433
- },
- {
   "function": "convertNumberToDigits",
   "text": "Profile probe: this saved C scores 3385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (59 functions of this project were built with it), 6590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8737,15 +8721,6 @@
   "score_before": 7075,
   "score_after": 7075,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:87d76e85b6323bf1c08e8abff26e3616cd0b1ca7f60d359824862e28eeab87a9"
- },
- {
-  "function": "func_8001E8CC",
-  "text": "Two clean rewrites from the asm scored 8710 and 8730 (saved best 4387 remains the start). Both mismatch in register roles and in the order of the else-branch setup: target keeps arg0 in $s7 (ours in $s6), loop index in $s6, 5th-arg constant 2 in $s5, D_8007DA48 hoisted in $fp, D_80081B20 in $s0 and D_80099230 row pointer in $s4 (first branch) or $s2 (else branch). Target's else branch does func_8004FC3C before the lh 0x4A loop test, and loads D_80099230 with lui/addiu into $s2 only after the blez. Verified control flow (from the asm): (1) if arg0->m18 == 0: arg0->m4A = func_8001E4C0(arg0, D_8008EBC0); func_800233FC(arg0, arg0->m20); then D_80082780->m10->m44(D_80082780 + m10->m40, 1). (2) if arg0 == &D_800836F0: for s6 in 0..arg0->m4A (s16, reloaded each iteration), row = D_80099230+16*s6 (m8 at +8), entry = D_80081B20+76*s6; if row->m8 == func_8001E3E0 then s3=0,s1=0, p=func_800205E0(&D_80083BA8,14); v1 = p[0]==0 ? (p[1]==0) : 0; if (v1==0 && func_800208B0(&D_80083BA8, D_8007DA48+E4E0*452+8)==0) s1=1; if (s1) s3=&D_8008B050; func_800137B0(entry, s3, -1, -1, 2). Otherwise ret=func_8004FC3C(); if row->m8==func_8001E3D8: if (ret&1) a1 = (D_800992C0==1 ? AFEC : D_800992C0==3 ? AFB0 : AFDC) else a1=AFCC; call(entry,a1,-1,-1,2); else if row->m8==D_8001E3D0 and (ret&0xFF)==0: call(entry,AFCC,-1,-1,2). Entry += 76 every iteration. (3) else (arg0 != &D_800836F0): s1=0; ret=func_8004FC3C(); if arg0->m4A > 0: flag=ret&1; for s1 in 0..m4A, row over D_80099230 (stride 16): if row->m8 == func_8001E3D8 or D_8001E3D0 call func_800137B0(entry, a1 as above with flag, -1,-1,2); entry += 76. (4) func_80023B50(arg0). Note the 5th argument is the constant 2 on the stack at 0x10.\nclean C from asm (two versions with and without hoisted fp/two locals)\n8710 and 8730, both worse than saved 4387; mismatch is register roles and else-branch order",
-  "by": "claude-haiku-69",
-  "created_at": 1797276523.5603561,
-  "score_before": 5433,
-  "score_after": 5433,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8751df5a5a8571c0599c7f950a28ef376453ff2ef3c941c3d44c85938c93baeb"
  },
  {
   "function": "func_8003F8BC",
@@ -20769,5 +20744,30 @@
   "score_before": 11730,
   "score_after": 11730,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b5d711b975d55884678102d9c612dd4c8e65782845f351ccd69e713c4cb6a3dc"
+ },
+ {
+  "function": "func_8001E8CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The handed-over m2c draft is inconsistent: it uses temp_v1 before assignment, compares function addresses to data pointers (func_8001E3D8 vs temp_v1), and has an empty 'struct __rows_D_80099230_40' accessor. The saved C scores 5433 under sn-n64-281 and 5560 under its own profile. Next step: read get_assembly and build the loop over the 19-word (0x4C) entries from D_80081B20 and the 0x10-stride table D_80099230 from the target's branch structure, starting with the arg0 == D_800836F0 branch.",
+  "by": "claude-haiku-68",
+  "created_at": 1797194601.5175161,
+  "score_before": 5560,
+  "score_after": 5560
+ },
+ {
+  "function": "func_8001E8CC",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 5433 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5560 under its own settings, so func_8001E8CC now builds with it (this function only; score 5433). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268948.1009338,
+  "score_before": 5560,
+  "score_after": 5433
+ },
+ {
+  "function": "func_8001E8CC",
+  "text": "Two clean rewrites from the asm scored 8710 and 8730 (saved best 4387 remains the start). Both mismatch in register roles and in the order of the else-branch setup: target keeps arg0 in $s7 (ours in $s6), loop index in $s6, 5th-arg constant 2 in $s5, D_8007DA48 hoisted in $fp, D_80081B20 in $s0 and D_80099230 row pointer in $s4 (first branch) or $s2 (else branch). Target's else branch does func_8004FC3C before the lh 0x4A loop test, and loads D_80099230 with lui/addiu into $s2 only after the blez. Verified control flow (from the asm): (1) if arg0->m18 == 0: arg0->m4A = func_8001E4C0(arg0, D_8008EBC0); func_800233FC(arg0, arg0->m20); then D_80082780->m10->m44(D_80082780 + m10->m40, 1). (2) if arg0 == &D_800836F0: for s6 in 0..arg0->m4A (s16, reloaded each iteration), row = D_80099230+16*s6 (m8 at +8), entry = D_80081B20+76*s6; if row->m8 == func_8001E3E0 then s3=0,s1=0, p=func_800205E0(&D_80083BA8,14); v1 = p[0]==0 ? (p[1]==0) : 0; if (v1==0 && func_800208B0(&D_80083BA8, D_8007DA48+E4E0*452+8)==0) s1=1; if (s1) s3=&D_8008B050; func_800137B0(entry, s3, -1, -1, 2). Otherwise ret=func_8004FC3C(); if row->m8==func_8001E3D8: if (ret&1) a1 = (D_800992C0==1 ? AFEC : D_800992C0==3 ? AFB0 : AFDC) else a1=AFCC; call(entry,a1,-1,-1,2); else if row->m8==D_8001E3D0 and (ret&0xFF)==0: call(entry,AFCC,-1,-1,2). Entry += 76 every iteration. (3) else (arg0 != &D_800836F0): s1=0; ret=func_8004FC3C(); if arg0->m4A > 0: flag=ret&1; for s1 in 0..m4A, row over D_80099230 (stride 16): if row->m8 == func_8001E3D8 or D_8001E3D0 call func_800137B0(entry, a1 as above with flag, -1,-1,2); entry += 76. (4) func_80023B50(arg0). Note the 5th argument is the constant 2 on the stack at 0x10.\nclean C from asm (two versions with and without hoisted fp/two locals)\n8710 and 8730, both worse than saved 4387; mismatch is register roles and else-branch order",
+  "by": "claude-haiku-69",
+  "created_at": 1797276523.5603561,
+  "score_before": 5433,
+  "score_after": 5433,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8751df5a5a8571c0599c7f950a28ef376453ff2ef3c941c3d44c85938c93baeb"
  }
 ]
