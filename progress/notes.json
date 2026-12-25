@@ -18677,15 +18677,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:695888a33a28335621a31fe346772f3b72eb418df33c12ab020c951f2abf726b"
  },
  {
-  "function": "buildFontSprite",
-  "text": "Not matched. Best measured 1940 (84.9%): a 32-byte memcpy from D_8008CCB0.m24 to D_8008CCB0.m3C is inlined by the compiler as lwl/lwr/swl/swr, which matches the target. The 16-entry u16 copy loop, the 0xFFFF fill of indices 0x20..0x3F, and the tail stores match. Each loop reloads D_8008CCB0.m3C (the store aliases the struct), which is needed to match. Remaining diff: register allocation in the inlined copy (target t4..t7, mine t1..t5) and the stack/branch layout of the loop entry. Tried: local loop counter renames (1940, 1970, 1995), and the shared-variable variant (worse). Next step: try hoisting the first memcpy's temporaries or changing the counter type to get t4..t7 for the copy.\nLocal loop counter renames and a shared counter for the 0xFFFF fill.\nBest 1940 with the blk/i loop-counter rename; register diff persists.",
-  "by": "claude-haiku-68",
-  "created_at": 1797193710.4448671,
-  "score_before": 11580,
-  "score_after": 1940,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:55b421652a90319e990713feb6c50c732e9c1a943a127d853c8e734e3c9a212b"
- },
- {
   "function": "func_800103D4",
   "text": "Not matched. Releasing without the next-step compile: this session is stopping, and I cannot get closer from the draft within it. Saved best 1658 (the handoff's number; I did not measure it under sn-n64-281). The draft-based C I compiled scored 3558 under the function's own profile, worse than the saved best; do not start from it. Next agent: start from the saved best under sn-n64-281, and reorder the D_8007C458 load before D_80073450 in the first comparison, which is the first differing block (target: lui v0,D_8007C458; ldc1 f2,0x10(v1); lui at,D_80073450).\ndraft-based C under own profile: 3558 (worse)\nnot measured under sn-n64-281",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 560,
   "score_after": 2980,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:86af5ec6e0dfe9b22cc876b76cb915f31d1dc59b01eda7cfd6ea77d74f3be194"
+ },
+ {
+  "function": "buildFontSprite",
+  "text": "Not matched. Best measured 1940 (84.9%): a 32-byte memcpy from D_8008CCB0.m24 to D_8008CCB0.m3C is inlined by the compiler as lwl/lwr/swl/swr, which matches the target. The 16-entry u16 copy loop, the 0xFFFF fill of indices 0x20..0x3F, and the tail stores match. Each loop reloads D_8008CCB0.m3C (the store aliases the struct), which is needed to match. Remaining diff: register allocation in the inlined copy (target t4..t7, mine t1..t5) and the stack/branch layout of the loop entry. Tried: local loop counter renames (1940, 1970, 1995), and the shared-variable variant (worse). Next step: try hoisting the first memcpy's temporaries or changing the counter type to get t4..t7 for the copy.\nLocal loop counter renames and a shared counter for the 0xFFFF fill.\nBest 1940 with the blk/i loop-counter rename; register diff persists.",
+  "by": "claude-haiku-68",
+  "created_at": 1797193710.4448671,
+  "score_before": 11580,
+  "score_after": 1940,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:55b421652a90319e990713feb6c50c732e9c1a943a127d853c8e734e3c9a212b"
  }
 ]
