@@ -2,20 +2,20 @@ typedef long long DI;
 typedef unsigned long long UDI;
 s32 compareInt64(DI, DI);
 f64 int64ToDouble(DI);
-UDI f64ToUnsignedFixed(f64 a)
+/* Converts a double to an unsigned 32.32 fixed-point value: the integer part goes in the high word and the rounded fraction in the low word. Negative input returns 0. */ UDI f64ToUnsignedFixed(f64 value)
 {
-  f64 b;
-  UDI v;
+  f64 scaled;
+  UDI result;
 
-  if (a < 0)
+  if (value < 0)
     return 0;
-  b = a / (((UDI) 1) << 32);
-  v = (u32) b;
-  v <<= 32;
-  a -= (f64) v;
-  if (a < 0)
-    v -= (u32) (-a);
+  scaled = value / (((UDI) 1) << 32);
+  result = (u32) scaled;
+  result <<= 32;
+  value -= (f64) result;
+  if (value < 0)
+    result -= (u32) (-value);
   else
-    v += (u32) a;
-  return v;
+    result += (u32) value;
+  return result;
 }
