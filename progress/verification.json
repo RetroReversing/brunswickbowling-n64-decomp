@@ -162127,6 +162127,80 @@
    "vram": 2147581244,
    "unit": "code_8000EBB0_017D3C",
    "mode": "rom"
+  },
+  "activateEntryQueue": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "8b029404d176ec1441747162d4396010880262d4e2f40230050f10fe2f48632b",
+   "recorded_at": 1798172171.56035,
+   "attempt_id": 184683633756,
+   "source_sha256": "ccc3cf0d5e9c6c6335e50a9bb6a885c4b1d075e68a0bdbcffb86a989fde29e1e",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e026192d0575814bbdf6b560d1de7e96bd96533b3c19f5949d0e6d5d0c12bd3d",
+   "relocations_sha256": "b8979ffe11de422e48c782a08e4e405a1b2f03a1a64e382ec111d269dd14e8ea",
+   "vram": 2147596060,
+   "unit": "code_8000EBB0_01B71C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -164227,7 +164301,8 @@
   "8125a748195d70de07a1e45fed73a532414610a91d6b47da18b314f959bc6e36": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { char pad0[8]; Node head; char pad10[0x24]; s32 item; } Menu;\ns32 setActiveObject();\ns32 queueItem();\ns32 queueSequenceNode();\ns32 forwardToTarget();\ns32 startVoiceRequest();\nextern Iter tempoCurrentEvent;\nextern s32 entryQueue;\nextern s32 D_8008C894;\nextern s32 sharedVoiceRequest;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter list_end(Node *l) { return (Iter){ l }; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\n\n/* Handles a list menu message: cancel (0x20B) plays the cancel voice and queues the sequence;\n   confirm (0x209, 0x20A) queues the menu's item when it has one; 0x20F and 0x210 move the\n   selection up and down the tempo event list, wrapping at the ends. Returns 1 if unhandled. */\ns32 handleListMenuMessage(Menu *menu, s32 unusedArg, s32 msg) {\n    Iter cursor, edge;\n    switch (msg) {\n    case 0x20B:\n        startVoiceRequest(&sharedVoiceRequest, 1);\n        forwardToTarget(&entryQueue, 0);\n        queueSequenceNode(&entryQueue, 0);\n        break;\n    case 0x209:\n    case 0x20A:\n        startVoiceRequest(&D_8008C894, 1);\n        forwardToTarget(&entryQueue, 0);\n        if (menu->item != 0) {\n            queueItem(&entryQueue, menu->item);\n        }\n        queueSequenceNode(&entryQueue, 0);\n        break;\n    case 0x20F:\n        cursor = tempoCurrentEvent;\n        if ((edge = iter_dec(&cursor)).node == list_begin(&menu->head).node) {\n            iter_dec(&cursor);\n        }\n        setActiveObject(&tempoCurrentEvent, cursor.node, 1);\n        break;\n    case 0x210:\n        cursor = tempoCurrentEvent;\n        cursor.node = cursor.node->next.node;\n        if (cursor.node == (edge = list_end(&menu->head)).node) {\n            cursor.node = list_begin(&menu->head).node;\n        }\n        setActiveObject(&tempoCurrentEvent, cursor.node, 1);\n        break;\n    default:\n        return 1;\n    }\n    return 0;\n}\n",
   "9192ad0f6c44531ce37cd069a056a688cdfb91f4b6ded342e0b1a38c3130856f": "void releaseFadeTask(void *);\nvoid emitFillRectDl(s16 *, u32);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern void *fadeTask;\nextern s32 fadeColor;\nextern f32 fadeElapsed;\nextern f32 fadeDuration;\nextern u32 D_8009DB84;\n\ntypedef struct { s16 a; s16 b; s16 c; s16 d; } Quad;\n\n/* Per-frame fade-out task: advances fadeElapsed by one 60 Hz frame, draws the full-screen fill with the rising alpha, and releases the task when the fade completes. */ void stepScreenFadeOut(void) {\n    Quad fillRect;\n    Quad screenRect;\n    f32 alpha;\n\n    screenRect.a = 0;\n    screenRect.b = 0;\n    screenRect.c = defaultViewWidth - 1;\n    screenRect.d = defaultViewHeight - 1;\n    fillRect = screenRect;\n\n    fadeElapsed += D_8009DB84 * 0.01666666;\n    if (fadeDuration < fadeElapsed) {\n        fadeElapsed = fadeDuration;\n    }\n    alpha = (fadeElapsed / fadeDuration) * 255.0;\n    if (255.0 < alpha) {\n        alpha = 255.0f;\n    }\n    emitFillRectDl((s16 *) &fillRect, fadeColor | ((s32) alpha << 0x18));\n    if (fadeElapsed == fadeDuration) {\n        releaseFadeTask(fadeTask);\n        fadeTask = NULL;\n    }\n}\n",
   "d3002bd55ea493525626512ce66865d5a21bb2a7764e83328ea68b7a4ae2c2b8": "typedef struct { s16 delta; s16 pad; s32 (*fn)(); } VEntry;\ntypedef struct { VEntry e[9]; } VTable;\ntypedef struct { VTable *vt; } Obj;\ntypedef struct { u8 pad0[0x44]; Obj *obj; } Player;\ntypedef struct { u8 pad0[0x35C]; s16 unk35C; u16 unk35E; } S8B470;\ntypedef struct { u8 pad0[0x5AE]; u16 unk5AE; } Blink;\ntypedef struct { u8 pad0[0x68]; s32 unk68; } Arg;\ns32 setupPins(s16, s32);\nvoid setRandomSeed(s16);\ns32 randRange(s32);\ns32 pinEntryBlocksTally(s32);\nvoid setupLanePins(void *);\nextern s32 currentPlayer;\nextern Player *playerEntries[];\nextern s32 blinkListHead;\nextern S8B470 D_8008B470;\n\n#define VCALL0(o, i) ((o)->vt->e[i].fn((s8 *)(o) + (o)->vt->e[i].delta))\n\n/* Starts a roll for the current player: records the ball id and, on the first call, sets up the pins (reseeding the pin layout when pins remain) and the lane pins. */ void prepareRoll(Arg *roll) {\n    Blink *blink;\n    u16 ballId;\n    Obj *obj;\n    Obj *obj2;\n    s32 pinsLeft;\n    s32 seedHi;\n\n    obj = playerEntries[currentPlayer]->obj;\n    ballId = VCALL0(obj, 3);\n    blink = (Blink *)&blinkListHead;\n    blink->unk5AE = ballId;\n    if (roll->unk68 == 0) {\n        roll->unk68 = 1;\n        obj = playerEntries[currentPlayer]->obj;\n        pinsLeft = VCALL0(obj, 7);\n        obj2 = playerEntries[currentPlayer]->obj;\n        pinsLeft = pinEntryBlocksTally(obj2->vt->e[8].fn((s8 *)obj2 + obj2->vt->e[8].delta, pinsLeft - 1));\n        if (pinsLeft != 0) {\n            s16 seed;\n            D_8008B470.unk35E = blink->unk5AE;\n            seedHi = randRange(0x40);\n            seed = (seedHi << 8) + randRange(0x100);\n            setRandomSeed(seed);\n            D_8008B470.unk35C = seed;\n        }\n        setupPins(blink->unk5AE, pinsLeft);\n        setupLanePins(&D_8008B470);\n    }\n}\n",
-  "0d97e8ce0c5076de314e17259312ee7ec63d65130bf6396118890489af77176a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern signed char D_8008DA2C;\ns32 getCurrentEventIndex();\ns32 layoutSelectMenu();\nvoid *findFirstSetBitEntry();\ns32 sprintfToBuffer();\nextern char D_800786A4[];\nextern char D_800786A8[];\nextern char D_800786B8[];\nextern char D_800786CC[];\nextern char D_800786DC[];\nextern char D_800786EC[];\nextern char D_800786F8[];\nextern char D_80078710[];\nextern char D_80078720[];\nextern char D_80078730[];\nextern char playerNames[];\nextern s32 D_80083A70;\nextern char selectMenuEntries[];\nextern char selectMenuText[];\nextern char voiceSlotFlags[];\n\n/* Fills the select-bowler text lines for the current player (computer opponent or controller socket) and lays out the menu. */ void buildCurrentSelectMenu(void *menuRecord) {\n    s32 entryCount;\n    void *player;\n    s32 pad[8];\n\n    player = (getCurrentEventIndex(menuRecord) * 0x5C) + playerNames;\n    sprintfToBuffer(selectMenuText, D_800786A4, player);\n    if ((M2C_FIELD(player, u8 *, 0x18) ^ 2) == 0) {\n        sprintfToBuffer(selectMenuText + 0x20, D_800786A8);\n        selectMenuText[0x40] = 0;\n        sprintfToBuffer(selectMenuText + 0x60, D_800786B8);\n        sprintfToBuffer(selectMenuText + 0x80, D_800786CC);\n        sprintfToBuffer(selectMenuText + 0xA0, D_800786DC);\n        entryCount = 7;\n        sprintfToBuffer(selectMenuText + 0xC0, D_800786EC);\n    } else {\n        sprintfToBuffer(selectMenuText + 0x20, D_800786F8, findFirstSetBitEntry(voiceSlotFlags, M2C_FIELD(player, u8 *, 0x2C)));\n        selectMenuText[0x40] = 0;\n        sprintfToBuffer(selectMenuText + 0x60, D_80078710);\n        sprintfToBuffer(selectMenuText + 0x80, D_80078720);\n        entryCount = 6;\n        sprintfToBuffer(selectMenuText + 0xA0, D_80078730);\n    }\n    layoutSelectMenu(D_80083A70, selectMenuEntries, entryCount);\n}\n"
+  "0d97e8ce0c5076de314e17259312ee7ec63d65130bf6396118890489af77176a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern signed char D_8008DA2C;\ns32 getCurrentEventIndex();\ns32 layoutSelectMenu();\nvoid *findFirstSetBitEntry();\ns32 sprintfToBuffer();\nextern char D_800786A4[];\nextern char D_800786A8[];\nextern char D_800786B8[];\nextern char D_800786CC[];\nextern char D_800786DC[];\nextern char D_800786EC[];\nextern char D_800786F8[];\nextern char D_80078710[];\nextern char D_80078720[];\nextern char D_80078730[];\nextern char playerNames[];\nextern s32 D_80083A70;\nextern char selectMenuEntries[];\nextern char selectMenuText[];\nextern char voiceSlotFlags[];\n\n/* Fills the select-bowler text lines for the current player (computer opponent or controller socket) and lays out the menu. */ void buildCurrentSelectMenu(void *menuRecord) {\n    s32 entryCount;\n    void *player;\n    s32 pad[8];\n\n    player = (getCurrentEventIndex(menuRecord) * 0x5C) + playerNames;\n    sprintfToBuffer(selectMenuText, D_800786A4, player);\n    if ((M2C_FIELD(player, u8 *, 0x18) ^ 2) == 0) {\n        sprintfToBuffer(selectMenuText + 0x20, D_800786A8);\n        selectMenuText[0x40] = 0;\n        sprintfToBuffer(selectMenuText + 0x60, D_800786B8);\n        sprintfToBuffer(selectMenuText + 0x80, D_800786CC);\n        sprintfToBuffer(selectMenuText + 0xA0, D_800786DC);\n        entryCount = 7;\n        sprintfToBuffer(selectMenuText + 0xC0, D_800786EC);\n    } else {\n        sprintfToBuffer(selectMenuText + 0x20, D_800786F8, findFirstSetBitEntry(voiceSlotFlags, M2C_FIELD(player, u8 *, 0x2C)));\n        selectMenuText[0x40] = 0;\n        sprintfToBuffer(selectMenuText + 0x60, D_80078710);\n        sprintfToBuffer(selectMenuText + 0x80, D_80078720);\n        entryCount = 6;\n        sprintfToBuffer(selectMenuText + 0xA0, D_80078730);\n    }\n    layoutSelectMenu(D_80083A70, selectMenuEntries, entryCount);\n}\n",
+  "ccc3cf0d5e9c6c6335e50a9bb6a885c4b1d075e68a0bdbcffb86a989fde29e1e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK setCurrentCamera(M2C_UNK *);                   /* extern */\nM2C_UNK queueItem(M2C_UNK *, M2C_UNK);          /* extern */\nM2C_UNK listInsertAfter(M2C_UNK *, M2C_UNK **);       /* extern */\nM2C_UNK placeCountTile(M2C_UNK *, M2C_UNK);          /* extern */\nM2C_UNK pushObjectSlot(M2C_UNK *, M2C_UNK);          /* extern */\nextern s32 activeCameraPtr;\nextern M2C_UNK D_800825D8;\nextern M2C_UNK D_8008ABE0;\nextern M2C_UNK D_8008BA98;\nextern s32 D_8008E9CC;\n\ntypedef struct {\n        M2C_UNK *p0;\n        s32 pad0;\n        M2C_UNK *p1;\n        s32 pad1;\n        M2C_UNK *p2;\n        s32 pad2;\n        M2C_UNK *p3;\n        s32 pad3;\n        M2C_UNK *p4;\n        s32 pad4;\n        M2C_UNK *p5;\n        s32 pad5;\n        M2C_UNK *p6;\n        s32 pad6;\n        M2C_UNK *p7;\n        s32 pad7;\n        M2C_UNK *p8;\n        s32 pad8;\n        M2C_UNK *p9;\n        s32 pad9;\n        M2C_UNK *p10;\n        s32 pad10;\n        M2C_UNK *p11;\n        s32 pad11;\n        M2C_UNK *p12;\n        s32 pad12;\n} func_8001B71C_locals;\n\ntypedef struct {\n    char pad0[0x318];\n    s16 m318;\n} Rec_func_8001B71C_D_8008ED80;\nextern Rec_func_8001B71C_D_8008ED80 hudRec;\ntypedef struct {\n    char pad0[0x28];\n    s32 m28;\n    s16 m2C;\n    char pad2E[0x2];\n    s32 m30;\n} Rec_func_8001B71C_arg0;\n\n/* Activates an entry queue: saves the camera and HUD slide offset into it, slides the HUD away, switches to the fixed camera, moves waiting entries into the queue, then queues the entry. */ void activateEntryQueue(M2C_UNK *queue, M2C_UNK entry) {\n    Rec_func_8001B71C_D_8008ED80 *held_D_8008ED80 = &hudRec;\n    func_8001B71C_locals scratch;\n    M2C_UNK *pendingHead;\n    s32 hudSlide;\n\n    hudSlide = (s16) held_D_8008ED80->m318;\n    (((Rec_func_8001B71C_arg0 *) queue)->m2C) = hudSlide;\n    held_D_8008ED80->m318 = -0xA0;\n    placeCountTile(&D_8008ABE0, -0xA0);\n    (((Rec_func_8001B71C_arg0 *) queue)->m28) = (s32) activeCameraPtr;\n    setCurrentCamera(&D_800825D8);\n    D_8008E9CC = 0;\n    pushObjectSlot(held_D_8008ED80, 5);\nfor (;;)\n{\n    pendingHead = &D_8008BA98;\n    scratch.p1 = pendingHead;\n    scratch.p0 = (*pendingHead);\n    if ((*pendingHead) != pendingHead) {\n        M2C_FIELD(M2C_FIELD((*pendingHead), void **, 0), void ***, 4) = (void **) M2C_FIELD((*pendingHead), void ***, 4);\n        *M2C_FIELD((*pendingHead), void ***, 4) = M2C_FIELD((*pendingHead), void **, 0);\n        scratch.p6 = (M2C_UNK *) ((s8 *) queue + 0x34);\n        scratch.p2 = scratch.p0;\n        scratch.p5 = scratch.p0;\n        scratch.p4 = scratch.p0;\n        loop_goto_1:\n        {\n listInsertAfter(scratch.p0, &scratch.p6);\n        }\n        if (0)\n        {\n            goto loop_goto_1;\n        }\n        scratch.p3 = scratch.p4;\n        scratch.p1 = scratch.p2;\n        continue;\n    }\nbreak;\n}\n    scratch.p8 = queue;\n    scratch.p11 = queue;\n    scratch.p10 = queue;\n    scratch.p12 = pendingHead;\n    listInsertAfter(queue, &scratch.p12);\n    scratch.p9 = scratch.p10;\n    scratch.p7 = scratch.p8;\n    (((Rec_func_8001B71C_arg0 *) queue)->m30) = 1;\n    queueItem(queue, entry);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
