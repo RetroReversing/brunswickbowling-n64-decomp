@@ -163505,6 +163505,80 @@
    "vram": 2147779960,
    "unit": "local_source_184683594725",
    "mode": "rom"
+  },
+  "emitFillRectDl": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "add09c21a29d7410031fecf13b19f3e67dfe1fb0a44c79459c67778c5e6e1bc3",
+   "recorded_at": 1798172402.331073,
+   "attempt_id": 184683633777,
+   "source_sha256": "3547fa8e19b9d0d38dcdc5b6058fdb53c108783685d3eec0c31a7b7abc2f8c09",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "64d0727d257dd362088f2c461838d95bc510a0bbf68eda09f4cb925f79544796",
+   "relocations_sha256": "5dd8c59b63007e7bfc9c1af50f259f16c75e04ff13cbf62e68681a1d87aeab55",
+   "vram": 2147808128,
+   "unit": "code_80044808_04F380",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -165625,7 +165699,8 @@
   "a1799629af55a37fab579b6512cf178134fe997fdd8dad3905d9b205a9bba9b5": "extern s32 pakSlotIndex;\nextern u8 playerRecs[];\nextern u8 tempoEventTable[];\nextern char D_800834E0[];\nextern char D_80083534[];\nextern char D_8008B038[];\ntypedef struct { s16 delta; s16 index; s32 (*fn)(void *); } VEnt;\ntypedef struct { u8 pad0[0x10]; VEnt *vt; u8 pad14[0x38]; s16 first; } Menu;\ntypedef struct { u8 pad0[0x1B9]; u8 num; u8 pad1[0xA]; } PlayerRec;\ntypedef struct { u8 pad[0x4C]; } Layout;\nvoid setTempoEventLayout();\n\nstatic inline s32 lastIndex(Menu *menu, s32 first) {\n    return first + menu->vt[14].fn((s8 *) menu + menu->vt[14].delta);\n}\n\n/* Lays out the visible rows of a bowler select menu and highlights the rows whose pak player is already assigned. */\nvoid refreshBowlerSelectLayouts(Menu *menu) {\n    s32 row;\n    s32 isAssigned;\n    s32 slot;\n\n    if (menu == (Menu *) D_800834E0 || menu == (Menu *) D_80083534) {\n        for (row = menu->first; row < lastIndex(menu, menu->first); row++) {\n            isAssigned = 0;\n            slot = 0;\n            while (1) {\n                if (slot >= pakSlotIndex) break;\n                if (((PlayerRec *) playerRecs)[slot].num - 1 == row) {\n                    isAssigned = 1;\n                    break;\n                }\n                slot++;\n            }\n            setTempoEventLayout(&((Layout *) tempoEventTable)[row - menu->first], isAssigned ? D_8008B038 : 0, 0x1F6, 0x9B, 0);\n        }\n    }\n}",
   "0d9ad77cb184cb7cad6b9984d85eeaf074b96b8966226e958ac8e7c407fc5038": "typedef struct { u8 pad[0x1C]; s32 count; } ItemList;\ntypedef struct { u8 pad[0x40]; s32 state; u8 pad44[8]; } TempoEvent;\ntypedef struct { u8 pad[0x2F]; s8 flag; } Player;\n\nvoid setTempoEventLayout(void *evt, s32 *entries, s16 x, s16 y, s32 fallback);\nvoid initMenuRecord(void *menu);\nvoid initListMenu(void *menu, s32 *a1, void *list, s16 count, s32 *entries, s32 a5);\n\nextern ItemList D_80083160;\nextern TempoEvent tempoEventTable[];\nextern Player *playerEntries[];\nextern s32 currentPlayer;\nextern s32 currentFrame;\nextern u8 D_8007F631[];\nextern s32 careerSetupTitle;\nextern s32 D_800833B0;\nextern s32 D_80083210;\nextern s32 D_8008B044;\n\nstatic __inline__ ItemList *getList(void) { return &D_80083160; }\n\n/* Sets up the Career Setup menu: item count from the career stage, the yes/no list, and the first two tempo event states. */\nvoid initCareerSetupMenu(void *menu) {\n    ItemList *list = getList();\n    TempoEvent *evt;\n    s32 count;\n    s32 flag;\n\n    count = 0x10;\n    if (D_8007F631[0] < 7) {\n        count = 9;\n    }\n    list->count = count;\n    initMenuRecord(menu);\n    flag = 0;\n    if (playerEntries[currentPlayer]->flag != 0 || currentFrame != 0) {\n        flag = 1;\n    }\n    if (flag != 0) {\n        initListMenu(menu, &careerSetupTitle, &D_80083160, 3, &D_800833B0, 0);\n    } else {\n        initListMenu(menu, &careerSetupTitle, &D_80083160, 3, &D_80083210, 0);\n    }\n    {\n        TempoEvent *first = tempoEventTable;\n        first->state = 2;\n        evt = &first[1];\n        evt->state = 2;\n    }\n    if (D_8007F631[0] < 7) {\n        setTempoEventLayout(evt, &D_8008B044, -1, -1, 2);\n    }\n}",
   "27fc3478f5e4afb8741cf65e4737b1ef4d6b5b0917729d3f21361e43fe06b603": "typedef struct {\n    u8 pad0[0x14];\n    s16 count;\n    s16 items[10];\n    s16 selected;\n    s16 boxY;\n    u16 textY;\n} ListMenu;\n\nvoid drawCenteredBox(s32 width, s32 y, s32 arg2, s32 arg3);\nvoid drawTextLine();\nextern char pauseMenuTitle[];\nextern char *D_80089868[];\nextern char panelFont[];\nextern char blankTextImg[];\n\n/* Draws the pause menu: a centred box, the title, then each item of the list with the selected item in the highlight colour. */\nvoid drawPauseMenu(ListMenu *menu) {\n    s16 i;\n    s16 lineY;\n    s32 textColor;\n\n    lineY = menu->textY + 0x16;\n    drawCenteredBox(0x12C, menu->boxY, 2, 0);\n    drawTextLine(blankTextImg, 0, 1, 0x140, (s16) (menu->textY + 4), pauseMenuTitle);\n    i = 0;\n    while (1) {\n        if (i >= menu->count) {\n            break;\n        }\n        textColor = (i == menu->selected) ? 5 : 0;\n        lineY += 0xE;\n        drawTextLine(panelFont, textColor, 1, 0x140, lineY, D_80089868[menu->items[i]]);\n        i++;\n    }\n}",
-  "f42f183b9f10293858d8d9771273852240890ade2b648fa7a62ac45dd924b70b": "extern u8 currentDrawPass;\nextern u8 drawFlag;\nextern u16 roundStartFlag;\n\ntypedef struct {\n    s32 w[20];\n} SpriteHead_48578;\n\ntypedef struct {\n    s32 w[12];\n    f32 x, y, z;\n    s32 rest[5];\n} SpriteBody_48578;\n\ntypedef struct {\n    SpriteBody_48578 body;\n    s16 pass;\n    s32 a, b, c, d;\n    f32 e;\n    s32 f;\n} Entry_48578;\n\nextern Entry_48578 *roundEntries;\n\n/* Scales a sprite body by 4 and advances the entry counter. */\nstatic inline void scaleBodyAndCount(SpriteBody_48578 *b) {\n    f32 x = b->x * 4.0f;\n    f32 y = b->y * 4.0f;\n    f32 z = b->z * 4.0f;\n    roundStartFlag++;\n    b->x = x;\n    b->y = y;\n    b->z = z;\n}\n\n/* Appends a sprite draw entry to the round list (up to 110 entries): draw pass, flags, parameters and a scaled copy of the body. */\nvoid queueSpriteEntry(s32 spriteKind, void *bodyData, s32 valueB, s32 valueC, s32 valueD, f32 valueE, s32 valueF) {\n    Entry_48578 *entry;\n    s32 i = roundStartFlag;\n\n    if (i < 0x6E) {\n        roundEntries[i].pass = currentDrawPass;\n        if (drawFlag != 0) {\n            roundEntries[i].pass = currentDrawPass | 0x8000;\n        }\n        roundEntries[i].a = spriteKind;\n        roundEntries[i].b = valueB;\n        roundEntries[i].c = valueC;\n        roundEntries[i].d = valueD;\n        roundEntries[i].e = valueE;\n        roundEntries[i].f = valueF;\n        roundEntries[i].body = *(SpriteBody_48578 *)bodyData;\n        scaleBodyAndCount(&roundEntries[i].body);\n    }\n}"
+  "f42f183b9f10293858d8d9771273852240890ade2b648fa7a62ac45dd924b70b": "extern u8 currentDrawPass;\nextern u8 drawFlag;\nextern u16 roundStartFlag;\n\ntypedef struct {\n    s32 w[20];\n} SpriteHead_48578;\n\ntypedef struct {\n    s32 w[12];\n    f32 x, y, z;\n    s32 rest[5];\n} SpriteBody_48578;\n\ntypedef struct {\n    SpriteBody_48578 body;\n    s16 pass;\n    s32 a, b, c, d;\n    f32 e;\n    s32 f;\n} Entry_48578;\n\nextern Entry_48578 *roundEntries;\n\n/* Scales a sprite body by 4 and advances the entry counter. */\nstatic inline void scaleBodyAndCount(SpriteBody_48578 *b) {\n    f32 x = b->x * 4.0f;\n    f32 y = b->y * 4.0f;\n    f32 z = b->z * 4.0f;\n    roundStartFlag++;\n    b->x = x;\n    b->y = y;\n    b->z = z;\n}\n\n/* Appends a sprite draw entry to the round list (up to 110 entries): draw pass, flags, parameters and a scaled copy of the body. */\nvoid queueSpriteEntry(s32 spriteKind, void *bodyData, s32 valueB, s32 valueC, s32 valueD, f32 valueE, s32 valueF) {\n    Entry_48578 *entry;\n    s32 i = roundStartFlag;\n\n    if (i < 0x6E) {\n        roundEntries[i].pass = currentDrawPass;\n        if (drawFlag != 0) {\n            roundEntries[i].pass = currentDrawPass | 0x8000;\n        }\n        roundEntries[i].a = spriteKind;\n        roundEntries[i].b = valueB;\n        roundEntries[i].c = valueC;\n        roundEntries[i].d = valueD;\n        roundEntries[i].e = valueE;\n        roundEntries[i].f = valueF;\n        roundEntries[i].body = *(SpriteBody_48578 *)bodyData;\n        scaleBodyAndCount(&roundEntries[i].body);\n    }\n}",
+  "3547fa8e19b9d0d38dcdc5b6058fdb53c108783685d3eec0c31a7b7abc2f8c09": "typedef struct {\n    u32 w0;\n    u32 w1;\n} GfxPair;\n\nextern void *gfxDlCursor;\n\n/* Appends RDP commands to the display list that fill a rectangle (x, y, width, height) with a colour and then sync the pipe. */\nvoid emitFillRectDl(s16 *rect, u32 color) {\n    GfxPair *dl;\n    GfxPair *cmd0;\n    GfxPair *cmd1;\n    GfxPair *cmd2;\n    GfxPair *cmd3;\n    GfxPair *fillRect;\n    GfxPair *syncCmd;\n    u32 otherModeHiWord;\n    u32 combineWord;\n    u32 otherModeCycle;\n    u32 otherModeLoWord;\n    u32 cycleWord;\n    u16 lowX;\n    u16 lowY;\n\n    otherModeHiWord = 0xBA001402;\n    combineWord = 0xB900031D;\n    otherModeCycle = 0x00504240;\n    cycleWord = 0xFCFFFFFF;\n    otherModeLoWord = 0xFFFDF6FB;\n    dl = (GfxPair *)gfxDlCursor;\n    cmd0 = dl++;\n    cmd1 = dl++;\n    cmd2 = dl++;\n    cmd3 = dl++;\n    cmd0->w0 = otherModeHiWord;\n    cmd0->w1 = 0;\n    cmd1->w0 = combineWord;\n    cmd1->w1 = otherModeCycle;\n    cmd2->w0 = cycleWord;\n    cmd2->w1 = otherModeLoWord;\n    cmd3->w0 = 0xFA000000;\n    cmd3->w1 = ((color << 24) | (((color >> 8) & 0xFF) << 16)) | ((color & 0xFF0000) >> 8) | (color >> 24);\n    fillRect = dl++;\n    fillRect->w0 = 0xF6000000\n        | ((((s32)rect[0] + (s32)rect[2]) & 0x3FF) << 14)\n        | (((((s32)rect[1] + (s32)rect[3])) & 0x3FF) << 2);\n    lowX = (u16)rect[0];\n    lowY = (u16)rect[1];\n    syncCmd = dl++;\n    gfxDlCursor = dl;\n    fillRect->w1 = (((u32)lowX & 0x3FF) << 14) | (((u32)lowY & 0x3FF) << 2);\n    syncCmd->w0 = 0xE7000000;\n    syncCmd->w1 = 0;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
