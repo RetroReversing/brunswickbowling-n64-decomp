@@ -7624,15 +7624,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:799a892f7cb917a8b42f9c9edbc00b298584582a8df043d7d99141dae1e3d29c"
  },
  {
-  "function": "func_80007D34",
-  "text": "Best saved: 38482 (11.9%), revision ae333d40d0682685620c (compiles). Physics-style routine over 0xC8-byte records at D_8007C4F0 (record index = arg0), with f64 math and calls to func_8001092C, func_80010A28, func_80057DC0. The -mfp32 profile variant recorded earlier scored 36108 (try_compiler flags -mfp32); not verified here.\nBlocking issues:\n1. Frame: target 0x98 with s0-s7/fp/ra and f24 spills; candidate 0x68. The target spills many doubles (sdc1 $f24 0x90 x25), so the draft's temporaries are far too few. The 0xC8 stride is compiled as shifts and adds that differ from the draft (target shows sll 1 / addu / addu / sll 3 on arg0, candidate sll 5).\n2. The arg0 record base is hoisted to a different register: target keeps arg0 in s1 (move $s1,$a0), candidate in s0.\n3. func_80010A28 third argument: the draft passes &sp28 where the callee takes f64*; warning \"incompatible pointer type\". A double buffer at sp28 (f64 sp28) is more likely.\n4. The \"your code refers to .rdata+0x0\" link diagnostic means the float constants D_800726C0..D_80072718 are used in a different order than the ROM's constant pool; fix the operand order before touching registers.\nNext step: retype sp28/sp2C/sp30 etc. as f64 slots matching the 0x98 frame, rebuild the record-stride expression as arg0*0xC8 with struct access (typedef struct record of 25 f64 fields), then check the frame size.",
-  "by": "claude-haiku-69",
-  "created_at": 1797195850.893762,
-  "score_before": 38482,
-  "score_after": 38482,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1ebb987d17b84e45f6f7979f2749525486991a9f89fdc396e5c016c569cc8f3e"
- },
- {
   "function": "func_80044990",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (via try_compiler, not the claim's own profile), the candidate scores 30963. Making each global object a block-scoped pointer, `{ void *p = &D_8008C510; ... }`, improves that to 21393 (45.4%). Plain `&D_X` inline folds offsets into the global (`sh ..., %lo(D_8008F218)($a1)`), and a function-wide pointer local keeps p in $s3 across calls, which the target does not do. Still differing: target frame is 0x58 and saves ra/fp/s6/s7, ours is 0x48 and saves fewer regs, so more values are live across calls in the original. The target also reloads 0x318 from arg0 ($s5) per block, where ours uses $s4. Not tried: -mfp64 profile with the same block-pointer source; a struct type for the D_8008C3xx objects (fields at 0x10/0x12).",
   "by": "claude-haiku-68",
@@ -20769,5 +20760,14 @@
   "score_before": 37813,
   "score_after": 35079,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a44f3ae058f83e9bb654c744b7da8355faba5bde13114379fc8f12595409772"
+ },
+ {
+  "function": "func_80007D34",
+  "text": "Best saved: 38482 (11.9%), revision ae333d40d0682685620c (compiles). Physics-style routine over 0xC8-byte records at D_8007C4F0 (record index = arg0), with f64 math and calls to func_8001092C, func_80010A28, func_80057DC0. The -mfp32 profile variant recorded earlier scored 36108 (try_compiler flags -mfp32); not verified here.\nBlocking issues:\n1. Frame: target 0x98 with s0-s7/fp/ra and f24 spills; candidate 0x68. The target spills many doubles (sdc1 $f24 0x90 x25), so the draft's temporaries are far too few. The 0xC8 stride is compiled as shifts and adds that differ from the draft (target shows sll 1 / addu / addu / sll 3 on arg0, candidate sll 5).\n2. The arg0 record base is hoisted to a different register: target keeps arg0 in s1 (move $s1,$a0), candidate in s0.\n3. func_80010A28 third argument: the draft passes &sp28 where the callee takes f64*; warning \"incompatible pointer type\". A double buffer at sp28 (f64 sp28) is more likely.\n4. The \"your code refers to .rdata+0x0\" link diagnostic means the float constants D_800726C0..D_80072718 are used in a different order than the ROM's constant pool; fix the operand order before touching registers.\nNext step: retype sp28/sp2C/sp30 etc. as f64 slots matching the 0x98 frame, rebuild the record-stride expression as arg0*0xC8 with struct access (typedef struct record of 25 f64 fields), then check the frame size.",
+  "by": "claude-haiku-69",
+  "created_at": 1797195850.893762,
+  "score_before": 38482,
+  "score_after": 38482,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:1ebb987d17b84e45f6f7979f2749525486991a9f89fdc396e5c016c569cc8f3e"
  }
 ]
