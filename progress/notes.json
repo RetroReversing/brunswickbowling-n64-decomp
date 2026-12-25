@@ -2842,14 +2842,6 @@
   "score_after": 109641
  },
  {
-  "function": "func_80016F8C",
-  "text": "Profile probe: this saved C scores 26130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 41916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345912.2045069,
-  "score_before": 41916,
-  "score_after": 26130
- },
- {
   "function": "func_80044990",
   "text": "Profile probe: this saved C scores 26389 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 39045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7769,14 +7761,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:028f487d4f1bb7b2b645b4ed6925f2a3b47ec5c0a0996c54bbc42b8e41e1fb57"
  },
  {
-  "function": "func_80016F8C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released at low effort after one probe. Best saved C under the function's own profile: 41626 (rechecked). Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the same source scores 25690 (51.1%). The mismatch is structural, not register-only. (1) Frame: target is addiu $sp,-0x60 with saves at 0x38..0x5c (s0-s7, fp, ra); ours is -0x40. (2) Target treats D_8008AB10 as a struct: loads at +0 (test), +4 (D_8008AB14), +8 (D_8008AB18) and +0x30 (D_8008AB40), all from one base register ($a1 = &D_8008AB10). The draft uses separate globals, so declare one object with fields at 0, 4, 8, 0x30. (3) Target keeps more values live across the sprintfToBuffer calls (ra/fp/s6/s7), so locals and the s-register set need reworking after the struct fix. (4) Format strings are loaded via lui/addiu $a3 with s3/s2 bases (0x40a8/0x40ac). Next step: declare D_8008AB10 as a struct with the four observed fields, recompile under the sn-n64-281 profile, and check the first diff row (prologue and first D_8008AB10 load). Do not start with register tweaks.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196116.434592,
-  "score_before": 41916,
-  "score_after": 41916
- },
- {
   "function": "func_80027C44",
   "text": "Not matched. Best under the function's own profile is still 25070 (saved best). Tried s32 var_s3 instead of s16 under the function's profile: 35605, worse (frame becomes 0xf8 vs target 0xc8, and the first stack slot/callee-save layout shifts). Handoff's 19681 figure was under a different flag profile and was not reproduced here. Remaining diffs are the frame/prologue layout (sw $s3 at 0xac, addiu $s3,$zero,0x48 at entry) and the global load order for D_8008B3E8 / D_8008D8E8 / D_8008ED84, which the current C loads inside the expression rather than up front. Next step: restructure the entry so the three globals are read into locals in the same order as the target (D_8008B3A4 address first), then retest the frame size.",
   "by": "claude-haiku-69",
@@ -8376,14 +8360,6 @@
   "score_after": 9285
  },
  {
-  "function": "func_80016F8C",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 25690 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 41626 under its own settings, so func_80016F8C now builds with it (this function only; score 25690). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269302.2853289,
-  "score_before": 41626,
-  "score_after": 25690
- },
- {
   "function": "func_80027C44",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 19458 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 22801 under its own settings, so func_80027C44 now builds with it (this function only; score 19458). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -8514,15 +8490,6 @@
   "created_at": 1797278596.060629,
   "score_before": 3865,
   "score_after": 3865
- },
- {
-  "function": "func_80016F8C",
-  "text": "Best 10515 (79.9%) at revision f29b90a8b499bc19cce6: hand-cleaned C that compiles (the m2c draft is not C89-valid; M2C_FIELD is not defined in this context, use plain casts). Changes that helped: sp18[0x20] (frame 0x58 -> 0x60 closer to target). Tried: ternary on pointer constants D_800740AC/D_800740A8 in case 3 -> 10520, worse. Remaining differences: target keeps the string-base address in a hoisted register (lui once, then addiu $a3,$s3,0x40a8 and addiu $a3,$s2,0x40ac), ours re-materialises with lui/ori per use. Also the jump tables at D_800742B0 and D_800742E8 differ only because code layout differs. Next step: try writing the string arguments as offsets from one shared base pointer so the compiler hoists the lui, and check the register order of s1/s3 in the first branch.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278752.672512,
-  "score_before": 25690,
-  "score_after": 10515,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e65f10d8de5ce3dbca5e5ee257372b8df94e2ccec8a8c61abdfe19f2408835ad"
  },
  {
   "function": "func_80035F18",
@@ -20769,5 +20736,38 @@
   "score_before": 20638,
   "score_after": 6055,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aba4e93958dee8638354476e7136da53a1ab28a601fdb2465eb873f172b72c39"
+ },
+ {
+  "function": "func_80016F8C",
+  "text": "Profile probe: this saved C scores 26130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 41916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345912.2045069,
+  "score_before": 41916,
+  "score_after": 26130
+ },
+ {
+  "function": "func_80016F8C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released at low effort after one probe. Best saved C under the function's own profile: 41626 (rechecked). Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the same source scores 25690 (51.1%). The mismatch is structural, not register-only. (1) Frame: target is addiu $sp,-0x60 with saves at 0x38..0x5c (s0-s7, fp, ra); ours is -0x40. (2) Target treats D_8008AB10 as a struct: loads at +0 (test), +4 (D_8008AB14), +8 (D_8008AB18) and +0x30 (D_8008AB40), all from one base register ($a1 = &D_8008AB10). The draft uses separate globals, so declare one object with fields at 0, 4, 8, 0x30. (3) Target keeps more values live across the sprintfToBuffer calls (ra/fp/s6/s7), so locals and the s-register set need reworking after the struct fix. (4) Format strings are loaded via lui/addiu $a3 with s3/s2 bases (0x40a8/0x40ac). Next step: declare D_8008AB10 as a struct with the four observed fields, recompile under the sn-n64-281 profile, and check the first diff row (prologue and first D_8008AB10 load). Do not start with register tweaks.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196116.434592,
+  "score_before": 41916,
+  "score_after": 41916
+ },
+ {
+  "function": "func_80016F8C",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 25690 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 41626 under its own settings, so func_80016F8C now builds with it (this function only; score 25690). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269302.2853289,
+  "score_before": 41626,
+  "score_after": 25690
+ },
+ {
+  "function": "func_80016F8C",
+  "text": "Best 10515 (79.9%) at revision f29b90a8b499bc19cce6: hand-cleaned C that compiles (the m2c draft is not C89-valid; M2C_FIELD is not defined in this context, use plain casts). Changes that helped: sp18[0x20] (frame 0x58 -> 0x60 closer to target). Tried: ternary on pointer constants D_800740AC/D_800740A8 in case 3 -> 10520, worse. Remaining differences: target keeps the string-base address in a hoisted register (lui once, then addiu $a3,$s3,0x40a8 and addiu $a3,$s2,0x40ac), ours re-materialises with lui/ori per use. Also the jump tables at D_800742B0 and D_800742E8 differ only because code layout differs. Next step: try writing the string arguments as offsets from one shared base pointer so the compiler hoists the lui, and check the register order of s1/s3 in the first branch.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278752.672512,
+  "score_before": 25690,
+  "score_after": 10515,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e65f10d8de5ce3dbca5e5ee257372b8df94e2ccec8a8c61abdfe19f2408835ad"
  }
 ]
