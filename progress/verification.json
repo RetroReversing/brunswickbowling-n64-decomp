@@ -165446,6 +165446,80 @@
    "vram": 2147709200,
    "unit": "local_source_184683594473",
    "mode": "rom"
+  },
+  "initBowlerTypeMenu": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "2893ce39733bbe26a9a6ab022845a90d905a11c7b7c2a6a4d173c8af73724e11",
+   "recorded_at": 1798173034.258367,
+   "attempt_id": 184683633817,
+   "source_sha256": "1dcbc757e064b7d00e2716a3f62bf61a907e90cc7e5ee35593626b5780d91aba",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "3422597c5d46e821e0988b67158ec7dc36dd8d930182c0397b71bfa7ccea92fa",
+   "relocations_sha256": "faee73e04e74d6945d06f7903b06e4aff67d792e0ad981ce657de01ff986b512",
+   "vram": 2147599072,
+   "unit": "code_8000EBB0_01C0BC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -167604,7 +167678,8 @@
   "c1e943c9ab7df9c2b3b5b81faba815228ed922a184ba5c06bdb0e73589cf5f06": "void cordicSinCos(f64, f64 *, f64 *);\n\n/* Returns tan(x) for a radian angle: reduces x to [-pi/2, pi/2] and divides the CORDIC sine by the cosine. Tiny reduced angles return the angle itself. */\nf64 tanF64(f64 angle) {\n    f64 sinVal;\n    f64 cosVal;\n    f64 reduced;\n    f64 turns;\n    s32 halfTurns;\n\n    turns = angle / 3.14159265358979323846;\n    halfTurns = (s32) (turns + (angle >= 0.0 ? 0.5 : -0.5));\n    reduced = angle - (f64) halfTurns * 3.14159265358979323846;\n    if (reduced < 1e-8 && reduced > -1e-8) {\n        return reduced;\n    }\n    cordicSinCos(reduced, &sinVal, &cosVal);\n    return sinVal / cosVal;\n}\n",
   "f0584b497dbbbae8807528bcd568e4abec15c378948d04fd7c4b2aaf8fc1719e": "typedef struct { u8 b[2]; } Id;\ntypedef struct { u8 pad0[8]; Id id; u8 pad[0x1C4 - 10]; } PlayerRec;\nextern PlayerRec playerRecs[];\nextern s32 playerRecCount;\nId *getPakEntry();\n\nstatic __inline__ s32 isBlank(Id *p) { return p->b[0] == 0 && p->b[1] == 0; }\nstatic __inline__ s32 sameId(Id *a, Id *b) { return a->b[0] == b->b[0] && a->b[1] == b->b[1]; }\n\n/* Returns 1 if any non-blank entry in the given controller pak slot matches a known player's id, 0 otherwise. Scans up to 15 entries and stops at the first blank one. */\ns32 pakSlotHasKnownPlayer(s32 slot) {\n    s32 i;\n    s32 j;\n    Id *entry;\n\n    i = 0;\n    while (1) {\n        if (i < 0xF) {\n            entry = getPakEntry(slot, i);\n            if (isBlank(entry)) break;\n            j = 0;\n            while (1) {\n                if (j < playerRecCount) {\n                    { PlayerRec *p = &playerRecs[j]; if (sameId(entry, &p->id)) return 1; }\n                    j++;\n                } else break;\n            }\n            i++;\n        } else break;\n    }\n    return 0;\n}\n",
   "e3675e0f31fb9b1aa10d672a998bb9d4cbbf219d1eec89e9d016a9b45e7a3d18": "#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\nu32 getObjFlagBits(void *, s32);\nvoid *allocDataBlock(s32);\nvoid *memsetBytes(void *, s32, u32);\n\n/* Sets up an object's two per-entry buffers for count entries: a 512-byte block per entry (zeroed when the flag mode is 1) at +0x3C and a word per entry at +8. Mode 2 or any other value leaves both NULL. Clears +6, stores count at +4 and returns the first buffer. */\nvoid *allocObjBuffers(void *obj, u16 count) {\n    s32 entries;\n    s32 bufferSize;\n    void *block;\n\n    entries = count;\n    if (entries != 0) { bufferSize = entries << 9; }\n    M2C_FIELD(obj, s16 *, 6) = 0;\n    if (entries != 0) {\n        switch ((u16) getObjFlagBits(obj, 0x18)) {\n        case 0:\n            M2C_FIELD(obj, void **, 0x3C) = allocDataBlock(entries << 5);\n                M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 1:\n            bufferSize = entries << 9;\n            block = allocDataBlock(bufferSize);\n            M2C_FIELD(obj, void **, 0x3C) = block;\n            if (block != 0) {\n                memsetBytes(block, 0, bufferSize);\n            }\n            M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 2:\n        default:\n            M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n            break;\n        }\n    } else {\n        M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n    }\n    M2C_FIELD(obj, s16 *, 4) = count;\n    return M2C_FIELD(obj, void **, 0x3C);\n}\n",
-  "99182fbbce30a523d1ef10a25444258d69dda3a23d90b1e675b650c3b2bb57ad": "#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\nu32 getObjFlagBits(void *, s32);\nvoid *allocDataBlock(s32);\nvoid *memsetBytes(void *, s32, u32);\n\n/* Sets up an object's per-entry buffers for count entries. The buffer at +0x3C is 32 bytes per entry in flag mode 0 and 512 zeroed bytes per entry in mode 1; +8 gets one word per entry in both. Mode 2 or any other value leaves both NULL. Clears +6, stores count at +4 and returns the +0x3C buffer. */\nvoid *allocObjBuffers(void *obj, u16 count) {\n    s32 entries;\n    s32 bufferSize;\n    void *block;\n\n    entries = count;\n    if (entries != 0) { bufferSize = entries << 9; }\n    M2C_FIELD(obj, s16 *, 6) = 0;\n    if (entries != 0) {\n        switch ((u16) getObjFlagBits(obj, 0x18)) {\n        case 0:\n            M2C_FIELD(obj, void **, 0x3C) = allocDataBlock(entries << 5);\n                M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 1:\n            bufferSize = entries << 9;\n            block = allocDataBlock(bufferSize);\n            M2C_FIELD(obj, void **, 0x3C) = block;\n            if (block != 0) {\n                memsetBytes(block, 0, bufferSize);\n            }\n            M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 2:\n        default:\n            M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n            break;\n        }\n    } else {\n        M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n    }\n    M2C_FIELD(obj, s16 *, 4) = count;\n    return M2C_FIELD(obj, void **, 0x3C);\n}\n"
+  "99182fbbce30a523d1ef10a25444258d69dda3a23d90b1e675b650c3b2bb57ad": "#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\nu32 getObjFlagBits(void *, s32);\nvoid *allocDataBlock(s32);\nvoid *memsetBytes(void *, s32, u32);\n\n/* Sets up an object's per-entry buffers for count entries. The buffer at +0x3C is 32 bytes per entry in flag mode 0 and 512 zeroed bytes per entry in mode 1; +8 gets one word per entry in both. Mode 2 or any other value leaves both NULL. Clears +6, stores count at +4 and returns the +0x3C buffer. */\nvoid *allocObjBuffers(void *obj, u16 count) {\n    s32 entries;\n    s32 bufferSize;\n    void *block;\n\n    entries = count;\n    if (entries != 0) { bufferSize = entries << 9; }\n    M2C_FIELD(obj, s16 *, 6) = 0;\n    if (entries != 0) {\n        switch ((u16) getObjFlagBits(obj, 0x18)) {\n        case 0:\n            M2C_FIELD(obj, void **, 0x3C) = allocDataBlock(entries << 5);\n                M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 1:\n            bufferSize = entries << 9;\n            block = allocDataBlock(bufferSize);\n            M2C_FIELD(obj, void **, 0x3C) = block;\n            if (block != 0) {\n                memsetBytes(block, 0, bufferSize);\n            }\n            M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 2:\n        default:\n            M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n            break;\n        }\n    } else {\n        M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n    }\n    M2C_FIELD(obj, s16 *, 4) = count;\n    return M2C_FIELD(obj, void **, 0x3C);\n}\n",
+  "1dcbc757e064b7d00e2716a3f62bf61a907e90cc7e5ee35593626b5780d91aba": "typedef struct { s32 count; s32 visible; void *data; char *text; } SelectEntry;\nvoid initMenuRecord();\nvoid initListMenu();\nextern s32 bowlerTypeTitle;\nextern s32 D_80081B60;\nextern s32 bowlerTypeMenu;\nextern s32 bowlerTypeList;\nextern s32 *selectMenuListPtr;\nextern s32 selectMenuOwner;\nextern s32 panelFont;\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\n\n/* Opens the \"Select Bowler Type\" list for an owner: sets up the menu record and list, links the list to the owner, and fills the 16 entries with 5-item-wide text rows. */\nvoid initBowlerTypeMenu(s32 owner) {\n    s32 *list;\n    s32 i;\n\n    list = &bowlerTypeList;\n    D_80081B60 = 2;\n    initMenuRecord(owner);\n    initListMenu(owner, &bowlerTypeTitle, &bowlerTypeMenu, 4, list, 0);\n    selectMenuOwner = owner;\n    selectMenuListPtr = list;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].count = 5;\n        selectMenuEntries[i].visible = 1;\n        selectMenuEntries[i].data = &panelFont;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
