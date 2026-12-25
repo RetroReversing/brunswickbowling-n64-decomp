@@ -160861,6 +160861,80 @@
    "vram": 2147802760,
    "unit": "code_80044808_04DE88",
    "mode": "rom"
+  },
+  "assignPlayerSlot": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "b44482af1784ad9f1d94fe26b006b4cb8b2de63666a609a7f2f09d3b694f888d",
+   "recorded_at": 1798171396.651242,
+   "attempt_id": 184683633729,
+   "source_sha256": "feed94d27903936753d20e7e0b33a14a83cb4055f59573885c0fc455b43c0d8b",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 486,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594393",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "c9c7b553a901c4b7a497be757f83aa3bd4b071c6c1ded2bb6608899f60b5e372",
+   "relocations_sha256": "d55605dbab471acec5323143d84f19a8751242cc7276c42f2ff0b0958e5435fb",
+   "vram": 2147681564,
+   "unit": "local_source_184683594393",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -162935,7 +163009,8 @@
   "9e0936d11e5d44728b328942f115e2e1d0cd4fe846e53c9bfa1576e403d81793": "f64 sinF64(f64);\nf64 cosF64(f64);\n\n/* Builds a 4x4 rotation matrix into out from roll, pitch and heading angles (radians), with a zero translation column and a unit corner. */\nvoid buildRollPitchHeadingMatrix(f32 out[4][4], f32 roll, f32 pitch, f32 heading) {\n    f32 sinRoll, sinPitch, sinHeading;\n    f32 cosRoll, cosPitch, cosHeading;\n\n    cosRoll = cosF64(roll);\n    sinRoll = sinF64(roll);\n    cosPitch = cosF64(pitch);\n    sinPitch = sinF64(pitch);\n    cosHeading = cosF64(heading);\n    sinHeading = sinF64(heading);\n\n    out[0][0] = cosPitch * cosHeading;\n    out[0][1] = cosPitch * sinHeading;\n    out[0][2] = -sinPitch;\n\n    out[1][0] = sinRoll * sinPitch * cosHeading - cosRoll * sinHeading;\n    out[1][1] = sinRoll * sinPitch * sinHeading + cosRoll * cosHeading;\n    out[1][2] = sinRoll * cosPitch;\n\n    out[2][0] = cosRoll * sinPitch * cosHeading + sinRoll * sinHeading;\n    out[2][1] = cosRoll * sinPitch * sinHeading - sinRoll * cosHeading;\n    out[2][2] = cosRoll * cosPitch;\n\n    out[0][3] = out[1][3] = out[2][3] = 0.0f;\n    out[3][0] = out[3][1] = out[3][2] = 0.0f;\n    out[3][3] = 1.0f;\n}",
   "7908207d8cb9870381f404da77de5544b659bba4e52b49c38d63b262d244216d": "typedef struct { u8 pad[0x40]; } MenuItem;\ntypedef struct { s16 delta; s16 pad; s32 (*fn)(void *, void *, s32); } VEntry;\ntypedef struct { s32 value; VEntry *vtable; } PosList;\ntypedef struct { u8 pad[0x30]; void *unk30; void *unk34; s32 unk38; s16 unk3C; } Panel;\nextern MenuItem playerDetailItems[];\nextern u8 soundSetupRowPos[][0x10];\nextern s32 D_80089D20, D_80089D24, D_80089D28, D_80089D2C, D_80089D30;\nextern char soundSetupPanel[];\nextern char D_80013758[], D_80013490[], D_800134D0[], D_8001373C[], D_800136C0[];\nextern char soundSetupTitle[], D_80083744[];\nvoid initMenuItem(void *, s32, void *, s32, void *);\nvoid setObjectPos(void *, f32, f32, f32);\nvoid layoutMenuItems(void *, s32, s32, s32, s32);\n\n/* Sets up the Sound Setup screen: positions its panel, fills the five option rows with their labels and handlers, lays them out, and runs the handler of the last row's list entry. */\nvoid initSoundSetupMenu(Panel *panel) {\n    s32 slotCount;\n    MenuItem *items;\n    PosList *posList;\n    u8 (*rowPos)[0x10];\n\n    panel->unk38 = 0;\n    setObjectPos(soundSetupPanel, -75.0f, -160.0f, 40.0f);\n    slotCount = 3;\n    items = playerDetailItems;\n    rowPos = soundSetupRowPos;\n    initMenuItem(&items[0], D_80089D20, rowPos[0], 0xE, D_80013758);\n    initMenuItem(&items[1], D_80089D24, rowPos[1], 0xE, D_80013490);\n    initMenuItem(&items[2], D_80089D28, rowPos[3], 0xE, D_800134D0);\n    panel->unk3C = slotCount;\n    initMenuItem(&items[slotCount], D_80089D2C, rowPos[2], 0xE, D_8001373C);\n    slotCount = 5;\n    initMenuItem(&items[4], D_80089D30, rowPos[4], 0xE, D_800136C0);\n    panel->unk30 = soundSetupTitle;\n    panel->unk34 = D_80083744;\n    layoutMenuItems(panel, 0xA, 0x4A, 0x14A, slotCount);\n    posList = (PosList *)((u8 *)rowPos - 8);\n    posList->value = posList->vtable[1].fn((char *)posList + posList->vtable[1].delta, posList, 0);\n}",
   "2f91e3e5e09f76e7de8692f45858aae0a5a1ab302fa06afc29815d7a5b0a80f2": "s32 resolveEntryAssets();\ns32 moveNamedTiles();\ns32 func_800474F0();\nvoid setObjectPlacement(void *, f32, f32, f32);\ns32 scaleMeshUvs();\nvoid **getScoreRecordBuffer(s32, s32 *, s32, s32);\ns32 strcpy();\nextern char meshTypeTag[];\nextern char tileSetName[];\nextern s16 D_80095AF6;\nextern s16 D_80095AFA;\nextern s16 D_80095AFE;\nextern s32 slotHeapBlock;\n\n/* Loads an object from a score record: copies its name, records its kind from the magic word at the record head, places it at the origin, and lays out its named tiles and mesh UVs. */ void **loadObject(void *obj, s32 name, s32 flags, s32 recordParam, s32 data) {\n    s32 kind;\n    u32 idx;\n    void **recordPtr;\n    s32 recordValue;\n\n    *(s32 *)((s8 *)obj + 0xA4) = flags;\n    recordPtr = getScoreRecordBuffer(name, (s32 *)meshTypeTag, flags, recordParam);\n    strcpy((s8 *)obj + 4, name);\n    if (recordPtr != NULL) {\n        *(void **)((s8 *)obj + 0xC8) = *recordPtr;\n    }\n    for (idx = 0; idx < *(u32 *)((s8 *)*(void **)((s8 *)obj + 0xC8) + 0x14); idx += 1) {\n        if (((u16 *)*(void **)((s8 *)*(void **)((s8 *)obj + 0xC8) + 0x1C))[idx] != 0xFFFF) {\n            *(s32 *)((s8 *)obj + 0x48) = 1;\n        }\n    }\n    idx = *(s32 *)*(void **)((s8 *)obj + 0xC8);\n    if (idx == 0x5D8912FE) {\n        *(s32 *)((s8 *)obj + 0x44) = 0;\n    } else {\n        if (idx == 0x5D8912FF) {\n            kind = 1;\n            *(s32 *)((s8 *)obj + 0x44) = kind;\n        } else if (idx == 0x5D891456) {\n            kind = 2;\n            *(s32 *)((s8 *)obj + 0x44) = kind;\n        }\n    }\n    *(s32 *)*(void **)((s8 *)obj + 0xC8) = data;\n    recordValue = *(s32 *)((s8 *)*(void **)((s8 *)obj + 0xC8) + 0x20);\n    slotHeapBlock = 0;\n    *(s32 *)((s8 *)obj + 0xC4) = recordValue;\n    func_800474F0(obj);\n    setObjectPlacement(obj, 0.0f, 0.0f, 0.0f);\n    moveNamedTiles(obj, tileSetName, D_80095AF6, D_80095AFA, (s32)D_80095AFE);\n    resolveEntryAssets(obj);\n    scaleMeshUvs(*(void **)((s8 *)obj + 0xC8));\n    return recordPtr;\n}\n",
-  "1e246c084decc2aee2bf5452ba2b568706d12ad0ef28f7ab3aebb338aa19fab9": "typedef struct { u32 w0, w1; } Gfx;\ntypedef struct {\n    u32 type;\n    u32 flags;\n    u64 *ucode_boot;\n    u32 ucode_boot_size;\n    u64 *ucode;\n    u32 ucode_size;\n    u64 *ucode_data;\n    u32 ucode_data_size;\n    u64 *dram_stack;\n    u32 dram_stack_size;\n    u64 *output_buff;\n    u64 *output_buff_size;\n    u64 *data_ptr;\n    u32 data_size;\n    u64 *yield_data_ptr;\n    u32 yield_data_size;\n} Task;\ntypedef struct {\n    void *next;\n    u32 state;\n    u32 flags;\n    void *framebuffer;\n    Task list;\n    void *msgQ;\n    void *msg;\n    char pad58[0x68 - 0x58];\n    char done[0x88 - 0x68];\n} ScTask;\ntypedef struct {\n    char pad[0x20];\n    u64 *dramStack;\n    char pad24[4];\n    u64 *outputBuff;\n    u64 *outputSize;\n} Buffers;\nextern ScTask gfxTasks[];\nextern Buffers gfxTaskBuffers;\nextern void *colorBufferAddrs[];\nextern u64 *const gfxYieldData;\nextern u32 gfxBufferIndex;\nextern s32 gfxFrameCountdown;\nextern Gfx *gfxBufferStart[];\nextern Gfx *gfxDlCursor;\nextern u64 rspUcodeData[];\nextern char D_8009DB88[];\nextern char gfxTaskMsgQ[];\nextern u64 rspBootUcode[];\nextern u64 rspUcode[];\nextern void func_80001068();\ns32 getTaskMesgQueue();\ns32 func_800680F0();\nvoid func_80065110();\nvoid func_8006D970();\n\n/* Submits the current frame's display list as an RSP task: fills the task header and ucode pointers, sends it to the task message queue, and counts down gfxFrameCountdown. */ void submitGfxTask(void) {\n    Gfx *dlStart = gfxBufferStart[gfxBufferIndex];\n    ScTask *task = &gfxTasks[gfxBufferIndex];\n\n    task->list.data_ptr = (u64 *) dlStart;\n    task->list.data_size = (gfxDlCursor - dlStart) * sizeof(Gfx);\n    task->list.type = 1;\n    task->list.flags = 0;\n    task->list.ucode_boot = rspBootUcode;\n    task->list.ucode_boot_size = ((u8 *) func_80001068 + 0xD8) - (u8 *) rspBootUcode;\n    task->list.ucode = rspUcode;\n    task->list.ucode_data = rspUcodeData;\n    task->list.ucode_size = 0x1000;\n    task->list.ucode_data_size = 0x800;\n    task->list.output_buff = gfxTaskBuffers.outputBuff;\n    task->list.output_buff_size = gfxTaskBuffers.outputSize;\n    task->list.dram_stack = gfxTaskBuffers.dramStack;\n    task->list.dram_stack_size = 0x400;\n    task->list.yield_data_ptr = gfxYieldData;\n    task->list.yield_data_size = 0xC00;\n    task->flags = 0x63;\n    task->msgQ = gfxTaskMsgQ;\n    task->next = 0;\n    task->msg = gfxTasks[gfxBufferIndex].done;\n    task->framebuffer = colorBufferAddrs[gfxBufferIndex];\n    func_80065110();\n    func_800680F0(getTaskMesgQueue(D_8009DB88), task, 1);\n    if (gfxFrameCountdown != 0) {\n        if (--gfxFrameCountdown == 0) {\n            func_8006D970(0);\n        }\n    }\n}\n"
+  "1e246c084decc2aee2bf5452ba2b568706d12ad0ef28f7ab3aebb338aa19fab9": "typedef struct { u32 w0, w1; } Gfx;\ntypedef struct {\n    u32 type;\n    u32 flags;\n    u64 *ucode_boot;\n    u32 ucode_boot_size;\n    u64 *ucode;\n    u32 ucode_size;\n    u64 *ucode_data;\n    u32 ucode_data_size;\n    u64 *dram_stack;\n    u32 dram_stack_size;\n    u64 *output_buff;\n    u64 *output_buff_size;\n    u64 *data_ptr;\n    u32 data_size;\n    u64 *yield_data_ptr;\n    u32 yield_data_size;\n} Task;\ntypedef struct {\n    void *next;\n    u32 state;\n    u32 flags;\n    void *framebuffer;\n    Task list;\n    void *msgQ;\n    void *msg;\n    char pad58[0x68 - 0x58];\n    char done[0x88 - 0x68];\n} ScTask;\ntypedef struct {\n    char pad[0x20];\n    u64 *dramStack;\n    char pad24[4];\n    u64 *outputBuff;\n    u64 *outputSize;\n} Buffers;\nextern ScTask gfxTasks[];\nextern Buffers gfxTaskBuffers;\nextern void *colorBufferAddrs[];\nextern u64 *const gfxYieldData;\nextern u32 gfxBufferIndex;\nextern s32 gfxFrameCountdown;\nextern Gfx *gfxBufferStart[];\nextern Gfx *gfxDlCursor;\nextern u64 rspUcodeData[];\nextern char D_8009DB88[];\nextern char gfxTaskMsgQ[];\nextern u64 rspBootUcode[];\nextern u64 rspUcode[];\nextern void func_80001068();\ns32 getTaskMesgQueue();\ns32 func_800680F0();\nvoid func_80065110();\nvoid func_8006D970();\n\n/* Submits the current frame's display list as an RSP task: fills the task header and ucode pointers, sends it to the task message queue, and counts down gfxFrameCountdown. */ void submitGfxTask(void) {\n    Gfx *dlStart = gfxBufferStart[gfxBufferIndex];\n    ScTask *task = &gfxTasks[gfxBufferIndex];\n\n    task->list.data_ptr = (u64 *) dlStart;\n    task->list.data_size = (gfxDlCursor - dlStart) * sizeof(Gfx);\n    task->list.type = 1;\n    task->list.flags = 0;\n    task->list.ucode_boot = rspBootUcode;\n    task->list.ucode_boot_size = ((u8 *) func_80001068 + 0xD8) - (u8 *) rspBootUcode;\n    task->list.ucode = rspUcode;\n    task->list.ucode_data = rspUcodeData;\n    task->list.ucode_size = 0x1000;\n    task->list.ucode_data_size = 0x800;\n    task->list.output_buff = gfxTaskBuffers.outputBuff;\n    task->list.output_buff_size = gfxTaskBuffers.outputSize;\n    task->list.dram_stack = gfxTaskBuffers.dramStack;\n    task->list.dram_stack_size = 0x400;\n    task->list.yield_data_ptr = gfxYieldData;\n    task->list.yield_data_size = 0xC00;\n    task->flags = 0x63;\n    task->msgQ = gfxTaskMsgQ;\n    task->next = 0;\n    task->msg = gfxTasks[gfxBufferIndex].done;\n    task->framebuffer = colorBufferAddrs[gfxBufferIndex];\n    func_80065110();\n    func_800680F0(getTaskMesgQueue(D_8009DB88), task, 1);\n    if (gfxFrameCountdown != 0) {\n        if (--gfxFrameCountdown == 0) {\n            func_8006D970(0);\n        }\n    }\n}\n",
+  "feed94d27903936753d20e7e0b33a14a83cb4055f59573885c0fc455b43c0d8b": "typedef struct PlayerRec PlayerRec;\ntypedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)(void *);\n} PtrEntry;\nstruct PlayerRec {\n    u8 pad0[0x18];\n    u8 mode;\n    u8 pad19[0x2B];\n    void *lane;\n    s32 f48;\n    s32 f4C;\n    s32 f50;\n    u8 pad54[8];\n};\ntypedef struct { u8 b[0x18]; } FrameRec;\ntypedef struct { u8 b[0x11C]; } SfxRec;\ntypedef struct { PtrEntry *vt; u8 b[0xD8]; } PinRec;\nextern PlayerRec playerNames[];\nextern PlayerRec *playerEntries[];\nextern s32 tallyDisabled;\nextern s32 playerPinRecords;\nextern s32 D_8007D704;\nextern FrameRec playerFrameRecords[];\nextern SfxRec playerSfxRecords[];\nextern PinRec playerPinSlots[];\nvoid resetFrameRecord(void *);\nvoid initSfxChannels(void *);\nvoid func_80011D9C(PlayerRec *);\nvoid initPlayerRecordStats(PlayerRec *);\n\n/* Assigns playerNames[nameIdx] to entry slot slotIdx and sets up its per-slot record (frame, sfx or pin); when checkStats is set it also clears or applies the stats flags. */ void assignPlayerSlot(s32 unusedArg, s32 nameIdx, s32 slotIdx, s32 checkStats) {\n    PlayerRec **entries = playerEntries;\n    PlayerRec **entry = &entries[slotIdx];\n    PlayerRec *player = &playerNames[nameIdx];\n    PinRec *pinSlot;\n\n    *entry = player;\n    if (tallyDisabled != 0) {\n        player->lane = &playerFrameRecords[slotIdx];\n        resetFrameRecord(player->lane);\n        return;\n    }\n    if (playerPinRecords != 0) {\n        player->lane = &playerSfxRecords[slotIdx];\n        initSfxChannels(player->lane);\n        return;\n    }\n    pinSlot = &playerPinSlots[slotIdx];\n    player->lane = pinSlot;\n    pinSlot->vt[1].fn((u8 *)pinSlot + pinSlot->vt[1].delta);\n    if (D_8007D704 != 0) {\n        playerNames[0].f50 = 0;\n        playerNames[0].f4C = 0;\n        playerNames[0].f48 = 0;\n        return;\n    }\n    if (checkStats != 0 && (player->mode ^ 2) == 0) {\n        if (player->f50 != 0) {\n            func_80011D9C(player);\n        }\n        if (player->f48 != 0) {\n            initPlayerRecordStats(player);\n        }\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
