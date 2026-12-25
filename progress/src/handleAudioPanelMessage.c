@@ -1,0 +1,41 @@
+typedef struct {
+    s16 delta;
+    s16 index;
+    void (*fn)();
+} VEntry;
+typedef struct {
+    u8 pad[8];
+    VEntry reset;
+} BlockVtbl;
+typedef struct {
+    void *data;
+    BlockVtbl *vtbl;
+} Block;
+
+extern Block spareSlotTable;
+extern char sentinelNode[];
+extern char D_8008FE44[];
+s32 isSmallBlockModified();
+s32 applyAudioSettings();
+s32 handleListMenuMessage();
+s32 setObjectPos(void *, float, float, float);
+
+/* Same as handleSoundSetupMessage for the second audio panel: 0x20B resets and applies the settings and hides the panel, 0x209 and 0x20A apply them and clear the menu's pending pointer if unchanged, then the list menu handler runs. */
+void handleAudioPanelMessage(void *menu, u8 arg1, s32 msg, s32 msgParam) {
+    switch (msg) {
+    case 0x20B:
+        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);
+        applyAudioSettings(&spareSlotTable);
+        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);
+        break;
+    case 0x209:
+    case 0x20A:
+        applyAudioSettings(&spareSlotTable);
+        if (isSmallBlockModified(&spareSlotTable) == 0) {
+            *(void **)((u8 *)menu + 0x34) = sentinelNode;
+        }
+        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);
+        break;
+    }
+    handleListMenuMessage(menu, arg1, msg, msgParam);
+}

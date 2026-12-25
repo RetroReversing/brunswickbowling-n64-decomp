@@ -164513,6 +164513,80 @@
    "vram": 2147661508,
    "unit": "local_source_184683594246",
    "mode": "rom"
+  },
+  "handleAudioPanelMessage": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "eb1dfe00b039ebcb09d4327cc449df1043ff5f891bdac7c1111a27bf13e90126",
+   "recorded_at": 1798172645.920987,
+   "attempt_id": 184683633792,
+   "source_sha256": "21955d81d2a8a456b5f57bf9dd1616e259dc28230929aa38830ea178e3be761b",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 421,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594253",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "51a38d44ec4591f26840408cac90aa6df94c8f1b7221419c342e31cb3d1fea32",
+   "relocations_sha256": "30feb9570ad765abe68bc3b90d905e115438cb2661f0bad425926932f1e27680",
+   "vram": 2147662940,
+   "unit": "local_source_184683594253",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -166648,7 +166722,8 @@
   "f2dcbccc0da244d3563e1d93ecf8498444e56e09024a1ca530890a021ccbce0a": "void copyTileRun(void *, s32, s32, s32, s32, s32);\n\ntypedef struct {\n    void *layer;\n    s32 row;\n} TileSlot;\n\nextern TileSlot D_80083980[][10];\n\ntypedef struct {\n    u8 pad0[0x18];\n    s16 unk18, unk1A, unk1C, unk1E, unk20, unk22;\n} Obj8001FCF0;\n\n/* Copies one 16-pixel strip of the background into grid cell (row, col). The source column depends on which bounds band col falls in; flag selects the second strip of the pair. */\nvoid copyGridStrip(Obj8001FCF0 *grid, s16 row, s16 col, s32 flag) {\n    s32 srcOffset;\n    s32 subTileX;\n    u8 *tileBase;\n    TileSlot *tileSlot;\n    s32 tileX;\n\n    if (row == 0) {\n        if (col >= grid->unk18) {\n            srcOffset = 0x40;\n            if (col < grid->unk1A) {\n                srcOffset = 0x60;\n            }\n        } else {\n            srcOffset = 0x20;\n        }\n    } else {\n        if (col < grid->unk1C || grid->unk22 < col) {\n            srcOffset = 0;\n        } else if (col < grid->unk1E || grid->unk20 < col) {\n            srcOffset = 0x80;\n        } else {\n            srcOffset = 0xA0;\n        }\n    }\n    tileX = col >> 4;\n    subTileX = col & 0xF;\n    tileBase = (u8 *) D_80083980;\n    tileSlot = (TileSlot *) (tileX * 8 + row * 0x50 + tileBase);\n    if (flag != 0) {\n        srcOffset += 0x10;\n    }\n    copyTileRun(tileSlot->layer, 0, srcOffset, tileSlot->row, subTileX * 0x10, 0x10);\n}",
   "e1dc16fcfd991a384a864bf6ec94d42be14ac8a6ad1692185d8c71cc4a4b8a82": "struct Node;\ntypedef struct Node { struct Node *prev; struct Node *next; } Node;\ntypedef struct { Node link; char pad8[0xC]; s32 active; } Screen;\ntypedef struct { char pad0[0x9C]; s32 f9C; s32 fA0; } ScoreScreen;\ntypedef struct { char pad0[0x12]; s16 f12; } Voice;\ntypedef struct { Node *p; s32 pad; } Slot;\ns32 setCurrentCamera();\ns32 queueItem();\ns32 listInsertAfter();\ns32 startVoiceRequest();\ns32 pushObjectSlot();\nextern char D_800825D8[];\nextern Node entryQueue;\nextern char D_800833B0[];\nextern ScoreScreen scoreScreenObj;\nextern u8 pressStartHidden;\nextern char gameState[];\nextern Voice D_8008C8F4;\nextern char hudRec[];\n\n/* Handles message 0x209 by unlinking the screen from its list, queueing the score entries, starting the score voice and camera, and pushing the HUD. Returns 0 when it handles the message, otherwise 1. */\ns32 startScoreScreen(Screen *screen, s32 arg1, s32 msg) {\n    Slot queueSlots[5];\n    char *queueHead;\n    char *state;\n\n    if (pressStartHidden != 0) {\n        return 1;\n    }\n    if (msg != 0x209) {\n        return 1;\n    }\n    ((void **)*(void **)screen)[1] = ((void **)screen)[1];\n    ((void **)((void **)screen)[1])[0] = *(void **)screen;\n    screen->active = 0;\n    queueSlots[1].p = &entryQueue;\n    queueSlots[4].p = &entryQueue;\n    queueSlots[3].p = &entryQueue;\n    state = gameState;\n    queueHead = state + 8;\n    listInsertAfter(&entryQueue, &queueHead);\n    queueSlots[2].p = queueSlots[3].p;\n    queueSlots[0].p = queueSlots[1].p;\n    queueItem(&entryQueue, D_800833B0);\n    D_8008C8F4.f12 = 0x14;\n    startVoiceRequest(&D_8008C8F4, 0);\n    setCurrentCamera(D_800825D8);\n    scoreScreenObj.f9C = 1;\n    scoreScreenObj.fA0 = 1;\n    pushObjectSlot(hudRec, 5);\n    return 0;\n}",
   "ab2f8534ce5bd9eba7c8bfb2037d460b88aff335f72604b8587ccf04a3b71254": "extern s32 blinkTimer;\nextern char D_800765C0[];\nvoid sprintfToBuffer(void *, char *, s32);\nvoid listInsertAfter(void *, s32 *);\n\ntypedef struct { void *p; s32 pad; } H;\ntypedef struct { s32 a, b; s32 head; } List;\ntypedef struct {\n    u8 pad0[0x14];\n    char text[4][0x40];\n    s32 active;\n    s32 kind;\n    s32 duration;\n    s32 startTick;\n    List *list;\n} Obj;\n\nstatic __inline__ void push_back(List *list, void *node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.p = node;\n    y.p = node;\n    z.p = node;\n    head = list->head;\n    listInsertAfter(node, &head);\n    w.p = z.p;\n    v.p = x.p;\n}\n\n/* Fills the four text lines of a message object, sets its duration and kind, and adds it to the list so it shows for duration ticks. */\nvoid queueFourLineMessage(Obj *obj, List *list, s32 duration, char *line1, char *line2, char *line3, char *line4, s32 kind) {\n    obj->list = list;\n    obj->duration = duration;\n    obj->startTick = blinkTimer;\n    sprintfToBuffer(obj->text[0], D_800765C0, line1);\n    sprintfToBuffer(obj->text[1], D_800765C0, line2);\n    sprintfToBuffer(obj->text[2], D_800765C0, line3);\n    sprintfToBuffer(obj->text[3], D_800765C0, line4);\n    obj->active = 1;\n    push_back(obj->list, obj);\n    obj->kind = kind;\n}",
-  "4f1edb97a40418f4a3f9e84af4ba55449fe12cab32920d33025c0526ae3ecdeb": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\nextern char sentinelNode[];\nextern char soundSetupPanel[];\ns32 isSmallBlockModified();\ns32 applyAudioSettings();\ns32 handleListMenuMessage();\ns32 setObjectPos(void *, float, float, float);\n\n/* Handles sound setup menu messages. 0x20B resets the settings block and applies it, then hides the panel. 0x209 and 0x20A apply the settings and clear the menu's pending pointer if the block is unchanged. Everything else goes to the list menu handler. */\nvoid handleSoundSetupMessage(void *menu, u8 arg1, s32 msg, s32 msgParam) {\n    switch (msg) {\n    case 0x20B:\n        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);\n        applyAudioSettings(&spareSlotTable);\n        setObjectPos(soundSetupPanel, 0.0f, 0.0f, 0.0f);\n        break;\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        if (isSmallBlockModified(&spareSlotTable) == 0) {\n            *(void **)((u8 *)menu + 0x34) = sentinelNode;\n        }\n        setObjectPos(soundSetupPanel, 0.0f, 0.0f, 0.0f);\n        break;\n    }\n    handleListMenuMessage(menu, arg1, msg, msgParam);\n}"
+  "4f1edb97a40418f4a3f9e84af4ba55449fe12cab32920d33025c0526ae3ecdeb": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\nextern char sentinelNode[];\nextern char soundSetupPanel[];\ns32 isSmallBlockModified();\ns32 applyAudioSettings();\ns32 handleListMenuMessage();\ns32 setObjectPos(void *, float, float, float);\n\n/* Handles sound setup menu messages. 0x20B resets the settings block and applies it, then hides the panel. 0x209 and 0x20A apply the settings and clear the menu's pending pointer if the block is unchanged. Everything else goes to the list menu handler. */\nvoid handleSoundSetupMessage(void *menu, u8 arg1, s32 msg, s32 msgParam) {\n    switch (msg) {\n    case 0x20B:\n        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);\n        applyAudioSettings(&spareSlotTable);\n        setObjectPos(soundSetupPanel, 0.0f, 0.0f, 0.0f);\n        break;\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        if (isSmallBlockModified(&spareSlotTable) == 0) {\n            *(void **)((u8 *)menu + 0x34) = sentinelNode;\n        }\n        setObjectPos(soundSetupPanel, 0.0f, 0.0f, 0.0f);\n        break;\n    }\n    handleListMenuMessage(menu, arg1, msg, msgParam);\n}",
+  "21955d81d2a8a456b5f57bf9dd1616e259dc28230929aa38830ea178e3be761b": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\nextern char sentinelNode[];\nextern char D_8008FE44[];\ns32 isSmallBlockModified();\ns32 applyAudioSettings();\ns32 handleListMenuMessage();\ns32 setObjectPos(void *, float, float, float);\n\n/* Same as handleSoundSetupMessage for the second audio panel: 0x20B resets and applies the settings and hides the panel, 0x209 and 0x20A apply them and clear the menu's pending pointer if unchanged, then the list menu handler runs. */\nvoid handleAudioPanelMessage(void *menu, u8 arg1, s32 msg, s32 msgParam) {\n    switch (msg) {\n    case 0x20B:\n        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);\n        applyAudioSettings(&spareSlotTable);\n        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);\n        break;\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        if (isSmallBlockModified(&spareSlotTable) == 0) {\n            *(void **)((u8 *)menu + 0x34) = sentinelNode;\n        }\n        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);\n        break;\n    }\n    handleListMenuMessage(menu, arg1, msg, msgParam);\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
