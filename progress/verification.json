@@ -158827,6 +158827,80 @@
    "vram": 2147714908,
    "unit": "code_8000EBB0_03875C",
    "mode": "rom"
+  },
+  "isBallPathOnLane": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "42101d074fd1d61dbd5889fb1c293ae360985ff55a9529496ba4f94d81029e30",
+   "recorded_at": 1798170721.105344,
+   "attempt_id": 184683633698,
+   "source_sha256": "391ba9d0ef813dda572b7a0639539dd9d60a1d5d0f3d12cffe86819c22e64b57",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 443,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594649",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "b7b12cde54b25c1c9539a2f0287ac6f9530db609d100ec9cfc8d4b165ad1cbf9",
+   "relocations_sha256": "ad9990c718829b70046edb4244c70c47009c8f6ff76d16d1318b86ed0f46bd25",
+   "vram": 2147759648,
+   "unit": "local_source_184683594649",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -160871,7 +160945,8 @@
   "7c92852ec4a5442141048831bb8bdd28b79a36bd1f3fe12a33a76e1740fef41a": "typedef struct {\n    u8 pad0[0x44];\n    s32 state;\n    u8 pad48[0x30];\n    s32 frame;\n} Obj;\n\ntypedef struct {\n    u8 pad0[0x28];\n    s32 unk28;\n    u8 pad2C[0x30];\n} PlayerRec;\n\ns32 isPlayerIdFree(Obj *obj);\nextern PlayerRec playerNames[];\nextern u8 playerOrder[];\n\nstatic __inline__ s32 isBlocked(Obj *obj)\n{\n    return obj->state == 9 && isPlayerIdFree(obj) != 0;\n}\n\n/* Fills out[] with the player ids that take part in the current turn, based on the game state and frame, and trims count to the number of slots filled. */ void fillPlayerOrderList(Obj *obj, s32 *count, u8 *out)\n{\n    u8 list[100];\n    s32 startIdx;\n    s32 rangeLen;\n    s32 scanIdx;\n    s32 listLen;\n    s32 outIdx;\n    s32 end;\n\n    startIdx = 0;\n    rangeLen = 100;\n    if (!isBlocked(obj)) {\n        switch (obj->state) {\n        case 4:\n        case 5:\n            startIdx = obj->frame * 2 + 6;\n            rangeLen = 100 - startIdx;\n            break;\n        case 6:\n            rangeLen = obj->frame * 2 + 1;\n            startIdx = 5;\n            if (rangeLen < *count) {\n                *count = rangeLen;\n            }\n            break;\n        case 7:\n        case 8:\n        case 9:\n            rangeLen = 1;\n            startIdx = 0xB - obj->state;\n            *count = 1;\n            break;\n        }\n    }\n    listLen = 0;\n    scanIdx = startIdx;\n    end = scanIdx + rangeLen;\n    while (1) {\n        s32 playerId;\n\n        if (scanIdx >= end) {\n            break;\n        }\n        playerId = playerOrder[scanIdx];\n        if (playerNames[playerId].unk28 != 0 || scanIdx < startIdx + *count) {\n            list[listLen++] = playerId;\n        }\n        scanIdx++;\n    }\n    listLen--;\n    outIdx = *count - 1;\n    while (1) {\n        if (listLen < 0) {\n            break;\n        }\n        if (outIdx == listLen || playerNames[list[listLen]].unk28 != 0) {\n            out[outIdx--] = list[listLen];\n        }\n        listLen--;\n    }\n}\n",
   "3eee867db6308f9a22d9b9a819ec2438448f86dab0a54049671600427c89af08": "s32 objBuildPoseMatrix();\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\ntypedef struct { u8 b[0x48]; } PoseRec;\ntypedef struct { u8 b[0xCC]; } PinRec;\nextern PoseRec *workBuffer;\nextern s32 D_8007C42C[];\nextern PinRec D_800904A4[];\nextern PinRec D_80090C9C[];\nextern PinRec D_80092484;\nextern PinRec D_80092550;\n\ntypedef struct {\n    u8 pad0[0x2FA];\n    u16 frame;\n    u16 prevFrame;\n    u8 pad1[0x310 - 0x2FE];\n    u8 slot[11];\n} PinState;\n\n/* Updates each pin's body and shadow pose for a recorded frame: pins that moved take the next pose from workBuffer, and pins that stayed use their stored slot pose. Then records newFrame as the current frame. */ void updatePinPoses(PinState *pinState, u16 newFrame) {\n    s32 pinIdx;\n    s32 frame;\n    s32 pinBit;\n    u16 *mask;\n    s16 poseIdx;\n    PinRec *body;\n    PinRec *shadow;\n\n    if (newFrame != 0 && newFrame < blinkFrameCount) {\n        pinIdx = 0;\n        frame = newFrame;\n        mask = &D_8007B214[frame];\n        poseIdx = D_8007BB04[frame];\n        pinState->prevFrame = pinState->frame;\n        while (1) {\n            if (pinIdx >= 11) {\n                break;\n            }\n            pinBit = 1 << (0xE - pinIdx);\n            if (pinIdx < 10) {\n                body = &D_800904A4[pinIdx];\n                shadow = &D_80090C9C[pinIdx];\n            } else {\n                body = &D_80092484;\n                shadow = &D_80092550;\n            }\n            if (pinBit & *mask) {\n                objBuildPoseMatrix(body, &workBuffer[poseIdx], 0);\n                objBuildPoseMatrix(shadow, &workBuffer[poseIdx], 1);\n                poseIdx++;\n            } else if (pinIdx != 10) {\n                if (frame < D_8007C42C[pinIdx]) {\n                    objBuildPoseMatrix(body, &workBuffer[pinState->slot[pinIdx]], 0);\n                    objBuildPoseMatrix(shadow, &workBuffer[pinState->slot[pinIdx]], 1);\n                }\n            }\n            pinIdx++;\n        }\n        pinState->frame = newFrame;\n    }\n}\n",
   "6bae2f379296f1ca0ad788f27c6637433e495aaf86baef36b49a42369c3f4560": "typedef long long DI;\ntypedef unsigned long long UDI;\ns32 compareInt64(DI, DI);\nf64 int64ToDouble(DI);\n/* Converts a double to an unsigned 32.32 fixed-point value: the integer part goes in the high word and the rounded fraction in the low word. Negative input returns 0. */ UDI f64ToUnsignedFixed(f64 value)\n{\n  f64 scaled;\n  UDI result;\n\n  if (value < 0)\n    return 0;\n  scaled = value / (((UDI) 1) << 32);\n  result = (u32) scaled;\n  result <<= 32;\n  value -= (f64) result;\n  if (value < 0)\n    result -= (u32) (-value);\n  else\n    result += (u32) value;\n  return result;\n}\n",
-  "3486361b3596957f9a033e33b4b3ae2b315260ba0c67bc5e70acc04a228e631b": "typedef struct {\n    u8 pad0[0x14];\n    s16 *colors;\n    u8 pad18[4];\n    u16 ncolors;\n    u8 pad1E[2];\n} Texture;\n\ntypedef struct {\n    u8 pad0[0x10];\n    u32 count;\n    u8 pad14[0x1C];\n    Texture *textures;\n} Model;\n\ntypedef struct {\n    u8 pad0[0xC8];\n    Model *model;\n} Object;\n\ntypedef struct {\n    u8 pad0[0x19];\n    u8 ball;\n} Player;\n\nextern Object D_800926E8;\nextern Player *playerEntries[];\nextern s32 currentPlayer;\nextern s32 oilPatternIndex;\nextern char D_80077FF8[];\nvoid releaseAndFlushSlot(s32);\nvoid getSlotLabel(s32, char *, s32 *, s32 *);\nchar *strcpy(char *, const char *);\nvoid appendString(char *, char *);\nvoid loadObject(Object *, char *, s32, s32, s32);\nvoid setObjectPos(Object *, f32, f32, f32);\nvoid setObjectTilt(Object *, f32);\nvoid dumpHeapRecords(void);\n\n/* Releases the old lane object and loads the one for the current player's ball. The alt view adds a suffix, positions and tilts the object. Otherwise, under oil pattern 14, it darkens each texture color. */ void loadLaneObject(s32 slot, s32 altView)\n{\n    char name[0x10];\n    char label[8];\n    s32 labelWidth;\n    s32 labelHeight;\n    u32 texIdx;\n    s32 colorIdx;\n    Player **table;\n\n    table = playerEntries;\n    releaseAndFlushSlot(slot);\n    getSlotLabel(table[currentPlayer]->ball, label, &labelWidth, &labelHeight);\n    strcpy(name, label);\n    if (altView != 0) {\n        appendString(name, D_80077FF8);\n    }\n    loadObject(&D_800926E8, name, 1, 1, 1);\n    if (altView != 0) {\n        setObjectPos(&D_800926E8, -365.0f, 380.0f, 800.0f);\n        setObjectTilt(&D_800926E8, 1.5707964f);\n    } else if (oilPatternIndex == 0xE) {\n        texIdx = 0;\n        while (1) {\n            s16 *colors;\n\n            if (texIdx >= D_800926E8.model->count) {\n                break;\n            }\n            colors = D_800926E8.model->textures[texIdx].colors;\n\n            for (colorIdx = 0; colorIdx < D_800926E8.model->textures[texIdx].ncolors; colorIdx++) {\n                u16 c = colors[colorIdx];\n                s16 r = ((colors[colorIdx] & 0xF800) >> 11) - 4;\n                s16 g = (c & 0x7C0) >> 6;\n                s32 b = (c & 0x3E) >> 1;\n\n                if (r < 0) {\n                    r = 0;\n                }\n                g -= 4;\n                if (g < 0) {\n                    g = 0;\n                }\n                r <<= 11;\n                g <<= 6;\n                colors[colorIdx] = (c & 1) | (g | (r | b));\n            }\n            texIdx++;\n        }\n    }\n    dumpHeapRecords();\n}\n"
+  "3486361b3596957f9a033e33b4b3ae2b315260ba0c67bc5e70acc04a228e631b": "typedef struct {\n    u8 pad0[0x14];\n    s16 *colors;\n    u8 pad18[4];\n    u16 ncolors;\n    u8 pad1E[2];\n} Texture;\n\ntypedef struct {\n    u8 pad0[0x10];\n    u32 count;\n    u8 pad14[0x1C];\n    Texture *textures;\n} Model;\n\ntypedef struct {\n    u8 pad0[0xC8];\n    Model *model;\n} Object;\n\ntypedef struct {\n    u8 pad0[0x19];\n    u8 ball;\n} Player;\n\nextern Object D_800926E8;\nextern Player *playerEntries[];\nextern s32 currentPlayer;\nextern s32 oilPatternIndex;\nextern char D_80077FF8[];\nvoid releaseAndFlushSlot(s32);\nvoid getSlotLabel(s32, char *, s32 *, s32 *);\nchar *strcpy(char *, const char *);\nvoid appendString(char *, char *);\nvoid loadObject(Object *, char *, s32, s32, s32);\nvoid setObjectPos(Object *, f32, f32, f32);\nvoid setObjectTilt(Object *, f32);\nvoid dumpHeapRecords(void);\n\n/* Releases the old lane object and loads the one for the current player's ball. The alt view adds a suffix, positions and tilts the object. Otherwise, under oil pattern 14, it darkens each texture color. */ void loadLaneObject(s32 slot, s32 altView)\n{\n    char name[0x10];\n    char label[8];\n    s32 labelWidth;\n    s32 labelHeight;\n    u32 texIdx;\n    s32 colorIdx;\n    Player **table;\n\n    table = playerEntries;\n    releaseAndFlushSlot(slot);\n    getSlotLabel(table[currentPlayer]->ball, label, &labelWidth, &labelHeight);\n    strcpy(name, label);\n    if (altView != 0) {\n        appendString(name, D_80077FF8);\n    }\n    loadObject(&D_800926E8, name, 1, 1, 1);\n    if (altView != 0) {\n        setObjectPos(&D_800926E8, -365.0f, 380.0f, 800.0f);\n        setObjectTilt(&D_800926E8, 1.5707964f);\n    } else if (oilPatternIndex == 0xE) {\n        texIdx = 0;\n        while (1) {\n            s16 *colors;\n\n            if (texIdx >= D_800926E8.model->count) {\n                break;\n            }\n            colors = D_800926E8.model->textures[texIdx].colors;\n\n            for (colorIdx = 0; colorIdx < D_800926E8.model->textures[texIdx].ncolors; colorIdx++) {\n                u16 c = colors[colorIdx];\n                s16 r = ((colors[colorIdx] & 0xF800) >> 11) - 4;\n                s16 g = (c & 0x7C0) >> 6;\n                s32 b = (c & 0x3E) >> 1;\n\n                if (r < 0) {\n                    r = 0;\n                }\n                g -= 4;\n                if (g < 0) {\n                    g = 0;\n                }\n                r <<= 11;\n                g <<= 6;\n                colors[colorIdx] = (c & 1) | (g | (r | b));\n            }\n            texIdx++;\n        }\n    }\n    dumpHeapRecords();\n}\n",
+  "391ba9d0ef813dda572b7a0639539dd9d60a1d5d0f3d12cffe86819c22e64b57": "typedef struct {\n    f64 x, y, z;\n} Vec3d;\n\ntypedef struct {\n    Vec3d pos;\n    Vec3d vel;\n} Body;\n\n/* Projects the ball's position forward and back along its velocity and returns 1 when the projected points are on the lane side, past the gutter line; otherwise 0. */ s32 isBallPathOnLane(char *state, char *obj) {\n    Vec3d ahead;\n    Vec3d behind;\n    Vec3d origin;\n\n    if (*(f64 *) (state + 0x18) > *(f64 *) (state + 0x30)) {\n        return 0;\n    }\n    origin.x = (*(Body **) (obj + 0xB0))->pos.x;\n    origin.y = (*(Body **) (obj + 0xB0))->pos.y;\n    origin.z = (*(Body **) (obj + 0xB0))->pos.z - 189.046875;\n    ahead.x = origin.x;\n    ahead.y = origin.y;\n    do { ahead.z = origin.z; } while (0);\n    ahead.x += (*(Body **) (obj + 0xB0))->vel.x * 2.25;\n    ahead.y += (*(Body **) (obj + 0xB0))->vel.y * 2.25;\n    ahead.z += (*(Body **) (obj + 0xB0))->vel.z * 2.25;\n    behind.x = origin.x;\n    behind.y = origin.y;\n    behind.z = origin.z;\n    behind.x += (*(Body **) (obj + 0xB0))->vel.x * -1.5;\n    behind.y += (*(Body **) (obj + 0xB0))->vel.y * -1.5;\n    behind.z += (*(Body **) (obj + 0xB0))->vel.z * -1.5;\n    if (ahead.x < 0.0 || 10.375 < ahead.x) {\n        ahead.y += 0.875;\n        if (0.875 < ahead.y && 0.875 < behind.y) {\n            return 1;\n        }\n    } else {\n        if (0.5 < ahead.y && 0.5 < behind.y) {\n            return 1;\n        }\n    }\n    if (behind.x < 0.0 || 10.375 < behind.x) {\n        behind.y += 0.875;\n    }\n    return 0;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
