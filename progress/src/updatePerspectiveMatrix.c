@@ -4,7 +4,7 @@ extern f32 pixelAspect;
 extern u16 defaultViewHeight;
 extern s32 perspBufferIndex;
 
-/* Flips the double-buffered perspective slot and rebuilds its matrix for the current field of view (fovy) and view aspect, with near 10 and far 5000. Clears the flag at +0x70 that marks the camera as needing a new perspective. */
+/* Flips the double-buffered perspective slot and rebuilds its matrix for the given field of view (fovy) and the view aspect, with near 10 and far 5000. Clears the ortho flag (0x1000) at +0x70. */
 void updatePerspectiveMatrix(void *camera, f32 fovy)
 {
     perspBufferIndex ^= 1;
