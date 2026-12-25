@@ -11,7 +11,7 @@ extern s32 panelFont;
 extern SelectEntry selectMenuEntries[];
 extern char selectMenuText[][0x20];
 
-/* Opens the "Select Bowler Type" list for an owner: sets up the menu record and list, links the list to the owner, and fills the 16 entries with 5-item-wide text rows. */
+/* Opens the "Select Bowler Type" list for an owner: sets up the menu record and list, links the list to the owner, and fills the 16 select entries with their text buffers, a count of 5 and visible set. */
 void initBowlerTypeMenu(s32 owner) {
     s32 *list;
     s32 i;
