@@ -23,7 +23,7 @@ void updateBounce(void);
 void applyBallFriction(f64, f64);
 void applyBallContact(f64);
 
-/* Per-frame ball update: runs the bounce phase after the ball has risen past frame 189, otherwise applies rolling friction on the lane or floor/gutter contact, then advances the timers of active frame records. */ void updateBallPhysics(void) {
+/* Per-frame ball update: once ballState.frame passes 189 the bounce phase starts; otherwise applies rolling friction on the lane or floor/gutter contact, then advances the timers of active frame records. */ /* Per-frame ball update: runs the bounce phase after the ball has risen past frame 189, otherwise applies rolling friction on the lane or floor/gutter contact, then advances the timers of active frame records. */ void updateBallPhysics(void) {
     s32 recIdx;
 
     if (D_8007C3FC != 0) {
