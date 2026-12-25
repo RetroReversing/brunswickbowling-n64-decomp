@@ -168380,6 +168380,80 @@
    "vram": 2147602832,
    "unit": "code_8000EBB0_01C0BC_01D190",
    "mode": "rom"
+  },
+  "refreshControlSetEntry": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "cca9c7e532fed35a994eda23e6839781e825dbb0ba8dfc9fe83ec188a673f5c9",
+   "recorded_at": 1798173759.12165,
+   "attempt_id": 184683633865,
+   "source_sha256": "d0d09f06be8dc230bdc06e19c9b6c2050b9c640ea4fa98125d2d8b8ccc20e36b",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 410,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683595477",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "5c81b26fd327f19cf1d8a3b53cf2a22cace0bfe39cfd2389ac5560c2c072198a",
+   "relocations_sha256": "981330087b7690668b5325282b796b7a512d446ed751df63f5a55838f9b308d6",
+   "vram": 2147771392,
+   "unit": "local_source_184683595477",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -170586,7 +170660,8 @@
   "58357c2bc475ba4e883d1d8e2e26ee52f13a506dfa7dc78930c4768013652b2a": "extern char D_80075A20[];\nextern char D_80078BF8[];\nextern char rootContainer[];\ntypedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_8E760;\n/* Sets up rootContainer: installs the container vtable, makes its child list empty, then installs the root vtable. */ void constructRootContainer(void) {\n    void *childList;\n\n    ((PtrRec_8E760 *) rootContainer)->f10 = (s32 *) D_80075A20;\n    childList = rootContainer + 8;\n    *(void **) ((s8 *) childList + 4) = childList;\n    ((PtrRec_8E760 *) rootContainer)->f8 = childList;\n    ((PtrRec_8E760 *) rootContainer)->f10 = (s32 *) D_80078BF8;\n}\n",
   "d13fdb8a64cba72fcb1945ad3d576ae762a52aef51f409856604930cdc976002": "extern char containerObjectType[];\nextern char D_80078E50[];\nextern char sentinelRootObject[];\n\ntypedef struct { u8 pad_0[0x8]; void *head; u8 pad_C[0x4]; char *type; } SentinelRoot;\n\n/* Sets up sentinelRootObject: installs the container vtable, makes its child list empty, then installs the sentinel vtable. */ void constructSentinelRoot(void) {\n    char *childList;\n\n    ((SentinelRoot *) sentinelRootObject)->type = containerObjectType;\n    childList = sentinelRootObject + 8;\n    *(char **) (childList + 4) = childList;\n    ((SentinelRoot *) sentinelRootObject)->head = childList;\n    ((SentinelRoot *) sentinelRootObject)->type = D_80078E50;\n}\n",
   "780bf1849be161343ca5d59b3e5c160d9673f06c8ca000fd118e8d0819f0a51c": "typedef struct ListNode {\n    struct ListNode *next;\n    struct ListNode *prev;\n} ListNode;\n\ntypedef struct {\n    u8 pad0[8];\n    ListNode node;\n    void *type;\n} Container;\n\nextern u8 containerObjectType[];\nextern u8 D_800796C8[];\nextern Container D_8008EBD0;\n\n/* Sets up the global container at 0x8008EBD0 with an empty child list, then installs its final vtable. */ void constructEmptyContainer(void) {\n    Container *obj = &D_8008EBD0;\n    ListNode *node = &obj->node;\n\n    obj->type = containerObjectType;\n    node->prev = node;\n    obj->node.next = node;\n    obj->type = D_800796C8;\n}\n",
-  "8a1e6dceda9be25e86afe54293be3d70077bd17cd230884f326b42a26cd92f14": "extern s32 D_800832D4[];\n/* Stores the delete-confirm values in the shared confirm block and sets the dialog's word at +0x50 to arg1. */ void setDeleteConfirmParams(s32 *dialog, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {\n    s32 *confirmParams = D_800832D4;\n    dialog[20] = arg1;\n    confirmParams[1] = arg2;\n    confirmParams[5] = arg3;\n    confirmParams[2] = arg4;\n    confirmParams[6] = arg5;\n}\n"
+  "8a1e6dceda9be25e86afe54293be3d70077bd17cd230884f326b42a26cd92f14": "extern s32 D_800832D4[];\n/* Stores the delete-confirm values in the shared confirm block and sets the dialog's word at +0x50 to arg1. */ void setDeleteConfirmParams(s32 *dialog, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {\n    s32 *confirmParams = D_800832D4;\n    dialog[20] = arg1;\n    confirmParams[1] = arg2;\n    confirmParams[5] = arg3;\n    confirmParams[2] = arg4;\n    confirmParams[6] = arg5;\n}\n",
+  "d0d09f06be8dc230bdc06e19c9b6c2050b9c640ea4fa98125d2d8b8ccc20e36b": "extern char D_80083AF0[];\nextern s32 controlSetIndex;\nvoid loadControlSetEntry(void *, s32);\n/* Menu callback: re-points the score screen object at the currently selected control set entry. */ void refreshControlSetEntry(void) {\n    s32 entryIndex = controlSetIndex;\n    loadControlSetEntry(D_80083AF0, entryIndex);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
