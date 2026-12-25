@@ -13,22 +13,23 @@ static __inline__ s32 isLastFrame(FrameState *f) {
     return f->frame == 9;
 }
 
-s32 isFrameOver(FrameState *f) {
-    s32 *recs = &playerPinRecords;
+/* Returns 1 when the bowler's frame has no rolls left, using the pending pin records and the rolls taken so far (ball). */
+s32 isFrameOver(FrameState *frame) {
+    s32 *pinRecs = &playerPinRecords;
 
-    if (recs[0] != 0) {
-        switch (f->ball) {
+    if (pinRecs[0] != 0) {
+        switch (frame->ball) {
         case 0:
             return 0;
         case 1:
-            return recs[2] != 0 || f->marks[0] != 2;
+            return pinRecs[2] != 0 || frame->marks[0] != 2;
         default:
             return 1;
         }
     } else {
-        if (isLastFrame(f)) {
-            return f->ball == 3 || (f->ball == 2 && f->pins[0] + f->pins[1] < 10);
+        if (isLastFrame(frame)) {
+            return frame->ball == 3 || (frame->ball == 2 && frame->pins[0] + frame->pins[1] < 10);
         }
-        return f->ball >= 2 || (*(s32 *) ((u8 *) f + 0xC) & 0xFF00FF) == 0x1000A;
+        return frame->ball >= 2 || (*(s32 *) ((u8 *) frame + 0xC) & 0xFF00FF) == 0x1000A;
     }
 }

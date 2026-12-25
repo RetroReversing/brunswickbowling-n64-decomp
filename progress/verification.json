@@ -140322,10 +140322,10 @@
     "platform": "n64",
     "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
    },
-   "symbols_sha256": "f0025cab17b2e68c554995806ddc5677028d5df487611b7cf348899875d5d1d6",
-   "recorded_at": 1798135265.7661839,
-   "attempt_id": 184683633184,
-   "source_sha256": "3bfdfe5eede8468dbf7dfa8208f2cdc234bf85e76ac470fa758df007fde7449f",
+   "symbols_sha256": "eb1dfe00b039ebcb09d4327cc449df1043ff5f891bdac7c1111a27bf13e90126",
+   "recorded_at": 1798172700.805592,
+   "attempt_id": 184683633796,
+   "source_sha256": "d8f877d4465f90a3eb2e6cb3519b5c27a65cb13868d2b1555ac2ebce07e8831f",
    "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
    "context_version": 1,
    "compiler": {
@@ -140344,7 +140344,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -140367,7 +140367,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -140376,34 +140376,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
     "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
@@ -166696,7 +166668,8 @@
   "ab2f8534ce5bd9eba7c8bfb2037d460b88aff335f72604b8587ccf04a3b71254": "extern s32 blinkTimer;\nextern char D_800765C0[];\nvoid sprintfToBuffer(void *, char *, s32);\nvoid listInsertAfter(void *, s32 *);\n\ntypedef struct { void *p; s32 pad; } H;\ntypedef struct { s32 a, b; s32 head; } List;\ntypedef struct {\n    u8 pad0[0x14];\n    char text[4][0x40];\n    s32 active;\n    s32 kind;\n    s32 duration;\n    s32 startTick;\n    List *list;\n} Obj;\n\nstatic __inline__ void push_back(List *list, void *node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.p = node;\n    y.p = node;\n    z.p = node;\n    head = list->head;\n    listInsertAfter(node, &head);\n    w.p = z.p;\n    v.p = x.p;\n}\n\n/* Fills the four text lines of a message object, sets its duration and kind, and adds it to the list so it shows for duration ticks. */\nvoid queueFourLineMessage(Obj *obj, List *list, s32 duration, char *line1, char *line2, char *line3, char *line4, s32 kind) {\n    obj->list = list;\n    obj->duration = duration;\n    obj->startTick = blinkTimer;\n    sprintfToBuffer(obj->text[0], D_800765C0, line1);\n    sprintfToBuffer(obj->text[1], D_800765C0, line2);\n    sprintfToBuffer(obj->text[2], D_800765C0, line3);\n    sprintfToBuffer(obj->text[3], D_800765C0, line4);\n    obj->active = 1;\n    push_back(obj->list, obj);\n    obj->kind = kind;\n}",
   "4f1edb97a40418f4a3f9e84af4ba55449fe12cab32920d33025c0526ae3ecdeb": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\nextern char sentinelNode[];\nextern char soundSetupPanel[];\ns32 isSmallBlockModified();\ns32 applyAudioSettings();\ns32 handleListMenuMessage();\ns32 setObjectPos(void *, float, float, float);\n\n/* Handles sound setup menu messages. 0x20B resets the settings block and applies it, then hides the panel. 0x209 and 0x20A apply the settings and clear the menu's pending pointer if the block is unchanged. Everything else goes to the list menu handler. */\nvoid handleSoundSetupMessage(void *menu, u8 arg1, s32 msg, s32 msgParam) {\n    switch (msg) {\n    case 0x20B:\n        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);\n        applyAudioSettings(&spareSlotTable);\n        setObjectPos(soundSetupPanel, 0.0f, 0.0f, 0.0f);\n        break;\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        if (isSmallBlockModified(&spareSlotTable) == 0) {\n            *(void **)((u8 *)menu + 0x34) = sentinelNode;\n        }\n        setObjectPos(soundSetupPanel, 0.0f, 0.0f, 0.0f);\n        break;\n    }\n    handleListMenuMessage(menu, arg1, msg, msgParam);\n}",
   "21955d81d2a8a456b5f57bf9dd1616e259dc28230929aa38830ea178e3be761b": "typedef struct {\n    s16 delta;\n    s16 index;\n    void (*fn)();\n} VEntry;\ntypedef struct {\n    u8 pad[8];\n    VEntry reset;\n} BlockVtbl;\ntypedef struct {\n    void *data;\n    BlockVtbl *vtbl;\n} Block;\n\nextern Block spareSlotTable;\nextern char sentinelNode[];\nextern char D_8008FE44[];\ns32 isSmallBlockModified();\ns32 applyAudioSettings();\ns32 handleListMenuMessage();\ns32 setObjectPos(void *, float, float, float);\n\n/* Same as handleSoundSetupMessage for the second audio panel: 0x20B resets and applies the settings and hides the panel, 0x209 and 0x20A apply them and clear the menu's pending pointer if unchanged, then the list menu handler runs. */\nvoid handleAudioPanelMessage(void *menu, u8 arg1, s32 msg, s32 msgParam) {\n    switch (msg) {\n    case 0x20B:\n        spareSlotTable.vtbl->reset.fn((u8 *)&spareSlotTable + spareSlotTable.vtbl->reset.delta, spareSlotTable.data, &spareSlotTable);\n        applyAudioSettings(&spareSlotTable);\n        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);\n        break;\n    case 0x209:\n    case 0x20A:\n        applyAudioSettings(&spareSlotTable);\n        if (isSmallBlockModified(&spareSlotTable) == 0) {\n            *(void **)((u8 *)menu + 0x34) = sentinelNode;\n        }\n        setObjectPos(D_8008FE44, 0.0f, 0.0f, 0.0f);\n        break;\n    }\n    handleListMenuMessage(menu, arg1, msg, msgParam);\n}",
-  "8d02d204fdea1fc13412f7167f895f556a4529b941bb02bf09a06e3959f6b973": "typedef struct OptionMenu {\n    s32 pad0[5];\n    u8 **items;\n    s32 pad18[9];\n    s32 value3C;\n    s32 count;\n    s32 width;\n    s32 height;\n    s32 selected;\n} OptionMenu;\nvoid listInsertAfter(void *, void **);\ns32 measureTextWidth(s32 *, u8 *);\nextern void *D_8008BA98;\nextern s32 panelFont[];\ntypedef struct Slot { void *p; s32 pad; } Slot;\nstatic __inline__ void addToList(void *node, void *listHead) {\n    Slot queueSlots[5];\n    void *headLink;\n    queueSlots[1].p = node;\n    queueSlots[4].p = node;\n    queueSlots[3].p = node;\n    headLink = listHead;\n    listInsertAfter(node, &headLink);\n    queueSlots[2].p = queueSlots[3].p;\n    queueSlots[0].p = queueSlots[1].p;\n}\n\n/* Stores the item list on an option menu, sizes it from the widest item and the item count, and adds it to the option list. */\nvoid initOptionMenu(OptionMenu *self, u8 **items) {\n    s32 textWidth;\n    u8 *text;\n    s32 maxWidth;\n    s32 height;\n    OptionMenu *m;\n    self->items = items;\n    self->value3C = 0;\n    self->width = 0;\n    self->selected = -1;\n    self->count = 0;\n    m = self;\n    for (;;) {\n        text = self->items[self->count];\n        if (text != 0) {\n            textWidth = measureTextWidth(panelFont, text);\n            { s32 x = self->width; if (x < textWidth) x = textWidth; self->width = x; }\n            self->count++;\n            continue;\n        }\n        break;\n    }\n    maxWidth = self->width;\n    m = self;\n    m->width = (maxWidth + 0x53) & ~3;\n    height = m->count;\n    m->height = (height - 1) * 0xF + 0x36;\n    do { } while (0);\n    addToList(m, D_8008BA98);\n}"
+  "8d02d204fdea1fc13412f7167f895f556a4529b941bb02bf09a06e3959f6b973": "typedef struct OptionMenu {\n    s32 pad0[5];\n    u8 **items;\n    s32 pad18[9];\n    s32 value3C;\n    s32 count;\n    s32 width;\n    s32 height;\n    s32 selected;\n} OptionMenu;\nvoid listInsertAfter(void *, void **);\ns32 measureTextWidth(s32 *, u8 *);\nextern void *D_8008BA98;\nextern s32 panelFont[];\ntypedef struct Slot { void *p; s32 pad; } Slot;\nstatic __inline__ void addToList(void *node, void *listHead) {\n    Slot queueSlots[5];\n    void *headLink;\n    queueSlots[1].p = node;\n    queueSlots[4].p = node;\n    queueSlots[3].p = node;\n    headLink = listHead;\n    listInsertAfter(node, &headLink);\n    queueSlots[2].p = queueSlots[3].p;\n    queueSlots[0].p = queueSlots[1].p;\n}\n\n/* Stores the item list on an option menu, sizes it from the widest item and the item count, and adds it to the option list. */\nvoid initOptionMenu(OptionMenu *self, u8 **items) {\n    s32 textWidth;\n    u8 *text;\n    s32 maxWidth;\n    s32 height;\n    OptionMenu *m;\n    self->items = items;\n    self->value3C = 0;\n    self->width = 0;\n    self->selected = -1;\n    self->count = 0;\n    m = self;\n    for (;;) {\n        text = self->items[self->count];\n        if (text != 0) {\n            textWidth = measureTextWidth(panelFont, text);\n            { s32 x = self->width; if (x < textWidth) x = textWidth; self->width = x; }\n            self->count++;\n            continue;\n        }\n        break;\n    }\n    maxWidth = self->width;\n    m = self;\n    m->width = (maxWidth + 0x53) & ~3;\n    height = m->count;\n    m->height = (height - 1) * 0xF + 0x36;\n    do { } while (0);\n    addToList(m, D_8008BA98);\n}",
+  "d8f877d4465f90a3eb2e6cb3519b5c27a65cb13868d2b1555ac2ebce07e8831f": "extern s32 playerPinRecords;\n\ntypedef struct {\n    u8 unk0[6];\n    u8 marks[7];\n    u8 ball;\n    u8 unkE;\n    u8 pins[3];\n    u8 frame;\n} FrameState;\n\nstatic __inline__ s32 isLastFrame(FrameState *f) {\n    return f->frame == 9;\n}\n\n/* Returns 1 when the bowler's frame has no rolls left, using the pending pin records and the rolls taken so far (ball). */\ns32 isFrameOver(FrameState *frame) {\n    s32 *pinRecs = &playerPinRecords;\n\n    if (pinRecs[0] != 0) {\n        switch (frame->ball) {\n        case 0:\n            return 0;\n        case 1:\n            return pinRecs[2] != 0 || frame->marks[0] != 2;\n        default:\n            return 1;\n        }\n    } else {\n        if (isLastFrame(frame)) {\n            return frame->ball == 3 || (frame->ball == 2 && frame->pins[0] + frame->pins[1] < 10);\n        }\n        return frame->ball >= 2 || (*(s32 *) ((u8 *) frame + 0xC) & 0xFF00FF) == 0x1000A;\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

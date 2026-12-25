@@ -16003,40 +16003,6 @@
   "score_after": 2140
  },
  {
-  "function": "isFrameOver",
-  "text": "Profile probe: this saved C scores 1810 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345576.793509,
-  "score_before": 2890,
-  "score_after": 1810
- },
- {
-  "function": "isFrameOver",
-  "text": "Profile probe: this saved C scores 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2540 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002108.675744,
-  "score_before": 2540,
-  "score_after": 1075,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a98497fb3555f0ac5b35dfab8bdef6f3cbd8ca1dcdb4201662da8c197119ef8"
- },
- {
-  "function": "isFrameOver",
-  "text": "Not matched. Saved best 2540 (earlier attempt); my rewrite (revision 46d90266c0d5624fe824) scored 4170 and is worse. Facts from the asm: the first instruction copies a0 to a1, which holds the struct pointer p for the whole function (lbu 0xD(a1), lbu 0x12(a1), lw 0xC(a1)). a0 is then loaded as &D_8008AB10 (addiu a0, v0, %lo) before the D_8008AB10 test, and the case-1 test reads 8(a0), i.e. D_8008AB10+8. Branch structure: D_8008AB10 != 0 path: switch on p[0xD] with 0 -> return 0, 1 -> test (D_8008AB10+8 != 0) then p[6] == 2 (return 0 only if equal), default -> return 1 via a shared exit that uses v0 = 1. Else path: p[0x12] == 9 test, then p[0xD]==3 -> 1, p[0xD]==2 and (p[0xF]+p[0x10]) < 10 -> 1, else 0; if p[0x12] != 9: (p[0xD] >= 2) or ((*(s32*)(p+0xC) & 0xFF00FF) == 0x1000A) -> 1 else 0. Next step: keep the struct in a1 (use the copy of arg0 as the named pointer, not a0), keep the 'D_8008AB10' load in v0 with the lo half folded into a0, and check that the return-value shared exit (move v0,zero / jr ra) matches; use try_local_repairs(compare=true) on the saved best 2540 to see which branch layout it already has.",
-  "by": "claude-haiku-69",
-  "created_at": 1797188208.551069,
-  "score_before": 3060,
-  "score_after": 3060,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a98497fb3555f0ac5b35dfab8bdef6f3cbd8ca1dcdb4201662da8c197119ef8"
- },
- {
-  "function": "isFrameOver",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2540 under its own settings, so func_8002C4E0 now builds with it (this function only; score 1075). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267920.911245,
-  "score_before": 2540,
-  "score_after": 1075
- },
- {
   "function": "func_80051D94",
   "text": "Hand-off of func_80051D94: best 45580 (699 differing rows) in /tmp/dd-br-dec11-4i/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x40 | addiu $sp, $sp, -0x60\n  > |  | sw $s0, 0x38($sp)\n  r | move $t4, $a0 | move $s0, $a0\n  r | move $t1, $a1 | move $a3, $a1\n  r | move $t5, $zero | move $t9, $zero\n  > |  | sw $s4, 0x48($sp)\n  r | move $t6, $t5 | move $s4, $t9\n  i | sw $s6, 0x30($sp) | sw $fp, 0x58($sp)\n  r | addiu $s6, $zero, 1 | addiu $fp, $zero, 1\n  i | sw $fp, 0x38($sp) | sw $s7, 0x54($sp)\n  r | move $fp, $s6 | move $s7, $fp\n  o | move $v1, $t1 | lui $v0, 0x600\n  < | sw $s7, 0x34($sp) | \n  i | sw $s5, 0x2c($sp) | sw $s6, 0x50($sp)\n  i | sw $s4, 0x28($sp) | sw $s5, 0x4c($sp)\n  s | sw $s3, 0x24($sp) | sw $s3, 0x44($sp)\n  s | sw $s2, 0x20($sp) | sw $s2, 0x40($sp)\n  s | sw $s1, 0x1c($sp) | sw $s1, 0x3c($sp)\n  i | sw $s0, 0x18($sp) | sw $a2, 0x68($sp)\n  i | sw $a2, 0x48($sp) | sw $s7, 0x14($sp)\n  r | lhu $s4, 0xa($t4) | lhu $t8, 0xa($s0)\n  r | sw $s4, 0x10($sp) | sw $t8, 0x10($sp)\n  r | lhu $s7, 0xc($t4) | lhu $s7, 0xc($s0)\n  o | lui $v0, 0x600 | addiu $t8, $sp, 0x68\n  i | sw $s7, ($sp) | sw $s7, 4($sp)\n  r | sw $v0, ($v1) | sw $v0, ($a3)\n  > |  | sw $v0, 4($a3)\n  i | sw $v0, 4($v1) | sw $t8, ($sp)\n  r | lw $v0, ($t4) | lw $v0, ($s0)\n  i | beqz $v0, 0x8c | beqz $v0, 0x94\n  r | addiu $t1, $t1, 8 | addiu $a2, $a3, 8\n  r | lw $t5, 0x10($sp) | lw $t9, 0x10($sp)\n  r | addiu $s6, $zero, -1 | addiu $fp, $zero, -1\n  < | move $a2, $t1 | \n  < | addiu $t1, $t1, 8 | \n  < | move $a3, $t1 | \n  < | addiu $t1, $t1, 8 | \n  r | lui $t0, 0xba00 | lui $v1, 0xba00\n  r | ori $t0, $t0, 0x1402 | ori $v1, $v1, 0x1402\n  < | move $v1, $t1 | \n  ... 659 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (20 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 132 (3.60), pseudo 138 (12.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f6 where the target has $f14 (14 rows):\n  $s0 where the target has $t4 (13 rows):\n  why not $t4: $t4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $a1 (11 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 102 (1.00), pseudo 115 (1.29)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $t9 where the target has $t5 (10 rows):\n  why not $t5: $t5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t8 where the target has $s4 (10 rows):\n\nTried (approach: score):\n  - shared non-overlapping s16 temp_v0_3/4/5/6: 45580 (no codegen change)\n  - selector switch over arg2 values ",
   "by": "manual-0d7f3f906dca4088",
@@ -20769,5 +20735,39 @@
   "created_at": 1797267917.348963,
   "score_before": 730,
   "score_after": 500
+ },
+ {
+  "function": "isFrameOver",
+  "text": "Profile probe: this saved C scores 1810 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345576.793509,
+  "score_before": 2890,
+  "score_after": 1810
+ },
+ {
+  "function": "isFrameOver",
+  "text": "Profile probe: this saved C scores 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2540 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002108.675744,
+  "score_before": 2540,
+  "score_after": 1075,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a98497fb3555f0ac5b35dfab8bdef6f3cbd8ca1dcdb4201662da8c197119ef8"
+ },
+ {
+  "function": "isFrameOver",
+  "text": "Not matched. Saved best 2540 (earlier attempt); my rewrite (revision 46d90266c0d5624fe824) scored 4170 and is worse. Facts from the asm: the first instruction copies a0 to a1, which holds the struct pointer p for the whole function (lbu 0xD(a1), lbu 0x12(a1), lw 0xC(a1)). a0 is then loaded as &D_8008AB10 (addiu a0, v0, %lo) before the D_8008AB10 test, and the case-1 test reads 8(a0), i.e. D_8008AB10+8. Branch structure: D_8008AB10 != 0 path: switch on p[0xD] with 0 -> return 0, 1 -> test (D_8008AB10+8 != 0) then p[6] == 2 (return 0 only if equal), default -> return 1 via a shared exit that uses v0 = 1. Else path: p[0x12] == 9 test, then p[0xD]==3 -> 1, p[0xD]==2 and (p[0xF]+p[0x10]) < 10 -> 1, else 0; if p[0x12] != 9: (p[0xD] >= 2) or ((*(s32*)(p+0xC) & 0xFF00FF) == 0x1000A) -> 1 else 0. Next step: keep the struct in a1 (use the copy of arg0 as the named pointer, not a0), keep the 'D_8008AB10' load in v0 with the lo half folded into a0, and check that the return-value shared exit (move v0,zero / jr ra) matches; use try_local_repairs(compare=true) on the saved best 2540 to see which branch layout it already has.",
+  "by": "claude-haiku-69",
+  "created_at": 1797188208.551069,
+  "score_before": 3060,
+  "score_after": 3060,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0a98497fb3555f0ac5b35dfab8bdef6f3cbd8ca1dcdb4201662da8c197119ef8"
+ },
+ {
+  "function": "isFrameOver",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 2540 under its own settings, so func_8002C4E0 now builds with it (this function only; score 1075). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267920.911245,
+  "score_before": 2540,
+  "score_after": 1075
  }
 ]
