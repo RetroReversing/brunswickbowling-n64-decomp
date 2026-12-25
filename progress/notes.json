@@ -7753,15 +7753,6 @@
   "score_after": 2315
  },
  {
-  "function": "func_8001E4C0",
-  "text": "Not matched. Best is 7970 (61.6%), revision 57093026d95455efd699: a clean rewrite with no ent-pointer local. Each entry is written as ((Ent *)D_80099230)[i] with Ent {f0 name, f4 ptr, f8 func, fC int}. Paths: r&1 with cond (t!=0 || func80040780==0) and a0 != 1 writes [0] with f8=&func_8001E3D8, fC=0xC, s0=1; a0==1 && D_8008BB30==1 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; cond==0 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; r&1==0 writes [0] with f8=D_8001E3D0, fC=0xC, s0=1. The tail writes [s0] with f8=&func_8001E4B8, fC=0xC, f0=D_800754B8, and returns s0+1. Tried: an explicit cond variable (scored 9000, worse, since it moves the cond register to s1 and changes the branch shape); an ent local (14354, worse, because it adds a live callee-saved reg and grows the frame to 0x30 vs 0x28). Remaining diff: the target keeps the index in s0 and r in s3; the target's cond flag is nonzero-tested via s1 and the beqz/bnel ordering differs. Next step (untested): try_local_repairs on revision 57093026d95455efd699 for the register/branch-order families, or try the tail's f4 select inverted (arg0==D_80083744 ? D_80083430 : D_80083060) with the r&1 branch moved to a separate if.",
-  "by": "claude-haiku-68",
-  "created_at": 1797194847.084357,
-  "score_before": 11880,
-  "score_after": 7970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cd88dd13eca84e654f537838edf88dc3e894665240fd9616ce5330ae0d4d522"
- },
- {
   "function": "func_800598D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 the saved libgcc __udivmoddi4-style C scores 240 (99.2%), not exact. Its own-profile best is 8375. Remaining diff is register allocation plus one mflo placement: target computes the product low word (mflo $a1) after the sltu/bnel pair, ours computes it eagerly right after mfhi. Swapping the d0/d1 and n0/n1 load order (tried) left the score at 240: only register names changed. Next step: restructure the bm!=0 product compare so m.s.low is read only in the m.s.high == n1 branch, e.g. compare high words first and fetch the low word in that branch, then re-run try_compiler with the same profile. Do not suggest() until it is exact.",
   "by": "claude-haiku-69",
@@ -20769,5 +20760,14 @@
   "score_before": 8378,
   "score_after": 8378,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:dbb1bda4835967db1d7211f7c7a822f1d426dad89537e7ce0e24b008c16f3c5b"
+ },
+ {
+  "function": "func_8001E4C0",
+  "text": "Not matched. Best is 7970 (61.6%), revision 57093026d95455efd699: a clean rewrite with no ent-pointer local. Each entry is written as ((Ent *)D_80099230)[i] with Ent {f0 name, f4 ptr, f8 func, fC int}. Paths: r&1 with cond (t!=0 || func80040780==0) and a0 != 1 writes [0] with f8=&func_8001E3D8, fC=0xC, s0=1; a0==1 && D_8008BB30==1 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; cond==0 writes [0] with f8=&func_8001E3E0, fC=0xB, s0=1; r&1==0 writes [0] with f8=D_8001E3D0, fC=0xC, s0=1. The tail writes [s0] with f8=&func_8001E4B8, fC=0xC, f0=D_800754B8, and returns s0+1. Tried: an explicit cond variable (scored 9000, worse, since it moves the cond register to s1 and changes the branch shape); an ent local (14354, worse, because it adds a live callee-saved reg and grows the frame to 0x30 vs 0x28). Remaining diff: the target keeps the index in s0 and r in s3; the target's cond flag is nonzero-tested via s1 and the beqz/bnel ordering differs. Next step (untested): try_local_repairs on revision 57093026d95455efd699 for the register/branch-order families, or try the tail's f4 select inverted (arg0==D_80083744 ? D_80083430 : D_80083060) with the r&1 branch moved to a separate if.",
+  "by": "claude-haiku-68",
+  "created_at": 1797194847.084357,
+  "score_before": 11880,
+  "score_after": 7970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:0cd88dd13eca84e654f537838edf88dc3e894665240fd9616ce5330ae0d4d522"
  }
 ]
