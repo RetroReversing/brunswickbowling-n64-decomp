@@ -171243,6 +171243,108 @@
    "vram": 2147754176,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "endBallRoll": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "323de7c14404e16a4c719a4ecb8c6c1fa4db73af8b1bc82c1378eb369510e30b",
+   "recorded_at": 1798209176.8276732,
+   "attempt_id": 184683633919,
+   "source_sha256": "0c932b5e0f2852e917c755e659743768f7a0c45a1fb1fecddf4e349dbe53247f",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 519,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/mcp-gateway/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_184683593733",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "82d4c6353fc79d133880b1f976472044aec1d24f770241dd9d72e5537a7fefd3",
+   "relocations_sha256": "1f6a23ed7f824045ba23ec471f51cfa5c3db73c06bd6f135d408fbfb0022a0bb",
+   "vram": 2147502948,
+   "unit": "local_source_184683593733",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -173498,7 +173600,8 @@
   "8651418063e9d417132192456600f330b12e76569bb49244cd05afe3b2c29fbf": "/* Does nothing and returns 0; a placeholder callback with no callers found directly. */ int returnZeroCallback2(void) {\n    return 0;\n}\n",
   "289e9a7f85703dd4ed3a0f13a7f273658c2a09827e63c91957e208e6e6617afc": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Empty no-op callback; fills a slot where a function is required but nothing needs to happen. */ /* Does nothing. Used as a placeholder callback in a function table. */ void emptyCallback(void) {\n\n}\n",
   "82698772cc946b3f21a21bf39bdbd09be63e7d50226f070883a70d876645a2d6": "/* Does nothing. Used as a placeholder callback in a function table. */\nvoid emptyCallback(void) {\n}\n",
-  "dc972a6b752754c138a1266892a1545858329fcd15278137e1ac9ed6e86dcae1": "/* Does nothing; a placeholder callback with no direct callers found. */ void noOpVoidCallback(void) {\n}\n"
+  "dc972a6b752754c138a1266892a1545858329fcd15278137e1ac9ed6e86dcae1": "/* Does nothing; a placeholder callback with no direct callers found. */ void noOpVoidCallback(void) {\n}\n",
+  "0c932b5e0f2852e917c755e659743768f7a0c45a1fb1fecddf4e349dbe53247f": "typedef struct {\n    f64 x;\n    f64 y;\n    f64 z;\n} Vec3d;\n\ntypedef struct {\n    Vec3d pos;\n    Vec3d up;\n    Vec3d side;\n    s32 state;\n    Vec3d vel;\n    Vec3d angVel;\n    Vec3d pt0;\n    Vec3d pt1;\n    Vec3d pt2;\n} FrameRec;\n\nextern FrameRec frameRecs[];\nextern s32 D_8007CCD8;\nextern f64 D_8007CD00[];\nextern f64 D_8007D100[];\nextern f64 D_8007D300[];\n\nvoid stepFrameContact(s32 index, f64 tStart, f64 tLimit, f64 restitution, Vec3d *tangent, Vec3d *normal);\nvoid applyBallRollContact(s32 index, f64 start, f64 limit, f64 scale, f64 stick, f64 slide, Vec3d *n);\nvoid normalizeVec3dIfNonZero(Vec3d *v);\n\n#define REC frameRecs[index]\n#define VEC_SET(v, a, b, c) (v).x = a; (v).y = b; (v).z = c\n#define VEC_DOT(a, b) ((a).x * (b).x + (a).y * (b).y + (a).z * (b).z)\n\n/* Approximate length of (a, b). */\n#define LENGTH2(out, a, b) \\\n    if (b < a) { \\\n        out = a * 0.9604 + b * 0.3978; \\\n    } else { \\\n        out = b * 0.9604 + a * 0.3978; \\\n    }\n\n/* Moves the contact out from the pin's axis to its surface, by its height along the axis. */\n#define ADD_PROFILE(table) \\\n    height = VEC_DOT(r, REC.up); \\\n    slot = (height + 0.5625 + 1.5 - 0.5625) * 16.0; \\\n    if (slot >= 0) { \\\n        if (slot >= 0x40) { \\\n            slot = 0x3F; \\\n        } \\\n    } else { \\\n        slot = 0; \\\n    } \\\n    n.x += table[slot] * REC.up.x; \\\n    n.y += table[slot] * REC.up.y; \\\n    n.z += table[slot] * REC.up.z; \\\n    normalizeVec3dIfNonZero(&n)\n\n#define ADD_LEAN() \\\n    if (REC.up.y <= -1.0) { \\\n        slot = 0; \\\n    } else if (REC.up.y >= 1.0) { \\\n        slot = 0x40; \\\n    } else { \\\n        slot = (REC.up.y + 1.0) * 32.0; \\\n    } \\\n    r.x += D_8007D300[slot] * REC.up.x; \\\n    r.y += D_8007D300[slot] * REC.up.y; \\\n    r.z += D_8007D300[slot] * REC.up.z\n\n#define BODY_GUTTER() \\\n    if (REC.pos.y + 0.56 >= 0.875) { \\\n        dist = 0.875 - REC.pos.y; \\\n        VEC_SET(r, 0.0, (-REC.pos.y + 0.56 + 0.875) * 0.5, 0.0); \\\n        ADD_LEAN(); \\\n        applyBallRollContact(index, dist, 0.56, 0.55, 0.15, 0.11, &r); \\\n    }\n\n#define END_GUTTER(PT, RAD) \\\n    if (REC.PT.y + RAD >= 0.875) { \\\n        f64 depth = 0.875 - REC.PT.y; \\\n        VEC_SET(r, REC.PT.x - REC.pos.x, (REC.PT.y + RAD + 0.875) * 0.5 - REC.pos.y, REC.PT.z - REC.pos.z); \\\n        applyBallRollContact(index, depth, RAD, 0.55, 0.15, 0.11, &r); \\\n    }\n\n/* One end of the pin (a sphere of radius RAD at PT) against the lane, its edges and its end. */\n#define END_CONTACT(PT, RAD, ZLIM, table) \\\n    if (REC.PT.y > -RAD && REC.PT.z <= ZLIM) { \\\n        if (REC.PT.z <= 189.046875) { \\\n            if (REC.PT.x >= 0.0) { \\\n                if (REC.PT.x <= 10.375) { \\\n                    f64 depth = -REC.PT.y; \\\n                    VEC_SET(r, REC.PT.x - REC.pos.x, (REC.PT.y + RAD) * 0.5 - REC.pos.y, REC.PT.z - REC.pos.z); \\\n                    applyBallRollContact(index, depth, RAD, 0.6, 0.13, 0.09, &r); \\\n                } else { \\\n                    f64 dy = -REC.PT.y; \\\n                    f64 dx = REC.PT.x - 10.375; \\\n                    if (dy > 0.0) { \\\n                        LENGTH2(dist, dx, dy) \\\n                        if (dist <= RAD) { \\\n                            VEC_SET(n, -dx, dy, 0.0); \\\n                            VEC_SET(r, 10.375 - REC.pos.x, -REC.pos.y, REC.PT.z - REC.pos.z); \\\n                            ADD_PROFILE(table); \\\n                            stepFrameContact(index, dist, RAD, 0.62, &n, &r); \\\n                        } \\\n                    } else if (dx <= RAD) { \\\n                        VEC_SET(n, -1.0, 0.0, 0.0); \\\n                        VEC_SET(r, (REC.PT.x - RAD + 10.375) * 0.5 - REC.pos.x, REC.PT.y - REC.pos.y, REC.PT.z - REC.pos.z); \\\n                        stepFrameContact(index, dx, RAD, 0.55, &n, &r); \\\n                    } \\\n                    END_GUTTER(PT, RAD) \\\n                } \\\n            } else { \\\n                f64 dy = -REC.PT.y; \\\n                f64 dx = -REC.PT.x; \\\n                if (dy > 0.0) { \\\n                    LENGTH2(dist, dx, dy) \\\n                    if (dist <= RAD) { \\\n                        VEC_SET(n, dx, dy, 0.0); \\\n                        VEC_SET(r, -REC.pos.x, -REC.pos.y, REC.PT.z - REC.pos.z); \\\n                        ADD_PROFILE(table); \\\n                        stepFrameContact(index, dist, RAD, 0.62, &n, &r); \\\n                    } \\\n                } else if (dx <= RAD) { \\\n                    VEC_SET(n, 1.0, 0.0, 0.0); \\\n                    VEC_SET(r, (REC.PT.x + RAD) * 0.5 - REC.pos.x, REC.PT.y - REC.pos.y, REC.PT.z - REC.pos.z); \\\n                    stepFrameContact(index, dx, RAD, 0.55, &n, &r); \\\n                } \\\n                END_GUTTER(PT, RAD) \\\n            } \\\n        } else { \\\n            f64 top = 0.875; \\\n            if (REC.PT.x >= 0.0 && REC.PT.x <= 10.375) { \\\n                top = 0.0; \\\n            } \\\n            if (REC.PT.y < top) { \\\n                f64 dz = REC.PT.z - 189.046875; \\\n                f64 dy = top - REC.PT.y; \\\n                LENGTH2(dist, dz, dy) \\\n                if (dist <= RAD) { \\\n                    VEC_SET(n, 0.0, dy, -dz); \\\n                    VEC_SET(r, REC.PT.x - REC.pos.x, top - REC.pos.y, 189.046875 - REC.pos.z); \\\n                    ADD_PROFILE(table); \\\n                    stepFrameContact(index, dist, RAD, 0.5, &n, &r); \\\n                } \\\n            } else { \\\n                f64 depth = REC.PT.z - 189.046875; \\\n                VEC_SET(n, 0.0, 0.0, -1.0); \\\n                VEC_SET(r, REC.PT.x - REC.pos.x, REC.PT.y - REC.pos.y, (REC.PT.z - RAD + 189.046875) * 0.5 - REC.pos.z); \\\n                stepFrameContact(index, depth, RAD, 0.5, &n, &r); \\\n            } \\\n        } \\\n    }\n\n/* A sphere at PT against one wall of the pit. */\n#define FLOOR(PT, RAD, LIM) \\\n    if (REC.PT.y <= LIM) { \\\n        f64 depth = REC.PT.y + 5.25; \\\n        VEC_SET(n, 0.0, -1.0, 0.0); \\\n        VEC_SET(r, REC.PT.x - REC.pos.x, (REC.PT.y - RAD - 5.25) * 0.5 - REC.pos.y, REC.PT.z - REC.pos.z); \\\n        stepFrameContact(index, depth, RAD, 0.4, &n, &r); \\\n    }\n#define BACK(PT, RAD, LIM) \\\n    if (REC.PT.z >= LIM) { \\\n        f64 depth = 196.546875 - REC.PT.z; \\\n        VEC_SET(n, 0.0, 0.0, 1.0); \\\n        VEC_SET(r, REC.PT.x - REC.pos.x, REC.PT.y - REC.pos.y, (REC.PT.z + RAD + 196.546875) * 0.5 - REC.pos.z); \\\n        stepFrameContact(index, depth, RAD, 0.23, &n, &r); \\\n    }\n#define LEFT(PT, RAD, LIM) \\\n    if (REC.PT.x < LIM) { \\\n        f64 depth = REC.PT.x - -2.3125; \\\n        VEC_SET(n, -1.0, 0.0, 0.0); \\\n        VEC_SET(r, (REC.PT.x - RAD + -2.3125) * 0.5 - REC.pos.x, REC.PT.y - REC.pos.y, REC.PT.z - REC.pos.z); \\\n        stepFrameContact(index, depth, RAD, 0.5, &n, &r); \\\n    }\n#define RIGHT(PT, RAD, LIM) \\\n    if (REC.PT.x > LIM) { \\\n        f64 depth = 12.6875 - REC.PT.x; \\\n        VEC_SET(n, 1.0, 0.0, 0.0); \\\n        VEC_SET(r, (REC.PT.x + RAD + 12.6875) * 0.5 - REC.pos.x, REC.PT.y - REC.pos.y, REC.PT.z - REC.pos.z); \\\n        stepFrameContact(index, depth, RAD, 0.5, &n, &r); \\\n    }\n\nvoid endBallRoll(s32 index) {\n    Vec3d r;\n    Vec3d n;\n    f64 dist;\n    f64 height;\n    s32 slot;\n\n    if (REC.pos.y > -2.25) {\n        if (REC.pos.y > -0.56) {\n            if (REC.pos.y > 6.0) {\n                REC.state = 0;\n                D_8007CCD8 &= ~(1 << (0x1E - index));\n                return;\n            }\n            if (REC.pos.z <= 189.606875) {\n                if (REC.pos.z <= 189.046875) {\n                    if (REC.pos.x >= 0.0) {\n                        if (REC.pos.x <= 10.375) {\n                            dist = -REC.pos.y;\n                            VEC_SET(r, 0.0, (-REC.pos.y + 0.56) * 0.5, 0.0);\n                            ADD_LEAN();\n                            applyBallRollContact(index, dist, 0.56, 0.6, 0.13, 0.09, &r);\n                        } else {\n                            f64 dy = -REC.pos.y;\n                            f64 dx = REC.pos.x - 10.375;\n                            if (dy > 0.0) {\n                                LENGTH2(dist, dx, dy)\n                                if (dist <= 0.56) {\n                                    VEC_SET(n, -dx, dy, 0.0);\n                                    VEC_SET(r, 10.375 - REC.pos.x, -REC.pos.y, REC.pos.z - REC.pos.z);\n                                    ADD_PROFILE(D_8007D100);\n                                    stepFrameContact(index, dist, 0.56, 0.62, &n, &r);\n                                }\n                            } else if (dx <= 0.56) {\n                                VEC_SET(n, -1.0, 0.0, 0.0);\n                                VEC_SET(r, (-REC.pos.x - 0.56 + 10.375) * 0.5, 0.0, 0.0);\n                                stepFrameContact(index, dx, 0.56, 0.55, &n, &r);\n                            }\n                            BODY_GUTTER()\n                        }\n                    } else {\n                        f64 dy = -REC.pos.y;\n                        f64 dx = -REC.pos.x;\n                        if (dy > 0.0) {\n                            LENGTH2(dist, dx, dy)\n                            if (dist <= 0.56) {\n                                VEC_SET(n, dx, dy, 0.0);\n                                VEC_SET(r, -REC.pos.x, -REC.pos.y, 0.0);\n                                ADD_PROFILE(D_8007D100);\n                                stepFrameContact(index, dist, 0.56, 0.62, &n, &r);\n                            }\n                        } else if (dx <= 0.56) {\n                            VEC_SET(n, 1.0, 0.0, 0.0);\n                            VEC_SET(r, (-REC.pos.x + 0.56) * 0.5, 0.0, 0.0);\n                            stepFrameContact(index, dx, 0.56, 0.55, &n, &r);\n                        }\n                        BODY_GUTTER()\n                    }\n                } else {\n                    f64 top = 0.875;\n                    if (REC.pos.x >= 0.0 && REC.pos.x <= 10.375) {\n                        top = 0.0;\n                    }\n                    if (REC.pos.y < top) {\n                        f64 dz = REC.pos.z - 189.046875;\n                        f64 dy = top - REC.pos.y;\n                        LENGTH2(dist, dz, dy)\n                        if (dist <= 0.56) {\n                            VEC_SET(n, 0.0, dy, -dz);\n                            VEC_SET(r, 0.0, top - REC.pos.y, 189.046875 - REC.pos.z);\n                            ADD_PROFILE(D_8007D100);\n                            stepFrameContact(index, dist, 0.56, 0.5, &n, &r);\n                        }\n                    } else {\n                        f64 depth = REC.pos.z - 189.046875;\n                        VEC_SET(n, 0.0, 0.0, -1.0);\n                        VEC_SET(r, 0.0, 0.0, (-REC.pos.z - 0.56 + 189.046875) * 0.5);\n                        stepFrameContact(index, depth, 0.56, 0.5, &n, &r);\n                    }\n                }\n            }\n        }\n        END_CONTACT(pt0, 0.5625, 189.609375, D_8007CD00)\n        END_CONTACT(pt1, 0.335, 189.381875, D_8007D100)\n    } else {\n        FLOOR(pt0, 0.5625, -4.6875)\n        FLOOR(pt1, 0.4375, -4.8125)\n        FLOOR(pos, 0.625, -4.625)\n    }\n    if (REC.pos.z >= 194.296875) {\n        BACK(pt0, 0.5625, 195.984375)\n        BACK(pt1, 0.4375, 196.109375)\n        BACK(pos, 0.625, 195.921875)\n    }\n    if (REC.pos.x < -0.0625) {\n        LEFT(pt0, 0.5625, -1.75)\n        LEFT(pt1, 0.4375, -1.875)\n        LEFT(pos, 0.625, -1.6875)\n    } else if (REC.pos.x > 10.4375) {\n        RIGHT(pt0, 0.5625, 12.125)\n        RIGHT(pt1, 0.4375, 12.25)\n        RIGHT(pos, 0.625, 12.0625)\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
