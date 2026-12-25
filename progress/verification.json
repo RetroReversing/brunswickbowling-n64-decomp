@@ -150146,6 +150146,91 @@
    "vram": 2147821760,
    "unit": "code_80044808_0527D0",
    "mode": "rom"
+  },
+  "func_80070E00": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "7c8ef9738bb2bbfe64b298e0c8c38ee3453051f7cf93305558e9fc3cad72aa24",
+   "recorded_at": 1798160493.28544,
+   "attempt_id": 184683633547,
+   "source_sha256": "0cd8cde600a2e5972d1fcdf9ff26d04d57034bc8384b27b292aa9d79aca94a3e",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "4d89f02673b13757f717ea65656c13415341665323d69d418fb60edc0f90a5af",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "aaf266dd5d438da9385f5272b6f91f3e3914d69efb5c91d6a89cf8335c9a9e5a",
+   "relocations_sha256": "23fe1b95d813b55e9dd266335fc00c24abc521edb8311f610a9927ca91bd7421",
+   "vram": 2147945984,
+   "unit": "code_80044808_070E00",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -152063,7 +152148,8 @@
   "d3664ff21de33126621e3be70777f92509f42e6a30ecb6a65afa8032369d6ba4": "typedef struct { s32 unk0; s32 unk4; s32 unk8; u32 unkC; } Prompt;\ntypedef struct {\n    s32 *unk0; u8 pad4[0x1C]; u8 unk20; u8 pad21[3]; u32 unk24; u32 unk28; u32 unk2C;\n} Rec;\nextern Prompt promptRec;\nextern u32 blinkTimer;\nextern s32 D_8008EAB4[];\nextern u8 scoreBitmap[];\nextern u16 playerScores[4][62];\nextern s32 scoreSlotFlags[];\nextern u16 scoreQueueHead;\nextern u32 D_8009DB84;\nextern u8 gameState[];\ns32 dispatchChildMessage(void *, u8, s32, s32);\nvoid resetScoreTracking();\n\nstatic inline s32 promptActive(void) {\n    Prompt *p = &promptRec;\n    if (p->unk4 == 0) {\n        p->unkC = blinkTimer;\n        return 1;\n    }\n    p->unk0 = 1;\n    return p->unk8 != 0;\n}\n\nvoid func_8003F8BC(Rec *arg0, s32 arg1) {\n    u16 prev, i, j;u16 changed; s32 diff; s32 cur;\n    u32 elapsed;\n u16 mask; s32 bit;\n    s32 a, b;\n\n    prev = (scoreQueueHead + 61) % 62;\n    if (blinkTimer >= arg0->unk2C) {\n        blinkTimer += (u32) ((f32) D_8009DB84 * 16.666666f);\n    }\n    elapsed = blinkTimer - arg0->unk28;\n    arg0->unk2C = blinkTimer;\n    while (1) {\n s32 pad0;\n if (scoreSlotFlags[scoreQueueHead] != 1) break;\n        i = 0; while (1) {\n s32 pad1;\n if (!(i < 4)) break;\n            mask = 1<<i; diff = playerScores[i][prev] ^ playerScores[i][scoreQueueHead]; changed = diff; if (diff != 0) {\n\n                j = 0; while (1) {\n s32 pad2;\n if (!(j < 16)) break;\n                    bit = 1 << j;\n if (changed & bit) {\n                        a = arg0->unk0[j];\n                        b = D_8008EAB4[j];\n                        if (playerScores[i][scoreQueueHead] & bit) {\n                            if (promptActive()) {\n                                if (a != 0) scoreBitmap[a - 0x200] |= mask;\n                                if (b != 0) scoreBitmap[b - 0x200] |= mask;\n                                if (arg1 != 0 && arg0->unk24 == 0) {\n                                    arg0->unk20 = mask;\n                                    dispatchChildMessage(gameState, mask, b, a);\n                                }\n                            }\n                        } else {\n                            if (a != 0) scoreBitmap[a - 0x200] &= ~(mask);\n                            if (b != 0) scoreBitmap[b - 0x200] &= ~(mask);\n                        }\n                    }\n                    j++;\n                }\n            }\n            i++;\n        }\n        scoreSlotFlags[scoreQueueHead] = 0;\n        prev = (prev + 1) % 62;\n        scoreQueueHead = (scoreQueueHead + 1) % 62;\n    }\n    if (blinkTimer < arg0->unk28) arg0->unk24 = 0;\n    if (arg0->unk24 != 0 && elapsed < arg0->unk24) {\n        resetScoreTracking(arg0);\n    } else {\n        arg0->unk24 = 0;\n    }\n}\n",
   "a4defcda4a8d3370a0a84c87107ebaccd8d6dcdd16fce61d4754c901e315791f": "\nstruct Node { Node *next; Node *prev; };\nstruct ScoreScreen { char pad0[0xA0]; s32 unkA0; };\nstruct FillObj { char pad0[0x70]; u16 unk70; };\nstruct PlayerName { char c[0x5C]; };\nextern \"C\" {\ns32 func_800149E4(...); s32 releaseVoiceSlots(...); s32 queueItem(...); void listInsertAfter(...);\ns32 func_80021480(...); s32 startLegalScreen(...); s32 applyAudioSettings(...); s32 runHudFrames(...);\ns32 startVoiceRequest(...); s32 initSceneObjects(...); s32 initScoreScreenObj(...); s32 initScoreScreenPanel(...);\ns32 pushObjectSlot(...); s32 resetVoiceSlotState(...); s32 randomizeUiSprite(...); s32 initMenuSprites(...);\ns32 stopActiveSoundVoice(...); s32 setupScene(...); s32 clearRoundStartFlag(...); s32 presentGfxFrame(...);\ns32 setFillColor(...); s32 waitForGfxTasksIdle(...);\nextern char D_80077924[]; extern char D_80077934[]; extern s32 D_8007D704;\nextern PlayerName playerNames[]; extern PlayerName *playerNameTable[];\nextern char D_800825D8[]; extern char D_80082F00[];\nextern ScoreScreen scoreScreenObj; extern char saveStream[]; extern char spareSlotTable[];\nextern char D_8008C8F4[]; extern s32 D_8008CBAC; extern char hudRec[]; extern char emptyRootObject7[];\nextern s32 D_800927B0; extern s32 D_80095CF0; extern s32 D_8009CC40; extern FillObj D_8009CE10;\n}\n\nstruct Obj : Node { void unlink() { next->prev = prev; prev->next = next; } };\nstruct Iter { Node *node; Iter(Node *n) : node(n) {} Iter(const Iter &o) : node(o.node) {}\n  Iter operator++(int) { Node *n = node; node = n->next; return Iter(n); } };\nstruct List { s32 a, b; Node head;\n  Iter begin() { return Iter(head.next); } Iter end() { return Iter(&head); }\n  s32 contains(Obj *x) { for (Iter i = begin(); i.node != end().node; i++) if (i.node == x) return 1; return 0; }\nIter link(Iter x, Iter pos) { listInsertAfter(x.node, &pos); return x; }\n  static Iter make(const Iter &x) { return Iter(x.node); }\n  Iter insert(Node *n) { return link(make(Iter(n)), end()); }\n  Iter add(Obj &x) { Iter r(&x); insert(r.node); return r; }\n  void push_back(Obj &x) { add(x); } };\nstruct Screen : Obj { char pad[0xC]; s32 unk14; };\nextern \"C\" { extern Obj blinkListHead, matchModeState; extern Screen D_80082F78; extern Obj D_800833B0; extern Screen D_800890E8; }\nextern \"C\" void func_800343AC(List *self, Obj *item) {\n    s32 i;\n    waitForGfxTasksIdle(0);\n    clearRoundStartFlag();\n    if (D_8007D704 != 0) { initScoreScreenPanel(&scoreScreenObj, D_80077924); }\n    else { initScoreScreenPanel(&scoreScreenObj, D_80077934); }\n    runHudFrames(0x78);\n    for (i = 0; i < 6; i++) playerNameTable[i] = &playerNames[i];\n    if (self->contains(&blinkListHead)) blinkListHead.unlink();\n    if (self->contains(&matchModeState)) matchModeState.unlink();\n    stopActiveSoundVoice(emptyRootObject7);\n    releaseVoiceSlots(D_80082F00);\n    resetVoiceSlotState(hudRec);\n    presentGfxFrame();\n    D_8009CC40 = 1;\n    setupScene(5, 2, 0x5000, 0x10);\n    setFillColor(&D_8009CE10, 0, 0, 0, 1);\n    D_80095CF0 = 0;\n    D_8009CE10.unk70 &= ~0x4000;\n    initMenuSprites(hudRec);\n    randomizeUiSprite(hudRec);\n    applyAudioSettings(spareSlotTable);\n    initSceneObjects(&scoreScreenObj);\n    func_800149E4(D_800825D8);\n    D_8008CBAC = 0;\n    D_800927B0 = 0;\n    func_80021480(saveStream);\n    initScoreScreenObj(&scoreScreenObj);\n    if (D_800890E8.unk14 != 0) { startLegalScreen(&D_800890E8); return; }\n    if (item == 0) item = &D_800833B0;\n    self->push_back(D_80082F78);\n    queueItem(&D_80082F78, item);\n    pushObjectSlot(hudRec, 5);\n    startVoiceRequest(D_8008C8F4, 0);\n    scoreScreenObj.unkA0 = 1;\n}\n",
   "9f34d99a55e6a0da91a5381981a3b7d3cae9505c90489b3ed308a6101aad56d4": "typedef struct {\n    char *text;\n    void *message;\n    void *callback;\n    s32 type;\n} MenuEntry;\n\nu8 isPakPluggedIn(void);\ns32 readControllerPakHeader(s32 *, s32);\ns32 func_80040780(s32 *, s32);\ns32 func_80035F18(s32, s32, s32);\ns32 sprintfToBuffer(char *, char *, s32);\nvoid func_8001E3D0(void);\nvoid emptyMenuCallback(void);\ns32 func_8001E3E0(void);\ns32 skipSaveCallback(void);\nextern char D_800754A4[];\nextern char D_800754B8[];\nextern char D_80083060[];\nextern char sentinelNode[];\nextern char D_80083744[];\nextern u8 D_80083798;\nextern s32 D_80083BA0;\nextern s32 D_80083BA4;\nextern s32 D_80089070;\nextern s32 D_8008BB30;\nextern s32 bitEntryTable;\nextern s32 pfsOpState;\nextern MenuEntry D_80099230[];\nextern char D_80099260[];\nextern s32 D_800992C0;\n\ns32 func_8001E4C0(void *this, s32 unused) {\n    s32 n = 0;\n    u8 plugged;\n    s32 failed;\n    s32 result;\n\n    plugged = isPakPluggedIn();\n    if (plugged & 1) {\n        D_80083BA4 = readControllerPakHeader(&pfsOpState, n);\n        failed = 0;\n        if (D_80083BA4 != 0 || func_80040780(&pfsOpState, n) == 0) {\n            failed = 1;\n        }\n        if (failed) {\n            if (plugged == D_80083798) {\n                D_80083BA0 = 1;\n            }\n            result = func_80035F18(0, 0, 1);\n            if (plugged != D_80083798) {\n                D_800992C0 = D_80089070;\n            }\n            if (result == 1) {\n                if (D_8008BB30 == 1) {\n                    sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);\n                    D_80099230[n].message = this == (void *)D_80083744 ? sentinelNode : D_80083060;\n                    D_80099230[n].callback = func_8001E3E0;\n                    D_80099230[n].type = 0xB;\n                    D_80099230[n].text = D_80099260;\n                    n++;\n                }\n            } else {\n                sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);\n                D_80099230[n].message = this == (void *)D_80083744 ? sentinelNode : D_80083060;\n                D_80099230[n].callback = emptyMenuCallback;\n                D_80099230[n].type = 0xC;\n                D_80099230[n].text = D_80099260;\n                n++;\n            }\n        } else {\n            sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);\n            D_80099230[n].message = this == (void *)D_80083744 ? sentinelNode : D_80083060;\n            D_80099230[n].callback = func_8001E3E0;\n            D_80099230[n].type = 0xB;\n            D_80099230[n].text = D_80099260;\n            n++;\n        }\n    } else {\n        sprintfToBuffer(D_80099260, D_800754A4, bitEntryTable);\n        D_80099230[n].message = this == (void *)D_80083744 ? sentinelNode : D_80083060;\n        D_80099230[n].callback = func_8001E3D0;\n        D_80099230[n].type = 0xC;\n        D_80099230[n].text = D_80099260;\n        n++;\n    }\n    D_80099230[n].message = this == (void *)D_80083744 ? sentinelNode : D_80083060;\n    D_80099230[n].callback = skipSaveCallback;\n    D_80099230[n].type = 0xC;\n    D_80099230[n].text = D_800754B8;\n    n++;\n    D_80083798 = plugged;\n    return n;\n}\n",
-  "f5a30a79e328a37350e8a364dcd81f67de5d5249710b64de9b32381182f81692": "typedef struct { s16 type; } Msg;\ntypedef struct {\n    u8 stack[0x21B0];\n    s32 mq[6];\n    s32 msgs[16];\n    s32 unk2208;\n    volatile s32 state;\n    s32 unk2210[4];\n} SpTaskState;\nvoid applyViModeScale(void);\nvoid fadeAllVoiceChannels(void);\ns32 osRecvMesg(void *, void *, s32);\nvoid osViBlack(s32);\ns32 readPendingCounter(void);\nu64 func_800570C0(u64, u64);\nu64 osGetTime(void);\nextern SpTaskState spTaskState;\nextern s32 D_8009CBC0[];\nextern u32 D_8009DB6C;\nextern volatile u32 D_800A2108;\nextern u32 displaySlot;\nextern s32 gfxBufferIndex;\nextern volatile s32 gfxFrameCount;\nextern u64 lastFrameTick;\nextern volatile u32 spTaskFlag;\n\nvoid func_800528C0(void) {\n    Msg *msg;\n\n    for (;;) {\n        osRecvMesg(&spTaskState.mq, &msg, 1);\n        switch (msg->type) {\n        case 1:\n            spTaskFlag++;\n            D_800A2108++;\n            if (spTaskState.state == 3 && readPendingCounter() == D_8009CBC0[gfxBufferIndex ^ 1] && spTaskFlag >= displaySlot) {\n                spTaskState.state = 0;\n            }\n            break;\n        case 2:\n            D_8009DB6C = (osGetTime() - lastFrameTick) * 64 / 3000;\n            spTaskState.state = 3;\n            gfxFrameCount--;\n            break;\n        case 4:\n            fadeAllVoiceChannels();\n            applyViModeScale();\n            gfxFrameCount += 2;\n            osViBlack(1);\n            break;\n        }\n    }\n}\n"
+  "f5a30a79e328a37350e8a364dcd81f67de5d5249710b64de9b32381182f81692": "typedef struct { s16 type; } Msg;\ntypedef struct {\n    u8 stack[0x21B0];\n    s32 mq[6];\n    s32 msgs[16];\n    s32 unk2208;\n    volatile s32 state;\n    s32 unk2210[4];\n} SpTaskState;\nvoid applyViModeScale(void);\nvoid fadeAllVoiceChannels(void);\ns32 osRecvMesg(void *, void *, s32);\nvoid osViBlack(s32);\ns32 readPendingCounter(void);\nu64 func_800570C0(u64, u64);\nu64 osGetTime(void);\nextern SpTaskState spTaskState;\nextern s32 D_8009CBC0[];\nextern u32 D_8009DB6C;\nextern volatile u32 D_800A2108;\nextern u32 displaySlot;\nextern s32 gfxBufferIndex;\nextern volatile s32 gfxFrameCount;\nextern u64 lastFrameTick;\nextern volatile u32 spTaskFlag;\n\nvoid func_800528C0(void) {\n    Msg *msg;\n\n    for (;;) {\n        osRecvMesg(&spTaskState.mq, &msg, 1);\n        switch (msg->type) {\n        case 1:\n            spTaskFlag++;\n            D_800A2108++;\n            if (spTaskState.state == 3 && readPendingCounter() == D_8009CBC0[gfxBufferIndex ^ 1] && spTaskFlag >= displaySlot) {\n                spTaskState.state = 0;\n            }\n            break;\n        case 2:\n            D_8009DB6C = (osGetTime() - lastFrameTick) * 64 / 3000;\n            spTaskState.state = 3;\n            gfxFrameCount--;\n            break;\n        case 4:\n            fadeAllVoiceChannels();\n            applyViModeScale();\n            gfxFrameCount += 2;\n            osViBlack(1);\n            break;\n        }\n    }\n}\n",
+  "0cd8cde600a2e5972d1fcdf9ff26d04d57034bc8384b27b292aa9d79aca94a3e": "typedef struct { u32 w0, w1, w2, w3; } Vec4;\nextern void bzero(void *, u32);\nextern u32 func_80071200();\nextern void exchangeFpuControl(u32);\nextern void func_80071220(u32);\nextern void savePiTimingRegs();\nextern s32 readWordUncached(u32, u32 *);\nextern s32 piTryWriteWord(u32, u32);\nextern void func_80071350(void);\nextern void func_800712F0(void);\nextern u32 func_800682D0(void);\nextern u64 func_800570C0(u64, u64);\nextern void osInvalICache(void *, u32);\nextern void osWritebackDCache(void *, u32);\nextern u32 D_80000180;\nextern u32 D_80000184;\nextern u32 D_80000188;\nextern u32 D_80000194;\nextern u32 D_80000198;\nextern u32 D_8000019C;\nextern u32 osTvType;\nextern u32 D_8000030C;\nextern u8 D_8000031C[];\nextern u64 D_80099110;\nextern u32 D_80099118;\nextern s32 D_800AE090;\nextern Vec4 func_80066DC0;\n\n/* Boot-time hardware setup: CP0/FPU state, exception vector copies, CPU counter\n   calibration, and loading the debug monitor from the cartridge when present. */\nvoid func_80070E00(void) {\n    u32 pifStatus;\n\n    func_80071220(func_80071200() | 0x20000000);\n    exchangeFpuControl(0x01000800);\n    while (readWordUncached(0x1FC007FC, &pifStatus)) {\n    }\n    while (piTryWriteWord(0x1FC007FC, pifStatus | 8)) {\n    }\n    *(Vec4 *) 0x80000000 = func_80066DC0;\n    *(Vec4 *) 0x80000080 = func_80066DC0;\n    *(Vec4 *) 0x80000100 = func_80066DC0;\n    *(Vec4 *) 0x80000180 = func_80066DC0;\n    osWritebackDCache((void *) 0x80000000, 0x190);\n    osInvalICache((void *) 0x80000000, 0x190);\n    savePiTimingRegs();\n    func_80071350();\n    func_800712F0();\n    D_80099110 = func_800570C0(D_80099110 * 3, 4);\n    if (D_8000030C == 0) {\n        bzero(D_8000031C, 0x40);\n    }\n    if (osTvType == 0) {\n        D_80099118 = 0x02F5B2D2;\n    } else if (osTvType == 2) {\n        D_80099118 = 0x02E6025C;\n    } else {\n        D_80099118 = 0x02E6D354;\n    }\n    if (func_800682D0() & 0x1000) {\n        while (1) {\n        }\n    }\n    *(volatile u32 *) 0xA4500008 = 1;\n    *(volatile u32 *) 0xA4500010 = 0x3FFF;\n    *(volatile u32 *) 0xA4500014 = 0xF;\n    if (!D_800AE090) {\n        int (*monitorEntry)();\n        unsigned int *ramSrc;\n        unsigned int *ramDst;\n        unsigned int monitorAddr;\n        volatile unsigned int *monitorHeader;\n        volatile unsigned int *piStatusReg;\n\n        piStatusReg = (unsigned *) 0xBFF08004;\n        monitorHeader = (unsigned *) 0xBFF00000;\n        if (*monitorHeader != 0x4B4D4300) {\n            return;\n        }\n\n        ramSrc = (unsigned *) &func_80066DC0 + 4;\n        ramDst = (unsigned *) 0x80000180;\n        *ramDst++ = *ramSrc++;\n        *ramDst++ = *ramSrc++;\n        *ramDst++ = *ramSrc++;\n        ramSrc += 2;\n        ramDst += 2;\n        *ramDst++ = *ramSrc++;\n        *ramDst++ = *ramSrc++;\n        *ramDst++ = *ramSrc++;\n\n        osWritebackDCache((void *) 0x80000180, 0x24);\n        osInvalICache((void *) 0x80000180, 0x24);\n\n        D_800AE090 = 1;\n\n        if ((*piStatusReg & 0x10) == 0) {\n            monitorAddr = *(monitorHeader + 1);\n            if (monitorAddr != 0xBFF00000) {\n                unsigned int *copySrc;\n                unsigned int *copyDst = (unsigned int *) (monitorAddr | 0x20000000);\n                unsigned int wordsLeft = 0x2000 / 4;\n\n                copySrc = (unsigned int *) 0xBFF00000;\n\n                while (wordsLeft != 0) {\n                    *copyDst++ = *copySrc++;\n                    wordsLeft--;\n                }\n            }\n            monitorEntry = (int (*)()) (monitorAddr + 8);\n            monitorEntry(0x4B4D4300, 0);\n        }\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

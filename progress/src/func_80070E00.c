@@ -1,14 +1,14 @@
-/* adapted from similar verified C in func_80097F20 in HERCULES (matched), with its names changed by decompdecomp */
-/* identical to initHardware in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 w0, w1, w2, w3; } Vec4;
 extern void bzero(void *, u32);
 extern u32 func_80071200();
-extern void func_80071210(u32);
+extern void exchangeFpuControl(u32);
 extern void func_80071220(u32);
 extern void savePiTimingRegs();
 extern s32 readWordUncached(u32, u32 *);
 extern s32 piTryWriteWord(u32, u32);
-extern s32 func_800A2A30(u32, u32 *);
+extern void func_80071350(void);
+extern void func_800712F0(void);
+extern u32 func_800682D0(void);
 extern u64 func_800570C0(u64, u64);
 extern void osInvalICache(void *, u32);
 extern void osWritebackDCache(void *, u32);
@@ -30,11 +30,9 @@ extern Vec4 func_80066DC0;
    calibration, and loading the debug monitor from the cartridge when present. */
 void func_80070E00(void) {
     u32 pifStatus;
-    u32 cycles;
 
     func_80071220(func_80071200() | 0x20000000);
-    cycles = 0;
-    func_80071210(0x01000800);
+    exchangeFpuControl(0x01000800);
     while (readWordUncached(0x1FC007FC, &pifStatus)) {
     }
     while (piTryWriteWord(0x1FC007FC, pifStatus | 8)) {
@@ -46,11 +44,8 @@ void func_80070E00(void) {
     osWritebackDCache((void *) 0x80000000, 0x190);
     osInvalICache((void *) 0x80000000, 0x190);
     savePiTimingRegs();
-    ;
-    cycles &= ~0xF;
-    if (cycles != 0) {
-        D_80099110 = cycles;
-    }
+    func_80071350();
+    func_800712F0();
     D_80099110 = func_800570C0(D_80099110 * 3, 4);
     if (D_8000030C == 0) {
         bzero(D_8000031C, 0x40);
@@ -62,6 +57,13 @@ void func_80070E00(void) {
     } else {
         D_80099118 = 0x02E6D354;
     }
+    if (func_800682D0() & 0x1000) {
+        while (1) {
+        }
+    }
+    *(volatile u32 *) 0xA4500008 = 1;
+    *(volatile u32 *) 0xA4500010 = 0x3FFF;
+    *(volatile u32 *) 0xA4500014 = 0xF;
     if (!D_800AE090) {
         int (*monitorEntry)();
         unsigned int *ramSrc;
@@ -77,15 +79,15 @@ void func_80070E00(void) {
         }
 
         ramSrc = (unsigned *) &func_80066DC0 + 4;
-        *ramDst++ = *ramSrc++;
-        *ramDst++ = *ramSrc++;
-        *ramDst++ = *ramSrc++;
         ramDst = (unsigned *) 0x80000180;
+        *ramDst++ = *ramSrc++;
+        *ramDst++ = *ramSrc++;
+        *ramDst++ = *ramSrc++;
         ramSrc += 2;
-        *ramDst++ = *ramSrc++;
-        *ramDst++ = *ramSrc++;
-        *ramDst++ = *ramSrc++;
         ramDst += 2;
+        *ramDst++ = *ramSrc++;
+        *ramDst++ = *ramSrc++;
+        *ramDst++ = *ramSrc++;
 
         osWritebackDCache((void *) 0x80000180, 0x24);
         osInvalICache((void *) 0x80000180, 0x24);
@@ -93,7 +95,7 @@ void func_80070E00(void) {
         D_800AE090 = 1;
 
         if ((*piStatusReg & 0x10) == 0) {
-            do { monitorAddr = *(monitorHeader + 1);
+            monitorAddr = *(monitorHeader + 1);
             if (monitorAddr != 0xBFF00000) {
                 unsigned int *copySrc;
                 unsigned int *copyDst = (unsigned int *) (monitorAddr | 0x20000000);
@@ -105,7 +107,7 @@ void func_80070E00(void) {
                     *copyDst++ = *copySrc++;
                     wordsLeft--;
                 }
-            } } while (0);
+            }
             monitorEntry = (int (*)()) (monitorAddr + 8);
             monitorEntry(0x4B4D4300, 0);
         }
