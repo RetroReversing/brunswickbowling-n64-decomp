@@ -4886,15 +4886,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
  },
  {
-  "function": "func_8003A1C0",
-  "text": "Profile probe: this saved C scores 50088 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 58913 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002958.0167391,
-  "score_before": 58913,
-  "score_after": 50088,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:842a80a8ccc23bca7d0a43cf6f60ea1ec916c9d07d4f3b7197fdce04fb4f011a"
- },
- {
   "function": "func_80028BB8",
   "text": "Profile probe: this saved C scores 17903 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 31254 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7714,14 +7705,6 @@
   "score_after": 107012
  },
  {
-  "function": "func_8003A1C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best C is still the kmc draft (58913 under gcc-2.7.2-kmc). try_compiler with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the best attempt scores 50088 (39.7%); 186 extra, 146 missing, 54 regalloc, 18 stack. Findings: (1) target frame is 0xC8 with saved regs at 0xB0..0xC0, so the draft's 0xF0 frame is wrong: locals (two 0x40-byte structs at sp+0x10 and sp+0x50, then 0x90..0xA8 scalars) must fit under 0xB0. (2) The five 0x200-byte copies into sp+0x90.. / D_8008C0F4 use lwl/lwr unaligned loads (8 unrolled pairs per block), not M2C_UNALIGNED32 loops; the draft's aligned/unaligned branch is not what the ROM has. (3) Rows 1-10 of the target are the func_80037034/func_80037110 init calls, which the draft already matches in order.",
-  "by": "claude-haiku-69",
-  "created_at": 1797196910.827008,
-  "score_before": 58913,
-  "score_after": 58913
- },
- {
   "function": "func_80004B64",
   "text": "Not matched. Candidate 21c4ebde4c493b151916 is the raw m2c draft and still does not compile (compile_patch on it: 'pointer value used where a floating point value was expected' at ~15 lines from func.sn.i:1336 to 1494, plus 'SN64 lift stopped at 0x0052b0cc (unresolved guest call)', then SN64 exit 33). The 2601-instruction float-heavy body (about 60 f64 globals D_80071DE8.. and D_8007C4F0 indexed by arg0*0x78) is not realistic to rewrite in one session. Next step: split_function at logical blocks, or first replace the M2C_PTR_FROM_F32 / M2C_BITS_F32 bit-casts with direct f64 globals and resolve the unresolved guest call at 0x0052b0cc, then compile one sub-block at a time.",
   "by": "claude-haiku-68",
@@ -8425,15 +8408,6 @@
   "score_after": 12260
  },
  {
-  "function": "func_8003A1C0",
-  "text": "Compiled the saved candidate (rev b0dddacbbc6e96e2133a): rechecked 58913 under the function's own profile, not a match. Probe under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scores 50088 (39.7%), also not a match. Mismatch is structural: the target copies 0x200-byte blocks with inline lwl/lwr pairs, while the draft calls M2C_UNALIGNED32 (about 32 jal sites) and has frame 0xF8 (target 0xC8). Saved-register and local offsets are shifted by 0x10 to 0x30. One local repair (staged narrow store of the 1-bit/5-bit colour transform) left the score unchanged at 58913. Next step: find the source spelling that makes the compiler emit lwl/lwr for the copy loops, shrink the sp array so the frame becomes 0xC8, then fix the saved-register layout.",
-  "by": "claude-haiku-69",
-  "created_at": 1797282256.3883362,
-  "score_before": 58913,
-  "score_after": 58913,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:842a80a8ccc23bca7d0a43cf6f60ea1ec916c9d07d4f3b7197fdce04fb4f011a"
- },
- {
   "function": "func_800271F8",
   "text": "Not matched. Best saved score 1190 (m2c-style draft, revision 7c85e800015402360c9b) is not reproduced by current source. Clean rewrite compiled this session (while (i < D_8007DA44) form, no volatile) scored 3780 with revision 36a419c239335c237eaa; the target loads D_80089930 and D_8007DA44 early (lui v0,%hi(D_80089930) at the top), keeps &D_80089930 in s6, and tests the loop at the bottom, while the candidate loads D_8007DA44 at the loop top. Move-on budget reached at 4/8 compiles with no improvement. Next step: restore saved_best 7c85e800015402360c9b and try a loop shape that tests at the bottom (do-while guarded by an initial check), with the first D_8007DA44 load hoisted before the loop.",
   "by": "claude-haiku-69",
@@ -8482,14 +8456,6 @@
   "created_at": 1797284805.825175,
   "score_before": 37281,
   "score_after": 31075
- },
- {
-  "function": "func_8003A1C0",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 50088 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 58913 under its own settings, so func_8003A1C0 now builds with it (this function only; score 50088). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "permuter",
-  "created_at": 1797284814.385099,
-  "score_before": 58913,
-  "score_after": 50088
  },
  {
   "function": "func_80049F14",
@@ -20769,5 +20735,39 @@
   "created_at": 1797269317.6254232,
   "score_before": 22801,
   "score_after": 19458
+ },
+ {
+  "function": "func_8003A1C0",
+  "text": "Profile probe: this saved C scores 50088 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 58913 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002958.0167391,
+  "score_before": 58913,
+  "score_after": 50088,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:842a80a8ccc23bca7d0a43cf6f60ea1ec916c9d07d4f3b7197fdce04fb4f011a"
+ },
+ {
+  "function": "func_8003A1C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best C is still the kmc draft (58913 under gcc-2.7.2-kmc). try_compiler with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 on the best attempt scores 50088 (39.7%); 186 extra, 146 missing, 54 regalloc, 18 stack. Findings: (1) target frame is 0xC8 with saved regs at 0xB0..0xC0, so the draft's 0xF0 frame is wrong: locals (two 0x40-byte structs at sp+0x10 and sp+0x50, then 0x90..0xA8 scalars) must fit under 0xB0. (2) The five 0x200-byte copies into sp+0x90.. / D_8008C0F4 use lwl/lwr unaligned loads (8 unrolled pairs per block), not M2C_UNALIGNED32 loops; the draft's aligned/unaligned branch is not what the ROM has. (3) Rows 1-10 of the target are the func_80037034/func_80037110 init calls, which the draft already matches in order.",
+  "by": "claude-haiku-69",
+  "created_at": 1797196910.827008,
+  "score_before": 58913,
+  "score_after": 58913
+ },
+ {
+  "function": "func_8003A1C0",
+  "text": "Compiled the saved candidate (rev b0dddacbbc6e96e2133a): rechecked 58913 under the function's own profile, not a match. Probe under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 scores 50088 (39.7%), also not a match. Mismatch is structural: the target copies 0x200-byte blocks with inline lwl/lwr pairs, while the draft calls M2C_UNALIGNED32 (about 32 jal sites) and has frame 0xF8 (target 0xC8). Saved-register and local offsets are shifted by 0x10 to 0x30. One local repair (staged narrow store of the 1-bit/5-bit colour transform) left the score unchanged at 58913. Next step: find the source spelling that makes the compiler emit lwl/lwr for the copy loops, shrink the sp array so the frame becomes 0xC8, then fix the saved-register layout.",
+  "by": "claude-haiku-69",
+  "created_at": 1797282256.3883362,
+  "score_before": 58913,
+  "score_after": 58913,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:842a80a8ccc23bca7d0a43cf6f60ea1ec916c9d07d4f3b7197fdce04fb4f011a"
+ },
+ {
+  "function": "func_8003A1C0",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 50088 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 58913 under its own settings, so func_8003A1C0 now builds with it (this function only; score 50088). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "permuter",
+  "created_at": 1797284814.385099,
+  "score_before": 58913,
+  "score_after": 50088
  }
 ]
