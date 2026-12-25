@@ -7,7 +7,7 @@ extern s32 bagMax;
 extern s32 bagCount;
 extern u8 bagValues[];
 
-/* Picks a sound variant in [soundVariantMin, soundVariantMax) that differs from the last one. Variants come from a shuffled bag that is refilled when the range changes; a range of one or two values is picked directly. */
+/* Picks a sound variant in [soundVariantMin, soundVariantMax) that differs from the last one. Variants come from a shuffled bag that is refilled when the range changes. With no upper bound (-1) or a range of at most one value, the minimum is returned directly. */
 s32 pickSoundVariant(void) {
     s32 variant;
     s32 bagIndex;
