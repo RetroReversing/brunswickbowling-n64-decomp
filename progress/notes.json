@@ -16502,48 +16502,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:672abe5e80974ab6b27a35197caaec93a5ad07aa26272002f921b5e8cecce4a1"
  },
  {
-  "function": "drawScoreSheet",
-  "text": "Profile probe: this saved C scores 18014 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 33314 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345844.682584,
-  "score_before": 33314,
-  "score_after": 18014
- },
- {
-  "function": "drawScoreSheet",
-  "text": "Profile probe: this saved C scores 18298 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 32072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346087.369248,
-  "score_before": 32072,
-  "score_after": 18298
- },
- {
-  "function": "drawScoreSheet",
-  "text": "Profile probe: this saved C scores 18298 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 32072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002962.7552488,
-  "score_before": 32072,
-  "score_after": 18298,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8621df87a66ca353e0822eeea54ffda1e4d1a5b7b4b0d3c05230a65026ae540e"
- },
- {
-  "function": "drawScoreSheet",
-  "text": "Stalled, not matched. Best saved C: revision 2bc656ed69b7dae96a2d, score 32072 (own profile). Measured compile of f7cd40c858d889ba97b0 (sp40 changed to s8*) is also 32072, 49.7% match, 670 insns vs target 638. Mismatch: our draft emits `sll/sra` sign-extension pairs (x13) and `lhu 0x7e($sp)` on s16 temporaries (var_s6, temp_s2 etc.), while the target uses `lw 0x9C($sp)` x13 (32-bit stack args) and no sign-extension. So the s16 typing of arg1/var_s6 and the temp_sN locals is likely wrong: retype them as s32. Also tried: loop_address_hoist (33698, worse), declaration_order and signedness (no change). Next step: change arg1 and var_s6/var_s2/temp_s2/temp_s3_2/temp_s4/temp_s6/temp_v0_2/temp_v0_4 from s16 to s32 in one compile, then check the prologue (target frame -0x80 with args loaded from 0x9C..) before register tuning.\ntry_local_repairs compare (loop_address_hoist, signedness, declaration_order); sp40 u8*->s8*\nloop_address_hoist 33698 (worse); the others 32072 (no change); instruction diff unchanged",
-  "by": "claude-haiku-68",
-  "created_at": 1797196302.529529,
-  "score_before": 28875,
-  "score_after": 28875,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8621df87a66ca353e0822eeea54ffda1e4d1a5b7b4b0d3c05230a65026ae540e"
- },
- {
-  "function": "drawScoreSheet",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 14329 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 31502 under its own settings, so func_800256F0 now builds with it (this function only; score 14329). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269366.163012,
-  "score_before": 31502,
-  "score_after": 14329
- },
- {
   "function": "func_80050EA4",
   "text": "Profile probe: this saved C scores 2145 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20727,47 @@
   "created_at": 1797028793.832367,
   "score_before": 2300,
   "score_after": 2300
+ },
+ {
+  "function": "drawScoreSheet",
+  "text": "Profile probe: this saved C scores 18014 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 33314 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345844.682584,
+  "score_before": 33314,
+  "score_after": 18014
+ },
+ {
+  "function": "drawScoreSheet",
+  "text": "Profile probe: this saved C scores 18298 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 32072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346087.369248,
+  "score_before": 32072,
+  "score_after": 18298
+ },
+ {
+  "function": "drawScoreSheet",
+  "text": "Profile probe: this saved C scores 18298 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 32072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002962.7552488,
+  "score_before": 32072,
+  "score_after": 18298,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8621df87a66ca353e0822eeea54ffda1e4d1a5b7b4b0d3c05230a65026ae540e"
+ },
+ {
+  "function": "drawScoreSheet",
+  "text": "Stalled, not matched. Best saved C: revision 2bc656ed69b7dae96a2d, score 32072 (own profile). Measured compile of f7cd40c858d889ba97b0 (sp40 changed to s8*) is also 32072, 49.7% match, 670 insns vs target 638. Mismatch: our draft emits `sll/sra` sign-extension pairs (x13) and `lhu 0x7e($sp)` on s16 temporaries (var_s6, temp_s2 etc.), while the target uses `lw 0x9C($sp)` x13 (32-bit stack args) and no sign-extension. So the s16 typing of arg1/var_s6 and the temp_sN locals is likely wrong: retype them as s32. Also tried: loop_address_hoist (33698, worse), declaration_order and signedness (no change). Next step: change arg1 and var_s6/var_s2/temp_s2/temp_s3_2/temp_s4/temp_s6/temp_v0_2/temp_v0_4 from s16 to s32 in one compile, then check the prologue (target frame -0x80 with args loaded from 0x9C..) before register tuning.\ntry_local_repairs compare (loop_address_hoist, signedness, declaration_order); sp40 u8*->s8*\nloop_address_hoist 33698 (worse); the others 32072 (no change); instruction diff unchanged",
+  "by": "claude-haiku-68",
+  "created_at": 1797196302.529529,
+  "score_before": 28875,
+  "score_after": 28875,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8621df87a66ca353e0822eeea54ffda1e4d1a5b7b4b0d3c05230a65026ae540e"
+ },
+ {
+  "function": "drawScoreSheet",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 14329 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 31502 under its own settings, so func_800256F0 now builds with it (this function only; score 14329). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269366.163012,
+  "score_before": 31502,
+  "score_after": 14329
  }
 ]
