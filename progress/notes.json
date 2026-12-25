@@ -16555,58 +16555,6 @@
   "score_after": 1037
  },
  {
-  "function": "resolveTiebreakRolls",
-  "text": "Profile probe: this saved C scores 7291 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345862.281489,
-  "score_before": 13493,
-  "score_after": 7291
- },
- {
-  "function": "resolveTiebreakRolls",
-  "text": "Hand-off of func_80031B08: best 9638 (223 differing rows) in /tmp/dd-br-dec11-2h/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x58\n  < | sw $s4, 0x30($sp) | \n  o | move $s4, $a0 | \n  s | sw $ra, 0x44($sp) | sw $ra, 0x54($sp)\n  s | sw $fp, 0x40($sp) | sw $fp, 0x50($sp)\n  s | sw $s7, 0x3c($sp) | sw $s7, 0x4c($sp)\n  s | sw $s6, 0x38($sp) | sw $s6, 0x48($sp)\n  s | sw $s5, 0x34($sp) | sw $s5, 0x44($sp)\n  i | sw $s3, 0x2c($sp) | sw $s4, 0x40($sp)\n  i | sw $s2, 0x28($sp) | sw $s3, 0x3c($sp)\n  i | sw $s1, 0x24($sp) | sw $s2, 0x38($sp)\n  i | sw $s0, 0x20($sp) | sw $s1, 0x34($sp)\n  > |  | sw $s0, 0x30($sp)\n  o |  | move $s4, $a0\n  > |  | sll $v0, $v1, 2\n  i | lui $v0, %hi(D_80077790) | lui $at, %hi(?local)\n  < | addiu $v0, $v0, %lo(D_80077790) | \n  < | sll $v1, $v1, 2 | \n  r | addu $v1, $v1, $v0 | addu $at, $at, $v0\n  i | lw $v0, ($v1) | lw $v0, %lo(?local)($at)\n  r | move $s1, $zero | move $s2, $zero\n  r | lui $v0, %hi(D_80081A08) | lui $s6, %hi(D_80081A08)\n  r | addiu $s5, $v0, %lo(D_80081A08) | addiu $s6, $s6, %lo(D_80081A08)\n  r | lui $v0, %hi(D_8007F618) | lui $s5, %hi(D_8007F618)\n  r | addiu $s2, $v0, %lo(D_8007F618) | addiu $s5, $s5, %lo(D_8007F618)\n  > |  | addiu $s3, $s3, %lo(D_8007DA44)\n  r | slt $v0, $s1, $v0 | slt $v0, $s2, $v0\n  r | addu $s0, $s1, $s5 | addu $s1, $s6, $s2\n  r | lbu $v1, ($s0) | lbu $v1, ($s1)\n  r | addu $a1, $v0, $s2 | addu $a1, $s5, $v0\n  o | move $a0, $s4 | \n  o | move $a2, $zero | \n  i | sw $v0, %lo(D_8007DA44)($s3) | sw $v0, ($s3)\n  o |  | move $a0, $s4\n  r | lbu $a1, ($s0) | lbu $a1, ($s1)\n  o |  | move $a2, $zero\n  r | move $a3, $a2 | move $a3, $zero\n  r | lbu $v0, ($s0) | lbu $v0, ($s1)\n  o | lbu $a3, 0x49($s4) | \n  < | addiu $a1, $s4, 0x14 | \n  ... 183 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s5 where the target has $s2 (9 rows):\n  why not $s2: pseudo 90 conflicts with it and was allocated first (priority 0.47 > 0.43) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s2: pseudo 82 conflicts with it and was allocated first (priority 0.50 > 0.37) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s2: pseudo 81 conflicts with it and was allocated first (priority 0.14 > 0.01) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s2 where the target has $s0 (9 rows):\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s1 where the target has $s0 (5 rows):\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s6 where the target has $s3 (",
-  "by": "manual-ca216c68d1354c61",
-  "created_at": 1796975950.696756,
-  "score_before": 13493,
-  "score_after": 9638,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
- },
- {
-  "function": "resolveTiebreakRolls",
-  "text": "handed off at 9638: see the note (31 approaches tried)",
-  "by": "manual-ca216c68d1354c61",
-  "created_at": 1796975951.199622,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
- },
- {
-  "function": "resolveTiebreakRolls",
-  "text": "Profile probe: this saved C scores 5880 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 9638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002877.5512671,
-  "score_before": 9638,
-  "score_after": 5880,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
- },
- {
-  "function": "resolveTiebreakRolls",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 5925 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 9638 under its own settings, so func_80031B08 now builds with it (this function only; score 5925). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269092.78848,
-  "score_before": 9638,
-  "score_after": 5925
- },
- {
-  "function": "resolveTiebreakRolls",
-  "text": "Not matched. Fresh compile of the restored draft (revision babb306111e2a0d228c2) scores 5860 under the function's own profile; saved best is 730 (different source). Candidate has 266 insns vs target 276; prologue saves s3/s4 in the wrong order (target: sw $s4 at 0x30, move $s4,$a0 first), and the loop/register set is off (target uses s5 for D_80081A08 and s2 for D_8007F618; candidate uses s7/s6). Link diagnostic: the jump table at D_80077790 differs from ROM (ROM entries 0x80031C48 etc.; ours 0x80031C24), so the case bodies' code layout/size differs. Case 1-3 loop and case 6-9 tail are the likeliest source of the size gap. Next step (untested): rewrite case 4/5 to match the ROM's loop order (index loads before the mode==4 branch) and check whether cases 1-3 share the 0x5C record stride body with case 4/5 in the original.",
-  "by": "claude-haiku-69",
-  "created_at": 1797277581.642907,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
- },
- {
   "function": "func_8001AD98",
   "text": "Hand-off of func_8001AD98: best 8370 (97 differing rows) in /tmp/dd-br-dec11-8b/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $v1, %hi(D_8008B470) | lui $v0, %hi(D_8008B470)\n  r | addiu $v1, $v1, %lo(D_8008B470) | addiu $a0, $v0, %lo(D_8008B470)\n  r | addiu $a1, $v1, 0x368 | addiu $t1, $a0, 0x368\n  r | addiu $a0, $v1, 0x338 | addiu $t0, $a0, 0x338\n  r | move $a2, $a1 | move $t2, $t1\n  > |  | addiu $a2, $a0, 0x374\n  > |  | addiu $a1, $a0, 0x344\n  r | sh $zero, 0x330($v1) | sh $zero, 0x330($a0)\n  i | lw $a3, ($a0) | lw $v0, -8($a1)\n  i | lw $t0, 4($a0) | lw $v1, -4($a1)\n  i | lw $t1, 8($a0) | lw $a0, ($a1)\n  > |  | addiu $a1, $a1, 0x10\n  i | lw $t2, 0xc($a0) | lw $a3, ($t0)\n  > |  | addiu $t0, $t0, 0x10\n  r | sw $a3, ($a1) | sw $a3, ($t1)\n  i | sw $t0, 4($a1) | sw $v0, -8($a2)\n  i | sw $t1, 8($a1) | sw $v1, -4($a2)\n  i | sw $t2, 0xc($a1) | sw $a0, ($a2)\n  r | addiu $a0, $a0, 0x10 | addiu $a2, $a2, 0x10\n  r | bne $a0, $a2, 0x44 | bne $t0, $t2, 0x4c\n  r | addiu $a1, $a1, 0x10 | addiu $t1, $t1, 0x10\n  i | lui $v0, %hi(D_8008B470) | lui $v0, %hi(D_8008B48C)\n  i | addiu $v0, $v0, %lo(D_8008B470) | addiu $a2, $v0, %lo(D_8008B48C)\n  < | addiu $a0, $v0, 0x1c | \n  i | lui $v0, %hi(D_800827A4) | lui $v0, %hi(D_800827D2)\n  < | addiu $a1, $v0, %lo(D_800827A4) | \n  i | addiu $v1, $a1, 0x2e | addiu $a0, $v0, %lo(D_800827D2)\n  r | or $v0, $v1, $a0 | or $v0, $a0, $a2\n  i | addiu $v0, $a1, 0x2ee | addiu $t0, $a0, 0x2c0\n  < | lwl $a3, ($v1) | \n  < | lwr $a3, 3($v1) | \n  < | lwl $t0, 4($v1) | \n  < | lwr $t0, 7($v1) | \n  < | lwl $t1, 8($v1) | \n  < | lwr $t1, 0xb($v1) | \n  < | lwl $t2, 0xc($v1) | \n  < | lwr $t2, 0xf($v1) | \n  < | swl $a3, ($a0) | \n  < | swr $a3, 3($a0) | \n  < | swl $t0, 4($a0) | \n  ... 57 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v1 (6 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 95 (1.00), pseudo 113 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 95 (1.00), pseudo 113 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 234 puts a value computed from pseudo 123 into $a0 for the call to func_80032558 (insn 242), argument 1, C line 105. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $t1 where the target has $a1 (4 rows):\n  why not $a1: $a1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $a0 (3 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: call-argument copy: insn 234 puts a value computed from pseudo 123 into $a0 for the call to func_80032558 (insn 242), argument 1, C line 105. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $s0 (3 rows):\n  why not $s0: $s0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why",
   "by": "manual-d246ee6fc8694602",
@@ -20769,5 +20717,57 @@
   "score_before": 335,
   "score_after": 305,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9eb4df924655ab88d4a775744a0ba52d9ff44329d19cb12cd5f376de0f15ddcf"
+ },
+ {
+  "function": "resolveTiebreakRolls",
+  "text": "Profile probe: this saved C scores 7291 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345862.281489,
+  "score_before": 13493,
+  "score_after": 7291
+ },
+ {
+  "function": "resolveTiebreakRolls",
+  "text": "Hand-off of func_80031B08: best 9638 (223 differing rows) in /tmp/dd-br-dec11-2h/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x58\n  < | sw $s4, 0x30($sp) | \n  o | move $s4, $a0 | \n  s | sw $ra, 0x44($sp) | sw $ra, 0x54($sp)\n  s | sw $fp, 0x40($sp) | sw $fp, 0x50($sp)\n  s | sw $s7, 0x3c($sp) | sw $s7, 0x4c($sp)\n  s | sw $s6, 0x38($sp) | sw $s6, 0x48($sp)\n  s | sw $s5, 0x34($sp) | sw $s5, 0x44($sp)\n  i | sw $s3, 0x2c($sp) | sw $s4, 0x40($sp)\n  i | sw $s2, 0x28($sp) | sw $s3, 0x3c($sp)\n  i | sw $s1, 0x24($sp) | sw $s2, 0x38($sp)\n  i | sw $s0, 0x20($sp) | sw $s1, 0x34($sp)\n  > |  | sw $s0, 0x30($sp)\n  o |  | move $s4, $a0\n  > |  | sll $v0, $v1, 2\n  i | lui $v0, %hi(D_80077790) | lui $at, %hi(?local)\n  < | addiu $v0, $v0, %lo(D_80077790) | \n  < | sll $v1, $v1, 2 | \n  r | addu $v1, $v1, $v0 | addu $at, $at, $v0\n  i | lw $v0, ($v1) | lw $v0, %lo(?local)($at)\n  r | move $s1, $zero | move $s2, $zero\n  r | lui $v0, %hi(D_80081A08) | lui $s6, %hi(D_80081A08)\n  r | addiu $s5, $v0, %lo(D_80081A08) | addiu $s6, $s6, %lo(D_80081A08)\n  r | lui $v0, %hi(D_8007F618) | lui $s5, %hi(D_8007F618)\n  r | addiu $s2, $v0, %lo(D_8007F618) | addiu $s5, $s5, %lo(D_8007F618)\n  > |  | addiu $s3, $s3, %lo(D_8007DA44)\n  r | slt $v0, $s1, $v0 | slt $v0, $s2, $v0\n  r | addu $s0, $s1, $s5 | addu $s1, $s6, $s2\n  r | lbu $v1, ($s0) | lbu $v1, ($s1)\n  r | addu $a1, $v0, $s2 | addu $a1, $s5, $v0\n  o | move $a0, $s4 | \n  o | move $a2, $zero | \n  i | sw $v0, %lo(D_8007DA44)($s3) | sw $v0, ($s3)\n  o |  | move $a0, $s4\n  r | lbu $a1, ($s0) | lbu $a1, ($s1)\n  o |  | move $a2, $zero\n  r | move $a3, $a2 | move $a3, $zero\n  r | lbu $v0, ($s0) | lbu $v0, ($s1)\n  o | lbu $a3, 0x49($s4) | \n  < | addiu $a1, $s4, 0x14 | \n  ... 183 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s5 where the target has $s2 (9 rows):\n  why not $s2: pseudo 90 conflicts with it and was allocated first (priority 0.47 > 0.43) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s2: pseudo 82 conflicts with it and was allocated first (priority 0.50 > 0.37) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $s2: pseudo 81 conflicts with it and was allocated first (priority 0.14 > 0.01) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s2 where the target has $s0 (9 rows):\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s1 where the target has $s0 (5 rows):\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 94 (0.11), pseudo 129 (0.07)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s6 where the target has $s3 (",
+  "by": "manual-ca216c68d1354c61",
+  "created_at": 1796975950.696756,
+  "score_before": 13493,
+  "score_after": 9638,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
+ },
+ {
+  "function": "resolveTiebreakRolls",
+  "text": "handed off at 9638: see the note (31 approaches tried)",
+  "by": "manual-ca216c68d1354c61",
+  "created_at": 1796975951.199622,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
+ },
+ {
+  "function": "resolveTiebreakRolls",
+  "text": "Profile probe: this saved C scores 5880 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 9638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002877.5512671,
+  "score_before": 9638,
+  "score_after": 5880,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
+ },
+ {
+  "function": "resolveTiebreakRolls",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 5925 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 9638 under its own settings, so func_80031B08 now builds with it (this function only; score 5925). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269092.78848,
+  "score_before": 9638,
+  "score_after": 5925
+ },
+ {
+  "function": "resolveTiebreakRolls",
+  "text": "Not matched. Fresh compile of the restored draft (revision babb306111e2a0d228c2) scores 5860 under the function's own profile; saved best is 730 (different source). Candidate has 266 insns vs target 276; prologue saves s3/s4 in the wrong order (target: sw $s4 at 0x30, move $s4,$a0 first), and the loop/register set is off (target uses s5 for D_80081A08 and s2 for D_8007F618; candidate uses s7/s6). Link diagnostic: the jump table at D_80077790 differs from ROM (ROM entries 0x80031C48 etc.; ours 0x80031C24), so the case bodies' code layout/size differs. Case 1-3 loop and case 6-9 tail are the likeliest source of the size gap. Next step (untested): rewrite case 4/5 to match the ROM's loop order (index loads before the mode==4 branch) and check whether cases 1-3 share the 0x5C record stride body with case 4/5 in the original.",
+  "by": "claude-haiku-69",
+  "created_at": 1797277581.642907,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f47f39286311f87831e3e0b48ebeea690a68d628865c424777f336d612c2c33f"
  }
 ]

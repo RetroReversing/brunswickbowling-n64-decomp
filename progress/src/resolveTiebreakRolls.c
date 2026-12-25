@@ -38,6 +38,9 @@ static __inline__ s32 pairNeedsRoll(Match *match, s32 a, s32 b) {
     return match->unk49 == playerNames[a].unk42 && isTied(&playerNames[a]) && isTied(&playerNames[b]);
 }
 
+/* Rolls the tiebreakers for the current match mode: a single roll for each player who
+   needs one (modes 1-3), or a roll for each tied pair (modes 4-5 and the final rounds 6-9),
+   recording each score event, then re-sorts the player order. */
 void resolveTiebreakRolls(Match *match) {
     switch (match->mode) {
     case 1:
