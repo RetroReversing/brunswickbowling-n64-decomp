@@ -2754,14 +2754,6 @@
   "score_after": 24
  },
  {
-  "function": "func_800263F0",
-  "text": "Profile probe: this saved C scores 23624 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 33159 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345831.1545181,
-  "score_before": 33159,
-  "score_after": 23624
- },
- {
   "function": "func_80012700",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10261 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), the saved C scores 13621 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2904,14 +2896,6 @@
   "created_at": 1796346070.811819,
   "score_before": 36789,
   "score_after": 31128
- },
- {
-  "function": "func_800263F0",
-  "text": "Profile probe: this saved C scores 20938 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 32192 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346081.5498822,
-  "score_before": 32192,
-  "score_after": 20938
  },
  {
   "function": "func_80027C44",
@@ -4949,15 +4933,6 @@
   "score_before": 58913,
   "score_after": 50088,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:842a80a8ccc23bca7d0a43cf6f60ea1ec916c9d07d4f3b7197fdce04fb4f011a"
- },
- {
-  "function": "func_800263F0",
-  "text": "Profile probe: this saved C scores 20938 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 32192 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002962.763236,
-  "score_before": 32192,
-  "score_after": 20938,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aba4e93958dee8638354476e7136da53a1ab28a601fdb2465eb873f172b72c39"
  },
  {
   "function": "func_80028BB8",
@@ -7811,14 +7786,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85891b2131229e457b60dd32f8ad44fade889b714413b2dc9063584be06f16f6"
  },
  {
-  "function": "func_800263F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released after one probe. Saved C scores 32192 under the function's own profile and 20638 (62.2%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Mismatch is structural. (1) Frame: target is addiu $sp,-0xb0 with a large local area (saves at 0xa8..0x98). Ours is -0x38 with sp18 as a single s32, so sp18 must be a big char buffer (sprintf destination), not an int. (2) Address bases are wrong: the target loads D_8008B3A4 with lui/addiu and reads fields at +0x18 and +0x24/+0x34 from that base; ours emits D_8008B3BC and reads at a different offset. Declare D_8008B3A4 as a struct and use its fields. (3) D_8008C250 and D_8008C260 are one struct: the target writes shorts at +0x10 and +0x12 from &D_8008C250. Ours uses two separate shorts. Fix the layout first. (4) The target sets $a0 = &sp18 before the sprintf calls, so temporaries ordering differs. Next step: declare the D_8008B3A4 and D_8008C250 structs from their observed offsets, make sp18 a char[0x60]-sized buffer, recompile with sn-n64-281, and check the frame size row. Do not start with register tweaks.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196148.266936,
-  "score_before": 32192,
-  "score_after": 32192
- },
- {
   "function": "func_80035F18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started. Released unworked because the session is stopping at low effort. The machine draft scores 24944 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, and the saved C scores 26134 under that profile (32201 under its own). Next step: try_compiler with the sn-n64-281 flags on the draft, then fix the struct and local layout before register work.",
   "by": "claude-haiku-68",
@@ -8425,14 +8392,6 @@
   "score_after": 19458
  },
  {
-  "function": "func_800263F0",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 20638 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 32047 under its own settings, so func_800263F0 now builds with it (this function only; score 20638). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269342.024881,
-  "score_before": 32047,
-  "score_after": 20638
- },
- {
   "function": "func_80028BB8",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 16851 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 29910 under its own settings, so func_80028BB8 now builds with it (this function only; score 16851). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -8566,14 +8525,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e65f10d8de5ce3dbca5e5ee257372b8df94e2ccec8a8c61abdfe19f2408835ad"
  },
  {
-  "function": "func_800263F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not worked; no compile run. Candidate C is an m2c draft with broken constructs (shadowed casts, C89 declaration-after-statement inside cases, unresolved __repair_literal). Start from a fresh clean draft.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278764.82279,
-  "score_before": 9956,
-  "score_after": 9956
- },
- {
   "function": "func_80035F18",
   "text": "Low-effort session; no improvement made. Measured the rechecked candidate 58c22d7845f74226a500 at 13428 (76.9%): frame is 0x68 vs target 0x90, and the saved registers/stack slots and the D_8008ED80/D_8008CEEC prologue ordering differ from the first instructions. Many dead_count_* locals and sentinel_const0 scaffolding are not in the original. Next step (untested): rewrite the function top-down from the assembly with a fresh source (the D_8009D618 gate first, then the D_8009C090 loop, then the func_80034BD8 block), not by patching this draft.",
   "by": "claude-haiku-69",
@@ -8694,15 +8645,6 @@
   "score_before": 3865,
   "score_after": 3865,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f565297733aa4d6d78aa00e600e7ddb7650124ac963619a75816f0b036abda8"
- },
- {
-  "function": "func_800263F0",
-  "text": "Stalled at saved best 4467d55dd8da1bcbaf0d (6055, 88.9%). Full clean C from the assembly: arms A/B/C, 6-case switch on D_8007DA40 and shared tail are present. Tried without gain: p+0x24 ordering in arm A (6210 to 6055, kept); sprintf-from-p variant (6430); rec from p+4 after the call (6131); local repairs (none under 6055; the u8 sp18 variant is 9802). Still open: target keeps p=B3A4+0x24 in s0 across arm A; the compiler folds it into offsets. About 41 target-only instructions in the arm C/switch region, not yet located with last_diff. Jump-table data at D_800761F8 is off by a constant, expected to follow once code length matches. Next step: run last_diff from instruction 300 to find the 41 missing instructions before changing the switch shape again.",
-  "by": "claude-haiku-69",
-  "created_at": 1797284112.007078,
-  "score_before": 20638,
-  "score_after": 6055,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aba4e93958dee8638354476e7136da53a1ab28a601fdb2465eb873f172b72c39"
  },
  {
   "function": "dispatchChildMessage",
@@ -20769,5 +20711,63 @@
   "score_before": 7075,
   "score_after": 7075,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:87d76e85b6323bf1c08e8abff26e3616cd0b1ca7f60d359824862e28eeab87a9"
+ },
+ {
+  "function": "func_800263F0",
+  "text": "Profile probe: this saved C scores 23624 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 33159 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345831.1545181,
+  "score_before": 33159,
+  "score_after": 23624
+ },
+ {
+  "function": "func_800263F0",
+  "text": "Profile probe: this saved C scores 20938 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 32192 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346081.5498822,
+  "score_before": 32192,
+  "score_after": 20938
+ },
+ {
+  "function": "func_800263F0",
+  "text": "Profile probe: this saved C scores 20938 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 32192 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002962.763236,
+  "score_before": 32192,
+  "score_after": 20938,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aba4e93958dee8638354476e7136da53a1ab28a601fdb2465eb873f172b72c39"
+ },
+ {
+  "function": "func_800263F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released after one probe. Saved C scores 32192 under the function's own profile and 20638 (62.2%) under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Mismatch is structural. (1) Frame: target is addiu $sp,-0xb0 with a large local area (saves at 0xa8..0x98). Ours is -0x38 with sp18 as a single s32, so sp18 must be a big char buffer (sprintf destination), not an int. (2) Address bases are wrong: the target loads D_8008B3A4 with lui/addiu and reads fields at +0x18 and +0x24/+0x34 from that base; ours emits D_8008B3BC and reads at a different offset. Declare D_8008B3A4 as a struct and use its fields. (3) D_8008C250 and D_8008C260 are one struct: the target writes shorts at +0x10 and +0x12 from &D_8008C250. Ours uses two separate shorts. Fix the layout first. (4) The target sets $a0 = &sp18 before the sprintf calls, so temporaries ordering differs. Next step: declare the D_8008B3A4 and D_8008C250 structs from their observed offsets, make sp18 a char[0x60]-sized buffer, recompile with sn-n64-281, and check the frame size row. Do not start with register tweaks.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196148.266936,
+  "score_before": 32192,
+  "score_after": 32192
+ },
+ {
+  "function": "func_800263F0",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 20638 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 32047 under its own settings, so func_800263F0 now builds with it (this function only; score 20638). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269342.024881,
+  "score_before": 32047,
+  "score_after": 20638
+ },
+ {
+  "function": "func_800263F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and not worked; no compile run. Candidate C is an m2c draft with broken constructs (shadowed casts, C89 declaration-after-statement inside cases, unresolved __repair_literal). Start from a fresh clean draft.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278764.82279,
+  "score_before": 9956,
+  "score_after": 9956
+ },
+ {
+  "function": "func_800263F0",
+  "text": "Stalled at saved best 4467d55dd8da1bcbaf0d (6055, 88.9%). Full clean C from the assembly: arms A/B/C, 6-case switch on D_8007DA40 and shared tail are present. Tried without gain: p+0x24 ordering in arm A (6210 to 6055, kept); sprintf-from-p variant (6430); rec from p+4 after the call (6131); local repairs (none under 6055; the u8 sp18 variant is 9802). Still open: target keeps p=B3A4+0x24 in s0 across arm A; the compiler folds it into offsets. About 41 target-only instructions in the arm C/switch region, not yet located with last_diff. Jump-table data at D_800761F8 is off by a constant, expected to follow once code length matches. Next step: run last_diff from instruction 300 to find the 41 missing instructions before changing the switch shape again.",
+  "by": "claude-haiku-69",
+  "created_at": 1797284112.007078,
+  "score_before": 20638,
+  "score_after": 6055,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:aba4e93958dee8638354476e7136da53a1ab28a601fdb2465eb873f172b72c39"
  }
 ]
