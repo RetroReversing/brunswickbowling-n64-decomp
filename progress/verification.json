@@ -159557,6 +159557,80 @@
    "vram": 2147656332,
    "unit": "code_8000EBB0_02A28C",
    "mode": "rom"
+  },
+  "copyPlayerEntriesToSave": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "bd3dd1db7b8fbc3fcc45fb8e579c16f06bb2cdcddec49f6b099754ed2f34b372",
+   "recorded_at": 1798171019.848999,
+   "attempt_id": 184683633708,
+   "source_sha256": "7ee9f59fde8dc55e06adeebd489d52f644fbcc1f3d32c0718a94b65fa40ebf41",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "d214c89e88ed4d9e5ed5ae667b7051eb16bb7b529551ed27259c2d44f1ecd610",
+   "relocations_sha256": "b9a6c561e30e04c4e0340d19282274408f09a9b2bfee4f7d2cb3b95fde3f729c",
+   "vram": 2147617704,
+   "unit": "code_8000EBB0_020BA8",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -161611,7 +161685,8 @@
   "685e3552486f493242e4d7a222260e7ebea1c041644b0a9c192ee46802137a27": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8001DAD8();\ns32 initMenuRecord();\ns32 func_80023634();\ns32 initFaceSprites();\ns32 freeObjectSpriteGroup();\nextern char D_80075304[];\nextern char D_8007531C[];\nextern char D_80075334[];\n\nextern char D_800834E0[];\nextern char D_80083534[];\nextern char selectMenuList[];\nextern s32 D_800835DC;\nextern s32 D_800835E0;\nextern s32 selectMenuListPtr;\nextern s32 selectMenuOwner;\nextern char scoreScreenObj[];\n\nextern s32 gotoMapSpecial;\nextern s32 addPlayerByConfigId;\nextern s32 setPendingVoiceValue;\n\ntypedef struct {\n    char pad0[0x50];\n    s32 m50;\n} Rec_func_8001DBF4_arg0;\ntypedef struct {\n    s32 m0;\n    s32 m4;\n    void *m8;\n    s32 mC;\n} Rec_func_8001DBF4_var_a0;\n\ntypedef struct { s32 id; char pad[0x14]; } Cfg;\ntypedef struct { s32 m0; s32 m4; void *m8; s32 mC; } Ent;\nextern Cfg playerConfigs[];\nextern Ent bowlerMenuEntries[];\n\n/* Sets up one of the three bowler select menus: fills the seven entries from the player configs, picks the callback for each entry by menu, and shows the menu. The Bio menu also gets the score screen sprites. */\nvoid initBowlerSelectMenu(void *menu) {\n    s32 i;\n\n    initMenuRecord(menu);\n    D_800835DC = -2;\n    (((Rec_func_8001DBF4_arg0 *) menu)->m50) = -1;\n    D_800835E0 = -1;\n    for (i = 0; i < 7; i++) {\n        bowlerMenuEntries[i].m0 = playerConfigs[i].id;\n        if (menu == selectMenuList) {\n            bowlerMenuEntries[i].m4 = -1;\n        } else {\n            bowlerMenuEntries[i].m4 = selectMenuListPtr;\n        }\n        if (menu == D_800834E0) {\n            bowlerMenuEntries[i].m8 = &gotoMapSpecial;\n        } else if (menu == D_80083534) {\n            bowlerMenuEntries[i].m8 = &addPlayerByConfigId;\n        } else if (menu == selectMenuList) {\n            bowlerMenuEntries[i].m8 = &setPendingVoiceValue;\n        }\n        bowlerMenuEntries[i].mC = 0x16;\n    }\n    if (menu == D_800834E0) {\n        func_80023634(menu, D_80075304, bowlerMenuEntries, 7, selectMenuOwner, 0);\n    } else if (menu == D_80083534) {\n        func_80023634(menu, D_8007531C, bowlerMenuEntries, 7, selectMenuOwner, 0);\n    } else if (menu == selectMenuList) {\n        func_80023634(menu, D_80075334, bowlerMenuEntries, 7, selectMenuOwner, 0);\n        freeObjectSpriteGroup(scoreScreenObj);\n        initFaceSprites(scoreScreenObj);\n    }\n    func_8001DAD8(menu);\n}",
   "f2962485d459d5281ed25ef95ce07ee81d588feac3ccbf0ffff5e7ff9f7e9a96": "s32 stringCompare(const u8 *lhs, const u8 *rhs);\n\ntypedef struct { u16 unk0; u16 count; u16 first; u16 unk6; u16 name; u16 unkA; } Row;\ntypedef struct { u16 x; u16 y; u16 z; u16 flags; u8 pad[8]; } Tile;\ntypedef struct { char name[32]; } Name;\ntypedef struct {\n    u8 pad0[8]; u32 rowCount; u8 padC[4]; u32 nameCount; u8 pad14[0xC];\n    Tile *tiles; u8 pad24[4]; Row *rows; u16 *list; Name *names; u8 pad34[0x24]; u16 *bases;\n} Data;\ntypedef struct { u8 pad[200]; Data *data; } Obj;\n\n/* Moves every tile in the rows named `name` by (dx, dy, dz). Pass 0 moves each tile once and marks it with flag 8 so shared tiles don't move twice; pass 1 clears the marks. */\nvoid moveNamedTiles(Obj *obj, u8 *name, u16 dx, u16 dy, u16 dz) {\n    s32 pass;\n    s32 i;\n    s32 j;\n\n    for (pass = 0;; pass++) {\n        if (pass < 2) {\n            for (i = 0;; i++) {\n                if (i < obj->data->rowCount) {\n                    if (obj->data->rows[i].name < obj->data->nameCount\n                        && stringCompare((u8 *) obj->data->names[obj->data->rows[i].name].name, name) == 0) {\n                        u16 *list = &obj->data->list[obj->data->rows[i].first];\n                        Tile *tiles = &obj->data->tiles[obj->data->bases[i]];\n\n                        for (j = 0; j < obj->data->rows[i].count; j++) {\n                            s32 k = *list++;\n                            if (pass == 0) {\n                                Tile *t = (Tile *) ((k << 4) + (s32) tiles);\n                                if (!(t->flags & 8)) {\n                                    t->flags |= 8;\n                                    t->x += dx;\n                                    t->y += dy;\n                                    t->z += dz;\n                                }\n                            } else {\n                                tiles[k].flags &= ~8;\n                            }\n                        }\n                    }\n                    continue;\n                }\n                break;\n            }\n            continue;\n        }\n        break;\n    }\n}",
   "cebc1fdb886f87086295599df3524740de9d895895ca50a66bb5e76ac9d32879": "s32 normalizeVec3d();\nextern f64 D_800734A0;\nextern f64 D_800734A8;\nextern char D_8007C508[];\n\ntypedef struct Rec_func_80010A28_a1 {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n} Rec_func_80010A28_a1;\ntypedef struct Rec_func_80010A28_a2 {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n} Rec_func_80010A28_a2;\ntypedef struct Rec_func_80010A28_rec {\n    u8 pad0[0x18];\n    f64 m18;\n    f64 m20;\n    f64 m28;\n    u8 pad30[0x20];\n    f64 m50;\n    f64 m58;\n    f64 m60;\n    f64 m68;\n    f64 m70;\n    f64 m78;\n} Rec_func_80010A28_rec;\n\n/* Applies a contact between two vectors to the body at index: the cross product of the two vectors becomes a torque on the body's spin, and the second vector moves its position. */\nvoid applyContactTorque(s32 index, void *vecA, void *vecB)\n{\n    s32 recOffset;\n    f64 cross[3];\n    f64 spinTerm;\n    f64 spinGain;\n    Rec_func_80010A28_rec *body;\n    Rec_func_80010A28_a1 *a1;\n    Rec_func_80010A28_a2 *a2;\n\n    a1 = (char *)vecA;\n    a2 = (char *)vecB;\n    recOffset = index * 0xC8;\n    normalizeVec3d(recOffset + (s32)D_8007C508);\n    cross[0] = (a1->m8 * a2->m10) - (a1->m10 * a2->m8);\n    cross[1] = (a1->m10 * a2->m0) - (a1->m0 * a2->m10);\n    cross[2] = (a1->m0 * a2->m8) - (a1->m8 * a2->m0);\n    body = (char *)D_8007C508 - 0x18 + recOffset;\n    spinTerm = ((body->m18 * cross[0]) + (body->m20 * cross[1]) + (body->m28 * cross[2])) * D_800734A0;\n    spinGain = D_800734A8;\n    body->m68 += spinTerm * body->m18;\n    body->m70 += spinTerm * body->m20;\n    body->m78 += spinTerm * body->m28;\n    body->m68 += cross[0] * spinGain;\n    body->m70 += cross[1] * spinGain;\n    body->m78 += cross[2] * spinGain;\n    body->m50 += a2->m0;\n    body->m58 += a2->m8;\n    body->m60 += a2->m10;\n}",
-  "5888eb070a5e7cd9bf717a511e36193eb5b7b18f9ec62d351c419aabf6e0bed8": "typedef struct Link { struct Link *next; struct Link *prev; } Link;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct Obj {\n    Link link;\n    char pad8[0x10];\n    u16 cur;\n    s16 prev;\n    s16 alt;\n    s16 pad1E;\n    void *item;\n    s32 voice;\n    s32 clear28;\n    s32 clear2C;\n    s32 clear30;\n    s32 value;\n    s32 arg38;\n} Obj;\ntypedef struct Menu {\n    char head[0x20];\n    char rec[0x58E];\n    u16 sel;\n} Menu;\n\nextern Menu blinkListHead;\nextern char gameState[];\nextern char D_8008A328[];\nextern char D_8008ABE0[];\nextern char D_8008B470[];\nextern char pendingVoice[];\nextern s32 D_80082DAC;\nextern s32 D_80092524;\nextern s32 D_800925F0;\nextern s32 D_80092788;\nextern s32 D_80092854;\nextern s32 blinkActive;\nextern s16 blinkValue;\n\nvoid listInsertAfter(void *item, void **head);\nvoid blinkListProcess(void *);\nvoid setupPins(s32, s32);\nvoid resetFrameCounters(void *);\nvoid setupObjectFromRecord(void *, void *, s32);\nvoid setCurrentCamera(s32);\nvoid placeCountTile(void *, s32);\nvoid finishPendingVoice(void *, s32);\n\nstatic __inline__ char *nodeLinkOf(char *node)\n{\n    return node + 8;\n}\n\n/* Finishes a slot timeout: unlinks the slot from its list, moves its item into the game state list, selects the slot's current entry and resets the blink and camera state. */\nvoid finishSlotTimeout(Obj *slot)\n{\n    Slot slots[5];\n    void *headLink;\n    s32 i;\n    s32 value;\n    void *item;\n\n    slot->link.next->prev = slot->link.prev;\n    slot->link.prev->next = slot->link.next;\n    item = slot->item;\n    slots[1].p = item;\n    slots[4].p = item;\n    slots[3].p = item;\n    headLink = nodeLinkOf(gameState);\n    listInsertAfter(item, &headLink);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n\n    blinkListHead.sel = slot->cur;\n    if ((s16)slot->cur != slot->prev) {\n        blinkListProcess(&blinkListHead);\n        setupPins((s16)slot->cur, 0);\n        for (i = 0; i < 6; i++) {\n            resetFrameCounters(&D_8008A328[i * 0x18]);\n        }\n    } else {\n        setupPins(slot->alt, 0);\n    }\n    setupObjectFromRecord(D_8008B470, blinkListHead.rec, 0);\n    do {\n        D_80082DAC = 1;\n    } while (0);\n    if (slot->clear28 == 0) {\n        D_80092524 = 0;\n        D_800925F0 = 0;\n    }\n    if (slot->clear2C == 0) {\n        D_80092788 = 0;\n    }\n    if (slot->clear30 == 0) {\n        blinkActive = 0;\n    }\n    do {\n        D_80092854 = 1;\n    } while (0);\n    setCurrentCamera(slot->arg38);\n    value = slot->value;\n    blinkValue = value;\n    placeCountTile(D_8008ABE0, (s16)value);\n    if (slot->voice != 0) {\n        finishPendingVoice(pendingVoice, 1);\n    }\n    blinkListProcess(&blinkListHead);\n}"
+  "5888eb070a5e7cd9bf717a511e36193eb5b7b18f9ec62d351c419aabf6e0bed8": "typedef struct Link { struct Link *next; struct Link *prev; } Link;\ntypedef struct Slot { void *p; s32 pad; } Slot;\ntypedef struct Obj {\n    Link link;\n    char pad8[0x10];\n    u16 cur;\n    s16 prev;\n    s16 alt;\n    s16 pad1E;\n    void *item;\n    s32 voice;\n    s32 clear28;\n    s32 clear2C;\n    s32 clear30;\n    s32 value;\n    s32 arg38;\n} Obj;\ntypedef struct Menu {\n    char head[0x20];\n    char rec[0x58E];\n    u16 sel;\n} Menu;\n\nextern Menu blinkListHead;\nextern char gameState[];\nextern char D_8008A328[];\nextern char D_8008ABE0[];\nextern char D_8008B470[];\nextern char pendingVoice[];\nextern s32 D_80082DAC;\nextern s32 D_80092524;\nextern s32 D_800925F0;\nextern s32 D_80092788;\nextern s32 D_80092854;\nextern s32 blinkActive;\nextern s16 blinkValue;\n\nvoid listInsertAfter(void *item, void **head);\nvoid blinkListProcess(void *);\nvoid setupPins(s32, s32);\nvoid resetFrameCounters(void *);\nvoid setupObjectFromRecord(void *, void *, s32);\nvoid setCurrentCamera(s32);\nvoid placeCountTile(void *, s32);\nvoid finishPendingVoice(void *, s32);\n\nstatic __inline__ char *nodeLinkOf(char *node)\n{\n    return node + 8;\n}\n\n/* Finishes a slot timeout: unlinks the slot from its list, moves its item into the game state list, selects the slot's current entry and resets the blink and camera state. */\nvoid finishSlotTimeout(Obj *slot)\n{\n    Slot slots[5];\n    void *headLink;\n    s32 i;\n    s32 value;\n    void *item;\n\n    slot->link.next->prev = slot->link.prev;\n    slot->link.prev->next = slot->link.next;\n    item = slot->item;\n    slots[1].p = item;\n    slots[4].p = item;\n    slots[3].p = item;\n    headLink = nodeLinkOf(gameState);\n    listInsertAfter(item, &headLink);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n\n    blinkListHead.sel = slot->cur;\n    if ((s16)slot->cur != slot->prev) {\n        blinkListProcess(&blinkListHead);\n        setupPins((s16)slot->cur, 0);\n        for (i = 0; i < 6; i++) {\n            resetFrameCounters(&D_8008A328[i * 0x18]);\n        }\n    } else {\n        setupPins(slot->alt, 0);\n    }\n    setupObjectFromRecord(D_8008B470, blinkListHead.rec, 0);\n    do {\n        D_80082DAC = 1;\n    } while (0);\n    if (slot->clear28 == 0) {\n        D_80092524 = 0;\n        D_800925F0 = 0;\n    }\n    if (slot->clear2C == 0) {\n        D_80092788 = 0;\n    }\n    if (slot->clear30 == 0) {\n        blinkActive = 0;\n    }\n    do {\n        D_80092854 = 1;\n    } while (0);\n    setCurrentCamera(slot->arg38);\n    value = slot->value;\n    blinkValue = value;\n    placeCountTile(D_8008ABE0, (s16)value);\n    if (slot->voice != 0) {\n        finishPendingVoice(pendingVoice, 1);\n    }\n    blinkListProcess(&blinkListHead);\n}",
+  "7ee9f59fde8dc55e06adeebd489d52f644fbcc1f3d32c0718a94b65fa40ebf41": "typedef struct { u8 b[0x50]; } Entry;\ntypedef struct { u8 pad0[8]; u8 key[2]; u8 pad[0x1C4 - 10]; } PlayerRec;\ntypedef struct { u8 pad0[0x12BC]; Entry mine[6]; u8 pad1[0x168A - 0x12BC - 6 * 0x50]; Entry table[15]; } Save;\n\ns32 getPakEntry(s32, s32);\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\n\nstatic __inline__ s32 isEmpty(u8 *e)\n{\n    return e[0] == 0 && e[1] == 0;\n}\n\nstatic __inline__ s32 sameKey(u8 *e, PlayerRec *q, u8 *k)\n{\n    return e[0] == q->key[0] && e[1] == k[1];\n}\n\n/* For each player record, finds the save table entry with the same key and copies that player's own entry into it. Stops searching a player at the first empty entry. */\nvoid copyPlayerEntriesToSave(Save *save)\n{\n    s32 i;\n    s32 j;\n    s32 n;\n    u8 *ent;\n    PlayerRec *p;\n    u8 *key;\n\n    n = pakSlotIndex;\n    i = 0;\n    while (1) {\n        if (i >= n) {\n            break;\n        }\n        j = 0;\n        p = &playerRecs[i];\n        key = p->key;\n        while (1) {\n            if (j >= 15) {\n                break;\n            }\n            ent = (u8 *) getPakEntry((s32) save, j);\n            if (isEmpty(ent)) {\n                break;\n            }\n            if (sameKey(ent, p, key)) {\n                save->table[j] = save->mine[i];\n                break;\n            }\n            j++;\n        }\n        i++;\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
