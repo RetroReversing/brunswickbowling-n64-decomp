@@ -165236,6 +165236,76 @@
    "vram": 2147821248,
    "unit": "local_source_184683594870",
    "mode": "rom"
+  },
+  "tanF64": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "afc0b676e66f2eb733e7df4872191674eaa3a4a75067f6b0a4116bad30925255",
+   "recorded_at": 1798172939.464221,
+   "attempt_id": 184683633813,
+   "source_sha256": "c1e943c9ab7df9c2b3b5b81faba815228ed922a184ba5c06bdb0e73589cf5f06",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 441,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "4d89f02673b13757f717ea65656c13415341665323d69d418fb60edc0f90a5af",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594981",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "085d523807088e5fc2728f242f00778b22fa43e59e6a39bbb1a7c268e22481b4",
+   "relocations_sha256": "c23e2f45842ac0f80a4c289976299782e009bcfdf40df70f205e100857df127a",
+   "vram": 2147853496,
+   "unit": "local_source_184683594981",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -167390,7 +167460,8 @@
   "ac5fb81af5fffb8cf41ea31778e8c99832c0295902577174bfc5ad67b977ba60": "extern u8 *overlayBuffer;\nextern u8 *colorBufferAddrs[];\nextern u32 gfxBufferIndex;\n\n/* Copies the saved overlay block (0xC800 bytes) into the back colour buffer at offset 0x3E800, if an overlay is saved. */ void copyOverlayToBackBuffer(void) {\n    u8 *backBuffer;\n    u8 *overlay;\n\n    backBuffer = colorBufferAddrs[gfxBufferIndex ^ 1];\n    overlay = overlayBuffer;\n    if (overlay != 0) {\n        __builtin_memcpy(backBuffer + 0x3E800, overlay, 0xC800);\n    }\n}\n",
   "28b766c07c0907a39163c7dc27faa50478ed978a97cf3d7fb5c1d9fd0ddcc2a5": "typedef struct {\n    char pad0[0x50];\n    s32 mode;\n    char pad54[4];\n    s32 unk58;\n} BowlerMenu;\n\nextern u8 D_8008E850;\nextern s32 pakAddBowlerMode;\nextern u8 D_80078D04[];\nextern u8 D_80078D40[];\nextern u8 D_80078D78[];\nextern u8 D_80078DB0[];\nextern u8 D_80078DE8[];\nextern u8 pakMenuEntries[];\n\nvoid initMenuRecord(BowlerMenu *menu);\ns32 buildControllerPakMenu(BowlerMenu *menu);\nvoid initListMenu(BowlerMenu *menu, u8 *title, u8 *state, s32 arg3, s32 arg4, s32 arg5);\n\n/* Opens the controller pak bowler list for the menu's mode: picks the matching \"Select/Insert Controller\" title, records the mode, and builds the list. */ void openControllerPakMenu(BowlerMenu *menu) {\n    u8 *title = 0;\n\n    D_8008E850 = 0;\n    switch (menu->mode) {\n    case 6:\n        title = D_80078D04;\n        break;\n    case 5:\n        title = D_80078D40;\n        break;\n    case 3:\n        title = D_80078D78;\n        break;\n    case 4:\n        title = D_80078DB0;\n        break;\n    case 2:\n        title = D_80078DE8;\n        break;\n    }\n    pakAddBowlerMode = menu->mode;\n    initMenuRecord(menu);\n    initListMenu(menu, title, pakMenuEntries, buildControllerPakMenu(menu), menu->unk58, 0);\n}\n",
   "409c73bf62fea9f4234054c0ab4fed3fd22173a398098d36b58dc242845fec4c": "typedef struct { f64 x, y, z; } Vec3d;\ntypedef struct {\n    Vec3d pos;\n    Vec3d vel;\n    u8 pad30[0x18];\n    Vec3d spin;\n    Vec3d dir;\n    Vec3d up;\n    s32 active;\n} Camera;\nextern Camera ballState;\n\n/* Turns the ball's dir and up vectors by a small step about its spin vector (cross product; spin.y is not used). */\nvoid updateBallSpin(void) {\n    Camera *cam = &ballState;\n    Vec3d v;\n\n    v.x = -(cam->spin.z * cam->dir.y);\n    v.y = cam->spin.z * cam->dir.x - cam->spin.x * cam->dir.z;\n    v.z = cam->spin.x * cam->dir.y;\n    cam->dir.x += v.x;\n    cam->dir.y += v.y;\n    cam->dir.z += v.z;\n    v.x = -(cam->spin.z * cam->up.y);\n    v.y = cam->spin.z * cam->up.x - cam->spin.x * cam->up.z;\n    v.z = cam->spin.x * cam->up.y;\n    cam->up.x += v.x;\n    cam->up.y += v.y;\n    cam->up.z += v.z;\n}\n",
-  "75f1f88bce9bad10702b2f0534f729cb1d706d70e24e81eb7a80802a4b94ced9": "typedef struct { char pad[0x68]; short a; char pad2[0xF0 - 0x6A]; short b; } Cfg;\ns32 func_8004CF14();\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osCreateScheduler();\nvoid osScAddClient();\nvoid osCreateThread();\nvoid osStartThread();\nextern Cfg gfxTasks;\nextern char gfxScClient[];\nextern char gfxScheduler[];\nextern char gfxSchedStack[];\nextern char spTaskState[];\nvoid gfxMessageThreadMain();\n\n/* Sets up the graphics task thread: clears its state block, creates the message queue, creates the scheduler and adds its client, then starts the message loop thread. */\nvoid initGfxThread(void) {\n    gfxTasks.a = 2;\n    gfxTasks.b = 2;\n    func_8004CF14(spTaskState, 0, 0x2220);\n    osCreateMesgQueue(spTaskState + 0x21B0, spTaskState + 0x21C8, 0x10);\n    osCreateScheduler(gfxScheduler, gfxSchedStack, 0x32, 2, 1);\n    osScAddClient(gfxScheduler, gfxScClient, spTaskState + 0x21B0);\n    osCreateThread(spTaskState, 3, &gfxMessageThreadMain, 0, spTaskState + 0x21B0, 0x1E);\n    osStartThread(spTaskState);\n}\n"
+  "75f1f88bce9bad10702b2f0534f729cb1d706d70e24e81eb7a80802a4b94ced9": "typedef struct { char pad[0x68]; short a; char pad2[0xF0 - 0x6A]; short b; } Cfg;\ns32 func_8004CF14();\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osCreateScheduler();\nvoid osScAddClient();\nvoid osCreateThread();\nvoid osStartThread();\nextern Cfg gfxTasks;\nextern char gfxScClient[];\nextern char gfxScheduler[];\nextern char gfxSchedStack[];\nextern char spTaskState[];\nvoid gfxMessageThreadMain();\n\n/* Sets up the graphics task thread: clears its state block, creates the message queue, creates the scheduler and adds its client, then starts the message loop thread. */\nvoid initGfxThread(void) {\n    gfxTasks.a = 2;\n    gfxTasks.b = 2;\n    func_8004CF14(spTaskState, 0, 0x2220);\n    osCreateMesgQueue(spTaskState + 0x21B0, spTaskState + 0x21C8, 0x10);\n    osCreateScheduler(gfxScheduler, gfxSchedStack, 0x32, 2, 1);\n    osScAddClient(gfxScheduler, gfxScClient, spTaskState + 0x21B0);\n    osCreateThread(spTaskState, 3, &gfxMessageThreadMain, 0, spTaskState + 0x21B0, 0x1E);\n    osStartThread(spTaskState);\n}\n",
+  "c1e943c9ab7df9c2b3b5b81faba815228ed922a184ba5c06bdb0e73589cf5f06": "void cordicSinCos(f64, f64 *, f64 *);\n\n/* Returns tan(x) for a radian angle: reduces x to [-pi/2, pi/2] and divides the CORDIC sine by the cosine. Tiny reduced angles return the angle itself. */\nf64 tanF64(f64 angle) {\n    f64 sinVal;\n    f64 cosVal;\n    f64 reduced;\n    f64 turns;\n    s32 halfTurns;\n\n    turns = angle / 3.14159265358979323846;\n    halfTurns = (s32) (turns + (angle >= 0.0 ? 0.5 : -0.5));\n    reduced = angle - (f64) halfTurns * 3.14159265358979323846;\n    if (reduced < 1e-8 && reduced > -1e-8) {\n        return reduced;\n    }\n    cordicSinCos(reduced, &sinVal, &cosVal);\n    return sinVal / cosVal;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
