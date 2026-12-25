@@ -1561,7 +1561,19 @@
     "src/code_8000EBB0_010E04/func_80010E04.c": "98a74ea99e3a8d143fe4e95f77bba20a5886aa49115d4ddcb1e04762f07657ac",
     "src/code_8000EBB0_027C44/func_80027C44.c": "3cdc00b1ddded3addb61b0b18d36ebae69972b1f3aefd19854c4e85d38b94fc8",
     "src/code_8000EBB0_02FA24/func_8002FA24.c": "1cdfa0c3b341bb34688112da9c5beaabfe0034ae9f6370de631e29488e12d66f",
-    "src/code_80044808_070E00/func_80070E00.c": "49503496ba27a4b4db35c4a60d3544c964dbb90d898e7ffdd50bebc4e2308a7d"
+    "src/code_80044808_070E00/func_80070E00.c": "49503496ba27a4b4db35c4a60d3544c964dbb90d898e7ffdd50bebc4e2308a7d",
+    "src/code_8003C00C/func_8003F8BC.c": "b71338636024b2d44a72df2e46d38f0e78803369357f1ff32013263b822a4650",
+    "src/code_8000EBB0_0353F8/func_800353F8.cpp": "9b3b161393d308fbc0e2a1ca7b9c4080e95369bf5bfe3b6b4b60272c2fee5f6f",
+    "src/code_80044808_04D638/func_8004D638.c": "b6b6394da10489e1617f1cea93cefe8bf8a4a403f8e3d7b4faa5134ea903ef22",
+    "src/code_80003390/func_80007D34.c": "f4a07f0b5259e30829c93355034363f70558ffae186f445ce4b085ea1166477b",
+    "src/code_8000EBB0_030EF8/func_80030EF8.cpp": "652566b16da45b07bd7e44d2c35fbe329fdf7f0e0da75fe2011a0ddb976da959",
+    "src/code_80044808_04B5DC/func_8004B5DC.c": "60fc80104446f221d547178453532e3364e00b0df6fbaaa0c962ee2942bdf624",
+    "src/code_8000EBB0_0263F0/func_800263F0.c": "0617e37e79243a0327dc8c57b70a198c58a5926f516683dffff9b1dc1b1541bc",
+    "src/code_8000EBB0_016F8C/func_80016F8C.c": "ce05b6125730460077ddee1abc40d743635382d7837b880674f39e11afd3d90e",
+    "src/code_8000EBB0_032870/func_80032870.c": "35331941ed443c39586c5913d692b456b60a11a3fcce05aedbcd6d541201ac32",
+    "src/code_8000EBB0_0333B8/func_800333B8.c": "1fc170e44597eace3bde708bbf782968bfba2031c79d3fe0b17ac2f0f1c1f685",
+    "src/code_80003390/func_800077A4.c": "cc698d0260e1ed1846a979f643011bd53920eb7a139029acdefb5bb055e189fa",
+    "src/code_8000DD04/func_8000DD04.c": "ccfc53955bc5f295e91233b44d467ddd467a548a7be5af3cc2fe6bda9e04c6c5"
   },
   "accepted": [
     "GotoMapByID",
@@ -1767,6 +1779,7 @@
     "applyBallDeflection",
     "applyBallFriction",
     "applyBallPinSegmentContact",
+    "applyBallRollContact",
     "applyContactTorque",
     "applyDecayedOffset",
     "applyMasterVolume",
@@ -1806,6 +1819,7 @@
     "buildPakSaveMenu",
     "buildPakSelectMenu",
     "buildPlayerAssetName",
+    "buildPlayerCommentary",
     "buildPlayerMenuEntries",
     "buildPlayerRecord",
     "buildPlayerRoster",
@@ -1988,6 +2002,7 @@
     "drawTextGlyphs",
     "drawTextLine",
     "drawTourneySeasonLabel",
+    "drawWelcomeScreen",
     "dumpHeapRecords",
     "echoTextChar",
     "emitBlackFillRectDl",
@@ -3473,6 +3488,7 @@
     "handleBowlingRoll",
     "handleConfirmMessage",
     "handleGameEvent",
+    "handleLaneMenuButton",
     "handleListMenuMessage",
     "handleNameEntryBlink",
     "handleNameEntryMessage",
@@ -3874,6 +3890,7 @@
     "presentGfxFrameTask",
     "pressStartTick",
     "processAudioEvent",
+    "processScoreQueue",
     "projectPointToScreen",
     "promotePendingItem",
     "pushDrawQueueEntry",
@@ -4043,6 +4060,7 @@
     "resetVoiceTable",
     "resetVoices",
     "resolveEntryAssets",
+    "resolveFramePairContact",
     "resolveSkinsTurn",
     "resolveTiebreakRolls",
     "restartChannelVoice",
@@ -4094,6 +4112,7 @@
     "roundDigitString",
     "runBlinkListMenuItem",
     "runControllerPakCheck",
+    "runControllerPakMenu",
     "runGameSession",
     "runHudFrames",
     "runInitFunctions",
@@ -4235,7 +4254,10 @@
     "setupBowlerRegistryMenu",
     "setupCameraDisplayList",
     "setupControllerPakMenu",
+    "setupDisplay",
     "setupGameRound",
+    "setupLanePins",
+    "setupMatchPairings",
     "setupMenuRecord",
     "setupObjectFromRecord",
     "setupPins",
@@ -4298,6 +4320,7 @@
     "stepAnimEntryTable",
     "stepBallPhysics",
     "stepChannelSequence",
+    "stepFrameContact",
     "stepFrameRecords",
     "stepIndexByTwo",
     "stepLaneSprites",
@@ -4392,6 +4415,7 @@
     "updateOrthoMatrix",
     "updatePerspectiveMatrix",
     "updatePinPoses",
+    "updatePlacementMatrix",
     "updatePlayerAimInput",
     "updatePromptHud",
     "updateSavedBowlers",
@@ -4654,54 +4678,6 @@
     {
       "function": "driveThreadMain",
       "reason": "func_80055CB0: not identical yet"
-    },
-    {
-      "function": "stepFrameContact",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x7882 (in or after func_800077A4); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "applyBallRollContact",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x7E06 (in or after func_80007D34); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "resolveFramePairContact",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0xDDAE (in or after func_8000DD04); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "buildPlayerCommentary",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x171D2 (in or after func_80016F8C); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "drawWelcomeScreen",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x2686A (in or after func_800263F0); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "setupMatchPairings",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x310CA (in or after func_80030EF8); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "setupLanePins",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x3299E (in or after func_80032870); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "handleLaneMenuButton",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x33406 (in or after func_800333B8); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "runControllerPakMenu",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x356A2 (in or after func_800353F8); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "processScoreQueue",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x3F95E (in or after func_8003F8BC); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "updatePlacementMatrix",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4B656 (in or after func_8004B5DC); sizes 8388608 vs 8388608\n"
-    },
-    {
-      "function": "setupDisplay",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0x4D78A (in or after func_8004D638); sizes 8388608 vs 8388608\n"
     }
   ],
   "verified_build": true,
