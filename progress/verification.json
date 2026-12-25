@@ -162691,6 +162691,80 @@
    "vram": 2147631744,
    "unit": "code_8000EBB0_024280",
    "mode": "rom"
+  },
+  "createPakSaveFile": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "44f3d09a5ec822f99bffe804d589dd1159e91a28082e336a5c82d3e602ef2e19",
+   "recorded_at": 1798172296.253875,
+   "attempt_id": 184683633766,
+   "source_sha256": "a4773788d800aecb5eb307d139c8a60f8c38f6ded972f880f7cfb940bf85aa85",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 435,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594610",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "740c36f6e5b63d2070c806fd8f8fbd766b05dc646733e9351227ffa1898b9693",
+   "relocations_sha256": "43c519537b3df2f57dc4f16f7ba9f96acc1b38bd60baec2f54271f595f038a5f",
+   "vram": 2147747408,
+   "unit": "local_source_184683594610",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -164800,7 +164874,8 @@
   "8a294b970f01a13ce4929b20593230f6b428ecdf1aff072a656d979af3fd74b5": "typedef struct { u8 pad[0xA0]; s32 unkA0; u8 pad2[0xCC - 0xA4]; } Rec904A4;\ntypedef struct { u8 b[0x2C0]; } Block2C0;\ntypedef struct { u8 pad[0x2E]; Block2C0 current; Block2C0 saved; } State827A4;\nextern s8 D_80082D58[];\nextern s32 D_8008E9E0;\nextern s32 D_80092788[], D_800926BC[], D_80092524[], D_800925F0[];\nextern Rec904A4 D_800904A4[];\nextern u8 D_80082568[];\nextern State827A4 D_800827A4;\nextern u8 D_80082D70[];\nvoid setCurrentCamera(void *);\nvoid prepareRoll(void *);\n\n/* Resets the per-round state: clears the round flags and the ten frame records, sets the camera, restores the saved state and prepares the first roll. */ void resetRoundState(s32 *obj) {\n    s32 frame = 0;\n\n    D_80082D58[0] = 0;\n    obj[5] = 3;\n    obj[6] = D_8008E9E0;\n    D_80092788[0] = 1;\n    D_800926BC[0] = 1;\n    D_80092524[0] = 1;\n    D_800925F0[0] = 1;\n    while (1) {\n        if (frame < 10) {\n            D_800904A4[frame].unkA0 = 1;\n            frame++;\n        } else {\n            break;\n        }\n    }\n    setCurrentCamera(D_80082568);\n    {\n        State827A4 *state = &D_800827A4;\n        state->current = state->saved;\n    }\n    prepareRoll(D_80082D70);\n}\n",
   "5f594482642cc11f6d8ed2dacc226c4c228baa65ff0306f5aff62f66be03b93e": "typedef struct { char pad[0x50]; char *extra; char pad2[8]; } NameRec;\ntypedef struct { char d[0x2C]; } Extra;\ntypedef struct { char p0[0x1B8]; u8 flag; char p1[0xB]; } PlayerRec;\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\nextern s32 currentPlayer;\nextern NameRec playerNames[];\nextern NameRec *playerEntries[];\nextern char saveStream[];\nextern Extra D_8008AD48[];\nextern u8 D_8008E9D0;\n\ns32 startBowlerStream();\ns32 packPlayerRecord();\n\n/* Adds the next player from the pak slot list: makes that slot the current player, starts its bowler stream, copies the slot flag into its record and packs it. */\ns32 addPlayerFromPakSlot(s32 arg0) {\n    s32 playerIdx;\n    u8 slotFlag;\n\n    playerIdx = pakSlotIndex;\n    currentPlayer = playerIdx;\n    playerEntries[playerIdx] = &playerNames[playerIdx];\n    playerNames[playerIdx].extra = D_8008AD48[playerIdx].d;\n    pakSlotIndex = playerIdx + 1;\n    startBowlerStream(saveStream, arg0, &playerRecs[playerIdx], playerEntries[playerIdx]);\n    slotFlag = D_8008E9D0;\n    playerRecs[currentPlayer].flag = slotFlag;\n    packPlayerRecord(&playerNames[currentPlayer], &playerRecs[currentPlayer], 1);\n    return 1;\n}",
   "d56ea54c13a65e8f56ab2280483765a8c8dbfac5a3ba9bf15198913ae0d193f9": "struct Node;\ntypedef struct { struct Node *node; char dummy[0]; } Iter;\ntypedef struct Node { Iter next; Iter prev; } Node;\ntypedef struct { s16 delta; s16 index; void (*pfn)(void *, s32, void *); } VtEntry;\ntypedef struct { s32 unk0; char *vtbl; } Table;\ntypedef struct { char pad0[8]; Node head; } Menu;\ns32 setActiveObject();\ns32 applyAudioSettings();\ns32 removeNodeAndDrainList();\nextern Table spareSlotTable;\nextern Iter tempoCurrentEvent;\nextern u8 D_80089860;\nstatic __inline__ Iter list_begin(Node *l) { return l->next; }\nstatic __inline__ Iter list_end(Node *l) { return (Iter){ l }; }\nstatic __inline__ Iter iter_dec(Iter *i) { Node *n = i->node; i->node = n->prev.node; return (Iter){ n }; }\nstatic __inline__ void notify(Table *t) {\n    VtEntry *e = (VtEntry *)(t->vtbl + 8);\n    e->pfn((char *)t + e->delta, t->unk0, t);\n}\n\n/* Tempo menu message handler: 0x20B confirms and applies the audio settings, 0x209/0x20A apply and close, and 0x20F/0x210 move the selection up and down the tempo list. Only handles messages for its own menu id. */\ns32 handleTempoMenuMessage(Menu *menu, u8 menuId, s32 msg) {\n    Iter cur, tmp;\n    if (menuId == D_80089860) {\n        switch (msg) {\n        case 0x20B:\n            notify(&spareSlotTable);\n            applyAudioSettings(&spareSlotTable);\n            removeNodeAndDrainList(menu, 1);\n            break;\n        case 0x209:\n        case 0x20A:\n            applyAudioSettings(&spareSlotTable);\n            removeNodeAndDrainList(menu, 1);\n            break;\n        case 0x20F:\n            cur = tempoCurrentEvent;\n            if ((tmp = iter_dec(&cur)).node == list_begin(&menu->head).node) {\n                iter_dec(&cur);\n            }\n            setActiveObject(&tempoCurrentEvent, cur.node, 1);\n            break;\n        case 0x210:\n            cur = tempoCurrentEvent;\n            cur.node = cur.node->next.node;\n            if (cur.node == (tmp = list_end(&menu->head)).node) {\n                cur.node = list_begin(&menu->head).node;\n            }\n            setActiveObject(&tempoCurrentEvent, cur.node, 1);\n            break;\n        }\n    }\n    return 0;\n}",
-  "a6bdc606906b0ea37daea6df0b62ccc204afa21e4c6bb351b201fc2bba631e85": "typedef struct Node { struct Node *next; struct Node *prev; u8 pad8[0x10]; u16 y; } Node;\ntypedef struct { Node *next; Node *prev; } List;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { s16 delta; s16 index; void (*pfn)(void *); } VEntry;\ntypedef struct { u8 pad0[8]; List list; VEntry *vtbl; s16 cur; u8 pad16[2]; s32 active; s32 closing; s16 target; u8 pad22[0xA]; s32 last; } Panel;\nstatic __inline__ Iter list_end(List *l) { return (Iter){ (Node *)l }; }\ns32 absValue(s32);\nvoid promotePendingItem(void *);\nextern s32 entryQueue;\nextern s32 blinkTimer;\n\n/* Slides the tempo panel's rows toward the target. The step is proportional to the time since the last call, capped at 0xFA frames. When a close finishes it calls the close handler and promotes the pending queue item. */\ns32 stepTempoPanelSlide(Panel *panel) {\n    Iter it;\n    s32 elapsed;\n    s32 step;\n    s32 remain;\n    s32 move;\n\n    if (panel->active != 0) {\n        if (panel->last != 0) {\n            elapsed = blinkTimer - panel->last;\n            if (elapsed > 0xFA) {\n                elapsed = 0xFA;\n            }\n            step = (elapsed * 5) >> 3;\n            if (panel->closing == 0) {\n                step = -step;\n            }\n            remain = panel->cur - panel->target;\n            move = (absValue(step) < absValue(remain)) ? step : -remain;\n            for (it.node = panel->list.next; it.node != list_end(&panel->list).node; it.node = it.node->next) {\n                it.node->y += move;\n            }\n            panel->cur += move;\n            if (move == 0) {\n                if (panel->closing != 0) {\n                    panel->vtbl[10].pfn((u8 *)panel + panel->vtbl[10].delta);\n                    promotePendingItem(&entryQueue);\n                }\n                panel->active = 0;\n            }\n        }\n        panel->last = blinkTimer;\n    }\n    return 1;\n}"
+  "a6bdc606906b0ea37daea6df0b62ccc204afa21e4c6bb351b201fc2bba631e85": "typedef struct Node { struct Node *next; struct Node *prev; u8 pad8[0x10]; u16 y; } Node;\ntypedef struct { Node *next; Node *prev; } List;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { s16 delta; s16 index; void (*pfn)(void *); } VEntry;\ntypedef struct { u8 pad0[8]; List list; VEntry *vtbl; s16 cur; u8 pad16[2]; s32 active; s32 closing; s16 target; u8 pad22[0xA]; s32 last; } Panel;\nstatic __inline__ Iter list_end(List *l) { return (Iter){ (Node *)l }; }\ns32 absValue(s32);\nvoid promotePendingItem(void *);\nextern s32 entryQueue;\nextern s32 blinkTimer;\n\n/* Slides the tempo panel's rows toward the target. The step is proportional to the time since the last call, capped at 0xFA frames. When a close finishes it calls the close handler and promotes the pending queue item. */\ns32 stepTempoPanelSlide(Panel *panel) {\n    Iter it;\n    s32 elapsed;\n    s32 step;\n    s32 remain;\n    s32 move;\n\n    if (panel->active != 0) {\n        if (panel->last != 0) {\n            elapsed = blinkTimer - panel->last;\n            if (elapsed > 0xFA) {\n                elapsed = 0xFA;\n            }\n            step = (elapsed * 5) >> 3;\n            if (panel->closing == 0) {\n                step = -step;\n            }\n            remain = panel->cur - panel->target;\n            move = (absValue(step) < absValue(remain)) ? step : -remain;\n            for (it.node = panel->list.next; it.node != list_end(&panel->list).node; it.node = it.node->next) {\n                it.node->y += move;\n            }\n            panel->cur += move;\n            if (move == 0) {\n                if (panel->closing != 0) {\n                    panel->vtbl[10].pfn((u8 *)panel + panel->vtbl[10].delta);\n                    promotePendingItem(&entryQueue);\n                }\n                panel->active = 0;\n            }\n        }\n        panel->last = blinkTimer;\n    }\n    return 1;\n}",
+  "a4773788d800aecb5eb307d139c8a60f8c38f6ded972f880f7cfb940bf85aa85": "extern unsigned char pakHeaderBuffer;\ns32 pickUniquePairId();\ns32 nextRandom();\ns32 osPfsAllocateFile();\nextern char saveStream[];\nextern s32 blinkTimer;\nextern char D_8008EB00[];\nextern char D_8008EB10[];\nextern char pakFileHandles[];\nextern char controllerPaks[];\n\n/* Allocates the save file for controller pak pakIndex (game code 'NOWE', 0x3738 bytes) and writes a unique pair id into the pak header and the save stream. The pair id is XORed with a random key. A \"no space\" status (9) counts as success. */\ns32 createPakSaveFile(void *saveSlot, s32 pakIndex) {\n    u8 pairId[2];\n    s32 i;\n    s32 status;\n    u32 key;\n    u8 *src;\n    u8 *dst;\n\n    status = osPfsAllocateFile((pakIndex * 0x68) + controllerPaks, 0x3738, 0x4E4F5745, D_8008EB00, D_8008EB10, 0x3E00, (pakIndex * 4) + pakFileHandles);\n    if (status == 9) {\n        status = 0;\n    }\n    pickUniquePairId(saveStream, pairId);\n    dst = (u8 *) (saveStream + 0x1680);\n    key = blinkTimer ^ nextRandom();\n    i = 1;\n    src = pairId;\n    pairId[0] ^= key >> 8;\n    pairId[1] ^= key;\n    do {\n        *dst++ = *src++;\n        i -= 1;\n    } while (i != -1);\n    (&pakHeaderBuffer)[0] = pairId[0];\n    (&pakHeaderBuffer)[1] = pairId[1];\n    *(s32 *) ((u8 *) saveSlot + 4) = 1;\n    return status;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
