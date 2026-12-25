@@ -1,4 +1,3 @@
-
 typedef struct OptionMenu {
     s32 pad0[5];
     u8 **items;
@@ -12,24 +11,26 @@ typedef struct OptionMenu {
 void listInsertAfter(void *, void **);
 s32 measureTextWidth(s32 *, u8 *);
 extern void *D_8008BA98;
-extern s32 D_8008CEB0[];
+extern s32 panelFont[];
 typedef struct Slot { void *p; s32 pad; } Slot;
-static __inline__ void addToList(void *node, void *h) {
-    Slot slots[5];
+static __inline__ void addToList(void *node, void *listHead) {
+    Slot queueSlots[5];
     void *headLink;
-    slots[1].p = node;
-    slots[4].p = node;
-    slots[3].p = node;
-    headLink = h;
+    queueSlots[1].p = node;
+    queueSlots[4].p = node;
+    queueSlots[3].p = node;
+    headLink = listHead;
     listInsertAfter(node, &headLink);
-    slots[2].p = slots[3].p;
-    slots[0].p = slots[1].p;
+    queueSlots[2].p = queueSlots[3].p;
+    queueSlots[0].p = queueSlots[1].p;
 }
+
+/* Stores the item list on an option menu, sizes it from the widest item and the item count, and adds it to the option list. */
 void initOptionMenu(OptionMenu *self, u8 **items) {
-    s32 w;
+    s32 textWidth;
     u8 *text;
-    s32 wd;
-    s32 ht;
+    s32 maxWidth;
+    s32 height;
     OptionMenu *m;
     self->items = items;
     self->value3C = 0;
@@ -40,18 +41,18 @@ void initOptionMenu(OptionMenu *self, u8 **items) {
     for (;;) {
         text = self->items[self->count];
         if (text != 0) {
-            w = measureTextWidth(D_8008CEB0, text);
-            { s32 x = self->width; if (x < w) x = w; self->width = x; }
+            textWidth = measureTextWidth(panelFont, text);
+            { s32 x = self->width; if (x < textWidth) x = textWidth; self->width = x; }
             self->count++;
             continue;
         }
         break;
     }
-    wd = self->width;
+    maxWidth = self->width;
     m = self;
-    m->width = (wd + 0x53) & ~3;
-    ht = m->count;
-    m->height = (ht - 1) * 0xF + 0x36;
+    m->width = (maxWidth + 0x53) & ~3;
+    height = m->count;
+    m->height = (height - 1) * 0xF + 0x36;
     do { } while (0);
     addToList(m, D_8008BA98);
 }

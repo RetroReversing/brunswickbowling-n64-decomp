@@ -10860,48 +10860,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:382c649204d9d33e2ead131aeeead8d03309a65fa103ca9a0fe33f183b6d193c"
  },
  {
-  "function": "initOptionMenu",
-  "text": "Profile probe: this saved C scores 1107 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1352 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345546.6486871,
-  "score_before": 1352,
-  "score_after": 1107
- },
- {
-  "function": "initOptionMenu",
-  "text": "Move-on reached 4/4; best remains 730, no exact match. Mandatory current KMC2.7.2 O2 baseline was 1352. Faithful local stack aggregate matching target offsets +0x10..+0x38, with a head pointer passed to matched func_8001C210(s32*,s32**), restored the target -0x50 frame and stack stores and improved 1352\u2192735. Hoisting the real D_8008CEB0 table pointer into a live local improved 735\u2192730; this is the saved best. Pointer-correct D_8008BA98/sentinel, func_80039BC4(s32*,u8*) prototype, direct output alias, s32* arg0 and u8** pointer-table parameter did not change score. Full typed object layout worsened to 1480. Removing the duplicate arg0 alias worsened to 844; a local output alias had no effect. try_local_repairs had no untried spill_normalization/stack_padding variants. Bounded prove_chain all-family scored 243/306 children, no improvement; fp-flip scored 243/306, no improvement. Official SN64 GCC 2.8.1 O2 diagnostic on original baseline scored 1107 (trial 99d0c00a8428237cebd8). On the improved 730 local-table source it scored 500 (f730a9de368bd59dfdce); direct-global call patch scored 489 (fa41bd5e10e69891d59e), and early-exit guard variant remained 489 (e47eb45c4c5e42eb2ac0). Do not apply these non-exact profiles. KMC is the compiler map for this function. Remaining evidence: target keeps s1 as the high D_8008CEB0 base and uses addiu a0,s1,%lo(D_8008CEB0) in the call delay; direct-global SN form loads the high part in a0's branch delay instead, while local pointer form materializes the low part early. SN mismatch is mostly this register/branch-delay and frame/save discrepancy; best faithful KMC source is the local table pointer plus aggregate stack.",
-  "by": "manual-558b38626af44547",
-  "created_at": 1796974397.957615,
-  "score_before": 1431,
-  "score_after": 730,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eeae11502db3d202ac3a4b5b394c19c4b6a44ea657218ff64fe8534a81653350"
- },
- {
-  "function": "initOptionMenu",
-  "text": "Profile probe: this saved C scores 489 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002125.058439,
-  "score_before": 730,
-  "score_after": 489,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eeae11502db3d202ac3a4b5b394c19c4b6a44ea657218ff64fe8534a81653350"
- },
- {
-  "function": "initOptionMenu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under SN64 profile (sn-n64-281 -G0 -mips3 -O2 ...), the saved draft with D_8008CEB0 inlined into the func_80039BC4 call scores 489 (91.7%); with a local `table` it scores 500 (91.5%). Remaining diffs: (1) target hoists lui %hi(D_8008CEB0) into s1 in the prologue and uses addiu a0,s1,%lo at each call, which needs s1 saved (frame 0x50, sw s1 0x44); ours uses lui/addiu inside the loop and a 0x48 frame; (2) stack slots: ra at 0x48 in target vs 0x44 in ours (consistent with the missing s1 slot); (3) target's final loop-end store order. Next step: keep the high half of D_8008CEB0 live in a register across the loop (a pointer variable assigned once before loop_1, referenced by the call as the full address), so the frame grows to 0x50 and the call site uses addiu a0,s1,lo. Judge under the sn-n64-281 profile with try_compiler, not the default.",
-  "by": "claude-haiku-69",
-  "created_at": 1797207906.583263,
-  "score_before": 730,
-  "score_after": 730
- },
- {
-  "function": "initOptionMenu",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 500 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 730 under its own settings, so func_80021DD0 now builds with it (this function only; score 500). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267917.348963,
-  "score_before": 730,
-  "score_after": 500
- },
- {
   "function": "func_800284A8",
   "text": "Profile probe: this saved C scores 7753 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 13246 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20727,47 @@
   "created_at": 1797284492.3452458,
   "score_before": 730,
   "score_after": 3335
+ },
+ {
+  "function": "initOptionMenu",
+  "text": "Profile probe: this saved C scores 1107 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1352 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345546.6486871,
+  "score_before": 1352,
+  "score_after": 1107
+ },
+ {
+  "function": "initOptionMenu",
+  "text": "Move-on reached 4/4; best remains 730, no exact match. Mandatory current KMC2.7.2 O2 baseline was 1352. Faithful local stack aggregate matching target offsets +0x10..+0x38, with a head pointer passed to matched func_8001C210(s32*,s32**), restored the target -0x50 frame and stack stores and improved 1352\u2192735. Hoisting the real D_8008CEB0 table pointer into a live local improved 735\u2192730; this is the saved best. Pointer-correct D_8008BA98/sentinel, func_80039BC4(s32*,u8*) prototype, direct output alias, s32* arg0 and u8** pointer-table parameter did not change score. Full typed object layout worsened to 1480. Removing the duplicate arg0 alias worsened to 844; a local output alias had no effect. try_local_repairs had no untried spill_normalization/stack_padding variants. Bounded prove_chain all-family scored 243/306 children, no improvement; fp-flip scored 243/306, no improvement. Official SN64 GCC 2.8.1 O2 diagnostic on original baseline scored 1107 (trial 99d0c00a8428237cebd8). On the improved 730 local-table source it scored 500 (f730a9de368bd59dfdce); direct-global call patch scored 489 (fa41bd5e10e69891d59e), and early-exit guard variant remained 489 (e47eb45c4c5e42eb2ac0). Do not apply these non-exact profiles. KMC is the compiler map for this function. Remaining evidence: target keeps s1 as the high D_8008CEB0 base and uses addiu a0,s1,%lo(D_8008CEB0) in the call delay; direct-global SN form loads the high part in a0's branch delay instead, while local pointer form materializes the low part early. SN mismatch is mostly this register/branch-delay and frame/save discrepancy; best faithful KMC source is the local table pointer plus aggregate stack.",
+  "by": "manual-558b38626af44547",
+  "created_at": 1796974397.957615,
+  "score_before": 1431,
+  "score_after": 730,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eeae11502db3d202ac3a4b5b394c19c4b6a44ea657218ff64fe8534a81653350"
+ },
+ {
+  "function": "initOptionMenu",
+  "text": "Profile probe: this saved C scores 489 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002125.058439,
+  "score_before": 730,
+  "score_after": 489,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eeae11502db3d202ac3a4b5b394c19c4b6a44ea657218ff64fe8534a81653350"
+ },
+ {
+  "function": "initOptionMenu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under SN64 profile (sn-n64-281 -G0 -mips3 -O2 ...), the saved draft with D_8008CEB0 inlined into the func_80039BC4 call scores 489 (91.7%); with a local `table` it scores 500 (91.5%). Remaining diffs: (1) target hoists lui %hi(D_8008CEB0) into s1 in the prologue and uses addiu a0,s1,%lo at each call, which needs s1 saved (frame 0x50, sw s1 0x44); ours uses lui/addiu inside the loop and a 0x48 frame; (2) stack slots: ra at 0x48 in target vs 0x44 in ours (consistent with the missing s1 slot); (3) target's final loop-end store order. Next step: keep the high half of D_8008CEB0 live in a register across the loop (a pointer variable assigned once before loop_1, referenced by the call as the full address), so the frame grows to 0x50 and the call site uses addiu a0,s1,lo. Judge under the sn-n64-281 profile with try_compiler, not the default.",
+  "by": "claude-haiku-69",
+  "created_at": 1797207906.583263,
+  "score_before": 730,
+  "score_after": 730
+ },
+ {
+  "function": "initOptionMenu",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 500 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 730 under its own settings, so func_80021DD0 now builds with it (this function only; score 500). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267917.348963,
+  "score_before": 730,
+  "score_after": 500
  }
 ]
