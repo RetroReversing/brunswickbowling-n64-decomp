@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern M2C_UNK playerNames;
 extern u8 playerOrder;
 
-/* Finds a player's position in playerOrder and returns that player's record and round values through the out pointers; outIsLead is set when the player is the match leader. */ void getPlayerRoundInfo(void *match, s32 playerId, u16 *outOrder, void **outRec, u16 *outField30, u16 *outField32, u16 *outField34, u16 *outField36, u16 *outField3C, u16 *outField38, s32 *outIsLead, s32 *outField28) {
+/* Finds a player's position in playerOrder and returns that player's record and round values through the out pointers; outAtExpectedSlot is set when the player sits at the slot the match expects. */ /* Finds a player's position in playerOrder and returns that player's record and round values through the out pointers; outIsLead is set when the player is the match leader. */ void getPlayerRoundInfo(void *match, s32 playerId, u16 *outOrder, void **outRec, u16 *outField30, u16 *outField32, u16 *outField34, u16 *outField36, u16 *outField3C, u16 *outField38, s32 *outAtExpectedSlot, s32 *outField28) {
     s32 idByte;
     s32 unusedV0;
     s32 minus_one;
@@ -39,14 +39,14 @@ extern u8 playerOrder;
     *outRec = rec;
     *outField38 = M2C_FIELD(rec, u16 *, 0x38);
     *outField28 = M2C_FIELD(rec, s32 *, 0x28);
-    *outIsLead = 0;
+    *outAtExpectedSlot = 0;
     if (M2C_FIELD(match, s32 *, 0x44) < 4) {
         if ((s16) *outOrder == (M2C_FIELD(match, s32 *, 0x78) * 2) + 5) {
-            *outIsLead = 1;
+            *outAtExpectedSlot = 1;
         }
     } else {
         if ((s16) *outOrder == 4) {
-            *outIsLead = 1;
+            *outAtExpectedSlot = 1;
         }
     }
     minus_one = -1;
