@@ -157630,6 +157630,80 @@
    "vram": 2147671344,
    "unit": "code_8000EBB0_02DD30",
    "mode": "rom"
+  },
+  "inflateFixedBlock": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "acb72a6854cca3acea5583075863e8d862eceff4769d803cd4ad0338976efef7",
+   "recorded_at": 1798170024.367466,
+   "attempt_id": 184683633679,
+   "source_sha256": "08d26a903454bf73daf834aa2321a8f2f389817169fadb4fa13d93bae157676a",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 444,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594888",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "cc6f33a92f002404bdc41e20a45c779669e68aac6f37b6e9a98f34e83d7d097a",
+   "relocations_sha256": "5a907e8ab32139ab9300b5a1785e5a266f122627b28802775274c856390c530f",
+   "vram": 2147826508,
+   "unit": "local_source_184683594888",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -159655,7 +159729,8 @@
   "cd1936cd94a2525cca0f5a177a2a8e78a855aaeabd89a8da9292df06d7049a6d": "void drawCenteredBox(s32 arg0, s32 arg1, s32 arg2, s32 arg3);\nvoid drawTextLine(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);\nvoid emptySpriteHook(void);\nextern char D_8008CEB0[];\nextern char assignControllerText[];\nextern s32 hudRec[];\nextern void *hudSuppressFlag;\nextern void *D_8008ED84;\n\n/* Draws the controller-assign popup: a centred box with its text lines,\n * then the two labels under it. The HUD suppress state is saved before the\n * draw and restored after it. */\nvoid drawControllerAssignMenu(void *menuObj, void *arg1, void **arg2)\n{\n    s32 *menu = menuObj;\n    s32 lineIdx;\n    s32 lineY;\n    s32 labelY;\n\n    if (menu[19] != -1) {\n        menu[21] = hudRec[1];\n        menu[20] = (s32)hudSuppressFlag;\n        hudRec[1] = menu[19];\n        hudSuppressFlag = (void *)menu[19];\n    } else {\n        D_8008ED84 = 0;\n        hudSuppressFlag = 0;\n    }\n    if (menu[5] != 0) {\n        emptySpriteHook();\n        lineY = (0xF0 - menu[18]) >> 1;\n        drawCenteredBox(menu[17], menu[18], 0, 0);\n        lineIdx = 0;\n        lineY += 0xA;\n        if (menu[16] > 0) {\n            do {\n                drawTextLine(D_8008CEB0, 0, 1, 0x140, (s16)lineY, ((s32 *)menu[5])[lineIdx]);\n                lineY += 0xF;\n                lineIdx++;\n            } while (lineIdx < menu[16]);\n        }\n    }\n    { s32 u = ((0xF0 - menu[18]) >> 1); labelY = (menu[16] - 1) * 0xF + u; }\n    drawTextLine(assignControllerText, 0, 1, (s16)(0x140 - (menu[17] >> 2)),\n                  (s16)(labelY + 0x1E), menu[6]);\n    { s32 u = ((0xF0 - menu[18]) >> 1); labelY = (menu[16] - 1) * 0xF + u; }\n    drawTextLine(assignControllerText, 0, 1, (s16)((menu[17] >> 2) + 0x140),\n                  (s16)(labelY + 0x1E), menu[7]);\n    if (menu[19] != -1) {\n        D_8008ED84 = (void *)menu[21];\n        hudSuppressFlag = (void *)menu[20];\n    }\n}\n",
   "61959503de1a14bea15738ae169ddc678e0eb6086ba29bcbb1ec8f4db88ac46a": "typedef struct { f64 v[9]; } Pose;\ntypedef struct { u8 pad[0xA0]; s32 hidden; u8 pad2[0x28]; } Obj;\ntypedef struct { u8 pad[0x2FA]; s16 busy; s16 frame; u8 pad2[0x12]; u8 slot[10]; } Lane;\nvoid objBuildPoseMatrix(void *, void *, s32);\nextern u16 D_8007B214;\nextern u16 D_8007BB04[];\nextern u16 D_8007BB06;\nextern Pose *workBuffer;\nextern Obj D_800904A4[];\nextern Obj D_80090C9C[];\nextern Obj D_80091494[];\nextern Obj D_80091C8C[];\nextern Obj D_80092484;\n\n/* Resets the lane and sets up the ten pins: a standing pin gets its pose\n * matrices built from the next work slot, a fallen pin is hidden. The\n * standing mask is read from the top bit down. */\nvoid setupLanePins(Lane *lane)\n{\n    Pose pose;\n    s16 standingMask;\n    s32 poseSlot;\n    s32 pinIdx;\n\n    lane->busy = 1;\n    lane->frame = 0;\n    poseSlot = D_8007BB04[0];\n    standingMask = D_8007B214;\n    pinIdx = 0;\n    while (1) {\n        if (pinIdx >= 10) {\n            break;\n        }\n        standingMask <<= 1;\n        if (standingMask < 0) {\n            objBuildPoseMatrix(&D_800904A4[pinIdx], &workBuffer[poseSlot], 0);\n            D_800904A4[pinIdx].hidden = 0;\n            objBuildPoseMatrix(&D_80090C9C[pinIdx], &workBuffer[poseSlot], 1);\n            D_80090C9C[pinIdx].hidden = 0;\n            pose = workBuffer[poseSlot];\n            pose.v[6] = 1.0;\n            pose.v[8] = 0.0;\n            objBuildPoseMatrix(&D_80091494[pinIdx], &pose, 0);\n            D_80091494[pinIdx].hidden = 0;\n            objBuildPoseMatrix(&D_80091C8C[pinIdx], &pose, 1);\n            D_80091C8C[pinIdx].hidden = 0;\n            lane->slot[pinIdx] = poseSlot;\n            poseSlot++;\n        } else {\n            D_800904A4[pinIdx].hidden = 1;\n            D_80090C9C[pinIdx].hidden = 1;\n            lane->slot[pinIdx] = 0;\n            D_80091494[pinIdx].hidden = 1;\n            D_80091C8C[pinIdx].hidden = 1;\n        }\n        pinIdx++;\n    }\n    objBuildPoseMatrix(&D_80092484, &workBuffer[D_8007BB06], 1);\n}\n",
   "80e5653de85fa8f927f53f47fb7224f6e31275a5afb22dffda569cdaa2989983": "typedef struct { s32 a; s32 b; char *c; char *d; } Entry;\ntypedef struct { char pad[0x5C]; } Name;\nextern Entry selectMenuEntries[];\ns32 setTempoEventLayout();\nvoid initMenuRecord(void *arg0);\ns32 func_80023634();\nvoid layoutSelectMenu(s32 arg0, s32 arg1, s32 arg2);\nextern char D_80074BF0[];\nextern char D_80074C00[];\nextern char D_80074C0C[];\nextern char D_80074C18[];\nextern char D_80074C1C[];\nextern s32 pakSlotIndex;\nextern char D_8007F504[];\nextern char tempoEventTable[];\nextern char D_80081B6C[];\nextern char D_800830B0[];\nextern char D_80083300[];\nextern s32 D_80083A70;\nextern char D_8008AFB0[];\nextern char D_8008CEB0[];\nextern char assignControllerText[];\n\n/* Builds the bowler registry select menu: a title and two header rows, then\n * one row per pak slot (or \"(empty)\"). Plays the tempo layout for the slots\n * that are in use. */\nvoid setupBowlerRegistryMenu(void *arg0) {\n    s32 entryIdx;\n\n    initMenuRecord(arg0);\n    func_80023634(arg0, D_80074BF0, D_800830B0, 6, D_80083300, 0);\n    entryIdx = 0;\n    selectMenuEntries[entryIdx].a = 0;\n    selectMenuEntries[entryIdx].b = 1;\n    selectMenuEntries[entryIdx].c = D_8008CEB0;\n    selectMenuEntries[entryIdx].d = D_80074C00;\n    entryIdx++;\n    selectMenuEntries[entryIdx].a = 0;\n    selectMenuEntries[entryIdx].b = 1;\n    selectMenuEntries[entryIdx].c = D_8008CEB0;\n    selectMenuEntries[entryIdx].d = D_80074C0C;\n    entryIdx++;\n    selectMenuEntries[entryIdx].a = 0;\n    selectMenuEntries[entryIdx].b = 1;\n    selectMenuEntries[entryIdx].c = assignControllerText;\n    selectMenuEntries[entryIdx].d = D_80074C18;\n    entryIdx++;\n    for (;;) {\n        if (entryIdx < 9) {\n        selectMenuEntries[entryIdx].a = 6;\n        selectMenuEntries[entryIdx].b = 1;\n        selectMenuEntries[entryIdx].c = D_8008CEB0;\n        if (entryIdx - 3 < pakSlotIndex) {\n            selectMenuEntries[entryIdx].d = D_8007F504 + entryIdx * 0x5C;\n        } else {\n            selectMenuEntries[entryIdx].d = D_80074C1C;\n        }\n            entryIdx++;\n            continue;\n        }\n        break;\n    }\n    layoutSelectMenu(D_80083A70, (s32)selectMenuEntries, entryIdx);\n    if (pakSlotIndex == 6) {\n        setTempoEventLayout(tempoEventTable, D_8008AFB0, -1, -1, 2);\n    }\n    if (pakSlotIndex == 0) {\n        setTempoEventLayout(D_80081B6C, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0x4C, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0x98, D_8008AFB0, 0x1B3, 0x82, 2);\n        setTempoEventLayout(D_80081B6C + 0xE4, D_8008AFB0, -1, -1, 2);\n    }\n}\n",
-  "cceaa21cd64b950226d273fedd46e81ee2e991074125063cac0c94b686ab2e69": "typedef struct {\n    char pad0[0xF4];\n    char channel[0x14];\n    s32 turns;\n    char pad10C[8];\n    s32 out;\n    s32 done;\n} Player;\n\ntypedef struct {\n    char pad0[0x44];\n    Player *player;\n} Name;\n\ntypedef struct {\n    s32 pad0;\n    s32 rolled;\n    s32 over;\n    s32 current;\n    s32 winner;\n    s32 pad14;\n    s32 rounds;\n    s32 score;\n    char pad20[0xC];\n    s32 strikes;\n    s32 mode;\n} Game;\n\nvoid resetSoundChannel(void *);\ns32 calcStrikeBonus(void *, s32);\nextern s32 playerCount;\nextern Name *playerEntries[];\n\nstatic __inline__ s32 isSkipped(Game *game, Player *player) {\n    return (game->rolled && !player->done && !game->over) || player->out;\n}\n\n/* Moves the turn to the next player who is still in the game. On a roll it counts strikes, ends the game after 12, resets the sound channels, and returns the next player index when a turn change is due. */ s32 advanceToNextPlayer(Game *game, s32 playerIdx) {\n    Player *player;\n    s32 loopIdx;\n    s32 nextIdx;\n\n    player = playerEntries[playerIdx]->player;\n    do {\n        if (game->rolled) {\n            player->turns++;\n        }\n        playerIdx++;\n        if (playerIdx >= playerCount) {\n            playerIdx = 0;\n        }\n        player = playerEntries[playerIdx]->player;\n        if (playerIdx == game->current) {\n            if (game->rolled) {\n                game->strikes++;\n                if (game->strikes == 0xC) {\n                    playerIdx = 0;\n                    game->over = 1;\n                    game->current = 0;\n                    game->winner = -1;\n                }\n                game->mode = 0;\n                {\n                    Name **cursor;\n                    loopIdx = 0;\n                    cursor = playerEntries;\n                loop:\n                    if (loopIdx < playerCount) {\n                        Name *name = *cursor++;\n                        loopIdx++;\n                        resetSoundChannel(name->player->channel);\n                        goto loop;\n                    }\n                }\n                if (!game->over) {\n                    s32 bonus = calcStrikeBonus(game, game->strikes);\n\n                    nextIdx = (game->current + 1) % playerCount;\n                    game->rolled = 0;\n                    game->score += bonus;\n                    game->rounds++;\n                    do { game->current = nextIdx; } while (0);\n                    return nextIdx;\n                }\n            } else {\n                game->rolled = 1;\n            }\n        }\n    } while (isSkipped(game, player) || (!game->over && game->mode == 2));\n    return playerIdx;\n}\n"
+  "cceaa21cd64b950226d273fedd46e81ee2e991074125063cac0c94b686ab2e69": "typedef struct {\n    char pad0[0xF4];\n    char channel[0x14];\n    s32 turns;\n    char pad10C[8];\n    s32 out;\n    s32 done;\n} Player;\n\ntypedef struct {\n    char pad0[0x44];\n    Player *player;\n} Name;\n\ntypedef struct {\n    s32 pad0;\n    s32 rolled;\n    s32 over;\n    s32 current;\n    s32 winner;\n    s32 pad14;\n    s32 rounds;\n    s32 score;\n    char pad20[0xC];\n    s32 strikes;\n    s32 mode;\n} Game;\n\nvoid resetSoundChannel(void *);\ns32 calcStrikeBonus(void *, s32);\nextern s32 playerCount;\nextern Name *playerEntries[];\n\nstatic __inline__ s32 isSkipped(Game *game, Player *player) {\n    return (game->rolled && !player->done && !game->over) || player->out;\n}\n\n/* Moves the turn to the next player who is still in the game. On a roll it counts strikes, ends the game after 12, resets the sound channels, and returns the next player index when a turn change is due. */ s32 advanceToNextPlayer(Game *game, s32 playerIdx) {\n    Player *player;\n    s32 loopIdx;\n    s32 nextIdx;\n\n    player = playerEntries[playerIdx]->player;\n    do {\n        if (game->rolled) {\n            player->turns++;\n        }\n        playerIdx++;\n        if (playerIdx >= playerCount) {\n            playerIdx = 0;\n        }\n        player = playerEntries[playerIdx]->player;\n        if (playerIdx == game->current) {\n            if (game->rolled) {\n                game->strikes++;\n                if (game->strikes == 0xC) {\n                    playerIdx = 0;\n                    game->over = 1;\n                    game->current = 0;\n                    game->winner = -1;\n                }\n                game->mode = 0;\n                {\n                    Name **cursor;\n                    loopIdx = 0;\n                    cursor = playerEntries;\n                loop:\n                    if (loopIdx < playerCount) {\n                        Name *name = *cursor++;\n                        loopIdx++;\n                        resetSoundChannel(name->player->channel);\n                        goto loop;\n                    }\n                }\n                if (!game->over) {\n                    s32 bonus = calcStrikeBonus(game, game->strikes);\n\n                    nextIdx = (game->current + 1) % playerCount;\n                    game->rolled = 0;\n                    game->score += bonus;\n                    game->rounds++;\n                    do { game->current = nextIdx; } while (0);\n                    return nextIdx;\n                }\n            } else {\n                game->rolled = 1;\n            }\n        }\n    } while (isSkipped(game, player) || (!game->over && game->mode == 2));\n    return playerIdx;\n}\n",
+  "08d26a903454bf73daf834aa2321a8f2f389817169fadb4fa13d93bae157676a": "s32 func_80052C50();\ns32 releaseHeapBlock();\ns32 inflateCodes();\nextern s32 D_80097050;\nextern s32 D_80097054;\nextern s32 D_800970A4[];\nextern s32 D_800970E4[];\nextern s32 D_80097124[];\nextern s32 D_80097160[];\nextern s32 D_800A2ED0[];\nextern s32 D_800A3878;\nextern s32 D_800A387C;\n\n/* Inflates a fixed-Huffman DEFLATE block. Builds the fixed literal/length and distance tables on first use (144\u00d78, 112\u00d79, 24\u00d77, 8\u00d78 code lengths; 30\u00d75 distances), then decodes the block. */ s32 inflateFixedBlock(void)\n{\n    s32 symIdx;\n\n    if (D_80097050 == 0) {\n        for (symIdx = 0; symIdx < 144; symIdx++) D_800A2ED0[symIdx] = 8;\n        for (; symIdx < 256; symIdx++) D_800A2ED0[symIdx] = 9;\n        for (; symIdx < 280; symIdx++) D_800A2ED0[symIdx] = 7;\n        for (; symIdx < 288; symIdx++) D_800A2ED0[symIdx] = 8;\n        D_800A3878 = 7;\n        if ((symIdx = func_80052C50(D_800A2ED0, 288, 257, D_800970A4, D_800970E4, &D_80097050, &D_800A3878)) != 0) {\n            D_80097050 = 0;\n            return symIdx;\n        }\n        for (symIdx = 0; symIdx < 30; symIdx++) D_800A2ED0[symIdx] = 5;\n        D_800A387C = 5;\n        symIdx = func_80052C50(D_800A2ED0, 30, 0, D_80097124, D_80097160, &D_80097054, &D_800A387C);\n        if (symIdx != 0 && symIdx != 2) {\n            releaseHeapBlock(D_80097050);\n            D_80097050 = 0;\n            D_80097054 = 0;\n            return symIdx;\n        }\n    }\n    return inflateCodes(D_80097050, D_80097054, D_800A3878, D_800A387C);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
