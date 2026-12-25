@@ -7665,14 +7665,6 @@
   "score_after": 48889
  },
  {
-  "function": "func_8000DD04",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The m2c draft does not compile under sn64 (func.sn.i:585: pointer value used where a floating point value was expected, from M2C_FIELD(arg6/arg7/arg8,...) typed as void*). Before the next compile: make the arg6/arg7/arg8 params typed as f64 * (or struct pointers from guess_struct) and fix the (s32) casts on the float-to-int branch. The function is 3756 bytes with many f64 cross products on the 0xC8-stride table at D_8007C4F0; the m2c control flow is a rough starting point only. Next step: fix the draft's arg types so it compiles, then compile_and_diff for the first mismatch.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196528.007518,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80049F14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session without a compile. The draft is a 5204-byte function with a 320-byte stack array and many switch/goto blocks. Its first mismatch has not been measured, so there is no evidence yet about which part is wrong. Next step: measure the candidate once, then check the first stack-offset or switch-block mismatch before editing.",
   "by": "claude-haiku-68",
@@ -8314,15 +8306,6 @@
   "score_before": 37281,
   "score_after": 37281,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
- },
- {
-  "function": "func_8000DD04",
-  "text": "Best now 35079 at revision db8f0ce6d1a063d2dcd3 (from 36269 start). Progress came from frame-size fixes: sp28[12]->sp28[16] gave 35252, then sp28[15] gave 35079. Frame is now 0xB8 vs target 0xC0, so an 8-byte local is still missing. Other variants of try_local_repairs were worse (one_shot_scope, explicit_loop_backedge, local_web_split, constant_init, add operand swap); the do{}while(0) wrapper of variant 2 is cosmetic and was not kept. Remaining diff: float spill/reload register assignment (target uses $f22/$f20 for 0xB0/0xD0 slots, candidate uses $f21) and an ordering of the $s3/$s4 saves. Next step: add one 8-byte local (for example a single f64 temp or s32 declared near sp28) to reach a 0xC0 frame, then re-check the stack offsets for s5 (0x9C) and s2 (0x90) before touching register allocation.",
-  "by": "claude-haiku-69",
-  "created_at": 1797279000.2996879,
-  "score_before": 37813,
-  "score_after": 35079,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a44f3ae058f83e9bb654c744b7da8355faba5bde13114379fc8f12595409772"
  },
  {
   "function": "func_80049F14",
@@ -20769,5 +20752,22 @@
   "created_at": 1797279078.127392,
   "score_before": 74573,
   "score_after": 74573
+ },
+ {
+  "function": "func_8000DD04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The m2c draft does not compile under sn64 (func.sn.i:585: pointer value used where a floating point value was expected, from M2C_FIELD(arg6/arg7/arg8,...) typed as void*). Before the next compile: make the arg6/arg7/arg8 params typed as f64 * (or struct pointers from guess_struct) and fix the (s32) casts on the float-to-int branch. The function is 3756 bytes with many f64 cross products on the 0xC8-stride table at D_8007C4F0; the m2c control flow is a rough starting point only. Next step: fix the draft's arg types so it compiles, then compile_and_diff for the first mismatch.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196528.007518,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8000DD04",
+  "text": "Best now 35079 at revision db8f0ce6d1a063d2dcd3 (from 36269 start). Progress came from frame-size fixes: sp28[12]->sp28[16] gave 35252, then sp28[15] gave 35079. Frame is now 0xB8 vs target 0xC0, so an 8-byte local is still missing. Other variants of try_local_repairs were worse (one_shot_scope, explicit_loop_backedge, local_web_split, constant_init, add operand swap); the do{}while(0) wrapper of variant 2 is cosmetic and was not kept. Remaining diff: float spill/reload register assignment (target uses $f22/$f20 for 0xB0/0xD0 slots, candidate uses $f21) and an ordering of the $s3/$s4 saves. Next step: add one 8-byte local (for example a single f64 temp or s32 declared near sp28) to reach a 0xC0 frame, then re-check the stack offsets for s5 (0x9C) and s2 (0x90) before touching register allocation.",
+  "by": "claude-haiku-69",
+  "created_at": 1797279000.2996879,
+  "score_before": 37813,
+  "score_after": 35079,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9a44f3ae058f83e9bb654c744b7da8355faba5bde13114379fc8f12595409772"
  }
 ]
