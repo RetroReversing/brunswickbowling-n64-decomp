@@ -168084,6 +168084,80 @@
    "vram": 2147843520,
    "unit": "local_source_184683594951",
    "mode": "rom"
+  },
+  "constructRootContainer": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "ae27a1972feab80c2f81898bf0362d02e4fab4fb49181662e2a10feef9397e3b",
+   "recorded_at": 1798173694.0376,
+   "attempt_id": 184683633861,
+   "source_sha256": "58357c2bc475ba4e883d1d8e2e26ee52f13a506dfa7dc78930c4768013652b2a",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "2e67d70c4b17ad8ce7029c1fa835469b77f4c1763d122458d16e2ec3c66e07e1",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147736552,
+   "unit": "code_8003C00C_03DBE8",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -170286,7 +170360,8 @@
   "0c460fdb811f343d04aec9605a31b6364356ec3f6d0bbeb24ac2d1b16913d70f": "void listInsertAfter(s32, s32 *);\nextern s32 emptyRootList;\ntypedef struct { s32 a; s32 b; } H;\n/* Links node into emptyRootList right after its head node. */ void addToEmptyRootList(s32 node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.a = node;\n    y.a = node;\n    z.a = node;\n    head = emptyRootList;\n    listInsertAfter(node, &head);\n    w.a = z.a;\n    v.a = x.a;\n}\n",
   "5e4ea75405e51bc4c43ed7dfc26eaf1e39836fea8f2b9ecaccff60bf11bc8de6": "extern char D_8008F2F0[];\nextern char D_80089830[];\nextern char D_800827A4[];\nvoid blinkListProcess(void *);\nvoid resetMatchSession(void *, s32);\nvoid triggerPendingVoice(void *);\n/* Plays any pending voice, resets the match session with the saved timer restored, then processes the blink list. */ void finishPopupMatch(void) {\n    triggerPendingVoice(D_8008F2F0);\n    resetMatchSession(D_80089830, 1);\n    blinkListProcess(D_800827A4);\n}\n",
   "aca9c816ee356f6bf782e1a7d2407cf098012c2d04ad1e43074951d3708a54e1": "void unlinkBlinkNode(void *);\n/* Unlinks the blink node when the event code is in the range 0x209 to 0x20B; always returns 0. */ s32 unlinkBlinkNodeOnEvent(void *node, s32 unused, s32 eventCode) {\n    if (eventCode < 0x20C) {\n        if (eventCode >= 0x209) {\n            unlinkBlinkNode(node);\n        }\n    }\n    return 0;\n}\n",
-  "873eba261e552dab0553e02ce01914c788926179d579a2d93c8c69af004bbe60": "typedef union { double d; struct { unsigned int hi, lo; } w; } DoubleWords;\n\n/* Returns the absolute value of a double by clearing its sign bit. */ double absDouble(double value) {\n    DoubleWords bits;\n    unsigned int exponentMask;\n\n    bits.d = value;\n    do { exponentMask = bits.w.hi & 0x7f000000; } while (0);\n    bits.w.hi &= 0x00ffffff;\n    bits.w.hi |= exponentMask;\n    return bits.d;\n}\n"
+  "873eba261e552dab0553e02ce01914c788926179d579a2d93c8c69af004bbe60": "typedef union { double d; struct { unsigned int hi, lo; } w; } DoubleWords;\n\n/* Returns the absolute value of a double by clearing its sign bit. */ double absDouble(double value) {\n    DoubleWords bits;\n    unsigned int exponentMask;\n\n    bits.d = value;\n    do { exponentMask = bits.w.hi & 0x7f000000; } while (0);\n    bits.w.hi &= 0x00ffffff;\n    bits.w.hi |= exponentMask;\n    return bits.d;\n}\n",
+  "58357c2bc475ba4e883d1d8e2e26ee52f13a506dfa7dc78930c4768013652b2a": "extern char D_80075A20[];\nextern char D_80078BF8[];\nextern char rootContainer[];\ntypedef struct { u8 pad_0[0x8]; void * f8; u8 pad_C[0x4]; s32 * f10; } PtrRec_8E760;\n/* Sets up rootContainer: installs the container vtable, makes its child list empty, then installs the root vtable. */ void constructRootContainer(void) {\n    void *childList;\n\n    ((PtrRec_8E760 *) rootContainer)->f10 = (s32 *) D_80075A20;\n    childList = rootContainer + 8;\n    *(void **) ((s8 *) childList + 4) = childList;\n    ((PtrRec_8E760 *) rootContainer)->f8 = childList;\n    ((PtrRec_8E760 *) rootContainer)->f10 = (s32 *) D_80078BF8;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
