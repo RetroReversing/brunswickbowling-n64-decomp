@@ -158260,6 +158260,80 @@
    "vram": 2147606936,
    "unit": "local_source_184683594002",
    "mode": "rom"
+  },
+  "buildPlayerRoster": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "d4477594bc1e46d2f5bfd7c9bdb71928df94bf46feaeb0745c1e7d0ccbd72a05",
+   "recorded_at": 1798170419.138731,
+   "attempt_id": 184683633689,
+   "source_sha256": "a06a6910139e943ae8a086b9abb7189dd910dda7d3b49e5e9b3b0f2e85e56665",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 503,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594402",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "06f2f098b534199439d10d427f646c3b4be8d1c7c5592ab2b5bd1e980398bdc2",
+   "relocations_sha256": "b148bd8e74084836e6411902a032c94e7a45a738fc08c4bf9595f0c0fc5cb7d1",
+   "vram": 2147685380,
+   "unit": "local_source_184683594402",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -160295,7 +160369,8 @@
   "5b419790acdbc85607f3a9072bb12687d8a59f384f3a921da04fa4851b5b4bf3": "typedef struct { f64 v[9]; } Frame;\ntypedef struct { f64 m0; f64 m8; f64 m10; f64 m18; f64 m20; f64 m28; f64 m30; f64 m38; f64 m40; } FrameRec;\ntypedef struct { FrameRec f; s32 flag; char pad4C[0x7C]; } Src;\ntypedef struct { f64 m0; f64 m8; f64 m10; char pad18[0x48]; f64 m60; f64 m68; f64 m70; f64 m78; f64 m80; f64 m88; char pad90[4]; s32 m94; } Cam;\nextern s32 blinkFrameCount;\nextern u16 D_8007B214[];\nextern u16 D_8007BB04[];\nextern FrameRec *workBuffer;\nextern Src frameRecs[];\nextern s32 D_8007CCD8;\nextern s32 idleTimedOut;\nextern u16 D_80099140;\nextern Cam cameraFrame;\n\n/* Appends the current frame to the recording buffer: copies each active frame record and the camera frame, sets the frame's flags, and flags a timeout when the buffer is full. */ void recordBallFrame(void) {\n    s32 reserved = 0xB;\n    s32 activeMask;\n    Src *p;\n    s32 slot;\n    FrameRec *dst;\n\n    activeMask = D_8007CCD8;\n    D_8007B214[blinkFrameCount] = activeMask >> 16;\n    D_8007BB04[blinkFrameCount] = D_80099140;\n    for (slot = 0; slot < 10; slot++) {\n        if ((activeMask <<= 1) < 0) {\n            dst = (FrameRec *)(D_80099140 * 0x48 + (s32)workBuffer);\n            dst->m0 = frameRecs[slot].f.m0;\n            dst->m8 = frameRecs[slot].f.m8;\n            dst->m10 = frameRecs[slot].f.m10;\n            dst->m18 = frameRecs[slot].f.m18;\n            dst->m20 = frameRecs[slot].f.m20;\n            dst->m28 = frameRecs[slot].f.m28;\n            dst->m30 = frameRecs[slot].f.m30;\n            dst->m38 = frameRecs[slot].f.m38;\n            D_80099140++;\n            dst->m40 = frameRecs[slot].f.m40;\n        } else if (frameRecs[slot].flag == 0) {\n            reserved--;\n        }\n    }\n    if (cameraFrame.m94 != 0) {\n        D_8007B214[blinkFrameCount] |= 0x10;\n        { s32 base = (s32)workBuffer; dst = (FrameRec *)(D_80099140 * 0x48 + base); }\n        dst->m0 = cameraFrame.m0;\n        dst->m8 = cameraFrame.m8;\n        dst->m10 = cameraFrame.m10;\n        dst->m18 = cameraFrame.m60;\n        dst->m20 = cameraFrame.m68;\n        dst->m28 = cameraFrame.m70;\n        dst->m30 = cameraFrame.m78;\n        dst->m38 = cameraFrame.m80;\n        D_80099140++;\n        dst->m40 = cameraFrame.m88;\n    } else {\n        reserved--;\n    }\n    if (++blinkFrameCount >= 0x478 || D_80099140 + reserved >= 0x8F0) {\n        idleTimedOut = 1;\n    }\n}\n",
   "549d6cc7438efd3cad6d7650cdf021250177f5c6b0dd45ac504ef2e98083e5fc": "typedef struct {\n    u8 name0;\n    u8 name1;\n    u8 name[2];\n} SlotRecord;\n\ntypedef struct {\n    char *text;\n    void *extra;\n    void (*handler)();\n    s32 height;\n} MenuItem;\n\ntypedef struct {\n    s32 value;\n    s32 enabled;\n    void *label;\n    char *text;\n} SelectEntry;\n\nSlotRecord *getPakEntry();\nvoid initMenuRecord();\nvoid buildBowlerStats();\nvoid func_80023634();\nvoid func_8001ED08();\nvoid func_8001318C();\nvoid startDeleteBowler();\nextern char D_80075668[];\nextern char D_8007568C[];\nextern char D_80083060[];\nextern char D_80083280[];\nextern char sentinelNode[];\nextern char D_800837A0[];\nextern char saveStream[];\nextern char D_8008CEB0[];\nextern char blankEntry[];\nextern char assignControllerText[];\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\nextern MenuItem D_800992E0[];\n\nstatic __inline__ s32 slotEmpty(SlotRecord *record) {\n    return record->name0 == 0 && record->name1 == 0;\n}\n\n/* Opens the bowler select menu for registering or deleting a bowler: resets the select entries, then lists each non-empty saved bowler slot with the title and row handler for the chosen mode. */\nvoid openBowlerSelectMenu(void *menu) {\n    s32 i;\n    s32 count;\n    char *title;\n    void (*handler)();\n    void *back;\n    SlotRecord *record;\n\n    initMenuRecord();\n    *(s32 *)((char *)menu + 0x50) = 0;\n    *(s32 *)((char *)menu + 0x54) = -1;\n    for (i = 0; i < 9; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].value = 5;\n        selectMenuEntries[i].enabled = 1;\n        selectMenuEntries[i].label = D_8008CEB0;\n    }\n    selectMenuEntries[0].label = blankEntry;\n    selectMenuEntries[1].label = assignControllerText;\n    selectMenuEntries[0].value = 0;\n    selectMenuEntries[1].value = 0;\n    buildBowlerStats(menu);\n    if (menu == D_800837A0) {\n        handler = func_8001318C;\n        title = D_80075668;\n        back = D_80083060;\n    } else {\n        title = D_8007568C;\n        handler = startDeleteBowler;\n        back = sentinelNode;\n    }\n    count = 0;\n    i = count;\n    while (1) {\n        if (i >= 0xF) {\n            break;\n        }\n        record = getPakEntry(saveStream, i);\n        if (!slotEmpty(record)) {\n            D_800992E0[count].text = (char *)record + 2;\n            if (menu == D_800837A0) {\n                D_800992E0[count].extra = D_80083060;\n            } else {\n                D_800992E0[count].extra = D_80083280;\n            }\n            D_800992E0[count].handler = handler;\n            D_800992E0[count].height = 0x14;\n            count++;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_800992E0, count, back, 0);\n    func_8001ED08(menu);\n}",
   "c168cf7450081e5eceecb0608aea6aa57f8357839f15d44c01719ca55b2856cf": "s32 randRange(s32);\nextern s32 D_8008F09C;\n\n/* Applies a side deflection to the ball from its contact offset: scales the ball's lateral and forward velocity by a random jitter, then adds a deflection that grows with how far off-centre the contact was. */ void applyBallDeflection(void *ball, void *contact) {\n    s32 offset = *(s16 *)((u8 *)contact + 2) - 0x80;\n    s32 negOffset = -offset;\n    s32 absOffset;\n    s32 side;\n    f32 jitter;\n    f32 offsetScale;\n    f32 deflect;\n\n    if (negOffset < 0) {\n        absOffset = offset;\n        side = -1;\n    } else {\n        absOffset = negOffset;\n        side = 1;\n    }\n    jitter = (f32)randRange(10000) * 0.00005 / 10000.0;\n    *(f64 *)((u8 *)ball + 0x348) -= *(f64 *)((u8 *)ball + 0x348) * jitter;\n    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x340) * jitter;\n    if (absOffset < 5) {\n        offsetScale = negOffset * 0.25f;\n        deflect = (f32)randRange(10000) * offsetScale * 0.00125 / 10000.0;\n    } else if (absOffset < 0x11) {\n        offsetScale = negOffset * 0.0625f;\n        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.008 / 10000.0) + (f32)(side * 0.00125);\n    } else {\n        offsetScale = negOffset * 0.0625f;\n        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.035 / 10000.0) + (f32)(side * 0.00925);\n    }\n    *(s32 *)((u8 *)ball + 0x360) = 0;\n    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x348) * deflect;\n    *(s32 *)((u8 *)ball + 0x364) = D_8008F09C;\n}\n",
-  "187823b2ee13f03cb284e1f0c56355db99d193e2a9f33786c122ac5901cc53e0": "typedef struct {\n    char *text;\n    void *a;\n    void *b;\n    s32 count;\n} MenuRow;\n\ntypedef struct {\n    u8 pad0[0x14];\n    char name[0x1A5];\n    u8 flag;\n    u8 pad1BA[0xA];\n} PlayerRec;\n\ntypedef struct {\n    u8 pad0[0x40];\n    s32 visible;\n    u8 pad44[8];\n} TempoEntry;\n\nvoid initMenuRecord(void);\nvoid setTempoEventLayout();\nvoid func_80023634();\nchar *strcpy();\nvoid func_8001DF60();\nvoid removePlayerSlot();\n\nextern char D_800753E4[];\nextern char D_800753FC[];\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\nextern TempoEntry tempoEventTable[];\nextern char D_80083060[];\nextern char D_800835F0[];\nextern char D_80083640[];\nextern MenuRow D_80083690[];\nextern char D_80089CA8[];\nextern char D_8008B044[];\nextern char selectMenuText[][0x20];\n\n/* Opens the bowler edit or delete menu: fills one row per saved player with its name, handler and row count, then opens the menu and lays out the tempo rows for the edit case. */ void openBowlerEditMenu(void *menu) {\n    char *title;\n    char *backEntry;\n    s32 i;\n    s32 row;\n    PlayerRec *rec;\n    void *layoutArg;\n    TempoEntry *tempoRow;\n\n    initMenuRecord();\n    backEntry = D_80083060;\n    if (menu == D_800835F0) {\n        title = D_800753E4;\n    } else {\n        title = D_800753FC;\n    }\n    i = 0;\n    while (1) {\n        if (i >= pakSlotIndex) {\n            break;\n        }\n        strcpy(selectMenuText[i], (rec = &playerRecs[i])->name);\n        D_80083690[i].text = selectMenuText[i];\n        if (menu == D_80083640) {\n            D_80083690[i].a = D_80083060;\n            D_80083690[i].b = removePlayerSlot;\n        } else {\n            D_80083690[i].a = D_80089CA8;\n            D_80083690[i].b = func_8001DF60;\n            tempoRow = &tempoEventTable[i];\n            tempoRow->visible = 1;\n        }\n        switch (playerRecs[i].flag) {\n        case 0:\n            D_80083690[i].count = 0x10;\n            break;\n        default:\n            D_80083690[i].count = 9;\n            break;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_80083690, pakSlotIndex, backEntry, 0);\n    if (menu == D_800835F0) {\n        row = 0;\n        while (1) {\n            if (row >= pakSlotIndex) {\n                break;\n            }\n            layoutArg = NULL;\n            if (playerRecs[row].flag != 0) {\n                layoutArg = D_8008B044;\n            }\n            setTempoEventLayout(&tempoEventTable[row], layoutArg, -1, -1, 2);\n            row++;\n        }\n    }\n}\n"
+  "187823b2ee13f03cb284e1f0c56355db99d193e2a9f33786c122ac5901cc53e0": "typedef struct {\n    char *text;\n    void *a;\n    void *b;\n    s32 count;\n} MenuRow;\n\ntypedef struct {\n    u8 pad0[0x14];\n    char name[0x1A5];\n    u8 flag;\n    u8 pad1BA[0xA];\n} PlayerRec;\n\ntypedef struct {\n    u8 pad0[0x40];\n    s32 visible;\n    u8 pad44[8];\n} TempoEntry;\n\nvoid initMenuRecord(void);\nvoid setTempoEventLayout();\nvoid func_80023634();\nchar *strcpy();\nvoid func_8001DF60();\nvoid removePlayerSlot();\n\nextern char D_800753E4[];\nextern char D_800753FC[];\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\nextern TempoEntry tempoEventTable[];\nextern char D_80083060[];\nextern char D_800835F0[];\nextern char D_80083640[];\nextern MenuRow D_80083690[];\nextern char D_80089CA8[];\nextern char D_8008B044[];\nextern char selectMenuText[][0x20];\n\n/* Opens the bowler edit or delete menu: fills one row per saved player with its name, handler and row count, then opens the menu and lays out the tempo rows for the edit case. */ void openBowlerEditMenu(void *menu) {\n    char *title;\n    char *backEntry;\n    s32 i;\n    s32 row;\n    PlayerRec *rec;\n    void *layoutArg;\n    TempoEntry *tempoRow;\n\n    initMenuRecord();\n    backEntry = D_80083060;\n    if (menu == D_800835F0) {\n        title = D_800753E4;\n    } else {\n        title = D_800753FC;\n    }\n    i = 0;\n    while (1) {\n        if (i >= pakSlotIndex) {\n            break;\n        }\n        strcpy(selectMenuText[i], (rec = &playerRecs[i])->name);\n        D_80083690[i].text = selectMenuText[i];\n        if (menu == D_80083640) {\n            D_80083690[i].a = D_80083060;\n            D_80083690[i].b = removePlayerSlot;\n        } else {\n            D_80083690[i].a = D_80089CA8;\n            D_80083690[i].b = func_8001DF60;\n            tempoRow = &tempoEventTable[i];\n            tempoRow->visible = 1;\n        }\n        switch (playerRecs[i].flag) {\n        case 0:\n            D_80083690[i].count = 0x10;\n            break;\n        default:\n            D_80083690[i].count = 9;\n            break;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_80083690, pakSlotIndex, backEntry, 0);\n    if (menu == D_800835F0) {\n        row = 0;\n        while (1) {\n            if (row >= pakSlotIndex) {\n                break;\n            }\n            layoutArg = NULL;\n            if (playerRecs[row].flag != 0) {\n                layoutArg = D_8008B044;\n            }\n            setTempoEventLayout(&tempoEventTable[row], layoutArg, -1, -1, 2);\n            row++;\n        }\n    }\n}\n",
+  "a06a6910139e943ae8a086b9abb7189dd910dda7d3b49e5e9b3b0f2e85e56665": "typedef struct { u8 pad0[4]; s32 hidden; } Prompt;\ntypedef struct { u8 pad0[0x18]; u8 type; u8 id; u8 pad1[0x5C - 0x1A]; } Name;\ntypedef struct { u8 data[0x1C4]; } PlayerRec;\ntypedef struct { u8 pad0[4]; u8 id; u8 pad1[0x18 - 5]; } Cfg;\n\nvoid packPlayerRecord(void *record, void *player, s32 extra);\nvoid func_80011D9C(void *record);\nvoid buildPlayerRecord(s32 record, s32 config);\n\nextern Prompt promptRec;\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\nextern Cfg playerConfigs[];\nextern Cfg playerConfigTable[];\nextern Name playerNames[];\n\n/* Rebuilds the player roster: packs each saved player and shows the prompt for new ones, adds the default configs that are not yet saved, then fills the rest of the 100 slots from the config table. */ void buildPlayerRoster(void *state) {\n    s32 rosterCount;\n    s32 idx;\n    s32 exists;\n    s32 showPrompt;\n    u8 nextTableIdx;\n    s32 cfgIdx;\n\n    rosterCount = 0;\n    while (1) {\n        if (rosterCount >= pakSlotIndex) {\n            break;\n        }\n        packPlayerRecord(&playerNames[rosterCount], &playerRecs[rosterCount], 1);\n        showPrompt = promptRec.hidden == 0 && playerNames[rosterCount].type == 2;\n        if (showPrompt) {\n            func_80011D9C(&playerNames[rosterCount]);\n        }\n        rosterCount++;\n    }\n    cfgIdx = 0;\n    while (1) {\n        if (cfgIdx >= 7) {\n            break;\n        }\n        exists = 0;\n        idx = 0;\n        while (1) {\n            if (idx >= pakSlotIndex) {\n                break;\n            }\n            if (playerNames[idx].id == playerConfigs[cfgIdx].id - 1) {\n                exists = 1;\n                break;\n            }\n            idx++;\n        }\n        if (!exists) {\n            buildPlayerRecord((s32)&playerNames[rosterCount], (s32)&playerConfigs[cfgIdx]);\n            rosterCount++;\n        }\n        cfgIdx++;\n    }\n    nextTableIdx = ((u8 *)state)[0x4B];\n    while (rosterCount < 100) {\n        buildPlayerRecord((s32)&playerNames[rosterCount], (s32)&playerConfigTable[nextTableIdx]);\n        nextTableIdx = (nextTableIdx + 1) % 128;\n        rosterCount++;\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
