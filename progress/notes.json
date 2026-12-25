@@ -2770,14 +2770,6 @@
   "score_after": 23188
  },
  {
-  "function": "func_80035F18",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 24944 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 32201 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345842.697976,
-  "score_before": 32201,
-  "score_after": 24944
- },
- {
   "function": "func_800598D0",
   "text": "Profile probe: this saved C scores 230 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (226 functions of this project were built with it), 8760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -4926,15 +4918,6 @@
   "score_before": 31254,
   "score_after": 17903,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e0a05df804932c33d93b33bbacf436b9f3d1d1dee7f865a3db49d3ef2080d831"
- },
- {
-  "function": "func_80035F18",
-  "text": "Profile probe: this saved C scores 26134 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 32201 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002967.083733,
-  "score_before": 32201,
-  "score_after": 26134,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ecc3b451be14b81a5d137eab4a185348b7b132bd5c8e4207ac05bf80f4a77b39"
  },
  {
   "function": "setPointsFromConfig",
@@ -7753,14 +7736,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:85891b2131229e457b60dd32f8ad44fade889b714413b2dc9063584be06f16f6"
  },
  {
-  "function": "func_80035F18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. Released unworked because the session is stopping at low effort. The machine draft scores 24944 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, and the saved C scores 26134 under that profile (32201 under its own). Next step: try_compiler with the sn-n64-281 flags on the draft, then fix the struct and local layout before register work.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196165.972737,
-  "score_before": 26411,
-  "score_after": 26411
- },
- {
   "function": "func_80028BB8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Probe under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 with the saved C: 17903 (68.5%), not exact. Own-profile best remains 31254. Frame mismatch: target is addiu $sp,-0x190 with sw $ra at 0x18c; ours is -0x1e0 because the u8 sp[400] local plus the 0x160 offsets is too large. Next step: shrink the local buffer so the frame is 0x190 (the highest used offset is 0x160 plus a 4-byte slot, so the buffer is likely sp[0x130] or similar) and then match the callee-save order (s0..s7, fp, ra stored from 0x168 to 0x18c). Also the first statements in the target load D_8008ED84 before D_8008D8E8 and store 1 to D_8008D8E8 first.",
   "by": "claude-haiku-69",
@@ -8351,14 +8326,6 @@
   "score_after": 16851
  },
  {
-  "function": "func_80035F18",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 27477 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 32201 under its own settings, so func_80035F18 now builds with it (this function only; score 27477). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269354.545938,
-  "score_before": 32201,
-  "score_after": 27477
- },
- {
   "function": "func_8000359C",
   "text": "Profile probe: this saved C scores 29390 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (458 functions of this project were built with it), 51892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8457,15 +8424,6 @@
   "created_at": 1797278596.060629,
   "score_before": 3865,
   "score_after": 3865
- },
- {
-  "function": "func_80035F18",
-  "text": "Low-effort session; no improvement made. Measured the rechecked candidate 58c22d7845f74226a500 at 13428 (76.9%): frame is 0x68 vs target 0x90, and the saved registers/stack slots and the D_8008ED80/D_8008CEEC prologue ordering differ from the first instructions. Many dead_count_* locals and sentinel_const0 scaffolding are not in the original. Next step (untested): rewrite the function top-down from the assembly with a fresh source (the D_8009D618 gate first, then the D_8009C090 loop, then the func_80034BD8 block), not by patching this draft.",
-  "by": "claude-haiku-69",
-  "created_at": 1797278846.071347,
-  "score_before": 27477,
-  "score_after": 13428,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ecc3b451be14b81a5d137eab4a185348b7b132bd5c8e4207ac05bf80f4a77b39"
  },
  {
   "function": "func_8000359C",
@@ -20769,5 +20727,47 @@
   "score_before": 48031,
   "score_after": 45552,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:028f487d4f1bb7b2b645b4ed6925f2a3b47ec5c0a0996c54bbc42b8e41e1fb57"
+ },
+ {
+  "function": "func_80035F18",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 24944 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 32201 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345842.697976,
+  "score_before": 32201,
+  "score_after": 24944
+ },
+ {
+  "function": "func_80035F18",
+  "text": "Profile probe: this saved C scores 26134 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 32201 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002967.083733,
+  "score_before": 32201,
+  "score_after": 26134,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ecc3b451be14b81a5d137eab4a185348b7b132bd5c8e4207ac05bf80f4a77b39"
+ },
+ {
+  "function": "func_80035F18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started. Released unworked because the session is stopping at low effort. The machine draft scores 24944 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, and the saved C scores 26134 under that profile (32201 under its own). Next step: try_compiler with the sn-n64-281 flags on the draft, then fix the struct and local layout before register work.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196165.972737,
+  "score_before": 26411,
+  "score_after": 26411
+ },
+ {
+  "function": "func_80035F18",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 27477 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 32201 under its own settings, so func_80035F18 now builds with it (this function only; score 27477). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269354.545938,
+  "score_before": 32201,
+  "score_after": 27477
+ },
+ {
+  "function": "func_80035F18",
+  "text": "Low-effort session; no improvement made. Measured the rechecked candidate 58c22d7845f74226a500 at 13428 (76.9%): frame is 0x68 vs target 0x90, and the saved registers/stack slots and the D_8008ED80/D_8008CEEC prologue ordering differ from the first instructions. Many dead_count_* locals and sentinel_const0 scaffolding are not in the original. Next step (untested): rewrite the function top-down from the assembly with a fresh source (the D_8009D618 gate first, then the D_8009C090 loop, then the func_80034BD8 block), not by patching this draft.",
+  "by": "claude-haiku-69",
+  "created_at": 1797278846.071347,
+  "score_before": 27477,
+  "score_after": 13428,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:ecc3b451be14b81a5d137eab4a185348b7b132bd5c8e4207ac05bf80f4a77b39"
  }
 ]
