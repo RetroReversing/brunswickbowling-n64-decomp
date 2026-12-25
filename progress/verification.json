@@ -168676,6 +168676,80 @@
    "vram": 2147810576,
    "unit": "code_80044808_04FCC8",
    "mode": "rom"
+  },
+  "initTournamentScoreGroup": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "264056ee3e5e3443912d42c3bf585b76a340e5a6bd5ee8d16cfe22535ec80ff5",
+   "recorded_at": 1798173833.158481,
+   "attempt_id": 184683633869,
+   "source_sha256": "c4fe05f0bbb4cd10a32ea3bae324411d1995b04acbe9a1efc61c55401fc787c5",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "1e86c9129821669efe1af77fec5fe33b04306e4c9696dcac8156ccc8a8fddf66",
+   "relocations_sha256": "61df003b3a2804b99d63823549608da84a6489875ef1e00a6da5dfcba9b25060",
+   "vram": 2147661984,
+   "unit": "code_8000EBB0_02B894_02B8A0",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -170886,7 +170960,8 @@
   "d0d09f06be8dc230bdc06e19c9b6c2050b9c640ea4fa98125d2d8b8ccc20e36b": "extern char D_80083AF0[];\nextern s32 controlSetIndex;\nvoid loadControlSetEntry(void *, s32);\n/* Menu callback: re-points the score screen object at the currently selected control set entry. */ void refreshControlSetEntry(void) {\n    s32 entryIndex = controlSetIndex;\n    loadControlSetEntry(D_80083AF0, entryIndex);\n}\n",
   "c5ad016f24525595fac74e30568914a363f2c75513592fc5e0b59d714da1fbe6": "extern s8 sentinelNode[];\nextern s8 sentinelRootObject[];\n\n/* Resets the sentinel root's list at +0x54 to empty (both links point at sentinelNode), sets its state word at +0x50 to 5, and returns 1. Called through a table. */ s32 resetSentinelRootList(void) {\n    s8 *sentinelRoot = sentinelRootObject;\n\n    *(s8 **)(sentinelRoot + 0x54) = sentinelNode;\n    *(s8 **)(sentinelRoot + 0x58) = sentinelNode;\n    *(s32 *)(sentinelRoot + 0x50) = 5;\n    return 1;\n}\n",
   "2b1f4e34497e5b0514285ecdd814a4bba2416545a140a898f7d56b0e2ece5ae4": "extern u8 isPakPluggedIn(void);\n\n/* Returns 1 if a controller pak is plugged in (wraps isPakPluggedIn), else 0. Called through a table. */ s32 isPakPresent(void) {\n    return isPakPluggedIn() != 0;\n}\n",
-  "482fe3a2b035d9d79a8245c831012d95b49d40f6a64892fff00445d8c6e3f7ac": "s32 isPakPluggedIn();\nextern s8 pakPluggedFlag;\n\n/* Thread loop: polls the controller pak plugged state forever and stores it in pakPluggedFlag. */ void pollPakPlugged(void) {\n    while (1) {\n        pakPluggedFlag = isPakPluggedIn();\n    }\n}\n"
+  "482fe3a2b035d9d79a8245c831012d95b49d40f6a64892fff00445d8c6e3f7ac": "s32 isPakPluggedIn();\nextern s8 pakPluggedFlag;\n\n/* Thread loop: polls the controller pak plugged state forever and stores it in pakPluggedFlag. */ void pollPakPlugged(void) {\n    while (1) {\n        pakPluggedFlag = isPakPluggedIn();\n    }\n}\n",
+  "c4fe05f0bbb4cd10a32ea3bae324411d1995b04acbe9a1efc61c55401fc787c5": "extern char D_8008B3A4[];\nvoid initScoreScreenGroup(void *);\n/* Initializes the tournament menu's score screen group, which sits 0x84 bytes before the menu item block at D_8008B428. */ void initTournamentScoreGroup(void) {\n    initScoreScreenGroup(D_8008B3A4);\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
