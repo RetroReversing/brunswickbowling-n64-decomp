@@ -161351,6 +161351,80 @@
    "vram": 2147751212,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "emitBlackFillRectDl": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "7fc392004181d74676c979f5ccf913abf84a1d0db04d5410ea2121055923bdeb",
+   "recorded_at": 1798171778.662648,
+   "attempt_id": 184683633738,
+   "source_sha256": "fee144b96b66be971c3a819e00877d48da9c1b61f04daf1cfc2091b8db1bbef0",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "e106bfb2ea5eac06047826bf59366a288d8fbe9b4364a0be498fa1a9d6ef1cbf",
+   "relocations_sha256": "b9e3e454eec87c7a413d445dbb0b270bf785bdb92abdf86346b647fb70d7680f",
+   "vram": 2147769240,
+   "unit": "code_80044808_045B98",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -163434,7 +163508,8 @@
   "e2b4956dd30ecb2a54a64c83b718234993fe22e7fb84c064c574e24cc59beee1": "typedef struct Node {\n    struct Node *next;\n    struct Node *prev;\n} Node;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { void *p; s32 pad; } Slot;\ntypedef struct { u8 pad[0x70]; u16 flags; } Screen;\n\ns32 listInsertAfter();\ns32 initPlayerRoster();\ns32 freeVoiceRecord();\ns32 initWarningObjects();\ns32 freeObjectSpriteGroup();\ns32 initMenuSprites();\ns32 setupScene();\ns32 clearRoundStartFlag();\ns32 presentGfxFrame();\ns32 setFillColor();\nextern Node D_80082F78;\nextern s32 scoreScreenObj;\nextern s32 D_80083B90;\nextern s32 matchModeState;\nextern s32 D_8008C8F4;\nextern s32 D_8008CBAC;\nextern s32 hudRec;\nextern s32 D_800927B0;\nextern s32 D_80095CF0;\nextern Screen blackFillObj;\n\nstatic __inline__ Iter list_end(Node *head) { return (Iter){ head }; }\nstatic __inline__ Iter iter_inc(Iter *i) { Node *n = i->node; i->node = n->next; return (Iter){ n }; }\nstatic __inline__ s32 contains(Node *head, Node *node) {\n    Iter it, tmp;\n    for (it.node = head->next; it.node != (tmp = list_end(head)).node; tmp = iter_inc(&it))\n        if (it.node == node) return 1;\n    return 0;\n}\n\nstatic __inline__ void push_back(Node *head, void *item) {\n    Slot slots[6];\n    slots[3].p = slots[4].p = slots[1].p = item;\n    slots[5].p = head;\n    listInsertAfter(item, &slots[5].p);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n}\n\n/* Returns the game to its idle match state once the queue is empty: clears the round and\n   scene state, rebuilds the menu and warning sprites, re-queues the match mode entry on\n   the game's list and unlinks the idle node from it if present. */\nvoid enterIdleMatchState(void *game) {\n    Node *node;\n    clearRoundStartFlag();\n    freeVoiceRecord(&D_8008C8F4);\n    freeObjectSpriteGroup(&scoreScreenObj);\n    presentGfxFrame();\n    setupScene(5, 2, 0x5000, 0x10);\n    setFillColor(&blackFillObj, 0, 0, 0, 1);\n    D_80095CF0 = 0;\n    blackFillObj.flags &= 0xBFFF;\n    initMenuSprites(&hudRec);\n    initWarningObjects(&scoreScreenObj);\n    initPlayerRoster(&matchModeState);\n    push_back((Node *)((s8 *)game + 8), &matchModeState);\n    node = &D_80082F78;\n    if (contains((Node *)((s8 *)game + 8), node)) {\n        D_80082F78.next->prev = D_80082F78.prev;\n        D_80082F78.prev->next = D_80082F78.next;\n    }\n    D_8008CBAC = 0;\n    D_800927B0 = 0;\n    D_80083B90 = 0;\n}\n",
   "c6ec9b5727194e52271ea328e00aa9d9679feaa5085f1a252994d08e18af650a": "typedef struct Node { struct Node *next; struct Node *prev; u8 pad8[0x10]; s16 y; } Node;\ntypedef struct { Node *next; Node *prev; } List;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { s16 delta; s16 index; void (*pfn)(void *); } VEntry;\ntypedef struct { u8 pad0[8]; List list; VEntry *vtbl; s16 cur; u8 pad16[2]; s32 active; s32 closing; s16 target; u8 pad22[2]; s32 last; Node *selected; } Panel;\nstatic __inline__ Iter list_end(List *l) { return (Iter){ (Node *)l }; }\ns32 absValue(s32);\nvoid startNextQueueEntry(void *);\nextern s32 entryQueue;\nextern s32 D_80089820;\nextern s32 blinkTimer;\n\n/* Eases every node in the panel's list toward its goal height (the selected node's\n   fixed row, the others the panel target) using elapsed blink-timer ticks. When the\n   motion finishes on a closing panel with nothing selected, it runs the close callback\n   and starts the next queue entry. */\ns32 stepTween(Panel *panel) {\n    Iter it;\n    s32 elapsed;\n    s32 step;\n    s32 remain;\n    s32 move;\n    s32 done;\n    Node *node;\n    s32 goal;\n\n    if (panel->active != 0) {\n        D_80089820 = 0;\n        if (panel->last != 0) {\n            elapsed = blinkTimer - panel->last;\n            if (elapsed > 0xFA) {\n                elapsed = 0xFA;\n            }\n            step = (elapsed * 5) >> 3;\n            if (panel->closing != 0) {\n                step = -step;\n            }\n            done = 1;\n            for (it.node = panel->list.next; it.node != list_end(&panel->list).node; it.node = it.node->next) {\n                node = it.node;\n                goal = (node == panel->selected) ? 0x1A : panel->target;\n                remain = node->y - goal;\n                if (remain != 0) {\n                    move = (absValue(step) < absValue(remain)) ? step : -remain;\n                    node->y += move;\n                    done = 0;\n                }\n            }\n            if (done != 0) {\n                panel->active = 0;\n                if (panel->closing != 0 && panel->selected == 0) {\n                    panel->vtbl[10].pfn((u8 *)panel + panel->vtbl[10].delta);\n                    startNextQueueEntry(&entryQueue);\n                }\n            }\n        }\n        panel->last = blinkTimer;\n    }\n    return 1;\n}\n",
   "31d58390b2b66461f15b8505a04a3a20ead888d554da6cc5328cdc038173b023": "typedef struct {\n    s32 unk0;\n    s32 unk4;\n    s32 lineHeight;\n} Font;\n\ns32 measureTextWidth(Font *font, u8 *text);\nvoid drawTextLine(Font *font, s32 arg1, s32 arg2, s32 arg3, s16 y, u8 *text);\nvoid drawHudRec();\nextern char hudRec[];\n\n/* Draws a HUD box sized to the widest of the lines, centred on the screen, then draws\n   each line centred inside it in the given colour style. */\nvoid drawCenteredTextBox(Font *font, s32 colorStyle, u8 **lines, s32 count) {\n    s32 i;\n    s32 width;\n    s32 step;\n    s32 height;\n    s32 top;\n    s32 lineWidth;\n\n    width = 0;\n    i = 0;\n    while (1) {\n        if (i >= count) {\n            break;\n        }\n        lineWidth = measureTextWidth(font, lines[i]);\n        if (width < lineWidth) {\n            width = lineWidth;\n        }\n        i++;\n    }\n    width += 0x28;\n    step = font->lineHeight + 4;\n    height = count * step + 0x14;\n    top = 0x78 - (height >> 1);\n    drawHudRec(hudRec, 0x140 - (width >> 1), top, 0, width, height, 8, 8, 8, 1, 0);\n    for (i = 0; i < count; i++) {\n        drawTextLine(font, colorStyle, 1, 0x140, top + 0xA + i * step, lines[i]);\n    }\n}\n",
-  "865c7087c438584e42a728f6a25bb31f7239bc8e1f5464247a5c5d2d467e6df0": "typedef struct {\n    s32 busy;\n    s32 unk4;\n    s32 mode;\n    u8 pad[0x60];\n    s32 results[4];\n} PfsOpStateView;\n\nextern char pfsOpState[];\nextern s32 pfsCurSlot;\nextern u8 D_8009D5C4;\ns32 formatPakSlotEntry();\n\n/* Advances the controller-pak file operation for the current slot after an event (action)\n   with its result value: retries or records the slot's result, moves to the next slot\n   (skipping slots when D_8009D5C4 flags them), and returns the operation to idle. */\nvoid advancePakOpState(s32 action, s32 value) {\n    u8 buf[0x80];\n\n    switch (action) {\n    case 1:\n        if (value == 2 || ((PfsOpStateView *) pfsOpState)->results[pfsCurSlot] == -1) {\n            formatPakSlotEntry(pfsOpState, pfsCurSlot, value);\n            ((PfsOpStateView *) pfsOpState)->mode = action;\n            return;\n        }\n        break;\n    case 2:\n        if (value == 2) {\n            ((PfsOpStateView *) pfsOpState)->mode = 1;\n            return;\n        }\n        break;\n    case 3:\n        if (value == 0) {\n            value = 9;\n        }\n        break;\n    }\n    formatPakSlotEntry(pfsOpState, pfsCurSlot, value);\n    pfsCurSlot = (pfsCurSlot + 1) % 4;\n    if (pfsCurSlot == 1 && (D_8009D5C4 & 8)) {\n        pfsCurSlot = 4;\n        formatPakSlotEntry(pfsOpState, 1, 10);\n        formatPakSlotEntry(pfsOpState, 2, 10);\n        formatPakSlotEntry(pfsOpState, 3, 10);\n    }\n    ((PfsOpStateView *) pfsOpState)->mode = 0;\n}\n"
+  "865c7087c438584e42a728f6a25bb31f7239bc8e1f5464247a5c5d2d467e6df0": "typedef struct {\n    s32 busy;\n    s32 unk4;\n    s32 mode;\n    u8 pad[0x60];\n    s32 results[4];\n} PfsOpStateView;\n\nextern char pfsOpState[];\nextern s32 pfsCurSlot;\nextern u8 D_8009D5C4;\ns32 formatPakSlotEntry();\n\n/* Advances the controller-pak file operation for the current slot after an event (action)\n   with its result value: retries or records the slot's result, moves to the next slot\n   (skipping slots when D_8009D5C4 flags them), and returns the operation to idle. */\nvoid advancePakOpState(s32 action, s32 value) {\n    u8 buf[0x80];\n\n    switch (action) {\n    case 1:\n        if (value == 2 || ((PfsOpStateView *) pfsOpState)->results[pfsCurSlot] == -1) {\n            formatPakSlotEntry(pfsOpState, pfsCurSlot, value);\n            ((PfsOpStateView *) pfsOpState)->mode = action;\n            return;\n        }\n        break;\n    case 2:\n        if (value == 2) {\n            ((PfsOpStateView *) pfsOpState)->mode = 1;\n            return;\n        }\n        break;\n    case 3:\n        if (value == 0) {\n            value = 9;\n        }\n        break;\n    }\n    formatPakSlotEntry(pfsOpState, pfsCurSlot, value);\n    pfsCurSlot = (pfsCurSlot + 1) % 4;\n    if (pfsCurSlot == 1 && (D_8009D5C4 & 8)) {\n        pfsCurSlot = 4;\n        formatPakSlotEntry(pfsOpState, 1, 10);\n        formatPakSlotEntry(pfsOpState, 2, 10);\n        formatPakSlotEntry(pfsOpState, 3, 10);\n    }\n    ((PfsOpStateView *) pfsOpState)->mode = 0;\n}\n",
+  "fee144b96b66be971c3a819e00877d48da9c1b61f04daf1cfc2091b8db1bbef0": "typedef struct { u32 w0; u32 w1; } Gfx;\nextern Gfx *gfxDlCursor;\nextern s32 D_80095B20;\ntypedef struct { u8 pad[0x74]; s16 x; s16 y; s16 w; s16 h; } View;\nextern View blackFillObj;\n\n#define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n\n/* Appends the render-state setup and a fill rectangle covering blackFillObj to the\n   display list at gfxDlCursor, then advances the cursor. */\nvoid emitBlackFillRectDl(void) {\n    Gfx *dl;\n    View *rect;\n\n    D_80095B20 = 0;\n    dl = gfxDlCursor;\n    CMD(dl++, 0xE7000000, 0);\n    CMD(dl++, 0xBA001402, 0);\n    CMD(dl++, 0xB900031D, 0x0F0A4020);\n    CMD(dl++, 0xB9000201, 4);\n    CMD(dl++, 0xEE000000, 0xFFFC0000);\n    CMD(dl++, 0xFA000000, 0);\n    CMD(dl++, 0xFCFFFFFF, 0xFFFDF6FB);\n    rect = &blackFillObj;\n    CMD(dl++, 0xF6000000 | (((rect->x + rect->w - 1) & 0x3FF) << 14) | (((rect->y + rect->h - 1) & 0x3FF) << 2),\n        ((rect->x & 0x3FF) << 14) | ((rect->y & 0x3FF) << 2));\n    CMD(dl++, 0xE7000000, 0);\n    gfxDlCursor = dl;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
