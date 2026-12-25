@@ -157260,6 +157260,80 @@
    "vram": 2147544968,
    "unit": "local_source_184683593741",
    "mode": "rom"
+  },
+  "stepFrameRecords": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "9f48db7d916c30da3af37667e837ba6f344dd6345a5eb49bcefb27fb3c8840fc",
+   "recorded_at": 1798169804.371547,
+   "attempt_id": 184683633674,
+   "source_sha256": "c9eee599b9b8088d78ac4ed4f5cc62b3a5502f412a74fe65df625b1b04e65438",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 440,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683593730",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "f9e4ed71fabc52ab68706e24dab98a3ffafb16e1ab5b2788ec95cca7a8b4fe02",
+   "relocations_sha256": "31d8d0feff5d0c7fa82a8327714210a462774f547184c4394b291ebf554bd6f5",
+   "vram": 2147496848,
+   "unit": "local_source_184683593730",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -159280,7 +159354,8 @@
   "6c2dc0a8bcacf4dbed2f79025a680b97f078a55b756627e3a8fc0ea63c7f7f75": "typedef struct {\n    u8 pad0[0x18];\n    u8 type;\n    u8 pad19[0x1F];\n    u16 score;\n    u16 frameScore;\n    u8 pad3C[0x20];\n} PlayerName;\n\ntypedef struct {\n    u16 first;\n    u16 second;\n} ScorePair;\n\ntypedef struct {\n    u8 first;\n    u8 second;\n} PlayerPair;\n\ntypedef struct {\n    u8 pad0[0x44];\n    s32 round;\n    u8 count;\n    u8 pad49[3];\n    ScorePair scores[4];\n    PlayerPair players[4];\n} Match;\n\nextern PlayerName playerNames[];\n\nstatic __inline__ s32 IS_CPU(s32 index) {\n    return playerNames[index].type == 2;\n}\n\n/* Orders the players in a match by score. Rounds before 6 sort the whole\n * list with a bubble sort (higher score first, CPUs after humans on a tie,\n * lower index first otherwise). From round 6 on, the tiebreak pair is\n * picked from the last two players by frame score and recorded in the match. */\nvoid sortPlayerOrder(Match *match, s32 playerCount, u8 *playerOrder) {\n    s32 i;\n    s32 swapped;\n    u8 tmp;\n\n    if (match->round < 6) {\n        do {\n            swapped = 0;\n            i = 1;\n            while (1) {\n                if (i >= playerCount) {\n                    break;\n                }\n                u32 prevIdx = playerOrder[i - 1];\n                u32 curIdx = playerOrder[i];\n\n                if (playerNames[curIdx].score < playerNames[prevIdx].score) {\n                    goto next;\n                }\n                if (playerNames[curIdx].score == playerNames[prevIdx].score) {\n                    if (IS_CPU(curIdx) && !IS_CPU(prevIdx)) {\n                        goto next;\n                    }\n                    if (IS_CPU(curIdx) == IS_CPU(prevIdx) && prevIdx < curIdx) {\n                        goto next;\n                    }\n                }\n                tmp = playerOrder[i];\n                playerOrder[i] = playerOrder[i - 1];\n                playerOrder[i - 1] = tmp;\n                swapped = 1;\n            next:\n                i++;\n            }\n        } while (swapped);\n    } else {\n        u8 *end = (u8 *)(match->count + (s32)playerOrder);\n        s32 lastIdx = end[-1];\n        s32 prevIdx = end[-2];\n\n        if (playerNames[lastIdx].frameScore > playerNames[prevIdx].frameScore) {\n            end[-1] = prevIdx;\n            playerOrder[match->count - 2] = lastIdx;\n        }\n        {\n            u16 score = playerNames[playerOrder[match->count - 2]].frameScore;\n            match->scores[match->round - 6].first = score;\n            score = playerNames[playerOrder[match->count - 1]].frameScore;\n            match->scores[match->round - 6].second = score;\n        }\n        match->players[match->round - 6].first = playerOrder[match->count - 2];\n        match->players[match->round - 6].second = playerOrder[match->count - 1];\n    }\n}\n",
   "9ad4cd5934defa6201591a8a6cebfb81b5bb649f014bef03cc369b38e67241b6": "u8 refillStreamBuffer(void);\ns32 inflateStoredBlock(void);\ns32 func_80053B4C(void);\ns32 func_80053D90(void);\nvoid releaseStreamPair(void);\ns32 setBufferLayout(s32, s32, s32);\nvoid copyMemory(s32, s32, s32);\nextern u8 *streamReadPtr;\nextern s32 outputPtr;\nextern s32 streamBufLimit;\nextern s32 streamDirectRead;\nextern s32 slideWindow;\nextern s32 windowPos;\nextern u32 inflateBitBuf;\nextern u32 inflateBitCount;\n\n#define NEXTBYTE() ((streamDirectRead != 0 || streamBufLimit-- > 0) ? *streamReadPtr++ : refillStreamBuffer())\n#define NEEDBITS(n) while (k < (n)) { \\\n    if (streamDirectRead != 0 || streamBufLimit-- > 0) { \\\n        u32 c = *streamReadPtr; \\\n        do { streamReadPtr += 1; } while (0); \\\n        b |= c << k; \\\n    } else { \\\n        b |= (refillStreamBuffer() & 0xFF) << k; \\\n    } \\\n    k += 8; \\\n}\n#define DUMPBITS(n) b >>= (n); k -= (n);\n\n/* Inflates a DEFLATE stream block by block (stored, fixed or dynamic Huffman) into dest, then flushes the sliding window and releases the stream. */ s32 decompressStream(s32 dest, s32 srcSize, s32 maxSize) {\n    s32 status;\n    s32 lastBlock;\n    u32 blockType;\n    u32 b;\n    u32 k;\n\n    outputPtr = dest;\n    status = setBufferLayout(srcSize, maxSize, streamDirectRead);\n    if (status != 0) return status;\n    windowPos = 0;\n    inflateBitCount = 0;\n    inflateBitBuf = 0;\n    do {\n        b = inflateBitBuf;\n        k = inflateBitCount;\n        NEEDBITS(1)\n        lastBlock = b & 1;\n        DUMPBITS(1)\n        NEEDBITS(2)\n        blockType = b & 3;\n        DUMPBITS(2)\n        do { inflateBitBuf = b; inflateBitCount = k; } while (0);\n        if (blockType == 2) status = func_80053D90();\n        else if (blockType == 0) status = inflateStoredBlock();\n        else if (blockType == 1) status = func_80053B4C();\n        else status = 5;\n    } while (status == 0 && lastBlock == 0);\n    do { copyMemory(outputPtr, slideWindow, windowPos); } while (0);\n    outputPtr += windowPos;\n    releaseStreamPair();\n    return status;\n}\n",
   "e5c7af191ef627be8cec4e13b2e522d2272af0b5a18fc8c6444247cf2c6e41a0": "typedef struct { u8 pad0[4]; s32 unk4; u16 unk8; u8 padA[6]; s16 unk10; s16 unk12; s16 unk14; u8 pad16[8]; s16 unk1E; s16 unk20; s16 unk22; s16 unk24; } Rec80012414;\ntypedef struct { u8 name[0x2E]; u8 unk2E; u8 pad2F[9]; u16 unk38; u8 pad3A[2]; u16 unk3C; u8 unk3E; u8 unk3F; u8 unk40; u8 unk41; u8 pad42[6]; Rec80012414 *unk48; } Obj80012414;\ntypedef struct { u8 pad[0x14]; u8 unk14; u8 unk15; } State80012414;\nextern char matchModeState[];\nvoid setRandomSeed(s32);\ns32 randRange(s32);\nvoid clearRecordHeader(void *);\ns32 stringLength(void *);\n\n/* Clears a record and fills its stats: seeds the RNG from the object name and match state, then splits two pools into random shares. */ void initPlayerRecordStats(Obj80012414 *obj) {\n    Rec80012414 *record = obj->unk48;\n    s32 i;\n    s32 seed;\n    s32 pool1;\n    s32 pool2;\n\n    clearRecordHeader(record);\n    record->unk8 = obj->unk3E;\n    record->unk10 = obj->unk3F;\n    record->unk12 = obj->unk40;\n    record->unk14 = obj->unk41;\n    seed = 0;\n    record->unk4 = obj->unk38 - obj->unk3C;\n    for (i = 0; i < stringLength(obj); i++) {\n        seed += obj->name[i];\n    }\n    seed += ((State80012414 *)matchModeState)->unk14 * 0x11;\n    setRandomSeed(seed + ((State80012414 *)matchModeState)->unk15 * 0x9D);\n    pool1 = record->unk8 * 0xB;\n    record->unk1E = pool1 * (randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + 0x1A9) / 1000;\n    record->unk20 = pool1 - record->unk1E;\n    pool2 = record->unk8 * 5;\n    record->unk22 = pool2 * (randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + randRange(obj->unk2E * 0x14) + 0x307) / 1000;\n    record->unk24 = pool2 - record->unk22;\n    setRandomSeed(-1);\n}\n",
-  "4fb253058296db465d580ef04d4139434a422657317f6c20c2176e2514e1b97a": "void rollBall(u16, s32, s32, s32);\nextern s32 blinkFrameCount;\nextern s32 D_8007C3F8;\nextern s32 D_8007C3FC;\nextern s32 lastBounceFrame;\nextern f64 D_8007CCC0;\nextern f64 D_8007CCC8;\nextern s32 D_8007CCD0;\nextern s32 D_8007CCD4;\nextern s32 idleTimedOut;\nextern f64 D_8007CCE0;\nextern s16 D_80099132;\nextern s16 D_80099134;\nextern s32 D_80099138;\nextern s32 updateDivider;\nextern u16 D_80099140[];\nextern u16 D_80099142;\n\ntypedef struct {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n    f64 m18;\n    f64 m20;\n    f64 m28;\n    f64 m30;\n    f64 m38;\n    f64 m40;\n    f64 m48;\n    f64 m50;\n    f64 m58;\n    f64 m60;\n    f64 m68;\n    f64 m70;\n    f64 m78;\n    f64 m80;\n    f64 m88;\n    s32 m90;\n    s32 m94;\n} Rec_func_8000EF88_D_8007C458;\nextern Rec_func_8000EF88_D_8007C458 cameraFrame;\n\n/* Resets the roll and camera state for a new ball, stores the launch parameters, then calls rollBall; scales the camera values down if the roll was not idle-timed out. */ s32 startBallRoll(f64 arg0, f64 arg1, f64 arg4, f64 arg6, f64 arg8, f64 arg10, f64 arg12, f64 arg14, s32 arg16, u16 arg17, s32 arg18, s32 arg19, s32 arg20) {\n    f64 speedRatio;\n\n    blinkFrameCount = 1;\n    cameraFrame.m0 = arg0;\n    cameraFrame.m10 = arg1;\n    cameraFrame.m20 = 0;\n    cameraFrame.m60 = 0;\n    cameraFrame.m70 = 0;\n    cameraFrame.m80 = 0;\n    cameraFrame.m88 = 0;\n    cameraFrame.m94 = 1;\n    cameraFrame.m90 = 1;\n    cameraFrame.m38 = 0;\n    cameraFrame.m50 = 0;\n    D_80099140[0] = D_80099142;\n    cameraFrame.m8 = -1.06875;\n    cameraFrame.m18 = (arg4 / 30.0);\n    cameraFrame.m28 = (arg6 / 30.0);\n    cameraFrame.m68 = -1.0;\n    cameraFrame.m78 = 1.0;\n    cameraFrame.m40 = arg10;\n    cameraFrame.m48 = (arg10 / 1.06875);\n    cameraFrame.m30 = arg8;\n    cameraFrame.m58 = -(arg8 / 1.06875);\n    D_8007CCD0 = arg19;\n    D_8007CCD4 = arg20;\n    D_8007C3F8 = 0;\n    D_8007C3FC = 0;\n    lastBounceFrame = 0;\n    D_80099132 = arg16;\n    D_8007CCC8 = arg12;\n    D_8007CCC0 = arg14;\n    D_80099138 = arg18;\n    D_80099134 = arg17 / 30;\n    speedRatio = 1.06875 / arg14;\n    D_8007CCE0 = speedRatio * speedRatio;\n    rollBall(arg17, arg19, arg20, arg16);\n    if (idleTimedOut != 0) {\n        return 0;\n    }\n    updateDivider = 1;\n    cameraFrame.m18 = (cameraFrame.m18 * 0.25);\n    cameraFrame.m28 = (cameraFrame.m28 * 0.25);\n    cameraFrame.m30 = (cameraFrame.m30 * 0.25);\n    cameraFrame.m40 = (cameraFrame.m40 * 0.25);\n    cameraFrame.m48 = (cameraFrame.m48 * 0.25);\n    cameraFrame.m58 = (cameraFrame.m58 * 0.25);\n    return 1;\n}\n"
+  "4fb253058296db465d580ef04d4139434a422657317f6c20c2176e2514e1b97a": "void rollBall(u16, s32, s32, s32);\nextern s32 blinkFrameCount;\nextern s32 D_8007C3F8;\nextern s32 D_8007C3FC;\nextern s32 lastBounceFrame;\nextern f64 D_8007CCC0;\nextern f64 D_8007CCC8;\nextern s32 D_8007CCD0;\nextern s32 D_8007CCD4;\nextern s32 idleTimedOut;\nextern f64 D_8007CCE0;\nextern s16 D_80099132;\nextern s16 D_80099134;\nextern s32 D_80099138;\nextern s32 updateDivider;\nextern u16 D_80099140[];\nextern u16 D_80099142;\n\ntypedef struct {\n    f64 m0;\n    f64 m8;\n    f64 m10;\n    f64 m18;\n    f64 m20;\n    f64 m28;\n    f64 m30;\n    f64 m38;\n    f64 m40;\n    f64 m48;\n    f64 m50;\n    f64 m58;\n    f64 m60;\n    f64 m68;\n    f64 m70;\n    f64 m78;\n    f64 m80;\n    f64 m88;\n    s32 m90;\n    s32 m94;\n} Rec_func_8000EF88_D_8007C458;\nextern Rec_func_8000EF88_D_8007C458 cameraFrame;\n\n/* Resets the roll and camera state for a new ball, stores the launch parameters, then calls rollBall; scales the camera values down if the roll was not idle-timed out. */ s32 startBallRoll(f64 arg0, f64 arg1, f64 arg4, f64 arg6, f64 arg8, f64 arg10, f64 arg12, f64 arg14, s32 arg16, u16 arg17, s32 arg18, s32 arg19, s32 arg20) {\n    f64 speedRatio;\n\n    blinkFrameCount = 1;\n    cameraFrame.m0 = arg0;\n    cameraFrame.m10 = arg1;\n    cameraFrame.m20 = 0;\n    cameraFrame.m60 = 0;\n    cameraFrame.m70 = 0;\n    cameraFrame.m80 = 0;\n    cameraFrame.m88 = 0;\n    cameraFrame.m94 = 1;\n    cameraFrame.m90 = 1;\n    cameraFrame.m38 = 0;\n    cameraFrame.m50 = 0;\n    D_80099140[0] = D_80099142;\n    cameraFrame.m8 = -1.06875;\n    cameraFrame.m18 = (arg4 / 30.0);\n    cameraFrame.m28 = (arg6 / 30.0);\n    cameraFrame.m68 = -1.0;\n    cameraFrame.m78 = 1.0;\n    cameraFrame.m40 = arg10;\n    cameraFrame.m48 = (arg10 / 1.06875);\n    cameraFrame.m30 = arg8;\n    cameraFrame.m58 = -(arg8 / 1.06875);\n    D_8007CCD0 = arg19;\n    D_8007CCD4 = arg20;\n    D_8007C3F8 = 0;\n    D_8007C3FC = 0;\n    lastBounceFrame = 0;\n    D_80099132 = arg16;\n    D_8007CCC8 = arg12;\n    D_8007CCC0 = arg14;\n    D_80099138 = arg18;\n    D_80099134 = arg17 / 30;\n    speedRatio = 1.06875 / arg14;\n    D_8007CCE0 = speedRatio * speedRatio;\n    rollBall(arg17, arg19, arg20, arg16);\n    if (idleTimedOut != 0) {\n        return 0;\n    }\n    updateDivider = 1;\n    cameraFrame.m18 = (cameraFrame.m18 * 0.25);\n    cameraFrame.m28 = (cameraFrame.m28 * 0.25);\n    cameraFrame.m30 = (cameraFrame.m30 * 0.25);\n    cameraFrame.m40 = (cameraFrame.m40 * 0.25);\n    cameraFrame.m48 = (cameraFrame.m48 * 0.25);\n    cameraFrame.m58 = (cameraFrame.m58 * 0.25);\n    return 1;\n}\n",
+  "c9eee599b9b8088d78ac4ed4f5cc62b3a5502f412a74fe65df625b1b04e65438": "typedef struct {\n    char pad0[0x48];\n    s32 state;\n    char pad4C[0x7C];\n} FrameRec;\n\nextern s32 D_8007C4EC;\nextern FrameRec frameRecs[];\nvoid func_8000359C(s32);\nvoid endBallRoll(s32);\nvoid stepBallPhysics(s32);\nvoid func_80008408(s32, s32);\n\n/* Steps every active frame record once per update: runs pair checks between records, then advances the ball roll for each record in state 2 or 3, ending the roll for state 3. */ void stepFrameRecords(void) {\n    s32 i;\n    s32 j;\n\n    for (i = 0; i < 9; i++) {\n        if (frameRecs[i].state == 2 || frameRecs[i].state == 3) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state != 0) {\n                    func_80008408(i, j);\n                }\n            }\n        } else if (frameRecs[i].state != 0) {\n            for (j = i + 1; j < 10; j++) {\n                if (frameRecs[j].state == 3 || frameRecs[i].state == 2) {\n                    func_80008408(i, j);\n                }\n            }\n        }\n    }\n    if (D_8007C4EC != 0) {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state != 0) {\n                func_8000359C(i);\n                if (frameRecs[i].state == 3) {\n                    endBallRoll(i);\n                } else if (frameRecs[i].state == 2) {\n                    stepBallPhysics(i);\n                }\n            }\n        }\n    } else {\n        for (i = 0; i < 10; i++) {\n            if (frameRecs[i].state == 3) {\n                endBallRoll(i);\n            } else if (frameRecs[i].state == 2) {\n                stepBallPhysics(i);\n            }\n        }\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
