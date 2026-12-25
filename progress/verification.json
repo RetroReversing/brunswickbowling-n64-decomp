@@ -167788,6 +167788,80 @@
    "vram": 2147624016,
    "unit": "code_8000EBB0_022250",
    "mode": "rom"
+  },
+  "addToEmptyRootList": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "9648e5d44d6e5fe00f3e144cebc9b390beb1a2f26ff6be2ffbf0c9d229043878",
+   "recorded_at": 1798173624.810991,
+   "attempt_id": 184683633857,
+   "source_sha256": "0c460fdb811f343d04aec9605a31b6364356ec3f6d0bbeb24ac2d1b16913d70f",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 464,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594343",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "8dc771c029e952ffc17d49d3573af97a90dfa51f4f2614b7395b71e119117665",
+   "relocations_sha256": "79d189f9860e313c2ad79d5230f87520825de98ab93bc4b066fe63bc5d8da162",
+   "vram": 2147673716,
+   "unit": "local_source_184683594343",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -169986,7 +170060,8 @@
   "ad3742bf828c7dd327c0b0e6a3dc6c4ec94162a7ccf45347c3dc2a891e12ca05": "extern u32 disableInterrupts(void);\nextern void restoreInterrupts(u32);\nextern s32 sendDdCommand(s32, s32, s32, s32);\nextern s32 ddIoMode;\n\n/* Sets ddIoMode to 1 and sends 64DD command 0x101 with interrupts disabled, returning the command status. */ s32 ddStartIoMode(void) {\n    u32 savedInterrupts = disableInterrupts();\n    s32 status;\n\n    ddIoMode = 1;\n    status = sendDdCommand(0x101, 0, 0, 0);\n    restoreInterrupts(savedInterrupts);\n    return status;\n}\n",
   "6679707d8a487d5dac69360a550fc429cc1e68e11d8a996ae41341683792e279": "typedef struct Node Node;\nstruct Node { Node *next; Node *prev; };\ntypedef struct { u8 pad[8]; Node head; } List;\ntypedef struct { Node *node; char dummy[0]; } Iter;\nstatic __inline__ Iter list_begin(List *l) { return (Iter){ l->head.next }; }\nstatic __inline__ Iter list_end(List *l) { return (Iter){ &l->head }; }\nstatic __inline__ void unlink(Node *n) { n->next->prev = n->prev; n->prev->next = n->next; }\n/* Unlinks every node from the list without freeing them, leaving the list's head as the only link. */ void unlinkAllListNodes(List *list) {\n    Iter iter;\n    for (iter.node = list->head.next; iter.node != list_end(list).node; iter.node = iter.node->next) {\n        unlink(iter.node);\n    }\n}\n",
   "da4e7aef0bf1a5f69dc541d2297cdb78035cd1f21291a7bfa783c4cb760f3a9d": "extern char rollCamera[];\nextern char rollObject[];\nextern s8 D_80082D58;\nextern s32 D_8008E9E0;\nvoid setCurrentCamera(void *, void *);\nvoid prepareRoll(void *);\n/* Clears the pin scoring reset flag, sets up the blink timer fields on self, points the camera at it, and prepares the roll object. */ void resetRollState(s32 *self) {\n    D_80082D58 = 0;\n    self[5] = 3;\n    self[6] = D_8008E9E0;\n    setCurrentCamera(rollCamera, self);\n    prepareRoll(rollObject);\n}\n",
-  "cbf00fdef1d566cf088bed490b5e3ba5ea710ea2bfacc86ac403becf500e8b07": "typedef struct Node { struct Node *next; } Node;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { u8 pad[8]; Node head; } List;\n\nstatic __inline__ Iter list_end(List *l) { return (Iter){ &l->head }; }\nstatic __inline__ Iter iter_inc(Iter *i) { Node *n = i->node; i->node = n->next; return (Iter){ n }; }\n\nstatic __inline__ s32 contains(List *list, Node *node) {\n    Iter it;\n    Iter tmp;\n    for (it.node = list->head.next; it.node != (tmp = list_end(list)).node; tmp = iter_inc(&it)) {\n        if (it.node == node) {\n            return 1;\n        }\n    }\n    return 0;\n}\n\n/* Returns 1 if node is linked into list (walks from the head to the sentinel), else 0. */ s32 listContainsNode(List *list, Node *node)\n{\n    return contains(list, node);\n}\n"
+  "cbf00fdef1d566cf088bed490b5e3ba5ea710ea2bfacc86ac403becf500e8b07": "typedef struct Node { struct Node *next; } Node;\ntypedef struct { Node *node; char dummy[0]; } Iter;\ntypedef struct { u8 pad[8]; Node head; } List;\n\nstatic __inline__ Iter list_end(List *l) { return (Iter){ &l->head }; }\nstatic __inline__ Iter iter_inc(Iter *i) { Node *n = i->node; i->node = n->next; return (Iter){ n }; }\n\nstatic __inline__ s32 contains(List *list, Node *node) {\n    Iter it;\n    Iter tmp;\n    for (it.node = list->head.next; it.node != (tmp = list_end(list)).node; tmp = iter_inc(&it)) {\n        if (it.node == node) {\n            return 1;\n        }\n    }\n    return 0;\n}\n\n/* Returns 1 if node is linked into list (walks from the head to the sentinel), else 0. */ s32 listContainsNode(List *list, Node *node)\n{\n    return contains(list, node);\n}\n",
+  "0c460fdb811f343d04aec9605a31b6364356ec3f6d0bbeb24ac2d1b16913d70f": "void listInsertAfter(s32, s32 *);\nextern s32 emptyRootList;\ntypedef struct { s32 a; s32 b; } H;\n/* Links node into emptyRootList right after its head node. */ void addToEmptyRootList(s32 node) {\n    H v, x, w, z, y;\n    s32 head;\n    x.a = node;\n    y.a = node;\n    z.a = node;\n    head = emptyRootList;\n    listInsertAfter(node, &head);\n    w.a = z.a;\n    v.a = x.a;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
