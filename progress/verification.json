@@ -165594,6 +165594,80 @@
    "vram": 2147803540,
    "unit": "local_source_184683594789",
    "mode": "rom"
+  },
+  "updateOrthoMatrix": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "735c02e90160b3fabf428ec4846b0fd0950e98972dd4cacfafeaf29f29dbb0f2",
+   "recorded_at": 1798173061.051104,
+   "attempt_id": 184683633820,
+   "source_sha256": "a0f6024fcd52896f79d932921011da783b97faf990b005280323a09e81dbaa90",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 488,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594790",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "59580989634eaa89199bdbae88f70236d5272ccd1e63a344e1d1b985e22cff7a",
+   "relocations_sha256": "ee5d616add1bac8a938f3e8165c4e5c2fc03c96ff9e6f61a8c1469af2d644b94",
+   "vram": 2147803724,
+   "unit": "local_source_184683594790",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -167755,7 +167829,8 @@
   "99182fbbce30a523d1ef10a25444258d69dda3a23d90b1e675b650c3b2bb57ad": "#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\nu32 getObjFlagBits(void *, s32);\nvoid *allocDataBlock(s32);\nvoid *memsetBytes(void *, s32, u32);\n\n/* Sets up an object's per-entry buffers for count entries. The buffer at +0x3C is 32 bytes per entry in flag mode 0 and 512 zeroed bytes per entry in mode 1; +8 gets one word per entry in both. Mode 2 or any other value leaves both NULL. Clears +6, stores count at +4 and returns the +0x3C buffer. */\nvoid *allocObjBuffers(void *obj, u16 count) {\n    s32 entries;\n    s32 bufferSize;\n    void *block;\n\n    entries = count;\n    if (entries != 0) { bufferSize = entries << 9; }\n    M2C_FIELD(obj, s16 *, 6) = 0;\n    if (entries != 0) {\n        switch ((u16) getObjFlagBits(obj, 0x18)) {\n        case 0:\n            M2C_FIELD(obj, void **, 0x3C) = allocDataBlock(entries << 5);\n                M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 1:\n            bufferSize = entries << 9;\n            block = allocDataBlock(bufferSize);\n            M2C_FIELD(obj, void **, 0x3C) = block;\n            if (block != 0) {\n                memsetBytes(block, 0, bufferSize);\n            }\n            M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);\n            break;\n        case 2:\n        default:\n            M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n            break;\n        }\n    } else {\n        M2C_FIELD(obj, void **, 0x3C) = 0;\n            M2C_FIELD(obj, void **, 8) = 0;\n    }\n    M2C_FIELD(obj, s16 *, 4) = count;\n    return M2C_FIELD(obj, void **, 0x3C);\n}\n",
   "1dcbc757e064b7d00e2716a3f62bf61a907e90cc7e5ee35593626b5780d91aba": "typedef struct { s32 count; s32 visible; void *data; char *text; } SelectEntry;\nvoid initMenuRecord();\nvoid initListMenu();\nextern s32 bowlerTypeTitle;\nextern s32 D_80081B60;\nextern s32 bowlerTypeMenu;\nextern s32 bowlerTypeList;\nextern s32 *selectMenuListPtr;\nextern s32 selectMenuOwner;\nextern s32 panelFont;\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\n\n/* Opens the \"Select Bowler Type\" list for an owner: sets up the menu record and list, links the list to the owner, and fills the 16 entries with 5-item-wide text rows. */\nvoid initBowlerTypeMenu(s32 owner) {\n    s32 *list;\n    s32 i;\n\n    list = &bowlerTypeList;\n    D_80081B60 = 2;\n    initMenuRecord(owner);\n    initListMenu(owner, &bowlerTypeTitle, &bowlerTypeMenu, 4, list, 0);\n    selectMenuOwner = owner;\n    selectMenuListPtr = list;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].count = 5;\n        selectMenuEntries[i].visible = 1;\n        selectMenuEntries[i].data = &panelFont;\n    }\n}\n",
   "af61599e22e38eabf59b6288667080fc9c6daf9a5d825f83c1f77d9a5e1c2996": "typedef struct { s32 count; s32 visible; void *data; char *text; } SelectEntry;\nvoid initMenuRecord();\nvoid initListMenu();\nextern s32 bowlerTypeTitle;\nextern s32 D_80081B60;\nextern s32 bowlerTypeMenu;\nextern s32 bowlerTypeList;\nextern s32 *selectMenuListPtr;\nextern s32 selectMenuOwner;\nextern s32 panelFont;\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\n\n/* Opens the \"Select Bowler Type\" list for an owner: sets up the menu record and list, links the list to the owner, and fills the 16 select entries with their text buffers, a count of 5 and visible set. */\nvoid initBowlerTypeMenu(s32 owner) {\n    s32 *list;\n    s32 i;\n\n    list = &bowlerTypeList;\n    D_80081B60 = 2;\n    initMenuRecord(owner);\n    initListMenu(owner, &bowlerTypeTitle, &bowlerTypeMenu, 4, list, 0);\n    selectMenuOwner = owner;\n    selectMenuListPtr = list;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].count = 5;\n        selectMenuEntries[i].visible = 1;\n        selectMenuEntries[i].data = &panelFont;\n    }\n}\n",
-  "97645af96bc19d4a5b03fcc0869f83af482249891d06954cc2b60aac98995fd1": "void guPerspective(void *, u16 *, f32, f32, f32, f32, f32);\nextern u16 defaultViewWidth;\nextern f32 pixelAspect;\nextern u16 defaultViewHeight;\nextern s32 perspBufferIndex;\n\n/* Flips the double-buffered perspective slot and rebuilds its matrix for the current field of view (fovy) and view aspect, with near 10 and far 5000. Clears the flag at +0x70 that marks the camera as needing a new perspective. */\nvoid updatePerspectiveMatrix(void *camera, f32 fovy)\n{\n    perspBufferIndex ^= 1;\n    guPerspective((char *) camera + ((perspBufferIndex << 6) + 0xA0), (u16 *) ((char *) camera + (perspBufferIndex * 2 + 0x1A0)), fovy,\n                  (f32) defaultViewWidth / ((f32) defaultViewHeight / pixelAspect), 10.0f, 5000.0f, 1.0f);\n    *(u16 *) ((char *) camera + 0x70) &= 0xEFFF;\n}\n"
+  "97645af96bc19d4a5b03fcc0869f83af482249891d06954cc2b60aac98995fd1": "void guPerspective(void *, u16 *, f32, f32, f32, f32, f32);\nextern u16 defaultViewWidth;\nextern f32 pixelAspect;\nextern u16 defaultViewHeight;\nextern s32 perspBufferIndex;\n\n/* Flips the double-buffered perspective slot and rebuilds its matrix for the current field of view (fovy) and view aspect, with near 10 and far 5000. Clears the flag at +0x70 that marks the camera as needing a new perspective. */\nvoid updatePerspectiveMatrix(void *camera, f32 fovy)\n{\n    perspBufferIndex ^= 1;\n    guPerspective((char *) camera + ((perspBufferIndex << 6) + 0xA0), (u16 *) ((char *) camera + (perspBufferIndex * 2 + 0x1A0)), fovy,\n                  (f32) defaultViewWidth / ((f32) defaultViewHeight / pixelAspect), 10.0f, 5000.0f, 1.0f);\n    *(u16 *) ((char *) camera + 0x70) &= 0xEFFF;\n}\n",
+  "a0f6024fcd52896f79d932921011da783b97faf990b005280323a09e81dbaa90": "extern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern s32 perspBufferIndex;\n\nvoid guOrtho(void *, f32, f32, f32, f32, f32, f32, f32);\n\n/* Rebuilds the orthographic matrix in the current double-buffer slot, centred on the origin and sized to the default view, then sets the ortho flag (0x1000) at +0x70. */\nvoid updateOrthoMatrix(u8 *camera) {\n    f32 height = defaultViewHeight;\n    f32 width = defaultViewWidth;\n\n    guOrtho(camera + ((perspBufferIndex << 6) + 0xA0), -width * 0.5f, width * 0.5f, -height * 0.5f, height * 0.5f, 10.0f, 5000.0f, 1.0f);\n    *(u16 *)(camera + 0x70) |= 0x1000;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
