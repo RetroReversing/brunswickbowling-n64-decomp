@@ -164291,6 +164291,80 @@
    "vram": 2147613936,
    "unit": "code_8000EBB0_01FCF0",
    "mode": "rom"
+  },
+  "startScoreScreen": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "354a6822bd10b2e5f884926df793dea886ca40b3d45ff7e4fcd15e32b471669a",
+   "recorded_at": 1798172598.148436,
+   "attempt_id": 184683633789,
+   "source_sha256": "e1dc16fcfd991a384a864bf6ec94d42be14ac8a6ad1692185d8c71cc4a4b8a82",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "eb97110dd782c8af1e444d101808cd6e380c8cd1b107fe3765577baf7ea0420e",
+   "relocations_sha256": "1f60e5640cd132dc238bad8b78ca4be733ae9e9490719e0b006cb9142cb584c4",
+   "vram": 2147624484,
+   "unit": "code_8000EBB0_022560",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -166423,7 +166497,8 @@
   "8c12aee28cba92cfe883e706a81ac07de844e40839f4f4501bd9c3dec004fe8a": "extern void drawQueueLayer(s32);\nextern void func_80051AA4(s32, s32);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern u16 D_8009CC3C;\nextern u16 D_8009CC4C;\nextern u16 D_8009CC4E;\ntypedef struct { u32 w0; u32 w1; } GfxW;\nextern GfxW *gfxDlCursor;\nextern s32 drawQueueCount;\n\n/* Draws every queued layer from the top (10) down to 0, bracketed by the per-layer setup and teardown. If the viewport is not the default, first emits a scissor command for the default view size, then empties the queue. */\nvoid flushDrawQueue(void) {\n    s32 layer;\n\n    if (D_8009CC4C != 0 || D_8009CC4E != 0 || D_8009CC3C != defaultViewWidth || defaultViewHeight != 0) {\n        GfxW *p = gfxDlCursor;\n        GfxW *g = p++;\n        g->w0 = 0xED000000;\n        g->w1 = (((s32) ((f32) defaultViewWidth * 4.0f) & 0xFFF) << 12) | (((s32) ((f32) defaultViewHeight * 4.0f) & 0xFFF));\n        gfxDlCursor = p;\n    }\n    for (layer = 10; layer >= 0; layer--) {\n        func_80051AA4(layer, 0);\n        drawQueueLayer(layer);\n        func_80051AA4(layer, 1);\n    }\n    drawQueueCount = 0;\n}",
   "bfad40e020aa0cbf0766570be527fec31aa5dea411b4680bce76db01a66c9373": "extern s32 lightBufferIndex;\nextern u16 slotRecordCount;\nextern u8 *roundEntries;\nextern char slotLightSets[];\nextern u16 roundEntryCount;\ntypedef struct { s32 w[14]; } SlotRecord;\ntypedef struct { u8 pad[0x50]; s16 frames; s16 pad2; s32 slot; u8 pad3[0x14]; } RoundEntry;\n\n/* Stores a slot record in the current light set at the next free slot (up to 0x20), and logs it as the next round entry with a frame count of 1 to 3, based on which record fields are set. */\nvoid pushSlotRecord(SlotRecord *record) {\n    s32 frameCount;\n    s32 slot;\n    s32 entry;\n    SlotRecord **table;\n\n    slot = slotRecordCount;\n    if (slot < 0x20) {\n        entry = roundEntryCount;\n        frameCount = 3;\n        if (!(record->w[10] & ~0xFF)) {\n            frameCount = 2;\n        }\n        if (!(record->w[6] & ~0xFF)) {\n            frameCount = 1;\n        }\n        table = (SlotRecord **) slotLightSets;\n        ((RoundEntry *) roundEntries)[entry].frames = frameCount;\n        table = (SlotRecord **) slotLightSets;\n        ((RoundEntry *) roundEntries)[entry].slot = slot;\n        table[lightBufferIndex][slot] = *record;\n        roundEntryCount++;\n        slotRecordCount++;\n    }\n}",
   "b11ed726ea5fc3b83af11bbcc1063958fb0c0f8ba1bcf46c369ce3c2ada2a3ba": "void dmaReadUnaligned(s32, s32, u32);\nvoid relocateChunk(s32, s32, s32);\nvoid startStreamDecode(s32, s32, s32, s32);\nextern s32 D_80095CF0;\nextern s32 D_8009DA78;\nextern u8 *D_8009DA7C;\nextern char scoreRecordsRom[];\n\n/* Loads a chunk from the score records ROM into dest. Flags 0 and 1 copy it straight in; flags 2 read the packed data into a staging buffer and stream-decode it, with the decode's interrupt-state flag held clear. Then the chunk's pointers are relocated for its new address. */\nvoid loadRomChunk(s32 romOffset, s32 packedSize, s32 dest, s32 size, s32 flags, s32 chunk) {\n    s32 saved;\n\n    switch ((u32) (flags & 7)) {\n    case 1:\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), dest, size);\n        break;\n    case 0:\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), dest, size);\n        break;\n    case 2:\n        saved = D_80095CF0;\n        D_80095CF0 = 0;\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), (s32) D_8009DA7C, (packedSize + 0xF) & ~0xF);\n        startStreamDecode((s32) (D_8009DA7C + 4), dest, (s32) (D_8009DA7C + (D_8009DA78 - 0x10000)), 0x10000);\n        D_80095CF0 = saved;\n        break;\n    }\n    relocateChunk(dest, romOffset, chunk);\n}",
-  "f2dcbccc0da244d3563e1d93ecf8498444e56e09024a1ca530890a021ccbce0a": "void copyTileRun(void *, s32, s32, s32, s32, s32);\n\ntypedef struct {\n    void *layer;\n    s32 row;\n} TileSlot;\n\nextern TileSlot D_80083980[][10];\n\ntypedef struct {\n    u8 pad0[0x18];\n    s16 unk18, unk1A, unk1C, unk1E, unk20, unk22;\n} Obj8001FCF0;\n\n/* Copies one 16-pixel strip of the background into grid cell (row, col). The source column depends on which bounds band col falls in; flag selects the second strip of the pair. */\nvoid copyGridStrip(Obj8001FCF0 *grid, s16 row, s16 col, s32 flag) {\n    s32 srcOffset;\n    s32 subTileX;\n    u8 *tileBase;\n    TileSlot *tileSlot;\n    s32 tileX;\n\n    if (row == 0) {\n        if (col >= grid->unk18) {\n            srcOffset = 0x40;\n            if (col < grid->unk1A) {\n                srcOffset = 0x60;\n            }\n        } else {\n            srcOffset = 0x20;\n        }\n    } else {\n        if (col < grid->unk1C || grid->unk22 < col) {\n            srcOffset = 0;\n        } else if (col < grid->unk1E || grid->unk20 < col) {\n            srcOffset = 0x80;\n        } else {\n            srcOffset = 0xA0;\n        }\n    }\n    tileX = col >> 4;\n    subTileX = col & 0xF;\n    tileBase = (u8 *) D_80083980;\n    tileSlot = (TileSlot *) (tileX * 8 + row * 0x50 + tileBase);\n    if (flag != 0) {\n        srcOffset += 0x10;\n    }\n    copyTileRun(tileSlot->layer, 0, srcOffset, tileSlot->row, subTileX * 0x10, 0x10);\n}"
+  "f2dcbccc0da244d3563e1d93ecf8498444e56e09024a1ca530890a021ccbce0a": "void copyTileRun(void *, s32, s32, s32, s32, s32);\n\ntypedef struct {\n    void *layer;\n    s32 row;\n} TileSlot;\n\nextern TileSlot D_80083980[][10];\n\ntypedef struct {\n    u8 pad0[0x18];\n    s16 unk18, unk1A, unk1C, unk1E, unk20, unk22;\n} Obj8001FCF0;\n\n/* Copies one 16-pixel strip of the background into grid cell (row, col). The source column depends on which bounds band col falls in; flag selects the second strip of the pair. */\nvoid copyGridStrip(Obj8001FCF0 *grid, s16 row, s16 col, s32 flag) {\n    s32 srcOffset;\n    s32 subTileX;\n    u8 *tileBase;\n    TileSlot *tileSlot;\n    s32 tileX;\n\n    if (row == 0) {\n        if (col >= grid->unk18) {\n            srcOffset = 0x40;\n            if (col < grid->unk1A) {\n                srcOffset = 0x60;\n            }\n        } else {\n            srcOffset = 0x20;\n        }\n    } else {\n        if (col < grid->unk1C || grid->unk22 < col) {\n            srcOffset = 0;\n        } else if (col < grid->unk1E || grid->unk20 < col) {\n            srcOffset = 0x80;\n        } else {\n            srcOffset = 0xA0;\n        }\n    }\n    tileX = col >> 4;\n    subTileX = col & 0xF;\n    tileBase = (u8 *) D_80083980;\n    tileSlot = (TileSlot *) (tileX * 8 + row * 0x50 + tileBase);\n    if (flag != 0) {\n        srcOffset += 0x10;\n    }\n    copyTileRun(tileSlot->layer, 0, srcOffset, tileSlot->row, subTileX * 0x10, 0x10);\n}",
+  "e1dc16fcfd991a384a864bf6ec94d42be14ac8a6ad1692185d8c71cc4a4b8a82": "struct Node;\ntypedef struct Node { struct Node *prev; struct Node *next; } Node;\ntypedef struct { Node link; char pad8[0xC]; s32 active; } Screen;\ntypedef struct { char pad0[0x9C]; s32 f9C; s32 fA0; } ScoreScreen;\ntypedef struct { char pad0[0x12]; s16 f12; } Voice;\ntypedef struct { Node *p; s32 pad; } Slot;\ns32 setCurrentCamera();\ns32 queueItem();\ns32 listInsertAfter();\ns32 startVoiceRequest();\ns32 pushObjectSlot();\nextern char D_800825D8[];\nextern Node entryQueue;\nextern char D_800833B0[];\nextern ScoreScreen scoreScreenObj;\nextern u8 pressStartHidden;\nextern char gameState[];\nextern Voice D_8008C8F4;\nextern char hudRec[];\n\n/* Handles message 0x209 by unlinking the screen from its list, queueing the score entries, starting the score voice and camera, and pushing the HUD. Returns 0 when it handles the message, otherwise 1. */\ns32 startScoreScreen(Screen *screen, s32 arg1, s32 msg) {\n    Slot queueSlots[5];\n    char *queueHead;\n    char *state;\n\n    if (pressStartHidden != 0) {\n        return 1;\n    }\n    if (msg != 0x209) {\n        return 1;\n    }\n    ((void **)*(void **)screen)[1] = ((void **)screen)[1];\n    ((void **)((void **)screen)[1])[0] = *(void **)screen;\n    screen->active = 0;\n    queueSlots[1].p = &entryQueue;\n    queueSlots[4].p = &entryQueue;\n    queueSlots[3].p = &entryQueue;\n    state = gameState;\n    queueHead = state + 8;\n    listInsertAfter(&entryQueue, &queueHead);\n    queueSlots[2].p = queueSlots[3].p;\n    queueSlots[0].p = queueSlots[1].p;\n    queueItem(&entryQueue, D_800833B0);\n    D_8008C8F4.f12 = 0x14;\n    startVoiceRequest(&D_8008C8F4, 0);\n    setCurrentCamera(D_800825D8);\n    scoreScreenObj.f9C = 1;\n    scoreScreenObj.fA0 = 1;\n    pushObjectSlot(hudRec, 5);\n    return 0;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
