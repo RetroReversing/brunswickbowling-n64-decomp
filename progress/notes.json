@@ -15843,116 +15843,6 @@
   "score_after": 2300
  },
  {
-  "function": "isSplitLeave",
-  "text": "Profile probe: this saved C scores 1860 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345572.3976068,
-  "score_before": 2120,
-  "score_after": 1860
- },
- {
-  "function": "isSplitLeave",
-  "text": "Recorded the closer alternate-profile attempt through compiler_experiments on revision 7b88cbda7e177f175841: trial_id=e4500f147ae05c784e70, sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, score 1175. This is durable diagnostic evidence, not an applied compiler change or match. Retrieve with get_compiler_trial and follow the exact-trial suggest flow if the profile trial becomes exact.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796589469.193679,
-  "score_before": 1420,
-  "score_after": 1420
- },
- {
-  "function": "isSplitLeave",
-  "text": "Additional alternate-profile experiment tested rewriting the outer guard from if (!(arg0 & 0x4000)) { to if (arg0 & 0x4000) return 0; followed by the body block. On sn-n64-281 with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 it regressed from 1175 to 1745 (trial_id=67ed6b1a503c04b2e91b). Do not repeat this exact guard rewrite.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796589557.330952,
-  "score_before": 1420,
-  "score_after": 1420
- },
- {
-  "function": "isSplitLeave",
-  "text": "A targeted edit improved the SN profile trial from 1175 to 890: cast the first-loop accumulator copy from `var_v1 = var_t1;` to `var_v1 = (s16)var_t1;`. Durable compiler_experiments trial_id=e145e628c5648ae9c6e3 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Its diff now includes the target sll/sra sign-extension of t1; remaining major issues are register allocation and subsequent loop branch/layout. Retrieve exact source/diff from get_compiler_trial. The trial is diagnostic only; not applied or exact.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796589659.108214,
-  "score_before": 1420,
-  "score_after": 1420
- },
- {
-  "function": "isSplitLeave",
-  "text": "Follow-up alternate-profile experiment changed the first-loop accumulator declaration from s32 var_t1 to s16 var_t1 without an explicit cast at the copy; SN profile score 1015 (trial_id=4acfa9c0ed30ab05cebd). This is better than the original 1175 but worse than the explicit `(s16)var_t1` copy at 890 (trial e145e628c5648ae9c6e3). Prefer the explicit cast source for further work.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796589742.386384,
-  "score_before": 1420,
-  "score_after": 1420
- },
- {
-  "function": "isSplitLeave",
-  "text": "Tested the known-good s16 accumulator copy together with replacing temporary-base arithmetic `*(var_t0 + __base_D_80076B40)` by direct `D_80076B40[var_t0]`; SN profile remained 890 (trial_id=19a2947a44fbf22bbc60), identical score to explicit-cast-only trial e145e628c5648ae9c6e3. Direct indexing did not improve this candidate.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796589829.195134,
-  "score_before": 1420,
-  "score_after": 1420
- },
- {
-  "function": "isSplitLeave",
-  "text": "A combined source tried under the current KMC profile (explicit `(s16)var_t1` accumulator cast plus `var_v0 = var_t0_2 + 2`) scored 1575, worse than the saved best 1420. The current-profile diff shows the outer branch now four bytes too long and many register shifts. Do not treat the SN profile score 890 as transferable to KMC; profile results differ.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796589899.906822,
-  "score_before": 2210,
-  "score_after": 1575,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
- },
- {
-  "function": "isSplitLeave",
-  "text": "Isolated the KMC regression: on revision 35dad83a0359bef85d44 (which had cast plus `var_v0 = var_t0_2 + 2`), reverting only the first var_v0 init to literal 2 still scored 1575 under current gcc-2.7.2-kmc (trial_id=d4c5ba7a7783bf8e0ce4). Therefore the explicit accumulator cast is the main cause of the KMC regression; the var_v0 expression did not change score. Keep cast evidence limited to SN profile.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796590028.600943,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
- },
- {
-  "function": "isSplitLeave",
-  "text": "The outer early-return guard rewrite also regresses under the current KMC profile: on revision 35dad83a0359bef85d44, `if (!(arg0 & 0x4000)) {` \u2192 `if (arg0 & 0x4000) return 0; {` scored 1925 (trial_id=7096cc3e2fac2a185f23), versus the already regressed candidate baseline 1575. The similar SN guard rewrite scored 1745; avoid this transformation under either profile.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796590223.538391,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
- },
- {
-  "function": "isSplitLeave",
-  "text": "On saved_best revision 7b88cbda7e177f175841, try_local_repairs with each app-suggested family (structured_backedge, guard_forward_jump, branch_orientation) returned no untried applicable repairs and submitted no variants. No compile performed; source remains unchanged.",
-  "by": "manual-07b0d1cbed154bc7",
-  "created_at": 1796590868.120947,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
- },
- {
-  "function": "isSplitLeave",
-  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002110.476686,
-  "score_before": 1420,
-  "score_after": 890,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
- },
- {
-  "function": "isSplitLeave",
-  "text": "Tried a clean rewrite from the assembly (score 2475, worse than saved 1420); not kept. Differences: the target's first loop uses sll/sra 16 on the accumulator (s16 result, so the accumulator is s16-typed, not s32), and the bit test uses arg0 >> (14 - t0) with t0 in a register that is also the table index. The 5-iteration second loop uses t4=1, t3=5, t2=0xFF constants held in registers. Next step: make the accumulator s16 (var_t1 as s16 with (s16) casts) and keep the table index t0 as the loop counter for both the bit test and D_80076B40[t0]; then re-judge the second loop's shift/xor/compare from the target's sllv/srav sequence.",
-  "by": "claude-haiku-69",
-  "created_at": 1797207785.2713852,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
- },
- {
-  "function": "isSplitLeave",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1175 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1420 under its own settings, so func_8002BD80 now builds with it (this function only; score 1175). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797267911.093219,
-  "score_before": 1420,
-  "score_after": 1175
- },
- {
   "function": "func_8004005C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 2945 under its own settings (the saved C: 1380); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20659,115 @@
   "created_at": 1797267920.911245,
   "score_before": 2540,
   "score_after": 1075
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Profile probe: this saved C scores 1860 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345572.3976068,
+  "score_before": 2120,
+  "score_after": 1860
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Recorded the closer alternate-profile attempt through compiler_experiments on revision 7b88cbda7e177f175841: trial_id=e4500f147ae05c784e70, sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, score 1175. This is durable diagnostic evidence, not an applied compiler change or match. Retrieve with get_compiler_trial and follow the exact-trial suggest flow if the profile trial becomes exact.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796589469.193679,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Additional alternate-profile experiment tested rewriting the outer guard from if (!(arg0 & 0x4000)) { to if (arg0 & 0x4000) return 0; followed by the body block. On sn-n64-281 with -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 it regressed from 1175 to 1745 (trial_id=67ed6b1a503c04b2e91b). Do not repeat this exact guard rewrite.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796589557.330952,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "A targeted edit improved the SN profile trial from 1175 to 890: cast the first-loop accumulator copy from `var_v1 = var_t1;` to `var_v1 = (s16)var_t1;`. Durable compiler_experiments trial_id=e145e628c5648ae9c6e3 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Its diff now includes the target sll/sra sign-extension of t1; remaining major issues are register allocation and subsequent loop branch/layout. Retrieve exact source/diff from get_compiler_trial. The trial is diagnostic only; not applied or exact.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796589659.108214,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Follow-up alternate-profile experiment changed the first-loop accumulator declaration from s32 var_t1 to s16 var_t1 without an explicit cast at the copy; SN profile score 1015 (trial_id=4acfa9c0ed30ab05cebd). This is better than the original 1175 but worse than the explicit `(s16)var_t1` copy at 890 (trial e145e628c5648ae9c6e3). Prefer the explicit cast source for further work.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796589742.386384,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Tested the known-good s16 accumulator copy together with replacing temporary-base arithmetic `*(var_t0 + __base_D_80076B40)` by direct `D_80076B40[var_t0]`; SN profile remained 890 (trial_id=19a2947a44fbf22bbc60), identical score to explicit-cast-only trial e145e628c5648ae9c6e3. Direct indexing did not improve this candidate.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796589829.195134,
+  "score_before": 1420,
+  "score_after": 1420
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "A combined source tried under the current KMC profile (explicit `(s16)var_t1` accumulator cast plus `var_v0 = var_t0_2 + 2`) scored 1575, worse than the saved best 1420. The current-profile diff shows the outer branch now four bytes too long and many register shifts. Do not treat the SN profile score 890 as transferable to KMC; profile results differ.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796589899.906822,
+  "score_before": 2210,
+  "score_after": 1575,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Isolated the KMC regression: on revision 35dad83a0359bef85d44 (which had cast plus `var_v0 = var_t0_2 + 2`), reverting only the first var_v0 init to literal 2 still scored 1575 under current gcc-2.7.2-kmc (trial_id=d4c5ba7a7783bf8e0ce4). Therefore the explicit accumulator cast is the main cause of the KMC regression; the var_v0 expression did not change score. Keep cast evidence limited to SN profile.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796590028.600943,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "The outer early-return guard rewrite also regresses under the current KMC profile: on revision 35dad83a0359bef85d44, `if (!(arg0 & 0x4000)) {` \u2192 `if (arg0 & 0x4000) return 0; {` scored 1925 (trial_id=7096cc3e2fac2a185f23), versus the already regressed candidate baseline 1575. The similar SN guard rewrite scored 1745; avoid this transformation under either profile.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796590223.538391,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "On saved_best revision 7b88cbda7e177f175841, try_local_repairs with each app-suggested family (structured_backedge, guard_forward_jump, branch_orientation) returned no untried applicable repairs and submitted no variants. No compile performed; source remains unchanged.",
+  "by": "manual-07b0d1cbed154bc7",
+  "created_at": 1796590868.120947,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002110.476686,
+  "score_before": 1420,
+  "score_after": 890,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Tried a clean rewrite from the assembly (score 2475, worse than saved 1420); not kept. Differences: the target's first loop uses sll/sra 16 on the accumulator (s16 result, so the accumulator is s16-typed, not s32), and the bit test uses arg0 >> (14 - t0) with t0 in a register that is also the table index. The 5-iteration second loop uses t4=1, t3=5, t2=0xFF constants held in registers. Next step: make the accumulator s16 (var_t1 as s16 with (s16) casts) and keep the table index t0 as the loop counter for both the bit test and D_80076B40[t0]; then re-judge the second loop's shift/xor/compare from the target's sllv/srav sequence.",
+  "by": "claude-haiku-69",
+  "created_at": 1797207785.2713852,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:151bf88bbb0dd3a441655083304385a2c151b46e544467339ecc2d66b0cede94"
+ },
+ {
+  "function": "isSplitLeave",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1175 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1420 under its own settings, so func_8002BD80 now builds with it (this function only; score 1175). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797267911.093219,
+  "score_before": 1420,
+  "score_after": 1175
  }
 ]
