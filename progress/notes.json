@@ -2818,14 +2818,6 @@
   "score_after": 230
  },
  {
-  "function": "func_8002DF30",
-  "text": "Profile probe: this saved C scores 8758 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 13694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345852.7559528,
-  "score_before": 13694,
-  "score_after": 8758
- },
- {
   "function": "func_800185BC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 11555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 23975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -2912,14 +2904,6 @@
   "created_at": 1796346030.3146849,
   "score_before": 14538,
   "score_after": 11895
- },
- {
-  "function": "func_8002DF30",
-  "text": "Profile probe: this saved C scores 8318 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 13399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796346034.05131,
-  "score_before": 13399,
-  "score_after": 8318
  },
  {
   "function": "func_800185BC",
@@ -7943,14 +7927,6 @@
   "score_after": 8375
  },
  {
-  "function": "func_8002DF30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the function's own gcc-2.7.2-kmc profile the best stays 13399 (candidate 26680a70e896). Under sn-n64-281 (compiler map suggests it is the right compiler) the m2c draft scores 8318, and a hand rewrite of the same control flow (plain M2C_FIELD with s32 types, no separate temps, D_8007E4E0 re-read at each use) scores 5841 (77.2%). Adding a local `cur = D_8007E4E0` for all uses made it worse (7571). Control flow was checked against the asm: the loop around D_8007DA44 is signed modulo with div-by-zero checks; the 0x18 stride is (idx*3)<<3 + 0x34; func_8002DC00 gates the tail paths. Remaining diffs are register allocation and block order (target keeps s0 = table[D_8007E4E0]->0x44 across calls, reloads D_8007E4E0 after calls, and uses a1 = D_8007E4E0 for the first table lookup and the 0xC compare).\nNext step: under sn-n64-281, start from the 5841 version and compare the three tail placements of the sprintf/func_8002D2D0 block with compile_variants; keep the baseline on ties.",
-  "by": "claude-haiku-68",
-  "created_at": 1797195436.5963562,
-  "score_before": 12069,
-  "score_after": 12069
- },
- {
   "function": "func_80012700",
   "text": "[Released without compiling it once; notes not checked by a compile.] Measured: revision d9bad48d9a9e3f0d98fc scores 13261 under its own profile. try_local_repairs (compare) found nothing better: brace-placement variants 1 and 2 and field-view variant 3 all tie at 13261. First mismatch is the prologue: target saves s4 at 0x20($sp) and copies arg0 into s4, ours saves s3 at 0x1c and copies it into s3, so the target keeps one more callee-saved register live. Handoff probe under sn-n64-281 -mfp64 gave 10881 (not close). Next step: find which value needs the extra callee-saved register: the arg5_late copy (arg5 is live across the D_80082760 branch and the loop calls) or the temp_s1-based pointers. Try keeping arg1 or arg5 in a separate local across the first func_8002AAC0 call, then recheck the prologue with get_assembly before touching the loop.",
   "by": "claude-haiku-69",
@@ -8626,14 +8602,6 @@
   "score_after": 15193
  },
  {
-  "function": "func_8002DF30",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5040 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12849 under its own settings, so func_8002DF30 now builds with it (this function only; score 5040). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269032.477095,
-  "score_before": 12849,
-  "score_after": 5040
- },
- {
   "function": "func_8003F8BC",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 9585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12869 under its own settings, so func_8003F8BC now builds with it (this function only; score 9585). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -8830,15 +8798,6 @@
   "score_before": 5433,
   "score_after": 5433,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8751df5a5a8571c0599c7f950a28ef376453ff2ef3c941c3d44c85938c93baeb"
- },
- {
-  "function": "func_8002DF30",
-  "text": "Move-on reason: the clean rewrite from the asm cannot beat the saved best 3330 at my effort level. Results: cached-cur rewrite (revision e71ece561fc847fe7378) 4440; re-reading D_8007E4E0 at each use (revision 5fe12f91e721fcda090c) 5315. Control flow is mapped and the semantics are right: f4 gate; f8 branch with cur==fC; f118 branches; the f28==1 tail; the f8==0 tail where f30==1 returns; the delay-slot addiu v0,1 before beqz on 0x118 means the sllv arithmetic uses shift 1 (cur*24). The remaining gap is register allocation: the target keeps the D_8007E4E0 base in $s3 and reloads it with lw a1 at several sites, and the f30 store order differs. Revision 5fe12f91e721fcda090c is the current candidate, not the best. Next step for whoever takes it: start from saved best 22ab1df975adb480e60d, not the rewrite, and try register-only local repairs on the $s3 base lifetime.",
-  "by": "claude-haiku-69",
-  "created_at": 1797277110.03514,
-  "score_before": 5040,
-  "score_after": 4440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83b8abcd8b8f5e0329091defa80f2f18d6aa3ed57768e9413725314873dd35cf"
  },
  {
   "function": "func_8003F8BC",
@@ -20769,5 +20728,46 @@
   "score_before": 5018,
   "score_after": 5018,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e94539bb37929bb43a9751c88816b5af7dc11dcfbe79c0f5e71a0cc1e31619b1"
+ },
+ {
+  "function": "func_8002DF30",
+  "text": "Profile probe: this saved C scores 8758 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 13694 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345852.7559528,
+  "score_before": 13694,
+  "score_after": 8758
+ },
+ {
+  "function": "func_8002DF30",
+  "text": "Profile probe: this saved C scores 8318 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 13399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796346034.05131,
+  "score_before": 13399,
+  "score_after": 8318
+ },
+ {
+  "function": "func_8002DF30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under the function's own gcc-2.7.2-kmc profile the best stays 13399 (candidate 26680a70e896). Under sn-n64-281 (compiler map suggests it is the right compiler) the m2c draft scores 8318, and a hand rewrite of the same control flow (plain M2C_FIELD with s32 types, no separate temps, D_8007E4E0 re-read at each use) scores 5841 (77.2%). Adding a local `cur = D_8007E4E0` for all uses made it worse (7571). Control flow was checked against the asm: the loop around D_8007DA44 is signed modulo with div-by-zero checks; the 0x18 stride is (idx*3)<<3 + 0x34; func_8002DC00 gates the tail paths. Remaining diffs are register allocation and block order (target keeps s0 = table[D_8007E4E0]->0x44 across calls, reloads D_8007E4E0 after calls, and uses a1 = D_8007E4E0 for the first table lookup and the 0xC compare).\nNext step: under sn-n64-281, start from the 5841 version and compare the three tail placements of the sprintf/func_8002D2D0 block with compile_variants; keep the baseline on ties.",
+  "by": "claude-haiku-68",
+  "created_at": 1797195436.5963562,
+  "score_before": 12069,
+  "score_after": 12069
+ },
+ {
+  "function": "func_8002DF30",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 5040 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 12849 under its own settings, so func_8002DF30 now builds with it (this function only; score 5040). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269032.477095,
+  "score_before": 12849,
+  "score_after": 5040
+ },
+ {
+  "function": "func_8002DF30",
+  "text": "Move-on reason: the clean rewrite from the asm cannot beat the saved best 3330 at my effort level. Results: cached-cur rewrite (revision e71ece561fc847fe7378) 4440; re-reading D_8007E4E0 at each use (revision 5fe12f91e721fcda090c) 5315. Control flow is mapped and the semantics are right: f4 gate; f8 branch with cur==fC; f118 branches; the f28==1 tail; the f8==0 tail where f30==1 returns; the delay-slot addiu v0,1 before beqz on 0x118 means the sllv arithmetic uses shift 1 (cur*24). The remaining gap is register allocation: the target keeps the D_8007E4E0 base in $s3 and reloads it with lw a1 at several sites, and the f30 store order differs. Revision 5fe12f91e721fcda090c is the current candidate, not the best. Next step for whoever takes it: start from saved best 22ab1df975adb480e60d, not the rewrite, and try register-only local repairs on the $s3 base lifetime.",
+  "by": "claude-haiku-69",
+  "created_at": 1797277110.03514,
+  "score_before": 5040,
+  "score_after": 4440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83b8abcd8b8f5e0329091defa80f2f18d6aa3ed57768e9413725314873dd35cf"
  }
 ]
