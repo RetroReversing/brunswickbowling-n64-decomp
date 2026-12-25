@@ -167492,6 +167492,80 @@
    "vram": 2147810608,
    "unit": "code_80044808_04FCC8",
    "mode": "rom"
+  },
+  "ddStartIoMode": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "d530f877dd0b196b8e9a2544ae5c8a8465a4bd77c666912e2c0c2b4b131a7ea8",
+   "recorded_at": 1798173527.4259899,
+   "attempt_id": 184683633853,
+   "source_sha256": "ad3742bf828c7dd327c0b0e6a3dc6c4ec94162a7ccf45347c3dc2a891e12ca05",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "3f2b8f0cd8475ca0315e29aa89aff88c4f86b9bd24ab5afc0173a346603706c4",
+   "relocations_sha256": "af93c39a7369f9d3e3e65349eff242f47ef404152554e2f05254c47d393b28b3",
+   "vram": 2147835492,
+   "unit": "code_80044808_055BFC",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -169686,7 +169760,8 @@
   "0545c9c7c78f38996ee37806581d40191eb7199f5b810939f71ad3d15c2a84ba": "extern char bootThread[];\nextern char bootThreadStack[];\nextern void bootGame(void *);\nvoid osSetThreadPri(void *, s32);\n/* Creates and starts the boot thread running bootGame, then yields forever by dropping its own priority to 0. */ void startBootThread(s32 bootArg) {\n    osCreateThread(bootThread, 2, bootGame, bootArg, &bootThreadStack, 0x14);\n    osStartThread(bootThread);\n    while (1) {\n        osSetThreadPri(NULL, 0);\n    }\n}\n",
   "cc77cc80f1a21da90dff89face36b641bfc5da92728870021c0d27b01c26af94": "typedef struct { s32 pad0[20]; s32 unk50; void *unk54; void *unk58; } Obj8E7F0;\ntypedef struct { s32 unk0; void *unk4; s32 unk8; s32 unkC; } Entry83400;\nextern Obj8E7F0 D_8008E7F0;\nextern char D_800833B0[];\nextern Entry83400 D_80083400[];\nvoid refreshScrollWindow(void *, s32);\n\n/* Sets up the shared list object with four items for the menu entry at index, then refreshes its scroll window. */ s32 setupFourItemScrollList(s32 index) {\n    Obj8E7F0 *listObj = &D_8008E7F0;\n    void *scrollWindow = D_800833B0;\n\n    listObj->unk50 = 4;\n    listObj->unk54 = scrollWindow;\n    listObj->unk58 = scrollWindow;\n    D_80083400[index].unk4 = listObj;\n    refreshScrollWindow(scrollWindow, *(s16 *)((char *)scrollWindow + 0x20));\n    return 1;\n}\n",
   "d32ad9ae85955b7ed6b0a26db19a8fdba345ca1d4e3fafcd602ea9a0b3db8a2b": "void pollPakPlugged(void);\nextern u8 pakPollThread[];\nextern u64 pressedButtons[];\n\n/* Starts the pakPollThread, which keeps pakPluggedFlag updated with whether a controller pak is plugged in. */ void startPakPollThread(void *unusedArg) {\n    osCreateThread(pakPollThread, 2, pollPakPlugged, unusedArg, pressedButtons, 1);\n    osStartThread(pakPollThread);\n}\n",
-  "3ee7ed09f6ad296dba0d4e97165d2db43a0947319fab70c6767b8d0561a070bf": "void osCreateThread(void *, s32, void *, void *, void *, s32);\nvoid osStartThread(void *);\nvoid bootHardwareSetup(void);\nvoid startBootThread(void *);\nextern u8 mainThread[];\nextern u8 mainThreadStack[];\n\n/* Boots the hardware, starts the boot thread at priority 10, then idles forever. */ void main(void) {\n    bootHardwareSetup();\n    osCreateThread(mainThread, 1, startBootThread, 0, mainThreadStack, 0xA);\n    osStartThread(mainThread);\n    while (1) {\n    }\n}\n"
+  "3ee7ed09f6ad296dba0d4e97165d2db43a0947319fab70c6767b8d0561a070bf": "void osCreateThread(void *, s32, void *, void *, void *, s32);\nvoid osStartThread(void *);\nvoid bootHardwareSetup(void);\nvoid startBootThread(void *);\nextern u8 mainThread[];\nextern u8 mainThreadStack[];\n\n/* Boots the hardware, starts the boot thread at priority 10, then idles forever. */ void main(void) {\n    bootHardwareSetup();\n    osCreateThread(mainThread, 1, startBootThread, 0, mainThreadStack, 0xA);\n    osStartThread(mainThread);\n    while (1) {\n    }\n}\n",
+  "ad3742bf828c7dd327c0b0e6a3dc6c4ec94162a7ccf45347c3dc2a891e12ca05": "extern u32 disableInterrupts(void);\nextern void restoreInterrupts(u32);\nextern s32 sendDdCommand(s32, s32, s32, s32);\nextern s32 ddIoMode;\n\n/* Sets ddIoMode to 1 and sends 64DD command 0x101 with interrupts disabled, returning the command status. */ s32 ddStartIoMode(void) {\n    u32 savedInterrupts = disableInterrupts();\n    s32 status;\n\n    ddIoMode = 1;\n    status = sendDdCommand(0x101, 0, 0, 0);\n    restoreInterrupts(savedInterrupts);\n    return status;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
