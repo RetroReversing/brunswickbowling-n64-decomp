@@ -10655,7 +10655,7 @@
   },
   "340792:2147824440": {
    "vram": 2147824440,
-   "function": "func_80053338",
+   "function": "inflateCodes",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -10666,7 +10666,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "128412:2147612060": {
    "vram": 2147612060,
@@ -19488,7 +19489,8 @@
   "local_source_184683593736": "common_local_source_184683593736.h",
   "local_source_184683593731": "common_local_source_184683593731.h",
   "local_source_184683594654": "common_local_source_184683594654.h",
-  "local_source_184683594736": "common_local_source_184683594736.h"
+  "local_source_184683594736": "common_local_source_184683594736.h",
+  "code_80044808_053338": "common_code_80044808_053338.h"
  },
  "functions": {
   "func_80003390": {
@@ -29633,6 +29635,11 @@
   "drawNameEntryScreen": {
    "vram": 2147752648,
    "matched_by": "manual-02476f8c0d2d459a",
+   "readable": true
+  },
+  "inflateCodes": {
+   "vram": 2147824440,
+   "matched_by": "manual-095c878c4e874827",
    "readable": true
   }
  },
