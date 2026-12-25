@@ -13511,48 +13511,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:18f48b5726f7c4ef064d1ae457af4f3c48beb3157db9c86735cfd5156aaad57e"
  },
  {
-  "function": "stopActiveSoundVoice",
-  "text": "Profile probe: this saved C scores 928 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1409 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345599.8754659,
-  "score_before": 1409,
-  "score_after": 928
- },
- {
-  "function": "stopActiveSoundVoice",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 638 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1119 under its own settings, so func_80046188 now builds with it (this function only; score 638). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1796671578.542934,
-  "score_before": 1119,
-  "score_after": 638
- },
- {
-  "function": "stopActiveSoundVoice",
-  "text": "Claim br-dec11-2b (random replacement). Current m2c draft freshly judged once with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 638, 40 candidate vs 42 target instructions. First mismatch is frame/stack: target allocates 0x30, saves s1/s0/ra at +0x24/+0x20/+0x28; draft allocates 0x20 and saves at +0x14/+0x10/+0x18. Target loop has stores at sp+0x10 and sp+0x18, with a reload from +0x10 into v1 before comparisons. Target pointer setup retains D_8008BA90 base then adds 8; direct Node field syntax folds address to D_8008BA98. Isolated fast_judge probes: struct rewrite retaining base local scored 1158; direct constant-offset struct version 1833; volatile cursor/limit 1780; making draft sp10/sp18 pointer locals volatile 1213; removing inner base alias block from draft scored 933. All are regressions, saved 638 remains best; no source submitted. Hypothesis only: a source shape or compiler allocation behavior must preserve loop-carried stack temporaries/frame; these tests do not establish a reusable repair. Existing neighbor func_80046014 calls this function with the arg0 structure; target unlink writes through offsets 0 and 4, while clearing bytes at 0x14/0x15. No report_repair: no matched case.",
-  "by": "manual-2b7b186af4c94788",
-  "created_at": 1796952034.911161,
-  "score_before": 638,
-  "score_after": 638,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb48ea168024069ac56afa56bc9aad1a3a30eaff07524d4f8671d591fb4aa914"
- },
- {
-  "function": "stopActiveSoundVoice",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved draft scores 638 under sn-n64-281 -G0 -mips3 -O2 (the profile neighbours use). First mismatch is the frame: target allocates 0x30 with s1/s0/ra saved at +0x24/+0x20/+0x28 and loop stores at sp+0x10/+0x18; draft allocates 0x20. Next step: rewrite the loop as a clean list-walk with the locals that the frame needs, then compare the frame first.",
-  "by": "claude-haiku-68",
-  "created_at": 1797181507.161818,
-  "score_before": 638,
-  "score_after": 638
- },
- {
-  "function": "stopActiveSoundVoice",
-  "text": "Best remains the saved draft at 638 under sn-n64-281 -G0 -mips3 -O2. My sentinel-list rewrite scored 1828 (worse): its frame is -0x20 where the target is -0x30 (s0/s1/ra at 0x20/0x24/0x28), and the target spills cursor to sp+0x10 and prev to sp+0x18 inside the loop, which my version does not do. The spill pattern points to address-taken or volatile-like locals, which I did not find in the time available, so I am stopping here on this function.\nSentinel list-walk rewrite with unlink on match\nScored 1828, worse than saved 638; frame -0x20 instead of -0x30, no loop spills",
-  "by": "claude-haiku-69",
-  "created_at": 1797203898.247326,
-  "score_before": 638,
-  "score_after": 638,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb48ea168024069ac56afa56bc9aad1a3a30eaff07524d4f8671d591fb4aa914"
- },
- {
   "function": "func_80034BD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started; no compile. The machine draft does not build: jump tables jtbl_80077BF0 and jtbl_80077C08 are undeclared, and the flowgraph is non-reducible with the switch bodies unparsed. The draft needs a hand rewrite of the switch arms (case bodies follow the jump tables at 0x80077BC0/0x80077BF0/0x80077C08) before any compile is meaningful. Left for the next agent with a clean slate.",
   "by": "claude-haiku-68",
@@ -20769,5 +20727,47 @@
   "score_before": 1155,
   "score_after": 345,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:8071fac9070804df8ee27c3a5170a418d703aebeaadd7ca76ae52c54b2effe57"
+ },
+ {
+  "function": "stopActiveSoundVoice",
+  "text": "Profile probe: this saved C scores 928 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 1409 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345599.8754659,
+  "score_before": 1409,
+  "score_after": 928
+ },
+ {
+  "function": "stopActiveSoundVoice",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 638 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1119 under its own settings, so func_80046188 now builds with it (this function only; score 638). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1796671578.542934,
+  "score_before": 1119,
+  "score_after": 638
+ },
+ {
+  "function": "stopActiveSoundVoice",
+  "text": "Claim br-dec11-2b (random replacement). Current m2c draft freshly judged once with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64: score 638, 40 candidate vs 42 target instructions. First mismatch is frame/stack: target allocates 0x30, saves s1/s0/ra at +0x24/+0x20/+0x28; draft allocates 0x20 and saves at +0x14/+0x10/+0x18. Target loop has stores at sp+0x10 and sp+0x18, with a reload from +0x10 into v1 before comparisons. Target pointer setup retains D_8008BA90 base then adds 8; direct Node field syntax folds address to D_8008BA98. Isolated fast_judge probes: struct rewrite retaining base local scored 1158; direct constant-offset struct version 1833; volatile cursor/limit 1780; making draft sp10/sp18 pointer locals volatile 1213; removing inner base alias block from draft scored 933. All are regressions, saved 638 remains best; no source submitted. Hypothesis only: a source shape or compiler allocation behavior must preserve loop-carried stack temporaries/frame; these tests do not establish a reusable repair. Existing neighbor func_80046014 calls this function with the arg0 structure; target unlink writes through offsets 0 and 4, while clearing bytes at 0x14/0x15. No report_repair: no matched case.",
+  "by": "manual-2b7b186af4c94788",
+  "created_at": 1796952034.911161,
+  "score_before": 638,
+  "score_after": 638,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb48ea168024069ac56afa56bc9aad1a3a30eaff07524d4f8671d591fb4aa914"
+ },
+ {
+  "function": "stopActiveSoundVoice",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved draft scores 638 under sn-n64-281 -G0 -mips3 -O2 (the profile neighbours use). First mismatch is the frame: target allocates 0x30 with s1/s0/ra saved at +0x24/+0x20/+0x28 and loop stores at sp+0x10/+0x18; draft allocates 0x20. Next step: rewrite the loop as a clean list-walk with the locals that the frame needs, then compare the frame first.",
+  "by": "claude-haiku-68",
+  "created_at": 1797181507.161818,
+  "score_before": 638,
+  "score_after": 638
+ },
+ {
+  "function": "stopActiveSoundVoice",
+  "text": "Best remains the saved draft at 638 under sn-n64-281 -G0 -mips3 -O2. My sentinel-list rewrite scored 1828 (worse): its frame is -0x20 where the target is -0x30 (s0/s1/ra at 0x20/0x24/0x28), and the target spills cursor to sp+0x10 and prev to sp+0x18 inside the loop, which my version does not do. The spill pattern points to address-taken or volatile-like locals, which I did not find in the time available, so I am stopping here on this function.\nSentinel list-walk rewrite with unlink on match\nScored 1828, worse than saved 638; frame -0x20 instead of -0x30, no loop spills",
+  "by": "claude-haiku-69",
+  "created_at": 1797203898.247326,
+  "score_before": 638,
+  "score_after": 638,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb48ea168024069ac56afa56bc9aad1a3a30eaff07524d4f8671d591fb4aa914"
  }
 ]
