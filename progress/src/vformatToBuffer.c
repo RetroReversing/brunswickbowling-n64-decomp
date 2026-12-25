@@ -25,7 +25,7 @@ extern char rngState[];
 
 #define PUTC(ch) if (--textCharsLeft == 0) { beginTextBuffer(ch); } else { *textBufWritePtr++ = (ch); }
 
-s32 vformatToBuffer(s32 unused, char *fmt, va_list ap) {
+/* printf-style formatter core: walks the format string, handles flags, width, precision and each conversion, and sends the characters through PUTC. Returns the number of characters written. */ s32 vformatToBuffer(s32 unused, char *fmt, va_list ap) {
     char c;
     char *s;
     char *p;

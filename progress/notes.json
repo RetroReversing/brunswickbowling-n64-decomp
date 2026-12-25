@@ -14014,23 +14014,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:83040575d468f48d15d8bc8148f500acc0f97dd4883191edd6889711ce52c663"
  },
  {
-  "function": "vformatToBuffer",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading. Target is a ~3.2 KB printf-style formatter (format-spec parsing, switch on conversion char, calls beginTextBuffer / func_80058234 / unsignedToDigitString / formatNumberToBuffer / convertNumberToDigits / func_800583CC / formatFloatGeneral). Best supplied draft scores 64838 (rechecked); the m2c draft's registers and stack frame (-0x80 vs target -0x90, $s6/$s3 arg homes vs $s7/$s2) are wrong from the first prologue, so it is far from a match. Brief says own profile is gcc-2.7.2-kmc -O1 -g while 9 of 12 neighbours use -O2 (draft at -O2 scored 73506). Next step: rewrite from the target assembly with a clean hand-written loop (arg0 in $s6, arg1 varargs pointer in $s3) under -O1 -g first, then check the prologue/frame size matches before tuning the switch.",
-  "by": "claude-haiku-69",
-  "created_at": 1797196269.46519,
-  "score_before": 65438,
-  "score_after": 65438
- },
- {
-  "function": "vformatToBuffer",
-  "text": "Compiled the saved candidate (rev d1c95428198ea76c6d5f) under the project profile: rechecked score 64838, not a match. The handoff's kmc try_compiler check scores 74715, so kmc is not the right profile. Main mismatch: target frame is addiu $sp,-0x90 with ra at 0x84 and fp at 0x80; candidate frame is -0x80. The target keeps the format string in $s6 (from $a1) and the arg pointer in $s3 (from $a2), so the signature probably needs a third argument. A one-trial repair variant that casts the D_80097510 class-table lookups scores 65548 (worse). Tried: a 4-byte-aligned va_arg-style pointer walk, which m2c emits as M2C_FIELD on s32. Next step: change the signature to take three args (arg1, arg2, arg3) and pick the arg pointer from $a2, then resize the local buffers so the frame becomes 0x90, before touching registers.",
-  "by": "claude-haiku-69",
-  "created_at": 1797282220.895354,
-  "score_before": 65438,
-  "score_after": 65438,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f94a909419be4a3fe2d5867737e2d6044e0766cc56da31f1009db28340669db"
- },
- {
   "function": "func_80022450",
   "text": "Target is a linked-list membership loop: a0+8 is a sentinel/head; p = *(a0+8); loop until p == a0+8 (return 0) or p == a1 (return 1, via v0=a0 where a0=1 set before the loop), else p = *p. Tried: (a) plain pointer loop, score 1775; (b) volatile sp0/sp8 with goto-style, score 1920; (c) while-loop with ret variable, score 1925 (saved best is 892 from another attempt). Remaining diffs: target spills p and end to stack (sp+0 / sp+8, frame 0x10) and reloads p from the stack; my versions keep p in registers without the frame. The return value lives in a0 (1 on match, 0 on end), which the compiler keeps in a0 across the loop.\nvolatile list-walk with ret variable and while loop\nscore 1925, worse than saved best 892; frame not spilled",
   "by": "claude-haiku-68",
@@ -20769,5 +20752,22 @@
   "score_before": 13762,
   "score_after": 11317,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e9e3f3a0413848ee47d7e5190c4ef803d375764cb921e5d35d17f0e79a659db9"
+ },
+ {
+  "function": "vformatToBuffer",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading. Target is a ~3.2 KB printf-style formatter (format-spec parsing, switch on conversion char, calls beginTextBuffer / func_80058234 / unsignedToDigitString / formatNumberToBuffer / convertNumberToDigits / func_800583CC / formatFloatGeneral). Best supplied draft scores 64838 (rechecked); the m2c draft's registers and stack frame (-0x80 vs target -0x90, $s6/$s3 arg homes vs $s7/$s2) are wrong from the first prologue, so it is far from a match. Brief says own profile is gcc-2.7.2-kmc -O1 -g while 9 of 12 neighbours use -O2 (draft at -O2 scored 73506). Next step: rewrite from the target assembly with a clean hand-written loop (arg0 in $s6, arg1 varargs pointer in $s3) under -O1 -g first, then check the prologue/frame size matches before tuning the switch.",
+  "by": "claude-haiku-69",
+  "created_at": 1797196269.46519,
+  "score_before": 65438,
+  "score_after": 65438
+ },
+ {
+  "function": "vformatToBuffer",
+  "text": "Compiled the saved candidate (rev d1c95428198ea76c6d5f) under the project profile: rechecked score 64838, not a match. The handoff's kmc try_compiler check scores 74715, so kmc is not the right profile. Main mismatch: target frame is addiu $sp,-0x90 with ra at 0x84 and fp at 0x80; candidate frame is -0x80. The target keeps the format string in $s6 (from $a1) and the arg pointer in $s3 (from $a2), so the signature probably needs a third argument. A one-trial repair variant that casts the D_80097510 class-table lookups scores 65548 (worse). Tried: a 4-byte-aligned va_arg-style pointer walk, which m2c emits as M2C_FIELD on s32. Next step: change the signature to take three args (arg1, arg2, arg3) and pick the arg pointer from $a2, then resize the local buffers so the frame becomes 0x90, before touching registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797282220.895354,
+  "score_before": 65438,
+  "score_after": 65438,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f94a909419be4a3fe2d5867737e2d6044e0766cc56da31f1009db28340669db"
  }
 ]
