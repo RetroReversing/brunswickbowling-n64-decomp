@@ -7,7 +7,7 @@ static __inline__ s16 addPin(s32 m, s16 pins, s32 i) {
     return m;
 }
 
-/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) form a split leave: a standing front pin with a knocked-down gap behind it, checked over every row of the rack. Returns 0 when the first roll was a strike. */
+/* Returns 1 if the standing pins (pins, bit 14 - i for pin i) match a split leave pattern: a standing front pin with the pins behind it knocked down, tested for each front pin in the rack. Returns 0 when pin 0 (bit 0x4000) is still standing. */
 s32 isSplitLeave(s16 pins) {
     s16 mask = 0;
     s32 i;
