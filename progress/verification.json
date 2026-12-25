@@ -166228,6 +166228,76 @@
    "vram": 2147613660,
    "unit": "local_source_184683594027",
    "mode": "rom"
+  },
+  "dispatchChildNodes": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "08e4a2aab35c184c6e408bbca794a12e57c6642fd9fd53b9c744d6fde36a71b4",
+   "recorded_at": 1798173227.6274948,
+   "attempt_id": 184683633831,
+   "source_sha256": "02ed3c212d9f643bf220d2ff578d868af7dcbb022272d86fe56d59b24c4c0615",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "4d89f02673b13757f717ea65656c13415341665323d69d418fb60edc0f90a5af",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "c606febf744d15532949a0b5822bcf139c3e05a94fbb3567d1faf42e293eba65",
+   "relocations_sha256": "747e0dc7526524256772a6a865eb3716608034936fd561b1a74886e95a85df53",
+   "vram": 2147623720,
+   "unit": "code_8000EBB0_022250",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -168400,7 +168470,8 @@
   "f8c75d298456629d72f78ba3dbb4c23b7e9c960d308af2f0e7a8c19c2a260622": "typedef struct Link { struct Link *prev; struct Link *next; } Link;\ntypedef struct { Link link; char pad8[0x14 - 8]; Link *item; s16 value; } Obj;\ntypedef struct { void *p; s32 pad; } Slot;\ntypedef struct { char pad[0x318]; s16 blinkValue; } HudRec;\nvoid listInsertAfter(Link *, Slot *);\nvoid placeCountTile(void *, s32);\nextern s32 D_8008ABE0;\nextern char gameState[];\nextern HudRec hudRec;\n\n/* Moves a popup entry from its current list onto the blink list, saves the current blink value into it, and resets the blink value to -160 before placing the count tile. */\nvoid queueBlinkItem(Obj *entry, Link *node) {\n    Slot slots[6];\n    s32 blinkValue;\n    s32 savedValue;\n    char *listHead;\n\n    node->prev->next = node->next;\n    node->next->prev = node->prev;\n    listHead = gameState;\n    slots[3].p = slots[4].p = slots[1].p = entry;\n    slots[5].p = listHead + 8;\n    listInsertAfter(&entry->link, &slots[5]);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n    entry->item = node;\n    savedValue = hudRec.blinkValue;\n    entry->value = savedValue;\n    blinkValue = -0xA0;\n    hudRec.blinkValue = blinkValue;\n    placeCountTile(&D_8008ABE0, blinkValue);\n}",
   "8feb7682a4962743c74802b003a009bcf5107380fad6d24297edf9f5ddee0f2b": "typedef struct Link { struct Link *prev; struct Link *next; } Link;\ntypedef struct { Link link; char pad8[0x14 - 8]; Link *item; s16 value; } Obj;\ntypedef struct { void *p; s32 pad; } Slot;\nvoid listInsertAfter(Link *, Slot *);\nvoid finishPendingVoice(void *, s32);\nvoid placeCountTile(void *, s32);\nvoid blinkListProcess(void *);\nextern s32 blinkListHead;\nextern s32 pendingVoice;\nextern s32 D_8008ABE0;\nextern char gameState[];\nextern s16 blinkValue;\n\n/* Takes a popup entry off the blink list, returns its saved list node to the list, restores the blink value it saved, and refreshes the blink display. */\nvoid restoreBlinkItem(Obj *entry) {\n    Slot slots[6];\n    Link *listNode;\n    s32 savedValue;\n    char *listHead;\n\n    entry->link.prev->next = entry->link.next;\n    entry->link.next->prev = entry->link.prev;\n    listNode = entry->item;\n    listHead = gameState;\n    slots[5].p = listHead + 8;\n    slots[3].p = slots[4].p = slots[1].p = listNode;\n    listInsertAfter(listNode, &slots[5]);\n    slots[2].p = slots[3].p;\n    slots[0].p = slots[1].p;\n    finishPendingVoice(&pendingVoice, 1);\n    savedValue = entry->value;\n    blinkValue = savedValue;\n    placeCountTile(&D_8008ABE0, savedValue);\n    blinkListProcess(&blinkListHead);\n}",
   "f56a33e8bd1d23f56666ab4331a0ab9508fa0bce75ad8fa881b3cfa5d5e57824": "extern char D_8008EB34[];\nextern char D_80083BA8[];\nextern char D_800838F8[];\nextern s32 pakOpState;\nextern s32 D_80081B54;\nvoid clearPfsOpBusy(void *);\ns32 hasMatchingModeSlot(void *);\nvoid startPfsOpIfIdle(void *);\ns32 savePakSlot(void *);\nvoid buildPakSelectMenu(void *, s32, s32);\n\n/* Resets the controller pak operation and, in pak state 2, rebuilds the slot menu and saves the matching slot; returns 1 if the save did not fail. */ s32 prepareControllerPakSave(void) {\n    s32 ok = 1;\n\n    clearPfsOpBusy(D_8008EB34);\n    if (pakOpState == 2) {\n        buildPakSelectMenu(D_8008EB34, 0, -1);\n        if (hasMatchingModeSlot(D_80083BA8) != 0) {\n            ok = (u32) ~savePakSlot(D_80083BA8) >> 0x1F;\n        } else {\n            D_80081B54 = (s32) D_800838F8;\n        }\n    }\n    startPfsOpIfIdle(D_8008EB34);\n    return ok;\n}\n",
-  "4b8b770bf53def925cc139d4cfffac8121d8641aa63c29f4419f3ad997608897": "typedef struct { u8 pad[0x14]; s16 frame[1]; } Rec;\ntypedef struct { s16 frame; } Lane;\ntypedef struct { u8 pad[0x14]; Lane lane[2]; } Obj;\nvoid copyGridStrip(void *, s16, s16, s32);\n\n/* Copies grid strips for one lane, advancing its frame counter, until the lane reaches targetFrame. */ void copyLaneStripsTo(Obj * obj, s16 laneIndex, s16 targetFrame) {\n    do {\n        while (targetFrame >= obj->lane[laneIndex].frame) {\n            copyGridStrip(obj, laneIndex, obj->lane[laneIndex].frame, 1);\n            obj->lane[laneIndex].frame++;\n        }\n    } while (0);\n}\n"
+  "4b8b770bf53def925cc139d4cfffac8121d8641aa63c29f4419f3ad997608897": "typedef struct { u8 pad[0x14]; s16 frame[1]; } Rec;\ntypedef struct { s16 frame; } Lane;\ntypedef struct { u8 pad[0x14]; Lane lane[2]; } Obj;\nvoid copyGridStrip(void *, s16, s16, s32);\n\n/* Copies grid strips for one lane, advancing its frame counter, until the lane reaches targetFrame. */ void copyLaneStripsTo(Obj * obj, s16 laneIndex, s16 targetFrame) {\n    do {\n        while (targetFrame >= obj->lane[laneIndex].frame) {\n            copyGridStrip(obj, laneIndex, obj->lane[laneIndex].frame, 1);\n            obj->lane[laneIndex].frame++;\n        }\n    } while (0);\n}\n",
+  "02ed3c212d9f643bf220d2ff578d868af7dcbb022272d86fe56d59b24c4c0615": "/* Sends a message to each child node of parent in turn; a child returning 0 stops the walk with 0, and a child returning 2 hands the message to the parent's own handler. */ s32 dispatchChildNodes(void *parent) {\n    void *nodeCursor[2];\n    s32 headCopy[2];\n    s32 listHead;\n    s32 childResult;\n    void *nodeType;\n    void *ownerType;\n\n    listHead = (s32)((u8 *)parent + 8); do { } while (0);\n    nodeCursor[0] = *(void **)((u8 *)parent + 8);\n    (void)nodeCursor;\n    (void)headCopy;\n    for (;;) {\n        headCopy[0] = listHead;\n        if (nodeCursor[0] != (void *)listHead) {\n            nodeType = *(void **)((u8 *)nodeCursor[0] + 0x10);\n            childResult = (*(s32 (**)(void *))((u8 *)nodeType + 0x14))((u8 *)nodeCursor[0] + *(s16 *)((u8 *)nodeType + 0x10));\n            if (childResult == 0) {\n                return 0;\n            }\n            if (childResult != 2) {\n                nodeCursor[0] = *(void **)nodeCursor[0];\n                continue;\n            }\n            goto block_7;\n        }\n        break;\n    }\nblock_7:\n    ownerType = *(void **)((u8 *)parent + 0x10);\n    return (*(s32 (**)(void *))((u8 *)ownerType + 0x24))((u8 *)parent + *(s16 *)((u8 *)ownerType + 0x20));\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
