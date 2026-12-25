@@ -37,17 +37,17 @@ extern u32 inflateBitCount;
 }
 #define DUMPBITS(n) do { b >>= (n); k -= (n); } while (0);
 
-/* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ s32 inflateDynamicBlock(void) {
+/* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ s32 inflateDynamicBlock(void) {
     struct huft *tl;
     s32 litLenBits;
     struct huft *td;
     s32 distBits;
-    u32 m;
+    u32 lookupMask;
     u32 numLitLenCodes;
     u32 numDistCodes;
     s32 i;
     u32 j;
-    u32 l;
+    u32 prevCodeLen;
     u32 n;
     u32 numCodeLenCodes;
     u32 b;
@@ -80,35 +80,35 @@ extern u32 inflateBitCount;
     }
 
     n = numLitLenCodes + numDistCodes;
-    m = inflateMaskTable[litLenBits];
-    i = l = 0;
+    lookupMask = inflateMaskTable[litLenBits];
+    i = prevCodeLen = 0;
     while ((u32)i < n) {
         NEEDBITS((u32)litLenBits)
-        j = (td = tl + (b & m))->b;
+        j = (td = tl + (b & lookupMask))->b;
         DUMPBITS(j)
         j = td->v.n;
         if (j < 16) {
-            D_800A3350[i++] = l = j;
+            D_800A3350[i++] = prevCodeLen = j;
         } else if (j == 16) {
             NEEDBITS(2)
             j = 3 + (b & 3);
             DUMPBITS(2)
             if ((u32)i + j > n) return 8;
-            while (j--) D_800A3350[i++] = l;
+            while (j--) D_800A3350[i++] = prevCodeLen;
         } else if (j == 17) {
             NEEDBITS(3)
             j = 3 + (b & 7);
             DUMPBITS(3)
             if ((u32)i + j > n) return 8;
             while (j--) D_800A3350[i++] = 0;
-            l = 0;
+            prevCodeLen = 0;
         } else {
             NEEDBITS(7)
             j = 11 + (b & 0x7F);
             DUMPBITS(7)
             if ((u32)i + j > n) return 8;
             while (j--) D_800A3350[i++] = 0;
-            l = 0;
+            prevCodeLen = 0;
         }
     }
     releaseHeapBlock(tl);
