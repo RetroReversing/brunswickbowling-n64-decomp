@@ -15199,15 +15199,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:6ff38914895c5cf2a8f05ca95607f49e8bcde4b4ada026028ed2c7443447db4d"
  },
  {
-  "function": "findFreeVoiceSlot",
-  "text": "Not matched. Best stays the saved m2c draft (1380). Three hand-written C variants, all worse: (a) while-loop with continue, one idx (2138, frame 0x30, only 8 callee-saved regs); (b) for-loop with hoisted m1=-1 (3083); (c) s32 m for mod result + s16 idx (2548). Target needs 0x38 frame, 10 saved regs: s7=-1 hoisted, s1=(s16)idx for compare, s3=unshifted idx for the sh store and call, s2=i, s4=arg0, fp=arg1, s5/s6 hi-addresses of D_8008E9E0/D_8008C9C8 kept live across the loop and call. Next step: try the m2c draft with its hoisted lui-pair and keep the -1 as a local, then try_local_repairs spill_normalization/stack_padding on the 1380 base; the frame mismatch is the first thing to fix.\nhand-written while-loop and for-loop variants with hoisted -1 and separate s32 mod result\n2138, 3083, 2548 \u2014 none beat saved best 1380",
-  "by": "claude-haiku-69",
-  "created_at": 1797192169.4089239,
-  "score_before": 2295,
-  "score_after": 2138,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a27109759ded57ea0115bc65720a1ad45231380aaaacc30b5c9fff54a7fb42d0"
- },
- {
   "function": "func_80034918",
   "text": "Profile probe: this saved C scores 2940 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 4441 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20760,14 @@
   "created_at": 1797268114.811456,
   "score_before": 1861,
   "score_after": 1443
+ },
+ {
+  "function": "findFreeVoiceSlot",
+  "text": "Not matched. Best stays the saved m2c draft (1380). Three hand-written C variants, all worse: (a) while-loop with continue, one idx (2138, frame 0x30, only 8 callee-saved regs); (b) for-loop with hoisted m1=-1 (3083); (c) s32 m for mod result + s16 idx (2548). Target needs 0x38 frame, 10 saved regs: s7=-1 hoisted, s1=(s16)idx for compare, s3=unshifted idx for the sh store and call, s2=i, s4=arg0, fp=arg1, s5/s6 hi-addresses of D_8008E9E0/D_8008C9C8 kept live across the loop and call. Next step: try the m2c draft with its hoisted lui-pair and keep the -1 as a local, then try_local_repairs spill_normalization/stack_padding on the 1380 base; the frame mismatch is the first thing to fix.\nhand-written while-loop and for-loop variants with hoisted -1 and separate s32 mod result\n2138, 3083, 2548 \u2014 none beat saved best 1380",
+  "by": "claude-haiku-69",
+  "created_at": 1797192169.4089239,
+  "score_before": 2295,
+  "score_after": 2138,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a27109759ded57ea0115bc65720a1ad45231380aaaacc30b5c9fff54a7fb42d0"
  }
 ]
