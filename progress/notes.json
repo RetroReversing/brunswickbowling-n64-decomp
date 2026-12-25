@@ -19716,15 +19716,6 @@
   "score_after": 4084
  },
  {
-  "function": "setupDisplay",
-  "text": "Best measured: revision fe26e572ea1f0df7910f (ecde06f9d99762e32c26 + local repair variant 1: the D_80097E80 base is added as an explicit char-pointer offset), score 11510 under its own profile (was 11655). Under sn-n64-281 -mfp32 the earlier source scored 11285, so the profile matters. Remaining first diff is at function entry: target does `move $a2,$a0` and `move $s5,$a2` (it keeps arg2 in s5 and passes arg0 through a2), while ours keeps arg1 in s5. Parameter-width variant (arg0 as u16) was equal, not better. Masked_value_reuse variant was worse (12250). Next step: fix the parameter order/use at entry before touching the copy loop: make arg2 the saved value (s5) and arg0 the value passed into the func_8004C9A8 calls, then recheck the do/while copy of 0x10-byte records against the target's 4 lw/sw per iteration.",
-  "by": "claude-haiku-69",
-  "created_at": 1797195385.4511418,
-  "score_before": 11655,
-  "score_after": 11510,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c981f2ae5d8e689282d808b0e3b1a6b3c9fd4e3801179a4d26a5ced24de05a8c"
- },
- {
   "function": "func_80038BF4",
   "text": "Profile probe: this saved C scores 5660 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 7237 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20760,14 @@
   "created_at": 1797284830.534535,
   "score_before": 91017,
   "score_after": 89532
+ },
+ {
+  "function": "setupDisplay",
+  "text": "Best measured: revision fe26e572ea1f0df7910f (ecde06f9d99762e32c26 + local repair variant 1: the D_80097E80 base is added as an explicit char-pointer offset), score 11510 under its own profile (was 11655). Under sn-n64-281 -mfp32 the earlier source scored 11285, so the profile matters. Remaining first diff is at function entry: target does `move $a2,$a0` and `move $s5,$a2` (it keeps arg2 in s5 and passes arg0 through a2), while ours keeps arg1 in s5. Parameter-width variant (arg0 as u16) was equal, not better. Masked_value_reuse variant was worse (12250). Next step: fix the parameter order/use at entry before touching the copy loop: make arg2 the saved value (s5) and arg0 the value passed into the func_8004C9A8 calls, then recheck the do/while copy of 0x10-byte records against the target's 4 lw/sw per iteration.",
+  "by": "claude-haiku-69",
+  "created_at": 1797195385.4511418,
+  "score_before": 11655,
+  "score_after": 11510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:c981f2ae5d8e689282d808b0e3b1a6b3c9fd4e3801179a4d26a5ced24de05a8c"
  }
 ]

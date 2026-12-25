@@ -44,34 +44,38 @@ void *heapAllocAligned();
 void setDisplaySlot(s32);
 s32 func_80065110();
 
+/* Sets up the video mode for the TV type and the requested mode index (modes below 4
+ * are the low-resolution set, with half-height scaling otherwise), then allocates the
+ * colour frame buffers, the depth and work buffers and the display-list buffers from
+ * the heap. Returns 0 on success, 1 if an allocation fails. */
 s32 setupDisplay(u16 mode, u16 slot, s32 gfxCount, s32 arg3) {
-    DisplayMode *entry;
+    DisplayMode *modeEntry;
     u32 *block;
-    s32 size;
+    s32 bufSize;
     u32 base;
-    s32 temp;
+    s32 modeIdx;
 
     switch (osTvType) {
     case 0:
-        entry = &D_80095D84;
+        modeEntry = &D_80095D84;
         break;
     case 2:
         if (mode < 4U) {
-            entry = &D_80095D3C[mode];
+            modeEntry = &D_80095D3C[mode];
         } else {
-            entry = &D_80095D24[mode];
+            modeEntry = &D_80095D24[mode];
         }
         break;
     case 1:
         if (mode < 4U) {
-            entry = &D_80095CF4[mode];
+            modeEntry = &D_80095CF4[mode];
         } else {
-            entry = &D_80095CDC[mode];
+            modeEntry = &D_80095CDC[mode];
         }
         break;
     }
-    temp = entry->modeIndex;
-    viModeConfig = osViModeTable[temp];
+    modeIdx = modeEntry->modeIndex;
+    viModeConfig = osViModeTable[modeIdx];
     D_8009CBDC = 0;
     if (mode < 4U) {
         D_8009CBC8 = 1.0f;
@@ -83,8 +87,8 @@ s32 setupDisplay(u16 mode, u16 slot, s32 gfxCount, s32 arg3) {
         viModeConfig.fldRegs[0].yScale = D_8009CBD4 * 2048.0f;
         viModeConfig.fldRegs[1].yScale = D_8009CBD4 * 2048.0f;
     }
-    defaultViewWidth = entry->width * D_8009CBC8;
-    defaultViewHeight = entry->height * D_8009CBD4;
+    defaultViewWidth = modeEntry->width * D_8009CBC8;
+    defaultViewHeight = modeEntry->height * D_8009CBD4;
     D_8009CC4E = 0;
     D_8009CC4C = 0;
     D_8009CC3C = defaultViewWidth;
@@ -97,16 +101,16 @@ s32 setupDisplay(u16 mode, u16 slot, s32 gfxCount, s32 arg3) {
     D_8009CC40 = 0;
     osViSetSpecialFeatures(2);
 
-    size = defaultViewWidth * defaultViewHeight * 2;
-    block = heapAllocAligned(scoreHeap, size * entry->bufferCount, 0x40);
+    bufSize = defaultViewWidth * defaultViewHeight * 2;
+    block = heapAllocAligned(scoreHeap, bufSize * modeEntry->bufferCount, 0x40);
     if (block == NULL) {
         return 1;
     }
     D_8009CBC0[0] = *block;
-    if (entry->bufferCount == 1) {
+    if (modeEntry->bufferCount == 1) {
         D_8009CBC0[1] = D_8009CBC0[0] + defaultViewWidth * 2;
     } else {
-        D_8009CBC0[1] = D_8009CBC0[0] + size;
+        D_8009CBC0[1] = D_8009CBC0[0] + bufSize;
     }
     block = heapAllocAligned(scoreHeap, 0x400, 0x10);
     if (block == NULL) {
