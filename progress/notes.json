@@ -11355,118 +11355,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:a4053923b9cd0bad53fdb1e2e49086d975aa613a770d680c6a854309b54a229d"
  },
  {
-  "function": "cosF64",
-  "text": "Profile probe: this saved C scores 1635 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795630461.736795,
-  "score_before": 1985,
-  "score_after": 1635
- },
- {
-  "function": "cosF64",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345579.733012,
-  "score_before": 1425,
-  "score_after": 885
- },
- {
-  "function": "cosF64",
-  "text": "Profile probe: this saved C scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (376 functions of this project were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796671214.8806999,
-  "score_before": 1360,
-  "score_after": 830
- },
- {
-  "function": "cosF64",
-  "text": "Profile probe: this saved C scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797001980.1372612,
-  "score_before": 1360,
-  "score_after": 830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
-  "function": "cosF64",
-  "text": "WARNING saved 1360 source is semantically invalid: sets incoming angle to zero, reads uninitialized var_fv0_2 and temp, and passes a 4-byte s32 object to CORDIC as an 8-byte f64 output. Target uses original f64 input, selects D_8007A140 when 0<=input else D_8007A138, truncates the quotient plus bias, passes two f64 stack output slots, and negates cosine only when truncated index is odd. IEEE NaN/out-of-range conversion needs separate handling. Do not treat saved score as fidelity.",
-  "by": "manual-48ac7afa647f4d6a",
-  "created_at": 1797122217.775754,
-  "score_before": 1425,
-  "score_after": 1360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
-  "function": "cosF64",
-  "text": "Target-backed reconstruction KMC diagnostic trial 09bdf098068ac36800d9 scores 1270, source /tmp/brunswick-terra3ah-evidence/reconstruction.c and trial JSON. It preserves the incoming angle, quotient-first source order, properly sized CORDIC outputs and index parity, unlike invalid saved 1360. This is provisional: C float-to-s32 conversion of NaN or out-of-range values is undefined, target trunc.w.d has architecture-specific FP exception/result behavior, and compiler schedules division after the comparison. Do not treat this as a fully faithful candidate without resolving FP behavior; no profile or best was changed.",
-  "by": "manual-48ac7afa647f4d6a",
-  "created_at": 1797122400.477916,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
-  "function": "cosF64",
-  "text": "KMC -fno-schedule-insns diagnostic trial 7e989acfe98078da12e2 scores 550, source reconstruction.c and trial JSON in /tmp/brunswick-terra3ah-evidence/. It executes division before comparison like target, but the source is still provisional: NaN/out-of-range conversion, FP exception flags/traps, and unconstrained BSS constants are unproved. No profile applied or match credited. Historical saved 1360 remains invalid as warned earlier.",
-  "by": "manual-48ac7afa647f4d6a",
-  "created_at": 1797122456.343919,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
-  "function": "cosF64",
-  "text": "Hand-off of func_8005A420: best 1360 (22 differing rows) in /tmp/brunswick-terra3ah-evidence/inherited.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | lui $at, %hi(?.rdata)\n  > |  | ldc1 $f0, %lo(?.rdata)($at)\n  r | mov.d $f4, $f12 | mov.d $f1, $f0\n  o | lui $at, %hi(D_8007A130) | c.le.d $f0, $f1\n  o | ldc1 $f0, %lo(D_8007A130)($at) | \n  < | div.d $f2, $f4, $f0 | \n  < | mtc1 $zero, $f0 | \n  < | mtc1 $zero, $f1 | \n  < | c.le.d $f0, $f4 | \n  < | lui $at, %hi(D_8007A138) | \n  < | ldc1 $f0, %lo(D_8007A138)($at) | \n  i | bc1f .L40 | bc1f .L2c\n  r | ldc1 $f0, %lo(D_8007A140)($at) | ldc1 $f2, %lo(D_8007A140)($at)\n  o |  | lui $at, %hi(D_8007A130)\n  o |  | ldc1 $f0, %lo(D_8007A130)($at)\n  > |  | div.d $f0, $f1, $f0\n  r | trunc.w.d $f2, $f0 | trunc.w.d $f3, $f0\n  r | mfc1 $s0, $f2 | mfc1 $v0, $f3\n  < | nop | \n  r | mtc1 $s0, $f12 | mtc1 $v0, $f12\n  < | nop | \n  r | sub.d $f12, $f4, $f12 | sub.d $f12, $f1, $f12\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f4 (2 rows):\n  why not $f4: $f4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f3 where the target has $f2 (2 rows):\n  $v0 where the target has $s0 (2 rows):\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 88 (0.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 88 (0.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f0 where the target has $f12 (1 row):\n  why not $f12: block-local: local-alloc gives quantities registers in priority order and $f12 was taken or tied up in that block (also in $f12: pseudo 100 (2.67), pseudo 102 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f12: block-local: local-alloc gives quantities registers in priority order and $f12 was taken or tied up in that block (also in $f12: pseudo 100 (2.67), pseudo 102 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f12: block-local: local-alloc gives quantities registers in priority order and $f12 was taken or tied up in that block (also in $f12: pseudo 100 (2.67), pseudo 102 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f0 (1 row):\n  why not $f0: $f0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - target-backed reconstruction KMC 1270; KMC -fno-schedule-insns 550 diagnostic 7e989acfe98078da12e2; SN281 2125; quotient and bias reuse 555 and 560\n\nFindings:\nWARNING inherited saved source forces input to zero, uses uninitialized bias/parity and passes an s32 as an f64 CORDIC output. It is invalid despite its score. The provisional reconstruction in /tmp/brunswick-terra3ah-evidence/reconstruction.c restores input, quotient, parity and two f64 outputs; KMC diagnostic JSON and target/neighbor assembly are preserved there. Do not promote or treat as exact: float-to-s32 conversion is undefined for NaN/out-of-range, target trunc.w.d has architecture-specific result and FP exception/trap behavior; BSS constants have unknown runtime values. No flags applied. CORDIC contract comes from matched void(f64,f64*,f64*).",
-  "by": "manual-48ac7afa647f4d6a",
-  "created_at": 1797124936.971107,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
-  "function": "cosF64",
-  "text": "handed off at 1360: see the note (1 approaches tried)",
-  "by": "manual-48ac7afa647f4d6a",
-  "created_at": 1797124936.997332,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
-  "function": "cosF64",
-  "text": "Stopping here at the session's effort limit. Saved best 1360 (inherited C in /tmp/brunswick-terra3ah-evidence/inherited.c) is still the best. A clean rewrite (one compile) scored 1770 and linked with a .rdata reference the ROM code does not have; the target loads D_8007A130 first and divides, zeroes two f64 with mtc1 for the zero comparison (0.0 <= arg0 via c.le.d), and keeps the sin/cos pair on the stack at 0x18/0x20. Next step (untested): write the 0.0 comparison against a literal zero double rather than a float constant, so no .rdata literal appears, and keep the division before the bias select.",
-  "by": "claude-haiku-68",
-  "created_at": 1797197909.782111,
-  "score_before": 1360,
-  "score_after": 1360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
-  "function": "cosF64",
-  "text": "Profile probe: this saved C scores 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (313 functions of this project were built with it), 1315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797267740.837146,
-  "score_before": 1315,
-  "score_after": 515
- },
- {
-  "function": "cosF64",
-  "text": "Profile probe: this saved C scores 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797286281.8359182,
-  "score_before": 1315,
-  "score_after": 515
- },
- {
-  "function": "cosF64",
-  "text": "Profile probe: this saved C scores 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1310 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797743776.27195,
-  "score_before": 1310,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
- },
- {
   "function": "func_800465A4",
   "text": "Range check #366: is this part of the game built by SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64? An agent's C for a function next to func_800465A4 matches with it. Match func_800465A4 as usual; then try_compiler(\"func_800465A4\", \"sn-n64-281\", \"-G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\"). Matching with SN64 GCC 2.8.1 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
@@ -20769,5 +20657,117 @@
   "score_before": 638,
   "score_after": 638,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:cb48ea168024069ac56afa56bc9aad1a3a30eaff07524d4f8671d591fb4aa914"
+ },
+ {
+  "function": "cosF64",
+  "text": "Profile probe: this saved C scores 1635 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 1985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795630461.736795,
+  "score_before": 1985,
+  "score_after": 1635
+ },
+ {
+  "function": "cosF64",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345579.733012,
+  "score_before": 1425,
+  "score_after": 885
+ },
+ {
+  "function": "cosF64",
+  "text": "Profile probe: this saved C scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (376 functions of this project were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796671214.8806999,
+  "score_before": 1360,
+  "score_after": 830
+ },
+ {
+  "function": "cosF64",
+  "text": "Profile probe: this saved C scores 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (352 functions of this project were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797001980.1372612,
+  "score_before": 1360,
+  "score_after": 830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
+ },
+ {
+  "function": "cosF64",
+  "text": "WARNING saved 1360 source is semantically invalid: sets incoming angle to zero, reads uninitialized var_fv0_2 and temp, and passes a 4-byte s32 object to CORDIC as an 8-byte f64 output. Target uses original f64 input, selects D_8007A140 when 0<=input else D_8007A138, truncates the quotient plus bias, passes two f64 stack output slots, and negates cosine only when truncated index is odd. IEEE NaN/out-of-range conversion needs separate handling. Do not treat saved score as fidelity.",
+  "by": "manual-48ac7afa647f4d6a",
+  "created_at": 1797122217.775754,
+  "score_before": 1425,
+  "score_after": 1360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
+ },
+ {
+  "function": "cosF64",
+  "text": "Target-backed reconstruction KMC diagnostic trial 09bdf098068ac36800d9 scores 1270, source /tmp/brunswick-terra3ah-evidence/reconstruction.c and trial JSON. It preserves the incoming angle, quotient-first source order, properly sized CORDIC outputs and index parity, unlike invalid saved 1360. This is provisional: C float-to-s32 conversion of NaN or out-of-range values is undefined, target trunc.w.d has architecture-specific FP exception/result behavior, and compiler schedules division after the comparison. Do not treat this as a fully faithful candidate without resolving FP behavior; no profile or best was changed.",
+  "by": "manual-48ac7afa647f4d6a",
+  "created_at": 1797122400.477916,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
+ },
+ {
+  "function": "cosF64",
+  "text": "KMC -fno-schedule-insns diagnostic trial 7e989acfe98078da12e2 scores 550, source reconstruction.c and trial JSON in /tmp/brunswick-terra3ah-evidence/. It executes division before comparison like target, but the source is still provisional: NaN/out-of-range conversion, FP exception flags/traps, and unconstrained BSS constants are unproved. No profile applied or match credited. Historical saved 1360 remains invalid as warned earlier.",
+  "by": "manual-48ac7afa647f4d6a",
+  "created_at": 1797122456.343919,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
+ },
+ {
+  "function": "cosF64",
+  "text": "Hand-off of func_8005A420: best 1360 (22 differing rows) in /tmp/brunswick-terra3ah-evidence/inherited.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | lui $at, %hi(?.rdata)\n  > |  | ldc1 $f0, %lo(?.rdata)($at)\n  r | mov.d $f4, $f12 | mov.d $f1, $f0\n  o | lui $at, %hi(D_8007A130) | c.le.d $f0, $f1\n  o | ldc1 $f0, %lo(D_8007A130)($at) | \n  < | div.d $f2, $f4, $f0 | \n  < | mtc1 $zero, $f0 | \n  < | mtc1 $zero, $f1 | \n  < | c.le.d $f0, $f4 | \n  < | lui $at, %hi(D_8007A138) | \n  < | ldc1 $f0, %lo(D_8007A138)($at) | \n  i | bc1f .L40 | bc1f .L2c\n  r | ldc1 $f0, %lo(D_8007A140)($at) | ldc1 $f2, %lo(D_8007A140)($at)\n  o |  | lui $at, %hi(D_8007A130)\n  o |  | ldc1 $f0, %lo(D_8007A130)($at)\n  > |  | div.d $f0, $f1, $f0\n  r | trunc.w.d $f2, $f0 | trunc.w.d $f3, $f0\n  r | mfc1 $s0, $f2 | mfc1 $v0, $f3\n  < | nop | \n  r | mtc1 $s0, $f12 | mtc1 $v0, $f12\n  < | nop | \n  r | sub.d $f12, $f4, $f12 | sub.d $f12, $f1, $f12\n\nRegister pairs (explain_regs.py):\n  $f1 where the target has $f4 (2 rows):\n  why not $f4: $f4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $f3 where the target has $f2 (2 rows):\n  $v0 where the target has $s0 (2 rows):\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 88 (0.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 88 (0.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f0 where the target has $f12 (1 row):\n  why not $f12: block-local: local-alloc gives quantities registers in priority order and $f12 was taken or tied up in that block (also in $f12: pseudo 100 (2.67), pseudo 102 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f12: block-local: local-alloc gives quantities registers in priority order and $f12 was taken or tied up in that block (also in $f12: pseudo 100 (2.67), pseudo 102 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $f12: block-local: local-alloc gives quantities registers in priority order and $f12 was taken or tied up in that block (also in $f12: pseudo 100 (2.67), pseudo 102 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $f2 where the target has $f0 (1 row):\n  why not $f0: $f0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - target-backed reconstruction KMC 1270; KMC -fno-schedule-insns 550 diagnostic 7e989acfe98078da12e2; SN281 2125; quotient and bias reuse 555 and 560\n\nFindings:\nWARNING inherited saved source forces input to zero, uses uninitialized bias/parity and passes an s32 as an f64 CORDIC output. It is invalid despite its score. The provisional reconstruction in /tmp/brunswick-terra3ah-evidence/reconstruction.c restores input, quotient, parity and two f64 outputs; KMC diagnostic JSON and target/neighbor assembly are preserved there. Do not promote or treat as exact: float-to-s32 conversion is undefined for NaN/out-of-range, target trunc.w.d has architecture-specific result and FP exception/trap behavior; BSS constants have unknown runtime values. No flags applied. CORDIC contract comes from matched void(f64,f64*,f64*).",
+  "by": "manual-48ac7afa647f4d6a",
+  "created_at": 1797124936.971107,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
+ },
+ {
+  "function": "cosF64",
+  "text": "handed off at 1360: see the note (1 approaches tried)",
+  "by": "manual-48ac7afa647f4d6a",
+  "created_at": 1797124936.997332,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
+ },
+ {
+  "function": "cosF64",
+  "text": "Stopping here at the session's effort limit. Saved best 1360 (inherited C in /tmp/brunswick-terra3ah-evidence/inherited.c) is still the best. A clean rewrite (one compile) scored 1770 and linked with a .rdata reference the ROM code does not have; the target loads D_8007A130 first and divides, zeroes two f64 with mtc1 for the zero comparison (0.0 <= arg0 via c.le.d), and keeps the sin/cos pair on the stack at 0x18/0x20. Next step (untested): write the 0.0 comparison against a literal zero double rather than a float constant, so no .rdata literal appears, and keep the division before the bias select.",
+  "by": "claude-haiku-68",
+  "created_at": 1797197909.782111,
+  "score_before": 1360,
+  "score_after": 1360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
+ },
+ {
+  "function": "cosF64",
+  "text": "Profile probe: this saved C scores 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (313 functions of this project were built with it), 1315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797267740.837146,
+  "score_before": 1315,
+  "score_after": 515
+ },
+ {
+  "function": "cosF64",
+  "text": "Profile probe: this saved C scores 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797286281.8359182,
+  "score_before": 1315,
+  "score_after": 515
+ },
+ {
+  "function": "cosF64",
+  "text": "Profile probe: this saved C scores 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (176 functions of this project were built with it), 1310 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797743776.27195,
+  "score_before": 1310,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:7f8f49394a240b26746757f7568c233a6c5b9369e840af6abd12bc09531dd5cb"
  }
 ]
