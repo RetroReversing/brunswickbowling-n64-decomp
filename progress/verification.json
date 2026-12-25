@@ -159853,6 +159853,80 @@
    "vram": 2147717208,
    "unit": "code_8000EBB0_039058",
    "mode": "rom"
+  },
+  "smoothBlinkFrames": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "afa63dc44f87dd9ed2e6152efd642c45f1141a8f498a1c0e7cfa28b432ebb013",
+   "recorded_at": 1798171091.452071,
+   "attempt_id": 184683633712,
+   "source_sha256": "4f702d1e79bcd08337290f88e9f705f2e577668e06743b677c79d74d331b57cf",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 498,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683593746",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "3ad97d2e90df54409a9d88e90bf6aee63e563266524b30e9c12a24437ea99445",
+   "relocations_sha256": "3ec84b9e7d0c8701cc43835d9c9734694504e0e8516e8d4897b675ff25de53eb",
+   "vram": 2147547968,
+   "unit": "local_source_184683593746",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -161911,7 +161985,8 @@
   "7ee9f59fde8dc55e06adeebd489d52f644fbcc1f3d32c0718a94b65fa40ebf41": "typedef struct { u8 b[0x50]; } Entry;\ntypedef struct { u8 pad0[8]; u8 key[2]; u8 pad[0x1C4 - 10]; } PlayerRec;\ntypedef struct { u8 pad0[0x12BC]; Entry mine[6]; u8 pad1[0x168A - 0x12BC - 6 * 0x50]; Entry table[15]; } Save;\n\ns32 getPakEntry(s32, s32);\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\n\nstatic __inline__ s32 isEmpty(u8 *e)\n{\n    return e[0] == 0 && e[1] == 0;\n}\n\nstatic __inline__ s32 sameKey(u8 *e, PlayerRec *q, u8 *k)\n{\n    return e[0] == q->key[0] && e[1] == k[1];\n}\n\n/* For each player record, finds the save table entry with the same key and copies that player's own entry into it. Stops searching a player at the first empty entry. */\nvoid copyPlayerEntriesToSave(Save *save)\n{\n    s32 i;\n    s32 j;\n    s32 n;\n    u8 *ent;\n    PlayerRec *p;\n    u8 *key;\n\n    n = pakSlotIndex;\n    i = 0;\n    while (1) {\n        if (i >= n) {\n            break;\n        }\n        j = 0;\n        p = &playerRecs[i];\n        key = p->key;\n        while (1) {\n            if (j >= 15) {\n                break;\n            }\n            ent = (u8 *) getPakEntry((s32) save, j);\n            if (isEmpty(ent)) {\n                break;\n            }\n            if (sameKey(ent, p, key)) {\n                save->table[j] = save->mine[i];\n                break;\n            }\n            j++;\n        }\n        i++;\n    }\n}",
   "a881bc4d43e8e8e37ed95f3e0a73b83e3ee22690e85ab3c933c18a9387810d3c": "typedef struct { s16 type; } Msg;\ntypedef struct {\n    u8 stack[0x21B0];\n    s32 mq[6];\n    s32 msgs[16];\n    s32 unk2208;\n    volatile s32 state;\n    s32 unk2210[4];\n} SpTaskState;\nvoid applyViModeScale(void);\nvoid fadeAllVoiceChannels(void);\ns32 osRecvMesg(void *, void *, s32);\nvoid osViBlack(s32);\ns32 readPendingCounter(void);\nu64 func_800570C0(u64, u64);\nu64 osGetTime(void);\nextern SpTaskState spTaskState;\nextern s32 colorBufferAddrs[];\nextern u32 D_8009DB6C;\nextern volatile u32 D_800A2108;\nextern u32 displaySlot;\nextern s32 gfxBufferIndex;\nextern volatile s32 gfxFrameCount;\nextern u64 lastFrameTick;\nextern volatile u32 spTaskFlag;\n\n/* Message loop for the graphics thread. Type 1 counts a finished RSP task and clears the busy state once the display has caught up; type 2 starts a task and records its frame time; type 4 fades the audio and blanks the screen for a mode change. */\nvoid gfxMessageThreadMain(void) {\n    Msg *msg;\n\n    for (;;) {\n        osRecvMesg(&spTaskState.mq, &msg, 1);\n        switch (msg->type) {\n        case 1:\n            spTaskFlag++;\n            D_800A2108++;\n            if (spTaskState.state == 3 && readPendingCounter() == colorBufferAddrs[gfxBufferIndex ^ 1] && spTaskFlag >= displaySlot) {\n                spTaskState.state = 0;\n            }\n            break;\n        case 2:\n            D_8009DB6C = (osGetTime() - lastFrameTick) * 64 / 3000;\n            spTaskState.state = 3;\n            gfxFrameCount--;\n            break;\n        case 4:\n            fadeAllVoiceChannels();\n            applyViModeScale();\n            gfxFrameCount += 2;\n            osViBlack(1);\n            break;\n        }\n    }\n}",
   "16d175aecc8944f9e381137b9ce3ef962317629b6774de1d04758c76e69db36f": "typedef struct {\n    f64 x;\n    f64 y;\n    f64 z;\n} Vec3d;\n\ntypedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n    f32 d;\n    s32 ix;\n    s32 iy;\n    s32 iz;\n} PlaneCorner;\n\n/* Builds the plane through triangle a, b, c: stores its normal (edge cross product) and offset d, then records the corner of the 0/1 cube that lies furthest against the normal, in ix, iy, iz. */\nvoid buildTrianglePlane(PlaneCorner *plane, Vec3d a, Vec3d b, Vec3d c) {\n    Vec3d edgeAB;\n    Vec3d edgeAC;\n    Vec3d normal;\n    f32 minDist;\n    f32 dist;\n    s32 i;\n    s32 j;\n    s32 k;\n\n    edgeAB.x = b.x - a.x;\n    edgeAB.y = b.y - a.y;\n    edgeAB.z = b.z - a.z;\n    edgeAC.x = c.x - a.x;\n    edgeAC.y = c.y - a.y;\n    edgeAC.z = c.z - a.z;\n    normal.x = edgeAB.y * edgeAC.z - edgeAB.z * edgeAC.y;\n    normal.y = edgeAB.z * edgeAC.x - edgeAB.x * edgeAC.z;\n    normal.z = edgeAB.x * edgeAC.y - edgeAB.y * edgeAC.x;\n    plane->x = normal.x;\n    plane->y = normal.y;\n    plane->z = normal.z;\n    plane->d = normal.x * a.x + normal.y * a.y + normal.z * a.z;\n    minDist = 1.0e14f;\n    i = 0;\n    while (1) {\n        if (i >= 2) {\n            break;\n        }\n        j = 0;\n        while (1) {\n            if (j >= 2) {\n                break;\n            }\n            k = 0;\n            while (1) {\n                if (k >= 2) {\n                    break;\n                }\n                dist = i * plane->x + j * plane->y + k * plane->z;\n                if (dist < minDist) {\n                    minDist = dist;\n                    plane->ix = i;\n                    plane->iy = j;\n                    plane->iz = k;\n                }\n                k++;\n            }\n            j++;\n        }\n        i++;\n    }\n}",
-  "3943100d3ee5fe98928cb7498d6bfb2384b68a40ac8a84065b0f282aa5ed22b5": "typedef struct { u8 pad0[0x30]; u8 slot; u8 pad31[3]; s32 busy; } PendingVoice;\ntypedef struct { u8 pad0[0xC]; s32 e[1]; } VoiceTable;\ntypedef struct { u8 pad0[0x18]; u8 type; u8 pad19[0x13]; u8 mask; u8 pad2D[0x2F]; } PlayerName;\ntypedef struct { u8 pad0[0x1B8]; u8 ball; u8 pad1B9[0xB]; } PlayerRec;\nextern PendingVoice pendingVoice;\nextern VoiceTable voiceSlotFlags;\nextern PlayerName *playerEntries[];\nextern PlayerName playerNames[];\nextern PlayerRec playerRecs[];\nextern s32 currentPlayer;\nextern s32 voiceOwner;\nextern char humanOwner[];\nextern char ballVoiceRequest[];\nvoid packPlayerRecord();\nvoid startVoiceRequest();\nvoid releaseVoiceNode();\ns32 findLowestSetBit();\n\n/* Handles message 0x20A: when the human player's lowest free voice slot is open, records the ball slot on their player record, then starts the ball voice request and releases the voice node. */ s32 handleBallVoiceMessage(void *voiceNode, u8 ballSlot, s32 msgId) {\n    s32 slotFree;\n    s32 isHuman;\n\n    if (msgId == 0x20A) {\n        slotFree = 0;\n        if (pendingVoice.busy != 0) {\n            slotFree = voiceSlotFlags.e[pendingVoice.slot] == 0;\n        }\n        if (slotFree) {\n            pendingVoice.slot = ballSlot;\n        }\n        isHuman = 0;\n        if (voiceOwner == (s32)humanOwner) {\n            isHuman = playerEntries[currentPlayer]->type == 1;\n        }\n        if (isHuman && voiceSlotFlags.e[findLowestSetBit(&voiceSlotFlags, playerEntries[currentPlayer]->mask)] == 0) {\n            PlayerRec *playerRec = &playerRecs[((u32)playerEntries[currentPlayer] - (u32)playerNames) / sizeof(PlayerName)];\n            playerRec->ball = ballSlot;\n            packPlayerRecord(playerEntries[currentPlayer], playerRec, 1);\n        }\n        startVoiceRequest(ballVoiceRequest, 1);\n        releaseVoiceNode(voiceNode);\n    }\n    return 0;\n}\n"
+  "3943100d3ee5fe98928cb7498d6bfb2384b68a40ac8a84065b0f282aa5ed22b5": "typedef struct { u8 pad0[0x30]; u8 slot; u8 pad31[3]; s32 busy; } PendingVoice;\ntypedef struct { u8 pad0[0xC]; s32 e[1]; } VoiceTable;\ntypedef struct { u8 pad0[0x18]; u8 type; u8 pad19[0x13]; u8 mask; u8 pad2D[0x2F]; } PlayerName;\ntypedef struct { u8 pad0[0x1B8]; u8 ball; u8 pad1B9[0xB]; } PlayerRec;\nextern PendingVoice pendingVoice;\nextern VoiceTable voiceSlotFlags;\nextern PlayerName *playerEntries[];\nextern PlayerName playerNames[];\nextern PlayerRec playerRecs[];\nextern s32 currentPlayer;\nextern s32 voiceOwner;\nextern char humanOwner[];\nextern char ballVoiceRequest[];\nvoid packPlayerRecord();\nvoid startVoiceRequest();\nvoid releaseVoiceNode();\ns32 findLowestSetBit();\n\n/* Handles message 0x20A: when the human player's lowest free voice slot is open, records the ball slot on their player record, then starts the ball voice request and releases the voice node. */ s32 handleBallVoiceMessage(void *voiceNode, u8 ballSlot, s32 msgId) {\n    s32 slotFree;\n    s32 isHuman;\n\n    if (msgId == 0x20A) {\n        slotFree = 0;\n        if (pendingVoice.busy != 0) {\n            slotFree = voiceSlotFlags.e[pendingVoice.slot] == 0;\n        }\n        if (slotFree) {\n            pendingVoice.slot = ballSlot;\n        }\n        isHuman = 0;\n        if (voiceOwner == (s32)humanOwner) {\n            isHuman = playerEntries[currentPlayer]->type == 1;\n        }\n        if (isHuman && voiceSlotFlags.e[findLowestSetBit(&voiceSlotFlags, playerEntries[currentPlayer]->mask)] == 0) {\n            PlayerRec *playerRec = &playerRecs[((u32)playerEntries[currentPlayer] - (u32)playerNames) / sizeof(PlayerName)];\n            playerRec->ball = ballSlot;\n            packPlayerRecord(playerEntries[currentPlayer], playerRec, 1);\n        }\n        startVoiceRequest(ballVoiceRequest, 1);\n        releaseVoiceNode(voiceNode);\n    }\n    return 0;\n}\n",
+  "4f702d1e79bcd08337290f88e9f705f2e577668e06743b677c79d74d331b57cf": "typedef struct { u8 data[0x48]; } Frame;\ns32 averageFrames();\nextern s32 blinkFrameCount;\nextern u16 blinkFrameIndices[];\nextern Frame *workBuffer;\n\n/* Smooths the blink animation: for each group of five indexed frames, averages the outer pair into the middle frames. */ void smoothBlinkFrames(void) {\n    s32 index;\n\n    for (index = 1; index < blinkFrameCount - 1; index += 4) {\n        averageFrames(&workBuffer[blinkFrameIndices[index]], &workBuffer[blinkFrameIndices[index + 4]], &workBuffer[blinkFrameIndices[index + 2]]);\n        averageFrames(&workBuffer[blinkFrameIndices[index]], &workBuffer[blinkFrameIndices[index + 2]], &workBuffer[blinkFrameIndices[index + 1]]);\n        averageFrames(&workBuffer[blinkFrameIndices[index + 2]], &workBuffer[blinkFrameIndices[index + 4]], &workBuffer[blinkFrameIndices[index + 3]]);\n    }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
