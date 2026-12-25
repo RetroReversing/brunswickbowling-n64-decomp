@@ -17,10 +17,10 @@ typedef struct {
 } FrameRec;
 
 extern FrameRec frameRecs[];
-extern s32 D_8007CCD8;
-extern f64 D_8007CD00[];
-extern f64 D_8007D100[];
-extern f64 D_8007D300[];
+extern s32 frameActiveMask;
+extern f64 pinBaseProfileTable[];
+extern f64 pinBodyProfileTable[];
+extern f64 pinLeanTable[];
 
 void stepFrameContact(s32 index, f64 tStart, f64 tLimit, f64 restitution, Vec3d *tangent, Vec3d *normal);
 void applyBallRollContact(s32 index, f64 start, f64 limit, f64 scale, f64 stick, f64 slide, Vec3d *n);
@@ -62,9 +62,9 @@ void normalizeVec3dIfNonZero(Vec3d *v);
     } else { \
         slot = (REC.up.y + 1.0) * 32.0; \
     } \
-    r.x += D_8007D300[slot] * REC.up.x; \
-    r.y += D_8007D300[slot] * REC.up.y; \
-    r.z += D_8007D300[slot] * REC.up.z
+    r.x += pinLeanTable[slot] * REC.up.x; \
+    r.y += pinLeanTable[slot] * REC.up.y; \
+    r.z += pinLeanTable[slot] * REC.up.z
 
 #define BODY_GUTTER() \
     if (REC.pos.y + 0.56 >= 0.875) { \
@@ -180,7 +180,7 @@ void normalizeVec3dIfNonZero(Vec3d *v);
         stepFrameContact(index, depth, RAD, 0.5, &n, &r); \
     }
 
-void endBallRoll(s32 index) {
+/* Checks one pin frame record against the lane floor, walls, back stop and pin ends, resolves each contact, and retires the record (clears its frameActiveMask bit) once it has fallen past the pit. */ void endBallRoll(s32 index) {
     Vec3d r;
     Vec3d n;
     f64 dist;
@@ -191,7 +191,7 @@ void endBallRoll(s32 index) {
         if (REC.pos.y > -0.56) {
             if (REC.pos.y > 6.0) {
                 REC.state = 0;
-                D_8007CCD8 &= ~(1 << (0x1E - index));
+                frameActiveMask &= ~(1 << (0x1E - index));
                 return;
             }
             if (REC.pos.z <= 189.606875) {
@@ -210,7 +210,7 @@ void endBallRoll(s32 index) {
                                 if (dist <= 0.56) {
                                     VEC_SET(n, -dx, dy, 0.0);
                                     VEC_SET(r, 10.375 - REC.pos.x, -REC.pos.y, REC.pos.z - REC.pos.z);
-                                    ADD_PROFILE(D_8007D100);
+                                    ADD_PROFILE(pinBodyProfileTable);
                                     stepFrameContact(index, dist, 0.56, 0.62, &n, &r);
                                 }
                             } else if (dx <= 0.56) {
@@ -228,7 +228,7 @@ void endBallRoll(s32 index) {
                             if (dist <= 0.56) {
                                 VEC_SET(n, dx, dy, 0.0);
                                 VEC_SET(r, -REC.pos.x, -REC.pos.y, 0.0);
-                                ADD_PROFILE(D_8007D100);
+                                ADD_PROFILE(pinBodyProfileTable);
                                 stepFrameContact(index, dist, 0.56, 0.62, &n, &r);
                             }
                         } else if (dx <= 0.56) {
@@ -250,7 +250,7 @@ void endBallRoll(s32 index) {
                         if (dist <= 0.56) {
                             VEC_SET(n, 0.0, dy, -dz);
                             VEC_SET(r, 0.0, top - REC.pos.y, 189.046875 - REC.pos.z);
-                            ADD_PROFILE(D_8007D100);
+                            ADD_PROFILE(pinBodyProfileTable);
                             stepFrameContact(index, dist, 0.56, 0.5, &n, &r);
                         }
                     } else {
@@ -262,8 +262,8 @@ void endBallRoll(s32 index) {
                 }
             }
         }
-        END_CONTACT(pt0, 0.5625, 189.609375, D_8007CD00)
-        END_CONTACT(pt1, 0.335, 189.381875, D_8007D100)
+        END_CONTACT(pt0, 0.5625, 189.609375, pinBaseProfileTable)
+        END_CONTACT(pt1, 0.335, 189.381875, pinBodyProfileTable)
     } else {
         FLOOR(pt0, 0.5625, -4.6875)
         FLOOR(pt1, 0.4375, -4.8125)
