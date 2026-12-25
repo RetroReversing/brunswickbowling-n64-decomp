@@ -1,0 +1,42 @@
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+u32 getObjFlagBits(void *, s32);
+void *allocDataBlock(s32);
+void *memsetBytes(void *, s32, u32);
+
+/* Sets up an object's two per-entry buffers for count entries: a 512-byte block per entry (zeroed when the flag mode is 1) at +0x3C and a word per entry at +8. Mode 2 or any other value leaves both NULL. Clears +6, stores count at +4 and returns the first buffer. */
+void *allocObjBuffers(void *obj, u16 count) {
+    s32 entries;
+    s32 bufferSize;
+    void *block;
+
+    entries = count;
+    if (entries != 0) { bufferSize = entries << 9; }
+    M2C_FIELD(obj, s16 *, 6) = 0;
+    if (entries != 0) {
+        switch ((u16) getObjFlagBits(obj, 0x18)) {
+        case 0:
+            M2C_FIELD(obj, void **, 0x3C) = allocDataBlock(entries << 5);
+                M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);
+            break;
+        case 1:
+            bufferSize = entries << 9;
+            block = allocDataBlock(bufferSize);
+            M2C_FIELD(obj, void **, 0x3C) = block;
+            if (block != 0) {
+                memsetBytes(block, 0, bufferSize);
+            }
+            M2C_FIELD(obj, void **, 8) = allocDataBlock(entries * 4);
+            break;
+        case 2:
+        default:
+            M2C_FIELD(obj, void **, 0x3C) = 0;
+            M2C_FIELD(obj, void **, 8) = 0;
+            break;
+        }
+    } else {
+        M2C_FIELD(obj, void **, 0x3C) = 0;
+            M2C_FIELD(obj, void **, 8) = 0;
+    }
+    M2C_FIELD(obj, s16 *, 4) = count;
+    return M2C_FIELD(obj, void **, 0x3C);
+}
