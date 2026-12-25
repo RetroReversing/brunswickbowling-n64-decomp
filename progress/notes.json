@@ -17631,85 +17631,6 @@
   "score_after": 8955
  },
  {
-  "function": "sortPlayerOrder",
-  "text": "Profile probe: this saved C scores 4495 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345785.424008,
-  "score_before": 6385,
-  "score_after": 4495
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "Historical best is semantically unfaithful: on arg0+0x44 >= 6 it uses uninitialized __base_D_8007F618, whereas target forms that global address in both branches. It also resets var_t5 to zero before the outer test, so sorting ends after one pass; target sets t5 on swap and tests it with bnez at 0x800319D0, resetting t5 in that branch delay slot, so passes repeat until no swaps. Target uses arg2 as byte pointer rather than s32. Prepared corrected source /tmp/brunswick-terra3n-evidence/sort.c initializes the base on the second path, types arg2 u8*, resets var_t5 at the beginning of each outer pass and breaks the inner loop. Awaiting exact diagnostic before any submission. Baseline is 6385 and historical SN281 profile probe says 4495.",
-  "by": "manual-3c112a690def4f23",
-  "created_at": 1797025360.668439,
-  "score_before": 6785,
-  "score_after": 6385,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "CORRECTION: attempts 184683624140 (5825) and 184683624143 (5615, historical best) are UNFAITHFUL. Their `break` at inner-loop termination exits the outer do/while, so they still stop after one pass even after any swap. Target bnez at 0x800319D0 tests swap flag and repeats; reset in delay slot. Do not use these sources. I am preparing a faithful loop that falls through to the outer condition instead of breaking it.",
-  "by": "manual-3c112a690def4f23",
-  "created_at": 1797025461.946763,
-  "score_before": 6385,
-  "score_after": 5615,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "UPDATE: saved best revision 89faa1b999c65c074140, attempt 184683624146, score 5265 IS FAITHFUL to target outer-loop fallthrough and supersedes the unfaithful 5615/5825 attempts mentioned below. The inner `if (var_t4 < arg1)` falls through to outer do/while check when exhausted; swap flag is reset at start of each pass. Base address is initialized unconditionally before the branch, no memory read; target forms it on both paths. Arg2 is u8* as target lbu/sb and caller a2 address D_80081A08 prove. The corrected source is also /tmp/brunswick-terra3n-evidence/faithful_best.c. Targeted semantic review confirmed earlier submitted versions had wrong `break`; those must not be reused.",
-  "by": "manual-3c112a690def4f23",
-  "created_at": 1797025574.789696,
-  "score_before": 5615,
-  "score_after": 5265,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "Further faithful revision 89faa1b999c65c074140: SN281 compiler_experiments trial 9ed537b8256f88642873 scores 3205 vs KMC 5265; profile unchanged. Widening lhu-loaded score locals gives 5465, right-record address first 5275, natural inner while 6380, early-skip comparator 5265, state-local staging 5265, byte-pointer locals 5265. SN281 equivalents of wide-half/right-first/while/skip score 3405/3245/4515/3205; KMC enabling first/second/both schedulers scores 5675/5705/5675. Table symbol recorded extent is only 25 bytes, so no record-array rewrite attempted despite target 0x5c stride. Saved faithful best retains inherited nested do/while around one second-branch store. Do not reuse superseded unfaithful attempts 184683624140/143, which exited repeat-sort prematurely.",
-  "by": "manual-3c112a690def4f23",
-  "created_at": 1797028213.493036,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "Hand-off of func_800318E4: best 5265 (97 differing rows) in /tmp/dd-terra3n/base_early.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | move $a3, $a0\n  > |  | lui $t6, %hi(D_8007F618)\n  > |  | addiu $t6, $t6, %lo(D_8007F618)\n  r | lw $v0, 0x44($a0) | lw $v0, 0x44($a3)\n  | | lui $v0, %hi(D_8007F618) | addiu $t8, $zero, 2\n  i | addiu $t6, $v0, %lo(D_8007F618) | addiu $t7, $zero, 1\n  | | addu $t0, $a2, $t4 | addiu $t0, $a2, 1\n  r | sll $v0, $t3, 1 | sll $v0, $t2, 1\n  r | addu $v0, $v0, $t3 | addu $v0, $v0, $t2\n  r | subu $v0, $v0, $t3 | subu $v0, $v0, $t2\n  r | addu $t1, $v0, $t6 | addu $t1, $t6, $v0\n  r | sll $v0, $t2, 1 | sll $v0, $t3, 1\n  r | addu $v0, $v0, $t2 | addu $v0, $v0, $t3\n  r | subu $v0, $v0, $t2 | subu $v0, $v0, $t3\n  r | addu $a3, $v0, $t6 | addu $a3, $t6, $v0\n  r | lhu $a0, 0x38($t1) | lhu $a0, 0x38($a3)\n  r | lhu $v1, 0x38($a3) | lhu $v1, 0x38($t1)\n  r | lbu $v0, 0x18($t1) | lbu $v0, 0x18($a3)\n  r | sltiu $a0, $v0, 1 | sltiu $v1, $v0, 1\n  r | beqz $a0, 0xa0 | beqz $v1, 0xac\n  r | move $v1, $zero | move $v0, $zero\n  r | lbu $v0, 0x18($a3) | lbu $v0, 0x18($t1)\n  r | sltu $v1, $zero, $v0 | sltu $v0, $zero, $v0\n  r | bnel $v1, $zero, 0xe4 | bnel $v0, $zero, 0xf8\n  r | lbu $v0, 0x18($a3) | lbu $v0, 0x18($t1)\n  | | xori $v0, $v0, 2 | bne $v0, $t8, 0xd0\n  | | sltiu $v0, $v0, 1 | nop\n  | | xor $v0, $a0, $v0 | bne $v1, $t7, 0xe0\n  | | sltiu $v0, $v0, 1 | slt $v0, $t2, $t3\n  | | beqz $v0, 0xcc | j func_800318E4+0xd8\n  | | sltu $v0, $t2, $t3 | nop\n  > |  | bnez $v1, 0xe0\n  > |  | slt $v0, $t2, $t3\n  o |  | addiu $t5, $zero, 1\n  o | addiu $t5, $zero, 1 | \n  | | jr $ra | j func_800318E4+0x21c\n  r | lbu $v0, 0x48($a0) | lbu $v0, 0x48($a3)\n  r | addu $t0, $v0, $a2 | addu $a1, $a2, $v0\n  < | lui $v0, %hi(D_8007F618) | \n  < | addiu $t1, $v0, %lo(D_8007F618) | \n  ... 57 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a3 where the target has $a0 (8 rows):\n  why not $a0: pseudo 107 conflicts with it and was allocated first (priority 2.40 > 1.33) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $a0: $a0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a0.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 17: void func_800318E4(void *arg0, s32 arg1, u8 *arg2) {.\n  $v1 where the target has $v0 (5 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (3.00), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $v1 (4 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (1.71), pseudo 85 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (1.71), pseudo 85 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (1.71), pseudo 85 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (4 rows):\n  why not $v0: $v0 is live across it (a fix",
-  "by": "manual-3c112a690def4f23",
-  "created_at": 1797028330.668862,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "handed off at 5265: see the note (4 approaches tried)",
-  "by": "manual-3c112a690def4f23",
-  "created_at": 1797028330.6818,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5265 under its own settings, so func_800318E4 now builds with it (this function only; score 3205). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268734.712659,
-  "score_before": 5265,
-  "score_after": 3205
- },
- {
-  "function": "sortPlayerOrder",
-  "text": "Clean rewrite (index loop, i=1..arg1, cur=arg2[i], prev=arg2[i-1], key at rec+0x38 for count<6 branch; key at rec+0x3A plus u8 writes to arg0+0x5C/0x5D for count>=6 branch). Under sn-n64-281 -G0 -mips3 -O2 (try_compiler): 6060 with index loop; pointer-loop version 6940. Structure matches the target's branches; the remaining mismatch is register allocation: every variant emits 'move $a3,$a0' and spills arg1 into $s0 (prologue 'addiu $sp,-8; sw $s0'), while the target keeps arg0 in $a0, arg1 in $a1 and uses t4 as the loop index and t6 as the record base. Tried: void* arg0 (identical output), hoisted base pointer (identical). Untested next step: reduce live locals in the count<6 branch (drop 'swap' and 'a2' temporaries, compute the equal-key condition inline) so arg1 stays in $a1; also check the second branch's x/y temporaries in $t registers.",
-  "by": "claude-haiku-69",
-  "created_at": 1797274402.3866282,
-  "score_before": 3205,
-  "score_after": 3205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
- },
- {
   "function": "func_8003C628",
   "text": "Profile probe: this saved C scores 10855 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 15785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20690,84 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:defcb23fff03cdcbd10d21c81101510ed9f444e3ca420bf634b843624ca6d745"
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "Profile probe: this saved C scores 4495 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 6385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345785.424008,
+  "score_before": 6385,
+  "score_after": 4495
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "Historical best is semantically unfaithful: on arg0+0x44 >= 6 it uses uninitialized __base_D_8007F618, whereas target forms that global address in both branches. It also resets var_t5 to zero before the outer test, so sorting ends after one pass; target sets t5 on swap and tests it with bnez at 0x800319D0, resetting t5 in that branch delay slot, so passes repeat until no swaps. Target uses arg2 as byte pointer rather than s32. Prepared corrected source /tmp/brunswick-terra3n-evidence/sort.c initializes the base on the second path, types arg2 u8*, resets var_t5 at the beginning of each outer pass and breaks the inner loop. Awaiting exact diagnostic before any submission. Baseline is 6385 and historical SN281 profile probe says 4495.",
+  "by": "manual-3c112a690def4f23",
+  "created_at": 1797025360.668439,
+  "score_before": 6785,
+  "score_after": 6385,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "CORRECTION: attempts 184683624140 (5825) and 184683624143 (5615, historical best) are UNFAITHFUL. Their `break` at inner-loop termination exits the outer do/while, so they still stop after one pass even after any swap. Target bnez at 0x800319D0 tests swap flag and repeats; reset in delay slot. Do not use these sources. I am preparing a faithful loop that falls through to the outer condition instead of breaking it.",
+  "by": "manual-3c112a690def4f23",
+  "created_at": 1797025461.946763,
+  "score_before": 6385,
+  "score_after": 5615,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "UPDATE: saved best revision 89faa1b999c65c074140, attempt 184683624146, score 5265 IS FAITHFUL to target outer-loop fallthrough and supersedes the unfaithful 5615/5825 attempts mentioned below. The inner `if (var_t4 < arg1)` falls through to outer do/while check when exhausted; swap flag is reset at start of each pass. Base address is initialized unconditionally before the branch, no memory read; target forms it on both paths. Arg2 is u8* as target lbu/sb and caller a2 address D_80081A08 prove. The corrected source is also /tmp/brunswick-terra3n-evidence/faithful_best.c. Targeted semantic review confirmed earlier submitted versions had wrong `break`; those must not be reused.",
+  "by": "manual-3c112a690def4f23",
+  "created_at": 1797025574.789696,
+  "score_before": 5615,
+  "score_after": 5265,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "Further faithful revision 89faa1b999c65c074140: SN281 compiler_experiments trial 9ed537b8256f88642873 scores 3205 vs KMC 5265; profile unchanged. Widening lhu-loaded score locals gives 5465, right-record address first 5275, natural inner while 6380, early-skip comparator 5265, state-local staging 5265, byte-pointer locals 5265. SN281 equivalents of wide-half/right-first/while/skip score 3405/3245/4515/3205; KMC enabling first/second/both schedulers scores 5675/5705/5675. Table symbol recorded extent is only 25 bytes, so no record-array rewrite attempted despite target 0x5c stride. Saved faithful best retains inherited nested do/while around one second-branch store. Do not reuse superseded unfaithful attempts 184683624140/143, which exited repeat-sort prematurely.",
+  "by": "manual-3c112a690def4f23",
+  "created_at": 1797028213.493036,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "Hand-off of func_800318E4: best 5265 (97 differing rows) in /tmp/dd-terra3n/base_early.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | move $a3, $a0\n  > |  | lui $t6, %hi(D_8007F618)\n  > |  | addiu $t6, $t6, %lo(D_8007F618)\n  r | lw $v0, 0x44($a0) | lw $v0, 0x44($a3)\n  | | lui $v0, %hi(D_8007F618) | addiu $t8, $zero, 2\n  i | addiu $t6, $v0, %lo(D_8007F618) | addiu $t7, $zero, 1\n  | | addu $t0, $a2, $t4 | addiu $t0, $a2, 1\n  r | sll $v0, $t3, 1 | sll $v0, $t2, 1\n  r | addu $v0, $v0, $t3 | addu $v0, $v0, $t2\n  r | subu $v0, $v0, $t3 | subu $v0, $v0, $t2\n  r | addu $t1, $v0, $t6 | addu $t1, $t6, $v0\n  r | sll $v0, $t2, 1 | sll $v0, $t3, 1\n  r | addu $v0, $v0, $t2 | addu $v0, $v0, $t3\n  r | subu $v0, $v0, $t2 | subu $v0, $v0, $t3\n  r | addu $a3, $v0, $t6 | addu $a3, $t6, $v0\n  r | lhu $a0, 0x38($t1) | lhu $a0, 0x38($a3)\n  r | lhu $v1, 0x38($a3) | lhu $v1, 0x38($t1)\n  r | lbu $v0, 0x18($t1) | lbu $v0, 0x18($a3)\n  r | sltiu $a0, $v0, 1 | sltiu $v1, $v0, 1\n  r | beqz $a0, 0xa0 | beqz $v1, 0xac\n  r | move $v1, $zero | move $v0, $zero\n  r | lbu $v0, 0x18($a3) | lbu $v0, 0x18($t1)\n  r | sltu $v1, $zero, $v0 | sltu $v0, $zero, $v0\n  r | bnel $v1, $zero, 0xe4 | bnel $v0, $zero, 0xf8\n  r | lbu $v0, 0x18($a3) | lbu $v0, 0x18($t1)\n  | | xori $v0, $v0, 2 | bne $v0, $t8, 0xd0\n  | | sltiu $v0, $v0, 1 | nop\n  | | xor $v0, $a0, $v0 | bne $v1, $t7, 0xe0\n  | | sltiu $v0, $v0, 1 | slt $v0, $t2, $t3\n  | | beqz $v0, 0xcc | j func_800318E4+0xd8\n  | | sltu $v0, $t2, $t3 | nop\n  > |  | bnez $v1, 0xe0\n  > |  | slt $v0, $t2, $t3\n  o |  | addiu $t5, $zero, 1\n  o | addiu $t5, $zero, 1 | \n  | | jr $ra | j func_800318E4+0x21c\n  r | lbu $v0, 0x48($a0) | lbu $v0, 0x48($a3)\n  r | addu $t0, $v0, $a2 | addu $a1, $a2, $v0\n  < | lui $v0, %hi(D_8007F618) | \n  < | addiu $t1, $v0, %lo(D_8007F618) | \n  ... 57 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $a3 where the target has $a0 (8 rows):\n  why not $a0: pseudo 107 conflicts with it and was allocated first (priority 2.40 > 1.33) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $a0: $a0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a0.\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0), C 17: void func_800318E4(void *arg0, s32 arg1, u8 *arg2) {.\n  $v1 where the target has $v0 (5 rows):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 79 (3.00), pseudo 90 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $v1 (4 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (1.71), pseudo 85 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (1.71), pseudo 85 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 76 (1.71), pseudo 85 (1.60)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (4 rows):\n  why not $v0: $v0 is live across it (a fix",
+  "by": "manual-3c112a690def4f23",
+  "created_at": 1797028330.668862,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "handed off at 5265: see the note (4 approaches tried)",
+  "by": "manual-3c112a690def4f23",
+  "created_at": 1797028330.6818,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "782c413742822a738bd5a9eedf88b0a2bd6ddcca6215aa3db26fe5a1e14a1cfa:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 5265 under its own settings, so func_800318E4 now builds with it (this function only; score 3205). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268734.712659,
+  "score_before": 5265,
+  "score_after": 3205
+ },
+ {
+  "function": "sortPlayerOrder",
+  "text": "Clean rewrite (index loop, i=1..arg1, cur=arg2[i], prev=arg2[i-1], key at rec+0x38 for count<6 branch; key at rec+0x3A plus u8 writes to arg0+0x5C/0x5D for count>=6 branch). Under sn-n64-281 -G0 -mips3 -O2 (try_compiler): 6060 with index loop; pointer-loop version 6940. Structure matches the target's branches; the remaining mismatch is register allocation: every variant emits 'move $a3,$a0' and spills arg1 into $s0 (prologue 'addiu $sp,-8; sw $s0'), while the target keeps arg0 in $a0, arg1 in $a1 and uses t4 as the loop index and t6 as the record base. Tried: void* arg0 (identical output), hoisted base pointer (identical). Untested next step: reduce live locals in the count<6 branch (drop 'swap' and 'a2' temporaries, compute the equal-key condition inline) so arg1 stays in $a1; also check the second branch's x/y temporaries in $t registers.",
+  "by": "claude-haiku-69",
+  "created_at": 1797274402.3866282,
+  "score_before": 3205,
+  "score_after": 3205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:eef638353b4c76e0ff5c63b60e128972ceccfab527e20174d73664f878ffc403"
  }
 ]
