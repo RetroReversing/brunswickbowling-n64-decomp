@@ -2810,14 +2810,6 @@
   "score_after": 302042
  },
  {
-  "function": "runControllerPakMenu",
-  "text": "Profile probe: this saved C scores 25746 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 33400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345873.791276,
-  "score_before": 33400,
-  "score_after": 25746
- },
- {
   "function": "func_80030EF8",
   "text": "Profile probe: this saved C scores 16330 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 20180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -7786,14 +7778,6 @@
   "score_after": 31254
  },
  {
-  "function": "runControllerPakMenu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: released at session end. The saved draft does not compile (implicit int/pointer warnings on lines 345-426, including `*(M2C_FIELD(...) + &D_8008BB34)` and `M2C_FIELD(var_s1_2...)` casts). Own-profile best 33400; probe under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 gave 25746 (recorded, not re-run). Next step: fix the warnings first (type the sp2C8/var_s1_2/var_a3 pointers as u8 *, and declare the stack buffers sp18/sp218/sp258/sp298 as u8 arrays), then compare the frame size against the target prologue.",
-  "by": "claude-haiku-69",
-  "created_at": 1797196203.128185,
-  "score_before": 33400,
-  "score_after": 33400
- },
- {
   "function": "func_8000359C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched, not worked to a verdict this pass. Best saved C is the m2c draft at score 51892 (rechecked). It has goto/block spaghetti from m2c and no real local structure, so it is a poor base for compile_patch. Frame mismatch: target is addiu $sp,-0x140 (saves $s2 at 0x108); candidate is -0x148 (saves $s1 at 0x10c), so the local area is about 8 bytes too large. Locals in the draft are sp28[3], sp40[3], sp58[9], spA0[12] (24+24+72+96 = 216 bytes) plus temporaries, so the array sizes or their ordering need changing to match 0x140. Structure: a 0xC8-stride table at D_8007C4F0 indexed by arg0 with branch chains on f64 comparisons calling func_80057DC0 (probably fabs/len) and func_8000436C / func_8001092C. Next step: rewrite the function cleanly from the assembly with the if/else chains as written in the assembly (not the m2c goto graph) and fix sp arrays until the frame is 0x140, then judge with compile_and_diff. Untested.",
   "by": "claude-haiku-68",
@@ -8392,14 +8376,6 @@
   "score_after": 29390
  },
  {
-  "function": "runControllerPakMenu",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 25746 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 33400 under its own settings, so func_800353F8 now builds with it (this function only; score 25746). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797269377.5841951,
-  "score_before": 33400,
-  "score_after": 25746
- },
- {
   "function": "updateVoicePhase",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 860 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1115 under its own settings (the saved C: 335); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -8576,15 +8552,6 @@
   "created_at": 1797282033.409548,
   "score_before": 12260,
   "score_after": 12260
- },
- {
-  "function": "runControllerPakMenu",
-  "text": "Compiled. Best now revision 649167a5028cc45e469b, score 11317 (84.1% match, 712 target insns vs 710 mine). Change from 8b63fa8: sp218 enlarged 0x40 -> 0x80, which moved the stack offsets closer. Frame is still not 0x2f8. try_local_repairs on 8b63fa8 gave no gain (6 variants). Remaining diff: stack slot layout of the temporaries around 0x2ac-0x2d0, and a missing/extra addiu $s5,$sp,0x2ac. Probably the local buffers and temp slots are declared in the wrong order or with wrong sizes.",
-  "by": "claude-haiku-69",
-  "created_at": 1797282115.44544,
-  "score_before": 13762,
-  "score_after": 11317,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e9e3f3a0413848ee47d7e5190c4ef803d375764cb921e5d35d17f0e79a659db9"
  },
  {
   "function": "func_8003A1C0",
@@ -20769,5 +20736,38 @@
   "score_before": 25690,
   "score_after": 10515,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e65f10d8de5ce3dbca5e5ee257372b8df94e2ccec8a8c61abdfe19f2408835ad"
+ },
+ {
+  "function": "runControllerPakMenu",
+  "text": "Profile probe: this saved C scores 25746 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 33400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345873.791276,
+  "score_before": 33400,
+  "score_after": 25746
+ },
+ {
+  "function": "runControllerPakMenu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: released at session end. The saved draft does not compile (implicit int/pointer warnings on lines 345-426, including `*(M2C_FIELD(...) + &D_8008BB34)` and `M2C_FIELD(var_s1_2...)` casts). Own-profile best 33400; probe under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 gave 25746 (recorded, not re-run). Next step: fix the warnings first (type the sp2C8/var_s1_2/var_a3 pointers as u8 *, and declare the stack buffers sp18/sp218/sp258/sp298 as u8 arrays), then compare the frame size against the target prologue.",
+  "by": "claude-haiku-69",
+  "created_at": 1797196203.128185,
+  "score_before": 33400,
+  "score_after": 33400
+ },
+ {
+  "function": "runControllerPakMenu",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 25746 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 33400 under its own settings, so func_800353F8 now builds with it (this function only; score 25746). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797269377.5841951,
+  "score_before": 33400,
+  "score_after": 25746
+ },
+ {
+  "function": "runControllerPakMenu",
+  "text": "Compiled. Best now revision 649167a5028cc45e469b, score 11317 (84.1% match, 712 target insns vs 710 mine). Change from 8b63fa8: sp218 enlarged 0x40 -> 0x80, which moved the stack offsets closer. Frame is still not 0x2f8. try_local_repairs on 8b63fa8 gave no gain (6 variants). Remaining diff: stack slot layout of the temporaries around 0x2ac-0x2d0, and a missing/extra addiu $s5,$sp,0x2ac. Probably the local buffers and temp slots are declared in the wrong order or with wrong sizes.",
+  "by": "claude-haiku-69",
+  "created_at": 1797282115.44544,
+  "score_before": 13762,
+  "score_after": 11317,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:e9e3f3a0413848ee47d7e5190c4ef803d375764cb921e5d35d17f0e79a659db9"
  }
 ]
