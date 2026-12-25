@@ -166372,6 +166372,80 @@
    "vram": 2147745884,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "initPlayerNameRec": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "c578606db138890a83f93cbfd39c6abe41909ce474d23e8d042cc19685499ecf",
+   "recorded_at": 1798173270.014602,
+   "attempt_id": 184683633833,
+   "source_sha256": "9ca2599f566c20997755a1bb25e83c3e55e4a6e57206d92a29b025bc3451ac30",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "266f102f639fa392616d70d7a62311001fae297b5bf2dd88ec6e93c8c0ca5ce7",
+   "relocations_sha256": "9d1dffcd01c1c9a23c650bdd094267bdb6a79125c33cad6b0ba686c2c0330e9b",
+   "vram": 2147751840,
+   "unit": "code_8003C00C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -168546,7 +168620,8 @@
   "f56a33e8bd1d23f56666ab4331a0ab9508fa0bce75ad8fa881b3cfa5d5e57824": "extern char D_8008EB34[];\nextern char D_80083BA8[];\nextern char D_800838F8[];\nextern s32 pakOpState;\nextern s32 D_80081B54;\nvoid clearPfsOpBusy(void *);\ns32 hasMatchingModeSlot(void *);\nvoid startPfsOpIfIdle(void *);\ns32 savePakSlot(void *);\nvoid buildPakSelectMenu(void *, s32, s32);\n\n/* Resets the controller pak operation and, in pak state 2, rebuilds the slot menu and saves the matching slot; returns 1 if the save did not fail. */ s32 prepareControllerPakSave(void) {\n    s32 ok = 1;\n\n    clearPfsOpBusy(D_8008EB34);\n    if (pakOpState == 2) {\n        buildPakSelectMenu(D_8008EB34, 0, -1);\n        if (hasMatchingModeSlot(D_80083BA8) != 0) {\n            ok = (u32) ~savePakSlot(D_80083BA8) >> 0x1F;\n        } else {\n            D_80081B54 = (s32) D_800838F8;\n        }\n    }\n    startPfsOpIfIdle(D_8008EB34);\n    return ok;\n}\n",
   "4b8b770bf53def925cc139d4cfffac8121d8641aa63c29f4419f3ad997608897": "typedef struct { u8 pad[0x14]; s16 frame[1]; } Rec;\ntypedef struct { s16 frame; } Lane;\ntypedef struct { u8 pad[0x14]; Lane lane[2]; } Obj;\nvoid copyGridStrip(void *, s16, s16, s32);\n\n/* Copies grid strips for one lane, advancing its frame counter, until the lane reaches targetFrame. */ void copyLaneStripsTo(Obj * obj, s16 laneIndex, s16 targetFrame) {\n    do {\n        while (targetFrame >= obj->lane[laneIndex].frame) {\n            copyGridStrip(obj, laneIndex, obj->lane[laneIndex].frame, 1);\n            obj->lane[laneIndex].frame++;\n        }\n    } while (0);\n}\n",
   "02ed3c212d9f643bf220d2ff578d868af7dcbb022272d86fe56d59b24c4c0615": "/* Sends a message to each child node of parent in turn; a child returning 0 stops the walk with 0, and a child returning 2 hands the message to the parent's own handler. */ s32 dispatchChildNodes(void *parent) {\n    void *nodeCursor[2];\n    s32 headCopy[2];\n    s32 listHead;\n    s32 childResult;\n    void *nodeType;\n    void *ownerType;\n\n    listHead = (s32)((u8 *)parent + 8); do { } while (0);\n    nodeCursor[0] = *(void **)((u8 *)parent + 8);\n    (void)nodeCursor;\n    (void)headCopy;\n    for (;;) {\n        headCopy[0] = listHead;\n        if (nodeCursor[0] != (void *)listHead) {\n            nodeType = *(void **)((u8 *)nodeCursor[0] + 0x10);\n            childResult = (*(s32 (**)(void *))((u8 *)nodeType + 0x14))((u8 *)nodeCursor[0] + *(s16 *)((u8 *)nodeType + 0x10));\n            if (childResult == 0) {\n                return 0;\n            }\n            if (childResult != 2) {\n                nodeCursor[0] = *(void **)nodeCursor[0];\n                continue;\n            }\n            goto block_7;\n        }\n        break;\n    }\nblock_7:\n    ownerType = *(void **)((u8 *)parent + 0x10);\n    return (*(s32 (**)(void *))((u8 *)ownerType + 0x24))((u8 *)parent + *(s16 *)((u8 *)ownerType + 0x20));\n}\n",
-  "8117ce5f9564a294b962b05b5983e2b9e2e3f93d34e7422465eb639df3e58b4f": "extern s32 pakErrors[];\n\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    u8 pad8[0x64];\n    s32 unk6C[4];\n    s32 unk7C[4];\n    s32 unk8C;\n} PakScreen;\n\n/* Clears the controller pak screen state and maps each slot's pakErrors code to a display status (ready, present, or error). */ void initPakSlotStatus(PakScreen *screen) {\n    s32 slot;\n\n    screen->unk8C = 0;\n    screen->unk4 = 0;\n    for (slot = 0; slot < 4; slot++) {\n        screen->unk7C[slot] = 0;\n        switch (pakErrors[slot]) {\n        case 0:\n        case 2:\n        case 9:\n            screen->unk6C[slot] = 3;\n            if (screen->unk8C == -1) {\n                screen->unk8C = slot;\n            }\n            break;\n        case 1:\n            screen->unk6C[slot] = 0;\n            break;\n        case 7:\n            screen->unk6C[slot] = 1;\n            break;\n        default:\n            screen->unk6C[slot] = -2;\n            break;\n        }\n    }\n}\n"
+  "8117ce5f9564a294b962b05b5983e2b9e2e3f93d34e7422465eb639df3e58b4f": "extern s32 pakErrors[];\n\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    u8 pad8[0x64];\n    s32 unk6C[4];\n    s32 unk7C[4];\n    s32 unk8C;\n} PakScreen;\n\n/* Clears the controller pak screen state and maps each slot's pakErrors code to a display status (ready, present, or error). */ void initPakSlotStatus(PakScreen *screen) {\n    s32 slot;\n\n    screen->unk8C = 0;\n    screen->unk4 = 0;\n    for (slot = 0; slot < 4; slot++) {\n        screen->unk7C[slot] = 0;\n        switch (pakErrors[slot]) {\n        case 0:\n        case 2:\n        case 9:\n            screen->unk6C[slot] = 3;\n            if (screen->unk8C == -1) {\n                screen->unk8C = slot;\n            }\n            break;\n        case 1:\n            screen->unk6C[slot] = 0;\n            break;\n        case 7:\n            screen->unk6C[slot] = 1;\n            break;\n        default:\n            screen->unk6C[slot] = -2;\n            break;\n        }\n    }\n}\n",
+  "9ca2599f566c20997755a1bb25e83c3e55e4a6e57206d92a29b025bc3451ac30": "typedef struct { s32 a; s32 b; } H;\ntypedef struct { s16 delta; s16 index; void (*fn)(void *, void *); } VEnt;\ntypedef struct { VEnt *vt; } Obj;\ntypedef struct { s8 pad[0x14]; Obj *src; s8 pad2[0x100]; s32 unk118; } Rec;\nvoid setPlayerName(void *, void *);\nvoid listInsertAfter(s32, s32 *);\nvoid sprintfToBuffer(void *, void *, s32);\nextern u8 D_80079640[];\nextern u8 D_80079644[];\nextern s32 D_8008BA98;\n\n/* Attaches owner to rec, clears its counter, copies owner's name into rec's name buffer and applies it to the player, then links rec into the list. */ void initPlayerNameRec(Rec *rec, Obj *owner) {\n    H v, x, w, z, y;\n    H head;\n    H name;\n    rec->src = owner;\n    \n    rec->unk118 = 0;\n    rec->src->vt[2].fn((s8 *)rec->src + rec->src->vt[2].delta, &name);\n    sprintfToBuffer((s8 *)rec + 0x18, D_80079640, name.a);\n    setPlayerName(rec->src, D_80079644);\n    x.a = (s32)rec;\n    y.a = (s32)rec;\n    z.a = (s32)rec;\n    head.a = D_8008BA98;\n    listInsertAfter((s32)rec, &head.a);\n    w.a = z.a;\n    v.a = x.a;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
