@@ -158408,6 +158408,80 @@
    "vram": 2147692232,
    "unit": "local_source_184683594427",
    "mode": "rom"
+  },
+  "scaleMeshUvs": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "b9c259f9ff67067d0425186ac93d8f78ff5f5b2e9053a5eccd40584a4c5e57fe",
+   "recorded_at": 1798170515.587191,
+   "attempt_id": 184683633691,
+   "source_sha256": "be23e3cc705f86ef50eaefe2848af4d37ca95323f457385f2e450683d4473101",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "7170bd93eaa7a6911df13961f2780718fd878cdb3f79f3126b6a9dcb611b917c",
+   "relocations_sha256": "d4e46965919e3ed25ef3184730584b2455ebdabf4aee78b18bd805819f9b50d3",
+   "vram": 2147785228,
+   "unit": "code_80044808_049A0C",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -160445,7 +160519,8 @@
   "c168cf7450081e5eceecb0608aea6aa57f8357839f15d44c01719ca55b2856cf": "s32 randRange(s32);\nextern s32 D_8008F09C;\n\n/* Applies a side deflection to the ball from its contact offset: scales the ball's lateral and forward velocity by a random jitter, then adds a deflection that grows with how far off-centre the contact was. */ void applyBallDeflection(void *ball, void *contact) {\n    s32 offset = *(s16 *)((u8 *)contact + 2) - 0x80;\n    s32 negOffset = -offset;\n    s32 absOffset;\n    s32 side;\n    f32 jitter;\n    f32 offsetScale;\n    f32 deflect;\n\n    if (negOffset < 0) {\n        absOffset = offset;\n        side = -1;\n    } else {\n        absOffset = negOffset;\n        side = 1;\n    }\n    jitter = (f32)randRange(10000) * 0.00005 / 10000.0;\n    *(f64 *)((u8 *)ball + 0x348) -= *(f64 *)((u8 *)ball + 0x348) * jitter;\n    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x340) * jitter;\n    if (absOffset < 5) {\n        offsetScale = negOffset * 0.25f;\n        deflect = (f32)randRange(10000) * offsetScale * 0.00125 / 10000.0;\n    } else if (absOffset < 0x11) {\n        offsetScale = negOffset * 0.0625f;\n        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.008 / 10000.0) + (f32)(side * 0.00125);\n    } else {\n        offsetScale = negOffset * 0.0625f;\n        deflect = (f32)((f32)randRange(10000) * offsetScale * 0.035 / 10000.0) + (f32)(side * 0.00925);\n    }\n    *(s32 *)((u8 *)ball + 0x360) = 0;\n    *(f64 *)((u8 *)ball + 0x340) += *(f64 *)((u8 *)ball + 0x348) * deflect;\n    *(s32 *)((u8 *)ball + 0x364) = D_8008F09C;\n}\n",
   "187823b2ee13f03cb284e1f0c56355db99d193e2a9f33786c122ac5901cc53e0": "typedef struct {\n    char *text;\n    void *a;\n    void *b;\n    s32 count;\n} MenuRow;\n\ntypedef struct {\n    u8 pad0[0x14];\n    char name[0x1A5];\n    u8 flag;\n    u8 pad1BA[0xA];\n} PlayerRec;\n\ntypedef struct {\n    u8 pad0[0x40];\n    s32 visible;\n    u8 pad44[8];\n} TempoEntry;\n\nvoid initMenuRecord(void);\nvoid setTempoEventLayout();\nvoid func_80023634();\nchar *strcpy();\nvoid func_8001DF60();\nvoid removePlayerSlot();\n\nextern char D_800753E4[];\nextern char D_800753FC[];\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\nextern TempoEntry tempoEventTable[];\nextern char D_80083060[];\nextern char D_800835F0[];\nextern char D_80083640[];\nextern MenuRow D_80083690[];\nextern char D_80089CA8[];\nextern char D_8008B044[];\nextern char selectMenuText[][0x20];\n\n/* Opens the bowler edit or delete menu: fills one row per saved player with its name, handler and row count, then opens the menu and lays out the tempo rows for the edit case. */ void openBowlerEditMenu(void *menu) {\n    char *title;\n    char *backEntry;\n    s32 i;\n    s32 row;\n    PlayerRec *rec;\n    void *layoutArg;\n    TempoEntry *tempoRow;\n\n    initMenuRecord();\n    backEntry = D_80083060;\n    if (menu == D_800835F0) {\n        title = D_800753E4;\n    } else {\n        title = D_800753FC;\n    }\n    i = 0;\n    while (1) {\n        if (i >= pakSlotIndex) {\n            break;\n        }\n        strcpy(selectMenuText[i], (rec = &playerRecs[i])->name);\n        D_80083690[i].text = selectMenuText[i];\n        if (menu == D_80083640) {\n            D_80083690[i].a = D_80083060;\n            D_80083690[i].b = removePlayerSlot;\n        } else {\n            D_80083690[i].a = D_80089CA8;\n            D_80083690[i].b = func_8001DF60;\n            tempoRow = &tempoEventTable[i];\n            tempoRow->visible = 1;\n        }\n        switch (playerRecs[i].flag) {\n        case 0:\n            D_80083690[i].count = 0x10;\n            break;\n        default:\n            D_80083690[i].count = 9;\n            break;\n        }\n        i++;\n    }\n    func_80023634(menu, title, D_80083690, pakSlotIndex, backEntry, 0);\n    if (menu == D_800835F0) {\n        row = 0;\n        while (1) {\n            if (row >= pakSlotIndex) {\n                break;\n            }\n            layoutArg = NULL;\n            if (playerRecs[row].flag != 0) {\n                layoutArg = D_8008B044;\n            }\n            setTempoEventLayout(&tempoEventTable[row], layoutArg, -1, -1, 2);\n            row++;\n        }\n    }\n}\n",
   "a06a6910139e943ae8a086b9abb7189dd910dda7d3b49e5e9b3b0f2e85e56665": "typedef struct { u8 pad0[4]; s32 hidden; } Prompt;\ntypedef struct { u8 pad0[0x18]; u8 type; u8 id; u8 pad1[0x5C - 0x1A]; } Name;\ntypedef struct { u8 data[0x1C4]; } PlayerRec;\ntypedef struct { u8 pad0[4]; u8 id; u8 pad1[0x18 - 5]; } Cfg;\n\nvoid packPlayerRecord(void *record, void *player, s32 extra);\nvoid func_80011D9C(void *record);\nvoid buildPlayerRecord(s32 record, s32 config);\n\nextern Prompt promptRec;\nextern s32 pakSlotIndex;\nextern PlayerRec playerRecs[];\nextern Cfg playerConfigs[];\nextern Cfg playerConfigTable[];\nextern Name playerNames[];\n\n/* Rebuilds the player roster: packs each saved player and shows the prompt for new ones, adds the default configs that are not yet saved, then fills the rest of the 100 slots from the config table. */ void buildPlayerRoster(void *state) {\n    s32 rosterCount;\n    s32 idx;\n    s32 exists;\n    s32 showPrompt;\n    u8 nextTableIdx;\n    s32 cfgIdx;\n\n    rosterCount = 0;\n    while (1) {\n        if (rosterCount >= pakSlotIndex) {\n            break;\n        }\n        packPlayerRecord(&playerNames[rosterCount], &playerRecs[rosterCount], 1);\n        showPrompt = promptRec.hidden == 0 && playerNames[rosterCount].type == 2;\n        if (showPrompt) {\n            func_80011D9C(&playerNames[rosterCount]);\n        }\n        rosterCount++;\n    }\n    cfgIdx = 0;\n    while (1) {\n        if (cfgIdx >= 7) {\n            break;\n        }\n        exists = 0;\n        idx = 0;\n        while (1) {\n            if (idx >= pakSlotIndex) {\n                break;\n            }\n            if (playerNames[idx].id == playerConfigs[cfgIdx].id - 1) {\n                exists = 1;\n                break;\n            }\n            idx++;\n        }\n        if (!exists) {\n            buildPlayerRecord((s32)&playerNames[rosterCount], (s32)&playerConfigs[cfgIdx]);\n            rosterCount++;\n        }\n        cfgIdx++;\n    }\n    nextTableIdx = ((u8 *)state)[0x4B];\n    while (rosterCount < 100) {\n        buildPlayerRecord((s32)&playerNames[rosterCount], (s32)&playerConfigTable[nextTableIdx]);\n        nextTableIdx = (nextTableIdx + 1) % 128;\n        rosterCount++;\n    }\n}\n",
-  "743a3a3b52e20ffea8989d9d11a7bc819e5fd9617f603ac136bbb628189e9e48": "typedef struct { s32 a; s32 b; } H;\ntypedef struct { u8 pad0[8]; s32 f8; } GameState;\ntypedef struct { u8 pad0[0xA0]; s32 fA0; } Actor;\ntypedef struct { u8 pad0[0x318]; s16 f318; u8 pad31A[2]; s32 f31C; } HudRec;\ntypedef struct { s32 f0; u8 f4; u8 f5; } TileRec;\nextern s32 activeCameraPtr;\nextern u8 D_8008ABE0[];\nextern TileRec D_8008BA60;\nextern GameState gameState;\nextern HudRec hudRec;\nextern Actor D_80092484;\nextern s32 D_800925F0;\nextern Actor D_8009261C;\nextern Actor D_800926E8;\nvoid listInsertAfter(void *, s32 *);\nvoid placeCountTile(void *, s32);\nvoid updateOilPatternSprites(s32);\nvoid setRandomSeed(s32);\nvoid setupPins(s16, s32);\nvoid setupLanePins(void *);\nvoid startCameraView(void *, s32, s32);\nvoid func_8000FB40(void);\ns32 updateMainFrame(void);\nvoid updatePinPoses(void *, s32);\nvoid copyTileRun(s32, s32, s32, s32, s32, s32);\nvoid toggleScreenSlide(HudRec *);\nvoid wrapMenuCursor(void *, s32, s32);\n\n/* Starts a game session: links the session into the game list, saves and resets the shared actor state, sets up pins and lanes, then runs the frame loop until the session times out. */ void runGameSession(u8 *session, s32 **linkPair) {\n    H v, x, w, z, y;\n    GameState *state;\n    s32 listHead;\n    s32 savedHudX;\n    s32 slideTarget;\n\n    linkPair[0][1] = (s32) linkPair[1];\n    linkPair[1][0] = (s32) linkPair[0];\n    x.a = (s32) session;\n    y.a = (s32) session;\n    z.a = (s32) session;\n    state = &gameState;\n    listHead = (s32) &state->f8;\n    listInsertAfter(session, &listHead);\n    w.a = z.a;\n    v.a = x.a;\n    *(s32 ***)(session + 0x14) = linkPair;\n    *(s32 *)(session + 0x320) = D_80092484.fA0;\n    *(s32 *)(session + 0x324) = D_800926E8.fA0;\n    *(s32 *)(session + 0x328) = D_8009261C.fA0;\n    D_8009261C.fA0 = 1;\n    D_800926E8.fA0 = 1;\n    D_80092484.fA0 = 0;\n    D_800925F0 = 0;\n    *(s32 *)(session + 0x18) = activeCameraPtr;\n    savedHudX = hudRec.f318;\n    *(s16 *)(session + 0x2F8) = savedHudX;\n    hudRec.f318 = -0xA0;\n    placeCountTile(D_8008ABE0, -0xA0);\n    updateOilPatternSprites(*(s16 *)(session + 0x38A));\n    setRandomSeed(*(s16 *)(session + 0x38C));\n    setupPins(*(s16 *)(session + 0x38E), 1);\n    setupPins(*(s16 *)(session + 0x330), 0);\n    setupLanePins(session);\n    startCameraView(session, 1, 1);\n    func_8000FB40();\n    while (updateMainFrame() != 0) {\n    }\n    *(s16 *)(session + 0x2FA) = 0;\n    updatePinPoses(session, 1);\n    *(s32 *)(session + 0x30C) = 0x216;\n    copyTileRun(D_8008BA60.f0, 0, 5, 0, D_8008BA60.f5, 4);\n    *(s32 *)(session + 0x2F4) = 0;\n    *(s32 *)(session + 0x2EC) = 0;\n    *(s32 *)(session + 0x2F0) = 0;\n    slideTarget = hudRec.f31C;\n    if (*(s32 *)(session + 0x394) != slideTarget) {\n        toggleScreenSlide(&hudRec);\n        *(s32 *)(session + 0x32C) = 1;\n    } else {\n        *(s32 *)(session + 0x32C) = 0;\n    }\n    wrapMenuCursor(session + 0x302, 2, 2);\n}\n"
+  "743a3a3b52e20ffea8989d9d11a7bc819e5fd9617f603ac136bbb628189e9e48": "typedef struct { s32 a; s32 b; } H;\ntypedef struct { u8 pad0[8]; s32 f8; } GameState;\ntypedef struct { u8 pad0[0xA0]; s32 fA0; } Actor;\ntypedef struct { u8 pad0[0x318]; s16 f318; u8 pad31A[2]; s32 f31C; } HudRec;\ntypedef struct { s32 f0; u8 f4; u8 f5; } TileRec;\nextern s32 activeCameraPtr;\nextern u8 D_8008ABE0[];\nextern TileRec D_8008BA60;\nextern GameState gameState;\nextern HudRec hudRec;\nextern Actor D_80092484;\nextern s32 D_800925F0;\nextern Actor D_8009261C;\nextern Actor D_800926E8;\nvoid listInsertAfter(void *, s32 *);\nvoid placeCountTile(void *, s32);\nvoid updateOilPatternSprites(s32);\nvoid setRandomSeed(s32);\nvoid setupPins(s16, s32);\nvoid setupLanePins(void *);\nvoid startCameraView(void *, s32, s32);\nvoid func_8000FB40(void);\ns32 updateMainFrame(void);\nvoid updatePinPoses(void *, s32);\nvoid copyTileRun(s32, s32, s32, s32, s32, s32);\nvoid toggleScreenSlide(HudRec *);\nvoid wrapMenuCursor(void *, s32, s32);\n\n/* Starts a game session: links the session into the game list, saves and resets the shared actor state, sets up pins and lanes, then runs the frame loop until the session times out. */ void runGameSession(u8 *session, s32 **linkPair) {\n    H v, x, w, z, y;\n    GameState *state;\n    s32 listHead;\n    s32 savedHudX;\n    s32 slideTarget;\n\n    linkPair[0][1] = (s32) linkPair[1];\n    linkPair[1][0] = (s32) linkPair[0];\n    x.a = (s32) session;\n    y.a = (s32) session;\n    z.a = (s32) session;\n    state = &gameState;\n    listHead = (s32) &state->f8;\n    listInsertAfter(session, &listHead);\n    w.a = z.a;\n    v.a = x.a;\n    *(s32 ***)(session + 0x14) = linkPair;\n    *(s32 *)(session + 0x320) = D_80092484.fA0;\n    *(s32 *)(session + 0x324) = D_800926E8.fA0;\n    *(s32 *)(session + 0x328) = D_8009261C.fA0;\n    D_8009261C.fA0 = 1;\n    D_800926E8.fA0 = 1;\n    D_80092484.fA0 = 0;\n    D_800925F0 = 0;\n    *(s32 *)(session + 0x18) = activeCameraPtr;\n    savedHudX = hudRec.f318;\n    *(s16 *)(session + 0x2F8) = savedHudX;\n    hudRec.f318 = -0xA0;\n    placeCountTile(D_8008ABE0, -0xA0);\n    updateOilPatternSprites(*(s16 *)(session + 0x38A));\n    setRandomSeed(*(s16 *)(session + 0x38C));\n    setupPins(*(s16 *)(session + 0x38E), 1);\n    setupPins(*(s16 *)(session + 0x330), 0);\n    setupLanePins(session);\n    startCameraView(session, 1, 1);\n    func_8000FB40();\n    while (updateMainFrame() != 0) {\n    }\n    *(s16 *)(session + 0x2FA) = 0;\n    updatePinPoses(session, 1);\n    *(s32 *)(session + 0x30C) = 0x216;\n    copyTileRun(D_8008BA60.f0, 0, 5, 0, D_8008BA60.f5, 4);\n    *(s32 *)(session + 0x2F4) = 0;\n    *(s32 *)(session + 0x2EC) = 0;\n    *(s32 *)(session + 0x2F0) = 0;\n    slideTarget = hudRec.f31C;\n    if (*(s32 *)(session + 0x394) != slideTarget) {\n        toggleScreenSlide(&hudRec);\n        *(s32 *)(session + 0x32C) = 1;\n    } else {\n        *(s32 *)(session + 0x32C) = 0;\n    }\n    wrapMenuCursor(session + 0x302, 2, 2);\n}\n",
+  "be23e3cc705f86ef50eaefe2848af4d37ca95323f457385f2e450683d4473101": "typedef struct { s16 pad0[3]; u16 flag; s16 s; s16 t; u8 pad[4]; } V;\ntypedef struct { u16 pad0; u16 count; u16 first; u16 pad6; u16 tex; u16 padA; } M;\ntypedef struct { u8 pad0[0x18]; u16 w; u16 h; u16 fmt; u16 pad1E; } T;\ntypedef struct { u8 pad0[8]; u32 numM; u32 padC; u32 numT; u8 pad14[0xC]; V *verts; u32 pad24; M *meshes; u16 *indices; T *texs; u8 pad34[0x24]; u16 *bases; } O;\n\n/* Scales the texture coordinates of each mesh's vertices to its texture size, once per vertex (flag bit 1 marks it done). */ void scaleMeshUvs(O *object)\n{\n  u32 meshIdx;\n  s32 triIdx;\n  s32 corner;\n  for (meshIdx = 0; meshIdx < object->numM; meshIdx++)\n  {\n    M *m = (M *)(meshIdx * sizeof(M) + (u32)object->meshes);\n    V *v;\n    s32 num;\n    u16 *idx;\n    u16 tex;\n    v = object->verts;\n    v += object->bases[meshIdx];\n    num = (u16)(m->count / 3);\n    idx = &object->indices[m->first];\n    tex = m->tex;\n    for (triIdx = 0; triIdx < num; triIdx++)\n    {\n      for (corner = 0; corner < 3; corner++)\n      {\n        V *p = (V *)(idx[triIdx * 3 + corner] * sizeof(V) + (u32)v);\n        if (p->flag == 0)\n        {\n          p->flag |= 1;\n          if (tex < object->numT)\n          {\n            u16 w;\n            switch (object->texs[tex].fmt)\n            {\n              case 0x10:\n                w = object->texs[tex].w * 4;\n                break;\n              case 0x100:\n                w = object->texs[tex].w * 2;\n                break;\n              default:\n                w = object->texs[tex].w;\n                break;\n            }\n            v[idx[triIdx * 3 + corner]].s = v[idx[triIdx * 3 + corner]].s * (s16)w / 8;\n            v[idx[triIdx * 3 + corner]].t = v[idx[triIdx * 3 + corner]].t * (object->texs[tex].h - 1) / 8;\n          }\n        }\n      }\n    }\n  }\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
