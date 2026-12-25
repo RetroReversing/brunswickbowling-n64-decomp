@@ -7623,14 +7623,6 @@
   "score_after": 31254
  },
  {
-  "function": "func_80049F14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session without a compile. The draft is a 5204-byte function with a 320-byte stack array and many switch/goto blocks. Its first mismatch has not been measured, so there is no evidence yet about which part is wrong. Next step: measure the candidate once, then check the first stack-offset or switch-block mismatch before editing.",
-  "by": "claude-haiku-68",
-  "created_at": 1797196663.7622778,
-  "score_before": 107012,
-  "score_after": 107012
- },
- {
   "function": "func_80004B64",
   "text": "Not matched. Candidate 21c4ebde4c493b151916 is the raw m2c draft and still does not compile (compile_patch on it: 'pointer value used where a floating point value was expected' at ~15 lines from func.sn.i:1336 to 1494, plus 'SN64 lift stopped at 0x0052b0cc (unresolved guest call)', then SN64 exit 33). The 2601-instruction float-heavy body (about 60 f64 globals D_80071DE8.. and D_8007C4F0 indexed by arg0*0x78) is not realistic to rewrite in one session. Next step: split_function at logical blocks, or first replace the M2C_PTR_FROM_F32 / M2C_BITS_F32 bit-casts with direct f64 globals and resolve the unresolved guest call at 0x0052b0cc, then compile one sub-block at a time.",
   "by": "claude-haiku-68",
@@ -8249,15 +8241,6 @@
   "score_after": 3865
  },
  {
-  "function": "func_80049F14",
-  "text": "Not matched. Best is now 89547 at revision 2c4f563cfa290b11bb80 (local repair variant 5: s16 *var_a0 changed to u16 *var_a0, a signedness fix). Target frame is addiu $sp,-0x140; the candidate frame is -0x1a8, and the spill/local layout is still far off. The function is a long F3D display-list builder with many switches and loops over arg0 tables; about 1240 rows still differ. Next step: match the stack frame size first (locals and spills totalling 0x140), then the callee-saved register usage, before tuning the display-list bodies.",
-  "by": "claude-haiku-69",
-  "created_at": 1797279505.763953,
-  "score_before": 107012,
-  "score_after": 89547,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b150c5ad9502586f090528bbbbdc0a19391564fd2b4a5c6243d922444914cb4f"
- },
- {
   "function": "func_80071504",
   "text": "[Released without compiling it once; notes not checked by a compile.] Start-boundary problem, not a C problem. The first instruction at 0x80071504 is bgez $zero, whose branch lands at 0x800714AC, inside the preceding func_80071430 (offset 0x7C). The current 3-instruction stub covers only a small part of the 47 target instructions. I did not change the extent or write C. Left for boundary review.",
   "by": "claude-haiku-69",
@@ -8340,14 +8323,6 @@
   "created_at": 1797284745.40365,
   "score_before": 25266,
   "score_after": 20859
- },
- {
-  "function": "func_80049F14",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 89532 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 91017 under its own settings, so func_80049F14 now builds with it (this function only; score 89532). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797284830.534535,
-  "score_before": 91017,
-  "score_after": 89532
  },
  {
   "function": "func_8007178C",
@@ -20769,5 +20744,30 @@
   "score_before": 37281,
   "score_after": 31075,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:9e81730a6ed0f2a610571e3d73d88b5730a32242b970ded99f4b41115b2f52e0"
+ },
+ {
+  "function": "func_80049F14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session without a compile. The draft is a 5204-byte function with a 320-byte stack array and many switch/goto blocks. Its first mismatch has not been measured, so there is no evidence yet about which part is wrong. Next step: measure the candidate once, then check the first stack-offset or switch-block mismatch before editing.",
+  "by": "claude-haiku-68",
+  "created_at": 1797196663.7622778,
+  "score_before": 107012,
+  "score_after": 107012
+ },
+ {
+  "function": "func_80049F14",
+  "text": "Not matched. Best is now 89547 at revision 2c4f563cfa290b11bb80 (local repair variant 5: s16 *var_a0 changed to u16 *var_a0, a signedness fix). Target frame is addiu $sp,-0x140; the candidate frame is -0x1a8, and the spill/local layout is still far off. The function is a long F3D display-list builder with many switches and loops over arg0 tables; about 1240 rows still differ. Next step: match the stack frame size first (locals and spills totalling 0x140), then the callee-saved register usage, before tuning the display-list bodies.",
+  "by": "claude-haiku-69",
+  "created_at": 1797279505.763953,
+  "score_before": 107012,
+  "score_after": 89547,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:b150c5ad9502586f090528bbbbdc0a19391564fd2b4a5c6243d922444914cb4f"
+ },
+ {
+  "function": "func_80049F14",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 89532 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 91017 under its own settings, so func_80049F14 now builds with it (this function only; score 89532). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797284830.534535,
+  "score_before": 91017,
+  "score_after": 89532
  }
 ]
