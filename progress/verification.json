@@ -166712,6 +166712,80 @@
    "vram": 2147586804,
    "unit": "local_source_184683593901",
    "mode": "rom"
+  },
+  "allPlayersReady": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "9a07ef26b42993b8e3d51afc31432e7a1f7bc2bb3d50df65e519d1eb97765cc4",
+   "recorded_at": 1798173357.778116,
+   "attempt_id": 184683633841,
+   "source_sha256": "eb4e119eaeea0051197abe0a04e96c088e918a08cebb117f2d87427adbc8bb24",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "1d869e4c6d59e3ec618a8b3a52f359172bf01fb2c392c8332b376848c658a0aa",
+   "relocations_sha256": "0fc5e120ef905ecc1ed4d7cdb6eb2c7d60f234da81c826901476e74e586c8e6f",
+   "vram": 2147576944,
+   "unit": "code_8000EBB0_016C70",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -168894,7 +168968,8 @@
   "6610cf75e00c3799376babb0d129b9303c40acee862e28b98aad5f5e32776861": "extern char D_80083BA8[];\nextern char D_80083AF0[];\nextern char D_800758B4[];\nextern char D_8008B3A4[];\nextern s32 D_80082760;\ns32 findSlotForKey(void *, void *);\nvoid initPlayerBlock(void *);\nvoid initScoreScreenPanel(void *, void *);\nvoid writeSaveStream(void *);\nvoid deleteSaveSlot(void *, s32);\nvoid copyPlayerEntriesToSave(void *);\nvoid savePakSlot(void *);\n\n/* Confirm handler for the save menu: in match mode it saves straight to a pak slot; otherwise it copies the player entries into the save stream, drops any older slot with the same key, and writes the stream out. */ void confirmPakSave(void) {\n    s32 existingSlot;\n    char *entryKey;\n\n    initPlayerBlock(D_80083BA8);\n    if (D_80082760 != 0) {\n        initScoreScreenPanel(D_80083AF0, D_800758B4);\n        savePakSlot(D_80083BA8);\n        return;\n    }\n    copyPlayerEntriesToSave(D_80083BA8);\n    entryKey = D_8008B3A4;\n    existingSlot = findSlotForKey(D_80083BA8, entryKey + 0x14);\n    if (existingSlot >= 0) {\n        deleteSaveSlot(D_80083BA8, existingSlot);\n    }\n    writeSaveStream(D_80083BA8);\n}\n",
   "46197f9076da0e0583a07ef55e594464a9f1db6db5eb3731d3baa23f1e338873": "typedef struct { u8 pad[0x5C]; } Sample;\nextern s32 D_80089028[];\nextern s32 D_8008AB10;\nextern s32 playerRecCount;\nextern Sample D_8007F618[];\nvoid accumulateSampleTime(void *);\nvoid finishRoundScoring(void);\n/* Per-frame round update: clears the state's flag at +0x14, then finishes round scoring if it has started, or else adds each player's sample time while the timing flag is set. */ void updateRoundScoring(s32 *state) {\n    s32 playerIdx;\n    state[5] = 0;\n    if (D_80089028[0] != 0) {\n        finishRoundScoring();\n    } else if (D_8008AB10 != 0) {\n        for (playerIdx = 0; playerIdx < playerRecCount; playerIdx++) {\n            accumulateSampleTime(&D_8007F618[playerIdx]);\n        }\n    }\n}\n",
   "442232a72bfa2946d528e611e6859abe5bfc6d4b151697b56c274994d941f3ae": "typedef struct Node {\n    struct Node *next;\n    struct Node *prev;\n} Node;\ntypedef struct { Node *node; struct {} tag; } It;\ntypedef struct {\n    u8 pad0[8];\n    Node head;\n} List;\ntypedef struct {\n    u8 pad0[0x14];\n    s32 frame;\n    u8 pad18[0xC];\n    s16 x;\n} Spr;\n\nextern Node D_80083950;\nextern Spr blinkSprite;\ntypedef struct { s32 v; } Flag; extern Flag D_80092788;\n\nstatic inline s32 contains(List *l, Node *n) {\n    It it;\n    It tmp;\n    Node *next;\n    it.node = l->head.next;\n    while (1) {\n        tmp.node = &l->head;\n        if (it.node == tmp.node) break;\n        if (it.node == n) return 1;\n        next = it.node->next;\n        tmp.node = it.node;\n        it.node = next;\n    }\n    return 0;\n}\nstatic inline void unlink(Node *n) {\n    n->next->prev = n->prev;\n    n->prev->next = n->next;\n}\n/* Hides the blink sprite: sets the flag, moves the sprite off screen at x=240 and resets its frame, then unlinks the blink node from the list if it is still on it. */ void hideBlinkSprite(List *blinkList) {\n    D_80092788.v = 1;\n    blinkSprite.x = 0xF0;\n    blinkSprite.frame = 0;\n    if (contains(blinkList, &D_80083950)) {\n        unlink(&D_80083950);\n    }\n}\n",
-  "7407d9fb2e02ec74e384e218904ea7b6f2c27f54508f31d56c6c8989c3c80fde": "/* Returns the length of a NUL-terminated string: checks bytes until the pointer is word aligned, then tests four bytes at a time for a zero byte. */ s32 stringLength(s8 *str) {\n    s8 *begin;\n    s32 word;\n    s8 *origin;\n    begin = str;\n    if ((s32) str & 3) {\n        do {\n            if (*str == 0) return str - begin;\n            str++;\n        } while ((s32) str & 3);\n    }\nloop:\n    word = *(s32 *) str;\n    if (!(word & 0xFF000000)) return str - begin;\n    if (!(word & 0xFF0000)) { origin = begin - 1; goto sub; }\n    if (!(word & 0xFF00)) { origin = begin - 2; goto sub; }\n    if (!(word & 0xFF)) { origin = begin - 3; goto sub; }\n    str += 4;\n    goto loop;\nsub:\n    return str - origin;\n}\n"
+  "7407d9fb2e02ec74e384e218904ea7b6f2c27f54508f31d56c6c8989c3c80fde": "/* Returns the length of a NUL-terminated string: checks bytes until the pointer is word aligned, then tests four bytes at a time for a zero byte. */ s32 stringLength(s8 *str) {\n    s8 *begin;\n    s32 word;\n    s8 *origin;\n    begin = str;\n    if ((s32) str & 3) {\n        do {\n            if (*str == 0) return str - begin;\n            str++;\n        } while ((s32) str & 3);\n    }\nloop:\n    word = *(s32 *) str;\n    if (!(word & 0xFF000000)) return str - begin;\n    if (!(word & 0xFF0000)) { origin = begin - 1; goto sub; }\n    if (!(word & 0xFF00)) { origin = begin - 2; goto sub; }\n    if (!(word & 0xFF)) { origin = begin - 3; goto sub; }\n    str += 4;\n    goto loop;\nsub:\n    return str - origin;\n}\n",
+  "eb4e119eaeea0051197abe0a04e96c088e918a08cebb117f2d87427adbc8bb24": "typedef struct { s16 delta; s16 index; s32 (*pfn)(void *); } VtEntry;\ntypedef struct { u8 pad0[0x20]; VtEntry isReady; } VTable;\ntypedef struct { VTable *vt; } Obj;\ntypedef struct { u8 pad0[0x44]; Obj *obj; } Player;\n\nextern s32 playerCount;\nextern Player *playerEntries[];\n\n/* Returns 1 when every player object reports ready through its vtable isReady hook, or 0 as soon as one does not. */\ns32 allPlayersReady(void) {\n    s32 playerIdx;\n    Obj *playerObj;\n    playerIdx = 0;\n    while (1) {\n        if (playerIdx < playerCount) {\n        playerObj = playerEntries[playerIdx]->obj;\n        if (playerObj->vt->isReady.pfn((u8 *)playerObj + playerObj->vt->isReady.delta) == 0) { return 0; }\n        playerIdx++;\n        } else { return 1; }\n    }\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
