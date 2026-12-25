@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Does nothing. Used as a placeholder callback in a function table. */ void emptyCallback(void) {
+/* Empty no-op callback; fills a slot where a function is required but nothing needs to happen. */ /* Does nothing. Used as a placeholder callback in a function table. */ void emptyCallback(void) {
 
 }

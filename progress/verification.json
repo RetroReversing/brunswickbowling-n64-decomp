@@ -113140,10 +113140,10 @@
     "platform": "n64",
     "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
    },
-   "symbols_sha256": "961df345b566e1e9a02dd4c3e977bf6ffa1363a526e590615a4af0c6833a6598",
-   "recorded_at": 1797840535.120542,
-   "attempt_id": 184683632314,
-   "source_sha256": "9564ec02bae570ed64b7155694e2adb1ae183fa7a89d4e2c8a79c0e542c4138d",
+   "symbols_sha256": "185d560506a02408483cec0afe28d6a35c91bcedf493caa571d7d485f130fa92",
+   "recorded_at": 1798175612.831372,
+   "attempt_id": 184683633916,
+   "source_sha256": "289e9a7f85703dd4ed3a0f13a7f273658c2a09827e63c91957e208e6e6617afc",
    "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
    "context_version": 1,
    "compiler": {
@@ -113162,7 +113162,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -173421,7 +173421,8 @@
   "be28c7461d0b42b8ed568b85e241d04b122fd9fb7df9d85191648290896d67a7": "/* Enable check for a controller pak menu item that is always available; always returns 1. */ s32 alwaysEnabledPakItem(void) {\n    return 1;\n}",
   "37c1d497c7fa5e4ad978f068c91c68a08a6d8e1734fda649e2679967e77a2c76": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Stores value at offset 0x58 of object. */ void setObjectWord58(void *object, s32 value) {\n    M2C_FIELD(object, s32 *, 0x58) = value;\n}\n",
   "888ed6756463d70efddccb1013ad3526db7bca4b46c85256378508bb56d0a0ff": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Stores value at offset 0x54 of object. */ void setObjectWord54(void *object, s32 value) {\n    M2C_FIELD(object, s32 *, 0x54) = value;\n}\n",
-  "8651418063e9d417132192456600f330b12e76569bb49244cd05afe3b2c29fbf": "/* Does nothing and returns 0; a placeholder callback with no callers found directly. */ int returnZeroCallback2(void) {\n    return 0;\n}\n"
+  "8651418063e9d417132192456600f330b12e76569bb49244cd05afe3b2c29fbf": "/* Does nothing and returns 0; a placeholder callback with no callers found directly. */ int returnZeroCallback2(void) {\n    return 0;\n}\n",
+  "289e9a7f85703dd4ed3a0f13a7f273658c2a09827e63c91957e208e6e6617afc": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Empty no-op callback; fills a slot where a function is required but nothing needs to happen. */ /* Does nothing. Used as a placeholder callback in a function table. */ void emptyCallback(void) {\n\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
