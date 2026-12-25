@@ -3,7 +3,7 @@ u32 getObjFlagBits(void *, s32);
 void *allocDataBlock(s32);
 void *memsetBytes(void *, s32, u32);
 
-/* Sets up an object's two per-entry buffers for count entries: a 512-byte block per entry (zeroed when the flag mode is 1) at +0x3C and a word per entry at +8. Mode 2 or any other value leaves both NULL. Clears +6, stores count at +4 and returns the first buffer. */
+/* Sets up an object's per-entry buffers for count entries. The buffer at +0x3C is 32 bytes per entry in flag mode 0 and 512 zeroed bytes per entry in mode 1; +8 gets one word per entry in both. Mode 2 or any other value leaves both NULL. Clears +6, stores count at +4 and returns the +0x3C buffer. */
 void *allocObjBuffers(void *obj, u16 count) {
     s32 entries;
     s32 bufferSize;
