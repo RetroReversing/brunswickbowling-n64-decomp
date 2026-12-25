@@ -159197,6 +159197,80 @@
    "vram": 2147756804,
    "unit": "code_8003C00C",
    "mode": "rom"
+  },
+  "applyBallFriction": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "5fad2e216cb9403674cc53aa4f8376547d7ac01a55e6a1c554de7da48eeac090",
+   "recorded_at": 1798170933.1512709,
+   "attempt_id": 184683633703,
+   "source_sha256": "0ef7b10ee50b0177529042058efaca76f038b03fb60556e7de07b0dcebebad25",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 463,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683593749",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "cef95b13b58fac917f8482f8f3d2e85c57039ea76b1e037b7f49c69840186004",
+   "relocations_sha256": "db4d8665fa964a5deba4d85be233d0bb71f38c773534529bed1f0a4072edb812",
+   "vram": 2147549384,
+   "unit": "local_source_184683593749",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -161246,7 +161320,8 @@
   "fceb75b05654736f0f29b0677a034d0e6b1c836c1b14d0bfbd65c3dd18361582": "extern volatile int rosterInitialized;\nextern int statsEnabled;\nvoid clearActiveEntry(void *);\nvoid initPlayerBlock(void *);\nvoid func_80021378(void *);\nvoid applyAudioSettings(void *);\nvoid tickPlayerTimer(void *);\nvoid setupMatchPairings(void *);\nvoid setActiveListItem(void *, void *);\ns32 isPlayerIdFree(void *);\ns32 testScoreBitmapFlag(void *, s32, s32);\nvoid setupGameRound(void *, s32);\nvoid clearRoundStartState(void *);\nextern char saveStream[];\nextern char spareSlotTable[];\nextern char gameEventContainer[];\nextern char matchModeState[];\nextern s32 oilPatternIndex;\nextern char D_8008E9B0[];\nextern s32 blinkTimer;\nextern char hudRec[];\n\nstatic __inline__ s32 isLastBallState(void *state) {\n    return *(s32 *)((char *)state + 0x44) == 9 && isPlayerIdFree(state) != 0;\n}\n\nstatic __inline__ s32 canContinue(void *state) {\n    s32 result = 0;\n\n    if (*(s32 *)((char *)state + 0x44) == 0 || isLastBallState(state)) {\n        result = 1;\n    }\n    return result;\n}\n\nstatic __inline__ void reloadStream(void *stream) {\n    if (*(s32 *)((char *)stream + 0x5480) != 0) {\n        clearActiveEntry(stream);\n        func_80021378(stream);\n    } else if (statsEnabled != 0) {\n        initPlayerBlock(stream);\n        func_80021378(stream);\n    }\n}\n\nstatic __inline__ void tickIfReady(void *state) {\n    if (*(s32 *)((char *)state + 0x18) != 0 && isPlayerIdFree(state) != 0) {\n        tickPlayerTimer(state);\n    }\n}\n\n/* Steps the countdown between rounds. At zero it starts the next round and returns 1. Once it goes negative and times out, it either waits on the event list or reloads the save stream and sets up pairings, then returns 2. Otherwise returns 1 to keep waiting. */ s32 tickRoundTransition(void *transition) {\n    s32 timedOut = 0;\n\n    if (testScoreBitmapFlag(D_8008E9B0, 0xFF, 0x20A) != 0) {\n        timedOut = *(s16 *)((char *)transition + 0x18) < 1;\n    }\n    *(s16 *)((char *)transition + 0x18) -= 1;\n    if (*(s16 *)((char *)transition + 0x18) == 0) {\n        clearRoundStartState(hudRec);\n        setupGameRound(hudRec, oilPatternIndex);\n        applyAudioSettings(spareSlotTable);\n        return 1;\n    }\n    if (*(s16 *)((char *)transition + 0x18) < 0) {\n        if (timedOut != 0 || (u32)(blinkTimer - *(s32 *)((char *)transition + 0x14)) >= 0x2329) {\n            s32 mustWait = 0;\n\n            if (rosterInitialized != 0 && !canContinue(matchModeState)) {\n                mustWait = 1;\n            }\n            if (mustWait) {\n                setActiveListItem(matchModeState, gameEventContainer);\n                return 2;\n            }\n            reloadStream(saveStream);\n            tickIfReady(matchModeState);\n            setupMatchPairings(matchModeState);\n            return 2;\n        }\n    }\n    return 1;\n}\n",
   "a48805a1d046aefd7eef209a384aee67531fd8e2a5be188efbb34d155c8bf15e": "typedef struct { u8 pad[0x2C]; } Rec;\ntypedef struct { u8 pad[0x48]; Rec *unk48; s32 unk4C; Rec *unk50; u8 pad2[0x5C - 0x54]; } Slot;\ntypedef struct { s32 w[12]; } Block30;\ntypedef struct { u8 pad[0x330]; s16 unk330; u8 pad2[6]; Block30 src; Block30 dst; } Obj8B470;\ntypedef struct { u8 pad[0x14]; s32 unk14; u8 pad2[0x10]; } Obj8B060;\nextern s32 D_8008E9E0[];\nextern s32 D_80089028[];\nextern Rec D_8008AE7C[];\nextern Rec D_8008AD48[];\nextern Slot D_8007F618[];\nextern s32 pakSlotIndex;\nextern u8 D_8008B3A4[];\nextern s32 D_80082760;\nextern u8 D_8008AD1C[];\nextern void *D_8007F664[];\nextern s32 D_80083B8C[];\nextern Obj8B470 D_8008B470;\nextern Obj8B060 D_8008B060;\nvoid clearRecordHeader(void *);\nvoid initScoreScreenGroup(void *);\nvoid setPointsFromConfig(void *);\nvoid buildPlayerRoster(void *);\nvoid noOpCallbackD(void *);\n\n/* Starts match setup: sets the countdown to 3 and clears the record headers on first run. It then fills each player slot's record pointers from the save stream, resets the score screen and points config, and builds the roster or runs the callback. */ void initMatchSetup(u8 *arg0) {\n    s32 i;\n    s32 value;\n    s32 count;\n    u8 *profile;\n    void *header;\n\n    value = D_8008E9E0[0];\n    *(s16 *)(arg0 + 0x18) = 3;\n    *(s32 *)(arg0 + 0x14) = value;\n    if (D_80089028[0] == 0) {\n        for (i = 0; i < 7; i++) {\n            clearRecordHeader(&D_8008AE7C[i]);\n        }\n    }\n    i = 0;\n    count = pakSlotIndex;\n    profile = D_8008B3A4;\n    while (1) {\n        if (i < 100) {\n            if (i < count) {\n                D_8007F618[i].unk48 = *(s32 *)(profile + 0x18) != 0 ? &D_8008AE7C[i] : 0;\n                D_8007F618[i].unk50 = &D_8008AD48[i];\n            } else {\n                D_8007F618[i].unk48 = *(s32 *)(profile + 0x18) != 0 ? &D_8008AE7C[6] : 0;\n                D_8007F618[i].unk50 = &D_8008AD48[6];\n            }\n            i++;\n        } else {\n            break;\n        }\n    }\n    header = D_80082760 != 0 ? D_8008AD1C : 0;\n    D_8007F664[0] = header;\n    initScoreScreenGroup(D_8008B3A4);\n    D_80083B8C[0] = 1;\n    setPointsFromConfig(D_8008B3A4);\n    {\n        Obj8B470 *obj = &D_8008B470;\n        obj->unk330 = 0;\n        obj->dst = obj->src;\n    }\n    {\n        Obj8B060 *obj = &D_8008B060;\n        if (obj->unk14 != 0) {\n            noOpCallbackD(obj);\n        } else {\n            buildPlayerRoster(D_8008B3A4);\n        }\n    }\n}\n",
   "784e43b3d01334f5ece8b6c148ee8df7076f12614839f0ee14ffa3ce990b0703": "extern s32 driveInterruptsOff;\nextern u8 ioRequestQueue[];\nextern u8 driveMailboxQueue[];\nvoid osRecvMesg(void *, void *, s32);\nvoid osSendMesg(void *, void *, s32);\nvoid piWriteWord(s32 *, s32);\ns32 readRomWord(s32 *);\nvoid copyFromRomDma(u32, u8 *, u32);\nvoid copyToCartDma(u32, u8 *, u32);\n/* Drive thread main loop: receives a request, copies data to or from the drive buffer by DMA, updates the drive mailbox words, and posts a reply when one is requested. */\nvoid driveThreadMain(void) {\n    void *request;\n    s32 romSize;\n\n    for (;;) {\n        osRecvMesg(ioRequestQueue, &request, 1);\n        if (*(u32 *)((s8 *)request + 4) != 0) {\n            if (*(s32 *)((s8 *)request + 8) == 1) {\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    driveInterruptsOff = 0;\n                }\n                copyToCartDma(0xB1FF0000, *(u8 **)request, *(u32 *)((s8 *)request + 4));\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    driveInterruptsOff = 1;\n                }\n            }\n        }\n        osRecvMesg(driveMailboxQueue, NULL, 0);\n        piWriteWord((s32 *)0xB1FFFFE4, *(s32 *)((s8 *)request + 0x10));\n        piWriteWord((s32 *)0xB1FFFFE8, *(s32 *)((s8 *)request + 0x14));\n        piWriteWord((s32 *)0xB1FFFFEC, *(s32 *)((s8 *)request + 0x18));\n        piWriteWord((s32 *)0xB1FFFFD8, 0x01010101);\n        piWriteWord((s32 *)0xB1FFFFE0, *(u16 *)((s8 *)request + 0xE));\n        osRecvMesg(driveMailboxQueue, NULL, 1);\n        if ((*(u32 *)((s8 *)request + 4) != 0) && (*(s32 *)((s8 *)request + 8) == 0)) {\n            romSize = readRomWord((s32 *)0xB1FFFFDC);\n            if (romSize != 0) {\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    driveInterruptsOff = 0;\n                }\n                copyFromRomDma(0xB1FF0000, *(u8 **)request, (u32)romSize);\n                if (*(s32 *)((s8 *)request + 0xC) & 0x80000000) {\n                    driveInterruptsOff = 1;\n                }\n            }\n        }\n        if (*(s32 *)((s8 *)request + 0x1C) == 0) {\n            continue;\n        }\n        osSendMesg(*(void **)((s8 *)request + 0x1C), (void *)(s32)readRomWord((s32 *)0xB1FFFFDC), 1);\n    }\n}",
-  "f5a78a031d7287fb4f2040eed299813c01c5aa74ed4fb60d6eb730a48e280a11": "extern char *colorBufferAddrs[];\nextern s32 gfxBufferIndex;\ntypedef struct { char pad[0x220C]; volatile s32 pending; } SpTaskState;\nextern SpTaskState spTaskState;\nvoid *memcpy(void *, const void *, unsigned int);\n\n/* Waits for the RSP task to finish, then copies the current colour buffer into the other one and back, so both buffers hold the same frame. */\nvoid syncColorBuffers(void) {\n    while (spTaskState.pending != 0) {\n    }\n    memcpy(colorBufferAddrs[gfxBufferIndex], colorBufferAddrs[gfxBufferIndex ^ 1], 0x4B000);\n    memcpy(colorBufferAddrs[gfxBufferIndex ^ 1], colorBufferAddrs[gfxBufferIndex], 0x4B000);\n}"
+  "f5a78a031d7287fb4f2040eed299813c01c5aa74ed4fb60d6eb730a48e280a11": "extern char *colorBufferAddrs[];\nextern s32 gfxBufferIndex;\ntypedef struct { char pad[0x220C]; volatile s32 pending; } SpTaskState;\nextern SpTaskState spTaskState;\nvoid *memcpy(void *, const void *, unsigned int);\n\n/* Waits for the RSP task to finish, then copies the current colour buffer into the other one and back, so both buffers hold the same frame. */\nvoid syncColorBuffers(void) {\n    while (spTaskState.pending != 0) {\n    }\n    memcpy(colorBufferAddrs[gfxBufferIndex], colorBufferAddrs[gfxBufferIndex ^ 1], 0x4B000);\n    memcpy(colorBufferAddrs[gfxBufferIndex ^ 1], colorBufferAddrs[gfxBufferIndex], 0x4B000);\n}",
+  "0ef7b10ee50b0177529042058efaca76f038b03fb60556e7de07b0dcebebad25": "typedef struct { f64 x, y, z; } Vec3d_800100C8;\ntypedef struct {\n    char pad0[0x18];\n    f64 m18;\n    char pad20[0x8];\n    f64 m28;\n    f64 m30;\n    char pad38[0x8];\n    f64 m40;\n    f64 m48;\n    char pad50[0x8];\n    f64 m58;\n} Rec_func_800100C8_D_8007C458;\nextern Rec_func_800100C8_D_8007C458 cameraFrame;\nf64 func_80057DC0(f64);\nextern s32 ballMoving;\nextern f64 D_8007CCE0;\n\n/* Applies rolling friction to the ball's horizontal velocity: friction is the coefficient and gravity the step, so the most it can slow the ball per frame is friction * gravity. Stops the ball when friction takes all its speed, and otherwise moves the ball and its spin by the new velocity. */\nvoid applyBallFriction(f64 friction, f64 gravity) {\n    Vec3d_800100C8 vel;\n    f64 absX;\n    f64 absZ;\n    f64 speed;\n    f64 maxDelta;\n\n    vel.x = cameraFrame.m18 + cameraFrame.m30;\n    vel.y = 0.0;\n    vel.z = cameraFrame.m28 + cameraFrame.m40;\n    absX = func_80057DC0(vel.x);\n    absZ = func_80057DC0(vel.z);\n    if (absZ < absX) {\n        speed = absX * 0.9604 + absZ * 0.3978;\n    } else {\n        speed = absZ * 0.9604 + absX * 0.3978;\n    }\n    maxDelta = friction * gravity;\n    if (speed <= maxDelta) {\n        ballMoving = 0;\n        vel.x = -vel.x;\n        vel.y = -vel.y;\n        vel.z = -vel.z;\n    } else {\n        speed = -maxDelta / speed;\n        vel.x *= speed;\n        vel.z *= speed;\n    }\n    cameraFrame.m18 += vel.x;\n    cameraFrame.m28 += vel.z;\n    vel.x *= D_8007CCE0;\n    vel.z *= D_8007CCE0;\n    cameraFrame.m30 += vel.x;\n    cameraFrame.m40 += vel.z;\n    cameraFrame.m48 += vel.z * 0.935672514619883;\n    cameraFrame.m58 -= vel.x * 0.935672514619883;\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
