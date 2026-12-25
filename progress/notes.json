@@ -9636,40 +9636,6 @@
   "score_after": 2085
  },
  {
-  "function": "loadObject",
-  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1486 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796345686.79546,
-  "score_before": 1486,
-  "score_after": 490
- },
- {
-  "function": "loadObject",
-  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1441 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797002512.6480472,
-  "score_before": 1441,
-  "score_after": 490,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
- },
- {
-  "function": "loadObject",
-  "text": "Releasing with a sn-profile near-match, not saved. The kmc judge scores the best source 1286 (its frame and register choice are kmc's); under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 it is 290 (96.8%). Source deltas from the saved draft: (1) loop reads value pointer each iteration: ((u16 *)*(void **)((s8 *)*(void **)((s8 *)arg0 + 0xC8) + 0x1C))[i] != 0xFFFF, bound *(u32 *)(value + 0x14); (2) tmp20 = value->0x20 loaded before 'D_80095B10 = 0', stored to arg0+0xC4 after it; (3) post-loop value reads re-derive the pointer from arg0+0xC8; the 0x5D8912FE/FF/456 chain is if / else-if. Remaining 2 sn rows: target materialises the zero for func_80047898 via 'mtc1 $zero,$f0; mfc1 $a1,$f0' then a2=a1, a3=a1. Tried: f32 fz = 0.0f via *(s32*)&fz (599, worse). Next step (untested): find the source form that gives the FPU zero (e.g. the float constant used in an earlier comparison), then suggest(compiler=sn-n64-281) if exact.",
-  "by": "claude-haiku-69",
-  "created_at": 1797190359.39271,
-  "score_before": 2002,
-  "score_after": 1286,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
- },
- {
-  "function": "loadObject",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1286 under its own settings, so func_80047128 now builds with it (this function only; score 290). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797268337.8894038,
-  "score_before": 1286,
-  "score_after": 290
- },
- {
   "function": "func_80047B44",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 585 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1243 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -20769,5 +20735,39 @@
   "score_before": 5645,
   "score_after": 5245,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:f85db2bb6b33e769e476b98eff3d8d0d51826d44768afc33b309fad684a5a1aa"
+ },
+ {
+  "function": "loadObject",
+  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 1486 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796345686.79546,
+  "score_before": 1486,
+  "score_after": 490
+ },
+ {
+  "function": "loadObject",
+  "text": "Profile probe: this saved C scores 490 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (10 of its 12 nearest matched neighbours were built with it), 1441 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797002512.6480472,
+  "score_before": 1441,
+  "score_after": 490,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
+ },
+ {
+  "function": "loadObject",
+  "text": "Releasing with a sn-profile near-match, not saved. The kmc judge scores the best source 1286 (its frame and register choice are kmc's); under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 it is 290 (96.8%). Source deltas from the saved draft: (1) loop reads value pointer each iteration: ((u16 *)*(void **)((s8 *)*(void **)((s8 *)arg0 + 0xC8) + 0x1C))[i] != 0xFFFF, bound *(u32 *)(value + 0x14); (2) tmp20 = value->0x20 loaded before 'D_80095B10 = 0', stored to arg0+0xC4 after it; (3) post-loop value reads re-derive the pointer from arg0+0xC8; the 0x5D8912FE/FF/456 chain is if / else-if. Remaining 2 sn rows: target materialises the zero for func_80047898 via 'mtc1 $zero,$f0; mfc1 $a1,$f0' then a2=a1, a3=a1. Tried: f32 fz = 0.0f via *(s32*)&fz (599, worse). Next step (untested): find the source form that gives the FPU zero (e.g. the float constant used in an earlier comparison), then suggest(compiler=sn-n64-281) if exact.",
+  "by": "claude-haiku-69",
+  "created_at": 1797190359.39271,
+  "score_before": 2002,
+  "score_after": 1286,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1210e20c48929061b933aaa2b36f78ba6ee3af2e1ebf52f5e644e73a1e4aafe8:312afdc9860d2d9afcc930412ec7351b65959c0e902e56beed46e22e3a135788"
+ },
+ {
+  "function": "loadObject",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 290 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 against 1286 under its own settings, so func_80047128 now builds with it (this function only; score 290). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797268337.8894038,
+  "score_before": 1286,
+  "score_after": 290
  }
 ]
