@@ -43,7 +43,7 @@ extern M2C_UNK D_80092484;
 static __inline__ void changeCamera(s32 snd) {
     if (snd != D_80082040) setCurrentCamera(snd);
 }
-s32 updateLaneSequence(void *lane) {
+/* Runs the per-frame lane sequence: expires flash timers, picks the camera from the lane's table, and applies pending lane events with their tile runs. */ s32 updateLaneSequence(void *lane) {
     f64 cameraPos[3];
     s32 laneShift;
     s32 laneShiftLate;
