@@ -37,11 +37,11 @@ extern u32 inflateBitCount;
 }
 #define DUMPBITS(n) do { b >>= (n); k -= (n); } while (0);
 
-/* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ s32 inflateDynamicBlock(void) {
+/* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ /* Reads a dynamic Huffman block header (RFC 1951 type 2), builds the literal/length and distance code tables, and decodes the block's codes. */ s32 inflateDynamicBlock(void) {
     struct huft *tl;
-    s32 bl;
+    s32 litLenBits;
     struct huft *td;
-    s32 bd;
+    s32 distBits;
     u32 m;
     u32 numLitLenCodes;
     u32 numDistCodes;
@@ -73,17 +73,17 @@ extern u32 inflateBitCount;
     }
     for (; j < 19; j++) D_800A3350[D_80097058[j]] = 0;
 
-    bl = 7;
-    if ((i = buildInflateHuffmanTable(D_800A3350, 19, 19, 0, 0, &tl, &bl)) != 0) {
+    litLenBits = 7;
+    if ((i = buildInflateHuffmanTable(D_800A3350, 19, 19, 0, 0, &tl, &litLenBits)) != 0) {
         if (i == 2) releaseHeapBlock(tl);
         return i;
     }
 
     n = numLitLenCodes + numDistCodes;
-    m = inflateMaskTable[bl];
+    m = inflateMaskTable[litLenBits];
     i = l = 0;
     while ((u32)i < n) {
-        NEEDBITS((u32)bl)
+        NEEDBITS((u32)litLenBits)
         j = (td = tl + (b & m))->b;
         DUMPBITS(j)
         j = td->v.n;
@@ -116,15 +116,15 @@ extern u32 inflateBitCount;
     inflateBitBuf = b;
     inflateBitCount = k;
 
-    bl = 9;
-    if ((i = buildInflateHuffmanTable(D_800A3350, numLitLenCodes, 257, D_800970A4, D_800970E4, &tl, &bl)) != 0) {
+    litLenBits = 9;
+    if ((i = buildInflateHuffmanTable(D_800A3350, numLitLenCodes, 257, D_800970A4, D_800970E4, &tl, &litLenBits)) != 0) {
         if (i == 2) releaseHeapBlock(tl);
         return i;
     }
-    bd = 6;
-    i = buildInflateHuffmanTable(D_800A3350 + numLitLenCodes, numDistCodes, 0, D_80097124, D_80097160, &td, &bd);
+    distBits = 6;
+    i = buildInflateHuffmanTable(D_800A3350 + numLitLenCodes, numDistCodes, 0, D_80097124, D_80097160, &td, &distBits);
 if (i != 0) { if (i == 2) { i = 0; } }
-i = inflateCodes(tl, td, bl, bd);
+i = inflateCodes(tl, td, litLenBits, distBits);
     releaseHeapBlock(tl);
     releaseHeapBlock(td);
     heapCursor = D_800A3870;
