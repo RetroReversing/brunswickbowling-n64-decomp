@@ -18684,6 +18684,22 @@
    "timeout": 20,
    "function": "stepFrameContact",
    "vram": 2147514276
+  },
+  "209848:2147693496": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "function": "handleLaneMenuButton",
+   "vram": 2147693496
   }
  },
  "instructions": "",
@@ -19507,7 +19523,8 @@
   "local_source_184683594654": "common_local_source_184683594654.h",
   "local_source_184683594736": "common_local_source_184683594736.h",
   "code_80044808_053338": "common_code_80044808_053338.h",
-  "local_source_184683593735": "common_local_source_184683593735.h"
+  "local_source_184683593735": "common_local_source_184683593735.h",
+  "local_source_184683594429": "common_local_source_184683594429.h"
  },
  "functions": {
   "func_80003390": {
@@ -29672,6 +29689,11 @@
   "initScreenLayout": {
    "vram": 2147755220,
    "matched_by": "manual-b239f18bea5e4a40",
+   "readable": true
+  },
+  "handleLaneMenuButton": {
+   "vram": 2147693496,
+   "matched_by": "manual-846629d1d3d14488",
    "readable": true
   }
  },
