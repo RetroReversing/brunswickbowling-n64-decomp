@@ -165668,6 +165668,78 @@
    "vram": 2147803724,
    "unit": "local_source_184683594790",
    "mode": "rom"
+  },
+  "dispatchRecordCallbacks": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "7e346bde5512e9c1cd0dd3cdf570148646c964d506212d983dde93f22635e4ee",
+   "recorded_at": 1798173093.847418,
+   "attempt_id": 184683633822,
+   "source_sha256": "8134f43f8d8d5b7822f4cef3db43123f9bee220b8f72a0a8ab3d7900c71f7153",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 494,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mfp64",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mfp64",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_184683594867",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "d7a5b7b14f4b0ff00db7eccb71ad823c7fa43298b755726271edb52d66ec6adc",
+   "relocations_sha256": "a6d7c5ead28613079e026a41d875cfdf96bd658c7b8f2b3be5ce61db7ffde1e6",
+   "vram": 2147818148,
+   "unit": "local_source_184683594867",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -167831,7 +167903,8 @@
   "af61599e22e38eabf59b6288667080fc9c6daf9a5d825f83c1f77d9a5e1c2996": "typedef struct { s32 count; s32 visible; void *data; char *text; } SelectEntry;\nvoid initMenuRecord();\nvoid initListMenu();\nextern s32 bowlerTypeTitle;\nextern s32 D_80081B60;\nextern s32 bowlerTypeMenu;\nextern s32 bowlerTypeList;\nextern s32 *selectMenuListPtr;\nextern s32 selectMenuOwner;\nextern s32 panelFont;\nextern SelectEntry selectMenuEntries[];\nextern char selectMenuText[][0x20];\n\n/* Opens the \"Select Bowler Type\" list for an owner: sets up the menu record and list, links the list to the owner, and fills the 16 select entries with their text buffers, a count of 5 and visible set. */\nvoid initBowlerTypeMenu(s32 owner) {\n    s32 *list;\n    s32 i;\n\n    list = &bowlerTypeList;\n    D_80081B60 = 2;\n    initMenuRecord(owner);\n    initListMenu(owner, &bowlerTypeTitle, &bowlerTypeMenu, 4, list, 0);\n    selectMenuOwner = owner;\n    selectMenuListPtr = list;\n    for (i = 0; i < 16; i++) {\n        selectMenuEntries[i].text = selectMenuText[i];\n        selectMenuEntries[i].count = 5;\n        selectMenuEntries[i].visible = 1;\n        selectMenuEntries[i].data = &panelFont;\n    }\n}\n",
   "97645af96bc19d4a5b03fcc0869f83af482249891d06954cc2b60aac98995fd1": "void guPerspective(void *, u16 *, f32, f32, f32, f32, f32);\nextern u16 defaultViewWidth;\nextern f32 pixelAspect;\nextern u16 defaultViewHeight;\nextern s32 perspBufferIndex;\n\n/* Flips the double-buffered perspective slot and rebuilds its matrix for the current field of view (fovy) and view aspect, with near 10 and far 5000. Clears the flag at +0x70 that marks the camera as needing a new perspective. */\nvoid updatePerspectiveMatrix(void *camera, f32 fovy)\n{\n    perspBufferIndex ^= 1;\n    guPerspective((char *) camera + ((perspBufferIndex << 6) + 0xA0), (u16 *) ((char *) camera + (perspBufferIndex * 2 + 0x1A0)), fovy,\n                  (f32) defaultViewWidth / ((f32) defaultViewHeight / pixelAspect), 10.0f, 5000.0f, 1.0f);\n    *(u16 *) ((char *) camera + 0x70) &= 0xEFFF;\n}\n",
   "a0f6024fcd52896f79d932921011da783b97faf990b005280323a09e81dbaa90": "extern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern s32 perspBufferIndex;\n\nvoid guOrtho(void *, f32, f32, f32, f32, f32, f32, f32);\n\n/* Rebuilds the orthographic matrix in the current double-buffer slot, centred on the origin and sized to the default view, then sets the ortho flag (0x1000) at +0x70. */\nvoid updateOrthoMatrix(u8 *camera) {\n    f32 height = defaultViewHeight;\n    f32 width = defaultViewWidth;\n\n    guOrtho(camera + ((perspBufferIndex << 6) + 0xA0), -width * 0.5f, width * 0.5f, -height * 0.5f, height * 0.5f, 10.0f, 5000.0f, 1.0f);\n    *(u16 *)(camera + 0x70) |= 0x1000;\n}\n",
-  "5e3663f039b7013067df6ebecfc7d2a389870bef1ce2a25c81cdab5c061b4c1b": "void guPerspective(void *, u16 *, f32, f32, f32, f32, f32);\nextern u16 defaultViewWidth;\nextern f32 pixelAspect;\nextern u16 defaultViewHeight;\nextern s32 perspBufferIndex;\n\n/* Flips the double-buffered perspective slot and rebuilds its matrix for the given field of view (fovy) and the view aspect, with near 10 and far 5000. Clears the ortho flag (0x1000) at +0x70. */\nvoid updatePerspectiveMatrix(void *camera, f32 fovy)\n{\n    perspBufferIndex ^= 1;\n    guPerspective((char *) camera + ((perspBufferIndex << 6) + 0xA0), (u16 *) ((char *) camera + (perspBufferIndex * 2 + 0x1A0)), fovy,\n                  (f32) defaultViewWidth / ((f32) defaultViewHeight / pixelAspect), 10.0f, 5000.0f, 1.0f);\n    *(u16 *) ((char *) camera + 0x70) &= 0xEFFF;\n}\n"
+  "5e3663f039b7013067df6ebecfc7d2a389870bef1ce2a25c81cdab5c061b4c1b": "void guPerspective(void *, u16 *, f32, f32, f32, f32, f32);\nextern u16 defaultViewWidth;\nextern f32 pixelAspect;\nextern u16 defaultViewHeight;\nextern s32 perspBufferIndex;\n\n/* Flips the double-buffered perspective slot and rebuilds its matrix for the given field of view (fovy) and the view aspect, with near 10 and far 5000. Clears the ortho flag (0x1000) at +0x70. */\nvoid updatePerspectiveMatrix(void *camera, f32 fovy)\n{\n    perspBufferIndex ^= 1;\n    guPerspective((char *) camera + ((perspBufferIndex << 6) + 0xA0), (u16 *) ((char *) camera + (perspBufferIndex * 2 + 0x1A0)), fovy,\n                  (f32) defaultViewWidth / ((f32) defaultViewHeight / pixelAspect), 10.0f, 5000.0f, 1.0f);\n    *(u16 *) ((char *) camera + 0x70) &= 0xEFFF;\n}\n",
+  "8134f43f8d8d5b7822f4cef3db43123f9bee220b8f72a0a8ab3d7900c71f7153": "typedef struct {\n    void (*func)(u32);\n    u16 type;\n    u16 id;\n} RecordEntry;\n\nextern RecordEntry recordTable[];\nextern u32 recordCount;\nextern s8 *gfxDlCursor;\n\n/* Calls the callback of every record table entry whose id and type match, passing the entry's index. The display list cursor is saved around each call, since a callback may write display list commands. */\nvoid dispatchRecordCallbacks(s32 id, s32 type) {\n    s8 *cursor;\n    u32 i;\n\n    cursor = gfxDlCursor;\n    for (i = 0; i < recordCount; i++) {\n        RecordEntry *entry = &recordTable[i];\n        if (entry->id == id && entry->type == type) {\n            gfxDlCursor = cursor;\n            entry->func(i);\n            cursor = gfxDlCursor;\n        }\n    }\n    gfxDlCursor = cursor;\n}\n"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
