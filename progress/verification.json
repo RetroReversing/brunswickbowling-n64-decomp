@@ -164143,6 +164143,80 @@
    "vram": 2147816344,
    "unit": "local_source_184683594863",
    "mode": "rom"
+  },
+  "loadRomChunk": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "91f6f7843a7413126a7b4026104526615f979134"
+   },
+   "symbols_sha256": "82cbf9f3f035f6300fc9bc0e659474c4be529b32b25019907edbd6427d1c422e",
+   "recorded_at": 1798172545.160429,
+   "attempt_id": 184683633787,
+   "source_sha256": "b11ed726ea5fc3b83af11bbcc1063958fb0c0f8ba1bcf46c369ce3c2ada2a3ba",
+   "header_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "a4c0871de68a2a90384317a39c1f1f95abd9772f0e512a484d0661790ec3776e",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "91f6f7843a7413126a7b4026104526615f979134",
+     "game_code": "NOWE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c"
+   },
+   "target_sha256": "ab05eee244a7196451d6c2c3f074b557af3653af52d1d316e063c6ccdc903bdf",
+   "relocations_sha256": "0689ae744e66f1856112cf84a8ff7116da4f30bf9aeb6df287788ef10bec7e7c",
+   "vram": 2147814120,
+   "unit": "code_80044808_050AE8",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -166273,7 +166347,8 @@
   "0bfe3a601b1ed8c9b645d1fb51f3282344a93116bcd33031c2ba79ae5bf31cee": "typedef struct { u8 b[0x94C]; } BlockA;\ntypedef struct { s32 w[0x78]; } BlockB;\n\n/* Copies the two per-player state blocks into their backup slots: the 0x94C-byte block at 0x20 goes to 0x96C, and the 0x1E0-byte block at 0x12BC goes to 0x149C. */\nvoid backupPlayerBlocks(u8 *player) {\n    *(BlockA *)(player + 0x96C) = *(BlockA *)(player + 0x20);\n    *(BlockB *)(player + 0x149C) = *(BlockB *)(player + 0x12BC);\n}",
   "0c0e11ffe8ff112271ce9402611d977a73cb06a890aad512cccd02bda65e9415": "s32 strncmp();\nvoid dmaReadUnaligned();\nextern u32 scoreRecordCount;\nextern s32 D_8009DA68;\nextern char scoreRecordsRom[];\n\ntypedef struct {\n    char name[0x10];\n    s32 id;\n    s32 romOffset;\n    s32 value;\n    char pad1C[4];\n    s32 flags;\n    char pad24[4];\n} ScoreRec;\n\nextern ScoreRec *scoreRecords;\nextern ScoreRec *D_8009DA74;\n\n/* Finds the score record whose id and 16-byte name match, makes it the current one, and refreshes its value from ROM when its flags ask for it. Returns the record, or 0 if none matches. */\nScoreRec *findScoreRecordById(char *recName, s32 *recId) {\n    u32 i;\n    ScoreRec *rec = scoreRecords;\n\n    for (i = 0; i < scoreRecordCount; i++, rec++) {\n        if (rec->id == *recId && strncmp(recName, rec->name, 0x10) == 0) {\n            D_8009DA74 = rec;\n            if (rec->flags & 7) {\n                dmaReadUnaligned(rec->romOffset + scoreRecordsRom, &D_8009DA68, 4);\n                rec->value = D_8009DA68;\n            }\n            return rec;\n        }\n    }\n    return 0;\n}",
   "8c12aee28cba92cfe883e706a81ac07de844e40839f4f4501bd9c3dec004fe8a": "extern void drawQueueLayer(s32);\nextern void func_80051AA4(s32, s32);\nextern u16 defaultViewWidth;\nextern u16 defaultViewHeight;\nextern u16 D_8009CC3C;\nextern u16 D_8009CC4C;\nextern u16 D_8009CC4E;\ntypedef struct { u32 w0; u32 w1; } GfxW;\nextern GfxW *gfxDlCursor;\nextern s32 drawQueueCount;\n\n/* Draws every queued layer from the top (10) down to 0, bracketed by the per-layer setup and teardown. If the viewport is not the default, first emits a scissor command for the default view size, then empties the queue. */\nvoid flushDrawQueue(void) {\n    s32 layer;\n\n    if (D_8009CC4C != 0 || D_8009CC4E != 0 || D_8009CC3C != defaultViewWidth || defaultViewHeight != 0) {\n        GfxW *p = gfxDlCursor;\n        GfxW *g = p++;\n        g->w0 = 0xED000000;\n        g->w1 = (((s32) ((f32) defaultViewWidth * 4.0f) & 0xFFF) << 12) | (((s32) ((f32) defaultViewHeight * 4.0f) & 0xFFF));\n        gfxDlCursor = p;\n    }\n    for (layer = 10; layer >= 0; layer--) {\n        func_80051AA4(layer, 0);\n        drawQueueLayer(layer);\n        func_80051AA4(layer, 1);\n    }\n    drawQueueCount = 0;\n}",
-  "bfad40e020aa0cbf0766570be527fec31aa5dea411b4680bce76db01a66c9373": "extern s32 lightBufferIndex;\nextern u16 slotRecordCount;\nextern u8 *roundEntries;\nextern char slotLightSets[];\nextern u16 roundEntryCount;\ntypedef struct { s32 w[14]; } SlotRecord;\ntypedef struct { u8 pad[0x50]; s16 frames; s16 pad2; s32 slot; u8 pad3[0x14]; } RoundEntry;\n\n/* Stores a slot record in the current light set at the next free slot (up to 0x20), and logs it as the next round entry with a frame count of 1 to 3, based on which record fields are set. */\nvoid pushSlotRecord(SlotRecord *record) {\n    s32 frameCount;\n    s32 slot;\n    s32 entry;\n    SlotRecord **table;\n\n    slot = slotRecordCount;\n    if (slot < 0x20) {\n        entry = roundEntryCount;\n        frameCount = 3;\n        if (!(record->w[10] & ~0xFF)) {\n            frameCount = 2;\n        }\n        if (!(record->w[6] & ~0xFF)) {\n            frameCount = 1;\n        }\n        table = (SlotRecord **) slotLightSets;\n        ((RoundEntry *) roundEntries)[entry].frames = frameCount;\n        table = (SlotRecord **) slotLightSets;\n        ((RoundEntry *) roundEntries)[entry].slot = slot;\n        table[lightBufferIndex][slot] = *record;\n        roundEntryCount++;\n        slotRecordCount++;\n    }\n}"
+  "bfad40e020aa0cbf0766570be527fec31aa5dea411b4680bce76db01a66c9373": "extern s32 lightBufferIndex;\nextern u16 slotRecordCount;\nextern u8 *roundEntries;\nextern char slotLightSets[];\nextern u16 roundEntryCount;\ntypedef struct { s32 w[14]; } SlotRecord;\ntypedef struct { u8 pad[0x50]; s16 frames; s16 pad2; s32 slot; u8 pad3[0x14]; } RoundEntry;\n\n/* Stores a slot record in the current light set at the next free slot (up to 0x20), and logs it as the next round entry with a frame count of 1 to 3, based on which record fields are set. */\nvoid pushSlotRecord(SlotRecord *record) {\n    s32 frameCount;\n    s32 slot;\n    s32 entry;\n    SlotRecord **table;\n\n    slot = slotRecordCount;\n    if (slot < 0x20) {\n        entry = roundEntryCount;\n        frameCount = 3;\n        if (!(record->w[10] & ~0xFF)) {\n            frameCount = 2;\n        }\n        if (!(record->w[6] & ~0xFF)) {\n            frameCount = 1;\n        }\n        table = (SlotRecord **) slotLightSets;\n        ((RoundEntry *) roundEntries)[entry].frames = frameCount;\n        table = (SlotRecord **) slotLightSets;\n        ((RoundEntry *) roundEntries)[entry].slot = slot;\n        table[lightBufferIndex][slot] = *record;\n        roundEntryCount++;\n        slotRecordCount++;\n    }\n}",
+  "b11ed726ea5fc3b83af11bbcc1063958fb0c0f8ba1bcf46c369ce3c2ada2a3ba": "void dmaReadUnaligned(s32, s32, u32);\nvoid relocateChunk(s32, s32, s32);\nvoid startStreamDecode(s32, s32, s32, s32);\nextern s32 D_80095CF0;\nextern s32 D_8009DA78;\nextern u8 *D_8009DA7C;\nextern char scoreRecordsRom[];\n\n/* Loads a chunk from the score records ROM into dest. Flags 0 and 1 copy it straight in; flags 2 read the packed data into a staging buffer and stream-decode it, with the decode's interrupt-state flag held clear. Then the chunk's pointers are relocated for its new address. */\nvoid loadRomChunk(s32 romOffset, s32 packedSize, s32 dest, s32 size, s32 flags, s32 chunk) {\n    s32 saved;\n\n    switch ((u32) (flags & 7)) {\n    case 1:\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), dest, size);\n        break;\n    case 0:\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), dest, size);\n        break;\n    case 2:\n        saved = D_80095CF0;\n        D_80095CF0 = 0;\n        dmaReadUnaligned((s32) (scoreRecordsRom + romOffset), (s32) D_8009DA7C, (packedSize + 0xF) & ~0xF);\n        startStreamDecode((s32) (D_8009DA7C + 4), dest, (s32) (D_8009DA7C + (D_8009DA78 - 0x10000)), 0x10000);\n        D_80095CF0 = saved;\n        break;\n    }\n    relocateChunk(dest, romOffset, chunk);\n}"
  },
  "headers": {
   "22427d1269f5267dd1d83d3f49796b733c0af2ad1534622400053165dcd4d74c": "/* context.h for BRUNSWICKBOWLING: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
